@@ -12,12 +12,12 @@
 // The effect scripts are found beside the runtime (classic/effects/<category>/<name>.js) and the index two folders up
 // (<registry>/k/v1/), both from the address the runtime was loaded from; `scripts` and `index` options say otherwise.
 import { findIndexed, liveId, playOptions } from '../../core/find.ts';
-import type { FindManifest, FindStore, Match } from '../../core/find.ts';
+import type { FindManifest, FindOptions, FindStore, Match } from '../../core/find.ts';
 import type { EffectDef, Element, Handle, PlayOptions, Theme } from '../../core/types.ts';
 
 const ID = /^[a-z]+\.[a-z0-9]+(-[a-z0-9]+)*$/;
 
-export interface KeywordOptions {
+export interface KeywordOptions extends FindOptions {
   /** The keyword index folder (ends in /k/v1/). Default: beside the runtime's registry. */
   index?: string;
   /** The folder holding classic/effects/ (the runtime's own folder by default). */
@@ -108,7 +108,7 @@ export function createKeywords(setup: KeywordSetup): KeywordRuntime {
     return store;
   };
 
-  const find = async (words: string, o?: KeywordOptions): Promise<Match[]> => findIndexed(String(words ?? ''), await storeOf(indexOf(o), o?.revision), { limit: o?.limit ?? 5 });
+  const find = async (words: string, o?: KeywordOptions): Promise<Match[]> => findIndexed(String(words ?? ''), await storeOf(indexOf(o), o?.revision), { profile: o?.profile, theme: o?.theme, limit: o?.limit ?? 5 });
 
   const loading = new Map<string, Promise<EffectDef>>();
   const installed = (id: string): EffectDef | undefined => setup.effects.find((e) => e.id === id);
@@ -158,7 +158,7 @@ export function createKeywords(setup: KeywordSetup): KeywordRuntime {
   };
 
   const play = async (fx: Plays, words: string, options: PlayOptions = {}, where?: KeywordOptions): Promise<Handle | null> => {
-    const [best] = await find(words, { ...where, limit: 1 });
+    const [best] = await find(words, { ...where, theme: options.theme ?? where?.theme, limit: 1 });
     if (!best) {
       console.warn(`OpenVFX: no effect matches "${String(words)}".`);
       return null;

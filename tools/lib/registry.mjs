@@ -9,6 +9,7 @@ import { ROOT, effectFiles, effectIndexSource } from './effects.mjs';
 import { readKinds } from './kinds.mjs';
 import { prebuiltBase } from './prebuilt.mjs';
 import { qualityOf, readTags } from './records.mjs';
+import { searchFit } from './search-fit.mjs';
 import { stripComments } from './scan.mjs';
 import { variantPair } from '../vfx.mjs';
 
@@ -388,6 +389,8 @@ export function aliasTable(defs) {
   return { table, problems };
 }
 
+const themeIds = (sets) => Object.keys(sets).filter((n) => n.startsWith('theme:')).map((n) => n.slice(6));
+
 /** Everything the registry is made from, read once. */
 export async function collect() {
   const { describeEffect } = await load('core/describe.ts');
@@ -401,6 +404,8 @@ export async function collect() {
   const { sets, owner } = runtimeSets();
   const kinds = readKinds();
   const kindIds = new Set(kinds.keys());
+  const fitWarnings = [];
+  const themes = themeIds(sets);
   const effects = [];
   for (const file of effectFiles()) {
     const def = (await load(file)).default;
@@ -415,6 +420,7 @@ export async function collect() {
       return { event, ...rest };
     });
     const files = w.files.map(fileInfo);
+    const tags = readTags(def.id);
     const record = {
       id: def.id, title: def.title, category: def.category, use: def.use,
       find: { en: [...def.find.en], zh: [...def.find.zh] },
@@ -430,7 +436,8 @@ export async function collect() {
       inputs: [...new Set([...code.matchAll(/\b(?:fx|io)\.input\(\s*'([^']+)'/g)].map((m) => m[1]))].sort(),
       bindings,
       verified: verifiedOf(def.id),
-      ...keywordFields(def, parts.map((p) => p.name), readTags(def.id), kindIds),
+      ...keywordFields(def, parts.map((p) => p.name), tags, kindIds),
+      fit: searchFit(ROOT, def.id, tags, undefined, { warnings: fitWarnings, themes }),
       quality: 0,
       snippet: '',
       requires: w.requires, packages: w.packages,
@@ -443,7 +450,7 @@ export async function collect() {
   }
   const elementNames = new Map(Object.entries(elementsMod).filter(([, v]) => ELEMENTS.includes(v)).map(([k, v]) => [v, k]));
   const aliases = aliasTable(effects.map((e) => e.def));
-  return { CATEGORIES, THEMES, ELEMENTS, EVENTS, BINDINGS, sets, effects, elementNames, kinds, aliases };
+  return { CATEGORIES, THEMES, ELEMENTS, EVENTS, BINDINGS, sets, effects, elementNames, kinds, aliases, fitWarnings };
 }
 
 // ---------------------------------------------------------------- the generated files
@@ -455,7 +462,7 @@ function compact(record) {
     extent: record.extent, center: record.center, elemental: record.elemental, needs: record.needs, params: record.params,
     layers: record.layers, parts: record.parts.map((p) => p.name), variants: record.variants.map((v) => ({ name: v.name, about: v.about })), sounds: [...new Set(record.sounds.map((s) => s.name))],
     feel: record.feel.length > 0, flash: record.flashes > 0, warp: record.warps > 0,
-    kind: record.kind, objects: record.objects, aliases: record.aliases, quality: record.quality,
+    kind: record.kind, objects: record.objects, aliases: record.aliases, quality: record.quality, fit: record.fit,
     verified: record.verified, files: record.files.map((f) => f.path), hash: record.hash,
   };
 }
@@ -495,7 +502,7 @@ export function kindsCoverage(data) {
 export function warningsOf(data) {
   const ids = new Set(data.effects.map((e) => e.record.id));
   const names = new Set(data.EVENTS.map((e) => e.name));
-  const out = [];
+  const out = [...(data.fitWarnings ?? [])];
   for (const [event, b] of Object.entries(data.BINDINGS)) {
     if (!names.has(event)) out.push(`events/bindings.ts binds "${event}", which is not in events/vocabulary.ts`);
     if (!ids.has(b.effect)) out.push(`events/bindings.ts binds "${event}" to "${b.effect}", which is not an effect`);
@@ -528,7 +535,7 @@ export async function buildRegistry({ js = false } = {}) {
   const all = [...sources].sort().map(fileInfo);
   const revision = contentHash(all).slice(0, 16);
   const hosts = Object.keys(runtime).filter((n) => n.startsWith('host:')).map((n) => n.slice(5));
-  const themes = Object.keys(runtime).filter((n) => n.startsWith('theme:')).map((n) => n.slice(6));
+  const themes = themeIds(runtime);
   const index = {
     format: FORMAT, name: 'openvfx', version: pkg.version, revision,
     site: SITE, registry: BASE, instructions: `${SITE}llms.txt`, repository: REPO,

@@ -23,6 +23,47 @@ and why it was chosen. `OpenVFX.load(id)` loads one effect by id. To see the ans
 `node vfx.mjs find "red explosion" --code`: it prints the page with that effect's own script tag and one plain
 `fx.play(...)` line, which also works from a page opened from disk. Details: [PLAIN-JS.md](PLAIN-JS.md).
 
+## Search for a game
+
+Pass a `profile` to prefer effects that work in your game. Keep it for the host as well as the search:
+
+```js
+const profile = { view: 'top', look: 'real', backdrop: 'light' };
+const [best] = await OpenVFX.find('dust puff', { profile, theme: 'pixel' });
+// Or load and play the best match in one call:
+await OpenVFX.play(host.vfx, 'dust puff', { x, y }, { profile, theme: 'pixel' });
+```
+
+The same options work with `findIndexed(words, store, { profile })` and `rank(rows, words, { profile })`.
+`playCode(best)` includes the canvas host setup for a profiled match (supply `canvas`, `x` and `y`). Without a
+profile it prints just the play or compose call for an existing `fx`. The command line can print the whole page:
+
+```sh
+node vfx.mjs find "dust puff" --view top --look real --backdrop light --theme pixel --code
+node vfx.mjs find "dust puff" --profile '{"view":"top","look":"real","backdrop":"light","theme":"pixel"}' --code
+```
+
+Individual flags override JSON. Search checks the grades for the fields you name: `view` (`side`, `top`, `iso`,
+`3d`), `look` (`game`, `real`), `backdrop` (`dark`, `light`) and `size` (`tiny`, `huge`). A numeric `size` is
+on-screen pixels per effect unit. Below 12 px (for example, `--size 8`) search uses `tiny`; at 160 px or above
+it uses `huge`. Sizes from 12 up to but not including 160 px, `small`, `normal`, `large`, `backdrop: 'auto'`,
+`ambient` and `quality` carry no ranking penalty. The host receives the original size.
+The theme to check and play is the explicit `theme` option, then `profile.theme`, then a theme in the words,
+then the link's own theme. Use `{ profile: {} }` to check just the theme in the words or link. **Without a
+profile**, even a theme word keeps the original order and there is no extra request.
+
+Search uses the worst applicable grade across the requested fields and both effects of a pair. It multiplies
+`p * q` by **0.1** for `n` (does not fit), **0.9** for `c` (needs adjustments), or **1** for `y` or no grade.
+These are ordering weights, not measured probabilities. They apply once, before the result limit, never filter out
+a match, and leave `p` (fit to the words) and `q` (quality) unchanged. Ties keep the original order.
+A missing axis neither helps nor hurts. For example, screen-only effects omit view, size and speed. Measured
+view, size and speed grades are relative to the effect's own dark baseline; search does not apply the dark
+backdrop grade unless you request it. Speed is recorded but is not a profile field.
+
+The registry combines `registry/fit/<id>.json` and the `themes` grades in `registry/tags/<id>.json` in each
+graded row's optional `fit` field. A profiled search reads one extra [index file](REGISTRY.md#the-keyword-index),
+`fit/<revision>.json`. If the store cannot supply it, search keeps the ordinary ranking.
+
 ## Keywords
 
 The words the library answers come from five places:

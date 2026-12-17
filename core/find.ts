@@ -22,7 +22,21 @@
 // tools/vfx.mjs carries a copy of this ranking (it is downloaded alone and imports nothing); tools/find.test.mjs
 // checks that both rank a fixture identically. Change both together.
 
-/** Version of the search keys and the split index layout. A change that alters ranking or file shapes bumps it. */
+import type { ContextFit, Fit, Profile } from './context.ts';
+
+/** Search can name a theme alongside the player's context, without importing a theme object. */
+export type SearchProfile = Profile & { theme?: string };
+export interface FindOptions {
+  limit?: number;
+  /** Only an explicit profile enables fit ranking. An empty one checks the theme of each play. */
+  profile?: SearchProfile;
+  /** Theme id to use with a profile, overriding its theme and the words or link. */
+  theme?: string | { id: string };
+}
+export type SearchFit = ContextFit & { themes?: Readonly<Record<string, Fit>> };
+type FitTable = Readonly<Record<string, SearchFit>>;
+
+/** Version of the search keys and the split index layout. A change that alters default ranking or file shapes bumps it. */
 export const FIND_FORMAT = 1;
 
 /** Words players and agents use that the effects' own phrases may not. */
@@ -111,6 +125,8 @@ export interface FindRow {
   objects?: readonly string[];
   /** Whether it still draws with its objects off: 'y', 'c' (partly) or 'n' (then a link's `objects: false` is ignored). */
   bare?: string;
+  /** Optional context and theme grades, never used as search words. */
+  fit?: SearchFit;
 }
 
 /** Play options as plain JSON: Styling with the theme and element named by id. */
@@ -259,6 +275,8 @@ export const titleSize = (title: string): number => Math.max(1, words(title).fil
  * `effectOrder`, links effects.. in `linkOrder`. Links naming an effect that is not in `rows` are left out.
  */
 export interface FindIndex {
+  /** Only graded effects. Kept outside the effect and link pages. */
+  fit?: FitTable;
   effects: EffectEntry[];
   links: LinkEntry[];
   kinds: KindEntry[];
@@ -374,7 +392,9 @@ export function buildIndex(rows: readonly FindRow[], input: IndexInput = {}): Fi
     });
     kinds = [...lead].sort((a, b) => cmp(a[0], b[0])).map(([cat, ord]) => ({ id: cat, words: words(cat).map(stem), lead: ord }));
   }
-  return { effects: entries, links, kinds, postings, aliases, priors: { ...PRIORS, ...input.priors }, dropped };
+  const graded = sorted.filter((r) => r.fit);
+  const fit = graded.length ? Object.fromEntries(graded.map((r) => [r.id, r.fit!])) : undefined;
+  return { effects: entries, links, kinds, postings, aliases, priors: { ...PRIORS, ...input.priors }, dropped, ...(fit ? { fit } : {}) };
 }
 
 /**
@@ -627,6 +647,8 @@ export interface MatchStep { effect: string; options: PlainStyle }
 
 /** A ranked result: an effect, a link to one (or to a pair), or the nearest kind's lead, with its options. */
 export interface Match {
+  /** The requested context, for playCode's host setup. Absent on ordinary searches. */
+  profile?: SearchProfile;
   kind: 'effect' | 'link' | 'kind';
   /** The effect's id, the link's keyword reference, or the kind's id. */
   id: string;
@@ -675,8 +697,7 @@ function kindMatch(p: Plan, near: { kind: KindEntry; overlap: number }, lead: Ef
   };
 }
 
-export interface RankOptions {
-  limit?: number;
+export interface RankOptions extends FindOptions {
   /** Art-style ids, so their names style the play. */
   themes?: readonly string[];
   /** Element ids. */
@@ -724,11 +745,66 @@ const canonical = (v: unknown): string => {
 };
 /** What a match plays: its effects with their options. Two matches that play the same thing are one answer. */
 export const answerOf = (m: Match): string => canonical(m.steps.map((s) => [s.effect, s.options]));
-/** Add a match unless an earlier (better) one plays the same thing; at most `limit`. */
-const keep = (out: Match[], seen: Set<string>, m: Match, limit: number): void => {
-  const a = answerOf(m);
-  if (out.length < limit && !seen.has(a)) { seen.add(a); out.push(m); }
-};
+
+// Apply the requested theme to the same fresh options the caller will play, before deduplication.
+function withProfile(m: Match, o: FindOptions): Match {
+  if (!o.profile) return m;
+  m.profile = o.profile;
+  const theme = (typeof o.theme === 'string' ? o.theme : o.theme?.id) ?? o.profile.theme;
+  if (theme) for (const step of m.steps) step.options.theme = theme;
+  return m;
+}
+
+// A fit grade describes playback, not what the words mean. Keep the original p and q. Use the worst applicable
+// grade once, including both steps of a pair: several minor reservations never add up to a hard mismatch.
+function fitFactor(m: Match, fit: FitTable, profile: SearchProfile): number {
+  const { view, look, backdrop } = profile;
+  // Match sizeClass in core/profile.ts. Only the extremes have grades; the standalone CLI embeds this file alone.
+  const px = profile.size;
+  const size = typeof px !== 'number' ? px : !Number.isFinite(px) || px < 0 ? undefined
+    : px < 12 ? 'tiny' : px >= 160 ? 'huge' : undefined;
+  let factor = 1;
+  for (const { effect, options } of m.steps) {
+    const f = fit[effect];
+    if (!f) continue;
+    // Absent axes are neutral. Relative grades already account for the dark baseline; only check it if asked.
+    const grades = [view && f.view?.[view], look && f.look?.[look],
+      (backdrop === 'dark' || backdrop === 'light') && f.backdrop?.[backdrop],
+      (size === 'tiny' || size === 'huge') && f.size?.[size],
+      typeof options.theme === 'string' && f.themes?.[options.theme]];
+    if (grades.includes('n')) return 0.1;
+    if (grades.includes('c')) factor = 0.9;
+  }
+  return factor;
+}
+
+/** The input is already best first. A duplicate plays identically, so it also has the same fit. Stable insertion
+ * keeps the old tie order. Since penalties only decrease pq, the next unadjusted pq bounds all remaining answers. */
+function answers(o: FindOptions, fit?: FitTable) {
+  const limit = Math.ceil(o.limit ?? 10);
+  const out: Match[] = [];
+  const seen = new Set<string>();
+  const values: number[] = [];
+  const add = (match: Match, pq: number): void => {
+    const m = withProfile(match, o);
+    const key = answerOf(m);
+    if (seen.has(key)) return;
+    seen.add(key);
+    if (!o.profile || !fit) {
+      if (out.length < limit) out.push(m);
+      return;
+    }
+    const value = pq * fitFactor(m, fit, o.profile);
+    let i = out.length;
+    while (i > 0 && value > values[i - 1]!) i--;
+    if (i >= limit) return;
+    out.splice(i, 0, m);
+    values.splice(i, 0, value);
+    if (out.length > limit) { out.pop(); values.pop(); }
+  };
+  const full = (next: Scored): boolean => !(out.length < limit) && next.pq <= (values.at(-1) ?? Infinity);
+  return { out, add, full };
+}
 
 /**
  * Rank effects and links for a query, best first, each answer once (an effect found by its own words and by a link
@@ -741,18 +817,16 @@ export function rank(rows: readonly FindRow[], query: string, o: RankOptions = {
   const n = index.effects.length;
   const themes = o.themes ?? [];
   const elements = o.elements ?? [];
-  const limit = o.limit ?? 10;
   const top = p.tokens.length > 0 ? score(p, use, n, index.priors) : [];
   if (top.length === 0) {
     const near = nearestKind(p, index.kinds);
-    return near ? [kindMatch(p, near, index.effects[near.kind.lead] as EffectEntry, index.priors, themes, elements)] : [];
+    return near ? [withProfile(kindMatch(p, near, index.effects[near.kind.lead] as EffectEntry, index.priors, themes, elements), o)] : [];
   }
-  const out: Match[] = [];
-  const seen = new Set<string>();
+  const { out, full, add } = answers(o, index.fit);
   for (const s of top) {
-    if (out.length >= limit) break;
+    if (full(s)) break;
     const link = s.ord >= n ? index.links[s.ord - n] : undefined;
-    keep(out, seen, matchOf(s, p, (link ? link.e : [s.ord]).map((ord) => index.effects[ord] as EffectEntry), link, themes, elements), limit);
+    add(matchOf(s, p, (link ? link.e : [s.ord]).map((ord) => index.effects[ord] as EffectEntry), link, themes, elements), s.pq);
   }
   return out;
 }
@@ -866,8 +940,12 @@ export function splitIndex(index: FindIndex, o: { registry: string; themes: read
     effects: index.effects.length, links: index.links.length, buckets, page, themes: [...o.themes], elements: [...o.elements], cap: LINK_CAP,
     priors: index.priors, kinds: index.kinds.map((k): [string, number, string[]] => [k.id, k.lead, k.words]), aliases: index.aliases, files, tables,
   };
-  const text = JSON.stringify(body);
+  // Pin grades with the answers, without adding a field or a group to the v1 manifest. An ungraded index
+  // keeps its original revision and files byte for byte. Only profiled readers ask for the optional file.
+  const fit = index.fit ? JSON.stringify(index.fit) : '';
+  const text = JSON.stringify(body) + fit;
   const revision = hex8(fnv1a(text)) + hex8(fnv1a(text, 0x01000193));
+  if (fit) out.set(`fit/${revision}.json`, fit);
   const manifest: FindManifest = { format: FIND_FORMAT, revision, registry: o.registry, ...body };
   const json = JSON.stringify(manifest);
   out.set('manifest.json', json);
@@ -892,11 +970,22 @@ export async function pathIn(store: FindStore, group: FileGroup, n: number): Pro
   return filePath(group, n, hash);
 }
 
+/** Old stores need not serve grades. Only failure of this optional read is neutral. */
+async function readFit(store: FindStore): Promise<FitTable | undefined> {
+  const { revision } = store.manifest;
+  if (!/^[0-9a-f]{16}$/.test(revision)) return undefined;
+  try {
+    const data = await store.get(`fit/${revision}.json`);
+    if (data && typeof data === 'object' && !Array.isArray(data)) return data as FitTable;
+  } catch { /* This revision or store has no fit table. */ }
+  return undefined;
+}
+
 /**
  * Rank a query against a split index: the bucket of every key the query reads, then the pages of the top matches.
- * Gives exactly what rank() gives over the same rows and input with prefix: false. A failed fetch rejects.
+ * Gives exactly what rank() gives over the same rows and input with prefix: false. A failed required fetch rejects.
  */
-export async function findIndexed(query: string, store: FindStore, o: { limit?: number } = {}): Promise<Match[]> {
+export async function findIndexed(query: string, store: FindStore, o: FindOptions = {}): Promise<Match[]> {
   const m = store.manifest;
   if (m.format !== FIND_FORMAT) throw new Error(`OpenVFX: this keyword index is format ${m.format}; this runtime reads format ${FIND_FORMAT}.`);
   const p = plan(query, m.themes);
@@ -919,7 +1008,7 @@ export async function findIndexed(query: string, store: FindStore, o: { limit?: 
   }
   if (top.length === 0) {
     const near = nearestKind(p, (m.kinds ?? []).map(([id, lead, w]) => ({ id, lead, words: w })));
-    return near ? [kindMatch(p, near, await effectAt(near.kind.lead), m.priors, m.themes, m.elements)] : [];
+    return near ? [withProfile(kindMatch(p, near, await effectAt(near.kind.lead), m.priors, m.themes, m.elements), o)] : [];
   }
   const matchAt = async (s: Scored): Promise<Match> => {
     if (s.ord < m.effects) return matchOf(s, p, [await effectAt(s.ord)], undefined, m.themes, m.elements);
@@ -929,12 +1018,12 @@ export async function findIndexed(query: string, store: FindStore, o: { limit?: 
   };
   // As rank(): each answer once. Fetch the pages of a few more candidates at a time until the list is full.
   const limit = o.limit ?? 10;
-  const out: Match[] = [];
-  const seen = new Set<string>();
-  for (let i = 0; i < top.length && out.length < limit;) {
+  const { out, add, full } = answers(o, o.profile ? await readFit(store) : undefined);
+  for (let i = 0; i < top.length && !full(top[i]!);) {
     const batch = top.slice(i, i + Math.max(1, limit - out.length) + 2);
     i += batch.length;
-    for (const match of await Promise.all(batch.map(matchAt))) keep(out, seen, match, limit);
+    const matches = await Promise.all(batch.map(matchAt));
+    matches.forEach((match, j) => add(match, batch[j]!.pq));
   }
   return out;
 }
@@ -975,15 +1064,17 @@ const optionCode = (options: PlainStyle): string[] => Object.entries(options).ma
 
 /**
  * The line of code that plays a match with everything inline (no index needed at run time): what `vfx.mjs find
- * --code` and the docs print. A pair plays as one combination through fx.compose.
+ * --code` and the docs print. A pair plays as one combination through fx.compose. With a profile include the
+ * setup too: the profile belongs on the host, not the play. Supply canvas, x and y, and use a fresh player name.
  */
-export function playCode(match: Pick<Match, 'effect' | 'options' | 'needs' | 'target'> & { steps?: MatchStep[] }, fx = 'fx'): string {
+export function playCode(match: Pick<Match, 'effect' | 'options' | 'needs' | 'target' | 'profile'> & { steps?: MatchStep[] }, fx = 'fx', profile = match.profile): string {
+  const setup = profile ? `const host = OpenVFX.mountCanvas(canvas, { theme: OpenVFX.neon, effects: OpenVFX.EFFECTS, profile: ${JSON.stringify(profile).replaceAll('<', '\\u003c')} });\nhost.start();\nconst ${fx} = host.vfx;\n` : '';
   const place = ['x', 'y'];
   if (match.target) place.push('target: [x + 120, y]');
   if (match.needs.includes('text')) place.push("text: '+10'");
   if (match.steps && match.steps.length > 1) {
     const steps = match.steps.map((s) => `{ ${[`effect: '${s.effect}'`, ...optionCode(s.options)].join(', ')} }`);
-    return `${fx}.compose([${steps.join(', ')}], { ${place.join(', ')} });`;
+    return `${setup}${fx}.compose([${steps.join(', ')}], { ${place.join(', ')} });`;
   }
-  return `${fx}.play('${match.effect}', { ${[...place, ...optionCode(match.options)].join(', ')} });`;
+  return `${setup}${fx}.play('${match.effect}', { ${[...place, ...optionCode(match.options)].join(', ')} });`;
 }
