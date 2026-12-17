@@ -42,6 +42,19 @@ export default defineEffect({
       about: 'A small frozen stone fractures quickly into a spray of fine splinters.',
       colors: ['#59dbff', '#394da0', '#bbfff8'], params: { radius: 1.04, chunks: 32, delay: 0.3, heft: 0.11, seam: 0.023 },
     },
+    metalSwarm: {
+      about: 'A steel bar cracks with glowing seams and breaks into a rising luminous swarm.',
+      colors: ['#ffbf2e', '#556373', '#ffe373', '#fffbe6'],
+      gravity: -0.22,
+      params: { gauge: 1, radius: 1.52, seam: 0.028, delay: 0.42, chunks: 34, heft: 0.1, kick: 2.35, sparks: 48 },
+      parts: {
+        stone: { colors: ['#8e9eb0', '#4d5a69', '#d8e2ec'], stretch: [0.82, 1.36] },
+        cracks: { stretch: [0.82, 1.36] },
+        rubble: { sprite: 'spark', glow: 1, blend: 'add', size: 0.48, density: 1.25, colors: ['#ffbe2e', '#ffe478', '#fff9d6'] },
+        sparks: { density: 1.75, size: 0.95 },
+        grit: { glow: 1, blend: 'add', size: 1.35, density: 1.6, colors: ['#ffd24d', '#fff4bd'] },
+      },
+    },
   },
   build(fx) {
     const { radius, seam, delay, chunks, heft, kick, sparks, gauge } = fx.p;

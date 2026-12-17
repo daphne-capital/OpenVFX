@@ -332,6 +332,8 @@ export default defineEffect({
   id: 'vehicle.baggage-tug-cart-train',
   title: 'Baggage Tug Cart Train',
   category: 'vehicle',
+  kind: 'jolt',
+  objects: ['hitch', 'drawbar', 'pin'],
   use: 'A baggage tug drawbar drops onto a cart hitch with a sharp metallic clack, spraying sparks and tarmac grit as the hitch pin bounces once and locks home. Place it at the coupling point between tug and cart.',
   find: {
     en: [
@@ -386,6 +388,26 @@ export default defineEffect({
       about: 'A light, snappy hitch latch: compact steel coupling dropping swiftly with a tight single bounce and minimal spray.',
       speed: 1.35,
       params: { hitchScale: 0.72, dropAngle: 0.25, clackForce: 0.65, pinBounce: 0.45, sparkCount: 8, gritCount: 6 },
+    },
+    latchBang: {
+      about: 'A heavy steel latch slamming shut with a sharp impact flash and a bright spray of hot metal sparks.',
+      colors: ['#9aa8b8', '#3c4654', '#ff942e', '#fff6dc'],
+      speed: 1.25,
+      shake: 1.4,
+      params: {
+        clackForce: 1.7,
+        sparkCount: 38,
+        gritCount: 0,
+        dropAngle: 0.72,
+        pinBounce: 0.3,
+        shockReach: 1.6,
+        settleTime: 0.44,
+        hitchScale: 0.95,
+      },
+      parts: {
+        pin: { colors: ['#b4c2d0', '#485464'] },
+        sparks: { colors: ['#fff0b8', '#ff6414'] },
+      },
     },
   },
   build(fx) {

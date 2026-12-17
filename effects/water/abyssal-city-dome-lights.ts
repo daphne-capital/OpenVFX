@@ -278,6 +278,8 @@ export default defineEffect({
   id: 'water.abyssal-city-dome-lights',
   title: 'Abyssal City Dome Lights',
   category: 'water',
+  kind: 'rim',
+  objects: ['glassDome', 'domeFrame'],
   use: 'An underwater sea-floor glass dome lights up for the night shift: a pale halo traces the rim and settles into a slow, even pulse while warm lamplight glows inside.',
   find: {
     en: ['abyssal dome', 'underwater city', 'seafloor glass dome', 'dome rim halo', 'deep sea lights', 'submerged sanctuary', 'night shift dome'],
@@ -331,6 +333,14 @@ export default defineEffect({
       about: 'Compact sea-floor research pod: a smaller, densely ribbed glass dome with a tighter halo and calmer water.',
       params: { radius: 0.7, ribs: 8, rimWidth: 0.85, bubbles: 6, glints: 4 },
       volume: 0.7,
+    },
+    greenhouseDome: {
+      about: 'Botanical glass greenhouse dome: emerald-tinted panes and warm brass ribs lit by glowing amber terrace lamps, a sweeping rim light and twinkling glints.',
+      colors: ['#f2e6a2', '#229650', '#ffae2b'],
+      speed: 0.85,
+      glow: 0.75,
+      params: { glassTint: 1.35, lampGlow: 1.6, ribs: 6, rimWidth: 0.5, haloPulse: 0.45, bubbles: 0, glints: 15 },
+      parts: { pulseRing: { off: true } },
     },
   },
   build(fx) {

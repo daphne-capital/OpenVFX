@@ -302,6 +302,25 @@ export default defineEffect({
         dimGlints: { off: true },
       },
     },
+    brokenMoonlight: {
+      about: 'A bright silver moonlight reflection on open dark water that repeatedly breaks apart into rippling horizontal streaks and reforms, without shoreline or mist.',
+      colors: ['#9bc0fa', '#0c152e', '#f5faff'],
+      glow: 1.35,
+      params: {
+        lakeWidth: 1.85,
+        lakeHeight: 1.55,
+        blur: 0.22,
+        darkness: 0.88,
+        waveAmp: 0.68,
+        waveFreq: 2,
+        glitter: 1,
+        mist: 0,
+      },
+      parts: {
+        shoreBank: { off: true },
+        lakeMist: { off: true },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

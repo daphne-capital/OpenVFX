@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ui.pressure-gauge-needle-sweep",
   "src": {
-    "effects/ui/pressure-gauge-needle-sweep.ts": "3ece29ed81d9d44b074c85257225778b16e2ee77a7713dc8792d32891365f1bc"
+    "effects/ui/pressure-gauge-needle-sweep.ts": "6b901f2a1508fa4f23b6acbdbbfca4d8fd0f6b1690becd02cf82a13f51b72c3c"
   },
   "kind": "hud",
   "kind2": null,
@@ -123,6 +123,19 @@
           "compact precision meter",
           "simple needle dial",
           "minimalist instrument sweep"
+        ]
+      },
+      "colorPulse": {
+        "e": [
+          "gauge needle color pulse",
+          "pulsing gauge needle",
+          "color pulsing dial needle",
+          "glowing needle color flash"
+        ],
+        "c": [
+          "meter needle glow pulse",
+          "pressure gauge color flash",
+          "neon dial needle lock"
         ]
       }
     },

@@ -1,15 +1,15 @@
 {
   "id": "light.interiors",
-  "author": "build-d-22",
+  "author": "build-d-89",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/interiors.ts": "ec736858ac5588e8843c0e3a258679684c02de910e4bdc0ee1a18e4c4ed5f377",
+    "effects/light/interiors.ts": "93a504f0c65666f5143fc1a149279f15b0dfc10985fb9444bd39d20adb669038",
     "shapes/light-interiors.ts": "8990f8aafdb1563c47dd25efd94f483a5e71a48abc837b04a6b9de2e63ed3c2c"
   },
   "sheet": "35c1fb8e1dad4a7e43b2776e9663e9e163d88d7dbc2c6390d31d73cb6726b77c",
-  "at": "2026-12-17T04:30:34.515Z",
+  "at": "2026-12-17T05:20:12.182Z",
   "history": []
 }

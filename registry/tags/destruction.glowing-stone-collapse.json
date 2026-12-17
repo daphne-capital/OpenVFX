@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.glowing-stone-collapse",
   "src": {
-    "effects/destruction/glowing-stone-collapse.ts": "32cf6b3f0b47d31201bdb3e5acf13c98e3a137756212e828d9b891aba20345fc"
+    "effects/destruction/glowing-stone-collapse.ts": "12a88b74f5b44a16ad5ddbd4536ed7d5264a548db55139dc95b3faefb046b8ba"
   },
   "kind": "debris",
   "kind2": null,
@@ -80,6 +80,20 @@
         "c": [
           "small icy rock shatter",
           "quick frost fracture"
+        ]
+      },
+      "metalSwarm": {
+        "e": [
+          "metal breaking into glowing swarm",
+          "steel bar dissolving into swarm",
+          "metal coil breaks into swarm",
+          "cracking metal glowing swarm burst"
+        ],
+        "c": [
+          "metal shattering into glowing motes",
+          "steel dissolving into luminous sparks",
+          "glowing nanite swarm from metal",
+          "metal dissolving into light swarm"
         ]
       }
     },

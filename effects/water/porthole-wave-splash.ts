@@ -253,6 +253,8 @@ export default defineEffect({
   title: 'Cabin Porthole Splash',
   source: 'porthole-wave-splash/bow-spray-sheet-on-cabin-glass',
   category: 'water',
+  kind: 'drops',
+  objects: ['porthole'],
   use: 'A breaking bow wave slaps across a round cabin porthole: play over a window or screen centre as a salt-water fan refracts the scene behind it and streams down the glass.',
   find: {
     en: [
@@ -358,6 +360,38 @@ export default defineEffect({
       about: 'A red deck warning lamp bending dramatically through heavy splashing water sheets in rough seas.',
       colors: ['#ff5e6c', '#6e1c2a', '#ffd27a'],
       params: { sheetWidth: 1.5, glassBlur: 1.9, rivulets: 8, droplets: 26, foam: 20 },
+    },
+    glassLightSplash: {
+      about: 'A luminous glass globe cracking open in a bright flash and spilling golden light streaks and icy glints.',
+      colors: ['#ffe082', '#9eeeff', '#fff9e6'],
+      glow: 1.45,
+      speed: 1.25,
+      shake: 0.7,
+      params: { portholeSize: 1.3, sheetWidth: 1.6, streakSpeed: 1.45, glassBlur: 1.85, streaks: 36, droplets: 34, foam: 28 },
+      parts: {
+        porthole: { off: true },
+        sheet: { off: true },
+        slap: { glow: 1.5, size: 1.05 },
+        streaks: { size: 1.25, glow: 1.4 },
+        droplets: { size: 1.1, glow: 1.35 },
+        foam: { size: 1.45, glow: 1.5 },
+      },
+    },
+    windblownSeaSpray: {
+      about: 'A curling ocean wave crest whipping frothy sea spray, foam mist and salt droplets sideways in the wind.',
+      colors: ['#9ef0ff', '#2a8fbf', '#ffffff'],
+      wind: 8.5,
+      lift: 4.2,
+      stretch: [1.35, 0.85],
+      params: { portholeSize: 1.25, sheetWidth: 1.65, streakSpeed: 0.95, streaks: 36, droplets: 34, foam: 28 },
+      parts: {
+        porthole: { off: true },
+        sheet: { off: true },
+        slap: { rotation: 2.9, offset: [-0.2, -0.05], size: 1.05, opacity: 0.85 },
+        foam: { size: 1.45, glow: 1.15 },
+        streaks: { size: 1.15 },
+        droplets: { size: 1.15 },
+      },
     },
   },
   build(fx) {

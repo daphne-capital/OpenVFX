@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.dark-lake-reflections",
   "src": {
-    "effects/water/dark-lake-reflections.ts": "52243edecc58daa9e310aefddc629d18a891e876896a39875a98e2360ec174d2"
+    "effects/water/dark-lake-reflections.ts": "9ded2a87d05583a0d2fa59d590b233793f7ec6ce58abf296e052c5dd190c6c43"
   },
   "kind": "reflect",
   "kind2": null,
@@ -145,6 +145,19 @@
           "quiet drifting pond ripples",
           "slow calm water shimmer",
           "paddleboard calm water ripples"
+        ]
+      },
+      "brokenMoonlight": {
+        "e": [
+          "moonlight reflection breaks reforms",
+          "broken moonlight reflection on water",
+          "rippling moonlight reflection"
+        ],
+        "c": [
+          "shattered moon reflection water",
+          "moonlight shimmer on dark water",
+          "moonbeam broken by water ripples",
+          "night river moonlight ripples"
         ]
       }
     },

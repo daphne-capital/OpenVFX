@@ -468,6 +468,20 @@ export default defineEffect({
       params: { ridgeScale: 1.15, ribbonWidth: 0.72, gustStrength: 0.65, mistDensity: 0, dewMotes: 0 },
       parts: { humWaves: { off: true } },
     },
+    pastelFolds: {
+      about: 'Broad peach and lavender ribbons fold slowly over banks of pastel fog.',
+      colors: ['#ffb2c7', '#ad95df', '#b9edee', '#fff1da'],
+      speed: 0.72,
+      glow: 0.66,
+      params: { humPitch: 2, ribbonWidth: 1.72, shiverDepth: 1.55, gustStrength: 0.56, mistDensity: 12, dewMotes: 0 },
+      parts: {
+        stoneRidge: { off: true },
+        humWaves: { off: true },
+        windRibbons: { stretch: [1.28, 0.85], colors: ['#ffaebc', '#b198fa', '#ffdfb6', '#ffbfdb'] },
+        fogBanks: { stretch: [1.24, 0.94], colors: ['#a396de', '#ffd5e5', '#95dfe8'] },
+        mistWisps: { size: 1.18, offset: [0, -0.05], colors: ['#ffaed3', '#c5abff'] },
+      },
+    },
     distortionWave: {
       about: 'Expanding distortion wave ripples pulsing through billowing harbour fog with shimmering mist bands and no stone ridge.',
       colors: ['#7cc8eb', '#2e475c', '#bae8fa', '#f0fbff'],

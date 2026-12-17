@@ -1,0 +1,66 @@
+import { defineEffect, clamp01 } from '../../core/index.ts';
+import type { Fx } from '../../core/index.ts';
+import { planSheet } from '../../shapes/blueprint-peel.ts';
+
+type Param = 'width' | 'gap' | 'curl' | 'angle' | 'grid' | 'stagger' | 'strata';
+
+function peel(fx: Fx<Param>, calm: boolean) {
+  const p = fx.p;
+  const width = p.width * Math.sqrt(fx.intensity);
+  const tilt = fx.rand.range(-0.08, 0.08);
+  for (let i = 0; i < 3; i++) {
+    const start = 0.13 + (2 - i) * p.stagger;
+    const dur = start + 0.85;
+    fx.shape(planSheet, {
+      name: ['baseSheet', 'middleSheet', 'topSheet'][i],
+      pos: [0, (i - 1) * width * p.gap], rot: tilt,
+      dur, size: u => width * (1 - Math.pow(clamp01((u - 0.84) / 0.16), 2)),
+      color: 'primary', color2: 'secondary', color3: 'accent', glow: 0,
+      p: {
+        peel: u => clamp01((u * dur - start) / 0.85),
+        curl: p.curl * (calm ? 0.35 : 1), angle: calm ? 0 : p.angle,
+        level: i, grid: p.grid, strata: p.strata,
+      },
+    });
+    fx.sound('sweep', { at: start, volume: 0.35 });
+  }
+}
+
+export default defineEffect({
+  id: 'ambient.blueprint-peel',
+  title: 'Blueprints peeling away in layers',
+  category: 'ambient',
+  use: 'Place over a building site to peel back its floor plans as construction finishes.',
+  find: {
+    en: ['blueprints peeling away in layers', 'floor plans curling up', 'drafting paper stack'],
+    zh: ['蓝图逐层剥离', '建筑平面图', '图纸卷起'],
+  },
+  events: ['ui.confirm', 'achievement'],
+  timing: 'once', duration: 1.82, extent: 1.86, extentMax: 2.65,
+  kind: 'peel', objects: [],
+  params: {
+    width: { default: 1.65, min: 1.1, max: 2.15, about: 'Scale the stack around its centre.' },
+    gap: { default: 0.16, min: 0.06, max: 0.3, about: 'Space between the sheets.' },
+    curl: { default: 0.13, min: 0.06, max: 0.2, about: 'Radius of the rolled lip.' },
+    angle: { default: 0.38, min: -0.48, max: 0.6, about: 'Slope of the advancing fold.' },
+    grid: { default: 6, min: 3, max: 10, about: 'Density of grid lines or sediment bands.' },
+    stagger: { default: 0.31, min: 0.13, max: 0.38, about: 'Seconds between successive peels.' },
+    strata: { default: 0, min: 0, max: 1, about: 'Blend the drawing into uneven strata, with 0 for clean plans.' },
+  },
+  variants: {
+    redSediment: {
+      about: 'Red sediment layers curl away to expose an excavation.',
+      colors: ['#ed5437', '#761b20', '#ffbd7e'], params: { strata: 1, grid: 4, gap: 0.25, curl: 0.08 },
+    },
+    cyanotype: {
+      about: 'Deep blue plans with pale ruling turn slowly for an archive reveal.',
+      colors: ['#137cdc', '#092882', '#cefbff'], params: { gap: 0.09, angle: -0.42 }, speed: 0.8,
+    },
+    quickStudy: {
+      about: 'Small closely timed plans roll away in a menu confirmation.',
+      params: { width: 1.24, stagger: 0.14, curl: 0.18, grid: 3 }, speed: 1.42,
+    },
+  },
+  build(fx) { peel(fx, false); },
+  reduced(fx) { peel(fx, true); },
+});

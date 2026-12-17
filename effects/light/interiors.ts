@@ -72,6 +72,16 @@ export default defineEffect({
         dust: { size: 1.4, brightness: 1.15 },
       },
     },
+    floorShadow: {
+      about: 'A long, skewed dark window shadow creeping slowly across the floor, with no glow or dust.',
+      colors: ['#4f5c78', '#252c3d', '#3a445c', '#6e7c99'],
+      blend: 'normal',
+      speed: 0.55,
+      glow: 0,
+      stretch: [1.42, 0.5],
+      params: { sillHeight: 0.35, walkSpeed: 0.74, edgeSoftness: 0.38, size: 1.12, bars: 0.25, lean: 0.9, dimming: 0.9, dust: 0 },
+      parts: { dust: { off: true }, sun: { off: true } },
+    },
   },
   build(fx) {
     const { sillHeight: sill, walkSpeed, edgeSoftness: edge, size, bars, lean, dimming } = fx.p;

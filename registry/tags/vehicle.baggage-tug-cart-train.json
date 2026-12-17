@@ -2,7 +2,7 @@
   "v": 1,
   "id": "vehicle.baggage-tug-cart-train",
   "src": {
-    "effects/vehicle/baggage-tug-cart-train.ts": "6e174fc270e910ef18d201ed15211024c576136dc952cc8b5087123d9796534a"
+    "effects/vehicle/baggage-tug-cart-train.ts": "b23243abc8a3fdf4a49e00ac533ba8d1122df5cae521e6d11049de5c5c496030"
   },
   "kind": "jolt",
   "kind2": "spray",
@@ -131,6 +131,20 @@
           "fast tow pin lock",
           "light single bounce",
           "minimal spark attach"
+        ]
+      },
+      "latchBang": {
+        "e": [
+          "metal latch bang sparks",
+          "steel latch slam sparks",
+          "heavy metal clamp bang"
+        ],
+        "c": [
+          "mechanical latch impact flash",
+          "industrial clamp lock sparks",
+          "steel bar slam sparks",
+          "metal catch snap sparks",
+          "heavy latch bolt lock"
         ]
       }
     },

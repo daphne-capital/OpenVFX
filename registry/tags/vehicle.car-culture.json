@@ -2,7 +2,7 @@
   "v": 1,
   "id": "vehicle.car-culture",
   "src": {
-    "effects/vehicle/car-culture.ts": "d34958372153242f99131b9546538045a2a0d6f1e981bae97b27d8179cd5c31a"
+    "effects/vehicle/car-culture.ts": "b007671d78f3f29970fa23cb5e9f4ee85a3eb84b9b4dcf1257d493393d5c586c"
   },
   "kind": "lamprow",
   "kind2": null,
@@ -130,6 +130,34 @@
         "c": [
           "ground glow overlay",
           "minimal beam strip"
+        ]
+      },
+      "broadFlash": {
+        "e": [
+          "top row lights broad flash",
+          "overhead row lights flash",
+          "ceiling lamp row burst",
+          "stage light bar flash"
+        ],
+        "c": [
+          "bright light strip flash",
+          "chorus ceiling lamp burst",
+          "wide row of lights",
+          "overhead floodlight row"
+        ]
+      },
+      "streetLights": {
+        "e": [
+          "flickering street lights linking up",
+          "street lamps lighting in sequence",
+          "flickering row of street lamps",
+          "street lights turning on"
+        ],
+        "c": [
+          "warm lamps along a line",
+          "blinking street lamp ripple",
+          "dusk street lights waking",
+          "lamps lighting one by one"
         ]
       }
     },

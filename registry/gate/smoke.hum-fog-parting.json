@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/smoke/hum-fog-parting.ts": "bf70808eb3f62d837965243a51f57f48fbeac669c8a89a0ff238eb94534b19cb",
+    "effects/smoke/hum-fog-parting.ts": "1d172e7481e5127ebd7e50f772a306f87889b2ab154ebf798c9deaba6f49a471",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/smoke-hum-fog-parting.ts": "f45e08318c14b69303e88a576bac8035fd03135f4cb50f8a613a50b0d63f82ea",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
@@ -41,6 +41,7 @@
       "amberDusk",
       "moonlitMoor",
       "stillSpine",
+      "pastelFolds",
       "distortionWave"
     ],
     "variantReach": {
@@ -48,6 +49,7 @@
       "amberDusk": 1.682,
       "moonlitMoor": 2.027,
       "stillSpine": 1.402,
+      "pastelFolds": 2.086,
       "distortionWave": 2.342
     },
     "closest": {

@@ -358,6 +358,8 @@ export default defineEffect({
   id: 'water.depression-flood-sea-inlet',
   title: 'Sea inlet sluice lift',
   category: 'water',
+  kind: 'liquid',
+  objects: ['gate'],
   use: 'A heavy rim sluice gate rises on iron struts, shedding rust grit to let a foaming sea inflow surge across a dry basin. Play it centred on the sluice sill.',
   find: {
     en: ['sluice gate', 'sea inlet', 'flood gate', 'basin flood', 'water inflow', 'dam gate', 'spillway', 'sea surge', 'tidal lock'],
@@ -404,6 +406,27 @@ export default defineEffect({
       about: 'A compact narrow lock gate: tall vertical hoist with a tight, focused rush of water.',
       scale: 0.74,
       params: { gateWidth: 1.5, gateHeight: 2.8, inflowReach: 1.9, dustPlume: 14 },
+    },
+    muddySeaSeam: {
+      about: 'A surging ochre-brown muddy river plume meeting deep churning blue sea along a frothy white seam with swirling silt.',
+      colors: ['#b87c3e', '#593617', '#f0d09c'],
+      params: {
+        gateWidth: 3.1,
+        gateHeight: 2.3,
+        liftSpeed: 1.8,
+        inflowReach: 3.1,
+        foamThickness: 0.28,
+        dustPlume: 38,
+        spray: 20,
+        saltGlints: 16,
+      },
+      parts: {
+        gate: { off: true },
+        seaBand: { colors: ['#1690ff', '#06337d', '#c7f0ff'], offset: [0, -0.04], stretch: [1.18, 1] },
+        dustPlume: { colors: ['#bd8446', '#69421d', '#ebca94'], speed: 0.75, offset: [0, -0.06], brightness: 1.15 },
+        spray: { colors: ['#fff7e6', '#33a3ff', '#cfa06b'] },
+        glints: { colors: ['#fff8e8', '#4db8ff', '#d9a870'] },
+      },
     },
   },
   build(fx) {

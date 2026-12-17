@@ -29,7 +29,7 @@ export default defineEffect({
   id: 'screen.pale-pigment-drain',
   title: 'Color draining to pale grey',
   category: 'screen',
-  kind: 'sweep',
+  kind: 'wash',
   objects: [],
   use: 'Wash the screen in color and let it drain down to a pale grey veil as a memory fades.',
   find: {
@@ -64,6 +64,16 @@ export default defineEffect({
       about: 'Dark purple ink drains quickly in narrow streaks.',
       colors: ['#593d81', '#211e40', '#935eab'],
       params: { ripples: 12, travel: 0.4, width: 0.04, depth: 0.35 }, speed: 1.2,
+    },
+    blueFlash: {
+      about: 'A bright white flash washes swiftly down into vivid electric blue before fading out.',
+      colors: ['#ffffff', '#f2f8ff', '#ffffff'],
+      parts: {
+        wash: { colors: '#0080ff' },
+        waterline: { colors: '#a8dcff' },
+      },
+      params: { strength: 1, pigment: 1, depth: 0.04, ripples: 2, width: 0.2, travel: 0.62 },
+      speed: 3,
     },
   },
   build(fx) { drain(fx, false); },

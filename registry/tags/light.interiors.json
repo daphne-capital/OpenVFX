@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.interiors",
   "src": {
-    "effects/light/interiors.ts": "ec736858ac5588e8843c0e3a258679684c02de910e4bdc0ee1a18e4c4ed5f377"
+    "effects/light/interiors.ts": "93a504f0c65666f5143fc1a149279f15b0dfc10985fb9444bd39d20adb669038"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -148,6 +148,20 @@
           "golden dust motes in sunbeam",
           "slanted sunbeam across dark floor",
           "opening gate light sweep"
+        ]
+      },
+      "floorShadow": {
+        "e": [
+          "stretching floor shadow from window",
+          "long skewed window floor shadow",
+          "creeping window shadow on floor"
+        ],
+        "c": [
+          "afternoon window shadow across room",
+          "slanted windowpane shadow slow drift",
+          "quiet dark window frame shadow",
+          "time passing floor shadow",
+          "matte dusk window shadow"
         ]
       }
     },

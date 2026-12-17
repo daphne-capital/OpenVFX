@@ -1,14 +1,14 @@
 {
   "id": "light.bending-glow-line",
-  "author": "astra-build-1011",
+  "author": "build-d-108",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/bending-glow-line.ts": "abc9f9fb5c2b161707dc152845706f2259a93f71fd60906a8ac448a9b6dbb3d2"
+    "effects/light/bending-glow-line.ts": "0064e1807bd614d4e2ac6c3db8a4df17dd5124380f39d8f5018d950c313124ce"
   },
   "sheet": "cbbceb3cbba9e1548f7c39f482e639656886f9c1cdf5337647e3da540ed4ef65",
-  "at": "2026-12-17T04:19:20.810Z",
+  "at": "2026-12-17T05:32:48.529Z",
   "history": []
 }

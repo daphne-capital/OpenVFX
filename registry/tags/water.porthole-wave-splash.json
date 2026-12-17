@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.porthole-wave-splash",
   "src": {
-    "effects/water/porthole-wave-splash.ts": "ea72960e5810b1908ac763b7812fc0038c32adb7dd85d126559ecd81f0645d49"
+    "effects/water/porthole-wave-splash.ts": "318b562ddce38c38444745f7fab3f47948ed96387939c3b7d037fbdbc0e9d7e9"
   },
   "kind": "drops",
   "kind2": "shimmer",
@@ -140,6 +140,30 @@
         ],
         "l": [
           "ship emergency storm"
+        ]
+      },
+      "glassLightSplash": {
+        "e": [
+          "shattering glass light splash",
+          "cracked globe lamp splash",
+          "breaking lamp light shower"
+        ],
+        "c": [
+          "golden glass spark burst",
+          "shattered lantern light drops",
+          "glowing glass fracture flash"
+        ]
+      },
+      "windblownSeaSpray": {
+        "e": [
+          "sea spray blowing off wave",
+          "windblown ocean wave spray",
+          "wind torn wave spume"
+        ],
+        "c": [
+          "foaming crest blowing mist",
+          "ocean spindrift spray plume",
+          "sideways wave crest droplets"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "screen.pale-pigment-drain",
   "src": {
-    "effects/screen/pale-pigment-drain.ts": "ccaeef8a8802bab2d61b5849b0d5226eaf7311ed879eb8307b75c473ce579237"
+    "effects/screen/pale-pigment-drain.ts": "88ff46b45f0a5440abd31d02724b90a2cba402e02da14445a04907b7301a9692"
   },
   "kind": "wash",
   "kind2": null,
@@ -80,6 +80,20 @@
         "c": [
           "narrow dark pigment trails",
           "rapid violet ink drain"
+        ]
+      },
+      "blueFlash": {
+        "e": [
+          "white flash fading to blue",
+          "white to blue screen flash",
+          "blue flash fade",
+          "white flash into blue wash"
+        ],
+        "c": [
+          "lightning flash fading blue",
+          "bright white blue screen tint",
+          "electric blue screen flash",
+          "storm flash blue fade"
         ]
       }
     },

@@ -146,6 +146,20 @@ export default defineEffect({
       about: 'Headlights and ground glow alone on a compact row, with no car outlines.',
       params: { cars: 5, length: 5.6, bodies: 0, beam: 1.1, lampSize: 1.6, ripple: 1.9, flare: 1.3 },
     },
+    broadFlash: {
+      about: 'A wide top row of bright lights flashing quickly with big flares and broad downward glow, with no car outlines.',
+      colors: ['#fff9eb', '#e0a938', '#ffd269', '#ffffff'],
+      speed: 2.4, intensity: 1.4, glow: 1.4,
+      params: { cars: 8, length: 8.4, ripple: 2.5, lampSize: 1.8, beam: 1.6, flare: 1.6, blink: 0, bodies: 0 },
+      parts: { wave: { size: 1.25, colors: '#ffffff' } },
+    },
+    streetLights: {
+      about: 'Warm street lights along a row flickering on one by one as a linking glint connects them, with no car outlines.',
+      colors: ['#ffb84d', '#703408', '#ffd98a', '#fff5d6'],
+      glow: 1.15,
+      params: { cars: 7, length: 8.4, ripple: 0.95, lampSize: 1.15, beam: 1.45, flare: 1.35, blink: 1, bodies: 0 },
+      parts: { wave: { size: 1.35, colors: '#ffe7a8' } },
+    },
   },
   build(fx) {
     make(fx, false);

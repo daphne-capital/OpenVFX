@@ -1,15 +1,15 @@
 {
   "id": "light.pale-room-wave",
-  "author": "astra-build-1018",
+  "author": "build-d-107",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/pale-room-wave.ts": "5a8882fad52e07b288ceba59cff59eda3d5fd2c739111672a7c35ca9555dd7d1",
+    "effects/light/pale-room-wave.ts": "c30f69b9f6aca200a71d720d0ed2b58a20f3e68d6bd1a6f91b3babf04f308448",
     "shapes/pale-room-wave.ts": "160ff3f89b2e3e6f3fc725f3c7e5d8d8cbf358654e150da9383ea7120fe92842"
   },
   "sheet": "f91556cecafe378205de27a6e9aa2bc55592c39aaf24312e476b493fdf08fa27",
-  "at": "2026-12-17T04:26:02.577Z",
+  "at": "2026-12-17T05:32:13.982Z",
   "history": []
 }

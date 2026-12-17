@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.aquatic-plant-bubbles",
   "src": {
-    "effects/water/aquatic-plant-bubbles.ts": "45cb2e2f1adb9eabedef44e1443ae4ca9e731e5b6b6b225a1ff52e5bb555ae28"
+    "effects/water/aquatic-plant-bubbles.ts": "0b5efd6e2623e35db44c14f46565cfe63c4782324455471e93089aabac86625b"
   },
   "kind": "bubbles",
   "kind2": null,
@@ -21,13 +21,11 @@
       "liquid"
     ]
   },
-  "by": "text:text-gemini-2.5-flash",
+  "by": "migrate:build-d-99",
   "at": "2026-12-17T01:30:06.084Z",
   "passes": 2,
   "note": "oxygen pearls, rising bubbles, fizz and pops remain",
-  "flags": [
-    "moving-matter:plant"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -127,6 +125,20 @@
           "tropical reef flora bubbles",
           "warm golden reef bubbles",
           "swaying sea fan coral"
+        ]
+      },
+      "seaweedWake": {
+        "e": [
+          "swaying brown seaweed in wake",
+          "brown seaweed wake",
+          "trailing seaweed in current"
+        ],
+        "c": [
+          "hull weed trailing under keel",
+          "brown kelp wake bubbles",
+          "seaweed streaming in wake",
+          "brown seaweed slipstream",
+          "drifting brown algae wake"
         ]
       }
     },

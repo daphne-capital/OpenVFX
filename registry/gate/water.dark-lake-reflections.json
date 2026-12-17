@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/dark-lake-reflections.ts": "52243edecc58daa9e310aefddc629d18a891e876896a39875a98e2360ec174d2",
+    "effects/water/dark-lake-reflections.ts": "9ded2a87d05583a0d2fa59d590b233793f7ec6ce58abf296e052c5dd190c6c43",
     "shapes/water-dark-lake-reflections.ts": "77015c67f84b8d2a6a492de52135be567c50fe0293c1e3a817ee12ac91075c02"
   },
   "core": "6c72e12c",
@@ -40,7 +40,8 @@
       "moorland",
       "moonlitGloom",
       "crimsonDusk",
-      "faintRipples"
+      "faintRipples",
+      "brokenMoonlight"
     ],
     "variantReach": {
       "abyssal": 2.53,
@@ -48,7 +49,8 @@
       "moorland": 2.53,
       "moonlitGloom": 3.3,
       "crimsonDusk": 1.925,
-      "faintRipples": 3.52
+      "faintRipples": 3.52,
+      "brokenMoonlight": 2.035
     },
     "closest": {
       "id": "ambient.sung-pearl-oyster",

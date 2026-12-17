@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "light.lamplight-dust",
+  "search": {
+    "variants": {
+      "fallingDust": {
+        "e": [
+          "falling dust in lamplight",
+          "falling dust in lamp beam",
+          "sifting dust under lamp"
+        ],
+        "c": [
+          "settling dust in light",
+          "lamp beam falling specks"
+        ]
+      },
+      "waveringMotes": {
+        "e": [
+          "wavering lamplight with dust motes",
+          "flickering lamplight dust motes",
+          "swaying lamp beam dust motes"
+        ],
+        "c": [
+          "flickering lantern dust",
+          "drifting motes in lamplight"
+        ]
+      }
+    }
+  }
+}

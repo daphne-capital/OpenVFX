@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/destruction/glowing-stone-collapse.ts": "32cf6b3f0b47d31201bdb3e5acf13c98e3a137756212e828d9b891aba20345fc",
+    "effects/destruction/glowing-stone-collapse.ts": "12a88b74f5b44a16ad5ddbd4536ed7d5264a548db55139dc95b3faefb046b8ba",
     "shapes/glowing-stone-collapse.ts": "1e66af7821a974b253d65bed644c52d8f11bfa3bdde2aefa246f222d412be9ab"
   },
   "core": "6c72e12c",
@@ -34,12 +34,14 @@
     "variants": [
       "gauge",
       "magma",
-      "frost"
+      "frost",
+      "metalSwarm"
     ],
     "variantReach": {
       "gauge": 1.92,
       "magma": 1.6,
-      "frost": 1.26
+      "frost": 1.26,
+      "metalSwarm": 2.287
     },
     "closest": {
       "id": "tech.photography",

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.depression-flood-sea-inlet",
   "src": {
-    "effects/water/depression-flood-sea-inlet.ts": "3ac72503a45cc81b6b308e019a1fc65707386307ccef0ba3b5dac0b4a2b696f0"
+    "effects/water/depression-flood-sea-inlet.ts": "4165841aa550ae565a004041f481c9e04518555a66bc3228ab829f2832c849a4"
   },
   "kind": "liquid",
   "kind2": null,
@@ -117,6 +117,20 @@
           "tight focused water rush",
           "small vertical sluice",
           "slender channel floodgate"
+        ]
+      },
+      "muddySeaSeam": {
+        "e": [
+          "muddy water meeting blue sea",
+          "muddy river plume in sea",
+          "silt water meeting ocean",
+          "river mouth plume seam"
+        ],
+        "c": [
+          "brown water blue ocean",
+          "estuary silt ocean seam",
+          "coastal sediment plume",
+          "murky water meeting sea"
         ]
       }
     },

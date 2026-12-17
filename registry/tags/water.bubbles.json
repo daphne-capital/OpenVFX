@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.bubbles",
   "src": {
-    "effects/water/bubbles.ts": "535ed939c85ebe800f4da57815fcdd37da20102f6a26ac45968cd3f79bb46c22"
+    "effects/water/bubbles.ts": "5aa658219606f73dcfcacad0d04410aa25604a99884a0b1a03895eb1a132aded"
   },
   "kind": "bubbles",
   "kind2": null,
@@ -130,6 +130,19 @@
           "quiet deep ocean drift",
           "faint trench air seep",
           "calm dark water bubbles"
+        ]
+      },
+      "sparkleMist": {
+        "e": [
+          "underwater sparkling bubble mist",
+          "sparkling underwater micro bubble veil",
+          "shimmering aqua bubble haze"
+        ],
+        "c": [
+          "tiny glowing underwater bubbles",
+          "reef cavitation bubble haze",
+          "drifting sparkling water fizz",
+          "luminous submerged bubble cloud"
         ]
       }
     },

@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/aquatic-plant-bubbles.ts": "45cb2e2f1adb9eabedef44e1443ae4ca9e731e5b6b6b225a1ff52e5bb555ae28",
+    "effects/water/aquatic-plant-bubbles.ts": "0b5efd6e2623e35db44c14f46565cfe63c4782324455471e93089aabac86625b",
     "shapes/aquatic-plant-bubbles.ts": "a39af027765f9e0d65ee8a88148d391af8ea4515e2c94cf0fba3771082c7e36d"
   },
   "core": "6c72e12c",
@@ -41,13 +41,15 @@
       "kelpForest",
       "bioluminescent",
       "aquariumSprout",
-      "coralReef"
+      "coralReef",
+      "seaweedWake"
     ],
     "variantReach": {
       "kelpForest": 2.937,
       "bioluminescent": 2.07,
       "aquariumSprout": 1.971,
-      "coralReef": 1.907
+      "coralReef": 1.907,
+      "seaweedWake": 2.285
     },
     "closest": {
       "id": "light.duet-light-braid",

@@ -1,0 +1,15 @@
+{
+  "id": "ice.rail-rime",
+  "author": "astra-build-1075",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ice/rail-rime.ts": "6f9d258a996ec71511632dcadde7c094be42d8209893c34467528e8e941b8949",
+    "shapes/rail-rime.ts": "0f93acd9008710e8d78888374b86f261c72af43eee34626523e66aff23bf3a63"
+  },
+  "sheet": "d4f1245cd28bcd5d757db160aadbd61302f731a6de0fbd7838354a75d8e09556",
+  "at": "2026-12-17T05:20:13.189Z",
+  "history": []
+}

@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/boat-rocking-rising-water.ts": "445783d16605ec58cc1bdde25527547e0e85fa73b15c2e4f2727ecfe0fa6fb3d",
+    "effects/water/boat-rocking-rising-water.ts": "cf98a282f58af6ce67656b223b3db5b29ac6e074a7e6ddd7a8c638653fccf8dc",
     "shapes/water-boat-rocking-rising-water.ts": "e05e34dcbeb14e1827c7121c01f7c882888fa610fc3edb634a6e5383c464e569"
   },
   "core": "6c72e12c",
@@ -33,12 +33,14 @@
     "variants": [
       "sheltered",
       "stormSurge",
-      "distant"
+      "distant",
+      "goldenFilm"
     ],
     "variantReach": {
       "sheltered": 2.545,
       "stormSurge": 2.902,
-      "distant": 2.012
+      "distant": 2.012,
+      "goldenFilm": 2.28
     },
     "closest": {
       "id": "ambient.philosophy-visualized",

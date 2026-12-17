@@ -235,6 +235,8 @@ export default defineEffect({
   id: 'ui.pressure-gauge-needle-sweep',
   title: 'Pressure Gauge Needle Sweep',
   category: 'ui',
+  kind: 'hud',
+  objects: ['brassFace', 'gaugeNeedle'],
   source: 'pressure-gauge-needle-sweep/chalk-ringed-dial-ticks',
   use: 'A round brass gauge face is wiped clean as fine chalk ticks light up one by one in a steady clockwise needle sweep and then hold still.',
   find: {
@@ -313,6 +315,19 @@ export default defineEffect({
       volume: 0.6,
       params: { dialRadius: 0.9, tickCount: 20, chalkDust: 0, inkFade: 0.15 },
       parts: { settleGlint: { off: true } },
+    },
+    colorPulse: {
+      about: 'A dark slate gauge whose glowing needle sweeps a vivid color arc and pulses bright gold on lock.',
+      colors: ['#00d8ff', '#263244', '#ff2a85', '#ffea28'],
+      glow: 1.65,
+      params: { dialRadius: 1.28, tickCount: 16, tickLength: 0.16, inkFade: 0.1, needleWidth: 1.55, chalkDust: 0 },
+      parts: {
+        brassFace: { saturation: 0.22, brightness: 0.74 },
+        dialTicks: { saturation: 0.22, brightness: 0.96 },
+        gaugeNeedle: { glow: 2.3, saturation: 1.35, brightness: 1.25 },
+        sweepArc: { glow: 1.9, saturation: 1.3, brightness: 1.25 },
+        settleGlint: { glow: 2.4, saturation: 1.6, brightness: 1.35, speed: 0.78, blend: 'add' },
+      },
     },
   },
   build(fx) {

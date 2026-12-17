@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.abyssal-city-dome-lights",
   "src": {
-    "effects/water/abyssal-city-dome-lights.ts": "d6413ab0d9ac8f29bd8922373f60dfd4aa6cf2983b1b07e7aa368e3e81ac6f25"
+    "effects/water/abyssal-city-dome-lights.ts": "883fda4907476b5aac39e5404de573d5b6920805112cbc58fde12c75d11433d8"
   },
   "kind": "rim",
   "kind2": null,
@@ -129,6 +129,20 @@
           "miniature diving habitat",
           "tiny ribbed glass pod",
           "quiet marine station"
+        ]
+      },
+      "greenhouseDome": {
+        "e": [
+          "sequential greenhouse dome lights",
+          "greenhouse dome lights",
+          "botanical glass dome lights"
+        ],
+        "c": [
+          "terrace dome lamp ring",
+          "solarpunk greenhouse dome",
+          "emerald glasshouse dome glow",
+          "warm conservatory dome lamps",
+          "lit botanical biodome"
         ]
       }
     },

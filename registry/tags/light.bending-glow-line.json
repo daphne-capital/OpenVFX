@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.bending-glow-line",
   "src": {
-    "effects/light/bending-glow-line.ts": "abc9f9fb5c2b161707dc152845706f2259a93f71fd60906a8ac448a9b6dbb3d2"
+    "effects/light/bending-glow-line.ts": "0064e1807bd614d4e2ac6c3db8a4df17dd5124380f39d8f5018d950c313124ce"
   },
   "kind": "trace",
   "kind2": null,
@@ -78,6 +78,42 @@
         "c": [
           "hot orange wisp trail",
           "brief fiery curved stroke"
+        ]
+      },
+      "faintOrbit": {
+        "e": [
+          "bending faint orbit line",
+          "thin faint curved orbit line",
+          "faint blue orbital arc trail"
+        ],
+        "c": [
+          "subtle moon orbit path",
+          "dim curved trajectory line",
+          "wobbling space tether line"
+        ]
+      },
+      "airDrift": {
+        "e": [
+          "curved pale air drift trail",
+          "pale misty wind gust ribbon",
+          "soft curved breeze drift line"
+        ],
+        "c": [
+          "pale air current trail",
+          "wispy curving wind streak",
+          "gentle flowing air wisp"
+        ]
+      },
+      "meetingTrails": {
+        "e": [
+          "curved light trails meeting",
+          "two curved light trails converging",
+          "opposing glowing curves meeting"
+        ],
+        "c": [
+          "twin light ribbons crossing",
+          "cyan gold trails joining",
+          "dual curved light paths"
         ]
       }
     },

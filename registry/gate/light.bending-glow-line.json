@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/bending-glow-line.ts": "abc9f9fb5c2b161707dc152845706f2259a93f71fd60906a8ac448a9b6dbb3d2"
+    "effects/light/bending-glow-line.ts": "0064e1807bd614d4e2ac6c3db8a4df17dd5124380f39d8f5018d950c313124ce"
   },
   "core": "6c72e12c",
   "warned": [],
@@ -29,12 +29,18 @@
     "variants": [
       "tinyBrown",
       "moonbow",
-      "emberWisp"
+      "emberWisp",
+      "faintOrbit",
+      "airDrift",
+      "meetingTrails"
     ],
     "variantReach": {
       "tinyBrown": 1.241,
       "moonbow": 2.1,
-      "emberWisp": 2.121
+      "emberWisp": 2.121,
+      "faintOrbit": 2.3,
+      "airDrift": 2.15,
+      "meetingTrails": 2.115
     },
     "closest": {
       "id": "light.wet-metal-glare",

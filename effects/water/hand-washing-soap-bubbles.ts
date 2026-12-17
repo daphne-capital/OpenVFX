@@ -299,6 +299,8 @@ export default defineEffect({
   id: 'water.hand-washing-soap-bubbles',
   title: 'Hand Washing Soap Bubbles',
   category: 'water',
+  kind: 'bubbles',
+  objects: ['basin'],
   use: 'Warm tap water runs into a glazed porcelain washbasin, sending up thin curls of morning-lit steam and soap bubbles before the water cools and the rim catches a soft glint.',
   find: {
     en: [
@@ -402,6 +404,36 @@ export default defineEffect({
       colors: ['#a8d8ff', '#546e8f', '#d8b8ff', '#ffffff'],
       params: { flowRate: 0.45, steamDensity: 0.5, lightGain: 1.45, rippleCount: 2, bubbleCount: 0 },
       parts: { soapBubbles: { off: true } },
+    },
+    goldenRimSteam: {
+      about: 'Curling plumes of pale steam caught in slanted golden rim light, with the basin and faucet hidden.',
+      colors: ['#cfd8e3', '#6d798a', '#ffd700', '#fff4b8'],
+      density: 1.5,
+      glow: 1.2,
+      speed: 0.85,
+      params: {
+        steamDensity: 2.0,
+        waterWarmth: 2.0,
+        lightGain: 1.05,
+        basinSize: 1.28,
+        steamHeight: 1.95,
+        flowRate: 0.35,
+        bubbleCount: 0,
+        rippleCount: 1,
+      },
+      parts: {
+        basin: { off: true },
+        tapStream: { off: true },
+        waterRipples: { off: true },
+        soapBubbles: { off: true },
+        steamCurl: { offset: [0, -0.22], size: 1.12 },
+        morningLight: {
+          colors: ['#ffd700', '#b87a10', '#ffe34d', '#fff6bd'],
+          offset: [-0.28, 0.12],
+          speed: 1.15,
+          brightness: 1.2,
+        },
+      },
     },
   },
   build(fx) {

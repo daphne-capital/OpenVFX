@@ -641,6 +641,39 @@ export default defineEffect({
       params: { fronds: 6, bladeWidth: 0.2, bubbleRate: 10, bubbleSize: 1.4, wobble: 1.65 },
       parts: { seabed: { off: true } },
     },
+    seaweedWake: {
+      about: 'Swaying brown seaweed fronds streaming horizontally through a frothy trail of churning wake bubbles.',
+      colors: ['#7d5228', '#361f0d', '#d8f4f8', '#ffffff'],
+      speed: 1.55,
+      density: 1.7,
+      glow: 0.65,
+      params: { fronds: 7, height: 2.15, bladeWidth: 0.19, sway: 2, bubbleRate: 30, bubbleSize: 0.55, riseReach: 1.45, wobble: 1.8 },
+      parts: {
+        seabed: { off: true },
+        pearls: { off: true },
+        pops: { off: true },
+        plant: {
+          rotation: -1.55,
+          stretch: [0.7, 1.08],
+          offset: [-1.75, 1.55],
+          colors: ['#7d5228', '#361f0d', '#b88946', '#d6b472'],
+        },
+        bubbles: {
+          rotation: -1.55,
+          stretch: [0.62, 1.05],
+          offset: [-1.75, 1.55],
+          size: 0.75,
+          colors: ['#d8f4f8', '#5c9eb3', '#f2fdff', '#ffffff'],
+        },
+        fizz: {
+          rotation: -1.55,
+          stretch: [0.62, 1.12],
+          offset: [-1.75, 1.55],
+          size: 1.55,
+          colors: ['#e8fafe', '#8ec4d1', '#ffffff', '#ffffff'],
+        },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

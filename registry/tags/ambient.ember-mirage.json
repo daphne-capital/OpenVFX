@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.ember-mirage",
+  "search": {
+    "variants": {
+      "darkWedge": {
+        "e": [
+          "dark wedge over rising haze",
+          "black wedge above heat shimmer"
+        ],
+        "c": [
+          "ominous desert mirage"
+        ]
+      }
+    }
+  }
+}

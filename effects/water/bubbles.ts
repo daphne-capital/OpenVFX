@@ -350,6 +350,8 @@ export default defineEffect({
   id: 'water.bubbles',
   title: 'Underwater bubbles',
   category: 'water',
+  kind: 'bubbles',
+  objects: [],
   use: 'Bubbles rising underwater from a vent, a diver or a sunken object; play at the source and stop it when the bubbling ends.',
   find: {
     en: ['underwater bubbles', 'bubbles', 'air bubbles', 'vent bubbles', 'diver bubbles', 'sea vent', 'oxygen', 'aquarium', 'water'],
@@ -401,6 +403,20 @@ export default defineEffect({
       speed: 0.65,
       params: { rate: 6, height: 4.4, spread: 0.75, wobble: 1.3 },
       parts: { surface: { off: true } },
+    },
+    sparkleMist: {
+      about: 'A wide, slow-drifting underwater veil of tiny sparkling aqua-white bubbles and shimmering micro-bubble mist.',
+      colors: ['#5cf0ff', '#1b8cc4', '#e8ffff'],
+      glow: 1.65,
+      density: 1.75,
+      intensity: 1.1,
+      params: { rate: 32, height: 3.5, sizeMin: 0.05, sizeMax: 0.16, spread: 1.3, wobble: 1.0, split: 0, speed: 0.72 },
+      parts: {
+        vent: { off: true },
+        bubbles: { size: 0.65 },
+        fizz: { colors: ['#7ef5ff', '#28b8e0', '#e6ffff'], size: 1.5, stretch: [1.15, 1.35], offset: [0, 0.5], brightness: 1.1 },
+        surface: { colors: ['#ffffff', '#9ef8ff', '#ffffff'], size: 1.85, offset: [0, -0.8], brightness: 1.3 },
+      },
     },
   },
   build(fx) {

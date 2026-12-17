@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "nature.leaf-dew-lenses",
+  "search": {
+    "variants": {
+      "morningGlints": {
+        "e": [
+          "glinting dew drops on leaves",
+          "sparkling morning dew"
+        ],
+        "c": [
+          "sunlit water droplets"
+        ]
+      }
+    }
+  }
+}

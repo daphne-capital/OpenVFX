@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "smoke.dust-hoop",
+  "search": {
+    "variants": {
+      "row": {
+        "e": [
+          "row of dust puffs",
+          "line of dust clouds"
+        ],
+        "c": [
+          "dusty path"
+        ]
+      },
+      "footstep": {
+        "e": [
+          "small footstep dust puff",
+          "single step dust"
+        ],
+        "c": [
+          "light footfall"
+        ]
+      }
+    }
+  }
+}

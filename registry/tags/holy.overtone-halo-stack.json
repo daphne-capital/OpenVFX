@@ -2,7 +2,7 @@
   "v": 1,
   "id": "holy.overtone-halo-stack",
   "src": {
-    "effects/holy/overtone-halo-stack.ts": "c3a28e3d2c56f67a0ce7fd33b421ef61a2abab6e37196554aba9b15e44a01d5e"
+    "effects/holy/overtone-halo-stack.ts": "034b0df02fbaeb646872450025850da278ad7a88a456bf7e64d3f99f26bdb977"
   },
   "kind": "rings",
   "kind2": "glints",
@@ -132,6 +132,20 @@
           "grand spanning halos",
           "majestic blue gold stack",
           "buoyant celestial aura"
+        ]
+      },
+      "risingTierStripes": {
+        "e": [
+          "bright tiered stripes pulsing upward",
+          "rising bright tiered bands",
+          "glowing stacked horizontal stripes",
+          "upward pulsing gold tiers"
+        ],
+        "c": [
+          "stacked yellow light bars",
+          "ascending bright level stripes",
+          "pulsing hazard tier stack",
+          "bright layered glow bands"
         ]
       }
     },

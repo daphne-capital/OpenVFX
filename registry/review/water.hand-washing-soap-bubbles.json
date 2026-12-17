@@ -1,15 +1,15 @@
 {
   "id": "water.hand-washing-soap-bubbles",
-  "author": "neon",
+  "author": "build-d-105",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/water/hand-washing-soap-bubbles.ts": "d5eaf9da392bc7e880956698d948a3f66f989b86b47a3f0360b65fc6097ec987",
+    "effects/water/hand-washing-soap-bubbles.ts": "4ce721e8ff6a20766c1a425f29f152420a20df1cbd21231c1b847b8bddd1afb1",
     "shapes/water-hand-washing-soap-bubbles.ts": "fcfb99a8b11905c6108154ca1fd63b1d32d3344e5dbb4b1b904b912ceac461d5"
   },
   "sheet": "9c75057b76c9ada22fe379461f887e978b1c4a7da406b08f671e5dc03a02e27f",
-  "at": "2026-12-15T19:01:31.310Z",
+  "at": "2026-12-17T05:28:10.405Z",
   "history": []
 }

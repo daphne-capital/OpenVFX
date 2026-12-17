@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.boat-rocking-rising-water",
   "src": {
-    "effects/water/boat-rocking-rising-water.ts": "445783d16605ec58cc1bdde25527547e0e85fa73b15c2e4f2727ecfe0fa6fb3d"
+    "effects/water/boat-rocking-rising-water.ts": "cf98a282f58af6ce67656b223b3db5b29ac6e074a7e6ddd7a8c638653fccf8dc"
   },
   "kind": "liquid",
   "kind2": "jolt",
@@ -112,6 +112,19 @@
           "distant ocean vessel",
           "open water speck",
           "remote sea swell"
+        ]
+      },
+      "goldenFilm": {
+        "e": [
+          "rising golden water film",
+          "golden rising water sheet",
+          "shimmering gold water layer"
+        ],
+        "c": [
+          "rising yellow water surface",
+          "golden liquid swell rising",
+          "glowing gold water ripples",
+          "bare golden rising tide"
         ]
       }
     },

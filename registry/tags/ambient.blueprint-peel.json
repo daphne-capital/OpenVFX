@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.blueprint-peel",
+  "search": {
+    "variants": {
+      "redSediment": {
+        "e": [
+          "red sediment layers peeling away",
+          "red strata curling back"
+        ],
+        "c": [
+          "layered rock reveal"
+        ]
+      }
+    }
+  }
+}
