@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "light.cloth-ripples",
+  "src": {
+    "effects/light/cloth-ripples.ts": "a325a7ef48d25128b807b6b1556bfd1dce47a084ed0ed3750f006c22cdb457ed"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [
+    "cloth"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "arcane",
+      "aura"
+    ],
+    "c": [
+      "holy",
+      "buff"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T06:18:52.668Z",
+  "passes": 1,
+  "note": "expanding light crest and echo rings remain",
+  "flags": [],
   "search": {
     "variants": {
       "paleInner": {

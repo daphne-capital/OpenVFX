@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "light.breathing-tree-heart",
+  "src": {
+    "effects/light/breathing-tree-heart.ts": "98af11823173a82e78a2fd4192a6fbd59d47991235ae7e3d97a9f66ce5ef7792"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [
+    "body"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "nature",
+      "heal"
+    ],
+    "c": [
+      "aura",
+      "holy"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T06:18:52.589Z",
+  "passes": 1,
+  "note": "radiance halo and warm kernel glow remain",
+  "flags": [],
   "search": {
     "variants": {
       "chest": {

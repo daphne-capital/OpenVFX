@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "light.pulsing-light-circle",
+  "src": {
+    "effects/light/pulsing-light-circle.ts": "22eabbd8a4caefed84f3dc9896563587525c8a840740e171d29d3a85178ffbae"
+  },
+  "kind": "lamprow",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "ui",
+      "celebration"
+    ],
+    "c": [
+      "arcane",
+      "reward"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T06:18:52.888Z",
+  "passes": 1,
+  "note": "no object; pulsing disc, rings and light beads",
+  "flags": [],
   "search": {
     "variants": {
       "darkPush": {

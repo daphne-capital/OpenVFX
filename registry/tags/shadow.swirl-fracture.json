@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "shadow.swirl-fracture",
+  "src": {
+    "effects/shadow/swirl-fracture.ts": "dacab6ad00b98d140de9f3132053612485b308f6969a921500588e1d92b7d31a"
+  },
+  "kind": "vortex",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "arcane",
+      "energy"
+    ],
+    "c": [
+      "portal",
+      "debuff"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T06:18:52.501Z",
+  "passes": 1,
+  "note": "no object; spiralling coils and motes",
+  "flags": [],
   "search": {
     "variants": {
       "midnight": {

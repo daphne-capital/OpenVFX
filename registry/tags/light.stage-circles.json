@@ -1,6 +1,32 @@
 {
   "v": 1,
   "id": "light.stage-circles",
+  "src": {
+    "effects/light/stage-circles.ts": "32a432343b60e345a4010bf4836f7de3041331346e0ef514685c05bdc5fc9527"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [
+    "stage",
+    "footlights"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "celebration",
+      "ui"
+    ],
+    "c": [
+      "aura",
+      "reward"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T06:18:52.739Z",
+  "passes": 1,
+  "note": "concentric expanding light circles remain",
+  "flags": [],
   "search": {
     "variants": {
       "steel": {

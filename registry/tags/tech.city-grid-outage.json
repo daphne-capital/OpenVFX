@@ -1,6 +1,32 @@
 {
   "v": 1,
   "id": "tech.city-grid-outage",
+  "src": {
+    "effects/tech/city-grid-outage.ts": "8f991efce46c8117e380a22aa3a90581da49cbc70fe7683d0645ba0ca9dca629"
+  },
+  "kind": "lamprow",
+  "kind2": "hud",
+  "objects": [
+    "foundation",
+    "towers"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech",
+      "ui",
+      "light"
+    ],
+    "c": [
+      "debuff",
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T06:18:53.121Z",
+  "passes": 1,
+  "note": "only power grid lines remain without buildings",
+  "flags": [],
   "search": {
     "variants": {
       "floating": {

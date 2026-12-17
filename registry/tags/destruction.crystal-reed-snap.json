@@ -1,6 +1,33 @@
 {
   "v": 1,
   "id": "destruction.crystal-reed-snap",
+  "src": {
+    "effects/destruction/crystal-reed-snap.ts": "41e7b707231a4ae8960230e58deefa7be349c593eb90f5386be37869478c58c8"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [
+    "reeds"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "destruction",
+      "impact",
+      "nature"
+    ],
+    "c": [
+      "earth",
+      "ice"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T06:18:52.421Z",
+  "passes": 1,
+  "note": "ripples, fractures, shards and chips remain",
+  "flags": [
+    "moving-matter:reeds"
+  ],
   "search": {
     "variants": {
       "crystalRipple": {

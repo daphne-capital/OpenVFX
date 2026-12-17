@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "light.bouncing-flash-echoes",
+  "src": {
+    "effects/light/bouncing-flash-echoes.ts": "1c18f41e27e712fd185b265a003185dd9bb51f868c41912caf8be505e7a80ac8"
+  },
+  "kind": "echo",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "energy",
+      "arcane"
+    ],
+    "c": [
+      "trail",
+      "holy"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T06:18:52.806Z",
+  "passes": 1,
+  "note": "no object; beams, glints, flash stars and echoes",
+  "flags": [],
   "search": {
     "variants": {
       "delayedMirror": {
