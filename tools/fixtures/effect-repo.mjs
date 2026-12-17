@@ -19,7 +19,7 @@ export function makeRepo() {
   copyFileSync(join(ROOT, 'tools', 'fixtures', FILE), join(root, FILE));
   // The real gate records the imported shape as well as the effect. Keep the dependency
   // in this git fixture so a change on the target can invalidate a queued review.
-  for (const file of ['shapes/basic.ts', 'core/define.ts']) {
+  for (const file of ['shapes/basic.ts', 'core/define.ts', 'core/role-data.ts']) {
     mkdirSync(join(root, file, '..'), { recursive: true });
     copyFileSync(join(ROOT, file), join(root, file));
   }
