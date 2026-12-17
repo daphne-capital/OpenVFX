@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "arcane.book-wing-blink",
+  "src": {
+    "effects/arcane/book-wing-blink.ts": "785738ec3a5cb981fa78aa3ebb40e44d3227f22241f39ff0d7c31500049141fc"
+  },
+  "kind": "echo",
+  "kind2": null,
+  "objects": [
+    "book"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane",
+      "teleport",
+      "holy"
+    ],
+    "c": [
+      "summon"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T05:19:25.938Z",
+  "passes": 1,
+  "note": "blinking wings, echoes, rings, rays and feathers remain",
+  "flags": [],
   "search": {
     "variants": {
       "orangeBlueBlink": {

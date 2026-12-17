@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "light.city-street-lamps",
+  "src": {
+    "effects/light/city-street-lamps.ts": "2121986b3f1a96b079b44a93c6dd93427d766639d577f56a6a222d088cee3bc0"
+  },
+  "kind": "lamprow",
+  "kind2": "lightcast",
+  "objects": [
+    "poles"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient",
+      "weather"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T05:19:26.179Z",
+  "passes": 1,
+  "note": "light pools, cones, halos and motes remain",
+  "flags": [],
   "search": {
     "variants": {
       "twoPulsing": {

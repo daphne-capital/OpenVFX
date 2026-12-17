@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "trail.dissolving-fog",
+  "src": {
+    "effects/trail/dissolving-fog.ts": "c155d98d5a078e3c16a21248705ece7d23737b6c104f0df798c813de2afa37af"
+  },
+  "kind": "fog",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail",
+      "smoke"
+    ],
+    "c": [
+      "weather",
+      "dash"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T05:19:26.096Z",
+  "passes": 1,
+  "note": "no object; fog veil, wisps and puffs",
+  "flags": [],
   "search": {
     "variants": {
       "dotGrid": {

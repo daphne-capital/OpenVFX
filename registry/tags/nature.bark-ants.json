@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "nature.bark-ants",
+  "src": {
+    "effects/nature/bark-ants.ts": "c2026353ebc92abdd87bd534929f6e817def0fbe8d331350fb020f2ba7731983"
+  },
+  "kind": "flock",
+  "kind2": null,
+  "objects": [
+    "bark"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T05:19:26.151Z",
+  "passes": 1,
+  "note": "two winding lines of marching ants remain",
+  "flags": [],
   "search": {
     "variants": {
       "barkRipple": {

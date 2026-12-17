@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "light.lamp-shift",
+  "src": {
+    "effects/light/lamp-shift.ts": "007ad9ad70b5b165f79141c126cfcdd41316ff01237f622bbad8ad47cc094bac"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [
+    "mount",
+    "glass"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "tech",
+      "ui"
+    ],
+    "c": [
+      "status"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T05:19:26.206Z",
+  "passes": 1,
+  "note": "colour-shifting light rays remain",
+  "flags": [],
   "search": {
     "variants": {
       "whiteToAmber": {

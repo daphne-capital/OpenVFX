@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "earth.copper-edged-stones",
+  "src": {
+    "effects/earth/copper-edged-stones.ts": "615e3a29ba5737dc65ffc011ba1631e57c0beb89dbf26eeb97082c80a5aa01cd"
+  },
+  "kind": "rim",
+  "kind2": null,
+  "objects": [
+    "chamberShade",
+    "stones"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth",
+      "light"
+    ],
+    "c": [
+      "fire",
+      "charge"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T05:19:26.121Z",
+  "passes": 1,
+  "note": "copper rim glow, edge arcs and sparks remain",
+  "flags": [],
   "search": {
     "variants": {
       "spinningHot": {
