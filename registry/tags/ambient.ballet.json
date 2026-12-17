@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.ballet",
   "src": {
-    "effects/ambient/ballet.ts": "6722d8d968e96c0ee59dfcfac6878e633736a9f78560e689463ba3d82a711b75"
+    "effects/ambient/ballet.ts": "56e88ac1638e54bf9204aaea0a0b5a529b3f1f1338343492eaaf9bce177fd54d"
   },
   "kind": "orbit",
   "kind2": "rings",
@@ -131,6 +131,18 @@
           "orange blue dancer arm arc",
           "temperature shift light ribbon",
           "glowing cooldown arm sweep"
+        ]
+      },
+      "underwater": {
+        "e": [
+          "underwater light ring rising",
+          "rising underwater light rings",
+          "aquatic light rings"
+        ],
+        "c": [
+          "ocean light ring column",
+          "sea glow rings",
+          "underwater bubble rings"
         ]
       }
     },

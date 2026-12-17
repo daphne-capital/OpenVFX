@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.east-african",
   "src": {
-    "effects/ambient/east-african.ts": "87dc855e8f61953e20f786ffe79835475563d33a4484cff6ec2a227b28c8c895"
+    "effects/ambient/east-african.ts": "024ec0090f2641b8516bffcefa3bf0fdc0b75c57ab07299e7e9570ededc7186f"
   },
   "kind": "shadow",
   "kind2": null,
@@ -151,6 +151,17 @@
           "sunlit straw lattice pattern",
           "crossing timber shadows",
           "warm straw diamond light"
+        ]
+      },
+      "dampTimber": {
+        "e": [
+          "damp timber darkening in morning",
+          "wet wood morning light",
+          "darkening damp planks"
+        ],
+        "c": [
+          "morning shadows on wet timber",
+          "damp wooden wall dawn"
         ]
       }
     },

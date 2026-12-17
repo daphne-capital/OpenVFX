@@ -462,6 +462,29 @@ export default defineEffect({
         glints: { colors: ['#fff3b0', '#f5be2a'], size: 0.4 },
       },
     },
+    obsidianBubbleGlint: {
+      about: 'Glossy jet-black obsidian bubbles rising gently with crisp glassy rims and bright specular glints.',
+      colors: ['#d6e4ff', '#3a4166', '#ffffff'],
+      glow: 1.45,
+      density: 1.2,
+      params: {
+        count: 1.55,
+        dropletSize: 1.44,
+        area: 4.5,
+        drift: 0.65,
+        buoyancy: 1.15,
+        beamAngle: 0,
+        beamWidth: 0.94,
+        beamStrength: 1.35,
+      },
+      parts: {
+        lightField: { off: true },
+        droplets: { off: true },
+        beads: { colors: ['#08080d', '#222133', '#f2f7ff'], size: 1.2 },
+        fineDroplets: { colors: ['#0e0d17', '#2b2940'], size: 0.85 },
+        glints: { colors: ['#ffffff', '#c7dcff', '#eef5ff'], size: 1.4 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

@@ -363,6 +363,28 @@ export default defineEffect({
         chalkDust: { size: 1.25 },
       },
     },
+    sequentialGlowingMarks: {
+      about: 'Luminous chalk footwork marks that appear one after another in a glowing sequence with faint drifting chalk dust.',
+      colors: ['#a8f4ff', '#38b6ff', '#fff0a6'],
+      glow: 1.8,
+      params: {
+        radius: 1.45,
+        ringWidth: 1.7,
+        drillMarks: 10,
+        strokeTime: 0.85,
+        chalkGrain: 0.65,
+        dustCount: 22,
+        liftHeight: 0.8,
+        fadeSpeed: 0.85,
+      },
+      parts: {
+        chalkRing: { off: true },
+        chalkStroke: { off: true },
+        powderWave: { off: true },
+        claySpecks: { off: true },
+        drillMarks: { size: 1.15 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

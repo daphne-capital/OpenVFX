@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.craft",
   "src": {
-    "effects/ambient/craft.ts": "fd6f3e32cb5c2f595955afea15e404c391b409fe28d2d26832cc02a20014eb2b"
+    "effects/ambient/craft.ts": "1c563b8fcd0258d49a5cd13c57f6f46ab2f8106858dd2adda04f1b9c81579e3f"
   },
   "kind": "trace",
   "kind2": null,
@@ -145,6 +145,17 @@
           "trailing ghost pen stroke",
           "vanishing ink stroke trails",
           "faint layered ink echoes"
+        ]
+      },
+      "pencil": {
+        "e": [
+          "pencil drawing wobbling outline",
+          "wobbly pencil sketch outline",
+          "graphite pencil line drawing"
+        ],
+        "c": [
+          "hand drawn shaky outline",
+          "sketchy pencil contour"
         ]
       }
     },

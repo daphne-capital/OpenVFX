@@ -37,7 +37,7 @@ export default defineEffect({
   },
   events: ['ui.confirm', 'achievement'],
   timing: 'once', duration: 1.82, extent: 1.86, extentMax: 2.65,
-  kind: 'peel', objects: [],
+  kind: 'peel', objects: ['baseSheet', 'middleSheet', 'topSheet'],
   params: {
     width: { default: 1.65, min: 1.1, max: 2.15, about: 'Scale the stack around its centre.' },
     gap: { default: 0.16, min: 0.06, max: 0.3, about: 'Space between the sheets.' },
@@ -59,6 +59,10 @@ export default defineEffect({
     quickStudy: {
       about: 'Small closely timed plans roll away in a menu confirmation.',
       params: { width: 1.24, stagger: 0.14, curl: 0.18, grid: 3 }, speed: 1.42,
+    },
+    amberRock: {
+      about: 'Amber rock strata panels unroll in layered slabs.',
+      colors: ['#e8941a', '#73350c', '#ffd875'], params: { strata: 1, grid: 4, gap: 0.22, curl: 0.15, angle: 0.24 },
     },
   },
   build(fx) { peel(fx, false); },

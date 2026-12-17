@@ -1,0 +1,14 @@
+{
+  "id": "trail.ship-embers",
+  "author": "astra-build-1264",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/trail/ship-embers.ts": "4c79016c11dfb8318dc022b82364e4b148f206c00a3f89bd609ff5c3825eeace"
+  },
+  "sheet": "ca32f33c13f88e0f50cbdf827aa728a6ebb65e0c00326ed9985d3b729fe18352",
+  "at": "2026-12-17T11:43:49.958Z",
+  "history": []
+}

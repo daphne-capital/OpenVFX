@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.black-droplets",
   "src": {
-    "effects/ambient/black-droplets.ts": "30bfb85621be93f3d349db10e4221769b08e315e558b5fee683ba203ce6c7245"
+    "effects/ambient/black-droplets.ts": "d15a5d2bedb76e6c6a3f5350fefffaa15ac0e9fc3442665f2c335956b035e4db"
   },
   "kind": "motes",
   "kind2": "lightcast",
@@ -171,6 +171,18 @@
           "suspended amber liquid drops",
           "soup fat glow droplets",
           "hovering golden beads"
+        ]
+      },
+      "obsidianBubbleGlint": {
+        "e": [
+          "glossy obsidian bubble glint",
+          "obsidian bubble glint",
+          "glossy black bubble sparkle",
+          "black obsidian bubbles"
+        ],
+        "c": [
+          "dark glass bubble shimmer",
+          "volcanic glass bubble glints"
         ]
       }
     },

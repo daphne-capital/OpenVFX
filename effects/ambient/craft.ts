@@ -71,6 +71,17 @@ export default defineEffect({
         nib: { alpha: 0.4, size: 0.65 },
       },
     },
+    pencil: {
+      about: 'A graphite pencil sketching a wobbling outline with dry paper grain and no ink splatter.',
+      colors: ['#b8beca', '#5f6673', '#e2e6ed'],
+      glow: 0.15,
+      params: { tipWidth: 0.16, pressure: 0.35, nibEdge: 0, drawTime: 1.8, wobble: 1, splatter: 0, grain: 26 },
+      parts: {
+        shade: { off: true },
+        sheen: { off: true },
+        nib: { colors: ['#d9b372'], size: 0.75, glow: 0.2 },
+      },
+    },
   },
   source: 'craft/nib-on-the-bend',
   build(fx) {

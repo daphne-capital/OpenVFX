@@ -88,6 +88,18 @@ export default defineEffect({
       about: 'Two small uneven rings spread through a shallow puddle.',
       params: { count: 2, radius: 1.9, roughness: 0.019, width: 0.068, interval: 0.25 },
     },
+    tableDistortion: {
+      about: 'A small, quick, glassy distortion ring expands across a table after a light tap.',
+      colors: ['#5a6e85', '#1e2733', '#9fb4c9', '#eef5fc'],
+      scale: 0.8, speed: 1.85, glow: 0.25,
+      params: { count: 2, radius: 2.1, width: 0.048, interval: 0.14, roughness: 0.001, glintAngle: 0.45 },
+    },
+    paddleRipple: {
+      about: 'Smooth, unhurried water ripple rings spread outward where a paddle dips into calm water.',
+      colors: ['#2c9ab7', '#0a3954', '#93e5f0', '#f0feff'],
+      speed: 0.82,
+      params: { count: 2, radius: 2.75, width: 0.058, interval: 0.24, roughness: 0.004, glintAngle: 1.15 },
+    },
   },
   build(fx) { waves(fx, false); },
   reduced(fx) { waves(fx, true); },

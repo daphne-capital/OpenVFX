@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.bedding-folds-sink",
   "src": {
-    "effects/ambient/bedding-folds-sink.ts": "bad7450196b17cdf70531e15827539c87c55e6e0e80192f5496abc6658dfc4fd"
+    "effects/ambient/bedding-folds-sink.ts": "35f490234624949e0511379c65d79b1e4f7651f71dc838cd2c7b3f930fbee1d9"
   },
   "kind": "deform",
   "kind2": null,
@@ -105,6 +105,20 @@
           "folded fabric bundle sink",
           "dense olive cloth creases",
           "vacuum packed fabric shift"
+        ]
+      },
+      "sheerFabric": {
+        "e": [
+          "sheer fabric settling in folds",
+          "sheer cloth folds",
+          "gossamer fabric settling",
+          "translucent fabric folds"
+        ],
+        "c": [
+          "bridal veil drape",
+          "tulle veil settling",
+          "chiffon fabric settling",
+          "delicate organza folds"
         ]
       }
     },

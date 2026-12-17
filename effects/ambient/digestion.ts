@@ -200,6 +200,14 @@ export default defineEffect({
       params: { stops: 3, pause: 0.1, glow: 1.7, thickness: 0.135, body: 1.7, wander: 0.45 },
       parts: { outline: { off: true }, stops: { off: true }, route: { rotation: 1.85 } },
     },
+    seaRoute: {
+      about: 'A glowing cyan sea route line that winds across the frame, brightens, and fades away.',
+      colors: ['#00d2ff', '#005f8a', '#9bf6ff'],
+      scale: 1.15,
+      intensity: 1.25,
+      params: { stops: 3, pause: 0.1, glow: 1.55, thickness: 0.11, body: 1.65, wander: 0.5 },
+      parts: { outline: { off: true }, stops: { off: true }, route: { rotation: 1.55 } },
+    },
   },
   build(fx) {
     make(fx, false);

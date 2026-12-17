@@ -126,6 +126,12 @@ export default defineEffect({
       about: 'A camera bump: one hard jolt that flares at the frame and slams inward, with a thick rim and short brackets.',
       params: { beats: 1, decay: 0, pulseStrength: 1.5, depth: 0.4, glowFalloff: 1.4, rimWidth: 0.012, breath: 0.2, bracket: 0.08, roundness: 0.03 }, speed: 1.5,
     },
+    indicatorFlash: {
+      about: 'A blinking camera indicator flash: steady red-white flashes pulsing rhythmically around a crisp viewfinder frame and corner brackets.',
+      colors: ['#ff2438', '#8f0014', '#ff5263', '#fff5f5'],
+      params: { beats: 4, decay: 0, pulseStrength: 1.45, glowFalloff: 3.8, depth: 0.07, rimWidth: 0.005, breath: 0, bracket: 0.16, inset: 0.04, roundness: 0 },
+      speed: 1.15,
+    },
   },
   source: 'esports/pulse-edge',
   build(fx) {

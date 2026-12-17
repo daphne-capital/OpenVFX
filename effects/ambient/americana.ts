@@ -14,6 +14,8 @@ export default defineEffect({
   id: 'ambient.americana',
   title: 'Diner sign ignition',
   category: 'ambient',
+  kind: 'lamprow',
+  objects: ['tubes'],
   use: 'A neon sign switches on, one letter at a time, over a wet pavement. Play it where a diner, motel or shop sign is lit; the origin is the pavement under the middle of the sign.',
   find: {
     en: ['neon sign', 'diner sign', 'sign ignition', 'neon tubes', 'sign on', 'open sign', 'motel sign', 'americana', 'wet pavement reflection'],
@@ -53,6 +55,13 @@ export default defineEffect({
     giant: {
       about: 'A big roadside sign: tall fat letters, spread wide, throwing a shower of sparks.',
       params: { size: 1.5, tubeWidth: 1.6, spacing: 1.2, tubes: 5, sparks: 8, glowSpread: 1.3 },
+    },
+    stallLetters: {
+      about: 'Compact market-stall neon letters in warm amber and coral-red, flickering and glowing brightly with a heavy hum.',
+      colors: ['#ff5e2b', '#ffd03b', '#ff8c42', '#fff7d6'],
+      glow: 1.25,
+      params: { tubes: 5, strikeDelay: 0.14, glowSpread: 1.45, tubeWidth: 1.15, flicker: 1, hum: 0.95, reflection: 0.3, spacing: 0.9, size: 0.9, sparks: 2 },
+      parts: { reflection: { off: true } },
     },
   },
   build(fx) {

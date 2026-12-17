@@ -156,6 +156,20 @@ export default defineEffect({
         haze: { colors: ['#c94514', '#ffb84d'] },
       },
     },
+    shadowStars: {
+      about: 'A deepening dark shadow climbs across the whole sky with no rim or horizon haze, swallowing the scene until only bright stars remain.',
+      colors: ['#182652', '#03050d', '#9ec2f5', '#ffffff'],
+      intensity: 1.5,
+      glow: 1.5,
+      params: { horizon: -0.8, rise: 0.95, arch: 0.05, haze: 0, dusk: 1, stars: 60, soft: 1.8 },
+      parts: {
+        haze: { off: true },
+        rim: { off: true },
+        shadow: { colors: ['#182652', '#03050d'] },
+        dusk: { colors: ['#03050d', '#0b1430'] },
+        stars: { colors: ['#ffffff', '#cce4ff'], size: 1.55, offset: [0, -0.3] },
+      },
+    },
   },
   source: 'atmosphere/shadow-of-the-earth',
   build(fx) {

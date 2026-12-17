@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.americana",
   "src": {
-    "effects/ambient/americana.ts": "f2892154088226cd7a83b59d322107ee2601e249c648d42f0b85e1fb2a3b8336"
+    "effects/ambient/americana.ts": "280d6a7f1345f75809c2db6dddf5dc6d4ee13c7ac38d78792288d7b07f42aa15"
   },
   "kind": "lamprow",
   "kind2": "glow",
@@ -120,6 +120,19 @@
           "wide neon letters",
           "spark shower sign",
           "oversized diner lettering"
+        ]
+      },
+      "stallLetters": {
+        "e": [
+          "flickering glowing stall letters",
+          "flickering stall sign",
+          "glowing stall letters",
+          "market stall neon letters"
+        ],
+        "c": [
+          "night market neon sign",
+          "stuttering shop letters",
+          "street stall glow sign"
         ]
       }
     },

@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/vibration-rings.ts": "31495602f7b56952ba0d0b315bdae7f7bb68ef70282c609afa274282d6722c5f",
+    "effects/water/vibration-rings.ts": "936378739c45910610169483bf2a328c4847898ebb77b14deed21306997ad883",
     "shapes/water-vibration-rings.ts": "b03386191cd2c45e1c261f82bb495413ba690ab6a5919622d4bcb8373588c0ad"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -30,12 +30,16 @@
     "variants": [
       "oily",
       "tremor",
-      "puddle"
+      "puddle",
+      "tableDistortion",
+      "paddleRipple"
     ],
     "variantReach": {
       "oily": 2.8,
       "tremor": 2.8,
-      "puddle": 1.9
+      "puddle": 1.9,
+      "tableDistortion": 1.68,
+      "paddleRipple": 2.75
     },
     "closest": {
       "id": "shadow.concentric-ring-reveal",

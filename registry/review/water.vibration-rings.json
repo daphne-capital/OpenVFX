@@ -1,15 +1,15 @@
 {
   "id": "water.vibration-rings",
-  "author": "astra-build-1101",
+  "author": "build-d-804",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/water/vibration-rings.ts": "31495602f7b56952ba0d0b315bdae7f7bb68ef70282c609afa274282d6722c5f",
+    "effects/water/vibration-rings.ts": "936378739c45910610169483bf2a328c4847898ebb77b14deed21306997ad883",
     "shapes/water-vibration-rings.ts": "b03386191cd2c45e1c261f82bb495413ba690ab6a5919622d4bcb8373588c0ad"
   },
   "sheet": "df8899570626a98144177cc4edc8c148bcf3cce44ce3ee1347d839cb3c7b87f2",
-  "at": "2026-12-17T06:08:34.087Z",
+  "at": "2026-12-17T11:42:01.945Z",
   "history": []
 }

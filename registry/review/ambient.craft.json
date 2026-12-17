@@ -1,15 +1,15 @@
 {
   "id": "ambient.craft",
-  "author": "build-d-352",
+  "author": "build-d-839",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/craft.ts": "fd6f3e32cb5c2f595955afea15e404c391b409fe28d2d26832cc02a20014eb2b",
+    "effects/ambient/craft.ts": "1c563b8fcd0258d49a5cd13c57f6f46ab2f8106858dd2adda04f1b9c81579e3f",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "708cca154272ec5db3ae253204e25219c7098ccc7ec8a4159a2defbce04c284a",
-  "at": "2026-12-17T08:02:00.614Z",
+  "at": "2026-12-17T11:58:29.202Z",
   "history": []
 }

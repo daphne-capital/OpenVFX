@@ -223,6 +223,22 @@ export default defineEffect({
       },
       glow: 0.24,
     },
+    dryingSeaFoam: {
+      about: 'Pale lacy sea foam washes across dark coastal stones and fades away as it dries.',
+      colors: { primary: '#566d78', secondary: '#26333a', accent: '#c9d7dc', core: '#f7fbfc' },
+      params: { stormHeight: 0.5, sunAngle: 75, foamDepth: 2, lumps: 7, lumpSize: 1.25, lineLength: 1.1, glint: 0.4, foam: 48, spray: 0 },
+      parts: {
+        sun: { off: true },
+        glints: { off: true },
+        light: { off: true },
+        amber: { colors: { secondary: '#262b30', accent: '#5a636b', core: '#eef5f7' } },
+        sea: { colors: { primary: '#6e8996', secondary: '#415966', core: '#e5eff2' } },
+        shallows: { colors: { accent: '#d8e4e8', core: '#ffffff' }, brightness: 0.92 },
+        foam: { colors: { primary: '#e3edf0', core: '#ffffff' }, size: 1.35, brightness: 0.95 },
+      },
+      speed: 0.8,
+      glow: 0.12,
+    },
   },
   build(fx) {
     tide(fx, false);

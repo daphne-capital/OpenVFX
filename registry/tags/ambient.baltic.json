@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.baltic",
   "src": {
-    "effects/ambient/baltic.ts": "9362528f17b0237b01f18cbe1ac7b8d9da94ce5ff8bfb5716634e63f7b18a7ab"
+    "effects/ambient/baltic.ts": "ca597b12b923f347e27c7dab9c1b560375ae8c79b2c947022b2c14c0102c6641"
   },
   "kind": "glints",
   "kind2": null,
@@ -179,6 +179,18 @@
           "dark red pebble line",
           "red rocks fading in",
           "subtle red stone ridge"
+        ]
+      },
+      "dryingSeaFoam": {
+        "e": [
+          "sea foam drying on stones",
+          "sea foam on stones",
+          "foam drying on rocks"
+        ],
+        "c": [
+          "lacy sea foam on stones",
+          "receding foam on wet rocks",
+          "coastal stones sea foam"
         ]
       }
     },

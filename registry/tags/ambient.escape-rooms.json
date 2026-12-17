@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.escape-rooms",
   "src": {
-    "effects/ambient/escape-rooms.ts": "8105a686da048bd875a04d53ca7077f62a9ece192bbec30ac1a1644b5ad77ea3"
+    "effects/ambient/escape-rooms.ts": "4f569db5157fef271c0c658aaca1fadd76658c75a5fbfa6fc7c4bad1f41c233e"
   },
   "kind": "hud",
   "kind2": null,
@@ -128,6 +128,17 @@
           "long row countdown",
           "dusty big wall timer",
           "oversized six digit tubes"
+        ]
+      },
+      "sevenSegment": {
+        "e": [
+          "glowing seven segment digits rolling",
+          "rolling seven segment display",
+          "glowing led digits rolling"
+        ],
+        "c": [
+          "digital counter numbers rolling",
+          "red seven segment clock"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.esports",
   "src": {
-    "effects/ambient/esports.ts": "5d51e1d36d7bee1c3ebe23244cb2eaef8f2ee329e905feb0b6adc4fd6a5d7314"
+    "effects/ambient/esports.ts": "a730ca98ecdd616201a9b0b2d5a0f12b387009ac84845c0c03cb0c2409c6a911"
   },
   "kind": "rim",
   "kind2": null,
@@ -152,6 +152,17 @@
           "single hard frame jolt",
           "impact flash on screen edge",
           "camera knock"
+        ]
+      },
+      "indicatorFlash": {
+        "e": [
+          "blinking camera indicator flash",
+          "camera indicator flash",
+          "blinking viewfinder flash"
+        ],
+        "c": [
+          "recording camera border blink",
+          "flashing red camera frame"
         ]
       }
     },

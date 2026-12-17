@@ -17,6 +17,8 @@ export default defineEffect({
   id: 'tech.airships',
   title: 'Burner jet',
   category: 'tech',
+  kind: 'flame',
+  objects: [],
   use: 'A hot-air balloon or airship burner fires: place it at the burner and a jet leaps up into the envelope, whose fabric flushes with heat above the mouth, then dims.',
   find: {
     en: ['burner', 'hot air balloon', 'blimp', 'airship', 'propane jet', 'gas burner', 'flame jet', 'envelope glow', 'balloon heater'],
@@ -58,6 +60,12 @@ export default defineEffect({
     dusk: {
       about: 'Only the jet and its light: no fabric ring, for a burner seen from below at dusk.',
       parts: { flush: { off: true }, mouth: { off: true } }, params: { embers: 14, jetLength: 2.2 },
+    },
+    engineThroat: {
+      about: 'A glowing orange engine throat cutting off and cooling to black: a brief straight orange exhaust shuts down while the hot nozzle ring and bell glow fade into darkness.',
+      colors: ['#ff4500', '#d93d00', '#ff8811', '#ffc44d'], glow: 1.4,
+      parts: { embers: { off: true } },
+      params: { jetLength: 0.95, jetWidth: 0.5, glowSpread: 1.05, fadeTime: 0.95, heat: 1.55, flutter: 0, mouth: 0.85 },
     },
   },
   source: 'airships/blue-throat',

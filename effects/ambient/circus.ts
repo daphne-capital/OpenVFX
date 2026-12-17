@@ -111,6 +111,20 @@ export default defineEffect({
         sawdust: { off: true },
       },
     },
+    sparklerTrail: {
+      about: 'A glowing golden-white sparkler light trail arcing through the air and shedding bright sparks.',
+      colors: ['#ff9d1c', '#d9480f', '#ffda6b'],
+      glow: 1.45,
+      intensity: 1.9,
+      params: { span: 3.5, height: 2.2, tilt: 0.2, pace: 0.9, linger: 0.44, chalk: 0.24, flare: 0.5, dust: 60, sawdust: 0 },
+      parts: {
+        trail: { brightness: 1.2 },
+        flyer: { size: 0.95, brightness: 1.25 },
+        chalk: { size: 1.45, brightness: 1.3 },
+        apex: { off: true },
+        sawdust: { off: true },
+      },
+    },
   },
   source: 'circus/chalk-parabola',
   build(fx) {

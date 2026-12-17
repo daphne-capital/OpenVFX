@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.digestion",
   "src": {
-    "effects/ambient/digestion.ts": "2e57bc726749998293dde712b337de46729d52ea7bfa27eb48addd542f0d5596"
+    "effects/ambient/digestion.ts": "b6f9e0a112611f13110f848f2f3d66e97270fbf736713ee334a57092c32de708"
   },
   "kind": "trace",
   "kind2": "rim",
@@ -132,6 +132,17 @@
           "standalone neon blue path",
           "chart route line drawing",
           "azure navigation line glow"
+        ]
+      },
+      "seaRoute": {
+        "e": [
+          "glowing sea route brightening fading",
+          "glowing sea route",
+          "ocean path glowing"
+        ],
+        "c": [
+          "brightening sea trail",
+          "fading water route"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.museums",
   "src": {
-    "effects/tech/museums.ts": "e04fcbc82935b0635020e5c939f6cccb7d44fbdd7eeba1635b8678f1e729c3d3"
+    "effects/tech/museums.ts": "08f6ab5359d6834bd1c9b465c677b292488d70ac492e003de7166ea03428f9ba"
   },
   "kind": "glints",
   "kind2": "sweep",
@@ -144,6 +144,18 @@
           "warm reed outline glow",
           "slender wood frame glint",
           "soft sunlit bamboo edge"
+        ]
+      },
+      "carvedWindow": {
+        "e": [
+          "carved window edges lighting up",
+          "lit carved window frame",
+          "carved frame edges glowing"
+        ],
+        "c": [
+          "glowing carved window border",
+          "window frame lighting up",
+          "gilded wooden frame edge"
         ]
       }
     },

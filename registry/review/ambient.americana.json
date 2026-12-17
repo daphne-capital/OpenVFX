@@ -1,15 +1,15 @@
 {
   "id": "ambient.americana",
-  "author": "sonnet-155",
+  "author": "build-d-807",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/americana.ts": "f2892154088226cd7a83b59d322107ee2601e249c648d42f0b85e1fb2a3b8336",
+    "effects/ambient/americana.ts": "280d6a7f1345f75809c2db6dddf5dc6d4ee13c7ac38d78792288d7b07f42aa15",
     "shapes/ambient-neon-tube.ts": "f50f6a93148bd7525c15e7788f0a156abcc9718381df9ac980d64c6a9d96c335"
   },
   "sheet": "36a6eb702ee7e9aad466db063ff571e749cefc4ae70529adc2f5101c05deb03b",
-  "at": "2026-12-15T22:14:37.771Z",
+  "at": "2026-12-17T11:42:49.428Z",
   "history": []
 }

@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/americana.ts": "f2892154088226cd7a83b59d322107ee2601e249c648d42f0b85e1fb2a3b8336",
+    "effects/ambient/americana.ts": "280d6a7f1345f75809c2db6dddf5dc6d4ee13c7ac38d78792288d7b07f42aa15",
     "shapes/ambient-neon-tube.ts": "f50f6a93148bd7525c15e7788f0a156abcc9718381df9ac980d64c6a9d96c335"
   },
-  "core": "dd695054",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 7,
@@ -36,13 +36,15 @@
       "open",
       "motel",
       "dim",
-      "giant"
+      "giant",
+      "stallLetters"
     ],
     "variantReach": {
       "open": 3.154,
       "motel": 4.526,
       "dim": 2.869,
-      "giant": 5.457
+      "giant": 5.457,
+      "stallLetters": 2.838
     },
     "closest": {
       "id": "liquid.ink",

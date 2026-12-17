@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/blocky-hill-mist.ts": "9ac708bb6c7f9de130fe9a5a06f563c913197f1ff31662828283726c0b403274",
+    "effects/ambient/blocky-hill-mist.ts": "f29abf495dbfc150367422a93fc9204da7bda1823d8cbf724730c338155d29bd",
     "shapes/ambient-blocky-hill-mist.ts": "21e2d4ac4f11e7240621500b2758681606af7d5318ca18f4057cc7637662ca53"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 11,
@@ -43,7 +43,8 @@
       "morningLayers",
       "cliffFog",
       "stoneTowerFog",
-      "cloudTower"
+      "cloudTower",
+      "underlitFog"
     ],
     "variantReach": {
       "meadowVoxel": 2.664,
@@ -54,7 +55,8 @@
       "morningLayers": 3.097,
       "cliffFog": 3.07,
       "stoneTowerFog": 3.254,
-      "cloudTower": 2.796
+      "cloudTower": 2.796,
+      "underlitFog": 3.613
     },
     "closest": {
       "id": "shield.firewall-lattice-flare",

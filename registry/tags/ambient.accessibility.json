@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.accessibility",
   "src": {
-    "effects/ambient/accessibility.ts": "a0a66795c9c7b941aeaab84e37ffb66354d40d9fec460b86597437fab9129ec1"
+    "effects/ambient/accessibility.ts": "f0068654c46860caa735be9576d9380f97b9f5758abab3ee4d86cb608f9b9754"
   },
   "kind": "rim",
   "kind2": null,
@@ -129,6 +129,19 @@
           "crisp aqua button border",
           "clean cyan selector frame",
           "ice blue ui highlight"
+        ]
+      },
+      "hoverOutline": {
+        "e": [
+          "soft oval cursor hover outline",
+          "soft oval hover outline",
+          "oval hover highlight",
+          "cursor hover outline"
+        ],
+        "c": [
+          "soft pill hover glow",
+          "target hover outline",
+          "gentle blue hover ring"
         ]
       }
     },

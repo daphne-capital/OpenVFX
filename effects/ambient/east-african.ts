@@ -131,6 +131,12 @@ export default defineEffect({
         light: { rotation: 0.7854 },
       },
     },
+    dampTimber: {
+      about: 'Cool morning light creeps across wet timber planks as deep damp shadows darken the grain.',
+      colors: ['#7a4f2d', '#4d2e18', '#d4c3a8', '#ebe5d8'],
+      speed: 0.7,
+      params: { columns: 1, rows: 5, sunAngle: 28, depth: 1, groove: 0.14, glint: 0.45, beamWidth: 0.6, rest: 0.12, dust: 5 },
+    },
   },
   source: 'east-african/raking-sun-on-teak',
   build(fx) {

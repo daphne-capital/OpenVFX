@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/black-droplets.ts": "30bfb85621be93f3d349db10e4221769b08e315e558b5fee683ba203ce6c7245",
+    "effects/ambient/black-droplets.ts": "d15a5d2bedb76e6c6a3f5350fefffaa15ac0e9fc3442665f2c335956b035e4db",
     "shapes/black-droplets.ts": "ea9a3dac150556cbc618f36f13b53f996a8069562847d446f6c74ebc09e34393"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 158,
@@ -40,7 +40,8 @@
       "bareSwarm",
       "brownPowder",
       "whitePowder",
-      "goldenBroth"
+      "goldenBroth",
+      "obsidianBubbleGlint"
     ],
     "variantReach": {
       "goldenSunbeam": 2.808,
@@ -50,7 +51,8 @@
       "bareSwarm": 2.662,
       "brownPowder": 2.808,
       "whitePowder": 2.808,
-      "goldenBroth": 2.535
+      "goldenBroth": 2.535,
+      "obsidianBubbleGlint": 2.479
     },
     "closest": {
       "id": "light.candle-metal-reflection",

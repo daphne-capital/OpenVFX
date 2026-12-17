@@ -24,6 +24,8 @@ export default defineEffect({
   id: 'ambient.accessibility',
   title: 'Focus ring',
   category: 'ambient',
+  kind: 'rim',
+  objects: [],
   use: 'Show which control has focus in a crowded menu: play it on the focused button, and a gold ring with a dark halo hops from control to control, staying readable over bright artwork.',
   find: {
     en: ['focus ring', 'focus outline', 'accessibility', 'selection highlight', 'menu cursor', 'keyboard focus', 'high contrast outline', 'button highlight'],
@@ -69,6 +71,17 @@ export default defineEffect({
     cool: {
       about: 'A cyan ring with no dim behind it, for a dark menu that already has plenty of contrast.',
       colors: ['#3cf0ff', '#2a6bff', '#e6fdff'], params: { backdropDim: 0 }, parts: { backdrop: { off: true } },
+    },
+    hoverOutline: {
+      about: 'A soft, glowing oval hover outline held in place with no dark halo or sparks, for a gentle cursor hover target.',
+      colors: ['#3b82f6', '#2563eb', '#93c5fd'],
+      glow: 1.35,
+      speed: 0.5,
+      params: {
+        travel: 0, roundness: 1, buttonWidth: 2.55, buttonHeight: 1.25, gap: 0.28,
+        ringWidth: 0.22, slide: 0.55, backdropDim: 0, sparkles: 0, glint: 0,
+      },
+      parts: { backdrop: { off: true }, halo: { off: true }, inner: { off: true } },
     },
   },
   source: 'accessibility/ring-on-a-busy-scene',

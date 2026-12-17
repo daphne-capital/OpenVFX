@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.blueprint-peel",
   "src": {
-    "effects/ambient/blueprint-peel.ts": "7e1640f6fa5fa80583685f77dde98190a3ab320e7f02bee97956952fbd8163ee"
+    "effects/ambient/blueprint-peel.ts": "f2ce93c1a46fbdc4b3e52d94ad52c6b8a11647c1c1ce6f54e11d7b3b7e4dc095"
   },
   "kind": "peel",
   "kind2": null,
@@ -82,6 +82,17 @@
         "c": [
           "rapid blueprint confirmation",
           "compact drafting transition"
+        ]
+      },
+      "amberRock": {
+        "e": [
+          "rock panels unrolling in amber",
+          "amber rock panels unrolling",
+          "amber stone layers peeling"
+        ],
+        "c": [
+          "sandstone strata unrolling",
+          "golden rock sheets peeling"
         ]
       }
     },

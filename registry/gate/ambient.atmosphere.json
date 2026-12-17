@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/atmosphere.ts": "47178d72ce3d52e1495649b1964eff139a47792280b691e1d35f2fcf80fa924e",
+    "effects/ambient/atmosphere.ts": "ea21d6dfe7ec457ecabf5dee9e0afbe646e409f10ad75da11d5365a528d664e2",
     "shapes/ambient-earthshadow.ts": "06416e35b41f404d40e306277e1b9b63bcb5751d89216d35e632a39db8360a35"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 24,
@@ -38,7 +38,8 @@
       "glasslake",
       "nightHaze",
       "horizonStars",
-      "lowSunset"
+      "lowSunset",
+      "shadowStars"
     ],
     "variantReach": {
       "polar": 4.491,
@@ -48,7 +49,8 @@
       "glasslake": 4.33,
       "nightHaze": 4.493,
       "horizonStars": 4.493,
-      "lowSunset": 0
+      "lowSunset": 0,
+      "shadowStars": 4.493
     },
     "closest": {
       "id": "ambient.geologic-time",

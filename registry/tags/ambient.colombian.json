@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.colombian",
   "src": {
-    "effects/ambient/colombian.ts": "461768432ab7d0d3d575d23ceec46936c5f8102b6236d035b7fa621f340c3080"
+    "effects/ambient/colombian.ts": "729d343963f154ec5bd7fe09660c269fdfc810aa0b638b4bb86fb6d2f487c1f5"
   },
   "kind": "wave",
   "kind2": null,
@@ -133,6 +133,18 @@
           "flowers climbing green hillside",
           "scottish highland heather bloom",
           "lavender meadow bloom wave"
+        ]
+      },
+      "redSunset": {
+        "e": [
+          "red sunset hill wave",
+          "crimson sunset hillside wave",
+          "red sun over terraced hill"
+        ],
+        "c": [
+          "sunset hill glow",
+          "evening red hill",
+          "crimson dusk hillside"
         ]
       }
     },

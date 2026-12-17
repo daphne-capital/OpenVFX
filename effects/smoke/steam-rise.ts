@@ -228,6 +228,18 @@ export default defineEffect({
       colors: ['#ffe4a8', '#e08b4f', '#fff7dc'], glow: 1.3,
       params: { width: 2.0, thickness: 1.7, puffs: 14, haze: 1.8, droplets: 2 },
     },
+    streetMist: {
+      about: 'Soft warm orange mist drifting low across a wide street.',
+      colors: ['#ff9c4f', '#d46226', '#ffd4a8'], speed: 0.45, glow: 0.9,
+      parts: { wisps: { off: true }, haze: { size: 2.3 }, puffs: { size: 2.0 }, glow: { size: 1.35 } },
+      params: { width: 2.8, wisps: 1, rise: 0.9, curl: 1.4, thickness: 1.5, puffs: 14, haze: 2.2, droplets: 0 },
+    },
+    morningMist: {
+      about: 'Pale morning mist rising slowly in soft wisps and low haze off wide open fields.',
+      colors: ['#e6f0ec', '#a2bab5', '#fff4d6'], speed: 0.42, glow: 0.5,
+      parts: { haze: { size: 2.2 }, puffs: { size: 1.85 }, wisps: { size: 0.65 } },
+      params: { width: 2.8, wisps: 5, rise: 1.45, curl: 1.3, thickness: 1.35, puffs: 12, haze: 2.2, droplets: 0 },
+    },
   },
   build(fx) {
     make(fx, false);

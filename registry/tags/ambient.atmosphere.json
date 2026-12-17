@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.atmosphere",
   "src": {
-    "effects/ambient/atmosphere.ts": "47178d72ce3d52e1495649b1964eff139a47792280b691e1d35f2fcf80fa924e"
+    "effects/ambient/atmosphere.ts": "ea21d6dfe7ec457ecabf5dee9e0afbe646e409f10ad75da11d5365a528d664e2"
   },
   "kind": "sky",
   "kind2": "wash",
@@ -166,6 +166,18 @@
           "warm sunset without shadow band",
           "starless copper evening sky wash",
           "fading amber sunset strip"
+        ]
+      },
+      "shadowStars": {
+        "e": [
+          "deepening shadow leaving only stars",
+          "rising night shadow with stars",
+          "darkening sky leaving only stars",
+          "deep shadow and stars"
+        ],
+        "c": [
+          "nightfall shadow stars",
+          "sky darkens to stars"
         ]
       }
     },

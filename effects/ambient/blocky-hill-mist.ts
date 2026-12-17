@@ -434,6 +434,23 @@ export default defineEffect({
         backMist: { colors: ['#8591b4', '#6376a3', '#c0e2fa', '#ffffff'] },
       },
     },
+    underlitFog: {
+      about: 'A low bank of cool fog glows warmly from underneath as golden light rises through its base.',
+      colors: ['#ffd275', '#26364a', '#6b849e', '#fff6d6'],
+      params: {
+        hillWidth: 5.4, hillHeight: 2.65, mistLevel: 0.48, mistDensity: 1.5,
+        emergeHeight: 0.55, drift: 0.52, puffCount: 0,
+      },
+      parts: {
+        farBlocks: { off: true },
+        blockyHill: { off: true },
+        backMist: { colors: ['#4a617a', '#243347', '#6c859e', '#c9b497'], stretch: [1.12, 0.96], offset: [0, -0.14] },
+        frontMist: { colors: ['#ffd275', '#c96a22', '#ffa338', '#fff6d6'], stretch: [1.08, 0.76], offset: [0, -0.24] },
+        mistWisps: { off: true },
+      },
+      glow: 1.55,
+      speed: 0.72,
+    },
   },
   build(fx) {
     make(fx, false);

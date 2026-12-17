@@ -60,6 +60,14 @@ export default defineEffect({
       params: { turns: 3, reach: 1.28, spacing: 0.3, width: 0.3, tail: 0.95, tilt: 0.35, fade: 1.7, sparkle: 8, flick: 0 },
       parts: { sparks: { off: true }, pivot: { off: true }, column: { colors: '#2b9aff' } },
     },
+    underwater: {
+      about: 'Buoyant aqua-teal light rings rising slowly through a soft caustic glow with drifting bubble-like motes.',
+      colors: ['#14c9d9', '#064e6b', '#4de8d6', '#b8f7ff'],
+      speed: 0.72,
+      glow: 1.25,
+      params: { turns: 4, armHeight: 0.8, reach: 1.05, spacing: 0.4, width: 0.26, tail: 1, tilt: 0.34, fade: 1.6, sparkle: 30, flick: 0 },
+      parts: { sparks: { off: true }, pivot: { off: true }, motes: { size: 1.5, colors: '#a8f5ff' } },
+    },
   },
   build(fx) {
     const n = fx.intensity;

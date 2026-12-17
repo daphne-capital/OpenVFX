@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.circus",
   "src": {
-    "effects/ambient/circus.ts": "41c70d0b36176c982759189de688a9134732b1262606625f7a809dd811569f9a"
+    "effects/ambient/circus.ts": "e1cefddf4da927bc153b14168209070db581769418812cd27868eaecd118f9de"
   },
   "kind": "trail",
   "kind2": null,
@@ -154,6 +154,18 @@
           "soft glowing arc trail",
           "clean translucent light curve",
           "gentle luminous motion arc"
+        ]
+      },
+      "sparklerTrail": {
+        "e": [
+          "curved sparkler light trails",
+          "sparkler arc trail",
+          "golden sparkler light arc",
+          "sparkler light streak"
+        ],
+        "c": [
+          "curved golden light trail",
+          "sparkling arc light ribbon"
         ]
       }
     },

@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/smoke/steam-rise.ts": "203062412356bda6d19169a9cb3bdfbe922f90050ce8e38ecc6649a8b4ba6896",
+    "effects/smoke/steam-rise.ts": "8984d5c115ce8e148f24bafeaf6debb7149a7d423413d04c878e9809d512690a",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [
     "has-event"
   ],
@@ -42,7 +42,9 @@
       "lakeMist",
       "cooling",
       "toxic",
-      "bathhouse"
+      "bathhouse",
+      "streetMist",
+      "morningMist"
     ],
     "variantReach": {
       "teacup": 1.326,
@@ -50,7 +52,9 @@
       "lakeMist": 2.296,
       "cooling": 1.292,
       "toxic": 1.36,
-      "bathhouse": 1.72
+      "bathhouse": 1.72,
+      "streetMist": 3.1,
+      "morningMist": 2.296
     },
     "closest": {
       "id": "wind.updraft",

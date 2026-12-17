@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "trail.ship-embers",
+  "search": {
+    "variants": {
+      "running": {
+        "e": [
+          "running ember trail behind player",
+          "sprint with glowing foot sparks"
+        ],
+        "c": [
+          "burning footsteps"
+        ]
+      }
+    }
+  }
+}

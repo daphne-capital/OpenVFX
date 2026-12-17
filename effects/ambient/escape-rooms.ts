@@ -81,6 +81,8 @@ export default defineEffect({
   id: 'ambient.escape-rooms',
   title: 'Glass digit tubes',
   category: 'ambient',
+  kind: 'hud',
+  objects: ['glass'],
   source: 'escape-rooms/glass-digit-tubes',
   use: 'A countdown that hangs in a room: a row of glass tubes holding lit digits that tick down, each change flickering through a ghost of the old number. Place it on a wall or desk and stop it when the clock ends.',
   find: {
@@ -131,6 +133,14 @@ export default defineEffect({
     grand: {
       about: 'A long row of six tall tubes with bold digits and plenty of dust, for the room-sized clock on the wall.',
       params: { tubes: 6, height: 1.3, thickness: 1.4, motes: 10, warmth: 1.5 },
+    },
+    sevenSegment: {
+      about: 'Glowing seven-segment digits rolling rapidly without glass tubes, with faint unlit segments and a bright digital glow.',
+      colors: { primary: '#ff3b30', secondary: '#ff6b00', accent: '#ff9500', core: '#fff0d6' },
+      speed: 1.5,
+      glow: 1.4,
+      params: { tubes: 5, digitSpeed: 6, warmth: 1.7, spacing: 0.85, thickness: 1.35, flicker: 0.25, ghost: 0.4, unlit: 0.25, motes: 0 },
+      parts: { glass: { off: true } },
     },
   },
   build(fx) {

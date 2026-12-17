@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/esports.ts": "5d51e1d36d7bee1c3ebe23244cb2eaef8f2ee329e905feb0b6adc4fd6a5d7314",
+    "effects/ambient/esports.ts": "a730ca98ecdd616201a9b0b2d5a0f12b387009ac84845c0c03cb0c2409c6a911",
     "shapes/ambient-esports.ts": "3e7ffdd1cab35ac68c1f86fc04504dab3cdbacddc09c57375248cfe0b4b3081b"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -34,7 +34,8 @@
       "wash",
       "bare",
       "brass",
-      "bump"
+      "bump",
+      "indicatorFlash"
     ],
     "variantReach": {
       "crimson": 0,
@@ -43,7 +44,8 @@
       "wash": 0,
       "bare": 0,
       "brass": 0,
-      "bump": 0
+      "bump": 0,
+      "indicatorFlash": 0
     },
     "closest": {
       "id": "screen.bullet-time",

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.blocky-hill-mist",
   "src": {
-    "effects/ambient/blocky-hill-mist.ts": "9ac708bb6c7f9de130fe9a5a06f563c913197f1ff31662828283726c0b403274"
+    "effects/ambient/blocky-hill-mist.ts": "f29abf495dbfc150367422a93fc9204da7bda1823d8cbf724730c338155d29bd"
   },
   "kind": "fog",
   "kind2": null,
@@ -173,6 +173,18 @@
         ],
         "c": [
           "stone spires in fog"
+        ]
+      },
+      "underlitFog": {
+        "e": [
+          "low fog lit from underneath",
+          "underlit low fog",
+          "fog lit from below",
+          "glowing ground fog"
+        ],
+        "c": [
+          "warm underlit mist",
+          "amber lit low mist"
         ]
       }
     },

@@ -384,6 +384,29 @@ export default defineEffect({
         foldLines: { offset: [0.05, 0.03], rotation: -0.05, delay: 0.06 },
       },
     },
+    sheerFabric: {
+      about: 'Delicate pearl-white sheer fabric drifting down and settling gently into fine translucent folds.',
+      colors: ['#c9d8f0', '#687ea8', '#f5f9ff'],
+      speed: 0.68,
+      glow: 0.48,
+      stretch: [1.14, 0.88],
+      volume: 0.55,
+      params: {
+        radius: 1.5,
+        sinkDepth: 0.92,
+        wrinkleFreq: 9,
+        sinkSpeed: 0.62,
+        shading: 0.82,
+        hollowWaves: 1,
+        lint: 0,
+        foldWidth: 0.52,
+      },
+      parts: {
+        bedding: { brightness: 0.78 },
+        hollow: { off: true },
+        lint: { off: true },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

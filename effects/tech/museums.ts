@@ -190,6 +190,14 @@ export default defineEffect({
       params: { width: 1.5, ratio: 0.72, paneAngle: 14, thickness: 0.52, glints: 3, glintSize: 0.5, tail: 0.3, laps: 1, sheen: 0, twinkles: 0 },
       parts: { sheen: { off: true }, skylight: { off: true }, glints: { brightness: 0.72 } },
     },
+    carvedWindow: {
+      about: 'Warm golden light tracing and lighting up the thick beveled edges of a carved window frame.',
+      colors: ['#a65e26', '#42200d', '#ffcf66', '#fff1bf'],
+      glow: 0.55,
+      speed: 0.75,
+      params: { width: 1.35, ratio: 0.78, paneAngle: 12, thickness: 1.9, glints: 4, laps: 1, tail: 0.22, glintSize: 0.65, sheen: 0, twinkles: 0 },
+      parts: { sheen: { off: true }, skylight: { off: true } },
+    },
   },
   build(fx) {
     make(fx, false);

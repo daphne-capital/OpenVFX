@@ -199,6 +199,16 @@ export default defineEffect({
         sun: { off: true },
       },
     },
+    redSunset: {
+      about: 'A red sunset wave sweeping across a crimson hillside under a large glowing low sun and warm evening clouds.',
+      colors: ['#ff2a2a', '#6e1420', '#ff7a33', '#ffe8c2'],
+      params: { rows: 6, spread: 0.38, sunAngle: -25, shade: 0.25, density: 1.2, cherrySize: 0.8, climb: 0.55, glints: 30, sunSize: 1.5 },
+      parts: {
+        terraces: { colors: ['#9e1c24', '#4d0f18', '#d94826'] },
+        sun: { colors: ['#ff3b24', '#ff7a33', '#ffd4a3'] },
+        cloud: { colors: ['#4a1220', '#7a1c2b', '#c43b33'] },
+      },
+    },
   },
   build(fx) {
     make(fx, false);
