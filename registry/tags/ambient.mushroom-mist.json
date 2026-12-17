@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "ambient.mushroom-mist",
+  "src": {
+    "effects/ambient/mushroom-mist.ts": "dcb384c89912a4be1fd33559db5ee798a0580704fd7129a7351335cbe7acb3d1"
+  },
+  "kind": "fog",
+  "kind2": "motes",
+  "objects": [
+    "mushrooms"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "smoke"
+    ],
+    "c": [
+      "ambient",
+      "light"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:12.058Z",
+  "passes": 1,
+  "note": "spore mist, wisps and circling lights remain",
+  "flags": [],
   "search": {
     "variants": {
       "circlingLights": {

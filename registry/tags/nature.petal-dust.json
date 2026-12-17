@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "nature.petal-dust",
+  "src": {
+    "effects/nature/petal-dust.ts": "1cfd9b9ad26cf26c724ad1292cff6bf405a043eaa9ab0db0980c1777f6bf7de9"
+  },
+  "kind": "grains",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "death"
+    ],
+    "c": [
+      "smoke"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:17.089Z",
+  "passes": 1,
+  "note": "petals, folds and dust are all sprites",
+  "flags": [],
   "search": {
     "variants": {
       "turnBrown": {

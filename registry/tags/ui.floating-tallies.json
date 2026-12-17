@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "ui.floating-tallies",
+  "src": {
+    "effects/ui/floating-tallies.ts": "05fae4dce75a235f0435c40d409f1ecaacbd4ef7b9a8103ec9e62b8fba1bcfef"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "text"
+    ],
+    "c": [
+      "reward"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:12.865Z",
+  "passes": 1,
+  "note": "tally strokes, crossbar and gold flecks are all the effect",
+  "flags": [],
   "search": {
     "variants": {
       "slidingGlow": {

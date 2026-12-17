@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "fire.ember-threads",
+  "src": {
+    "effects/fire/ember-threads.ts": "607399760516f1c9096b60c0fd1222d640852c0f76028623e027b5c19da39b7a"
+  },
+  "kind": "strips",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire",
+      "ambient"
+    ],
+    "c": [
+      "arcane"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:10.005Z",
+  "passes": 1,
+  "note": "no objects; glowing threads, embers and cinders remain",
+  "flags": [],
   "search": {
     "variants": {
       "coolingAsh": {

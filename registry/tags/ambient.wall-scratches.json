@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "ambient.wall-scratches",
+  "src": {
+    "effects/ambient/wall-scratches.ts": "dbd53be4efb660d97917d96bd65b2e07ab7117b8a3e4f539465ee34abf29ceb4"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient",
+      "shadow"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:09.872Z",
+  "passes": 1,
+  "note": "no objects; glowing grooves, edges and splinters remain",
+  "flags": [],
   "search": {
     "variants": {
       "wood": {

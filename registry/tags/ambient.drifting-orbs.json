@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.drifting-orbs",
+  "src": {
+    "effects/ambient/drifting-orbs.ts": "1091189516f46c899ac5e8c09fd9b71d92ebaa8335734bf73a1ebfeb01f23e61"
+  },
+  "kind": "motes",
+  "kind2": "glow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "ambient"
+    ],
+    "c": [
+      "arcane"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:11.876Z",
+  "passes": 1,
+  "note": "no objects; drifting far, middle and near lights remain",
+  "flags": []
+}

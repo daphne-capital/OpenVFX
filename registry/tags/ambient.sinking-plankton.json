@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "ambient.sinking-plankton",
+  "src": {
+    "effects/ambient/sinking-plankton.ts": "c05aa9db43792cefd058a19874bd94fe97784e2cf0c6cf8d1f20cf4688c04d68"
+  },
+  "kind": "motes",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "nature"
+    ],
+    "c": [
+      "ambient",
+      "light"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:11.133Z",
+  "passes": 1,
+  "note": "no objects; plankton haze, cells, glints and flash remain",
+  "flags": [],
   "search": {
     "variants": {
       "glimmeringCloud": {

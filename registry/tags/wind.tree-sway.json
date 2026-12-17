@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "wind.tree-sway",
+  "src": {
+    "effects/wind/tree-sway.ts": "134c1770b94b3665b44fb1919957086ca997d2bfa143b32e4ba011855be6afa1"
+  },
+  "kind": "jolt",
+  "kind2": "motes",
+  "objects": [
+    "canopy",
+    "trunks"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind",
+      "nature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:12.610Z",
+  "passes": 1,
+  "note": "wind-swept firefly line remains without the trees",
+  "flags": [],
   "search": {
     "variants": {
       "windingLights": {

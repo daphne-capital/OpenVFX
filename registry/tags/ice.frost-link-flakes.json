@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "ice.frost-link-flakes",
+  "src": {
+    "effects/ice/frost-link-flakes.ts": "d2cdae7673022cf4ce1aa3a37addc0ffbc4f71c00dfa7d766dd867899e7ed937"
+  },
+  "kind": "motes",
+  "kind2": null,
+  "objects": [
+    "links"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "weather"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:15.620Z",
+  "passes": 1,
+  "note": "chill mist, rime dust, flakes and glints remain",
+  "flags": [],
   "search": {
     "variants": {
       "paleGlow": {

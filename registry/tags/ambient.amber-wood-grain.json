@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "ambient.amber-wood-grain",
+  "src": {
+    "effects/ambient/amber-wood-grain.ts": "dc23aabcb619bc29f4ccd74f1a360a3c9943f83defd2ab89216c881acaa5076c"
+  },
+  "kind": "creep",
+  "kind2": "glow",
+  "objects": [
+    "surface"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "ambient"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:11.256Z",
+  "passes": 1,
+  "note": "split: surface is wood panel; warmth and threads remain",
+  "flags": [],
   "search": {
     "variants": {
       "paper": {

@@ -1,6 +1,36 @@
 {
   "v": 1,
   "id": "ambient.watchful-lanterns",
+  "src": {
+    "effects/ambient/watchful-lanterns.ts": "e14a85595951d7def43a49521fba92c90540fa585e6de8288788a17890cd1361"
+  },
+  "kind": "orbit",
+  "kind2": null,
+  "objects": [
+    "lanterns",
+    "eyes"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ambient",
+      "light"
+    ],
+    "c": [
+      "arcane"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:09.629Z",
+  "passes": 1,
+  "note": "only dust motes remain without the lanterns",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": [
+    "moving-matter:lanterns",
+    "moving-matter:eyes"
+  ],
   "search": {
     "variants": {
       "eyesInDust": {

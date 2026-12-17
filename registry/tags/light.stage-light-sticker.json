@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "light.stage-light-sticker",
+  "src": {
+    "effects/light/stage-light-sticker.ts": "8490667e329a81b4d90600640ae761c12d0cd83cb5f244224a86d3f30945384d"
+  },
+  "kind": "lightcast",
+  "kind2": "glints",
+  "objects": [
+    "sticker"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "ui"
+    ],
+    "c": [
+      "celebration"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:15.164Z",
+  "passes": 1,
+  "note": "beam, rays, halos and glints remain without the sticker",
+  "flags": [],
   "search": {
     "variants": {
       "crowdLights": {

@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "ambient.foliage-cooling",
+  "src": {
+    "effects/ambient/foliage-cooling.ts": "fa58e75fbebd990e31a5a12a9b8b0361b58b327b3826dabfa93bce567d549416"
+  },
+  "kind": "wash",
+  "kind2": null,
+  "objects": [
+    "stem",
+    "lowerLeaves",
+    "leaves"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "nature",
+      "status"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:11.767Z",
+  "passes": 1,
+  "note": "all parts are the foliage itself",
+  "flags": [],
   "search": {
     "variants": {
       "sunset": {

@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "fire.flame-flare-embers",
+  "src": {
+    "effects/fire/flame-flare-embers.ts": "8c90f8a7ba04e18cd29ccaea4936c4362786ad0f62a7ac001b242cffc2373475"
+  },
+  "kind": "flame",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire",
+      "ambient"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:10.826Z",
+  "passes": 1,
+  "note": "no objects; flame flare, embers, sparks and dust remain",
+  "flags": [],
   "search": {
     "variants": {
       "fallingEmbers": {

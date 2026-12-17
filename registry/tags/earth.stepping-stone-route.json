@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "earth.stepping-stone-route",
+  "src": {
+    "effects/earth/stepping-stone-route.ts": "259def10e37cfeefb1a012c3c9e75aebec0422f241c9ec09458e16cf073a2f0a"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "stones"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth",
+      "ui"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:10.636Z",
+  "passes": 1,
+  "note": "stone outlines and route ribbon remain",
+  "flags": [],
   "search": {
     "variants": {
       "pearlOutline": {

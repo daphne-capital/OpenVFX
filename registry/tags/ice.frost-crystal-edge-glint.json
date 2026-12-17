@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "ice.frost-crystal-edge-glint",
+  "src": {
+    "effects/ice/frost-crystal-edge-glint.ts": "29fdc23a0943a8ad8b65c711eb59ffbec372d3ae270914c0d3dd4ab28bab3e8d"
+  },
+  "kind": "glints",
+  "kind2": "growth",
+  "objects": [
+    "shelf"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:09.494Z",
+  "passes": 1,
+  "note": "rime, frost crystals and starlight glints remain",
+  "flags": [],
   "search": {
     "variants": {
       "shelf": {

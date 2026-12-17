@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "arcane.rune-parchment",
+  "src": {
+    "effects/arcane/rune-parchment.ts": "f25eee799c345fab6956c9a04edaa685714fa837094a093837658005d4456427"
+  },
+  "kind": "glyph",
+  "kind2": "peel",
+  "objects": [
+    "parchment"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane",
+      "ui"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:09.693Z",
+  "passes": 1,
+  "note": "scroll aura and glowing runes remain",
+  "flags": [],
   "search": {
     "variants": {
       "unfurl": {

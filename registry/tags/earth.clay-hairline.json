@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "earth.clay-hairline",
+  "src": {
+    "effects/earth/clay-hairline.ts": "841406f799ab49b46766eead2e31957eb0614b55f7847f7ed648d542da21b675"
+  },
+  "kind": "branch",
+  "kind2": null,
+  "objects": [
+    "clay"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth",
+      "destruction"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:09.339Z",
+  "passes": 1,
+  "note": "crack lip, dark seam and crumbs remain",
+  "flags": []
+}

@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "weather.sea-reflections",
+  "src": {
+    "effects/weather/sea-reflections.ts": "7e282c985b49d4365afa5c6b073ed0e6d6fc17b9493189a2eb79cfe198de8450"
+  },
+  "kind": "sweep",
+  "kind2": "reflect",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "light",
+      "weather"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:12.975Z",
+  "passes": 1,
+  "note": "sea, reflections, sun and rain are all water and light",
+  "flags": [],
   "search": {
     "variants": {
       "rainCurtain": {

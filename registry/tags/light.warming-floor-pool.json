@@ -1,6 +1,26 @@
 {
   "v": 1,
   "id": "light.warming-floor-pool",
+  "src": {
+    "effects/light/warming-floor-pool.ts": "ffdfe37f57c71471827d5c85ba933d46e22267eddbc606c1685871adb8d6a5da"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:14.304Z",
+  "passes": 1,
+  "note": "spill, pool and reflection are all lamplight",
+  "flags": [],
   "search": {
     "variants": {
       "fadeOut": {

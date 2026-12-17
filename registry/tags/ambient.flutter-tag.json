@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "ambient.flutter-tag",
+  "src": {
+    "effects/ambient/flutter-tag.ts": "5c149fc079db6ffe0c3bf763254251bca179f14428a803192ba6c9d355727b93"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [
+    "fabric",
+    "label",
+    "lettering"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "wind",
+      "ui"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:12.414Z",
+  "passes": 1,
+  "note": "all parts are the fabric and fluttering paper tag",
+  "flags": [],
   "search": {
     "variants": {
       "fadingWords": {

@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "ambient.streetlamp-moths",
+  "src": {
+    "effects/ambient/streetlamp-moths.ts": "5d24763bf4bc46915d027208ee2a45af22f476268b4603b34199b5be060fbf00"
+  },
+  "kind": "flock",
+  "kind2": null,
+  "objects": [
+    "lamp"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient",
+      "nature"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:10.079Z",
+  "passes": 1,
+  "note": "light halo and circling moths remain",
+  "flags": [],
   "search": {
     "variants": {
       "failingLight": {

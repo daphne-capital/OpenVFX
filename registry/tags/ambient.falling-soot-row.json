@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "ambient.falling-soot-row",
+  "src": {
+    "effects/ambient/falling-soot-row.ts": "c843d30b4639832bd667ba68f476cf9a262848c027b653e3f5ec39b15463e683"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke",
+      "shadow"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:11.823Z",
+  "passes": 1,
+  "note": "no objects; wisps, billows, folds and pellets remain",
+  "flags": [],
   "search": {
     "variants": {
       "paintShells": {

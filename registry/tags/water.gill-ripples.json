@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "water.gill-ripples",
+  "src": {
+    "effects/water/gill-ripples.ts": "514b08db31659babd5cba087cd05912f853285d917735568f854a6d7d6f93d00"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [
+    "gills"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "nature"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:13.314Z",
+  "passes": 1,
+  "note": "ripples and reflections remain without the gills",
+  "flags": [],
   "search": {
     "variants": {
       "layered": {

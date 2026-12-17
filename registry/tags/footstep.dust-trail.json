@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "footstep.dust-trail",
+  "src": {
+    "effects/footstep/dust-trail.ts": "44ad0efb65aa374bdccae775a34d340ca469bdc0486172463cac2e1cb375d028"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "footstep",
+      "smoke"
+    ],
+    "c": [
+      "earth"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:10.213Z",
+  "passes": 1,
+  "note": "no objects; prints, dust puffs and grains remain",
+  "flags": [],
   "search": {
     "variants": {
       "paleSeeds": {

@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "nature.spreading-moss",
+  "src": {
+    "effects/nature/spreading-moss.ts": "b42c153fe61af5a475e15f612073bc4839c6faed2d2e595a705ca59946958cc3"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "heal"
+    ],
+    "c": [
+      "buff"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:16.979Z",
+  "passes": 1,
+  "note": "substrate, tufts, growingEdge and spores are all moss",
+  "flags": [],
   "search": {
     "variants": {
       "carvedGrooves": {

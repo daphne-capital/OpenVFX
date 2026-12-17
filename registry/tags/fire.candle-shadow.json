@@ -1,6 +1,33 @@
 {
   "v": 1,
   "id": "fire.candle-shadow",
+  "src": {
+    "effects/fire/candle-shadow.ts": "22a464047fc97303b559abe6851156e7c44f27796daedf01054a2b8b1d31c781"
+  },
+  "kind": "shadow",
+  "kind2": "flame",
+  "objects": [
+    "candle",
+    "wick"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire",
+      "shadow"
+    ],
+    "c": [
+      "light",
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:10.700Z",
+  "passes": 1,
+  "note": "light pool, moving shadow and flame remain",
+  "flags": [
+    "basic-shape:wick"
+  ],
   "search": {
     "variants": {
       "drippingWax": {

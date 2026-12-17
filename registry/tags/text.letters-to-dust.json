@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "text.letters-to-dust",
+  "src": {
+    "effects/text/letters-to-dust.ts": "54a7a30966de99aec746f0883b38dd4bfa3340d89c04631f1f9a999977c3c76e"
+  },
+  "kind": "grains",
+  "kind2": "glyph",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "text",
+      "death"
+    ],
+    "c": [
+      "smoke"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:14.157Z",
+  "passes": 1,
+  "note": "radiance, letters, trail, powder and dust are all the effect",
+  "flags": [],
   "search": {
     "variants": {
       "floating": {

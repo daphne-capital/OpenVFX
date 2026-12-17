@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "footstep.grey-dust",
+  "src": {
+    "effects/footstep/grey-dust.ts": "9081c900b30b27ada85141fdf9f6ada113600ce9082cff6e1aee2fc5ef606553"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "footstep",
+      "smoke"
+    ],
+    "c": [
+      "earth"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:10.770Z",
+  "passes": 1,
+  "note": "no objects; dust puffs and grit remain",
+  "flags": [],
   "search": {
     "variants": {
       "steel": {

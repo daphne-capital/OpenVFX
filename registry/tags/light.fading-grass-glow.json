@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "light.fading-grass-glow",
+  "src": {
+    "effects/light/fading-grass-glow.ts": "b1eb0e8ce8a6d60d6744dbd4805ad2e5129142c46f51a7cecb5aae57e108cd31"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [
+    "grass"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "nature"
+    ],
+    "c": [
+      "pickup",
+      "ambient"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:15.389Z",
+  "passes": 1,
+  "note": "meadow glow and pollen motes remain without grass",
+  "flags": [],
   "search": {
     "variants": {
       "blueHour": {

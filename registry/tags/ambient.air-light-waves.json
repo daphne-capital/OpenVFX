@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "ambient.air-light-waves",
+  "src": {
+    "effects/ambient/air-light-waves.ts": "d204585b7f26fdf4a6913e8e0f107134e7f0595f64c63ae23eafcb87248b223a"
+  },
+  "kind": "shimmer",
+  "kind2": null,
+  "objects": [
+    "doorway"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind",
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:12.468Z",
+  "passes": 1,
+  "note": "air lens, reflections and light crests remain",
+  "flags": [],
   "search": {
     "variants": {
       "doorway": {

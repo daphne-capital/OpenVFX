@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "ambient.water-mist",
+  "src": {
+    "effects/ambient/water-mist.ts": "b6394e29462962347c37fc396de403dfe062a4189120b00d2dbd9e52f4629b40"
+  },
+  "kind": "fog",
+  "kind2": null,
+  "objects": [
+    "surface"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient",
+      "water"
+    ],
+    "c": [
+      "weather",
+      "smoke"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:10.900Z",
+  "passes": 1,
+  "note": "mist haze, wisps and fog banks remain",
+  "flags": [],
   "search": {
     "variants": {
       "rooftops": {

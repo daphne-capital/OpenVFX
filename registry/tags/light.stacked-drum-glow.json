@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "light.stacked-drum-glow",
+  "src": {
+    "effects/light/stacked-drum-glow.ts": "f0fa72dd2c6b6bc4f119f09e3918066eb8bc603a71da6af732fdf59818f1b7b5"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [
+    "drums"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "impact"
+    ],
+    "c": [
+      "celebration"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:14.823Z",
+  "passes": 1,
+  "note": "hoop echoes and strike imprint remain without drums",
+  "flags": [],
   "search": {
     "variants": {
       "handprint": {

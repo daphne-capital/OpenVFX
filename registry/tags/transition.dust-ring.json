@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "transition.dust-ring",
+  "src": {
+    "effects/transition/dust-ring.ts": "8fcd1d412337c074431c788a715dfc3d5144dd099ea7b1dc43e436690e5b28ec"
+  },
+  "kind": "transition",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "transition",
+      "screen"
+    ],
+    "c": [
+      "smoke",
+      "earth"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:13.258Z",
+  "passes": 1,
+  "note": "cloud, dustRing and grit are all transition layers",
+  "flags": []
+}

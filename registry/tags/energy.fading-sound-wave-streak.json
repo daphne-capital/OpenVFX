@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "energy.fading-sound-wave-streak",
+  "src": {
+    "effects/energy/fading-sound-wave-streak.ts": "b44efc94416cc667a8e91857bb25a3915d5fceb7c144abef8af961be80c0fffe"
+  },
+  "kind": "trail",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy",
+      "trail"
+    ],
+    "c": [
+      "arcane"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:09.562Z",
+  "passes": 1,
+  "note": "no objects; waveform, echo, ripples and pulse remain",
+  "flags": [],
   "search": {
     "variants": {
       "water": {

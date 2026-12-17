@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "water.glowing-drop-ring",
+  "src": {
+    "effects/water/glowing-drop-ring.ts": "76072cc5f93964c4c7670755b00daa8f3eeacc19b7bcdad76a5d43ca087098e6"
+  },
+  "kind": "drops",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "liquid"
+    ],
+    "c": [
+      "light",
+      "arcane"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:13.632Z",
+  "passes": 1,
+  "note": "halo, drops, shine and spray are all water droplets",
+  "flags": [],
   "search": {
     "variants": {
       "molten": {

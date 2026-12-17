@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "earth.ledge-rockfall",
+  "src": {
+    "effects/earth/ledge-rockfall.ts": "7126b776f1e5984894e876783483f6826307bb1592d920cee0d453a7419310dd"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [
+    "ledges"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth",
+      "destruction"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:10.444Z",
+  "passes": 1,
+  "note": "falling stones and dust puffs remain",
+  "flags": [],
   "search": {
     "variants": {
       "swaying": {

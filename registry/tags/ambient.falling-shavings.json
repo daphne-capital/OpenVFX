@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "ambient.falling-shavings",
+  "src": {
+    "effects/ambient/falling-shavings.ts": "71ce7a9656a84a258d346c2e2f30f86a5fb42264f50b455eced0791ea9a57ed6"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "destruction",
+      "ambient"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:11.433Z",
+  "passes": 1,
+  "note": "no objects; falling splinters, curls and chips remain",
+  "flags": [],
   "search": {
     "variants": {
       "metal": {

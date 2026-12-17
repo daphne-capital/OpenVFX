@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "earth.dust-streamer",
+  "src": {
+    "effects/earth/dust-streamer.ts": "3bbcb50a3aa5d9726822f271233c0caf9f9dc6c75c9f2d51fa14eeda0c7ea86c"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth",
+      "trail"
+    ],
+    "c": [
+      "smoke",
+      "dash"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:10.327Z",
+  "passes": 1,
+  "note": "no objects; dust streamer, powder and grains remain",
+  "flags": []
+}

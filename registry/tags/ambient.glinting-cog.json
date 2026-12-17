@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "ambient.glinting-cog",
+  "src": {
+    "effects/ambient/glinting-cog.ts": "ee3df814a5a4a0a736eb2643fd678b5fed7ab72a086c3c88fc3c0e2c131fb177"
+  },
+  "kind": "orbit",
+  "kind2": "glints",
+  "objects": [
+    "edge",
+    "wheel",
+    "bearing"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech",
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:11.492Z",
+  "passes": 1,
+  "note": "cog glint and fleck remain",
+  "flags": [],
   "search": {
     "variants": {
       "eyeGlint": {

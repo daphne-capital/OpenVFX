@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "shadow.dawn-sweep",
+  "src": {
+    "effects/shadow/dawn-sweep.ts": "4984e270a845f41377306b8a8cadd00b1e16bc3993eb2b82783f0ba8087c56eb"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "meadow",
+    "pines"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "nature"
+    ],
+    "c": [
+      "ambient",
+      "light"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:17.033Z",
+  "passes": 1,
+  "note": "split: meadow and pines are scenery; sun and shadows remain",
+  "flags": [],
   "search": {
     "variants": {
       "meadow": {

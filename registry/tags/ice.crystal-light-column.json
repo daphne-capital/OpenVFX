@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "ice.crystal-light-column",
+  "src": {
+    "effects/ice/crystal-light-column.ts": "d17be1fa71c8d7a914714aa66140206f7ec38202e5bcbec6af5046e4c3483c8f"
+  },
+  "kind": "lightcast",
+  "kind2": null,
+  "objects": [
+    "crystals"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "beam"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:10.272Z",
+  "passes": 1,
+  "note": "pool, ripples, light beam and splinters remain",
+  "flags": [],
   "search": {
     "variants": {
       "melting": {

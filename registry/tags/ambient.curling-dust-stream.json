@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "ambient.curling-dust-stream",
+  "src": {
+    "effects/ambient/curling-dust-stream.ts": "1cdb84cb5f487367d93a3af26996925f49b410dfed625ec0a6a54d913b0d6e3c"
+  },
+  "kind": "vortex",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind",
+      "smoke"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:11.366Z",
+  "passes": 1,
+  "note": "no objects; curling current, strays and grains remain",
+  "flags": [],
   "search": {
     "variants": {
       "lakeCurrent": {

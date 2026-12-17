@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "ambient.painted-pillar-numbers",
+  "src": {
+    "effects/ambient/painted-pillar-numbers.ts": "84e4154b7ee5726a5599138594871dfd5fc670c98d9c92dbbf4c97216520f1f7"
+  },
+  "kind": "glyph",
+  "kind2": null,
+  "objects": [
+    "pillar"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:11.548Z",
+  "passes": 1,
+  "note": "stencil halo and illuminated numbers remain",
+  "flags": [],
   "search": {
     "variants": {
       "fadingNumbers": {

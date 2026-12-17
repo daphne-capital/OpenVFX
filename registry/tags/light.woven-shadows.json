@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "light.woven-shadows",
+  "src": {
+    "effects/light/woven-shadows.ts": "087eae5646941644e8ec8ceb35769fbfdf6ecd34d1ad7b1480ccf0c469f9389f"
+  },
+  "kind": "lightcast",
+  "kind2": "shadow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "shadow"
+    ],
+    "c": [
+      "fire",
+      "ambient"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:16.816Z",
+  "passes": 1,
+  "note": "shadows, halo and flame are all lantern light",
+  "flags": [],
   "search": {
     "variants": {
       "pinShadows": {

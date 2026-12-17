@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "ambient.stall-breath",
+  "src": {
+    "effects/ambient/stall-breath.ts": "727f322bc2b1adb5cdfd815cbb2408122195ba326daf26a375f806e07a6ce0fe"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [
+    "stall"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke",
+      "ice"
+    ],
+    "c": [
+      "weather",
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:11.198Z",
+  "passes": 1,
+  "note": "aura, breath puffs, wisps and ice glints remain",
+  "flags": [],
   "search": {
     "variants": {
       "coldLight": {

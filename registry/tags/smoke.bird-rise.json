@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "smoke.bird-rise",
+  "src": {
+    "effects/smoke/bird-rise.ts": "38fcc16e3c8fa5012e610053a4a5ea4f4e12b14a163a8c4ee7c545ceb68bd821"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke",
+      "summon"
+    ],
+    "c": [
+      "death",
+      "ambient"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:16.754Z",
+  "passes": 1,
+  "note": "riseVeil, smokePlume, wingWisps, birdSmoke and ashMotes are all smoke",
+  "flags": [],
   "search": {
     "variants": {
       "faintGreyLight": {

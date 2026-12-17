@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "ambient.moths-around-light",
+  "src": {
+    "effects/ambient/moths-around-light.ts": "6ede0a7fc8e6d5815054dd1627ed4bc15db1e81bd72c8986daf58f7798fa36e9"
+  },
+  "kind": "flock",
+  "kind2": "fog",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:11.936Z",
+  "passes": 1,
+  "note": "no objects; mist, shine, beacon light and moths remain",
+  "flags": [],
   "search": {
     "variants": {
       "candleFlame": {

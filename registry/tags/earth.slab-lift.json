@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "earth.slab-lift",
+  "src": {
+    "effects/earth/slab-lift.ts": "bba8232e540bda92b519a1d74eb2f01982ce8143aacc9daa18d0727944189203"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [
+    "slabs"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth",
+      "impact"
+    ],
+    "c": [
+      "destruction"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:09.939Z",
+  "passes": 1,
+  "note": "ground shadows, dust puffs and stone chips remain",
+  "flags": [
+    "moving-matter:slabs"
+  ],
   "search": {
     "variants": {
       "heavySlab": {

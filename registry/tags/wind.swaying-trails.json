@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "wind.swaying-trails",
+  "src": {
+    "effects/wind/swaying-trails.ts": "c8c99e3d1957f2a90ecaa1a8d3445fefe23d44fa516bb526e8bf6edb51540c90"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind",
+      "trail"
+    ],
+    "c": [
+      "light",
+      "ambient"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:12.667Z",
+  "passes": 1,
+  "note": "all ribbons are glowing wind streamers",
+  "flags": []
+}

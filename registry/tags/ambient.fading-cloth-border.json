@@ -1,6 +1,32 @@
 {
   "v": 1,
   "id": "ambient.fading-cloth-border",
+  "src": {
+    "effects/ambient/fading-cloth-border.ts": "7ecbfb7397f99e544f7a8b6141a2c8bbf30bd948cad5049a128d761bdbc231f1"
+  },
+  "kind": "peel",
+  "kind2": null,
+  "objects": [
+    "top",
+    "left",
+    "bottom",
+    "right"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ui",
+      "transition"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:12.360Z",
+  "passes": 1,
+  "note": "all parts are the curling cloth border",
+  "flags": [],
   "search": {
     "variants": {
       "streetCurl": {

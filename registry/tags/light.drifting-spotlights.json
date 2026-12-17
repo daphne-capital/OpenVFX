@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "light.drifting-spotlights",
+  "src": {
+    "effects/light/drifting-spotlights.ts": "7731862eb8bc3f2780ed401f3662245d12586566a4642301c327e2e2c3179d06"
+  },
+  "kind": "lightcast",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "ambient"
+    ],
+    "c": [
+      "celebration"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:14.658Z",
+  "passes": 1,
+  "note": "shafts, floor pools and flares are all spotlights",
+  "flags": [],
   "search": {
     "variants": {
       "blueShadow": {

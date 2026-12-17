@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "heal.leather-mend",
+  "src": {
+    "effects/heal/leather-mend.ts": "7cd3fc6141b63a9723320bb9169a775b05c1119f88b9f13fb3e991432ef10710"
+  },
+  "kind": "rim",
+  "kind2": null,
+  "objects": [
+    "leather"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "heal",
+      "light"
+    ],
+    "c": [
+      "status"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:09.745Z",
+  "passes": 1,
+  "note": "closing split and bright flecks remain",
+  "flags": [],
   "search": {
     "variants": {
       "wall": {

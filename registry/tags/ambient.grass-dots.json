@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "ambient.grass-dots",
+  "src": {
+    "effects/ambient/grass-dots.ts": "434e9517c1c4479ffc0ae8e970a625c69656b7ec051144563b411d435126d595"
+  },
+  "kind": "glints",
+  "kind2": null,
+  "objects": [
+    "tallGrass",
+    "blades"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:11.606Z",
+  "passes": 1,
+  "note": "green dots and light ripples remain",
+  "flags": [],
   "search": {
     "variants": {
       "mapReady": {

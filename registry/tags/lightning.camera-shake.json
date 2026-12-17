@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "lightning.camera-shake",
+  "src": {
+    "effects/lightning/camera-shake.ts": "5052d06f570704dc604489407c91fda5ace7aefa687f4fc29697075c903bf8fc"
+  },
+  "kind": "jolt",
+  "kind2": "branch",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "lightning",
+      "screen"
+    ],
+    "c": [
+      "impact",
+      "energy"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:16.544Z",
+  "passes": 1,
+  "note": "glow, cameraFrame, tremorLines, shock, bolts and sparks are all the effect",
+  "flags": [],
   "search": {
     "variants": {
       "electricGlow": {

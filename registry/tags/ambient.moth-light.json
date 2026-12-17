@@ -1,6 +1,32 @@
 {
   "v": 1,
   "id": "ambient.moth-light",
+  "src": {
+    "effects/ambient/moth-light.ts": "dbdbbff0bf4c9ff7e5b0e60a80ea9efcfe7e9ced383da67f164a4ecbe78efe76"
+  },
+  "kind": "flock",
+  "kind2": null,
+  "objects": [
+    "lamp",
+    "grass"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:12.294Z",
+  "passes": 1,
+  "note": "light rays and circling moths remain",
+  "flags": [
+    "moving-matter:grass"
+  ],
   "search": {
     "variants": {
       "meadow": {

@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "ambient.crumb-suction",
+  "src": {
+    "effects/ambient/crumb-suction.ts": "36f7affbb5db11baaf9f1cb31e6e6cd8b27fb4f82cdd218db2e2d51ed7afaba1"
+  },
+  "kind": "vortex",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "pickup",
+      "wind"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:11.717Z",
+  "passes": 1,
+  "note": "no objects; grains, flakes and crust particles remain",
+  "flags": [],
   "search": {
     "variants": {
       "floatAndFall": {

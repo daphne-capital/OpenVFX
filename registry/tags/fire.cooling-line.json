@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "fire.cooling-line",
+  "src": {
+    "effects/fire/cooling-line.ts": "0feb98527f0826829e572be4555006461d029b36795f3c0b1b31cac8097914d3"
+  },
+  "kind": "rim",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire",
+      "destruction"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:09.057Z",
+  "passes": 1,
+  "note": "no objects; entire cooling seam is the effect",
+  "flags": [],
   "search": {
     "variants": {
       "moltenTip": {

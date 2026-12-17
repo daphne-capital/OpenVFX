@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "nature.petal-ripple",
+  "src": {
+    "effects/nature/petal-ripple.ts": "f91718043b0e94066b79be4f140eb3aa89b91ec96f7bc0af56e31740ab3c9af1"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [
+    "petals"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "nature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:16.706Z",
+  "passes": 1,
+  "note": "ripple and echo remain without the petals",
+  "flags": [],
   "search": {
     "variants": {
       "ash": {

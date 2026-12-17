@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "id": "nature.frond-wave",
+  "src": {
+    "effects/nature/frond-wave.ts": "0add886243f3994f3981cf5cb823fcd94446c3e7a0dd32b5bae26221c6cfd9f8"
+  },
+  "kind": "growth",
+  "kind2": null,
+  "objects": [
+    "stem",
+    "leaflets",
+    "veins"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "heal"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:16.055Z",
+  "passes": 1,
+  "note": "bud glow and pollen motes remain without the fern",
+  "flags": [
+    "moving-matter:stem",
+    "moving-matter:leaflets",
+    "moving-matter:veins"
+  ]
+}

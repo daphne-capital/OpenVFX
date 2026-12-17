@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "trail.finger-motion-blur",
+  "src": {
+    "effects/trail/finger-motion-blur.ts": "a4aaae89bd4d37a179d97e244cf9ca5e1846118feea12e238f3a058c84d19132"
+  },
+  "kind": "echo",
+  "kind2": "trail",
+  "objects": [
+    "finger",
+    "echoes"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "trail"
+    ],
+    "c": [
+      "dash"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:12.734Z",
+  "passes": 1,
+  "note": "filaments and smear streak remain without the finger",
+  "flags": [],
   "search": {
     "variants": {
       "motionBlur": {

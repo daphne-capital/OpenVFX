@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "earth.powder-handprints",
+  "src": {
+    "effects/earth/powder-handprints.ts": "d7d4a51760836c2c6b73f463799f8bd7c63ba5c5cab430921d32005a7c22bcd1"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth",
+      "ambient"
+    ],
+    "c": [
+      "footstep"
+    ]
+  },
+  "by": "text:gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:10.386Z",
+  "passes": 1,
+  "note": "no objects; powder prints, specks and dust remain",
+  "flags": [],
   "search": {
     "variants": {
       "whiteRing": {

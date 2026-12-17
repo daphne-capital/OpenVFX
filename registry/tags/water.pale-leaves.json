@@ -1,6 +1,32 @@
 {
   "v": 1,
   "id": "water.pale-leaves",
+  "src": {
+    "effects/water/pale-leaves.ts": "7e73c4e51214bd9aa9bb625df0329cfc5da3197e6d980c7fdcb5dde0fb233ced"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [
+    "leaves"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "nature"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:02:13.926Z",
+  "passes": 1,
+  "note": "split: leaves are the plant; glints and bubbles remain",
+  "flags": [
+    "split-shape:leaves:water-pale-leaves#paleLeaf",
+    "moving-matter:leaves"
+  ],
   "search": {
     "variants": {
       "paleGlints": {
