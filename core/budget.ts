@@ -38,6 +38,9 @@ export class Budget {
   private readonly target: number;
   private average = 0;
   private streak = 0;
+  private trial = 0;
+  private trialCost = 0;
+  private recovery = 45;
   level = 1;
   private readonly hits: ParticleSlots[] = [];
   private readonly background: ParticleSlots[] = [];
@@ -64,8 +67,19 @@ export class Budget {
     if (this.average > 1.05) this.streak = Math.max(0, this.streak) + 1;
     else if (this.average < 0.9) this.streak = Math.min(0, this.streak) - 1;
     else this.streak = 0;
-    if (this.streak >= 6 || this.streak <= -45) {
-      this.level = Math.max(0.25, Math.min(1, this.level + (this.streak > 0 ? -0.25 : 0.25)));
+    // A raise is a trial: if it quickly forces a drop, the low cost at the old level was not spare
+    // capacity. Back off retries until the load really drops, or the higher level proves sustainable.
+    if (this.trial > 0 && --this.trial === 0) this.recovery = 45;
+    if (this.average < this.trialCost * 0.85) this.recovery = 45;
+    if (this.level > 0.25 && this.streak >= 6) {
+      this.recovery = this.trial > 0 ? Math.min(2880, this.recovery * 4) : 45;
+      this.trial = 0;
+      this.level -= 0.25;
+      this.streak = 0;
+    } else if (this.level < 1 && this.streak <= -this.recovery) {
+      this.trialCost = this.average;
+      this.trial = 45;
+      this.level += 0.25;
       this.streak = 0;
     }
   }

@@ -135,7 +135,9 @@ if (!hit.alive) { /* No free effect slot, or the effect could not play. */ }
 - **`frameMs`** sets a target for the interval passed to `update(dt)` in seconds, not the cost of a GPU draw.
   Use elapsed frame time, not fixed physics steps, to adapt to slow devices. `core/budget.ts` averages those
   intervals with a weight of 1/8 for each new sample, capped at twice the target. Six consecutive averages above
-  105% of target lower `fx.budgetLevel` by 0.25; 45 below 90% raise it by 0.25. Between those thresholds it holds.
+  105% of target lower `fx.budgetLevel` by 0.25; 45 below 90% normally raise it by 0.25. If a raise forces a
+  drop within 45 updates, the next attempt needs four times as many fast frames (up to 2,880). A sustained
+  raise or a cost drop of more than 15% from the pre-raise average resets this wait.
   The level runs from 1 down to 0.25. It scales new and running particle layers after game, play and part density,
   without rewriting those settings. It scales the shared particle ceiling too, so a saturated player still does less
   work on slow frames. It stays at 1 without `frameMs`. Seeking or drawing twice doesn't change it.

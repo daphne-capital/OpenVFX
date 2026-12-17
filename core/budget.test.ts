@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import blizzard from '../effects/weather/blizzard.ts';
 import { glow, screenTint } from '../shapes/basic.ts';
 import { neon } from '../themes/index.ts';
 import { defineEffect } from './define.ts';
@@ -177,6 +178,31 @@ test('adaptive level scales running and new plays, not the game density; recover
   assert.equal(v.frame().markCount, 30);
   assert.equal(v.options.density, 0.5);
   assert.ok(h.alive);
+});
+
+test('frameMs settles under feedback from twelve dense blizzards and recovers when the load clears', (t) => {
+  const target = 16.7;
+  for (const ratio of [1.1, 1.4, 3]) {
+    const v = createVfx({ theme: neon, effects: [blizzard], budget: { frameMs: target } });
+    for (let i = 0; i < 12; i++) v.play(blizzard, { seed: 42 + i, offset: 3 + i * 0.25, params: { density: 2.2 } });
+    let dt = 1 / 60, cost = 0, changes = 0, late = 0;
+    for (let i = 0; i < 1200; i++) {
+      const previous = v.budgetLevel;
+      v.update(dt);
+      const marks = v.frame().markCount;
+      if (i === 0) cost = (ratio * target - 2) / marks;
+      dt = (2 + cost * marks) / 1000;
+      if (v.budgetLevel !== previous) {
+        changes++;
+        if (i >= 300) late++;
+      }
+    }
+    t.diagnostic(`${ratio}x: ${changes} changes, ${late} after settling, final level ${v.budgetLevel}`);
+    assert.ok(late <= 3);
+    assert.equal(v.budgetLevel, ratio === 1.1 ? 0.75 : ratio === 1.4 ? 0.5 : 0.25);
+    for (let i = 0; i < 180; i++) v.update(0.007);
+    assert.equal(v.budgetLevel, 1);
+  }
 });
 
 test('automatic quality also reduces work when the particle cap is already saturated', () => {
