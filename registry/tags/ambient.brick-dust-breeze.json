@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.brick-dust-breeze",
   "src": {
-    "effects/ambient/brick-dust-breeze.ts": "063f488d3941aa5f270a8afc2d44eff3fd34326d7a59cfc548a47fdcbce0c440"
+    "effects/ambient/brick-dust-breeze.ts": "cdb6538e2b9cf44406b38e1a8a65bb6bf142968eca399bc5a72cf0946a3c6cd6"
   },
   "kind": "motes",
   "kind2": null,
@@ -174,6 +174,16 @@
         "c": [
           "wind sweeping slate roof dust",
           "gravel dust gust on roof"
+        ]
+      },
+      "sleevePuff": {
+        "e": [
+          "yellow dust puff off sleeve",
+          "golden powder shaken from cuff",
+          "dusting off a sleeve"
+        ],
+        "c": [
+          "brush dust off clothing"
         ]
       }
     },

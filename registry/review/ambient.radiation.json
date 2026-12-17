@@ -1,17 +1,17 @@
 {
   "id": "ambient.radiation",
-  "author": "build-d-580",
+  "author": "build-d-999",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/radiation.ts": "e610c2e95199a272f756ccab9c412daa853678e3df68bd0b631d985a0bcf9200",
+    "effects/ambient/radiation.ts": "6593e3da6fdc6ed398513ae844e17a7b424b67ed3ce7588fa5de25de2e7e36a9",
     "shapes/ambient-cone.ts": "184eb1fd08247800fba78b46a74775b0db532228fe608674ba656560fa8aa92a",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "be5e53e2ac20d93f16f9020f33b78618c3271d96ef30b1121a187883fe9aebd6",
-  "at": "2026-12-17T09:55:12.829Z",
+  "at": "2026-12-17T12:52:32.682Z",
   "history": []
 }

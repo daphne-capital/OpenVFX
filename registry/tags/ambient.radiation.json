@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.radiation",
   "src": {
-    "effects/ambient/radiation.ts": "e610c2e95199a272f756ccab9c412daa853678e3df68bd0b631d985a0bcf9200"
+    "effects/ambient/radiation.ts": "6593e3da6fdc6ed398513ae844e17a7b424b67ed3ce7588fa5de25de2e7e36a9"
   },
   "kind": "trail",
   "kind2": "rings",
@@ -127,6 +127,17 @@
           "wisp trail in mist",
           "amber glow in haze",
           "light trail through fog"
+        ]
+      },
+      "flashlight": {
+        "e": [
+          "murky underwater flashlight",
+          "underwater flashlight beam",
+          "diver flashlight"
+        ],
+        "c": [
+          "murky water light beam",
+          "deep sea torch"
         ]
       }
     },

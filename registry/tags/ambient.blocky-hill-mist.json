@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.blocky-hill-mist",
   "src": {
-    "effects/ambient/blocky-hill-mist.ts": "d412f0a45244a2502cd2a600bd2b495b0e2e73282ff250c71ac0d511785ff59e"
+    "effects/ambient/blocky-hill-mist.ts": "ed3da189312b1a616aa93cc3bdb2e6e331ad30923ab06f2a9c8b53766c7cc75d"
   },
   "kind": "fog",
   "kind2": null,
@@ -169,10 +169,13 @@
       "stoneTowerFog": {
         "e": [
           "fog rising around stone towers",
-          "mist around twin towers"
+          "mist around twin towers",
+          "mist hanging between stone blocks",
+          "fog between stone towers"
         ],
         "c": [
-          "stone spires in fog"
+          "stone spires in fog",
+          "misty stone pillars"
         ]
       },
       "underlitFog": {
@@ -196,6 +199,15 @@
         "c": [
           "blood mist stone",
           "red fog rocks"
+        ]
+      },
+      "seaStoneSteps": {
+        "e": [
+          "stone steps emerging from sea",
+          "stone stairs rising from water"
+        ],
+        "c": [
+          "coastal steps in surf"
         ]
       }
     },

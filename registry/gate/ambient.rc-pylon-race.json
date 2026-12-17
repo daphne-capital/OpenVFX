@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/rc-pylon-race.ts": "42cc5f5c54d63ed296f5568377a852b0dd4acf85740da5ffe52360591c0b013d",
+    "effects/ambient/rc-pylon-race.ts": "ff55c7e6cfc596c82a641ce290e845b3fe930c5491fbc8c9d88f53c0cdecfe7a",
     "shapes/ambient-rc-pylon-race.ts": "e297f615e0640390d715911e2f4154c3206861f7550e81a8e7908f8b61d3492f"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 16,
@@ -39,14 +39,16 @@
       "racingRed",
       "driedFilm",
       "methanolFrost",
-      "coldMorningShimmer"
+      "coldMorningShimmer",
+      "gleamingWipeStreak"
     ],
     "variantReach": {
       "castorDawn": 1.523,
       "racingRed": 1.789,
       "driedFilm": 1.523,
       "methanolFrost": 1.523,
-      "coldMorningShimmer": 2.511
+      "coldMorningShimmer": 2.511,
+      "gleamingWipeStreak": 2.43
     },
     "closest": {
       "id": "ambient.runway-heat-mirage",

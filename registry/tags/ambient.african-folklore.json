@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.african-folklore",
   "src": {
-    "effects/ambient/african-folklore.ts": "b057addfec3df0cd257a271be569c163a736c85ecb8606490b23f53509412730"
+    "effects/ambient/african-folklore.ts": "8dcdb808f29745c4de2921107931af3f5422ceccb3d6bddfe593d4ba010ecfb6"
   },
   "kind": "cord",
   "kind2": null,
@@ -158,6 +158,17 @@
         "c": [
           "rope grip highlight",
           "glowing tether line"
+        ]
+      },
+      "electricBlueRope": {
+        "e": [
+          "shimmering blue electric ropes",
+          "twisting electric blue strands",
+          "sparkling blue energy cord"
+        ],
+        "c": [
+          "blue lightning tether",
+          "glowing braided cable"
         ]
       }
     },

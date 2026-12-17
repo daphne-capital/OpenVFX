@@ -142,6 +142,15 @@ export default defineEffect({
         dust: { size: 1.9, colors: ['#f59e0b', '#c26900', '#ffd000'] },
       },
     },
+    softWallLight: {
+      about: 'Soft warm-white light slowly creeps across a plain plaster wall with a gentle delayed glow.',
+      colors: ['#d8cbb8', '#524b44', '#f2e6d0'], glow: 0.85, speed: 0.7,
+      params: { bands: 3, washDepth: 0.2, sunAngle: 0.15, sunrise: 6, shadow: 0, flare: 0.3, dust: 0 },
+      parts: {
+        eaves: { off: true },
+        bloom: { size: 1.6, alpha: 0.55 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.romanian-traditions",
   "src": {
-    "effects/ambient/romanian-traditions.ts": "6a8a87a554bd83e036ccad008323a9016c454f54415c67c1cc08fed7aeb934ac"
+    "effects/ambient/romanian-traditions.ts": "c06ddef6110e12042301100060cf4c42fe81b2b93f2ee2adec0401030621d34c"
   },
   "kind": "wash",
   "kind2": null,
@@ -143,6 +143,17 @@
           "sunrise ambient golden light",
           "warm amber morning sheen",
           "watch end sunrise fade"
+        ]
+      },
+      "softWallLight": {
+        "e": [
+          "soft delayed light on wall",
+          "soft light on wall",
+          "delayed wall light"
+        ],
+        "c": [
+          "slow warm light on wall",
+          "gentle wall glow"
         ]
       }
     },

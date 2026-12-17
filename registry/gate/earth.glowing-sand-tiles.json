@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/glowing-sand-tiles.ts": "9df19927e570cf7a2411d65f0914a16334cba3295aafc2a0fcf1de7e57a54c9b",
+    "effects/earth/glowing-sand-tiles.ts": "4e3bbcbc3fc46c60bd260f38d8a53a3697e598e7984a40c265f9c862e0801a4a",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/glowing-sand-tiles.ts": "327b483f757975ce071749d6ae8123442b0787744059f88f9dfd1b548e730754",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 145,
@@ -40,13 +40,15 @@
       "fineSandDust",
       "ancientRelic",
       "sunlitMosaic",
-      "emberAsh"
+      "emberAsh",
+      "ultravioletSand"
     ],
     "variantReach": {
       "fineSandDust": 2.078,
       "ancientRelic": 2.072,
       "sunlitMosaic": 2.782,
-      "emberAsh": 2.072
+      "emberAsh": 2.072,
+      "ultravioletSand": 2.671
     },
     "closest": {
       "id": "ice.snow-volleyball-sprays",

@@ -1,15 +1,15 @@
 {
   "id": "ambient.rc-pylon-race",
-  "author": "build-d-587",
+  "author": "build-d-996",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/rc-pylon-race.ts": "42cc5f5c54d63ed296f5568377a852b0dd4acf85740da5ffe52360591c0b013d",
+    "effects/ambient/rc-pylon-race.ts": "ff55c7e6cfc596c82a641ce290e845b3fe930c5491fbc8c9d88f53c0cdecfe7a",
     "shapes/ambient-rc-pylon-race.ts": "e297f615e0640390d715911e2f4154c3206861f7550e81a8e7908f8b61d3492f"
   },
   "sheet": "aba22b87992da57186d49b4b1c948c0211708bdabb732e551e86ff0d315b2dbd",
-  "at": "2026-12-17T09:58:22.249Z",
+  "at": "2026-12-17T12:51:36.752Z",
   "history": []
 }

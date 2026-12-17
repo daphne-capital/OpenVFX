@@ -69,6 +69,17 @@ export default defineEffect({
       },
       density: 3, speed: 0.7, glow: 1.4,
     },
+    flashlight: {
+      about: 'A pale flashlight beam cutting through murky teal-green water filled with drifting silt and bubbles.',
+      colors: ['#e4f7d4', '#6fa896', '#b8e0c4', '#f8ffec'],
+      params: { angle: 19, length: 5.8, clarity: 0.9, dive: 2, slope: -12, glare: 1.45, specks: 3 },
+      parts: {
+        water: { colors: ['#1b574f', '#0d332e', '#3a7d70', '#6ca89a'], size: 1.5, brightness: 1.9 },
+        ring: { off: true },
+        specks: { size: 1.6, brightness: 1.2 },
+      },
+      density: 1.5, speed: 0.6, glow: 1.2,
+    },
   },
   build(fx) {
     const p = fx.p;

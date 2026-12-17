@@ -150,6 +150,18 @@ export default defineEffect({
         spider: { off: true },
       },
     },
+    electricBlueRope: {
+      about: 'Two electric blue strands twist into a rope with cyan sparks shimmering at the crossings.',
+      colors: ['#1044ff', '#0b3d91', '#008aff', '#32bcff'],
+      glow: 1.3,
+      speed: 1.25,
+      params: { length: 3.8, drop: 0.6, coil: 1.8, spin: 3, width: 1.8, glow: 1.5, sway: 0.9, glint: 1.6, motes: 22, spider: 0 },
+      parts: {
+        glints: { colors: ['#86eeff', '#0b3d91', '#008aff', '#b4faff'] },
+        rafter: { off: true },
+        spider: { off: true },
+      },
+    },
   },
   source: 'african-folklore/thread-paid-out',
   build(fx) {

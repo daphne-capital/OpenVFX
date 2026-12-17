@@ -288,6 +288,20 @@ export default defineEffect({
       glow: 1.15,
       density: 1.3,
     },
+    gleamingWipeStreak: {
+      about: 'Bright gleaming wipe streak and shimmering highlight arc sweeping across a smooth surface with crisp specular glints.',
+      colors: ['#dff4ff', '#6c98b8', '#ffffff'],
+      params: { oilSheen: 1.85, wipeSpread: 1.65, boxScale: 1.25, sunPasses: 2, vaporRate: 2, glintRate: 18 },
+      parts: {
+        toolbox: { off: true },
+        oilVapor: { off: true },
+        oilStreak: { offset: [0, 0.24], stretch: [1.35, 1.05] },
+        sheenArc: { offset: [0, 0.24], stretch: [1.25, 0.85] },
+        sunGlints: { offset: [0, 0.24], size: 0.85 },
+      },
+      speed: 1.15,
+      glow: 1.35,
+    },
   },
   build(fx) {
     buildRcFieldBox(fx, false);
