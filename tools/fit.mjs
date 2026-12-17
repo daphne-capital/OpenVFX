@@ -1,13 +1,16 @@
 #!/usr/bin/env node
-// node tools/fit.mjs measure <id>... | --all [--limit n] [--pictures] [--software]
+// node tools/fit.mjs measure (<id>... | --all (--limit n | --yes)) [--pictures] [--software]
 // node tools/fit.mjs check [<id> ...]
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { ROOT, effectFile, effectIds, isEffectId, recordText } from './lib/evidence.mjs';
-import { checkFit, fitFile, grades, inputs, problem, sheetOf, spread } from './lib/fit.mjs';
+import { workRoot } from './lib/workroot.mjs';
+import { checkFit, critic, fitFile, grades, inputs, problem, sheetOf, spread } from './lib/fit.mjs';
 
 async function measure(ids, options) {
+  const work = options.pictures && workRoot({ cwd: ROOT }).work;
+  if (options.pictures && !work) throw new Error('--pictures needs OPENVFX_WORK or git config openvfx.work');
   const { describeEffect } = await import('../core/index.ts');
   const { THEMES } = await import('../themes/index.ts');
   const { span } = await import('./lib/behave.mjs');
@@ -53,8 +56,9 @@ async function measure(ids, options) {
           const path = join(ROOT, fitFile(id));
           const old = existsSync(path) ? readFileSync(path, 'utf8') : null;
           if (old) {
-            const current = JSON.parse(old);
-            if (current?.by?.startsWith('critic:') && !problem(current, id)) { kept++; continue; }
+            let current;
+            try { current = JSON.parse(old); } catch { /* Replace malformed JSON only if its bytes stay unchanged. */ }
+            if (critic(current?.by) && !problem(current, id)) { kept++; continue; }
           }
           const { default: def } = await import(`../${effectFile(id)}`);
           if (def.id !== id) throw new Error(`source declares ${def.id}`);
@@ -69,7 +73,7 @@ async function measure(ids, options) {
           const why = problem(record, id);
           if (why) throw new Error(why);
           if (jpg) {
-            const sheet = sheetOf(ROOT, record);
+            const sheet = sheetOf(work, record);
             mkdirSync(dirname(sheet), { recursive: true });
             writeFileSync(sheet, Buffer.from(jpg.split(',')[1], 'base64'));
             console.log(sheet);
@@ -93,7 +97,7 @@ async function measure(ids, options) {
 
 async function main() {
   const { values, positionals: [cmd, ...args] } = parseArgs({ allowPositionals: true, options: {
-    all: { type: 'boolean' }, limit: { type: 'string' }, pictures: { type: 'boolean' }, software: { type: 'boolean' },
+    all: { type: 'boolean' }, yes: { type: 'boolean' }, limit: { type: 'string' }, pictures: { type: 'boolean' }, software: { type: 'boolean' },
   } });
   if (args.some((id) => !isEffectId(id))) throw new Error('expected effect ids (category.name)');
   if (cmd === 'check' && !Object.keys(values).length) {
@@ -102,8 +106,9 @@ async function main() {
     console.log(`${count} fit records, ${bad.length} problems`);
     return bad.length ? 1 : 0;
   }
-  if (cmd !== 'measure' || !!values.all === !!args.length || (values.limit !== undefined && !/^[1-9]\d*$/.test(values.limit))) {
-    console.error('usage: node tools/fit.mjs measure (<id> ... | --all) [--limit n] [--pictures] [--software] | check [<id> ...]');
+  if (cmd !== 'measure' || !!values.all === !!args.length || (values.yes && !values.all)
+    || (values.all && !values.limit && !values.yes) || (values.limit !== undefined && !/^[1-9]\d*$/.test(values.limit))) {
+    console.error('usage: node tools/fit.mjs measure (<id> ... [--limit n] | --all (--limit n | --yes)) [--pictures] [--software] | check [<id> ...]');
     return 2;
   }
   const ids = values.all ? spread(effectIds()) : [...new Set(args)];

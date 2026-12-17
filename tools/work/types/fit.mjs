@@ -7,6 +7,7 @@ export default {
   example: true, // The planner's explicit-only switch: no jobs without --types fit.
 
   plan(ctx) {
+    if (!ctx.work) return [];
     const known = ctx.known('fit');
     const jobs = [];
     for (const { id: effect } of ctx.effects()) {
@@ -14,7 +15,7 @@ export default {
       if (r?.by !== 'measure' || problem(r, effect, ctx.root)) continue;
       const key = fingerprint(r);
       const id = `fit-${effect}-${key}`;
-      const look = sheetOf(ctx.root, r);
+      const look = sheetOf(ctx.work, r);
       if (known.has(id) || !existsSync(look)) continue;
       const rec = ctx.readJson(`registry/effects/${effect}.json`);
       const priority = r.fit.look || Object.values(r.fit).some((pair) => Object.values(pair).includes('c')) ? 1 : 0;

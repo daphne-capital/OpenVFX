@@ -12,7 +12,7 @@ export const fitFile = (id) => `registry/fit/${id}.json`;
 const rolesFile = (id) => `registry/roles/${id}.json`;
 export const critic = (by) => typeof by === 'string' && /^critic:[\w.-]{1,64}$/.test(by);
 export const fingerprint = (r) => sha256(JSON.stringify([r.src, r.metrics, r.fit])).slice(0, 20);
-export const sheetOf = (root, r) => join(root, '.work', 'context-fit', `${r.id}.${fingerprint(r)}.look.jpg`);
+export const sheetOf = (work, r) => join(work, 'context-fit', `${r.id}.${fingerprint(r)}.look.jpg`);
 
 // Round-robin by category, starting near the middle of each sorted list. The first 40 and first 100 are nested samples.
 export function spread(ids) {

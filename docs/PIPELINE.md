@@ -123,10 +123,12 @@ node tools/fit.mjs check
 ```
 
 `measure` writes one optional source record per effect. `--all` visits categories in turn, starting in the middle
-of each sorted list; omit `--limit` for the entire library. It uses one headless browser at a time, in batches of
-25. `--software` selects software rendering. The raw numbers can vary between GPU and software
+of each sorted list. Supply `--limit n` to sample or explicitly confirm the entire library with `--all --yes`.
+It uses one headless browser at a time, in batches of 25. A batch that fails to build or load is retried one effect
+at a time. `--software` selects software rendering. The raw numbers can vary between GPU and software
 renderers; grades are generally stable. `--pictures` also saves small `.look.jpg` grids under
-`.work/context-fit/`. The tool keeps current critic grades. `check` (optionally followed by ids) rejects malformed
+`context-fit/` in the work folder (`OPENVFX_WORK` or `git config openvfx.work`). The tool keeps current critic
+grades and replaces malformed JSON on re-measurement. `check` (optionally followed by ids) rejects malformed
 records, stale sources and measured grades that disagree with their numbers. `node tools/registry.mjs --verify`
 only warns about those problems. Missing records are fine. Re-measure a stale record; rebuilding the registry does not renew it.
 

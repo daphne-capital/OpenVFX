@@ -33,7 +33,7 @@ function fixture(t) {
   const metrics = readings();
   const record = { v: 1, id, src, fit: grades(metrics), by: 'measure', metrics };
   const ctx = {
-    root, effects: () => [{ id, file }], known: () => new Set(),
+    root, work: join(root, 'work'), effects: () => [{ id, file }], known: () => new Set(),
     readJson: (path) => existsSync(join(root, path)) ? JSON.parse(readFileSync(join(root, path), 'utf8')) : null,
   };
   return { root, id, file, save, ctx, record };
@@ -95,7 +95,7 @@ test('screen-only rows omit spatial and timing grades, including in picture judg
   assert.match(problem({ ...r, fit: full }, id, root), /grades/);
   assert.match(problem({ ...r, metrics: { dark, light, slow: readings().slow } }, id, root), /metrics/);
   save(fitFile(id), r);
-  const sheet = sheetOf(root, r);
+  const sheet = sheetOf(ctx.work, r);
   mkdirSync(dirname(sheet), { recursive: true });
   writeFileSync(sheet, 'fixture');
   const [job] = fit.plan(ctx);
@@ -155,7 +155,7 @@ test('explicit-only fit jobs need the exact grid, accept only grades and cannot 
   save(fitFile(id), r);
   assert.equal(fit.example, true);
   assert.deepEqual(fit.plan(ctx), []);
-  const path = sheetOf(root, r);
+  const path = sheetOf(ctx.work, r);
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, 'fixture');
   const [job] = fit.plan(ctx);
@@ -196,15 +196,22 @@ test('a build error or a browser load error isolates only that id and still prin
   }
   save(effectFile('impact.syntax'), 'export default { broken: ;');
   save(effectFile('impact.load'), 'if (typeof window !== "undefined") throw new Error("fixture load failure"); export default {};');
+  const unbounded = spawnSync(process.execPath, ['tools/fit.mjs', 'measure', '--all'], { cwd: root, encoding: 'utf8' });
+  assert.equal(unbounded.status, 2, unbounded.stderr);
+  assert.match(unbounded.stderr, /--limit n .*--yes/);
   for (const [id, why] of [['impact.syntax', /Build failed/], ['impact.load', /fixture load failure/]]) {
-    const result = spawnSync(process.execPath, ['tools/fit.mjs', 'measure', id, 'impact.hit-spark', '--software'], {
-      cwd: root, encoding: 'utf8',
+    save(fitFile('impact.hit-spark'), id === 'impact.syntax' ? '{bad' : { by: 42 });
+    const result = spawnSync(process.execPath, ['tools/fit.mjs', 'measure', id, 'impact.hit-spark', '--software', '--pictures'], {
+      cwd: root, encoding: 'utf8', env: { ...process.env, OPENVFX_WORK: ctx.work },
     });
     assert.equal(result.status, 1, result.stderr);
     assert.ok(result.stderr.includes(id + ':'), result.stderr);
     assert.match(result.stderr, why);
     assert.match(result.stdout, /1 measured, 0 critic records kept, 1 failed in/);
-    assert.equal(problem(ctx.readJson(fitFile('impact.hit-spark')), 'impact.hit-spark', root), '');
+    const measured = ctx.readJson(fitFile('impact.hit-spark'));
+    assert.equal(problem(measured, 'impact.hit-spark', root), '');
+    assert.ok(existsSync(sheetOf(ctx.work, measured)));
+    assert.equal(existsSync(join(root, '.work', 'context-fit')), false);
     assert.equal(ctx.readJson(fitFile(id)), null);
     rmSync(join(root, fitFile('impact.hit-spark')));
   }
