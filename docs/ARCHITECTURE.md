@@ -147,8 +147,11 @@ if (!hit.alive) { /* No free effect slot, or the effect could not play. */ }
   work on slow frames. It stays at 1 without `frameMs`. Seeking or drawing twice doesn't change it.
 - **`brightness`** limits a frame-wide estimate of stacked light. Add each visible scene light's intensity (with
   `lights: true`) and `alpha × additive share` for each mark, shape and ribbon segment. Above the limit, the player
-  multiplies light intensities and the alpha of items with an additive share by `limit / total`. Plain items stay
-  unchanged. This measures submitted light, not the colour, area or overlap of pixels. It does not replace `flashSafe`.
+  scales light intensities and additive alpha by `gain = limit / total`. On a mixed item the ordinary coverage
+  fades more gently, by `sqrt(gain)`. Fully plain items stay unchanged. This measures submissions, not pixel
+  colour, area or overlap. In particular, 2D light passes take a per-channel maximum rather than adding lights
+  together. Lower additive alpha can still switch bloom off abruptly at a renderer's bright-pass threshold.
+  The budget does not replace `flashSafe`.
 
 Counts round down. Zero allows no marks, live plays or additive light respectively. Negative and non-finite limits
 are ignored, as is a zero `frameMs`. Run `node tools/budget-bench.mjs` to compare CPU time and mark counts for

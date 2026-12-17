@@ -347,6 +347,32 @@ test('twenty stacked effects share one continuous light gain; plain marks and fl
   assert.equal(f.lights[0]!.intensity, 0);
 });
 
+test('mixed light fades its additive share faster than its ordinary coverage without exceeding the cap', () => {
+  const mixed = probe((fx) => {
+    fx.sprites({ ...grains, count: 1, glow: 0.5 });
+    fx.shape(glow, { size: 1, color: 'primary', glow: 0.5 });
+    fx.ribbon({ path: (s) => [s, 0], segments: 2, width: 0.1, glow: 0.5, color: 'primary' });
+    fx.light({ color: 'primary', intensity: 2, radius: 1 });
+  });
+  for (const gain of [1, 0.9, 0.25, 0.01, 0]) {
+    const v = createVfx({ effects: [mixed], theme: { ...neon, glow: 1 }, lights: true, budget: { brightness: 4 * gain } });
+    v.play(mixed);
+    const check = (alpha: number, add: number) => {
+      near(alpha * add, 0.5 * gain);
+      near(alpha * (1 - add), 0.5 * Math.sqrt(gain));
+    };
+    for (let repeat = 0; repeat < 2; repeat++) {
+      const f = v.frame();
+      near(f.lights[0]!.intensity, 2 * gain);
+      check(f.marks[15]!, f.marks[16]!);
+      for (let i = 0; i < f.vertCount * RIBBON_FLOATS; i += RIBBON_FLOATS) check(f.verts[i + 11]!, f.verts[i + 3]!);
+      const shape = f.items.find((item) => item.kind === 'shape');
+      assert.ok(shape);
+      check(shape.t[3], shape.add);
+    }
+  }
+});
+
 test('without a budget, an empty budget or generous limits produce identical frame bytes and events', () => {
   function snapshot(budget?: VfxOptions['budget']) {
     const v = player(budget);

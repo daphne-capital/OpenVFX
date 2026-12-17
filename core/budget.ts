@@ -256,14 +256,25 @@ export class Budget {
     }
     if (total <= this.brightness) return frame;
     const gain = this.brightness / total;
+    // The usual blend splits alpha between ordinary coverage and added light. Fade the coverage
+    // more slowly, but recombine so alpha * add still falls by exactly the requested gain.
+    const coverage = Math.sqrt(gain);
+    const scale = (add: number) => add >= 1 ? gain : add * gain + (1 - add) * coverage;
+    const fade = (data: Float32Array, alpha: number, share: number) => {
+      const add = data[share]!;
+      if (!(add > 0)) return;
+      const factor = scale(add);
+      data[alpha] = data[alpha]! * factor;
+      data[share] = factor > 0 ? add * gain / factor : 0;
+    };
     for (const light of lights) light.intensity *= gain;
-    for (const item of items) if (item.kind === 'shape' && item.add > 0) item.t[3] *= gain;
-    for (let i = 0; i < frame.markCount * MARK_FLOATS; i += MARK_FLOATS) {
-      if (marks[i + 16]! > 0) marks[i + 15] = marks[i + 15]! * gain;
+    for (const item of items) if (item.kind === 'shape' && item.add > 0) {
+      const factor = scale(item.add);
+      item.t[3] *= factor;
+      item.add = factor > 0 ? item.add * gain / factor : 0;
     }
-    for (let i = 0; i < frame.vertCount * RIBBON_FLOATS; i += RIBBON_FLOATS) {
-      if (verts[i + 3]! > 0) verts[i + 11] = verts[i + 11]! * gain;
-    }
+    for (let i = 0; i < frame.markCount * MARK_FLOATS; i += MARK_FLOATS) fade(marks, i + 15, i + 16);
+    for (let i = 0; i < frame.vertCount * RIBBON_FLOATS; i += RIBBON_FLOATS) fade(verts, i + 11, i + 3);
     return frame;
   }
 }
