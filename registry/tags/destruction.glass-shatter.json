@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.glass-shatter",
   "src": {
-    "effects/destruction/glass-shatter.ts": "e4446c321b0e64ffb8a3e66821127f6261fd3f2af4f8222b6eff8e4eea459258"
+    "effects/destruction/glass-shatter.ts": "7f22294c4da61e2355d36456e2f3a87b9efc0046ac1995653d6a0a4547edd1ce"
   },
   "kind": "debris",
   "kind2": "branch",
@@ -137,6 +137,17 @@
         ],
         "c": [
           "wax chips scattering on floor"
+        ]
+      },
+      "floatingGlass": {
+        "e": [
+          "floating glass pieces flickering",
+          "glinting glass shards in midair",
+          "suspended glass fragments"
+        ],
+        "c": [
+          "floating mirror shards",
+          "twinkling crystal chips"
         ]
       }
     },

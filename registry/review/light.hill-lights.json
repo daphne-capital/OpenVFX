@@ -1,0 +1,15 @@
+{
+  "id": "light.hill-lights",
+  "author": "astra-build-1837",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/hill-lights.ts": "6b8b29586969965f067d03bc362b350c241ebfd5aa6b2e85a1585493187106fd",
+    "shapes/light-hill-lights.ts": "513c20d62a42b116fd25dacde888a68fc15e13f1789694d00c7ea3e971f0f9ac"
+  },
+  "sheet": "d05e84ab5c8bff7607ffdb5e61966be4db63394584493cc2f02688eea46d90e5",
+  "at": "2026-12-17T19:00:39.154Z",
+  "history": []
+}

@@ -378,6 +378,17 @@ export default defineEffect({
       parts: { counter: { off: true }, clickRings: { size: 0.77 } },
       speed: 0.85,
     },
+    coinStackFlash: {
+      about: 'Bright rings flash up a stack of eight gold coins as each coin lands.',
+      colors: ['#ee9c12', '#702a04', '#fffbd4'],
+      speed: 1.55,
+      glow: 0.37,
+      params: {
+        stackHeight: 8, dropGap: 0.2, discRadius: 0.74, discThickness: 0.2,
+        stackWobble: 0, dustCount: 0, motes: 10, stampGlow: 1.6,
+      },
+      parts: { counter: { off: true }, clickRings: { size: 0.9 } },
+    },
     jadeMerchant: {
       about: 'Compact carved jade-green market counters clicking briskly into a neat five-disc stack under warm lamplight.',
       colors: ['#4da885', '#1d4d3e', '#d6ffea'],

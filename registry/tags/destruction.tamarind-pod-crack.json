@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.tamarind-pod-crack",
   "src": {
-    "effects/destruction/tamarind-pod-crack.ts": "dbec7286687167a8ced70148807c85099db179e77967c3d28edf6f9c355b5c1b"
+    "effects/destruction/tamarind-pod-crack.ts": "ed28347f266189d2e0c8314d0e5798e2f439ac22dac567754aa056dca006383a"
   },
   "kind": "branch",
   "kind2": "debris",
@@ -153,6 +153,17 @@
         "c": [
           "golden reward burst",
           "cracking a nut"
+        ]
+      },
+      "seedSpill": {
+        "e": [
+          "cracking pod spilling seeds",
+          "seed pod splits open",
+          "seeds falling from pod"
+        ],
+        "c": [
+          "peas popping out",
+          "green husk bursting"
         ]
       }
     },

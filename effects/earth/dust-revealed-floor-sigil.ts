@@ -333,6 +333,21 @@ export default defineEffect({
       colors: ['#4be8b8', '#1b2f3d', '#caff8a'],
       params: { driftAngle: -0.68, floorRadius: 1.85, sigilGlow: 1.4, dustCount: 36, hazeCount: 22 },
     },
+    goldFloorHaze: {
+      about: 'A low haze of gold dust drifts across dark wooden floorboards as bright grains settle.',
+      colors: ['#ffd653', '#e2a335', '#fff094'],
+      speed: 0.78,
+      density: 1.55,
+      glow: 0.7,
+      params: { dustFineness: 0.7, settleSpeed: 0.75, driftAngle: 0.12, floorRadius: 1.8, dustCount: 50, hazeCount: 32 },
+      parts: {
+        floorBoards: { colors: ['#926138', '#302024', '#d3a057'] },
+        dustFilm: { off: true },
+        sigilArcs: { off: true },
+        dustHaze: { size: 2.65, stretch: [1.12, 1.06], offset: [0, -0.88], speed: 0.68, brightness: 0.72 },
+        siftedDust: { size: 1.05, offset: [0, -1.2], speed: 0.8 },
+      },
+    },
     sweetPowderHaze: {
       about: 'A drifting veil of sweet powdered sugar: soft pastel cream-and-rose powder haze and fine sparkling grains falling gently through the air.',
       colors: ['#ffe0ec', '#f8cfb4', '#fff4d6'],

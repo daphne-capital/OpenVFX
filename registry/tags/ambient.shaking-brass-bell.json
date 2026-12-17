@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.shaking-brass-bell",
+  "search": {
+    "variants": {
+      "hollowWood": {
+        "e": [
+          "hollow wood bell shaking dust",
+          "wooden bell shedding sawdust"
+        ],
+        "c": [
+          "dusty wooden chime"
+        ]
+      }
+    }
+  }
+}

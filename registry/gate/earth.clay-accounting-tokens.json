@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/clay-accounting-tokens.ts": "043e91715d1d2a07270d13f0080fccafc370343b76f8cca173ab34865d3b31e2",
+    "effects/earth/clay-accounting-tokens.ts": "5397213f93d499f08181300dd4f23e357998efb83fa13dfac98fd6496a72b79b",
     "shapes/earth-clay-accounting-tokens.ts": "611f4679546114e165fa1fec76f8d71f5b32e39188b8842060fee5bfb82a7898"
   },
   "core": "6c72e12c8",
@@ -38,6 +38,7 @@
       "obsidianLedger",
       "wetMudPair",
       "coinDropFlash",
+      "coinStackFlash",
       "jadeMerchant"
     ],
     "variantReach": {
@@ -46,6 +47,7 @@
       "obsidianLedger": 2.413,
       "wetMudPair": 2.088,
       "coinDropFlash": 2.443,
+      "coinStackFlash": 2.265,
       "jadeMerchant": 1.821
     },
     "closest": {

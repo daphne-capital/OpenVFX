@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.dust-bowl",
   "src": {
-    "effects/earth/dust-bowl.ts": "29376db1dc98c0af7104b962fb1c59c80d14884693b1b397226dc011640eb163"
+    "effects/earth/dust-bowl.ts": "1bd7fc7defda7315b37c64318c23b890b69ac9ca588102d9813ff9797b9d67d3"
   },
   "kind": "fog",
   "kind2": "wash",
@@ -131,6 +131,17 @@
           "clean storm wave only",
           "sunless fenceless dust front",
           "plain advancing dust"
+        ]
+      },
+      "clearingHaze": {
+        "e": [
+          "advancing wall of clearing haze",
+          "mist bank sweeping left",
+          "clearing fog front"
+        ],
+        "c": [
+          "haze rolling away",
+          "pale blue mist wall"
         ]
       }
     },

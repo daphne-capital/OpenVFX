@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.grass-herd",
+  "search": {
+    "variants": {
+      "swayingGiants": {
+        "e": [
+          "swaying tall animal silhouettes",
+          "giraffes swaying at sunset"
+        ],
+        "c": [
+          "savanna wildlife silhouettes"
+        ]
+      }
+    }
+  }
+}

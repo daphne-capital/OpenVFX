@@ -334,6 +334,21 @@ export default defineEffect({
       glow: 0.24,
       speed: 1.18,
     },
+    cableShimmer: {
+      about: 'A slack steel cable pulls tight with a blue-white glint at the point of tension.',
+      colors: ['#407fbb', '#587fa3', '#85d9ff', '#f4fcff'],
+      params: { ropeLength: 3.1, ropeSlack: 1.8, planeScale: 0.68, taxiRoll: 1, ropeWidth: 1.65, snapForce: 0.65, dustCount: 0 },
+      parts: {
+        lightAircraft: { off: true },
+        grassStrip: { off: true },
+        sunsetLight: { off: true },
+        groundDust: { off: true },
+        towRope: { colors: ['#315779', '#305780', '#358ac0', '#69bbde'], size: 1.65 },
+        snapGlint: { size: 1.35 },
+      },
+      glow: 1.1,
+      speed: 1.1,
+    },
   },
   build(fx) {
     buildTow(fx, false);

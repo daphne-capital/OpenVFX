@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.crack-spread",
   "src": {
-    "effects/destruction/crack-spread.ts": "ab6c588b1a0a0bc78a4be69f0e2b88dc3e74f48ecbc98e9461d807bedb7126da"
+    "effects/destruction/crack-spread.ts": "6d0724a4fe6a644eb8e599be1aa45100eee5846e733dc373ffe9d4da0f869b14"
   },
   "kind": "branch",
   "kind2": null,
@@ -129,6 +129,17 @@
         "c": [
           "sky rift",
           "branching dark fractures"
+        ]
+      },
+      "scoredSeams": {
+        "e": [
+          "scored surface lines closing",
+          "score marks sealing shut",
+          "surface cuts closing"
+        ],
+        "c": [
+          "grooves narrowing to hairlines",
+          "radial seams healing"
         ]
       }
     },

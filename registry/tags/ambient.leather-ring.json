@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.leather-ring",
+  "search": {
+    "variants": {
+      "darkSoil": {
+        "e": [
+          "dark rotating ring on soil",
+          "black spinning ring on dirt"
+        ],
+        "c": [
+          "leather ring on earth"
+        ]
+      }
+    }
+  }
+}

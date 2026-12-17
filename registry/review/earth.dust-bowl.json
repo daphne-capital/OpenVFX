@@ -1,16 +1,16 @@
 {
   "id": "earth.dust-bowl",
-  "author": "sonnet-128",
+  "author": "astra-build-1899",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/earth/dust-bowl.ts": "29376db1dc98c0af7104b962fb1c59c80d14884693b1b397226dc011640eb163",
+    "effects/earth/dust-bowl.ts": "1bd7fc7defda7315b37c64318c23b890b69ac9ca588102d9813ff9797b9d67d3",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/earth-dust-wall.ts": "206204fea7d917d254e1cffb32b40d17b2b1add545541d67edf2b1f7a90de38e"
   },
   "sheet": "a93b51b5ce9bad18b28da97ef6e068392a71c7560c24a16d60bbbe05cac2691d",
-  "at": "2026-12-15T18:43:02.880Z",
+  "at": "2026-12-17T19:21:18.301Z",
   "history": []
 }

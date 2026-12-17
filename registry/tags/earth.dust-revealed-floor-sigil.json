@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.dust-revealed-floor-sigil",
   "src": {
-    "effects/earth/dust-revealed-floor-sigil.ts": "f83457fa856c0e57d63f2ee194c60fd5f512f4e747c5a035917fa9c48b83df69"
+    "effects/earth/dust-revealed-floor-sigil.ts": "0aaa0c240257b4b3a38b2a6881e34d0117af93f501e68b871f3e05931752bdff"
   },
   "kind": "creep",
   "kind2": "lightcast",
@@ -146,6 +146,17 @@
           "bakery sugar dust fall",
           "soft pink vanilla haze",
           "warm cinnamon sugar cloud"
+        ]
+      },
+      "goldFloorHaze": {
+        "e": [
+          "gold dust haze on floor",
+          "golden dust over floorboards",
+          "low gold powder cloud"
+        ],
+        "c": [
+          "glitter settling on wood",
+          "sunlit dust near ground"
         ]
       }
     },

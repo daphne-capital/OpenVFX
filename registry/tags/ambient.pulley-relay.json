@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.pulley-relay",
+  "search": {
+    "variants": {
+      "trailingRow": {
+        "e": [
+          "trailing row bending at turns",
+          "rollers following a bend"
+        ],
+        "c": [
+          "flexible track"
+        ]
+      }
+    }
+  }
+}

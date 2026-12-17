@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "earth.sand-groove-sunset",
+  "search": {
+    "variants": {
+      "catchingLight": {
+        "e": [
+          "sand grooves catching light",
+          "sunlit sand ripples"
+        ],
+        "c": [
+          "grazing light on dunes"
+        ]
+      }
+    }
+  }
+}

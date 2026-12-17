@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.cloth-off-stone",
   "src": {
-    "effects/earth/cloth-off-stone.ts": "c9e63b00c25fe99578bab381f1fa5184cb582e031f8518b295e09ec2441afe89"
+    "effects/earth/cloth-off-stone.ts": "391643968751660c7e28c5af6f3e22900e5a195e7b8028bb97e647921842a577"
   },
   "kind": "peel",
   "kind2": "grains",
@@ -208,6 +208,17 @@
         "c": [
           "lines fading on rock",
           "chalk trails on stone"
+        ]
+      },
+      "fineDustDrift": {
+        "e": [
+          "fine pale dust drifting off",
+          "pale powder drifting down",
+          "fine dust settling"
+        ],
+        "c": [
+          "chalk dust falling away",
+          "soft dust shedding"
         ]
       }
     },

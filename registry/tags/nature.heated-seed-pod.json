@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "nature.heated-seed-pod",
+  "search": {
+    "variants": {
+      "fallingPod": {
+        "e": [
+          "spinning seed pod falling",
+          "tumbling seed capsule"
+        ],
+        "c": [
+          "falling seed pod"
+        ]
+      }
+    }
+  }
+}

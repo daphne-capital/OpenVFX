@@ -42,6 +42,19 @@ export default defineEffect({
       about: 'A small frozen stone fractures quickly into a spray of fine splinters.',
       colors: ['#59dbff', '#394da0', '#bbfff8'], params: { radius: 1.04, chunks: 32, delay: 0.3, heft: 0.11, seam: 0.023 },
     },
+    heavySnow: {
+      about: 'A slab of packed snow breaks into heavy falling chunks and a spray of powder.',
+      colors: ['#e1f2ff', '#adc9df', '#ffffff', '#f4fbff'],
+      glow: 0, gravity: 1.75,
+      params: { radius: 1.55, gauge: 0.24, delay: 0.3, seam: 0.018, chunks: 24, heft: 0.1, kick: 1.6, sparks: 26 },
+      parts: {
+        stone: { stretch: [1.05, 0.86], brightness: 1.32, colors: ['#e6f7ff', '#d7edff', '#ffffff'] },
+        cracks: { off: true },
+        rubble: { size: 0.65, density: 1.6 },
+        sparks: { size: 3, delay: 0.11, stretch: [1, 0.72], colors: ['#e0f0ff', '#b3d5ee', '#ffffff'] },
+        grit: { size: 1.7, density: 1.5 },
+      },
+    },
     rainbowBloom: {
       about: 'Rainbow light spreads through a dark rock and spills outward in glowing motes.',
       colors: ['#6723ff', '#36334c', '#19aaff', '#49ffed'],

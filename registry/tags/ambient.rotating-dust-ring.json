@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.rotating-dust-ring",
+  "search": {
+    "variants": {
+      "festival": {
+        "e": [
+          "rotating illuminated festival ring",
+          "spinning carnival lights"
+        ],
+        "c": [
+          "circle of festive bulbs"
+        ]
+      }
+    }
+  }
+}

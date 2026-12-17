@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.dissonant-fissure-crack",
   "src": {
-    "effects/earth/dissonant-fissure-crack.ts": "352327aaa7426e514a5f4928a62d7b07c2fbc4cf3e2b782e4224906899953e78"
+    "effects/earth/dissonant-fissure-crack.ts": "65769016c1a61e43cdeec71b248ddde6774a32db06af8ba444fb03639636dfdf"
   },
   "kind": "other",
   "kind2": null,
@@ -123,6 +123,17 @@
           "wide shaking rock crack",
           "flying basalt debris",
           "intense tremor rupture"
+        ]
+      },
+      "valleySeam": {
+        "e": [
+          "glowing stone line down valley",
+          "turquoise seam in stone",
+          "glowing valley floor fissure"
+        ],
+        "c": [
+          "luminous fault line",
+          "light between stone banks"
         ]
       }
     },

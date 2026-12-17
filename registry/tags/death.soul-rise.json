@@ -2,7 +2,7 @@
   "v": 1,
   "id": "death.soul-rise",
   "src": {
-    "effects/death/soul-rise.ts": "0ad5ac2db346b19c66faef2893ef49c02299d8f15a8c522cf8db055a02fb689b"
+    "effects/death/soul-rise.ts": "722f11c5a7db8cdb207d7ba16d3c7911003945f3ae26e137f3e1a442ef1137a4"
   },
   "kind": "vapour",
   "kind2": "glow",
@@ -150,6 +150,17 @@
         "c": [
           "golden wisp trailing thread",
           "rising candle flame"
+        ]
+      },
+      "gildedMist": {
+        "e": [
+          "swaying mist gold to violet",
+          "golden mist turning violet",
+          "swaying purple gold vapor"
+        ],
+        "c": [
+          "drifting magical haze",
+          "rising two tone fog"
         ]
       }
     },

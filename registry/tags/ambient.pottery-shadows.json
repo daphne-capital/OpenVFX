@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.pottery-shadows",
+  "search": {
+    "variants": {
+      "shelfFade": {
+        "e": [
+          "soft shadow fading on shelf",
+          "shelf shade fading away"
+        ],
+        "c": [
+          "soft shade on wooden ledge"
+        ]
+      }
+    }
+  }
+}

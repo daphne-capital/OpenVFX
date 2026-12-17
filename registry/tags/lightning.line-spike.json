@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "lightning.line-spike",
+  "search": {
+    "variants": {
+      "sand": {
+        "e": [
+          "sharp dust spike with sand",
+          "sand spike eruption"
+        ],
+        "c": [
+          "desert ground strike"
+        ]
+      }
+    }
+  }
+}

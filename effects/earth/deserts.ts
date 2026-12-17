@@ -114,6 +114,18 @@ export default defineEffect({
     white: { about: 'Gypsum white sand: a pale, cool dune with fine grains.', colors: ['#f4f1e8', '#9aa4b8', '#ffffff'], params: { grainSize: 0.7, haze: 6 } },
     storm: { about: 'A sandstorm: fast, with big wind-blown grains and thick dust.', speed: 1.3, params: { crestSpeed: 1.8, hops: 36, haze: 9, spill: 44 } },
     mini: { about: 'A small tan dune: short and low, with a thin trickle.', colors: ['#c9a05a', '#6b4a22', '#fff0b8'], params: { width: 1.7, slipHeight: 0.8, spill: 8, hops: 6 } },
+    grainStorm: {
+      about: 'Bands of windblown sand shift through a low cloud of dust.',
+      colors: ['#ba8149', '#75472e', '#ffe3a0'],
+      speed: 1.35, density: 3, intensity: 2, glow: 0.2,
+      params: { width: 3.2, slipHeight: 1.1, crestSpeed: 2, grainSize: 1, hops: 40, spill: 50, haze: 10 },
+      parts: {
+        dune: { off: true }, glint: { off: true }, light: { off: true },
+        grains: { offset: [-0.15, -0.1], size: 1.25 },
+        cascade: { rotation: 1.3, stretch: [1, 2.8], offset: [1.35, -0.6], size: 0.45, alpha: 0.38 },
+        haze: { colors: ['#99683e', '#ddb77d'], stretch: [3, 2.4], offset: [-3.45, -1.8], alpha: 0.28 },
+      },
+    },
     sunStreaks: {
       about: 'A smooth desert ridge swept by bright golden light streaks along its slope and crest.',
       colors: ['#d69952', '#522c14', '#fff6cc'],

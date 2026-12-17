@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.cooling-ember-cracks",
   "src": {
-    "effects/earth/cooling-ember-cracks.ts": "4a72d5f109c46ff4082e3ce58086059b2ed1a96e1f173ec05e6e3455ea3f8175"
+    "effects/earth/cooling-ember-cracks.ts": "ea909872176e4ae723a391ef7e09cfc53e88b95f875b66de8c1bf5a89c064e8e"
   },
   "kind": "branch",
   "kind2": null,
@@ -89,6 +89,18 @@
         ],
         "c": [
           "oily stone shimmer"
+        ]
+      },
+      "coolingWax": {
+        "e": [
+          "melting wax cooling with cracks",
+          "cracking candle wax",
+          "melted beeswax hardening",
+          "cooling wax puddle"
+        ],
+        "c": [
+          "honey colored cracks",
+          "wax setting on ground"
         ]
       }
     },

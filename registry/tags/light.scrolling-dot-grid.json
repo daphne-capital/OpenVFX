@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.scrolling-dot-grid",
+  "search": {
+    "variants": {
+      "pulsing": {
+        "e": [
+          "pulsing light dots on grid",
+          "pulsing dot matrix"
+        ],
+        "c": [
+          "wave of glowing dots"
+        ]
+      }
+    }
+  }
+}

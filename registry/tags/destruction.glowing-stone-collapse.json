@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.glowing-stone-collapse",
   "src": {
-    "effects/destruction/glowing-stone-collapse.ts": "d5f4f2b5257b770a9283466493cfe6ff2c2c163c2bff7e480320a09117128459"
+    "effects/destruction/glowing-stone-collapse.ts": "b65717046070e274e0a2a854bde2d09b09365e7caf1c58da1c095049b1c18f78"
   },
   "kind": "debris",
   "kind2": null,
@@ -105,6 +105,17 @@
         "c": [
           "multicolored glowing cracks",
           "prismatic boulder burst"
+        ]
+      },
+      "heavySnow": {
+        "e": [
+          "heavy snow breaking into chunks",
+          "packed snow slab breaking apart",
+          "crumbling snow chunks"
+        ],
+        "c": [
+          "roof snow breaking on impact",
+          "falling clumps of snow"
         ]
       }
     },

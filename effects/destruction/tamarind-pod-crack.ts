@@ -338,6 +338,18 @@ export default defineEffect({
         dust: { colors: ['#f6ae06', '#d88605', '#ffcf21'] },
       },
     },
+    seedSpill: {
+      about: 'A green pod cracks open and spills golden seeds between its curling halves.',
+      colors: ['#529734', '#22532b', '#b2df57'],
+      speed: 0.78,
+      glow: 0,
+      params: { podSize: 1.2, podCurl: 0.2, splitDelay: 0.24, crackForce: 0.9, shardCount: 0, dustCount: 8 },
+      parts: {
+        pulp: { off: true },
+        crack: { off: true },
+        dust: { colors: ['#ab5816', '#cd741e', '#f7b534', '#f7c456'], size: 1.75 },
+      },
+    },
     silkPod: {
       about: 'A luminous ivory silk pod splitting open slowly, stretching delicate pearlescent threads between its parting halves with soft floating floss.',
       colors: ['#ede8e1', '#9c94a6', '#ffffff'],

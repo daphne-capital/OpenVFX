@@ -227,6 +227,20 @@ export default defineEffect({
       params: { rise: 3.1, sway: 0, wispSize: 1.22, tail: 2, flicker: 1.8, motes: 0 },
       parts: { floorRing: { off: true }, light: { off: true } },
     },
+    gildedMist: {
+      about: 'A swaying cloud of golden mist turns violet as it rises and thins away.',
+      colors: ['#a34bf4', '#762cfd', '#ffbc21', '#ffbc21'],
+      blend: 'normal',
+      speed: 0.62,
+      glow: 0.38,
+      volume: 0,
+      params: { rise: 2.1, sway: 0.53, swayCycles: 1.7, wispSize: 1.35, motes: 12 },
+      parts: {
+        floorRing: { off: true }, light: { off: true }, tail: { off: true }, wisp: { off: true },
+        halo: { size: 1.3, colors: ['#a044ff', '#8837dc', '#c06fe9', '#bb64ff'] },
+        motes: { size: 10 },
+      },
+    },
     ascend: {
       about: 'A serene, tall ascension rising straight up in pale gold and sky light with a wide ring and trailing motes.',
       colors: ['#fff2a6', '#74c7ff', '#ffffff'],

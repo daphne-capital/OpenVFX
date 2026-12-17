@@ -126,6 +126,12 @@ export default defineEffect({
         dust: { blend: 'add', colors: ['#ffc845', '#ff8014', '#ffec8f', '#ffffff'], size: 2.3, speed: 1.35, brightness: 1.4 },
       },
     },
+    flourHandprint: {
+      about: 'A pale flour handprint slowly fades as a puff of powder drifts away from the palm.',
+      colors: ['#fffbed', '#e2d7c1', '#fffef8', '#ffffff'], glow: 0, shake: 0, speed: 0.8, density: 2,
+      params: { depth: 1.15, rebound: 0.85, ridges: 0, size: 1.45, crumbs: 0, dust: 16, lip: 1.5 },
+      parts: { dust: { size: 3, speed: 0.6, brightness: 1.35 } },
+    },
   },
   build(fx) {
     press(fx, false);

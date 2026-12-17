@@ -1,0 +1,15 @@
+{
+  "id": "wind.rippling-rug",
+  "author": "astra-build-1840",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/wind/rippling-rug.ts": "a9a76de93fb75b43c6d5bd120f25fe6bb9a794ed127d2b7a2885c7fdcc68b36f",
+    "shapes/rippling-rug.ts": "059edb73cbcd1ff65375587719a5a43b2c4791bb7ac9e7abc9bdb3c342603389"
+  },
+  "sheet": "6eb14958214d62425c0186fceef414616174d9bd3490467e1138d0f4c130a4f4",
+  "at": "2026-12-17T18:55:55.820Z",
+  "history": []
+}

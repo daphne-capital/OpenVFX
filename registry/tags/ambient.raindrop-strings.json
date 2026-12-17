@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.raindrop-strings",
+  "search": {
+    "variants": {
+      "rainbowSway": {
+        "e": [
+          "swaying colorful raindrop strings",
+          "swinging rainbow water beads"
+        ],
+        "c": [
+          "multicolored droplet curtain"
+        ]
+      }
+    }
+  }
+}

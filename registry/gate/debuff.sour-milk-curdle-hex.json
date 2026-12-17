@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/debuff/sour-milk-curdle-hex.ts": "f3b4b89292610cd438aa0da6d4ee30712ca30736769e8af94b303327c6430119",
+    "effects/debuff/sour-milk-curdle-hex.ts": "f2df0a220408338ceb9cea75e1ae7cbf9397fb3b21d303440af9738753948fac",
     "shapes/debuff-sour-milk-curdle-hex.ts": "ee834102e730abf358a967e1b77d833af255d918f191c93551909a394c884889"
   },
   "core": "6c72e12c8",
@@ -38,6 +38,7 @@
       "cellarFrost",
       "witchBrew",
       "quietSpoil",
+      "milkBoilOver",
       "milkFoamSpiral"
     ],
     "variantReach": {
@@ -46,6 +47,7 @@
       "cellarFrost": 2.323,
       "witchBrew": 2.745,
       "quietSpoil": 1.417,
+      "milkBoilOver": 2.11,
       "milkFoamSpiral": 3.277
     },
     "closest": {

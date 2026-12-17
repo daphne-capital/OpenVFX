@@ -264,6 +264,8 @@ export default defineEffect({
   id: 'earth.crystal-growing-jar',
   title: 'Crystal growing jar',
   category: 'earth',
+  kind: 'growth',
+  objects: ['jar', 'pencil'],
   use: 'A glass jar of sugar water with a pencil across its rim and a cotton thread suspending a growing faceted seed crystal that catches window light one flat plane at a time.',
   find: {
     en: ['crystal jar', 'crystal growing', 'sugar crystal', 'seed crystal', 'cotton thread', 'rock candy', 'science jar', 'faceted crystal', 'mineral jar'],
@@ -308,6 +310,15 @@ export default defineEffect({
       about: 'Compact starter jar in the first hour with a small four-facet seed crystal and low sugar solution.',
       params: { jarSize: 0.9, facetCount: 4, growthRate: 0.5, threadSway: 0.3, liquidLevel: 0.48, sugarGrains: 4, glints: 3 },
       volume: 0.65,
+    },
+    goldenReflection: {
+      about: 'Golden window light reflects off the rim and curved walls of a glass jar.',
+      colors: ['#386478', '#638c98', '#ffe397', '#ffc438'],
+      params: { liquidLevel: 0.43, windowGlint: 2, threadSway: 0.6 },
+      parts: {
+        pencil: { off: true }, thread: { off: true }, crystal: { off: true },
+        sugarGrains: { off: true }, facetGlints: { off: true }, light: { off: true },
+      },
     },
     stillShelf: {
       about: 'A quiet classroom shelf study with a still plumb thread, crisp window-lit facets and no loose sugar grains.',

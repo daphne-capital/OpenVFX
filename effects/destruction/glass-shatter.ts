@@ -515,6 +515,13 @@ export default defineEffect({
       parts: { impact: { off: true }, cracks: { off: true }, spray: { off: true }, light: { off: true } },
       glow: 0, shake: 0, hitstop: 0, volume: 0,
     },
+    floatingGlass: {
+      about: 'Loose glass pieces float in midair and flicker white as they turn in the light.',
+      colors: ['#75cffa', '#4884c5', '#98efe4', '#ffffff'],
+      params: { paneSize: 1.3, paneAspect: 1.16, shards: 17, shardSize: 1.5, push: 1, gravity: 4, tumble: 2.1, glitter: 0 },
+      parts: { impact: { off: true }, cracks: { off: true }, spray: { off: true }, glitter: { off: true }, light: { off: true } },
+      speed: 0.32, glow: 0.45, shake: 0, hitstop: 0, volume: 0,
+    },
     quiet: {
       about: 'A small background pane breaking gently: few shards, soft drop and no impact star or camera shake.',
       params: { paneSize: 0.75, shards: 12, push: 2.0, glitter: 2 },

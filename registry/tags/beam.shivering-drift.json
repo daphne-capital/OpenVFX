@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "beam.shivering-drift",
+  "search": {
+    "variants": {
+      "lampWaves": {
+        "e": [
+          "shivering waves bend lamp beams",
+          "ripples refract warm lamp rays"
+        ],
+        "c": [
+          "wavering lamplight"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ambient.silver-drop-haze",
+  "author": "astra-build-1888",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/silver-drop-haze.ts": "aaa1f2c0d12aba376d3235cc6aac2d4492e5462fb8f93933406c981a617b8178",
+    "shapes/silver-drop-haze.ts": "bd510f203204956e8d2152f9c33028904ac9288910759c169b3cfd257e180594"
+  },
+  "sheet": "2b14a8f4f28c0a5e99844d010484b1d646fb48dafb7721e9b52327bf2a1d33cd",
+  "at": "2026-12-17T19:21:18.542Z",
+  "history": []
+}

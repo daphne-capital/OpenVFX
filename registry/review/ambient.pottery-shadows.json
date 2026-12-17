@@ -1,0 +1,15 @@
+{
+  "id": "ambient.pottery-shadows",
+  "author": "astra-build-1872",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/pottery-shadows.ts": "971d1c83b829dff8a36ee4f68ef195347ecb07e04a79b637f153cc7c12c2db94",
+    "shapes/pottery-shadows.ts": "00fa4ed3dfd749edc19cbff885dc62201fa5dce135b54130cf0e7f73e1bf951f"
+  },
+  "sheet": "ed74eaecd95306b1b105817f50277181894e7035bf2d702b9aff6a0a9950e1c9",
+  "at": "2026-12-17T19:13:21.515Z",
+  "history": []
+}

@@ -152,6 +152,16 @@ export default defineEffect({
         splits: { colors: ['#756e66', '#e0dacf', '#9f978d', '#504a43'] },
       },
     },
+    paleRoute: {
+      about: 'A pale silver route traces across glass with a brief amber glimmer at each waypoint.',
+      colors: ['#d4e5f2', '#536c85', '#dce6ef', '#f4f7fb'], glow: 0.16, speed: 0.48, shake: 0, sound: false,
+      params: { length: 1.92, width: 0.064, bend: 0.84, travel: 0.38, glint: 0.15 },
+      parts: {
+        splits: { off: true }, facets: { off: true },
+        bevel: { size: 1.35 }, edge: { size: 1.85 },
+        glints: { size: 1.25, colors: ['#ffcb62', '#724623', '#ffab45', '#fff3bf'] },
+      },
+    },
     iceRefraction: {
       about: 'Multiple bright icy refraction lines and specular glints shift across a clear frozen surface.',
       element: 'ice', colors: ['#7cf2ff', '#1e76cc', '#d4faff', '#ffffff'], glow: 2, speed: 0.72, shake: 0, sound: false,

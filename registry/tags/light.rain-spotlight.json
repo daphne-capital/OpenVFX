@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.rain-spotlight",
+  "search": {
+    "variants": {
+      "starStage": {
+        "e": [
+          "rotating star stage spotlight",
+          "spinning star light projection"
+        ],
+        "c": [
+          "concert stage lighting"
+        ]
+      }
+    }
+  }
+}

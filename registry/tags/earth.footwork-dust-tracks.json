@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.footwork-dust-tracks",
   "src": {
-    "effects/earth/footwork-dust-tracks.ts": "729dd036737a5370510ea8e1a3cf68c3d5f10a105a8d74ae635ee7f15eff9142"
+    "effects/earth/footwork-dust-tracks.ts": "94382e8f8aa8739f93d021b1affa8f939c9a7017ced63f740c42dc02234ec786"
   },
   "kind": "deform",
   "kind2": "grains",
@@ -125,6 +125,17 @@
         "c": [
           "mystic courtyard step",
           "emerald dust track"
+        ]
+      },
+      "cobbleStep": {
+        "e": [
+          "footsteps kicking dust on cobbles",
+          "cobblestone footstep dust",
+          "boots scattering stone grit"
+        ],
+        "c": [
+          "dusty pavement step",
+          "stone street footfall"
         ]
       }
     },

@@ -530,6 +530,22 @@ export default defineEffect({
       intensity: 1.1,
       glow: 0.32,
     },
+    fineDustDrift: {
+      about: 'Fine pale dust drifts off a broad edge and slowly settles out of sight.',
+      colors: ['#e8e4da', '#948e84', '#c8c1b4', '#fffcf3'],
+      params: { stoneWidth: 1.22, slideDir: 1, dustCount: 56, gritCount: 0 },
+      parts: {
+        stone: { off: true },
+        cloth: { off: true },
+        clothHem: { off: true },
+        dustVeil: { off: true },
+        light: { off: true },
+        stoneDust: { size: 0.63, offset: [0.28, -0.24] },
+      },
+      density: 2,
+      speed: 0.62,
+      glow: 0,
+    },
   },
   build(fx) {
     make(fx, false);

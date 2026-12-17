@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "water.fish-school",
+  "search": {
+    "variants": {
+      "crossing": {
+        "e": [
+          "crossing fish school turn",
+          "fish shoals crossing paths"
+        ],
+        "c": [
+          "opposing underwater currents"
+        ]
+      },
+      "luminous": {
+        "e": [
+          "pulsing glowing fish school",
+          "bioluminescent shoal"
+        ],
+        "c": [
+          "deep sea light pulse"
+        ]
+      }
+    }
+  }
+}

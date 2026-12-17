@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.glass-fracture-line",
   "src": {
-    "effects/destruction/glass-fracture-line.ts": "e8a1dbae37b497c2ecb96edcbbc38a55f87cb8712ae5f358c2368ce0f30d1cf1"
+    "effects/destruction/glass-fracture-line.ts": "3b3368889028a429153c4f8c694c11a7532e820b72166ff850bfa291d4d66f22"
   },
   "kind": "branch",
   "kind2": null,
@@ -164,6 +164,17 @@
         "c": [
           "powder surface cracking",
           "chalky hairline fissure"
+        ]
+      },
+      "paleRoute": {
+        "e": [
+          "pale route line over glass",
+          "silver route trace",
+          "window route overlay"
+        ],
+        "c": [
+          "rail journey montage",
+          "glowing waypoint trail"
         ]
       }
     },

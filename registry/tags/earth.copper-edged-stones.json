@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.copper-edged-stones",
   "src": {
-    "effects/earth/copper-edged-stones.ts": "615e3a29ba5737dc65ffc011ba1631e57c0beb89dbf26eeb97082c80a5aa01cd"
+    "effects/earth/copper-edged-stones.ts": "856fb3b41acfd89507c93ad2fa56e86dc8912ce5bc71ac90aebec8801483e70c"
   },
   "kind": "rim",
   "kind2": null,
@@ -95,6 +95,17 @@
         "c": [
           "hammered copper stone edges",
           "sparking heavy masonry"
+        ]
+      },
+      "mineralRim": {
+        "e": [
+          "colored mineral rim on stone",
+          "turquoise rim around rock",
+          "mineral band on stone"
+        ],
+        "c": [
+          "teal edged slate",
+          "green mineral crust"
         ]
       }
     },

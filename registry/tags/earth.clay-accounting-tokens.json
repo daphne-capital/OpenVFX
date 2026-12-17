@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.clay-accounting-tokens",
   "src": {
-    "effects/earth/clay-accounting-tokens.ts": "043e91715d1d2a07270d13f0080fccafc370343b76f8cca173ab34865d3b31e2"
+    "effects/earth/clay-accounting-tokens.ts": "5397213f93d499f08181300dd4f23e357998efb83fa13dfac98fd6496a72b79b"
   },
   "kind": "debris",
   "kind2": "rings",
@@ -144,6 +144,17 @@
         "c": [
           "stacking gold coins",
           "coin impact ring"
+        ]
+      },
+      "coinStackFlash": {
+        "e": [
+          "coin stack flashing upward",
+          "gold coins stacking up",
+          "rising coin stack flash"
+        ],
+        "c": [
+          "gold coin reward",
+          "money pile growing"
         ]
       }
     },

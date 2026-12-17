@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/destruction/crack-spread.ts": "ab6c588b1a0a0bc78a4be69f0e2b88dc3e74f48ecbc98e9461d807bedb7126da",
+    "effects/destruction/crack-spread.ts": "6d0724a4fe6a644eb8e599be1aa45100eee5846e733dc373ffe9d4da0f869b14",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/crack-web.ts": "c59a3e06a127124c2098bc792cbbf29d109b3b60f93824c493a21291f7a60fba"
   },
@@ -42,6 +42,7 @@
       "stone",
       "critical",
       "hairline",
+      "scoredSeams",
       "skyRift"
     ],
     "variantReach": {
@@ -50,6 +51,7 @@
       "stone": 2.143,
       "critical": 2.857,
       "hairline": 2.202,
+      "scoredSeams": 2.619,
       "skyRift": 3.81
     },
     "closest": {

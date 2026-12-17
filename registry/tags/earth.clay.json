@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.clay",
   "src": {
-    "effects/earth/clay.ts": "24ffa1c8cf8f3d262f729d887cfe012c6edc6d9e821caa14b6612952c8f39ef1"
+    "effects/earth/clay.ts": "8e2ef28cd6086b526ed95527187a3676cd17393a778dff7c4cfc8ae151a6fca5"
   },
   "kind": "deform",
   "kind2": null,
@@ -125,6 +125,17 @@
           "briefly glowing clay seal",
           "warm amber stamped clay",
           "luminous clay token mark"
+        ]
+      },
+      "flourHandprint": {
+        "e": [
+          "fading flour hand print",
+          "flour handprint",
+          "powdery palm print"
+        ],
+        "c": [
+          "white handprint fading away",
+          "hand mark in flour"
         ]
       }
     },

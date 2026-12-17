@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "water.fish-scatter",
+  "search": {
+    "variants": {
+      "sea": {
+        "e": [
+          "sea",
+          "open sea surface",
+          "rolling ocean waves"
+        ],
+        "c": [
+          "whitecaps",
+          "ocean swell"
+        ]
+      }
+    }
+  }
+}

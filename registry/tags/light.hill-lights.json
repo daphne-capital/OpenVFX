@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.hill-lights",
+  "search": {
+    "variants": {
+      "stitches": {
+        "e": [
+          "row of stitches lighting up",
+          "glowing seam stitches"
+        ],
+        "c": [
+          "luminous thread"
+        ]
+      }
+    }
+  }
+}

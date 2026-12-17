@@ -86,6 +86,13 @@ export default defineEffect({
       glow: 0.65,
       speed: 0.85,
     },
+    coolingWax: {
+      about: 'Fine cracks open in a pool of melted beeswax as its warm sheen fades.',
+      colors: ['#ffda87', '#ffedb8', '#fff7d8', '#fff1c4'],
+      params: { radius: 1.7, grain: 1.75, width: 0.04, heat: 1.53, ripple: 0, embers: 0, cooling: 0.53 },
+      glow: 0.25,
+      speed: 0.65,
+    },
   },
   build(fx) { paint(fx, false); },
   reduced(fx) { paint(fx, true); },

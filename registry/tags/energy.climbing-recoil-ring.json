@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "energy.climbing-recoil-ring",
+  "search": {
+    "variants": {
+      "fadingLight": {
+        "e": [
+          "light ring shrinking and fading",
+          "fading circle of light",
+          "contracting luminous halo"
+        ],
+        "c": [
+          "shrinking ring"
+        ]
+      }
+    }
+  }
+}

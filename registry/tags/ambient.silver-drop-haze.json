@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.silver-drop-haze",
+  "search": {
+    "variants": {
+      "shrinkingTails": {
+        "e": [
+          "shrinking silver drops trailing tails",
+          "dwindling liquid silver trails"
+        ],
+        "c": [
+          "shrinking metallic droplets"
+        ]
+      }
+    }
+  }
+}

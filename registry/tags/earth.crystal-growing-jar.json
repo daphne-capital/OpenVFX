@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.crystal-growing-jar",
   "src": {
-    "effects/earth/crystal-growing-jar.ts": "3aa5a121e2b9a97de76ef4cd3fbdbb44ca1e4f6d9b48e293d893659b3992d103"
+    "effects/earth/crystal-growing-jar.ts": "cd540b1d7b4b79fc8a69ed2aca85ea6b29f4800d34e0fa735fc90c311b5405f1"
   },
   "kind": "growth",
   "kind2": "glints",
@@ -134,6 +134,17 @@
           "motionless hanging thread",
           "clear grainless liquid",
           "quiet lab specimen"
+        ]
+      },
+      "goldenReflection": {
+        "e": [
+          "golden reflection across glass jars",
+          "gold glint on jar",
+          "sunlit glass jar"
+        ],
+        "c": [
+          "warm reflected window light",
+          "golden streak on glass"
         ]
       }
     },

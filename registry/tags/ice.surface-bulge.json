@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "ice.surface-bulge",
+  "search": {
+    "variants": {
+      "surfaceDeform": {
+        "e": [
+          "surface bulge and deform",
+          "flexible surface swelling",
+          "smooth ground bulge"
+        ],
+        "c": [
+          "rubber sheet stretching",
+          "pressure from below"
+        ]
+      }
+    }
+  }
+}

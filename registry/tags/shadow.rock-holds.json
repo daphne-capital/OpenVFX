@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "shadow.rock-holds",
+  "search": {
+    "variants": {
+      "rockingGlass": {
+        "e": [
+          "rocking shadow on glass",
+          "swaying silhouette across glass",
+          "swinging shadow on pane"
+        ],
+        "c": [
+          "moving glass shadow"
+        ]
+      }
+    }
+  }
+}

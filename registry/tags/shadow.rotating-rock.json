@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "shadow.rotating-rock",
+  "search": {
+    "variants": {
+      "sunlit": {
+        "e": [
+          "rotating sunlit rock",
+          "spinning sandstone in sunlight"
+        ],
+        "c": [
+          "golden boulder turning"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "earth.sand-grain-burst",
+  "search": {
+    "variants": {
+      "broth": {
+        "e": [
+          "tiny grains bursting in broth",
+          "grains popping in soup"
+        ],
+        "c": [
+          "soup surface ripple"
+        ]
+      }
+    }
+  }
+}

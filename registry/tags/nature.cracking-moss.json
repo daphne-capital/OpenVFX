@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "nature.cracking-moss",
+  "search": {
+    "variants": {
+      "greenFill": {
+        "e": [
+          "green moss filling stone cracks",
+          "moss growing in fissures"
+        ],
+        "c": [
+          "overgrown stone seams"
+        ]
+      }
+    }
+  }
+}

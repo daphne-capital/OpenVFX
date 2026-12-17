@@ -2,7 +2,7 @@
   "v": 1,
   "id": "debuff.sour-milk-curdle-hex",
   "src": {
-    "effects/debuff/sour-milk-curdle-hex.ts": "f3b4b89292610cd438aa0da6d4ee30712ca30736769e8af94b303327c6430119"
+    "effects/debuff/sour-milk-curdle-hex.ts": "f2df0a220408338ceb9cea75e1ae7cbf9397fb3b21d303440af9738753948fac"
   },
   "kind": "glyph",
   "kind2": "vortex",
@@ -138,6 +138,17 @@
         "c": [
           "frothing fresh milk",
           "blue stoneware pitcher"
+        ]
+      },
+      "milkBoilOver": {
+        "e": [
+          "boiling milk foam overflowing clay",
+          "milk boiling over",
+          "foaming clay jug"
+        ],
+        "c": [
+          "steaming milk pot",
+          "froth spilling over rim"
         ]
       }
     },

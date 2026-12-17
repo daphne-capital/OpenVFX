@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "earth.dune-bands",
+  "search": {
+    "variants": {
+      "tide": {
+        "e": [
+          "shifting colored bands in water",
+          "moving turquoise water stripes"
+        ],
+        "c": [
+          "shallow water ripples"
+        ]
+      }
+    }
+  }
+}

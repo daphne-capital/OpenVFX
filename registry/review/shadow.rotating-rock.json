@@ -1,0 +1,15 @@
+{
+  "id": "shadow.rotating-rock",
+  "author": "astra-build-1830",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/shadow/rotating-rock.ts": "b9fffcc2556928a5200965e0ffbdb4bbdbd30be6cec41dd16a3e4a992a2a59b2",
+    "shapes/rotating-rock.ts": "393bd4800ff6c57cfa0531bb84527b712d4617b710719a49392b720549ed40d5"
+  },
+  "sheet": "bc6220b3066b36414b0062d73e02f354ad2b9b3425dc881147e7250211c25774",
+  "at": "2026-12-17T18:57:55.713Z",
+  "history": []
+}

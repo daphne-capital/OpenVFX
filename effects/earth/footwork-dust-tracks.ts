@@ -162,6 +162,8 @@ export default defineEffect({
   id: 'earth.footwork-dust-tracks',
   title: 'Footwork Dust Tracks',
   category: 'earth',
+  kind: 'deform',
+  objects: [],
   source: 'footwork-dust-tracks/zenkutsu-stance-sand-bowl',
   use: 'A deep forward martial-arts stance carves a shallow bowl and offset rear brace track in packed sand, holds for a breath, then softens and levels out.',
   find: {
@@ -232,6 +234,17 @@ export default defineEffect({
       parts: { stanceArc: { off: true } },
       volume: 0.6,
       shake: 0.4,
+    },
+    cobbleStep: {
+      about: 'A footstep on dry cobbles kicks up a short puff of grey dust and scattered grit without leaving a dent.',
+      colors: ['#a6a6a2', '#565962', '#dad8cf'],
+      speed: 1.4, glow: 0, volume: 0.35, shake: 0,
+      params: { bowlRadius: 0.7, sandSpill: 1.4, grainCount: 16, dustCount: 27 },
+      parts: {
+        stanceBrace: { off: true }, sandBowl: { off: true }, sandSpill: { off: true },
+        stanceArc: { off: true }, groundLight: { off: true },
+        sandGrains: { size: 1.05 }, dustPlume: { size: 2.5 },
+      },
     },
     jadeDojo: {
       about: 'Luminous jade-mineral courtyard sand sprayed across a long deep lunge with bright rim accents.',

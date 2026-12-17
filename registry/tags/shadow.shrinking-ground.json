@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "shadow.shrinking-ground",
+  "search": {
+    "variants": {
+      "ceiling": {
+        "e": [
+          "shrinking dark shadow on ceiling",
+          "receding overhead shadow"
+        ],
+        "c": [
+          "ceiling shadow fades away"
+        ]
+      }
+    }
+  }
+}

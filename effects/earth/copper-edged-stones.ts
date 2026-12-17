@@ -350,7 +350,7 @@ export default defineEffect({
   extentMax: 3.4,
   elemental: true,
   kind: 'rim',
-  objects: ['stones'],
+  objects: ['chamberShade', 'stones'],
   params: {
     stoneCount: {
       default: 3,
@@ -443,6 +443,19 @@ export default defineEffect({
         facetSharpness: 0.95,
         chamberDim: 0.5,
         sparkRate: 18,
+      },
+    },
+    mineralRim: {
+      about: 'A broad turquoise mineral band traces the uneven edge of a single slate gray stone.',
+      colors: ['#149896', '#a9a5a2', '#6ae6b5', '#def6bf'],
+      speed: 0.55,
+      glow: 0.1,
+      params: { stoneCount: 1, stoneScale: 1.3, rimWidth: 0.15, rimHeat: 0.65, facetSharpness: 0.74 },
+      parts: {
+        chamberShade: { off: true },
+        edgeArcs: { off: true },
+        rimSparks: { off: true },
+        rimLight: { off: true },
       },
     },
     forgeBrand: {
