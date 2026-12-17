@@ -28,6 +28,58 @@
   "note": "dust veil, stone dust puffs, grit and rim light remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "cloth sliding off stone",
+        "unveiling covered stone block",
+        "fabric slipping off monument",
+        "draped sheet falling off rock",
+        "shroud dropping from plinth",
+        "stone reveal with dust",
+        "cloth uncovering stone pillar",
+        "tarp sliding off boulder"
+      ],
+      "c": [
+        "statue unveiling animation",
+        "fabric pooling on ground",
+        "falling dust off pedestal",
+        "monolith cloth drop",
+        "curled sheet falling down",
+        "unsealing ancient altar",
+        "dust cascading down stone",
+        "drapery slip reveal",
+        "grit sifting off rock",
+        "covered relic reveal",
+        "sheet pulled from sculpture"
+      ],
+      "l": [
+        "ruin discovery cutscene",
+        "museum statue reveal",
+        "forgotten tomb entrance",
+        "archaeology site uncover",
+        "quest landmark unlock",
+        "abandoned temple prop",
+        "adventure game interactable",
+        "ceremonial monument dedication",
+        "dusty cavern shrine"
+      ]
+    },
+    "zh": {
+      "e": [
+        "布料滑落石块",
+        "石碑掀布揭幕",
+        "盖布从岩石滑下"
+      ],
+      "c": [
+        "雕像揭幕动画",
+        "石头飘落细尘",
+        "石柱幕布滑落"
+      ],
+      "l": [
+        "古迹探索揭示",
+        "遗迹石坛解封"
+      ]
+    },
     "variants": {
       "paleDust": {
         "e": [
@@ -40,7 +92,46 @@
           "chalky dust off rock",
           "dust drifting from statue"
         ]
+      },
+      "royalShroud": {
+        "e": [
+          "crimson gold ceremonial shroud",
+          "slow motion monument unveil",
+          "royal red cloth sweep"
+        ],
+        "c": [
+          "grand statue unveiling drape",
+          "regal fabric falling slowly",
+          "broad plinth red cover"
+        ]
+      },
+      "templeLinen": {
+        "e": [
+          "ivory linen slipping left",
+          "fast narrow pillar unveil",
+          "sandstone dust cloth drop"
+        ],
+        "c": [
+          "desert temple fabric slip",
+          "quick pale cloth fall",
+          "weathered pillar linen reveal"
+        ]
+      },
+      "mossyTarp": {
+        "e": [
+          "green canvas sliding gently",
+          "mossy granite tarp slip",
+          "heavy forest cloth folds"
+        ],
+        "c": [
+          "clean mossy rock uncover",
+          "ruin tarp dropping softly",
+          "curled green cover reveal"
+        ]
       }
-    }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-17T01:46:07.673Z",
+    "src": "7afa7abf0a0972a030b945085206e13f752edfdc935e5f02c095269d4b26c6b9"
   }
 }

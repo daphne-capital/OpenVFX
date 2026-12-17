@@ -24,6 +24,58 @@
   "note": "no objects; powder bed, ridge, grains, dust and glints",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "poured granular powder streak",
+        "curved dust trail on floor",
+        "scattering powder ribbon",
+        "laid down ash line",
+        "granular dust streak",
+        "spilled powder arc",
+        "textured dust trail",
+        "settling powder path"
+      ],
+      "c": [
+        "fuse powder strip",
+        "ash trail along ground",
+        "loose grains line",
+        "spilled dust stroke",
+        "chalky powder trace",
+        "scattered soot path",
+        "mineral dust line",
+        "pouring grit ribbon",
+        "fading granular trail",
+        "dry pigment streak",
+        "salt circle powder line"
+      ],
+      "l": [
+        "bomb fuse setup",
+        "alchemy ritual ward",
+        "trap trigger trail",
+        "stealth track clue",
+        "explosive barrel preparation",
+        "magic circle drawing",
+        "crime scene dust trace",
+        "dynamite fuse setup",
+        "ground spell chalk"
+      ]
+    },
+    "zh": {
+      "e": [
+        "倾倒粉末线条",
+        "颗粒状粉尘轨迹",
+        "地面黑色火药线"
+      ],
+      "c": [
+        "炭粉飘散痕迹",
+        "引信粉末路径",
+        "灰尘细线散落"
+      ],
+      "l": [
+        "爆破引线布置",
+        "炼金法阵撒粉"
+      ]
+    },
     "variants": {
       "sparklingWhite": {
         "e": [
@@ -69,6 +121,9 @@
           "fine grit trail"
         ]
       }
-    }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-17T01:46:07.673Z",
+    "src": "345d17d8bfdccfc8d33ea37fd48ad3ae83d479d4a6ed1db5be28e932e70483e1"
   }
 }
