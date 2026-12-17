@@ -271,9 +271,9 @@ the final colour is written.
   screen shaders.
   [Canvas 2D integration](INTEGRATIONS.md#a-canvas-2d-game) describes the differences.
 - The [optional Canvas 2D lighting pass](INTEGRATIONS.md#lighting-a-canvas-2d-game) projects `Frame.lights` into a
-  small image in `render/canvas2d/light-map.ts`. Both paths take channel maxima where lights overlap. WebGL2
-  uses `render/gl2/light-pass.ts` to brighten the scene texture and blur bright local layers. The fallback in
-  `render/canvas2d/light-pass.ts` uses colour dodge on the game canvas and screens a blurred image over it.
+  small image in `render/canvas2d/renderer.ts`. Both paths take channel maxima where lights overlap. The WebGL2
+  pass in `hosts/canvas2d.ts` brightens the scene texture and blurs bright local layers. The Canvas fallback
+  uses colour dodge on the game canvas and screens a blurred image over it.
   Neither pass runs in the standalone renderers or in sprite sheets.
 
 Both GPU renderers build their shader programs ahead, when the host is mounted, from the list `programsOf` in

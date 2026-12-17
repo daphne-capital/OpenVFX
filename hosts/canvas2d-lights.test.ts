@@ -5,8 +5,7 @@ import type { LightItem } from '../core/frame.ts';
 import { createVfx } from '../core/player.ts';
 import type { VfxOptions } from '../core/types.ts';
 import strike from '../effects/lightning/strike.ts';
-import { createLightMap } from '../render/canvas2d/light-map.ts';
-import { bright, dodge, localLayers } from '../render/canvas2d/light-pass.ts';
+import { bright, createLightMap, dodge, localLayers } from '../render/canvas2d/renderer.ts';
 import { neon } from '../themes/neon.ts';
 
 const player: VfxOptions = { effects: [strike], theme: neon, yDown: true, unit: 8, sceneImage: true, lights: true };
