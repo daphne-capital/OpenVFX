@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "nature.beetle-twilight-edge",
+  "src": {
+    "effects/nature/beetle-twilight-edge.ts": "e032af8cf1b60d9550956dffce86d4b60c8a750463122fc70cfe7f09f244d312"
+  },
+  "kind": "rim",
+  "kind2": null,
+  "objects": [
+    "carapace"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "nature"
+    ],
+    "c": [
+      "aura",
+      "ambient"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T01:30:06.301Z",
+  "passes": 1,
+  "note": "grazing twilight rim, edge arc, glints and motes remain",
+  "flags": []
+}

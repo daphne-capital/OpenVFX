@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "shadow.sliding-shade",
+  "src": {
+    "effects/shadow/sliding-shade.ts": "c9351ffdbcbf5b3de6e860249f9d899517dd09c589114c57eb343df1f66c3da3"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "planking"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T01:30:06.273Z",
+  "passes": 1,
+  "note": "split: planking is the hull surface; penumbra and shadow remain",
+  "flags": [],
   "search": {
     "variants": {
       "noonBench": {

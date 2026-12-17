@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "light.backlit-fountain-water-glow",
+  "src": {
+    "effects/light/backlit-fountain-water-glow.ts": "dc9c5a403cf119397a103d4726bd1325525845794e42eb190826772575c20044"
+  },
+  "kind": "lightcast",
+  "kind2": "liquid",
+  "objects": [
+    "fountain"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "water"
+    ],
+    "c": [
+      "liquid",
+      "ambient"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T01:30:06.445Z",
+  "passes": 1,
+  "note": "backlight, water veil, arcing jets, spray and mist remain",
+  "flags": []
+}

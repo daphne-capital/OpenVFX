@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "trail.powder-line",
+  "src": {
+    "effects/trail/powder-line.ts": "345d17d8bfdccfc8d33ea37fd48ad3ae83d479d4a6ed1db5be28e932e70483e1"
+  },
+  "kind": "grains",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail",
+      "earth"
+    ],
+    "c": [
+      "smoke",
+      "shadow"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T01:30:06.407Z",
+  "passes": 1,
+  "note": "no objects; powder bed, ridge, grains, dust and glints",
+  "flags": [],
   "search": {
     "variants": {
       "sparklingWhite": {

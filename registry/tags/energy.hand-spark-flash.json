@@ -5,7 +5,7 @@
     "effects/energy/hand-spark-flash.ts": "08282e3d7cff427aef82bd1be0341b5ad71deafc8283092f49154867af5d82dd"
   },
   "kind": "spray",
-  "kind2": "rings",
+  "kind2": null,
   "objects": [
     "hand"
   ],
@@ -17,13 +17,14 @@
       "impact"
     ],
     "c": [
-      "muzzle"
+      "muzzle",
+      "charge"
     ]
   },
   "by": "text:text-gemini-2.5-flash",
-  "at": "2026-12-17T01:13:27.742Z",
-  "passes": 1,
-  "note": "spark flash, shock ring, arcs and sparks remain",
+  "at": "2026-12-17T01:30:06.342Z",
+  "passes": 2,
+  "note": "starburst flash, shock ring, arcs, sparks and glints remain",
   "flags": [
     "moving-matter:hand"
   ]

@@ -13,17 +13,17 @@
   "cats": {
     "y": [
       "trail",
-      "nature",
-      "reward"
+      "nature"
     ],
     "c": [
-      "light"
+      "dash",
+      "celebration"
     ]
   },
   "by": "text:text-gemini-2.5-flash",
-  "at": "2026-12-17T01:13:27.401Z",
-  "passes": 1,
-  "note": "ribbon wake, star glimmers and dust remain",
+  "at": "2026-12-17T01:30:06.702Z",
+  "passes": 2,
+  "note": "wake ribbon, star glimmers and dust motes remain",
   "flags": [
     "moving-matter:bird"
   ]

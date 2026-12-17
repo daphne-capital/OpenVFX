@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "arcane.carved-knotwork",
+  "src": {
+    "effects/arcane/carved-knotwork.ts": "2b819346af7c1bf76118e01b1da9f81300e9e0964e68e9e6302149188c1a4b1a"
+  },
+  "kind": "glyph",
+  "kind2": "pathpulse",
+  "objects": [
+    "stone"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane",
+      "light"
+    ],
+    "c": [
+      "aura",
+      "ambient"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T01:30:06.377Z",
+  "passes": 1,
+  "note": "glowing knotwork, pits, pulse veins, halo and motes remain",
+  "flags": [],
   "search": {
     "variants": {
       "windPits": {

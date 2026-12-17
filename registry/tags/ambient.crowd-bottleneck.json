@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.crowd-bottleneck",
+  "src": {
+    "effects/ambient/crowd-bottleneck.ts": "ecfaac481d7bd06f9fa9ec21e41541b829cf5037a6d621755eee8a63297ab6ff"
+  },
+  "kind": "flock",
+  "kind2": null,
+  "objects": [
+    "rails",
+    "walkers"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": [
+      "ui"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T01:30:06.541Z",
+  "passes": 1,
+  "note": "only route arrows remain without rails and walkers",
+  "flags": [
+    "moving-matter:walkers"
+  ]
+}

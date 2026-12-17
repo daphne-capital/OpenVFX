@@ -1,6 +1,32 @@
 {
   "v": 1,
   "id": "earth.cloth-off-stone",
+  "src": {
+    "effects/earth/cloth-off-stone.ts": "7afa7abf0a0972a030b945085206e13f752edfdc935e5f02c095269d4b26c6b9"
+  },
+  "kind": "peel",
+  "kind2": "grains",
+  "objects": [
+    "stone",
+    "cloth",
+    "clothHem"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth",
+      "smoke"
+    ],
+    "c": [
+      "ambient",
+      "spawn"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T01:30:06.498Z",
+  "passes": 1,
+  "note": "dust veil, stone dust puffs, grit and rim light remain",
+  "flags": [],
   "search": {
     "variants": {
       "paleDust": {

@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "earth.sand-ripples",
+  "src": {
+    "effects/earth/sand-ripples.ts": "ce9aed7b2864a90f5d57d72b79203a96e0ff99472e125b4a17ac9d40aae7d371"
+  },
+  "kind": "rings",
+  "kind2": "grains",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth",
+      "impact"
+    ],
+    "c": [
+      "footstep",
+      "wind"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T01:30:06.578Z",
+  "passes": 1,
+  "note": "no objects; sand ripples, crater rim, spray and dust",
+  "flags": [],
   "search": {
     "variants": {
       "impact": {

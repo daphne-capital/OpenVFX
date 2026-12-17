@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "light.glass-caustics",
+  "src": {
+    "effects/light/glass-caustics.ts": "9ff63d37645502f0c42d8fa5517924f2395d13e6495006f910e405dfcafbb140"
+  },
+  "kind": "lightcast",
+  "kind2": null,
+  "objects": [
+    "glassBody"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "arcane",
+      "ambient"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T01:30:06.618Z",
+  "passes": 1,
+  "note": "caustic core, prism rim, light arcs and glints remain",
+  "flags": [],
   "search": {
     "variants": {
       "lightArcs": {

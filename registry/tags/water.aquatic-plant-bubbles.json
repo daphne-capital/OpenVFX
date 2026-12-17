@@ -17,13 +17,14 @@
       "nature"
     ],
     "c": [
-      "ambient"
+      "ambient",
+      "liquid"
     ]
   },
   "by": "text:text-gemini-2.5-flash",
-  "at": "2026-12-17T01:13:27.642Z",
-  "passes": 1,
-  "note": "oxygen pearls, rising bubbles, fizz and caustics remain",
+  "at": "2026-12-17T01:30:06.084Z",
+  "passes": 2,
+  "note": "oxygen pearls, rising bubbles, fizz and pops remain",
   "flags": [
     "moving-matter:plant"
   ]
