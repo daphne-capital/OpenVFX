@@ -25,6 +25,52 @@
   "note": "dew beads and glints remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "dewdrops on swaying grass",
+        "grass tips glistening with dew",
+        "sparkling droplets on grass",
+        "dew beads catching morning light",
+        "twinkling dew on a lawn",
+        "grass with glinting water beads"
+      ],
+      "c": [
+        "dewy grass",
+        "wet grass shimmer",
+        "water drops clinging to blades",
+        "dew covered meadow",
+        "tiny star glints on grass",
+        "grass swaying gently",
+        "sparkling lawn loop",
+        "sunlight on wet grass",
+        "shiny grass tips",
+        "glistening meadow grass",
+        "morning dew sparkle"
+      ],
+      "l": [
+        "fresh spring morning",
+        "meadow at dawn",
+        "garden after rain",
+        "gentle breeze",
+        "peaceful grassland",
+        "forest floor ambience"
+      ]
+    },
+    "zh": {
+      "e": [
+        "草尖露珠闪光",
+        "晨露随草叶摇曳",
+        "草地上的露水反光"
+      ],
+      "c": [
+        "湿草坪闪烁",
+        "草叶上的水珠"
+      ],
+      "l": [
+        "清晨草地",
+        "雨后花园"
+      ]
+    },
     "variants": {
       "darkWater": {
         "e": [
@@ -34,7 +80,30 @@
         "c": [
           "moonlight on lake ripples"
         ]
+      },
+      "sunrise": {
+        "e": [
+          "golden dew on short grass",
+          "warm sunrise glints on lawn"
+        ],
+        "c": [
+          "lingering golden sparkles",
+          "sunlit short turf"
+        ]
+      },
+      "frost": {
+        "e": [
+          "large frozen beads on grass",
+          "icy dew on tall stems"
+        ],
+        "c": [
+          "stiff frosted grass",
+          "winter grass crystals"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T20:05:49.421Z",
+    "src": "458641841ac69953b144810a9b230d3343f382503e77fe60e2f9aaf2264e0e05"
   }
 }

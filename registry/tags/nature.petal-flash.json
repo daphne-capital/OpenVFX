@@ -2,6 +2,47 @@
   "v": 1,
   "id": "nature.petal-flash",
   "search": {
+    "en": {
+      "e": [
+        "flower popping open",
+        "quick bloom of light",
+        "blossom flashing open",
+        "petals springing outwards",
+        "flower opens then shrinks",
+        "bright radial flower pop"
+      ],
+      "c": [
+        "blooming flower pickup",
+        "single flower flare",
+        "petals spreading from center",
+        "glowing flower head",
+        "pollen sparkle burst",
+        "flower spell impact",
+        "pinwheel petals opening",
+        "blossom reward pop",
+        "heart shaped petals",
+        "floral pulse",
+        "daisy opening fast"
+      ],
+      "l": [
+        "spring celebration",
+        "garden collectible",
+        "nature magic hit",
+        "cheerful reward",
+        "floral power up"
+      ]
+    },
+    "zh": {
+      "e": [
+        "花朵瞬间绽放",
+        "花瓣闪光展开",
+        "花朵绽开后缩小"
+      ],
+      "c": [
+        "花粉飞溅",
+        "鲜花拾取特效"
+      ]
+    },
     "variants": {
       "sequential": {
         "e": [
@@ -11,7 +52,30 @@
         "c": [
           "light circles a flower"
         ]
+      },
+      "cherry": {
+        "e": [
+          "five pink petals opening",
+          "cherry blossom pickup flash"
+        ],
+        "c": [
+          "broad pink flower",
+          "spring blossom bonus"
+        ]
+      },
+      "sunburst": {
+        "e": [
+          "golden bloom spraying pollen",
+          "dense gold flower reward"
+        ],
+        "c": [
+          "sunny pollen shower",
+          "rare prize blossom"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T20:05:49.379Z",
+    "src": "9cc5396ec5cf72634b8bc44b6349c7f15c052406e4c4a8028a778e206d83b533"
   }
 }
