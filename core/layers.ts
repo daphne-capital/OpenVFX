@@ -1,5 +1,6 @@
 // Turns the layer specs an effect declares into small draw functions. Everything here is a pure function of the
 // run's age and seed, which is what makes effects seekable, testable and bakeable.
+import { ParticleSlots } from './budget.ts';
 import { at, clamp01, fall, lerp, maxOf, pick, TAU } from './curve.ts';
 import type { Place, ShapeItem, TextItem } from './frame.ts';
 import { Frame } from './frame.ts';
@@ -61,6 +62,8 @@ export interface Layer {
   draw(run: Run): void;
   /** A sim layer's state so far, which a play restyled while it runs hands to the layer built in its place. */
   mem?: SimMem;
+  /** Only layers that can submit particle marks take a share of a particle budget. */
+  particles?: ParticleSlots;
 }
 /** One declared layer, as the registry and the gate see it. */
 export interface LayerUse {
@@ -220,7 +223,7 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
   const wanted = byRate ? (spec.rate ?? 0) * lifeMax : (spec.count ?? 1);
   // A count or rate of zero draws nothing, and so does a density of zero (a game or a part that asks for none);
   // anything above zero keeps at least one particle at low density.
-  const n = wanted > 0 && density > 0 ? Math.max(1, Math.round(wanted * density)) : 0;
+  const particles = new ParticleSlots(wanted > 0 && density > 0 ? Math.max(1, Math.round(wanted * density)) : 0, clock.at + m.delay, clock.stop);
   const jitter = look.jitter;
   const emit = byRate ? period : Math.min(spec.emit ?? 0, period);
   const window = clock.loop ? Infinity : byRate ? clock.dur : Infinity;
@@ -253,7 +256,9 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
   const pr = p.r as [number, number, number, number];
 
   return {
+    particles,
     draw(run) {
+      const n = particles.limit;
       const base = (clock.stop ? run.stopAge : 0) + clock.at;
       // The part's own clock (PartStyle.delay, speed): later by its delay, faster by its rate.
       const lt = (run.age - base - m.delay) * m.rate;
@@ -584,7 +589,9 @@ function shapeLayer(shape: ShapeDef, spec: ShapeSpec, def: EffectDef, look: Look
   const stand = pic ? pictureMark(pic) : typeof look.mark === 'string' ? { shape: SPRITE_SHAPES.get(look.mark) ?? 0, param: 0.35, aspect: 1 } : null;
   const soft = look.mark === 'glow';
   const standAdd = pic ? addOf(look, 0) : add;
+  const particles = stand ? new ParticleSlots(1, clock.at + m.delay, clock.stop) : undefined;
   return {
+    particles,
     draw(run) {
       const lt = phase(clock, run, m);
       if (lt < 0) return;
@@ -593,6 +600,7 @@ function shapeLayer(shape: ShapeDef, spec: ShapeSpec, def: EffectDef, look: Look
       const own = at(spec.alpha, u, 1);
       const fade = END.a * (clock.loop ? run.rise : 1);
       if (stand) {
+        if (particles?.limit === 0) return;
         // It fades as a particle does: fainter in a soft theme, smaller in a flat one.
         let a = own * fade;
         let k = END.s;
@@ -648,6 +656,7 @@ function postLayer(shape: ShapeDef, spec: PostSpec, def: EffectDef, look: Look, 
   const flashAt = clock.at + m.delay;
   const flashDur = clock.dur / m.rate;
   return {
+    particles: fallback?.particles,
     draw(run) {
       if (shape.warp && (!run.sceneImage || run.reduced)) {
         if (fallback && !run.reduced) fallback.draw(run);

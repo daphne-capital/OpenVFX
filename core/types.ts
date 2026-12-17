@@ -898,6 +898,17 @@ export interface VfxOptions {
    * playing effect, and each period of a looping one; a flash over the limit is not drawn.
    */
   flashSafe?: boolean;
+  /** Optional limits shared by this player's effects. Omit a field for no limit. See docs/ARCHITECTURE.md. */
+  budget?: {
+    /** Maximum particle marks submitted in one frame, including custom simulations. */
+    particles?: number;
+    /** Maximum live plays, including those delayed or in release. */
+    effects?: number;
+    /** Target update interval in milliseconds. Slow frames turn particle density down automatically. */
+    frameMs?: number;
+    /** Sum of additive alpha and scene light intensity per frame, before projection. */
+    brightness?: number;
+  };
   /** Set true to let effects light the scene, on a host that can show lights (three.js, OpenGames 3D). Default false: effects' lights are skipped. */
   lights?: boolean;
   /**

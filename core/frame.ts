@@ -126,6 +126,8 @@ export class Place {
 export class Frame {
   marks = new Float32Array(MARK_FLOATS * 1024);
   markCount = 0;
+  /** Final ceiling even if a callback replaces an emitter after the frame was budgeted. */
+  markLimit = Infinity;
   verts = new Float32Array(RIBBON_FLOATS * 1024);
   vertCount = 0;
   items: DrawItem[] = [];
@@ -177,7 +179,7 @@ export class Frame {
     rand: number, u: number, wx = 0, wy = 0, wz = 0,
   ): void {
     // Written as "not above", so a NaN alpha or size (a curve that divided by zero) is skipped too.
-    if (!(a > 0.003) || !(size > 0)) return;
+    if (!(a > 0.003) || !(size > 0) || this.markCount >= this.markLimit) return;
     if ((this.markCount + 1) * MARK_FLOATS > this.marks.length) {
       const next = new Float32Array(this.marks.length * 2);
       next.set(this.marks);

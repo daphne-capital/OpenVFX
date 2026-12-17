@@ -766,7 +766,7 @@ class System {
     inst.kill();
   }
 
-  frame(view?: View, seamless = false): Frame {
+  frame(view?: View, seamless = false, budget?: Budget): Frame {
     if (view) this.view = view;
     const f = this.frameData;
     f.begin();
@@ -788,6 +788,7 @@ class System {
       if (order.length > 0 && (inst.depth !== (order[0]?.depth ?? 0) || inst.order !== (order[0]?.order ?? 0))) flat = false;
       order.push(inst);
     }
+    budget?.prepare(order);
     // Before any update or setTime the flash limiter has not reached the clock yet.
     this.limiter.clock(this.time, this.insts);
     // Effects are drawn far to near along the view direction, so a nearer effect is never hidden behind a farther
@@ -902,19 +903,58 @@ export interface Vfx {
   add?(effects: EffectDef | readonly EffectDef[]): EffectDef[];
   readonly time: number;
   readonly active: number;
+  /** Automatic particle density multiplier, 0.25..1. Always 1 without frameMs. Optional on older wrappers. */
+  readonly budgetLevel?: number;
   readonly look: Look;
   /** The options in effect: those given to createVfx, with the changes setOptions() made. */
   readonly options: VfxOptions;
 }
 
+import { Budget } from './budget.ts';
+
+/** Keep the ordinary player's hot path unchanged. Calls from cue, groups and callbacks also dispatch to play here. */
+class BudgetedSystem extends System {
+  readonly budget: Budget;
+  private building = 0;
+
+  constructor(options: VfxOptions, budget: Budget) {
+    super(options);
+    this.budget = budget;
+    this.frameData.markLimit = budget.particles;
+  }
+
+  override play(effect: string | EffectDef, o?: PlayOptions, extra?: Styling & { hold?: number }): Handle {
+    // Combo children come through play individually. Reserve before a build can call back into the player.
+    if (this.budget.effects === Infinity || (typeof effect === 'string' && this.comboOf(effect))) return super.play(effect, o, extra);
+    const free = this.budget.effects - this.building;
+    if (this.insts.length >= free && this.budget.active(this.insts) >= free) return NO_HANDLE;
+    this.building++;
+    try {
+      return super.play(effect, o, extra);
+    } finally {
+      this.building--;
+    }
+  }
+
+  override update(dt: number): void {
+    this.budget.step(dt);
+    super.update(dt);
+  }
+
+  override frame(view?: View, seamless = false): Frame {
+    return this.budget.finish(super.frame(view, seamless, this.budget));
+  }
+}
+
 /** A player with setOptions, sequence and compose. createVfx gives one that has add as well. */
 export type VfxPlayer = Vfx & Required<Pick<Vfx, 'setOptions' | 'sequence' | 'compose'>>;
 
-export function createVfx(options: VfxOptions): VfxPlayer & Required<Pick<Vfx, 'add'>> {
+export function createVfx(options: VfxOptions): VfxPlayer & Required<Pick<Vfx, 'add' | 'budgetLevel'>> {
   // JavaScript callers do not get the TypeScript check on the two required options.
   if (options?.theme?.roles == null) throw new TypeError('OpenVFX createVfx needs a theme object. With script tags use theme: OpenVFX.neon.');
   if (options.effects == null) throw new TypeError('OpenVFX createVfx needs an effects list. With script tags use effects: OpenVFX.EFFECTS.');
-  const sys = new System(options);
+  const budget = options.budget ? new Budget(options.budget) : null;
+  const sys = budget ? new BudgetedSystem(options, budget) : new System(options);
   const plays = { play: (effect: string | EffectDef, o?: PlayOptions) => sys.play(effect, o), cue: (event: string, o?: PlayOptions) => sys.cue(event, o) };
   return {
     play: (effect, o) => sys.play(effect, o),
@@ -929,7 +969,8 @@ export function createVfx(options: VfxOptions): VfxPlayer & Required<Pick<Vfx, '
     has: (effect) => sys.named(effect) !== undefined || sys.comboOf(effect) !== undefined,
     add: (defs) => sys.add(defs),
     get time() { return sys.time; },
-    get active() { return sys.insts.length; },
+    get active() { return budget?.active(sys.insts) ?? sys.insts.length; },
+    get budgetLevel() { return budget?.level ?? 1; },
     get look() { return sys.look; },
     get options() { return sys.options; },
   };

@@ -440,6 +440,7 @@ export function createProbe(options: ProbeOptions): Probe {
     add: (defs) => inner.add(defs),
     get time() { return inner.time; },
     get active() { return inner.active; },
+    get budgetLevel() { return inner.budgetLevel ?? 1; },
     get look() { return inner.look; },
     get options() { return inner.options; },
   };

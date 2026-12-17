@@ -1,0 +1,245 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { glow, screenTint } from '../shapes/basic.ts';
+import { neon } from '../themes/index.ts';
+import { defineEffect } from './define.ts';
+import type { Frame } from './frame.ts';
+import { MARK_FLOATS, RIBBON_FLOATS } from './glsl.ts';
+import { createVfx } from './player.ts';
+import type { EffectDef, Fx, Handle, VfxOptions } from './types.ts';
+
+function probe(build: (fx: Fx) => void, timing: 'once' | 'loop' = 'once', category = 'impact'): EffectDef {
+  return defineEffect({
+    id: `${category}.probe`, title: 'Budget probe', category, events: ['probe'], timing, duration: 10, release: 0.2, attack: 0,
+    use: 'Check how the player shares the frame between effects.', find: { en: ['test', 'budget', 'probe'], zh: ['测试', '探针'] },
+    extent: 2, params: {}, build,
+  });
+}
+
+const grains = { name: 'dust', count: 20, sprite: 'disc', color: 'primary', size: 1, life: 10, alphaOver: 1 } as const;
+const hit = probe((fx) => fx.sprites(grains));
+const loop = probe((fx) => fx.sprites(grains), 'loop', 'weather');
+const ambient = probe((fx) => fx.sprites(grains), 'once', 'ambient');
+const player = (budget?: VfxOptions['budget']) => createVfx({ theme: neon, effects: [hit, loop, ambient], budget, lights: true });
+const near = (actual: number, expected: number) => assert.ok(Math.abs(actual - expected) < 1e-5, `${actual} != ${expected}`);
+
+function counts(f: Frame): number[] {
+  const xs = [0, 0, 0];
+  for (let i = 0; i < f.markCount; i++) {
+    const x = Math.round(f.marks[i * MARK_FLOATS]!);
+    xs[x] = xs[x]! + 1;
+  }
+  return xs;
+}
+
+test('200 requests: cap before sprite work, keep accepted handles and reuse slots on kill, completion and clear', () => {
+  let visits = 0;
+  const heavy = probe((fx) => fx.sprites({ ...grains, count: 10000, each() { visits++; } }));
+  const v = player({ effects: 30, particles: 75 });
+  const plays = Array.from({ length: 200 }, () => v.play(heavy));
+  assert.equal(v.active, 30);
+  assert.equal(plays.filter((h) => h.alive).length, 30);
+  assert.equal(v.frame().markCount, 75);
+  assert.equal(visits, 75);
+  const refused = plays[30]!;
+  assert.equal(refused.id, 0);
+  refused.kill(); refused.moveTo(0, 0); refused.stop(); refused.style({ density: 2 });
+  plays[0]!.kill();
+  assert.equal(v.active, 29);
+  assert.ok(v.cue('probe').alive);
+  assert.equal(v.active, 30);
+  assert.ok(!v.play(loop).alive);
+  assert.ok(v.frame().markCount <= 75);
+  v.update(11);
+  assert.equal(v.active, 0);
+  const h = v.play(loop);
+  assert.ok(h.alive);
+  v.clear();
+  assert.ok(!h.alive);
+  assert.equal(v.active, 0);
+});
+
+test('one-shots keep priority over loops and ambient plays regardless of draw order; density returns as they end', () => {
+  const v = player({ particles: 30 });
+  const a = v.play(loop, { x: 0, order: 10 });
+  assert.deepEqual(counts(v.frame()), [20, 0, 0]);
+  const b = v.play(ambient, { x: 1 });
+  assert.deepEqual(counts(v.frame()), [15, 15, 0]);
+  const c = v.play(hit, { x: 2, order: -2, delay: 0.1 });
+  assert.deepEqual(counts(v.frame()), [15, 15, 0]);
+  v.update(0.15);
+  assert.deepEqual(counts(v.frame()), [5, 5, 20]);
+  c.style({ density: 0.5 });
+  assert.deepEqual(counts(v.frame()), [10, 10, 10]);
+  c.kill(); b.kill();
+  assert.deepEqual(counts(v.frame()), [20, 0, 0]);
+  assert.ok(a.alive);
+  const tiny = player({ particles: 1 });
+  tiny.play(hit, { x: 1 }); tiny.play(hit, { x: 2 }); tiny.play(loop);
+  assert.deepEqual(counts(tiny.frame()), [0, 0, 1]);
+});
+
+test('delays, releases, combo children, cues and chained onEnd callbacks share the same live cap', () => {
+  const v = createVfx({ theme: neon, effects: [hit, loop], budget: { effects: 1 }, combos: {
+    pair: { steps: [{ effect: hit.id }, { effect: loop.id }] },
+  } });
+  const group = v.play('pair');
+  assert.ok(group.alive);
+  assert.equal(v.active, 1);
+  group.kill();
+  let next: Handle | undefined;
+  const h = v.play(loop, { delay: 0.1, onEnd: () => { next = v.cue('probe'); } });
+  assert.equal(v.cue('probe').alive, false);
+  v.update(0.2);
+  h.stop();
+  assert.equal(v.play(hit).alive, false);
+  v.update(0.25);
+  assert.ok(next?.alive);
+  assert.equal(v.active, 1);
+  assert.equal(player({ effects: 0 }).play(hit).alive, false);
+});
+
+test('an in-progress build reserves one slot even when it calls play again, and releases it on failure', () => {
+  const v = createVfx({ theme: neon, effects: [hit], budget: { effects: 1 }, on: { warn() {} } });
+  let nested: Handle | undefined;
+  const outer = v.play(probe(() => { nested = v.play(hit); }));
+  assert.ok(outer.alive);
+  assert.equal(nested?.alive, false);
+  assert.equal(v.active, 1);
+  outer.kill();
+  assert.equal(v.play(probe(() => { throw new Error('broken build'); })).alive, false);
+  assert.ok(v.play(hit).alive);
+});
+
+test('a layer waiting for its start or stop does not take slots away from a visible burst', () => {
+  const v = player({ particles: 10 });
+  const h = v.play(probe((fx) => {
+    fx.sprites({ ...grains, at: 1, count: 100 });
+    fx.sprites({ ...grains, when: 'stop', count: 100 });
+    fx.sprites({ ...grains, count: 10 });
+  }, 'loop'));
+  v.update(0.5);
+  assert.equal(v.frame().markCount, 10);
+  v.setTime(1.25);
+  assert.equal(v.frame().markCount, 10);
+  h.stop();
+  assert.equal(v.frame().markCount, 10);
+});
+
+test('sim output, blend wrappers and a shape replaced by a mark obey the same cap without resetting sim state', () => {
+  let initialised = 0;
+  const mix = probe((fx) => {
+    fx.sim({ name: 'custom', init() { initialised++; return { steps: 0 }; }, step(s) { s.steps++; },
+      draw(s, pen) {
+        for (let i = 0; i < 200; i++) pen.mark({ sprite: 'disc', x: s.steps, y: i, size: 1, color: 'primary' });
+      },
+    });
+    fx.sprites(grains);
+    fx.shape(glow, { name: 'halo', size: 1, color: 'primary' });
+  });
+  for (const cap of [0, 1, 6, 40]) {
+    const v = player({ particles: cap });
+    const h = v.play(mix, { blend: 'screen', parts: { halo: { sprite: 'disc' } } });
+    const before = initialised;
+    v.update(1 / 60);
+    assert.equal(v.frame().markCount, cap);
+    assert.equal(v.frame().markCount, cap);
+    v.update(1 / 60);
+    if (cap >= 6) assert.equal(v.frame().marks[0], 2);
+    assert.equal(initialised, before + 1);
+    assert.ok(h.alive);
+  }
+});
+
+test('adaptive level scales running and new plays, not the game density; recovery needs sustained headroom', () => {
+  const v = player({ frameMs: 20 });
+  const step = (n: number, ms: number) => { for (let i = 0; i < n; i++) v.update(ms / 1000); };
+  v.setOptions({ density: 0.5 });
+  const h = v.play(loop, { density: 2 });
+  assert.equal(v.frame().markCount, 20);
+  step(5, 30);
+  assert.equal(v.budgetLevel, 1);
+  step(1, 30);
+  assert.equal(v.budgetLevel, 0.75);
+  assert.equal(v.frame().markCount, 15);
+  step(30, 30);
+  assert.equal(v.budgetLevel, 0.25);
+  v.play(loop);
+  assert.equal(v.frame().markCount, 8);
+  step(90, 20);
+  assert.equal(v.budgetLevel, 0.25);
+  step(44, 10);
+  assert.equal(v.budgetLevel, 0.25);
+  step(10, 10);
+  assert.equal(v.budgetLevel, 0.5);
+  step(100, 10);
+  assert.equal(v.budgetLevel, 1);
+  assert.equal(v.frame().markCount, 30);
+  assert.equal(v.options.density, 0.5);
+  assert.ok(h.alive);
+});
+
+test('seeks, repeated frames, invalid updates and jitter near the target do not drive adaptation', () => {
+  const v = player({ frameMs: 20 });
+  v.play(loop);
+  for (let i = 0; i < 100; i++) {
+    v.update(i % 2 ? 0.018 : 0.022);
+    v.update(Infinity); v.update(NaN); v.update(0); v.update(-0.1);
+    v.setTime(i % 2); v.frame(); v.frame();
+  }
+  assert.equal(v.budgetLevel, 1);
+});
+
+const bright = probe((fx) => {
+  fx.sprites({ ...grains, count: 1, glow: 1 });
+  fx.sprites({ ...grains, count: 1, glow: 0 });
+  fx.shape(glow, { size: 1, color: 'primary', glow: 1 });
+  fx.ribbon({ path: (s) => [s, 0], segments: 2, width: 0.1, glow: 1, color: 'primary' });
+  fx.light({ color: 'primary', intensity: 2, radius: 1 });
+  fx.post(screenTint, { flash: true, alpha: 0.5 });
+});
+
+test('twenty stacked effects share one continuous light gain; plain marks and flashSafe are independent', () => {
+  const v = createVfx({ effects: [bright], theme: { ...neon, glow: 1 }, lights: true, budget: { brightness: 6 } });
+  const h = v.play(bright);
+  assert.equal(v.frame().marks[15], 1);
+  for (let i = 1; i < 20; i++) v.play(bright);
+  for (let i = 0; i < 2; i++) {
+    const f = v.frame();
+    assert.equal(f.lights.length, 20);
+    assert.equal(f.vertCount, 20 * 24);
+    near(f.lights[0]!.intensity, 0.1);
+    near(f.marks[15]!, 0.05);
+    near(f.marks[MARK_FLOATS + 15]!, 1);
+    for (let n = 0; n < f.vertCount; n++) near(f.verts[n * RIBBON_FLOATS + 11]!, 0.05);
+    let flashes = 0;
+    for (const item of f.items) if (item.kind === 'shape') {
+      if (item.screen) { flashes++; near(item.t[3], 0.5); }
+      else near(item.t[3], 0.05);
+    }
+    assert.equal(flashes, 3);
+  }
+  assert.ok(h.alive);
+  const dark = player({ brightness: 0 });
+  dark.play(bright);
+  const f = dark.frame();
+  assert.equal(f.marks[15], 0);
+  assert.equal(f.marks[MARK_FLOATS + 15], 1);
+  assert.equal(f.lights[0]!.intensity, 0);
+});
+
+test('without a budget, an empty budget or generous limits produce identical frame bytes and events', () => {
+  function snapshot(budget?: VfxOptions['budget']) {
+    const v = player(budget);
+    for (let i = 0; i < 8; i++) v.play(bright, { seed: i, offset: i / 100, density: 1.5 });
+    for (let i = 0; i < 20; i++) v.update(0.04);
+    const f = v.frame();
+    assert.equal(v.budgetLevel, 1);
+    assert.equal(f.markCount, 32);
+    return [f.marks.slice(0, f.markCount * MARK_FLOATS), f.verts.slice(0, f.vertCount * RIBBON_FLOATS), f.items, f.lights];
+  }
+  const baseline = snapshot();
+  assert.deepEqual(snapshot({}), baseline);
+  assert.deepEqual(snapshot({ particles: 100, effects: 10, brightness: 100, frameMs: 50 }), baseline);
+  assert.deepEqual(snapshot({ particles: NaN, effects: -1, brightness: Infinity, frameMs: 0 }), baseline);
+});

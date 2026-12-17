@@ -1,0 +1,160 @@
+// Per-player limits. The player keeps its clocks, draw order and handles; only the number of marks an emitter
+// may draw changes. In particular, a quality change never rebuilds an effect or replays a running simulation.
+import type { Frame } from './frame.ts';
+import { MARK_FLOATS, RIBBON_FLOATS } from './glsl.ts';
+import type { VfxOptions } from './types.ts';
+
+/** One emitter's normal and current capacity. A custom simulation has no declared count. */
+export class ParticleSlots {
+  readonly count: number;
+  limit: number;
+  level = 1;
+
+  readonly at: number;
+  readonly onStop: boolean;
+
+  constructor(count: number, at = 0, onStop = false) {
+    this.at = at;
+    this.onStop = onStop;
+    this.count = this.limit = count;
+  }
+}
+
+interface Play {
+  readonly alive: boolean;
+  readonly age: number;
+  readonly stopAge: number;
+  readonly cyclic: boolean;
+  readonly def: { category: string };
+  readonly layers: readonly { particles?: ParticleSlots }[];
+}
+
+const limit = (n?: number): number => typeof n === 'number' && Number.isFinite(n) && n >= 0 ? n : Infinity;
+
+export class Budget {
+  readonly effects: number;
+  readonly particles: number;
+  private readonly brightness: number;
+  private readonly target: number;
+  private average = 0;
+  private streak = 0;
+  level = 1;
+  private readonly hits: ParticleSlots[] = [];
+  private readonly background: ParticleSlots[] = [];
+
+  constructor(options: NonNullable<VfxOptions['budget']>) {
+    this.effects = Math.floor(limit(options.effects));
+    this.particles = Math.floor(limit(options.particles));
+    this.brightness = limit(options.brightness);
+    this.target = limit(options.frameMs) || Infinity;
+  }
+
+  active(plays: readonly Play[]): number {
+    if (this.effects === Infinity) return plays.length;
+    let live = 0;
+    for (const play of plays) if (play.alive) live++;
+    return live;
+  }
+
+  /** update() receives seconds. Bound the effect of long pauses and never use wall time in a replay. */
+  step(dt: number): void {
+    if (this.target === Infinity || !(dt > 0) || !Number.isFinite(dt)) return;
+    const ratio = Math.min(2, dt * 1000 / this.target);
+    this.average += (ratio - this.average) * (this.average === 0 ? 1 : 0.125);
+    if (this.average > 1.05) this.streak = Math.max(0, this.streak) + 1;
+    else if (this.average < 0.9) this.streak = Math.min(0, this.streak) - 1;
+    else this.streak = 0;
+    if (this.streak >= 6 || this.streak <= -45) {
+      this.level = Math.max(0.25, Math.min(1, this.level + (this.streak > 0 ? -0.25 : 0.25)));
+      this.streak = 0;
+    }
+  }
+
+  /** Split the available slots before drawing, independently of camera depth, art style and layer batching. */
+  prepare(plays: readonly Play[]): void {
+    if (this.particles === Infinity && this.target === Infinity) return;
+    const { hits, background, level } = this;
+    let known = 0;
+    let sims = 0;
+    for (const play of plays) {
+      const group = play.cyclic || play.def.category === 'ambient' ? background : hits;
+      for (const layer of play.layers) {
+        const p = layer.particles;
+        if (!p || !p.count) continue;
+        if (play.age + 1e-9 < p.at + (p.onStop ? play.stopAge : 0)) {
+          p.limit = 0;
+          continue;
+        }
+        p.level = level;
+        p.limit = Math.max(1, Math.round(p.count * level));
+        if (this.particles === Infinity) continue;
+        if (p.count === Infinity) sims++;
+        else known += p.limit;
+        group.push(p);
+      }
+    }
+    // Reserve a fair share for opaque sims, or all the spare room if that is more. The pen enforces the limit
+    // even for a sim that ignores density. No guesses based on a previous draw: a second camera gets the same marks.
+    const emitters = hits.length + background.length;
+    if (sims) {
+      const share = Math.max(1, Math.floor(this.particles / emitters), Math.floor((this.particles - known) / sims));
+      for (const group of [hits, background]) {
+        for (const p of group) if (p.count === Infinity) p.limit = share;
+      }
+      known += share * sims;
+    }
+    if (known > this.particles) {
+      // Keep a mark in each layer if possible. Spend the rest on hits first, proportionally within each tier.
+      const floor = this.particles >= emitters ? 1 : 0;
+      let left = this.particles - emitters * floor;
+      left = this.divide(hits, left, floor);
+      this.divide(background, left, floor);
+    }
+    hits.length = background.length = 0;
+  }
+
+  private divide(group: ParticleSlots[], left: number, floor: number): number {
+    let demand = 0;
+    for (const p of group) demand += p.limit - floor;
+    if (left >= demand) return left - demand;
+    // Round cumulative shares, not each emitter's independently. Remainders go to later emitters first.
+    let sum = 0;
+    let spent = 0;
+    for (const p of group) {
+      sum += p.limit - floor;
+      const next = Math.floor(sum * left / demand);
+      p.limit = floor + next - spent;
+      spent = next;
+    }
+    return 0;
+  }
+
+  /** Measure only submitted light, before projection. All renderers consume the same attenuated frame. */
+  finish(frame: Frame): Frame {
+    if (this.brightness === Infinity) return frame;
+    const { marks, verts, lights, items } = frame;
+    let total = 0;
+    for (const light of lights) total += light.intensity;
+    for (const item of items) {
+      if (item.kind === 'shape' && item.add > 0) total += item.t[3] * item.add;
+    }
+    for (let i = 0; i < frame.markCount * MARK_FLOATS; i += MARK_FLOATS) {
+      if (marks[i + 16]! > 0) total += marks[i + 15]! * marks[i + 16]!;
+    }
+    // Ribbon strips are emitted as four triangles (12 vertices) per segment, all at the same alpha and add.
+    for (let i = 0; i < frame.vertCount * RIBBON_FLOATS; i += 12 * RIBBON_FLOATS) {
+      if (verts[i + 3]! > 0) total += verts[i + 11]! * verts[i + 3]!;
+    }
+    if (total <= this.brightness) return frame;
+    const gain = this.brightness / total;
+    for (const light of lights) light.intensity *= gain;
+    for (const item of items) if (item.kind === 'shape' && item.add > 0) item.t[3] *= gain;
+    for (let i = 0; i < frame.markCount * MARK_FLOATS; i += MARK_FLOATS) {
+      if (marks[i + 16]! > 0) marks[i + 15] = marks[i + 15]! * gain;
+    }
+    for (let i = 0; i < frame.vertCount * RIBBON_FLOATS; i += RIBBON_FLOATS) {
+      if (verts[i + 3]! > 0) verts[i + 11] = verts[i + 11]! * gain;
+    }
+    return frame;
+  }
+}

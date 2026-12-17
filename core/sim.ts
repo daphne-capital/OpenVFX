@@ -1,5 +1,6 @@
 // The sim layer: the escape hatch for effects that need real stepped particles. It runs at a fixed step and is
 // replayed from zero on a seek, so stepping and seeking still draw the same picture.
+import { ParticleSlots } from './budget.ts';
 import { clamp01 } from './curve.ts';
 import type { Place } from './frame.ts';
 import type { Layer, Run } from './layers.ts';
@@ -85,10 +86,20 @@ export function simLayer<S>(spec: SimSpec<S>, look: Look, index: number, density
     stopped: false,
     sinceStop: 0,
   };
+  // A sim can size private state once from io.density. Keep that contract unchanged and thin its output instead.
+  const particles = new ParticleSlots(Infinity, start + mods.delay);
+  let first = 0;
+  let fraction = 0;
   const pen: Pen = {
     mark(m) {
       if (!current || !place) return;
       const frame = current.frame;
+      if (frame.markCount - first >= particles.limit) return;
+      if (particles.level < 1) {
+        fraction += particles.level;
+        if (fraction < 1) return;
+        fraction -= 1;
+      }
       const pic = pictureOf(m.sprite, look);
       if (pic) {
         // One of the game's own pictures in place of the mark: drawn plain unless the game asked for added light.
@@ -115,7 +126,7 @@ export function simLayer<S>(spec: SimSpec<S>, look: Look, index: number, density
     },
   };
   return {
-    mem,
+    mem, particles,
     draw(run) {
       // The part's own clock (PartStyle.delay, speed): later by its delay, faster by its rate.
       const lt = (run.age - start - mods.delay) * mods.rate;
@@ -169,6 +180,8 @@ export function simLayer<S>(spec: SimSpec<S>, look: Look, index: number, density
       io.stopped = lt >= stopAt;
       io.sinceStop = io.stopped ? lt - stopAt : 0;
       place = placed(run, ground, false, mods);
+      first = run.frame.markCount;
+      fraction = 1 - particles.level;
       spec.draw(state, pen, lt, io);
       current = null;
     },
