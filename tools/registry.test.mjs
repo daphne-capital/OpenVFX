@@ -10,7 +10,8 @@ import { after, before, describe, test } from 'node:test';
 import { build } from 'esbuild';
 import { ROOT, effectFiles } from './lib/effects.mjs';
 import { OPTION_GROUPS, buildRegistry, contentHash, expandSets, fileInfo, importsOf, interfaceMembers, optionRanges, partsOf, runtimeSets, sha256, verifiedOf, walk } from './lib/registry.mjs';
-import { staleFiles } from './registry.mjs';
+import { checkFit } from './lib/fit.mjs';
+import { reportVerification, staleFiles } from './registry.mjs';
 
 const temps = [];
 const temp = () => {
@@ -176,6 +177,19 @@ describe('--verify', () => {
     writeFileSync(join(root, 'registry/coverage.json'), `${readFileSync(join(root, 'registry/coverage.json'), 'utf8')} `);
     writeFileSync(join(root, 'registry/effects/gone.old.json'), '{}\n');
     assert.deepEqual(staleFiles(built.outputs, root), ['registry/coverage.json', 'registry/effects/gone.old.json (no longer generated)']);
+  });
+
+  test('a stale optional fit record warns without failing verification', (t) => {
+    const root = temp();
+    const id = 'impact.missing';
+    const record = { v: 1, id, by: 'measure', src: { 'effects/impact/missing.ts': 'old' }, fit: {}, metrics: {} };
+    writeTree(root, [['registry/fit/impact.missing.json', JSON.stringify(record)]]);
+    const { bad } = checkFit(root);
+    assert.deepEqual(bad, ['impact.missing.json: stale: effects/impact/missing.ts']);
+    const warn = t.mock.method(console, 'warn', () => {});
+    t.mock.method(console, 'log', () => {});
+    assert.equal(reportVerification({ stale: [], warnings: [], fitProblems: bad }), 0);
+    assert.equal(warn.mock.calls[0].arguments[0], 'warning: registry/fit/' + bad[0]);
   });
 
   test('the command agrees with the check, and exits 1 only when something is stale', async () => {

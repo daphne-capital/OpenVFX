@@ -125,9 +125,9 @@ node tools/fit.mjs check
 `measure` writes one optional source record per effect. `--all` visits categories in turn, starting in the middle
 of each sorted list; omit `--limit` for the entire library. It uses one headless browser at a time, in batches of
 25. `--software` selects software rendering. `--pictures` also saves small `.look.jpg` grids under
-`.work/context-fit/`. The tool keeps current critic grades. `check` (optionally followed by ids) and
-`node tools/registry.mjs --verify` reject malformed records, stale sources and measured grades that disagree with
-their numbers. Missing records are fine. Re-measure a stale record; rebuilding the registry does not renew it.
+`.work/context-fit/`. The tool keeps current critic grades. `check` (optionally followed by ids) rejects malformed
+records, stale sources and measured grades that disagree with their numbers. `node tools/registry.mjs --verify`
+only warns about those problems. Missing records are fine. Re-measure a stale record; rebuilding the registry does not renew it.
 
 `registry/fit/<id>.json` has `v: 1`, `id`, `src` (source paths mapped to SHA-256 hashes), `fit` (`ContextFit`
 in `core/context.ts`), `by` (`measure` or `critic:<name>`) and `metrics`. For example, `fit.size` might be
