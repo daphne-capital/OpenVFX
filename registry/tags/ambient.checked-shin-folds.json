@@ -2,6 +2,49 @@
   "v": 1,
   "id": "ambient.checked-shin-folds",
   "search": {
+    "en": {
+      "e": [
+        "plaid pant legs bunching",
+        "checked cuffs sliding up",
+        "trousers gathering at shins",
+        "checkered pants riding up",
+        "plaid fabric folding above boots",
+        "trouser cuffs slipping back down",
+        "gingham hems scrunching"
+      ],
+      "c": [
+        "bunched up pant cuffs",
+        "wrinkles around calves",
+        "pulling up trouser legs",
+        "pants settling over boots",
+        "checkered fabric creasing",
+        "trouser folds smoothing out",
+        "clothing tug animation",
+        "accordion folds in pants",
+        "plaid legs and boots",
+        "fabric compressing vertically"
+      ],
+      "l": [
+        "character clothing motion",
+        "outfit adjustment",
+        "dress up game",
+        "cartoon legs",
+        "cloth deformation",
+        "idle fidget"
+      ]
+    },
+    "zh": {
+      "e": [
+        "格子裤腿上缩",
+        "裤脚在小腿堆起",
+        "格纹裤脚滑落"
+      ],
+      "c": [
+        "裤腿褶皱",
+        "靴口布料堆叠",
+        "衣料舒展"
+      ]
+    },
     "variants": {
       "flatten": {
         "e": [
@@ -11,7 +54,30 @@
         "c": [
           "wrinkled cloth"
         ]
+      },
+      "lumberjack": {
+        "e": [
+          "red and black plaid cuffs",
+          "two deep checkered folds"
+        ],
+        "c": [
+          "buffalo plaid trousers",
+          "chunky checks above boots"
+        ]
+      },
+      "fineGingham": {
+        "e": [
+          "blue gingham tug",
+          "fine checked cotton creases"
+        ],
+        "c": [
+          "tiny blue checks",
+          "quick narrow folds"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T17:15:01.375Z",
+    "src": "2408fa88fb0ddaa19561c512fa29f71b59051f939672fdc4bf367cc9f4a5c623"
   }
 }

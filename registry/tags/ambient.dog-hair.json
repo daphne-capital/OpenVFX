@@ -2,7 +2,70 @@
   "v": 1,
   "id": "ambient.dog-hair",
   "search": {
+    "en": {
+      "e": [
+        "dog fur flying off",
+        "puff of shed dog hair",
+        "tumbling pet hair clumps",
+        "dog undercoat blowing away",
+        "fur scattering after brushing",
+        "swirling dog hair particles",
+        "tufts shaken off dog"
+      ],
+      "c": [
+        "loose fur in breeze",
+        "fluffy hair burst",
+        "pet brush shedding",
+        "curled strands drifting apart",
+        "molting fur cloud",
+        "wispy hair particles",
+        "animal fluff floating away",
+        "fur shake off",
+        "windblown hair clippings",
+        "fine hairs settling"
+      ],
+      "l": [
+        "pet salon",
+        "brushing a puppy",
+        "seasonal shedding",
+        "messy grooming",
+        "animal care game",
+        "fuzzy debris"
+      ]
+    },
+    "zh": {
+      "e": [
+        "狗毛飘散",
+        "梳毛时毛絮飞扬",
+        "狗狗甩落毛发"
+      ],
+      "c": [
+        "宠物掉毛",
+        "浮空毛团",
+        "换毛季"
+      ]
+    },
     "variants": {
+      "goldenCoat": {
+        "e": [
+          "long golden dog fur",
+          "honey cream locks tumbling"
+        ],
+        "c": [
+          "freshly brushed longhair",
+          "blond coat fluff"
+        ]
+      },
+      "shortCoat": {
+        "e": [
+          "short silver hairs scattering",
+          "sparse grey fur shake"
+        ],
+        "c": [
+          "quick settling bristles",
+          "shorthaired dog shedding"
+        ]
+      },
       "darkClouds": {
         "e": [
           "dark cloud streaks drifting",
@@ -12,6 +75,9 @@
           "overcast sky"
         ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T17:15:01.375Z",
+    "src": "c377978b22916954d66d9069fb82e3d1ecd58669164cb301d1ec82d1618080d4"
   }
 }

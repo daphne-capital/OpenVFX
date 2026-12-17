@@ -27,6 +27,49 @@
     "moving-matter:cloth"
   ],
   "search": {
+    "en": {
+      "e": [
+        "curtain falls revealing sparkles",
+        "crystal powder behind drape",
+        "cloth drops exposing glitter",
+        "velvet cover falling away",
+        "crystal shower curtain reveal",
+        "sparkling dust unveiled in light",
+        "pleated veil drops into folds"
+      ],
+      "c": [
+        "treasure unveiling animation",
+        "glittering motes in light shafts",
+        "drape sliding down",
+        "magic reveal with sparkles",
+        "shimmering crystal grains",
+        "glitter behind curtain",
+        "light beams through dust",
+        "sparkling loot reveal",
+        "cloth falling to floor",
+        "shower of crystal flecks"
+      ],
+      "l": [
+        "rare item discovery",
+        "stage reveal",
+        "hidden prize",
+        "magical presentation",
+        "reward ceremony",
+        "mystery treasure"
+      ]
+    },
+    "zh": {
+      "e": [
+        "幕布落下露出晶粉",
+        "丝绒揭幕闪光",
+        "水晶粉尘在光束中飘落"
+      ],
+      "c": [
+        "宝物揭幕",
+        "光柱中的微尘",
+        "闪耀奖品登场"
+      ]
+    },
     "variants": {
       "dustInBeams": {
         "e": [
@@ -36,7 +79,30 @@
         "c": [
           "dust in sunlight"
         ]
+      },
+      "rubySilk": {
+        "e": [
+          "red silk revealing ruby flakes",
+          "wide crimson curtain falling fast"
+        ],
+        "c": [
+          "ruby glitter shower",
+          "scarlet drape reveal"
+        ]
+      },
+      "frost": {
+        "e": [
+          "icy veil revealing blue crystals",
+          "slow snowfall of crystal shards"
+        ],
+        "c": [
+          "small frost curtain",
+          "pale blue diamond dust"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T17:15:01.375Z",
+    "src": "175880ec3464a92abc9131ff682a50906569993259c9d794deb6ff2cba23975a"
   }
 }

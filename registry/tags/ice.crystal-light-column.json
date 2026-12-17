@@ -25,6 +25,49 @@
   "note": "pool, ripples, light beam and splinters remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "beam striking ice crystals",
+        "vertical ice crystal ray",
+        "light shaft through ice spikes",
+        "frost crystal pillar strike",
+        "ice cluster under spotlight",
+        "sky beam melting crystals",
+        "ice crown light column"
+      ],
+      "c": [
+        "ice magic from above",
+        "prismatic crystal beam",
+        "glowing ice spires",
+        "frozen crystal cluster",
+        "pillar of frost",
+        "crystals melting into puddle",
+        "ice laser impact",
+        "radiant frost strike",
+        "crystal beacon",
+        "faceted ice burst"
+      ],
+      "l": [
+        "ice mage ultimate",
+        "elemental spell target",
+        "glacial shrine",
+        "magic spotlight",
+        "frozen cavern",
+        "sky strike"
+      ]
+    },
+    "zh": {
+      "e": [
+        "光柱击中冰晶",
+        "冰簇垂直光束",
+        "冰晶光柱消融"
+      ],
+      "c": [
+        "冰系天降光束",
+        "冰棱爆发",
+        "冰晶融水"
+      ]
+    },
     "variants": {
       "melting": {
         "e": [
@@ -34,6 +77,26 @@
         "c": [
           "thawing ice crystals",
           "heat ray on ice"
+        ]
+      },
+      "needle": {
+        "e": [
+          "violet ice needle beam",
+          "thin ray through purple spires"
+        ],
+        "c": [
+          "narrow crystal lance",
+          "slender violet prisms"
+        ]
+      },
+      "polarBurst": {
+        "e": [
+          "green flash over ice crown",
+          "low ice shard spray"
+        ],
+        "c": [
+          "polar green burst",
+          "scattered frost fragments"
         ]
       },
       "warmLight": {
@@ -47,6 +110,9 @@
           "warm sunbeam on ice"
         ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T17:15:01.267Z",
+    "src": "e9dfeff46a591a190992b51f1fd98ec072baa76859382bfb08ed4887a54e4cee"
   }
 }

@@ -2,6 +2,49 @@
   "v": 1,
   "id": "earth.wet-sand-drying-rings",
   "search": {
+    "en": {
+      "e": [
+        "wet sand drying inward",
+        "shrinking patch of wet sand",
+        "tide lines drying on sand",
+        "rings left by retreating water",
+        "sand losing its shine",
+        "concentric beach drying marks"
+      ],
+      "c": [
+        "drying tidal pool",
+        "sand after a wave",
+        "shrinking reflective puddle",
+        "damp sand patch",
+        "shoreline water evaporating",
+        "ripples etched in sand",
+        "glints on a sandbar",
+        "drying water stain",
+        "wet ground turning matte",
+        "grainy concentric ridges",
+        "beach water draining away"
+      ],
+      "l": [
+        "low tide",
+        "coastal shallows",
+        "beach ambience",
+        "sun baked shore",
+        "tidal flats",
+        "seaside terrain"
+      ]
+    },
+    "zh": {
+      "e": [
+        "湿沙逐圈变干",
+        "退潮沙滩水印",
+        "沙地水光向内收缩"
+      ],
+      "c": [
+        "沙滩反光",
+        "水洼干涸",
+        "环形沙纹"
+      ]
+    },
     "variants": {
       "shimmer": {
         "e": [
@@ -11,7 +54,30 @@
         "c": [
           "beach reflections"
         ]
+      },
+      "saltFlats": {
+        "e": [
+          "pale salt pan crust rings"
+        ],
+        "c": [
+          "drying salt lake",
+          "chalky mineral bands",
+          "broad salt flat"
+        ]
+      },
+      "blackSand": {
+        "e": [
+          "silver lines on black sand"
+        ],
+        "c": [
+          "volcanic beach glints",
+          "twin tide stripes",
+          "dark gritty shoreline"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T17:15:01.199Z",
+    "src": "ad52445dd2f0e7655742a133a769fec5a6e99af3e5bd3f86009159c32309d304"
   }
 }

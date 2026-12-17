@@ -23,6 +23,50 @@
   "note": "no objects; waveform, echo, ripples and pulse remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "traveling sine wave fading out",
+        "soundwave projectile trail",
+        "oscillating sound bolt",
+        "fading waveform with echoes",
+        "damped sonic wave",
+        "glowing audio pulse line"
+      ],
+      "c": [
+        "sine wave shot",
+        "musical attack trail",
+        "oscilloscope blip",
+        "wavy energy streak",
+        "vibrating signal line",
+        "sound spell projectile",
+        "overlapping waveforms",
+        "resonance pulse",
+        "wave amplitude dying away",
+        "neon sound squiggle",
+        "echoing note",
+        "oscillation burst"
+      ],
+      "l": [
+        "rhythm game hit",
+        "bard attack",
+        "audio feedback",
+        "frequency display",
+        "synth music",
+        "signal transmission"
+      ]
+    },
+    "zh": {
+      "e": [
+        "声波拖尾渐隐",
+        "正弦波弹道",
+        "衰减的音波轨迹"
+      ],
+      "c": [
+        "音频波形",
+        "声波攻击",
+        "震荡光线"
+      ]
+    },
     "variants": {
       "water": {
         "e": [
@@ -32,7 +76,30 @@
         "c": [
           "sound trails on water"
         ]
+      },
+      "bass": {
+        "e": [
+          "slow crimson bass wave"
+        ],
+        "c": [
+          "heavy low frequency pulse",
+          "wide red waveform",
+          "bass drop visual"
+        ]
+      },
+      "chirp": {
+        "e": [
+          "short lime frequency chirp"
+        ],
+        "c": [
+          "rapid green oscillations",
+          "high pitched beep",
+          "tight waveform burst"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T17:15:01.199Z",
+    "src": "b44efc94416cc667a8e91857bb25a3915d5fceb7c144abef8af961be80c0fffe"
   }
 }

@@ -25,6 +25,49 @@
   "note": "chill mist, rime dust, flakes and glints remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "ice falling from chains",
+        "frozen shackles dropping flakes",
+        "frost crumbling off links",
+        "icy chain particle shower",
+        "hanging chain shedding ice",
+        "snow drifting from shackles",
+        "frost dust under chains"
+      ],
+      "c": [
+        "ice coated links",
+        "frosted chain loop",
+        "falling ice chips",
+        "icy restraints",
+        "glitter beneath chain",
+        "rime drifting down",
+        "frozen chain decoration",
+        "suspended icy links",
+        "flaking frozen metal",
+        "constant ice particle fall"
+      ],
+      "l": [
+        "frozen dungeon",
+        "ice prison",
+        "binding spell",
+        "winter ambience",
+        "cold zone",
+        "magical chains"
+      ]
+    },
+    "zh": {
+      "e": [
+        "冰链飘落霜屑",
+        "冻结锁链掉冰渣",
+        "冰霜镣铐落雪"
+      ],
+      "c": [
+        "结霜铁链",
+        "冰屑飘落",
+        "冰牢束缚"
+      ]
+    },
     "variants": {
       "paleGlow": {
         "e": [
@@ -35,6 +78,36 @@
         "c": [
           "soft glowing snow flakes",
           "pale sparkling flakes falling"
+        ]
+      },
+      "blizzardChains": {
+        "e": [
+          "blizzard blasting frozen links",
+          "sideways snow from chains"
+        ],
+        "c": [
+          "stormy chain mist",
+          "windblown rime spray"
+        ]
+      },
+      "cinderLinks": {
+        "e": [
+          "embers falling from hot chains",
+          "smoldering amber chain sparks"
+        ],
+        "c": [
+          "heated iron links",
+          "slow cinder shower"
+        ]
+      },
+      "arcaneShackle": {
+        "e": [
+          "cursed chains shedding violet crystals",
+          "cyan purple shackle glints"
+        ],
+        "c": [
+          "eerie enchanted links",
+          "twinkling arcane restraints"
         ]
       },
       "buckleGlitter": {
@@ -57,6 +130,9 @@
           "rime mist spilling downward"
         ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T17:15:01.267Z",
+    "src": "02d0dd0812dfb1887f9905fcd523dac48a72019928e9c1ca2c2928b74aecff79"
   }
 }
