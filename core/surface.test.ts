@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import dust from '../effects/footstep/dust.ts';
 import splash from '../effects/footstep/splash.ts';
@@ -23,10 +23,12 @@ const surfaces = Object.keys(expected) as Surface[];
 const player = (options: Partial<VfxOptions> = {}) => createVfx({ theme: neon, effects, lights: true, ...options });
 const blank: EffectDef = { ...hit, build() {} };
 
-test('all material reactions name installed, one-shot registry effects and real variants', () => {
-  const registry = JSON.parse(readFileSync(new URL('../registry/index.json', import.meta.url), 'utf8')) as {
-    effects: { id: string; timing: string; variants: { name: string }[] }[];
-  };
+test('all material reactions name installed, one-shot registry effects and real variants', async () => {
+  const path = new URL('../registry/index.json', import.meta.url);
+  // On a fresh checkout build in memory, without writing generated files into the tree.
+  const registry: { effects: { id: string; timing: string; variants: { name: string }[] }[] } = existsSync(path)
+    ? JSON.parse(readFileSync(path, 'utf8'))
+    : (await (await import(new URL('../tools/lib/registry.mjs', import.meta.url).href)).buildRegistry()).index;
   assert.deepEqual(Object.keys(SURFACES).sort(), [...surfaces].sort());
   for (const surface of surfaces) {
     const { effect, style } = SURFACES[surface];
