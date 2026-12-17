@@ -203,7 +203,7 @@ const PARTICLE: Particle = {
   size: 1, aspect: 1, rot: 0, alpha: 1, rgb: [1, 1, 1], glow: 0,
 };
 
-function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: number, density: number, m: Mods): Layer {
+function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: number, density: number, m: Mods, top: boolean): Layer {
   const clock = clockOf(spec, def);
   // One of the game's own pictures in place of the mark, when it gave one (Styling.shapes, PartStyle.sprite). It turns
   // the way the mark it replaces turns.
@@ -226,8 +226,11 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
   const window = clock.loop ? Infinity : byRate ? clock.dur : Infinity;
   const from = spec.from ?? { shape: 'point' as const };
   // The game's gravity multiplier and wind (Styling.gravity, wind) act on every particle layer, in the effect's own axes.
-  const gx = (typeof spec.gravity === 'number' ? 0 : (spec.gravity?.[0] ?? 0)) * look.gravity + look.wind;
-  const gy = (typeof spec.gravity === 'number' ? -spec.gravity : (spec.gravity?.[1] ?? 0)) * look.gravity + look.lift;
+  const ax = (typeof spec.gravity === 'number' ? 0 : (spec.gravity?.[0] ?? 0)) * look.gravity + look.wind;
+  const ay = (typeof spec.gravity === 'number' ? -spec.gravity : (spec.gravity?.[1] ?? 0)) * look.gravity + (top ? 0 : look.lift);
+  // A near-vertical throw in the upright plane comes toward or away from a top camera. Fan it out in
+  // azimuth instead. Directions on the ground and forward (+x) shots already have a bearing on the map.
+  const vertical = top && !clock.ground && spec.dir !== undefined && Math.abs(Math.sin(spec.dir)) > Math.SQRT1_2;
   const drag = Math.max(0, spec.drag ?? 0);
   const alphaOver: Curve = spec.alphaOver ?? fall(0.6);
   // A themed spark points along its motion in every theme, and so does a shard the theme draws as a block. A block
@@ -316,7 +319,16 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
           y0 = from.at?.[1] ?? 0;
         }
         const cone = RNG.next() - 0.5;
-        const theta = spec.dir === undefined ? outward + cone * (spec.spread ?? 0) : spec.dir + cone * (spec.spread ?? 0.5);
+        // Reuse the seeded cone sample, so seeks, loops and every other particle property keep their streams.
+        const theta = vertical ? cone * TAU : spec.dir === undefined ? outward + cone * (spec.spread ?? 0) : spec.dir + cone * (spec.spread ?? 0.5);
+        let gx = ax;
+        let gy = ay;
+        if (top && look.lift !== 0) {
+          // Buoyancy spreads even a stationary puff. Keep wind and any explicit gravity in their own axes.
+          const bearing = vertical ? theta : outward;
+          gx += Math.cos(bearing) * look.lift;
+          gy += Math.sin(bearing) * look.lift;
+        }
         const speed = pick(spec.speed, RNG.next(), 0);
         const vx = Math.cos(theta) * speed;
         const vy = Math.sin(theta) * speed;
@@ -752,6 +764,7 @@ export class Builder implements Fx {
   readonly rand: RngLike;
   private readonly def: EffectDef;
   private readonly density: number;
+  private readonly top: boolean;
   private readonly reduced: boolean;
   private readonly inputs: Map<string, number>;
   private readonly aim: { target: [number, number] | null };
@@ -768,7 +781,7 @@ export class Builder implements Fx {
     density: number; reduced: boolean; inputs: Map<string, number>; aim: { target: [number, number] | null };
     /** The game's changes to named parts (Styling.parts), merged. */
     parts?: Readonly<Record<string, PartMods>> | null;
-    flash?: number; particleSize?: number;
+    flash?: number; particleSize?: number; top?: boolean;
   }) {
     this.def = o.def;
     this.look = o.look;
@@ -784,6 +797,7 @@ export class Builder implements Fx {
     this.parts = o.parts ?? null;
     this.flash = o.flash ?? 1;
     this.particleSize = o.particleSize ?? 1;
+    this.top = o.top === true;
   }
 
   /** A particle layer's changes: its part's, with the play's particle size. */
@@ -816,7 +830,7 @@ export class Builder implements Fx {
     if ((spec.rate ?? spec.count) === 0) use.empty = true;
     this.uses.push(use);
     const part = this.part(spec.name, spec.color);
-    this.layers.push(part ? dressed(spritesLayer(spec, this.def, part.look, this.layers.length, this.density * part.mods.density, this.grains(part.mods)), part.look) : OFF);
+    this.layers.push(part ? dressed(spritesLayer(spec, this.def, part.look, this.layers.length, this.density * part.mods.density, this.grains(part.mods), this.top), part.look) : OFF);
   }
   ribbon(spec: RibbonSpec): void {
     this.uses.push({ kind: 'ribbon', name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start', ground: spec.space === 'ground' });

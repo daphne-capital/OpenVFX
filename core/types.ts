@@ -856,6 +856,10 @@ export interface Binding extends Styling {
 }
 
 export interface VfxOptions {
+  /** Game-wide defaults for the camera, look, detail, backdrop and ambient light. Explicit settings win. */
+  profile?: import('./context.ts').Profile;
+  /** Default particle gravity multiplier, as Styling.gravity. Default 0 for a top view, 1 otherwise. */
+  gravity?: number;
   theme: Theme;
   element?: Element | null;
   effects: readonly EffectDef[];

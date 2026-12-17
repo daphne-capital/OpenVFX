@@ -106,6 +106,45 @@ motion, the flash limit, lights and whether the host can hand over its picture.
 - `onEnd` in the play options is called once when the play finishes by itself, or after `stop()` once its release
   is over; not when it is killed, cleared or ended because its code failed.
 
+### Game profile
+
+Pass `profile` once to `createVfx` to set defaults for every play, including effects added later. Leave it out
+for the usual behaviour. For example, a top-down game with small effects can keep one important ring visible:
+
+```ts
+const fx = createVfx({
+  theme: neon, effects: EFFECTS, unit: 24, yDown: true,
+  profile: { view: 'top', size: 24, look: 'real', backdrop: 'light', quality: 'mid' },
+});
+fx.play('impact.hit-spark', { x, y, parts: { ring: { off: false } } });
+```
+
+All fields of `Profile` (`core/context.ts`) are optional. `core/profile.ts` maps them to player and style defaults.
+
+- `view: 'side'` keeps the usual motion and ground projection. `'top'` sets `gravity: 0` (also `io.gravity` in
+  simulations) and `groundSquash: 1`. Sprite launches closer to vertical than horizontal spread in all directions
+  instead of flying up or down the screen. Lift pushes out from the source. The same seed keeps the same bearings.
+  Ground-space directions and forward shots keep their aim. Custom simulations and paths still control their own
+  positions; the player cannot infer a launch direction from a hand-drawn path.
+- `view: 'iso'` halves the vertical span of 2D ground layers (`groundSquash: 0.5`) without flattening upright
+  layers. `'3d'` leaves projection to the host: `fx.frame(view)` takes the camera's `right`, `up` and `normal`
+  and the ground's `groundX`, `groundY` and `groundN`. It does not create a camera or change gravity.
+- `look: 'game'` leaves the art alone. `'real'` sets `saturation: 0.85` and turns off parts marked `cue` or
+  `ornament` in the effect's `roles`. A definition without roles keeps its original colours and parts.
+- `size` describes pixels per effect unit, not a change to `unit` or `scale`. Below 12 is `'tiny'`, 12 to under
+  32 is `'small'`, 32 to under 80 is `'normal'`, 80 to under 160 is `'large'`, and 160 or more is `'huge'`.
+  Tiny and small hide cues and ornaments and use half and three quarters of the particles respectively. Other
+  sizes leave detail alone. `quality` multiplies that budget: `'low'` by 0.5, `'mid'` by 0.75, `'high'` by 1.
+  The example uses 0.75 × 0.75 = 0.5625 of the normal particle density.
+- `backdrop: 'dark'` or `'light'` selects the player's backdrop. `'auto'` leaves the default (`'dark'`) in place
+  until a host measures the scene. `ambient` is a scene colour in `'#rrggbb'` form. Hosts can read it from
+  `fx.options.profile?.ambient` and renderers from `fx.frame().ambient`. It does not recolour the palette.
+
+Explicit player options (`gravity`, `groundSquash`, `density`, `backdrop`) replace the corresponding defaults.
+`styles['*']`, named styles, event bindings and individual plays can override the profile's gravity, saturation
+and part switches. For example, `gravity: 1` restores normal fall and `off: false` restores a hidden part.
+A style's `density` still scales the player's budget, as usual.
+
 ### Where styling sits
 
 Every play has a style: the options every effect takes (`Styling` in `core/types.ts`), merged by `mergeStyles` in

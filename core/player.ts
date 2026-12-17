@@ -9,6 +9,7 @@ import { Frame, Place } from './frame.ts';
 import type { Art, ClipArea } from './frame.ts';
 import type { FlashClock, Layer, Run, Timed } from './layers.ts';
 import { Builder } from './layers.ts';
+import { profileOptions } from './profile.ts';
 import { checkParams, clipArea, dot, finite, floorIn, isElement, keepsSims, needsBuild, notElement, resolveLook, resolveParams, resolveStyle, restyled, sharedChain, view2d } from './resolve.ts';
 import { hash } from './rng.ts';
 import { styledLook, styledTheme } from './style.ts';
@@ -173,7 +174,7 @@ class Inst implements Run, Handle {
     const b = new Builder({
       def, look, params: resolveParams(def, st.params), intensity: st.intensity, text: this.text, seed: this.seed,
       density: this.grain * st.density, reduced, inputs: this.inputs, aim: this.aimState, parts: st.parts, flash: st.flash,
-      particleSize: st.particleSize,
+      particleSize: st.particleSize, top: sys.options.profile?.view === 'top',
     });
     if (reduced && def.reduced) def.reduced(b);
     else def.build(b);
@@ -202,7 +203,7 @@ class Inst implements Run, Handle {
     if (keys.every((k) => k !== 'parts' && k !== 'params' && Object.is(own[k], changes[k]))) return;
     const warn = (message: string): void => sys.warn(message);
     const next = restyled(own, changes);
-    const st = resolveStyle(this.def, [...this.pieces.slice(0, last), next], warn);
+    const st = resolveStyle(this.def, [...this.pieces.slice(0, last), next], warn, sys.options);
     checkParams(this.def, [changes], warn);
     let built: Built | null = null;
     if (needsBuild(changes, st.floor !== null || this.st.floor !== null)) {
@@ -608,7 +609,7 @@ class System {
       const own = this.styleOf(def);
       const shared = sharedChain(o.shared);
       const warn = (message: string): void => this.warn(message);
-      const st = resolveStyle(def, [star, own, extra, ...shared, o], warn);
+      const st = resolveStyle(def, [star, own, extra, ...shared, o], warn, this.options);
       // The game's style for every effect ('*') and a style shared by a group are meant for effects that differ, so
       // their parameter names are not checked.
       checkParams(def, [own, extra, o], warn, extra);
@@ -914,7 +915,8 @@ export function createVfx(options: VfxOptions): VfxPlayer & Required<Pick<Vfx, '
   // JavaScript callers do not get the TypeScript check on the two required options.
   if (options?.theme?.roles == null) throw new TypeError('OpenVFX createVfx needs a theme object. With script tags use theme: OpenVFX.neon.');
   if (options.effects == null) throw new TypeError('OpenVFX createVfx needs an effects list. With script tags use effects: OpenVFX.EFFECTS.');
-  const sys = new System(options);
+  const sys = new System(profileOptions(options));
+  if (sys.options.profile?.ambient) sys.frameData.ambient = sys.options.profile.ambient;
   const plays = { play: (effect: string | EffectDef, o?: PlayOptions) => sys.play(effect, o), cue: (event: string, o?: PlayOptions) => sys.cue(event, o) };
   return {
     play: (effect, o) => sys.play(effect, o),

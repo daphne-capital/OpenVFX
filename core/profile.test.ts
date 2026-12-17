@@ -1,0 +1,167 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import blast from '../effects/explosion/blast.ts';
+import anvil from '../effects/impact/anvil-sparks.ts';
+import crumbs from '../effects/impact/bouncing-crumbs.ts';
+import hit from '../effects/impact/hit-spark.ts';
+import column from '../effects/smoke/column.ts';
+import { fire } from '../elements/index.ts';
+import { neon } from '../themes/neon.ts';
+import type { Frame } from './frame.ts';
+import { MARK_FLOATS } from './glsl.ts';
+import { createVfx } from './player.ts';
+import { sizeClass } from './profile.ts';
+import type { EffectDef, PlayOptions, VfxOptions, View } from './types.ts';
+
+// Use the real build and make the test independent of which definitions have been tagged in the catalogue.
+const tagged: EffectDef = { ...hit, roles: { burst: 'ornament', ring: 'cue', sparks: 'physical', light: 'light' } };
+const plain: EffectDef = { ...hit, roles: undefined };
+const hide = { burst: { off: true }, ring: { off: true } };
+const top = { view: 'top' } as const;
+const real = { look: 'real' } as const;
+
+function draw(def: EffectDef, game: Partial<VfxOptions> = {}, play: PlayOptions = {}, t = 0.08, view?: View) {
+  const vfx = createVfx({ theme: neon, effects: [def], lights: true, ...game });
+  const handle = vfx.play(def.id, { seed: 7, ...play });
+  assert.ok(handle.alive);
+  vfx.setTime(t);
+  return { vfx, handle, frame: vfx.frame(view) };
+}
+
+const marks = (frame: Frame) => frame.marks.slice(0, frame.markCount * MARK_FLOATS);
+const axis = (frame: Frame, index: number) => Array.from({ length: frame.markCount }, (_, i) => frame.marks[i * MARK_FLOATS + index]!);
+const shapes = (frame: Frame) => frame.items.filter(item => item.kind === 'shape').map(item => item.def.name);
+
+test('no profile, an empty profile and the conventional defaults draw the same frame', () => {
+  const options = { theme: neon, effects: [tagged] };
+  assert.equal(createVfx(options).options, options);
+  const base = draw(tagged).frame;
+  for (const profile of [{}, { view: 'side', look: 'game', quality: 'high', size: 'normal' }] as const) {
+    assert.deepEqual(draw(tagged, { profile }).frame, base);
+  }
+  assert.deepEqual(shapes(base), ['burst', 'ring']);
+  assert.ok(base.lights.length && base.markCount);
+});
+
+test('real is equivalent to a named part restyle, preserves lights and matter, and skips untagged definitions', () => {
+  const { frame } = draw(tagged, { profile: real });
+  assert.deepEqual(frame, draw(tagged, {}, { parts: hide, saturation: 0.85 }).frame);
+  assert.deepEqual(shapes(frame), []);
+  assert.equal(frame.lights.length, 1);
+  assert.notDeepEqual(marks(frame), marks(draw(tagged).frame));
+  for (const def of [plain, { ...plain, roles: {} }]) assert.deepEqual(draw(def, { profile: real }).frame, draw(def).frame);
+});
+
+test('an explicit style, a binding, a play and a live restyle can replace profile defaults, including with 1', () => {
+  const styles = Object.freeze({ '*': { saturation: 1, parts: { ring: { off: false } } }, [tagged.id]: { gravity: 1 } });
+  const vfx = createVfx({ theme: neon, effects: [], lights: true, profile: { ...top, ...real }, styles,
+    events: { blow: { effect: tagged.id, parts: { burst: { off: false } } } } });
+  vfx.add(tagged);
+  const handle = vfx.cue('blow', { seed: 7 });
+  vfx.setTime(0.08);
+  assert.deepEqual(vfx.frame(), draw(tagged).frame);
+  assert.equal(vfx.options.styles, styles);
+  const play = draw(tagged, { profile: { ...top, ...real } }, { gravity: 1, saturation: 1 });
+  assert.deepEqual(play.frame, draw(tagged, {}, { parts: hide }).frame);
+  play.handle.style({ parts: { ring: { off: false } } });
+  assert.deepEqual(shapes(play.vfx.frame()), ['ring']);
+  handle.kill();
+  const run = draw(tagged, { profile: top });
+  run.handle.style({ gravity: 1 });
+  assert.deepEqual(run.vfx.frame(), draw(tagged).frame);
+});
+
+test('size and quality multiply the global budget without changing the unit; small views omit detail only', () => {
+  for (const [size, pixels, detail] of [['tiny', 11.9, 0.5], ['small', 12, 0.75], ['normal', 32, 1], ['large', 80, 1], ['huge', 160, 1]] as const) {
+    assert.equal(sizeClass(pixels), size);
+    for (const [quality, factor] of [['low', 0.5], ['mid', 0.75], ['high', 1]] as const) {
+      const density = detail * factor;
+      const expected = draw(tagged, { density, unit: 48 }, detail < 1 ? { parts: hide } : {}).frame;
+      for (const value of [size, pixels]) {
+        const { vfx, frame } = draw(tagged, { unit: 48, profile: { size: value, quality } });
+        assert.equal(vfx.options.density, density);
+        assert.deepEqual(frame, expected);
+      }
+    }
+  }
+  assert.deepEqual(draw(plain, { profile: { size: 9 } }).frame, draw(plain, { density: 0.5 }).frame);
+  assert.deepEqual(draw(plain, { profile: { quality: 'low' }, density: 0 }).frame, draw(plain, { density: 0 }).frame);
+});
+
+test('backdrop resolves before theme colours; auto waits for the host, and ambient reaches the frame without a recolour', () => {
+  const profile = Object.freeze({ backdrop: 'light', ambient: '#aBcDEF' } as const);
+  const { vfx, frame } = draw(hit, { profile });
+  assert.equal(vfx.options.backdrop, 'light');
+  assert.equal(vfx.look.backdrop, 'light');
+  assert.equal(frame.ambient, profile.ambient);
+  assert.deepEqual(marks(frame), marks(draw(hit, { backdrop: 'light' }).frame));
+  assert.notDeepEqual(marks(frame), marks(draw(hit).frame));
+  vfx.setOptions({ density: 0.6 });
+  assert.equal(vfx.options.profile?.ambient, profile.ambient);
+  assert.equal(vfx.frame().ambient, profile.ambient);
+  const automatic = draw(hit, { profile: { backdrop: 'auto', ambient: '#abc' } });
+  assert.equal(automatic.vfx.options.profile?.backdrop, 'auto');
+  assert.deepEqual(automatic.frame, draw(hit).frame);
+  assert.deepEqual(draw(hit, { profile: { backdrop: 'dark' } }).frame, draw(hit).frame);
+  assert.deepEqual(draw(hit, { profile: { backdrop: 'light' }, backdrop: 'dark' }).frame, draw(hit).frame);
+});
+
+test('iso flattens only the ground; a 3D host supplies its own ground and view axes', () => {
+  const iso = draw(blast, { profile: { view: 'iso' } });
+  assert.equal(iso.vfx.options.groundSquash, 0.5);
+  assert.deepEqual(iso.frame, draw(blast, { groundSquash: 0.5 }).frame);
+  const ground = iso.frame.items.find(item => item.kind === 'shape' && item.def.name === 'ring');
+  assert.ok(ground?.kind === 'shape');
+  assert.equal(ground.v[1], ground.u[0] * 0.5);
+  assert.deepEqual(draw(blast, { profile: { view: 'iso' }, groundSquash: 1 }).frame, draw(blast).frame);
+  const camera: View = { right: [1, 0, 0], up: [0, 1, 0], normal: [0, 0, 1], groundX: [1, 0, 0], groundY: [0, 0, -1], groundN: [0, 1, 0] };
+  const world = draw(blast, { profile: { view: '3d' } }, {}, 0.08, camera).frame;
+  assert.deepEqual(world, draw(blast, {}, {}, 0.08, camera).frame);
+  assert.deepEqual(world.ground, camera.groundN);
+  assert.ok(world.items.some(item => item.kind === 'shape' && item.def.name === 'ring' && item.v[2] < 0));
+});
+
+test('top removes gravity from aimed sprites and stepped sims; explicit gravity overrides it', () => {
+  for (const def of [hit, crumbs]) {
+    const play = { rotation: 0.4 };
+    const zero = draw(def, {}, { ...play, gravity: 0 }, 0.14).frame;
+    const normal = draw(def, {}, play, 0.14).frame;
+    assert.notDeepEqual(marks(normal), marks(zero));
+    assert.deepEqual(draw(def, { profile: top }, play, 0.14).frame, zero);
+    assert.deepEqual(draw(def, { profile: top, gravity: 1 }, play, 0.14).frame, normal);
+    assert.deepEqual(draw(def, { profile: top, styles: { '*': { gravity: 1 } } }, play, 0.14).frame, normal);
+  }
+});
+
+test('top spreads rising smoke and upward flecks across both axes, deterministically on replay', () => {
+  for (const [def, age, play] of [[column, 1.35, {}], [anvil, 0.2, { parts: { sparks: { off: true } } }]] as const) {
+    const side = draw(def, {}, { ...play, gravity: 0 }, age).frame;
+    const { vfx, frame } = draw(def, { profile: top }, play, age);
+    assert.ok(axis(side, 1).every(y => y > 0));
+    assert.equal(frame.markCount, side.markCount);
+    for (const i of [0, 1]) {
+      const values = axis(frame, i);
+      assert.ok(Math.min(...values) < -0.1 && Math.max(...values) > 0.1);
+    }
+    const snapshot = marks(frame);
+    vfx.setTime(0.04); vfx.frame(); vfx.setTime(age);
+    assert.deepEqual(marks(vfx.frame()), snapshot);
+  }
+});
+
+test('top turns even lift alone into radial acceleration, keeps wind, and respects ground bearings', () => {
+  const puff: EffectDef = { ...hit, build(fx) {
+    fx.sprites({ name: 'puff', sprite: 'puff', count: 32, life: 1, color: 'primary', size: 0.1 });
+  } };
+  const { frame } = draw(puff, { profile: top, element: fire }, { wind: 2, jitter: 0 }, 0.25);
+  const x = axis(frame, 0);
+  const y = axis(frame, 1);
+  assert.ok(Math.min(...y) < 0 && Math.max(...y) > 0);
+  for (let i = 0; i < x.length; i++) {
+    assert.ok(Math.abs(Math.hypot(x[i]! - 0.0625, y[i]!) - 0.5 * fire.lift * 0.25 ** 2) < 1e-6);
+  }
+  const ground: EffectDef = { ...hit, build(fx) {
+    fx.sprites({ name: 'north', sprite: 'spark', space: 'ground', dir: Math.PI / 2, spread: 0, speed: 2, life: 1, color: 'primary', size: 0.1 });
+  } };
+  assert.deepEqual(draw(ground, { profile: top }).frame, draw(ground).frame);
+});

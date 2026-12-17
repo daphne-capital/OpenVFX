@@ -1,0 +1,55 @@
+// Defaults for a game, not another layer of multipliers. Resolve the camera and particle budget once, and the
+// named parts at play time: a game may pass a definition directly, install it later, or restyle a running play.
+import type { Profile, SizeClass } from './context.ts';
+import type { EffectDef, PartStyle, Styling, VfxOptions } from './types.ts';
+
+/** On-screen pixels per effect unit, independent of the host's world units and the scale of a particular play. */
+export function sizeClass(size: Profile['size']): SizeClass {
+  if (typeof size !== 'number') return size ?? 'normal';
+  if (!Number.isFinite(size) || size < 0) return 'normal';
+  return size < 12 ? 'tiny' : size < 32 ? 'small' : size < 80 ? 'normal' : size < 160 ? 'large' : 'huge';
+}
+
+/** Fill only missing player options. Keep the caller's profile intact, including 'auto' for a host that can sample. */
+export function profileOptions(options: VfxOptions): VfxOptions {
+  if (!options.profile) return options;
+  const profile = { ...options.profile };
+  if (profile.ambient !== undefined && (typeof profile.ambient !== 'string' || !/^#[0-9a-f]{6}$/i.test(profile.ambient))) delete profile.ambient;
+  const game = { ...options, profile };
+  if (profile.view === 'iso') game.groundSquash ??= 0.5;
+  if (profile.view === 'top') {
+    game.groundSquash ??= 1;
+    if (!Number.isFinite(game.gravity)) game.gravity = 0;
+  }
+  if (profile.backdrop === 'dark' || profile.backdrop === 'light') game.backdrop ??= profile.backdrop;
+  if (!Number.isFinite(game.density) && (profile.size !== undefined || profile.quality !== undefined)) {
+    const size = sizeClass(profile.size);
+    const detail = size === 'tiny' ? 0.5 : size === 'small' ? 0.75 : 1;
+    const quality = profile.quality === 'low' ? 0.5 : profile.quality === 'mid' ? 0.75 : 1;
+    game.density = detail * quality;
+  }
+  return game;
+}
+
+/** Lay part switches under the game's styles. Gravity and saturation multiply in mergeStyles: even an explicit 1
+ * must replace, not multiply, a profile default. Check the expanded stack so a named variant counts too. */
+export function profileStyle(game: VfxOptions, def: EffectDef, styles: readonly (Styling | undefined)[]): Styling | undefined {
+  const profile = game.profile;
+  const gravity = game.gravity;
+  let defaults: Styling | undefined;
+  if (Number.isFinite(gravity) && !styles.some(s => Number.isFinite(s?.gravity))) defaults = { gravity };
+  if (!profile || !def.roles) return defaults;
+  const size = sizeClass(profile.size);
+  if (profile.look !== 'real' && size !== 'tiny' && size !== 'small') return defaults;
+  const roles = Object.entries(def.roles);
+  if (!roles.length) return defaults;
+  if (profile.look === 'real' && !styles.some(s => Number.isFinite(s?.saturation))) (defaults ??= {}).saturation = 0.85;
+  const parts: Record<string, PartStyle> = Object.create(null);
+  for (const [name, role] of roles) {
+    if (role === 'cue' || role === 'ornament') {
+      parts[name] = { off: true };
+      (defaults ??= {}).parts = parts;
+    }
+  }
+  return defaults;
+}
