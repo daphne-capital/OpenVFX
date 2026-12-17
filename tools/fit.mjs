@@ -19,8 +19,14 @@ async function measure(ids, options) {
   const start = performance.now();
   // Bound both the lifetime of a browser lock and the amount of source bundled at once.
   for (let i = 0; i < ids.length; i += 25) {
-    const batch = ids.slice(i, i + 25);
-    const sources = new Map(batch.map((id) => [id, inputs(ROOT, id)]));
+    // Pin the source hashes before bundling. A missing effect or stale role map must not prevent later ids from running.
+    const sources = new Map();
+    for (const id of ids.slice(i, i + 25)) {
+      try { sources.set(id, inputs(ROOT, id)); }
+      catch (error) { failed++; console.error(`${id}: ${error.message}`); }
+    }
+    if (!sources.size) continue;
+    const batch = [...sources.keys()];
     const script = await bundle('tools/stage/fit.ts', { only: batch.map(effectFile) });
     const { page, close, problems, warnings } = await openPage({ script, software: options.software });
     try {
