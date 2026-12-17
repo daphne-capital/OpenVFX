@@ -1,0 +1,15 @@
+{
+  "id": "screen.whiteout-flash",
+  "author": "build3-38",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/screen/whiteout-flash.ts": "a74cfda775b526c884afcd4219c255b51a044882bc557081ec13132c7bb21a91",
+    "shapes/whiteout-flash.ts": "3c31abde54ef76fbff03d78d3c632c653ba6f8f276ab4811b15e1d53c475c3d8"
+  },
+  "sheet": "fe1d41109e760fd4188344ff50e1428cd31b09acda592d25444791f571b6d6ff",
+  "at": "2026-12-17T00:38:58.293Z",
+  "history": []
+}

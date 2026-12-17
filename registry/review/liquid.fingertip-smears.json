@@ -1,0 +1,15 @@
+{
+  "id": "liquid.fingertip-smears",
+  "author": "build3-40",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/liquid/fingertip-smears.ts": "83f8cd02935457d3210bbf5794a71b95e75d1877df84ae21dfb1aa27d1529978",
+    "shapes/liquid-fingertip-smears.ts": "190e4843b804e07a12d2ecb31cb2d754c7d14c81541b987abdfd3c956864323a"
+  },
+  "sheet": "631a64429b27f6ff98b5b9e15499bef80ba5d2188d16135aa6614eb4a8c90bb4",
+  "at": "2026-12-17T00:39:21.573Z",
+  "history": []
+}

@@ -1,0 +1,80 @@
+import { defineEffect, ease, fade, keys, ramp } from '../../core/index.ts';
+import type { Fx } from '../../core/index.ts';
+import { brickLedge } from '../../shapes/brick-dust-breeze.ts';
+
+type Control = 'grain' | 'span' | 'lift' | 'count' | 'speed' | 'width';
+
+function breeze(fx: Fx<Control>, calm: boolean) {
+  const p = fx.p;
+  const travel = calm ? 0.45 : 1;
+  const span = p.span;
+  const grain = p.grain * (1 + 0.7 * fx.look.edge);
+  fx.shape(brickLedge, {
+    name: 'bricks', dur: 1.77, pos: [0, -0.36], size: [span, 0.36],
+    color: 'primary', color2: 'secondary', color3: 'accent', glow: 0,
+    p: { open: keys([0, 0], [0.12, 1], [0.74, 1], [0.97, 0]) },
+  });
+
+  for (let i = 0; i < 2; i++) {
+    const at = 0.09 + i * 0.31;
+    const x = span * (-0.84 + 0.73 * i);
+    const lift = travel * p.lift * (1 - 0.29 * i);
+    const source = { shape: 'line', from: [x, 0.025], to: [x + 0.64 * span, 0.025] } as const;
+    fx.ribbon({
+      name: 'gust', at, dur: 0.94, segments: 40,
+      path: s => [
+        x - 0.18 + s * (0.65 * span + p.speed * 0.83 * travel),
+        0.09 + lift * (0.61 * s + 0.19 * Math.sin(6.28 * s) * s),
+      ],
+      head: ramp(0, 1, ease.out), tail: keys([0, 0], [0.23, 0], [1, 1]),
+      taper: s => Math.sin(Math.PI * s), width: keys([0, 0], [0.32, p.width * (1 + fx.look.edge)], [1, 0]),
+      color: ['primary', 'accent', 'core'], glow: 0.12,
+    });
+    fx.sprites({
+      name: 'grit', at: at + 0.06, from: source, count: p.count * fx.intensity, emit: 0.26,
+      sprite: 'shard', size: [grain * 0.58, grain], aspect: [1, 1.55],
+      sizeOver: keys([0, 0.48], [0.18, 1], [0.64, 0.85], [1, 0]),
+      rot: [-3, 3], spin: [-6 * travel, 6 * travel],
+      dir: 0.77, spread: 0.34, speed: [p.speed * 0.79 * travel, p.speed * 1.26 * travel],
+      gravity: 2.95 * travel, life: [0.47, 0.89],
+      color: ['accent', 'primary', 'secondary'], glow: 0,
+    });
+    fx.sprites({
+      name: 'powder', at: at + 0.12, from: source, count: p.count * 1.4 * fx.intensity, emit: 0.29,
+      sprite: 'mote', size: [0.48 * grain, 1.13 * grain],
+      dir: 0.36, spread: 0.24, speed: [p.speed * 0.56 * travel, p.speed * 0.98 * travel],
+      gravity: -lift * 0.86, life: [0.69, 1.04], wobble: { amp: 0.063 * travel, freq: 2 },
+      alphaOver: fade(0.12, 0.48), color: ['primary', 'accent', 'core'], glow: 0.14,
+    });
+  }
+  fx.sound('whoosh', { at: 0.08, volume: 0.25, pitch: 0.85 });
+}
+
+export default defineEffect({
+  id: 'ambient.brick-dust-breeze',
+  title: 'Breeze lifting brick dust',
+  category: 'ambient',
+  use: 'Place on a brick ledge when a breeze or a passing dash lifts loose grit to the right.',
+  find: {
+    en: ['breeze lifting grit off brick', 'windblown masonry dust', 'gust across a brick ledge'],
+    zh: ['微风吹起砖墙上的砂砾', '砖墙扬尘', '风吹砖粉'],
+  },
+  events: ['dash'],
+  timing: 'once', duration: 1.9, center: [0.38, 0.44], extent: 2.18, extentMax: 3.1,
+  kind: 'spray', objects: ['bricks'],
+  params: {
+    span: { default: 1.52, min: 1.1, max: 1.9, about: 'Half the length of the brick ledge.' },
+    count: { default: 19, min: 8, max: 36, about: 'Number of loose grains caught by each gust.' },
+    grain: { default: 0.081, min: 0.055, max: 0.116, about: 'Radius of the larger grains.' },
+    speed: { default: 2, min: 1.55, max: 2.4, about: 'Speed of the breeze along the ledge.' },
+    lift: { default: 1.37, min: 0.65, max: 1.95, about: 'How sharply the breeze bends up and carries powder away.' },
+    width: { default: 0.077, min: 0.038, max: 0.14, about: 'Thickness of the streaks of wind.' },
+  },
+  variants: {
+    whisper: { about: 'A slow trickle of fine dust lifts from a sheltered sill.', speed: 0.72, params: { grain: 0.058, count: 10, lift: 0.71 } },
+    terracotta: { about: 'A strong gust strips a sunbaked red brick wall.', colors: ['#de7945', '#743635', '#ffce89'], params: { count: 33, speed: 2.32, width: 0.12 } },
+    rubble: { about: 'Large crumbs tumble off a short broken ledge.', parts: { powder: { off: true } }, params: { grain: 0.115, span: 1.16, speed: 1.84 } },
+  },
+  build(fx) { breeze(fx, false); },
+  reduced(fx) { breeze(fx, true); },
+});
