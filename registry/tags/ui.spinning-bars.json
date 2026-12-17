@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ui.spinning-bars",
+  "search": {
+    "variants": {
+      "seismic": {
+        "e": [
+          "shrinking seismic graph bars",
+          "diminishing quake waveform"
+        ],
+        "c": [
+          "tremor meter winding down"
+        ]
+      }
+    }
+  }
+}

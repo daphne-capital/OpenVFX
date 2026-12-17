@@ -1,0 +1,14 @@
+{
+  "id": "ui.spinning-bars",
+  "author": "astra-build-1983",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ui/spinning-bars.ts": "5a4d8db4203405c095714ea2cdce4a6e5c7065be2526327c390a2edf76a4ff6d"
+  },
+  "sheet": "0449a56eb0cf0f86b66611fcf0e46b6ad41d59438dff66da98fdaa3b00d3daa8",
+  "at": "2026-12-17T20:03:51.470Z",
+  "history": []
+}

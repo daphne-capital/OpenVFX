@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.stone-age-life",
   "src": {
-    "effects/earth/stone-age-life.ts": "f6b63e8902625fb4b3cc673a2212743b08ad664cde9aff320d33d3d4205db910"
+    "effects/earth/stone-age-life.ts": "90d0a9e3587480111e2abe7ecda47f3f53a424e3c95637920f5e9b7d38444114"
   },
   "kind": "spray",
   "kind2": "rings",
@@ -130,6 +130,17 @@
           "glowing orange chips",
           "tinder ignition spark",
           "hot rock strike"
+        ]
+      },
+      "dustPulse": {
+        "e": [
+          "dust pulsing off sharp stone",
+          "stone dust puff",
+          "flint dust burst"
+        ],
+        "c": [
+          "powder rising from chipped rock",
+          "slate flake and dust"
         ]
       }
     },

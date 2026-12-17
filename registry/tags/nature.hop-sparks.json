@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "nature.hop-sparks",
+  "search": {
+    "variants": {
+      "electricPosts": {
+        "e": [
+          "electric sparks hopping along posts",
+          "electric arc between fence posts"
+        ],
+        "c": [
+          "chain lightning"
+        ]
+      }
+    }
+  }
+}

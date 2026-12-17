@@ -1,0 +1,16 @@
+{
+  "id": "trail.spider-jump-arc",
+  "author": "astra-build-1978",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/trail/spider-jump-arc.ts": "c963ceec9c96b2a5f75cc6c9f148ae8ad305cb5d7308ac803aced32c008fc086",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/silk-jumper.ts": "b029099c07210864272265746738630afe9f9a48191584d00f32a9dca1f1116a"
+  },
+  "sheet": "a8dc13f445799d5e1f5047a262d7114fb49412bb69ba06ba8cd63001bcc6229d",
+  "at": "2026-12-17T20:04:32.025Z",
+  "history": []
+}

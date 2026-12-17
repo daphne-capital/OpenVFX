@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "earth.pebble-steps",
+  "search": {
+    "variants": {
+      "glowingBall": {
+        "e": [
+          "glowing ball bouncing down steps",
+          "luminous orb hopping downstairs"
+        ],
+        "c": [
+          "bouncing ball on stairs"
+        ]
+      }
+    }
+  }
+}
