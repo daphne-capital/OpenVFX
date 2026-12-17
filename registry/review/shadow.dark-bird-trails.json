@@ -1,0 +1,15 @@
+{
+  "id": "shadow.dark-bird-trails",
+  "author": "build3-14",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/shadow/dark-bird-trails.ts": "51c1c822b516ae431d5b5633a9809ffd83cb876bbbf88723cafbf9514e78fab6",
+    "shapes/shadow-dark-bird-trails.ts": "977f11eb46e42dc7bbdc03fbd04452724ea084f271781883a6d89d68ddcfe4a8"
+  },
+  "sheet": "bc30cd23ea60874087e2ea58c9ffa523a4a4b9395d34326fda7b4dc69fc76631",
+  "at": "2026-12-17T00:02:16.997Z",
+  "history": []
+}

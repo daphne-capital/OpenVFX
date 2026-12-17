@@ -1,0 +1,14 @@
+{
+  "id": "impact.bouncing-crumbs",
+  "author": "astra-build-22",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/impact/bouncing-crumbs.ts": "dd6bbc0ac2ee08e6c031ad88fa6c94b471efdd2c3bb0c8e4d4ecd41632ab4410"
+  },
+  "sheet": "a42178dcf614f07aaf11611825bbfa677a3c4409eccb2c48038539e990dbf7ff",
+  "at": "2026-12-17T00:06:25.938Z",
+  "history": []
+}
