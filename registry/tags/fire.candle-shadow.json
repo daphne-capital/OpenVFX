@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "fire.candle-shadow",
+  "search": {
+    "variants": {
+      "drippingWax": {
+        "e": [
+          "steady flame with dripping wax",
+          "melting candle"
+        ],
+        "c": [
+          "wax running down candle"
+        ]
+      }
+    }
+  }
+}

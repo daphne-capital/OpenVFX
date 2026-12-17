@@ -242,6 +242,8 @@ export default defineEffect({
   id: 'ambient.kerb-strip-chatter',
   title: 'Kerb Strip Chatter',
   category: 'ambient',
+  kind: 'shadow',
+  objects: ['kerbBlocks'],
   source: 'kerb-strip-chatter/kerb-strip-red-white-glow',
   use: 'Alternating painted motorsport kerb blocks sit under floodlights, brightening block-by-block in warm sheen as a passing car shadow sweeps across. Place it along a track apex and stop it when clear.',
   find: {
@@ -344,6 +346,12 @@ export default defineEffect({
     compactChicane: {
       about: 'A tight short apex kerb with broad painted blocks, strong bend, and no loose dust.',
       params: { stripLength: 1.4, stripeWidth: 0.62, curveArc: 0.46, dust: 0 },
+    },
+    goldBorderGlow: {
+      about: 'A long straight warm gold border strip whose blocks brighten in turn under a strong golden sheen.',
+      colors: ['#f2b53a', '#3a2a12', '#fff0b0'],
+      glow: 1.2,
+      params: { curveArc: 0, stripLength: 2.9, stripeWidth: 0.34, glareGain: 1.6, dust: 6 },
     },
   },
   build(fx) {

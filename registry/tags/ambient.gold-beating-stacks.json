@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.gold-beating-stacks",
   "src": {
-    "effects/ambient/gold-beating-stacks.ts": "86dcfa683cfdc0b7385169a3a71ba93ffd85c63407a4c49ee7cc31e2edc7a661"
+    "effects/ambient/gold-beating-stacks.ts": "69154ab1855e968f80ed675cf7feb36d39d9660e41382d9645f4f9154f9d0400"
   },
   "kind": "peel",
   "kind2": null,
@@ -121,6 +121,17 @@
           "compact rapid unfold",
           "no light beam stack",
           "brief sheet check"
+        ]
+      },
+      "wrappingSheets": {
+        "e": [
+          "crinkling wrapping sheets opening",
+          "paper sheets unwrapping",
+          "unfolding wrapping paper",
+          "paper sheets peeling open"
+        ],
+        "c": [
+          "pale paper sheets flattening"
         ]
       }
     },

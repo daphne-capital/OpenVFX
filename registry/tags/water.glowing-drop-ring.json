@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.glowing-drop-ring",
+  "search": {
+    "variants": {
+      "molten": {
+        "e": [
+          "molten droplets arcing in ring",
+          "circular lava splash"
+        ],
+        "c": [
+          "volcanic eruption"
+        ]
+      }
+    }
+  }
+}

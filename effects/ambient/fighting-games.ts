@@ -106,6 +106,8 @@ export default defineEffect({
   id: 'ambient.fighting-games',
   title: 'Spark fan',
   category: 'ambient',
+  kind: 'spray',
+  objects: [],
   use: 'A blow meets a guard or a parry in a fighting game: a fan of sparks bursts from the contact point along +x. Point it away from the attacker.',
   find: {
     en: ['spark fan', 'block spark', 'guard spark', 'parry', 'clash', 'fighting game', 'blocked hit', 'sparks'],
@@ -146,6 +148,10 @@ export default defineEffect({
     quick: {
       about: 'A fast, tiny flick for a stream of light blocks: few sparks that are gone almost at once.',
       scale: 0.85, speed: 1.3, params: { sparks: 22, tiers: 2, rays: 3, fade: 0.45, embers: 0, sparkSize: 1.3 }, volume: 0.6,
+    },
+    dullBlade: {
+      about: 'A few tiny, fine, short-lived sparks with a small dim flash, as from a dull blade scraping a guard.',
+      scale: 0.95, params: { sparks: 22, spread: 0.55, reach: 0.75, sparkSize: 1, tiers: 2, rays: 3, guard: 1, fade: 0.5, embers: 4 },
     },
   },
   build(fx) {

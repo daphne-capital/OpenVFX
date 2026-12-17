@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.iberian",
   "src": {
-    "effects/ambient/iberian.ts": "f8a037660275bba3808123af9f982bab22f7c8d843195d29d16e471c5399255c"
+    "effects/ambient/iberian.ts": "549c4cb8258606ce4c38c6e7a9bd253e4e8ea763fe27101cae8ab4f89c5d862f"
   },
   "kind": "strips",
   "kind2": "wave",
@@ -19,16 +19,14 @@
       "ambient"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:build-d-428",
   "at": "2026-12-16T22:13:33.809Z",
   "passes": 2,
   "note": "hem sparkles remain",
   "fixes": [
     "bare y -> c: little-left"
   ],
-  "flags": [
-    "moving-matter:tiers"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -137,6 +135,18 @@
           "compact dancer ruffle",
           "distant mini twirl",
           "petite skirt ripple"
+        ]
+      },
+      "paperWave": {
+        "e": [
+          "rippling notebook paper wave",
+          "ruled paper ripple",
+          "paper sheet wave"
+        ],
+        "c": [
+          "lined paper rippling",
+          "cream paper waves",
+          "notebook page ripple"
         ]
       }
     },

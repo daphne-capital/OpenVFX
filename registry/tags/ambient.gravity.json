@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.gravity",
   "src": {
-    "effects/ambient/gravity.ts": "43ec05be839d90ae985d73258f0f222339610a827fb54d34dad8e24ecda06f1b"
+    "effects/ambient/gravity.ts": "592550f661ac09cc1a0b0f11ed75c3d96d0fc16c0e471bc50b89a4ad6ef3b367"
   },
   "kind": "deform",
   "kind2": "rings",
@@ -129,6 +129,17 @@
           "rapid ripple spray",
           "turbulent liquid ball",
           "agitated water globe"
+        ]
+      },
+      "vapor": {
+        "e": [
+          "zero gravity water vapor drift",
+          "floating water vapor cloud",
+          "weightless mist blob"
+        ],
+        "c": [
+          "pale floating vapor",
+          "steam cloud in space"
         ]
       }
     },

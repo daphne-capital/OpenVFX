@@ -53,6 +53,8 @@ export default defineEffect({
   id: 'ambient.horror',
   title: 'Creeping dark',
   category: 'ambient',
+  kind: 'creep',
+  objects: [],
   use: 'Darkness gathers in the corners of the screen and creeps along its edges: dread in a room, a low-health warning or a haunted place. Play it over the whole screen and stop it when the lamp comes on.',
   find: {
     en: ['horror', 'creeping darkness', 'dread', 'dark corners', 'vignette', 'shadow creeping', 'haunted', 'low health darkness', 'tunnel vision'],
@@ -80,6 +82,7 @@ export default defineEffect({
     fog: { about: 'A cold green-grey mist gathering in the corners with soft, smooth edges.', colors: ['#5b6a60', '#2c352f', '#9fb3a5'], params: { softness: 4, ragged: 0.2, strength: 0.6, spread: 0.3 } },
     crawl: { about: 'Thin black tendrils running far along the edges, with small corner pools.', params: { depth: 0.25, spread: 0.9, ragged: 1.2, breaths: 3 } },
     smother: { about: 'A heavy, even closing in from all four corners, with no tendrils.', params: { depth: 0.65, spread: 0, lean: 0, ragged: 0.3, dim: 1 } },
+    closingThreads: { about: 'A thin, ragged darkness closing in around the screen edge, leaving the middle faintly lit.', params: { depth: 0.3, spread: 0.9, ragged: 1.2, strength: 0.5, dim: 1, softness: 1, breaths: 1 } },
   },
   source: 'horror/ink-from-the-corners',
   build(fx) {

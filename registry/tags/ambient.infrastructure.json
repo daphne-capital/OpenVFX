@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.infrastructure",
   "src": {
-    "effects/ambient/infrastructure.ts": "9e77474dd4dd8d674f1255cc05d693ab6b27e8da7846a52d600c238a374f4e25"
+    "effects/ambient/infrastructure.ts": "ba4b8983346eaf6a54c3526e78210d039587b14cad402538598fe941b47b6c30"
   },
   "kind": "liquid",
   "kind2": null,
@@ -120,6 +120,19 @@
         "c": [
           "mountain snowmelt sluice",
           "chilled blue water sheet"
+        ]
+      },
+      "floodRush": {
+        "e": [
+          "muddy floodwater rushing valley",
+          "brown flood water rushing",
+          "muddy flash flood",
+          "raging flood torrent",
+          "muddy river in flood"
+        ],
+        "c": [
+          "silty flood surge",
+          "wide floodgates all open"
         ]
       }
     },

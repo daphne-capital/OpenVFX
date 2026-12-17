@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.grief",
   "src": {
-    "effects/ambient/grief.ts": "20b9cf8d7627a7bdafed2debb994a0f870482fe59bd80868e53b8e265ccea90b"
+    "effects/ambient/grief.ts": "aebbfad514f7516cafaf3702a6d396fa296fb90bb8b2d823be752db9f9e197e2"
   },
   "kind": "flame",
   "kind2": null,
@@ -119,6 +119,18 @@
           "tight packed small candles",
           "subtle small candle glow",
           "compact tea lights"
+        ]
+      },
+      "candlelit": {
+        "e": [
+          "flickering candlelight on paper",
+          "flickering candle flames",
+          "warm candlelight glow"
+        ],
+        "c": [
+          "candlelit page",
+          "old parchment candle light",
+          "restless candle flicker"
         ]
       }
     },

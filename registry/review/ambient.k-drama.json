@@ -1,15 +1,15 @@
 {
   "id": "ambient.k-drama",
-  "author": "build3-67",
+  "author": "build-d-439",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/k-drama.ts": "b9c64dc69f889a92ec1d23486674624ebf209afd0d64c89d6ec870c30247f625",
+    "effects/ambient/k-drama.ts": "797169a5bc1d3ca3fec37822365feb4e7a5067251b7e23d67cc634cceaa8c8a9",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "0243549e23d18aba4a5d35eeaa0772242be2a6865f6495f6bfad6aad69ebbe6d",
-  "at": "2026-12-17T01:09:07.958Z",
+  "at": "2026-12-17T08:30:11.075Z",
   "history": []
 }

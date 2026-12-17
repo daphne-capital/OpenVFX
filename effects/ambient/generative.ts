@@ -94,6 +94,7 @@ export default defineEffect({
   id: 'ambient.generative',
   title: 'Current comb',
   category: 'ambient',
+  objects: [],
   use: 'An abstract moving picture for a menu, a pause screen or a quiet scene: a comb of thin strokes drawn across the view by an unseen current, each bending around a hidden centre. Play it behind the interface and stop it to close.',
   find: {
     en: ['flow field', 'current', 'comb', 'generative', 'abstract lines', 'strokes', 'menu background', 'screensaver', 'streamlines', 'ambient motion'],
@@ -133,6 +134,11 @@ export default defineEffect({
     ink: {
       about: 'A few bold cold-blue brush strokes with no grain, bending in a long gentle curve.',
       colors: ['#3a7bff', '#9fe0ff', '#1f3fbf', '#eaf7ff'], params: { strokes: 7, thickness: 2, grain: 0, reach: 1.8, field: 1.3 },
+    },
+    oceanCurrent: {
+      about: 'Many teal and sea-blue current lines sweeping across the view and bending in around a glowing hub, like water streaming past a turbine.',
+      colors: ['#1fb5c9', '#4f9cff', '#0f6f9e', '#e3fbff'], speed: 0.8,
+      params: { strokes: 11, field: 1.5, reach: 1.3, thickness: 0.8, grain: 10, sinkGlow: 1 },
     },
     panel: {
       about: 'A small panel of the comb with a low sink, for a card or a tooltip.',

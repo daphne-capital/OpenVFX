@@ -43,6 +43,8 @@ export default defineEffect({
   id: 'ambient.glass',
   title: 'Gather on the pipe',
   category: 'ambient',
+  kind: 'liquid',
+  objects: ['furnace', 'pipe'],
   use: 'A glassblower\'s first step, for a crafting bench, a workshop scene or a glass-making minigame: a pipe dips into a furnace, lifts a bright gather of glass and turns while it sags into a teardrop. Play it where the pipe ends up.',
   find: {
     en: ['glassblowing', 'molten glass', 'glass gather', 'blowpipe', 'furnace', 'glassmaking', 'crafting', 'forge', 'teardrop', 'hot glass'],
@@ -88,6 +90,11 @@ export default defineEffect({
     gob: {
       about: 'Just the glowing glass: no pipe and no furnace, for a gather that drops into a mould or floats in a scene.',
       parts: { pipe: { off: true }, furnace: { off: true } }, params: { sag: 1.1, drips: 3 },
+    },
+    moltenDrop: {
+      about: 'A single small drop of molten glass that hangs, stretches and lets go, slowly dimming from white-hot to orange as it cools.',
+      colors: ['#ff8a1f', '#ffd27a', '#b83a0a', '#fff1c2'], parts: { pipe: { off: true }, furnace: { off: true } },
+      params: { gatherSize: 0.7, sag: 1.2, dripSpeed: 0.6, glowLevel: 0.8, embers: 0, drips: 1, swirl: 0 }, speed: 0.8,
     },
   },
   build(fx) {

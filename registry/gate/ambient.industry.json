@@ -4,12 +4,14 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/industry.ts": "c56bdcf9d07b4ef4ef8cabd6edb9d9ffb80e53468060dec927657365952f577d",
+    "effects/ambient/industry.ts": "c39684980ecd5ecf291ff948cadc845d46b4d8d4bd9f5be7f0cb9c3bf59a096e",
     "shapes/ambient-melt.ts": "4c28906beeb220c93a445c5e5e69340b9e22e1961104a59f35a6a4164901eab8",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "dd695054",
-  "warned": [],
+  "core": "6c72e12c",
+  "warned": [
+    "disc-hole-zero"
+  ],
   "numbers": {
     "particles": 19,
     "particlesAtMax": 53,
@@ -38,13 +40,15 @@
       "brass",
       "lava",
       "trickle",
-      "cold"
+      "cold",
+      "flashPour"
     ],
     "variantReach": {
       "brass": 2.28,
       "lava": 3.1,
       "trickle": 2.2,
-      "cold": 2.28
+      "cold": 2.28,
+      "flashPour": 2.28
     },
     "closest": {
       "id": "ambient.myth",

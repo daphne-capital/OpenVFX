@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.joining-dots",
+  "search": {
+    "variants": {
+      "connectDots": {
+        "e": [
+          "glowing line connecting dots",
+          "link stationary light points"
+        ],
+        "c": [
+          "connect the dots"
+        ]
+      }
+    }
+  }
+}

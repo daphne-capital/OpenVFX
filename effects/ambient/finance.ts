@@ -96,6 +96,8 @@ export default defineEffect({
   id: 'ambient.finance',
   title: 'Coin rim spin',
   category: 'ambient',
+  kind: 'glints',
+  objects: ['lamp', 'coin'],
   use: 'A coin is flicked across a table and spins on its edge, a glint racing round its reeded rim each time a face turns to the lamp: a casino, a shop, a bet or a currency screen.',
   find: {
     en: ['coin spin', 'spinning coin', 'coin flip', 'coin toss', 'silver coin', 'money', 'casino', 'currency', 'glint', 'reeded rim'],
@@ -140,6 +142,10 @@ export default defineEffect({
       about: 'A pale blue coin under a cold lamp from below, with no sparks and a long, slow spin, for a night scene.',
       colors: ['#a8c8ff', '#3a4f9a', '#e8f2ff'], params: { sparkles: 0, lampAngle: -1.4, spin: 3, travel: 2.8 }, speed: 0.8,
       parts: { lamp: { off: true } },
+    },
+    chip: {
+      about: 'A steel-grey chip that turns on the spot while a big metallic glint sweeps round its notched rim again and again.',
+      colors: ['#c9d3dc', '#56626e', '#ffffff'], params: { travel: 0, spin: 6, rim: 0.3, reeds: 44, glints: 6, glintSize: 1.5, sparkles: 2, shine: 1.3 },
     },
   },
   build(fx) {

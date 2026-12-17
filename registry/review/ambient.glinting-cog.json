@@ -1,0 +1,15 @@
+{
+  "id": "ambient.glinting-cog",
+  "author": "astra-build-1177",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/glinting-cog.ts": "ee3df814a5a4a0a736eb2643fd678b5fed7ab72a086c3c88fc3c0e2c131fb177",
+    "shapes/glinting-cog.ts": "67daba73b0b1cb94af67aeb20e20cac06f7b09373ab5b7365bc53b1d2ba43367"
+  },
+  "sheet": "f83baa800f8ead43d19ff20f8b1ae9fd31f26b704309a63605b98c5fab5212cb",
+  "at": "2026-12-17T08:11:58.944Z",
+  "history": []
+}

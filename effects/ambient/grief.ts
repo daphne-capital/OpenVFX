@@ -110,6 +110,8 @@ export default defineEffect({
   id: 'ambient.grief',
   title: 'Row of remembering',
   category: 'ambient',
+  kind: 'flame',
+  objects: ['wax'],
   use: 'A row of memorial candles for a quiet hallway, shrine or vigil; a door opening leans every flame, then they settle. Play it where the row begins and stop it to snuff them out.',
   find: {
     en: ['candles', 'votive', 'vigil', 'memorial', 'remembrance', 'grief', 'candlelight', 'shrine', 'draft', 'flames'],
@@ -151,6 +153,11 @@ export default defineEffect({
     mini: {
       about: 'A tight row of tiny tea lights, close together with a small glow.',
       params: { candles: 9, spacing: 0.7, flameHeight: 0.7, glowRadius: 0.6, smoke: 0.6 }, scale: 0.8,
+    },
+    candlelit: {
+      about: 'A few close candles with restless, flickering flames and a wide amber glow that warms the page like old paper.',
+      colors: { primary: '#ffa93a', secondary: '#8a5a2b', accent: '#f6e2b3', core: '#fff6d8' },
+      params: { candles: 3, spacing: 0.9, flicker: 2, draft: 0.2, glowRadius: 1.8, motes: 14, smoke: 0.5 },
     },
   },
   build(fx) {

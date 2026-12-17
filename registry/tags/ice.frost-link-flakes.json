@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "ice.frost-link-flakes",
+  "search": {
+    "variants": {
+      "paleGlow": {
+        "e": [
+          "pale glowing flakes falling",
+          "glowing frost flakes drifting",
+          "luminous pale falling flakes"
+        ],
+        "c": [
+          "soft glowing snow flakes",
+          "pale sparkling flakes falling"
+        ]
+      }
+    }
+  }
+}

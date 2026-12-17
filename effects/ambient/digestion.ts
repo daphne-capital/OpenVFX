@@ -153,6 +153,8 @@ export default defineEffect({
   id: 'ambient.digestion',
   title: 'Route light',
   category: 'ambient',
+  kind: 'trace',
+  objects: ['outline'],
   use: 'A guided tour of a body: a soft gold line traces from the mouth down through the torso, pausing at each stop to light the outline. Play it over a character or a diagram for a health, nutrition or tutorial moment.',
   find: {
     en: ['digestion', 'metabolism', 'route', 'path of light', 'body tour', 'anatomy', 'stomach', 'nutrition', 'guided tour', 'organ stops', 'meal journey'],
@@ -190,6 +192,13 @@ export default defineEffect({
     ember: {
       about: 'A hot orange route with a thick line and big rings, as for a fiery metabolism boost.',
       colors: ['#ff7a2f', '#a3260b', '#ffe2b0'], params: { thickness: 0.14, glow: 1.8, pulse: 1.4, stops: 4 },
+    },
+    blueRoute: {
+      about: 'A standalone glowing blue route line drawn smoothly from left to right with no body outline.',
+      colors: ['#0077ff', '#0038b8', '#38b6ff'],
+      scale: 1.15,
+      params: { stops: 3, pause: 0.1, glow: 1.7, thickness: 0.135, body: 1.7, wander: 0.45 },
+      parts: { outline: { off: true }, stops: { off: true }, route: { rotation: 1.85 } },
     },
   },
   build(fx) {

@@ -1,0 +1,15 @@
+{
+  "id": "ambient.air-light-waves",
+  "author": "astra-build-1173",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/air-light-waves.ts": "d204585b7f26fdf4a6913e8e0f107134e7f0595f64c63ae23eafcb87248b223a",
+    "shapes/air-light-waves.ts": "19f175a16c1c51854e67a820c6baca739c8b9e98748f032266a83ecebbdcb484"
+  },
+  "sheet": "30cd723f1aa7f9cd6b0dda568417e449168e30e695bf5ce909df2e3943922a2d",
+  "at": "2026-12-17T08:07:49.170Z",
+  "history": []
+}

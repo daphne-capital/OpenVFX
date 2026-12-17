@@ -125,6 +125,8 @@ export default defineEffect({
   id: 'ambient.internet-culture',
   title: 'Punch-in stare',
   category: 'ambient',
+  kind: 'jolt',
+  objects: ['eyes', 'grin'],
   use: 'A shocked reaction beat: play it on a face or a portrait for the instant of surprise, a hard push inward that ends on a frozen grin.',
   find: {
     en: ['punch in', 'stare', 'reaction shot', 'meme zoom', 'crash zoom', 'shocked face', 'startled', 'jump scare', 'dramatic zoom', 'frozen grin'],
@@ -168,6 +170,11 @@ export default defineEffect({
     toxic: {
       about: 'A sickly green stare with many streaks and a toothy grin.',
       colors: { primary: '#7cff3c', secondary: '#1f6b1c', accent: '#d8ff6a', core: '#f4ffd8' }, params: { teeth: 9, streaks: 36 },
+    },
+    startledRobot: {
+      about: 'A startled robot face: cold steel-blue eyes with tiny lens-like pupils and a flat, ruler-straight grille of teeth, jolting hard.',
+      colors: { primary: '#4cc8ff', secondary: '#27384f', accent: '#9fdcff', core: '#e6f4ff' },
+      params: { zoomSpeed: 1.6, overshootDepth: 0.5, judder: 0.3, judderRate: 20, pupil: 0.18, eyeSize: 1.4, grinWidth: 2.2, grinCurve: 0.1, teeth: 10 },
     },
     bare: {
       about: 'Only the eyes and the grin: no focus lines, no streaks, no flash.',

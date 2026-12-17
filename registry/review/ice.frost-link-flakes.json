@@ -1,0 +1,15 @@
+{
+  "id": "ice.frost-link-flakes",
+  "author": "build-d-356",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ice/frost-link-flakes.ts": "d2cdae7673022cf4ce1aa3a37addc0ffbc4f71c00dfa7d766dd867899e7ed937",
+    "shapes/frost-links.ts": "6c81313ba19169eb96798408dceeb107c7dda75a7f0febb56f2b18282463f2f2"
+  },
+  "sheet": "b07b614dc97c5abc9d05483f6607e63b2bc9641ce58ab1fc5aa06db215afbe6c",
+  "at": "2026-12-17T08:09:32.049Z",
+  "history": []
+}

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.kerb-strip-chatter",
   "src": {
-    "effects/ambient/kerb-strip-chatter.ts": "ccf98197d5189a10ea7d7159b957c1c16733b251ee267cff4b779a30f9e7daf8"
+    "effects/ambient/kerb-strip-chatter.ts": "fd8e4b7f2499b881021d5e9221700af9dad189295010626c1d4fc07922d38c22"
   },
   "kind": "shadow",
   "kind2": "wave",
@@ -130,6 +130,17 @@
           "sharp corner blocks",
           "broad striped bend",
           "compact clean track edge"
+        ]
+      },
+      "goldBorderGlow": {
+        "e": [
+          "warm gold border brightening",
+          "golden border glow",
+          "gold edge strip shine",
+          "glowing gold trim"
+        ],
+        "c": [
+          "gold kerb strip under floodlight"
         ]
       }
     },

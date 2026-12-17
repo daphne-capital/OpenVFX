@@ -11,6 +11,8 @@ export default defineEffect({
   id: 'ambient.errors',
   title: 'Errors, Warnings and Empty States',
   category: 'ambient',
+  kind: 'jolt',
+  objects: ['field', 'caret'],
   use: 'The player submits a form field that is empty or wrong. Play it on the field the moment the entry is refused: the box shakes side to side, its outline flashes red and it settles back where it began.',
   find: {
     en: ['input error', 'field shake', 'form error', 'invalid input', 'rejected entry', 'wrong password', 'empty field', 'validation error', 'jolt on submit', 'error shake'],
@@ -50,6 +52,12 @@ export default defineEffect({
     compact: {
       about: 'A small single-line box for a tight form: narrow and short, with a quick shake and no caret.',
       scale: 0.9, params: { width: 2, height: 0.55, settle: 0.45, rim: 1.5, sparks: 4 }, parts: { caret: { off: true } },
+    },
+    scoreFlash: {
+      about: 'A gold frame flashes once around the score box when the player earns points.',
+      colors: ['#ffa400', '#ef7900', '#ffcf34'], speed: 1.4,
+      params: { width: 3.4, height: 1.15, rounding: 0.12, rim: 1.15, jolt: 0.1, swings: 1, settle: 0.3, flash: 1.2, sparks: 0 },
+      parts: { caret: { off: true }, field: { off: true }, sparks: { off: true }, flash: { brightness: 1.25 } },
     },
   },
   source: 'errors/jolt-on-submit',

@@ -21,6 +21,8 @@ export default defineEffect({
   id: 'ambient.infrastructure',
   title: 'Spillway gates opening',
   category: 'ambient',
+  kind: 'liquid',
+  objects: ['piers', 'gates'],
   use: 'A dam or sluice lets water go: steel gates lift one after another along a crest and brown water drops into a spillway under a cloud of spray. Place it on the middle of the crest, at its top edge.',
   find: {
     en: ['dam', 'spillway', 'sluice gate', 'flood gates', 'water release', 'waterfall', 'reservoir', 'weir', 'floodgate opens', 'water cascade'],
@@ -56,6 +58,11 @@ export default defineEffect({
     burst: {
       about: 'A sudden release: every gate flies open at once and throws spray high over the railings.',
       params: { stagger: 0, lift: 1.5, spray: 36, sprayHeight: 1.5, foam: 14 }, intensity: 1.2,
+    },
+    floodRush: {
+      about: 'A muddy brown flood rushing out of a wide row of fully open gates, fast and streaked with churning foam.',
+      colors: ['#7a4e24', '#4a2f15', '#b8935c', '#f3e6cf'],
+      params: { gates: 8, stagger: 0.25, drop: 1.8, flow: 1, lift: 1.6, gateWidth: 0.8, spray: 28, sprayHeight: 0.8, foam: 16, streaks: 24 }, intensity: 1.15,
     },
     glacial: {
       about: 'Meltwater through ice-blue gates: a cold, pale sheet with no foam.',

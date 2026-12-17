@@ -1,15 +1,15 @@
 {
   "id": "ambient.iberian",
-  "author": "sonnet-91",
+  "author": "build-d-428",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/iberian.ts": "f8a037660275bba3808123af9f982bab22f7c8d843195d29d16e471c5399255c",
+    "effects/ambient/iberian.ts": "549c4cb8258606ce4c38c6e7a9bd253e4e8ea763fe27101cae8ab4f89c5d862f",
     "shapes/ambient-iberian.ts": "df002aa43dd435f2b4dd3d4d1debc0f872f326857c48116b098262c2b54b5280"
   },
   "sheet": "21ac085032485fbb7e3b70c22221c732c2e9afb1e7ba671a46094dee4de23861",
-  "at": "2026-12-15T19:28:18.951Z",
+  "at": "2026-12-17T08:26:13.063Z",
   "history": []
 }

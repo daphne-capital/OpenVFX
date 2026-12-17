@@ -122,6 +122,10 @@ export default defineEffect({
       parts: { corners: { off: true } },
       speed: 0.5,
     },
+    bump: {
+      about: 'A camera bump: one hard jolt that flares at the frame and slams inward, with a thick rim and short brackets.',
+      params: { beats: 1, decay: 0, pulseStrength: 1.5, depth: 0.4, glowFalloff: 1.4, rimWidth: 0.012, breath: 0.2, bracket: 0.08, roundness: 0.03 }, speed: 1.5,
+    },
   },
   source: 'esports/pulse-edge',
   build(fx) {

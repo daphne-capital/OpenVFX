@@ -196,6 +196,8 @@ export default defineEffect({
   id: 'ambient.farmland',
   title: 'Wheat gust',
   category: 'ambient',
+  kind: 'strips',
+  objects: [],
   use: 'A field of ripe wheat or other standing grain in the wind: play it centred on the field in a farm scene and stop it when the wind drops.',
   find: {
     en: ['wheat field', 'wheat', 'grain', 'gust', 'wind over field', 'crop field', 'golden field', 'farmland', 'harvest', 'swaying grass'],
@@ -244,6 +246,10 @@ export default defineEffect({
     sunset: {
       about: 'A red evening field: tall rich stalks and strong flashes in low orange light.',
       colors: ['#ff9a3c', '#a8321e', '#ffe08a'], params: { height: 1.5, glint: 1.7, slant: 0.6 },
+    },
+    treeline: {
+      about: 'A sparse row of tall green trunks with leafy crowns, swaying as one wide gust passes through.',
+      colors: ['#5fae4a', '#4a3a28', '#c8f090'], params: { height: 2.4, earSize: 1.8, density: 0.4, depth: 2, waveLength: 3.5, stiffness: 1.3, glint: 0.3, seeds: 1.5 },
     },
   },
   build(fx) {

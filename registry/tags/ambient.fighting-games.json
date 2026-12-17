@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.fighting-games",
   "src": {
-    "effects/ambient/fighting-games.ts": "685d87ea11d7373e76ca6900153e2e5bd86caba8d3a415c7e55c56227edbbb20"
+    "effects/ambient/fighting-games.ts": "121183e96dcb3a46a82fc3d38449ae5b2f77ceaf0341a1ee18dd9ecb7b686305"
   },
   "kind": "spray",
   "kind2": null,
@@ -120,6 +120,18 @@
         "c": [
           "fast guard tap",
           "mini deflect flash"
+        ]
+      },
+      "dullBlade": {
+        "e": [
+          "tiny sparks from dull blade",
+          "small sparks blade scrape",
+          "dull sword sparks"
+        ],
+        "c": [
+          "few fine sparks",
+          "weak spark scrape",
+          "blunt blade sparks"
         ]
       }
     },

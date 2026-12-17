@@ -139,6 +139,14 @@ export default defineEffect({
         breath: { off: true }, lamp: { off: true }, light: { off: true },
       },
     },
+    sparklingSnow: {
+      about: 'Bright glittering flakes swirl down fast through a dark night, with no breath or lamp.',
+      params: { flakes: 80, sway: 1.6, fall: 1.9, lit: 0 }, particleSize: 1.7, glow: 1.1, volume: 0,
+      parts: {
+        flakes: { off: false, colors: ['#ffffff', '#6fb8ff', '#9ad4ff'], glow: 1.2 },
+        breath: { off: true }, lamp: { off: true }, light: { off: true },
+      },
+    },
     emberAsh: {
       about: 'Dark flecks of ash drift through a pool of orange light.',
       colors: ['#ff690f', '#ff4800', '#ff9a33'], params: { flakes: 58, lit: 20, lamp: 1.8, cone: 1.9, fall: 1, sway: 1.5 },

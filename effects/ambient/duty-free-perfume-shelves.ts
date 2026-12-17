@@ -399,6 +399,8 @@ export default defineEffect({
   id: 'ambient.duty-free-perfume-shelves',
   title: 'Duty Free Perfume Shelves',
   category: 'ambient',
+  kind: 'echo',
+  objects: ['perfumeRow', 'mirrorWall'],
   source: 'duty-free-perfume-shelves/duty-free-mirror-shelf-echo',
   use: 'A row of tall invented glass perfume bottles stands on a mirrored departure-shop shelf, doubling into parallax reflections that slide sideways as a shopper walks past and settle upright.',
   find: {
@@ -493,6 +495,19 @@ export default defineEffect({
       about: 'Deep botanical glass vitrine: vivid jade-mint flacons with broad sweeping echoes, bright prism sparks and no mist.',
       colors: ['#47e8a8', '#144f42', '#c8ff66'],
       params: { echoCount: 2, slideSpan: 1.3, reflectFade: 1.35, bottleCount: 4, glints: 28, scentMist: 0 },
+    },
+    glassCover: {
+      about: 'Standalone bevelled glass cover pane with broad glossy reflections and a crisp specular streak shifting smoothly across the glass, without bottles or mist.',
+      colors: ['#bce8ff', '#4b7896', '#ffffff'],
+      speed: 0.8,
+      glow: 0.75,
+      params: { shelfWidth: 1.75, shelfTilt: 0, reflectFade: 1.45, glints: 0, scentMist: 0 },
+      parts: {
+        perfumeRow: { off: true },
+        mirrorEchoes: { off: true },
+        stopperGlints: { off: true },
+        scentMist: { off: true },
+      },
     },
   },
   build(fx) {

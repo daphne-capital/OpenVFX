@@ -17,6 +17,8 @@ export default defineEffect({
   id: 'ambient.kitchen',
   title: 'Oil shimmer in a pan',
   category: 'ambient',
+  kind: 'shimmer',
+  objects: ['rim'],
   use: 'A cook waits for the oil to get hot, then a drop of water lands: a pan scene, a cooking minigame or a recipe step. Play it centred on the pan; it ends by itself after the ripples settle.',
   find: {
     en: ['oil shimmer', 'hot oil', 'frying pan', 'pan', 'heat haze', 'water drop', 'ripples', 'cooking', 'kitchen', 'sizzle', 'heat shimmer', 'oil test'],
@@ -56,6 +58,10 @@ export default defineEffect({
     quiet: {
       about: 'A patient simmer: no haze, a flat surface and a single soft ring, for a calm kitchen.',
       params: { calm: 1, ripples: 1, splash: 4, heat: 0.6 }, parts: { haze: { off: true }, glints: { off: true } },
+    },
+    moltenQuench: {
+      about: 'A glowing molten drop falls into still blue water: orange rings spread and thick white steam rises.',
+      colors: ['#1f6fb5', '#6fc3e8', '#ff7a1a'], params: { heat: 0.4, calm: 0.9, haze: 2, splash: 22, ripples: 4, dropSize: 1.6, dropAt: 1.4 },
     },
   },
   build(fx) {

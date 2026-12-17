@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.flight",
   "src": {
-    "effects/ambient/flight.ts": "eeb75386574077a0ca1befbba2b3c59a75e67697d3d814a4277464daa8491e03"
+    "effects/ambient/flight.ts": "9a8cdba62c4d95ee223a0a1353266484c448c8036dd19fc1829413aab9a86cca"
   },
   "kind": "trail",
   "kind2": null,
@@ -128,6 +128,18 @@
         "c": [
           "burning plane wake",
           "flame exhaust plume"
+        ]
+      },
+      "probe": {
+        "e": [
+          "icy specks trail behind probe",
+          "ice specks behind spacecraft",
+          "pale blue ice trail",
+          "probe ice particle trail"
+        ],
+        "c": [
+          "space probe icy trail",
+          "thin icy line with glints"
         ]
       }
     },

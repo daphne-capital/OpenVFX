@@ -93,6 +93,21 @@ export default defineEffect({
         chaff: { colors: ['#ffe2c2', '#e8a074', '#a38bd4'] },
       },
     },
+    reedsParting: {
+      about: 'Tall green reeds by dark water, bowing and swaying as something unseen pushes through them.',
+      colors: ['#7f9a4c', '#2f4a2a', '#c4d98a', '#eef3c9'],
+      params: {
+        stalks: 28,
+        height: 1.9,
+        gustWidth: 0.55,
+        combAngle: 48,
+        sway: 0.9,
+        swaySpeed: 1,
+        shine: 0.35,
+        hedge: 0.3,
+        chaff: 3,
+      },
+    },
     sunlitGrainDust: {
       about: 'Warm sunlit grain dust and golden chaff motes drifting softly through the air and thinning away.',
       colors: ['#d99834', '#9c621d', '#f0c25b', '#fff0b8'],

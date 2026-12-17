@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ui.glowing-tally-board",
+  "search": {
+    "variants": {
+      "sparklingTicks": {
+        "e": [
+          "sparkling tick marks counting up",
+          "gold tally strokes"
+        ],
+        "c": [
+          "sparkling tally"
+        ]
+      }
+    }
+  }
+}

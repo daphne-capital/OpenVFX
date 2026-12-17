@@ -166,6 +166,8 @@ export default defineEffect({
   id: 'ambient.inventors-workshops',
   title: 'Spring drawer spill',
   category: 'ambient',
+  kind: 'debris',
+  objects: ['drawer', 'bench', 'gear'],
   use: 'A workshop drawer tips over and spills a tangle of springs onto the bench: play it on the bench where the clutter should end up.',
   find: {
     en: ['spring spill', 'drawer spill', 'workshop clutter', 'tinkerer bench', 'loose springs', 'parts falling', 'invention mess', 'gears and springs'],
@@ -200,6 +202,12 @@ export default defineEffect({
     tidy: {
       about: 'A short, quiet pour of a few chunky springs that thud once and stay put.',
       params: { springCount: 10, springSize: 1.5, bounceKeep: 0.22, rollDrag: 3.5, pourTime: 0.4 },
+    },
+    rivets: {
+      about: 'A pour of many tiny steel bits that clatter onto a dark wooden bench.',
+      colors: { primary: '#8e9aa5', secondary: '#9a6330', accent: '#b9c3cc', core: '#e4eaee' },
+      params: { springCount: 36, springSize: 1, bounceKeep: 0.4, rollDrag: 2.2, pourTime: 0.5, heap: 0.2 },
+      parts: { gear: { off: true } },
     },
     bare: {
       about: 'Only the springs: no drawer, no gear and no dust.',

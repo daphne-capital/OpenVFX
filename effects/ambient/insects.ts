@@ -125,6 +125,8 @@ export default defineEffect({
   id: 'ambient.insects',
   title: 'Insects',
   category: 'ambient',
+  kind: 'figure',
+  objects: ['hinge', 'wing'],
   use: 'A mosquito or other tiny flier hovers somewhere in the scene. Play it at the creature, pointing along +x, and stop it when the creature leaves.',
   find: {
     en: ['insect', 'mosquito', 'wing beat', 'buzzing', 'fly', 'tiny creature', 'vortex ring', 'wing vortex', 'bug wing'],
@@ -160,6 +162,10 @@ export default defineEffect({
     wasp: {
       about: 'An angry wasp: warm yellow and orange, quick strokes and a thick spray of stirred air.',
       colors: ['#ffc928', '#ff7a1a', '#fff2a8'], params: { beats: 3, arc: 1.5, puffs: 7, ringWeight: 1.5, blur: 0.9 },
+    },
+    flicker: {
+      about: 'A fast wing flashing in black and white: quick strokes with white and dark rings alternating.',
+      colors: ['#ffffff', '#e8e8e8', '#3a3a3a'], params: { beats: 4, arc: 1.6, blur: 0.5, ringWeight: 1.2 },
     },
     still: {
       about: 'Only the rings: the wing and its arc are gone and the vortices hang and drift on their own.',

@@ -1,0 +1,101 @@
+import { clamp01, defineEffect, ease } from '../../core/index.ts';
+import type { Fx, Vec2 } from '../../core/index.ts';
+import { joiningDot } from '../../shapes/joining-dot.ts';
+
+type Param = 'count' | 'length' | 'radius' | 'spread' | 'width' | 'joinTime' | 'halo';
+
+const duration = 1.6;
+
+function join(fx: Fx<Param>, calm: boolean) {
+  const p = fx.p;
+  const count = Math.round(p.count);
+  const soft = fx.look.edge > 0.2;
+  const weight = Math.sqrt(fx.intensity);
+  const radius = Math.min(p.radius * weight, 0.37 * p.length / (count - 1));
+  const finish = (u: number) => ease.smooth(clamp01((0.92 - u) / 0.16));
+  const start = 0.26;
+
+  // The stroke reaches each dot just as it arrives on the centre line.
+  const stroke = {
+    dur: duration * 0.92, segments: 16, taper: () => 1,
+    path: (s: number): Vec2 => [(s - 0.5) * p.length, 0],
+    head: (u: number) => calm ? 1 : clamp01((u * 0.92 - start) / p.joinTime),
+  };
+  const width = (u: number) => Math.min(p.width * weight, radius * 0.94) * finish(u * 0.92) *
+    ease.out(clamp01((u * 0.92 - start) / (calm ? 0.24 : 0.06)));
+  fx.ribbon({
+    ...stroke, name: 'radiance', color: 'secondary', glow: 0.65,
+    width: u => width(u) * (soft ? 2.2 : 1.6), alpha: soft ? 0.4 : 1,
+  });
+  fx.ribbon({
+    ...stroke, name: 'line', color: ['primary', 'core', 'primary'], glow: 0.55, width,
+  });
+
+  const side = fx.rand.range(-1, 1) > 0 ? 1 : -1;
+  for (let i = 0; i < count; i++) {
+    const s = i / (count - 1);
+    const x = (s - 0.5) * p.length;
+    const y = side * (i % 2 ? -1 : 1) * p.spread * fx.rand.range(0.33, 1);
+    const bend = fx.rand.range(-0.24, 0.24) * p.spread * Math.sin(Math.PI * s);
+    const arrival = start + p.joinTime * s;
+    const pos = (u: number): Vec2 => {
+      const t = calm ? 0 : ease.smooth(clamp01((arrival - u) / 0.23));
+      return [x + bend * Math.sin(Math.PI * t), y * t];
+    };
+    const size = (u: number) => {
+      const swell = calm ? 0 : ease.smooth(clamp01(1 - Math.abs(u - arrival) / 0.1));
+      return radius * (1 + 0.33 * swell) * ease.out(clamp01(u / 0.12)) * finish(u);
+    };
+    const box = soft ? p.halo : 2;
+    fx.shape(joiningDot, {
+      name: 'dots', dur: duration, pos, size: u => size(u) * box,
+      color: i % 2 ? 'accent' : 'primary', color2: 'core', color3: 'secondary', glow: 0.38,
+      p: { radius: 1 / box, spread: soft ? 0.37 : 0.5 + 0.057 * p.halo },
+    });
+  }
+  fx.sound('sweep', { volume: 0.22, pitch: 1.25, at: 0.08 });
+  fx.sound('sparkle', { volume: 0.34, at: (start + p.joinTime) * duration });
+}
+
+export default defineEffect({
+  id: 'light.joining-dots',
+  title: 'Glowing dots joining into a line',
+  category: 'light',
+  use: 'Centre this on a completed puzzle row to draw scattered points of light into a single luminous line.',
+  find: {
+    en: ['glowing dots joining into line', 'connect the dots', 'align light points', 'line of luminous beads'],
+    zh: ['发光点连成线', '光点汇聚成一条线', '连接光点'],
+  },
+  events: ['combo', 'achievement'],
+  timing: 'once',
+  duration,
+  extent: 2.5,
+  extentMax: 3.25,
+  kind: 'glow',
+  objects: [],
+  params: {
+    count: { default: 8, min: 4, max: 12, about: 'Number of glowing dots in the row.' },
+    length: { default: 4, min: 2.8, max: 5.2, about: 'Distance between the two end dots.' },
+    radius: { default: 0.17, min: 0.09, max: 0.21, about: 'Dot radius, limited by the spacing of the row.' },
+    spread: { default: 1.45, min: 0, max: 1.9, about: 'Starting height above and below the line, or 0 for aligned dots.' },
+    width: { default: 0.085, min: 0.044, max: 0.16, about: 'Thickness of the connecting stroke.' },
+    joinTime: { default: 0.36, min: 0.17, max: 0.48, about: 'Fraction of the play between the first and last joins.' },
+    halo: { default: 3.8, min: 2.2, max: 5, about: 'Size of the light around each dot relative to its radius.' },
+  },
+  variants: {
+    connectDots: {
+      about: 'A bright line connects a row of stationary dots one by one.',
+      params: { spread: 0, count: 6, width: 0.13, joinTime: 0.48 },
+    },
+    goldenChain: {
+      about: 'Four large golden lights lock together for a short combo.',
+      colors: ['#ffd052', '#ef7428', '#fff29b'], params: { count: 4, radius: 0.2, length: 3, joinTime: 0.22 },
+    },
+    starThread: {
+      about: 'Many small stars gather along a fine violet thread.',
+      colors: ['#af88ff', '#6543df', '#77e6ff'], params: { count: 12, radius: 0.1, width: 0.05, spread: 1.8 },
+    },
+  },
+  build: fx => join(fx, false),
+  reduced: fx => join(fx, true),
+});

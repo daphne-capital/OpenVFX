@@ -1,0 +1,15 @@
+{
+  "id": "arcane.rune-parchment",
+  "author": "astra-build-1188",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/arcane/rune-parchment.ts": "f25eee799c345fab6956c9a04edaa685714fa837094a093837658005d4456427",
+    "shapes/rune-parchment.ts": "ed417cd1e50361f3090939af8e911aca8965bf666dd27d5381944cd2d6676d87"
+  },
+  "sheet": "8abf0a85fc89c69acbad3f502bf81feefbb58531fa1850bc3fbf1d6012de7cc4",
+  "at": "2026-12-17T08:28:45.097Z",
+  "history": []
+}

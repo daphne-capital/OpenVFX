@@ -205,6 +205,8 @@ export default defineEffect({
   id: 'ambient.fruit-pyramid-stall',
   title: 'Fruit pyramid stall',
   category: 'ambient',
+  kind: 'debris',
+  objects: ['board', 'fruit'],
   source: 'fruit-pyramid-stall/pomelo-base-ring',
   use: 'Heavy pomelos settle one by one into a touching base ring and stacked tiers on a flat wooden stall board with soft thuds and pale puffs of market dust; place on a market table, vendor prop or cozy item drop.',
   find: {
@@ -297,6 +299,12 @@ export default defineEffect({
       about: 'Abundant three-tier festival pyramid on an oversized wooden board with plump fruit, bold thuds and lively dust.',
       params: { stallScale: 1.32, tierCount: 3, fruitSize: 1.18, settleThud: 1.4, dustPuff: 28, glintCount: 14 },
       pitch: 0.85,
+    },
+    woodenBeads: {
+      about: 'Small honey-brown wooden beads landing with light clacks and soft dust into a tidy mounded pile on a plain board.',
+      colors: ['#c98f52', '#6b4a2d', '#f0c98a'],
+      params: { tierCount: 3, stallScale: 0.85, fruitSize: 0.74, settleThud: 0.7, dustPuff: 10, thudWidth: 0.7, glintCount: 3 },
+      pitch: 1.2,
     },
   },
   build(fx) {

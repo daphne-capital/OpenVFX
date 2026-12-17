@@ -12,6 +12,8 @@ export default defineEffect({
   id: 'ambient.hong-kong-action',
   title: 'Dove burst',
   category: 'ambient',
+  kind: 'flock',
+  objects: ['doves'],
   source: 'hong-kong-action/dove-burst',
   use: 'A flock of white doves bursts from one spot and scatters in slow motion, shedding feathers, after a shot or a shock. Place it at the eave, ledge or doorway they fly from.',
   find: {
@@ -55,6 +57,11 @@ export default defineEffect({
     flockOnly: {
       about: 'Only the doves, with no flash, ring or feathers, to lay over a scene that has its own gunshot.',
       parts: { shot: { off: true }, feathers: { off: true } }, params: { birdSize: 1 },
+    },
+    sunGlint: {
+      about: 'Bright gold-white doves beating their wings fast and glowing, with no shot, like sunlight flashing off the wings.',
+      colors: ['#fff3c4', '#ffd36a', '#ffffff'], glow: 1.6, parts: { shot: { off: true } },
+      params: { flapRate: 5, birdSize: 1, feathers: 6, birdCount: 7 },
     },
   },
   build(fx) {

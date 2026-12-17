@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "tech.glowing-pipe-stack",
+  "search": {
+    "variants": {
+      "warmPipe": {
+        "e": [
+          "warm light flowing through pipe",
+          "amber glow in glass pipe"
+        ],
+        "c": [
+          "heated fluid in tube"
+        ]
+      }
+    }
+  }
+}

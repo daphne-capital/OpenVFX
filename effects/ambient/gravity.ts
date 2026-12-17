@@ -143,6 +143,8 @@ export default defineEffect({
   id: 'ambient.gravity',
   title: 'Weightless liquid sphere',
   category: 'ambient',
+  kind: 'deform',
+  objects: [],
   use: 'Something floats weightless: a drop of liquid hangs as a trembling sphere, gentle taps send ripples across it, and a bubble drifts toward its middle. Play it where the thing floats and stop it when gravity returns.',
   find: {
     en: [
@@ -194,6 +196,12 @@ export default defineEffect({
     churning: {
       about: 'A shaken, sloshing sphere with rapid taps, many bubbles and a spray of specks.',
       params: { wobble: 2, tapSpacing: 0.5, rippleSpeed: 1.8, bubbles: 5, droplets: 14 }, shake: 0,
+    },
+    vapor: {
+      about: 'A pale, soft cloud of water vapor floating weightless, with loose specks drifting off and no hard ripples.',
+      colors: ['#cfe8f5', '#8fb8d0', '#ffffff', '#f2fbff'],
+      params: { radius: 1.3, wobble: 1.2, rippleSpeed: 0.5, rippleRings: 1, bubbles: 1, bubbleSize: 0.5, droplets: 14, shade: 0.3, tapSpacing: 3 },
+      parts: { taps: { off: true } },
     },
   },
   build(fx) {

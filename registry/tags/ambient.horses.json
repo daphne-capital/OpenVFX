@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.horses",
   "src": {
-    "effects/ambient/horses.ts": "8c12e64baf31d20884ebf5f093d5177fb93b590c8f6859bbb371b7c14aae8232"
+    "effects/ambient/horses.ts": "d24a6092565b3151175127ba97e00a8a534c6e32769acf69e7d80b0485ceb528"
   },
   "kind": "spray",
   "kind2": null,
@@ -141,6 +141,19 @@
           "dry dirt trail dust",
           "soft trailing hoof puffs",
           "low path dust band"
+        ]
+      },
+      "tumblingClods": {
+        "e": [
+          "spinning dirt clods scattering",
+          "tumbling dirt clods",
+          "flying mud clods",
+          "dirt clods flying"
+        ],
+        "c": [
+          "clods thrown from hoof",
+          "scattered dirt chunks",
+          "clod spray"
         ]
       }
     },

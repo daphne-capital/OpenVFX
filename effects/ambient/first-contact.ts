@@ -18,6 +18,8 @@ export default defineEffect({
   id: 'ambient.first-contact',
   title: 'Hovering lights',
   category: 'ambient',
+  kind: 'glow',
+  objects: ['ridge'],
   use: 'Strange lights hang over a ridge: a UFO sighting, will-o-the-wisps, distant lanterns or an alien signal. Play it where the lights hang, and stop it when they go out.',
   find: {
     en: ['hovering lights', 'strange lights', 'ufo lights', 'amber lights', 'will-o-the-wisp', 'alien signal', 'floating lights', 'cluster of lights', 'night sky lights', 'first contact'],
@@ -64,6 +66,11 @@ export default defineEffect({
       about: 'Cold blue-white lights over a bare ridge, steady and tight, in a drifting haze.',
       colors: { primary: '#9fdcff', secondary: '#27508a', accent: '#e8f8ff', core: '#ffffff' },
       params: { count: 5, spread: 0.7, flicker: 0.2, drift: 0.4, haze: 14, hazeSpeed: 0.5, crestLight: 1 },
+    },
+    firefly: {
+      about: 'A cluster of yellow-green fireflies glowing and dimming in a steady rhythm over a low dark ridge.',
+      colors: { primary: '#e6ff5a', secondary: '#4a6a1c', accent: '#fff6a0', core: '#fffde0' },
+      params: { count: 7, orbSize: 0.8, pulseRate: 3, spread: 1.2, flicker: 1, drift: 1.4, haze: 3, ridgeHeight: 0.5, crestLight: 0.4 },
     },
     ember: {
       about: 'Embers hanging in the dark: deep red lights flickering hard, with sparse haze and a lit ridge.',

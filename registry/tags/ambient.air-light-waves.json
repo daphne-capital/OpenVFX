@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.air-light-waves",
+  "search": {
+    "variants": {
+      "doorway": {
+        "e": [
+          "rippling air from doorway",
+          "draft through a door"
+        ],
+        "c": [
+          "breeze from an entrance"
+        ]
+      }
+    }
+  }
+}

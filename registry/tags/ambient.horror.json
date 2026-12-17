@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.horror",
   "src": {
-    "effects/ambient/horror.ts": "7b811882014dc329ee9dae0640d505806a468b48813029a8aa389dcc848933a1"
+    "effects/ambient/horror.ts": "4b6d8551dab636e74e4fa4ab513e2a3abac35f4aa2a8a818aa580c2db438f25b"
   },
   "kind": "creep",
   "kind2": null,
@@ -131,6 +131,17 @@
           "even blackouts from edges",
           "suffocating dark vignette",
           "smooth heavy gloom close"
+        ]
+      },
+      "closingThreads": {
+        "e": [
+          "darkness closing over threads",
+          "dark closing in faint",
+          "thin darkness at screen edges"
+        ],
+        "c": [
+          "creeping dark vignette",
+          "shadow closing in"
         ]
       }
     },

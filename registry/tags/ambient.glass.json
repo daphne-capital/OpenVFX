@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.glass",
   "src": {
-    "effects/ambient/glass.ts": "259cd60989db275ffd7d98affb9d82ce96e2f37fa0371820b92e16b5d17a3d83"
+    "effects/ambient/glass.ts": "1299773523d542bb63a7787f2667e0af775005f9bcd64a2226c3d3cd829a7729"
   },
   "kind": "liquid",
   "kind2": null,
@@ -132,6 +132,21 @@
           "molten glass only",
           "falling glass lump",
           "mould drop gather"
+        ]
+      },
+      "moltenDrop": {
+        "e": [
+          "molten drop cooling on edge",
+          "single molten glass drop",
+          "hot glass droplet cooling",
+          "drop of molten glass"
+        ],
+        "c": [
+          "molten drop",
+          "glass droplet",
+          "cooling molten glass",
+          "hanging drip",
+          "slow glowing drip"
         ]
       }
     },

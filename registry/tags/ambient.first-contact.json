@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.first-contact",
   "src": {
-    "effects/ambient/first-contact.ts": "91c203defa81b669e99fb79b38d465453eb13abcda4ea60377b8f4e40655b734"
+    "effects/ambient/first-contact.ts": "dd011d3c9b528095b4a1a02ae4dcf9dc02c923ccb6e9c39e51438877053ba635"
   },
   "kind": "glow",
   "kind2": "fog",
@@ -130,6 +130,18 @@
         "c": [
           "volcanic ridge lights",
           "blood red signal"
+        ]
+      },
+      "firefly": {
+        "e": [
+          "rhythmic pulsing firefly cluster",
+          "pulsing fireflies",
+          "glowing fireflies at night"
+        ],
+        "c": [
+          "yellow green fireflies",
+          "blinking firefly swarm",
+          "fireflies over a ridge"
         ]
       }
     },

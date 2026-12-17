@@ -1,15 +1,15 @@
 {
   "id": "ambient.flight",
-  "author": "sonnet-45",
+  "author": "build-d-397",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/flight.ts": "eeb75386574077a0ca1befbba2b3c59a75e67697d3d814a4277464daa8491e03",
+    "effects/ambient/flight.ts": "9a8cdba62c4d95ee223a0a1353266484c448c8036dd19fc1829413aab9a86cca",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "e211c293c185f32d02cecdb746c9496d607c755b5b72e7604004f8dcb6605ca8",
-  "at": "2026-12-15T14:29:10.193Z",
+  "at": "2026-12-17T08:16:40.670Z",
   "history": []
 }

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.esports",
   "src": {
-    "effects/ambient/esports.ts": "7d2cf0f97a89fdbdde6d80909f63eb28c9556caa471ab4bd0df196e144080217"
+    "effects/ambient/esports.ts": "5d51e1d36d7bee1c3ebe23244cb2eaef8f2ee329e905feb0b6adc4fd6a5d7314"
   },
   "kind": "rim",
   "kind2": null,
@@ -140,6 +140,18 @@
           "bronze screen edge rim",
           "breathing antique brass rim",
           "warm gold viewport frame"
+        ]
+      },
+      "bump": {
+        "e": [
+          "camera bump frame jolt",
+          "screen shake jolt frame",
+          "hard camera bump"
+        ],
+        "c": [
+          "single hard frame jolt",
+          "impact flash on screen edge",
+          "camera knock"
         ]
       }
     },

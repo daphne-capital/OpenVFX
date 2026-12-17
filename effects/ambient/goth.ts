@@ -148,6 +148,12 @@ export default defineEffect({
         specks: { size: 2.5, offset: [0, -1.0], speed: 0.6, colors: ['#fff4d6', '#ffffff'] },
       },
     },
+    carnivalHaze: {
+      about: 'Dim, warm carnival lights glowing in many colours through a thick, slow, smoky haze, with no dancers.',
+      colors: ['#ff9a3c', '#6a3a78', '#38d6c4', '#ffe9a8'],
+      params: { density: 1.5, drift: 0.35, beams: 6, beamAngle: 28, beamWidth: 0.7, sweeps: 1, height: 1.2, specks: 14 },
+      parts: { outlines: { off: true }, beams: { brightness: 0.7 } },
+    },
   },
   build(fx) {
     make(fx, false);

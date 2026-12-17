@@ -92,6 +92,8 @@ export default defineEffect({
   id: 'ambient.elephants-bears',
   title: 'Dust bath',
   category: 'ambient',
+  kind: 'vapour',
+  objects: [],
   use: 'A heavy animal rolls in dust: a cloud climbs into the sunlight and settles in pale patches on the ground. Play it at the spot on the ground where the animal rolls and stop it when it gets up.',
   find: {
     en: ['dust bath', 'elephant', 'dust cloud', 'sun shaft', 'dust in sunlight', 'dusty ground', 'wallow', 'rolling in dust', 'savanna'],
@@ -132,6 +134,22 @@ export default defineEffect({
     hush: {
       about: 'A tiny, quiet dust puff for a small animal, with a thin shaft and a faint patch on the ground.',
       params: { density: 10, lift: 0.9, spread: 0.7, puffSize: 0.7, coat: 0.5, motes: 6 }, volume: 0.5,
+    },
+    thunderhead: {
+      about: 'A tall dark storm cloud billowing upward with sunlit cream-gold crests and a warm shaft of sun.',
+      colors: ['#6b7fa3', '#42516e', '#ffe4a3', '#fff9e8'],
+      params: { density: 60, lift: 2.05, spread: 0.9, beam: 1.1, motes: 0, puffSize: 1.75, coat: 0.3 },
+      parts: {
+        coat: { off: true },
+        motes: { off: true },
+        sunbeam: { colors: ['#ffe5a3', '#fffaf0'], alpha: 0.5, offset: [0.22, -0.2] },
+        dust: { colors: ['#6c80a6', '#425270', '#92a4c2'], size: 1.5, offset: [0, -0.45] },
+        lit: { colors: ['#fff9e8', '#ffe29e'], size: 1.9, alpha: 0.85, offset: [0.2, -0.1] },
+      },
+      density: 1.75,
+      glow: 0.75,
+      stretch: [0.78, 1.14],
+      speed: 0.65,
     },
   },
   build(fx) {

@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/infrastructure.ts": "9e77474dd4dd8d674f1255cc05d693ab6b27e8da7846a52d600c238a374f4e25"
+    "effects/ambient/infrastructure.ts": "ba4b8983346eaf6a54c3526e78210d039587b14cad402538598fe941b47b6c30"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 119,
@@ -36,12 +36,14 @@
       "silt",
       "trickle",
       "burst",
+      "floodRush",
       "glacial"
     ],
     "variantReach": {
       "silt": 3.677,
       "trickle": 3.129,
       "burst": 4.646,
+      "floodRush": 4.376,
       "glacial": 4.452
     },
     "closest": {

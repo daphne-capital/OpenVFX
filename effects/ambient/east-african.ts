@@ -121,6 +121,16 @@ export default defineEffect({
       speed: 1.65,
       params: { columns: 4, rows: 1, sunAngle: 34, depth: 0.9, groove: 0.12, glint: 0.47, beamWidth: 0.55, rest: 0.14, dust: 9 },
     },
+    strawLattice: {
+      about: 'A diagonal diamond lattice of wooden spars casts crisp shadows across warm sunlit straw.',
+      colors: ['#dfa942', '#7a4517', '#eec14a', '#f7dd8c'],
+      params: { size: 1.65, columns: 4, rows: 4, sunAngle: 45, depth: 1, groove: 0.22, glint: 0.9, beamWidth: 0.55, rest: 0.05, dust: 8 },
+      parts: {
+        shadow: { rotation: 0.7854 },
+        edge: { rotation: 0.7854 },
+        light: { rotation: 0.7854 },
+      },
+    },
   },
   source: 'east-african/raking-sun-on-teak',
   build(fx) {

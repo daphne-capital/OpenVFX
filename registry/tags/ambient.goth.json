@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.goth",
   "src": {
-    "effects/ambient/goth.ts": "f70b49bd23ed6d01a14e5f17cd816f2144334306ca1bd663096d13d6792836dd"
+    "effects/ambient/goth.ts": "6ac527df19aaec314de16d739d5139afa3399903e4d1e18dfcdf06d45d8edfc6"
   },
   "kind": "lightcast",
   "kind2": "fog",
@@ -144,6 +144,18 @@
           "shimmering dust floor haze",
           "calm ground fog particles",
           "soft low mist specks"
+        ]
+      },
+      "carnivalHaze": {
+        "e": [
+          "dim carnival lights haze",
+          "carnival lights through fog",
+          "fairground lights in mist"
+        ],
+        "c": [
+          "colorful lights in smoke",
+          "funfair night haze",
+          "dim colored stage lights fog"
         ]
       }
     },

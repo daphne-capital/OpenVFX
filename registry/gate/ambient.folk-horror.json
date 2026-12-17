@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/folk-horror.ts": "fdaf5a27a83504b5c72d60a8002db26753e033c0b0fc8aaa7d22766cade54328"
+    "effects/ambient/folk-horror.ts": "17ce19890c8f581418ca76c1b848f73c27632c503a79a732da9fbb06311057e4"
   },
   "core": "6c72e12c",
   "warned": [],
@@ -36,6 +36,7 @@
       "moonlit",
       "sparse",
       "eveningPoles",
+      "reedsParting",
       "sunlitGrainDust"
     ],
     "variantReach": {
@@ -45,6 +46,7 @@
       "moonlit": 2.707,
       "sparse": 2.257,
       "eveningPoles": 2.943,
+      "reedsParting": 2.881,
       "sunlitGrainDust": 2.73
     },
     "closest": {

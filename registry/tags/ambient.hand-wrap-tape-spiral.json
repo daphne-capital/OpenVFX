@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.hand-wrap-tape-spiral",
   "src": {
-    "effects/ambient/hand-wrap-tape-spiral.ts": "c49cdb8b25e8862d35e49bd2fdabcda97c6f8bd71fa2d46ec371c26364a6bc95"
+    "effects/ambient/hand-wrap-tape-spiral.ts": "e147b9fbc49aab860c5c96880b4ba5f1ba0ce039ab5705b135dfafe274ecefd1"
   },
   "kind": "strips",
   "kind2": null,
@@ -122,6 +122,18 @@
           "large unlit fabric roll",
           "crafting overlay spool",
           "minimal unrolling tape"
+        ]
+      },
+      "fadedBandage": {
+        "e": [
+          "faded bandage strips outline",
+          "washed out bandage strip",
+          "pale gauze strip"
+        ],
+        "c": [
+          "bleached cloth bandage",
+          "old worn bandage",
+          "muted tape roll"
         ]
       }
     },

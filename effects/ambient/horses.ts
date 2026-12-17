@@ -65,6 +65,12 @@ export default defineEffect({
       about: 'A slow trot: three short strides with a few small clods and little dust.',
       params: { strides: 3, reach: 1, clods: 5, weight: 0.8, kick: 0.8, grit: 10, dust: 2 }, volume: 0.7,
     },
+    tumblingClods: {
+      about: 'Big dark dirt clods tumbling and scattering wide from a hoof strike, with no grit or dust to hide them.',
+      colors: ['#8a5a30', '#5e3a1a', '#d9a86c'], speed: 0.6, scale: 1.6,
+      params: { strides: 2, reach: 1.4, clods: 16, weight: 1.7, fan: 1.6, kick: 1.1, grit: 0, dust: 0 },
+      parts: { grit: { off: true }, dust: { off: true }, glints: { off: true }, light: { off: true }, clods: { size: 1.3 } },
+    },
     dustRibbon: {
       about: 'A continuous low ribbon of fine hoof dust trailing along a dry lane, with no heavy clods.',
       colors: ['#9e7b54', '#c7a478', '#e2c99e'], speed: 0.7, density: 1.5, stretch: [1.15, 0.6], glow: 0.1, volume: 0.55,

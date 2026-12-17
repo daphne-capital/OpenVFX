@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.disco",
   "src": {
-    "effects/ambient/disco.ts": "ce184e0e5596045fd22a7c9613f63c83753f68c61a57bf44c8daa36dd9a70b6d"
+    "effects/ambient/disco.ts": "0d5952928e92069f2697bc156400a6a51a2074fbd94a2fab3b75386b6b9a2efb"
   },
   "kind": "glints",
   "kind2": null,
@@ -130,6 +130,19 @@
           "offscreen mirror reflections",
           "scattered dark room glints",
           "ambient dancing light spots"
+        ]
+      },
+      "warmDots": {
+        "e": [
+          "orbiting warm dot reflections",
+          "revolving golden light dots",
+          "circling amber light reflections"
+        ],
+        "c": [
+          "warm glowing bokeh dots",
+          "floating warm golden specks",
+          "spinning honey dot lights",
+          "ambient warm orbital dots"
         ]
       }
     },

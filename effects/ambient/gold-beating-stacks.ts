@@ -257,6 +257,8 @@ export default defineEffect({
   id: 'ambient.gold-beating-stacks',
   title: 'Gold Beating Stacks',
   category: 'ambient',
+  kind: 'peel',
+  objects: ['pouch', 'membranes'],
   use: 'A bundle of thin ox-gut membranes lifts from a leather pouch and unfolds one layer at a time on a wooden bench, catching window light with a pearly sheen before settling flat.',
   find: {
     en: [
@@ -347,6 +349,13 @@ export default defineEffect({
       parts: { windowBeam: { off: true } },
       speed: 1.35,
       volume: 0.7,
+    },
+    wrappingSheets: {
+      about: 'Pale crinkly wrapping paper sheets peeling open and flattening one after another, with a soft sheen and no window beam.',
+      colors: ['#f1e6d0', '#a8946f', '#ffffff'],
+      params: { packetCount: 5, sheetSize: 1.15, fanSpread: 1.3, foldSpeed: 1.4, membraneSheen: 0.55, moteCount: 3 },
+      parts: { windowBeam: { off: true } },
+      speed: 1.25,
     },
   },
   build(fx) {

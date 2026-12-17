@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.hong-kong-action",
   "src": {
-    "effects/ambient/hong-kong-action.ts": "a612926b4c2e058a11b9206495ca91612bb681ac42a626b90f2561df035d6fe6"
+    "effects/ambient/hong-kong-action.ts": "2a2e51d881091791d7bb56f13cc363a76ca8fa00463f4a780733513a3af30113"
   },
   "kind": "flock",
   "kind2": null,
@@ -133,6 +133,17 @@
           "no feather plain doves",
           "overlay bird scatter",
           "minimal dove takeoff"
+        ]
+      },
+      "sunGlint": {
+        "e": [
+          "sunlight flashing off wings",
+          "glinting flapping wings",
+          "sunlit doves flapping"
+        ],
+        "c": [
+          "bright golden birds in flight",
+          "sun glint on wings"
         ]
       }
     },

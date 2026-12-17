@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.delayed-voice-doubles",
   "src": {
-    "effects/ambient/delayed-voice-doubles.ts": "96bcdded4962ae7a6b43393287e737a4a37b5c9b4c93168326e69065023854c4"
+    "effects/ambient/delayed-voice-doubles.ts": "11fb94d0332cd49c7c3c62e6008436dc8893833104a9b2d8ffd4fb33b11973e6"
   },
   "kind": "echo",
   "kind2": null,
@@ -120,6 +120,20 @@
           "minimal silver afterimage",
           "close stealth shadow step",
           "quiet single ghost copy"
+        ]
+      },
+      "steamFigure": {
+        "e": [
+          "steam forms tiny hooded figure",
+          "tiny hooded steam figure",
+          "steam hooded figure",
+          "hooded figure from steam"
+        ],
+        "c": [
+          "tiny hooded spirit in mist",
+          "rising steam phantom",
+          "mist forms hooded silhouette",
+          "small vapour wraith"
         ]
       }
     },

@@ -97,6 +97,8 @@ export default defineEffect<Params>({
   id: 'ambient.iberian',
   title: 'Flamenco ruffle wave',
   category: 'ambient',
+  kind: 'strips',
+  objects: ['tiers'],
   use: 'A flourish round a dancer as they turn: the dress\'s ruffled tiers flare outward from the waist in a cascading wave. Play it at the waist and stop it when the dance ends.',
   find: {
     en: ['flamenco', 'dress ruffle', 'skirt flare', 'dance flourish', 'ruffle wave', 'fiesta', 'spin flourish', 'twirl effect'],
@@ -139,6 +141,11 @@ export default defineEffect<Params>({
     mini: {
       about: 'A small flourish for a distant or minor dancer.',
       scale: 1, glow: 1.8, params: { tierCount: 4, sparkle: 4 },
+    },
+    paperWave: {
+      about: 'Pale ruled-paper tiers with blue and red margin-line edges rippling slowly down in a soft wave.',
+      colors: ['#f6f1dc', '#9ec3e6', '#e0525e'],
+      glow: 0.3, params: { tierCount: 7, ruffleSpeed: 1, waveGap: 1.8, liftHeight: 0.8, waveCount: 4, sparkle: 0 },
     },
   },
   source: 'iberian/ruffle-wave',

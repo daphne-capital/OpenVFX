@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.paddle-ripples",
+  "search": {
+    "variants": {
+      "expanding": {
+        "e": [
+          "expanding water rings from paddle",
+          "paddle creates spreading ripples"
+        ],
+        "c": [
+          "circular ripples from oar"
+        ]
+      }
+    }
+  }
+}

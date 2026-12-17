@@ -231,6 +231,8 @@ export default defineEffect({
   id: 'ambient.grandstand-crowd-waves',
   title: 'Grandstand Crowd Waves',
   category: 'ambient',
+  kind: 'wave',
+  objects: ['bleacherTiers', 'floodlights'],
   use: 'Stepped trackside bleacher tiers cycle from long soft dusk shadow stripes into crisp stadium floodlight illumination while a crowd wave and camera flashes roll across the rows.',
   find: {
     en: ['grandstand', 'bleacher tiers', 'crowd wave', 'stadium floodlights', 'shadow stripes', 'dusk stadium', 'trackside stand'],
@@ -284,6 +286,13 @@ export default defineEffect({
       about: 'Compact sideline bleacher section with tighter span, four tiers and lighter evening lighting.',
       params: { standWidth: 0.95, stripeCount: 4, floodGlow: 0.85, cheers: 6, duskDust: 8 },
       volume: 0.75,
+    },
+    floodlightFade: {
+      about: 'Dimmed stadium floodlights letting long cool shadows swallow the empty stand, with no wave or flashes.',
+      colors: ['#4a6b8a', '#05070f', '#2b3a55'],
+      speed: 0.6,
+      params: { floodGlow: 0.25, shadowLength: 1.85, stripeCount: 7, duskTint: 0.4, cheers: 0, duskDust: 4 },
+      parts: { crowdWave: { off: true } },
     },
   },
   build(fx) {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.k-drama",
   "src": {
-    "effects/ambient/k-drama.ts": "b9c64dc69f889a92ec1d23486674624ebf209afd0d64c89d6ec870c30247f625"
+    "effects/ambient/k-drama.ts": "797169a5bc1d3ca3fec37822365feb4e7a5067251b7e23d67cc634cceaa8c8a9"
   },
   "kind": "motes",
   "kind2": "vapour",
@@ -162,6 +162,18 @@
         ],
         "c": [
           "cold vapor"
+        ]
+      },
+      "sparklingSnow": {
+        "e": [
+          "sparkling night snow flurries",
+          "glittering snow at night",
+          "snow flurry in the dark"
+        ],
+        "c": [
+          "sparkly falling snowflakes",
+          "night snowfall glitter",
+          "twinkling snow"
         ]
       }
     },

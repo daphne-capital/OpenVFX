@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.finance",
   "src": {
-    "effects/ambient/finance.ts": "db9c9ef86382f2762e53fc562896c93a9337f996db5be8f64743308501ad0bb4"
+    "effects/ambient/finance.ts": "ec3592c3c9e33abf0aa8b2f30e4008bb8b1029ef338e4102831bc5b0cc24ed3f"
   },
   "kind": "glints",
   "kind2": "orbit",
@@ -21,13 +21,11 @@
       "ambient"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:text:build-d-399",
   "at": "2026-12-16T21:36:10.180Z",
   "passes": 2,
   "note": "split: shadow, rim glint and sparkles remain",
-  "flags": [
-    "split-shape:coin:ambient-coin-spin#coinSpin"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -136,6 +134,19 @@
         "c": [
           "underlit eerie coin",
           "silver blue token"
+        ]
+      },
+      "chip": {
+        "e": [
+          "rotating chip metallic glint",
+          "spinning steel chip",
+          "sweeping glint on chip",
+          "poker chip spin"
+        ],
+        "c": [
+          "casino chip turning",
+          "shiny metal disc spinning",
+          "metal chip highlight sweep"
         ]
       }
     },

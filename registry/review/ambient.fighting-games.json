@@ -1,15 +1,15 @@
 {
   "id": "ambient.fighting-games",
-  "author": "sonnet-125",
+  "author": "build-d-394",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/fighting-games.ts": "685d87ea11d7373e76ca6900153e2e5bd86caba8d3a415c7e55c56227edbbb20",
+    "effects/ambient/fighting-games.ts": "121183e96dcb3a46a82fc3d38449ae5b2f77ceaf0341a1ee18dd9ecb7b686305",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "3cf2c5905dcb5e857a5fd9835895f862fe58d195d8f73076dca3c6deecda368d",
-  "at": "2026-12-15T17:21:50.448Z",
+  "at": "2026-12-17T08:15:54.138Z",
   "history": []
 }

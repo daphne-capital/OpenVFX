@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.glinting-cog",
+  "search": {
+    "variants": {
+      "eyeGlint": {
+        "e": [
+          "tiny eye glint slow turn",
+          "turning mechanical eye sparkle"
+        ],
+        "c": [
+          "robot iris reflection"
+        ]
+      }
+    }
+  }
+}

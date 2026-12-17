@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "arcane.rune-parchment",
+  "search": {
+    "variants": {
+      "unfurl": {
+        "e": [
+          "parchment unfurling with gold glow",
+          "unrolling golden scroll"
+        ],
+        "c": [
+          "glowing quest scroll opening"
+        ]
+      }
+    }
+  }
+}

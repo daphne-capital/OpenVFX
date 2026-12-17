@@ -15,6 +15,8 @@ export default defineEffect({
   id: 'ambient.flight',
   title: 'Contrail',
   category: 'ambient',
+  kind: 'trail',
+  objects: [],
   use: 'A jet or any high flier leaves a white ice line behind its wingtips that spreads into a wide sheet. Play it at the wings and stop it when the plane is gone.',
   find: {
     en: ['contrail', 'vapor trail', 'jet trail', 'ice line', 'condensation trail', 'airplane trail', 'wingtip vortex', 'aircraft', 'high altitude'],
@@ -61,6 +63,10 @@ export default defineEffect({
     ember: {
       about: 'A hot exhaust streak: a fiery trail with sparks and no sunlit haze.',
       colors: ['#ff8a2a', '#ff3d1f', '#ffd36b', '#fff2c4'], params: { drift: 0.4, spread: 0.6, glints: 9, lineWidth: 1.4 }, parts: { sunlight: { off: true } },
+    },
+    probe: {
+      about: 'A single faint line of pale blue ice specks streaming behind a lone probe, with bright glints and no sheet.',
+      colors: ['#9fd8ff', '#5aa8e8', '#e6f6ff', '#ffffff'], params: { spacing: 0, lineWidth: 0.5, density: 30, sheet: 0, glints: 9, drift: 0.3, waver: 0.4 }, parts: { sheet: { off: true } },
     },
   },
   build(fx) {

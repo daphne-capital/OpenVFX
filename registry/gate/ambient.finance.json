@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/finance.ts": "db9c9ef86382f2762e53fc562896c93a9337f996db5be8f64743308501ad0bb4",
+    "effects/ambient/finance.ts": "ec3592c3c9e33abf0aa8b2f30e4008bb8b1029ef338e4102831bc5b0cc24ed3f",
     "shapes/ambient-coin-spin.ts": "6ce94af9d74b23c5feeee60d870dc2d7cacaeb3b5528f3cbbc5e3f524a1b208d",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 6,
@@ -38,14 +38,16 @@
       "copper",
       "spinner",
       "mini",
-      "midnight"
+      "midnight",
+      "chip"
     ],
     "variantReach": {
       "gold": 3.02,
       "copper": 3.02,
       "spinner": 1.92,
       "mini": 2.24,
-      "midnight": 2.368
+      "midnight": 2.368,
+      "chip": 1.92
     },
     "closest": {
       "id": "status.stun-status-orbit-stars",

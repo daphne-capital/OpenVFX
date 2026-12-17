@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.extreme-sports",
   "src": {
-    "effects/ambient/extreme-sports.ts": "e71cb0cc963523ff7501661ca530911e84480d66e48e70a491190e8c53209f54"
+    "effects/ambient/extreme-sports.ts": "a13087557fb55581ff9d40beb19937b2e727daa4d7ac67265242e8329de7becc"
   },
   "kind": "orbit",
   "kind2": "vapour",
@@ -130,6 +130,16 @@
           "minimal formation spin",
           "plain freefall star",
           "smoke free stunt ring"
+        ]
+      },
+      "greenLock": {
+        "e": [
+          "spinning green rim lock glow",
+          "green spinning ring",
+          "green lock flash"
+        ],
+        "c": [
+          "glowing green ring"
         ]
       }
     },

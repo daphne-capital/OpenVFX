@@ -1,0 +1,15 @@
+{
+  "id": "light.joining-dots",
+  "author": "astra-build-1180",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/joining-dots.ts": "3f9857635c48b207f316dbb68a3131d2c7d3c6fa4847836393e40e55091cb750",
+    "shapes/joining-dot.ts": "e54be9081a3fea715b79559fd68462a14a31b6974bcaed894cbf1a2cd1977793"
+  },
+  "sheet": "daf2db61801232f33abb7c0670f34fa7edf773fbcff8364546846366d3afaea1",
+  "at": "2026-12-17T08:17:10.267Z",
+  "history": []
+}

@@ -1,15 +1,15 @@
 {
   "id": "ambient.esports",
-  "author": "build3-106",
+  "author": "build-d-383",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/esports.ts": "7d2cf0f97a89fdbdde6d80909f63eb28c9556caa471ab4bd0df196e144080217",
+    "effects/ambient/esports.ts": "5d51e1d36d7bee1c3ebe23244cb2eaef8f2ee329e905feb0b6adc4fd6a5d7314",
     "shapes/ambient-esports.ts": "3e7ffdd1cab35ac68c1f86fc04504dab3cdbacddc09c57375248cfe0b4b3081b"
   },
   "sheet": "92ec48e05e494978fd540c658d9985a9f70c1df9108a4d769b4eaa2919ba81fd",
-  "at": "2026-12-17T01:33:53.601Z",
+  "at": "2026-12-17T08:12:52.824Z",
   "history": []
 }

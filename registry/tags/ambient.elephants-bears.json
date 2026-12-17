@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.elephants-bears",
   "src": {
-    "effects/ambient/elephants-bears.ts": "5e1436ebd9aa3242d5ac1249da88ad3e564ce2d7a29e4987a7b3644a540556ae"
+    "effects/ambient/elephants-bears.ts": "1d5ed6037842839a593fde6f43da9950a1920fab95a7f3b99ddade7af3a210c7"
   },
   "kind": "vapour",
   "kind2": "lightcast",
@@ -116,6 +116,20 @@
           "subtle ground dust",
           "faint sunbeam mote",
           "small animal puff"
+        ]
+      },
+      "thunderhead": {
+        "e": [
+          "tall sunlit storm cloud rising",
+          "rising thunderhead storm cloud",
+          "sunlit cumulus storm cloud",
+          "towering sunlit thunderhead"
+        ],
+        "c": [
+          "building rainstorm cloud",
+          "billowing dark cloud sunlit",
+          "storm cloud with sunbeam",
+          "tall thundercloud billowing upward"
         ]
       }
     },

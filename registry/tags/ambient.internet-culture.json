@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.internet-culture",
   "src": {
-    "effects/ambient/internet-culture.ts": "2a2ee6bb54e559bd317004673c263a12c1a942ca64dfbf18a4a2a4651acc4cbe"
+    "effects/ambient/internet-culture.ts": "03164bf23c42ec9e21fa9cd5620a9f4b058f6d1bfd460b8977b314f407fa79d8"
   },
   "kind": "jolt",
   "kind2": null,
@@ -131,6 +131,19 @@
         "c": [
           "minimal cartoon face pop",
           "no flash wide stare"
+        ]
+      },
+      "startledRobot": {
+        "e": [
+          "startled robot face animation",
+          "surprised robot face",
+          "shocked robot eyes",
+          "robot jump scare"
+        ],
+        "c": [
+          "cold blue robot stare",
+          "android face shock reaction",
+          "machine face startled zoom"
         ]
       }
     },

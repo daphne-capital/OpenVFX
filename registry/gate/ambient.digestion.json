@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/digestion.ts": "1a623d269f5cb3958965d8441c78ba0f3f0892dbc2e4bfe50096f23f35e1ec5d",
+    "effects/ambient/digestion.ts": "2e57bc726749998293dde712b337de46729d52ea7bfa27eb48addd542f0d5596",
     "shapes/ambient-body-outline.ts": "f369aa6dfcdf137ff3fea6c84d8401d9cb5ab5f2612a368f3503bc489cf66bb4"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [
     "forces-kept",
     "floor-kept"
@@ -40,13 +40,15 @@
       "quick",
       "leisurely",
       "jade",
-      "ember"
+      "ember",
+      "blueRoute"
     ],
     "variantReach": {
       "quick": 1.3,
       "leisurely": 1.3,
       "jade": 1.3,
-      "ember": 1.3
+      "ember": 1.3,
+      "blueRoute": 1.406
     },
     "closest": {
       "id": "weather.sky-islands",

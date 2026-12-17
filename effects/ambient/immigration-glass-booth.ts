@@ -297,6 +297,8 @@ export default defineEffect({
   id: 'ambient.immigration-glass-booth',
   title: 'Immigration Glass Booth',
   category: 'ambient',
+  kind: 'echo',
+  objects: ['glassPane', 'deskLamp'],
   use: 'A tilted arrivals-booth glass partition holds a warm desk lamp and its sliding double-image reflection with sweeping glass glare and floating dust motes.',
   find: {
     en: ['glass booth', 'immigration booth', 'glass reflection', 'double image', 'desk lamp', 'partition window', 'booth glare', 'arrivals desk', 'counter window'],
@@ -343,6 +345,13 @@ export default defineEffect({
       colors: ['#f07860', '#4f2a52', '#ffd6a8'],
       speed: 0.65,
       params: { paneSize: 1.0, glareStrength: 0.55, glintRate: 0, dustRate: 16 },
+    },
+    glitchLampFlash: {
+      about: 'A fast, harsh magenta-cyan lamp with the double reflection thrown far off to the side, flashing glare and rapid glints.',
+      colors: ['#ff4fd8', '#1f3a7a', '#7af6ff'],
+      speed: 2,
+      intensity: 1.3,
+      params: { ghostOffset: 1.15, swayDepth: 0.55, glareStrength: 1.8, glintRate: 18, dustRate: 0 },
     },
   },
   build(fx) {

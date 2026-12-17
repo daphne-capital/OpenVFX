@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.east-african",
   "src": {
-    "effects/ambient/east-african.ts": "e68f85ee176bcf5a00d69a1fe0c5c7adc81a74624d5bf6b162bdb9cf22489e1f"
+    "effects/ambient/east-african.ts": "87dc855e8f61953e20f786ffe79835475563d33a4484cff6ec2a227b28c8c895"
   },
   "kind": "shadow",
   "kind2": null,
@@ -137,6 +137,20 @@
         "c": [
           "hearth glow on timber",
           "embers drifting over wood"
+        ]
+      },
+      "strawLattice": {
+        "e": [
+          "diamond wood grid shadows straw",
+          "diamond lattice shadows on straw",
+          "wooden diamond trellis shadows"
+        ],
+        "c": [
+          "thatch ridge spar lattice",
+          "diagonal wood grid sunlight",
+          "sunlit straw lattice pattern",
+          "crossing timber shadows",
+          "warm straw diamond light"
         ]
       }
     },

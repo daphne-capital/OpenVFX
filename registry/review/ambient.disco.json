@@ -1,16 +1,16 @@
 {
   "id": "ambient.disco",
-  "author": "sonnet-166",
+  "author": "build-d-365",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/disco.ts": "ce184e0e5596045fd22a7c9613f63c83753f68c61a57bf44c8daa36dd9a70b6d",
+    "effects/ambient/disco.ts": "0d5952928e92069f2697bc156400a6a51a2074fbd94a2fab3b75386b6b9a2efb",
     "shapes/ambient-mirrorball.ts": "5477989e317eadd33b0efbcea5d7245e27abea0b3cad6e1872694f566ea3f014",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "9307c417d52e8e1dad0545b3802a00e83f9cb2ebb69ad3d5fafa1512c44857ac",
-  "at": "2026-12-15T22:15:06.692Z",
+  "at": "2026-12-17T08:06:14.328Z",
   "history": []
 }

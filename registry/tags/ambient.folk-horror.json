@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.folk-horror",
   "src": {
-    "effects/ambient/folk-horror.ts": "fdaf5a27a83504b5c72d60a8002db26753e033c0b0fc8aaa7d22766cade54328"
+    "effects/ambient/folk-horror.ts": "17ce19890c8f581418ca76c1b848f73c27632c503a79a732da9fbb06311057e4"
   },
   "kind": "strips",
   "kind2": null,
@@ -158,6 +158,19 @@
           "warm wheat dust floating",
           "sunbeam grain pollen haze",
           "fading golden dust specks"
+        ]
+      },
+      "reedsParting": {
+        "e": [
+          "reeds swaying as something passes",
+          "parting reeds",
+          "rustling reeds",
+          "swaying marsh reeds"
+        ],
+        "c": [
+          "tall reeds by water",
+          "something moving through reeds",
+          "swamp reeds in wind"
         ]
       }
     },

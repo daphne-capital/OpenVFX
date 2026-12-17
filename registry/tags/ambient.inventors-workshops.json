@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.inventors-workshops",
   "src": {
-    "effects/ambient/inventors-workshops.ts": "2261e5070849d676e9d2c40b3611a70e827cce1a779fb571f48163faf3dce365"
+    "effects/ambient/inventors-workshops.ts": "6410dc7a3ea1d09c0f905d55c64e2def3cc73fb88484005e6ca73d2fdc3181d7"
   },
   "kind": "debris",
   "kind2": null,
@@ -21,15 +21,11 @@
       "destruction"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:build-d-438",
   "at": "2026-12-16T21:36:09.339Z",
   "passes": 2,
   "note": "simulated springs, dust and light remain",
-  "flags": [
-    "moving-matter:drawer",
-    "moving-matter:bench",
-    "moving-matter:gear"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -126,6 +122,17 @@
         "c": [
           "minimal spring cascade",
           "isolated coil scatter"
+        ]
+      },
+      "rivets": {
+        "e": [
+          "spilling metal rivets on wood",
+          "steel rivets falling",
+          "scattered metal bits"
+        ],
+        "c": [
+          "workshop hardware spill",
+          "small steel parts clatter"
         ]
       }
     },

@@ -1,14 +1,14 @@
 {
   "id": "ambient.korean",
-  "author": "sonnet-156",
+  "author": "build-d-443",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/korean.ts": "39df19362a2cd4ad2e24d8b9eb3ecb0af0c20ff052e5ef45ee3d2095a90df2b7"
+    "effects/ambient/korean.ts": "544c540d1e97cd4a590a67885f1380357504c418df4702cd76f74d136a563900"
   },
   "sheet": "7a59075e0ad7bf6b8bd90155f51b6835a268d42d1b6a7cd43eb84804b52081b6",
-  "at": "2026-12-15T17:57:40.426Z",
+  "at": "2026-12-17T08:31:09.667Z",
   "history": []
 }

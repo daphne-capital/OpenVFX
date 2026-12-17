@@ -1,16 +1,16 @@
 {
   "id": "ambient.horses",
-  "author": "build3-212",
+  "author": "build-d-422",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/horses.ts": "8c12e64baf31d20884ebf5f093d5177fb93b590c8f6859bbb371b7c14aae8232",
+    "effects/ambient/horses.ts": "d24a6092565b3151175127ba97e00a8a534c6e32769acf69e7d80b0485ceb528",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "91432058a886c43ead2c78320c225fd1cd1e0de9b5e625abc5821ac8a1f4e3ce",
-  "at": "2026-12-17T02:36:07.863Z",
+  "at": "2026-12-17T08:23:13.935Z",
   "history": []
 }

@@ -1,0 +1,15 @@
+{
+  "id": "wind.tree-sway",
+  "author": "astra-build-1167",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/wind/tree-sway.ts": "134c1770b94b3665b44fb1919957086ca997d2bfa143b32e4ba011855be6afa1",
+    "shapes/wind-tree-sway.ts": "1e359facb30a815cf1b1e529f1ca8704f89d8ebffc49f87abfbcabb6657c3c77"
+  },
+  "sheet": "f5a3dc5161fd5f6db3660aef5577deea4f705b18c9d65f8f5301064758f08bad",
+  "at": "2026-12-17T08:08:42.809Z",
+  "history": []
+}

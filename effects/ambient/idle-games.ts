@@ -133,6 +133,8 @@ export default defineEffect({
   id: 'ambient.idle-games',
   title: 'Coin splash',
   category: 'ambient',
+  kind: 'drops',
+  objects: ['coin'],
   use: 'A coin, gem or token lands in water: a tapped coin dropped in a fountain, a wishing well, a puddle of rewards. Play it where the coin lands.',
   find: {
     en: ['coin splash', 'water splash', 'puddle', 'droplets', 'crown splash', 'wishing well', 'idle game', 'incremental', 'coin drop', 'ripple'],
@@ -174,6 +176,11 @@ export default defineEffect({
       about: 'A slow green sludge that thuds: heavy droplets lifting a short way and no sparkle.',
       colors: { primary: '#7dff3a', secondary: '#2a8f24', accent: '#c4ff7a', core: '#eaffc9', gold: '#9fe83a' },
       speed: 0.7, params: { height: 0.9, dropSize: 1.6, crown: 20, mist: 4, glints: 0, spin: 1 }, gravity: 1.3,
+    },
+    sinking: {
+      about: 'A coin slipping under cool blue water with barely any splash and five wide rings trailing out behind it.',
+      colors: { primary: '#4ab8ff', secondary: '#1f6fd0', accent: '#9fe4ff', core: '#e6f8ff', gold: '#ffd24a' },
+      speed: 0.8, params: { height: 0.7, crown: 9, dropSize: 0.7, ripples: 5, radius: 1.4, mist: 0, glints: 2, spin: 2 },
     },
   },
   build(fx) {

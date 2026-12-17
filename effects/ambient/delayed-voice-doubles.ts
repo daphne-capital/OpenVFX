@@ -234,6 +234,8 @@ export default defineEffect({
   id: 'ambient.delayed-voice-doubles',
   title: 'Delayed Voice Doubles',
   category: 'ambient',
+  kind: 'echo',
+  objects: ['leadChanter', 'voiceDoubles'],
   source: 'delayed-voice-doubles/ash-chanter-twin-steps',
   use: 'Translucent echo doubles of a hooded chanter step a beat behind the source with pale vocal trails, cadence rings and drifting ash until the chant stops; place on a caster or ritual spot.',
   find: {
@@ -308,6 +310,22 @@ export default defineEffect({
       speed: 1.15,
       params: { figureScale: 0.78, doubleCount: 1, trailLength: 0.75, ashRate: 10 },
       parts: { chantMist: { off: true }, chantRing: { off: true } },
+    },
+    steamFigure: {
+      about: 'Rising pale steam plume curling upward as a tiny hooded figure condenses within the vapour.',
+      colors: ['#cfd9e0', '#636e7a', '#edf4f8', '#ffffff'],
+      speed: 0.85,
+      glow: 0.55,
+      density: 1.25,
+      params: { figureScale: 0.65, doubleCount: 1, delayBeat: 0.3, trailLength: 0.55, chantPulse: 1, ashRate: 0, mistRate: 15 },
+      parts: {
+        voiceDoubles: { off: true },
+        voiceTrails: { off: true },
+        chantRing: { off: true },
+        ashMotes: { off: true },
+        leadChanter: { size: 0.78, delay: 0.28, offset: [-0.08, 0.32] },
+        chantMist: { size: 1.08, offset: [0.14, -0.30], colors: ['#e8eef2', '#b3bec7', '#f7fafc', '#ffffff'] },
+      },
     },
   },
   build(fx) {

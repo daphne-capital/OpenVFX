@@ -1,16 +1,16 @@
 {
   "id": "ambient.glass",
-  "author": "sonnet-86",
+  "author": "build-d-406",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/glass.ts": "259cd60989db275ffd7d98affb9d82ce96e2f37fa0371820b92e16b5d17a3d83",
+    "effects/ambient/glass.ts": "1299773523d542bb63a7787f2667e0af775005f9bcd64a2226c3d3cd829a7729",
     "shapes/ambient-glass.ts": "d0da5bab03244676ecb6e02d86a44aa6fe375af46de499b13bfb6d5bc861f8bc",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "5f4244a0f32479d3a779b452953e3d2e9ea514d52a54abec151c0683b5b4e2b4",
-  "at": "2026-12-15T22:15:36.777Z",
+  "at": "2026-12-17T08:18:45.321Z",
   "history": []
 }

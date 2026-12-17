@@ -119,6 +119,8 @@ export default defineEffect({
   id: 'ambient.extreme-sports',
   title: 'Skydiver star',
   category: 'ambient',
+  kind: 'orbit',
+  objects: ['star'],
   use: 'Skydivers grip wrists and spin into a flat star while coloured smoke curls in until the formation locks. Play it over the jump scene and stop it when the formation breaks.',
   find: {
     en: ['skydiver formation', 'star formation', 'freefall', 'skydiving ring', 'coloured smoke spin', 'wrist grip', 'sky dive', 'team formation'],
@@ -159,6 +161,10 @@ export default defineEffect({
     gold: {
       about: 'An eight-diver star in gold and white with fine smoke.',
       colors: ['#ffc93c', '#ff9f1c', '#fff2b0', '#ffffff'], params: { grip: 8, radius: 1.4, puff: 0.7, link: 1.4 },
+    },
+    greenLock: {
+      about: 'A fast-spinning ring of divers in green with a bright glow that flashes as it locks.',
+      colors: ['#2bff6a', '#9dff3b', '#3bffc8', '#eaffef'], params: { spin: 3, smoke: 0.5, tighten: 0.7, link: 1.5 },
     },
     bare: {
       about: 'Just the divers and their grips: no smoke, a quick lock.',

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.insects",
   "src": {
-    "effects/ambient/insects.ts": "bc447a4918b6b4385bf68051c9bafdcc51d65aa19c98546471db6ea58ed56c26"
+    "effects/ambient/insects.ts": "c2ee58df5e547ba4a190c3adcf7636a3dd6fc4e03691ebbee7ba8f2c69183d7b"
   },
   "kind": "figure",
   "kind2": "rings",
@@ -20,13 +20,11 @@
       "wind"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:text:build-d-436",
   "at": "2026-12-16T21:36:09.051Z",
   "passes": 2,
   "note": "swept arc, vortex rings and stirred air motes remain",
-  "flags": [
-    "basic-shape:hinge"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -123,6 +121,17 @@
         "c": [
           "invisible flier wake",
           "lingering air eddies"
+        ]
+      },
+      "flicker": {
+        "e": [
+          "flashing black white wingbeat",
+          "black and white wing flicker",
+          "monochrome insect wing"
+        ],
+        "c": [
+          "fast wing flash",
+          "grey flickering wings"
         ]
       }
     },

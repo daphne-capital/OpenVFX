@@ -25,6 +25,8 @@ export default defineEffect({
   id: 'ambient.industry',
   title: 'Molten pour',
   category: 'ambient',
+  kind: 'liquid',
+  objects: [],
   use: 'A foundry scene needs a pour: iron slides over a ladle lip, lands on sand and crawls toward a mold as it cools. Play it at the spot where the metal lands, with the ladle to its left and the mold to its right.',
   find: {
     en: ['molten metal', 'ladle pour', 'foundry', 'forge', 'molten iron', 'casting', 'lava pour', 'liquid metal', 'smelter'],
@@ -65,6 +67,10 @@ export default defineEffect({
     cold: {
       about: 'Cold-blue plasma metal: a pale blue stream that quenches almost at once, with no embers.',
       colors: ['#4fb8ff', '#1a3a8a', '#d8f2ff', '#8ae0ff'], params: { cooling: 2.2, embers: 0 }, speed: 1.2,
+    },
+    flashPour: {
+      about: 'A short white-hot pour that flares bright: a deep sheet, a burst of sparks and a hard glare that fades fast.',
+      colors: ['#fff1c8', '#a8441a', '#ffffff', '#ffd27a'], params: { pour: 0.5, fan: 1.6, cooling: 1.8, sparks: 60, glare: 1.6, embers: 14 }, speed: 1.25,
     },
   },
   build(fx) {

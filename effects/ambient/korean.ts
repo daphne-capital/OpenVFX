@@ -15,6 +15,8 @@ export default defineEffect({
   id: 'ambient.korean',
   title: 'Sleeve swing',
   category: 'ambient',
+  kind: 'strips',
+  objects: [],
   use: 'A dancer or a character swings one wide silk sleeve in a single long arc, as a flourish, a celebration or an idle gesture. Play it at the shoulder; it sweeps across in front and settles into pleats at the wrist.',
   find: {
     en: ['sleeve swing', 'silk sleeve', 'sleeve dance', 'hanbok', 'korean dance', 'flowing sleeve', 'fabric swing', 'cloth arc', 'ribbon dance', 'silk flourish'],
@@ -53,6 +55,10 @@ export default defineEffect({
     gale: {
       about: 'A sleeve caught in a gale: wildly rippling silk that billows hard with plenty of air.',
       colors: ['#6fb7ff', '#e8f4ff', '#b49bff'], params: { flutter: 2, billow: 1.6, air: 36 },
+    },
+    fallingGown: {
+      about: 'A flowing gown of wine silk lifted high, then collapsing down into long, heavy folds that hang loose.',
+      colors: ['#8c1f4e', '#e8709a', '#ffd6e4'], params: { sleeveWidth: 0.9, billow: 1.4, folds: 9, hang: 1.1, swingSpeed: 0.7, reach: 1.5, air: 6 },
     },
   },
   source: 'korean/jeogori-sleeve-arc',

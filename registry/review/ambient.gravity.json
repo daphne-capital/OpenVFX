@@ -1,17 +1,17 @@
 {
   "id": "ambient.gravity",
-  "author": "sonnet-62",
+  "author": "build-d-413",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/gravity.ts": "43ec05be839d90ae985d73258f0f222339610a827fb54d34dad8e24ecda06f1b",
+    "effects/ambient/gravity.ts": "592550f661ac09cc1a0b0f11ed75c3d96d0fc16c0e471bc50b89a4ad6ef3b367",
     "shapes/ambient-tea-sphere.ts": "09e2ca3aaba5d358565dc687ac03dfaa0409059346292faac4a11ad8e7348f72",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "f4bc503d78827cf758a8df5ce5dd39637d45e3fa18f045130903f7acb4cfc44b",
-  "at": "2026-12-15T14:53:32.755Z",
+  "at": "2026-12-17T08:20:29.062Z",
   "history": []
 }

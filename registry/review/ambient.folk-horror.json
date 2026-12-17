@@ -1,14 +1,14 @@
 {
   "id": "ambient.folk-horror",
-  "author": "build3-203",
+  "author": "build-d-400",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/folk-horror.ts": "fdaf5a27a83504b5c72d60a8002db26753e033c0b0fc8aaa7d22766cade54328"
+    "effects/ambient/folk-horror.ts": "17ce19890c8f581418ca76c1b848f73c27632c503a79a732da9fbb06311057e4"
   },
   "sheet": "d9d295d3e821be05b38a482d010c44883b0fde9f2c145493c58174d06d991e63",
-  "at": "2026-12-17T02:34:37.414Z",
+  "at": "2026-12-17T08:19:26.876Z",
   "history": []
 }

@@ -16,6 +16,8 @@ export default defineEffect({
   id: 'ambient.disco',
   title: 'Mirror ball',
   category: 'ambient',
+  kind: 'glints',
+  objects: ['ball'],
   use: 'A dance floor, club, retro party or any place with a mirror ball. Play it above the room; the ball turns in a spotlight and throws hundreds of coloured specks sliding across the walls. Stop it when the music does.',
   find: {
     en: ['mirror ball', 'disco ball', 'disco', 'funk', 'dance floor', 'club lights', 'light specks', 'glitter ball', 'party lights', 'spotlight'],
@@ -63,6 +65,12 @@ export default defineEffect({
     dark: {
       about: 'Only the specks: the ball and its beam are switched off, so the wall is lit by something out of sight.',
       parts: { ball: { off: true }, beam: { off: true }, halo: { off: true } },
+    },
+    warmDots: {
+      about: 'Orbiting warm golden and amber dot reflections without the mirror ball or spotlight.',
+      colors: ['#ffbe42', '#d96414', '#ffe38e', '#fff7dc'],
+      params: { spin: 2, specks: 90, speckSize: 1.35 },
+      parts: { ball: { off: true }, beam: { off: true }, halo: { off: true }, glints: { off: true }, specks: { sprite: 'glow' } },
     },
   },
   build(fx) {

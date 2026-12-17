@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/disco.ts": "ce184e0e5596045fd22a7c9613f63c83753f68c61a57bf44c8daa36dd9a70b6d",
+    "effects/ambient/disco.ts": "0d5952928e92069f2697bc156400a6a51a2074fbd94a2fab3b75386b6b9a2efb",
     "shapes/ambient-mirrorball.ts": "5477989e317eadd33b0efbcea5d7245e27abea0b3cad6e1872694f566ea3f014",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 89,
@@ -40,14 +40,16 @@
       "swirl",
       "lounge",
       "giant",
-      "dark"
+      "dark",
+      "warmDots"
     ],
     "variantReach": {
       "gold": 3.163,
       "swirl": 3.194,
       "lounge": 3.103,
       "giant": 4.991,
-      "dark": 3.194
+      "dark": 3.194,
+      "warmDots": 3.194
     },
     "closest": {
       "id": "spawn.cicada-husk-shed",

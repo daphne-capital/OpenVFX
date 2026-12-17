@@ -368,6 +368,8 @@ export default defineEffect({
   id: 'ambient.hand-wrap-tape-spiral',
   title: 'Hand Wrap Tape Spiral',
   category: 'ambient',
+  kind: 'strips',
+  objects: ['lamp', 'bench', 'roll'],
   source: 'hand-wrap-tape-spiral/cotton-tape-roll-spool-unwind',
   use: 'A fresh roll of cotton wrapping cloth turns slowly on a wooden bench under a single lamp as its loose band streams out in a lit curl; ideal for pre-bout preparation, locker-room rest ambience, or crafting stations.',
   find: {
@@ -417,6 +419,12 @@ export default defineEffect({
       about: 'A large, slow-turning cotton roll with no overhead lamp cone, for clean item or crafting overlays.',
       colors: ['#e8dcc8', '#5e5044', '#ffd996', '#ffffff'],
       params: { rollDiameter: 1.25, tailLength: 1.4, lint: 0 },
+      parts: { lamp: { off: true } },
+    },
+    fadedBandage: {
+      about: 'A washed-out, sun-bleached bandage strip with a thin pale outline, turning slowly with no lamp and almost no lint.',
+      colors: ['#d9cfc0', '#8a7f72', '#cbbfae', '#f3ede3'],
+      params: { tapeSheen: 0.25, bandWidth: 0.3, curlAmp: 0.12, lint: 2, lampBeam: 0.4 },
       parts: { lamp: { off: true } },
     },
   },

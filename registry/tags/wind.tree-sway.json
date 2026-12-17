@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "wind.tree-sway",
+  "search": {
+    "variants": {
+      "windingLights": {
+        "e": [
+          "winding line of swaying lights",
+          "undulating string of lights"
+        ],
+        "c": [
+          "windblown firefly trail"
+        ]
+      }
+    }
+  }
+}

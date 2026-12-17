@@ -1,16 +1,16 @@
 {
   "id": "ambient.insects",
-  "author": "sonnet-63",
+  "author": "build-d-436",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/insects.ts": "bc447a4918b6b4385bf68051c9bafdcc51d65aa19c98546471db6ea58ed56c26",
+    "effects/ambient/insects.ts": "c2ee58df5e547ba4a190c3adcf7636a3dd6fc4e03691ebbee7ba8f2c69183d7b",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "8f1114e8fa42a2bf301ebc71d0ec68f77e8e5651f6d96aaccfd5da2aea905bb2",
-  "at": "2026-12-15T15:04:10.711Z",
+  "at": "2026-12-17T08:28:44.779Z",
   "history": []
 }

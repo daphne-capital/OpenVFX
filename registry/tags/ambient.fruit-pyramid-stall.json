@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.fruit-pyramid-stall",
   "src": {
-    "effects/ambient/fruit-pyramid-stall.ts": "8394e07d46fc896923553ad54f3388688f6c4eb904d4c06faae99e8ffc4d7af8"
+    "effects/ambient/fruit-pyramid-stall.ts": "eb38c4b72c1710b55d463019c30f68d7c4aeada7931663f343e61a390e0d6de6"
   },
   "kind": "debris",
   "kind2": "vapour",
@@ -131,6 +131,18 @@
           "grand market stack",
           "oversized produce display",
           "autumn feast pile"
+        ]
+      },
+      "woodenBeads": {
+        "e": [
+          "wooden beads bouncing into pile",
+          "wooden beads dropping into heap",
+          "wooden balls landing in pile",
+          "bouncing beads pile"
+        ],
+        "c": [
+          "brown wood beads pile up",
+          "small wooden balls settling"
         ]
       }
     },

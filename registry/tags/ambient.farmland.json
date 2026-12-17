@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.farmland",
   "src": {
-    "effects/ambient/farmland.ts": "da4deac5be01f6c1768b181818436a23d52dfb1026047f459bb746c7982b407c"
+    "effects/ambient/farmland.ts": "31370c1f37af1d06d4855ce9778576a9653531a0adee7624be805fa13967cdfb"
   },
   "kind": "strips",
   "kind2": "wave",
@@ -128,6 +128,19 @@
           "warm evening crop glow",
           "tall orange lit stalks",
           "dusk sunlit farmland"
+        ]
+      },
+      "treeline": {
+        "e": [
+          "trees swaying in gust",
+          "trees swaying in wind",
+          "windy tree line"
+        ],
+        "c": [
+          "gust through treetops",
+          "swaying forest canopy",
+          "wind blowing through trees",
+          "leafy trees bending in wind"
         ]
       }
     },
