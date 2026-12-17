@@ -153,6 +153,7 @@
     "src": "7cafb072049a45896729622fb0f9f95ef99c8ab39d81a4ccd94c6221f0d1d051"
   },
   "learned": [
-    "flickering lamp casting shrinking shadows"
+    "flickering lamp casting shrinking shadows",
+    "long shadows shrinking backward"
   ]
 }

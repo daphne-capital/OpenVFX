@@ -125,5 +125,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:30.369Z",
     "src": "63f010adf7116660f9d4f6368d3be8fd7170241907b2732e1cfbbaa751dcea70"
-  }
+  },
+  "learned": [
+    "sonar pulse bouncing ice walls"
+  ]
 }
