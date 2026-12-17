@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "shadow.pulsing-plant",
+  "search": {
+    "variants": {
+      "groundSparkles": {
+        "e": [
+          "tiny ground sparkles in shadow",
+          "twinkling flecks in leaf shade"
+        ],
+        "c": [
+          "shaded forest floor glints"
+        ]
+      }
+    }
+  }
+}

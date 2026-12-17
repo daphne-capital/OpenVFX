@@ -2,7 +2,7 @@
   "v": 1,
   "id": "death.soul-rise",
   "src": {
-    "effects/death/soul-rise.ts": "c2bf3cba9ce7a36ea92a76442118bb911ad667796b100d7b08e15d690ded8206"
+    "effects/death/soul-rise.ts": "cb482ddfc05cb30a3b8aa2a6664bc71cf110e8414901d6fcb71c25ff1790d4d0"
   },
   "kind": "vapour",
   "kind2": "glow",
@@ -128,6 +128,17 @@
           "tall straight holy spirit",
           "radiant peaceful soul climb",
           "divine light spirit rise"
+        ]
+      },
+      "clothVapour": {
+        "e": [
+          "faint vapour rising from cloth",
+          "steam from damp fabric",
+          "warm towel vapor"
+        ],
+        "c": [
+          "thin curl of steam",
+          "mist lifting off laundry"
         ]
       }
     },

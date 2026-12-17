@@ -1,0 +1,20 @@
+{
+  "v": 1,
+  "id": "ice.chromatic-fringe",
+  "search": {
+    "variants": {
+      "colorFringe": {
+        "e": [
+          "color fringe",
+          "chromatic aberration",
+          "red cyan outline"
+        ],
+        "c": [
+          "color separation",
+          "split edges",
+          "double image"
+        ]
+      }
+    }
+  }
+}

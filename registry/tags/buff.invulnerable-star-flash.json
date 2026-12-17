@@ -2,7 +2,7 @@
   "v": 1,
   "id": "buff.invulnerable-star-flash",
   "src": {
-    "effects/buff/invulnerable-star-flash.ts": "1e26f015c08879a5e66a3cd4ff7444463ea9c9f6f99134d49fc0fb8c0825cbcd"
+    "effects/buff/invulnerable-star-flash.ts": "3e5b81540b0c8dbb2dbe2d9d323f7017595f56500515de63b243a40e6d06f4d6"
   },
   "kind": "glow",
   "kind2": "glints",
@@ -145,6 +145,17 @@
         "c": [
           "expanding radar ping",
           "blue scan marker"
+        ]
+      },
+      "solarHalo": {
+        "e": [
+          "rainbow ring around sun",
+          "shimmering rainbow solar halo",
+          "prismatic sun ring"
+        ],
+        "c": [
+          "iridescent halo",
+          "shimmering sunlight"
         ]
       }
     },

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "smoke.pulsing-mist-ring",
+  "search": {
+    "variants": {
+      "paleSeam": {
+        "e": [
+          "pulsing pale seam ring",
+          "breathing silver boundary"
+        ],
+        "c": [
+          "thin glowing circle"
+        ]
+      }
+    }
+  }
+}

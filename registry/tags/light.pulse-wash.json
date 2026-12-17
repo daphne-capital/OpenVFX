@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "light.pulse-wash",
+  "search": {
+    "variants": {
+      "goldCoins": {
+        "e": [
+          "pulsing gold wash coins",
+          "golden glow with spinning coins",
+          "gold coins around pulsing light"
+        ],
+        "c": [
+          "coin reward glow"
+        ]
+      }
+    }
+  }
+}

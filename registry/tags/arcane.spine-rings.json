@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "arcane.spine-rings",
+  "search": {
+    "variants": {
+      "paleBlade": {
+        "e": [
+          "pulsing pale spine inside blade",
+          "blade with pulsing white core"
+        ],
+        "c": [
+          "glowing sword centerline"
+        ]
+      }
+    }
+  }
+}

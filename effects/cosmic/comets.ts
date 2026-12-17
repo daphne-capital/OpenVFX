@@ -14,6 +14,8 @@ export default defineEffect({
   id: 'cosmic.comets',
   title: 'Comet dust fan',
   category: 'cosmic',
+  kind: 'trail',
+  objects: [],
   use: 'A comet, or any glowing body shedding a trail, near a sun. Play it on the head and stop it when it moves on; the curved fan of dust streams away to the left. Turn it round with the effect\'s rotation.',
   find: {
     en: ['comet', 'dust fan', 'comet tail', 'meteor', 'shooting star', 'space dust', 'dust tail', 'icy body', 'asteroid trail', 'sunlit dust'],
@@ -62,6 +64,17 @@ export default defineEffect({
     bare: {
       about: 'The bare nucleus and its gas tail, with no dust fan.',
       params: { tail: 2.2, nucleus: 1.2 }, parts: { grains: { off: true }, dust: { off: true }, glints: { off: true } },
+    },
+    iceFlyby: {
+      about: 'Blue-white ice grains sweep left past a steady probe beacon, flashing as they catch the light.',
+      colors: ['#95dcff', '#4799e4', '#b5efff', '#f5feff'], speed: 1.55, glow: 0.5, intensity: 1.5,
+      params: { fanCurve: 0, sunward: 0, amount: 68, width: 0.85, reach: 1.45, grain: 1, nucleus: 2, glints: 9 },
+      parts: {
+        grains: { offset: [1.2, 0] }, glints: { offset: [0.55, 0] },
+        nucleus: { size: 0.48, colors: ['#ff9c45', '#ff7c26', '#ffb85b', '#ffdf91'] },
+        coma: { off: true }, light: { off: true }, tail: { off: true },
+        fan: { off: true }, dust: { off: true },
+      },
     },
   },
   build(fx) {

@@ -19,6 +19,8 @@ export default defineEffect({
   id: 'cosmic.nebulae',
   title: 'Nebulae and star birth',
   category: 'cosmic',
+  kind: 'vapour',
+  objects: [],
   use: 'A pillar of cold gas worn away by a nearby star: place it where a space scene needs a living gas column, a star nursery or an eroding cloud. It holds until stopped, then the pillar is eaten away.',
   find: {
     en: ['nebula', 'gas pillar', 'ionised skin', 'photoevaporation', 'star birth', 'star nursery', 'pillar of creation', 'peeling gas', 'space cloud', 'eroding cloud'],
@@ -60,6 +62,12 @@ export default defineEffect({
     toxic: {
       about: 'A sickly green column with a thick, glowing skin and a bare halo, no starlight pool.',
       colors: ['#8dff4a', '#2f6b10', '#d8ff9a', '#f6ffe0'], params: { skinDepth: 0.55, glowWidth: 1.8 }, parts: { starlight: { off: true } },
+    },
+    peelingVeils: {
+      about: 'Pale turquoise layers peel off a dark gas cloud and fade to blue as they drift away.',
+      colors: ['#429eaa', '#314b75', '#83b8ea', '#86dace'], speed: 0.78,
+      params: { height: 0.85, girth: 1.18, skinDepth: 0.5, glowWidth: 0.95, ragged: 0.65, peelRate: 1.55, drift: 1.35, sheetSize: 1.35 },
+      parts: { flecks: { off: true }, starlight: { off: true }, wisps: { size: 1.75 } },
     },
   },
   build(fx) {

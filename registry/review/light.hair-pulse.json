@@ -1,0 +1,14 @@
+{
+  "id": "light.hair-pulse",
+  "author": "astra-build-1716",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/hair-pulse.ts": "32d64fa047cd5610622d88799fee64dcb3d098a9b1ec60df908b781908a827ee"
+  },
+  "sheet": "da4323146111e789df616fc8df32142dc3c0a453cb0145afb3af5617567c21f4",
+  "at": "2026-12-17T18:08:45.631Z",
+  "history": []
+}

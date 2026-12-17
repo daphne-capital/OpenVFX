@@ -1,0 +1,15 @@
+{
+  "id": "ice.chromatic-fringe",
+  "author": "astra-build-1751",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ice/chromatic-fringe.ts": "14c4ad5396b226838fc5305884348e1658b62c18db93b2a7cff137a2e6415c5e",
+    "shapes/ice-exposure.ts": "ba49f1fc09de3e9403327d78f40130c2ca269b03f89b028f18c051b23da092ef"
+  },
+  "sheet": "a17ec7674387a7e82fd858287341d013f03493db16dd20cc27411365b664c0d7",
+  "at": "2026-12-17T18:20:32.782Z",
+  "history": []
+}

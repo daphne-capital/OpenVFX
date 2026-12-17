@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.hair-pulse",
+  "search": {
+    "variants": {
+      "floorWave": {
+        "e": [
+          "pulsing light wave along floor",
+          "glowing floor sweep"
+        ],
+        "c": [
+          "ground light ripple"
+        ]
+      }
+    }
+  }
+}

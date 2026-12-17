@@ -423,6 +423,13 @@ export default defineEffect({
       params: { panelSize: 1.55, curlTightness: 1.5, edgeWidth: 0.65, peelDepth: 1.22, flakes: 11, limeDust: 0 },
       parts: { hexRing: { off: true }, light: { off: true }, curlArc: { off: true }, flakes: { size: 1.15 } },
     },
+    goldOnSteel: {
+      about: 'Gold paint curls back from a steel panel and sheds chips from the lifted edge.',
+      colors: ['#e9b822', '#8297aa', '#ffdf76'],
+      glow: 0,
+      params: { panelSize: 1.6, curlTightness: 1.35, edgeWidth: 0.85, peelDepth: 1.1, flakes: 14, limeDust: 0 },
+      parts: { hexRing: { off: true }, light: { off: true }, curlArc: { off: true }, flakes: { size: 1.75 } },
+    },
   },
   build(fx) {
     make(fx, false);

@@ -309,6 +309,8 @@ export default defineEffect({
   id: 'dash.downhill-speed-tuck-lines',
   title: 'Downhill Speed Tuck Lines',
   category: 'dash',
+  kind: 'trail',
+  objects: ['tuckShell'],
   use: 'Show a downhill racer or high-speed runner folding into a low aerodynamic tuck with thin slipstream streaks fanning back from the helmet and shoulders until the tuck ends.',
   find: {
     en: ['downhill speed', 'tuck lines', 'speed streaks', 'slipstream', 'aero crouch', 'ski schuss', 'dash wind', 'speed fan'],
@@ -396,6 +398,18 @@ export default defineEffect({
       colors: ['#7dff47', '#301a5c', '#ff3cc7'],
       speed: 1.5,
       params: { streakCount: 14, fanSpread: 1.65, streakFade: 0.45, streakLength: 2.15, windSparks: 30 },
+    },
+    downhillCoast: {
+      about: 'A faint blue light trail tapers away behind a rider coasting downhill.',
+      colors: ['#5586b4', '#344d78', '#75b9d5'],
+      speed: 0.65,
+      intensity: 0.58,
+      glow: 0.68,
+      params: {
+        streakCount: 4, fanSpread: 0.4, streakFade: 0.55, streakLength: 2.1,
+        streakWidth: 1.32, tuckSize: 0.8, powderSpray: 0, windSparks: 0,
+      },
+      parts: { tuckShell: { off: true }, wakeWave: { off: true } },
     },
     streaksOnly: {
       about: 'Pure trailing speed-line fan and ribbons with the crouched aero shell and wake cone switched off, ready to attach behind a racer sprite.',

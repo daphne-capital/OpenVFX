@@ -21,6 +21,8 @@ export default defineEffect({
   id: 'cosmic.space-opera',
   title: 'Double noon shadows',
   category: 'cosmic',
+  kind: 'shadow',
+  objects: ['sand', 'posts'],
   use: 'A desert world under two suns: fence posts on a dusty yard throw two shadows each, in opposite directions, while the suns slowly sink and rise. Play it over a settlement or a ranch as a scene-setting ambience.',
   find: {
     en: ['two suns', 'double sun', 'binary sun', 'twin suns', 'double shadow', 'desert planet', 'space opera', 'dusty yard', 'fence shadows', 'sunset', 'noon', 'sand'],
@@ -57,6 +59,15 @@ export default defineEffect({
     dustStorm: {
       about: 'A dust storm: a thick haze of sand blowing over a murky yard with soft, smeared shadows.',
       colors: ['#c8914a', '#7a5226', '#f0d9a8', '#a85a2a'], params: { dust: 40, soft: 1, size: 0.65 }, parts: { posts: { opacity: 0.8 } },
+    },
+    snowFence: {
+      about: 'Blue fence shadows tremble across the snow beneath a row of wooden posts.',
+      colors: ['#f8fbff', '#446392', '#dce8f1', '#ffffff'], glow: 0.25,
+      params: { posts: 5, spacing: 1.25, height: 1.15, gap: 1.8, elevation: 1.02, sink: 0.29, soft: 0.24, dust: 14 },
+      parts: {
+        suns: { off: true }, posts: { colors: ['#745948', '#685661', '#946b55', '#ffffff'], speed: 15 },
+        shadows: { speed: 15 }, penumbra: { speed: 15 },
+      },
     },
     lonely: {
       about: 'A single post under two widely parted suns, with no dust at all.',

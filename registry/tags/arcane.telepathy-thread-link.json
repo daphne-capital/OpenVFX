@@ -2,7 +2,7 @@
   "v": 1,
   "id": "arcane.telepathy-thread-link",
   "src": {
-    "effects/arcane/telepathy-thread-link.ts": "35d2564b49442db9a8955ea75dab3aae34790fd35930becee8151c1ac04370a8"
+    "effects/arcane/telepathy-thread-link.ts": "022df89f855a8f92e7ea33794b67c6c7d71eca9d70b643aa51547c50320d9026"
   },
   "kind": "cord",
   "kind2": "pathpulse",
@@ -148,6 +148,17 @@
         "c": [
           "signals travelling between two nodes",
           "blue network link"
+        ]
+      },
+      "silverStars": {
+        "e": [
+          "pulsing stars on silver threads",
+          "twinkling stars on strands",
+          "silver star braid"
+        ],
+        "c": [
+          "shimmering constellation link",
+          "starlight tether"
         ]
       }
     },

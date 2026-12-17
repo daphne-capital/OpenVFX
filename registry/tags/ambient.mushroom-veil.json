@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.mushroom-veil",
+  "search": {
+    "variants": {
+      "glowingCircle": {
+        "e": [
+          "pulsing glowing mushroom circle",
+          "luminous toadstool ring"
+        ],
+        "c": [
+          "enchanted forest waypoint"
+        ]
+      }
+    }
+  }
+}

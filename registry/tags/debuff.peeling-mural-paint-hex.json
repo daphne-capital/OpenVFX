@@ -2,7 +2,7 @@
   "v": 1,
   "id": "debuff.peeling-mural-paint-hex",
   "src": {
-    "effects/debuff/peeling-mural-paint-hex.ts": "9cbc9eb8b9435497447a56f4c39613af795bab6dc73ada4432299922fe11ad88"
+    "effects/debuff/peeling-mural-paint-hex.ts": "522fb4c2000c90c1b811a92dd3c12d98935fa5926ea9d2ce3d1574b9a4e8f5a6"
   },
   "kind": "peel",
   "kind2": null,
@@ -129,6 +129,17 @@
         ],
         "c": [
           "paint chips falling"
+        ]
+      },
+      "goldOnSteel": {
+        "e": [
+          "gold paint peeling off metal",
+          "gold enamel flaking off steel",
+          "chipped gold paint"
+        ],
+        "c": [
+          "peeling metallic finish",
+          "exposed steel panel"
         ]
       }
     },

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "shadow.chain-climb",
+  "search": {
+    "variants": {
+      "beetles": {
+        "e": [
+          "interlocking metal beetle chain",
+          "linked bronze scarabs"
+        ],
+        "c": [
+          "insect chain"
+        ]
+      }
+    }
+  }
+}

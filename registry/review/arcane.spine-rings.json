@@ -1,0 +1,15 @@
+{
+  "id": "arcane.spine-rings",
+  "author": "astra-build-1672",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/arcane/spine-rings.ts": "28a7d4fa9ee90e4d9ad3e7c1c18f25b0e3c8cef70a45dc6f337d8b2f56760ba7",
+    "shapes/spine-rings.ts": "7f98f74a99c25ada53400f0107a419d75294bcebf31ca02753375fcc3e66e380"
+  },
+  "sheet": "318a7ce5e63208e14bdd7c07931de7655aa156cd535ce253d177c6d7ef1b607f",
+  "at": "2026-12-17T17:49:14.911Z",
+  "history": []
+}

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "dash.grapple-line",
   "src": {
-    "effects/dash/grapple-line.ts": "d6270c2b4b04f8d3c9cc16a4722b2770d1900008ab6e0706f2b9a21f836e16cd"
+    "effects/dash/grapple-line.ts": "7af887466408ead44ec578d0c12374d29e5e13fb7d56f8f693cf0145041b04cb"
   },
   "kind": "cord",
   "kind2": null,
@@ -133,6 +133,17 @@
           "silent spy grapple line",
           "razor thin green cable",
           "minimal glint wire shot"
+        ]
+      },
+      "anchorRelease": {
+        "e": [
+          "anchor hook unclipping with sparks",
+          "grappling hook snapping loose",
+          "sparking anchor release"
+        ],
+        "c": [
+          "steel hook recoils",
+          "tether disconnect sparks"
         ]
       }
     },

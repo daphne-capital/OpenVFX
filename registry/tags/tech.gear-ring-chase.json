@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "tech.gear-ring-chase",
+  "search": {
+    "variants": {
+      "slowPulse": {
+        "e": [
+          "slow pulsing ring of flashes",
+          "slowly blinking circle of lights"
+        ],
+        "c": [
+          "pulsing wait indicator"
+        ]
+      }
+    }
+  }
+}

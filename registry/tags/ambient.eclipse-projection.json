@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.eclipse-projection",
+  "search": {
+    "variants": {
+      "sun": {
+        "e": [
+          "sun",
+          "golden sun with rays"
+        ],
+        "c": [
+          "midday sunshine"
+        ]
+      }
+    }
+  }
+}

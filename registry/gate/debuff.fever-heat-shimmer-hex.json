@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/debuff/fever-heat-shimmer-hex.ts": "4dde00828d31d394e651adbcaf29d0b1a35d4828a44d5ec77afb8954fe4598e4",
+    "effects/debuff/fever-heat-shimmer-hex.ts": "6aba140213936800fd232349c83a7587d71f269dd754e2f4145f5bdf12c6d85e",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/debuff-fever-heat-shimmer-hex.ts": "62048eaccf0b0a41f5ced2ad0425143f4e64a9e55b162c9d8da36e58474cd4fc"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 37,
@@ -41,7 +41,8 @@
       "frostbiteBurn",
       "lowSimmer",
       "metalHeatDistortion",
-      "hotMetalShimmer"
+      "hotMetalShimmer",
+      "underwaterThermalDrift"
     ],
     "variantReach": {
       "copperFever": 1.949,
@@ -50,7 +51,8 @@
       "frostbiteBurn": 1.73,
       "lowSimmer": 1.565,
       "metalHeatDistortion": 1.469,
-      "hotMetalShimmer": 2.395
+      "hotMetalShimmer": 2.395,
+      "underwaterThermalDrift": 2.314
     },
     "closest": {
       "id": "nature.regen-buff-leaf-spiral",

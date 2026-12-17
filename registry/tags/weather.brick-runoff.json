@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "weather.brick-runoff",
+  "search": {
+    "variants": {
+      "tarp": {
+        "e": [
+          "dark rain streaks on tarp",
+          "rainwater on canvas"
+        ],
+        "c": [
+          "wet tarpaulin",
+          "tent rain streaks"
+        ]
+      }
+    }
+  }
+}

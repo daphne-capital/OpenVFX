@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.flare-wedge",
+  "search": {
+    "variants": {
+      "brightWedge": {
+        "e": [
+          "bright light wedge on water",
+          "sunlight fan on waves"
+        ],
+        "c": [
+          "sunlit sea reflection"
+        ]
+      }
+    }
+  }
+}

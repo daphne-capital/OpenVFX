@@ -2,7 +2,7 @@
   "v": 1,
   "id": "dash.downhill-speed-tuck-lines",
   "src": {
-    "effects/dash/downhill-speed-tuck-lines.ts": "27b58d468a4e51f285899e622ed8312c6492fb7a034c8e4ef297d82c5a7b51c2"
+    "effects/dash/downhill-speed-tuck-lines.ts": "7fbb3462f134f771c5e289c767653c4048e462088195bbfab7224766cde02967"
   },
   "kind": "trail",
   "kind2": null,
@@ -129,6 +129,17 @@
           "no shell slipstream fan",
           "clean trailing air ribbons",
           "minimal racer wind overlay"
+        ]
+      },
+      "downhillCoast": {
+        "e": [
+          "faint downhill light trail",
+          "coasting downhill light trail",
+          "soft blue glide trail"
+        ],
+        "c": [
+          "downhill glide",
+          "faint slipstream"
         ]
       }
     },

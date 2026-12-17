@@ -2,7 +2,7 @@
   "v": 1,
   "id": "debuff.bitter-tea-steam-hex",
   "src": {
-    "effects/debuff/bitter-tea-steam-hex.ts": "ea0bb8935f64a76292b2b5061c55af3185fc0d7accf76f9e560fd7fdd9386fa0"
+    "effects/debuff/bitter-tea-steam-hex.ts": "88da171739fd2a2d1bb505ab86eb5a5f5fe6dbe7e615e40ae7c99865d2df58e4"
   },
   "kind": "vapour",
   "kind2": null,
@@ -119,6 +119,17 @@
           "short crisp steam ribbon",
           "compact minion curse mist",
           "sparse tiny vapour coil"
+        ]
+      },
+      "vapourRibbon": {
+        "e": [
+          "curling vapour ribbon fading",
+          "single curling steam wisp",
+          "fading vapor ribbon"
+        ],
+        "c": [
+          "waft of steam",
+          "thin silver mist rising"
         ]
       }
     },

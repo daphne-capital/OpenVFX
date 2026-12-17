@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.firelight-below",
+  "search": {
+    "variants": {
+      "iceReflection": {
+        "e": [
+          "pulsing orange firelight on ice",
+          "fire reflected on ice"
+        ],
+        "c": [
+          "flickering frozen lake reflection"
+        ]
+      }
+    }
+  }
+}

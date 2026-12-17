@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.pulse-vortex",
+  "search": {
+    "variants": {
+      "tightDrain": {
+        "e": [
+          "water draining in tight vortex",
+          "small drain whirlpool"
+        ],
+        "c": [
+          "water spiraling down drain"
+        ]
+      }
+    }
+  }
+}

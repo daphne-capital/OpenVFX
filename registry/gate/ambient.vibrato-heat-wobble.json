@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/vibrato-heat-wobble.ts": "5b8de16565dbe1771825195b0b3b0d2f52d989c5abc8671dafd8d07f914f4ea0",
+    "effects/ambient/vibrato-heat-wobble.ts": "a5161ee21d1239e7e6f8fcc6f6d6669cf2c8a63319ff0273bef29d353e1c6327",
     "shapes/ambient-vibrato-heat-wobble.ts": "0e898f581b89f65b59db8e7a8e283b288e35dd3ddc99ce2f24aa739f8e6b3690",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
@@ -47,6 +47,7 @@
       "coalHeat",
       "gaspRing",
       "roofHeat",
+      "oreStrike",
       "darkHeatRipples"
     ],
     "variantReach": {
@@ -58,6 +59,7 @@
       "coalHeat": 1.996,
       "gaspRing": 1.357,
       "roofHeat": 2.36,
+      "oreStrike": 2.147,
       "darkHeatRipples": 2.179
     },
     "closest": {

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "weather.fur-rain-sparks",
+  "search": {
+    "variants": {
+      "poppingTrail": {
+        "e": [
+          "popping fur spark trail",
+          "sparks racing across fur"
+        ],
+        "c": [
+          "crackling static on fur"
+        ]
+      }
+    }
+  }
+}

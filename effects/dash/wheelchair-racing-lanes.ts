@@ -217,6 +217,8 @@ export default defineEffect({
   id: 'dash.wheelchair-racing-lanes',
   title: 'Wheelchair Racing Lanes',
   category: 'dash',
+  kind: 'rings',
+  objects: ['laneLines', 'racingWheel'],
   use: 'A carbon-spoked racing wheelchair wheel surges down its lane, sending a crisp rhythmic ring of light out across the push rim on every arm stroke.',
   find: {
     en: ['wheelchair racing', 'push rim', 'racing lanes', 'stroke pulse', 'track dash', 'wheel ripple', 'sprint rhythm', 'spoked wheel'],
@@ -288,6 +290,19 @@ export default defineEffect({
       about: 'Sleek aero time-trial wheel: four crisp cyan carbon spokes turning fast with razor-thin stroke pulses and no chalk.',
       colors: ['#22d3ee', '#164e63', '#cffafe'],
       params: { spokes: 4, rippleWidth: 0.6, strokeRate: 3, chalk: 0 },
+    },
+    fadingWheelTrack: {
+      about: 'A spinning wheel leaves a cyan light track that fades to blue behind the tire.',
+      colors: ['#39edff', '#2444bf', '#75baff'],
+      params: { wheelRadius: 0.72, spokes: 4, armGlow: 0.35, strokeRate: 3, chalk: 0, sparks: 32, laneLength: 2.2 },
+      glow: 1.45,
+      parts: {
+        pushArc: { off: true },
+        strokeRipple: { off: true },
+        racingWheel: { colors: ['#6599db', '#2f5193', '#bfeeff'] },
+        laneLines: { colors: ['#28d8ff', '#19368d', '#101c43', '#0c1535'] },
+        trackSparks: { size: 1.05 },
+      },
     },
     rimOnly: {
       about: 'Pure spoked racing wheel and push-rim light ripples with no track lane lines, chalk or sparks.',

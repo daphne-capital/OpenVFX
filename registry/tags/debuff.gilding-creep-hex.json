@@ -2,7 +2,7 @@
   "v": 1,
   "id": "debuff.gilding-creep-hex",
   "src": {
-    "effects/debuff/gilding-creep-hex.ts": "42beba0674d5d2080cf5ac5fb2dbb2685f6533fd040f0d3861434e194c63cbc7"
+    "effects/debuff/gilding-creep-hex.ts": "1cb0232f9f7dd1fa88103959f3843057afa02d8fc9b01f0ab6e350d5a2e42d99"
   },
   "kind": "creep",
   "kind2": null,
@@ -133,6 +133,16 @@
           "fast opulent gold spread",
           "thick gilded halo",
           "lavish gold dust aura"
+        ]
+      },
+      "mossWarmth": {
+        "e": [
+          "mossy wood rungs warming",
+          "moss green oak rung",
+          "warm glow through wood grain"
+        ],
+        "c": [
+          "amber light on timber"
         ]
       }
     },

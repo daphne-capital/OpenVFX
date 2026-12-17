@@ -2,7 +2,7 @@
   "v": 1,
   "id": "debuff.ash-sigil-fade-wash",
   "src": {
-    "effects/debuff/ash-sigil-fade-wash.ts": "2de7380a2e527428a08095c923605644271e3c2ec39165e21ae0cdeaf78b772a"
+    "effects/debuff/ash-sigil-fade-wash.ts": "8d538e49fa1db0d1baf77fb78d0b50b0f8867a27f24af54795ae6a5ebd2d247f"
   },
   "kind": "glyph",
   "kind2": null,
@@ -119,6 +119,17 @@
           "tight quick debuff mark",
           "brief fast hex knot",
           "small instant curse stamp"
+        ]
+      },
+      "copperStamp": {
+        "e": [
+          "glowing metal groove impression fade",
+          "fading copper stamp",
+          "glowing engraved rosette"
+        ],
+        "c": [
+          "heated metal imprint",
+          "golden etched seal"
         ]
       }
     },

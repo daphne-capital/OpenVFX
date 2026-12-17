@@ -514,6 +514,24 @@ export default defineEffect({
       speed: 0.75,
       glow: 0.6,
     },
+    underwaterThermalDrift: {
+      about: 'Turquoise heat ripples drift up through deep blue water with scattered glints of light.',
+      colors: ['#179fc4', '#10477b', '#86fce4'],
+      params: {
+        shimmerHeight: 1.76,
+        veilWidth: 1.28,
+        veilTint: 0.48,
+        rippleRate: 1,
+        warpAmp: 0.155,
+        embers: 0,
+        ashFlakes: 0,
+        glints: 5,
+      },
+      parts: { hexSigil: { off: true }, feverCrown: { off: true } },
+      speed: 0.68,
+      glow: 0.52,
+      volume: 0,
+    },
   },
   build(fx) {
     make(fx, false);

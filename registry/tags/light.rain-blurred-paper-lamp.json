@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.rain-blurred-paper-lamp",
+  "search": {
+    "variants": {
+      "flaringRain": {
+        "e": [
+          "flaring raindrops in lamp light",
+          "amber rain glints"
+        ],
+        "c": [
+          "backlit raindrops"
+        ]
+      }
+    }
+  }
+}

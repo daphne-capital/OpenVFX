@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "screen.camera-bump",
+  "search": {
+    "variants": {
+      "frameJolt": {
+        "e": [
+          "camera bump frame jolt",
+          "sideways camera kick",
+          "horizontal screen recoil"
+        ],
+        "c": [
+          "brief screen shake",
+          "shoulder bump"
+        ]
+      }
+    }
+  }
+}

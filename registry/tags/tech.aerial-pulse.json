@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "tech.aerial-pulse",
+  "search": {
+    "variants": {
+      "notchPulse": {
+        "e": [
+          "traveling bright notch pulse",
+          "light crossing a notched rail"
+        ],
+        "c": [
+          "moving light on grooves"
+        ]
+      }
+    }
+  }
+}

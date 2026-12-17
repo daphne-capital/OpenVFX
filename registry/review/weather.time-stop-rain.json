@@ -1,0 +1,14 @@
+{
+  "id": "weather.time-stop-rain",
+  "author": "astra-build-1748",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/weather/time-stop-rain.ts": "f57515d12f889f8f720b128087d745d130939882c0affa5eb4c945f9ae5b055b"
+  },
+  "sheet": "365fd2049a1d53e4f6aefb9cf978d6a470ec363b87df3f95c275ff6ff0714caf",
+  "at": "2026-12-17T18:19:57.263Z",
+  "history": []
+}

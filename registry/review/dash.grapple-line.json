@@ -1,16 +1,16 @@
 {
   "id": "dash.grapple-line",
-  "author": "fix2-1",
+  "author": "astra-build-1733",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/dash/grapple-line.ts": "d6270c2b4b04f8d3c9cc16a4722b2770d1900008ab6e0706f2b9a21f836e16cd",
+    "effects/dash/grapple-line.ts": "7af887466408ead44ec578d0c12374d29e5e13fb7d56f8f693cf0145041b04cb",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/grapple-hook.ts": "7d0020f76fd06be4fed123ae0d8d889743cd9a61c817a7317b65656787a8eb6e"
   },
   "sheet": "acd204e1ddf18fe3269b2523a4f9bd1559448aafda71a4188c76ab86273c4f22",
-  "at": "2026-12-16T22:13:12.440Z",
+  "at": "2026-12-17T18:01:59.256Z",
   "history": []
 }

@@ -211,6 +211,8 @@ export default defineEffect({
   id: 'buff.invisibility-shimmer-fade',
   title: 'Invisibility Shimmer Fade',
   category: 'buff',
+  kind: 'creep',
+  objects: ['cloak', 'outline'],
   source: 'invisibility-shimmer-fade/wrenfeather-fade-thinning',
   use: 'A character turns invisible: their cloaked outline loses colour from the boots upward into clear refractive glass, lingering briefly at the shoulders before vanishing.',
   find: {
@@ -263,6 +265,17 @@ export default defineEffect({
       params: { fadeRate: 1.55, wispLinger: 0.14, rimWidth: 0.7, flecks: 10 },
       speed: 1.4,
       volume: 0.6,
+    },
+    fadingStrands: {
+      about: 'Two pale, wavering strands linger briefly as their outlines fade from the bottom up.',
+      colors: ['#426788', '#7976a7', '#93afca'],
+      parts: {
+        cloak: { off: true }, outline: { off: true }, shimmer: { off: true }, light: { off: true },
+        veil: { size: 2.5 },
+      },
+      params: { flecks: 0, groundRing: 0, shimmerStrength: 1.65, fadeRate: 0.9, cloakHeight: 1.26 },
+      glow: 0.55,
+      intensity: 0.85,
     },
   },
   build(fx) {

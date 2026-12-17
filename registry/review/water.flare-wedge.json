@@ -1,0 +1,15 @@
+{
+  "id": "water.flare-wedge",
+  "author": "astra-build-1715",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/flare-wedge.ts": "3d56afe50a8823cb70ddaf5a163cf8babf5b6705f96ba67f204ade2e3155bba4",
+    "shapes/flare-wedge.ts": "6ef26f2e5e47e933f0127b05aa51dfe9f5c9bb19a3c78b7e88674423f7942833"
+  },
+  "sheet": "7b4999243e6b79164f55e637b668c4ddc8f9bfd235b4b91c8a4f1222fae6ad21",
+  "at": "2026-12-17T18:04:20.562Z",
+  "history": []
+}

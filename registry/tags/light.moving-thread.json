@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "light.moving-thread",
+  "search": {
+    "variants": {
+      "flyingDrones": {
+        "e": [
+          "glowing lines linking flying drones",
+          "linked drone formation",
+          "drone light tether"
+        ],
+        "c": [
+          "flying drone network"
+        ]
+      }
+    }
+  }
+}

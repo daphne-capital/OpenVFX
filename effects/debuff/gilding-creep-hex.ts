@@ -25,6 +25,8 @@ export default defineEffect({
   id: 'debuff.gilding-creep-hex',
   title: 'Gilding Creep Hex',
   category: 'debuff',
+  kind: 'creep',
+  objects: ['rung'],
   source: 'gilding-creep-hex/oak-rung-gilt-creep',
   use: 'Sustained gilding-curse hex where metallic gold wicks along the grain of a turned oak rung, pooling at wood knots and shedding gold leaf; place on the hexed target or prop.',
   find: {
@@ -107,6 +109,20 @@ export default defineEffect({
       about: 'Subtle hushed gilding curse creeping along a compact oak spindle with no flaking dust or sparks.',
       scale: 0.84,
       params: { creepRate: 1, sheenGain: 0.55, giltReach: 0.52, giltDust: 0, sheenSparks: 0 },
+    },
+    mossWarmth: {
+      about: 'A slow amber glow warms the grain of a moss-green oak rung.',
+      colors: ['#bd6a2d', '#608332', '#ffbb58'],
+      parts: { hexAura: { off: true }, floorGlow: { off: true } },
+      params: {
+        creepRate: 1,
+        sheenGain: 0.4,
+        rungLength: 1.18,
+        rungWidth: 1.23,
+        giltReach: 0.47,
+        giltDust: 0,
+        sheenSparks: 0,
+      },
     },
     royalHoard: {
       about: 'Intense fast-creeping treasury curse blanketing a wide spindle with heavy flaking gold leaf and bright halos.',

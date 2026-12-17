@@ -208,6 +208,16 @@ export default defineEffect({
       volume: 0.55,
       params: { rise: 1.25, wispSize: 0.9, sway: 0.14, tail: 0.78, flicker: 0.3, motes: 2, ringSize: 1.05 },
     },
+    clothVapour: {
+      about: 'A faint curl of pale vapour drifts up from warm cloth and thins away.',
+      colors: ['#697579', '#849092', '#626e71', '#505b5e'],
+      blend: 'normal',
+      speed: 0.6,
+      glow: 0,
+      volume: 0,
+      params: { rise: 2.3, sway: 0.29, swayCycles: 1.65, wispSize: 1.4, tail: 2, flicker: 1.9, motes: 0 },
+      parts: { floorRing: { off: true }, light: { off: true }, halo: { size: 1.6 }, tail: { size: 2 } },
+    },
     ascend: {
       about: 'A serene, tall ascension rising straight up in pale gold and sky light with a wide ring and trailing motes.',
       colors: ['#fff2a6', '#74c7ff', '#ffffff'],

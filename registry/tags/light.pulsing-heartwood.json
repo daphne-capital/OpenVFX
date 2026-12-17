@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.pulsing-heartwood",
+  "search": {
+    "variants": {
+      "amberPlanet": {
+        "e": [
+          "pulsing amber planet rim glow",
+          "breathing golden planetary atmosphere"
+        ],
+        "c": [
+          "glowing eclipse edge"
+        ]
+      }
+    }
+  }
+}

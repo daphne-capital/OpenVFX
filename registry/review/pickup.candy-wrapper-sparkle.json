@@ -1,0 +1,15 @@
+{
+  "id": "pickup.candy-wrapper-sparkle",
+  "author": "astra-build-1729",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/pickup/candy-wrapper-sparkle.ts": "7521365353850ad3641679c7b052ee01903f04034734fdc5e1a6c637945646a5",
+    "shapes/candy-wrapper-sparkle.ts": "44061cbf23b9eac82f588ff41f875d1948883909a7c173720a5cb6f922f1df49"
+  },
+  "sheet": "a464cbf45555fa0a328ec816a4594b238132ba839460dbb2d279faf4f96d4266",
+  "at": "2026-12-17T18:06:44.968Z",
+  "history": []
+}

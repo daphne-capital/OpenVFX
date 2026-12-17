@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.corridor-blackout",
+  "search": {
+    "variants": {
+      "lightsTurningOff": {
+        "e": [
+          "corridor lights turning off sequentially",
+          "hallway lights out in sequence"
+        ],
+        "c": [
+          "receding hallway blackout"
+        ]
+      }
+    }
+  }
+}

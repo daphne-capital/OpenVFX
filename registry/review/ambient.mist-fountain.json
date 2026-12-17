@@ -1,0 +1,15 @@
+{
+  "id": "ambient.mist-fountain",
+  "author": "astra-build-1704",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/mist-fountain.ts": "228ac37c2bd70e8ee78e6953aa540903d0765a913a5d04ccb3a71d2e2c6bbe90",
+    "shapes/ambient-mist-fountain.ts": "cec4e581c0815744e2c713cb1011d0fa348600a7c17b4a103735002635d463d1"
+  },
+  "sheet": "2fb2a7903d3f9c2f290910b1df69c7c40afc084fa328a7bcaa719862595ff6c7",
+  "at": "2026-12-17T18:01:35.639Z",
+  "history": []
+}

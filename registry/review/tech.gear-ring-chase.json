@@ -1,0 +1,15 @@
+{
+  "id": "tech.gear-ring-chase",
+  "author": "astra-build-1730",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/gear-ring-chase.ts": "a8b7461c39b6280dd0eb3c4434e6c00085836bc44a4d193b20f8f7b0f6bdd4ed",
+    "shapes/gear-ring-chase.ts": "62f83a16272ce42f9dcb78ea954b7d2d5313703bd390121c6741d889355635e2"
+  },
+  "sheet": "eb75135a174b2423f47401651824f7a5fd8b178ad61bd3e4eccdbacf9b4c97d3",
+  "at": "2026-12-17T18:09:20.593Z",
+  "history": []
+}

@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "ambient.mist-fountain",
+  "search": {
+    "variants": {
+      "mist": {
+        "e": [
+          "mist",
+          "low drifting ambient mist",
+          "ground fog bank"
+        ],
+        "c": [
+          "rolling haze"
+        ]
+      }
+    }
+  }
+}

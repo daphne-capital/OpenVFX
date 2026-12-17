@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "pickup.candy-wrapper-sparkle",
+  "search": {
+    "variants": {
+      "orbiting": {
+        "e": [
+          "rainbow glints orbit candy",
+          "stars circling wrapped sweet"
+        ],
+        "c": [
+          "orbiting rainbow sparkles"
+        ]
+      }
+    }
+  }
+}
