@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.gearbox-oil-mist",
   "src": {
-    "effects/smoke/gearbox-oil-mist.ts": "43cdf9729fc9d79da0391dea87c006c4e1f03f04ac6c44d4d374403be5e790e4"
+    "effects/smoke/gearbox-oil-mist.ts": "36bb888d3e698c4dd0f8a92f4d93eb1171ca613ecb296282c465c002ef476288"
   },
   "kind": "vapour",
   "kind2": null,
@@ -128,6 +128,19 @@
         "c": [
           "dusty air",
           "plaster dust"
+        ]
+      },
+      "greenLightVent": {
+        "e": [
+          "machine vents mist green lights",
+          "green lit machine vent mist",
+          "moisture recycler green mist glow"
+        ],
+        "c": [
+          "green glowing industrial vent steam",
+          "emerald indicator vent vapor plume",
+          "sci fi green mist pipe",
+          "neon green machine exhaust vapour"
         ]
       }
     },

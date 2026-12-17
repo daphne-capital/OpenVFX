@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/portal/mirrors.ts": "a265ed63f474ddd87bfcc01e5877fa3391e1922213f1907cb39e9964841a20a2",
+    "effects/portal/mirrors.ts": "1d0b0c479153533699c9da120e36f038bbfb79393c086473654b4dbec984eba1",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/portal-mirrors.ts": "98f599c192701fbc0f7102d61c13b47b441dec8c916489e5d6604e1ae62502a8"
   },
@@ -43,6 +43,7 @@
       "amber",
       "blackGlass",
       "poolPortal",
+      "obsidianDrop",
       "gravelPuddle"
     ],
     "variantReach": {
@@ -52,6 +53,7 @@
       "amber": 1.923,
       "blackGlass": 1.923,
       "poolPortal": 2.244,
+      "obsidianDrop": 2.564,
       "gravelPuddle": 2.004
     },
     "closest": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shield.armour-plate",
   "src": {
-    "effects/shield/armour-plate.ts": "23ad0884ba81502754715cb976933aff3f07ce4571230a80af293d7c9f43914d"
+    "effects/shield/armour-plate.ts": "503890e02114988d88d873e0875e596045e167fefa00189b26a410b55d22c2a0"
   },
   "kind": "peel",
   "kind2": null,
@@ -127,6 +127,16 @@
           "minimal equip animation",
           "quiet plate open",
           "no spark gauntlet"
+        ]
+      },
+      "edgeSparks": {
+        "e": [
+          "metallic edge tiny light sparks",
+          "sparks on steel tips"
+        ],
+        "c": [
+          "fan of metal plates",
+          "armor edge light sparks"
         ]
       }
     },

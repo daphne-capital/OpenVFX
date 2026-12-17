@@ -83,6 +83,39 @@ export default defineEffect({
         glints: { size: 1.35 },
       },
     },
+    sunlitRock: {
+      about: 'Warm golden sunlight sliding diagonally down a broad, rugged face of dark shadowed grey rock.',
+      colors: ['#e6a95c', '#2f3540', '#ffd06b', '#fff4d4'],
+      glow: 0.65,
+      params: { courses: 5, sunAngle: 28, grain: 2, formwork: 1.5, width: 1.2, slide: 3.2, motes: 5, glints: 7 },
+      parts: {
+        tower: { stretch: [1.6, 0.7] },
+        sun: { off: true },
+      },
+    },
+    dampSheen: {
+      about: 'A cool, glistening damp sheen fading steadily downward across a dark, slightly textured stone wall.',
+      colors: ['#232d37', '#7d9eab', '#d4f4ff', '#e8fbff'],
+      glow: 0.55,
+      params: { courses: 10, sunAngle: 5, grain: 0.45, formwork: 0.35, width: 1.15, slide: 2.9, motes: 0, glints: 6 },
+      parts: {
+        tower: { stretch: [1.6, 0.86] },
+        sun: { off: true },
+        glints: { size: 0.8 },
+      },
+    },
+    caveGlowEchoes: {
+      about: 'Luminous cyan-teal glow rippling down a dark, heavily layered cavern wall with sparkling mineral echoes.',
+      colors: ['#257da3', '#101424', '#78f5ff', '#e0ffff'],
+      glow: 1.35,
+      params: { courses: 15, sunAngle: -8, grain: 1.9, formwork: 2, width: 1.22, slide: 2.8, motes: 14, glints: 12 },
+      parts: {
+        tower: { stretch: [1.6, 0.8] },
+        sun: { off: true },
+        motes: { size: 1.3 },
+        glints: { size: 1.35 },
+      },
+    },
   },
   build(fx) {
     const flat = fx.look.solid > 0;

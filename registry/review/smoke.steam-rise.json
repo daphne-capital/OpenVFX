@@ -1,15 +1,15 @@
 {
   "id": "smoke.steam-rise",
-  "author": "neon",
+  "author": "astra-build-1053",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/smoke/steam-rise.ts": "f6471c4574a18799d35d05ffe9d6b3dcb3b502218cf303c7cce903226c53a0f1",
+    "effects/smoke/steam-rise.ts": "203062412356bda6d19169a9cb3bdfbe922f90050ce8e38ecc6649a8b4ba6896",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "ec1a57767c6be12f52ded7bc715b836ef01f2e819e9a8accd17b2a52e0d7d637",
-  "at": "2026-12-14T21:13:23.520Z",
+  "at": "2026-12-17T04:56:01.743Z",
   "history": []
 }

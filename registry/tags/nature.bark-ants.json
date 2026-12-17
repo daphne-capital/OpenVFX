@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "nature.bark-ants",
+  "search": {
+    "variants": {
+      "barkRipple": {
+        "e": [
+          "tree bark ripple wave",
+          "ripple across tree trunk"
+        ],
+        "c": [
+          "enchanted wood"
+        ]
+      }
+    }
+  }
+}

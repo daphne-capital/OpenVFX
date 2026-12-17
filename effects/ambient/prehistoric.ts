@@ -87,6 +87,8 @@ export default defineEffect({
   id: 'ambient.prehistoric',
   title: 'Fern wake',
   category: 'ambient',
+  kind: 'strips',
+  objects: ['giant', 'ferns'],
   use: 'A giant creature wades through undergrowth, ferns or tall grass. Play it at the creature\'s feet while it walks, and stop it when it halts.',
   find: {
     en: ['fern wake', 'dinosaur walking', 'sauropod', 'giant wading through plants', 'foliage parting', 'plants bow aside', 'undergrowth', 'jungle giant', 'prehistoric', 'trampling grass'],
@@ -130,6 +132,13 @@ export default defineEffect({
     mini: {
       about: 'A small creature trotting through short ferns, with a quick, tight stride.',
       scale: 0.6, params: { stride: 1.4, giant: 0.8, height: 1, spacing: 0.5 },
+    },
+    sunlitFronds: {
+      about: 'Tall, lush green fronds with bright sunlit golden tips swaying gently in a warm breeze.',
+      colors: { primary: '#1f7a3d', secondary: '#124d26', accent: '#fff06e', core: '#fffbe0' },
+      speed: 0.55, glow: 1.35,
+      parts: { giant: { off: true }, dust: { off: true }, spores: { offset: [2.0, 0.8], alpha: 0.75 } },
+      params: { height: 1.7, leaf: 0.23, spacing: 0.6, bow: 0.65, spring: 0.65, stride: 1.2, spores: 8 },
     },
   },
   build(fx) {

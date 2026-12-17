@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shield.firewall-lattice-flare",
   "src": {
-    "effects/shield/firewall-lattice-flare.ts": "fc999edacdb0ff95533c90df53b9fc0ad8ad0db6ebe8e76edf66ba663bedbb77"
+    "effects/shield/firewall-lattice-flare.ts": "1de2068b5d94b78400a0487f0b7d2a38c7f04eec90cc18e49856abb3d42ecc34"
   },
   "kind": "wave",
   "kind2": null,
@@ -124,6 +124,18 @@
         "c": [
           "single unit shield barrier",
           "small waist high barricade"
+        ]
+      },
+      "cityGrid": {
+        "e": [
+          "rising lattice city grid",
+          "hologram city towers rising",
+          "blueprint skyline grid rise"
+        ],
+        "c": [
+          "rising scaffold lattice towers",
+          "futuristic hex city rise",
+          "digital metropolis grid spawn"
         ]
       }
     },

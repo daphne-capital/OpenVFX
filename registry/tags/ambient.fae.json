@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.fae",
   "src": {
-    "effects/ambient/fae.ts": "aafa6fba16bafba07ac3c71c11a7ec008fbdb385371e4b995121f577e5420333"
+    "effects/ambient/fae.ts": "766f930af09a5df12285c54cfe26a8967ed938089f1b2cf8f1f2a428d486ef02"
   },
   "kind": "creep",
   "kind2": "glow",
@@ -141,6 +141,16 @@
           "bright golden ring on lawn",
           "radiant meadow magic circle",
           "dawn sunlit turf aura"
+        ]
+      },
+      "forestRipple": {
+        "e": [
+          "rippling dark foliage circle",
+          "dark grass ripple"
+        ],
+        "c": [
+          "forest floor ring",
+          "green wave through grass"
         ]
       }
     },

@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "earth.copper-edged-stones",
+  "search": {
+    "variants": {
+      "spinningHot": {
+        "e": [
+          "spinning stone glowing hot edge",
+          "spinning hot rim stone"
+        ],
+        "c": [
+          "rotating molten rock edge",
+          "glowing orange spinning monolith"
+        ]
+      },
+      "chamberDim": {
+        "e": [
+          "stone chamber dimming to edge",
+          "dimming stone chamber rim"
+        ],
+        "c": [
+          "dark masonry chamber fading outward",
+          "recessed stone walls dimming"
+        ]
+      }
+    }
+  }
+}

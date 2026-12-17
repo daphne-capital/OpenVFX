@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "id": "light.lamp-shift",
+  "search": {
+    "variants": {
+      "whiteToAmber": {
+        "e": [
+          "lamp shifting white to amber",
+          "white indicator warming to gold"
+        ],
+        "c": [
+          "warm status light"
+        ]
+      },
+      "probe": {
+        "e": [
+          "probe shifting amber to blue",
+          "probe tip turns blue"
+        ],
+        "c": [
+          "sensor changes colour"
+        ]
+      },
+      "alarm": {
+        "e": [
+          "green lamp turns red",
+          "red warning light"
+        ],
+        "c": [
+          "alarm indicator"
+        ]
+      }
+    }
+  }
+}

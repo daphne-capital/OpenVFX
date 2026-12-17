@@ -354,6 +354,27 @@ export default defineEffect({
         rafterHaze: { size: 0.76 },
       },
     },
+    greenLightVent: {
+      about: 'Dark steel machine vent glowing with pulsing green lights as cool luminous mist curls upward.',
+      colors: ['#22dd55', '#2a3742', '#70ff98', '#d8ffe6'],
+      glow: 1.35,
+      params: {
+        ventPuffRate: 2,
+        mistDensity: 1.35,
+        amberTint: 0.95,
+        plumeHeight: 2.35,
+        curlAmp: 0.95,
+        pipeSize: 1.12,
+        hazeMotes: 18,
+        droplets: 0,
+      },
+      parts: {
+        ventPipe: { colors: ['#18ff55', '#2b3944', '#66ff94'], glow: 1.55 },
+        mistPuffs: { colors: ['#c2eed6', '#3d5e56', '#4dff88'], size: 1.1 },
+        curlWisps: { colors: ['#8ce8b8', '#33524c', '#38ff72'] },
+        rafterHaze: { colors: ['#28ff66', '#6eff9a', '#d8ffe6'], size: 0.9, glow: 1.35 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

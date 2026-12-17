@@ -76,6 +76,8 @@ export default defineEffect({
   id: 'shield.armour-plate',
   title: 'Gauntlet unfolding',
   category: 'shield',
+  kind: 'peel',
+  objects: ['plates'],
   use: 'A suit of armour or a power-up is made ready: a steel gauntlet opens its knuckle plates one by one until the palm lies flat, with light sliding along each seam. Play it over the hand or the character that gains the armour.',
   find: {
     en: ['gauntlet', 'armour', 'armor', 'steel plates', 'knuckle plates', 'equip', 'armor up', 'metal hand', 'power-up ready'],
@@ -120,6 +122,16 @@ export default defineEffect({
     quiet: {
       about: 'Only the plates unfolding: no shock ring, sparks or glints, for a quiet equipment screen.',
       parts: { shock: { off: true }, sparks: { off: true }, glints: { off: true } }, volume: 0.5, shake: 0,
+    },
+    edgeSparks: {
+      about: 'Tiny warm sparks fly off the curved edge of a fan of steel plates.',
+      colors: ['#a2b7c8', '#394961', '#ecfaff'],
+      params: { knuckles: 7, opening: 50, plate: 0.46, palm: 0.35, sparks: 28, stagger: 0, curl: 1, shine: 0.6 },
+      parts: {
+        plates: { stretch: [1.45, 0.7] }, shock: { off: true }, glints: { off: true },
+        sparks: { size: 0.8, delay: 0.36, stretch: [1.6, 1], offset: [0, -0.15], colors: ['#fff0b0', '#ffe9ac', '#fffeec'] },
+      },
+      shake: 0, volume: 0, speed: 1.25,
     },
   },
   build(fx) {

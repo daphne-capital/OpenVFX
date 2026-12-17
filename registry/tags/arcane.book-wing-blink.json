@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "arcane.book-wing-blink",
+  "search": {
+    "variants": {
+      "orangeBlueBlink": {
+        "e": [
+          "orange blue wing blink",
+          "orange blue feather blink"
+        ],
+        "c": [
+          "wing teleport flash",
+          "feathered blink warp"
+        ]
+      }
+    }
+  }
+}

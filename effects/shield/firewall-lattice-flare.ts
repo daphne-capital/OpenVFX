@@ -287,6 +287,8 @@ export default defineEffect({
   id: 'shield.firewall-lattice-flare',
   title: 'Firewall Lattice Flare',
   category: 'shield',
+  kind: 'wave',
+  objects: ['columns', 'grid'],
   source: 'firewall-lattice-flare/basalt-column-hexwall-assembly',
   use: 'A hexagonal basalt firewall rises cell by cell from a flat courtyard grid, locks together with bright glowing seams, holds briefly and powers down.',
   find: {
@@ -393,6 +395,26 @@ export default defineEffect({
       params: { wallWidth: 1.3, wallHeight: 1.15, cellCount: 5, sparks: 6, motes: 6 },
       volume: 0.7,
       shake: 0.5,
+    },
+    cityGrid: {
+      about: 'A tall, dense cluster of dark architectural towers rising steadily from a glowing blueprint lattice grid with lit edges and gentle motes.',
+      colors: ['#1e3f66', '#0c1d38', '#5ce4ff', '#ffe494'],
+      params: {
+        cellCount: 11,
+        wallWidth: 2.65,
+        wallHeight: 2.9,
+        riseSpeed: 0.72,
+        seamWidth: 0.85,
+        cellGlow: 1.25,
+        sparks: 0,
+        motes: 22,
+      },
+      parts: {
+        flare: { off: true },
+        grid: { colors: ['#184e77', '#48e5ff', '#d6faff'] },
+      },
+      volume: 0.65,
+      shake: 0.35,
     },
   },
   build(fx) {

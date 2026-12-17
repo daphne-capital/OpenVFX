@@ -144,6 +144,17 @@ export default defineEffect({
         flash: { size: 1.7, speed: 0.45 },
       },
     },
+    obsidianDrop: {
+      about: 'A polished black drop lands in a pinprick of light that spreads into silver-blue ripples.',
+      colors: ['#b7ecff', '#100f1e', '#859aff'], glow: 0.8,
+      params: { dropSize: 1.8, rings: 2, ringWidth: 1.25, reach: 2, settle: 1.4, waver: 0.2, lamp: 0.65, spray: 0, height: 1.85 },
+      parts: {
+        bead: { colors: ['#898fae', '#090821', '#96b9e3', '#c5daf9'], size: 1.28, blend: 'normal' },
+        lamp: { off: true },
+        reflection: { off: true },
+        flash: { size: 0.55 },
+      },
+    },
     gravelPuddle: {
       about: 'An overcast raindrop hitting a gravel puddle: muted wet-stone ripples, fine splash droplets and no mirror lamp.',
       colors: ['#95a4ad', '#6b655c', '#d4dce0'], glow: 0.2, volume: 0.7,

@@ -428,6 +428,20 @@ export default defineEffect({
         castShadow: { colors: ['#101826', '#05080f', '#0d1522'], brightness: 0.68 },
       },
     },
+    swingingDeckLamp: {
+      about: 'A swinging lamp sweeps a warm oval of light and long blue-black shadows across a ship deck.',
+      colors: ['#ffb457', '#102136', '#fff1be'],
+      speed: 0.58,
+      glow: 0.85,
+      stretch: [1.12, 0.76],
+      params: { sway: 1.32, bobHeight: 0.72, poolRadius: 1.95, shadowBars: 2, shadowReach: 1.44, flicker: 0.12, motes: 0 },
+      parts: {
+        cobbles: { off: true },
+        lightRays: { off: true },
+        lightPool: { colors: ['#ffaf36', '#b25219', '#ffe290'], brightness: 1.3, saturation: 1.4 },
+        castShadow: { colors: ['#26354b', '#061124', '#1c2a42'] },
+      },
+    },
     sledSnowLights: {
       about: 'Low warm amber sled lamps gliding briskly over snow, throwing long cobalt-blue snow shadows and wind-blown ice motes.',
       colors: ['#ffcf54', '#123878', '#d4f0ff'],

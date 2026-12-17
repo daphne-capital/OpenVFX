@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "trail.dissolving-fog",
+  "search": {
+    "variants": {
+      "dotGrid": {
+        "e": [
+          "grid dots dissolving into fog",
+          "dot matrix evaporating into mist"
+        ],
+        "c": [
+          "dissolve a digital display"
+        ]
+      }
+    }
+  }
+}

@@ -178,6 +178,12 @@ export default defineEffect({
         motes: { colors: ['#ffd038', '#ffe066', '#fff299'], size: 1.2, blend: 'add' },
       },
     },
+    forestRipple: {
+      about: 'A pale ripple travels outward through a circle of dark foliage edged with dense shoots.',
+      colors: ['#15492e', '#071e19', '#489e54', '#8dc375'], speed: 1.6, glow: 0,
+      params: { radius: 1.4, bandWidth: 0.82, darkness: 1.4, patches: 0.9, shoots: 66, shootHeight: 1.4, front: 1.6, motes: 0, glow: 0 },
+      parts: { front: { brightness: 2, colors: ['#53ab63', '#77bf65', '#acee8a'] }, motes: { off: true }, glow: { off: true } },
+    },
   },
   build(fx) {
     make(fx, false);

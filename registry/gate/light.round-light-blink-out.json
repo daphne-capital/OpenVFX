@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/round-light-blink-out.ts": "d56449912bdf868c0986c49a192e2c58ec59584f480416f1a31dd7c4165ac65e",
+    "effects/light/round-light-blink-out.ts": "d89b2fcc290b755d5f810f452fe356f83da23cab41ee5f348dfa6fe69565fe7b",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/round-light-blink-out.ts": "afad25a8b535a78884f243d13a1f3101f1fd304b34e6831b66ef043b36b39787",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
@@ -39,13 +39,15 @@
       "breakingSpecks",
       "warmBulb",
       "coldStrobe",
-      "emberDie"
+      "emberDie",
+      "thinningSpecks"
     ],
     "variantReach": {
       "breakingSpecks": 1.808,
       "warmBulb": 2.155,
       "coldStrobe": 1.858,
-      "emberDie": 0.874
+      "emberDie": 0.874,
+      "thinningSpecks": 2.713
     },
     "closest": {
       "id": "celebration.victory-rays",

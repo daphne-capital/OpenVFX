@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/cobble-bob-shadow.ts": "fb51f60767982ab54e999b5a692e15b8b7e523cf82897541f516f5929f28733d",
+    "effects/light/cobble-bob-shadow.ts": "87a574a5f807f842f6624943567fe9c11869b0633d6edd9957fcec4f26a32086",
     "shapes/light-cobble-bob-shadow.ts": "ca6d80b5a61dc9512841a1de9c991047b45fb4da6524e0d8dc5e2d6b45a65f2b"
   },
   "core": "6c72e12c",
@@ -43,6 +43,7 @@
       "snowLantern",
       "warmLanternBloom",
       "deckShadowSweep",
+      "swingingDeckLamp",
       "sledSnowLights"
     ],
     "variantReach": {
@@ -54,6 +55,7 @@
       "snowLantern": 2.52,
       "warmLanternBloom": 2.744,
       "deckShadowSweep": 3.369,
+      "swingingDeckLamp": 2.446,
       "sledSnowLights": 3.175
     },
     "closest": {

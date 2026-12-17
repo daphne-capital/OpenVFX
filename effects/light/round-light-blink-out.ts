@@ -429,6 +429,30 @@ export default defineEffect({
         collapseRing: { off: true },
       },
     },
+    thinningSpecks: {
+      about: 'Soft atmospheric glow thinning away into fine scattered light specks.',
+      colors: ['#7ce0ff', '#2e7bff', '#e2f7ff'],
+      speed: 0.95,
+      glow: 1.25,
+      density: 1.45,
+      params: {
+        radius: 1,
+        haloSpread: 2.38,
+        blinkDip: 0.15,
+        outAt: 0.48,
+        glintSize: 0.35,
+        breakup: 1,
+        speckCount: 38,
+        speckSpread: 1.58,
+      },
+      parts: {
+        orb: { off: true },
+        glint: { off: true },
+        collapseRing: { off: true },
+        halo: { brightness: 1.2 },
+        specks: { size: 0.68 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

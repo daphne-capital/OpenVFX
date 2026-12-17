@@ -1,17 +1,17 @@
 {
   "id": "shield.armour-plate",
-  "author": "sonnet-231",
+  "author": "astra-build-1049",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/shield/armour-plate.ts": "23ad0884ba81502754715cb976933aff3f07ce4571230a80af293d7c9f43914d",
+    "effects/shield/armour-plate.ts": "503890e02114988d88d873e0875e596045e167fefa00189b26a410b55d22c2a0",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/shield-armour-plate.ts": "7a54499fdb380e94965c2e864cbd936f5ce35dce94ceaaed678370ea7faab780",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "3ffefa9dbc352040030a77e5573e7be3ea26cadf17db380b33cfd17301b0006e",
-  "at": "2026-12-15T21:19:59.183Z",
+  "at": "2026-12-17T04:51:10.367Z",
   "history": []
 }

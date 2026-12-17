@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.steam-rise",
   "src": {
-    "effects/smoke/steam-rise.ts": "f6471c4574a18799d35d05ffe9d6b3dcb3b502218cf303c7cce903226c53a0f1"
+    "effects/smoke/steam-rise.ts": "203062412356bda6d19169a9cb3bdfbe922f90050ce8e38ecc6649a8b4ba6896"
   },
   "kind": "vapour",
   "kind2": null,
@@ -128,6 +128,17 @@
           "lush glowing spa clouds",
           "soft amber bath vapour",
           "cozy humid steam room"
+        ]
+      },
+      "lakeMist": {
+        "e": [
+          "rising mist wisps over lake",
+          "lake mist",
+          "mist rising off water"
+        ],
+        "c": [
+          "morning fog over pond",
+          "low wisps of water vapor"
         ]
       }
     },

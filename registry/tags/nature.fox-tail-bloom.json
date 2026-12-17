@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.fox-tail-bloom",
   "src": {
-    "effects/nature/fox-tail-bloom.ts": "154021c5a3474c29ddfebd8fc7ce0ce01f7c13c01e5231f9a3bde0e646464f03"
+    "effects/nature/fox-tail-bloom.ts": "671d44330b097258ea193d76128b5057c1f5c7ee8a95a1dfa155463cfc237bda"
   },
   "kind": "peel",
   "kind2": null,
@@ -132,6 +132,19 @@
           "dusk copper brush",
           "slow nocturnal plume",
           "shadowy falling embers"
+        ]
+      },
+      "tailSweep": {
+        "e": [
+          "fluffy tail sweeping on stop",
+          "fluffy tail sweep",
+          "tail broom skid stop"
+        ],
+        "c": [
+          "braking tail dust sweep",
+          "horizontal fox tail flick",
+          "cartoon skid stop tail",
+          "sweeping brush fur wisps"
         ]
       }
     },

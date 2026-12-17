@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.fog-wall-raising",
   "src": {
-    "effects/smoke/fog-wall-raising.ts": "2bfb13844d91d47904952dc7d61a9501d7b13dac911b1d620c75d9b48514049c"
+    "effects/smoke/fog-wall-raising.ts": "4755b25c379046f4a0e697c8433ee1068284f6e38368be4cc1e2ead4ad973f90"
   },
   "kind": "fog",
   "kind2": "vapour",
@@ -117,6 +117,20 @@
           "slender puffless blocks",
           "gentle riverbank barrier",
           "quiet minimal mist gate"
+        ]
+      },
+      "clayBricks": {
+        "e": [
+          "clay bricks stacking into wall",
+          "terracotta brick wall stacking",
+          "adobe bricks building wall"
+        ],
+        "c": [
+          "red clay masonry courses",
+          "running bond brick wall",
+          "bricklaying wall rising",
+          "stacked earthen clay blocks",
+          "terracotta wall construction"
         ]
       }
     },

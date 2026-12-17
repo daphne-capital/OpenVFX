@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.prehistoric",
   "src": {
-    "effects/ambient/prehistoric.ts": "54d579ea3283925ea295861ede7659cd6fd9b474df223e86b2aca78432275741"
+    "effects/ambient/prehistoric.ts": "dbaa3e67a6b9a5ca44c46fb776a4097fcf077300ee978027a1e0fe2e3af90c27"
   },
   "kind": "strips",
   "kind2": null,
@@ -133,6 +133,20 @@
           "little critter quick rustle",
           "nimble mini reptile walk",
           "short grass fast patter"
+        ]
+      },
+      "sunlitFronds": {
+        "e": [
+          "swaying fronds with sunlit tips",
+          "sunlit golden palm fern fronds",
+          "sun kissed swaying fern tips"
+        ],
+        "c": [
+          "warm breeze green tropical fronds",
+          "golden tipped foliage gentle sway",
+          "sunny oasis frond fan breeze",
+          "glowing sunbeam fern leaves waving",
+          "bright yellow tipped forest ferns"
         ]
       }
     },

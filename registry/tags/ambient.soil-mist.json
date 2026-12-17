@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.soil-mist",
   "src": {
-    "effects/ambient/soil-mist.ts": "9bc1594400c98a2d7f0133898bd711e6c8cf3d1bd1ad1c94bf8c03e1ad577721"
+    "effects/ambient/soil-mist.ts": "9fb6abf5ad77a8b31d1c9b3db4cb13ccb32b215f2a9bf8184de2d51ae33630e1"
   },
   "kind": "fog",
   "kind2": null,
@@ -206,6 +206,20 @@
           "grey mist over lake shore",
           "fog rolling over water",
           "low mist over dark water"
+        ]
+      },
+      "shiveringGreyFog": {
+        "e": [
+          "shivering grey fog noise",
+          "shivering grey fog",
+          "grey fog noise",
+          "shimmering grey fog grain"
+        ],
+        "c": [
+          "pure grey fog noise",
+          "dense grey fog haze",
+          "churning grey mist noise",
+          "grey fog grain shimmer"
         ]
       }
     },

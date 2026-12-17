@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.cloth-off-stone",
   "src": {
-    "effects/earth/cloth-off-stone.ts": "a55a2ff9821e64da40a665ef6977901957bb8f34871be0098a852dfc5bb1df67"
+    "effects/earth/cloth-off-stone.ts": "da5c040227cad0415b38a7890e6fc82a5b2bc59bfcf2b90a1f35ba6298c5b7c5"
   },
   "kind": "peel",
   "kind2": "grains",
@@ -163,6 +163,31 @@
           "gilded statue waking dust",
           "shimmering gold powder off pedestal",
           "gold flecks falling off rock"
+        ]
+      },
+      "shakingStoneDust": {
+        "e": [
+          "dust sifting from shaking stone",
+          "shaking stone dust sifting",
+          "dust falling from shaking stone"
+        ],
+        "c": [
+          "tremor stone masonry dust",
+          "bell tower shaking dust",
+          "stone grit sifting from ceiling",
+          "shaken rock dust and grit"
+        ]
+      },
+      "clawChalkDust": {
+        "e": [
+          "pale dust falling from claws",
+          "chalk dust falling from claws",
+          "pale chalk dust off claws"
+        ],
+        "c": [
+          "claw tip chalk powder falling",
+          "pale powdery dust sifting down",
+          "white chalk flecks from claws"
         ]
       }
     },

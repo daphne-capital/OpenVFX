@@ -381,6 +381,8 @@ export default defineEffect({
   id: 'smoke.hum-fog-parting',
   title: 'Hum Fog Parting',
   category: 'smoke',
+  kind: 'fog',
+  objects: ['stoneRidge'],
   use: 'Wind pours over a bare stone ridge, lifting shivering silver fog ribbons off the crest at a low harmonic drone and parting the flanking mist until the gust eases.',
   find: {
     en: ['fog parting', 'humming ridge', 'wind ribbon', 'stone drone', 'mist parting', 'harmonic fog', 'ridgeline mist'],
@@ -465,6 +467,34 @@ export default defineEffect({
       about: 'Bare singing stone ridge and slim silver ribbon only, with ripples, wisps, and settling droplets switched off.',
       params: { ridgeScale: 1.15, ribbonWidth: 0.72, gustStrength: 0.65, mistDensity: 0, dewMotes: 0 },
       parts: { humWaves: { off: true } },
+    },
+    distortionWave: {
+      about: 'Expanding distortion wave ripples pulsing through billowing harbour fog with shimmering mist bands and no stone ridge.',
+      colors: ['#7cc8eb', '#2e475c', '#bae8fa', '#f0fbff'],
+      glow: 1.05,
+      params: {
+        humPitch: 3,
+        ribbonWidth: 1.45,
+        gustStrength: 1.1,
+        ridgeScale: 1.44,
+        shiverDepth: 1.8,
+        waveReach: 1.58,
+        mistDensity: 30,
+        dewMotes: 0,
+      },
+      parts: {
+        stoneRidge: { off: true },
+        humWaves: { size: 1.14, brightness: 1.1, colors: ['#3ea8d8', '#1f4e68', '#5cc4ed', '#d4f4ff'] },
+        windRibbons: {
+          stretch: [1.12, 0.34],
+          offset: [0, 0.04],
+          brightness: 0.76,
+          saturation: 0.7,
+          colors: ['#9cd8f2', '#4c7085', '#dff5ff', '#f5fcff'],
+        },
+        fogBanks: { stretch: [1.18, 0.96], brightness: 0.9, saturation: 0.65, colors: ['#7ea6bd', '#d4ebf5', '#2c4457'] },
+        mistWisps: { size: 2.0, offset: [0, -0.16], brightness: 0.8, colors: ['#8db6cc', '#d8eef7'] },
+      },
     },
   },
   build(fx) {

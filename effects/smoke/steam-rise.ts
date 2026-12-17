@@ -171,6 +171,8 @@ export default defineEffect({
   id: 'smoke.steam-rise',
   title: 'Rising steam',
   category: 'smoke',
+  kind: 'vapour',
+  objects: [],
   use: 'Gentle steam lifting off something warm such as a hot spring, a cup, fresh food or a cooling blade. Play it on the warm surface and stop it when it cools.',
   find: {
     en: ['steam', 'rising steam', 'hot spring', 'steaming', 'vapor', 'vapour', 'hot cup', 'warm food', 'wisps', 'cooling'],
@@ -204,6 +206,12 @@ export default defineEffect({
     hotSpring: {
       about: 'A wide steaming hot spring: a broad pool lifting eight thick wisps, abundant puffs and heavy surface haze.',
       params: { width: 2.6, wisps: 8, rise: 2.3, thickness: 1.5, puffs: 15, haze: 2.0, droplets: 6 },
+    },
+    lakeMist: {
+      about: 'Pale blue wisps rise slowly from a low bank of mist over a lake.',
+      colors: ['#b7d6e4', '#7697ac', '#e4f5f7'], speed: 0.48, glow: 0.3,
+      parts: { haze: { size: 2 }, puffs: { size: 1.65 } },
+      params: { width: 2.8, wisps: 7, rise: 1.1, curl: 1.3, thickness: 0.9, puffs: 3, haze: 2.2, droplets: 0 },
     },
     cooling: {
       about: 'A freshly quenched blade cooling off: crisp cool-blue straight wisps with sparkling condensation droplets.',

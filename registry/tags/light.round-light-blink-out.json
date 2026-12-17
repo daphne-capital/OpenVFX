@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.round-light-blink-out",
   "src": {
-    "effects/light/round-light-blink-out.ts": "d56449912bdf868c0986c49a192e2c58ec59584f480416f1a31dd7c4165ac65e"
+    "effects/light/round-light-blink-out.ts": "d89b2fcc290b755d5f810f452fe356f83da23cab41ee5f348dfa6fe69565fe7b"
   },
   "kind": "glow",
   "kind2": null,
@@ -118,6 +118,20 @@
           "red hot cinder fade",
           "tiny fire orb extinguish",
           "smoldering orange spark"
+        ]
+      },
+      "thinningSpecks": {
+        "e": [
+          "glow thinning into scattered specks",
+          "glow dissolving into scattered specks",
+          "fading glow breaking into specks",
+          "soft glow dispersing into specks"
+        ],
+        "c": [
+          "thinning air glow speckle",
+          "glow fading into tiny dots",
+          "diffuse light dissolving into motes",
+          "rarefied blue glow speckling out"
         ]
       }
     },

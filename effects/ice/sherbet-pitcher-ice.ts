@@ -287,6 +287,8 @@ export default defineEffect({
   id: 'ice.sherbet-pitcher-ice',
   title: 'Sherbet Pitcher Ice',
   category: 'ice',
+  kind: 'drops',
+  objects: ['baseCoaster', 'pitcherBody'],
   source: 'sherbet-pitcher-ice/sherbet-pitcher-bead-line',
   use: 'A chilled market sherbet pitcher sweats in warm air: condensation droplets bloom across the glass, grow heavy and slide down in clear tracks into a counter drip ring. Place on the table or counter.',
   find: {
@@ -389,6 +391,34 @@ export default defineEffect({
       params: { pitcherScale: 0.82, glassClarity: 0.95, dripSpeed: 1, chillMist: 0, dripDrops: 0 },
       parts: { frostMist: { off: true }, fallingDrops: { off: true } },
       volume: 0.5,
+    },
+    iceDrops: {
+      about: 'Gleaming ice-blue water drops blooming, streaking downward and falling briskly off frozen surfaces without the pitcher.',
+      colors: ['#7ce8ff', '#2882c8', '#c8fbff', '#ffffff'],
+      glow: 1.35,
+      params: { beadCount: 8, dripSpeed: 3, beadSize: 1.3, pitcherScale: 1.1, chillMist: 0.4, dripDrops: 22 },
+      parts: {
+        pitcherBody: { off: true },
+        baseCoaster: { off: true },
+        sweatBeads: { stretch: [1.25, 1.06] },
+        fallingDrops: { stretch: [1.3, 1] },
+        frostMist: { offset: [0, -0.95], stretch: [1.25, 0.9], opacity: 0.45 },
+      },
+    },
+    viewportMist: {
+      about: 'Soft condensing mist drifting across slowly beading and streaking condensation droplets on a glass viewport, without the pitcher.',
+      colors: ['#a8cfe0', '#547387', '#d9f0fa', '#f4fbff'],
+      glow: 0.45,
+      density: 1.6,
+      speed: 0.75,
+      params: { beadCount: 8, dripSpeed: 1, beadSize: 0.9, pitcherScale: 1.1, chillMist: 2, dripDrops: 0 },
+      parts: {
+        pitcherBody: { off: true },
+        baseCoaster: { off: true },
+        fallingDrops: { off: true },
+        sweatBeads: { stretch: [1.35, 1.08], opacity: 0.85 },
+        frostMist: { offset: [0, -1.35], stretch: [1.35, 1.15], size: 2, opacity: 0.38 },
+      },
     },
   },
   build(fx) {

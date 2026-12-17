@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.hum-fog-parting",
   "src": {
-    "effects/smoke/hum-fog-parting.ts": "d44766f1a18311a8429f064f8ec358d66a391f6c44e0aaa80ebaab7a8d456265"
+    "effects/smoke/hum-fog-parting.ts": "bf70808eb3f62d837965243a51f57f48fbeac669c8a89a0ff238eb94534b19cb"
   },
   "kind": "fog",
   "kind2": null,
@@ -119,6 +119,20 @@
           "clean singing stone crest",
           "simple single wind strand",
           "quiet pared back peaks"
+        ]
+      },
+      "distortionWave": {
+        "e": [
+          "fog distortion wave",
+          "mist ripple wave",
+          "haze distortion pulse"
+        ],
+        "c": [
+          "sonic fog ripple",
+          "harbour mist shockwave",
+          "shimmering fog wave",
+          "warping mist ring",
+          "acoustic haze ripple"
         ]
       }
     },

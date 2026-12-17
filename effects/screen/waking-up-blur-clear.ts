@@ -177,6 +177,8 @@ export default defineEffect({
   id: 'screen.waking-up-blur-clear',
   title: 'Waking Up Blur Clear',
   category: 'screen',
+  kind: 'transition',
+  objects: [],
   use: 'A character wakes up, comes round from a stun or opens their eyes at dawn: sleepy eyelid vignettes close from top and bottom, then lift in a slow crescent as a hazy morning veil clears.',
   find: {
     en: [
@@ -266,6 +268,27 @@ export default defineEffect({
       colors: ['#7a56a8', '#3c2166', '#ffd6f5'],
       params: { rimDarkness: 0.35, lashSoftness: 2.6, blurHaze: 0.85, crescentArch: 0.45 },
       parts: { crescentRim: { off: true } },
+    },
+    helmetSlitHaze: {
+      about: 'Thick glowing orange haze trapped inside a crisp dark horizontal helmet visor slit before slowly clearing.',
+      colors: ['#ff8800', '#16181d', '#ffd066'],
+      speed: 0.8,
+      intensity: 1.2,
+      glow: 1.2,
+      params: {
+        lidSpeed: 0.72,
+        lashSoftness: 0,
+        rimDarkness: 1,
+        crescentArch: 0.1,
+        rimWidth: 0.016,
+        blurHaze: 1,
+        blinkFlutter: 0.45,
+      },
+      parts: {
+        eyelids: { colors: ['#1b1e24', '#060709', '#2b1e16'] },
+        crescentRim: { colors: ['#ff7b00', '#ffaa22', '#ffe099'] },
+        sleepVeil: { colors: ['#ff8800', '#d94800', '#ffd066'] },
+      },
     },
   },
   build(fx) {

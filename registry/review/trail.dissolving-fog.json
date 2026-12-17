@@ -1,0 +1,15 @@
+{
+  "id": "trail.dissolving-fog",
+  "author": "astra-build-1051",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/trail/dissolving-fog.ts": "c155d98d5a078e3c16a21248705ece7d23737b6c104f0df798c813de2afa37af",
+    "shapes/dissolving-fog.ts": "3edf6bcb34d50012b4504b2d4d4bdfeb7cf3f1c737c524d83c06fa4ed65dfafb"
+  },
+  "sheet": "8f5408e646ff05f973f5777922da0840d78af808cbd8122dc580201e461c26c4",
+  "at": "2026-12-17T04:54:17.003Z",
+  "history": []
+}

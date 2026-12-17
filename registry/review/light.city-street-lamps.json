@@ -1,0 +1,15 @@
+{
+  "id": "light.city-street-lamps",
+  "author": "build-d-48",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/city-street-lamps.ts": "2121986b3f1a96b079b44a93c6dd93427d766639d577f56a6a222d088cee3bc0",
+    "shapes/light-city-street-lamps.ts": "8b04c4a070f6af9795dec5a3b3b00ad24f54b9c056b7926f30a2670d26a7a637"
+  },
+  "sheet": "7ebeb877c79cf787a10402a8d473614e5b06acade69d69f5bbb48482a0351b55",
+  "at": "2026-12-17T04:55:59.999Z",
+  "history": []
+}

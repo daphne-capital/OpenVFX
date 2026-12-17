@@ -2,7 +2,7 @@
   "v": 1,
   "id": "portal.mirrors",
   "src": {
-    "effects/portal/mirrors.ts": "a265ed63f474ddd87bfcc01e5877fa3391e1922213f1907cb39e9964841a20a2"
+    "effects/portal/mirrors.ts": "1d0b0c479153533699c9da120e36f038bbfb79393c086473654b4dbec984eba1"
   },
   "kind": "rings",
   "kind2": "reflect",
@@ -160,6 +160,16 @@
           "rainy path puddle splash",
           "wet stone puddle ripples",
           "muted grey raindrop ripples"
+        ]
+      },
+      "obsidianDrop": {
+        "e": [
+          "obsidian drop light ripple",
+          "black glass drop ripples"
+        ],
+        "c": [
+          "dark bead silver rings",
+          "obsidian splash"
         ]
       }
     },

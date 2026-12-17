@@ -1,0 +1,99 @@
+import { defineEffect, keys, fade, type Fx } from '../../core/index.ts';
+import { fogLattice, fogVeil } from '../../shapes/dissolving-fog.ts';
+
+type Params = 'length' | 'width' | 'curl' | 'drift' | 'count' | 'grid' | 'erosion';
+
+function disperse(fx: Fx<Params>, calm: boolean) {
+  const { length, width, curl, drift, count, grid, erosion } = fx.p;
+  const travel = (calm ? 0.23 : 0.54) * drift;
+  const tilt = fx.rand.range(-0.1, 0.1);
+  const late = grid * 0.35;
+  const flat = fx.look.solid > 0;
+  const weight = Math.sqrt(fx.intensity);
+  const phase = fx.rand.angle();
+
+  if (grid > 0) {
+    fx.shape(fogLattice, {
+      name: 'dots', size: [length * 0.75, length * 0.35], dur: 1.16,
+      color: 'accent', color2: 'primary', glow: 0.25,
+      p: { rows: grid * 3, radius: (0.15 + grid * 0.2) * weight, melt: keys([0, 0], [0.18, 0], [1, 1]) },
+    });
+  }
+
+  // The broad underside goes first. A narrow current near the crest slips ahead of it.
+  for (let i = 0; i < 2; i++) {
+    const crest = i === 1;
+    const height = width * (crest ? 0.58 : 1);
+    fx.shape(fogVeil, {
+      name: crest ? 'wisps' : 'fog',
+      at: late + i * 0.12, dur: 2.14 - late - i * 0.21,
+      size: [length * (crest ? 0.83 : 1), height * weight],
+      pos: u => [travel * (u * (crest ? 1.7 : 1.35) - 0.6), width * (crest ? 0.17 : -0.04)],
+      rot: tilt,
+      color: crest ? 'primary' : 'secondary', color2: crest ? 'accent' : 'primary', color3: 'core',
+      glow: 0.05, alpha: u => (flat ? 1 : crest ? 0.56 : 0.85) * fade(0.12, 0.36)(u),
+      p: {
+        phase: phase + i * 0.72, curl: curl * (crest ? 1.25 : 1),
+        sweep: u => travel * (u - 0.5) * 0.27,
+        erosion: u => 1.28 * Math.pow(u, erosion),
+      },
+    });
+  }
+  fx.sprites({
+    name: 'shreds', at: late + 0.16, sprite: 'puff', count: count * fx.intensity,
+    from: { shape: 'box', w: 1.21 * length, h: width * 0.57 },
+    emit: 0.54, life: [0.62, 1.1], dir: 0, spread: 0.46,
+    speed: [travel * 0.6, travel * 1.35], gravity: -0.44, drag: 0.55,
+    wobble: { amp: (calm ? 0.04 : 0.14) * curl, freq: 1.1 },
+    rot: [-0.25, 0.25], aspect: [1.4, 2.7],
+    size: [0.06 * width, 0.16 * width], sizeOver: keys([0, 0.15], [0.3, 1], [0.8, 0.64], [1, 0]),
+    color: ['accent', 'primary', 'secondary'], alpha: flat ? 0.68 : 0.48, alphaOver: fade(0.25, 0.65),
+  });
+  fx.sound('whoosh', { volume: 0.2, pitch: 0.64 });
+}
+
+export default defineEffect({
+  id: 'trail.dissolving-fog',
+  title: 'Dissolving fog trail',
+  category: 'trail',
+  use: 'Place along the path of a vanished character to leave a curling trail of mist that drifts away.',
+  find: {
+    en: ['dissolving fog trail drifting', 'evaporating mist wake', 'vanishing vapor trail', 'windblown wisps'],
+    zh: ['消散的雾气拖尾', '漂移薄雾', '雾迹消散'],
+  },
+  events: ['teleport.out'],
+  timing: 'once',
+  duration: 2.22,
+  extent: 2.48,
+  extentMax: 3.34,
+  kind: 'vapour',
+  objects: [],
+  params: {
+    length: { default: 1.92, min: 1.32, max: 2.48, about: 'Half length of the wake.' },
+    width: { default: 0.92, min: 0.45, max: 1.16, about: 'Depth of the rolling mist.' },
+    curl: { default: 1, min: 0.12, max: 1.58, about: 'Bend of the strands and sway of the scraps.' },
+    drift: { default: 1, min: 0.26, max: 1.6, about: 'Distance the fog travels as it clears.' },
+    count: { default: 28, min: 10, max: 52, about: 'Number of small drifting cloud fragments.' },
+    grid: { default: 0, min: 0, max: 1, about: 'Size and number of initial dot rows, 0 for no dots.' },
+    erosion: { default: 3, min: 1.3, max: 4.2, about: 'Higher values keep the fog together longer before it breaks apart.' },
+  },
+  variants: {
+    dotGrid: {
+      about: 'A rectangular grid of dots dissolves into a billowing cloud of mist.',
+      params: { grid: 1, width: 1.14, drift: 0.46, curl: 0.51, erosion: 3.7 },
+      colors: ['#67b9eb', '#36568c', '#aefaea'],
+    },
+    seaBreeze: {
+      about: 'A thin strand of sea spray quickly blows away in the wind.',
+      params: { drift: 1.6, width: 0.5, curl: 1.42, length: 2.25, count: 15 },
+      colors: ['#99e6de', '#4979a4', '#e1fffe'], speed: 1.36,
+    },
+    bog: {
+      about: 'A slow bank of pale green swamp fog hangs over the path.',
+      params: { width: 1.1, length: 1.52, drift: 0.34, count: 46, erosion: 4 },
+      colors: ['#95ce79', '#407070', '#d8ed93'], speed: 0.75,
+    },
+  },
+  build(fx) { disperse(fx, false); },
+  reduced(fx) { disperse(fx, true); },
+});

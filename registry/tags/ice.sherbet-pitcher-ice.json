@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.sherbet-pitcher-ice",
   "src": {
-    "effects/ice/sherbet-pitcher-ice.ts": "e2303b98f0441cddd0301d922edcadd0f18190bd40112852f24fa7bd560f2de2"
+    "effects/ice/sherbet-pitcher-ice.ts": "b01b043c8fdcbf91cd8bae104ac5f6e2d01997a0b22a515a072d6c7559783e1b"
   },
   "kind": "drops",
   "kind2": null,
@@ -129,6 +129,34 @@
         "c": [
           "still grape drink",
           "compact tidy glassware"
+        ]
+      },
+      "iceDrops": {
+        "e": [
+          "gleaming water drops on ice",
+          "meltwater drip line gleam",
+          "icy gleaming water droplets",
+          "dripping meltwater on ice",
+          "glistening ice water drops"
+        ],
+        "c": [
+          "crevasse ice melt drip",
+          "frozen ledge dripping water",
+          "glacier ice beads gleaming"
+        ]
+      },
+      "viewportMist": {
+        "e": [
+          "condensing mist beading on viewport",
+          "misty condensation on glass viewport",
+          "beading fog on observation glass",
+          "condensing vapor beads on glass",
+          "foggy glass condensation droplets"
+        ],
+        "c": [
+          "outgas haze veil on glass",
+          "steamy visor condensation beads",
+          "chamber window misting droplets"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.amazigh",
   "src": {
-    "effects/ambient/amazigh.ts": "733f1f562ae15eea2b25bd0f8012c960fa3d652bb17b87cee16d674943ff675d"
+    "effects/ambient/amazigh.ts": "bb3c515b27973e299ba792b79d51acbdfe24286802718281a62dcab6a7a95b46"
   },
   "kind": "sweep",
   "kind2": null,
@@ -145,6 +145,42 @@
           "twilight blue to golden stone",
           "golden light washing blue masonry",
           "blue stone turning warm gold"
+        ]
+      },
+      "sunlitRock": {
+        "e": [
+          "warm light sliding down rock",
+          "sunlight moving down stone face",
+          "golden light on grey rock"
+        ],
+        "c": [
+          "sunlit cliff face",
+          "warm raking light on stone",
+          "morning sun on rock strata"
+        ]
+      },
+      "dampSheen": {
+        "e": [
+          "damp sheen fading down wall",
+          "wet gloss receding down wall",
+          "moisture sheen sliding down stone"
+        ],
+        "c": [
+          "damp stone wall drying",
+          "wet wall specular fade",
+          "cool wet glaze on wall"
+        ]
+      },
+      "caveGlowEchoes": {
+        "e": [
+          "layered cave wall glow echoes",
+          "glowing strata on cavern wall",
+          "cyan glow down cave layers"
+        ],
+        "c": [
+          "bioluminescent cave wall",
+          "luminous cavern rock layers",
+          "cavern wall glow ripple"
         ]
       }
     },

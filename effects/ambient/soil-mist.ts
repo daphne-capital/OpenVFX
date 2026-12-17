@@ -385,6 +385,20 @@ export default defineEffect({
       },
       params: { area: 8.8, height: 3.1, density: 1.5, driftSpeed: 2, parting: 0.34, billow: 1.2, soilDepth: 0.78, wisps: 18 },
     },
+    shiveringGreyFog: {
+      about: 'Pure fine-grained grey fog noise shivering continuously in opposing dense layers without ground or parting.',
+      colors: ['#858b93', '#494f56', '#bcc3ca', '#e0e5ea'],
+      speed: 2.6,
+      glow: 0.2,
+      parts: {
+        soilBed: { off: true },
+        backMist: { offset: [0, -0.7], stretch: [1.04, 1.26] },
+        lowMist: { offset: [0, -0.55], rotation: 3.14159, stretch: [1.04, 1.38], speed: 1.35, alpha: 0.9 },
+        mistWisps: { offset: [0, -0.35], size: 0.34, alpha: 0.78, speed: 2.2 },
+        dewMotes: { offset: [0, 0.1], size: 0.44, alpha: 0.72, speed: 2.2 },
+      },
+      params: { area: 8.2, height: 4.2, density: 1.05, driftSpeed: 3, parting: 0.34, billow: 2.1, soilDepth: 0.55, wisps: 22 },
+    },
   },
   build(fx) {
     make(fx, false);

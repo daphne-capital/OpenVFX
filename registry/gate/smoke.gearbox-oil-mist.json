@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/smoke/gearbox-oil-mist.ts": "43cdf9729fc9d79da0391dea87c006c4e1f03f04ac6c44d4d374403be5e790e4",
+    "effects/smoke/gearbox-oil-mist.ts": "36bb888d3e698c4dd0f8a92f4d93eb1171ca613ecb296282c465c002ef476288",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/smoke-gearbox-oil-mist.ts": "fc51edb9d8d7936c1025ead98d4f4ed952575f583841f810afc36bbbaa2a1a63"
   },
@@ -41,14 +41,16 @@
       "hotGearbox",
       "coldStartup",
       "cleanVent",
-      "paleDustHaze"
+      "paleDustHaze",
+      "greenLightVent"
     ],
     "variantReach": {
       "pitWallIdle": 1.969,
       "hotGearbox": 2.701,
       "coldStartup": 1.969,
       "cleanVent": 2.147,
-      "paleDustHaze": 1.874
+      "paleDustHaze": 1.874,
+      "greenLightVent": 2.326
     },
     "closest": {
       "id": "debuff.bramble-thorn-wrist-hex",

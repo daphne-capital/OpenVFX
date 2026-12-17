@@ -1,0 +1,20 @@
+{
+  "v": 1,
+  "id": "light.city-street-lamps",
+  "search": {
+    "variants": {
+      "twoPulsing": {
+        "e": [
+          "two street lamps pulsing",
+          "pulsing street lamps",
+          "two pulsing streetlights"
+        ],
+        "c": [
+          "alternating street lamps",
+          "pair of glowing streetlamps",
+          "pulsing warm street lights"
+        ]
+      }
+    }
+  }
+}

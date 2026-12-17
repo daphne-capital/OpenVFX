@@ -2,7 +2,7 @@
   "v": 1,
   "id": "screen.waking-up-blur-clear",
   "src": {
-    "effects/screen/waking-up-blur-clear.ts": "798b105b058181e95c3a7e809a14f826e5cd552e11f0dcf04202c9ad04979e15"
+    "effects/screen/waking-up-blur-clear.ts": "6b01abead98ae3f8f4194d4b9d2ee90f740483ded283bf1fb1d3ddd337f5fa8a"
   },
   "kind": "transition",
   "kind2": "fog",
@@ -115,6 +115,20 @@
           "ethereal soft fantasy wake",
           "luminous mist eye open",
           "magical sleep fade in"
+        ]
+      },
+      "helmetSlitHaze": {
+        "e": [
+          "orange haze inside helmet slit",
+          "helmet visor orange haze",
+          "orange visor slit fog",
+          "armored helmet slit orange glow"
+        ],
+        "c": [
+          "helmet visor haze clearing",
+          "amber haze helmet slit",
+          "rusty visor slit screen overlay",
+          "knight helmet visor orange fog"
         ]
       }
     },
