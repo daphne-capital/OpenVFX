@@ -645,7 +645,9 @@ describe('customising effects', () => {
         for (const v of value) assert.notEqual(stack.log, play({ variant: v }).log, `${id}: the stack ${value.join(' + ')} differs from ${v} alone`);
       } else if (key === 'parts') {
         for (const [part, style] of Object.entries(value)) {
-          assert.ok(r.parts.some((p) => p.name === part), `${id} has a part named ${part}`);
+          // A role selector ('@cue') styles every part with that role: the effect must have one.
+          if (part.startsWith('@')) assert.ok(Object.values(r.roles ?? {}).includes(part.slice(1)), `${id} has a part with the role ${part}`);
+          else assert.ok(r.parts.some((p) => p.name === part), `${id} has a part named ${part}`);
           const partOnly = { parts: { [part]: style } };
           // A brief flash anywhere in the play can fall between regular samples. Compare at 60 Hz in that case.
           if (play(partOnly).log === plain.log) {
