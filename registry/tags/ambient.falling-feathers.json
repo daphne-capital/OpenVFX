@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "ambient.falling-feathers",
+  "src": {
+    "effects/ambient/falling-feathers.ts": "0305b4bc4e5d68021dbf0d40314dbaccd6df9b93e662dcc5de5712526d879880"
+  },
+  "kind": "motes",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient",
+      "nature",
+      "wind"
+    ],
+    "c": [
+      "weather"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T04:16:12.951Z",
+  "passes": 1,
+  "note": "feathers, wake, down and glints",
+  "flags": [],
   "search": {
     "variants": {
       "iridescent": {

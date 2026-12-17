@@ -1,6 +1,32 @@
 {
   "v": 1,
   "id": "nature.leaf-dust-puff",
+  "src": {
+    "effects/nature/leaf-dust-puff.ts": "01196c02f362fa4f6f4242bf9a7f88a4d852af6a2f8d520df0c4a20cdea4359e"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [
+    "leaf"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "earth",
+      "smoke"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T04:16:13.016Z",
+  "passes": 1,
+  "note": "dust ring, puff, crumbs and motes remain",
+  "flags": [
+    "moving-matter:leaf"
+  ],
   "search": {
     "variants": {
       "uncurlGreen": {

@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "water.ice-wall-breach",
+  "src": {
+    "effects/water/ice-wall-breach.ts": "0372fa9c62223923766d97c0f33e9c5184366c49d69c0c4879f1817bc7f93d47"
+  },
+  "kind": "liquid",
+  "kind2": "debris",
+  "objects": [
+    "wall"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "ice",
+      "destruction"
+    ],
+    "c": [
+      "liquid",
+      "impact"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T04:16:12.823Z",
+  "passes": 1,
+  "note": "water torrent, foam, cracks, shards and spray remain",
+  "flags": [],
   "search": {
     "variants": {
       "darkWater": {

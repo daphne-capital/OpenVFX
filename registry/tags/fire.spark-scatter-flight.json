@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "fire.spark-scatter-flight",
+  "src": {
+    "effects/fire/spark-scatter-flight.ts": "1eaf8947c7df9967acee028b63607e9bacf36a64d29e0abb28522f3c0cf777bf"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire",
+      "projectile",
+      "trail"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T04:16:12.674Z",
+  "passes": 1,
+  "note": "sparks, wakes, glints and embers",
+  "flags": []
+}

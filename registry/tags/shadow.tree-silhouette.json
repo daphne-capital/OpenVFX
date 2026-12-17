@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "shadow.tree-silhouette",
+  "src": {
+    "effects/shadow/tree-silhouette.ts": "1176f3ef42cff6ea8cf466518df86f03be9ee016a9f3a1ff750e532494a475de"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "nature",
+      "ambient"
+    ],
+    "c": [
+      "weather"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T04:16:13.075Z",
+  "passes": 1,
+  "note": "cast tree shadow remains",
+  "flags": [],
   "search": {
     "variants": {
       "noon": {

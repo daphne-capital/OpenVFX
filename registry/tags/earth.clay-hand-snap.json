@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "earth.clay-hand-snap",
+  "src": {
+    "effects/earth/clay-hand-snap.ts": "16b46cce9b3aa5428b225a39db1acb69b3d6b2dc0ac4cb4851583c2fcd504dc7"
+  },
+  "kind": "vapour",
+  "kind2": "debris",
+  "objects": [
+    "clayHand"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth",
+      "impact",
+      "smoke"
+    ],
+    "c": [
+      "arcane"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T04:16:12.988Z",
+  "passes": 1,
+  "note": "snap burst, shock ring, dust and crumbs remain",
+  "flags": [],
   "search": {
     "variants": {
       "fallingDustRing": {

@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "footstep.creeping-ice-prints",
+  "src": {
+    "effects/footstep/creeping-ice-prints.ts": "82701539c6f472d8f55e47ef7b8f2691a5c957c7d15b33bf1982bfb068cea8ec"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [
+    "snowBed"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "footstep",
+      "ice"
+    ],
+    "c": [
+      "trail",
+      "nature"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T04:16:12.877Z",
+  "passes": 1,
+  "note": "ice prints, frost rime, snow puff, glints and mist remain",
+  "flags": []
+}
