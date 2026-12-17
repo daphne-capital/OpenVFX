@@ -2,6 +2,52 @@
   "v": 1,
   "id": "shadow.dawn-crew",
   "search": {
+    "en": {
+      "e": [
+        "workers shadows shrinking at sunrise",
+        "sun rising behind three workers",
+        "construction crew at daybreak",
+        "morning shadows retreating to boots",
+        "worksite sunrise with moving shadows",
+        "hard hat silhouettes at dawn",
+        "crew shadows getting shorter"
+      ],
+      "c": [
+        "workers casting long shadows",
+        "construction site morning",
+        "sunrise behind standing figures",
+        "day shift starting",
+        "human shadows shrinking",
+        "sun climbing over worksite",
+        "three workers in helmets",
+        "morning shift change",
+        "shadows drawing back",
+        "builders at sunrise",
+        "workday time lapse"
+      ],
+      "l": [
+        "start of workday",
+        "construction simulator",
+        "time passing",
+        "new day transition",
+        "morning roll call",
+        "industrial scene"
+      ]
+    },
+    "zh": {
+      "e": [
+        "日出时工人影子变短",
+        "三名工人背后日出",
+        "工地晨光人影",
+        "影子缩回脚下"
+      ],
+      "c": [
+        "工地早班",
+        "清晨换班",
+        "安全帽工人",
+        "日出延时"
+      ]
+    },
     "variants": {
       "leafBed": {
         "e": [
@@ -11,7 +57,30 @@
         "c": [
           "sunrise on leaf litter"
         ]
+      },
+      "daybreak": {
+        "e": [
+          "two workers under apricot sun",
+          "slow sunrise behind two builders"
+        ],
+        "c": [
+          "oversized peach sun",
+          "quiet morning shift"
+        ]
+      },
+      "quickShift": {
+        "e": [
+          "fast time skip over crew",
+          "steep shadows under small sun"
+        ],
+        "c": [
+          "clustered workers at dawn",
+          "rapid shift change"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T21:29:56.767Z",
+    "src": "24b6b7abfba890362cb6a8a4058d8ea7e469935e35340f545711c472379f7802"
   }
 }
