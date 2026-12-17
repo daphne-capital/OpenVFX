@@ -376,6 +376,22 @@ the final colour is written.
 
 - `render/gl2/renderer.ts`: plain WebGL2, no dependencies. `draw(frame, { viewProj, width, height, pixelRatio,
   scene })`. With `scene` (the picture already drawn) it can run warps; without it, warp items are skipped.
+  With `hdr` above 0 it draws through the light path, and only the canvas host passes that on
+  ([Hotter light](INTEGRATIONS.md#hotter-light)):
+  - Every item program takes a uniform `uLight`. Left at zero it writes what it always wrote, so no program is
+    added and a frame without `hdr` is the same picture, byte for byte.
+  - The items are drawn twice. The body pass draws each as always, less its light share. The light pass draws
+    that share alone into a half-float target the size of the picture, as linear light lifted above 1.0 by a gain
+    (`vfxLit` in `core/glsl.ts`). An item's plain coverage goes into that target's alpha, so smoke drawn later
+    still hides light behind it.
+  - Four small programs follow (`LIGHT_FRAGMENTS`): the bright part goes down a chain of half-size targets and back
+    up as bloom, and the light with its bloom is rolled off, with its hue kept until it is far over 1, and screened
+    over the target the draw was given, whose alpha is left alone.
+  - The renderer does not read the picture under the light. It takes that picture to be dark, which is exact over a
+    dark scene and a little strong over a bright one.
+  - `prepareHdr()` builds the four programs ahead. `programs` and `unprimed` count them, and `lit` says whether
+    the last draw used the path. Without `EXT_color_buffer_float` or `EXT_color_buffer_half_float` the frame is
+    drawn the usual way.
 - `render/three/renderer.ts`: puts the Frame into a three.js scene as ordinary meshes (`ShaderMaterial` with
   GLSL3), so effects depth-test, sort and post-process with the game's objects. The game passes its own `THREE` in;
   the file never imports three at run time. It draws no warps, and it can drive a pool of point lights from the

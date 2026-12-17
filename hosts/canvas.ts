@@ -25,6 +25,8 @@
 // be sure they are ready (docs/WARM-UP.md).
 // When this canvas is the whole picture (a preview, a still, a game drawn by your own code first), pass `background`:
 // the effects are then laid over it in one buffer and `blend: 'multiply'` and `'screen'` are exact.
+// Pass `hdr: 1` for hotter light: a white-hot middle, coloured flanks and a halo on bolts, flashes and sparks
+// (docs/INTEGRATIONS.md, Hotter light). Change it while the game runs with `host.hdr`.
 import { warmList } from '../core/describe.ts';
 import type { WarmOptions } from '../core/describe.ts';
 import { pictureSize } from '../core/glsl.ts';
@@ -55,6 +57,11 @@ export interface CanvasHost {
    * starts on them as it is mounted; effects can be played before it is done, and then build what they need at once.
    */
   warmed: Promise<WarmReport>;
+  /**
+   * The light path, 0 (off) to 2: set it at any time and the next frame is drawn with it. Starts as the `hdr` option.
+   * See CanvasHostOptions.hdr.
+   */
+  hdr: number;
   dispose(): void;
 }
 
@@ -86,6 +93,16 @@ export type CanvasHostOptions = Omit<VfxOptions, 'yDown' | 'sceneImage'> & {
    * `backdrop`, which only tells effects whether what lies behind them is light or dark.
    */
   background?: Color | (() => TexImageSource | null);
+  /**
+   * The light path: how hard light burns, 0 (the default: off, every frame drawn exactly as without it) to 2; 1 is
+   * the look it was tuned for. Light is then gathered in a linear half-float buffer, so a bolt, a flash or a spark
+   * gets a white-hot middle, coloured flanks and a halo, over a `background` and on a see-through canvas alike. Every
+   * colour still comes from the effect's own colour roles, so `colors`, `hue` and the rest work as before, and
+   * `glow: 0` on a play leaves it nothing to burn. Each frame costs a second pass over the effects and about a dozen
+   * small ones. Change it while the game runs through `host.hdr`. A browser that cannot draw to a half-float buffer
+   * draws the usual picture (`host.renderer.lit` says which the last frame was).
+   */
+  hdr?: number;
 };
 
 /** A `background` colour as channels in 0..1 for a clear. A colour the library cannot read is an error, not black. */
@@ -105,6 +122,8 @@ export function mountCanvas(canvas: HTMLCanvasElement | OffscreenCanvas, options
   const vfx = warmAdded(createVfx({ unit: 48, ...options, yDown: true, sceneImage: options.scene !== undefined }),
     (added) => renderer.warm(warmList({ ...options, effects: added, sceneImage: options.scene !== undefined }, options.warm)));
   const warmed = renderer.warm(warmList({ ...options, sceneImage: options.scene !== undefined }, options.warm));
+  // The light path's own programs are built now too, not in the first frame that asks for it.
+  if (options.hdr !== undefined && options.hdr > 0 && options.warm !== false) renderer.prepareHdr();
   const back = options.background;
   const fillColor = back === undefined || typeof back === 'function' ? null : backgroundColor(back);
   const backTexture = typeof back === 'function' ? createSceneTexture(gl) : null;
@@ -134,6 +153,7 @@ export function mountCanvas(canvas: HTMLCanvasElement | OffscreenCanvas, options
   });
   const host: CanvasHost = {
     vfx, renderer, gl, canvas, warmed,
+    hdr: options.hdr !== undefined && options.hdr > 0 ? options.hdr : 0,
     resize(w, h, pixelRatio) {
       const el = 'clientWidth' in canvas ? canvas : null;
       cssW = Math.max(1, w ?? el?.clientWidth ?? canvas.width);
@@ -166,6 +186,7 @@ export function mountCanvas(canvas: HTMLCanvasElement | OffscreenCanvas, options
       renderer.draw(frame, {
         viewProj, width: canvas.width, height: canvas.height, pixelRatio: ratio,
         scene: warp && filled && options.scene === back ? filled : source ? scene.upload(source) : null,
+        hdr: host.hdr,
       });
     },
     start: clock.start,

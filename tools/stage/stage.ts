@@ -44,6 +44,8 @@ export interface Variant {
    * no background to draw, so it is always the overlay case.
    */
   overlay?: boolean;
+  /** Draw it through the canvas host's light path at this strength (CanvasHostOptions.hdr). Left out or 0: the usual picture. */
+  hdr?: number;
 }
 
 /** A style as the player takes it: a theme or element named by id becomes that one (an unknown id is an error, not a silent default). */
@@ -176,6 +178,7 @@ export function session(v: Variant, cell: number, screen = false, room = 1.08, e
     reducedMotion: v.reduced === true, pixelRatio: 1, flashSafe: false, backdrop: v.bg === 'light' ? 'light' : 'dark',
     ...(scene ? { scene } : {}),
     ...(inBuffer ? { background: scene ?? bgColor } : {}),
+    ...(v.hdr !== undefined && v.hdr > 0 ? { hdr: v.hdr } : {}),
   });
   host.resize(width, height, 1);
   const center = def.center ?? [0, 0];
@@ -208,7 +211,7 @@ function labelOf(v: Variant): string {
   return v.label ?? [
     v.effect, `theme=${v.theme ?? 'neon'}`, v.element ? `element=${v.element}` : '', `bg=${v.bg ?? 'dark'}`,
     v.reduced ? 'reduced-motion' : '', `seed=${v.seed ?? 1}`, v.intensity && v.intensity !== 1 ? `intensity=${v.intensity}` : '',
-    v.squash && v.squash !== 1 ? `side-view(squash ${v.squash})` : '', v.scene ? 'scene-image' : '', params,
+    v.squash && v.squash !== 1 ? `side-view(squash ${v.squash})` : '', v.scene ? 'scene-image' : '', v.hdr ? `hdr=${v.hdr}` : '', params,
   ].filter(Boolean).join('  ');
 }
 

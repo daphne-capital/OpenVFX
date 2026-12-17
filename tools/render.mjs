@@ -102,6 +102,7 @@ export function defaultOut(effect, o) {
   if (o.extent !== undefined) parts.push(`extent${o.extent}`);
   if (o.style !== undefined) parts.push(`style-${styleTag(o.style)}`);
   if (o.overlay) parts.push('overlay');
+  if (o.hdr) parts.push(`hdr${o.hdr}`);
   if (o.text !== undefined) parts.push(`text-${styleTag(o.text)}`);
   if (o.from !== undefined) parts.push(`${o.from}s-${o.to}s`);
   if (o.takes !== undefined) parts.push(`takes${o.takes}`, `amount${o.amount}`, `at${o.at}s`);
@@ -123,7 +124,7 @@ export function labelOf(v, extra = '') {
     v.effect, `theme=${made('theme') ?? named ?? v.theme ?? 'neon'}`, element ? `element=${element}` : '', `bg=${v.bg ?? 'dark'}`,
     v.reduced ? 'reduced-motion' : '', `seed=${v.seed ?? 1}`, v.intensity && v.intensity !== 1 ? `intensity=${v.intensity}` : '',
     v.rotation ? `rotation=${v.rotation}` : '', v.squash && v.squash !== 1 ? `side-view(squash ${v.squash})` : '',
-    v.scene ? 'scene-image' : '', params, v.extent !== undefined ? `extent=${v.extent}` : '', v.text !== undefined ? `text=${JSON.stringify(v.text)}` : '',
+    v.scene ? 'scene-image' : '', v.hdr ? `hdr=${v.hdr}` : '', params, v.extent !== undefined ? `extent=${v.extent}` : '', v.text !== undefined ? `text=${JSON.stringify(v.text)}` : '',
     style !== undefined && Object.keys(style).length > 0 ? `style=${JSON.stringify(style)}` : '', extra,
   ].filter(Boolean).join('  ');
 }
@@ -404,7 +405,9 @@ if (import.meta.filename === process.argv[1]) {
       '  --seed n  --intensity n  --rotation radians  --squash n (0.45 is a side view of ground layers)',
       '  --reduced                    the reduced-motion version',
       '  --scene                      over a test picture handed over as the scene image, so warps run',
-      '  --overlay                    a multiply or screen blend as on a see-through canvas over the page (the overlay',
+      '  --hdr n                      through the canvas host\'s light path at strength n, 0 to 2 (1 is the look it was tuned',
+    '                               for): light gathered in a half-float buffer, bloomed and rolled off. Default 0: off',
+    '  --overlay                    a multiply or screen blend as on a see-through canvas over the page (the overlay',
       '                               host), where it is approximate; default: exact, as an engine draws it',
       '  --param name=value           one declared parameter (a number in its range, min or max); repeatable',
       '  --params a=1,b=2             the same, comma separated',
@@ -488,6 +491,7 @@ if (import.meta.filename === process.argv[1]) {
   const rotation = num('rotation', 0, () => true, 'a number of radians');
   const squash = num('squash', 1, (n) => n > 0, 'a number above 0');
   const extent = num('extent', undefined, (n) => n > 0, 'a half-size in units above 0');
+  const hdr = num('hdr', 0, (n) => n >= 0 && n <= 2, 'a number from 0 to 2');
   if (args.param === true) stop('--param needs name=value, for example --param radius=max.');
   if (args.text === true) stop('--text needs the text, for example --text 1234567.');
   const text = args.text === undefined ? undefined : String(args.text);
@@ -570,14 +574,14 @@ if (import.meta.filename === process.argv[1]) {
     // By default a burst is caught early in its run, near its fullest, and a loop once it is running.
     const at = num('at', Number(Math.min(played.total, cyclic ? played.stopAt : played.start + (played.total - played.start) * 0.3).toFixed(3)), (n) => n >= 0, 'a number of seconds, 0 or more');
     const reach = extent ?? def.extentMax ?? def.extent;
-    const base = { effect, params, intensity, rotation, squash, extent: reach, theme, element, bg, seed, reduced: args.reduced === true, ...(text !== undefined ? { text } : {}), ...(args.overlay === true ? { overlay: true } : {}) };
+    const base = { effect, params, intensity, rotation, squash, extent: reach, theme, element, bg, seed, reduced: args.reduced === true, ...(text !== undefined ? { text } : {}), ...(args.overlay === true ? { overlay: true } : {}), ...(hdr > 0 ? { hdr } : {}) };
     const list = Array.from({ length: takes }, (_, i) => ({
       ...base, style: { ...(style ?? {}), vary: { seed: i + 1, amount } }, label: `take ${i + 1}`,
     }));
     const title = labelOf({ ...base, ...(style !== undefined ? { style } : {}) }, `takes 1-${takes} (vary amount ${amount}) at ${at} s`);
     const out = args.out ?? defaultOut(effect, {
       theme, element, bg, seed, reduced: args.reduced === true, scene: false, intensity, rotation, squash, params, extent,
-      style, takes, amount, at, frames: defaultFrames, cell, defaultFrames, defaultCell, text, overlay: args.overlay === true, ...names,
+      style, takes, amount, at, frames: defaultFrames, cell, defaultFrames, defaultCell, text, overlay: args.overlay === true, hdr, ...names,
     });
     const file = await renderSheet(list, { cell, software: args.software === true, out, grid: { time: at, columns: Math.min(takes, 6), title } });
     if (Object.keys(params).length > 0) console.log(`Given by name, ${Object.keys(params).join(', ')} stay${Object.keys(params).length > 1 ? '' : 's'} the same in every take.`);
@@ -586,7 +590,7 @@ if (import.meta.filename === process.argv[1]) {
     process.exit(0);
   }
 
-  const one = { effect, params, intensity, rotation, squash, ...(extent !== undefined ? { extent } : {}), ...(style !== undefined ? { style } : {}), ...(text !== undefined ? { text } : {}), ...(args.overlay === true ? { overlay: true } : {}) };
+  const one = { effect, params, intensity, rotation, squash, ...(extent !== undefined ? { extent } : {}), ...(style !== undefined ? { style } : {}), ...(text !== undefined ? { text } : {}), ...(args.overlay === true ? { overlay: true } : {}), ...(hdr > 0 ? { hdr } : {}) };
   let variants = args.matrix
     ? matrix(effect, meta, THEMES, elementRows).map((row) => ({ ...one, ...row }))
     : [{ ...one, theme, element, bg, seed, reduced: args.reduced === true, scene: args.scene === true }];
@@ -594,11 +598,11 @@ if (import.meta.filename === process.argv[1]) {
     variants = variants.filter((v) => !v.scene);
     console.log(`The scene-image rows are left out: they cannot be drawn at chosen times. Render them with --matrix alone${from === undefined ? ' and no speed, delay or hold' : ''}.`);
   }
-  if (times || extent !== undefined || style !== undefined || text !== undefined) variants = variants.map((v) => ({ ...v, label: labelOf(v, from !== undefined ? `window ${from}-${to} s` : '') }));
+  if (times || extent !== undefined || style !== undefined || text !== undefined || hdr > 0) variants = variants.map((v) => ({ ...v, label: labelOf(v, from !== undefined ? `window ${from}-${to} s` : '') }));
 
   const out = args.out ?? defaultOut(effect, {
     matrix: args.matrix === true, theme, element, bg, seed, reduced: args.reduced === true, scene: args.scene === true,
-    intensity, rotation, squash, params, extent, style, from, to, frames, cell, defaultFrames, defaultCell, text, overlay: args.overlay === true, ...names,
+    intensity, rotation, squash, params, extent, style, from, to, frames, cell, defaultFrames, defaultCell, text, overlay: args.overlay === true, hdr, ...names,
     elementRows: args.elements !== undefined ? String(args.elements).replace(/,/g, '+') : undefined,
   });
   const file = await renderSheet(variants, { frames, cell, software: args.software === true, out, times });

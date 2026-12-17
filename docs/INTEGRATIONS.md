@@ -594,6 +594,32 @@ Not supported: effects do not move with a game camera (use `hosts/overlay.ts` fo
 pass `scene`, a function that returns the game's picture; a WebGL game canvas reads as blank unless it was created
 with `preserveDrawingBuffer` or the effects are drawn in the same task as the game's frame. Lights are not shown.
 
+### Hotter light
+
+Pass `hdr` to `mountCanvas` to draw light through the light path: `mountCanvas(canvas, { theme, effects, hdr: 1 })`.
+It is off by default, and off, every frame is drawn exactly as without it.
+
+- **What it does.** Light is gathered in a linear half-float buffer instead of being added up in 8-bit colour. A
+  bolt, a flash or a spark gets a white-hot middle, coloured flanks and a halo. The look is strongest on effects
+  made of light (lightning, beams, sparks, flashes) and small on effects that are mostly plain colour.
+- **How much.** `hdr` runs from 0 (off) to 2, and 1 is the look it was tuned for. Change it while the game runs
+  with `host.hdr = 0.6`; the next frame uses it.
+- **Styling still decides.** Every colour comes from the effect's own colour roles, so `colors`, `hue`,
+  `saturation` and the rest work as before. `glow: 0` on a play leaves it no light to burn.
+- **What is left alone.** Text, layers over the whole screen (a flash, a tint), `multiply` and `screen` blends
+  and warps are drawn as always. Over a light backdrop effects draw light as colour, so little changes there.
+- **Where it works.** With a `background` and on a see-through canvas alike. The host does not have the picture
+  under a see-through canvas, so the light is laid on as if that picture were dark; over a bright page a faint
+  glow reads a little stronger than it would in one buffer.
+- **Cost.** Each frame draws the effects a second time and adds about a dozen small passes. Measured at 1280 x 720
+  with 25 plays at once (85 layers) on an integrated GPU: 85 draw calls and 2.4 ms a frame without it, 182 and
+  3.9 ms with it.
+- **Fallback.** A browser that cannot draw to a half-float buffer draws the usual picture.
+  `host.renderer.lit` says whether the last frame went through the light path.
+
+The other WebGL2 hosts, the three.js host and sprite sheets do not have it yet. `node tools/render.mjs <id> --hdr 1`
+renders a sheet with it.
+
 ## A Canvas 2D game
 
 `hosts/canvas2d.ts` draws on a hidden canvas and copies the result into the game's own context wherever the game

@@ -764,6 +764,139 @@ describe('shader warm-up of a very large game (render/gl2/renderer.ts)', () => {
     assert.equal(warned.length, 1);
     assert.match(warned[0] ?? '', /^OpenVFX: the WebGL context was lost while the shaders were warming up, after \d+ of them were asked for \(being built then: shape:warm-many-/);
   });
+
+  /**
+   * fakeGl with what the light path asks a context for (DrawOptions.hdr): a half-float target when `float`, and a
+   * note of every framebuffer bound and of every uLight an item program was sent.
+   */
+  function lightGl(float: boolean) {
+    const { gl } = fakeGl();
+    const log = { bound: [] as unknown[], light: [] as number[][], deleted: 0, targets: 0 };
+    const target = { name: 'the caller\'s target' };
+    const extension = gl.getExtension.bind(gl);
+    gl.getExtension = ((name: string) => (float && name === 'EXT_color_buffer_float' ? {} : extension(name))) as typeof gl.getExtension;
+    gl.createTexture = () => ({}) as WebGLTexture;
+    gl.createFramebuffer = () => { log.targets += 1; return {} as WebGLFramebuffer; };
+    gl.deleteFramebuffer = () => { log.deleted += 1; };
+    gl.checkFramebufferStatus = () => gl.FRAMEBUFFER_COMPLETE;
+    // Every constant of the fake is 1, so a question cannot be told from another: the answer serves as the bound
+    // framebuffer and, read by index, as a viewport.
+    gl.getParameter = () => Object.assign(target, { 0: 0, 1: 0, 2: 64, 3: 64 });
+    gl.getUniformLocation = ((_program: WebGLProgram, name: string) => name) as unknown as typeof gl.getUniformLocation;
+    gl.bindFramebuffer = (_point, framebuffer) => { log.bound.push(framebuffer); };
+    gl.uniform4f = (location, x, y, z, w) => { if ((location as unknown) === 'uLight') log.light.push([x, y, z, w]); };
+    return { gl, log, target };
+  }
+  // An effect that needs two programs: instanced marks and one shape. (A text needs a page to be drawn at all.)
+  const pair = probe('aura.light-pair', (fx) => {
+    dot(fx);
+    fx.shape(ring, { name: 'ring', size: 1, color: 'primary' });
+  });
+  const lightFrame = () => {
+    const fx = createVfx({ theme: neon, effects: [pair] });
+    fx.play(pair.id);
+    fx.update(0.1);
+    return fx.frame();
+  };
+  const view = { width: 64, height: 64, viewProj: new Float32Array(16) };
+
+  test('the light path is off unless asked for: no target is made and no program hears of it', () => {
+    const { gl, log } = lightGl(true);
+    const renderer = createGl2Renderer(gl);
+    const frame = lightFrame();
+    renderer.draw(frame, view);
+    const usual = renderer.calls;
+    renderer.draw(frame, { ...view, hdr: 0 });
+    renderer.draw(frame, { ...view, hdr: Number.NaN });
+    assert.equal(renderer.lit, false);
+    assert.equal(renderer.calls, usual);
+    assert.equal(renderer.programs, 2);
+    assert.deepEqual(log, { bound: [], light: [], deleted: 0, targets: 0 });
+    renderer.dispose();
+  });
+
+  test('the light path draws the items twice, then lays the light on the target it was given', () => {
+    const { gl, log, target } = lightGl(true);
+    const renderer = createGl2Renderer(gl);
+    const frame = lightFrame();
+    renderer.draw(frame, view);
+    const usual = renderer.calls;
+    renderer.draw(frame, { ...view, hdr: 1 });
+    assert.equal(renderer.lit, true);
+    assert.equal(renderer.programs, 2 + 4, 'its own four programs are counted');
+    assert.equal(renderer.unprimed, 0, 'and have drawn');
+    // A 64 x 64 picture: the layer and five smaller targets (32, 16, 8, 4, 2).
+    assert.equal(log.targets, 6);
+    // Both passes over the items, then bright, four down, four up and the one that lays it on.
+    assert.equal(renderer.calls, 2 * usual + 1 + 4 + 4 + 1);
+    // Each of the two item programs is told the body pass and then the light pass, with the gain of hdr 1.
+    assert.deepEqual(log.light.map((l) => l[0]), [1, 1, 2, 2]);
+    assert.ok(log.light.every((l) => l[1] === 3));
+    assert.equal(log.bound.at(-1), target, 'the caller\'s target is bound again');
+    assert.equal(log.bound.at(-2), target);
+    // Twice as hard, and off again: the programs are told, and the targets are kept for the next lit frame.
+    log.light.length = 0;
+    renderer.draw(frame, { ...view, hdr: 5 });
+    assert.ok(log.light.every((l) => l[1] === 6), 'hdr is held to 2');
+    log.light.length = 0;
+    renderer.draw(frame, view);
+    assert.equal(renderer.lit, false);
+    assert.equal(renderer.calls, usual);
+    assert.deepEqual(log.light, [[0, 0, 0, 0], [0, 0, 0, 0]]);
+    assert.equal(log.targets, 6);
+    // A picture of another size gets new targets and frees the old ones.
+    renderer.draw(frame, { ...view, width: 16, height: 16, hdr: 1 });
+    assert.equal(log.deleted, 6);
+    assert.equal(log.targets, 6 + 4);
+    renderer.dispose();
+    assert.equal(log.deleted, 6 + 4);
+    assert.equal(renderer.programs, 0);
+  });
+
+  test('a blend that works on the picture is no light: a frame of nothing else is drawn the usual way', () => {
+    const { gl, log } = lightGl(true);
+    const renderer = createGl2Renderer(gl);
+    const fx = createVfx({ theme: neon, effects: [pair] });
+    fx.play(pair.id, { blend: 'screen' });
+    fx.update(0.1);
+    renderer.draw(fx.frame(), { ...view, hdr: 1 });
+    assert.equal(renderer.lit, false);
+    assert.equal(renderer.programs, 2, 'nothing of the light path was built for it');
+    assert.equal(log.targets, 0);
+    renderer.dispose();
+  });
+
+  test('a context that cannot draw to a half-float target draws the usual way, and says so', () => {
+    const { gl, log } = lightGl(false);
+    const renderer = createGl2Renderer(gl);
+    const frame = lightFrame();
+    assert.equal(renderer.prepareHdr(), false);
+    renderer.draw(frame, view);
+    const usual = renderer.calls;
+    renderer.draw(frame, { ...view, hdr: 1 });
+    assert.equal(renderer.lit, false);
+    assert.equal(renderer.calls, usual);
+    assert.equal(renderer.programs, 2);
+    assert.deepEqual(log, { bound: [], light: [], deleted: 0, targets: 0 });
+    renderer.dispose();
+  });
+
+  test('prepareHdr builds the light path ahead; the next draw of any frame gives its programs their first draw', () => {
+    const { gl, log, target } = lightGl(true);
+    const renderer = createGl2Renderer(gl);
+    assert.equal(renderer.prepareHdr(), true);
+    assert.equal(renderer.prepareHdr(), true);
+    assert.equal(renderer.programs, 4);
+    assert.equal(renderer.unprimed, 4);
+    assert.equal(log.targets, 0, 'no target before a picture\'s size is known');
+    renderer.draw(createVfx({ theme: neon, effects: [pair] }).frame(), view);
+    assert.equal(renderer.unprimed, 0);
+    assert.equal(renderer.lit, false, 'an empty frame is not lit');
+    assert.equal(log.light.length, 0);
+    assert.equal(log.bound.at(-1), target);
+    renderer.dispose();
+    assert.equal(renderer.prepareHdr(), false, 'not after disposal');
+  });
 });
 
 describe('shader warm-up in a real browser (tools/warm-check.mjs)', () => {

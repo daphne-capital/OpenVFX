@@ -78,12 +78,13 @@ const header = (target: Target, stage: 'vs' | 'fs', depth = false): string => {
 // a plain layer the page lays over the game: multiply leaves black at alpha a x (1 - luma), which darkens what is under
 // it by the colour's luma; screen leaves the colour at alpha a x luma, which lightens it. Exact for grey colours, and
 // the nearest a single layer can come for others.
-const BLEND = (out: string, rgb: string): string => `#if defined(VFX_SCREEN)
+const BLEND = (out: string, rgb: string, hot: string): string => `#if defined(VFX_SCREEN)
   { vec3 s = clamp(${rgb}, 0.0, 1.0); ${out} = vec4(s * a, a * dot(s, VFX_LUMA)); }
 #elif defined(VFX_MULTIPLY)
   { vec3 s = clamp(${rgb}, 0.0, 1.0); ${out} = vec4(1.0 - a + a * s, a * (1.0 - dot(s, VFX_LUMA))); }
 #else
-  ${out} = vec4(${rgb} * a, a * (1.0 - add));
+  if (uLight.x < 0.5) ${out} = vec4(${rgb} * a, a * (1.0 - add));
+  else ${out} = vfxLit(${rgb}, a, add, ${hot});
 #endif`;
 
 /** The define that builds a fragment program for an item's blend (see BLEND); null for the usual mix. */
@@ -94,16 +95,20 @@ export const blendDefine = (blend: 'multiply' | 'screen' | undefined): string | 
 export const withDefine = (source: string, name: string | null): string =>
   name === null ? source : source.replace('\n', `\n#define ${name}\n`);
 
-/** Writes straight-alpha colour `rgb`, coverage `a` and light share `add` as one premultiplied value. */
-const emit = (target: Target): string =>
+/**
+ * Writes straight-alpha colour `rgb`, coverage `a` and light share `add` as one premultiplied value. `hot` is a GLSL
+ * float for the light path only (see vfxLit): how hard this fragment's light burns there, 0 for what is not a light
+ * in the scene (text, a tint over the whole screen). The usual output never reads it.
+ */
+const emit = (target: Target, hot = '1.0'): string =>
   target === 'gl2'
-    ? BLEND('vfxFrag', 'rgb')
+    ? BLEND('vfxFrag', 'rgb', hot)
     // Effect colours are display sRGB. Decode with three's exact sRGB curve so that its colorspace chunk (the exact
     // inverse when drawing to an sRGB canvas) gives back the authored value; then premultiply as gl2 does.
     : `pc_fragColor = sRGBTransferEOTF(vec4(max(rgb, 0.0), 1.0));
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
-  ${BLEND('pc_fragColor', 'pc_fragColor.rgb')}`;
+  ${BLEND('pc_fragColor', 'pc_fragColor.rgb', hot)}`;
 
 const CORNER = `
   int vid = gl_VertexID % 6;
@@ -145,6 +150,23 @@ float fbm(vec2 p) {
 }
 mat2 rot2(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
 const vec3 VFX_LUMA = vec3(0.2126, 0.7152, 0.0722);
+// The light path (render/gl2, DrawOptions.hdr) draws every item twice. x: 0 the usual output (all a renderer that
+// never sets this gets), 1 the body pass, 2 the light pass. y: emissive gain.
+uniform vec4 uLight;
+// Body pass: the item without its light share, laid over the picture as always. Light pass: that share alone, as
+// linear light for a float target, lifted by the gain and more where the colour is bright, with the item's plain
+// coverage in alpha so that what is drawn later in front still hides light behind it. Coverage is authored for
+// display: taken as it is, every soft falloff would grow a wide grey skirt in linear light, and fully decoded (a to
+// the power 2.2) the light would only be as wide as before. The power 1.5 lies between: the body of a glow fills
+// out and its rim still fades to nothing.
+vec4 vfxLit(vec3 rgb, float a, float add, float hot) {
+  float cover = a * (1.0 - add);
+  if (hot <= 0.0) return uLight.x < 1.5 ? vec4(rgb * a, cover) : vec4(0.0, 0.0, 0.0, cover);
+  float s = clamp(add, 0.0, 1.0);
+  if (uLight.x < 1.5) return vec4(rgb * (a * (1.0 - s)), cover);
+  vec3 lin = pow(max(rgb, 0.0), vec3(2.2));
+  return vec4(lin * (s * a * sqrt(a) * (1.0 + uLight.y * (0.25 + dot(lin, VFX_LUMA)) * hot)), cover);
+}
 uniform vec4 uClipA;  // clip area: xy centre in host x and y, zw half width and half height (a circle's radius is z)
 uniform vec4 uClipB;  // x: width of the soft edge in host units, y: 1 keeps the outside, z: 0 no clip, 1 box, 2 circle, w: 1 with a mask
 uniform vec4 uClipUv; // the mask over the box: texture uv = xy + (place in the box, 0..1 along host x and y) * zw
@@ -310,7 +332,8 @@ void main() {
   float add = vAdd;
   a = pixelAlpha(a * vColor.a * vfxClip());
   if (a < 0.002) discard;
-  ${emit(target)}
+  // Light path: a ribbon (a bolt, a beam, a trail) burns hottest along its spine and keeps its colour on the flanks.
+  ${emit(target, '0.35 + 2.4 * pow(1.0 - min(v, 1.0), 3.0)')}
 }`;
 }
 
@@ -402,7 +425,8 @@ void main() {
   // Whole-screen layers stay smooth in pixel themes: a dithered screen tint is a grid of dots over the game.
   if (uC1.w > 0.0) a = pixelAlpha(a);
   if (a < 0.002) discard;
-  ${emit(target)}
+  // Light path: a layer over the whole screen (no size of its own) is a grade, not a light in the scene.
+  ${emit(target, 'uC1.w > 0.0 ? 1.0 : 0.0')}
 }`;
 }
 
@@ -449,7 +473,7 @@ void main() {
   float a = t.a * pixelAlpha(uTint.a * vfxClip());
   float add = 0.0;
   if (a < 0.002) discard;
-  ${emit(target)}
+  ${emit(target, '0.0')}
 }`;
 }
 
@@ -588,3 +612,84 @@ export function screenToPlane(viewProj: ArrayLike<number>, z: number, out: Float
   // The adjugate is the inverse times the determinant, so its w is the determinant over the plane point's clip w.
   if (a * (out[0] ?? 0) + b * (out[1] ?? 0) + c * (out[2] ?? 0) < 0) for (let k = 0; k < 9; k += 1) out[k] = -(out[k] ?? 0);
 }
+
+// ---------------------------------------------------------------- the light path's own passes (render/gl2)
+
+/** One triangle over the whole target; vSt runs 0..1 across it. */
+export const LIGHT_VERTEX = `#version 300 es
+precision highp float;
+out vec2 vSt;
+void main() {
+  vec2 p = vec2(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0);
+  vSt = p * 0.5 + 0.5;
+  gl_Position = vec4(p, 0.0, 1.0);
+}`;
+
+const LIGHT_HEAD = `#version 300 es
+precision highp float;
+in vec2 vSt;
+out vec4 vfxFrag;
+uniform sampler2D uTex;
+uniform vec2 uTexel; // one texel of uTex
+uniform vec4 uK;
+`;
+
+/**
+ * The passes that follow the light pass (see vfxLit), each over a whole target. All work on linear light.
+ * - `bright`: what is bright enough to bloom, at half size. uK.x: the threshold, uK.y: the width of the soft knee
+ *   above it. The colour is kept and only the part over the threshold passes; a single very hot texel is held down,
+ *   so it does not flicker as it moves.
+ * - `down`: half the size again, the middle counted most.
+ * - `up`: back up one size over a 3 x 3 tent, added to the level it lands on. uK.x: that level's weight.
+ * - `out`: the light and its bloom, onto the picture. uK.x: bloom strength, uK.y: where the shoulder begins, uK.z: 1
+ *   dithers, uK.w: the linear level the picture under the light is taken to have. Up to the shoulder the strongest
+ *   channel is left as it is; above it it bends toward 1 and never clips. The other channels keep their share of it,
+ *   so a light keeps its hue as it brightens, and only what is far over 1 loses colour toward white, as a hot light
+ *   does on film. The renderer does not have the picture under the light (it may be a page under a
+ *   see-through canvas), so the light is laid on that assumed level and what it adds there in display colour is
+ *   written, with no alpha, for a screen blend that leaves the target's alpha alone. Without the assumed level a
+ *   faint light would be written far too strong (display colour rises steeply from black) and every bloom would end
+ *   in a grey disc. A texel with no light is not drawn.
+ */
+export const LIGHT_FRAGMENTS = {
+  bright: `${LIGHT_HEAD}void main() {
+  vec3 c = 0.25 * (texture(uTex, vSt + uTexel * vec2(-0.5, -0.5)).rgb + texture(uTex, vSt + uTexel * vec2(0.5, -0.5)).rgb
+    + texture(uTex, vSt + uTexel * vec2(-0.5, 0.5)).rgb + texture(uTex, vSt + uTexel * vec2(0.5, 0.5)).rgb);
+  float peak = max(c.r, max(c.g, c.b));
+  float k = smoothstep(uK.x, uK.x + uK.y, peak);
+  vfxFrag = vec4(c * k * max(peak - uK.x * 0.5, 0.0) / max(peak, 0.0001) / (1.0 + 0.04 * peak), 1.0);
+}`,
+  down: `${LIGHT_HEAD}void main() {
+  vec3 c = texture(uTex, vSt).rgb * 0.28;
+  c += (texture(uTex, vSt + uTexel * vec2(-1.0, -1.0)).rgb + texture(uTex, vSt + uTexel * vec2(1.0, -1.0)).rgb
+    + texture(uTex, vSt + uTexel * vec2(-1.0, 1.0)).rgb + texture(uTex, vSt + uTexel * vec2(1.0, 1.0)).rgb) * 0.12;
+  c += (texture(uTex, vSt + uTexel * vec2(-2.0, 0.0)).rgb + texture(uTex, vSt + uTexel * vec2(2.0, 0.0)).rgb
+    + texture(uTex, vSt + uTexel * vec2(0.0, -2.0)).rgb + texture(uTex, vSt + uTexel * vec2(0.0, 2.0)).rgb) * 0.06;
+  vfxFrag = vec4(c, 1.0);
+}`,
+  up: `${LIGHT_HEAD}void main() {
+  vec3 c = texture(uTex, vSt).rgb * 4.0;
+  c += (texture(uTex, vSt + uTexel * vec2(-1.0, 0.0)).rgb + texture(uTex, vSt + uTexel * vec2(1.0, 0.0)).rgb
+    + texture(uTex, vSt + uTexel * vec2(0.0, -1.0)).rgb + texture(uTex, vSt + uTexel * vec2(0.0, 1.0)).rgb) * 2.0;
+  c += texture(uTex, vSt + uTexel * vec2(-1.0, -1.0)).rgb + texture(uTex, vSt + uTexel * vec2(1.0, -1.0)).rgb
+    + texture(uTex, vSt + uTexel * vec2(-1.0, 1.0)).rgb + texture(uTex, vSt + uTexel * vec2(1.0, 1.0)).rgb;
+  vfxFrag = vec4(c / 16.0 * uK.x, 1.0);
+}`,
+  out: `${LIGHT_HEAD}uniform sampler2D uBloom;
+float vfxRoll(float x, float k) { return x < k ? x : k + (1.0 - k) * (1.0 - exp(-(x - k) / (1.0 - k))); }
+float vfxGrain(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
+void main() {
+  vec3 c = max(texture(uTex, vSt).rgb, 0.0) + texture(uBloom, vSt).rgb * uK.x;
+  float peak = max(c.r, max(c.g, c.b));
+  if (peak < 0.00002) discard;
+  // The strongest channel is rolled off and the others follow it, so a light keeps its hue as it brightens; only what
+  // is far over 1 turns white.
+  float base = vfxRoll(uK.w, uK.y);
+  c = base + mix(c / peak, vec3(1.0), smoothstep(1.2, 7.0, peak)) * (vfxRoll(uK.w + peak, uK.y) - base);
+  // What a screen blend must be given so that the assumed level becomes this colour: full light is then white on any picture.
+  float under = pow(base, 1.0 / 2.2);
+  c = (pow(c, vec3(1.0 / 2.2)) - under) / (1.0 - under);
+  if (uK.z > 0.5) c = max(c + (vfxGrain(gl_FragCoord.xy) + vfxGrain(gl_FragCoord.xy + 71.3) - 1.0) / 255.0, 0.0);
+  vfxFrag = vec4(c, 0.0);
+}`,
+} as const;

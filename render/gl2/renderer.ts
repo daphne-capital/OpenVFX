@@ -6,7 +6,7 @@
 import type { Art, ClipArea, DrawItem, Frame, ShapeItem, TextItem } from '../../core/frame.ts';
 import {
   MARK_FLOATS, RIBBON_FLOATS, blendDefine, clipUniforms, marksFragment, marksVertex, pictureSize, pictureUv, programKey, quadVertex,
-  ribbonFragment, ribbonVertex, screenToPlane, shapeFragment, textFragment, warpFragment, withDefine,
+  ribbonFragment, ribbonVertex, screenToPlane, shapeFragment, textFragment, warpFragment, withDefine, LIGHT_FRAGMENTS, LIGHT_VERTEX,
 } from '../../core/glsl.ts';
 import type { ProgramUse, WarmReport } from '../../core/glsl.ts';
 import type { Picture } from '../../core/types.ts';
@@ -28,6 +28,17 @@ export interface DrawOptions {
   scene?: WebGLTexture | null;
   /** Save and restore the GL state this renderer touches. Set when drawing inside another engine's frame. */
   isolate?: boolean;
+  /**
+   * The light path: how hard light burns, 0 (the default, and anything not above 0) to 2. Off, a frame is drawn
+   * exactly as it always was. On, every item is drawn twice: its body as always but without its light share, and that
+   * share alone into a linear half-float target the size of this one, lifted above 1.0 where it is bright (a ribbon's
+   * spine most). That target is then bloomed, rolled off toward white and screened over the picture, so a bolt or a
+   * flash gets a white-hot middle, coloured flanks and a halo, over a game's picture and on a see-through canvas
+   * alike. Text and layers over the whole screen are not lit; multiply and screen blends and warps are drawn as
+   * always and neither hide the light nor bloom. 1 is the look it was tuned for. A context that cannot draw to a
+   * half-float target, or a frame with nothing to light, is drawn the usual way (see Gl2Renderer.lit).
+   */
+  hdr?: number;
 }
 
 export interface Gl2Renderer {
@@ -46,12 +57,24 @@ export interface Gl2Renderer {
    * can go on calling draw() with an empty frame until it is 0.
    */
   warm(programs: Iterable<ProgramUse>): Promise<WarmReport>;
-  /** Shader programs built so far (those still being built by a warm-up are not counted). */
+  /**
+   * Build the light path's own four programs now (DrawOptions.hdr), where a host mounts, in place of in the first
+   * lit draw. They are small and built on the spot. False when this context cannot draw to a half-float target or
+   * the programs would not build: frames are then drawn the usual way whatever `hdr` says. The next draw() gives the
+   * four their first draw, over empty targets of that draw's size, which leaves the picture as it is.
+   */
+  prepareHdr(): boolean;
+  /** Shader programs built so far (those still being built by a warm-up are not counted). The light path's four count once built. */
   readonly programs: number;
-  /** Warmed programs that have not drawn yet. Each draw() gives one of them its first draw. */
+  /**
+   * Warmed programs that have not drawn yet. Each draw() gives one of them its first draw. The light path's four
+   * count until the first draw() after they were built, which draws all of them.
+   */
   readonly unprimed: number;
-  /** Draw calls made by the last draw. */
+  /** Draw calls made by the last draw: with the light path, both passes over the items and the passes that follow. */
   readonly calls: number;
+  /** True when the last draw went through the light path (DrawOptions.hdr above 0, a float target, something to light). */
+  readonly lit: boolean;
   dispose(): void;
 }
 
@@ -65,7 +88,39 @@ interface Program {
   clip: ClipArea | null | undefined; clipPass: number; maskUnit: boolean;
   /** Something has been drawn with it: the driver has done what it leaves for a program's first draw. */
   drawn: boolean;
+  /** What uLight holds: the pass and the gain (0, 0 in a program the light path never drew with). */
+  light: [number, number];
 }
+
+/** A half-float target of the light path. */
+interface LightTarget { fbo: WebGLFramebuffer; texture: WebGLTexture; width: number; height: number }
+/** One of the light path's own programs, with the uniforms it has been asked for. */
+interface LightProgram {
+  program: WebGLProgram; tex: WebGLUniformLocation | null; texel: WebGLUniformLocation | null; k: WebGLUniformLocation | null;
+  /** The `out` program's second texture. */
+  bloom: WebGLUniformLocation | null;
+}
+/** What the light path keeps: its four programs, the layer the light is drawn into and the bloom's smaller targets. */
+interface LightPass {
+  bright: LightProgram; down: LightProgram; up: LightProgram; out: LightProgram;
+  vao: WebGLVertexArrayObject | null;
+  layer: LightTarget | null; chain: LightTarget[];
+  /** The four have drawn once. */
+  drawn: boolean;
+}
+/** The light path's own programs. */
+const LIGHT_PROGRAMS = 4;
+/** Bloom levels, each half the size of the one before, the first half the size of the picture. */
+const LIGHT_LEVELS = 6;
+/** At `hdr` 1: the emissive gain, the bloom's strength, the linear value over which a texel blooms and the width of the knee above it, where the roll-off begins. */
+const LIGHT_GAIN = 3;
+const LIGHT_BLOOM = 0.5;
+const LIGHT_THRESHOLD = 1;
+const LIGHT_KNEE = 1.2;
+const LIGHT_SHOULDER = 0.62;
+/** The linear level the picture under the light is taken to have (a dark scene): see LIGHT_FRAGMENTS.out. */
+const LIGHT_UNDER = 0.04;
+const NO_COLOUR = new Float32Array(4);
 
 /** A program's two sources and the attributes bound to its first locations. */
 type Recipe = readonly [vs: string, fs: string, attribs: readonly string[]];
@@ -158,7 +213,7 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
       if (gl.getProgramParameter(p.program, gl.LINK_STATUS)) {
         result = {
           program: p.program, uniforms: new Map(), pass: -1, style: [NaN, NaN, NaN, NaN], ink: [NaN, NaN, NaN],
-          clip: undefined, clipPass: -1, maskUnit: false, drawn: false,
+          clip: undefined, clipPass: -1, maskUnit: false, drawn: false, light: [0, 0],
         };
       } else if (!gl.isContextLost()) {
         // A program does not link when one of its shaders did not compile: say which, with the compiler's own words.
@@ -418,6 +473,9 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
   let pass = 0;
   /** The blend factors set now (see blendOf). */
   let blendNow = 0;
+  /** What the item programs' uLight is given now: 0 the usual output, 1 the light path's body pass, 2 its light pass; and the gain. */
+  let lightPass = 0;
+  let lightGain = 0;
   const clipValues = new Float32Array(12);
   const planeValues = new Float32Array(9);
   const uvValues = new Float32Array(4);
@@ -492,11 +550,18 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
       k[0] = ink[0]; k[1] = ink[1]; k[2] = ink[2];
       gl.uniform4f(loc(p, 'uInk'), ink[0], ink[1], ink[2], 1);
     }
+    // A program the light path never drew with holds zeros, the usual output, and is never sent anything here.
+    const l = p.light;
+    if (l[0] !== lightPass || l[1] !== lightGain) {
+      l[0] = lightPass; l[1] = lightGain;
+      gl.uniform4f(loc(p, 'uLight'), lightPass, lightGain, 0, 0);
+    }
   };
 
   const drawShape = (item: ShapeItem, frame: Frame, o: DrawOptions): void => {
     const warp = item.def.warp === true;
-    if (warp && !o.scene) return;
+    // A warp redraws the picture: it is no part of the light.
+    if (warp && (!o.scene || lightPass === 2)) return;
     const p = compile({ kind: 'shape', shape: item.def, blend: item.blend });
     if (!p) return;
     useProgram(p, frame, o, item.art);
@@ -608,11 +673,209 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
     if (blend !== 0) gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   };
 
+  // ---------------------------------------------------------------- the light path (DrawOptions.hdr)
+
+  /** The light path's programs and targets. undefined: not asked for yet. null: this context cannot have it. */
+  let light: LightPass | null | undefined;
+  let lit = false;
+
+  const lightProgram = (fs: string): LightProgram | null => {
+    const make = (type: number, source: string): WebGLShader | null => {
+      const shader = gl.createShader(type);
+      if (!shader) return null;
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      return shader;
+    };
+    const v = make(gl.VERTEX_SHADER, LIGHT_VERTEX);
+    const f = make(gl.FRAGMENT_SHADER, fs);
+    const program = v && f ? gl.createProgram() : null;
+    if (program && v && f) {
+      gl.attachShader(program, v);
+      gl.attachShader(program, f);
+      gl.linkProgram(program);
+    }
+    const ok = program !== null && (gl.getProgramParameter(program, gl.LINK_STATUS) as boolean);
+    if (program && !ok && !gl.isContextLost()) {
+      console.warn(`OpenVFX: the light path is off, one of its programs did not build:\n${(f && gl.getShaderInfoLog(f)) || gl.getProgramInfoLog(program) || ''}`);
+    }
+    if (v) gl.deleteShader(v);
+    if (f) gl.deleteShader(f);
+    if (!program || !ok) {
+      if (program) gl.deleteProgram(program);
+      return null;
+    }
+    return {
+      program, tex: gl.getUniformLocation(program, 'uTex'), texel: gl.getUniformLocation(program, 'uTexel'),
+      k: gl.getUniformLocation(program, 'uK'), bloom: gl.getUniformLocation(program, 'uBloom'),
+    };
+  };
+
+  /** The light path, built the first time it is asked for. No binding is touched. */
+  const lightOf = (): LightPass | null => {
+    if (light !== undefined) return light;
+    // A lost context can build nothing, and is not the reason to give the light path up for good.
+    if (gl.isContextLost()) return null;
+    // WebGL2 can sample a half-float texture but draws into one only with one of these.
+    if (!gl.getExtension('EXT_color_buffer_float') && !gl.getExtension('EXT_color_buffer_half_float')) return (light = null);
+    const built = [lightProgram(LIGHT_FRAGMENTS.bright), lightProgram(LIGHT_FRAGMENTS.down), lightProgram(LIGHT_FRAGMENTS.up), lightProgram(LIGHT_FRAGMENTS.out)];
+    const [bright, down, up, out] = built;
+    if (!bright || !down || !up || !out) {
+      for (const p of built) if (p) gl.deleteProgram(p.program);
+      return gl.isContextLost() ? null : (light = null);
+    }
+    return (light = { bright, down, up, out, vao: gl.createVertexArray(), layer: null, chain: [], drawn: false });
+  };
+
+  const freeTargets = (l: LightPass): void => {
+    for (const t of l.layer ? [l.layer, ...l.chain] : l.chain) {
+      gl.deleteFramebuffer(t.fbo);
+      gl.deleteTexture(t.texture);
+    }
+    l.layer = null;
+    l.chain.length = 0;
+  };
+
+  /** A half-float target. It leaves its texture bound on the active unit and itself as the framebuffer. */
+  const lightTarget = (width: number, height: number): LightTarget | null => {
+    const texture = gl.createTexture();
+    const fbo = gl.createFramebuffer();
+    if (texture && fbo) {
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, width, height, 0, gl.RGBA, gl.HALF_FLOAT, null);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
+      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE) return { fbo, texture, width, height };
+    }
+    if (texture) gl.deleteTexture(texture);
+    if (fbo) gl.deleteFramebuffer(fbo);
+    return null;
+  };
+
+  /**
+   * The targets for a picture of this size: the layer the light is drawn into, and the bloom's, each half the one
+   * before. Kept until the size changes. False when one cannot be made; the frame is then drawn the usual way, and
+   * unless the context was lost the light path is given up, so that it is not tried again every frame.
+   */
+  const fitTargets = (l: LightPass, width: number, height: number): boolean => {
+    if (l.layer && l.layer.width === width && l.layer.height === height) return true;
+    freeTargets(l);
+    l.layer = lightTarget(width, height);
+    for (let i = 0, w = width, h = height; l.layer && i < LIGHT_LEVELS; i += 1) {
+      w = Math.max(1, w >> 1);
+      h = Math.max(1, h >> 1);
+      const t = lightTarget(w, h);
+      if (!t) {
+        freeTargets(l);
+        break;
+      }
+      l.chain.push(t);
+      if (Math.min(w, h) <= 2) break;
+    }
+    if (l.layer) return true;
+    if (!gl.isContextLost()) {
+      console.warn('OpenVFX: the light path is off, this context would not draw to a half-float target.');
+      disposeLight();
+      light = null;
+    }
+    return false;
+  };
+
+  const disposeLight = (): void => {
+    if (!light) return;
+    freeTargets(light);
+    for (const p of [light.bright, light.down, light.up, light.out]) gl.deleteProgram(p.program);
+    gl.deleteVertexArray(light.vao);
+  };
+
+  /** True when a frame holds something the light path lights: a mark, a ribbon or a shape of its own size, in the usual blend. */
+  const hasLight = (frame: Frame): boolean => {
+    for (const item of frame.items) {
+      if (blendOf(item) !== 0 || item.kind === 'text') continue;
+      if (item.kind !== 'shape' || (!item.screen && item.def.warp !== true)) return true;
+    }
+    return false;
+  };
+
+  /**
+   * What follows the light pass: the bright part of the layer goes down the chain of smaller targets and back up,
+   * each level added to the one above (a wide soft light under a tight bright one), and the layer with that bloom is
+   * screened over the picture in `to`, whose alpha is left alone: on a see-through canvas the light is then added to
+   * the page under it, as an item's light share always was.
+   */
+  const bloom = (l: LightPass, layer: LightTarget, o: DrawOptions, amount: number, to: { draw: WebGLFramebuffer | null; read: WebGLFramebuffer | null; viewport: Int32Array }): void => {
+    const run = (p: LightProgram, target: LightTarget, from: LightTarget, k0: number, k1: number): void => {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, target.fbo);
+      gl.viewport(0, 0, target.width, target.height);
+      gl.useProgram(p.program);
+      gl.bindTexture(gl.TEXTURE_2D, from.texture);
+      gl.uniform1i(p.tex, 0);
+      gl.uniform2f(p.texel, 1 / from.width, 1 / from.height);
+      gl.uniform4f(p.k, k0, k1, 0, 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      calls += 1;
+    };
+    const chain = l.chain;
+    const first = chain[0];
+    gl.bindVertexArray(l.vao);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.disable(gl.BLEND);
+    if (first) {
+      run(l.bright, first, layer, LIGHT_THRESHOLD, LIGHT_KNEE);
+      for (let i = 1; i < chain.length; i += 1) {
+        const a = chain[i - 1];
+        const b = chain[i];
+        if (a && b) run(l.down, b, a, 0, 0);
+      }
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE);
+      for (let i = chain.length - 1; i > 0; i -= 1) {
+        const a = chain[i];
+        const b = chain[i - 1];
+        if (a && b) run(l.up, b, a, 0.85, 0);
+      }
+    }
+    gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, to.draw);
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, to.read);
+    gl.viewport(to.viewport[0] ?? 0, to.viewport[1] ?? 0, to.viewport[2] ?? o.width, to.viewport[3] ?? o.height);
+    gl.enable(gl.BLEND);
+    gl.blendFuncSeparate(gl.ONE_MINUS_DST_COLOR, gl.ONE, gl.ZERO, gl.ONE);
+    gl.useProgram(l.out.program);
+    if (savedUnit1 === undefined && o.isolate) {
+      gl.activeTexture(gl.TEXTURE1);
+      savedUnit1 = gl.getParameter(gl.TEXTURE_BINDING_2D) as WebGLTexture | null;
+    }
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, first ? first.texture : layer.texture);
+    gl.uniform1i(l.out.bloom, 1);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, layer.texture);
+    gl.uniform1i(l.out.tex, 0);
+    gl.uniform2f(l.out.texel, 1 / layer.width, 1 / layer.height);
+    gl.uniform4f(l.out.k, first ? LIGHT_BLOOM * amount : 0, LIGHT_SHOULDER, 1, LIGHT_UNDER);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    calls += 1;
+    // Neither target may stay bound where a later draw into it could read it.
+    gl.bindTexture(gl.TEXTURE_2D, null);
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, null);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    blendNow = 0;
+  };
+
   const draw = (frame: Frame, o: DrawOptions): void => {
     calls = 0;
+    lit = false;
     if (disposed) return;
     pass += 1;
-    if (frame.items.length === 0 && unprimed.length === 0) return;
+    // The light path's own programs, built ahead (prepareHdr), take their first draw in the next draw of any frame.
+    const unlit = light !== undefined && light !== null && !light.drawn;
+    if (frame.items.length === 0 && unprimed.length === 0 && !unlit) return;
     const saved = o.isolate
       ? {
           program: gl.getParameter(gl.CURRENT_PROGRAM) as WebGLProgram | null,
@@ -632,6 +895,25 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
       gl.activeTexture(gl.TEXTURE0);
       savedTexture = gl.getParameter(gl.TEXTURE_BINDING_2D) as WebGLTexture | null;
     }
+    // The light path, decided before anything is drawn: the target this draw was given is where its light ends up.
+    const amount = o.hdr !== undefined && o.hdr > 0 ? Math.min(2, o.hdr) : 0;
+    const wanted = amount > 0 && hasLight(frame);
+    let l = wanted || unlit ? lightOf() : null;
+    let to: { draw: WebGLFramebuffer | null; read: WebGLFramebuffer | null; viewport: Int32Array } | null = null;
+    if (l) {
+      to = {
+        draw: gl.getParameter(gl.DRAW_FRAMEBUFFER_BINDING) as WebGLFramebuffer | null,
+        read: gl.getParameter(gl.READ_FRAMEBUFFER_BINDING) as WebGLFramebuffer | null,
+        viewport: gl.getParameter(gl.VIEWPORT) as Int32Array,
+      };
+      gl.activeTexture(gl.TEXTURE0);
+      if (!fitTargets(l, Math.max(1, Math.round(o.width)), Math.max(1, Math.round(o.height)))) l = null;
+      gl.bindTexture(gl.TEXTURE_2D, null);
+      gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, to.draw);
+      gl.bindFramebuffer(gl.READ_FRAMEBUFFER, to.read);
+    }
+    const layer = l ? l.layer : null;
+    lit = wanted && layer !== null;
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     blendNow = 0;
@@ -647,7 +929,50 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
       gl.bindBuffer(gl.ARRAY_BUFFER, ribbonBuffer);
       gl.bufferData(gl.ARRAY_BUFFER, frame.verts.subarray(0, frame.vertCount * RIBBON_FLOATS), gl.DYNAMIC_DRAW);
     }
+    // Lit, the items are drawn twice: here as always but without their light share, then that share alone below.
+    lightPass = lit ? 1 : 0;
+    lightGain = lit ? LIGHT_GAIN * amount : 0;
+    drawItems(frame, o);
+    if (l && layer && to) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, layer.fbo);
+      gl.viewport(0, 0, layer.width, layer.height);
+      gl.clearBufferfv(gl.COLOR, 0, NO_COLOUR);
+      if (lit) {
+        lightPass = 2;
+        drawItems(frame, o);
+      }
+      bloom(l, layer, o, amount, to);
+      l.drawn = true;
+    }
+    lightPass = 0;
+    lightGain = 0;
+    if (unprimed.length > 0) prime(frame.markCount, frame.vertCount);
+    gl.bindVertexArray(null);
+    gl.bindBuffer(gl.ARRAY_BUFFER, null);
+    if (saved) {
+      if (savedUnit1 !== undefined) {
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, savedUnit1);
+        gl.activeTexture(gl.TEXTURE0);
+      }
+      gl.useProgram(saved.program);
+      gl.bindVertexArray(saved.vao);
+      gl.bindBuffer(gl.ARRAY_BUFFER, saved.buffer);
+      gl.bindTexture(gl.TEXTURE_2D, savedTexture);
+      gl.activeTexture(saved.unit);
+      gl.blendFuncSeparate(saved.src, saved.dst, saved.srcA, saved.dstA);
+      if (!saved.blend) gl.disable(gl.BLEND);
+      if (saved.depth) gl.enable(gl.DEPTH_TEST);
+      if (saved.cull) gl.enable(gl.CULL_FACE);
+      if (saved.scissor) gl.enable(gl.SCISSOR_TEST);
+    }
+  };
+
+  /** Every item of the frame, in order, into the target bound now, in the pass `lightPass` says. */
+  const drawItems = (frame: Frame, o: DrawOptions): void => {
     for (const item of frame.items) {
+      // A multiply or a screen blend works on the picture under it: it is no light, and it hides none.
+      if (lightPass === 2 && blendOf(item) !== 0) continue;
       if (item.kind === 'marks') {
         const p = compile({ kind: 'marks', blend: item.blend });
         if (!p) continue;
@@ -685,46 +1010,30 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       blendNow = 0;
     }
-    if (unprimed.length > 0) prime(frame.markCount, frame.vertCount);
-    gl.bindVertexArray(null);
-    gl.bindBuffer(gl.ARRAY_BUFFER, null);
-    if (saved) {
-      if (savedUnit1 !== undefined) {
-        gl.activeTexture(gl.TEXTURE1);
-        gl.bindTexture(gl.TEXTURE_2D, savedUnit1);
-        gl.activeTexture(gl.TEXTURE0);
-      }
-      gl.useProgram(saved.program);
-      gl.bindVertexArray(saved.vao);
-      gl.bindBuffer(gl.ARRAY_BUFFER, saved.buffer);
-      gl.bindTexture(gl.TEXTURE_2D, savedTexture);
-      gl.activeTexture(saved.unit);
-      gl.blendFuncSeparate(saved.src, saved.dst, saved.srcA, saved.dstA);
-      if (!saved.blend) gl.disable(gl.BLEND);
-      if (saved.depth) gl.enable(gl.DEPTH_TEST);
-      if (saved.cull) gl.enable(gl.CULL_FACE);
-      if (saved.scissor) gl.enable(gl.SCISSOR_TEST);
-    }
   };
 
   return {
     draw,
     warm,
+    prepareHdr: () => !disposed && lightOf() !== null,
     get programs() {
-      let n = 0;
+      let n = light ? LIGHT_PROGRAMS : 0;
       for (const p of programs.values()) if (p) n += 1;
       return n;
     },
     get unprimed() {
-      let n = 0;
+      let n = light && !light.drawn ? LIGHT_PROGRAMS : 0;
       for (const u of unprimed) if (!u.program.drawn) n += 1;
       return n;
     },
     get calls() { return calls; },
+    get lit() { return lit; },
     dispose() {
       if (disposed) return;
       disposed = true;
       unprimed.length = 0;
+      disposeLight();
+      light = null;
       for (const p of pending.values()) {
         if (p.v) gl.deleteShader(p.v);
         if (p.f) gl.deleteShader(p.f);
