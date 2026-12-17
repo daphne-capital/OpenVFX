@@ -9,7 +9,7 @@ import { Frame, Place } from './frame.ts';
 import type { Art, ClipArea } from './frame.ts';
 import type { FlashClock, Layer, Run, Timed } from './layers.ts';
 import { Builder } from './layers.ts';
-import { profileFallback, profileOptions } from './profile.ts';
+import { profileFallback, profileOptions, warnProfile } from './profile.ts';
 import { checkParams, clipArea, dot, finite, floorIn, isElement, keepsSims, needsBuild, notElement, resolveLook, resolveParams, resolveStyle, restyled, sharedChain, view2d } from './resolve.ts';
 import { hash } from './rng.ts';
 import { styledLook, styledTheme } from './style.ts';
@@ -491,8 +491,10 @@ class System {
   private readonly ticked: boolean[] = [];
   private readonly order: Inst[] = [];
 
-  constructor(options: VfxOptions) {
+  constructor(options: VfxOptions, givenProfile?: VfxOptions['profile']) {
     this.options = options;
+    if (givenProfile !== undefined) warnProfile(givenProfile, options.profile, message => this.warn(message));
+    if (options.profile?.ambient) this.frameData.ambient = options.profile.ambient;
     for (const def of options.effects) {
       this.effects.set(def.id, def);
       for (const event of def.events) if (!this.answers.has(event)) this.answers.set(event, def);
@@ -919,8 +921,8 @@ export function createVfx(options: VfxOptions): VfxPlayer & Required<Pick<Vfx, '
   // JavaScript callers do not get the TypeScript check on the two required options.
   if (options?.theme?.roles == null) throw new TypeError('OpenVFX createVfx needs a theme object. With script tags use theme: OpenVFX.neon.');
   if (options.effects == null) throw new TypeError('OpenVFX createVfx needs an effects list. With script tags use effects: OpenVFX.EFFECTS.');
-  const sys = new System(profileOptions(options));
-  if (sys.options.profile?.ambient) sys.frameData.ambient = sys.options.profile.ambient;
+  const game = profileOptions(options);
+  const sys = new System(game, options.profile);
   const plays = { play: (effect: string | EffectDef, o?: PlayOptions) => sys.play(effect, o), cue: (event: string, o?: PlayOptions) => sys.cue(event, o) };
   return {
     play: (effect, o) => sys.play(effect, o),

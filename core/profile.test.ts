@@ -148,6 +148,38 @@ test('size and quality multiply the global budget without changing the unit; sma
   assert.deepEqual(draw(plain, { profile: { quality: 'low' }, density: 0 }).frame, draw(plain, { density: 0 }).frame);
 });
 
+test('invalid profile values warn once per field and fall back without mutating the caller', () => {
+  const bad = Object.freeze({ view: 'TOP', look: 'photo', quality: 'ultra', size: 'medium', backdrop: 'grey', ambient: 'red', hideCues: 'yes' });
+  const messages: string[] = [];
+  const profile = bad as unknown as VfxOptions['profile'];
+  const { vfx, frame, handle } = draw(impact, { profile, on: { warn: m => messages.push(m) } });
+  assert.deepEqual(frame, draw(impact).frame);
+  assert.deepEqual(vfx.options.profile, {});
+  handle.style({ gravity: 1 });
+  vfx.play(impact.id);
+  vfx.setTime(0.1);
+  vfx.frame();
+  assert.equal(messages.length, Object.keys(bad).length);
+  for (const [field, value] of Object.entries(bad)) {
+    assert.equal(messages.filter(m => m.includes(`profile.${field}`) && m.includes(value)).length, 1);
+  }
+});
+
+test('size needs a known class or positive finite pixels; other valid defaults survive fallback', () => {
+  assert.equal(sizeClass(undefined), 'normal');
+  assert.equal(sizeClass(0.1), 'tiny');
+  for (const size of [0, -3, NaN, Infinity, -Infinity, 'medium', null] as const) {
+    const profile = { size, view: 'top', quality: 'mid' } as unknown as NonNullable<VfxOptions['profile']>;
+    assert.equal(sizeClass(profile.size), 'normal');
+    const warnings: string[] = [];
+    const { vfx, frame } = draw(tagged, { profile, on: { warn: m => warnings.push(m) } });
+    assert.deepEqual(vfx.options.profile, { view: 'top', quality: 'mid' });
+    assert.deepEqual(frame, draw(tagged, { profile: { view: 'top', quality: 'mid' } }).frame);
+    assert.equal(warnings.length, 1);
+    assert.ok(warnings[0]!.includes('profile.size') && warnings[0]!.includes(String(size)));
+  }
+});
+
 test('backdrop resolves before theme colours; auto waits for the host, and ambient reaches the frame without a recolour', () => {
   const profile = Object.freeze({ backdrop: 'light', ambient: '#aBcDEF' } as const);
   const { vfx, frame } = draw(hit, { profile });
@@ -159,7 +191,10 @@ test('backdrop resolves before theme colours; auto waits for the host, and ambie
   vfx.setOptions({ density: 0.6 });
   assert.equal(vfx.options.profile?.ambient, profile.ambient);
   assert.equal(vfx.frame().ambient, profile.ambient);
-  const automatic = draw(hit, { profile: { backdrop: 'auto', ambient: '#abc' } });
+  const messages: string[] = [];
+  const automatic = draw(hit, { profile: { backdrop: 'auto', ambient: '#abc' }, on: { warn: m => messages.push(m) } });
+  assert.equal(messages.length, 1);
+  assert.match(messages[0]!, /profile\.ambient.*#abc/);
   assert.equal(automatic.vfx.options.profile?.backdrop, 'auto');
   assert.deepEqual(automatic.frame, draw(hit).frame);
   assert.deepEqual(draw(hit, { profile: { backdrop: 'dark' } }).frame, draw(hit).frame);

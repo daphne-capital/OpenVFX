@@ -5,17 +5,29 @@ import type { LayerUse } from './layers.ts';
 import type { Style } from './style.ts';
 import type { EffectDef, PartStyle, Styling, VfxOptions } from './types.ts';
 
+const sizes: readonly SizeClass[] = ['tiny', 'small', 'normal', 'large', 'huge'];
+function validSize(size: Profile['size']): size is SizeClass | number {
+  return typeof size === 'number' ? Number.isFinite(size) && size > 0 : size !== undefined && sizes.includes(size);
+}
+
 /** On-screen pixels per effect unit, independent of the host's world units and the scale of a particular play. */
 export function sizeClass(size: Profile['size']): SizeClass {
-  if (typeof size !== 'number') return size ?? 'normal';
-  if (!Number.isFinite(size) || size < 0) return 'normal';
+  if (!validSize(size)) return 'normal';
+  if (typeof size !== 'number') return size;
   return size < 12 ? 'tiny' : size < 32 ? 'small' : size < 80 ? 'normal' : size < 160 ? 'large' : 'huge';
 }
 
 /** Fill only missing player options. Keep the caller's profile intact, including 'auto' for a host that can sample. */
 export function profileOptions(options: VfxOptions): VfxOptions {
-  if (!options.profile) return options;
+  if (options.profile === undefined) return options;
+  if (!options.profile || typeof options.profile !== 'object' || Array.isArray(options.profile)) return { ...options, profile: undefined };
   const profile = { ...options.profile };
+  if (profile.view !== undefined && !['side', 'top', 'iso', '3d'].includes(profile.view)) delete profile.view;
+  if (profile.look !== undefined && !['game', 'real'].includes(profile.look)) delete profile.look;
+  if (profile.size !== undefined && !validSize(profile.size)) delete profile.size;
+  if (profile.quality !== undefined && !['low', 'mid', 'high'].includes(profile.quality)) delete profile.quality;
+  if (profile.backdrop !== undefined && !['auto', 'dark', 'light'].includes(profile.backdrop)) delete profile.backdrop;
+  if (profile.hideCues !== undefined && typeof profile.hideCues !== 'boolean') delete profile.hideCues;
   if (profile.ambient !== undefined && (typeof profile.ambient !== 'string' || !/^#[0-9a-f]{6}$/i.test(profile.ambient))) delete profile.ambient;
   const game = { ...options, profile };
   if (profile.view === 'iso') game.groundSquash ??= 0.5;
@@ -31,6 +43,19 @@ export function profileOptions(options: VfxOptions): VfxOptions {
     game.density = detail * quality;
   }
   return game;
+}
+
+/** Report rejected input once, at player creation. Shader warm-up can resolve options without warning again. */
+export function warnProfile(given: Profile, resolved: Profile | undefined, warn: (message: string) => void): void {
+  if (!resolved) {
+    warn('OpenVFX: profile must be an object. Using the defaults.');
+    return;
+  }
+  for (const [field, value] of Object.entries(given)) {
+    if (value === undefined || Object.hasOwn(resolved, field)) continue;
+    const shown = value !== null && typeof value === 'object' ? 'an object' : String(value);
+    warn(`OpenVFX: invalid profile.${field} value "${shown}". Using the default.`);
+  }
 }
 
 /** Lay part switches under the game's styles. Gravity and saturation multiply in mergeStyles: even an explicit 1

@@ -122,6 +122,8 @@ fx.play('impact.hit-spark', { x, y, parts: { ring: { off: false } } });
 ```
 
 All fields of `Profile` (`core/context.ts`) are optional. `core/profile.ts` maps them to player and style defaults.
+An invalid field value warns once through `on.warn` (otherwise `console.warn`) and falls back as if omitted.
+The other fields still apply. Numeric sizes must be positive and finite.
 
 - `view: 'side'` keeps the usual motion and ground projection. `'top'` sets `gravity: 0` (also `io.gravity` in
   simulations) and `groundSquash: 1`. Sprite launches closer to vertical than horizontal spread in all directions
