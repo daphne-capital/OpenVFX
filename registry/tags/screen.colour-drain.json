@@ -122,5 +122,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:33.166Z",
     "src": "24dd8594cf230a3cc4b2f0ae8ed2ade003ba33a4e015f723c5c8b773128fce98"
-  }
+  },
+  "learned": [
+    "color draining to grey flicker"
+  ]
 }
