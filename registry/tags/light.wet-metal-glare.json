@@ -23,5 +23,70 @@
   "at": "2026-12-17T01:13:27.450Z",
   "passes": 1,
   "note": "split: metal is surface; sheen, droplets and flare remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "light sweeping across wet metal",
+        "rainy metal shine",
+        "wet steel highlight sweep",
+        "glint across water beaded metal",
+        "wet metallic surface flash",
+        "rain covered metal reflection",
+        "moving glare on damp steel"
+      ],
+      "c": [
+        "metallic shine sweep",
+        "shiny dropped object",
+        "glint on metal plate",
+        "rain bead reflections",
+        "polished metal sparkle",
+        "shifting steel highlight",
+        "shimmering wet surface",
+        "reflective item flash"
+      ],
+      "l": [
+        "loot item shine",
+        "rainy scene detail",
+        "metal surface lighting",
+        "treasure glimmer",
+        "object highlight"
+      ]
+    },
+    "variants": {
+      "copper": {
+        "e": [
+          "wet copper sunset glare",
+          "hammered copper reflection sweep"
+        ],
+        "c": [
+          "warm copper sheen",
+          "broad amber metal glint"
+        ]
+      },
+      "mist": {
+        "e": [
+          "condensation on cool steel",
+          "misty steel surface sheen"
+        ],
+        "c": [
+          "soft cold metal reflection",
+          "fine moisture glimmer"
+        ]
+      },
+      "glancing": {
+        "e": [
+          "angled flash across droplets",
+          "narrow wet metal glint"
+        ],
+        "c": [
+          "steep highlight sweep",
+          "large drop sparkle"
+        ]
+      }
+    },
+    "by": "look:gpt-6.1-terra",
+    "at": "2026-12-17T01:30:07.392Z",
+    "src": "3ba5a317153301b4267040ae91c8885d67e1a20cd37b0919442e3a81f61ae29b"
+  }
 }

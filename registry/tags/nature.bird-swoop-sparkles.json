@@ -26,5 +26,70 @@
   "note": "wake ribbon, star glimmers and dust motes remain",
   "flags": [
     "moving-matter:bird"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "sparkling swallow swoop",
+        "glittering bird dive",
+        "bird flying with star trail",
+        "magic bird swooping past",
+        "swallow trailing sparkles",
+        "bird dives leaving stardust",
+        "sparkle trail behind bird"
+      ],
+      "c": [
+        "glowing bird flight",
+        "bird arcs through air",
+        "magical swallow flight",
+        "twinkling bird trail",
+        "shimmering flying creature",
+        "bird flies over checkpoint",
+        "sparkling flight path",
+        "feathered reward cue"
+      ],
+      "l": [
+        "fantasy bird",
+        "checkpoint magic",
+        "reward animation",
+        "enchanted wildlife",
+        "fairy tale sky"
+      ]
+    },
+    "variants": {
+      "skimmer": {
+        "e": [
+          "blue swift skimming water",
+          "bird with blue water wake"
+        ],
+        "c": [
+          "low flying swift",
+          "blue sparkling wake"
+        ]
+      },
+      "sunbird": {
+        "e": [
+          "golden bird rising in sparks",
+          "gold bird reward swoop"
+        ],
+        "c": [
+          "bright climbing bird",
+          "large golden spark trail"
+        ]
+      },
+      "fairy": {
+        "e": [
+          "violet bird fairy dust glide",
+          "slow bird scattering purple dust"
+        ],
+        "c": [
+          "wide magical dust cloud",
+          "soft violet flight"
+        ]
+      }
+    },
+    "by": "look:gpt-6.1-terra",
+    "at": "2026-12-17T01:30:07.392Z",
+    "src": "803e5bab77e69475cce835bda6cf0c99bbd9f76f7f6ba275a1c2b9040ee918a7"
+  }
 }

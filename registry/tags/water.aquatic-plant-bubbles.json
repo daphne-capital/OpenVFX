@@ -27,5 +27,111 @@
   "note": "oxygen pearls, rising bubbles, fizz and pops remain",
   "flags": [
     "moving-matter:plant"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "swaying seaweed bubbles",
+        "underwater flora bubbles",
+        "bubbling kelp fronds",
+        "rising oxygen bubbles",
+        "aquarium plant bubbles",
+        "seabed plant air stream",
+        "bubbling water grass"
+      ],
+      "c": [
+        "underwater air stream",
+        "wobbling rising bubbles",
+        "swaying underwater kelp",
+        "marine plant air pearls",
+        "pond flora bubbling",
+        "submerged grass bubbles",
+        "seaweed oxygen stream",
+        "floating water bubbles",
+        "fish tank bubbles",
+        "breathing sea plant",
+        "ocean floor plant",
+        "aquatic foliage bubbles"
+      ],
+      "l": [
+        "underwater level ambiance",
+        "aquarium background prop",
+        "diving air refill",
+        "ocean floor scenery",
+        "pond habitat loop",
+        "peaceful underwater scene",
+        "oxygen refill spot",
+        "marine environment decor",
+        "submarine stage detail",
+        "relaxing fish tank",
+        "deep sea flora"
+      ]
+    },
+    "zh": {
+      "e": [
+        "水草吐泡泡",
+        "水生植物气泡",
+        "海底海草冒泡"
+      ],
+      "c": [
+        "鱼缸水草产氧",
+        "摇曳水草气泡流",
+        "水下植物氧气泡"
+      ],
+      "l": [
+        "海底场景装饰",
+        "水族箱背景",
+        "水下关卡氛围"
+      ]
+    },
+    "variants": {
+      "kelpForest": {
+        "e": [
+          "tall ocean kelp forest",
+          "current swaying kelp bubbles"
+        ],
+        "c": [
+          "large buoyant kelp bubbles",
+          "emerald sea kelp",
+          "deep ocean seaweed stream"
+        ]
+      },
+      "bioluminescent": {
+        "e": [
+          "bioluminescent underwater plant",
+          "glowing deep sea flora"
+        ],
+        "c": [
+          "abyssal glowing bubbles",
+          "neon cyan sea plant",
+          "luminous ocean plant pearls"
+        ]
+      },
+      "aquariumSprout": {
+        "e": [
+          "small aquarium sprout",
+          "freshwater tank plant bubbles"
+        ],
+        "c": [
+          "tiny pearling oxygen bubbles",
+          "planted tank greenery",
+          "compact pond sprout"
+        ]
+      },
+      "coralReef": {
+        "e": [
+          "coral reef sea fan",
+          "pink coral bubbles"
+        ],
+        "c": [
+          "tropical reef flora bubbles",
+          "warm golden reef bubbles",
+          "swaying sea fan coral"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-17T01:30:07.419Z",
+    "src": "45cb2e2f1adb9eabedef44e1443ae4ca9e731e5b6b6b225a1ff52e5bb555ae28"
+  }
 }
