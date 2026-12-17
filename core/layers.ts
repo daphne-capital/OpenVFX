@@ -2,7 +2,7 @@
 // run's age and seed, which is what makes effects seekable, testable and bakeable.
 import { at, clamp01, fall, lerp, maxOf, pick, TAU } from './curve.ts';
 import type { Place, ShapeItem, TextItem } from './frame.ts';
-import { Frame } from './frame.ts';
+import { Frame, reducedLights } from './frame.ts';
 import { addOf, bounced, dressed, FLAT, flatFade, flatLevel, flatShape, FLIGHT, markShape, modsOf, NO_MODS, pictureMark, pictureOf, placed, SPRITE_SHAPES, uprightRot } from './part.ts';
 import type { Mods } from './part.ts';
 import { hash, hash01, noise1, Rng } from './rng.ts';
@@ -724,11 +724,12 @@ function lightLayer(spec: LightSpec, def: EffectDef, look: Look, m: Mods): Layer
       const pl = placed(run, false, false, m);
       const x = spec.pos?.[0] ?? 0;
       const y = spec.pos?.[1] ?? 0;
-      run.frame.lights.push({
+      const light = {
         x: pl.ox + pl.s * (pl.bxx * x + pl.byx * y), y: pl.oy + pl.s * (pl.bxy * x + pl.byy * y),
         z: pl.oz + pl.s * (pl.bxz * x + pl.byz * y), r: rgb[0], g: rgb[1], b: rgb[2], intensity, radius: spec.radius * pl.s,
-        ...(run.reduced ? { reduced: true } : {}),
-      });
+      };
+      if (run.reduced) reducedLights.add(light);
+      run.frame.lights.push(light);
     },
   };
 }

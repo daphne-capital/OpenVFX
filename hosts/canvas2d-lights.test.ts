@@ -51,7 +51,22 @@ test('the player supplies position, colour, reach and changing intensity, includ
   fx.play(strike, { reduced: true, x: 82, y: 54 });
   fx.update(0.1);
   assert.ok(fx.frame().lights.length, 'other hosts still receive the calm light');
+  assert.deepEqual(Reflect.ownKeys(fx.frame().lights[0]!), ['x', 'y', 'z', 'r', 'g', 'b', 'intensity', 'radius']);
   assert.equal(map(fx.frame().lights, player, view, 160, 96, true), undefined);
+});
+
+test('a reduced play does not light the scene or hide the lights of normal plays', () => {
+  const fx = createVfx(player);
+  fx.play(strike, { reduced: true, x: 22, y: 54 });
+  fx.play(strike, { x: 138, y: 54 });
+  fx.update(0.1);
+  const lights = fx.frame().lights;
+  assert.equal(lights.length, 2);
+  const saved = JSON.stringify(lights);
+  const field = map(lights, player, view, 160, 96, true)!;
+  assert.equal(field.data[4 * (11 * field.width + 5) + 3], 0);
+  assert.ok(field.data[4 * (11 * field.width + 34) + 3]! > 0);
+  assert.equal(JSON.stringify(lights), saved);
 });
 
 test('rotated, stretched lights have the right elliptical footprint; no stale lights on the next draw', () => {

@@ -1,6 +1,6 @@
 // Canvas 2D fallback for games where the bridge cannot acquire WebGL2. The player still owns timing,
 // placement and styling. This renderer reads the same Frame as the shader renderers.
-import { PICTURE_MARK } from '../../core/frame.ts';
+import { PICTURE_MARK, reducedLights } from '../../core/frame.ts';
 import type { ClipArea, DrawItem, Frame, LightItem, ShapeItem } from '../../core/frame.ts';
 import { MARK_FLOATS, pictureSize, RIBBON_FLOATS } from '../../core/glsl.ts';
 import { MARK_SHAPES } from '../../core/types.ts';
@@ -461,7 +461,7 @@ export function createLightMap(options: boolean | LightAmounts | undefined) {
     const length = width * height * 4;
     let started = false;
     for (const l of lights) {
-      if (l.reduced || !(l.radius > 0 && l.intensity > 0)) continue;
+      if (reducedLights.has(l) || !(l.radius > 0 && l.intensity > 0)) continue;
       // Bound the transformed disc, then step the inverse camera along each row. Also handles shear and reflections.
       const cx = a * l.x + c * l.y + view.e * sx, cy = b * l.x + d * l.y + view.f * sy;
       const rx = l.radius * Math.hypot(a, c), ry = l.radius * Math.hypot(b, d);
