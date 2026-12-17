@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/holy/thai-khmer.ts": "e688b317389b1c38fc1609f597d502306822b50145eab4b3ddb9c47e0d99288b",
+    "effects/holy/thai-khmer.ts": "06e3c45b74fd4ead786b33cd5dac3acaf7d4a4cb5fae932248699c5adee450e4",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "core": "6c72e12c8",
@@ -42,6 +42,7 @@
       "swift",
       "moon",
       "mini",
+      "brimGlint",
       "cableSurge"
     ],
     "variantReach": {
@@ -50,6 +51,7 @@
       "swift": 2.1,
       "moon": 1.904,
       "mini": 1.26,
+      "brimGlint": 2.415,
       "cableSurge": 1.793
     },
     "closest": {

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.underwater-core",
+  "search": {
+    "variants": {
+      "orangePulse": {
+        "e": [
+          "warm orange core pulsing inside",
+          "pulsing amber inner glow"
+        ],
+        "c": [
+          "orange heartbeat light"
+        ]
+      }
+    }
+  }
+}

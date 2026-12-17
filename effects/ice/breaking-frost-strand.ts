@@ -509,6 +509,14 @@ export default defineEffect({
       colors: ['#ff9429', '#b81d18', '#fff078'],
       params: { thickness: 0.15, curlTurns: 1.8, rise: 0.92, shards: 18, frostMist: 22 },
     },
+    twineSnap: {
+      about: 'A taut length of tan twine snaps and its loose fibres spring apart on both sides.',
+      colors: ['#d39b56', '#653c22', '#bc8045'],
+      params: { length: 3.4, thickness: 0.125, strands: 3, snapPoint: -0.16, curlTurns: 0.5, rise: 0.18, shards: 0, frostMist: 0 },
+      parts: { snapBurst: { off: true }, glints: { off: true } },
+      glow: 0,
+      speed: 1.45,
+    },
   },
   build(fx) {
     make(fx, false);

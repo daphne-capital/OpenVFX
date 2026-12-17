@@ -187,6 +187,20 @@ export default defineEffect({
       shapes: { mote: 'star', spark: 'star' },
       params: { size: 0.55, fadeTime: 1.0, motes: 16, rise: 1.1 },
     },
+    dustyBarefoot: {
+      about: 'A dark five-toed footprint fades as a low scattering of sandy dust lifts from the ground.',
+      colors: ['#51392c', '#281f1b', '#745442', '#453328'],
+      glow: 0,
+      blend: 'normal',
+      params: { size: 1.15, toes: 5, rune: 0, glow: 0.3, motes: 24, rise: 0.4, fadeTime: 1.85 },
+      parts: {
+        flash: { off: true },
+        ripple: { off: true },
+        sparks: { off: true },
+        light: { off: true },
+        motes: { colors: ['#aa825d', '#896443', '#b99872', '#bb986f'], size: 0.93, density: 1.65, alpha: 0.48 },
+      },
+    },
     sparkScatter: {
       about: 'A sharp footstep impact that scatters a wide shower of bright golden sparks across the floor.',
       colors: ['#ffb830', '#d9480f', '#fff7cc'],

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.warm-stone-massage-glow",
   "src": {
-    "effects/earth/warm-stone-massage-glow.ts": "22b6d89016b4d3607a932aab9325517b329434d4c76f320b98fe65cd306b313f"
+    "effects/earth/warm-stone-massage-glow.ts": "2d62a089a989a873a2f95c0cb0d585e79334b7b780088cfdc591165e65a4fe30"
   },
   "kind": "creep",
   "kind2": "glow",
@@ -161,6 +161,17 @@
         "c": [
           "cozy interior lighting",
           "warm golden light wash"
+        ]
+      },
+      "heatedStack": {
+        "e": [
+          "heated rocks stacked with shimmer",
+          "stacked hot stones",
+          "shimmering heated rock pile"
+        ],
+        "c": [
+          "sauna stones",
+          "heat rising from rocks"
         ]
       }
     },

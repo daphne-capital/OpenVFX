@@ -183,6 +183,12 @@ export default defineEffect({
       about: 'A fast, restless halo with three quick breaths, a tight bright line and a rush of dust, for a frenzied devotion.',
       colors: ['#ff7a2a', '#ff3d6a', '#ffe08a'], params: { breaths: 3, tighten: 0.35, motes: 32, sparkles: 9 }, pitch: 1.3,
     },
+    twinPulse: {
+      about: 'Two concentric halos of light brighten and draw in together, then swell and soften on each pulse.',
+      colors: ['#ffdd70', '#ffad39', '#fff6bb'], intensity: 2, volume: 0,
+      params: { radius: 1.6, crownHeight: 0.4, breaths: 2, tighten: 0.55, tilt: 0.6, thickness: 1.25, softness: 0.65, glow: 0.4, motes: 0, sparkles: 0 },
+      parts: { halo: { opacity: 0.75 }, line: { size: 1.48, brightness: 1.6 } },
+    },
     skyPulse: {
       about: 'A sky-blue circle of light expands and contracts in a slow, steady rhythm overhead.',
       colors: ['#71dcff', '#348cff', '#c6f5ff'], speed: 0.8, intensity: 1.6, volume: 0,

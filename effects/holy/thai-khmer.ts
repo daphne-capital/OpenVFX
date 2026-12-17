@@ -66,6 +66,17 @@ export default defineEffect({
       about: 'A small finial on a shrine or a toy: half the size with a few drops.',
       scale: 0.6, params: { drips: 3, flare: 0.7 },
     },
+    brimGlint: {
+      about: 'A sharp white star skims the curved edge of a hat brim with a short silver streak behind it.',
+      colors: ['#d3ebff', '#7594b7', '#e6faff', '#ffffff'], glow: 0.85,
+      params: { tipAngle: 42, swoop: 1.4, thickness: 0.84, glintWidth: 0.12, glintLength: 0.21, run: 0.69, afterglow: 0.15 },
+      parts: {
+        finial: { colors: ['#587899', '#243850'], rotation: -0.62 },
+        inlay: { colors: ['#b2d1ea'], size: 0.54, rotation: -0.62 },
+        glint: { size: 1.55, rotation: -0.62 }, sheen: { rotation: -0.62 },
+        sun: { off: true }, flare: { off: true }, drops: { off: true },
+      },
+    },
     cableSurge: {
       about: 'A cyan pulse races down a curved blue cable and leaves a short electric glow behind it.',
       colors: ['#00bcff', '#1262fa', '#59efff', '#e4ffff'],

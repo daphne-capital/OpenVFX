@@ -217,6 +217,8 @@ export default defineEffect({
   id: 'ice.figure-skate-edge-tracings',
   title: 'Figure Skate Edge Tracings',
   category: 'ice',
+  kind: 'trace',
+  objects: ['rinkIce', 'skateBlade'],
   use: 'Play on an ice rink, frozen pond or skating dash: a tilted figure-skate blade carves a bright inside-edge hairline across the ice that catches the rink light and dims from start to end.',
   find: {
     en: ['figure skate', 'ice skate', 'blade tracing', 'inside edge', 'ice hairline', 'rink glint', 'ice carve', 'skate trail'],
@@ -288,6 +290,20 @@ export default defineEffect({
       params: { hairlineWidth: 0.55, edgeGlow: 0.45, iceSpray: 0, glintSize: 0 },
       parts: { grooveShadow: { off: true } },
       volume: 0.5,
+    },
+    chipScatter: {
+      about: 'A skate blade cuts a shallow arc and kicks up a spray of blue-white ice chips.',
+      colors: ['#76c6ef', '#173c64', '#e8fbff'],
+      scale: 1.5,
+      glow: 0.2,
+      params: { curveSpan: 0.9, curveDepth: 0.4, bladeScale: 0.8, iceSpray: 40, glintSize: 0, edgeGlow: 0.45 },
+      parts: {
+        rinkIce: { off: true },
+        iceSpray: { size: 1.15, colors: ['#c2f4ff', '#269fd9'] },
+        hairline: { off: true },
+        grooveShadow: { off: true },
+        light: { off: true },
+      },
     },
     crimsonEdge: {
       about: 'Dramatic crimson-and-pearl spotlight stroke sweeping wide across the rink with heavy shaved-ice burst.',

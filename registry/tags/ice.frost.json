@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.frost",
   "src": {
-    "effects/ice/frost.ts": "66cc6298968a57e111d19a3f9c194886494f3ebd5199acbe03fc7267c898aa1f"
+    "effects/ice/frost.ts": "e8952116e1db2a29eaba4deb3bbf4088d5b79f7ad62a3da4ae8187ff00267baa"
   },
   "kind": "creep",
   "kind2": null,
@@ -157,6 +157,17 @@
           "low ice fog over water",
           "chilly mist billowing on pool",
           "frozen lake fog rolling"
+        ]
+      },
+      "chalkFinish": {
+        "e": [
+          "glossy surface dulling to chalky",
+          "gloss turns matte",
+          "surface loses its shine"
+        ],
+        "c": [
+          "chalky film spreading outward",
+          "polished surface turning cloudy"
         ]
       }
     },

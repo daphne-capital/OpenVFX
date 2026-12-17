@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "nature.trellis-vine",
+  "search": {
+    "variants": {
+      "gardenCane": {
+        "e": [
+          "plant vine coiling around cane",
+          "vine wraps garden stake"
+        ],
+        "c": [
+          "climbing plant on pole"
+        ]
+      }
+    }
+  }
+}

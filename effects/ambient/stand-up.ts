@@ -79,6 +79,8 @@ export default defineEffect({
   id: 'ambient.stand-up',
   title: 'Spotlight on brick',
   category: 'ambient',
+  kind: 'lightcast',
+  objects: ['bricks'],
   use: 'A performer stands in a single spotlight against a bare brick wall. Play it at the spot on the wall where they stand; stop it when the act ends.',
   find: {
     en: ['spotlight', 'stand-up', 'comedy club', 'brick wall', 'stage light', 'light beam', 'dusty beam', 'single light', 'microphone spot'],
@@ -122,6 +124,15 @@ export default defineEffect({
     tight: {
       about: 'A tight pin spot: a small pool, a thin beam, big dim bricks and heavy shadow all round.',
       colors: ['#ffd9a0', '#6b2d12', '#fff5dc'], params: { poolWidth: 0.9, cone: 0.12, brick: 0.5, shade: 0.9, grain: 0.9, haze: 0.3 },
+    },
+    warmSway: {
+      about: 'Golden light spots sway around a soft amber glow in midair.',
+      colors: ['#ff9b38', '#df6624', '#ffcd67', '#ffe3a3'], speed: 0.75,
+      params: { poolWidth: 2.5, poolHeight: 0.9, cone: 0.8, beamHeight: 2.5, dust: 13 },
+      parts: {
+        shade: { off: true }, bricks: { off: true }, pool: { size: 0.14, offset: [0, 1.25] }, beam: { off: true },
+        light: { off: true }, glints: { off: true }, dust: { size: 7 },
+      },
     },
     bare: {
       about: 'Just the lit wall: no beam and no dust, for when the lamp is off screen.',

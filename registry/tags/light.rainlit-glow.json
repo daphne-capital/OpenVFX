@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.rainlit-glow",
+  "search": {
+    "variants": {
+      "swayingDrops": {
+        "e": [
+          "swaying raindrops near light",
+          "drizzle swaying in lamplight"
+        ],
+        "c": [
+          "windblown rain around lamp"
+        ]
+      }
+    }
+  }
+}

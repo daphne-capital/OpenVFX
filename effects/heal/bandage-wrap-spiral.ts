@@ -381,6 +381,15 @@ export default defineEffect({
       colors: ['#ff88b2', '#822b58', '#ffd978', '#fff2f7'],
       params: { stripWidth: 0.6, spiralPitch: 1.5, seamDetail: 1.65, fibreCount: 28, unrollSpeed: 0.85 },
     },
+    icyBlueSilk: {
+      about: 'A ribbon of icy blue silk curls inward in loose coils with a silvery sheen along each turn.',
+      colors: ['#389dec', '#2e68ab', '#c9f6ff', '#87d7ff'],
+      parts: { tableMat: { off: true }, woodenSpool: { off: true } },
+      params: { spiralPitch: 1.58, coilTurns: 1.8, unrollSpeed: 0.68, stripWidth: 1.75, seamDetail: 0.68, fibreCount: 0, sealGlow: 0 },
+      speed: 0.82,
+      glow: 0.12,
+      volume: 0,
+    },
     plainLinen: {
       about: 'A quiet unadorned cotton wrap settling calmly with no woven seam stripe or floating fibres.',
       params: { seamDetail: 0, fibreCount: 0, sealGlow: 0.65, unrollSpeed: 0.8 },

@@ -259,6 +259,8 @@ export default defineEffect({
   id: 'ice.crystal-bloom',
   title: 'Crystal bloom',
   category: 'ice',
+  kind: 'branch',
+  objects: [],
   use: 'A radial cluster of ice crystals grows outward from a spot like a frozen flower, glints, and shatters into glittering powder. Play it where a frost spell lands.',
   find: {
     en: ['crystal bloom', 'ice flower', 'frost crystal', 'ice bloom', 'crystal cluster', 'frost nova', 'ice shatter', 'frozen flower'],
@@ -307,6 +309,13 @@ export default defineEffect({
       colors: ['#32e685', '#0e7a4b', '#d9ff4d'],
       speed: 0.78,
       params: { radius: 1.35, crystals: 7, branches: 1.1, thickness: 1.4, glints: 18 },
+    },
+    steelBloom: {
+      about: 'Steel spikes unfurl like petals in two tiers and catch a silver glint along their edges.',
+      colors: ['#a5b1c0', '#161b24', '#fffaf0'],
+      speed: 0.72,
+      glow: 0.14,
+      params: { radius: 1.3, crystals: 8, branches: 0, thickness: 0.91, frost: 0, glints: 4, shards: 0, powder: 0 },
     },
   },
   build(fx) {

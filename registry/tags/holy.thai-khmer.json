@@ -2,7 +2,7 @@
   "v": 1,
   "id": "holy.thai-khmer",
   "src": {
-    "effects/holy/thai-khmer.ts": "e688b317389b1c38fc1609f597d502306822b50145eab4b3ddb9c47e0d99288b"
+    "effects/holy/thai-khmer.ts": "06e3c45b74fd4ead786b33cd5dac3acaf7d4a4cb5fae932248699c5adee450e4"
   },
   "kind": "sweep",
   "kind2": null,
@@ -146,6 +146,17 @@
         "c": [
           "blue signal",
           "traveling light streak"
+        ]
+      },
+      "brimGlint": {
+        "e": [
+          "sharp light glint along brim",
+          "hat brim glint",
+          "silver brim flash"
+        ],
+        "c": [
+          "sparkle along curved edge",
+          "light sweeping across visor"
         ]
       }
     },

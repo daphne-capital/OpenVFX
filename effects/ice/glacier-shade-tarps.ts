@@ -245,6 +245,8 @@ export default defineEffect({
   id: 'ice.glacier-shade-tarps',
   title: 'Glacier Shade Tarps',
   category: 'ice',
+  kind: 'rings',
+  objects: ['glacierPoles'],
   source: 'glacier-shade-tarps/crew-mallet-pole-driving',
   use: 'Play on a snowfield, glacier camp or frozen outpost: a mallet swings onto a steel shade-tarp pole set in the ice, launching a puff of fine frost, sending a snow-dust shock ring across the crust and driving the pole deeper.',
   find: {
@@ -324,6 +326,22 @@ export default defineEffect({
       about: 'High-altitude sunrise glare over glacier snow: twin poles catching warm amber light with billowing sunlit frost dust.',
       colors: ['#ffd070', '#697c99', '#fff4cc'],
       params: { crewCount: 2, dustPuff: 36, tarpFlutter: 1.5, chipCount: 20 },
+    },
+    hammerSawdust: {
+      about: 'A hammer blow kicks up a short puff of golden sawdust with darker wood splinters flying above it.',
+      colors: ['#d39a55', '#946037', '#f6ce88'],
+      glow: 0,
+      speed: 0.9,
+      scale: 1.55,
+      params: { poleHeight: 0.8, malletForce: 1.45, dustPuff: 38, chipCount: 20, swingWidth: 0.08 },
+      parts: {
+        glacierPoles: { off: true },
+        snowRing: { off: true },
+        strikeFlash: { off: true },
+        malletArc: { offset: [0.06, -0.62] },
+        frostPuff: { offset: [0.06, -0.62], size: 1.55 },
+        iceChips: { offset: [0.06, -0.62], colors: ['#ad7139', '#704023', '#d6a052'], size: 0.52 },
+      },
     },
     quietTap: {
       about: 'Gentle survey stake tap: compact single pole settled lightly into soft snow with no loose frost puffs or flying chips.',

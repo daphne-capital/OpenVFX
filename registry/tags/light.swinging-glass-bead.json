@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "light.swinging-glass-bead",
+  "search": {
+    "variants": {
+      "wooden": {
+        "e": [
+          "wooden bead swinging slowly",
+          "swaying wooden pendant"
+        ],
+        "c": [
+          "hanging wood bead",
+          "wooden charm on string"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "id": "light.fading-warm-band",
+  "search": {
+    "variants": {
+      "rising": {
+        "e": [
+          "warm light band rising upward",
+          "golden strip floating up"
+        ],
+        "c": [
+          "ascending glow"
+        ]
+      },
+      "aisle": {
+        "e": [
+          "warm light fading along aisle",
+          "receding aisle glow"
+        ],
+        "c": [
+          "sunlit walkway"
+        ]
+      },
+      "coolingEdge": {
+        "e": [
+          "warm bottom band cooling thin",
+          "lower amber strip thinning"
+        ],
+        "c": [
+          "fading bottom edge"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "light.fading-gold",
+  "search": {
+    "variants": {
+      "doorway": {
+        "e": [
+          "warm doorway light fading",
+          "doorway glow dimming"
+        ],
+        "c": [
+          "door light going out"
+        ]
+      },
+      "pinkGoldPanes": {
+        "e": [
+          "pink gold panes fading",
+          "pink gold window dimming"
+        ],
+        "c": [
+          "fading window lights"
+        ]
+      }
+    }
+  }
+}

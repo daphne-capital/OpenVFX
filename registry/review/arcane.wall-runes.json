@@ -1,0 +1,15 @@
+{
+  "id": "arcane.wall-runes",
+  "author": "astra-build-2202",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/arcane/wall-runes.ts": "dd2085495c7e3ffa65565f24907a709f284982d0f9b32181b3cc1809947ea6b9",
+    "shapes/wall-runes.ts": "26d1a014149df2c087447fb66120864d01fbb10e0d5849715e915e17d3ee73e8"
+  },
+  "sheet": "79981eca444a1fb1b7032ee23cea3cb4e4c10894abcae9d320dabf4fd16c88c9",
+  "at": "2026-12-17T21:16:51.097Z",
+  "history": []
+}

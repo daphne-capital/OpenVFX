@@ -4,14 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/crystal-bloom.ts": "a6694a5b7ee9315bf6893646586fc88e9a3154e9d69a79f43ffbc4c42c113e1c",
+    "effects/ice/crystal-bloom.ts": "2f08c95a092ea1956b44bf2d173a74d138ba58c80d038684a3b00491ebe65ab6",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/crystal-bloom.ts": "46ad8220fb2fbd77ab135bc7aac482b839b9ccd0f9137d8661943ff53c9f3bf1"
   },
-  "core": "a2781fb3",
-  "warned": [
-    "no-kind"
-  ],
+  "core": "6c72e12c8",
+  "warned": [],
   "numbers": {
     "particles": 57,
     "particlesAtMax": 170,
@@ -42,14 +40,16 @@
       "amethyst",
       "mini",
       "brittle",
-      "emerald"
+      "emerald",
+      "steelBloom"
     ],
     "variantReach": {
       "glacial": 3.029,
       "amethyst": 1.288,
       "mini": 0.709,
       "brittle": 1.288,
-      "emerald": 1.739
+      "emerald": 1.739,
+      "steelBloom": 1.675
     },
     "closest": {
       "id": "shield.tortoise-shell-plate-rise",

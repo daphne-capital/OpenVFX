@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.figure-skate-edge-tracings",
   "src": {
-    "effects/ice/figure-skate-edge-tracings.ts": "33231782dad1448d9cafa3b95693dd239c236152a1959830ee8e3cd2ad0342b2"
+    "effects/ice/figure-skate-edge-tracings.ts": "b47eef09c7bb864a3aa77f89c8d09a4be36c475b9a6e3b871fa2282cafe8f915"
   },
   "kind": "trace",
   "kind2": null,
@@ -130,6 +130,17 @@
           "wide sweeping spotlight arc",
           "heavy shaved ice burst",
           "bold red edge trail"
+        ]
+      },
+      "chipScatter": {
+        "e": [
+          "ice skate chips scatter",
+          "skate blade ice spray",
+          "skating ice shavings"
+        ],
+        "c": [
+          "skate stop spray",
+          "ice chips flying"
         ]
       }
     },

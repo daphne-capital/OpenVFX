@@ -2,7 +2,7 @@
   "v": 1,
   "id": "holy.divine",
   "src": {
-    "effects/holy/divine.ts": "b638d225cedcf5858d131701cbdb283136816be2a7e59a13f32d7b5ba7f8bfbe"
+    "effects/holy/divine.ts": "d6507017205b65abe948f49d6978a6c53483b2fc3c8a811d117589bb2303b0f3"
   },
   "kind": "glow",
   "kind2": "rim",
@@ -133,6 +133,17 @@
         ],
         "c": [
           "stars around a widening ring"
+        ]
+      },
+      "twinPulse": {
+        "e": [
+          "two synced halos pulsing light",
+          "twin halos pulsing together",
+          "two concentric light rings"
+        ],
+        "c": [
+          "synchronized double halo",
+          "paired rings of light"
         ]
       }
     },

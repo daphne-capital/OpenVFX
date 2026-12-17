@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "arcane.wall-runes",
+  "search": {
+    "variants": {
+      "bluePulse": {
+        "e": [
+          "glowing wall runes pulsing blue",
+          "blue glowing wall glyphs"
+        ],
+        "c": [
+          "blue rune sequence"
+        ]
+      }
+    }
+  }
+}

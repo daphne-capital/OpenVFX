@@ -2,7 +2,7 @@
   "v": 1,
   "id": "footstep.glowing-prints",
   "src": {
-    "effects/footstep/glowing-prints.ts": "d6c0f7f457b9c8dc6c31cc200d54c5d2937830d30e1e3a7fb1fd18c721967455"
+    "effects/footstep/glowing-prints.ts": "06aede10f285add16b49c0de019ce185e6f2d483d0b2751b905132e9cb9262fa"
   },
   "kind": "glow",
   "kind2": "motes",
@@ -145,6 +145,18 @@
           "bright golden spark footprint",
           "ember stamp floor sparks",
           "fiery footstep spark burst"
+        ]
+      },
+      "dustyBarefoot": {
+        "e": [
+          "dark bare tracks fading dust",
+          "dusty bare footprints",
+          "dark barefoot trail",
+          "fading five toe footprint"
+        ],
+        "c": [
+          "walking barefoot on sand",
+          "dust rising from steps"
         ]
       }
     },

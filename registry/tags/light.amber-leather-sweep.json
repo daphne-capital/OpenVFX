@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.amber-leather-sweep",
+  "search": {
+    "variants": {
+      "coolToAmber": {
+        "e": [
+          "cool light band warms amber",
+          "blue to amber sweep"
+        ],
+        "c": [
+          "warming light band"
+        ]
+      }
+    }
+  }
+}

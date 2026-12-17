@@ -2,7 +2,7 @@
   "v": 1,
   "id": "holy.cephalopods",
   "src": {
-    "effects/holy/cephalopods.ts": "44c88f80e7cf7b820ed2a997cbc4a7ec32d390dbf169e530d61746a69a1fb093"
+    "effects/holy/cephalopods.ts": "606f6ebe06b26921a2037c2c505d797fa70ce1c33aa4184a393131770cba63d5"
   },
   "kind": "wave",
   "kind2": null,
@@ -157,6 +157,16 @@
         "c": [
           "crimson wave across fish scales",
           "fish belly flushing crimson"
+        ]
+      },
+      "warmBodyWave": {
+        "e": [
+          "warm color wave along body",
+          "orange wave across skin",
+          "head to tail color sweep"
+        ],
+        "c": [
+          "golden skin ripple"
         ]
       }
     },

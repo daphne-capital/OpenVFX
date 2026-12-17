@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/heal/bandage-wrap-spiral.ts": "eed68bdca4dab7f76d2a68ebf74991bc2f65e0cb6356d9833ed42f87d7dc4319",
+    "effects/heal/bandage-wrap-spiral.ts": "f4ecc9f045e5aba66cf69b0d88d50570e301e904626040013010ec11df1be3a1",
     "shapes/heal-bandage-wrap-spiral.ts": "233b5f7fd3eb7a59b8d243a2706d606abe02376456f99b9076fa092b65118dc1"
   },
   "core": "6c72e12c8",
@@ -41,6 +41,7 @@
       "apothecary",
       "fieldDressing",
       "silkRibbon",
+      "icyBlueSilk",
       "plainLinen",
       "grandCoil",
       "spiralTrace"
@@ -49,6 +50,7 @@
       "apothecary": 1.801,
       "fieldDressing": 1.646,
       "silkRibbon": 1.937,
+      "icyBlueSilk": 1.505,
       "plainLinen": 1.743,
       "grandCoil": 1.898,
       "spiralTrace": 1.393

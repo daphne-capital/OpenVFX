@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.morning-fade",
+  "search": {
+    "variants": {
+      "warmGold": {
+        "e": [
+          "warm gold morning light fade",
+          "golden dawn light fade in"
+        ],
+        "c": [
+          "soft golden sunlight"
+        ]
+      }
+    }
+  }
+}

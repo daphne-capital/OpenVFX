@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.glacier-shade-tarps",
   "src": {
-    "effects/ice/glacier-shade-tarps.ts": "208be3e0d289003fc1038b4444678922d42744ee28b555159e2172e3d9b0f570"
+    "effects/ice/glacier-shade-tarps.ts": "91f662c76cb49d6d898f98753a58d964ce372e9f31d8b8d10319f387e137a7c9"
   },
   "kind": "rings",
   "kind2": "spray",
@@ -118,6 +118,17 @@
           "compact quiet peg press",
           "subtle single stake setup",
           "clean no dust tap"
+        ]
+      },
+      "hammerSawdust": {
+        "e": [
+          "sawdust puff from hammering",
+          "hammer strike wood dust",
+          "mallet sawdust burst"
+        ],
+        "c": [
+          "wood splinters",
+          "carpentry impact"
         ]
       }
     },

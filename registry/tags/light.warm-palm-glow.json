@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.warm-palm-glow",
+  "search": {
+    "variants": {
+      "reflectedPalms": {
+        "e": [
+          "warm light reflecting on palms",
+          "firelight on both hands"
+        ],
+        "c": [
+          "two glowing palms"
+        ]
+      }
+    }
+  }
+}

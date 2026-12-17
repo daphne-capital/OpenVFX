@@ -42,6 +42,17 @@ export default defineEffect({
         chips: { off: true },
       },
     },
+    sparkingSap: {
+      about: 'A glowing amber drop of sap throws off a burst of golden sparks.',
+      colors: ['#ff850d', '#ffce42', '#ffdf54'],
+      glow: 2.2,
+      params: { radius: 1.2, breadth: 1.09, freezeTime: 0.4, count: 21, scatter: 1.35 },
+      parts: {
+        drop: { colors: { primary: '#ff9609', secondary: '#ffe352', core: '#fff4b1' } },
+        frost: { off: true },
+        chips: { size: 1.5, colors: { primary: '#ff7408', accent: '#ffca21', core: '#fffacc' } },
+      },
+    },
     waterFreeze: {
       about: 'A clear water droplet freezes solid white from the base with fine rime veins.',
       colors: ['#f4f8ff', '#d4e2f0', '#ffffff'],

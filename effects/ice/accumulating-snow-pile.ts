@@ -100,6 +100,19 @@ export default defineEffect({
         powder: { colors: ['#a8825c', '#63462b', '#d4b38e'] },
       },
     },
+    frostCrystals: {
+      about: 'Blue-white frost crystals sparkle across a deep bank of snow.',
+      colors: ['#6ba8d8', '#416caa', '#daefff'],
+      glow: 0.88,
+      params: { radius: 1.96, depth: 2.08, pace: 0.44, crust: 0.24, rounding: 0.38, flakes: 135, flakeSize: 0.16 },
+      parts: {
+        flakes: {
+          delay: 1.12, speed: 1.28, stretch: [0.61, 0.38], size: 1.95,
+          blend: 'add', colors: ['#edffff', '#79bcff', '#ffffff'],
+        },
+        powder: { off: true },
+      },
+    },
     sparklingMelt: {
       about: 'Delicate sparkling snowflakes drift down and melt into shimmering water droplets before reaching the ground.',
       colors: ['#ddf4ff', '#6ec0f5', '#ffffff'],

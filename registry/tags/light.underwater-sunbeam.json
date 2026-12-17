@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.underwater-sunbeam",
+  "search": {
+    "variants": {
+      "coralShadows": {
+        "e": [
+          "swaying underwater coral shadows",
+          "moving reef shadows"
+        ],
+        "c": [
+          "branching seabed shade"
+        ]
+      }
+    }
+  }
+}

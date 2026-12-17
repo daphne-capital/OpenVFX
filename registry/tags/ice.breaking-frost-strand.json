@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.breaking-frost-strand",
   "src": {
-    "effects/ice/breaking-frost-strand.ts": "3e78df3c4241908c3dcc92239ee4eacaf89ba94eeab1016e5729e753406ef3fd"
+    "effects/ice/breaking-frost-strand.ts": "b00a5d98ead31dfac3683e42cfdd32fadf54490afb11e08f4e055173c29410f8"
   },
   "kind": "cord",
   "kind2": null,
@@ -129,6 +129,17 @@
           "burning golden wire break",
           "fiery ash string recoil",
           "heated cord sever"
+        ]
+      },
+      "twineSnap": {
+        "e": [
+          "taut string snapping into fibres",
+          "twine snapping apart",
+          "string fraying into fibers"
+        ],
+        "c": [
+          "broken cord ends recoiling",
+          "thread breaking under tension"
         ]
       }
     },

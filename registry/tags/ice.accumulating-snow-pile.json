@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.accumulating-snow-pile",
   "src": {
-    "effects/ice/accumulating-snow-pile.ts": "b9c39e98e92fa011c9a653de4d76e5e149559fdba0ae1552ee2c07963f79a6b4"
+    "effects/ice/accumulating-snow-pile.ts": "8a5b367523ba4927a3e1778f25781d948f1a0b08c84dd68843eb4f1fc43234ea"
   },
   "kind": "grains",
   "kind2": "motes",
@@ -144,6 +144,17 @@
           "falling sparkly snowflakes",
           "melting winter snow glow",
           "glinting snowflakes turning droplets"
+        ]
+      },
+      "frostCrystals": {
+        "e": [
+          "frost crystals sparkling in snow",
+          "glittering snowbank",
+          "ice crystals glinting in snow"
+        ],
+        "c": [
+          "sparkling snow",
+          "frost shimmer"
         ]
       }
     },

@@ -420,6 +420,19 @@ export default defineEffect({
       params: { cobbleCount: 5, glowDepth: 1.9, shimmerLift: 1.65, moteRate: 28 },
       parts: { warmthRings: { off: true } },
     },
+    heatedStack: {
+      about: 'Two ribbons of heat shimmer rise from a low stack of four dark rocks with ember-orange centers.',
+      colors: ['#ff6227', '#493437', '#ff9137', '#ffd591'],
+      speed: 0.85,
+      glow: 0.7,
+      params: { cobbleCount: 4, sunAngle: 1.57, glowDepth: 0.92, shimmerLift: 1.8, sheenStrength: 0.65 },
+      parts: {
+        warmthRings: { off: true },
+        sunMotes: { off: true },
+        cobbles: { size: 1.16 },
+        heatWisps: { size: 1.65, colors: ['#ffcf72', '#ff6925'] },
+      },
+    },
     singleMonolith: {
       about: 'One large solitary basalt stone bathed in low late-afternoon gold with wide spreading warmth rings.',
       colors: ['#ffbe4d', '#5c4138', '#ff8c42', '#fff7e0'],

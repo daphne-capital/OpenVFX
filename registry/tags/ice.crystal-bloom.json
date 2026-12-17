@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.crystal-bloom",
   "src": {
-    "effects/ice/crystal-bloom.ts": "a6694a5b7ee9315bf6893646586fc88e9a3154e9d69a79f43ffbc4c42c113e1c"
+    "effects/ice/crystal-bloom.ts": "2f08c95a092ea1956b44bf2d173a74d138ba58c80d038684a3b00491ebe65ab6"
   },
   "kind": "branch",
   "kind2": "glints",
@@ -132,6 +132,17 @@
           "bright gemstone glints",
           "vivid green crystal flower",
           "magical jade shards"
+        ]
+      },
+      "steelBloom": {
+        "e": [
+          "metal spikes unfurl like petals",
+          "steel spikes blooming",
+          "metal spike flower"
+        ],
+        "c": [
+          "silver blades opening outward",
+          "steel petal rosette"
         ]
       }
     },

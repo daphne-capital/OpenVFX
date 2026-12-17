@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.cluster-lantern",
+  "search": {
+    "variants": {
+      "shell": {
+        "e": [
+          "pulsing warm light inside shell",
+          "glowing amber shell"
+        ],
+        "c": [
+          "breathing pearl light"
+        ]
+      }
+    }
+  }
+}

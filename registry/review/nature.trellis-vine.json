@@ -1,0 +1,14 @@
+{
+  "id": "nature.trellis-vine",
+  "author": "astra-build-2200",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/trellis-vine.ts": "7011e505e9fc30ced6da1d593f8e6b00aeaf23a67929f7538f4a1bf87d9746a8"
+  },
+  "sheet": "90cb4bde7592219eb50e0801965539eb4fdb68c120c329025fbbcfe95c5d72e4",
+  "at": "2026-12-17T21:19:26.196Z",
+  "history": []
+}

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "heal.bandage-wrap-spiral",
   "src": {
-    "effects/heal/bandage-wrap-spiral.ts": "eed68bdca4dab7f76d2a68ebf74991bc2f65e0cb6356d9833ed42f87d7dc4319"
+    "effects/heal/bandage-wrap-spiral.ts": "f4ecc9f045e5aba66cf69b0d88d50570e301e904626040013010ec11df1be3a1"
   },
   "kind": "other",
   "kind2": null,
@@ -141,6 +141,17 @@
         ],
         "c": [
           "fading light swirl"
+        ]
+      },
+      "icyBlueSilk": {
+        "e": [
+          "coiling icy blue silk",
+          "ice blue silk spiral",
+          "curling blue silk ribbon"
+        ],
+        "c": [
+          "frost blue ribbon",
+          "silky cloth coil"
         ]
       }
     },
