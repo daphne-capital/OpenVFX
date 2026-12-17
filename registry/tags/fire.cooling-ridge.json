@@ -2,6 +2,50 @@
   "v": 1,
   "id": "fire.cooling-ridge",
   "search": {
+    "en": {
+      "e": [
+        "expanding lava ring",
+        "molten impact ring cooling",
+        "crumbling ring of embers",
+        "spreading ring of molten rock",
+        "fiery shockwave shedding sparks",
+        "glowing crater rim breaking apart",
+        "magma wave hardening"
+      ],
+      "c": [
+        "ring of fire",
+        "volcanic shockwave",
+        "radial spark spray",
+        "burning ground ripple",
+        "jagged blast ring",
+        "glowing slag crust",
+        "scorched circle fading",
+        "outward heat pulse",
+        "lava ground slam",
+        "ember halo",
+        "fiery impact circle"
+      ],
+      "l": [
+        "meteor landing",
+        "volcano eruption",
+        "area damage burst",
+        "boss stomp",
+        "fire nova",
+        "forge impact"
+      ]
+    },
+    "zh": {
+      "e": [
+        "熔岩环向外扩散",
+        "岩浆冲击波冷却",
+        "火环碎裂消散"
+      ],
+      "c": [
+        "火星四溅",
+        "灼热的撞击圈",
+        "熔岩地波"
+      ]
+    },
     "variants": {
       "tinySparks": {
         "e": [
@@ -11,7 +55,30 @@
         "c": [
           "scatter of orange embers"
         ]
+      },
+      "caldera": {
+        "e": [
+          "slow craggy lava ring",
+          "wide buckling magma ridge"
+        ],
+        "c": [
+          "heavy volcanic blast",
+          "rocky caldera rim"
+        ]
+      },
+      "quench": {
+        "e": [
+          "thin blue heat ring",
+          "blue temper flash fading fast"
+        ],
+        "c": [
+          "instant quench pulse",
+          "brief blue shockwave"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T18:22:55.249Z",
+    "src": "fac1ee4ff963bf0e60f30e8ed690e859edd65366b9906175cffd3d924cfde86e"
   }
 }

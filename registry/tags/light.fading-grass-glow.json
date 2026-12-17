@@ -26,6 +26,49 @@
   "note": "meadow glow and pollen motes remain without grass",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "glimmer sinking into grass",
+        "glowing grass tuft fading",
+        "yellow spark among grass blades",
+        "meadow pickup light fading",
+        "tiny sun disappearing in grass",
+        "grass patch with shrinking glow",
+        "last spark in tall grass"
+      ],
+      "c": [
+        "backlit blades of grass",
+        "glowing patch of meadow",
+        "low golden ground glow",
+        "sparkles in grass",
+        "light beneath grass tips",
+        "warm orb sinking",
+        "field motes fading out",
+        "grassy pickup shimmer",
+        "little sun in weeds",
+        "light fading into ground"
+      ],
+      "l": [
+        "meadow magic",
+        "collectible disappearing",
+        "enchanted field",
+        "nature pickup",
+        "sunlit clearing",
+        "soft evening glimmer"
+      ]
+    },
+    "zh": {
+      "e": [
+        "草丛里的暖光渐灭",
+        "金色光点沉入草间",
+        "草地拾取余光"
+      ],
+      "c": [
+        "草叶微光",
+        "草丛闪烁",
+        "光团渐隐"
+      ]
+    },
     "variants": {
       "blueHour": {
         "e": [
@@ -34,6 +77,26 @@
         ],
         "c": [
           "meadow at dusk"
+        ]
+      },
+      "fireflies": {
+        "e": [
+          "lime fireflies in tall reeds",
+          "swamp grass lit by fireflies"
+        ],
+        "c": [
+          "green marsh swarm",
+          "glowing bugs over reeds"
+        ]
+      },
+      "frost": {
+        "e": [
+          "brief frost glint on grass",
+          "wide white frozen grass shimmer"
+        ],
+        "c": [
+          "icy meadow flash",
+          "sparse frosted blades"
         ]
       },
       "warmMound": {
@@ -56,6 +119,9 @@
           "sunset light fading violet"
         ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T18:22:55.107Z",
+    "src": "322bfd8f714f5080bc61af9dd987b32202ebaae5e6d3a5cc8aa3814c509c77de"
   }
 }

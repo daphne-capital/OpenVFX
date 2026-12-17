@@ -2,6 +2,50 @@
   "v": 1,
   "id": "ambient.paper-hallway",
   "search": {
+    "en": {
+      "e": [
+        "origami corridor",
+        "hallway folding in on itself",
+        "concertina hallway transition",
+        "corridor folds then reopens",
+        "paper passage squeezing shut",
+        "zigzag folds across hallway"
+      ],
+      "c": [
+        "walls folding inward",
+        "tiled corridor warping",
+        "hallway getting narrower",
+        "paper room collapse",
+        "accordion fold transition",
+        "folding floor tiles",
+        "doors closing in",
+        "corridor unfolding",
+        "folded hallway illustration",
+        "space folding puzzle",
+        "room compressing sideways"
+      ],
+      "l": [
+        "dream sequence transition",
+        "impossible architecture",
+        "surreal hallway",
+        "shifting dungeon",
+        "paper world",
+        "optical illusion puzzle",
+        "liminal space"
+      ]
+    },
+    "zh": {
+      "e": [
+        "折纸走廊",
+        "走廊折叠再展开",
+        "手风琴式折叠通道"
+      ],
+      "c": [
+        "墙壁向内折叠",
+        "空间压缩",
+        "梦境走廊"
+      ]
+    },
     "variants": {
       "glowingFold": {
         "e": [
@@ -20,7 +64,19 @@
         "c": [
           "opening folded paper"
         ]
+      },
+      "maze": {
+        "e": [
+          "blue maze corridor folding rapidly"
+        ],
+        "c": [
+          "four accordion pleats",
+          "shifting labyrinth walls"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T18:22:55.177Z",
+    "src": "3db0844991c6800996a426dc5b4e25e2972674f06db286bb8ec1b2904363c71b"
   }
 }
