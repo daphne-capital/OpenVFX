@@ -230,7 +230,9 @@ export function createOpenGamesBridge(
   /** Effects the game added to a player (vfx.add): a player made again for reduced motion gets them too. */
   const added: EffectDef[] = [];
   const build = (): Vfx => {
-    const made = make({ unit: 48, ...rest, density: clamp01(level), reducedMotion: reduced, on: callbacks });
+    // An omitted engine setting must not mask the profile's size and quality budget.
+    const budget = rest.profile && density === undefined ? undefined : clamp01(level);
+    const made = make({ unit: 48, ...rest, density: budget, reducedMotion: reduced, on: callbacks });
     const add = made.add;
     if (add) {
       if (added.length > 0) add(added);
