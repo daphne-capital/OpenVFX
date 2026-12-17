@@ -137,7 +137,8 @@ if (!hit.alive) { /* No free effect slot, or the effect could not play. */ }
   intervals with a weight of 1/8 for each new sample, capped at twice the target. Six consecutive averages above
   105% of target lower `fx.budgetLevel` by 0.25; 45 below 90% raise it by 0.25. Between those thresholds it holds.
   The level runs from 1 down to 0.25. It scales new and running particle layers after game, play and part density,
-  without rewriting those settings. It stays at 1 without `frameMs`. Seeking or drawing twice doesn't change it.
+  without rewriting those settings. It scales the shared particle ceiling too, so a saturated player still does less
+  work on slow frames. It stays at 1 without `frameMs`. Seeking or drawing twice doesn't change it.
 - **`brightness`** limits a frame-wide estimate of stacked light. Add each visible scene light's intensity (with
   `lights: true`) and `alpha × additive share` for each mark, shape and ribbon segment. Above the limit, the player
   multiplies light intensities and the alpha of items with an additive share by `limit / total`. Plain items stay

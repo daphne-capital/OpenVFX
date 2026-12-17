@@ -74,6 +74,8 @@ export class Budget {
   prepare(plays: readonly Play[]): void {
     if (this.particles === Infinity && this.target === Infinity) return;
     const { hits, background, level } = this;
+    // Scale the ceiling too. If demand is far above the hard limit, scaling demand alone would save no work.
+    const capacity = this.particles === 0 ? 0 : Math.max(1, Math.floor(this.particles * level));
     let known = 0;
     let sims = 0;
     for (const play of plays) {
@@ -87,7 +89,7 @@ export class Budget {
         }
         p.level = level;
         p.limit = Math.max(1, Math.round(p.count * level));
-        if (this.particles === Infinity) continue;
+        if (capacity === Infinity) continue;
         if (p.count === Infinity) sims++;
         else known += p.limit;
         group.push(p);
@@ -97,16 +99,16 @@ export class Budget {
     // even for a sim that ignores density. No guesses based on a previous draw: a second camera gets the same marks.
     const emitters = hits.length + background.length;
     if (sims) {
-      const share = Math.max(1, Math.floor(this.particles / emitters), Math.floor((this.particles - known) / sims));
+      const share = Math.max(1, Math.floor(capacity / emitters), Math.floor((capacity - known) / sims));
       for (const group of [hits, background]) {
         for (const p of group) if (p.count === Infinity) p.limit = share;
       }
       known += share * sims;
     }
-    if (known > this.particles) {
+    if (known > capacity) {
       // Keep a mark in each layer if possible. Spend the rest on hits first, proportionally within each tier.
-      const floor = this.particles >= emitters ? 1 : 0;
-      let left = this.particles - emitters * floor;
+      const floor = capacity >= emitters ? 1 : 0;
+      let left = capacity - emitters * floor;
       left = this.divide(hits, left, floor);
       this.divide(background, left, floor);
     }

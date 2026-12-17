@@ -179,6 +179,18 @@ test('adaptive level scales running and new plays, not the game density; recover
   assert.ok(h.alive);
 });
 
+test('automatic quality also reduces work when the particle cap is already saturated', () => {
+  const v = player({ particles: 80, frameMs: 20 });
+  const heavy = probe((fx) => fx.sprites({ ...grains, count: 500 }), 'loop');
+  for (let i = 0; i < 4; i++) v.play(heavy);
+  for (const count of [80, 60, 40, 20]) {
+    assert.equal(v.frame().markCount, count);
+    for (let i = 0; i < 6; i++) v.update(0.03);
+  }
+  for (let i = 0; i < 180; i++) v.update(0.01);
+  assert.equal(v.frame().markCount, 80);
+});
+
 test('seeks, repeated frames, invalid updates and jitter near the target do not drive adaptation', () => {
   const v = player({ frameMs: 20 });
   v.play(loop);
