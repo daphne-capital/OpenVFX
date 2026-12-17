@@ -90,16 +90,34 @@ export class SceneProbe {
     try {
       // ImageData is already on the CPU and cannot be passed to drawImage. Sample it without a full-size copy.
       if (typeof ImageData !== 'undefined' && source instanceof ImageData) {
+        // Average up to 8x8 evenly spaced samples per cell, weighting colour by coverage.
         const small = new Uint8ClampedArray(WIDTH * HEIGHT * 4);
-        for (let y = 0; y < HEIGHT; y += 1) {
-          const row = Math.floor((y + 0.5) * source.height / HEIGHT);
-          for (let x = 0; x < WIDTH; x += 1) {
-            const col = Math.floor((x + 0.5) * source.width / WIDTH);
-            const i = (row * source.width + col) * 4;
-            small.set(source.data.subarray(i, i + 4), (y * WIDTH + x) * 4);
+        const nx = Math.min(8, Math.ceil(source.width / WIDTH));
+        const ny = Math.min(8, Math.ceil(source.height / HEIGHT));
+        const count = nx * ny;
+        for (let y = 0; y < HEIGHT; y++) {
+          for (let x = 0; x < WIDTH; x++) {
+            let r = 0, g = 0, b = 0, a = 0;
+            for (let j = 0; j < ny; j++) {
+              const row = Math.floor((y + (j + 0.5) / ny) * source.height / HEIGHT);
+              for (let k = 0; k < nx; k++) {
+                const col = Math.floor((x + (k + 0.5) / nx) * source.width / WIDTH);
+                const i = (row * source.width + col) * 4;
+                const alpha = source.data[i + 3]!;
+                r += source.data[i]! * alpha;
+                g += source.data[i + 1]! * alpha;
+                b += source.data[i + 2]! * alpha;
+                a += alpha;
+              }
+            }
+            const offset = (y * WIDTH + x) * 4;
+            small[offset] = r / (255 * count);
+            small[offset + 1] = g / (255 * count);
+            small[offset + 2] = b / (255 * count);
+            small[offset + 3] = a / count;
           }
         }
-        return pixelsProbe(small, WIDTH, HEIGHT);
+        return pixelsProbe(small, WIDTH, HEIGHT, true);
       }
       if (!this.ctx) {
         const canvas = typeof OffscreenCanvas === 'function' ? new OffscreenCanvas(WIDTH, HEIGHT) : document.createElement('canvas');
@@ -109,6 +127,7 @@ export class SceneProbe {
       }
       const ctx = this.ctx;
       if (!ctx) return unavailable;
+      ctx.imageSmoothingQuality = 'medium';
       ctx.clearRect(0, 0, WIDTH, HEIGHT);
       ctx.drawImage(source as CanvasImageSource, 0, 0, WIDTH, HEIGHT);
       return pixelsProbe(ctx.getImageData(0, 0, WIDTH, HEIGHT).data, WIDTH, HEIGHT);

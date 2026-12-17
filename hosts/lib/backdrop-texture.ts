@@ -4,8 +4,29 @@ import { HEIGHT, WIDTH, inView, pixelsProbe, unavailable } from './backdrop-prob
 
 export function textureProbe(gl: WebGL2RenderingContext) {
   let src: WebGLFramebuffer | null = null;
-  let dst: WebGLFramebuffer | null = null;
-  let color: WebGLRenderbuffer | null = null;
+  const levels = new Map<number, { fb: WebGLFramebuffer; color: WebGLRenderbuffer }>();
+  function level(scale: number): WebGLFramebuffer | null {
+    const existing = levels.get(scale);
+    if (existing) return existing.fb;
+    const fb = gl.createFramebuffer();
+    const color = gl.createRenderbuffer();
+    if (!fb || !color) {
+      gl.deleteFramebuffer(fb);
+      gl.deleteRenderbuffer(color);
+      return null;
+    }
+    gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, fb);
+    gl.bindRenderbuffer(gl.RENDERBUFFER, color);
+    gl.renderbufferStorage(gl.RENDERBUFFER, gl.RGBA8, WIDTH * scale, HEIGHT * scale);
+    gl.framebufferRenderbuffer(gl.DRAW_FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, color);
+    if (gl.checkFramebufferStatus(gl.DRAW_FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) {
+      gl.deleteFramebuffer(fb);
+      gl.deleteRenderbuffer(color);
+      return null;
+    }
+    levels.set(scale, { fb, color });
+    return fb;
+  }
   let bytes: Uint8Array<ArrayBuffer> | undefined;
   return {
     read(scene: WebGLTexture | null, width: number, height: number, view: Float32Array): BackdropProbe {
@@ -22,23 +43,23 @@ export function textureProbe(gl: WebGL2RenderingContext) {
       const pixels = gl.getParameter(gl.PACK_SKIP_PIXELS);
       try {
         src ??= gl.createFramebuffer();
-        dst ??= gl.createFramebuffer();
-        if (!src || !dst) return unavailable;
+        if (!src) return unavailable;
         gl.bindFramebuffer(gl.READ_FRAMEBUFFER, src);
         gl.framebufferTexture2D(gl.READ_FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, scene, 0);
         if (gl.checkFramebufferStatus(gl.READ_FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) return unavailable;
-        gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, dst);
-        if (!color) {
-          color = gl.createRenderbuffer();
-          if (!color) return unavailable;
-          gl.bindRenderbuffer(gl.RENDERBUFFER, color);
-          gl.renderbufferStorage(gl.RENDERBUFFER, gl.RGBA8, WIDTH, HEIGHT);
-          gl.framebufferRenderbuffer(gl.DRAW_FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, color);
-        }
-        if (gl.checkFramebufferStatus(gl.DRAW_FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) return unavailable;
         if (scissor) gl.disable(gl.SCISSOR_TEST);
-        gl.blitFramebuffer(0, 0, width, height, 0, 0, WIDTH, HEIGHT, gl.COLOR_BUFFER_BIT, gl.LINEAR);
-        gl.bindFramebuffer(gl.READ_FRAMEBUFFER, dst);
+        // Each 2:1 linear blit averages a 2x2 box. Cap the pyramid at 512x320 even for a 4K source.
+        let scale = 1;
+        while (scale < 8 && width >= 2 * scale * WIDTH && height >= 2 * scale * HEIGHT) scale *= 2;
+        for (; scale >= 1; scale /= 2) {
+          const dst = level(scale);
+          if (!dst) return unavailable;
+          gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, dst);
+          gl.blitFramebuffer(0, 0, width, height, 0, 0, WIDTH * scale, HEIGHT * scale, gl.COLOR_BUFFER_BIT, gl.LINEAR);
+          gl.bindFramebuffer(gl.READ_FRAMEBUFFER, dst);
+          width = WIDTH * scale;
+          height = HEIGHT * scale;
+        }
         bytes ??= new Uint8Array(WIDTH * HEIGHT * 4);
         if (pack) gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
         if (stride) gl.pixelStorei(gl.PACK_ROW_LENGTH, 0);
@@ -47,6 +68,11 @@ export function textureProbe(gl: WebGL2RenderingContext) {
         gl.readPixels(0, 0, WIDTH, HEIGHT, gl.RGBA, gl.UNSIGNED_BYTE, bytes);
         return inView(pixelsProbe(bytes, WIDTH, HEIGHT, true), view, true);
       } finally {
+        // Do not keep a stage-owned texture alive, including on an incomplete framebuffer or a failed read.
+        if (src) {
+          gl.bindFramebuffer(gl.READ_FRAMEBUFFER, src);
+          gl.framebufferTexture2D(gl.READ_FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, null, 0);
+        }
         if (pack) gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pack);
         if (stride) gl.pixelStorei(gl.PACK_ROW_LENGTH, stride);
         if (rows) gl.pixelStorei(gl.PACK_SKIP_ROWS, rows);
@@ -59,8 +85,11 @@ export function textureProbe(gl: WebGL2RenderingContext) {
     },
     dispose() {
       if (src) gl.deleteFramebuffer(src);
-      if (dst) gl.deleteFramebuffer(dst);
-      if (color) gl.deleteRenderbuffer(color);
+      for (const { fb, color } of levels.values()) {
+        gl.deleteFramebuffer(fb);
+        gl.deleteRenderbuffer(color);
+      }
+      levels.clear();
     },
   };
 }
