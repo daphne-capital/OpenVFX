@@ -59,16 +59,22 @@ const splice = (src, edits) => {
 /** The definition's current kind, objects, aliases, id and category, as values (null when absent or not literal). */
 /**
  * The definition's variants: { names, bodies, outside } where names are the variant names in order, bodies maps each
- * name to its text, and outside is the rest of the file with the variants block taken out, without whitespace or
- * commas (equal outsides: only the variants changed). Null when there is no definition or variants is not written
- * as an object literal.
+ * name to its text, and outside is the rest of the file without the variants block and without the kind, objects and
+ * aliases fields a migration writes, and without whitespace or commas (equal outsides: only the variants changed,
+ * and perhaps the migrated fields). Null when there is no definition or variants is not written as an object literal.
  */
 export function readVariants(src) {
   const obj = definitionObject(parse(src));
   if (!obj) return null;
   const squeeze = (t) => t.replace(/[\s,]+/g, '');
+  const cut = ['kind', 'objects', 'aliases'].map((name) => prop(obj, name)).filter(Boolean);
+  const without = (extra) => {
+    let text = src;
+    for (const q of [...cut, ...extra].sort((x, y) => y.getStart() - x.getStart())) text = text.slice(0, q.getStart()) + text.slice(q.getEnd());
+    return squeeze(text);
+  };
   const p = prop(obj, 'variants');
-  if (!p) return { names: [], bodies: {}, outside: squeeze(src) };
+  if (!p) return { names: [], bodies: {}, outside: without([]) };
   if (!ts.isObjectLiteralExpression(p.initializer)) return null;
   const names = [];
   const bodies = {};
@@ -78,7 +84,7 @@ export function readVariants(src) {
     names.push(name);
     bodies[name] = squeeze(v.getText());
   }
-  return { names, bodies, outside: squeeze(src.slice(0, p.getStart()) + src.slice(p.getEnd())) };
+  return { names, bodies, outside: without([p]) };
 }
 
 /** True once an effect file has been through migration: it declares its objects (an empty list for none); a one-off declares no kind. */

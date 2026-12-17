@@ -74,6 +74,15 @@ test('a close gap becomes a variant job; new variants with search words are acce
     assert.equal(res.stats.added, 1);
     assert.deepEqual(variant.verify(job, r.ctx).errors, []);
 
+    // kind and objects written by a migration are allowed.
+    const { setFields } = await import('../../migrate.mjs');
+    writeFileSync(join(r.root, FILE), setFields(readFileSync(join(r.root, FILE), 'utf8'), { kind: 'glow', objects: ['lamp'] }).src);
+    r.records();
+    r.json(`registry/tags/${ID}.json`, { ...record, src: { [FILE]: r.hash(FILE) } });
+    const migrated = r.commit('migrated too');
+    res = await variant.accept(job, { base, head: migrated, changed: [] }, r.ctx);
+    assert.deepEqual(res.errors, []);
+
     // A change outside variants, or to an existing variant: refused.
     writeFileSync(join(r.root, FILE), withFog.replace("size: { default: 1,", "size: { default: 1.2,").replace('intensity: 0.5', 'intensity: 0.6'));
     r.records();
