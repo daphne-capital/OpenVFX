@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "ice.shell-thaw",
+  "src": {
+    "effects/ice/shell-thaw.ts": "0bbddc373d9e0a53bf5c1725662ac2c566f6bef6c2899079fc95dbf91ab35460"
+  },
+  "kind": "creep",
+  "kind2": "drops",
+  "objects": [
+    "shell"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "water"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:50:46.020Z",
+  "passes": 1,
+  "note": "split: shell is object; frost and drops remain",
+  "flags": [],
   "search": {
     "variants": {
       "drumShell": {

@@ -13,19 +13,19 @@
   "bare": "c",
   "cats": {
     "y": [
-      "ambient",
+      "arcane",
       "light"
     ],
     "c": [
-      "arcane"
+      "ambient"
     ]
   },
-  "by": "text:gemini-4-hydrogen-low",
-  "at": "2026-12-17T12:02:09.629Z",
-  "passes": 1,
-  "note": "only dust motes remain without the lanterns",
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:50:46.051Z",
+  "passes": 2,
+  "note": "drifting dust remains",
   "fixes": [
-    "bare n -> c: little-left"
+    "bare y -> c: little-left"
   ],
   "flags": [
     "moving-matter:lanterns",

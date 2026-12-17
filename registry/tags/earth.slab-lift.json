@@ -19,10 +19,10 @@
       "destruction"
     ]
   },
-  "by": "text:gemini-4-hydrogen-low",
-  "at": "2026-12-17T12:02:09.939Z",
-  "passes": 1,
-  "note": "ground shadows, dust puffs and stone chips remain",
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:50:45.722Z",
+  "passes": 2,
+  "note": "shadows, dust and chips remain",
   "flags": [
     "moving-matter:slabs"
   ],

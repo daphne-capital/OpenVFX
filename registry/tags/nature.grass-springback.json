@@ -4,8 +4,8 @@
   "src": {
     "effects/nature/grass-springback.ts": "190be85f368a783e33c30faaac57febfbef6055f0f718f01cb5e6c6ede72175c"
   },
-  "kind": "drops",
-  "kind2": null,
+  "kind": "strips",
+  "kind2": "spray",
   "objects": [
     "stems",
     "blades"
@@ -21,9 +21,9 @@
     ]
   },
   "by": "text:text-gemini-4-hydrogen-low",
-  "at": "2026-12-17T12:02:15.827Z",
-  "passes": 1,
-  "note": "dew beads and spray remain without the grass",
+  "at": "2026-12-17T12:50:45.291Z",
+  "passes": 2,
+  "note": "dew beads and spray remain",
   "flags": [
     "moving-matter:stems",
     "moving-matter:blades"

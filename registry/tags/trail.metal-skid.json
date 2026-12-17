@@ -13,15 +13,15 @@
   "cats": {
     "y": [
       "trail",
-      "impact"
+      "dash"
     ],
     "c": [
-      "dash"
+      "impact"
     ]
   },
   "by": "text:text-gemini-4-hydrogen-low",
-  "at": "2026-12-17T12:02:13.983Z",
-  "passes": 1,
+  "at": "2026-12-17T12:50:44.849Z",
+  "passes": 2,
   "note": "split: token is the metal counter; streaks and filaments remain",
   "flags": [
     "split-shape:token:metal-skid#skidMetal",

@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "ice.melting-frost-ring",
+  "src": {
+    "effects/ice/melting-frost-ring.ts": "6eb875d6400a1ee9e528dd133a3d7d7b4fc95749dccaee482105267981f5d144"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [
+    "iron"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "water"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:50:45.872Z",
+  "passes": 1,
+  "note": "water beads and thawing frost remain",
+  "flags": [],
   "search": {
     "variants": {
       "whiteFlower": {

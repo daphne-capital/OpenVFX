@@ -1,6 +1,32 @@
 {
   "v": 1,
   "id": "light.moonlit-glass-foliage",
+  "src": {
+    "effects/light/moonlit-glass-foliage.ts": "b6e89b2255bcd8d25dba05e693cb228278a27782900b20dc0c1b3db713242edb"
+  },
+  "kind": "rim",
+  "kind2": null,
+  "objects": [
+    "moon",
+    "glass"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "nature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:50:45.487Z",
+  "passes": 1,
+  "note": "split: glass is foliage; rim glow remains",
+  "flags": [
+    "split-shape:glass:moonlit-glass#moonLeaf"
+  ],
   "search": {
     "variants": {
       "rimLight": {

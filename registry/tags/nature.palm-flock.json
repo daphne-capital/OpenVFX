@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "nature.palm-flock",
+  "src": {
+    "effects/nature/palm-flock.ts": "1ad301e3d050c43505624bb7c5337a95956982bef30857d155e619e1d60b42b1"
+  },
+  "kind": "flock",
+  "kind2": null,
+  "objects": [
+    "hands"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "summon"
+    ],
+    "c": [
+      "spawn"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:50:44.987Z",
+  "passes": 1,
+  "note": "birds, powder and flecks remain",
+  "flags": [
+    "moving-matter:hands"
+  ],
   "search": {
     "variants": {
       "greyPowder": {

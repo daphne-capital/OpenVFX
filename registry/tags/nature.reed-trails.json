@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "id": "nature.reed-trails",
+  "src": {
+    "effects/nature/reed-trails.ts": "0ac5085bc706fb3683def7687dbe9ff5987b545cf52bbd427a06c3dc988cfdde"
+  },
+  "kind": "strips",
+  "kind2": "trail",
+  "objects": [
+    "stalks",
+    "leaves",
+    "seedHeads"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "wind"
+    ],
+    "c": [
+      "trail"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:50:45.107Z",
+  "passes": 1,
+  "note": "pale trails remain",
+  "flags": [
+    "moving-matter:stalks",
+    "moving-matter:leaves",
+    "moving-matter:seedHeads"
+  ]
+}

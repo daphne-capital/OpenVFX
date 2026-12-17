@@ -5,7 +5,7 @@
     "effects/earth/glowing-sand-tiles.ts": "9df19927e570cf7a2411d65f0914a16334cba3295aafc2a0fcf1de7e57a54c9b"
   },
   "kind": "debris",
-  "kind2": null,
+  "kind2": "grains",
   "objects": [
     "sandBed",
     "tiles"
@@ -17,13 +17,13 @@
       "arcane"
     ],
     "c": [
-      "light"
+      "spawn"
     ]
   },
-  "by": "text:gemini-4-hydrogen-low",
-  "at": "2026-12-17T12:02:10.525Z",
-  "passes": 1,
-  "note": "glow, sand puffs, dust and motes remain",
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:50:46.084Z",
+  "passes": 2,
+  "note": "tile glow, sand puffs, dust and motes remain",
   "flags": [
     "moving-matter:tiles"
   ],

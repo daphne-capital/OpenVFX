@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "ui.glowing-checkmark",
+  "src": {
+    "effects/ui/glowing-checkmark.ts": "4af489d4c16a3357b73fb7dfb6eabdb9a1d65df8b4254eca7f64e7adf2c886eb"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "reward"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:50:44.947Z",
+  "passes": 1,
+  "note": "no objects; checkmark, aura and rays",
+  "flags": [],
   "search": {
     "variants": {
       "flashing": {

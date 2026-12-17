@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "ambient.metal-heat-shimmer",
+  "src": {
+    "effects/ambient/metal-heat-shimmer.ts": "eb5c83aa4ee4b2449dba1d1f7d11293d01d703ff9608a10fe863f9c2bb3f572e"
+  },
+  "kind": "shimmer",
+  "kind2": null,
+  "objects": [
+    "bar"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire",
+      "ambient"
+    ],
+    "c": [
+      "status"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:50:45.671Z",
+  "passes": 1,
+  "note": "heat shimmer, hot edge and glints remain",
+  "flags": [],
   "search": {
     "variants": {
       "heatTrail": {

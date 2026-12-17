@@ -8,6 +8,7 @@
   "kind2": null,
   "objects": [
     "lamp",
+    "moths",
     "grass"
   ],
   "bare": "y",
@@ -20,11 +21,12 @@
       "ambient"
     ]
   },
-  "by": "text:gemini-4-hydrogen-low",
-  "at": "2026-12-17T12:02:12.294Z",
-  "passes": 1,
-  "note": "light rays and circling moths remain",
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:50:45.329Z",
+  "passes": 2,
+  "note": "light rays remain",
   "flags": [
+    "moving-matter:moths",
     "moving-matter:grass"
   ],
   "search": {

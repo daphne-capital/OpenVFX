@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "light.moonlit-wet-paper",
+  "src": {
+    "effects/light/moonlit-wet-paper.ts": "b877f5da342204f4cd9edb9f9a35cf8e5b365ba87efda5fd445dc91894af25d7"
+  },
+  "kind": "reflect",
+  "kind2": null,
+  "objects": [
+    "sheet"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "water"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:50:46.220Z",
+  "passes": 1,
+  "note": "split: sheet is paper; water and reflection remain",
+  "flags": [],
   "search": {
     "variants": {
       "jade": {

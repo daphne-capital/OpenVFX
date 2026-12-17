@@ -16,12 +16,13 @@
       "nature"
     ],
     "c": [
-      "light"
+      "light",
+      "ambient"
     ]
   },
   "by": "text:text-gemini-4-hydrogen-low",
-  "at": "2026-12-17T12:02:13.926Z",
-  "passes": 1,
+  "at": "2026-12-17T12:50:44.900Z",
+  "passes": 2,
   "note": "split: leaves are the plant; glints and bubbles remain",
   "flags": [
     "split-shape:leaves:water-pale-leaves#paleLeaf",

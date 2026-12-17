@@ -1,6 +1,32 @@
 {
   "v": 1,
   "id": "ambient.spire-fog",
+  "src": {
+    "effects/ambient/spire-fog.ts": "603a4b5a9caba183243c4f479bacae1ed3e4ea4a1c9b2c0fb60a6b758bdca8af"
+  },
+  "kind": "fog",
+  "kind2": null,
+  "objects": [
+    "sun",
+    "spires"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather",
+      "smoke"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:text-gemini-4-hydrogen-low",
+  "at": "2026-12-17T12:50:45.529Z",
+  "passes": 1,
+  "note": "valley mist and fog remain",
+  "flags": [
+    "basic-shape:sun"
+  ],
   "search": {
     "variants": {
       "titleReveal": {
