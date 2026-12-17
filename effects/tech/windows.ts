@@ -167,6 +167,8 @@ export default defineEffect({
   id: 'tech.windows',
   title: 'Drop race on a window',
   category: 'tech',
+  kind: 'drops',
+  objects: ['pane'],
   use: 'Rain beads race down a window pane: the faster one catches its neighbour and drinks it, then its bright trail bends round the sill; play it over a window or a screen.',
   find: {
     en: ['rain on window', 'raindrops on glass', 'window pane', 'drop race', 'water beads', 'wet glass', 'droplets running down', 'condensation'],
@@ -212,6 +214,33 @@ export default defineEffect({
     tall: {
       about: 'A tall narrow pane such as a bus window, where a long run lets the race play out.',
       params: { paneWidth: 1.2, paneHeight: 3.2, fallTime: 1.5, bend: 0.5 },
+    },
+    rainbow: {
+      about: 'Rainbow-tinted condensation droplets and prismatic trails sliding down a misty glass pane.',
+      colors: ['#3df58b', '#7c5cff', '#ff4fa8', '#ffe44d'],
+      glow: 1.15,
+      params: { laneCount: 5, raceSpeed: 1.6, fallTime: 1.4, beadSize: 0.1, lensSize: 2.3, trailLength: 0.45, trailWidth: 1.05, mist: 30, splash: 10, bend: 0.7 },
+      parts: {
+        pane: { colors: ['#7ecbff', '#d98aff'] },
+        mist: { colors: ['#4df5ff', '#ff7ae2'] },
+        trails: { colors: ['#3df58b', '#7c5cff', '#ff4fa8', '#ffe44d'] },
+        beads: { colors: ['#33e6ff', '#fff0a6'] },
+        lens: { colors: ['#ff5299', '#ffe852'] },
+        swallow: { colors: ['#52ff9a', '#ffe45e'] },
+      },
+    },
+    brass: {
+      about: 'Clear cool water drops and wet trails sliding straight down a warm burnished brass surface.',
+      colors: ['#a8dbff', '#d49a38', '#ffe48c', '#f2faff'],
+      params: { laneCount: 3, raceSpeed: 1.7, fallTime: 1.35, beadSize: 0.1, lensSize: 1.5, trailLength: 0.42, trailWidth: 0.75, mist: 14, splash: 5, bend: 0 },
+      parts: {
+        pane: { colors: ['#d49a38', '#ffe48c'], glow: 1.25, brightness: 1.15 },
+        beads: { colors: ['#a8dbff', '#f5fbff'] },
+        lens: { colors: ['#d6eeff', '#ffffff'] },
+        trails: { colors: ['#86c2f0', '#6498c4', '#b0dcff', '#eef8ff'] },
+        mist: { colors: ['#b8e0fa', '#e5c175'] },
+        swallow: { colors: ['#bce4ff', '#ffffff'] },
+      },
     },
   },
   build(fx) {

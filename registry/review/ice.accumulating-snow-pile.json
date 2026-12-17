@@ -1,15 +1,15 @@
 {
   "id": "ice.accumulating-snow-pile",
-  "author": "astra-build-10",
+  "author": "build3-86",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ice/accumulating-snow-pile.ts": "16035f77234d73584f0e1c48095cf1b484eaee6886ffd0d9a6678409b5bdf29f",
+    "effects/ice/accumulating-snow-pile.ts": "259fdfbaec8a1892c4424706fd1c061d6af62ead2e5edb835799e96d2d310526",
     "shapes/settled-snow.ts": "bb2e495c19dafedb96df61f5ef54663fad25f0032974759f9af7eb84633bab2c"
   },
   "sheet": "06ee67e4b7f4a5a84950cf2b0d07f0e5504a0b04b04030b7cd03225cde568b87",
-  "at": "2026-12-16T23:21:12.144Z",
+  "at": "2026-12-17T01:22:07.487Z",
   "history": []
 }

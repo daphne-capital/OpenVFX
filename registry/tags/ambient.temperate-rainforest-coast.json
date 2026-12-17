@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.temperate-rainforest-coast",
   "src": {
-    "effects/ambient/temperate-rainforest-coast.ts": "a7a861dcdf8e1566fc2717905ee2ee1949e9ab5ec11a3e008c08f9044e2e2682"
+    "effects/ambient/temperate-rainforest-coast.ts": "747c49a160815acc246365d79aee49dd98f2d9b62c3b0117a27e1e3d66f822f9"
   },
   "kind": "lightcast",
   "kind2": "fog",
@@ -130,6 +130,24 @@
         ],
         "l": [
           "rainy coastal woods"
+        ]
+      },
+      "orangeMist": {
+        "e": [
+          "thick orange morning mist",
+          "drifting orange fog bank"
+        ],
+        "c": [
+          "sunrise ground fog"
+        ]
+      },
+      "timberYard": {
+        "e": [
+          "sunbeams through timber yard fog",
+          "sunlit sawdust in fog"
+        ],
+        "c": [
+          "lumber yard light shafts"
         ]
       }
     },

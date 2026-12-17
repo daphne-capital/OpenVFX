@@ -266,6 +266,8 @@ export default defineEffect({
   id: 'light.barn-door-light-cut',
   title: 'Barn Door Light Cut',
   category: 'light',
+  kind: 'lightcast',
+  objects: ['standArm'],
   use: 'A grip swings a C-stand cutter flag over a hard studio lamp, sliding a razor-edged wedge of light across the floor.',
   find: {
     en: ['barn door', 'light cut', 'c-stand', 'studio lamp', 'spotlight', 'cutter flag', 'noir light', 'stage beam', 'shadow edge'],
@@ -338,6 +340,30 @@ export default defineEffect({
       about: 'A compact doorway-slit light cut: narrow reach, crisp high-contrast beam wedge and minimal floor spill.',
       scale: 0.88,
       params: { armReach: 0.72, beamWidth: 0.5, floorSpan: 0.75, dustMotes: 12, edgeSharp: 1.5 },
+    },
+    overheadShadow: {
+      about: 'A cool dark shadow cast from an overhead lamp sliding smoothly across the floor without studio rigging.',
+      colors: ['#323c52', '#171d2b', '#63738f', '#e8e0cc'],
+      glow: 0.12,
+      speed: 0.85,
+      params: { armReach: 1.3, swingSpeed: 0.45, boomWeight: 0.25, beamWidth: 1.15, cutAngle: 0.0, edgeSharp: 0.55, floorSpan: 1.2, dustMotes: 0 },
+      parts: {
+        standArm: { off: true },
+        cutEdge: { brightness: 0.55 },
+        lampFlash: { colors: ['#f5e6be', '#8f7d58'], size: 0.52, brightness: 0.7 },
+      },
+    },
+    lampDarkening: {
+      about: 'A long low-angle dusk shadow stretching wide across the floor as a warm lamp fades and darkens.',
+      colors: ['#332420', '#170f0d', '#8c552b', '#f2aa52'],
+      glow: 0.18,
+      speed: 0.68,
+      params: { armReach: 1.55, swingSpeed: 0.45, boomWeight: 0.25, beamWidth: 1.5, cutAngle: 0.42, edgeSharp: 0.45, floorSpan: 1.6, dustMotes: 5 },
+      parts: {
+        standArm: { off: true },
+        cutEdge: { colors: ['#9c5f2e', '#3d2212'], brightness: 0.55 },
+        lampFlash: { colors: ['#ffad47', '#662b0b'], speed: 1.45, size: 0.8 },
+      },
     },
   },
   build(fx) {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.raindrop-lens-smear",
   "src": {
-    "effects/water/raindrop-lens-smear.ts": "09aa1b5839311dead08958486c4ccac84f5a2fc977da260a8814df85e6217695"
+    "effects/water/raindrop-lens-smear.ts": "2339d1b7ac788772ceff6fd7ca62d420be864888e3513d6e4e7713d9477f9dd6"
   },
   "kind": "drops",
   "kind2": null,
@@ -114,6 +114,32 @@
           "futuristic neon wet glass",
           "colorful night lights bead",
           "bright pink blue visor drop"
+        ]
+      },
+      "streetlightStreaks": {
+        "e": [
+          "streetlight streaks through wet glass",
+          "amber streetlamp streaks on window",
+          "golden rain streaks wet pane"
+        ],
+        "c": [
+          "night booth rain glass streaks",
+          "sodium light wet window drips",
+          "glowing amber rain tracks glass",
+          "city lamp reflections rainy glass"
+        ]
+      },
+      "rainbowDew": {
+        "e": [
+          "dew drops sliding with rainbows",
+          "prismatic rainbow dew drops sliding",
+          "iridescent dew trail rainbow glint"
+        ],
+        "c": [
+          "glass dome rainbow condensation drops",
+          "colorful spectrum water beads sliding",
+          "rainbow sparkling morning dew drips",
+          "prism refracted sliding water droplets"
         ]
       }
     },

@@ -18,6 +18,8 @@ export default defineEffect({
   id: 'ambient.amazigh',
   title: 'Tower at dawn',
   category: 'ambient',
+  kind: 'sweep',
+  objects: ['tower'],
   use: 'A scene opens on an old earthen tower in the first sun: the light slides down its face course by course and then holds. Play it on the tower and stop it when the sun moves on.',
   find: {
     en: ['dawn', 'sunrise', 'rammed earth', 'tabia', 'earthen tower', 'clay wall', 'sun slides down wall', 'raking light', 'morning light', 'adobe', 'kasbah', 'amazigh'],
@@ -58,6 +60,16 @@ export default defineEffect({
     keep: {
       about: 'A wide, heavily built tower of thick courses and deep grain, lit slowly and sparkling.',
       params: { width: 1.45, courses: 5, grain: 2, slide: 4.5, glints: 10 },
+    },
+    quarryShadow: {
+      about: 'A cool slate shadow sliding diagonally down a broad face of rough, stepped limestone quarry rock.',
+      colors: ['#1f2633', '#f2ead9', '#495261', '#e5dfd2'],
+      glow: 0.1,
+      params: { courses: 6, sunAngle: 35, grain: 1.9, formwork: 1.6, width: 1.25, slide: 3.5, motes: 6, glints: 0 },
+      parts: {
+        tower: { stretch: [1.45, 0.76] },
+        sun: { off: true },
+      },
     },
   },
   build(fx) {

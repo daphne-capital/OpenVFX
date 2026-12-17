@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.windows",
   "src": {
-    "effects/tech/windows.ts": "084732c4da401399306f1a84dc102ab81e29719cce92a72fd2a6eeb2bdd9ed18"
+    "effects/tech/windows.ts": "009853f66d7ad624290aee6fe4aefe9f553cb06375b4e28d21b6be48a3411154"
   },
   "kind": "drops",
   "kind2": "trail",
@@ -128,6 +128,30 @@
           "slim pane rain streaks",
           "long trickle down glass",
           "train window droplet race"
+        ]
+      },
+      "rainbow": {
+        "e": [
+          "rainbow condensation droplets sliding glass",
+          "iridescent dew drops on window",
+          "prismatic rain beads on glass"
+        ],
+        "c": [
+          "colorful condensation pane streaks",
+          "rainbow wet glass trickle",
+          "shimmering dew window trails"
+        ]
+      },
+      "brass": {
+        "e": [
+          "water drops sliding down brass",
+          "clear droplets on brass surface",
+          "wet beads trickling brass panel"
+        ],
+        "c": [
+          "rain seep on brass plate",
+          "water streaks down gold metal",
+          "condensation on bronze brass frame"
         ]
       }
     },

@@ -254,7 +254,7 @@ export default defineEffect({
   id: 'light.amber-rim-light-over-water',
   title: 'Amber Rim Light Over Water',
   category: 'light',
-  kind: 'rim',
+  kind: 'reflect',
   objects: [],
   use: 'A luminous amber rim light traces a backlit horizon crest over rippling water, casting a shimmering reflection path, grazing rays, sparkling glints and rising sunlit mist. Place it at the waterline and stop it when the lighting fades.',
   find: {
@@ -347,6 +347,27 @@ export default defineEffect({
       speed: 1.22,
       colors: ['#ffbe6b', '#5c3342', '#fff1bd'],
       params: { span: 2.15, rimThickness: 0.85, raySpread: 0.42, mistRate: 24, glintRate: 10 },
+    },
+    goldenRimSlide: {
+      about: 'Sleek golden rim light sliding briskly along a low curved edge without water reflections or rays.',
+      colors: ['#ffd700', '#3d2808', '#fff7c2'],
+      params: { span: 3.1, rimThickness: 0.85, crestArch: 0.52, shimmer: 1.4, raySpread: 0.25, glintRate: 0, mistRate: 0 },
+      parts: {
+        rimHalo: { off: true },
+        waterReflection: { off: true },
+        rippleBands: { off: true },
+        waterGlints: { off: true },
+        mistMotes: { off: true },
+      },
+      speed: 1.35,
+      pitch: 1.08,
+    },
+    dawnPaddyWave: {
+      about: 'Wide golden-rose dawn light wave sweeping across flooded emerald paddy shallows with soft morning mist.',
+      colors: ['#ffc86b', '#1f4a2c', '#fff3bd'],
+      params: { span: 3.45, rimThickness: 0.92, crestArch: 0.38, waveFreq: 1.55, shimmer: 1.32, raySpread: 0.76, glintRate: 14, mistRate: 20 },
+      speed: 1.15,
+      pitch: 1.05,
     },
   },
   build(fx) {

@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/polish.ts": "ba63b7953c6a4233d3c064df9a7a219b00e6bb0d47099d56cd00d0290f63cc7b",
+    "effects/light/polish.ts": "1379c52763f4f1dbc324374f23d51ef6491bcb52948d2d273ef8cad7d22f38d8",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/light-rosette.ts": "86101bd689111e471674e16d4bdbb0ccbfd32160e6dbf985193af7509b241640"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 22,
@@ -42,14 +42,16 @@
       "snowflake",
       "lantern",
       "mini",
-      "careful"
+      "careful",
+      "cutoutFlash"
     ],
     "variantReach": {
       "wycinanka": 3.216,
       "snowflake": 3.216,
       "lantern": 3.962,
       "mini": 1.93,
-      "careful": 3.216
+      "careful": 3.216,
+      "cutoutFlash": 3.549
     },
     "closest": {
       "id": "nature.ancient-trees",

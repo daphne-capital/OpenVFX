@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.eye-drop-droplet-sparkle",
   "src": {
-    "effects/water/eye-drop-droplet-sparkle.ts": "8acf6c5ac43ca62533b181da98e0d7903b59aaaa867d7ccdb883809c76bb2a6e"
+    "effects/water/eye-drop-droplet-sparkle.ts": "ff30bdb709cfbd4391ceb3c5e83ee33e870ee430d9e9cc00990fe481bbbeb23c"
   },
   "kind": "drops",
   "kind2": "glints",
@@ -119,6 +119,42 @@
           "subtle ui bead",
           "no ripple drop",
           "quiet refresh dot"
+        ]
+      },
+      "tinySplash": {
+        "e": [
+          "tiny splashes with short sparkles",
+          "tiny water splash sparkle",
+          "small crisp raindrop splash"
+        ],
+        "c": [
+          "brief splash sparkle ring",
+          "rain drum splash droplets",
+          "quick water impact glint"
+        ]
+      },
+      "icicleDrip": {
+        "e": [
+          "melting icicle water drops",
+          "icicle thaw water drip",
+          "frosty melting ice droplet"
+        ],
+        "c": [
+          "cold glacial water drop",
+          "spring thaw icicle drip",
+          "clear icy melt bead"
+        ]
+      },
+      "mossDrip": {
+        "e": [
+          "water droplets dripping from moss",
+          "mossy water drip",
+          "forest moss water drop"
+        ],
+        "c": [
+          "wet stone moss droplet",
+          "green tinted water bead",
+          "humid cave moss drip"
         ]
       }
     },

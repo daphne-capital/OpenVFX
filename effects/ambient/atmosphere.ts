@@ -72,6 +72,8 @@ export default defineEffect({
   id: 'ambient.atmosphere',
   title: 'Earth\'s shadow',
   category: 'ambient',
+  kind: 'sky',
+  objects: [],
   use: 'The sky at sunset in the scene\'s landscape: a blue band climbs from the horizon, edged in pink, and melts into dusk. Play it once over the whole screen when evening falls.',
   find: {
     en: ['earth shadow', 'belt of venus', 'twilight wedge', 'dusk', 'sunset sky', 'evening falls', 'twilight', 'sky at dusk', 'anti-twilight arch'],
@@ -112,6 +114,34 @@ export default defineEffect({
     glasslake: {
       about: 'A low band over a high horizon: the shadow barely lifts, the dusk stays pale and the stars are few.',
       params: { horizon: -0.1, rise: 0.25, dusk: 0.25, stars: 8, soft: 2.5 },
+    },
+    nightHaze: {
+      about: 'A deep indigo night sky filled with bright stars above a heavy bank of pale misty horizon haze, with no sunset rim.',
+      colors: ['#101e3d', '#1c3157', '#8db0d9', '#dceeff'],
+      intensity: 1.25,
+      glow: 1.25,
+      params: { horizon: -0.45, rise: 0.65, arch: 0.12, haze: 1, dusk: 1, stars: 60, soft: 2.8 },
+      parts: {
+        rim: { off: true },
+        haze: { colors: ['#dceeff', '#486894'] },
+        dusk: { colors: ['#060c1f', '#89add6'] },
+        stars: { colors: ['#ffffff', '#c4dfff'], offset: [0, -0.7] },
+      },
+    },
+    horizonStars: {
+      about: 'Low stars along a deep red-brown horizon haze band that redden from warm white to crimson and dim out into the night.',
+      colors: ['#1c1118', '#0a060b', '#c93822', '#ffbfa0'],
+      intensity: 1.2,
+      glow: 1.15,
+      params: { horizon: -0.25, rise: 0.28, arch: 0.05, rim: 0.14, blush: 0.45, haze: 0.85, dusk: 0.65, stars: 60, soft: 2.4 },
+      parts: {
+        haze: { colors: ['#b83c24', '#260b10'] },
+        rim: { colors: ['#a82818', '#3d0c0a'] },
+        stars: {
+          offset: [0, -2.1],
+          colors: [{ at: 0, color: '#fff8e6' }, { at: 0.35, color: '#ff9044' }, { at: 0.72, color: '#cc2816' }, { at: 1, color: '#6b0c0a' }],
+        },
+      },
     },
   },
   source: 'atmosphere/shadow-of-the-earth',

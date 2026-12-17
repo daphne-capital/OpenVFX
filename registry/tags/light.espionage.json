@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.espionage",
   "src": {
-    "effects/light/espionage.ts": "b5e944be1a1b0492547ed74197346f5873b99826d8aa38c98f4836ec48ea544c"
+    "effects/light/espionage.ts": "681976d03e62a06093b30f740b800a85d2d26d96635dc51ad8895ffa9b9e5e2c"
   },
   "kind": "creep",
   "kind2": "glyph",
@@ -20,13 +20,11 @@
       "arcane"
     ]
   },
-  "by": "text:gemini-3-flash",
+  "by": "migrate:build3-90",
   "at": "2026-12-16T21:36:52.034Z",
   "passes": 2,
   "note": "darkening writing, glow, warmth motes and glints remain",
-  "flags": [
-    "basic-shape:lamp"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -127,6 +125,34 @@
           "compact intelligence memo",
           "crisp few line clue",
           "clean small coded card"
+        ]
+      },
+      "inkLamp": {
+        "e": [
+          "flickering lamp over ink page",
+          "warm lamp over ink page",
+          "amber lamp over dark ink",
+          "glowing lamp above ledger page"
+        ],
+        "c": [
+          "quill trade ledger lamp",
+          "warm desk lamp ink note",
+          "parchment page under amber lamp",
+          "bright lamp illuminating handwritten page"
+        ]
+      },
+      "glowInk": {
+        "e": [
+          "glowing handwritten strokes fading",
+          "glowing ink in the dark",
+          "phosphorescent handwritten ink glow",
+          "luminous floating handwriting strokes"
+        ],
+        "c": [
+          "glow in the dark writing",
+          "fading neon green script",
+          "bioluminescent handwritten note",
+          "floating glowing letters in dark"
         ]
       }
     },

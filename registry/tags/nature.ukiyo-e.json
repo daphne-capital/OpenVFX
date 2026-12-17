@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.ukiyo-e",
   "src": {
-    "effects/nature/ukiyo-e.ts": "700e67ef8bff6fe8200c297193dd047c889c20a82ba47ee7782a2ae1455c8c09"
+    "effects/nature/ukiyo-e.ts": "49b2a70599895dbd77726edf2b4e47a74124383d51dbd03e1f3b847dc9c5f8da"
   },
   "kind": "trace",
   "kind2": null,
@@ -141,6 +141,17 @@
           "forceful angled chisel slash",
           "energetic wood chip burst",
           "dynamic tilted block cut"
+        ]
+      },
+      "paperPeel": {
+        "e": [
+          "curling papers dropping off wood",
+          "paper peeling from wood",
+          "falling paper curls"
+        ],
+        "c": [
+          "ivory strips unrolling",
+          "wooden edge shedding paper"
         ]
       }
     },

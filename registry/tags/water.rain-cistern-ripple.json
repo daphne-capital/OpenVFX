@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.rain-cistern-ripple",
   "src": {
-    "effects/water/rain-cistern-ripple.ts": "aef47221194b3df37888d69f7e7e59e788a6aaaa7b3dedc22c494e5f54804be2"
+    "effects/water/rain-cistern-ripple.ts": "fa1650a37821d79e2c72611a0a1d1bddfc1f933b51c19f27cbb45dc272effae7"
   },
   "kind": "drops",
   "kind2": "rings",
@@ -127,6 +127,32 @@
           "old town glossy yellow pot",
           "golden reflection wide puddle",
           "caramel ceramic rain vessel"
+        ]
+      },
+      "dropSheen": {
+        "e": [
+          "water drop sheen",
+          "glossy falling water drop",
+          "standalone gleaming water droplet"
+        ],
+        "c": [
+          "glistening water bead shine",
+          "bright dewdrop sheen splash",
+          "luminous raindrop trickle glint",
+          "shiny water drip highlights"
+        ]
+      },
+      "rockDrip": {
+        "e": [
+          "water dripping onto rocks",
+          "water drop splashing stone",
+          "trickling water beads puddle"
+        ],
+        "c": [
+          "coastal rock drip splash",
+          "wet stone puddle ring",
+          "raindrop hitting wet rock",
+          "water running down boulder"
         ]
       }
     },

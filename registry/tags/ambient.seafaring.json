@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.seafaring",
   "src": {
-    "effects/ambient/seafaring.ts": "fcf4f4834d4bb43370abb66a4f9c1affd518e8a17eba8a611a444f46aa9c9c38"
+    "effects/ambient/seafaring.ts": "161d14dcea579542911ceba46977f25ec316f10834cccee3ac6ef93af7888b74"
   },
   "kind": "strips",
   "kind2": null,
@@ -133,6 +133,36 @@
           "little dinghy breezy canvas",
           "nimble coastal boat sail",
           "tiny fluttering sail spray"
+        ]
+      },
+      "furlCanvas": {
+        "e": [
+          "canvas sail rolling up tight",
+          "furl the sail",
+          "reefing a linen sail"
+        ],
+        "c": [
+          "ship dropping anchor"
+        ]
+      },
+      "seaMist": {
+        "e": [
+          "boat canvas droops in fog",
+          "slack sail in mist",
+          "grey sail in sea fog"
+        ],
+        "c": [
+          "becalmed boat"
+        ]
+      },
+      "windCanopy": {
+        "e": [
+          "unfurling canopy drifting in wind",
+          "billowing canvas awning",
+          "canopy catching the breeze"
+        ],
+        "c": [
+          "fabric opening overhead"
         ]
       }
     },

@@ -244,6 +244,8 @@ export default defineEffect<RopeParams>({
   id: 'light.skipping-rope-rhythm-arcs',
   title: 'Skipping Rope Rhythm Arcs',
   category: 'light',
+  kind: 'trail',
+  objects: ['mat', 'handles'],
   use: 'A pale ribbon of light follows a turning skipping rope through a wide loop above a practice mat, leaving hanging glow arcs that dissolve on each pass.',
   find: {
     en: ['skipping rope', 'jump rope', 'rhythm arc', 'light ribbon', 'practice mat', 'loop trail', 'training glow', 'rope arc'],
@@ -331,6 +333,20 @@ export default defineEffect<RopeParams>({
       colors: ['#ff7ae0', '#541e7a', '#7cf0ff', '#ffffff'],
       params: { arcHeight: 1.5, loopSpan: 1.7, echoHang: 1.65, ribbonWidth: 0.2, matSparks: 16 },
       parts: { mat: { off: true } },
+    },
+    faintScrubLoop: {
+      about: 'A faint, pale-cyan glowing ribbon looping briskly in a wide elliptical scrub motion with soft ghost trails and no mat or handles.',
+      colors: ['#5fa8bd', '#234a5c', '#43859e', '#a8dce8'],
+      params: { loopSpeed: 3, arcHeight: 0.92, loopSpan: 2.25, ribbonWidth: 0.11, echoHang: 0.8, trailLength: 1.45, matSparks: 0 },
+      speed: 1.15,
+      intensity: 0.75,
+      glow: 0.55,
+      parts: {
+        mat: { off: true },
+        handles: { off: true },
+        arcHalo: { size: 0.98, brightness: 0.55 },
+        echoArcs: { brightness: 0.78 },
+      },
     },
   },
   build(fx) {

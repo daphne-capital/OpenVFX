@@ -83,6 +83,8 @@ export default defineEffect({
   id: 'nature.forests',
   title: 'Sunfleck Dance',
   category: 'nature',
+  kind: 'lightcast',
+  objects: ['trunks'],
   use: 'Dappled sunlight plays across a forest floor under a moving canopy: play it centred on the patch of ground and stop it when the scene leaves the wood.',
   find: {
     en: ['sunflecks', 'dappled light', 'forest light', 'forest floor', 'canopy light', 'sun through leaves', 'jungle sun', 'woodland', 'sunlight patches'],
@@ -112,6 +114,18 @@ export default defineEffect({
     leaves: { default: 0.7, min: 0, max: 2.5, about: 'Leaves turning down through the light per second; 0 for none.' },
   },
   variants: {
+    blossomLight: {
+      about: 'Peach and gold sunlight dapples the ground as pink petals tumble through it.',
+      colors: ['#ffcd77', '#ee9945', '#fff4bb', '#ffb997'], speed: 0.85,
+      params: { spacing: 1.75, size: 0.4, slide: 0.32, flutter: 0.5, gap: 9, trunk: 0.12, pinch: 0.6, leaves: 2.5, motes: 3 },
+      parts: { trunks: { off: true }, leaves: { size: 3.2, colors: ['#ff689c', '#e72d6f', '#fff5ca', '#ff8fbf'] } },
+    },
+    swayingStripes: {
+      about: 'Narrow stripes of pale gold sway across the floor in a gentle breeze.',
+      colors: ['#ffda86', '#d79650', '#ffface', '#ffeca5'], speed: 0.8,
+      params: { area: 4.5, spacing: 1.85, size: 0.58, slide: 0.48, flutter: 0.1, gap: 9, trunk: 0.12, pinch: 0.6, leaves: 0, motes: 0 },
+      parts: { trunks: { off: true }, pool: { off: true }, flecks: { stretch: [2.2, 0.4], rotation: 0.32 } },
+    },
     dusk: {
       about: 'Low evening sun: big, slow, amber coins and long trunk shadows.',
       colors: ['#ffa43a', '#7a2d12', '#ffe3a0', '#ff6a2a'], speed: 0.7, params: { size: 0.7, spacing: 2.4, shade: 0.9, trunk: 0.45 },

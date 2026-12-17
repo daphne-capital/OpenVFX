@@ -79,6 +79,27 @@ export default defineEffect({
     dusting: { about: 'A light fall leaves a broad shallow layer.', params: { radius: 2.5, depth: 0.8, flakes: 62, crust: 0.22 } },
     deep: { about: 'Heavy flakes bury a narrow spot in deep snow.', params: { radius: 1.42, depth: 2, flakes: 185, flakeSize: 0.13 } },
     frost: { about: 'A short glittering shower leaves a smooth frozen bank.', speed: 1.6, params: { rounding: 0.12, crust: 0.52 }, parts: { drifts: { off: true } } },
+    slush: {
+      about: 'Round snow pellets fall into a low, wet grey slush bank that melts away.',
+      colors: ['#697d8e', '#344452', '#9fb3c2'],
+      glow: 0.08,
+      speed: 1.25,
+      params: { radius: 2.4, depth: 0.78, pace: 0.48, crust: 0.18, rounding: 0.85, flakes: 205, flakeSize: 0.16 },
+      parts: {
+        flakes: { off: true },
+        powder: { colors: ['#e8f2fa', '#a8bfd1', '#ffffff'] },
+      },
+    },
+    dirtPile: {
+      about: 'Falling earth grains and dust build a lumpy brown dirt pile with flanking ridges.',
+      colors: ['#7d5b3d', '#3e2b1b', '#b2906d'],
+      glow: 0,
+      params: { radius: 1.85, depth: 1.5, pace: 0.72, crust: 0.24, rounding: 0.76, flakes: 165, flakeSize: 0.115 },
+      parts: {
+        flakes: { off: true },
+        powder: { colors: ['#a8825c', '#63462b', '#d4b38e'] },
+      },
+    },
   },
   build(fx) { snowfall(fx, false); },
   reduced(fx) { snowfall(fx, true); },

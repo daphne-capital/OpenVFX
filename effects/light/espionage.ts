@@ -13,6 +13,8 @@ export default defineEffect({
   id: 'light.espionage',
   title: 'Lemon-ink message',
   category: 'light',
+  kind: 'creep',
+  objects: ['paper', 'lamp'],
   use: 'A secret message is read by warming a blank sheet: pale strokes darken from their edges inward until the writing stands out. Play it where the note is found, or at the spot of a clue the player has revealed.',
   find: {
     en: ['invisible ink', 'lemon juice message', 'secret message', 'hidden writing', 'spy note reveal', 'warm paper reveal', 'clue reveal', 'espionage', 'cipher note'],
@@ -56,6 +58,27 @@ export default defineEffect({
       about: 'A small classified note: a short page with fewer, bolder lines, a quick sharp scorch and no haze.',
       colors: ['#c8c8c8', '#c0201a', '#ff6a3a', '#f2f2f2'], params: { sheet: 0.75, lines: 3, letters: 4, pen: 1.5, reveal: 0.35, warmth: 0.4 },
       parts: { warmth: { off: true } },
+    },
+    inkLamp: {
+      about: 'A bright warm amber lamp shining over a square parchment page of dense dark ink writing.',
+      colors: ['#241e2e', '#0d0a12', '#ffb838', '#f5e8cc'],
+      params: { lamp: 0, tilt: 0, lines: 6, letters: 6, inkDepth: 1, pen: 0.85, warmth: 0.15, reveal: 0.25, haze: 14 },
+      parts: {
+        lamp: { offset: [0, -0.3], stretch: [1.15, 1.15], brightness: 1.2 },
+        glow: { offset: [0, -0.25], stretch: [1.2, 1.2] },
+        light: { offset: [0, -0.3] },
+      },
+    },
+    glowInk: {
+      about: 'Phosphorescent handwritten strokes glowing in the dark with a soft aura and drifting motes, with no paper or lamp.',
+      colors: ['#24f0a8', '#008f6b', '#8effd4', '#d8fff0'],
+      glow: 1.35,
+      params: { lamp: 0, tilt: -0.06, sheet: 1.15, inkDepth: 0.45, reveal: 0.5, warmth: 0.45, lines: 6, letters: 6, pen: 1.4, haze: 24 },
+      parts: {
+        paper: { off: true },
+        lamp: { off: true },
+        glow: { offset: [0, -1.5], stretch: [1.1, 1.25] },
+      },
     },
   },
   build(fx) {

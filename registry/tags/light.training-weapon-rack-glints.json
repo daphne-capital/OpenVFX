@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.training-weapon-rack-glints",
   "src": {
-    "effects/light/training-weapon-rack-glints.ts": "10e022cab79a3cef0b2ee4d93a3b47427ba9c58e88a517d5d0d85d9be424a839"
+    "effects/light/training-weapon-rack-glints.ts": "5d4a9859feff1fed31b383945e63f7d3613b2b374202dda469592e91e973dedc"
   },
   "kind": "shadow",
   "kind2": "glints",
@@ -127,6 +127,26 @@
           "stretched stark shadows",
           "dramatic crimson lamp sweep",
           "stark dark graphic rack"
+        ]
+      },
+      "recedingShadow": {
+        "e": [
+          "shrinking lamp shadow on wall",
+          "swinging lamp casts shadows",
+          "shortening wall shadows"
+        ],
+        "c": [
+          "flickering hall light"
+        ]
+      },
+      "warmStand": {
+        "e": [
+          "warm pulsing wooden stand",
+          "amber pulse on wood",
+          "glowing wooden rack"
+        ],
+        "c": [
+          "polished timber highlights"
         ]
       }
     },

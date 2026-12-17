@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.amber-rim-light-over-water",
   "src": {
-    "effects/light/amber-rim-light-over-water.ts": "79651bce93eb8481c29c4d72a6434954f5a711896bbcb1976b7dc8c388d0de77"
+    "effects/light/amber-rim-light-over-water.ts": "6d87a10c36f3726a86bdbfac039ab4c6e23e4473f95ae4e461b7b4597de3591c"
   },
   "kind": "reflect",
   "kind2": "rim",
@@ -118,6 +118,30 @@
           "compact morning reflection",
           "brisk sunrise ripples",
           "soft early light water"
+        ]
+      },
+      "goldenRimSlide": {
+        "e": [
+          "golden rim light sliding",
+          "sliding gold edge highlight",
+          "gliding golden rim glow"
+        ],
+        "c": [
+          "moving gold rim shimmer",
+          "sweeping amber edge light",
+          "glass rim dawn highlight"
+        ]
+      },
+      "dawnPaddyWave": {
+        "e": [
+          "dawn light wave over paddy",
+          "sunrise glow over rice field",
+          "golden dawn flooded paddy"
+        ],
+        "c": [
+          "emerald paddy water ripples",
+          "morning light wave shallow water",
+          "misty sunrise rice terrace"
         ]
       }
     },

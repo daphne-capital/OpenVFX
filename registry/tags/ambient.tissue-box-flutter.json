@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.tissue-box-flutter",
   "src": {
-    "effects/ambient/tissue-box-flutter.ts": "12f2b0cfbdef7e29af39fe340b5713d320b4bd07662fe6101b247d16444caad8"
+    "effects/ambient/tissue-box-flutter.ts": "96a65b2b1ad5350efa65d5514d621ac80afc07efef7f2f7737cf529431535304"
   },
   "kind": "peel",
   "kind2": null,
@@ -128,6 +128,30 @@
         ],
         "l": [
           "minimal desk prop"
+        ]
+      },
+      "closingBoxShadow": {
+        "e": [
+          "sliding shadow inside closing box",
+          "shadow across closing hinged box",
+          "closing case lid sliding shadow"
+        ],
+        "c": [
+          "dark storage box lid closing",
+          "hinged box opening and shutting",
+          "deep shadow sweeping box top"
+        ]
+      },
+      "paperSheetBreeze": {
+        "e": [
+          "paper sheet lifting in breeze",
+          "single paper fluttering in breeze",
+          "ivory paper sheet breeze ripple"
+        ],
+        "c": [
+          "loose note lifting in draft",
+          "fluttering paper edge in air",
+          "gentle breeze waving paper sheet"
         ]
       }
     },

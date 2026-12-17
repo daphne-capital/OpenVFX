@@ -76,6 +76,8 @@ export default defineEffect({
   id: 'earth.clay',
   title: 'Clay palm print',
   category: 'earth',
+  kind: 'deform',
+  objects: [],
   use: 'A hand or tool presses into soft clay, dough or mud and the print slowly swells back. Play it on the surface where the press lands.',
   find: {
     en: ['clay print', 'palm press', 'clay dent', 'plasticine', 'sculpting', 'handprint', 'soft clay rebound', 'dough press'],
@@ -113,6 +115,16 @@ export default defineEffect({
     petite: {
       about: 'A small pink plasticine press: a little print with close wrinkles.',
       colors: ['#ff4f98', '#b01e5c', '#ff9cc8', '#ffe0ef'], params: { size: 0.85, ridges: 3, spread: 0.4, crumbs: 6, dust: 3 },
+    },
+    glowStamp: {
+      about: 'A terracotta clay stamp whose raised rim and tight rings glow warm gold briefly before fading.',
+      colors: ['#d4733b', '#8c3f19', '#ffda47', '#fff8d1'], glow: 2.5,
+      params: { depth: 1.3, rebound: 1.35, ridges: 2, spread: 0.35, size: 1.1, crumbs: 5, dust: 16, lip: 2 },
+      parts: {
+        print: { brightness: 1.2 },
+        ridges: { blend: 'add', colors: ['#ffd84d', '#ff9914', '#fff5b8', '#ffffff'], speed: 1.7, brightness: 1.45 },
+        dust: { blend: 'add', colors: ['#ffc845', '#ff8014', '#ffec8f', '#ffffff'], size: 2.3, speed: 1.35, brightness: 1.4 },
+      },
     },
   },
   build(fx) {

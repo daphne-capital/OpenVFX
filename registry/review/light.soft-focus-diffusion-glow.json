@@ -1,17 +1,17 @@
 {
   "id": "light.soft-focus-diffusion-glow",
-  "author": "neon",
+  "author": "build3-71",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/soft-focus-diffusion-glow.ts": "805d37155f4cdb7c4fe1fc8ffc2e653e1092067a827b174fb5376048c62b4e7e",
+    "effects/light/soft-focus-diffusion-glow.ts": "2b390474576cb9f30388dfbdbdbb86fd30359de71adccf6c979af5ee284c0a8e",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/light-soft-focus-diffusion-glow.ts": "2851fb6a02f813b75e5013003833140c278582b5f17aef413d9630f1662ef519",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "76da167217723742021eaf63fa5753ffdaaa58caac076cacbb31ba4e1b169ede",
-  "at": "2026-12-14T23:50:48.316Z",
+  "at": "2026-12-17T01:15:09.071Z",
   "history": []
 }

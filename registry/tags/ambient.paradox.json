@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.paradox",
   "src": {
-    "effects/ambient/paradox.ts": "33aa2f522925b1c132862bb8a22add582951954f4e04082cd39cad1716e79256"
+    "effects/ambient/paradox.ts": "e5ba575eaca8d0c33918001c5bef511cd60cc0f309684352238f4d2ce53b6d5b"
   },
   "kind": "pathpulse",
   "kind2": "cord",
@@ -21,13 +21,11 @@
       "ambient"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:build3-82",
   "at": "2026-12-16T21:36:09.156Z",
   "passes": 2,
   "note": "knot, threads, light pulse, tip bursts and fibres remain",
-  "flags": [
-    "basic-shape:lens"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -135,6 +133,32 @@
           "no lens ring",
           "simple light loop",
           "plain quiet pulse"
+        ]
+      },
+      "tapestry": {
+        "e": [
+          "glowing knotted threads on cloth",
+          "luminous tapestry fate knot",
+          "glowing embroidered thread knot"
+        ],
+        "c": [
+          "golden crimson woven threads",
+          "needle teasing glowing knot",
+          "radiant stitched fabric cord",
+          "magic loom knotted string"
+        ]
+      },
+      "coolingGold": {
+        "e": [
+          "gold light thread fading grey",
+          "golden beam cooling to grey",
+          "fading gold filament"
+        ],
+        "c": [
+          "dimming golden light strand",
+          "gold to silver thread",
+          "cooling luminous gold cord",
+          "muted grey gold light"
         ]
       }
     },

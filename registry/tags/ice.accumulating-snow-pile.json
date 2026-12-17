@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.accumulating-snow-pile",
   "src": {
-    "effects/ice/accumulating-snow-pile.ts": "16035f77234d73584f0e1c48095cf1b484eaee6886ffd0d9a6678409b5bdf29f"
+    "effects/ice/accumulating-snow-pile.ts": "259fdfbaec8a1892c4424706fd1c061d6af62ead2e5edb835799e96d2d310526"
   },
   "kind": "grains",
   "kind2": "motes",
@@ -108,6 +108,30 @@
           "sparkling quick ice shower",
           "glazed crusted snowdrift",
           "crisp frosty ground ridge"
+        ]
+      },
+      "slush": {
+        "e": [
+          "snow pellets melting to slush",
+          "graupel pellets forming wet slush",
+          "melting grey slush pile"
+        ],
+        "c": [
+          "falling sleet wet snowbank",
+          "slushy thaw mound melting",
+          "wet wintry pellets settling"
+        ]
+      },
+      "dirtPile": {
+        "e": [
+          "dirt pile growing beside trench",
+          "growing brown dirt mound",
+          "falling soil building earth pile"
+        ],
+        "c": [
+          "dug earth spoil heap",
+          "excavated soil ridge rising",
+          "muddy brown earth bank"
         ]
       }
     },

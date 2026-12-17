@@ -4,11 +4,13 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/wind/wind.ts": "71ebb01b6cdb07b8e0c009e9cb526e28cbfd8346aad314aec52762ab36ef9655",
+    "effects/wind/wind.ts": "8a558cf7706465d4c9b367976fa2b0eecfde7593fd195868675e108d794024b5",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "dd695054",
-  "warned": [],
+  "core": "6c72e12c",
+  "warned": [
+    "no-kind"
+  ],
   "numbers": {
     "particles": 15,
     "particlesAtMax": 33,
@@ -39,14 +41,20 @@
       "twister",
       "breeze",
       "giant",
-      "ghost"
+      "ghost",
+      "greyFlakes",
+      "dustTrail",
+      "petalGust"
     ],
     "variantReach": {
       "autumn": 2.296,
       "twister": 4.152,
       "breeze": 2.016,
       "giant": 2.61,
-      "ghost": 2.357
+      "ghost": 2.357,
+      "greyFlakes": 2.584,
+      "dustTrail": 2.584,
+      "petalGust": 2.808
     },
     "closest": {
       "id": "spawn.sparkle-appear",

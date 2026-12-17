@@ -22,6 +22,8 @@ export default defineEffect({
   id: 'ambient.paradox',
   title: 'Three-ended thread',
   category: 'ambient',
+  kind: 'pathpulse',
+  objects: ['lens', 'needle'],
   use: 'A puzzle, a riddle or an impossible object: a knot in a thread teases out three loose ends, and one pulse of light runs the whole thread and lights all three tips at once. Play it where the strange object sits.',
   find: {
     en: ['thread', 'three ends', 'knot', 'paradox', 'impossible object', 'puzzle solved', 'string', 'pulse of light', 'microscope', 'tangle'],
@@ -66,6 +68,20 @@ export default defineEffect({
     quiet: {
       about: 'A quiet test thread: no lens ring, no needle and no fibres, only the knot and its pulse.',
       params: { fibres: 0 }, parts: { lens: { off: true }, needle: { off: true } },
+    },
+    tapestry: {
+      about: 'Glowing golden and crimson knotted threads teased by a luminous needle, with the lens ring removed for cloth.',
+      colors: ['#ffcf54', '#c9425c', '#ffdf85', '#ffea94'],
+      params: { fiber: 0.15, knot: 0.85, reach: 1.6, spread: 0.9, wave: 0.65, pulseSpeed: 0.95, pulseLength: 0.35, fibres: 14, tipSize: 0.85 },
+      parts: { lens: { off: true }, needle: { colors: ['#d8b26e', '#fff2c2'] }, pulse: { colors: ['#ffe070'] } },
+      glow: 1.15,
+    },
+    coolingGold: {
+      about: 'A golden light thread that fades into cool grey along its strands as the bright gold pulse passes.',
+      colors: ['#ffd700', '#969da8', '#8d949e', '#ffe666'],
+      params: { fiber: 0.15, knot: 0.4, reach: 2, spread: 0.35, wave: 0.2, pulseSpeed: 0.85, pulseLength: 0.45, fibres: 0, tipSize: 0.55 },
+      parts: { lens: { off: true }, needle: { off: true }, tips: { colors: ['#a6adb8', '#7d8490'], glow: 0.35 } },
+      glow: 0.9,
     },
   },
   source: 'paradox/third-end-of-the-thread',

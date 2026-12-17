@@ -124,6 +124,8 @@ export default defineEffect({
   id: 'light.polish',
   title: 'Cut paper rosette',
   category: 'light',
+  kind: 'lightcast',
+  objects: ['paper', 'blade'],
   use: 'A craft or festival moment: a folded sheet is cut and opens into a lace rosette that throws star-shaped light on the table. Play it at the table or ledge where the light falls.',
   find: {
     en: ['paper cut', 'papercut', 'rosette', 'paper cutting', 'cut paper', 'lace light', 'window light', 'star shadows', 'craft reveal', 'folk art'],
@@ -169,6 +171,17 @@ export default defineEffect({
     careful: {
       about: 'A slow, careful cut, with the light creeping in as each opening is made.',
       params: { bladeSpeed: 0.6, petalDepth: 0.5, folds: 12 }, speed: 0.9,
+    },
+    cutoutFlash: {
+      about: 'A white gold flash shines through a violet paper cutout as the last fold opens.',
+      colors: { primary: '#9052df', secondary: '#321059', accent: '#ff921d', core: '#fffdeb' },
+      speed: 1.35, glow: 1.4,
+      params: { folds: 7, bladeSpeed: 2, gape: 1.2, spread: 1.23, glare: 1.6, slant: 0, chips: 6, dust: 0 },
+      parts: {
+        glow: { offset: [0, 2], delay: 0.72, speed: 4, size: 1.3 },
+        patches: { offset: [0, 2], delay: 0.72, speed: 4 },
+        light: { offset: [0, 0.86], delay: 0.72, speed: 4 },
+      },
     },
   },
   build(fx) {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.barge-lantern-wake",
   "src": {
-    "effects/light/barge-lantern-wake.ts": "d2570956a75b5a729adbb304a704c06ada96cc69907f41ea16ae55777fc3ea17"
+    "effects/light/barge-lantern-wake.ts": "f864fbce31269e4608bf167d02743b352eb62ca897add591862ddef4b46620d7"
   },
   "kind": "glow",
   "kind2": "rings",
@@ -117,6 +117,30 @@
           "oversized green water halo",
           "emberless misty jade light",
           "eerie emerald boat lantern"
+        ]
+      },
+      "bargeReflection": {
+        "e": [
+          "rocking barge reflection on water",
+          "swaying boat light water reflection",
+          "rocking boat wake reflection"
+        ],
+        "c": [
+          "shimmering river barge ripples",
+          "dark water lantern reflection",
+          "night canal boat wake glow"
+        ]
+      },
+      "underwaterPearl": {
+        "e": [
+          "swinging underwater pearl lanterns",
+          "swaying nacre sea lantern",
+          "underwater pearl lamp with bubbles"
+        ],
+        "c": [
+          "deep sea glowing pearl lantern",
+          "opalescent ocean hanging light",
+          "bioluminescent underwater lantern drift"
         ]
       }
     },

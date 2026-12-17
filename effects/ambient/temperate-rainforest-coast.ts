@@ -65,6 +65,8 @@ export default defineEffect({
   id: 'ambient.temperate-rainforest-coast',
   title: 'Light through cedar crown',
   category: 'ambient',
+  kind: 'lightcast',
+  objects: ['trunk', 'crown'],
   use: 'Morning sun slants through the crown of a giant cedar and lights a drifting band of mist: play it centred on the tree as the scene\'s mood, and stop it when the scene changes.',
   find: {
     en: ['light shafts', 'god rays', 'sun rays', 'forest mist', 'rainforest', 'cedar', 'morning fog', 'crepuscular rays', 'forest light', 'foggy woods'],
@@ -108,6 +110,20 @@ export default defineEffect({
       colors: ['#cfe0ee', '#4a5a72', '#8aa4c0', '#ffffff'],
       params: { hazeDepth: 1.8, shaftWidth: 0.8, reach: 0.6, sunSweep: 0.4 },
       parts: { motes: { density: 0.3 } },
+    },
+    orangeMist: {
+      about: 'A thick bank of orange morning mist drifts slowly across the ground.',
+      colors: ['#ff943d', '#ff8320', '#e86614', '#ff9c3a'],
+      speed: 0.65,
+      intensity: 1.15,
+      params: { hazeDepth: 1.8, shaftWidth: 0.5, shaftCount: 2, reach: 0.5, sunSweep: 0, drift: 1 },
+      parts: { trunk: { off: true }, crown: { off: true }, shafts: { off: true }, motes: { off: true } },
+    },
+    timberYard: {
+      about: 'For a foggy timber yard, low golden sunbeams catch flecks of drifting sawdust.',
+      colors: ['#ffb54b', '#7e919f', '#a5b8c4', '#ffe6bc'],
+      params: { shaftCount: 4, shaftWidth: 1, slant: -0.55, reach: 1, hazeDepth: 1.6, sunSweep: 0.2, motes: 22 },
+      parts: { trunk: { off: true }, crown: { off: true } },
     },
   },
   build(fx) {

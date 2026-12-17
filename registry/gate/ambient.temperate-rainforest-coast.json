@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/temperate-rainforest-coast.ts": "a7a861dcdf8e1566fc2717905ee2ee1949e9ab5ec11a3e008c08f9044e2e2682",
+    "effects/ambient/temperate-rainforest-coast.ts": "747c49a160815acc246365d79aee49dd98f2d9b62c3b0117a27e1e3d66f822f9",
     "shapes/ambient-cedar.ts": "d84fe9462885a953776dfb62fb886475f9698baadaddc2eb71045126f192b44e"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 17,
@@ -34,17 +34,21 @@
       "dawn",
       "emerald",
       "clearing",
-      "stormLight"
+      "stormLight",
+      "orangeMist",
+      "timberYard"
     ],
     "variantReach": {
       "dawn": 5,
       "emerald": 5,
       "clearing": 5,
-      "stormLight": 5
+      "stormLight": 5,
+      "orangeMist": 5,
+      "timberYard": 5
     },
     "closest": {
-      "id": "ui.psychedelia",
-      "similarity": 0.616
+      "id": "ambient.soil-mist",
+      "similarity": 0.618
     }
   },
   "signature": "v2:MWluc3JwczMLMn18YkpkKAAAdX9GNDEoAABvhjtJDhgLYZu1jlZJABuuzaWdnZYOAE+OVUFZSAgACx4YAAAAADVsc3h3c3c3EDR4lmhZUDAAC3CTX1YAEgAOboRrXBcACFGauKNiWAAVpNa6wKx8CAA+lVwyXkcAAAsfGgAAAAA4anJ0dHV3NxQrg3NHZlEpAAh6ewhGKAsACHSBGytCAAA8l7aGW1wLDpnLuaq4pRQAWppZQmpKAAALHxoAAAAANGtxdHR0dzQQMKFyX19pLQAImHwxXDArAA6KjRxgGxcIVqS/bWlXABeVwq2Qt5kLADyQXjVfUwgACx8aAAAAADNscnh2c3c1DjV5g19KZDMAAHGDTi4jKwAIbnxTQQAQCF2ksJJnOwAXr9q1qJ6RCwBNmlg9Y0sAAAsfGgAAAAA3bHN3dnR3NxQwfJJQbE0jAABylj1hHAgAC26LVkw/AABPlbSkXmEAFKTStL2/jggIUZFcQlZHAAALHxoAAAAAN2pxc3N1dzcSLJZqSWddNQAQjnEATSMfAACBghU3OwAITZS7gVheAA6RyauzqpwSAEueWTVqVgAACx8aAAAAACdSWFtZWFsoCCdpYE88Tx4AAGBlNy8nHgAAWWwoPwgSC0p4lGZIOwAXiZyEdn54CwA6bkMuRTwAAAgYFAAAAAAHDQ0PDg4OBwMIEBINCg0IAAAOEQwHBwcAAA4SDQsDBAMNFRQWDQoABBQbFBYTEAMADRQMCwwKAAADBgUAAAAABgUEBAUEBAQDBAQMDQwJCAAEAw0LEQMGAAQDCwkSBwAACAwNDhANAAQMDA0OEBADAAoIBQcKCAAAAAAAAAAAAAMEBgcFBAYEAwMNDQcLCAcAAwwPBAsFBAADChAIBgkAAAoOEQ4JCwADDg0OERENBAAKCgUHCgkAAAAAAAAAAAAEBgYEBwQGBAMGDgsODAsIAAMODAwRCAYABQ0OBhIIBAMLEBQREA0ABBMQEhQREAQACAoHCAsKAAAAAAAAAAAAAwQFBgYDBQQAAwgOCgUNCAAABg8MBwkHAAMEDg4KAAQACQwQEA4KAAQMCw8OEBADAAkJBgkLCgAAAAAAAAAAAAMGBQgFBAQDAwUKEQwPBwUAAAcRDREIAAAEBBAQDwwAAAoKEBENDwAEDQwODw0QBAALCQYHCggAAAAAAAAAAAAEBAcGBAQEBQMEDwgHDAsIAAUPCgMOCQgAAA0NAwsKAwAKDRENCw0DAxAREg4SEQQACgsGCAsIAAAAAAAAAAAABw0ODQ4ODgcDBxQPDgsNBgAAEhELCwgGAAAREwgOAwQDCxIYDQ8LAAQTFBUQFBIDAAkRDAgLCwAAAwYFAAAAAA=="

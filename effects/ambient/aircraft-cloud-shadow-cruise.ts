@@ -303,6 +303,8 @@ export default defineEffect({
   id: 'ambient.aircraft-cloud-shadow-cruise',
   title: 'Aircraft Cloud Shadow Cruise',
   category: 'ambient',
+  kind: 'shadow',
+  objects: ['airframe'],
   use: 'A dark swept-wing airframe glides across sunlit cumulus cloud tops, dipping its nose over each rounded tower with a cast shadow and contrail wake; place over sky vistas, travel maps or aerial scenes.',
   find: {
     en: ['aircraft shadow', 'cloud cruise', 'cumulus deck', 'plane silhouette', 'contrail', 'aerial sky', 'airframe', 'flying'],
@@ -368,6 +370,20 @@ export default defineEffect({
     },
   },
   variants: {
+    gildedTops: {
+      about: 'A bank of tall violet clouds rolls past with gold sunlight tracing the crests.',
+      colors: ['#92607e', '#423959', '#ffdc56', '#fff2ad'],
+      speed: 0.65,
+      params: { towerHeight: 1.1, deckSpan: 2, glideSpeed: 1 },
+      parts: {
+        cloudMist: { off: true },
+        airframe: { off: true },
+        cloudShadow: { off: true },
+        contrails: { off: true },
+        wingGlints: { off: true },
+        light: { off: true },
+      },
+    },
     highNoon: {
       about: 'Stark midday cruise: bright silver-white cumulus towers under a jet-dark airframe with crisp contrails.',
       colors: ['#e8f4ff', '#2c3d59', '#66c7ff', '#ffffff'],

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.aircraft-cloud-shadow-cruise",
   "src": {
-    "effects/ambient/aircraft-cloud-shadow-cruise.ts": "8fb636bd111d9b7fe97c1e5103643ed491adc530f37f68f6d245d70863968e96"
+    "effects/ambient/aircraft-cloud-shadow-cruise.ts": "9840a3b5e12a66c2efdd0fedf99328355d400f08e9d6d504dac75ed658f52891"
   },
   "kind": "shadow",
   "kind2": "vapour",
@@ -129,6 +129,16 @@
           "turbulent cloud mist",
           "tall storm cloud pass",
           "bumpy weather cruise"
+        ]
+      },
+      "gildedTops": {
+        "e": [
+          "gold light lining cloud tops",
+          "gold rimmed clouds",
+          "sunlit cloud edges"
+        ],
+        "c": [
+          "violet sunset clouds"
         ]
       }
     },

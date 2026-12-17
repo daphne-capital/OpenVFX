@@ -276,6 +276,8 @@ export default defineEffect({
   id: 'ambient.tissue-box-flutter',
   title: 'Tissue Box Flutter',
   category: 'ambient',
+  kind: 'peel',
+  objects: ['boxBody', 'lidFlap'],
   source: 'tissue-box-flutter/lilac-tissue-box-flap-lift',
   use: 'Play for a gentle domestic breeze, a hinged paper box opening and closing quietly, or a soft pastel tabletop ambience beat.',
   find: {
@@ -360,6 +362,28 @@ export default defineEffect({
       scale: 0.78,
       params: { boxWidth: 1.1, flapAngle: 0.62, sheetHeight: 0.56, sheetFlutter: 0.45, lintCount: 0, whisperReach: 0.6 },
       parts: { paperWhisper: { off: true } },
+    },
+    closingBoxShadow: {
+      about: 'A cool slate hinged box opening and closing with a deep shadow sliding across the recessed lid.',
+      colors: ['#a49ec4', '#231c3d', '#d4d0eb', '#f0eef9'],
+      params: { boxWidth: 1.85, flapAngle: 1.58, hingeSoftness: 1.3, shadowDepth: 1.4, whisperReach: 0.48, lintCount: 0 },
+      parts: {
+        topSheet: { off: true },
+        paperWhisper: { colors: ['#5c547d', '#241e3d', '#3e3759'], brightness: 0.55 },
+      },
+    },
+    paperSheetBreeze: {
+      about: 'A single warm ivory paper sheet lifting and rippling alone in a gentle breeze without the box.',
+      colors: ['#9ed0ff', '#bfb095', '#fcf2d4', '#ffffff'],
+      scale: 1.12,
+      params: { boxWidth: 2.1, sheetHeight: 1.32, sheetFlutter: 1.8, flapAngle: 1.65, hingeSoftness: 1.15, shadowDepth: 0.15, whisperReach: 1.45, lintCount: 8 },
+      parts: {
+        boxBody: { off: true },
+        lidFlap: { off: true },
+        hingeCrease: { off: true },
+        topSheet: { offset: [-0.08, -0.22], stretch: [1.22, 1.25] },
+        paperWhisper: { offset: [0, -0.22] },
+      },
     },
   },
   build(fx) {

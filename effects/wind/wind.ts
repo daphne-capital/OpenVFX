@@ -31,6 +31,7 @@ export default defineEffect({
   id: 'wind.wind',
   title: 'Leaf spiral lift',
   category: 'wind',
+  objects: [],
   use: 'A gust of wind made visible by a dry leaf: it skitters across the ground, catches an updraft, corkscrews up and tumbles back down. Play it where the leaf is first seen, on the ground.',
   find: {
     en: ['leaf', 'wind', 'updraft', 'spiral', 'autumn', 'gust', 'whirlwind', 'dry leaf', 'falling leaf', 'leaves blowing'],
@@ -75,6 +76,24 @@ export default defineEffect({
     ghost: {
       about: 'Pale, cold leaves lifted without the dust, for a haunted wood.',
       colors: ['#bfe8ff', '#4a5a9a', '#7a6cff', '#ffffff'], params: { dust: 0, wisps: 3, flutter: 1.6 }, parts: { dust: { off: true } },
+    },
+    greyFlakes: {
+      about: 'A narrow spiral lifting small slate and ash grey flakes with thin air wisps and light dust.',
+      colors: ['#b5bcc2', '#646b73', '#cfd5da', '#f0f3f6'],
+      params: { spiralWidth: 0.5, spinRate: 2.5, liftHeight: 3.2, leafSize: 0.65, leaves: 6, skitter: 1.1, wisps: 3, dust: 10, dropAngle: 12, flutter: 1.4 },
+      glow: 0.35, parts: { wisps: { size: 0.6 } },
+    },
+    dustTrail: {
+      about: 'A rising swirling trail of warm chalky dust wisps, ground puffs and fine drifting dust specks.',
+      colors: ['#c9b99b', '#7a6c55', '#dfd2ba', '#f2eadc'],
+      params: { spiralWidth: 0.65, spinRate: 2.2, liftHeight: 3.2, leafSize: 0.6, leaves: 6, skitter: 1, wisps: 4, dust: 24, dropAngle: 0, flutter: 1.8 },
+      glow: 0.15, parts: { leaf: { size: 0.45 }, dust: { size: 2 }, wisps: { size: 1.5 } },
+    },
+    petalGust: {
+      about: 'Pink blossom petals lifted on a sweeping gust with pale wind trails and no ground dust.',
+      colors: ['#f594b6', '#c64b78', '#ffd4e4', '#fff5f8'],
+      params: { leaves: 6, leafSize: 0.72, wisps: 4, flutter: 1.7, spiralWidth: 1.2, liftHeight: 3.4, spinRate: 1.6, skitter: 1.6, dust: 0, dropAngle: 35 },
+      parts: { dust: { off: true } },
     },
   },
   build(fx) {

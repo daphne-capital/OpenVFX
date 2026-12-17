@@ -31,6 +31,8 @@ export default defineEffect({
   id: 'nature.ukiyo-e',
   title: 'Ukiyo-e woodblock cut',
   category: 'nature',
+  kind: 'trace',
+  objects: ['knife', 'grain', 'lip'],
   use: 'A carver\'s knife cuts a clean contour into a pale block and throws off springy curls of wood. Play it where the line should begin: a woodblock-print reveal, a drawing-in of an outline, a crafting or engraving moment.',
   find: {
     en: ['ukiyo-e', 'woodblock', 'woodcut', 'knife cut', 'carving', 'wood shavings', 'engraving', 'outline draw', 'chisel', 'japanese print'],
@@ -79,6 +81,16 @@ export default defineEffect({
     leap: {
       about: 'A hard strike: the curls fly far from the block and the line tilts steeply upward.',
       params: { spring: 1.8, angle: 0.6, curls: 10, flecks: 24 }, parts: { grain: { off: true } },
+    },
+    paperPeel: {
+      about: 'Ivory strips peel off a wooden edge and curl into loose rolls as they drop.',
+      colors: ['#794125', '#bc8046', '#ddbc8a', '#fffdf4'],
+      speed: 0.68, glow: 0, scale: 0.83,
+      params: { length: 3.8, angle: 0, wave: 0.08, cutWidth: 0.2, depth: 1.8, curls: 3, curlSize: 1.52, spring: 1.22, flecks: 0, grain: 4 },
+      parts: {
+        knife: { off: true }, grain: { offset: [0, 0.7], size: 1.7 },
+        curls: { rotation: Math.PI }, contour: { rotation: Math.PI }, lip: { rotation: Math.PI },
+      },
     },
   },
   build(fx) {

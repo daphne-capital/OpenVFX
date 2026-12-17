@@ -190,6 +190,8 @@ export default defineEffect({
   id: 'ambient.seafaring',
   title: 'Sail filling with wind',
   category: 'ambient',
+  kind: 'strips',
+  objects: ['yard', 'pennant'],
   use: 'A ship under way: a square sail hung from its yard fills with each gust, the belly rising toward the yard. Play it on the mast; stop it when the ship drops anchor or the wind dies.',
   find: {
     en: ['sail', 'sail filling', 'ship', 'seafaring', 'sailing ship', 'square sail', 'canvas', 'billowing sail', 'gust', 'wind in the sails', 'pirate ship', 'boat'],
@@ -222,6 +224,28 @@ export default defineEffect({
     band: { default: 0.1, min: 0, max: 0.2, about: 'Height of the broad band across the top of the sail, as a share of its height; 0 for none.' },
   },
   variants: {
+    furlCanvas: {
+      about: 'A taut linen sail rolls up against the yard when the ship stops.',
+      colors: ['#e8c888', '#765138', '#79452a', '#fff7dc'],
+      params: { width: 2.6, height: 2.9, depth: 0.5, slack: 0, breath: 0, seams: 7, spray: 0 },
+      parts: { battens: { off: true }, pennant: { off: true }, gust: { off: true } },
+      speed: 0.64, glow: 0.4,
+    },
+    seaMist: {
+      about: 'A cool grey sail hangs slack in the still air as pale mist drifts past.',
+      colors: ['#abbac0', '#65778a', '#506479', '#ebf6fa'],
+      params: { depth: 0.3, rise: 0, slack: 1.5, fillDelay: 0.9, breath: 1.5, battens: 0, band: 0, streaks: 1, gustSpeed: 0.7, spray: 23 },
+      parts: { pennant: { off: true }, gust: { off: true }, spray: { size: 7, brightness: 0.42, stretch: [2, 0.95] } },
+      glow: 0.25,
+      speed: 0.55,
+    },
+    windCanopy: {
+      about: 'A broad coral canopy unfurls and swells in the passing breeze.',
+      colors: ['#ea7453', '#943b42', '#ffc656', '#ffefc8'],
+      params: { width: 3.4, height: 1.9, depth: 0.85, seams: 6, battens: 0, band: 0.18, gustSpeed: 0.85, streaks: 1, spray: 0, fillDelay: 0.55 },
+      parts: { yard: { off: true }, pennant: { off: true } },
+      speed: 0.7,
+    },
     storm: {
       about: 'A hard squall: a swollen belly in slate cloth, six streaks of wind, and spray flung everywhere.',
       colors: ['#8fa9bd', '#2f4a63', '#dbe9f2', '#b9d3e6'],

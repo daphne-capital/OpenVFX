@@ -320,6 +320,8 @@ export default defineEffect({
   id: 'light.soft-focus-diffusion-glow',
   title: 'Soft Focus Diffusion Glow',
   category: 'light',
+  kind: 'glow',
+  objects: [],
   use: 'A warm candle rim bleeds a soft-focus diffusion haze and gauze diffraction rays across woven linen; stop it to tighten the halo down and extinguish it cleanly.',
   find: {
     en: ['soft focus', 'diffusion glow', 'candle halo', 'edge bleed', 'bloom glow', 'warm haze', 'star filter', 'linen light'],
@@ -367,6 +369,33 @@ export default defineEffect({
       colors: ['#5ce6ff', '#2868b8', '#fff07c'],
       params: { rayCount: 8, rayLength: 1.65, weaveAmount: 0.35, glints: 24 },
       parts: { bleedRing: { off: true } },
+    },
+    amberRose: {
+      about: 'A soft amber glow spreads into a rose fringe across the woven threads of a blanket.',
+      colors: ['#ff9b40', '#ff3876', '#ff906f'],
+      speed: 0.68,
+      params: { bleedRadius: 1.78, bloomWarmth: 1.46, weaveAmount: 0.65, breathDepth: 0.54, motes: 0, glints: 0 },
+      parts: { rays: { off: true }, bleedRing: { off: true } },
+    },
+    spreadingMist: {
+      about: 'A pale seafoam halo spreads out slowly and swells like a bank of mist.',
+      colors: ['#aeece4', '#6286c8', '#defafa'],
+      speed: 0.45,
+      params: { bleedRadius: 2.1, bloomWarmth: 0.74, weaveAmount: 0.15, breathDepth: 1.9, motes: 0, glints: 0 },
+      parts: { rays: { off: true }, bleedRing: { off: true } },
+    },
+    lensCircles: {
+      about: 'A bright cyan lens ring floats inside a wider violet halo.',
+      colors: ['#9893ff', '#5539ad', '#6bf2ff'],
+      params: { bleedRadius: 1.72, weaveAmount: 0.15, breathDepth: 0.35, motes: 0, glints: 0 },
+      parts: { rays: { off: true }, bleedRing: { size: 0.72 } },
+    },
+    linenBulge: {
+      about: 'A swelling bulge of woven linen cloth framed by a bright glowing light ring.',
+      colors: ['#e8d4ad', '#82674d', '#ffea8f'],
+      glow: 1.15,
+      params: { bleedRadius: 1.6, bloomWarmth: 0.95, weaveAmount: 2, breathDepth: 1.85, motes: 0, glints: 0 },
+      parts: { rays: { off: true }, motes: { off: true }, glints: { off: true } },
     },
   },
   build(fx) {

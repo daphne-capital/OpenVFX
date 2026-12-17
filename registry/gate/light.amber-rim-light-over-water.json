@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/amber-rim-light-over-water.ts": "79651bce93eb8481c29c4d72a6434954f5a711896bbcb1976b7dc8c388d0de77",
+    "effects/light/amber-rim-light-over-water.ts": "6d87a10c36f3726a86bdbfac039ab4c6e23e4473f95ae4e461b7b4597de3591c",
     "shapes/light-amber-rim-light-over-water.ts": "53e0998d53baa6878a38959ef40f2f5a0ff3c70273e36f7800f15b39253e8061"
   },
   "core": "6c72e12c",
@@ -39,13 +39,17 @@
       "goldenHour",
       "moonlitTide",
       "crimsonDusk",
-      "dawnMist"
+      "dawnMist",
+      "goldenRimSlide",
+      "dawnPaddyWave"
     ],
     "variantReach": {
       "goldenHour": 1.929,
       "moonlitTide": 1.799,
       "crimsonDusk": 2.213,
-      "dawnMist": 0.961
+      "dawnMist": 0.961,
+      "goldenRimSlide": 1.798,
+      "dawnPaddyWave": 2.035
     },
     "closest": {
       "id": "earth.warm-stone-massage-glow",

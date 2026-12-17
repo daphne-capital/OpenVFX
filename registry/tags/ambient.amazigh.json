@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.amazigh",
   "src": {
-    "effects/ambient/amazigh.ts": "1f5b94e7d59d63fee79c8f53da074822e2b208d4532aaddb789a88d1b09b8b1e"
+    "effects/ambient/amazigh.ts": "7da506d37bf8ed79b8bf28e692b7715b98356f547c55857e366cdae78b22a68f"
   },
   "kind": "sweep",
   "kind2": null,
@@ -118,6 +118,19 @@
           "slow sparkling dawn",
           "massive citadel tower",
           "solid bastion light"
+        ]
+      },
+      "quarryShadow": {
+        "e": [
+          "quarry shadow sliding down rock",
+          "shadow sliding down stone face",
+          "dark shadow creeping down cliff"
+        ],
+        "c": [
+          "limestone quarry bench shadow",
+          "diagonal shadow over layered rock",
+          "shaded stone wall strata",
+          "sunlit limestone turning to shade"
         ]
       }
     },

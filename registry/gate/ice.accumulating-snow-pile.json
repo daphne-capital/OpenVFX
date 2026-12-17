@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/accumulating-snow-pile.ts": "16035f77234d73584f0e1c48095cf1b484eaee6886ffd0d9a6678409b5bdf29f",
+    "effects/ice/accumulating-snow-pile.ts": "259fdfbaec8a1892c4424706fd1c061d6af62ead2e5edb835799e96d2d310526",
     "shapes/settled-snow.ts": "bb2e495c19dafedb96df61f5ef54663fad25f0032974759f9af7eb84633bab2c"
   },
   "core": "6c72e12c",
@@ -33,12 +33,16 @@
     "variants": [
       "dusting",
       "deep",
-      "frost"
+      "frost",
+      "slush",
+      "dirtPile"
     ],
     "variantReach": {
       "dusting": 2.907,
       "deep": 2.344,
-      "frost": 2.326
+      "frost": 2.326,
+      "slush": 2.791,
+      "dirtPile": 2.153
     },
     "closest": {
       "id": "weather.weather-magic",

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.clay",
   "src": {
-    "effects/earth/clay.ts": "efc6a47f5e102f427484908ea89421b58598295a7cb215045b8642d470bb361d"
+    "effects/earth/clay.ts": "24ffa1c8cf8f3d262f729d887cfe012c6edc6d9e821caa14b6612952c8f39ef1"
   },
   "kind": "deform",
   "kind2": null,
@@ -113,6 +113,18 @@
         "c": [
           "little tight wrinkles",
           "petite soft dent"
+        ]
+      },
+      "glowStamp": {
+        "e": [
+          "stamped clay mark glowing briefly",
+          "glowing clay stamp",
+          "lit terracotta seal imprint"
+        ],
+        "c": [
+          "briefly glowing clay seal",
+          "warm amber stamped clay",
+          "luminous clay token mark"
         ]
       }
     },

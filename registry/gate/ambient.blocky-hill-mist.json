@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/blocky-hill-mist.ts": "8ff4aa26a0122cd9a0e252743664c25c6dd65a0a67a480e368c3baea6fdfed92",
+    "effects/ambient/blocky-hill-mist.ts": "6a8d0daa61dd230d571da0e4d81f41d810ecd9f2a3f385e029ff6c46f21ccbea",
     "shapes/ambient-blocky-hill-mist.ts": "21e2d4ac4f11e7240621500b2758681606af7d5318ca18f4057cc7637662ca53"
   },
   "core": "6c72e12c",
@@ -39,14 +39,20 @@
       "alpinePeak",
       "basaltMonolith",
       "sunriseMesa",
-      "phantomShroud"
+      "phantomShroud",
+      "morningLayers",
+      "cliffFog",
+      "cloudTower"
     ],
     "variantReach": {
       "meadowVoxel": 2.664,
       "alpinePeak": 2.664,
       "basaltMonolith": 1.982,
       "sunriseMesa": 3.097,
-      "phantomShroud": 2.344
+      "phantomShroud": 2.344,
+      "morningLayers": 3.097,
+      "cliffFog": 3.07,
+      "cloudTower": 2.796
     },
     "closest": {
       "id": "shield.firewall-lattice-flare",

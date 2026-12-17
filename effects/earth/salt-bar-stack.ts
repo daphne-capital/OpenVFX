@@ -198,6 +198,8 @@ export default defineEffect({
   id: 'earth.salt-bar-stack',
   title: 'Salt bar stack',
   category: 'earth',
+  kind: 'debris',
+  objects: ['sandRamp', 'saltBars'],
   source: 'salt-bar-stack/salt-bar-first-course-slide',
   use: 'Pale rectangular salt bars slide down a wooden caravan ramp one by one, landing on desert sand with soft white dust puffs and a brief rock before lying still in a flat base row.',
   find: {
@@ -288,6 +290,22 @@ export default defineEffect({
       colors: ['#ffe066', '#8a4f24', '#ff9b42'],
       params: { barCount: 6, glintStrength: 1.75, streakWidth: 1.5, dustPuff: 1.4, rampSlope: 1.2 },
       glow: 1.3,
+    },
+    metalBlocks: {
+      about: 'Heavy steel-grey metal blocks sliding down an iron chute and stacking with a lively bounce and crisp metallic sheen.',
+      colors: ['#8e9cad', '#3d4552', '#d8e8fa'],
+      params: {
+        barCount: 5,
+        slideLength: 1.55,
+        rampSlope: 1.15,
+        barThickness: 1.42,
+        rockBounce: 1.8,
+        dustPuff: 0.7,
+        streakWidth: 0.5,
+        glintStrength: 1.7,
+      },
+      speed: 1.1,
+      glow: 1.15,
     },
   },
   build(fx) {

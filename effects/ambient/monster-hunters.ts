@@ -24,6 +24,8 @@ export default defineEffect({
   id: 'ambient.monster-hunters',
   title: 'Monster Hunters',
   category: 'ambient',
+  kind: 'drops',
+  objects: ['prints'],
   source: 'monster-hunters/prints-filling-with-rain',
   use: 'A trail of monster tracks is found on a river bank or a muddy path, and rain washes it out. Play it where the trail should lie; the footprints run along the x axis below the origin.',
   find: {
@@ -50,6 +52,18 @@ export default defineEffect({
     stride: { default: 0.12, min: 0, max: 0.3, about: 'How far the prints step left and right of the line; 0 for a straight line.' },
   },
   variants: {
+    doubleMud: {
+      about: 'Two staggered rows of muddy paw prints soften and fade into the ground.',
+      colors: ['#c48752', '#97532d', '#e3b282', '#efcd9d'], glow: 0.25,
+      params: { prints: 6, stride: 0.3, rowLength: 3.25, printSize: 1.35, depth: 0.85, edgeSoften: 1.15, fillRate: 1.5, splash: 0 },
+      parts: { rain: { off: true }, mist: { off: true }, light: { off: true } },
+    },
+    ultravioletSand: {
+      about: 'A trail of luminous violet paw prints fades into golden sand.',
+      colors: ['#6e29ff', '#b24cff', '#e9bb77', '#ffe7b6'], glow: 1.3,
+      params: { prints: 5, stride: 0.18, rowLength: 3.5, printSize: 1.3, depth: 1.2, fillRate: 1.25, edgeSoften: 1.15, splash: 26 },
+      parts: { rain: { off: true }, mist: { off: true }, splash: { size: 0.75 } },
+    },
     downpour: {
       about: 'A hard downpour: thick, leaning rain and a fast fill, with many splashes.',
       params: { rain: 150, fillRate: 0.8, splash: 28, slant: 0.4 },

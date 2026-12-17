@@ -342,6 +342,8 @@ export default defineEffect({
   id: 'light.training-weapon-rack-glints',
   title: 'Training weapon rack glints',
   category: 'light',
+  kind: 'shadow',
+  objects: ['rack', 'lamp'],
   source: 'training-weapon-rack-glints/hornbeam-rack-lamp-sweep',
   use: 'A swinging hall lamp hangs beside a hornbeam wall rack of practice staves, casting sweeping shadows and polished wood glints across the plaster.',
   find: {
@@ -417,6 +419,18 @@ export default defineEffect({
       colors: ['#ff4769', '#2b1038', '#ffb3c6'],
       params: { shadowLength: 1.7, swingArc: 0.95, glintSize: 1.3 },
       parts: { lampWash: { off: true } },
+    },
+    recedingShadow: {
+      about: 'A swinging brass lamp casts long twin shadows that draw back across the wall.',
+      colors: ['#ffbb62', '#342544', '#fff3b8'],
+      params: { lampSweepSpeed: 1, slotCount: 2, swingArc: 1.15, shadowLength: 1.65, rackWidth: 1.27, dustRate: 0, beamSpread: 1.35 },
+      parts: { glints: { off: true } },
+    },
+    warmStand: {
+      about: 'Warm amber light pulses across a wooden stand and catches its polished edges.',
+      colors: ['#ff903c', '#682411', '#ffec90'],
+      params: { lampSweepSpeed: 1, slotCount: 3, rackWidth: 1.95, swingArc: 1.05, dustRate: 0, glintSize: 1.05 },
+      parts: { lamp: { off: true }, shadows: { off: true }, lampWash: { off: true } },
     },
   },
   build(fx) {

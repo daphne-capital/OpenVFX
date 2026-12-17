@@ -231,6 +231,8 @@ export default defineEffect({
   id: 'liquid.potting-resin-pour',
   title: 'Potting Resin Pour',
   category: 'liquid',
+  kind: 'liquid',
+  objects: ['cup', 'stick'],
   source: 'potting-resin-pour/epoxy-cup-streak-swirl',
   use: 'Two clear and tinted potting resin parts are stirred with a wooden stick in a paper cup until their streaks soften into one even glassy liquid; play at a crafting bench, alchemy cup or resin pour.',
   find: {
@@ -307,6 +309,21 @@ export default defineEffect({
       speed: 1.35,
       params: { cupRadius: 0.8, stickLength: 0.72, stirSpeed: 2.4, bubbles: 10 },
       parts: { glaze: { off: true } },
+    },
+    flourWaterMix: {
+      about: 'Creamy white flour and clear water stirred with a wooden stick in a bowl until the streaks blend into smooth matte batter.',
+      colors: ['#aec4cf', '#b88b5e', '#f8efe0'],
+      speed: 0.9,
+      glow: 0.15,
+      params: { cupRadius: 1.4, stirSpeed: 1.45, swirlBands: 3, streakFade: 1.05, tintDepth: 0.88, gloss: 0.3, bubbles: 6 },
+      parts: { glaze: { off: true } },
+    },
+    redGlazeCooling: {
+      about: 'Deep crimson liquid glaze swirling gently as bright scarlet streaks settle and cool into a smooth glossy red sheen.',
+      colors: ['#9e0e1c', '#4a1c1c', '#ff2a1f'],
+      speed: 0.72,
+      params: { cupRadius: 1.45, stirSpeed: 0.85, swirlBands: 3, streakFade: 1.45, tintDepth: 0.85, gloss: 2.0, bubbles: 0 },
+      parts: { cup: { off: true }, stick: { off: true } },
     },
   },
   build(fx) {

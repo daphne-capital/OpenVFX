@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.forests",
   "src": {
-    "effects/nature/forests.ts": "8892382fbb85ba7c28786b68f778e2f95d72b5ceee56aa37db6c37a46f345c4c"
+    "effects/nature/forests.ts": "173b32eba8ae95d3b8a737acc8224e4dde4f61a92e3e61b4c8469364cdbf0d99"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -130,6 +130,28 @@
           "silver lunar canopy",
           "nocturnal woods glow",
           "pale midnight forest"
+        ]
+      },
+      "blossomLight": {
+        "e": [
+          "dappled sunlight through petals",
+          "sunlit falling petals",
+          "blossom canopy light"
+        ],
+        "c": [
+          "pink petals",
+          "spring sunlight"
+        ]
+      },
+      "swayingStripes": {
+        "e": [
+          "swaying light stripes on floor",
+          "moving bands of sunlight",
+          "slanted sun stripes"
+        ],
+        "c": [
+          "golden floor light",
+          "swaying sunlight"
         ]
       }
     },

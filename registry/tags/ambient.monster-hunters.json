@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.monster-hunters",
   "src": {
-    "effects/ambient/monster-hunters.ts": "f9655fbb1fa58119a7c47484603970870394984f1f9dbaafada8762b55b5c7df"
+    "effects/ambient/monster-hunters.ts": "f580debb417a7d33c514c6a7a5dbcd54805669fd361703901bb0e397170617dd"
   },
   "kind": "drops",
   "kind2": "creep",
@@ -115,6 +115,20 @@
         "c": [
           "tiny creature mud prints",
           "wet riverbank splash trail"
+        ]
+      },
+      "doubleMud": {
+        "e": [
+          "double mud footprints fading",
+          "paired muddy paw prints",
+          "two rows of fading tracks"
+        ]
+      },
+      "ultravioletSand": {
+        "e": [
+          "ultraviolet footprints fading in sand",
+          "purple tracks in sand",
+          "fading violet paw prints"
         ]
       }
     },

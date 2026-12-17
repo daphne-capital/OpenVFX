@@ -4,12 +4,14 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/espionage.ts": "b5e944be1a1b0492547ed74197346f5873b99826d8aa38c98f4836ec48ea544c",
+    "effects/light/espionage.ts": "681976d03e62a06093b30f740b800a85d2d26d96635dc51ad8895ffa9b9e5e2c",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/light-lemonlines.ts": "912ad89b1dccda0d55fb4628e922218b13f55fd30d3713ac0942f061bbe62dc6"
   },
-  "core": "dd695054",
-  "warned": [],
+  "core": "6c72e12c",
+  "warned": [
+    "disc-hole-zero"
+  ],
   "numbers": {
     "particles": 19,
     "particlesAtMax": 54,
@@ -39,13 +41,17 @@
       "lemon",
       "ultraviolet",
       "coffee",
-      "dossier"
+      "dossier",
+      "inkLamp",
+      "glowInk"
     ],
     "variantReach": {
       "lemon": 3.728,
       "ultraviolet": 3.728,
       "coffee": 3.728,
-      "dossier": 2.721
+      "dossier": 2.721,
+      "inkLamp": 4.283,
+      "glowInk": 3.99
     },
     "closest": {
       "id": "weather.storm-cellar-larder",

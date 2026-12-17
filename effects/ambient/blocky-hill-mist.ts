@@ -377,6 +377,45 @@ export default defineEffect({
       params: { hillHeight: 2.2, mistLevel: 0.75, mistDensity: 1.55, emergeHeight: 0.72, puffCount: 24 },
       scale: 0.88,
     },
+    morningLayers: {
+      about: 'Pale apricot mist rises behind a lower bank of blue morning haze.',
+      colors: ['#86a8c6', '#b58588', '#ffca92', '#fff8dc'],
+      params: { hillWidth: 5, hillHeight: 2.6, mistLevel: 0.63, mistDensity: 1.2, drift: 0.48, puffCount: 19 },
+      parts: {
+        farBlocks: { off: true },
+        blockyHill: { off: true },
+        frontMist: { colors: ['#4a79ae', '#455a7d', '#81acd4', '#d0f2ff'], offset: [0, -0.22] },
+        mistWisps: { off: true },
+      },
+      speed: 0.68,
+    },
+    cliffFog: {
+      about: 'Rolling sea fog hides the foot of a steep slate cliff and closes over its ledges.',
+      colors: ['#49546b', '#232839', '#95b4bf', '#eefbf9'],
+      params: {
+        hillWidth: 4.2, hillHeight: 3.8, blockSteps: 7, emergeHeight: 0.84,
+        mistLevel: 0.79, mistDensity: 1.6, drift: -1.44, puffCount: 7,
+      },
+      parts: {
+        frontMist: { size: 1.18, offset: [0, 0.18] },
+        mistWisps: { size: 0.55 },
+      },
+      speed: 0.78,
+    },
+    cloudTower: {
+      about: 'A stepped glass tower with gilded roof edges rises through a white cloud.',
+      colors: ['#4277ab', '#1d2c59', '#ffd070', '#fffbf2'],
+      params: {
+        hillWidth: 2.8, hillHeight: 4, blockSteps: 4, emergeHeight: 1.18,
+        mistLevel: 0.69, mistDensity: 1.38, drift: 0.42, puffCount: 0,
+      },
+      parts: {
+        farBlocks: { off: true },
+        mistWisps: { off: true },
+        frontMist: { colors: ['#cbd5e4', '#acb2c3', '#f0f4ff', '#ffffff'], size: 1.25, offset: [0, 0.14] },
+        backMist: { colors: ['#8591b4', '#6376a3', '#c0e2fa', '#ffffff'] },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.salt-bar-stack",
   "src": {
-    "effects/earth/salt-bar-stack.ts": "ae9253a9fd327d9def4388d81acd4d1b0d897b7c44e2304c519e6d3775b3f2fb"
+    "effects/earth/salt-bar-stack.ts": "8f942e93ca482292e0f107ab36cc6d8206bac6e224aca6a4f6b138e734ae1b7a"
   },
   "kind": "debris",
   "kind2": null,
@@ -134,6 +134,20 @@
           "bright golden bullion slide",
           "shimmering desert ore bars",
           "radiant sun streaked stack"
+        ]
+      },
+      "metalBlocks": {
+        "e": [
+          "metal blocks stacking with bounce",
+          "steel ingots sliding down chute",
+          "heavy iron blocks bouncing row",
+          "metallic bars stacking with sheen"
+        ],
+        "c": [
+          "iron weight stack drop",
+          "forged steel block delivery",
+          "metal slab chute unload",
+          "bouncing steel bricks row"
         ]
       }
     },

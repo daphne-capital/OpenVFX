@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/paradox.ts": "33aa2f522925b1c132862bb8a22add582951954f4e04082cd39cad1716e79256",
+    "effects/ambient/paradox.ts": "e5ba575eaca8d0c33918001c5bef511cd60cc0f309684352238f4d2ce53b6d5b",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 9,
@@ -40,14 +40,18 @@
       "rope",
       "toxic",
       "tangle",
-      "quiet"
+      "quiet",
+      "tapestry",
+      "coolingGold"
     ],
     "variantReach": {
       "silk": 3.096,
       "rope": 3.312,
       "toxic": 3.115,
       "tangle": 4.608,
-      "quiet": 2.737
+      "quiet": 2.737,
+      "tapestry": 2.946,
+      "coolingGold": 2.971
     },
     "closest": {
       "id": "ambient.aboriginal-art",

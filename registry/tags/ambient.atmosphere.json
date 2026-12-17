@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.atmosphere",
   "src": {
-    "effects/ambient/atmosphere.ts": "fae9f100652b3ca0b9aa7162868a82f6a854aae7275ef57df621621e412a60eb"
+    "effects/ambient/atmosphere.ts": "09fb1eddd80c8e3e92c0b89e5f0cb073f6ad84c0f7fa9ddb938bd8afb476caa6"
   },
   "kind": "sky",
   "kind2": "wash",
@@ -128,6 +128,30 @@
           "flat mirror lake evening",
           "faint low twilight strip",
           "sparse stars pale dusk"
+        ]
+      },
+      "nightHaze": {
+        "e": [
+          "night sky stars haze",
+          "starry night horizon haze",
+          "indigo night sky mist"
+        ],
+        "c": [
+          "stars over misty horizon",
+          "hazy starry midnight sky",
+          "night mist starry backdrop"
+        ]
+      },
+      "horizonStars": {
+        "e": [
+          "horizon stars dimming and reddening",
+          "reddening low horizon stars",
+          "dimming stars red haze"
+        ],
+        "c": [
+          "crimson fading horizon stars",
+          "low stars atmospheric reddening",
+          "fading amber red night stars"
         ]
       }
     },

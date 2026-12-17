@@ -1,15 +1,15 @@
 {
   "id": "earth.clay",
-  "author": "sonnet-68",
+  "author": "build3-85",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/earth/clay.ts": "efc6a47f5e102f427484908ea89421b58598295a7cb215045b8642d470bb361d",
+    "effects/earth/clay.ts": "24ffa1c8cf8f3d262f729d887cfe012c6edc6d9e821caa14b6612952c8f39ef1",
     "shapes/earth-clay.ts": "0cb07c2df280fcd9332c9ed99249ed0e8299fdc6b5d533a05bc540e8ee6caa90"
   },
   "sheet": "eaeb6c1c0c4d42afbe618830faca3f348adc54741de6921b6ac5aa0ad30b613c",
-  "at": "2026-12-15T22:17:57.953Z",
+  "at": "2026-12-17T01:20:37.804Z",
   "history": []
 }

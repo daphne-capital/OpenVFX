@@ -271,6 +271,8 @@ export default defineEffect({
   id: 'water.rain-cistern-ripple',
   title: 'Rooftop rain jar drop',
   category: 'water',
+  kind: 'drops',
+  objects: ['clayJar'],
   source: 'rain-cistern-ripple/rooftop-jar-first-drop',
   use: 'A single raindrop strikes the glazed lip of a rooftop clay jar, splits into beads running down the curved outside and gathers in a dark wet ring on the tiles. Play it on a cistern, jar or rooftop prop.',
   find: {
@@ -370,6 +372,20 @@ export default defineEffect({
       about: 'A honey-glazed old-town rooftop jar catching golden dusk reflections along its lip and wide wet tile ring.',
       colors: ['#ffcb66', '#6b3a1c', '#fff4b8'],
       params: { jarGlaze: 1.65, ringSpread: 1.5, dropSize: 1.25 },
+    },
+    dropSheen: {
+      about: 'A standalone luminous water drop falling into a bright specular splash ring and glossy glistening beads with no jar or puddle.',
+      colors: ['#96eeff', '#4da8d8', '#f5fdff'],
+      glow: 1.6,
+      params: { dropSize: 1.65, fallSpeed: 0.6, jarScale: 0.8, beadCount: 3, dropHeight: 0.85, spray: 16 },
+      parts: { clayJar: { off: true }, tileRing: { off: true } },
+    },
+    rockDrip: {
+      about: 'A brisk coastal water drop falling onto a rock surface with lively splash spray, four trickling beads and a dark wet stone puddle ring.',
+      colors: ['#74cce0', '#385260', '#e0f7ff'],
+      glow: 1.05,
+      params: { dropSize: 1.35, fallSpeed: 1.25, jarScale: 1.1, beadCount: 4, ringSpread: 1.45, dropHeight: 1.45, spray: 28 },
+      parts: { clayJar: { off: true } },
     },
   },
   build(fx) {

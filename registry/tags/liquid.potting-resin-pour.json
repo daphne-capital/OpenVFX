@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.potting-resin-pour",
   "src": {
-    "effects/liquid/potting-resin-pour.ts": "8cdbc5ecc22eaf2a9f4822520799e6303410e976d31cf363b0807076522d83f1"
+    "effects/liquid/potting-resin-pour.ts": "2f0c4b5b0af6d23609db09fe57387775483fc7491a10ba240a3ce73281c18c26"
   },
   "kind": "liquid",
   "kind2": "vortex",
@@ -133,6 +133,32 @@
           "tiny single use mix cup",
           "fast small sample blend",
           "brisk mini resin test"
+        ]
+      },
+      "flourWaterMix": {
+        "e": [
+          "flour and water swirl mix",
+          "flour water batter mixing bowl",
+          "stirring flour and water swirl"
+        ],
+        "c": [
+          "bakery dough batter stir",
+          "creamy white batter swirl mix",
+          "sourdough starter water flour mix",
+          "wooden stick mixing batter bowl"
+        ]
+      },
+      "redGlazeCooling": {
+        "e": [
+          "red liquid glaze cooling",
+          "crimson glaze swirl cooling smooth",
+          "glossy red glaze settling sheen"
+        ],
+        "c": [
+          "kiln ceramic red glaze cool",
+          "molten scarlet glaze hardening",
+          "red enamel pool glossy finish",
+          "ruby liquid coating cooling down"
         ]
       }
     },

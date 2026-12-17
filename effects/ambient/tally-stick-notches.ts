@@ -264,6 +264,7 @@ export default defineEffect({
   id: 'ambient.tally-stick-notches',
   title: 'Tally stick notches',
   category: 'ambient',
+  objects: ['tallyStick', 'tallyKnife'],
   use: 'A short carving knife slices a fresh notch into a split hazel tally stick, peeling up a pale curl of wood while the cut edge catches lamplight before dulling to cream. Place it where a trade or count is recorded.',
   find: {
     en: ['tally stick', 'wood notch', 'carving knife', 'wood shaving', 'whittle', 'counting stick', 'wood chips', 'blade glint', 'trade tally'],
@@ -289,6 +290,14 @@ export default defineEffect({
     lampWarmth: { default: 1.0, min: 0.3, max: 1.8, about: 'Strength of the bright lamplight edge sheen along the new notch before it dulls to cream.' },
   },
   variants: {
+    hearthLight: {
+      about: 'Amber firelight catches the newest notch on a long wooden tally stick.',
+      colors: ['#ef752b', '#541914', '#ffbb44', '#ffe297'],
+      params: { priorNotches: 6, notchDepth: 1.2, chipCount: 0, curlSize: 0, bladeGlint: 0.22, lampWarmth: 1.75, stickLength: 1.8 },
+      parts: { tallyKnife: { off: true } },
+      speed: 0.72,
+      glow: 1.1,
+    },
     hazelLamp: {
       about: 'A warm honey-hazel tally stick in golden oil-lamp light with a deep bite, bright edge glint and brisk wood chips.',
       colors: ['#e8c382', '#6b4226', '#fff2a6', '#ffffff'],

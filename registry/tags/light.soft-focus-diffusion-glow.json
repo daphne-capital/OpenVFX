@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.soft-focus-diffusion-glow",
   "src": {
-    "effects/light/soft-focus-diffusion-glow.ts": "805d37155f4cdb7c4fe1fc8ffc2e653e1092067a827b174fb5376048c62b4e7e"
+    "effects/light/soft-focus-diffusion-glow.ts": "2b390474576cb9f30388dfbdbdbb86fd30359de71adccf6c979af5ee284c0a8e"
   },
   "kind": "glow",
   "kind2": null,
@@ -119,6 +119,45 @@
           "long diffraction rays",
           "crisp high sparkle",
           "sharp star flare"
+        ]
+      },
+      "amberRose": {
+        "e": [
+          "soft amber rose blanket glow",
+          "warm woven fabric light"
+        ],
+        "c": [
+          "pink edged amber haze"
+        ]
+      },
+      "spreadingMist": {
+        "e": [
+          "spreading soft mist halo",
+          "expanding pale fog glow"
+        ],
+        "c": [
+          "breathing seafoam haze"
+        ]
+      },
+      "lensCircles": {
+        "e": [
+          "glowing lens halo circles",
+          "concentric lens rings"
+        ],
+        "c": [
+          "cyan violet optical halo"
+        ]
+      },
+      "linenBulge": {
+        "e": [
+          "linen bulge and light ring",
+          "woven linen light ring",
+          "bulging cloth glow ring"
+        ],
+        "c": [
+          "curtain weave halo",
+          "flax fabric glowing rim",
+          "swelling linen haze"
         ]
       }
     },

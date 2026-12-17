@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.polish",
   "src": {
-    "effects/light/polish.ts": "ba63b7953c6a4233d3c064df9a7a219b00e6bb0d47099d56cd00d0290f63cc7b"
+    "effects/light/polish.ts": "1379c52763f4f1dbc324374f23d51ef6491bcb52948d2d273ef8cad7d22f38d8"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -131,6 +131,17 @@
           "deliberate unfolding rosette",
           "gentle progressive cutout",
           "unhurried craft reveal"
+        ]
+      },
+      "cutoutFlash": {
+        "e": [
+          "bright flash behind paper cutout",
+          "light through paper cutout",
+          "backlit paper rosette"
+        ],
+        "c": [
+          "golden flash",
+          "violet paper"
         ]
       }
     },
