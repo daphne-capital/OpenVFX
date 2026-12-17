@@ -39,6 +39,7 @@ node tools/bake.mjs --combo-file strike-blast.json
 | `--combo '<json>'`, `--combo-file`, `--name` | none | bake a combo (several effects under one name) as one sheet, in place of effect ids. See Combos. |
 | `--out` | `.preview/sheets/` | output folder (git-ignored) |
 | `--software` | off | software WebGL, for machines with no GPU |
+| `--standard-events` | off | add the player's standard timing cues to `events` alongside the effect's own signals |
 
 The cell always holds the effect's declared square plus the margin, so nothing is trimmed and the pivot never
 moves. For each effect, the bake writes these files:
@@ -92,6 +93,13 @@ The atlas files are TexturePacker "JSON Hash": `frames` keyed by `<id>/0000`, ea
 Phaser's `this.load.atlas(key, png, atlasJson)` reads them directly.
 
 ### Timing
+
+`node tools/bake.mjs projectile.bolt --standard-events` adds the [standard timing events](INTEGRATIONS.md#standard-timing-events)
+as `type: "signal"` with `standard: true`. The original signals remain untagged. For example, `hit` and the standard
+`impact` both occur at 0.42 s on the default bolt. Listen to one stream to avoid reacting twice. Times include the
+play speed. `end` is at the end of the last frame, after the outro for a held effect. Repeat cues in the loop section
+with that section. A combo carries each member's cues. Sheets without frames list times only. Leave the flag out
+for the original event list.
 
 - **Sampling.** Each frame shows the middle of its interval. In stepped themes the player itself draws each frame,
   at the middle of the theme's step. It holds the effect's age there, but moves the origin with real time

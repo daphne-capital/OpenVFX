@@ -747,7 +747,8 @@ export class Builder implements Fx {
   /** The colour roles its layers paint with; null once a paint is code or a layer is a sim, whose roles cannot be told. */
   paints: Set<Role> | null = new Set();
   readonly p: Readonly<Record<string, number>>;
-  readonly intensity: number;
+  readonly strength: { value: number; read: boolean };
+  get intensity(): number { this.strength.read = true; return this.strength.value; }
   readonly duration: number;
   readonly label: string;
   readonly look: Look;
@@ -775,7 +776,7 @@ export class Builder implements Fx {
     this.def = o.def;
     this.look = o.look;
     this.p = o.params;
-    this.intensity = o.intensity;
+    this.strength = { value: o.intensity, read: false };
     this.duration = o.def.duration;
     this.label = o.text;
     this.rand = new Rng(hash(o.seed, 0xb11d));

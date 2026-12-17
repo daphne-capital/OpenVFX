@@ -73,6 +73,7 @@ export function optionsFrom(args) {
   if (args.text !== undefined) o.text = args.text === true ? '' : String(args.text);
   if (args.out) o.out = String(args.out);
   o.software = args.software === true;
+  if (args['standard-events'] === true) o.standardEvents = true;
   o.params = Object.fromEntries(String(args.params ?? '').split(',').filter(Boolean).map((pair) => {
     const [name, value] = pair.split('=');
     return [name, Number(value)];
@@ -682,6 +683,11 @@ export function planCombo(c, o) {
   };
 }
 
+// Separate from the declaration check: these carry exact player times, even when an authored signal has the same name.
+function standardSignals(out) {
+  return ({ name, time }) => out.push({ type: 'signal', standard: true, name, time });
+}
+
 /**
  * A combo's events: those its effects declare (describeEffect), each at its effect's start plus its own time over its
  * speed, and those a played combo fires, stepped 240 times a second like the stage.
@@ -702,11 +708,13 @@ export function comboEvents(plan, o) {
     ];
   }).filter((e) => Number.isFinite(e.time)).sort((a, b) => a.time - b.time);
   const fired = [];
+  const standard = [];
   const units = o.unit ? { game: o.unit, host: 1 } : null;
   const image = standIn(plan.pictures);
   const vfx = createVfx({
     theme, element, effects: [...new Map(members.map((m) => [m.def.id, m.def])).values()], combos: { [plan.comboName]: stageCombo(plan.combo, image, units, false) },
     unit: 1, seed: 7, backdrop: o.backdrop,
+    onStandard: o.standardEvents ? standardSignals(standard) : undefined,
     on: {
       sound: (e) => fired.push({ type: 'sound', name: e.name, time: vfx.time, pitch: round(e.pitch, 4), volume: round(e.volume, 4), loop: e.loop, ...(e.asset?.url ? { asset: { url: e.asset.url } } : {}) }),
       soundStop: () => fired.push({ type: 'sound-stop', time: vfx.time }),
@@ -717,7 +725,7 @@ export function comboEvents(plan, o) {
   vfx.play(plan.comboName, comboPlay(plan.style, { seed: o.seed, intensity: o.intensity, params: {}, text: o.text }, image, units, false));
   const end = plan.timeline.length + 0.05;
   for (let n = 1; n * UPDATE_STEP <= end + 1e-9; n += 1) vfx.update(n * UPDATE_STEP - vfx.time);
-  return { declared, fired, firedByStop: null };
+  return { declared, fired, firedByStop: null, standard };
 }
 
 /**
@@ -752,10 +760,12 @@ export function sheetEvents(plan, o) {
   ].filter((e) => Number.isFinite(e.time)).sort((a, b) => a.time - b.time);
   // The sheet's own timeline stops by itself at stopAt, which is play({ hold: stopAt }). The game calling
   // handle.stop() between updates is the other way to end; both are run, and the sheet's events come from the first.
+  const standard = [];
   const run = (byHold) => {
     const fired = [];
     const vfx = createVfx({
       theme, element, effects: [def], unit: 1, seed: 7, backdrop: o.backdrop,
+      onStandard: o.standardEvents && byHold ? standardSignals(standard) : undefined,
       on: {
         sound: (e) => fired.push({ type: 'sound', name: e.name, time: vfx.time, pitch: round(e.pitch, 4), volume: round(e.volume, 4), loop: e.loop, ...(e.asset?.url ? { asset: { url: e.asset.url } } : {}) }),
         soundStop: () => fired.push({ type: 'sound-stop', time: vfx.time }),
@@ -774,7 +784,7 @@ export function sheetEvents(plan, o) {
     }
     return fired;
   };
-  return { declared, fired: run(true), firedByStop: stopAt === null ? null : run(false) };
+  return { declared, fired: run(true), firedByStop: stopAt === null ? null : run(false), standard };
 }
 
 /** Render, export and write one effect. `page` is an open bake-stage page. Returns a summary for printing and checks. */
@@ -784,7 +794,7 @@ export async function bakeOne(page, given, o) {
   const plan = o.combo ? planCombo(given, o) : planSheet(given, o);
   const def = plan.def;
   mkdirSync(o.out, { recursive: true });
-  const { declared, fired, firedByStop } = plan.members ? comboEvents(plan, o) : sheetEvents(plan, o);
+  const { declared, fired, firedByStop, standard } = plan.members ? comboEvents(plan, o) : sheetEvents(plan, o);
   const effect = {
     id: def.id, title: def.title, category: def.category, timing: def.timing, duration: round(def.duration),
     release: plan.cyclic ? (def.release ?? 0.3) : null, attack: plan.cyclic ? (def.attack ?? 0.2) : null, extent: def.extent, center: def.center ? [...def.center] : null,
@@ -806,6 +816,7 @@ export async function bakeOne(page, given, o) {
   };
   if (!plan.bakeable) {
     const sheet = { ...head, bakeable: false, reason: plan.reason, events: declared.map((e) => ({ type: e.type, ...(e.name ? { name: e.name } : {}), time: round(e.time) })), notes: plan.notes };
+    addStandard(sheet.events, standard);
     writeFileSync(join(o.out, `${plan.name}.json`), `${JSON.stringify(sheet, null, 2)}\n`);
     return { plan, sheet, files: [`${plan.name}.json`], ms: performance.now() - started };
   }
@@ -891,6 +902,7 @@ export async function bakeOne(page, given, o) {
     t: round(f.t * plan.speed), start: round(f.start), duration: round(f.duration), grid: f.grid, ...(f.held ? { held: f.held } : {}),
   }));
   const events = eventsOf(declared, fired, sheetFrames);
+  addStandard(events, standard, sheetFrames);
   const sheet = {
     ...head,
     bakeable: true,
@@ -1116,6 +1128,15 @@ function eventsOf(declared, fired, frames) {
   });
 }
 
+function addStandard(events, standard, frames) {
+  if (!standard.length) return;
+  for (const e of standard) {
+    const frame = frames ? frameAt(frames, e.time) : null;
+    events.push({ ...e, time: round(e.time), ...(frames ? { frame, section: frames[frame].section } : {}) });
+  }
+  events.sort((a, b) => a.time - b.time);
+}
+
 /** The declared time of a fired event (fired times are late by up to one update step). */
 function declaredTime(declared, e) {
   const d = declared.find((x) => x.type === e.type && (x.name ?? '') === (e.name ?? '') && e.time >= x.time - 1e-6 && e.time <= x.time + EVENT_STEP + 1e-6);
@@ -1226,7 +1247,7 @@ if (import.meta.filename === process.argv[1]) {
     process.exit(2);
   }
   if (ids.length === 0 && !o.combo) {
-    console.error('Usage: node tools/bake.mjs <effect id>... | --all | --combo json | --combo-file path [--name n] [--theme neon] [--element fire] [--fps 30] [--cell 128] [--seed 1] [--intensity 1] [--params a=1,b=2] [--style json | --style-file path] [--variant name[,name]] [--picture kind=file.png] [--unit n] [--out dir] [--software]');
+    console.error('Usage: node tools/bake.mjs <effect id>... | --all | --combo json | --combo-file path [--name n] [--theme neon] [--element fire] [--fps 30] [--cell 128] [--seed 1] [--intensity 1] [--params a=1,b=2] [--style json | --style-file path] [--variant name[,name]] [--picture kind=file.png] [--unit n] [--out dir] [--software] [--standard-events]');
     process.exit(2);
   }
   for (const id of ids) {

@@ -127,6 +127,7 @@ const newPart = (): Part => ({
  * value that is not a finite number, or not of the right kind, counts as not given.
  */
 export function mergeStyles(list: readonly (Styling | undefined)[]): Style {
+  let level: number | undefined;
   let scale = 1; let intensity = 1; let speed = 1; let opacity = 1; let glow = 1; let density = 1; let particleSize = 1;
   let gravity = 1; let volume = 1; let pitch = 1; let shake = 1; let zoom = 1; let hitstop = 1; let light = 1; let flash = 1;
   let saturation = 1; let brightness = 1;
@@ -152,6 +153,7 @@ export function mergeStyles(list: readonly (Styling | undefined)[]): Style {
     if (!s) continue;
     if (num(s.scale)) scale *= s.scale;
     if (num(s.intensity)) intensity *= s.intensity;
+    if (num(s.level)) level = hold(s.level, 0, 1);
     if (num(s.speed)) speed *= s.speed;
     if (num(s.opacity)) opacity *= s.opacity;
     if (num(s.glow)) glow *= s.glow;
@@ -254,6 +256,7 @@ export function mergeStyles(list: readonly (Styling | undefined)[]): Style {
       p.delay = hold(p.delay, -10, 10); p.speed = hold(p.speed, 0.1, 10); p.sx = hold(p.sx, 0.1, 10); p.sy = hold(p.sy, 0.1, 10);
     }
   }
+  if (level !== undefined) intensity *= 0.25 + 0.75 * level;
   return {
     // A scale of 0 or less would turn the effect inside out or to nothing: it counts as not given, as before.
     scale: scale > 0 ? scale : 1,

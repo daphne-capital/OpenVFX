@@ -47,6 +47,53 @@ the game calls every frame, and what does not work. Every host file starts with 
 | OpenGames Stage3D | `hosts/opengames3d.ts` | World units, 1 per unit | up | `fx.update(frame)`, `fx.draw()` | No | On by default |
 | Any other engine | Sprite sheets from `tools/bake.mjs` | Sheet pixels per unit | | Play the animation | Left out | Left out |
 
+## Standard timing events
+
+Give `createVfx` an `onStandard` callback to time game actions without looking up each effect's signal names.
+The callback itself opts in. Leave it out to skip the timing work. `on.signal`, a play's `onSignal` and a
+sequence's `after` still use only the effect's own names, at the original times.
+
+```ts
+const fx = createVfx({
+  theme: neon, effects: EFFECTS,
+  onStandard({ name, effect, id, time, age }) {
+    if (name === 'impact') showDamage(id);
+    if (name === 'peak') pulseCamera(id);
+  },
+});
+const shot = fx.play('projectile.bolt', { level: 0.5 });
+shot.style({ level: 0.8 });
+```
+
+`id` is the handle's number and `effect` is the effect id. `time` is the scheduled time in game seconds on the
+player's clock, not the end of the update that delivered it. `age` is in the effect's own seconds. `update(dt)`
+sends these events in time order after the usual signals and before `onEnd`. `frame()` and `setTime()` do not
+send them. Seeking skips passed events; seeking back lets them fire again. A positive `offset` starts at that
+age without replaying earlier peaks. A combo sends events for each member.
+
+- **`start`** marks the first frame after any delay. It comes first even when the effect peaks immediately.
+- **`impact`** marks a hit or landing, not every effect. A `hit`, `impact`, `land`, `landed`, `strike`, `bounce`,
+  `bite`, `break`, `crash`, `detonate`, `plunge`, `splash` or `pop` signal takes priority. Otherwise the player
+  uses a positive hit-pause cue, then non-looping `hit` or `heavy` sounds on an impact or a play whose effect
+  lists a hit or landing event, then camera cues in the impact category. Start and stop cues are considered
+  separately. A play may have several impacts. These are visual cues, not a physics or damage calculation.
+- **`peak`** is the authored `peak` or an estimate of the strongest drawing. At the first active update the player
+  samples 32 frames of a separate, fixed-seed play with the same theme, parameters and intensity. It sums area
+  times alpha for particles, ribbon triangles and local shapes. A light pulse near a strong drawing can refine
+  the timing. For overlay-only effects it uses screen opacity or text coverage; without a useful measurement it
+  uses 30% of the duration. The probe does not render pixels, run game callbacks or advance the live simulation.
+  Default estimates are cached per effect and theme. The estimate is fixed for the play: changing the speed
+  changes when it arrives, but later inputs do not move the peak. Loops, sustained and reactive plays repeat the
+  peak each period until stopped. A stop before the first peak puts it at the start of release instead. For an
+  exceptionally large update the player keeps at most the last 4,096 periods.
+- **`end`** is the end of a one-shot or transition, or the end of release after `stop()` or `hold`. Killing or
+  clearing a play does not send it. An effect's own `end` of travel is `travel-end` on this channel.
+
+Other shared names include `arrive` for `arrive` or `arrived`, `reveal` for `appeared`, `emerge` or `reveal`,
+`vanish` for `gone` or `vanish`, `snap` for `snap` or `snapped`, and `lit` for `catch` (kindling) or `lit`.
+Cues such as `covered`, `locked` and `full` keep their names. A new or custom signal not in the table still
+reaches the original callbacks. [Sprite sheets](SPRITE-SHEETS.md#timing) can carry the same timing events.
+
 ## Customise any effect
 
 Every effect takes the same options for how it looks, sounds and feels, whatever its own file declares: `Styling`
@@ -175,6 +222,18 @@ gives every effect in the game take 3, and a play's own `vary` takes its place. 
 the take while the effect plays; like a change of `params`, it replays a sim. `node tools/vfx.mjs info <id>` lists
 the parameters and their ranges, and `node tools/render.mjs <id> --takes 12` shows twelve takes side by side.
 
+### Drive strength with one number
+
+Pass `level` to `play` or `cue`, or call `handle.style({ level: charge })`. The nearest finite value wins and
+is clamped to 0..1. It multiplies the combined `intensity` by `0.25 + 0.75 * level` before the usual 0.25..3
+clamp. With intensity 1, levels 0, 0.5 and 1 give 0.25, 0.625 and 1. Zero is weak, not invisible; use `opacity: 0`
+to hide a play. You can drive level every frame. Simulations keep their state and read the new strength from
+`io.intensity`. Layers that used `fx.intensity` at build time are rebuilt to update their sizes and counts.
+
+`level` only controls intensity. A reactive input can be a trigger, a signed position or a request to keep
+animating automatically. Even a default of 0 can mean “not triggered”. Use `handle.set(name, value)` for those
+controls, for example `handle.set('progress', 0.5)` to take over the progress of `teleport.recall`.
+
 ### Restyle while it plays
 
 `handle.style(changes)` changes a play that is running, without a restart: a storm that thins as the weather
@@ -182,7 +241,8 @@ clears, a shield that reddens as it weakens. Each option given replaces the one 
 rest stay; `params` merge by name, and `parts` part by part and option by option.
 
 - Options read when a frame is drawn change it at once: `opacity`, `light`, `scale`, `stretch`, `mirror`, `spin`,
-  `order`, `shake`, `zoom`, `hitstop`, `volume`, `pitch`, `sounds`, `clip` and `speed`.
+  `order`, `shake`, `zoom`, `hitstop`, `volume`, `pitch`, `sounds`, `clip` and `speed`. `level` is live unless the
+  effect built its layers from intensity, as described above.
 - The others rebuild its layers, and it goes on from the moment it is at, drawn as if it had always had the new
   style. Ramp forces and sizes a little each frame rather than all at once, or the change shows as a jump.
 - A sim goes on from where it is, unless `density`, `intensity`, `params`, a `variant`, `reduced`, or a part's
@@ -357,6 +417,7 @@ on a stage of that theme, in both renderers.
 | `clip` | Draws it only inside `box: [x, y, width, height]` or `circle: [x, y, radius]`, in the game's coordinates, or only outside with `invert: true`. `soft` fades the edge over that many units; `mask` is a picture whose alpha shows over `box`. `null` takes away one given further out. | None; `soft` 0 |
 | **Strength and time** | | |
 | `intensity` | How strong: more particles, a larger burst, louder. | 0.25..3; 1 |
+| `level` | Normalized strength; multiplies intensity by `0.25 + 0.75 * level`. | 0..1; 1 |
 | `speed` | How fast it plays: 2 twice as fast, 0.5 slow motion. | 0.1..10; 1 |
 | `delay` | Seconds between the call and the start. | 0..60; 0 |
 | `opacity` | Opacity of the whole effect. | 0..1; 1 |

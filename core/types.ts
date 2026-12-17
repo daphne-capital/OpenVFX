@@ -653,6 +653,8 @@ export interface Styling {
   delay?: number;
   /** How strong: more particles, a larger burst, louder. 1 is normal; the product is held to 0.25..3. */
   intensity?: number;
+  /** Strength from 0 to 1. Multiplies intensity by 0.25 + 0.75 × level. Never sets reactive inputs. */
+  level?: number;
   /** Plays faster or slower: 2 is twice as fast, 0.5 slow motion. Held to 0.1..10. Default 1. */
   speed?: number;
   /** Opacity of the whole effect, 0 to 1. Default 1. */
@@ -862,7 +864,12 @@ export interface Binding extends Styling, Pick<PlayOptions, 'surface' | 'surface
   hold?: number;
 }
 
+/** A scheduled cue. `time` is on the player's clock, `age` is in the effect's own seconds. */
+export interface StandardEvent extends SignalEvent { time: number; age: number }
+
 export interface VfxOptions {
+  /** Opt in to start, peak, impact, end and normalized authored cues. Leaves on.signal and onSignal unchanged. */
+  onStandard?(event: StandardEvent): void;
   theme: Theme;
   element?: Element | null;
   effects: readonly EffectDef[];

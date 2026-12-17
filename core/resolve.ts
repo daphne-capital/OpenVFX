@@ -161,7 +161,7 @@ const PLAY_KEYS: Record<keyof PlayOptions, true> = {
   hold: true, onSignal: true, onEnd: true, follow: true, shared: true, surface: true, surfaceNormal: true,
   colors: true, hue: true, saturation: true, brightness: true, backdrop: true, variant: true, vary: true, theme: true, edge: true,
   outline: true, pixel: true, fps: true, chunk: true, solid: true, font: true, scale: true, stretch: true, delay: true,
-  intensity: true, speed: true, opacity: true, glow: true, density: true, particleSize: true, gravity: true, wind: true, spin: true,
+  intensity: true, level: true, speed: true, opacity: true, glow: true, density: true, particleSize: true, gravity: true, wind: true, spin: true,
   volume: true, pitch: true, sounds: true, shake: true, zoom: true, hitstop: true, flash: true, reduced: true, order: true,
   light: true, mirror: true, shapes: true, blend: true, floor: true, clip: true, lift: true, jitter: true, parts: true, objects: true, params: true,
 };
@@ -242,7 +242,7 @@ export function restyled<T extends Styling>(own: T, changes: Styling): T {
 
 /** Options that are read as the effect is drawn or as its events are sent: changing them needs no rebuild of its layers. */
 const LIVE: ReadonlySet<string> = new Set([
-  'opacity', 'light', 'scale', 'stretch', 'mirror', 'spin', 'order', 'shake', 'zoom', 'hitstop', 'volume', 'pitch', 'sounds', 'clip', 'speed', 'delay',
+  'level', 'opacity', 'light', 'scale', 'stretch', 'mirror', 'spin', 'order', 'shake', 'zoom', 'hitstop', 'volume', 'pitch', 'sounds', 'clip', 'speed', 'delay',
 ]);
 
 /** Whether handle.style(changes) must build the effect's layers again. `floor`: the play has a floor, whose height follows its scale. */

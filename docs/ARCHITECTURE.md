@@ -61,6 +61,7 @@ The one exception is `fx.sim`, the escape hatch for particles that react to each
 | `sim.ts` | The `fx.sim` layer: stepped at a fixed 1/60 s, replayed from zero on a backward seek. |
 | `flash.ts` | The flash limiter: at most three full-screen flashes in any one second, whatever the effects ask for. |
 | `compose.ts` | `sequence` and `compose`: chains and groups of effects under one shared style. Built on `play` and `cue` alone, so they work with any host's player. `Groups` plays a combo by its name and keeps the chains, groups and combos a player started, so `clear()` can end those still waiting for a step. |
+| `events-standard.ts` | Opt-in timing events: normalized signal names, hit markers and peak estimates. The player collects them across plays in one update and sends them in scheduled order. See [Standard timing events](INTEGRATIONS.md#standard-timing-events). |
 | `frame.ts` | The Frame, the plain data a renderer draws. |
 | `curve.ts`, `rng.ts` | Curves and seeded random numbers, for effects to build motion with. |
 | `glsl.ts` | Every shader, once, for both renderers. |
