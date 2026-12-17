@@ -211,7 +211,8 @@ dotted names such as `land.heavy` but not `hit.miss`. `shield.hit` and `barrel.e
 `screen`, `ui`, `text` and `transition` never qualify, even if they answer a hit event.
 
 Install the companion alongside the main effect, just as for a combo. If it is missing the player warns once and
-still plays the main effect. The companion adds no extra sound or camera shake.
+still plays the main effect. Unknown surface names also warn once per name and leave the main effect unchanged.
+The companion adds no extra sound or camera shake.
 
 | `surface` | Companion to install | What it adds |
 | --- | --- | --- |

@@ -259,6 +259,21 @@ test('follow samples the contact once per update, including while only the longe
   }
 });
 
+test('unknown material names warn once per name, including the empty string, without changing the hit', () => {
+  const warnings: string[] = [];
+  const fx = player({ on: { warn: (m) => warnings.push(m) } });
+  const plain = player();
+  for (const surface of ['stoen', '', 'stoen', '', 'constructor', 'constructor']) {
+    fx.play(hit, { surface: surface as Surface }); plain.play(hit);
+  }
+  fx.update(0.1); plain.update(0.1);
+  assert.deepEqual(fx.frame(), plain.frame());
+  assert.equal(warnings.length, 3);
+  assert.match(warnings[0]!, /surface "stoen"/);
+  assert.match(warnings[1]!, /surface ""/);
+  assert.match(warnings[2]!, /surface "constructor"/);
+});
+
 test('a missing companion warns once and leaves the hit intact; add installs it without a restart', () => {
   const warnings: string[] = [];
   const fx = player({ effects: [hit], on: { warn: (m) => warnings.push(m) } });

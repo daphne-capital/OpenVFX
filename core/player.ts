@@ -604,7 +604,7 @@ class System {
       return NO_HANDLE;
     }
     if (o.surface !== undefined) {
-      const reaction = reactionFor(def, o.surface);
+      const reaction = reactionFor(def, o.surface, (m) => this.warn(m));
       if (reaction && claimSurface(o)) {
         const companion = this.named(reaction.effect);
         if (def.id === reaction.effect || companion?.id === def.id) return this.single(def, o, extra);

@@ -72,8 +72,12 @@ export const SURFACES: Readonly<Record<Surface, Reaction>> = {
 // Match the definition, not the id or the name a game happens to give its binding. A hit marker, damage
 // number or camera flash may also answer a hit event but has no point of contact in the world.
 const contact = /^(?:(?:hit|impact|footstep|land|bullet|explode)(?:\.|$)|shield\.hit$|barrel\.explode$)/;
-export function reactionFor(def: EffectDef, surface: Surface): Reaction | undefined {
-  if (typeof surface !== 'string' || !Object.hasOwn(SURFACES, surface)) return;
+export function reactionFor(def: EffectDef, surface: Surface, warn: (message: string) => void): Reaction | undefined {
+  if (typeof surface !== 'string' || !Object.hasOwn(SURFACES, surface)) {
+    const name = typeof surface === 'string' ? JSON.stringify(surface) : typeof surface;
+    warn(`OpenVFX: unknown surface ${name}. Played without a material reaction.`);
+    return;
+  }
   if (['screen', 'ui', 'text', 'transition'].includes(def.category)) return;
   if (['impact', 'explosion', 'footstep'].includes(def.category)
     || def.events.some((name) => name !== 'hit.miss' && contact.test(name))) return SURFACES[surface];
