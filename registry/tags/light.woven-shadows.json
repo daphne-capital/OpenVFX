@@ -24,6 +24,47 @@
   "note": "shadows, halo and flame are all lantern light",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "wicker lamp shadow pattern",
+        "candlelight through basket weave",
+        "flickering lattice on wall",
+        "woven lantern projection",
+        "rattan lamp shadows",
+        "flame behind crisscross strips"
+      ],
+      "c": [
+        "basketweave light pattern",
+        "interlaced shadows",
+        "candle behind mesh",
+        "round patterned lamplight",
+        "crosshatched lantern glow",
+        "light through woven screen",
+        "woven lampshade flicker",
+        "dancing grid shadows",
+        "candle casting stripes",
+        "flame in patterned circle"
+      ],
+      "l": [
+        "lantern ambience",
+        "cozy candlelight",
+        "rustic interior",
+        "cabin at night",
+        "decorative wall lighting",
+        "indoor firelight"
+      ]
+    },
+    "zh": {
+      "e": [
+        "藤编灯影",
+        "烛光透过编织网",
+        "摇曳的格栅投影"
+      ],
+      "c": [
+        "灯罩花纹",
+        "交错光影"
+      ]
+    },
     "variants": {
       "pinShadows": {
         "e": [
@@ -33,7 +74,30 @@
         "c": [
           "candlelit pin cushion"
         ]
+      },
+      "wicker": {
+        "e": [
+          "broad wicker band shadows",
+          "slow flickering wicker lantern"
+        ],
+        "c": [
+          "chunky basket weave",
+          "wide woven strips"
+        ]
+      },
+      "gauze": {
+        "e": [
+          "small flame behind fine gauze",
+          "straight fine mesh shadows"
+        ],
+        "c": [
+          "gauze filtered candlelight",
+          "delicate screen pattern"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T19:35:29.622Z",
+    "src": "087eae5646941644e8ec8ceb35769fbfdf6ecd34d1ad7b1480ccf0c469f9389f"
   }
 }

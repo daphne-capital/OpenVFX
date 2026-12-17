@@ -2,6 +2,47 @@
   "v": 1,
   "id": "ice.chromatic-fringe",
   "search": {
+    "en": {
+      "e": [
+        "rgb split ice cracks",
+        "red blue ice outlines",
+        "prismatic cracks in ice",
+        "ice floe with color separation",
+        "double edged ice reflection",
+        "chromatic ice slab"
+      ],
+      "c": [
+        "light sweeping across ice",
+        "fractured ice tile",
+        "rainbow ice edges",
+        "glint on frozen surface",
+        "stereo ice outline",
+        "cracked ice platform",
+        "blue ice plate",
+        "reflective ice patch",
+        "glitchy ice shard",
+        "offset red cyan cracks"
+      ],
+      "l": [
+        "frozen lake",
+        "winter platformer",
+        "glassy surface",
+        "glacier puzzle",
+        "optical distortion",
+        "frost magic"
+      ]
+    },
+    "zh": {
+      "e": [
+        "冰面裂纹色散",
+        "冰块红青重影",
+        "冰面彩边"
+      ],
+      "c": [
+        "浮冰反光",
+        "冰层裂缝"
+      ]
+    },
     "variants": {
       "colorFringe": {
         "e": [
@@ -14,7 +55,30 @@
           "split edges",
           "double image"
         ]
+      },
+      "glacier": {
+        "e": [
+          "thick blue glacier shelf",
+          "violet and mint ice cracks"
+        ],
+        "c": [
+          "deep ice ledge",
+          "fine glacial seams"
+        ]
+      },
+      "amberShard": {
+        "e": [
+          "slanted amber rose ice shard",
+          "small sunlit ice prism"
+        ],
+        "c": [
+          "warm crystal glint",
+          "golden pink refraction"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T19:35:29.578Z",
+    "src": "14c4ad5396b226838fc5305884348e1658b62c18db93b2a7cff137a2e6415c5e"
   }
 }

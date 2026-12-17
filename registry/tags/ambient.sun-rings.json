@@ -2,6 +2,48 @@
   "v": 1,
   "id": "ambient.sun-rings",
   "search": {
+    "en": {
+      "e": [
+        "sun radiating circular waves",
+        "expanding rings around sun",
+        "star emitting light rings",
+        "glowing arcs spiraling off sun",
+        "sun with concentric halos",
+        "solar rings curling outward"
+      ],
+      "c": [
+        "pulsing sun aura",
+        "radiant star disc",
+        "orbiting light arcs",
+        "sun energy ripples",
+        "star with spinning rings",
+        "spiky sun icon",
+        "stellar corona pulse",
+        "circular sun rays",
+        "bright solar orb",
+        "radiating celestial waves"
+      ],
+      "l": [
+        "star map marker",
+        "sun magic",
+        "cosmic beacon",
+        "solar power up",
+        "daylight symbol",
+        "space navigation",
+        "celestial energy source"
+      ]
+    },
+    "zh": {
+      "e": [
+        "太阳向外扩散光圈",
+        "恒星光环波动",
+        "环绕太阳的光弧"
+      ],
+      "c": [
+        "日冕光波",
+        "太阳光晕"
+      ]
+    },
     "variants": {
       "frozen": {
         "e": [
@@ -11,7 +53,30 @@
         "c": [
           "winter sun"
         ]
+      },
+      "flare": {
+        "e": [
+          "twin copper solar arcs"
+        ],
+        "c": [
+          "long solar storm rays",
+          "fiery sun flare",
+          "wide bronze corona"
+        ]
+      },
+      "pulsar": {
+        "e": [
+          "violet pulsar wave rings"
+        ],
+        "c": [
+          "compact purple star beacon",
+          "tight stellar pulses",
+          "deep space signal"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T19:35:29.682Z",
+    "src": "22c37bb27605b50c815e0be394b6cfa2b14927be8de3e9978fe34020d944aae0"
   }
 }

@@ -2,6 +2,48 @@
   "v": 1,
   "id": "destruction.clock-hand-bounce",
   "search": {
+    "en": {
+      "e": [
+        "clock hands falling off",
+        "bouncing clock hands",
+        "clock dial losing both hands",
+        "clock pointers popping loose",
+        "watch hands hitting floor",
+        "clock hands coming unpinned"
+      ],
+      "c": [
+        "clock coming apart",
+        "broken clock animation",
+        "minute hand drops",
+        "hour hand snaps off",
+        "clock parts bouncing",
+        "watch dial disintegrating",
+        "spinning hands detach",
+        "analog clock collapse",
+        "loose timepiece pointers",
+        "clock hands scatter"
+      ],
+      "l": [
+        "time runs out",
+        "timer failure",
+        "time spell ends",
+        "countdown expired",
+        "clockwork breakdown",
+        "time puzzle failed",
+        "time stops"
+      ]
+    },
+    "zh": {
+      "e": [
+        "时钟指针掉落",
+        "表针落地弹起",
+        "时针分针脱落"
+      ],
+      "c": [
+        "钟表散架",
+        "时钟损坏"
+      ]
+    },
     "variants": {
       "snowClock": {
         "e": [
@@ -11,7 +53,30 @@
         "c": [
           "snowy winter countdown"
         ]
+      },
+      "brass": {
+        "e": [
+          "heavy brass clock hands dropping"
+        ],
+        "c": [
+          "short brass pointer bounce",
+          "weighty clock parts",
+          "metal hands landing together"
+        ]
+      },
+      "spring": {
+        "e": [
+          "toy clock hands spring apart"
+        ],
+        "c": [
+          "bouncy enamel pointers",
+          "clock pieces flying wide",
+          "long hands ricocheting"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T19:35:29.682Z",
+    "src": "b1bf5e87b7b830a7b92a4b0b1401b9d44a237124f28542bef0de394b728965a0"
   }
 }

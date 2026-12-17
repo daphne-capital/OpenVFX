@@ -26,6 +26,48 @@
   "note": "halo, thread, fuzz and sparks remain without the post",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "light winding around a pole",
+        "glowing string climbing pillar",
+        "thread spiraling up post",
+        "cylinder wrapped in light",
+        "energy cord coiling upward",
+        "luminous strand binding a column"
+      ],
+      "c": [
+        "rope winding around pole",
+        "magic spiral around totem",
+        "bright helix climbing upward",
+        "thread winding onto spool",
+        "spark trailing a coil",
+        "pillar wrapped in energy",
+        "rising spiral of light",
+        "twine winding animation",
+        "glowing filament loops",
+        "column binding spell"
+      ],
+      "l": [
+        "totem activation",
+        "pillar puzzle",
+        "magical restraint",
+        "charging a tower",
+        "ritual seal",
+        "weaving magic",
+        "vertical energy trail"
+      ]
+    },
+    "zh": {
+      "e": [
+        "发光丝线缠绕柱子",
+        "光带绕柱上升",
+        "圆柱螺旋缠线"
+      ],
+      "c": [
+        "魔法束缚",
+        "图腾激活"
+      ]
+    },
     "variants": {
       "fuzzy": {
         "e": [
@@ -35,6 +77,36 @@
         "c": [
           "woollen thread coil cylinder",
           "soft fiber wrapping post"
+        ]
+      },
+      "doubleHelix": {
+        "e": [
+          "twin light strands braiding upward"
+        ],
+        "c": [
+          "double helix around pole",
+          "fast rising braid",
+          "slim pillar with sparks"
+        ]
+      },
+      "goldenSeal": {
+        "e": [
+          "thick golden pillar binding"
+        ],
+        "c": [
+          "gold seal winding slowly",
+          "warm halo under column",
+          "heavy magic cord"
+        ]
+      },
+      "violetWeave": {
+        "e": [
+          "three violet strands around post"
+        ],
+        "c": [
+          "fine purple thread weave",
+          "misty sparkless spiral",
+          "tight violet coils"
         ]
       },
       "plantSpiral": {
@@ -70,6 +142,9 @@
           "teal light tail around kelp"
         ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T19:35:29.551Z",
+    "src": "5245cf092c2b28f3689518a2035bc36a18d93dd63cce2bc14a50844f7110641a"
   }
 }
