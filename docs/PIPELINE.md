@@ -77,6 +77,7 @@ preserves these filters and the exclusion of authors and fixers from their own r
 | `words` | 10 effects, pictures | standard | no | search words for each effect and each of its variants: `search` in `registry/tags/<id>.json` |
 | `bench` | 40 ideas to write, or 13 queries to grade | cheap | no | benchmark requests (`keywords/bench/queries/`) or graded results (`keywords/bench/grades/`); a `fit` adds the query to that effect's `learned` words |
 | `screen` | 1 effect, picture | standard | no | a quick picture grade and theme grades in the tags record; never an approval |
+| `fit` | 1 effect, picture | standard | no | optional [context grades](#context-fit) in `registry/fit/<id>.json`, only when requested |
 | `migrate` | 1 effect | standard | yes | the effect file with `kind`/`objects`/`aliases`, defects fixed, current gate, review requested |
 | `automigrate` | 1 effect | tool | yes | a clean migration made by `node tools/migrate.mjs auto`, with no model |
 | `fix` | 1 effect | standard | yes | a rejected effect fixed as its review notes say, or an effect that fails the gate fixed as its failing checks say; gate passed, review requested again |
@@ -112,6 +113,65 @@ check runs.
 
 Bulk judging jobs carry planted items with known answers. A batch that misses the required controls is rejected.
 `status` shows each agent's reject rate. Once a data job is accepted, leave its output unchanged until collection.
+
+## Context fit
+
+```sh
+node tools/fit.mjs measure impact.hit-spark pickup.coin --pictures
+node tools/fit.mjs measure --all --limit 100
+node tools/fit.mjs check
+```
+
+`measure` writes one optional source record per effect. `--all` visits categories in turn, starting in the middle
+of each sorted list; omit `--limit` for the entire library. It uses one headless browser at a time, in batches of
+25. `--software` selects software rendering. `--pictures` also saves small `.look.jpg` grids under
+`.work/context-fit/`. The tool keeps current critic grades. `check` (optionally followed by ids) and
+`node tools/registry.mjs --verify` reject malformed records, stale sources and measured grades that disagree with
+their numbers. Missing records are fine. Re-measure a stale record; rebuilding the registry does not renew it.
+
+`registry/fit/<id>.json` has `v: 1`, `id`, `src` (source paths mapped to SHA-256 hashes), `fit` (`ContextFit`
+in `core/context.ts`), `by` (`measure` or `critic:<name>`) and `metrics`. For example, `fit.size` might be
+`{"tiny":"c","huge":"y"}`. Each context has a row of numbers in `metrics`, such as `metrics.tiny.peak`.
+`src` always includes the effect file. Only with a current `registry/roles/<id>.json` does it also include
+that file and grade `look`. Adding roles later does not invalidate a record without `look`; measure again to add it.
+
+**Reading the grades.** `y` works as drawn; `c` suggests trying options such as more intensity, a different scale
+or a longer play; `n` does not read. These estimates are not approvals or proof that an option fixes a problem.
+The tool plays the default neon effect with seed 1, changing one condition at a time. It samples 12 moments across
+the usual play and release, at 60 Hz display times. Six appear on the grid. At normal size each cell is 144 px.
+A pixel counts if any channel differs from the backdrop by more than 24. `peak` and `coverage` are the maximum
+and mean fractions of pixels that count, `active` the fraction of samples with at least 0.3% coverage, and
+`contrast` the mean largest channel difference among counted pixels (0–255).
+
+Use the worst applicable grade. In each pair below the first limit qualifies for `y`, the second for `c`;
+missing both gives `n`. Retained coverage is mean coverage divided by the dark reference.
+
+- Every row needs peak coverage of at least 1.5% / 0.3%, active samples of at least 30% / 8%, and contrast of
+  at least 52 / 30. `backdrop.dark` and `backdrop.light` use these alone, with the player's `onLight` handling.
+- `view.side` uses gravity 1 and ground squash 0.45; `view.top` uses 0 and 1. Both need at least 40% / 10%
+  retained coverage and 40% / 12% of the reference's shorter bounding-box side at peak (`short`). The gate's
+  wider crop measures spill beyond the frame and off-canvas drawing weight. The larger fraction must be at most
+  2.5% / 18%. Screen layers are excluded from that crop test.
+- `size.tiny` and `size.huge` frame the declared diameter at about 24 and 600 px (26 and 648 px with margin).
+  Tiny needs at least 18 / 4 visible pixels at peak and 16 / 2 on average. Huge needs at least 65% / 25%
+  retained coverage and at most 1% / 10% spill, including the share of visible pixels in the outer two pixels
+  for effects without screen layers. `steps` must be at most 25% / 65%: among horizontal and vertical changes
+  in contrast of at least 12, the fraction jumping by at least 64 with flat neighbours (within 2) on both sides.
+  This flags blocky edges, not every kind of pixelation. The grid shows tiny at actual size and reduces huge.
+- `speed.slow` (0.5×) and `speed.fast` (2×) need at least 6 / 3 estimated visible display frames
+  (`visibleFrames`, active share times run length in frames, rounded). `change` compares sampled frames with
+  their immediate predecessors: summed absolute changes in pixel contrast divided by summed larger contrasts,
+  at most 65% / 90%. Both the stop time and the release follow the speed.
+- `look.game` reuses dark. `look.real` switches off parts marked `cue` or `ornament` and needs at least
+  55% / 15% retained coverage. This measures what survives, not whether the remaining art looks photographic.
+
+**Optional picture judgement.** To check cases such as lost silhouettes or misleading motion, run `measure`
+with `--pictures` for the chosen ids in the target checkout. A coordinator can then run
+`node tools/work.mjs plan --types fit`, assign `next --types fit --tier standard --agent <name>` and use the
+usual `done` and `collect --types fit` steps. Ordinary planning skips this type. Only matching grids are eligible;
+role comparisons and borderline grades have priority. Judges return only `by` and the complete `fit`. Collection
+keeps the measured numbers and source hashes, and discards a late answer if the measurement or source changed
+or another critic already graded it. A still grid cannot establish exact pacing or full-resolution detail.
 
 ## Slots
 

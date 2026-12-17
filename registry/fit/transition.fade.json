@@ -1,0 +1,87 @@
+{
+  "v": 1,
+  "id": "transition.fade",
+  "src": {
+    "effects/transition/fade.ts": "b93edeb938c7401e2532618e464db79bc3be0a51fd5b9882e1ab5966ea00439f"
+  },
+  "fit": {
+    "backdrop": {
+      "dark": "c",
+      "light": "y"
+    },
+    "view": {
+      "side": "c",
+      "top": "c"
+    },
+    "size": {
+      "tiny": "c",
+      "huge": "c"
+    },
+    "speed": {
+      "slow": "c",
+      "fast": "c"
+    }
+  },
+  "by": "measure",
+  "metrics": {
+    "dark": {
+      "peak": 1,
+      "active": 0.5,
+      "coverage": 0.5,
+      "contrast": 35.33333,
+      "short": 144
+    },
+    "light": {
+      "peak": 1,
+      "active": 0.83333,
+      "coverage": 0.83333,
+      "contrast": 129.7
+    },
+    "side": {
+      "peak": 1,
+      "active": 0.5,
+      "coverage": 0.5,
+      "contrast": 35.33333,
+      "short": 144,
+      "spill": 0
+    },
+    "top": {
+      "peak": 1,
+      "active": 0.5,
+      "coverage": 0.5,
+      "contrast": 35.33333,
+      "short": 144,
+      "spill": 0
+    },
+    "tiny": {
+      "peak": 1,
+      "active": 0.5,
+      "coverage": 0.5,
+      "contrast": 35.33333
+    },
+    "huge": {
+      "peak": 1,
+      "active": 0.5,
+      "coverage": 0.5,
+      "contrast": 35.33333,
+      "spill": 0,
+      "steps": 0
+    },
+    "slow": {
+      "peak": 1,
+      "active": 0.41667,
+      "coverage": 0.41667,
+      "contrast": 37.2,
+      "visibleFrames": 50,
+      "change": 0.03663
+    },
+    "fast": {
+      "peak": 1,
+      "active": 0.41667,
+      "coverage": 0.41667,
+      "contrast": 38,
+      "visibleFrames": 13,
+      "change": 0.11458
+    }
+  }
+}
