@@ -720,7 +720,7 @@ class System {
       ticked[i] = inst ? this.tick(inst, this.time) : false;
     }
     this.limiter.clock(this.time, this.insts);
-    const standard = this.options.onStandard ? new StandardBatch() : null;
+    const standard = this.options.onStandard ? new StandardBatch(createVfx) : null;
     let ended: { id: string; done: () => void }[] | null = null;
     for (let i = this.insts.length - 1; i >= 0; i -= 1) {
       const inst = this.insts[i];

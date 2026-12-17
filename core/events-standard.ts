@@ -1,11 +1,11 @@
 // Scheduled game cues, separate from an effect's own signals (which can also drive a sequence).
-import { at, clamp01, ease, fall, pick } from './curve.ts';
 import { MAX_FADE } from './define.ts';
-import { Builder, clockOf } from './layers.ts';
-import type { Layer, Run, Timed } from './layers.ts';
-import { resolveLook, resolveParams } from './resolve.ts';
+import type { Frame } from './frame.ts';
+import { MARK_FLOATS, RIBBON_FLOATS } from './glsl.ts';
+import type { Run, Timed } from './layers.ts';
+import type { createVfx } from './player.ts';
 import type { Style } from './style.ts';
-import type { EffectDef, LayerTiming, StandardEvent } from './types.ts';
+import type { EffectDef, StandardEvent } from './types.ts';
 
 // Audited authored names. In particular, 'end' in a bouncing projectile ends its travel, not the play.
 const names = {
@@ -22,7 +22,7 @@ const names = {
 } as const;
 
 interface Play extends Run {
-  id: number; start: number; prevAge: number; cyclic: boolean; st: Style; layers: Layer[]; timed: Timed[];
+  id: number; start: number; prevAge: number; cyclic: boolean; st: Style; timed: Timed[];
 }
 interface Cue { name: string; at: number; stop: boolean }
 interface Schedule { timed: Timed[]; cues: Cue[]; peak: number }
@@ -54,100 +54,85 @@ function cuesOf(play: Play): Cue[] {
   return cues;
 }
 
-/** Find the first maximum, refining just its neighbourhood for narrow light pulses. A flat curve says nothing. */
-function strongest(duration: number, count: number, read: (age: number) => number, refine = false): number | undefined {
+/** Approximate coverage in the reference camera. Marks and shapes store half axes; ribbons are triangles. */
+function drawnArea(frame: Frame): number {
+  const { marks: m, verts: v } = frame;
+  let area = 0;
+  for (let i = 0, o = 0; i < frame.markCount; i++, o += MARK_FLOATS) {
+    const w = Math.hypot(m[o + 4]!, m[o + 5]!, m[o + 6]!);
+    const h = Math.hypot(m[o + 8]!, m[o + 9]!, m[o + 10]!);
+    area += 4 * w * h * m[o + 15]!;
+  }
+  for (let i = 0, a = 0; i + 2 < frame.vertCount; i += 3, a += 3 * RIBBON_FLOATS) {
+    const b = a + RIBBON_FLOATS; const c = b + RIBBON_FLOATS;
+    const cross = (v[b]! - v[a]!) * (v[c + 1]! - v[a + 1]!) - (v[c]! - v[a]!) * (v[b + 1]! - v[a + 1]!);
+    area += Math.abs(cross) * 0.5 * v[a + 11]!;
+  }
+  for (const item of frame.items) {
+    if (item.kind === 'shape' && !item.screen) area += 4 * Math.hypot(...item.u) * Math.hypot(...item.v) * item.t[3];
+  }
+  return area;
+}
+
+function lightSum(frame: Frame): number {
+  let sum = 0;
+  for (const light of frame.lights) sum += light.intensity;
+  return sum;
+}
+
+/** Sample a separate play: never step a live sim, spend the game's flash allowance or send its callbacks. */
+function referencePeak(play: Play, makePlayer: typeof createVfx): number | undefined {
+  const { def, look, st } = play;
+  const probe = makePlayer({ theme: look.theme, effects: [], lights: true, reducedMotion: play.reduced, on: { warn() {} } });
+  probe.play(def, { seed: 1, params: st.params, intensity: st.intensity });
+  const count = 32; const step = def.duration / count;
   let best = 0; let low = Infinity; let peak = 0;
-  const step = duration / count;
-  const sample = (age: number): void => {
-    const value = read(age);
-    if (value > best) { best = value; peak = age; }
-    low = Math.min(low, value);
-  };
-  for (let i = 0; i < count; i++) sample(i * step);
-  if (refine && best > 0) {
-    const centre = peak;
+  let light = 0; let dim = Infinity; let lit = 0; let litArea = 0;
+  let overlay = 0; let overlayAt = 0;
+  for (let i = 0; i < count; i++) {
+    const age = i * step;
+    probe.setTime(age);
+    const frame = probe.frame();
+    const area = drawnArea(frame);
+    if (area > best) { best = area; peak = age; }
+    low = Math.min(low, area);
+    const sum = lightSum(frame);
+    if (sum > light) { light = sum; lit = age; litArea = area; }
+    dim = Math.min(dim, sum);
+    // Screen layers have no local area. Use their opacity (or text coverage) only for overlay-only effects.
+    let other = 0;
+    for (const item of frame.items) {
+      if (item.kind === 'shape' && item.screen) other += item.t[3];
+      if (item.kind === 'text') other += Math.hypot(...item.u) * Math.hypot(...item.v) * item.rgba[3];
+    }
+    if (other > overlay) { overlay = other; overlayAt = age; }
+  }
+  // A light can locate the instant of a hit within a broad visual crest. Never prefer an unrelated flash.
+  if (light > dim && (best === 0 || play.cyclic || Math.abs(lit - peak) <= 2 * step)) {
+    const centre = lit;
     for (let i = -7; i <= 7; i++) {
       const age = centre + i * step / 8;
-      if (i !== 0 && age >= 0 && age < duration) sample(age);
+      if (i === 0 || age < 0 || age >= def.duration) continue;
+      probe.setTime(age);
+      const frame = probe.frame(); const sum = lightSum(frame);
+      if (sum > light) { light = sum; lit = age; litArea = drawnArea(frame); }
     }
+    if (litArea >= 0.9 * best) return lit;
   }
-  return best > low ? peak : undefined;
+  if (best > low) return peak;
+  return best === 0 && overlay > 0 ? overlayAt : undefined;
 }
 
-/**
- * Estimate the frame's alpha-weighted area from its declared curves. A separate fixed-seed build keeps this
- * repeatable and cheap: no renderer, individual particles, simulation steps or calls to the live play's each().
- */
-function referencePeak({ def, look, cyclic }: Play): number | undefined {
-  const b = new Builder({
-    def, look: resolveLook(look.theme, null), params: resolveParams(def), seed: 1, intensity: 1, density: 1,
-    reduced: false, text: '', inputs: new Map(), aim: { target: null },
-  });
-  const weights: ((age: number, rise: number) => number)[] = [];
-  const layer = (spec: LayerTiming, area: (u: number, elapsed: number) => number): void => {
-    const clock = clockOf(spec, def);
-    if (clock.stop) return;
-    weights.push((age, rise) => {
-      const t = age - clock.at;
-      if (t < 0 || (!clock.loop && t > clock.dur)) return 0;
-      const elapsed = clock.loop ? t % clock.dur : t;
-      return Math.max(0, area(elapsed / clock.dur, elapsed)) * (clock.loop ? rise : 1);
-    });
-  };
-  b.shape = (_shape, s) => {
-    const [x, y] = typeof s.size === 'object' ? s.size : [s.size, s.size];
-    layer(s, u => at(x, u) * at(y, u) * at(s.alpha, u));
-  };
-  b.text = s => layer(s, u => at(s.size, u) ** 2 * at(s.alpha, u));
-  b.post = (_shape, s) => layer(s, u => at(s.alpha, u));
-  b.ribbon = s => layer(s, u => at(s.width, u) * (at(s.head, u) - at(s.tail, u, 0)) * at(s.alpha, u));
-  b.trail = s => layer(s, u => at(s.width, u) * at(s.alpha, u));
-  b.sprites = s => {
-    const life = Math.max(1e-4, pick(s.life, 0.5));
-    const size = pick(s.size, 0.5) ** 2 * pick(s.aspect, 0.5, 1) * (s.alpha ?? 1);
-    const fade = s.alphaOver ?? fall(0.6);
-    layer(s, (_u, elapsed) => {
-      // One representative particle at the mean age of the visible emission window.
-      const window = s.rate === undefined ? (s.emit ?? 0) : Infinity;
-      const first = Math.max(0, elapsed - life); const last = Math.min(elapsed, window);
-      if (last < first) return 0;
-      const count = s.rate !== undefined ? s.rate * (last - first) : (s.count ?? 1) * (window ? (last - first) / window : 1);
-      const u = (elapsed - (first + last) / 2) / life;
-      return count * size * at(s.sizeOver, u) ** 2 * at(fade, u);
-    });
-  };
-  def.build(b);
-  const attack = cyclic ? (def.attack ?? 0.2) : 0;
-  return strongest(def.duration, 16, age => {
-    const rise = attack > 0 ? ease.smooth(clamp01(age / attack)) : 1;
-    let sum = 0;
-    for (const read of weights) sum += read(age, rise);
-    return sum;
-  });
-}
-
-function peakOf(play: Play): number {
-  const { def, cyclic } = play;
+function peakOf(play: Play, makePlayer: typeof createVfx): number {
+  const { def, st } = play;
   const fallback = def.duration * 0.3;
+  // A customized build can change the timing itself, e.g. a projectile's flight parameter.
+  const cacheable = !st.params && st.intensity === 1 && !play.reduced;
+  const cached = cacheable ? referencePeaks.get(def) : undefined;
+  if (cached !== undefined) return cached;
   try {
-    const lights = play.layers.filter(layer => layer.lightAt);
-    if (lights.length && play.lightGain * play.opacity > 0) {
-      const attack = cyclic ? Math.min(MAX_FADE, def.attack ?? 0.2) : 0;
-      const clock = { age: 0, rise: 1, stopAge: Infinity };
-      const peak = strongest(def.duration, 64, age => {
-        clock.age = age;
-        clock.rise = attack > 0 ? ease.smooth(clamp01(age / attack)) : 1;
-        let sum = 0;
-        for (const light of lights) sum += Math.max(0, light.lightAt!(clock));
-        return sum;
-      }, true);
-      if (peak !== undefined) return peak;
-    }
-    // Only a reference play: never advance a live sim, spend the game's flash allowance or fire its callbacks.
-    const cached = referencePeaks.get(def);
-    if (cached !== undefined) return cached;
-    const result = referencePeak(play) ?? fallback;
-    referencePeaks.set(def, result);
+    const result = referencePeak(play, makePlayer) ?? fallback;
+    if (cacheable) referencePeaks.set(def, result);
     return result;
   } catch {
     // An optional probe must not break a play, even for a faulty custom curve.
@@ -158,6 +143,9 @@ function peakOf(play: Play): number {
 /** Collect in the player's normal (previous age, current age] window; send only after the player has stepped. */
 export class StandardBatch {
   private readonly events: StandardEvent[] = [];
+  private readonly makePlayer: typeof createVfx;
+
+  constructor(makePlayer: typeof createVfx) { this.makePlayer = makePlayer; }
 
   collect(play: Play, previousTime: number, fresh: boolean): void {
     const { def, id, start, prevAge, rawAge: to, cyclic, stopAge, timed } = play;
@@ -177,7 +165,7 @@ export class StandardBatch {
     if (!plan || plan.timed !== timed) {
       const cues = cuesOf(play);
       // A restyle can change future hits, but must not reschedule an already promised peak.
-      const peak = plan?.peak ?? cues.find(c => c.name === 'peak' && !c.stop)?.at ?? peakOf(play);
+      const peak = plan?.peak ?? cues.find(c => c.name === 'peak' && !c.stop)?.at ?? peakOf(play, this.makePlayer);
       plan = { timed, cues, peak };
       schedules.set(play, plan);
     }

@@ -77,11 +77,12 @@ age without replaying earlier peaks. A combo sends events for each member.
   uses a positive hit-pause cue, then non-looping `hit` or `heavy` sounds on an impact or a play whose effect
   lists a hit or landing event, then camera cues in the impact category. Start and stop cues are considered
   separately. A play may have several impacts. These are visual cues, not a physics or damage calculation.
-- **`peak`** is the authored `peak` or an estimate of the strongest moment. At the first active update the player
-  samples the sum of the play's light intensities, even on hosts that do not draw lights. When there is no varying
-  light it estimates visible area from size, width and alpha curves at 16 times in a separate, fixed-seed default
-  build. It caches this per effect without stepping simulations or drawing particles. If neither measurement helps,
-  it uses 30% of the duration. The estimate is fixed for the play: changing the speed
+- **`peak`** is the authored `peak` or an estimate of the strongest drawing. At the first active update the player
+  samples 32 frames of a separate, fixed-seed play with the same theme, parameters and intensity. It sums area
+  times alpha for particles, ribbon triangles and local shapes. A light pulse near a strong drawing can refine
+  the timing. For overlay-only effects it uses screen opacity or text coverage; without a useful measurement it
+  uses 30% of the duration. The probe does not render pixels, run game callbacks or advance the live simulation.
+  Default estimates are cached. The estimate is fixed for the play: changing the speed
   changes when it arrives, but later inputs do not move the peak. Loops, sustained and reactive plays repeat the
   peak each period until stopped. A stop before the first peak puts it at the start of release instead. For an
   exceptionally large update the player keeps at most the last 4,096 periods.

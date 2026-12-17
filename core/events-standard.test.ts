@@ -8,10 +8,12 @@ import bounce from '../effects/light/crystal-bounce.ts';
 import moth from '../effects/nature/moth-landing.ts';
 import bolt from '../effects/projectile/bolt.ts';
 import grenade from '../effects/projectile/grenade-lob.ts';
+import dust from '../effects/smoke/dust-cloud.ts';
 import meter from '../effects/tech/multimeter-needle-sweep.ts';
 import warp from '../effects/teleport/warp-in.ts';
 import iris from '../effects/transition/iris.ts';
 import thruster from '../effects/vehicle/thruster.ts';
+import { glow } from '../shapes/basic.ts';
 import { neon } from '../themes/index.ts';
 import { createVfx } from './player.ts';
 import type { EffectDef, SignalEvent, StandardEvent } from './types.ts';
@@ -206,3 +208,34 @@ test('no lights: measure a separate build once, cache it, and fall back when the
   vfx.update(1);
   assert.deepEqual(times('peak'), [0.75, 1.75, 2.3]);
 });
+
+test('dust cloud peaks with its expanding particles, not its initial light', () => {
+  const { vfx, times } = listen();
+  vfx.play(dust, { seed: 1 });
+  vfx.update(dust.duration);
+  assert.equal(times('peak').length, 1);
+  assert.ok(Math.abs(times('peak')[0]! - 1.29) < 0.08);
+});
+
+const swell = (u: number) => 1 - Math.abs(u - 0.75);
+const drawings: Record<string, EffectDef['build']> = {
+  particles: fx => fx.sprites({ sprite: 'disc', count: 1, life: 1, size: 1, color: 'primary', alphaOver: 1,
+    each(p) { p.size *= swell(p.u); } }),
+  ribbons: fx => fx.ribbon({ path: (s, u) => [s * swell(u), 0], width: 1, color: 'primary', taper: () => 1 }),
+  shapes: fx => fx.shape(glow, { size: [2, 1], color: 'primary', alpha: swell }),
+  simulation: fx => fx.sim({ init: () => 0, step() {}, draw(_s, pen, t) {
+    pen.mark({ x: 0, y: 0, size: swell(t), sprite: 'disc', color: 'primary' });
+  } }),
+};
+for (const [kind, draw] of Object.entries(drawings)) {
+  test(`peak measures drawn ${kind} despite a much earlier light`, () => {
+    const { vfx, times } = listen();
+    const def: EffectDef = { ...bolt, build(fx) {
+      draw(fx);
+      fx.light({ color: 'core', radius: 3, intensity: u => 100 * (1 - u) });
+    } };
+    vfx.play(def);
+    vfx.update(1);
+    assert.deepEqual(times('peak'), [0.75]);
+  });
+}
