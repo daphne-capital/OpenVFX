@@ -21,5 +21,87 @@
   "at": "2026-12-17T00:44:37.324Z",
   "passes": 1,
   "note": "no objects; projected light, shadows and dust",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "window drape shadows breathing",
+        "curtains billow across wall",
+        "pulsing drapery shadows",
+        "window light through moving curtains",
+        "wall shadows from swaying curtains",
+        "pleated drapes move in draft"
+      ],
+      "c": [
+        "shifting window shadows",
+        "light through parted drapes",
+        "fluttering bedroom curtains",
+        "dust in window light",
+        "swaying curtain folds",
+        "window shade movement",
+        "rippling fabric silhouette",
+        "light through window panes",
+        "billowing drapery",
+        "room shadow movement"
+      ],
+      "l": [
+        "haunted room ambience",
+        "windy bedroom",
+        "eerie interior",
+        "abandoned house window",
+        "quiet room atmosphere",
+        "ghostly wall light"
+      ]
+    },
+    "variants": {
+      "moonlit": {
+        "e": [
+          "silver moonlit curtain shadows"
+        ],
+        "c": [
+          "blue bedroom drapery",
+          "slow night window light"
+        ]
+      },
+      "streetlight": {
+        "e": [
+          "amber streetlamp curtain shadows"
+        ],
+        "c": [
+          "dusty light through sheer drapes",
+          "warm slanted window light"
+        ]
+      },
+      "nightmare": {
+        "e": [
+          "crimson breathing drapes"
+        ],
+        "c": [
+          "wild red curtain shadows",
+          "frantic haunted window"
+        ]
+      },
+      "hospital": {
+        "e": [
+          "teal hospital curtain shadows"
+        ],
+        "c": [
+          "sterile ward window light",
+          "calm clinical drapes"
+        ]
+      },
+      "sepia": {
+        "e": [
+          "sepia attic curtain shadows"
+        ],
+        "c": [
+          "tall twilight drapes",
+          "warm narrow window shadow"
+        ]
+      }
+    },
+    "by": "look:gpt-6.1-terra",
+    "at": "2026-12-17T00:59:48.858Z",
+    "src": "ab0161d1d5a64b800264a914d6e5374d8a25c6f3a5efa0d22192795aee67a941"
+  }
 }

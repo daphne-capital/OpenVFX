@@ -22,5 +22,107 @@
   "at": "2026-12-17T00:44:37.169Z",
   "passes": 1,
   "note": "pane flash, sheen, catchlight and spill remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "light sweeping across window",
+        "glass pane glare",
+        "bright flash on glass",
+        "window reflection sweep",
+        "gleaming window panes",
+        "specular flash on window",
+        "window glass sparkle"
+      ],
+      "c": [
+        "diagonal glass sheen",
+        "reflective window shimmer",
+        "building facade glint",
+        "brief glass shine",
+        "sunlight bouncing off window",
+        "bright pane highlight",
+        "glinting casement glass",
+        "quick reflection flare",
+        "star glint on pane",
+        "illuminated window frame",
+        "glass surface gleam"
+      ],
+      "l": [
+        "distant watcher cue",
+        "passing car light",
+        "noir street atmosphere",
+        "stealth alert signal",
+        "haunted house window",
+        "urban night scene",
+        "stormy room ambiance",
+        "suspense clue highlight"
+      ]
+    },
+    "zh": {
+      "e": [
+        "窗户反光闪烁",
+        "玻璃窗强光一闪",
+        "窗格扫过反光"
+      ],
+      "c": [
+        "玻璃表面高光",
+        "建筑窗户闪光",
+        "窗玻璃耀斑",
+        "车灯掠过玻璃"
+      ],
+      "l": [
+        "狙击手反光提示",
+        "都市夜景氛围"
+      ]
+    },
+    "variants": {
+      "lightning": {
+        "e": [
+          "lightning flash on window",
+          "storm glare tall window"
+        ],
+        "c": [
+          "electric blue glass flash",
+          "thunderstorm window illumination",
+          "sparkling storm pane glare"
+        ]
+      },
+      "headlight": {
+        "e": [
+          "amber car headlight sweep",
+          "passing vehicle window glare"
+        ],
+        "c": [
+          "warm golden pane reflection",
+          "wide window light sweep",
+          "night streetcar glass sheen"
+        ]
+      },
+      "sniper": {
+        "e": [
+          "crimson scope glint window",
+          "narrow window lens flash"
+        ],
+        "c": [
+          "red gold warning glint",
+          "sharp ambush glass flash",
+          "dark window sniper cue"
+        ]
+      },
+      "moonlit": {
+        "e": [
+          "moonlight shimmer on window",
+          "silvery violet pane gleam"
+        ],
+        "c": [
+          "gentle night glass sheen",
+          "soft casement moonlight",
+          "dreamy lunar window reflection"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-17T00:59:48.896Z",
+    "src": "d0e252c71bb16ae40eeb33b665335b6a116ceee6c2b5d47f245a7ab6849308c6"
+  }
 }

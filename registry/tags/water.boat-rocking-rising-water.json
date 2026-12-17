@@ -24,5 +24,99 @@
   "at": "2026-12-17T00:44:37.395Z",
   "passes": 1,
   "note": "rising water swell, waterline and ripples remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "rising tide sailboat",
+        "rocking sailboat on waves",
+        "floating boat rising water",
+        "bobbing dinghy on swell",
+        "flood tide little boat",
+        "harbor boat lifting up",
+        "tilting sailboat in water",
+        "boat lifted by tide"
+      ],
+      "c": [
+        "sailboat on rolling waves",
+        "tiny yacht bobbing",
+        "ocean swell boat",
+        "water level rising",
+        "flooding harbor scene",
+        "coastal tide swell",
+        "rocking hull and sails",
+        "sea wave rocking",
+        "buoyant little vessel",
+        "miniature sailing ship",
+        "high tide surge",
+        "floating skiff"
+      ],
+      "l": [
+        "nautical adventure",
+        "seaside town flood",
+        "cozy sailing game",
+        "maritime cutscene",
+        "harbor weather event",
+        "port animation",
+        "island voyage",
+        "rising flood level",
+        "sea travel icon"
+      ]
+    },
+    "zh": {
+      "e": [
+        "涨潮摇晃小船",
+        "帆船随水上升",
+        "波浪起伏帆船"
+      ],
+      "c": [
+        "水面涨潮小舟",
+        "港口小船摇摆",
+        "海浪颠簸帆船",
+        "潮水涌起"
+      ],
+      "l": [
+        "航海场景",
+        "海边涨水"
+      ]
+    },
+    "variants": {
+      "sheltered": {
+        "e": [
+          "calm harbor boat lift",
+          "moored sailboat gentle sway"
+        ],
+        "c": [
+          "slow dockside tide",
+          "peaceful bay bobbing",
+          "quiet marina swell"
+        ]
+      },
+      "stormSurge": {
+        "e": [
+          "storm surge tossing boat",
+          "choppy flood wave lift"
+        ],
+        "c": [
+          "rough sea pitching",
+          "violent gale swell",
+          "high storm tide"
+        ]
+      },
+      "distant": {
+        "e": [
+          "faraway sailboat on horizon",
+          "tiny boat wide sea"
+        ],
+        "c": [
+          "distant ocean vessel",
+          "open water speck",
+          "remote sea swell"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-17T00:59:48.885Z",
+    "src": "445783d16605ec58cc1bdde25527547e0e85fa73b15c2e4f2727ecfe0fa6fb3d"
+  }
 }

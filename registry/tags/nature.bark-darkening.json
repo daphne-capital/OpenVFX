@@ -24,5 +24,78 @@
   "at": "2026-12-17T00:44:37.506Z",
   "passes": 1,
   "note": "split: trunk is the tree; stain, fissures, sheen, flakes remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "dark stain climbs bark",
+        "tree trunk becomes darker",
+        "wooden trunk slowly stains",
+        "darkness spreads up trunk",
+        "bark discoloration spreading",
+        "dark patches creep over wood"
+      ],
+      "c": [
+        "rotting tree trunk",
+        "weathered tree surface",
+        "damp wood stain",
+        "decaying bark texture",
+        "wood corruption spread",
+        "tree trunk aging",
+        "darkening wooden surface",
+        "spreading bark rot",
+        "stained tree stump",
+        "wood surface transformation"
+      ],
+      "l": [
+        "cursed forest",
+        "tree disease",
+        "rain soaked forest",
+        "creeping corruption",
+        "forest decay",
+        "woodland blight"
+      ]
+    },
+    "variants": {
+      "rainSoak": {
+        "e": [
+          "rain soaking pale bark"
+        ],
+        "c": [
+          "wet trunk stain",
+          "water darkens wood"
+        ]
+      },
+      "blight": {
+        "e": [
+          "purple rot spreading on bark"
+        ],
+        "c": [
+          "flaking diseased trunk",
+          "fast tree blight"
+        ]
+      },
+      "charred": {
+        "e": [
+          "ember edged charred bark"
+        ],
+        "c": [
+          "scorched tree plates",
+          "burnt trunk surface"
+        ]
+      },
+      "overlay": {
+        "e": [
+          "bark stain overlay"
+        ],
+        "c": [
+          "wood fissure overlay",
+          "tree rot texture layer"
+        ]
+      }
+    },
+    "by": "look:gpt-6.1-terra",
+    "at": "2026-12-17T00:59:48.858Z",
+    "src": "3a17d52a8756cc5c8c9f245692d10647e7f68e13695e2c2c8de85933b73c9ef7"
+  }
 }
