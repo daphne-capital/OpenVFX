@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/weather/heat-haze.ts": "e73f2aff4cab61981abac6812aea29eae908495aae4da45e27bee2b735cb0bf6",
+    "effects/weather/heat-haze.ts": "efd6bf86eca5e6abdc76722a9c07adf449f74690b444b41a3a2d9ea2204c2d4d",
     "shapes/heat-haze.ts": "a28cd13c671e7b5199bae93ce7864b490831eacacae45e51c00ef245d045611b"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [
     "has-event"
   ],
@@ -47,7 +47,8 @@
       "harmonic",
       "faintRipple",
       "metalStrain",
-      "latticeShimmer"
+      "latticeShimmer",
+      "metalShimmer"
     ],
     "variantReach": {
       "desert": 2.436,
@@ -60,7 +61,8 @@
       "harmonic": 1.944,
       "faintRipple": 1.458,
       "metalStrain": 2.808,
-      "latticeShimmer": 2.376
+      "latticeShimmer": 2.376,
+      "metalShimmer": 2.16
     },
     "closest": {
       "id": "lightning.thunder-basket",

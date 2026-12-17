@@ -356,6 +356,8 @@ export default defineEffect({
   title: 'Ski Wax Iron Steam',
   source: 'ski-wax-iron-steam/waxroom-bench-lamp',
   category: 'smoke',
+  kind: 'vapour',
+  objects: ['lamp', 'bench', 'iron'],
   use: 'A ski workshop waxing bench is warm and active before the first lift: place over a crafting bench or cabin lamp while warm light, curling wax steam and molten drips hold until stopped.',
   find: {
     en: [
@@ -459,6 +461,34 @@ export default defineEffect({
       about: 'A tight single-ski vise setup with a short plank span, calm iron stroke and light steam wisps.',
       params: { benchLength: 0.95, ironGlide: 0.28, steamRate: 8, waxDrops: 5, hazeMotes: 6 },
       volume: 0.65,
+    },
+    warmBenchHalo: {
+      about: 'A warm golden light halo glowing through thick drifting haze over a lit workshop bench, with no iron or drips.',
+      colors: ['#ffb84d', '#753b16', '#ffe9a8'],
+      glow: 1.4,
+      speed: 0.85,
+      params: { lampWarmth: 1.35, benchLength: 1.55, shadowDepth: 0.55, steamRate: 30, steamHeight: 1.12, waxDrops: 0, hazeMotes: 26 },
+      parts: {
+        iron: { off: true },
+        waxDrops: { off: true },
+        lamp: { size: 1.22, glow: 1.45, colors: ['#ffca66', '#693414', '#fff5d1'] },
+        steam: { size: 1.28, stretch: [1.2, 1.0], colors: ['#ffa93b', '#804116', '#ffe399'] },
+        haze: { size: 1.22 },
+      },
+    },
+    coldBlueIronFog: {
+      about: 'Dense cold blue fog billowing around a pulsing frost-lit iron under a surging blue lamp glow, with no wax drips.',
+      colors: ['#0080ff', '#0b2447', '#7ad8ff'],
+      glow: 1.3,
+      speed: 1.45,
+      params: { lampWarmth: 1.35, benchLength: 1.25, shadowDepth: 1.1, ironGlide: 0.72, steamRate: 36, steamHeight: 1.22, waxDrops: 0, hazeMotes: 24 },
+      parts: {
+        waxDrops: { off: true },
+        bench: { brightness: 0.42 },
+        lamp: { size: 1.15, glow: 1.4, colors: ['#0080ff', '#071b38', '#9be2ff'] },
+        steam: { size: 1.38, stretch: [1.15, 1.0], colors: ['#0080ff', '#1658cc', '#8cd6ff'] },
+        iron: { size: 1.18, colors: ['#66c2ff', '#0080ff', '#e6f8ff'] },
+      },
     },
   },
   build(fx) {

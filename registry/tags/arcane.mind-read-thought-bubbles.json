@@ -2,7 +2,7 @@
   "v": 1,
   "id": "arcane.mind-read-thought-bubbles",
   "src": {
-    "effects/arcane/mind-read-thought-bubbles.ts": "a906759bffe69751344c27996cd93fe49cf1e2b99c20685bae7231f42fa36284"
+    "effects/arcane/mind-read-thought-bubbles.ts": "4f6eb5f6d8b9e2e8760d1dd7e5ba743a37e06796fe92dd1fe5f81b428130b811"
   },
   "kind": "bubbles",
   "kind2": null,
@@ -128,6 +128,20 @@
           "fast purple mind probe",
           "wide glowing scan bubbles",
           "intense psychic broadcast"
+        ]
+      },
+      "slowBubbleClouds": {
+        "e": [
+          "slow rising bubble clouds",
+          "rising bubble clouds",
+          "drifting bubble clouds",
+          "slow rising bubbles"
+        ],
+        "c": [
+          "floating bubble clouds",
+          "underwater sleeping breath bubbles",
+          "gentle rising soap bubbles",
+          "dreamy floating bubble puffs"
         ]
       }
     },

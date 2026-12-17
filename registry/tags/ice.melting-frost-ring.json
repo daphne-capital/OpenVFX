@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ice.melting-frost-ring",
+  "search": {
+    "variants": {
+      "whiteFlower": {
+        "e": [
+          "white flower melting frost ring",
+          "thawing ice blossom"
+        ],
+        "c": [
+          "melting frozen petals"
+        ]
+      }
+    }
+  }
+}

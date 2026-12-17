@@ -105,6 +105,17 @@ export default defineEffect({
         thread: { offset: [0.95, 0.45], rotation: 3.1416, size: 1.45 },
       },
     },
+    crackingLines: {
+      about: 'Two thin bright light lines split apart from a shared fracture point like hairline cracks flashing open.',
+      colors: ['#2ebbff', '#1b6dd6', '#58d0ff'],
+      scale: 1.05, speed: 1.85, intensity: 1.15, glow: 1.5,
+      params: { length: 3.7, width: 0.13, bend: 0.3, turns: 1.32, drawTime: 0.23, drift: 0.5, bloom: 1.42 },
+      parts: {
+        halo: { off: true },
+        edge: { offset: [0, 0.28], rotation: 0.14, stretch: [1, 0.2], size: 0.84 },
+        thread: { offset: [0.06, -0.28], rotation: -0.16, stretch: [0.95, 0.22], size: 1.24, delay: 0.04 },
+      },
+    },
   },
   build(fx) { trace(fx, false); },
   reduced(fx) { trace(fx, true); },

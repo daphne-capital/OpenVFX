@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/african-folklore.ts": "d0c2bae8ad003af50f9e1ee3329f689afea5960a83deb379ea3a407f1b1a75a3",
+    "effects/ambient/african-folklore.ts": "9d675bc217d2cb7b4906bd759dc8e766b04b9f2e1692e04f1ad0be2a7e20d14f",
     "shapes/ambient-thread.ts": "a6abb3989d01ebe9fc0bfafce340c7da68cb7691cfa5cc29c74ee032cd67d60c"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 10,
@@ -35,14 +35,16 @@
       "gold",
       "swift",
       "ghost",
-      "crimsonCobweb"
+      "crimsonCobweb",
+      "risingLight"
     ],
     "variantReach": {
       "moonlit": 2.45,
       "gold": 2.45,
       "swift": 2.8,
       "ghost": 2.45,
-      "crimsonCobweb": 2.5
+      "crimsonCobweb": 2.5,
+      "risingLight": 2.6
     },
     "closest": {
       "id": "ambient.waters",

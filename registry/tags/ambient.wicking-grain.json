@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.wicking-grain",
+  "search": {
+    "variants": {
+      "lightPulse": {
+        "e": [
+          "pulsing light line on wood",
+          "glowing timber grain"
+        ],
+        "c": [
+          "enchanted wooden door"
+        ]
+      }
+    }
+  }
+}

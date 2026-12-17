@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/raindrop-lens-smear.ts": "cd2cae6c18e1f2c315adf64ec6ff6b374128b84d0db854e27671b0a60dfba7fa",
+    "effects/water/raindrop-lens-smear.ts": "5a4ec97877050535421dd857d903420d1b54fea25f088681f83dc43655482e1e",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/water-raindrop-lens-smear.ts": "f96d5ade8cf2342134fe6f8b0e127f49f7a3a2477622538aeb7f1b47d9e8e90a"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 28,
@@ -47,7 +47,9 @@
       "rainbowStreaks",
       "silverSnailTrack",
       "neonAdDrops",
-      "wetStoneBeads"
+      "wetStoneBeads",
+      "bioluminescentRain",
+      "steelCondensation"
     ],
     "variantReach": {
       "streetlightAmber": 2.308,
@@ -59,7 +61,9 @@
       "rainbowStreaks": 2.107,
       "silverSnailTrack": 1.376,
       "neonAdDrops": 2.009,
-      "wetStoneBeads": 1.572
+      "wetStoneBeads": 1.572,
+      "bioluminescentRain": 2.604,
+      "steelCondensation": 2.262
     },
     "closest": {
       "id": "status.sweat-drop-anime-emote",

@@ -456,6 +456,8 @@ export default defineEffect({
   id: 'arcane.telepathy-thread-link',
   title: 'Telepathy Thread Link',
   category: 'arcane',
+  kind: 'cord',
+  objects: [],
   use: 'A luminous telepathic filament bridges two linked minds, thickening as they connect and pulsing in rhythm with travelling thought beads and whisper rings.',
   find: {
     en: ['telepathy', 'mind link', 'psychic thread', 'silver filament', 'soul tether', 'thought beam', 'arcane tether', 'mental bond'],
@@ -531,6 +533,13 @@ export default defineEffect({
     hush: {
       about: 'Pure silver focus: only the glowing central filament, travelling thought beads and forehead anchors.',
       params: { filamentWidth: 0.22, arch: 0.12, braids: 0, ripples: 0, motes: 0 },
+    },
+    canopyLines: {
+      about: 'Pulsing green and golden light lines spanning gently between trees, with glowing travelling pulses and drifting forest motes.',
+      colors: ['#8aff85', '#1f8a52', '#ffe875'],
+      speed: 0.9,
+      params: { span: 4.1, arch: -0.22, filamentWidth: 0.1, braids: 1.25, pulseRate: 3, glowBloom: 1.35, ripples: 0, motes: 24 },
+      parts: { anchors: { off: true }, pulseBeads: { size: 0.78 } },
     },
   },
   build(fx) {

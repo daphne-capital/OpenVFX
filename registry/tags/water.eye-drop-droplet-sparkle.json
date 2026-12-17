@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.eye-drop-droplet-sparkle",
   "src": {
-    "effects/water/eye-drop-droplet-sparkle.ts": "165926f9a09a72cad247dc330799f2fef078176282ffbd34c1458ac18b314ce4"
+    "effects/water/eye-drop-droplet-sparkle.ts": "9513469669299f23b7f61c652b66ee18a75073e3aed485f96c6f69516b7f73b7"
   },
   "kind": "drops",
   "kind2": "glints",
@@ -191,6 +191,18 @@
           "golden light thawing ice drop",
           "dawn lamp icicle melt drip",
           "glowing melting ice droplet"
+        ]
+      },
+      "crystalBeads": {
+        "e": [
+          "water drops forming crystal beads",
+          "crystal bead water drop",
+          "crystallizing water drop bead"
+        ],
+        "c": [
+          "diamond aqua droplet sparkle",
+          "prismatic crystal water bead",
+          "sparkling quartz water droplet"
         ]
       }
     },

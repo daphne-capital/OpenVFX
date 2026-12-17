@@ -319,6 +319,13 @@ export default defineEffect({
       glow: 0.6,
       params: { width: 4.4, height: 2.3, strength: 1.05, waves: 8, curl: 1.45, thickness: 0.92, mirage: 0, glints: 14 },
     },
+    metalShimmer: {
+      about: 'Dense overlapping bands of shimmering air lifting off heated metal: broad interwoven silver-steel and gunmetal waves layered over a bright metallic surface mirage.',
+      colors: ['#639eb8', '#3b4e66', '#b8cdd9'],
+      speed: 1.15,
+      glow: 0.72,
+      params: { width: 4.0, height: 2.45, strength: 1.38, waves: 9, curl: 1.65, thickness: 1.45, mirage: 1.35, glints: 0 },
+    },
   },
   build(fx) {
     make(fx, false);

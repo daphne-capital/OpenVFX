@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ui.glowing-checkmark",
+  "search": {
+    "variants": {
+      "flashing": {
+        "e": [
+          "flashing checkmarks",
+          "blinking confirmation tick"
+        ],
+        "c": [
+          "pulsing success indicator"
+        ]
+      }
+    }
+  }
+}

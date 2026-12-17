@@ -1,14 +1,14 @@
 {
   "id": "water.drifting-threads",
-  "author": "build-d-195",
+  "author": "build-d-760",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/water/drifting-threads.ts": "00cee3a5ac2a953265eca6fcb47a058cb93e12f8a996c26b214e37bc8edce1e5"
+    "effects/water/drifting-threads.ts": "fd636a22dca387bf11f877381f3e2c1650563ccb06c57a4ae5ffea34d4f87d99"
   },
   "sheet": "ce15dc344f4776ba8f7d1237f3b2cb02ce621d0a675c86e166b328bd164856a6",
-  "at": "2026-12-17T06:44:30.606Z",
+  "at": "2026-12-17T11:15:50.759Z",
   "history": []
 }

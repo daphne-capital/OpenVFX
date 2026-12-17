@@ -206,6 +206,8 @@ export default defineEffect({
   id: 'arcane.mind-read-thought-bubbles',
   title: 'Mind Read Thought Bubbles',
   category: 'arcane',
+  kind: 'bubbles',
+  objects: [],
   source: 'mind-read-thought-bubbles/bakery-queue-thought-pop',
   use: 'Pale soap-film thought bubbles lift from heads in a crowd, drift upward and burst in a tiny shimmer. Play it above a character or NPC group for mind-reading, telepathy or overheard thoughts.',
   find: {
@@ -261,6 +263,28 @@ export default defineEffect({
       colors: ['#d44dff', '#5c14a6', '#ff8af5'],
       speed: 1.25,
       params: { fadeSpeed: 1.35, iridescence: 1.85, shimmerCount: 44, popSpread: 1.5 },
+    },
+    slowBubbleClouds: {
+      about: 'Slow-rising clouds of pale pearly bubbles drifting lazily upward in soft billowing clusters.',
+      colors: ['#9ee4ff', '#4389bd', '#e4f8ff'],
+      speed: 0.52,
+      glow: 0.8,
+      density: 1.25,
+      params: {
+        bubbleCount: 42,
+        popSpread: 1.65,
+        fadeSpeed: 0.65,
+        liftHeight: 1.75,
+        bubbleSize: 1.38,
+        shimmerCount: 0,
+        wobble: 1.5,
+        iridescence: 1.35,
+      },
+      parts: {
+        popRings: { off: true },
+        puffs: { off: true },
+        wisps: { size: 2.3, speed: 0.78 },
+      },
     },
   },
   build(fx) {

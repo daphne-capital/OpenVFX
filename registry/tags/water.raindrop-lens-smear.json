@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.raindrop-lens-smear",
   "src": {
-    "effects/water/raindrop-lens-smear.ts": "cd2cae6c18e1f2c315adf64ec6ff6b374128b84d0db854e27671b0a60dfba7fa"
+    "effects/water/raindrop-lens-smear.ts": "5a4ec97877050535421dd857d903420d1b54fea25f088681f83dc43655482e1e"
   },
   "kind": "drops",
   "kind2": null,
@@ -193,6 +193,32 @@
           "wishing well wet stone drips",
           "cool water beads dark stone",
           "stone dripline wet water sheen"
+        ]
+      },
+      "bioluminescentRain": {
+        "e": [
+          "bioluminescent raindrops on glass",
+          "glowing cyan raindrops on glass",
+          "luminous teal raindrop lens smear"
+        ],
+        "c": [
+          "bioluminescent rain window droplets",
+          "glowing aqua raindrops sliding down",
+          "alien glowing rain on glass",
+          "luminous turquoise wet glass drops"
+        ]
+      },
+      "steelCondensation": {
+        "e": [
+          "condensation beads drip down steel",
+          "steel condensation water beads dripping",
+          "cold metal condensation droplets dripping"
+        ],
+        "c": [
+          "brushed steel wet condensation beads",
+          "silver water beads on steel",
+          "metallic pipe condensation drips",
+          "sweating cold steel water drops"
         ]
       }
     },

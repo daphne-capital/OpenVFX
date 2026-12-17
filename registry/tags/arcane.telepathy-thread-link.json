@@ -2,7 +2,7 @@
   "v": 1,
   "id": "arcane.telepathy-thread-link",
   "src": {
-    "effects/arcane/telepathy-thread-link.ts": "b211118d3477873d679e06092bf95595e22c79aabb0c72b566845ddf6623fa50"
+    "effects/arcane/telepathy-thread-link.ts": "ced2b5246fc8112452ddf8eaa0cba7a59be4ef0810c0ce1b329c9c4979a17926"
   },
   "kind": "cord",
   "kind2": "pathpulse",
@@ -123,6 +123,20 @@
         "c": [
           "bare focal mind strand",
           "simple beaded psychic cord"
+        ]
+      },
+      "canopyLines": {
+        "e": [
+          "pulsing light lines between trees",
+          "glowing forest canopy light threads",
+          "bioluminescent tree to tree lines",
+          "pulsing green gold woodland strands"
+        ],
+        "c": [
+          "magical forest light bridges",
+          "glowing light strands between branches",
+          "luminous nature connection lines",
+          "firefly light threads in woods"
         ]
       }
     },

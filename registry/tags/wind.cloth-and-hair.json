@@ -2,7 +2,7 @@
   "v": 1,
   "id": "wind.cloth-and-hair",
   "src": {
-    "effects/wind/cloth-and-hair.ts": "c0e4aa6f3d121ba96020d9f383a310654caae276510d5fbd21633c5631d4c741"
+    "effects/wind/cloth-and-hair.ts": "f8bcbd156eecaa201515cfb203814dfaf3f310a8759c4877c436a5a5856c5171"
   },
   "kind": "strips",
   "kind2": null,
@@ -137,6 +137,21 @@
           "luminous energy ribbon",
           "ionized plasma veil",
           "aurora plasma folds"
+        ]
+      },
+      "clothShelter": {
+        "e": [
+          "cloth shelter billowing in gusts",
+          "billowing canvas shelter tarp",
+          "canvas tarp flapping in wind",
+          "windy cloth shelter wall"
+        ],
+        "c": [
+          "billowing tent canopy",
+          "camp awning in gusts",
+          "treehouse cloth wall breathing",
+          "weathered sailcloth wind gust",
+          "tarp canopy blowing"
         ]
       }
     },

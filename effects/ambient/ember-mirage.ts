@@ -71,7 +71,7 @@ export default defineEffect({
   id: 'ambient.ember-mirage',
   title: 'Embers rising through heat haze',
   category: 'ambient',
-  kind: 'shimmer',
+  kind: 'motes',
   objects: [],
   use: 'Place at the base of a fire or furnace for glowing cinders rising through rippling air.',
   find: {
@@ -106,6 +106,24 @@ export default defineEffect({
       colors: ['#cc8650', '#9a5142', '#ffda89'],
       parts: { plume: { colors: '#1d1229', blend: 'normal' }, sparks: { off: true }, cinders: { off: true } },
       params: { plume: 2.35, curl: 0, shimmer: 1.48 },
+    },
+    stoneHeat: {
+      about: 'Wide wobbling waves of dry heat rising off sun-baked stones without embers.',
+      colors: ['#f5cc82', '#b57b3c', '#ffefc4'], speed: 0.72, stretch: [1.18, 0.68], glow: 0.35,
+      parts: { sparks: { off: true }, cinders: { off: true }, plume: { off: true }, wisps: { off: true } },
+      params: { spread: 4, shimmer: 1.65 },
+    },
+    waveringAir: {
+      about: 'Compact briskly quivering waves of clear wavering air rising above a warm drum.',
+      colors: ['#7ea6d4', '#3b5b82', '#dceeff'], speed: 1.55, intensity: 1.15, stretch: [0.88, 1.05], glow: 0.45,
+      parts: { sparks: { off: true }, cinders: { off: true }, plume: { off: true }, wisps: { off: true } },
+      params: { spread: 2.35, shimmer: 1.6 },
+    },
+    herbalHaze: {
+      about: 'Soft green-tinted hot air and sinuous vapor rising gently above boiling herbs.',
+      colors: ['#8ed98c', '#4a8559', '#c8f5c4'], speed: 0.86, intensity: 0.88, glow: 0.3,
+      parts: { sparks: { off: true }, cinders: { off: true }, wisps: { brightness: 0.45 } },
+      params: { spread: 2.2, curl: 1.25, shimmer: 1.15, plume: 1.1 },
     },
   },
   build(fx) { column(fx, false); },

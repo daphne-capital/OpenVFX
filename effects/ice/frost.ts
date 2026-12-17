@@ -152,6 +152,22 @@ export default defineEffect({
       params: { poolSize: 1, spreadSpeed: 0.8, clarity: 0.75, roughness: 0.35, armLength: 0, seeds: 5, mist: 6, glints: 8, shards: 0 },
       parts: { needle: { off: true }, star: { off: true }, shards: { off: true } },
     },
+    rollingMist: {
+      about: 'Thick icy mist rolling and billowing slowly over a dark cold water surface.',
+      colors: ['#b8dff5', '#09223d', '#8ec5e6', '#f0f9ff'],
+      density: 3,
+      intensity: 1.25,
+      speed: 0.75,
+      params: { poolSize: 1.45, spreadSpeed: 1.15, clarity: 0.15, roughness: 1, armLength: 0, seeds: 2, mist: 24, glints: 0, shards: 0 },
+      parts: {
+        needle: { off: true },
+        star: { off: true },
+        shards: { off: true },
+        glints: { off: true },
+        ice: { stretch: [1.55, 0.68], brightness: 0.72, saturation: 0.7 },
+        mist: { size: 4.5, stretch: [1.6, 0.75], colors: ['#f2fbff', '#b5e2fa'], brightness: 1.6, blend: 'add', offset: [0, 0.1] },
+      },
+    },
   },
   build(fx) {
     make(fx);

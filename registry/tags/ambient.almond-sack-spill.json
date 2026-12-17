@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.almond-sack-spill",
   "src": {
-    "effects/ambient/almond-sack-spill.ts": "6da4630b1ad34e738c2ce9bda25b3497840d8c0ada397560826946c8b06d755f"
+    "effects/ambient/almond-sack-spill.ts": "2eb31bd8e1c3b9445ab92ff036e073044e4841e52dc05a06a80646e389625462"
   },
   "kind": "grains",
   "kind2": null,
@@ -131,6 +131,20 @@
           "scattered grains on stone ledge",
           "bouncing oats on flagstones",
           "pale seeds tumbling down stairs"
+        ]
+      },
+      "coloredGrainFan": {
+        "e": [
+          "colored grain fan spill",
+          "dyed grain fan spill",
+          "colorful grain spill fan",
+          "colored sawdust fan spill"
+        ],
+        "c": [
+          "bright dyed grains scattering",
+          "multicolor spice fan spread",
+          "rainbow powder grain spill",
+          "vivid colored seed spray"
         ]
       }
     },

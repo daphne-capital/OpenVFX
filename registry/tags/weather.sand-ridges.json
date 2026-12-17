@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.sand-ridges",
   "src": {
-    "effects/weather/sand-ridges.ts": "a2744ed955afb4c363eb17e8580eaf51a701d4310c76e9cb616fd300d3a453e9"
+    "effects/weather/sand-ridges.ts": "02337b40ae276678d67d685d9ab7e57a0ca6f7d1162cd757fb4b633588766223"
   },
   "kind": "grains",
   "kind2": null,
@@ -101,6 +101,20 @@
           "spindrift off snow crests",
           "icy snow ridge wind",
           "snow drift gusts"
+        ]
+      },
+      "snowShadow": {
+        "e": [
+          "wind sculpted snow drift shadow",
+          "deep blue snow drift shadows",
+          "sculpted snowbank shadow ridges"
+        ],
+        "c": [
+          "carved snow ridge shadow",
+          "snowbank lee shadow",
+          "wind carved snow drifts",
+          "icy blue snowbank shadows",
+          "steep snow drift shade"
         ]
       }
     },

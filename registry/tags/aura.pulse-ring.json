@@ -2,7 +2,7 @@
   "v": 1,
   "id": "aura.pulse-ring",
   "src": {
-    "effects/aura/pulse-ring.ts": "43f6483d675e75b10beda6aa61168b94c7f993f6fb3a1f60e09315cd59a36271"
+    "effects/aura/pulse-ring.ts": "afc7d1006d257651fede2c987996fbbe94d86a1cc047a8a4b17d31e19e56beeb"
   },
   "kind": "rings",
   "kind2": null,
@@ -130,6 +130,20 @@
           "close range character ring",
           "subtle compact foot pulse",
           "miniature personal buff circle"
+        ]
+      },
+      "pinkSpill": {
+        "e": [
+          "spilled pink drink expanding rings",
+          "pink drink spill rings",
+          "pink punch splash ripple",
+          "pink liquid expanding rings"
+        ],
+        "c": [
+          "pink splash ripples",
+          "spilled beverage ripple rings",
+          "strawberry drink spill",
+          "pink puddle rings"
         ]
       }
     },

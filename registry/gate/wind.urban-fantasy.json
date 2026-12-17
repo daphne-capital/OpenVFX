@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/wind/urban-fantasy.ts": "0eae0c2403853118c8ad0f0e414d0190353b763235e47bfb82523e41ea0650db",
+    "effects/wind/urban-fantasy.ts": "d7090b6d038334a9381dbcf05eb89f6941531143d118ddd3dc0ef3542e56c11d",
     "shapes/wind-stalls.ts": "ee3d08c5276b0ce177be0cec7d2fbd4392142f83a7224b0f730b7a63c2a9d255"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 38,
@@ -40,7 +40,9 @@
       "carnival",
       "midnight",
       "ceramicTiles",
-      "buttonRow"
+      "buttonRow",
+      "flickeringStalls",
+      "silverThreadLamps"
     ],
     "variantReach": {
       "gale": 6.886,
@@ -48,7 +50,9 @@
       "carnival": 7.437,
       "midnight": 6.892,
       "ceramicTiles": 6,
-      "buttonRow": 6
+      "buttonRow": 6,
+      "flickeringStalls": 5.9,
+      "silverThreadLamps": 7.757
     },
     "closest": {
       "id": "destruction.glass-fracture-line",

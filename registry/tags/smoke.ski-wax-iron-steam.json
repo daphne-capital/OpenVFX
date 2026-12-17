@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.ski-wax-iron-steam",
   "src": {
-    "effects/smoke/ski-wax-iron-steam.ts": "663f120b0c547d1bcb1e5d45a03ebccc357be664b2302865228517fe5a1b44db"
+    "effects/smoke/ski-wax-iron-steam.ts": "9cbd5259d2f1c99320efaa1bcd70c4d98a18030cf12d6e6a99725b09aefe8ac6"
   },
   "kind": "vapour",
   "kind2": null,
@@ -21,13 +21,11 @@
       "light"
     ]
   },
-  "by": "text:gemini-3-flash",
+  "by": "migrate:build-d-799",
   "at": "2026-12-16T21:36:42.927Z",
   "passes": 2,
   "note": "curling wax steam, molten drips and resin haze remain",
-  "flags": [
-    "moving-matter:iron"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -136,6 +134,32 @@
           "short plank worktable",
           "light subtle iron wisps",
           "calm narrow tune station"
+        ]
+      },
+      "warmBenchHalo": {
+        "e": [
+          "warm halo in bench haze",
+          "golden lamp halo bench mist",
+          "warm glowing workshop bench haze"
+        ],
+        "c": [
+          "amber light cone mist veil",
+          "drawbench oil mist veil",
+          "soft warm cabin bench glow",
+          "hazy glowing workbench light"
+        ]
+      },
+      "coldBlueIronFog": {
+        "e": [
+          "cold blue fog pulses iron",
+          "pulsing blue fog around iron",
+          "frosty blue mist gliding iron"
+        ],
+        "c": [
+          "cold blue glowing iron vapour",
+          "icy blue billowing bench fog",
+          "chilled blue surge mist iron",
+          "frosted iron cold blue haze"
         ]
       }
     },

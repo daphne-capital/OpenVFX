@@ -276,6 +276,8 @@ export default defineEffect({
   id: 'destruction.tamarind-pod-crack',
   title: 'Tamarind Pod Crack',
   category: 'destruction',
+  kind: 'branch',
+  objects: ['pod', 'pulp'],
   use: 'A brittle tamarind pod or dry organic shell splits cleanly open: a hairline fracture runs along its arched ridge before it snaps apart, revealing glossy pulp strands and scattering husk shards.',
   source: 'tamarind-pod-crack/tamarind-pod-first-snap',
   find: {
@@ -325,6 +327,14 @@ export default defineEffect({
       about: 'A charred spiced pod: glowing crimson-ember fracture seam, wide curl and heavy shower of dark-amber flakes.',
       colors: ['#ea580c', '#7f1d1d', '#fde047'],
       params: { podSize: 1.45, podCurl: 0.68, crackForce: 1.45, shardCount: 34, dustCount: 24 },
+    },
+    silkPod: {
+      about: 'A luminous ivory silk pod splitting open slowly, stretching delicate pearlescent threads between its parting halves with soft floating floss.',
+      colors: ['#ede8e1', '#9c94a6', '#ffffff'],
+      speed: 0.52,
+      glow: 0.85,
+      params: { crackForce: 0.62, shardCount: 0, podSize: 1.2, podCurl: 0.24, splitDelay: 0.36, pulpThreads: 7, dustCount: 14 },
+      parts: { crack: { off: true } },
     },
   },
   build(fx) {

@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/ember-mirage.ts": "f38963a873ec64e261b6f1af865cf17cdd62763527ad42c5fe9edb86ca0b5355",
+    "effects/ambient/ember-mirage.ts": "101d0c7fb275bf015d2e3c9a62756f3c5fa8745d2926243f9597887ffea5addc",
     "shapes/heat-haze.ts": "a28cd13c671e7b5199bae93ce7864b490831eacacae45e51c00ef245d045611b"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 53,
@@ -34,12 +34,18 @@
     "variants": [
       "forge",
       "dyingCoals",
-      "darkWedge"
+      "darkWedge",
+      "stoneHeat",
+      "waveringAir",
+      "herbalHaze"
     ],
     "variantReach": {
       "forge": 1.977,
       "dyingCoals": 1.962,
-      "darkWedge": 1.9
+      "darkWedge": 1.9,
+      "stoneHeat": 3.186,
+      "waveringAir": 1.995,
+      "herbalHaze": 1.9
     },
     "closest": {
       "id": "ambient.embers",

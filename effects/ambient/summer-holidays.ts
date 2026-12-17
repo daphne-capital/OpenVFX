@@ -131,6 +131,21 @@ export default defineEffect({
         motes: { offset: [0, 0.18], speed: 0.9, size: 2.2, stretch: [2.0, 0.6], alpha: 0.75 },
       },
     },
+    goldFogShimmer: {
+      about: 'Luminous gold shimmer waves rippling softly through drifting pale fog.',
+      colors: { primary: '#d4a017', secondary: '#cdd8e0', accent: '#d99800', core: '#ffd700' },
+      speed: 0.7, glow: 1.7,
+      params: { size: 1.55, hazeDepth: 1.9, sheen: 2, motes: 10 },
+      parts: {
+        van: { off: true },
+        sheen: { offset: [0, 0.55], stretch: [1.1, 0.78], size: 1.35, alpha: 1 },
+        motes: {
+          colors: ['#e8eff4', '#cdd8e0'],
+          blend: 'normal',
+          offset: [0, 0.14], speed: 0.5, size: 9.5, stretch: [2.4, 1.25], alpha: 0.14,
+        },
+      },
+    },
   },
   build(fx) {
     mirage(fx, false);

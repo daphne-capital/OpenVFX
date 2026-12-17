@@ -138,6 +138,8 @@ export default defineEffect({
   id: 'arcane.stage-magic',
   title: 'Fan of cards',
   category: 'arcane',
+  kind: 'peel',
+  objects: ['cards'],
   use: 'A magician or a card game shows a deck: it fans open, each card flips face up and catches the light, then the deck folds closed. Play it at the hand holding the deck.',
   find: {
     en: ['fan of cards', 'card fan', 'card trick', 'playing cards', 'deck of cards', 'magic trick', 'card flip', 'stage magic', 'shuffle', 'card spread', 'conjuring'],
@@ -178,6 +180,12 @@ export default defineEffect({
     plain: {
       about: 'Just the cards: no trail, no sparkle and no glitter, for a table game that should stay calm.',
       params: { edgeGleam: 0.3, glitter: 0 }, parts: { arc: { off: true }, gleam: { off: true }, glow: { off: true } }, volume: 0.5,
+    },
+    edgeGlow: {
+      about: 'Dark fanned playing cards with bright glowing edges and no extra trail or glitter.',
+      colors: ['#161c33', '#211938', '#2a3f66', '#66f4ff'], glow: 2,
+      params: { cardCount: 7, fanSpread: 2.2, cardSize: 1.5, flipRate: 2, edgeGleam: 2, glitter: 0 },
+      parts: { arc: { off: true }, gleam: { off: true }, glow: { off: true } },
     },
   },
   build(fx) {

@@ -133,6 +133,16 @@ export default defineEffect({
       colors: ['#4d99b5', '#2b2720', '#8a5a36', '#bad6e0'],
       params: { length: 2.8, breadth: 2.1, steps: 4, stepWidth: 0.5, brickSize: 0.48, seamWidth: 1.3, depth: 0.75, shimmer: 1.05, glints: 0.9, drops: 24, fillTime: 1.9, fullness: 1 },
     },
+    pitchSeam: {
+      about: 'Dark glossy pitch oozing slowly along a narrow recessed seam until it fills and seals.',
+      colors: ['#110e0d', '#050404', '#9c7d58', '#cbb393'],
+      speed: 0.8,
+      glow: 0.45,
+      stretch: [1.05, 0.2],
+      params: { length: 3.5, breadth: 1.2, steps: 1, stepWidth: 0.2, brickSize: 0.5, depth: 0.65, shimmer: 0.75, fillTime: 2, glints: 1.2, drops: 0, seamWidth: 0.4, fullness: 1 },
+      parts: { seams: { off: true }, droplets: { off: true } },
+      volume: 0.6,
+    },
   },
   build(fx) {
     make(fx, false);

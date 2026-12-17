@@ -155,6 +155,17 @@ export default defineEffect({
         fluff: { size: 0.85, colors: ['#c8ffff', '#ff80f0'] },
       },
     },
+    clothShelter: {
+      about: 'A weathered khaki-canvas shelter tarp lashed along a taut ridge rope, billowing deeply as wind gusts sweep across its folds.',
+      colors: ['#b5ab8d', '#4a4637', '#ded8c3', '#f4f0e4'],
+      params: { width: 2, drop: 2, hemWeight: 0.95, folds: 5, gustSpeed: 1.3, belly: 0.92, streaks: 12, fluff: 0 },
+      glow: 0.4,
+      parts: {
+        line: { size: 1.9, colors: ['#6b533b'] },
+        pegs: { off: true },
+        gust: { size: 0.85, stretch: [1.8, 0.45], offset: [0.65, 0], colors: ['#e8e3d3', '#cfc8b4', '#f7f4eb'] },
+      },
+    },
   },
   build(fx) {
     sheet(fx, false);

@@ -1,16 +1,16 @@
 {
   "id": "arcane.glyphs",
-  "author": "build-d-117",
+  "author": "build-d-748",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/arcane/glyphs.ts": "9f031c8303e8afe1e7e5565ebbc1292dee40bad80c7d1d41501089ffe3fcc315",
+    "effects/arcane/glyphs.ts": "ac5aa44520dc0eb98bc53ffc1f45854997a269ee8d4738a10590fb2e482db9d9",
     "shapes/arcane-glyphs.ts": "3f587e8fbf7f9f6720221fb6e3ab56261d9ace36e38efa026bd9c9dcb15e4d0b",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "3b0a4d666204ae7f0db1534d136fbf22853ebc072874f1773a91356018e926af",
-  "at": "2026-12-17T05:42:07.565Z",
+  "at": "2026-12-17T11:10:53.712Z",
   "history": []
 }

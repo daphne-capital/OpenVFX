@@ -86,6 +86,20 @@ export default defineEffect({
       params: { thickness: 1.8, beads: 1, hang: 0.5, dripLen: 4.5, gloss: 1.2, flecks: 24, wobble: 1.7, lineLength: 1.5 },
       parts: { line: { off: true }, lamp: { off: true }, gloss: { off: true } },
     },
+    milkyLime: {
+      about: 'Slow milky lime drips streaming down and clouding into soft pale plumes.',
+      colors: ['#dff4b4', '#9cd640', '#eef8da', '#f9fdee'],
+      speed: 0.65,
+      glow: 0.15,
+      density: 2.5,
+      params: { thickness: 1.1, beads: 4, hang: 0.42, dripLen: 3.6, gloss: 0.15, flecks: 24, wobble: 1.9, lineLength: 2.4 },
+      parts: {
+        line: { off: true },
+        gloss: { off: true },
+        lamp: { offset: [0, -1.5], stretch: [1.5, 1.6], blend: 'normal', colors: ['#c2e88a', '#e2f5be'] },
+        flecks: { size: 5.5, stretch: [1.4, 1.1], speed: 0.85, offset: [0, -1.2], colors: ['#edf7d6', '#b0e250'] },
+      },
+    },
   },
   build(fx: Fx<Param>) {
     const n = fx.intensity;

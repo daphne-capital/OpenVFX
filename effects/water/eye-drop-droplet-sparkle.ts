@@ -458,6 +458,22 @@ export default defineEffect({
         ripple: { colors: ['#ffe89e', '#7ad4ff', '#ffffff'] },
       },
     },
+    crystalBeads: {
+      about: 'Luminous water drops swelling and crystallizing into clear diamond-aqua beads with prismatic glints and trailing crystal droplets.',
+      colors: ['#c2f0ff', '#5478f0', '#dfbfff', '#ffffff'],
+      speed: 0.78,
+      density: 2.0,
+      glow: 1.35,
+      params: { beadSize: 0.62, fallSpeed: 0.68, tintCool: 0.85, lensStrength: 1.15, shrink: 0.08, sparkles: 22, rippleSize: 1.08 },
+      parts: {
+        thimbleRim: { off: true },
+        bead: { size: 1.06, stretch: [0.98, 1.0] },
+        wake: { colors: ['#d8f6ff', '#7ca6ff', '#f0e4ff'], size: 0.85, alpha: 0.72 },
+        lens: { colors: ['#eeddff', '#8cdfff', '#ffffff'], size: 1.04 },
+        sparkles: { colors: ['#d4f4ff', '#82acff', '#e4c2ff', '#ffffff'], size: 1.02 },
+        ripple: { colors: ['#c8ecff', '#a88cff', '#ffffff'] },
+      },
+    },
   },
   build(fx) {
     eyeDrop(fx, false);

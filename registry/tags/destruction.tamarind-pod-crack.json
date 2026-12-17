@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.tamarind-pod-crack",
   "src": {
-    "effects/destruction/tamarind-pod-crack.ts": "de020d1d0cecff13a4535fca2fb57427d16ee512c25a6157b3bcc840a4717d63"
+    "effects/destruction/tamarind-pod-crack.ts": "6231eeed6756175bfe34a285554ce4f562f7e8b901ff2be8921f3210b35ff0e8"
   },
   "kind": "branch",
   "kind2": "debris",
@@ -130,6 +130,18 @@
           "crimson seam fracture",
           "dark amber shell flakes",
           "smoky roasted pod"
+        ]
+      },
+      "silkPod": {
+        "e": [
+          "silk pod splitting open slowly",
+          "silk pod opening",
+          "silken cocoon split"
+        ],
+        "c": [
+          "slow silk pod split",
+          "silk cocoon opening",
+          "white silk pod parting"
         ]
       }
     },

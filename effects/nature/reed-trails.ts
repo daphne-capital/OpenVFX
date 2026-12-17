@@ -1,0 +1,104 @@
+import { clamp01, defineEffect, ease } from '../../core/index.ts';
+import type { Fx, Vec2 } from '../../core/index.ts';
+
+function reeds(fx: Fx, calm: boolean) {
+  const { count, height, spread, bend, width, plume, trail, memory } = fx.p;
+  const n = Math.round(count);
+  const weight = Math.sqrt(fx.intensity);
+  const dur = fx.duration;
+  const envelope = (u: number) => ease.out(clamp01(u / 0.14)) * ease.inOut(clamp01((0.91 - u) / 0.18));
+  const close = (u: number) => calm ? 1 : ease.inOut(clamp01((0.91 - u) / 0.15));
+  for (let i = 0; i < n; i++) {
+    const row = i / (n - 1);
+    const x = (2 * row - 1) * spread;
+    const length = height * (1 - 0.29 * Math.abs(2 * row - 1) + 0.06 * fx.rand.next() - 0.08 * (i % 2));
+    const start = 0.08 + row * 0.13 + fx.rand.next() * 0.03;
+    const lean = x * 0.24 - 0.16;
+    const wave = (u: number) => {
+      const t = Math.max(0, u - start);
+      if (calm) return 0.22 + 0.15 * Math.sin(t * 6);
+      return ease.inOut(clamp01(t / 0.24)) - 1.32 * ease.inOut(clamp01((t - 0.24) / 0.31))
+        + 0.42 * ease.inOut(clamp01((t - 0.55) / 0.21));
+    };
+    // The stalk is a circular arc of constant length. Its tangent turns most at the head.
+    function stalk(s: number, u: number): Vec2 {
+      const a = bend * wave(u) * s * 0.5;
+      const r = close(u) * length * s * (Math.abs(a) < 0.001 ? 1 : Math.sin(a) / a);
+      return [x + r * Math.sin(lean + a), r * Math.cos(lean + a)];
+    }
+    const stem = (u: number) => width * envelope(u) * weight;
+    fx.ribbon({
+      name: 'trails', dur, segments: 14, alpha: u => envelope(u) * clamp01((0.81 - u) / 0.08),
+      path: (s, u) => stalk(0.96, u - memory * (1 - s)),
+      width: u => trail * envelope(u) * weight * clamp01((0.81 - u) / 0.08)
+        * Math.min(1, Math.abs(wave(u) - wave(u - memory)) * 2.4),
+      color: ['secondary', 'primary', 'core', 'core'], taper: s => s ** 0.66, glow: 0.58,
+    });
+    fx.ribbon({
+      name: 'stalks', dur, path: stalk, segments: 14, width: stem, alpha: envelope,
+      taper: s => 1 - 0.43 * s, color: ['secondary', 'primary', 'primary'], glow: 0.05,
+    });
+    for (const side of [-1, 1]) {
+      const root = 0.1 + fx.rand.next() * 0.21;
+      const blade = length * (0.29 + 0.16 * fx.rand.next());
+      fx.ribbon({
+        name: 'leaves', dur, segments: 9, width: u => 1.72 * stem(u), alpha: envelope,
+        path(s, u) {
+          const [bx, by] = stalk(root, u);
+          const a = 0.48 * bend * wave(u) + side * (0.3 + 0.7 * s);
+          const reach = s * blade * close(u);
+          return [bx + reach * Math.sin(a), by + reach * Math.cos(a)];
+        },
+        taper: s => (1 - s) * (0.48 + 2.9 * s),
+        color: side < 0 ? ['secondary', 'primary'] : ['primary', 'accent'], glow: 0.04,
+      });
+    }
+    fx.ribbon({
+      name: 'seedHeads', dur, segments: 12, path: (s, u) => stalk(0.79 + 0.21 * s, u), alpha: envelope,
+      width: u => plume * envelope(u) * weight, taper: s => Math.sin(Math.PI * s) ** 0.34,
+      color: ['secondary', 'accent', 'accent', 'core'], glow: 0.14,
+    });
+  }
+  fx.sound('whoosh', { at: 0.12 * dur, pitch: 1.38, volume: 0.32 });
+  fx.sound('sweep', { at: 0.46 * dur, pitch: 1.65, volume: 0.16 });
+}
+
+export default defineEffect({
+  id: 'nature.reed-trails',
+  title: 'Bending reeds leaving pale trails',
+  category: 'nature',
+  use: 'Place at the base of a reed bed when a passing creature sends a gust through the stalks.',
+  find: {
+    en: ['bending reeds leaving pale trails', 'wind through cattails', 'swaying marsh grass', 'glowing rushes'],
+    zh: ['芦苇弯曲留下淡淡的光迹', '风吹香蒲', '摇曳的芦苇丛'],
+  },
+  events: ['footstep'],
+  timing: 'once', duration: 1.9, extent: 2.43, extentMax: 3.48, center: [0.21, 1.36],
+  kind: 'trail', objects: ['stalks', 'leaves', 'seedHeads'],
+  params: {
+    count: { default: 5, min: 3, max: 7, about: 'Number of reeds across the bed.' },
+    height: { default: 3, min: 2.2, max: 3.6, about: 'Length of the central reed.' },
+    spread: { default: 0.95, min: 0.52, max: 1.24, about: 'Half the distance between the outer roots.' },
+    bend: { default: 1.45, min: 0.78, max: 1.85, about: 'Turn of each stalk in radians at full bend.' },
+    width: { default: 0.116, min: 0.075, max: 0.15, about: 'Width of the stalks at ground level.' },
+    plume: { default: 0.19, min: 0.11, max: 0.27, about: 'Thickness of the seed heads.' },
+    trail: { default: 0.155, min: 0.085, max: 0.23, about: 'Width of each pale trail near the tip.' },
+    memory: { default: 0.145, min: 0.075, max: 0.21, about: 'Fraction of the play traced by a trail.' },
+  },
+  variants: {
+    marsh: {
+      about: 'A thick stand of green cattails with amber heads for a sunny wetland.',
+      colors: ['#77b937', '#106b57', '#eb9941'], params: { count: 7, bend: 1.05, spread: 1.22 },
+    },
+    moonlit: {
+      about: 'Three tall blue reeds draw long silver arcs in a night breeze.',
+      colors: ['#51adea', '#4840ac', '#adfaff'], params: { count: 3, height: 3.5, memory: 0.21 }, speed: 0.72,
+    },
+    squall: {
+      about: 'A sharp gust whips short reeds low and leaves broad streaks.',
+      params: { height: 2.3, bend: 1.83, trail: 0.19, width: 0.12 }, speed: 1.38,
+    },
+  },
+  build(fx) { reeds(fx, false); },
+  reduced(fx) { reeds(fx, true); },
+});

@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/bending-glow-line.ts": "0064e1807bd614d4e2ac6c3db8a4df17dd5124380f39d8f5018d950c313124ce"
+    "effects/light/bending-glow-line.ts": "26e0a7f8701a7150a6f40918009cefa645a8d00d1f65500aa2fa534154c3620c"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -32,7 +32,8 @@
       "emberWisp",
       "faintOrbit",
       "airDrift",
-      "meetingTrails"
+      "meetingTrails",
+      "crackingLines"
     ],
     "variantReach": {
       "tinyBrown": 1.241,
@@ -40,7 +41,8 @@
       "emberWisp": 2.121,
       "faintOrbit": 2.3,
       "airDrift": 2.15,
-      "meetingTrails": 2.115
+      "meetingTrails": 2.115,
+      "crackingLines": 1.932
     },
     "closest": {
       "id": "light.wet-metal-glare",

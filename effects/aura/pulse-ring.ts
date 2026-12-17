@@ -347,6 +347,8 @@ export default defineEffect({
   id: 'aura.pulse-ring',
   title: 'Pulse aura',
   category: 'aura',
+  kind: 'rings',
+  objects: [],
   use: 'A periodic wave radiates along the floor from a character to buff or affect nearby allies; place it at their feet and stop it when the aura ends.',
   find: {
     en: ['pulse aura', 'pulse ring', 'radiating aura', 'aoe ring', 'buff aura', 'support aura', 'sonar ring', 'area pulse', 'floor wave'],
@@ -396,6 +398,15 @@ export default defineEffect({
       about: 'A tight personal aura: compact fast ring close around one character with a subtle floor marker.',
       params: { radius: 0.9, period: 0.85, disc: 0.7, ticks: 4, sparks: 6 },
       volume: 0.7,
+    },
+    pinkSpill: {
+      about: 'Spilled pink drink ripples: concentric strawberry-pink rings expanding across the floor with splashing droplets and no aura rim.',
+      colors: ['#ff4fa8', '#d41778', '#ff85c4', '#ff70ba'],
+      glow: 0.35,
+      blend: 'normal',
+      params: { radius: 1.85, period: 1.15, width: 0.78, waves: 3, disc: 0, ticks: 0, flash: 0.5, sparks: 18 },
+      parts: { light: { off: true }, flash: { colors: ['#ff4fa8', '#d41778', '#ff5eb2', '#ff7ac0'] } },
+      volume: 0.5,
     },
   },
   build(fx) {

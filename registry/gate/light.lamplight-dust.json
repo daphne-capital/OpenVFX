@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/lamplight-dust.ts": "1b1455d8bcf1bba4b66e1c36da69f70efc174e7ea788cf784a075d221fee7745",
+    "effects/light/lamplight-dust.ts": "c1c03144e2d27d680b9236d4663ea3022b429c8f1065735c50fa06e649fca43d",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/light-lamplight-dust.ts": "aa7c9466632cd3699ec0a3cd5db9f3b3390366c248d6179e70c15c0935d47c66"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 151,
@@ -37,13 +37,17 @@
       "fallingDust",
       "waveringMotes",
       "moonlitBeam",
-      "atticCloud"
+      "atticCloud",
+      "faintSparksUnderDust",
+      "thinVaporCurls"
     ],
     "variantReach": {
       "fallingDust": 2.562,
       "waveringMotes": 2.667,
       "moonlitBeam": 2.742,
-      "atticCloud": 2.826
+      "atticCloud": 2.826,
+      "faintSparksUnderDust": 2.084,
+      "thinVaporCurls": 2.375
     },
     "closest": {
       "id": "light.heat",

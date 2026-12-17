@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.ancient-india",
   "src": {
-    "effects/ambient/ancient-india.ts": "b452f0e2839739ae15b6500459cf36fab7e1b77e26dededef6e9079dd92732c7"
+    "effects/ambient/ancient-india.ts": "1809aede18abde52c64cbd69e685f84c6176e7fcb6bd69c9858a2ac694e7c2bd"
   },
   "kind": "liquid",
   "kind2": null,
@@ -147,6 +147,20 @@
           "flooded earthen steps basin",
           "murky water pooling on stairs",
           "wet muddy stairs puddle"
+        ]
+      },
+      "pitchSeam": {
+        "e": [
+          "dark pitch filling seam",
+          "black tar filling seam",
+          "bitumen sealing narrow seam",
+          "caulking seam with dark pitch"
+        ],
+        "c": [
+          "molten pitch oozing in groove",
+          "dark tar sealing joint",
+          "ship hull pitch caulking",
+          "glossy black seam seal"
         ]
       }
     },

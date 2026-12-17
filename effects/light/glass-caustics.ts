@@ -451,6 +451,45 @@ export default defineEffect({
       },
       volume: 0.6,
     },
+    amberJarBand: {
+      about: 'Warm glowing amber light band hugging the inside wall of a tall curved glass jar.',
+      colors: ['#ffbf00', '#c25e00', '#f59e0b'],
+      stretch: [0.82, 1.2],
+      glow: 1.12,
+      saturation: 1.15,
+      speed: 0.75,
+      params: {
+        radius: 1.55,
+        arcSpan: 1.12,
+        arcWidth: 1.85,
+        causticBands: 2,
+        dispersion: 1.95,
+        sweepSpeed: 1,
+        glassThickness: 1.45,
+        glints: 0,
+      },
+      parts: {
+        glassBody: {
+          opacity: 0.96,
+          colors: ['#cfe0f0', '#7a92ab', '#d97706'],
+        },
+        causticCore: { off: true },
+        prismRim: {
+          size: 0.93,
+          opacity: 1,
+          brightness: 1.1,
+          colors: ['#ffbf00', '#b45309', '#f59e0b'],
+        },
+        lightArcs: {
+          size: 0.88,
+          opacity: 0.92,
+          brightness: 1.05,
+          colors: ['#ffbf00', '#c25e00', '#fbbf24'],
+        },
+        glints: { off: true },
+      },
+      volume: 0.55,
+    },
   },
   build(fx) {
     make(fx, false);

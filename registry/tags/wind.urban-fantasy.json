@@ -2,7 +2,7 @@
   "v": 1,
   "id": "wind.urban-fantasy",
   "src": {
-    "effects/wind/urban-fantasy.ts": "0eae0c2403853118c8ad0f0e414d0190353b763235e47bfb82523e41ea0650db"
+    "effects/wind/urban-fantasy.ts": "d7090b6d038334a9381dbcf05eb89f6941531143d118ddd3dc0ef3542e56c11d"
   },
   "kind": "lamprow",
   "kind2": null,
@@ -147,6 +147,30 @@
           "console indicator buttons lighting up",
           "control panel buttons sequential flash",
           "amber backlit button row sequence"
+        ]
+      },
+      "flickeringStalls": {
+        "e": [
+          "market stall lights flickering",
+          "flickering vendor stall lamps",
+          "warm market stall lights"
+        ],
+        "c": [
+          "night bazaar lamps flickering",
+          "market booths lighting up",
+          "street vendor lanterns flicker"
+        ]
+      },
+      "silverThreadLamps": {
+        "e": [
+          "sequentially lit lamps silver threads",
+          "lanterns lit on silver thread",
+          "row of lamps silver lines"
+        ],
+        "c": [
+          "sequential lantern line glow",
+          "silver threads connecting glowing lamps",
+          "keel lantern line lighting up"
         ]
       }
     },

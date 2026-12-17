@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.appalachian",
   "src": {
-    "effects/ambient/appalachian.ts": "47453d8a047bc1722622b0be846d17f4c5388df48327b6e82af58fc2ef3e62e0"
+    "effects/ambient/appalachian.ts": "6b414e1464cea02bb5d981d552c197f462e0fa6b3ccffefdb37d6f15497e7f52"
   },
   "kind": "fog",
   "kind2": null,
@@ -159,6 +159,18 @@
           "moonlit coastal sea mist",
           "receding coastal bluffs",
           "night bay headland silhouette"
+        ]
+      },
+      "dustWave": {
+        "e": [
+          "layered dust wave on ridge",
+          "dust wave over desert ridge",
+          "sandstone ridge dust wave"
+        ],
+        "c": [
+          "dusty canyon ridges",
+          "desert ridge dust storm",
+          "dust pulse on ridge"
         ]
       }
     },

@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/drifting-threads.ts": "00cee3a5ac2a953265eca6fcb47a058cb93e12f8a996c26b214e37bc8edce1e5"
+    "effects/water/drifting-threads.ts": "fd636a22dca387bf11f877381f3e2c1650563ccb06c57a4ae5ffea34d4f87d99"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 18,
@@ -32,14 +32,16 @@
       "vortex",
       "silk",
       "silkUpdraft",
-      "silverSilk"
+      "silverSilk",
+      "twistingFibers"
     ],
     "variantReach": {
       "lightTrail": 3.538,
       "vortex": 2.421,
       "silk": 2.63,
       "silkUpdraft": 3.366,
-      "silverSilk": 2.741
+      "silverSilk": 2.741,
+      "twistingFibers": 2.771
     },
     "closest": {
       "id": "light.wheelchair-spoke-glint",

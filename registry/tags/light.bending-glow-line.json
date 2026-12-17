@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.bending-glow-line",
   "src": {
-    "effects/light/bending-glow-line.ts": "0064e1807bd614d4e2ac6c3db8a4df17dd5124380f39d8f5018d950c313124ce"
+    "effects/light/bending-glow-line.ts": "26e0a7f8701a7150a6f40918009cefa645a8d00d1f65500aa2fa534154c3620c"
   },
   "kind": "trace",
   "kind2": null,
@@ -114,6 +114,18 @@
           "twin light ribbons crossing",
           "cyan gold trails joining",
           "dual curved light paths"
+        ]
+      },
+      "crackingLines": {
+        "e": [
+          "two thin light lines cracking",
+          "twin glowing hairline cracks splitting",
+          "thin bright crack lines flashing"
+        ],
+        "c": [
+          "splitting light fracture flash",
+          "glowing shell fissure lines",
+          "forked luminous crack streak"
         ]
       }
     },

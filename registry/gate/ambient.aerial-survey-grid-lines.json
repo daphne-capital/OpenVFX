@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/aerial-survey-grid-lines.ts": "5debe3f2f720d74d16f32d48e0aa1d4ca107e36ddbbb0601e990aa29bbd4a4d3",
+    "effects/ambient/aerial-survey-grid-lines.ts": "0dc766d9ae8c43659708e139a5745c65ceac558d07ae28064c8a0a9814f67912",
     "shapes/ambient-aerial-survey-grid-lines.ts": "e2d5e5541abe2cf9c312032b86af8907eb3592e60f278a8980599274ccb64510"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 16,
@@ -41,7 +41,8 @@
       "radarSweep",
       "cleanPlot",
       "softRadarTrack",
-      "glowingPathOverlay"
+      "glowingPathOverlay",
+      "twinklingDescentLine"
     ],
     "variantReach": {
       "blueprintChart": 1.5,
@@ -49,7 +50,8 @@
       "radarSweep": 1.8,
       "cleanPlot": 1.23,
       "softRadarTrack": 1.494,
-      "glowingPathOverlay": 2.268
+      "glowingPathOverlay": 2.268,
+      "twinklingDescentLine": 2.147
     },
     "closest": {
       "id": "weather.matte-painting-reveal",

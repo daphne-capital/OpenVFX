@@ -1,0 +1,15 @@
+{
+  "id": "ice.shell-thaw",
+  "author": "astra-build-1253",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ice/shell-thaw.ts": "0bbddc373d9e0a53bf5c1725662ac2c566f6bef6c2899079fc95dbf91ab35460",
+    "shapes/shell-thaw.ts": "1206c55fd4e52e604ffb9ca2db0b8e154aee58fdf2e261bf87d5de24feddbd69"
+  },
+  "sheet": "02017d61b7da47a8996dd6bb48f20f0056b0ead0dc6fe962a901fb86df35d7c6",
+  "at": "2026-12-17T11:10:31.605Z",
+  "history": []
+}

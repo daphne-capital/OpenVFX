@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "wind.approaching-grey-wind-curtain",
+  "search": {
+    "variants": {
+      "clearingDust": {
+        "e": [
+          "dust curtain clearing in wind",
+          "wind dispersing dust wall"
+        ],
+        "c": [
+          "desert haze lifting"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ice.frost-thaw",
+  "search": {
+    "variants": {
+      "whiteFrost": {
+        "e": [
+          "white frost melting into droplets",
+          "white frost thawing"
+        ],
+        "c": [
+          "melting ice crystals"
+        ]
+      }
+    }
+  }
+}

@@ -301,6 +301,21 @@ export default defineEffect({
         sackDust: { offset: [0, -0.06], stretch: [1, 0.76] },
       },
     },
+    coloredGrainFan: {
+      about: 'A wide fan of vivid dyed grains spilling across the floor into a bright low spread with colored dust.',
+      colors: ['#ff4d79', '#1fd6c2', '#ffd23f'],
+      density: 2.5,
+      scale: 1.12,
+      gravity: 0.62,
+      params: { pourRate: 1.9, seamWidth: 2, nutCount: 56, sackSize: 0.65, spillReach: 1.55, heapHeight: 0.82, dustPuffs: 12 },
+      parts: {
+        juteSack: { off: true },
+        pourStream: { off: true },
+        nutHeap: { colors: ['#ff5c77', '#4e4a60', '#ffd23f'], stretch: [1.15, 0.82], offset: [0, -0.04] },
+        almonds: { colors: ['#1fd6c2', '#ff4d79', '#ffd23f'], offset: [0.04, -0.08], stretch: [1.14, 0.66], size: 1.12 },
+        sackDust: { colors: ['#ffd23f', '#1fd6c2', '#ff4d79'], offset: [0.16, -0.18], stretch: [1.12, 0.64], size: 0.95 },
+      },
+    },
   },
   build(fx) {
     compose(fx, false);

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.lamplight-dust",
   "src": {
-    "effects/light/lamplight-dust.ts": "1b1455d8bcf1bba4b66e1c36da69f70efc174e7ea788cf784a075d221fee7745"
+    "effects/light/lamplight-dust.ts": "c1c03144e2d27d680b9236d4663ea3022b429c8f1065735c50fa06e649fca43d"
   },
   "kind": "lightcast",
   "kind2": "motes",
@@ -91,6 +91,30 @@
         "c": [
           "wide low dusty lamp glow",
           "swirling disturbed golden dust"
+        ]
+      },
+      "faintSparksUnderDust": {
+        "e": [
+          "faint sparks under dust cloud",
+          "dim sparks beneath dust cloud",
+          "subtle embers under hanging dust"
+        ],
+        "c": [
+          "dust cloud with glowing embers",
+          "smoldering ash cloud sparks",
+          "faint orange sparks in dust"
+        ]
+      },
+      "thinVaporCurls": {
+        "e": [
+          "thin vapor curls in lamplight",
+          "wispy steam curls in lamplight",
+          "pale vapor drifting in beam"
+        ],
+        "c": [
+          "thin mist in lamp cone",
+          "curling steam under warm lamp",
+          "delicate haze wisps in spotlight"
         ]
       }
     },

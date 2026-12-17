@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/brick-dust-breeze.ts": "e632783555071f712be3815d112b14e10e35e1e02cbadbe7a32b2b9b283ee5eb",
+    "effects/ambient/brick-dust-breeze.ts": "bbb8a1961fcd8c5b1bfe00a2496b6f1693d2785c3cd67454d5c64065c1bcec79",
     "shapes/brick-dust-breeze.ts": "d310ba909fb8fdd006b771f55b465d381fbe1775bfd9e8935b0497b70ac7043a"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 91,
@@ -35,14 +35,18 @@
       "terracotta",
       "rubble",
       "crossGusts",
-      "bookDust"
+      "bookDust",
+      "balustradeDust",
+      "whitePowderPuffs"
     ],
     "variantReach": {
       "whisper": 2.014,
       "terracotta": 2.244,
       "rubble": 1.593,
       "crossGusts": 2.178,
-      "bookDust": 1.663
+      "bookDust": 1.663,
+      "balustradeDust": 2.381,
+      "whitePowderPuffs": 2.493
     },
     "closest": {
       "id": "ambient.shipwrecks",

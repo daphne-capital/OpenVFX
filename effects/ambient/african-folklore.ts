@@ -128,6 +128,18 @@ export default defineEffect({
         motes: { colors: ['#e61c1c', '#980000', '#ff5252', '#ff2e2e'] },
       },
     },
+    risingLight: {
+      about: 'A glowing pale line of light rising smoothly up to overhead rafters with drifting luminous motes and no spider.',
+      colors: ['#fff3c4', '#4d3826', '#fffbe6', '#ffffff'],
+      glow: 1.8,
+      params: { length: 3.4, drop: 2.3, coil: 0.8, spin: 1, width: 1.1, glow: 2, sway: 0.25, glint: 1.6, motes: 24, spider: 0 },
+      parts: {
+        spider: { off: true },
+        thread: { rotation: Math.PI, offset: [0, -2.6], stretch: [0.6, 1] },
+        glints: { rotation: Math.PI, offset: [0, -2.6], stretch: [0.6, 1] },
+        rafter: { colors: ['#6e5038', '#382618', '#b89468', '#fff4d6'], stretch: [1.35, 1] },
+      },
+    },
   },
   source: 'african-folklore/thread-paid-out',
   build(fx) {

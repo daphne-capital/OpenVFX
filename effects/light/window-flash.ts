@@ -357,6 +357,19 @@ export default defineEffect<Params>({
       params: { paneCols: 3, paneRows: 3, sheenAngle: 52, sheenWidth: 0.24, glintSize: 0.52, sparkleCount: 10 },
       speed: 0.75,
     },
+    rollingSheen: {
+      about: 'Slow, broad rolling light sheen gliding across a single clear glass pane without a window frame or outer spill.',
+      colors: ['#d6f2ff', '#3884a6', '#ffdf85'],
+      params: { windowWidth: 1.95, windowHeight: 1.4, paneCols: 1, paneRows: 1, sheenWidth: 0.42, sheenAngle: 26, glintSize: 0.46, sparkleCount: 4 },
+      speed: 0.52,
+      parts: {
+        window: { off: true },
+        spill: { off: true },
+        paneFlash: { brightness: 0.72, speed: 0.58 },
+        sheen: { brightness: 1.15, speed: 0.72 },
+        catchlight: { delay: 0.05, speed: 0.85 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

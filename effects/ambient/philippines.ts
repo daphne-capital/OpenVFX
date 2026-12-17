@@ -79,6 +79,35 @@ export default defineEffect({
         embers: { colors: ['#e2ded7', '#aba69e', '#6d6963'], blend: 'normal', offset: [0, 1.1], rotation: Math.PI, stretch: [1.1, 0.7], size: 1.8, speed: 0.8 },
       },
     },
+    rainLantern: {
+      about: 'A warm glowing paper lantern with swaying tassels beneath cool falling light rain.',
+      colors: { primary: '#ff8a3d', secondary: '#9e3b1a', accent: '#ffd27a', core: '#fff7db' },
+      intensity: 1.25,
+      density: 2.8,
+      gravity: 0,
+      wind: -0.9,
+      params: { ribs: 6, paper: 0.4, reach: 3.3, size: 1.75, wedge: 0.36, warmth: 0.9, turn: 1, embers: 20, tassel: 2.5, sway: 0.8 },
+      parts: {
+        embers: { colors: ['#eef8ff', '#a2d5ff', '#5fa4e0'], blend: 'normal', brightness: 1.25, offset: [0, 0.5], rotation: Math.PI - 0.1, stretch: [1.0, 2.8], size: 1.05, speed: 2.0 },
+      },
+    },
+    prismPoints: {
+      about: 'A faceted crystal prism turning slowly, casting narrow rainbow rays and drifting prismatic light points.',
+      colors: { primary: '#4ce8ff', secondary: '#7d4dff', accent: '#ff6ae0', core: '#ffffff' },
+      speed: 0.45,
+      density: 1.8,
+      glow: 1.25,
+      gravity: 0,
+      params: { ribs: 6, paper: 0, reach: 5.2, size: 0.8, wedge: 0.14, warmth: 0, turn: 1, embers: 20, tassel: 0.5, sway: 0 },
+      parts: {
+        string: { off: true },
+        tassel: { off: true },
+        glow: { brightness: 0.45 },
+        star: { size: 0.65, brightness: 1.2 },
+        wedges: { colors: ['#52f0ff', '#ff6be6', '#ffe96b'], brightness: 1.25 },
+        embers: { colors: ['#66f8ff', '#ff6ef0', '#ffe966'], size: 1.5, speed: 0.5, stretch: [2.4, 2.4], brightness: 1.4 },
+      },
+    },
   },
   build(fx) {
     const R = fx.p.size;

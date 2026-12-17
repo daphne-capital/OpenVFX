@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ice.shell-thaw",
+  "search": {
+    "variants": {
+      "drumShell": {
+        "e": [
+          "frost melting down drum shell",
+          "thawing ice on drum"
+        ],
+        "c": [
+          "meltwater on drum"
+        ]
+      }
+    }
+  }
+}

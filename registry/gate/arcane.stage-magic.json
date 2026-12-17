@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/arcane/stage-magic.ts": "ccdb191ca8c98585216a3225d2f66f0c34e4bd62b118e1776400af633dd9f596",
+    "effects/arcane/stage-magic.ts": "3c859661d8ab4e46b84e6aff587663125e23b098fca0a70662add71882c94ed4",
     "shapes/arcane-card.ts": "2eb8380e739849d76457ca8f2a0129be868fd47f032e7b43405d0021ea03b5e8",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "dd695054",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 17,
@@ -41,14 +41,16 @@
       "ghost",
       "pocket",
       "showman",
-      "plain"
+      "plain",
+      "edgeGlow"
     ],
     "variantReach": {
       "royal": 2.099,
       "ghost": 2.099,
       "pocket": 1.33,
       "showman": 2.715,
-      "plain": 1.108
+      "plain": 1.108,
+      "edgeGlow": 1.323
     },
     "closest": {
       "id": "liquid.thermal-paste-spread",

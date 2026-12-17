@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.moonlit-wet-paper",
+  "search": {
+    "variants": {
+      "jade": {
+        "e": [
+          "soft wet shine on jade",
+          "polished green stone glistens"
+        ],
+        "c": [
+          "moonlight on jade"
+        ]
+      }
+    }
+  }
+}

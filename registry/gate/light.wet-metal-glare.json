@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/wet-metal-glare.ts": "df4fd8598e626bcc6d606e7429599c6f6704bc86d6e8b04aa318634f72990811",
+    "effects/light/wet-metal-glare.ts": "e4ff65f7fd858455c6d1e682e856dc1b390cfc1c16b91bab99670b0bb5871776",
     "shapes/wet-metal-glare.ts": "a8803fa1be2d5697d243e198bed7c039e5984309ffd24efa441cc4fc92151f06"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -37,7 +37,9 @@
       "stretchedCord",
       "cardGlare",
       "metalBandPulse",
-      "coolJarSweep"
+      "coolJarSweep",
+      "wetDropSparks",
+      "crystalTopGlint"
     ],
     "variantReach": {
       "copper": 2.358,
@@ -48,7 +50,9 @@
       "stretchedCord": 2.255,
       "cardGlare": 2.421,
       "metalBandPulse": 2.696,
-      "coolJarSweep": 2.738
+      "coolJarSweep": 2.738,
+      "wetDropSparks": 2.063,
+      "crystalTopGlint": 2.596
     },
     "closest": {
       "id": "tech.focal-plane-curtain-sweep",

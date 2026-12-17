@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.philippines",
   "src": {
-    "effects/ambient/philippines.ts": "87bcede765cefbb57b250672eeb48696d3a02ca3864428c82f4ebfd51eebc31e"
+    "effects/ambient/philippines.ts": "754d81eb0e648183a83a2620e3df304465f0387462be9220741d6dde22cb8f9f"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -140,6 +140,30 @@
           "soot settling on lantern",
           "dim lantern in ash",
           "ash flakes around lantern"
+        ]
+      },
+      "rainLantern": {
+        "e": [
+          "swaying paper lantern light rain",
+          "paper lantern in light rain",
+          "hanging lantern in drizzle"
+        ],
+        "c": [
+          "rainy night festival lantern",
+          "lantern swaying in rain",
+          "warm lantern with falling rain"
+        ]
+      },
+      "prismPoints": {
+        "e": [
+          "prism light points turning slowly",
+          "turning prism light beams",
+          "slow rotating crystal prism light"
+        ],
+        "c": [
+          "faceted glass prism glow",
+          "rainbow light points spinning slowly",
+          "turning crystal star rays"
         ]
       }
     },

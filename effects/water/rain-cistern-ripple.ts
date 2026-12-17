@@ -451,6 +451,20 @@ export default defineEffect({
         runnels: { offset: [0, 0.38], stretch: [0.76, 1.4], speed: 0.42, glow: 0.88 },
       },
     },
+    tileThreads: {
+      about: 'Five slender shining water threads streaming diagonally down sloped roof tiles with bright silver-blue shimmer.',
+      colors: ['#bfefff', '#5a88a8', '#ffffff'],
+      glow: 1.35,
+      params: { dropSize: 0.55, fallSpeed: 1.85, jarScale: 1.35, beadCount: 5, dropHeight: 0.65, spray: 0 },
+      parts: {
+        clayJar: { off: true },
+        tileRing: { off: true },
+        lipSplash: { off: true },
+        spray: { off: true },
+        raindrop: { offset: [0.32, -0.1], size: 0.52, alpha: 0.82, glow: 1.25 },
+        runnels: { offset: [0, 0.34], stretch: [1.28, 1.7], rotation: -0.24, speed: 0.36, glow: 1.45 },
+      },
+    },
   },
   build(fx) {
     buildCistern(fx, false);

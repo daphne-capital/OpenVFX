@@ -1,0 +1,15 @@
+{
+  "id": "ambient.metal-heat-shimmer",
+  "author": "astra-build-1244",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/metal-heat-shimmer.ts": "eb5c83aa4ee4b2449dba1d1f7d11293d01d703ff9608a10fe863f9c2bb3f572e",
+    "shapes/metal-heat-shimmer.ts": "53c26c7014ef3903c51680caf66b806a96c5bb5954c0543ebf715f3c93829aab"
+  },
+  "sheet": "3f2b54a5a4fe10b56729045fc882c5acd2397f52572019e273f59f1049bd7396",
+  "at": "2026-12-17T11:14:18.132Z",
+  "history": []
+}

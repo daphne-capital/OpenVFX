@@ -1,15 +1,15 @@
 {
   "id": "ambient.ember-mirage",
-  "author": "astra-build-1082",
+  "author": "build-d-782",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/ember-mirage.ts": "f38963a873ec64e261b6f1af865cf17cdd62763527ad42c5fe9edb86ca0b5355",
+    "effects/ambient/ember-mirage.ts": "101d0c7fb275bf015d2e3c9a62756f3c5fa8745d2926243f9597887ffea5addc",
     "shapes/heat-haze.ts": "a28cd13c671e7b5199bae93ce7864b490831eacacae45e51c00ef245d045611b"
   },
   "sheet": "9e0205c4b259dd5d94458314f415d22ff1ec0ed341b28d52b1760563c812c817",
-  "at": "2026-12-17T05:29:02.775Z",
+  "at": "2026-12-17T11:30:15.006Z",
   "history": []
 }

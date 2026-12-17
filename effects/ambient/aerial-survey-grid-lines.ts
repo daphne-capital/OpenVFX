@@ -338,6 +338,27 @@ export default defineEffect({
       intensity: 1.2,
       volume: 0.55,
     },
+    twinklingDescentLine: {
+      about: 'Twinkling cyan and gold dashed descent line sloping downward with crisp starlight glints and no map sheet.',
+      colors: ['#36c2ff', '#1658b5', '#ffdf66'],
+      params: {
+        dashLength: 0.85,
+        lineWidth: 0.62,
+        stripSpeed: 0.68,
+        mapScale: 1.28,
+        courseAngle: -0.45,
+        moteCount: 24,
+      },
+      parts: {
+        mapSheet: { off: true },
+        surveyReticle: { off: true },
+        courseTrace: { off: true },
+        shutterGlints: { size: 1.45 },
+      },
+      glow: 1.15,
+      intensity: 1.25,
+      volume: 0.6,
+    },
   },
   build(fx) {
     buildAerialSurvey(fx, false);

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.flash-chain",
+  "search": {
+    "variants": {
+      "blueImpact": {
+        "e": [
+          "water impact flashes bright blue",
+          "single blue splash flash"
+        ],
+        "c": [
+          "bright blue water strike"
+        ]
+      }
+    }
+  }
+}

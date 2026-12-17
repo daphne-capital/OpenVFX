@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.summer-holidays",
   "src": {
-    "effects/ambient/summer-holidays.ts": "9b236c5ac561b702c82359879eda3d7600467b451fd1dc1437758aca6b3bbcd9"
+    "effects/ambient/summer-holidays.ts": "447d31b95ed1ea75e22b5b9ff50d752e1c0223ee64f3d0defdc6041c7044d9f4"
   },
   "kind": "shimmer",
   "kind2": null,
@@ -146,6 +146,19 @@
           "simmering honey heat ripples",
           "glossy hot syrup waves",
           "rising cooking pot heat shimmer"
+        ]
+      },
+      "goldFogShimmer": {
+        "e": [
+          "gold shimmer ripples through fog",
+          "golden shimmer in fog",
+          "gold ripples through mist"
+        ],
+        "c": [
+          "shimmering gold mist",
+          "golden haze in fog",
+          "glowing gold waves in fog",
+          "luminous mist shimmer"
         ]
       }
     },

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.spire-fog",
+  "search": {
+    "variants": {
+      "titleReveal": {
+        "e": [
+          "text clearing from fog",
+          "mist reveals title"
+        ],
+        "c": [
+          "fog parts over lettering"
+        ]
+      }
+    }
+  }
+}

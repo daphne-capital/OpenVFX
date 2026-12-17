@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.moonlit-glass-foliage",
+  "search": {
+    "variants": {
+      "rimLight": {
+        "e": [
+          "rim light",
+          "crescent edge lighting"
+        ],
+        "c": [
+          "halo backlight"
+        ]
+      }
+    }
+  }
+}

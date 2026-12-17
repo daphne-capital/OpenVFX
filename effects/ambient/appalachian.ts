@@ -160,6 +160,21 @@ export default defineEffect({
         slope: { brightness: 0.72 },
       },
     },
+    dustWave: {
+      about: 'A layered sandstone dust wave sweeping across rugged desert ridges.',
+      colors: ['#4d2618', '#8f4c2c', '#dea35c', '#fce8c5'],
+      speed: 1.5,
+      intensity: 1.3,
+      glow: 0.4,
+      params: {
+        ridgeCount: 4, hazeDensity: 1.85, fadeDistance: 0.9, relief: 1.45, rugged: 1.95,
+        width: 10, height: 4.4, valley: 1.55, drift: 2, wisps: 3, sun: 0,
+      },
+      parts: {
+        valley: { brightness: 1.2 },
+        haze: { size: 1.25 },
+      },
+    },
   },
   source: 'appalachian/ridge-blue-layers',
   build(fx) {

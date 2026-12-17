@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ice.prismatic-thaw",
+  "search": {
+    "variants": {
+      "footprint": {
+        "e": [
+          "melting footprint in frost",
+          "thawing icy bootprint"
+        ],
+        "c": [
+          "frozen footprint fading"
+        ]
+      }
+    }
+  }
+}

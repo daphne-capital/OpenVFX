@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.metal-heat-shimmer",
+  "search": {
+    "variants": {
+      "heatTrail": {
+        "e": [
+          "wavering heat distortion trail",
+          "hot exhaust wake"
+        ],
+        "c": [
+          "engine heat haze"
+        ]
+      }
+    }
+  }
+}

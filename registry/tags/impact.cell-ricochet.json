@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "impact.cell-ricochet",
+  "search": {
+    "variants": {
+      "wallLight": {
+        "e": [
+          "spinning light circle on walls",
+          "rotating wall halo"
+        ],
+        "c": [
+          "glowing wall marker"
+        ]
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.rain-cistern-ripple",
   "src": {
-    "effects/water/rain-cistern-ripple.ts": "364077877695fa382c593db52b2aa667934181efec83992d877f56f560cfd0c3"
+    "effects/water/rain-cistern-ripple.ts": "514d7066666d13bc5a35d958fe5657889f759f26fb75aff0b66dd9e04c51ff24"
   },
   "kind": "drops",
   "kind2": "rings",
@@ -146,13 +146,17 @@
         "e": [
           "water dripping onto rocks",
           "water drop splashing stone",
-          "trickling water beads puddle"
+          "trickling water beads puddle",
+          "falling drops with cobble rings",
+          "raindrops making cobble puddle rings"
         ],
         "c": [
           "coastal rock drip splash",
           "wet stone puddle ring",
           "raindrop hitting wet rock",
-          "water running down boulder"
+          "water running down boulder",
+          "falling drips on cobblestone rings",
+          "water drops splashing wet cobbles"
         ]
       },
       "skyRipple": {
@@ -205,6 +209,19 @@
           "wet water runs down iron",
           "cold spray splashing metal wall",
           "metallic water spray vertical drips"
+        ]
+      },
+      "tileThreads": {
+        "e": [
+          "shining water threads down tiles",
+          "glistening rainwater threads down tiles",
+          "bright rain runnels down roof"
+        ],
+        "c": [
+          "shimmering water streaks down tiles",
+          "slanted rooftop rain water threads",
+          "thin rain trickles on tiles",
+          "shining rain rivulets down roof"
         ]
       }
     },

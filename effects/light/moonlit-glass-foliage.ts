@@ -1,0 +1,91 @@
+import { defineEffect, keys, TAU, type Fx } from '../../core/index.ts';
+import { moonLeaf, moonRim } from '../../shapes/moonlit-glass.ts';
+
+type LeafParam = 'count' | 'spread' | 'length' | 'width' | 'rim' | 'radius' | 'sway';
+
+function foliage(fx: Fx<LeafParam>, calm: boolean) {
+  const { count, spread, length, width, rim, radius, sway } = fx.p;
+  const k = Math.sqrt(fx.intensity);
+  const close = { size: keys([0, 1], [0.48, 0.36], [0.78, 0], [1, 0]) };
+  const phase = fx.rand.angle();
+  const cycle = (u: number) => phase + TAU * u;
+  fx.shape(moonRim, {
+    name: 'moon', size: radius * k, pos: [0, 0.24 * k],
+    color: 'primary', color2: 'secondary', color3: 'core', glow: 0.55,
+    p: { phase: cycle, width: 1.5 * rim }, close,
+  });
+
+  // Pivot the blades about a common root, working from the back of the fan forward.
+  const pairs = Math.round(count);
+  for (let i = 0; i <= pairs * 2; i++) {
+    const side = i % 2 ? -1 : 1;
+    const rank = Math.ceil(i / 2) / pairs;
+    const base = side * rank * spread + fx.rand.range(-0.07, 0.07);
+    const height = length * k * (1 - rank * 0.39) * fx.rand.range(0.92, 1.05);
+    const angle = (u: number) => base + sway * (calm ? 0.12 : 1) * Math.sin(cycle(u) + i * 0.78);
+    const leaf = {
+      size: [height, height * 0.86 / 0.76] as const,
+      rot: angle,
+      pos: (u: number) => [
+        -0.86 * height * Math.sin(angle(u)), 0.86 * height * Math.cos(angle(u)) - 0.65 * k,
+      ] as const,
+      close: { size: keys([0, 1], [0.23, 0.8], [0.51, 0], [1, 0]) },
+    };
+    const p = {
+      width, bow: side * fx.rand.range(0.055, 0.19), rim, side,
+      phase: (u: number) => cycle(u) + i * 0.46,
+    };
+    fx.shape(moonLeaf, {
+      ...leaf, name: 'glass', color: 'primary', color2: 'secondary', color3: 'accent', p,
+    });
+    fx.shape(moonLeaf, {
+      ...leaf, name: 'rim', color: i % 2 ? 'secondary' : 'primary', color2: 'accent', color3: 'core',
+      glow: 0.38, p: { ...p, edgeOnly: 1 },
+    });
+  }
+  fx.sound('sparkle', { volume: 0.22, pitch: 0.85 });
+}
+
+export default defineEffect({
+  id: 'light.moonlit-glass-foliage',
+  title: 'Moonlit glass foliage',
+  category: 'light',
+  use: 'Place at the centre of an enchanted garden to catch moonlight along a fan of cut glass leaves.',
+  find: {
+    en: ['moonlit glass foliage rim glow', 'crystal leaf backlight', 'luminous glass leaves'],
+    zh: ['月光玻璃叶片轮廓光', '水晶植物', '叶缘辉光'],
+  },
+  events: ['ambient.fireflies'],
+  timing: 'loop',
+  duration: 4,
+  release: 0.52,
+  extent: 1.55,
+  extentMax: 2.6,
+  kind: 'rim',
+  objects: ['glass'],
+  params: {
+    count: { default: 2, min: 1, max: 3, about: 'Leaf pairs flanking the central blade.' },
+    spread: { default: 1.46, min: 0.85, max: 1.78, about: 'Angle of the outer leaves from vertical in radians.' },
+    length: { default: 1.1, min: 0.79, max: 1.32, about: 'Half the length of the tallest leaf.' },
+    width: { default: 0.36, min: 0.22, max: 0.49, about: 'Breadth of each cut glass blade.' },
+    rim: { default: 0.09, min: 0.042, max: 0.14, about: 'Thickness of light catching on the bevels.' },
+    radius: { default: 1.42, min: 0.88, max: 1.68, about: 'Size of the lunar backlight.' },
+    sway: { default: 0.063, min: 0.01, max: 0.16, about: 'Angle each blade rocks through in the breeze.' },
+  },
+  variants: {
+    rimLight: {
+      about: 'A bare arc of rim light for backlighting a round object.',
+      parts: { glass: { off: true }, rim: { off: true } }, params: { rim: 0.11, radius: 1.6 },
+    },
+    jade: {
+      about: 'A tight cluster of upright jade spears catches green light.',
+      colors: ['#52f8cd', '#143872', '#16aa73'], params: { spread: 0.93, width: 0.25, length: 1.25 },
+    },
+    roseQuartz: {
+      about: 'Three broad pink crystal leaves shimmer in a low pool of light.',
+      colors: ['#ffacf1', '#6a3080', '#fa5272'], params: { count: 1, width: 0.49, length: 0.86, radius: 1.05 },
+    },
+  },
+  build(fx) { foliage(fx, false); },
+  reduced(fx) { foliage(fx, true); },
+});

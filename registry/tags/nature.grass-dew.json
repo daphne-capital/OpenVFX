@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "nature.grass-dew",
+  "search": {
+    "variants": {
+      "darkWater": {
+        "e": [
+          "blue glints in dark water",
+          "shimmering blue pool reflections"
+        ],
+        "c": [
+          "moonlight on lake ripples"
+        ]
+      }
+    }
+  }
+}

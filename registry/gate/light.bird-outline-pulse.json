@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/bird-outline-pulse.ts": "dbbc6b3eef7a9d55862fe4cd5d5cd95d6ccb4f61529abd3908d22c170a909f97",
+    "effects/light/bird-outline-pulse.ts": "d9ab166bef96dda36c31cfc984fcf317d5b9c852fc3cff8ca3cd17450ac41d30",
     "shapes/light-bird-outline-pulse.ts": "44e5dc924e30ea6f6e725e7d83099577d9bd6c874d3aed0924759764c573696e"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 19,
@@ -41,14 +41,16 @@
       "frostOwl",
       "crimsonPhoenix",
       "jadeSpirit",
-      "inkRaven"
+      "inkRaven",
+      "underwaterPulse"
     ],
     "variantReach": {
       "dawnSwallow": 1.926,
       "frostOwl": 1.926,
       "crimsonPhoenix": 1.926,
       "jadeSpirit": 1.926,
-      "inkRaven": 1.926
+      "inkRaven": 1.926,
+      "underwaterPulse": 1.926
     },
     "closest": {
       "id": "debuff.sour-milk-curdle-hex",

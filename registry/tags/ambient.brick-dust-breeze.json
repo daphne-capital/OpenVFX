@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.brick-dust-breeze",
   "src": {
-    "effects/ambient/brick-dust-breeze.ts": "e632783555071f712be3815d112b14e10e35e1e02cbadbe7a32b2b9b283ee5eb"
+    "effects/ambient/brick-dust-breeze.ts": "bbb8a1961fcd8c5b1bfe00a2496b6f1693d2785c3cd67454d5c64065c1bcec79"
   },
   "kind": "motes",
   "kind2": null,
@@ -137,6 +137,32 @@
           "ancient tome dust cloud",
           "parchment dust puff motes",
           "gentle pale dust wisps"
+        ]
+      },
+      "balustradeDust": {
+        "e": [
+          "dust rising along carved balustrade",
+          "carved balustrade rising stone dust",
+          "sloped stone railing dust ascent"
+        ],
+        "c": [
+          "temple balustrade limestone dust",
+          "carved stone stair dust rising",
+          "ancient sandstone dust rising slope",
+          "ascending stone dust grit wisps"
+        ]
+      },
+      "whitePowderPuffs": {
+        "e": [
+          "white powder puffs into breeze",
+          "white powder cloud blowing wind",
+          "chalk powder puffs in breeze"
+        ],
+        "c": [
+          "snow powder puffs drifting breeze",
+          "white dust cloud blowing right",
+          "fine white powder gust dispersal",
+          "windblown white powder motes puffs"
         ]
       }
     },

@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/philippines.ts": "87bcede765cefbb57b250672eeb48696d3a02ca3864428c82f4ebfd51eebc31e",
+    "effects/ambient/philippines.ts": "754d81eb0e648183a83a2620e3df304465f0387462be9220741d6dde22cb8f9f",
     "shapes/ambient-parol.ts": "71d68f7d8edeafc80cadb4e8719c2940827771dc8ff091829a2568e42c02128e",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 8,
@@ -40,14 +40,18 @@
       "moonlit",
       "fiesta",
       "dim",
-      "ashen"
+      "ashen",
+      "rainLantern",
+      "prismPoints"
     ],
     "variantReach": {
       "christmas": 4.648,
       "moonlit": 4.714,
       "fiesta": 5.504,
       "dim": 4.735,
-      "ashen": 4.214
+      "ashen": 4.214,
+      "rainLantern": 7.092,
+      "prismPoints": 5.774
     },
     "closest": {
       "id": "ambient.ethiopian",

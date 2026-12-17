@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.african-folklore",
   "src": {
-    "effects/ambient/african-folklore.ts": "d0c2bae8ad003af50f9e1ee3329f689afea5960a83deb379ea3a407f1b1a75a3"
+    "effects/ambient/african-folklore.ts": "9d675bc217d2cb7b4906bd759dc8e766b04b9f2e1692e04f1ad0be2a7e20d14f"
   },
   "kind": "cord",
   "kind2": null,
@@ -133,6 +133,20 @@
           "red dew glints cobweb",
           "red shimmer spider thread",
           "chasing red sparks silk strand"
+        ]
+      },
+      "risingLight": {
+        "e": [
+          "glowing line rising to rafters",
+          "glowing thread rising to ceiling",
+          "pale light line rising upward",
+          "luminous line ascending to beam"
+        ],
+        "c": [
+          "rising beam of pale light",
+          "spirit thread ascending to rafters",
+          "glowing strand rising to wood",
+          "vertical glowing light thread"
         ]
       }
     },

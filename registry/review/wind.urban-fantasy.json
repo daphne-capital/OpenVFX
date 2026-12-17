@@ -1,15 +1,15 @@
 {
   "id": "wind.urban-fantasy",
-  "author": "build-d-210",
+  "author": "build-d-767",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/wind/urban-fantasy.ts": "0eae0c2403853118c8ad0f0e414d0190353b763235e47bfb82523e41ea0650db",
+    "effects/wind/urban-fantasy.ts": "d7090b6d038334a9381dbcf05eb89f6941531143d118ddd3dc0ef3542e56c11d",
     "shapes/wind-stalls.ts": "ee3d08c5276b0ce177be0cec7d2fbd4392142f83a7224b0f730b7a63c2a9d255"
   },
   "sheet": "4dc4c41c0705d202232b668b91f09ae723717a8a380f63bc33d86245d8e4d649",
-  "at": "2026-12-17T06:52:41.911Z",
+  "at": "2026-12-17T11:22:08.285Z",
   "history": []
 }

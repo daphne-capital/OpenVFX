@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.shirt-button-glint",
+  "search": {
+    "variants": {
+      "tinySparks": {
+        "e": [
+          "metal glint with tiny sparks",
+          "sparks on polished steel"
+        ],
+        "c": [
+          "metallic sparkle"
+        ]
+      }
+    }
+  }
+}

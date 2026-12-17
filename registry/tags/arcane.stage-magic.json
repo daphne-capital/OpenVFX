@@ -2,7 +2,7 @@
   "v": 1,
   "id": "arcane.stage-magic",
   "src": {
-    "effects/arcane/stage-magic.ts": "ccdb191ca8c98585216a3225d2f66f0c34e4bd62b118e1776400af633dd9f596"
+    "effects/arcane/stage-magic.ts": "3c859661d8ab4e46b84e6aff587663125e23b098fca0a70662add71882c94ed4"
   },
   "kind": "peel",
   "kind2": "glints",
@@ -125,6 +125,20 @@
         "c": [
           "no sparkle tabletop cards",
           "calm understated card flip"
+        ]
+      },
+      "edgeGlow": {
+        "e": [
+          "glowing playing card edges",
+          "glowing card edges",
+          "lit playing card border",
+          "luminous card edges",
+          "glowing card rim"
+        ],
+        "c": [
+          "neon card outlines",
+          "fanned glowing cards",
+          "card edge highlight"
         ]
       }
     },

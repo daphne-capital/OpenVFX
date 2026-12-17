@@ -100,6 +100,7 @@ export default defineEffect({
     gale: { about: 'A strong gust tears long plumes from the crests.', params: { grains: 68, drift: 1.25, curl: 1.4, length: 1.55, grainSize: 0.06 } },
     sunset: { about: 'Low evening light throws long shadows below steep dune faces.', hue: -28, params: { shade: 1.42, height: 1.4, curl: 0.65 } },
     snowdrift: { about: 'Cold wind blows powdery snow and white spindrift plumes off frosty ridges.', colors: ['#eef6ff', '#8ea8c7', '#ffffff'], params: { height: 0.85, shade: 0.9, drift: 1.24, grains: 66, grainSize: 0.08, length: 1.5, curl: 0.85 } },
+    snowShadow: { about: 'Deep blue shadows carve steep wind-sculpted snow drifts under light spindrift.', colors: ['#f2f7ff', '#4b6f9e', '#ffffff'], parts: { shadows: { colors: '#395a88' } }, params: { height: 1.38, shade: 1.42, drift: 0.68, grains: 24, grainSize: 0.055, length: 0.78, curl: 0.58 } },
   },
   build(fx) { dunes(fx, false); },
   reduced(fx) { dunes(fx, true); },

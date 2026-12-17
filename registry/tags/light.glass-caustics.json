@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.glass-caustics",
   "src": {
-    "effects/light/glass-caustics.ts": "5972cdfc451c2c656e2dd964a5b3cab5361d0f0915fa61213cdd78883c2da02a"
+    "effects/light/glass-caustics.ts": "1ce53674d3c880e089276dd303f4899768019ab1860bddcd781dd104eeeb14ca"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -163,6 +163,19 @@
           "ghostly light inside glass bulb",
           "pale filament flicker inside tube",
           "thermionic valve pale shimmer"
+        ]
+      },
+      "amberJarBand": {
+        "e": [
+          "amber band inside jar",
+          "amber rim glow inside jar",
+          "warm amber jar band",
+          "glowing amber ring in jar"
+        ],
+        "c": [
+          "golden glass jar rim glow",
+          "amber light inside glass jar",
+          "honey light band in glass"
         ]
       }
     },

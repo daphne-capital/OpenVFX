@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/almond-sack-spill.ts": "6da4630b1ad34e738c2ce9bda25b3497840d8c0ada397560826946c8b06d755f",
+    "effects/ambient/almond-sack-spill.ts": "2eb31bd8e1c3b9445ab92ff036e073044e4841e52dc05a06a80646e389625462",
     "shapes/ambient-almond-sack-spill.ts": "ae7f669f742350042dc65c324047a961393bc132b617c683291ad8942c874992"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 26,
@@ -39,14 +39,16 @@
       "pistachioSlump",
       "pinholeTrickle",
       "spiceMarket",
-      "stepGrains"
+      "stepGrains",
+      "coloredGrainFan"
     ],
     "variantReach": {
       "goldenRoast": 1.72,
       "pistachioSlump": 1.72,
       "pinholeTrickle": 1.462,
       "spiceMarket": 1.931,
-      "stepGrains": 1.68
+      "stepGrains": 1.68,
+      "coloredGrainFan": 2.38
     },
     "closest": {
       "id": "vehicle.coach-luggage-bay",

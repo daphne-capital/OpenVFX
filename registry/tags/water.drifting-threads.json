@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.drifting-threads",
   "src": {
-    "effects/water/drifting-threads.ts": "00cee3a5ac2a953265eca6fcb47a058cb93e12f8a996c26b214e37bc8edce1e5"
+    "effects/water/drifting-threads.ts": "fd636a22dca387bf11f877381f3e2c1650563ccb06c57a4ae5ffea34d4f87d99"
   },
   "kind": "trail",
   "kind2": null,
@@ -104,6 +104,20 @@
           "spider silk kite float",
           "gossamer threads drifting up",
           "upward floating silk threads"
+        ]
+      },
+      "twistingFibers": {
+        "e": [
+          "twisting pale fibers onto bridge",
+          "twisting pale fibers",
+          "braiding pale grass rope fibers",
+          "twisting pale strands across bridge"
+        ],
+        "c": [
+          "pale rope fibers twisting together",
+          "weaving flax fibers onto span",
+          "grass rope bridge fibers",
+          "intertwined dry silk bridge strands"
         ]
       }
     },

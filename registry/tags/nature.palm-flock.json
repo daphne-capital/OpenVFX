@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "nature.palm-flock",
+  "search": {
+    "variants": {
+      "greyPowder": {
+        "e": [
+          "grey powder burst from hands",
+          "palms releasing gray dust"
+        ],
+        "c": [
+          "chalk cloud from hands"
+        ]
+      }
+    }
+  }
+}

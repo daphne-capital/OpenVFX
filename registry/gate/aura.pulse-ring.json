@@ -4,14 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/aura/pulse-ring.ts": "43f6483d675e75b10beda6aa61168b94c7f993f6fb3a1f60e09315cd59a36271",
+    "effects/aura/pulse-ring.ts": "afc7d1006d257651fede2c987996fbbe94d86a1cc047a8a4b17d31e19e56beeb",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/pulse-ring.ts": "7b8b620dc80d3089b47ed5c0eda1f8ea3ea93ef81e3e6e9494af81553a12dd9c"
   },
-  "core": "a2781fb3",
-  "warned": [
-    "no-kind"
-  ],
+  "core": "6c72e12c8",
+  "warned": [],
   "numbers": {
     "particles": 10,
     "particlesAtMax": 17,
@@ -41,14 +39,16 @@
       "ward",
       "beacon",
       "curse",
-      "compact"
+      "compact",
+      "pinkSpill"
     ],
     "variantReach": {
       "regen": 2.073,
       "ward": 2.073,
       "beacon": 3.11,
       "curse": 2.073,
-      "compact": 1.166
+      "compact": 1.166,
+      "pinkSpill": 2.313
     },
     "closest": {
       "id": "ambient.audio-reactive",
