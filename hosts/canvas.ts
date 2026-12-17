@@ -156,8 +156,8 @@ export function mountCanvas(canvas: HTMLCanvasElement | OffscreenCanvas, options
       const viewProj = ortho2d(cssW, cssH);
       // Never ask a scene provider twice for a measurement and a warp on the same frame, even if it returns null.
       let sampled: TexImageSource | null | undefined;
-      const frame = vfx.needsBackdrop ? vfx.frame(undefined, false, fillColor ? () => luma(...fillColor)
-        : inView(backdrop.read(picture ?? (sampled = options.scene === back ? null : options.scene?.() ?? null)), viewProj)) : vfx.frame();
+      const frame = vfx.needsBackdrop ? vfx.frame(undefined, false, { probe: fillColor ? () => luma(...fillColor)
+        : inView(backdrop.read(picture ?? (sampled = options.scene === back ? null : options.scene?.() ?? null)), viewProj) }) : vfx.frame();
       const warp = options.scene !== undefined && hasWarp(frame);
       // The background's picture is the scene's too when both come from one function: it is not uploaded twice.
       const source = warp && !(filled && options.scene === back) ? (sampled === undefined ? options.scene?.() ?? null : sampled) : null;

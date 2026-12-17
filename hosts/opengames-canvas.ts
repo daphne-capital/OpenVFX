@@ -98,7 +98,7 @@ export function mountOpenGamesCanvas(stage: StageCanvas2DLike, options: OpenGame
       const cssW = Math.max(1, stage.width);
       const cssH = Math.max(1, stage.height);
       const view = vfx.needsBackdrop ? camera(cssW, cssH) : null;
-      const frame = view ? vfx.frame(undefined, false, inView(backdrop.read(stage.canvas), view)) : vfx.frame();
+      const frame = view ? vfx.frame(undefined, false, { probe: inView(backdrop.read(stage.canvas), view) }) : vfx.frame();
       if (frame.items.length === 0 && !priming) return;
       const w = Math.max(1, stage.canvas.width);
       const h = Math.max(1, stage.canvas.height);

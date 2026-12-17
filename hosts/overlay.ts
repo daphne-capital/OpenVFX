@@ -218,10 +218,10 @@ export function withCamera(vfx: Vfx, matrix: () => Affine): ReturnType<typeof cr
     update: (dt) => vfx.update(dt),
     setTime: (t) => vfx.setTime(t),
     get needsBackdrop() { return vfx.needsBackdrop; },
-    frame(view, seamless, probe) {
-      if (!probe) return transformFrame(vfx.frame(view, seamless), matrix());
+    frame(view, seamless, options) {
+      if (!options?.probe) return transformFrame(vfx.frame(view, seamless, options), matrix());
       const m = matrix();
-      return transformFrame(vfx.frame(view, seamless, through(probe, m)), m);
+      return transformFrame(vfx.frame(view, seamless, { ...options, probe: through(options.probe, m) }), m);
     },
     clear: () => vfx.clear(),
     sequence: (steps, shared) => sequence(seen, steps, shared),
@@ -421,7 +421,7 @@ export function mountGameOverlay(target: HTMLElement, options: OverlayOptions): 
       const measure = vfx.needsBackdrop && (target instanceof HTMLCanvasElement || target instanceof HTMLImageElement || target instanceof HTMLVideoElement);
       if (measure && camera) cameraMatrix(camera, box.screenWidth, box.screenHeight, matrix);
       const frame = measure
-        ? vfx.frame(undefined, false, through(backdrop.read(target), matrix, box.screenWidth, box.screenHeight))
+        ? vfx.frame(undefined, false, { probe: through(backdrop.read(target), matrix, box.screenWidth, box.screenHeight) })
         : vfx.frame();
       // An idle overlay clears once and then leaves its canvas alone, so it costs nothing while no effect plays.
       // Before that it draws for as long as a shader built at mount still waits for its first, empty draw.

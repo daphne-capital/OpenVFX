@@ -793,7 +793,8 @@ class System {
     inst.kill();
   }
 
-  frame(view?: View, seamless = false, probe?: BackdropProbe): Frame {
+  frame(view?: View, seamless = false, options?: FrameOptions): Frame {
+    const probe = options?.probe;
     if (view) this.view = view;
     const f = this.frameData;
     f.begin();
@@ -877,6 +878,11 @@ class System {
   }
 }
 
+export interface FrameOptions {
+  /** Brightness of the scene behind an automatic play, in host coordinates. */
+  probe?: BackdropProbe;
+}
+
 export interface Vfx {
   /** Start an effect by id (or by its definition). Never throws: unknown ids and broken effects warn once. */
   play(effect: string | EffectDef, options?: PlayOptions): Handle;
@@ -899,7 +905,7 @@ export interface Vfx {
    * Build the draw data for the current time. Pass the camera frame in 3D hosts. An effect whose code throws (a curve,
    * `each`, a sim, its motion) is ended and reported once through `on.warn`; the others are drawn as usual.
    */
-  frame(view?: View, seamless?: boolean, probe?: BackdropProbe): Frame;
+  frame(view?: View, seamless?: boolean, options?: FrameOptions): Frame;
   /** A host with a picture can supply a brightness probe to frame() when an automatic play needs it. */
   readonly needsBackdrop?: boolean;
   /** End everything at once, with no release: every effect playing, and every chain, group and combo still to come. */
@@ -951,7 +957,7 @@ export function createVfx(options: VfxOptions): VfxPlayer & Required<Pick<Vfx, '
     cue: (event, o) => sys.cue(event, o),
     update: (dt) => sys.update(dt),
     setTime: (t) => sys.setTime(t),
-    frame: (view, seamless, probe) => sys.frame(view, seamless, probe),
+    frame: (view, seamless, opts) => sys.frame(view, seamless, opts),
     get needsBackdrop() { return sys.insts.some((inst) => inst.needsBackdrop(sys.time)); },
     clear: () => sys.clear(),
     sequence: (steps, shared) => sys.groups.keep(sequence(plays, steps, shared)),

@@ -387,7 +387,7 @@ export function mountOpenGames2D(stage: Stage2DLike, options: OpenGamesOptions):
       if (ready && ready.items.length === 0) return;
       stage.drawCustom((d) => {
         lastViewProj.set(d.viewProj);
-        const frame = ready ?? vfx.frame(undefined, false, backdrop.read(d.scene, d.width, d.height, d.viewProj));
+        const frame = ready ?? vfx.frame(undefined, false, { probe: backdrop.read(d.scene, d.width, d.height, d.viewProj) });
         renderer.draw(frame, { viewProj: d.viewProj, width: d.width, height: d.height, pixelRatio: d.dpr, scene: d.scene });
       }, !ready || hasWarp(ready) ? { scene: true } : undefined);
     },
