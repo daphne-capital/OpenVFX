@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "light.puddle-ripples",
+  "src": {
+    "effects/light/puddle-ripples.ts": "09292a0fcef3babf45d273809a50d31f11e5d9f9af62477466e66ccdd8e0dffa"
+  },
+  "kind": "rings",
+  "kind2": "reflect",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "water",
+      "footstep"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:gemini-2.5-flash-lite",
+  "at": "2026-12-17T06:36:19.587Z",
+  "passes": 1,
+  "note": "expanding light ripples, reflections and echoes remain",
+  "flags": [],
   "search": {
     "variants": {
       "creek": {

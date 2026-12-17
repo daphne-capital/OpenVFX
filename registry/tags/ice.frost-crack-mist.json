@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "ice.frost-crack-mist",
+  "src": {
+    "effects/ice/frost-crack-mist.ts": "3617c2f3f4cda23f6ba4d03eb2d66bb2547502c4238bb602c77f2131e5b70598"
+  },
+  "kind": "fog",
+  "kind2": "branch",
+  "objects": [
+    "crust"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "smoke",
+      "weather"
+    ],
+    "c": [
+      "destruction",
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash-lite",
+  "at": "2026-12-17T06:36:19.554Z",
+  "passes": 1,
+  "note": "glowing seam, drifting mist, puffs, flakes and glints remain",
+  "flags": [],
   "search": {
     "variants": {
       "rockFlakes": {

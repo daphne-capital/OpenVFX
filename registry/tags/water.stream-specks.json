@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "water.stream-specks",
+  "src": {
+    "effects/water/stream-specks.ts": "55480fd0ce0b8f408b73c9a95ffab5768643f4a01ed4acb8cd068646b0f0ceaa"
+  },
+  "kind": "motes",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "ambient",
+      "nature"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:gemini-2.5-flash-lite",
+  "at": "2026-12-17T06:36:19.500Z",
+  "passes": 1,
+  "note": "drifting silt, specks, streaks and glints remain",
+  "flags": []
+}

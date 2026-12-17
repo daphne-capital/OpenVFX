@@ -21,10 +21,10 @@
       "ice"
     ]
   },
-  "by": "text:gemini-2.5-flash",
-  "at": "2026-12-17T06:18:52.421Z",
-  "passes": 1,
-  "note": "ripples, fractures, shards and chips remain",
+  "by": "text:gemini-2.5-flash-lite",
+  "at": "2026-12-17T06:36:19.470Z",
+  "passes": 2,
+  "note": "ripples, fracture bursts, shards and chips remain",
   "flags": [
     "moving-matter:reeds"
   ],
