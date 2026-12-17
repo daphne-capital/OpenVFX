@@ -1,4 +1,5 @@
 // The player: start effects by id or by game event, advance or seek the clock, and get a frame of draw data.
+import { Budget } from './budget.ts';
 import { compose, Groups, sequence } from './compose.ts';
 import { clamp01, ease } from './curve.ts';
 import { effectsById, MAX_FADE } from './define.ts';
@@ -464,6 +465,7 @@ class Inst implements Run, Handle {
 class System {
   time = 0;
   readonly frameData = new Frame();
+  readonly budget?: Budget;
   readonly effects = new Map<string, EffectDef>();
   /** Effects by their former ids (EffectDef.aliases) that no given effect has as its own id. */
   readonly aliases = new Map<string, EffectDef>();
@@ -488,6 +490,10 @@ class System {
 
   constructor(options: VfxOptions) {
     this.options = options;
+    if (options.budget) {
+      this.budget = new Budget(options.budget);
+      this.frameData.markLimit = this.budget.particles;
+    }
     for (const def of options.effects) {
       this.effects.set(def.id, def);
       for (const event of def.events) if (!this.answers.has(event)) this.answers.set(event, def);
@@ -599,6 +605,11 @@ class System {
       this.warn(`OpenVFX: effect "${String(effect)}" is not in the effects given to createVfx. Add it with the fetch tool: vfx.mjs add ${String(effect)}`);
       return NO_HANDLE;
     }
+    if (!this.budget || this.budget.effects === Infinity) return this.start(def, o, extra);
+    return this.budget.admit(this.insts, def, () => this.start(def, o, extra)) ?? NO_HANDLE;
+  }
+
+  private start(def: EffectDef, o: PlayOptions, extra?: Styling & { hold?: number }): Handle {
     this.counter += 1;
     try {
       // What the game changed about this play: its own options over the style it shares with a group, over the event
@@ -701,6 +712,7 @@ class System {
 
   update(dt: number): void {
     if (!(dt > 0) || dt === Number.POSITIVE_INFINITY) return;
+    this.budget?.step(dt);
     this.time += dt;
     // Effects that follow something move to where it is now (PlayOptions.follow).
     for (let i = 0, n = this.insts.length; i < n; i += 1) this.insts[i]?.track();
@@ -766,7 +778,7 @@ class System {
     inst.kill();
   }
 
-  frame(view?: View, seamless = false, budget?: Budget): Frame {
+  frame(view?: View, seamless = false): Frame {
     if (view) this.view = view;
     const f = this.frameData;
     f.begin();
@@ -788,7 +800,7 @@ class System {
       if (order.length > 0 && (inst.depth !== (order[0]?.depth ?? 0) || inst.order !== (order[0]?.order ?? 0))) flat = false;
       order.push(inst);
     }
-    budget?.prepare(order);
+    this.budget?.prepare(order);
     // Before any update or setTime the flash limiter has not reached the clock yet.
     this.limiter.clock(this.time, this.insts);
     // Effects are drawn far to near along the view direction, so a nearer effect is never hidden behind a farther
@@ -839,7 +851,7 @@ class System {
         front += 1;
       }
     }
-    return f;
+    return this.budget?.finish(f) ?? f;
   }
 
   clear(): void {
@@ -910,44 +922,14 @@ export interface Vfx {
   readonly options: VfxOptions;
 }
 
-import { Budget } from './budget.ts';
-
-/** Keep the ordinary player's hot path unchanged. Calls from cue, groups and callbacks also dispatch to play here. */
-class BudgetedSystem extends System {
-  readonly budget: Budget;
-
-  constructor(options: VfxOptions, budget: Budget) {
-    super(options);
-    this.budget = budget;
-    this.frameData.markLimit = budget.particles;
-  }
-
-  override play(effect: string | EffectDef, o?: PlayOptions, extra?: Styling & { hold?: number }): Handle {
-    // Combo children come through play individually. Reserve before a build can call back into the player.
-    if (this.budget.effects === Infinity || (typeof effect === 'string' && this.comboOf(effect))) return super.play(effect, o, extra);
-    const def = typeof effect === 'string' ? this.named(effect) : effect;
-    return this.budget.admit(this.insts, def, () => super.play(effect, o, extra)) ?? NO_HANDLE;
-  }
-
-  override update(dt: number): void {
-    this.budget.step(dt);
-    super.update(dt);
-  }
-
-  override frame(view?: View, seamless = false): Frame {
-    return this.budget.finish(super.frame(view, seamless, this.budget));
-  }
-}
-
 /** A player with setOptions, sequence and compose. createVfx gives one that has add as well. */
 export type VfxPlayer = Vfx & Required<Pick<Vfx, 'setOptions' | 'sequence' | 'compose'>>;
 
-export function createVfx(options: VfxOptions): VfxPlayer & Required<Pick<Vfx, 'add' | 'budgetLevel'>> {
+export function createVfx(options: VfxOptions): VfxPlayer & Required<Pick<Vfx, 'add'>> {
   // JavaScript callers do not get the TypeScript check on the two required options.
   if (options?.theme?.roles == null) throw new TypeError('OpenVFX createVfx needs a theme object. With script tags use theme: OpenVFX.neon.');
   if (options.effects == null) throw new TypeError('OpenVFX createVfx needs an effects list. With script tags use effects: OpenVFX.EFFECTS.');
-  const budget = options.budget ? new Budget(options.budget) : null;
-  const sys = budget ? new BudgetedSystem(options, budget) : new System(options);
+  const sys = new System(options);
   const plays = { play: (effect: string | EffectDef, o?: PlayOptions) => sys.play(effect, o), cue: (event: string, o?: PlayOptions) => sys.cue(event, o) };
   return {
     play: (effect, o) => sys.play(effect, o),
@@ -962,8 +944,8 @@ export function createVfx(options: VfxOptions): VfxPlayer & Required<Pick<Vfx, '
     has: (effect) => sys.named(effect) !== undefined || sys.comboOf(effect) !== undefined,
     add: (defs) => sys.add(defs),
     get time() { return sys.time; },
-    get active() { return budget?.active(sys.insts) ?? sys.insts.length; },
-    get budgetLevel() { return budget?.level ?? 1; },
+    get active() { return sys.budget?.active(sys.insts) ?? sys.insts.length; },
+    get budgetLevel() { return sys.budget?.level ?? 1; },
     get look() { return sys.look; },
     get options() { return sys.options; },
   };
