@@ -1,7 +1,7 @@
 // Turns the layer specs an effect declares into small draw functions. Everything here is a pure function of the
 // run's age and seed, which is what makes effects seekable, testable and bakeable.
-import { ParticleSlots } from './budget.ts';
-import { at, clamp01, fall, lerp, maxOf, pick, TAU } from './curve.ts';
+import { ParticleSlots, spriteSchedule } from './budget.ts';
+import { at, clamp01, fall, lerp, pick, TAU } from './curve.ts';
 import type { Place, ShapeItem, TextItem } from './frame.ts';
 import { Frame } from './frame.ts';
 import { addOf, bounced, dressed, FLAT, flatFade, flatLevel, flatShape, FLIGHT, markShape, modsOf, NO_MODS, pictureMark, pictureOf, placed, SPRITE_SHAPES, uprightRot } from './part.ts';
@@ -216,17 +216,9 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
   const shape = picMark ? picMark.shape : (SPRITE_SHAPES.get(shapeName) ?? 0);
   const isGlow = !pic && shapeName === 'glow';
   const paint = compilePaint(spec.color, look);
-  const lifeMax = maxOf(spec.life);
-  const byRate = spec.rate !== undefined;
-  const period = byRate ? lifeMax : clock.loop ? clock.dur : Infinity;
+  const { particles, period, emit, window } = spriteSchedule(spec, density, clock, m.delay);
   const turns = clock.loop ? turnsOf(def, period, m.rate) : 1;
-  const wanted = byRate ? (spec.rate ?? 0) * lifeMax : (spec.count ?? 1);
-  // A count or rate of zero draws nothing, and so does a density of zero (a game or a part that asks for none);
-  // anything above zero keeps at least one particle at low density.
-  const particles = new ParticleSlots(wanted > 0 && density > 0 ? Math.max(1, Math.round(wanted * density)) : 0, clock.at + m.delay, clock.stop);
   const jitter = look.jitter;
-  const emit = byRate ? period : Math.min(spec.emit ?? 0, period);
-  const window = clock.loop ? Infinity : byRate ? clock.dur : Infinity;
   const from = spec.from ?? { shape: 'point' as const };
   // The game's gravity multiplier and wind (Styling.gravity, wind) act on every particle layer, in the effect's own axes.
   const gx = (typeof spec.gravity === 'number' ? 0 : (spec.gravity?.[0] ?? 0)) * look.gravity + look.wind;
@@ -258,7 +250,7 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
   return {
     particles,
     draw(run) {
-      const n = particles.limit;
+      const n = particles.count;
       const base = (clock.stop ? run.stopAge : 0) + clock.at;
       // The part's own clock (PartStyle.delay, speed): later by its delay, faster by its rate.
       const lt = (run.age - base - m.delay) * m.rate;
@@ -274,7 +266,8 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
       const texBefore = frame.tex;
       if (pic) frame.tex = pic;
       const finite = period !== Infinity;
-      for (let i = 0; i < n; i += 1) {
+      for (let rank = 0; rank < particles.limit; rank++) {
+        const i = particles.index(rank, run.seed, index);
         const bi = emit > 0 ? (emit * (i + hash01(run.seed, index, i, 7919))) / n : 0;
         let k = 0;
         let age = lt - bi;

@@ -1,8 +1,10 @@
 // Per-player limits. The player keeps its clocks, draw order and handles; only the number of marks an emitter
 // may draw changes. In particular, a quality change never rebuilds an effect or replays a running simulation.
+import { maxOf } from './curve.ts';
 import type { Frame } from './frame.ts';
 import { MARK_FLOATS, RIBBON_FLOATS } from './glsl.ts';
-import type { VfxOptions } from './types.ts';
+import { hash } from './rng.ts';
+import type { SpritesSpec, VfxOptions } from './types.ts';
 
 /** One emitter's normal and current capacity. A custom simulation has no declared count. */
 export class ParticleSlots {
@@ -18,6 +20,35 @@ export class ParticleSlots {
     this.onStop = onStop;
     this.count = this.limit = count;
   }
+  private order?: number[];
+  private swaps?: Map<number, number>;
+
+  /** A lazy seeded shuffle. Take the same prefix at every age and limit, with no collisions or count-sized
+   * allocation for a large burst. At full density keep the original draw order, including for alpha blending. */
+  index(rank: number, seed: number, layer: number): number {
+    if (this.limit >= this.count) return rank;
+    const order = this.order ??= [];
+    if (rank < order.length) return order[rank]!;
+    const swaps = this.swaps ??= new Map();
+    const pick = rank + hash(seed, layer, rank, 0x51ed) % (this.count - rank);
+    const i = swaps.get(pick) ?? pick;
+    swaps.set(pick, swaps.get(rank) ?? rank);
+    swaps.delete(rank);
+    order.push(i);
+    return i;
+  }
+}
+
+/** The full emission schedule is independent of the number of slots available this frame. */
+export function spriteSchedule(spec: SpritesSpec, density: number, clock: { at: number; stop: boolean; loop: boolean; dur: number }, delay: number) {
+  const byRate = spec.rate !== undefined;
+  const period = byRate ? maxOf(spec.life) : clock.loop ? clock.dur : Infinity;
+  const wanted = byRate ? (spec.rate ?? 0) * period : (spec.count ?? 1);
+  const count = wanted > 0 && density > 0 ? Math.max(1, Math.round(wanted * density)) : 0;
+  const particles = new ParticleSlots(count, clock.at + delay, clock.stop);
+  const emit = byRate ? period : Math.min(spec.emit ?? 0, period);
+  const window = !clock.loop && byRate ? clock.dur : Infinity;
+  return { particles, period, emit, window };
 }
 
 interface Play {

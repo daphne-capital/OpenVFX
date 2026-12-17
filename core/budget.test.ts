@@ -152,6 +152,29 @@ test('sim output, blend wrappers and a shape replaced by a mark obey the same ca
   }
 });
 
+test('thinning a blizzard from 1 to 0.5 and back preserves every retained particle at the same age', (t) => {
+  const v = createVfx({ theme: neon, effects: [blizzard], budget: { frameMs: 20 } });
+  v.play(blizzard, { seed: 9 });
+  const snapshot = () => {
+    v.setTime(2);
+    const f = v.frame();
+    const marks = new Set<string>();
+    for (let i = 0; i < f.markCount; i++) marks.add(f.marks.subarray(i * MARK_FLOATS, (i + 1) * MARK_FLOATS).join(','));
+    return marks;
+  };
+  const full = snapshot();
+  for (let i = 0; i < 12; i++) v.update(0.03);
+  assert.equal(v.budgetLevel, 0.5);
+  const half = snapshot();
+  assert.ok(half.size > 0 && half.size < full.size);
+  const shared = [...half].filter((p) => full.has(p)).length;
+  t.diagnostic(`${shared}/${half.size} retained marks identical to full frame (${full.size})`);
+  assert.equal(shared, half.size);
+  for (let i = 0; i < 120; i++) v.update(0.01);
+  assert.equal(v.budgetLevel, 1);
+  assert.deepEqual(snapshot(), full);
+});
+
 test('adaptive level scales running and new plays, not the game density; recovery needs sustained headroom', () => {
   const v = player({ frameMs: 20 });
   const step = (n: number, ms: number) => { for (let i = 0; i < n; i++) v.update(ms / 1000); };
