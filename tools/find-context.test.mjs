@@ -113,6 +113,7 @@ test('a standalone registry carries grades even without the source records', asy
 test('a grade alone changes revision; the optional file is repaired, pinned and pruned with it', async (t) => {
   const { root, read, write, cli, src } = fixture(t);
   const first = await buildKeywords({ root });
+  const unprofiled = await cli();
   const path = `fit/${first.revision}.json`;
   const disk = join(root, 'registry', KEYWORD_DIR, path);
   assert.deepEqual(read(path), { 'glow.a': { view: { top: 'n', side: 'y' }, themes: { neon: 'y', toon: 'c', pixel: 'n' } } });
@@ -124,6 +125,8 @@ test('a grade alone changes revision; the optional file is repaired, pinned and 
   const second = await buildKeywords({ root });
   assert.notEqual(first.revision, second.revision);
   assert.equal((await cli('--view', 'top')).matches[0].effect, 'glow.a');
+  assert.equal(unprofiled.revision, first.revision);
+  assert.deepEqual(await cli('--revision', first.revision), unprofiled);
   assert.equal((await cli('--view', 'top', '--revision', first.revision)).matches[0].effect, 'glow.b');
   await buildKeywords({ root, keep: 1 });
   assert.equal(existsSync(disk), false);
