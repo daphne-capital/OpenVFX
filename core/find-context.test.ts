@@ -32,9 +32,28 @@ describe('context search', () => {
     assert.deepEqual(ids(ordinary), ['glow.a', 'glow.b', 'glow.c', 'glow.d']);
     assert.deepEqual(ids(profiled), ['glow.c', 'glow.b', 'glow.d', 'glow.a']);
     for (const { profile, ...m } of profiled) assert.deepEqual(m, ordinary.find((r) => r.id === m.id));
-    assert.deepEqual(ids(await both('glow', { profile: { view: 'side', quality: 'low', size: 8, backdrop: 'auto' } })), ids(ordinary));
+    const neutral = { view: 'side', quality: 'low', backdrop: 'auto' } as const;
+    assert.deepEqual(ids(await both('glow', { profile: { ...neutral, size: 12 } })), ids(ordinary));
+    assert.deepEqual(ids(await both('glow', { profile: { ...neutral, size: 8 } })), ['glow.a', 'glow.c', 'glow.d', 'glow.b']);
+    const ungraded = rows.map((r) => ({ ...r, fit: { ...r.fit, size: undefined } }));
+    assert.deepEqual(ids(await both('glow', { profile: { ...neutral, size: 8 } }, ungraded)), ids(ordinary));
     assert.equal((await both('other', { profile: { view: 'top' } }))[0]?.kind, 'kind');
     assert.equal((await both('glow', { profile: { view: 'top' } }, rows.slice(0, 1)))[0]?.effect, 'glow.a');
+  });
+
+  test('pixel sizes use the profile thresholds and keep the original size on the match', async () => {
+    const data = [
+      { id: 'glow.a', title: 'Glow', fit: { size: { tiny: 'n' } } },
+      { id: 'glow.b', title: 'Glow', fit: { size: { huge: 'n' } } },
+      { id: 'glow.c', title: 'Glow' },
+    ] satisfies FindRow[];
+    for (const size of ['tiny', 0, 8, 11.99, 12, 32, 80, 159.99, 160, 320, 'huge', -1, Infinity, NaN] as const) {
+      const matches = await both('glow', { profile: { size } }, data);
+      const expected = ['tiny', 0, 8, 11.99].includes(size) ? ['glow.b', 'glow.c', 'glow.a']
+        : ['huge', 160, 320].includes(size) ? ['glow.a', 'glow.c', 'glow.b'] : ['glow.a', 'glow.b', 'glow.c'];
+      assert.deepEqual(ids(matches), expected, String(size));
+      assert.equal(matches[0]?.profile?.size, size);
+    }
   });
 
   test('an ungraded answer beyond the first page batch can win even at limit one', async () => {

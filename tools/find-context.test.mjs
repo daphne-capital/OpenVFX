@@ -157,6 +157,8 @@ test('screen-only axes are absent and neutral; relative grades do not inherit th
     assert.deepEqual(await order('--view', 'top', '--size', 'huge'), ids);
     assert.deepEqual(await order('--backdrop', 'dark'), [ids[1], ids[2], ids[0]]);
     assert.deepEqual(await order('--size', 'tiny'), [ids[1], ids[2], ids[0]]);
+    assert.deepEqual(await order('--size', '8'), [ids[1], ids[2], ids[0]]);
+    assert.deepEqual(await order('--size', '12'), ids);
   };
   await check();
   const { revision, warnings } = await buildKeywords({ root });

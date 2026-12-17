@@ -44,8 +44,10 @@ node vfx.mjs find "dust puff" --profile '{"view":"top","look":"real","backdrop":
 ```
 
 Individual flags override JSON. Search checks the grades for the fields you name: `view` (`side`, `top`, `iso`,
-`3d`), `look` (`game`, `real`), `backdrop` (`dark`, `light`) and `size` (`tiny`, `huge`). `backdrop: 'auto'`,
-other sizes (including pixel counts), `ambient` and `quality` pass through to the host without a ranking penalty.
+`3d`), `look` (`game`, `real`), `backdrop` (`dark`, `light`) and `size` (`tiny`, `huge`). A numeric `size` is
+on-screen pixels per effect unit. Below 12 px (for example, `--size 8`) search uses `tiny`; at 160 px or above
+it uses `huge`. Sizes from 12 up to but not including 160 px, `small`, `normal`, `large`, `backdrop: 'auto'`,
+`ambient` and `quality` carry no ranking penalty. The host receives the original size.
 The theme to check and play is the explicit `theme` option, then `profile.theme`, then a theme in the words,
 then the link's own theme. Use `{ profile: {} }` to check just the theme in the words or link. **Without a
 profile**, even a theme word keeps the original order and there is no extra request.

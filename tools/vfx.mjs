@@ -896,7 +896,9 @@ function withProfile(m, o) {
   return m;
 }
 function fitFactor(m, fit, profile) {
-  const { view, look, backdrop, size } = profile;
+  const { view, look, backdrop } = profile;
+  const px = profile.size;
+  const size = typeof px !== "number" ? px : !Number.isFinite(px) || px < 0 ? void 0 : px < 12 ? "tiny" : px >= 160 ? "huge" : void 0;
   let factor = 1;
   for (const { effect, options } of m.steps) {
     const f = fit[effect];

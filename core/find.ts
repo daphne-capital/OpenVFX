@@ -758,7 +758,11 @@ function withProfile(m: Match, o: FindOptions): Match {
 // A fit grade describes playback, not what the words mean. Keep the original p and q. Use the worst applicable
 // grade once, including both steps of a pair: several minor reservations never add up to a hard mismatch.
 function fitFactor(m: Match, fit: FitTable, profile: SearchProfile): number {
-  const { view, look, backdrop, size } = profile;
+  const { view, look, backdrop } = profile;
+  // Match sizeClass in core/profile.ts. Only the extremes have grades; the standalone CLI embeds this file alone.
+  const px = profile.size;
+  const size = typeof px !== 'number' ? px : !Number.isFinite(px) || px < 0 ? undefined
+    : px < 12 ? 'tiny' : px >= 160 ? 'huge' : undefined;
   let factor = 1;
   for (const { effect, options } of m.steps) {
     const f = fit[effect];
