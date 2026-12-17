@@ -22,5 +22,119 @@
   "at": "2026-12-17T00:07:18.057Z",
   "passes": 1,
   "note": "light veil, drifting droplets, beads and glints remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "floating ink droplets",
+        "black drops in sunbeam",
+        "weightless dark liquid drops",
+        "glossy black beads floating",
+        "light shaft ink droplets",
+        "drifting black liquid",
+        "slanted beam dark drops"
+      ],
+      "c": [
+        "anti gravity ink drops",
+        "oil droplets floating",
+        "dark orbs in lightbeam",
+        "floating tar drops",
+        "eerie floating droplets",
+        "god rays dark particles",
+        "suspended ink blotches",
+        "light rays floating beads",
+        "zero gravity liquid drops",
+        "black bubbles in beam",
+        "surreal floating droplets"
+      ],
+      "l": [
+        "dreamscape ambience",
+        "eerie room atmosphere",
+        "haunted chamber particles",
+        "quiet surreal background",
+        "corrupted light shaft",
+        "void ambient loop",
+        "psychedelic float",
+        "mystery scene overlay",
+        "moody dust motes",
+        "otherworldly room"
+      ]
+    },
+    "zh": {
+      "e": [
+        "光束黑色水滴",
+        "漂浮黑墨滴",
+        "光柱悬浮黑珠"
+      ],
+      "c": [
+        "失重黑液滴",
+        "斜射光线墨珠",
+        "幽暗漂浮液滴"
+      ],
+      "l": [
+        "梦境氛围粒子",
+        "诡异房间环境"
+      ]
+    },
+    "variants": {
+      "goldenSunbeam": {
+        "e": [
+          "golden sunbeam ink droplets",
+          "afternoon light black drops"
+        ],
+        "c": [
+          "warm shafts rising ink",
+          "amber rays dark beads",
+          "sunlit rising ink drops"
+        ]
+      },
+      "crimsonInk": {
+        "e": [
+          "sinking crimson ink drops",
+          "red droplets in rose light"
+        ],
+        "c": [
+          "falling blood red drops",
+          "heavy crimson liquid fall",
+          "wine light dark red drops"
+        ]
+      },
+      "moonlit": {
+        "e": [
+          "moonlit rising obsidian beads",
+          "silver blue beam dark drops"
+        ],
+        "c": [
+          "steep moonlight black droplets",
+          "cool nocturnal floating beads",
+          "sparse moonbeam ink drops"
+        ]
+      },
+      "voidFall": {
+        "e": [
+          "falling black droplets beam",
+          "vertical shaft sinking ink"
+        ],
+        "c": [
+          "brisk dark liquid fall",
+          "narrow beam black rain",
+          "heavy void drop stream"
+        ]
+      },
+      "bareSwarm": {
+        "e": [
+          "floating black droplets overlay",
+          "weightless ink swarm"
+        ],
+        "c": [
+          "beamless dark drops",
+          "free drifting black beads",
+          "isolated floating ink drops"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-17T00:19:11.475Z",
+    "src": "75cd834acc8891f5849c5faa2974f8f8655d09c957ee2f6afe5af7b0b915e534"
+  }
 }
