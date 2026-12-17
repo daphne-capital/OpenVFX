@@ -11,9 +11,21 @@ export interface Plays {
 }
 
 /** What a step takes from the shared options unless it gives its own: where it is, what it follows, what it draws from. */
-const PLACING = ['x', 'y', 'z', 'rotation', 'direction', 'target', 'element', 'seed', 'text', 'follow', 'surface', 'surfaceNormal'] as const;
+const PLACING = ['x', 'y', 'z', 'rotation', 'direction', 'target', 'element', 'seed', 'text', 'follow', 'surfaceNormal'] as const;
 const DEAD: Handle = { id: 0, alive: false, stop() {}, kill() {}, moveTo() {}, aim() {}, set() {}, style() {} };
 const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+
+// Only the player knows whether an id, cue or nested combo resolves to a contact. Pass one
+// claim through those lookups and later sequence steps without changing the caller's options.
+const CONTACT = Symbol('shared surface');
+type ContactOptions = PlayOptions & { [CONTACT]?: { used: boolean } };
+export function claimSurface(o: ContactOptions): boolean {
+  const contact = o[CONTACT];
+  if (!contact) return true;
+  if (contact.used) return false;
+  contact.used = true;
+  return true;
+}
 
 /** One handle for every effect of a chain or a group: what it is told goes to those playing and to those still to come. */
 export class Group implements Handle {
@@ -24,6 +36,7 @@ export class Group implements Handle {
   waiting = 0;
   /** stop() or kill() was called: nothing more starts. */
   off = false;
+  private contact?: { used: boolean };
   private changes: Styling | null = null;
   private place: [number, number, number] | null = null;
   private aimed: [number, number, number] | null = null;
@@ -71,9 +84,13 @@ export class Group implements Handle {
    * Play one step: the shared options under its own, with whatever the group was told since it began. `lead`: seconds
    * to wait before it starts, added to its own delay (null leaves its delay as the styles give it).
    */
-  start(vfx: Plays, step: Step, shared: Styling & PlayOptions, lead: number | null, on: { end(): void; signal?(name: string): void }): Handle {
+  start(vfx: Plays, step: Step, shared: ContactOptions, lead: number | null, on: { end(): void; signal?(name: string): void }): Handle {
     const { effect, event, after: _after, ...own } = step;
-    let o: PlayOptions = { ...own, shared };
+    let o: ContactOptions = { ...own, shared };
+    if (own.surface === undefined && shared.surface !== undefined) {
+      o.surface = shared.surface;
+      o[CONTACT] = shared[CONTACT] ?? (this.contact ??= { used: false });
+    }
     for (const key of PLACING) {
       if (o[key] === undefined && shared[key] !== undefined) (o as Record<string, unknown>)[key] = shared[key];
     }

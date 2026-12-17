@@ -237,7 +237,11 @@ step starts when the one before it has finished, or as its `after` says: the nam
 delay, so the handle reaches it straight away). `fx.compose(steps, shared)` plays them all at
 once, as one. Each step names an `effect` (or a game `event`) and takes any play option of its own; `shared` is laid
 under every step's options, and gives each step its place (`x`, `y`, `z`, `rotation`, `direction`, `target`,
-`element`, `seed`, `text`, `follow`, `surface`, `surfaceNormal`) when the step does not give its own.
+`element`, `seed`, `text`, `follow`, `surfaceNormal`) when the step does not give its own.
+
+In a composition, sequence or combo, a shared `surface` applies only to the first contact the player starts
+that has no `surface` of its own. Non-contact steps do not use it up. Give steps their own `surface` for
+separate reactions. If a contact is already the material effect, it plays once, without a second copy.
 
 The handle that comes back restyles, moves, stops and kills every step, the steps still to come included.
 `shared.onEnd` is called when the last step has finished by itself: in a sequence, the last step in the list, so with

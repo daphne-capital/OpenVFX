@@ -1,5 +1,5 @@
 // The player: start effects by id or by game event, advance or seek the clock, and get a frame of draw data.
-import { compose, Groups, sequence } from './compose.ts';
+import { claimSurface, compose, Groups, sequence } from './compose.ts';
 import { clamp01, ease } from './curve.ts';
 import { effectsById, MAX_FADE } from './define.ts';
 import { paintSlots } from './describe.ts';
@@ -605,7 +605,7 @@ class System {
     }
     if (o.surface !== undefined) {
       const reaction = reactionFor(def, o.surface);
-      if (reaction) {
+      if (reaction && claimSurface(o)) {
         const companion = this.named(reaction.effect);
         if (def.id === reaction.effect || companion?.id === def.id) return this.single(def, o, extra);
         if (companion) {

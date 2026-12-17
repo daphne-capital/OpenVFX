@@ -140,6 +140,34 @@ test('playing the material effect itself never adds a second copy', () => {
   }
 });
 
+test('a shared surface belongs to the first contact, including in nested combos and timed sequences', () => {
+  const lead = { ...blank, category: 'heal', events: ['heal'] };
+  const steps = [{ effect: lead }, { event: 'strike', x: 10, after: 0 }, { effect: blank, x: 80, after: 0 }];
+  for (const mode of ['compose', 'sequence', 'combo'] as const) {
+    const fx = player({
+      events: { strike: { effect: blank.id }, pair: { effect: 'pair', surface: 'water' } },
+      effects: [blank, splash],
+      combos: { pair: { steps: [{ effect: 'inner' }, steps[2]!] }, inner: { steps: steps.slice(0, 2) } },
+    });
+    if (mode === 'combo') fx.cue('pair');
+    else fx[mode](steps, { surface: 'water' });
+    assert.equal(fx.active, 4, mode);
+    fx.update(0.1);
+    assert.equal(fx.frame().items.find((item) => item.kind === 'shape')?.pos[0], 10, mode);
+  }
+});
+
+test('a sequence remembers a shared contact after it ends; explicit step surfaces are independent', () => {
+  const fx = player();
+  fx.sequence([{ effect: hit }, { effect: hit }], { surface: 'stone' });
+  assert.equal(fx.active, 2);
+  fx.update(0.8);
+  assert.equal(fx.active, 1);
+  fx.clear();
+  fx.compose([{ effect: hit, surface: 'metal' }, { effect: hit }, { effect: hit }], { surface: 'water' });
+  assert.equal(fx.active, 5);
+});
+
 test('contact categories and events work by definition, even when the game gives the cue a different name', () => {
   for (const category of ['impact', 'footstep', 'explosion']) {
     const fx = player();
