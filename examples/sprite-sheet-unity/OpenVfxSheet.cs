@@ -1,12 +1,13 @@
 using System;
 using UnityEngine;
 
-// Assign the sheet JSON and its straight-alpha PNG pages in the Inspector.
+// Assign straight pages for default/normal sheets, or add pages and the additive material for add.
 [RequireComponent(typeof(SpriteRenderer))]
 public sealed class OpenVfxSheet : MonoBehaviour
 {
     public TextAsset sheetJson;
     public Texture2D[] atlasPages;
+    public Material additiveMaterial;
     public Light pointLight; // Optional child, not the sprite's own transform.
     [Min(0)] public float lightGain = 1;
     public bool autoplay = true;
@@ -30,12 +31,13 @@ public sealed class OpenVfxSheet : MonoBehaviour
     [Serializable] class Pivot { public float x, y; }
     [Serializable] class Page { public string image; public int width, height; }
     [Serializable] class Atlas { public Page[] pages; }
-    [Serializable] class Images { public Atlas straight; }
+    [Serializable] class Split { public Atlas add; }
+    [Serializable] class Images { public Atlas straight; public Split split; }
     [Serializable] class Section { public int from, count; }
     [Serializable] class Sections { public Section loop; }
     [Serializable] class Sheet
     {
-        public string format;
+        public string format, blend, recommended;
         public int version;
         public bool bakeable;
         public float pixelsPerUnit;
@@ -71,7 +73,24 @@ public sealed class OpenVfxSheet : MonoBehaviour
             Debug.LogError("Assign a bakeable OpenVFX v1 sheet (not the atlas JSON).", this);
             return;
         }
-        var pages = data.images.straight.pages;
+        bool additive = data.blend == "add";
+        bool normal = string.IsNullOrEmpty(data.blend) || data.blend == "normal";
+        if (!(additive && data.recommended == "split") &&
+            !(normal && (data.recommended == "premultiplied" || data.recommended == "straight")))
+        {
+            Debug.LogError($"Unsupported sheet blend/recommendation: {data.blend} / {data.recommended}", this);
+            return;
+        }
+        if (additive)
+        {
+            if (additiveMaterial == null || additiveMaterial.shader.name != "OpenVFX/Sheet Add" || !additiveMaterial.shader.isSupported)
+            {
+                Debug.LogError("Assign a supported OpenVFX/Sheet Add material for this additive sheet.", this);
+                return;
+            }
+            display.sharedMaterial = additiveMaterial;
+        }
+        var pages = additive ? data.images.split.add.pages : data.images.straight.pages;
         for (int i = 0; i < pages.Length; i++)
         {
             var page = pages[i];

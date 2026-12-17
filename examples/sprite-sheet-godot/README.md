@@ -12,6 +12,11 @@ This example uses only built-in nodes. It has not been run in Godot.
    TexturePacker JSON. Position the node at the effect origin. For a different size, scale it uniformly by
    your pixels per effect unit divided by the sheet's `pixelsPerUnit`.
 
+Default and `normal` sheets use Premult Alpha. For `blend: "add"` (`recommended: "split"`), copy the
+`*.add*.png` pages listed in `images.split.add.pages` **instead**. The script draws that opaque layer with Add;
+the normal layer is empty. It reports an error and stops for `multiply`, `screen` or an unsupported blend and
+recommendation pair.
+
 Autoplay starts on ready. To catch events at time zero from a parent, turn it off and connect before `play()`:
 
 ```gdscript

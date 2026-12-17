@@ -23,8 +23,16 @@ func _ready() -> void:
 	if not data is Dictionary or data.get("format") != "openvfx-sheet" or data.get("version") != 1 or not data.get("bakeable"):
 		push_error("Choose a bakeable OpenVFX v1 sheet: " + sheet_path)
 		return
+	var mode: String = data.get("blend", "normal")
+	var recommended: String = data.get("recommended", "")
+	var additive := mode == "add"
+	if not ((additive and recommended == "split") or (mode == "normal" and recommended in ["premultiplied", "straight"])):
+		push_error("Unsupported sheet blend/recommendation: %s / %s" % [mode, recommended])
+		return
+	# The split add page is opaque RGB; its normal partner is empty for a whole-effect add.
+	var atlas: Dictionary = data.images.split.add if additive else data.images.premultiplied
 	var pages: Array[Texture2D] = []
-	for page in data.images.premultiplied.pages:
+	for page in atlas.pages:
 		var path := sheet_path.get_base_dir().path_join(page.image)
 		var texture := load(path) as Texture2D
 		if not texture or texture.get_size() != Vector2(page.width, page.height):
@@ -44,7 +52,7 @@ func _ready() -> void:
 	_sprite.centered = false
 	_sprite.offset = -Vector2(data.pivot.x, data.pivot.y)
 	var blend := CanvasItemMaterial.new()
-	blend.blend_mode = CanvasItemMaterial.BLEND_MODE_PREMULT_ALPHA
+	blend.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD if additive else CanvasItemMaterial.BLEND_MODE_PREMULT_ALPHA
 	blend.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	_sprite.material = blend
 	_sprite.hide()

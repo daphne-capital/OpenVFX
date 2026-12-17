@@ -490,6 +490,9 @@ one light from the brightest active sample. Listen before starting playback to c
 - [Unity component and setup](../examples/sprite-sheet-unity/README.md): `OpenVfxSheet` uses `SpriteRenderer`
   with the straight-alpha pages and an optional child point `Light`. Subscribe to `SheetEventFired` and `Finished`.
 
+For whole-effect `add`, both examples use the split add pages instead; follow the setup in each README.
+Both reject `multiply` and `screen` sheets rather than playing them with a normal blend.
+
 For `loop`, `sustained` and `reactive` sheets, the examples play the intro once if present and repeat the loop.
 Call `release()` (Godot) or `Release()` (Unity) to finish the current pass and play the outro. Releasing in the
 intro finishes that section and goes directly to the outro. A one-shot needs no release.

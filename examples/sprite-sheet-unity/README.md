@@ -1,7 +1,7 @@
 # Baked sheets in Unity
 
-This example uses `SpriteRenderer`, `JsonUtility` and an optional built-in `Light`. It needs no packages or
-custom shader. It has not been compiled or run in Unity.
+This example uses `SpriteRenderer`, `JsonUtility` and an optional built-in `Light`. Only additive sheets
+need the included Built-in Render Pipeline shader. It has not been compiled or run in Unity.
 
 1. From the library checkout, run `node tools/bake.mjs portal.swirl --lights`.
 2. Copy `OpenVfxSheet.cs`, `portal.swirl.neon.json` and its `*.straight*.png` pages into `Assets`. The files are
@@ -13,6 +13,13 @@ custom shader. It has not been compiled or run in Unity.
 4. Optionally assign a **child** Point Light to **Point Light**. Its local Z is the offset from the sprite plane.
    Use a scene with lit surfaces and a renderer that supports 3D lights. This is not a URP `Light2D`. The brightest
    active sample drives the light, scaled by **Light Gain**. Scale the parent uniformly.
+
+Default and `normal` sheets use the default sprite material and straight pages. For `blend: "add"`
+(`recommended: "split"`), assign the `*.add*.png` pages in `images.split.add.pages` order **instead**. Copy
+`OpenVfxSheetAdd.shader` into `Assets`, create a material with **OpenVFX/Sheet Add**, and assign it to
+**Additive Material**. It adds the opaque RGB layer with `Blend One One`; the normal layer is empty. The player
+logs an error and stops for a missing or unsupported additive material, `multiply`, `screen` or an unsupported
+blend and recommendation pair.
 
 For manual playback, disable **Autoplay** and use this from a controller with a reference to the component:
 
