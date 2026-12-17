@@ -69,6 +69,9 @@ export interface TextItem extends Standing, Styled {
 export type DrawItem = MarksItem | RibbonItem | ShapeItem | TextItem;
 export interface LightItem { x: number; y: number; z: number; r: number; g: number; b: number; intensity: number; radius: number }
 
+/** Per-play motion preference for hosts that need it. Keep the shared and baked light records plain. */
+export const reducedLights = new WeakSet<LightItem>();
+
 /** Where an effect layer sits in the host: origin, scale, the plane positions map onto and the plane marks face. */
 export class Place {
   ox = 0; oy = 0; oz = 0; s = 1;

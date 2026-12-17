@@ -37,7 +37,7 @@ the game calls every frame, and what does not work. Every host file starts with 
 | Game | Host file | Positions | y | Each frame | Warps | Lights |
 | --- | --- | --- | --- | --- | --- | --- |
 | Web game, effects on their own canvas | `hosts/canvas.ts` | Canvas CSS pixels, 48 per unit | down | `host.start()` does it | Only with `scene` | No |
-| Canvas 2D game | `hosts/canvas2d.ts` | The context's current coordinates | down | `fx.update(dt)`, `bridge.draw(ctx, fx)` | Yes | No |
+| Canvas 2D game | `hosts/canvas2d.ts` | The context's current coordinates | down | `fx.update(dt)`, `bridge.draw(ctx, fx)` | Yes | [Opt in on player and bridge](#lighting-a-canvas-2d-game) |
 | three.js game | `hosts/three.ts` | World units, 1 per unit | up | `fx.update(dt)` | No | With `lights: true` |
 | Any canvas game, from above | `hosts/overlay.ts` | Game world through a 2D camera, 48 per unit | down | `setCamera`, `update(dt)`, `render()` | No | No |
 | Phaser 3 or 4 | `hosts/phaser.ts` | Game world, like the sprites | down | Nothing: Phaser's loop drives it | No | No |
@@ -458,8 +458,34 @@ function frame(dt: number): void {              // dt in seconds, from the game'
 }
 ```
 
-Warps work: on frames that hold one, the bridge copies what the canvas shows at that moment. Lights are not shown.
+On a frame with a warp, the WebGL2 bridge copies what the canvas shows at that moment.
 A worked example: [examples/canvas2d-page/](../examples/canvas2d-page/).
+
+### Lighting a Canvas 2D game
+
+Lighting is off by default. Ask the player to collect lights and the bridge to draw them. Keep the same frame
+loop as above: draw the world first, then the effects, then the HUD.
+
+```ts
+const fx = createVfx({ theme: neon, effects: EFFECTS, unit: 48, yDown: true, lights: true, sceneImage: true });
+const bridge = createCanvas2dBridge({ lights: { bloom: 0.65, relight: 1 } });
+fx.play('lightning.strike', { x: 200, y: 280 });
+```
+
+`lights: true` on the bridge uses the two amounts shown. Both run from 0 (off) to 1 on WebGL2 and on the
+Canvas 2D fallback. The bridge follows the position, colour, reach and changing brightness of each effect's
+lights. An effect without lights casts none. Pass `light: 0` on a play to turn its lights off.
+
+- **Bloom** softens the bright parts of local effects into a halo, visible even over black. The bridge works at
+  a quarter of the width and height. It leaves the game picture and full-screen flashes out of the blur.
+- **Relight** brightens the surface under a light. Black stays black, the gain is at most about 1.8 times, and
+  overlapping lights take the strongest value per colour channel instead of adding up. Both paths taper the
+  gain near white. Halos can differ because the fallback approximates shader shapes and blur. WebGL2 uploads the game
+  picture once on these frames, sharing it with warps. Without `sceneImage: true`, or if the fixed-size target
+  differs from the size of the game canvas, only bloom runs.
+
+Reduced motion turns off the extra lighting. With the default `flashSafe` setting, lights that cover a large
+part of the screen are dimmed together. The player's limit on full-screen flashes still applies.
 
 ## three.js
 

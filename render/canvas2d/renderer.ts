@@ -1,10 +1,10 @@
 // Canvas 2D fallback for games where the bridge cannot acquire WebGL2. The player still owns timing,
 // placement and styling. This renderer reads the same Frame as the shader renderers.
-import { PICTURE_MARK } from '../../core/frame.ts';
-import type { ClipArea, DrawItem, Frame, ShapeItem } from '../../core/frame.ts';
+import { PICTURE_MARK, reducedLights } from '../../core/frame.ts';
+import type { ClipArea, DrawItem, Frame, LightItem, ShapeItem } from '../../core/frame.ts';
 import { MARK_FLOATS, pictureSize, RIBBON_FLOATS } from '../../core/glsl.ts';
 import { MARK_SHAPES } from '../../core/types.ts';
-import type { Picture } from '../../core/types.ts';
+import type { Picture, VfxOptions } from '../../core/types.ts';
 
 type Ctx = CanvasRenderingContext2D;
 const TAU = 2 * Math.PI;
@@ -44,16 +44,16 @@ function paint(ctx: Ctx, outline: number, ink: string): void {
 }
 
 /** Marks are in a unit square, with the same right and up vectors the player supplied to WebGL. */
-function mark(ctx: Ctx, m: Float32Array, i: number, ink: string): void {
+function mark(ctx: Ctx, m: Float32Array, i: number, ink: string, shade: typeof colour): void {
   const r = 0.86;
   const name = MARK_SHAPES[m[i + 3]!];
   ctx.beginPath();
   switch (name) {
     case 'glow': {
       const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
-      g.addColorStop(0, colour(m, i + 12));
-      g.addColorStop(0.5, colour(m, i + 12, 0.25));
-      g.addColorStop(1, colour(m, i + 12, 0));
+      g.addColorStop(0, shade(m, i + 12));
+      g.addColorStop(0.5, shade(m, i + 12, 0.25));
+      g.addColorStop(1, shade(m, i + 12, 0));
       ctx.fillStyle = g;
       ctx.fillRect(-1, -1, 2, 2);
       return;
@@ -90,8 +90,8 @@ function mark(ctx: Ctx, m: Float32Array, i: number, ink: string): void {
       const soft = unit(m[i + 7]!);
       if (soft > 0) {
         const g = ctx.createRadialGradient(0, 0, r * (1 - soft), 0, 0, r);
-        g.addColorStop(0, colour(m, i + 12));
-        g.addColorStop(1, colour(m, i + 12, 0));
+        g.addColorStop(0, shade(m, i + 12));
+        g.addColorStop(1, shade(m, i + 12, 0));
         ctx.fillStyle = g;
       }
       circle(ctx, r);
@@ -194,15 +194,14 @@ function screen(ctx: Ctx, item: ShapeItem): boolean {
   }
 }
 
-function shape(ctx: Ctx, item: ShapeItem, outline: number, ink: string): boolean {
+function shape(ctx: Ctx, item: ShapeItem, outline: number, ink: string, shade: typeof colour): boolean {
   if (item.def.warp) return false;
-  ctx.globalAlpha = unit(item.t[3]);
   if (item.screen) return screen(ctx, item);
   const { u, v, pos, p, c } = item;
   ctx.transform(u[0], u[1], v[0], v[1], pos[0], pos[1]);
   ctx.beginPath();
   const radius = Math.max(0, p[0]!);
-  ctx.fillStyle = colour(c);
+  ctx.fillStyle = shade(c);
   switch (item.def.name) {
     case 'ring':
     case 'solid-ring':
@@ -220,9 +219,9 @@ function shape(ctx: Ctx, item: ShapeItem, outline: number, ink: string): boolean
       // Arbitrary GLSL cannot run in a 2D context. Keep a local cue at its authored place, size and age.
       const glow = item.def.name === 'glow';
       const g = ctx.createRadialGradient(0, 0, 0, 0, 0, glow ? radius : 1);
-      g.addColorStop(0, colour(c, glow ? 4 : 0, glow ? 1 : 0.6));
-      g.addColorStop(0.5, colour(c, 0, glow ? 0.5 ** p[1]! : 0.14));
-      g.addColorStop(1, colour(c, 0, 0));
+      g.addColorStop(0, shade(c, glow ? 4 : 0, glow ? 1 : 0.6));
+      g.addColorStop(0.5, shade(c, 0, glow ? 0.5 ** p[1]! : 0.14));
+      g.addColorStop(1, shade(c, 0, 0));
       ctx.fillStyle = g;
       ctx.fillRect(-1, -1, 2, 2);
       return true;
@@ -296,13 +295,33 @@ function mask(ctx: Ctx, clip: ClipArea): void {
 
 /** Draw into the bridge's private canvas. Allocate extra surfaces only for a tint or a soft or picture clip. */
 export function createCanvas2dRenderer(canvas: HTMLCanvasElement) {
+  return canvasRenderer(canvas, false);
+}
+
+function canvasRenderer(canvas: HTMLCanvasElement, bloom: boolean) {
   const target = context(canvas);
   let tint: Ctx | undefined;
   let layer: Ctx | undefined;
   let alpha: Ctx | undefined;
 
+  // For bloom, threshold each local paint in a second small draw instead of reading back the
+  // composited effects image. Ordinary draws keep their original paint.
+  const pixel = bloom ? new Uint8ClampedArray(4) : null;
+  let coverage = 1;
+  const shade: typeof colour = pixel ? (c, i = 0, alpha = 1) => {
+    pixel[0] = 255 * c[i]!; pixel[1] = 255 * c[i + 1]!; pixel[2] = 255 * c[i + 2]!;
+    pixel[3] = 255 * coverage * unit(alpha);
+    bright(null, pixel);
+    return `rgba(${pixel[0]},${pixel[1]},${pixel[2]},${pixel[3]! / 255})`;
+  } : colour;
+  function opacity(ctx: Ctx, alpha: number) {
+    if (bloom) coverage = unit(alpha);
+    else ctx.globalAlpha = unit(alpha);
+  }
+
   function drawItem(ctx: Ctx, frame: Frame, item: DrawItem): number {
-    const ink = colour(item.art?.ink ?? frame.ink);
+    if (bloom) coverage = 1;
+    const ink = bloom ? 'transparent' : colour(item.art?.ink ?? frame.ink);
     const blend = (add: number) => item.blend ?? (add >= 0.5 ? 'lighter' : 'source-over');
     switch (item.kind) {
       case 'marks': {
@@ -314,17 +333,27 @@ export function createCanvas2dRenderer(canvas: HTMLCanvasElement) {
           const sign = image ? -1 : 1;
           ctx.save();
           ctx.transform(m[i + 4]!, m[i + 5]!, sign * m[i + 8]!, sign * m[i + 9]!, m[i]!, m[i + 1]!);
-          ctx.globalAlpha = unit(m[i + 15]!);
+          opacity(ctx, m[i + 15]!);
           ctx.globalCompositeOperation = blend(m[i + 16]!);
-          ctx.fillStyle = colour(m, i + 12);
+          ctx.fillStyle = shade(m, i + 12);
           if (image && item.tex) {
             ctx.imageSmoothingEnabled = (item.art?.pixel ?? frame.style[0]) <= 0.5;
-            const drawn = m[i + 11]! > 0.5
+            const tinting = m[i + 11]! > 0.5;
+            if (pixel) {
+              // The tint is multiplied into the picture. Apply its coverage separately, or a
+              // transparent tint would leave the original image at full brightness.
+              if (tinting) {
+                ctx.fillStyle = `rgb(${pixel[0]},${pixel[1]},${pixel[2]})`;
+                ctx.globalAlpha = pixel[3]! / 255;
+              } else ctx.globalAlpha = coverage < 0.22 ? 0 : coverage * coverage;
+              if (typeof ctx.filter === 'string') ctx.filter = 'contrast(150%)';
+            }
+            const drawn = tinting
               ? tinted(ctx, tint ??= context(), item.tex, ctx.fillStyle)
               : picture(ctx, item.tex, -1, -1, 2, 2);
             if (drawn) calls++;
           } else if (!image) {
-            mark(ctx, m, i, ink);
+            mark(ctx, m, i, ink, shade);
             calls++;
           }
           ctx.restore();
@@ -341,7 +370,7 @@ export function createCanvas2dRenderer(canvas: HTMLCanvasElement) {
           const k = j + stride;
           const mean = (offset: number) => (v[i + offset]! + v[j + offset]! + v[k + offset]!) / 3;
           ctx.globalCompositeOperation = blend(v[i + 3]!);
-          ctx.fillStyle = colour([mean(8), mean(9), mean(10)], 0, mean(11));
+          ctx.fillStyle = shade([mean(8), mean(9), mean(10)], 0, mean(11));
           ctx.beginPath();
           ctx.moveTo(v[i]!, v[i + 1]!);
           ctx.lineTo(v[j]!, v[j + 1]!);
@@ -352,7 +381,8 @@ export function createCanvas2dRenderer(canvas: HTMLCanvasElement) {
       }
       case 'shape':
         ctx.globalCompositeOperation = blend(item.add);
-        return shape(ctx, item, item.art?.outline ?? frame.style[2], ink) ? 1 : 0;
+        opacity(ctx, item.t[3]);
+        return shape(ctx, item, item.art?.outline ?? frame.style[2], ink, shade) ? 1 : 0;
       case 'text': {
         const { u, v, pos, rgba, outline } = item;
         ctx.globalCompositeOperation = blend(0);
@@ -362,14 +392,14 @@ export function createCanvas2dRenderer(canvas: HTMLCanvasElement) {
         ctx.font = `${item.weight} 64px ${item.family}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.globalAlpha = unit(rgba[3]);
+        opacity(ctx, rgba[3]);
         if (outline > 0) {
           ctx.strokeStyle = ink;
           ctx.lineWidth = 128 * outline;
           ctx.lineJoin = 'round';
           ctx.strokeText(item.text, 0, 0);
         }
-        ctx.fillStyle = colour(rgba);
+        ctx.fillStyle = shade(rgba);
         ctx.fillText(item.text, 0, 0);
         return 1;
       }
@@ -419,6 +449,207 @@ export function createCanvas2dRenderer(canvas: HTMLCanvasElement) {
     },
     dispose() {
       for (const ctx of [target, layer, alpha, tint]) if (ctx) ctx.canvas.width = ctx.canvas.height = 0;
+    },
+  };
+}
+
+// A small light field shared by the two Canvas bridge paths. Rows run down, as on the game's canvas.
+export interface LightAmounts {
+  /** Soft light from the bright parts of the effects, 0..1. Default 0.65. */
+  bloom?: number;
+  /** How much the lights brighten the scene, 0..1. Default 1. Needs sceneImage. */
+  relight?: number;
+}
+
+export interface LightMap {
+  width: number;
+  height: number;
+  /** Channel maxima, with the strongest channel in alpha. */
+  data: Uint8ClampedArray;
+  bloom: number;
+  relight: number;
+}
+
+export type Camera = Pick<DOMMatrix, 'a' | 'b' | 'c' | 'd' | 'e' | 'f'>;
+const amount = (n: number | undefined, fallback: number) => n === undefined ? fallback : Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : 0;
+
+/** Allocate no surfaces until there is a light in view. Reuse the field even if the game switches players. */
+export function createLightMap(options: boolean | LightAmounts | undefined) {
+  if (!options) return;
+  const bloom = amount(options === true ? undefined : options.bloom, 0.65);
+  const relight = amount(options === true ? undefined : options.relight, 1);
+  if (!bloom && !relight) return;
+  let data = new Uint8ClampedArray(0);
+  return (lights: readonly LightItem[], player: VfxOptions, view: Camera, w: number, h: number, sameSize: boolean): LightMap | undefined => {
+    const surface = player.sceneImage && sameSize ? relight : 0;
+    if (!lights.length || player.reducedMotion || (!surface && !bloom)) return;
+    const width = Math.ceil(w / 4), height = Math.ceil(h / 4);
+    const sx = width / w, sy = height / h;
+    const a = view.a * sx, b = view.b * sy, c = view.c * sx, d = view.d * sy;
+    const det = a * d - b * c;
+    if (!det) return;
+    const length = width * height * 4;
+    let started = false;
+    for (const l of lights) {
+      if (reducedLights.has(l) || !(l.radius > 0 && l.intensity > 0)) continue;
+      // Bound the transformed disc, then step the inverse camera along each row. Also handles shear and reflections.
+      const cx = a * l.x + c * l.y + view.e * sx, cy = b * l.x + d * l.y + view.f * sy;
+      const rx = l.radius * Math.hypot(a, c), ry = l.radius * Math.hypot(b, d);
+      const x0 = Math.max(0, Math.floor(cx - rx)), x1 = Math.min(width, Math.ceil(cx + rx));
+      const y0 = Math.max(0, Math.floor(cy - ry)), y1 = Math.min(height, Math.ceil(cy + ry));
+      if (x1 <= x0 || y1 <= y0) continue;
+      if (!started) {
+        if (data.length !== length) data = new Uint8ClampedArray(length);
+        else data.fill(0);
+        started = true;
+      }
+      const inv = 1 / (det * l.radius), dx = d * inv, dy = -b * inv;
+      const peak = 255 * l.intensity / (l.intensity + 0.65);
+      for (let y = y0; y < y1; y++) {
+        let u = dx * (x0 + 0.5 - cx) - c * inv * (y + 0.5 - cy);
+        let v = dy * (x0 + 0.5 - cx) + a * inv * (y + 0.5 - cy);
+        let i = 4 * (y * width + x0);
+        for (let x = x0; x < x1; x++, i += 4, u += dx, v += dy) {
+          const f = 1 - u * u - v * v;
+          if (f <= 0) continue;
+          const k = peak * f * f;
+          data[i] = Math.max(data[i]!, k * l.r);
+          data[i + 1] = Math.max(data[i + 1]!, k * l.g);
+          data[i + 2] = Math.max(data[i + 2]!, k * l.b);
+          data[i + 3] = Math.max(data[i]!, data[i + 1]!, data[i + 2]!);
+        }
+      }
+    }
+    if (!started) return;
+    // A zoomed-in light or a crowd of lights must not turn into an extra full-screen flash. Keep the brightest
+    // local tenth at full strength, tapering the whole field when its integrated coverage exceeds that budget.
+    let total = 0;
+    for (let i = 3; i < length; i += 4) total += data[i]!;
+    if (!total) return;
+    const safe = player.flashSafe === false ? 1 : Math.min(1, 0.1 * 255 * width * height / total);
+    return { width, height, data, bloom: bloom * safe, relight: surface * safe };
+  };
+}
+
+/** Screen layers include the game's picture (warps), transitions and safety-limited flashes. None emits bloom. */
+export function localLayers(frame: Frame): Frame {
+  if (!frame.items.some((item) => item.kind === 'shape' && item.screen)) return frame;
+  // Share the player's marks and ribbon storage. Do not edit the frame, which another view may still draw.
+  const local: Frame = Object.create(frame);
+  local.items = frame.items.filter((item) => item.kind !== 'shape' || !item.screen);
+  return local;
+}
+
+// Canvas fallback: use the game's current picture as the destination for colour dodge, then screen a
+// blurred mask of bright local effects over it. Never read a full-sized image back into JavaScript.
+type Game = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
+
+/** With opacity a, dodge adds surface * a * c / (1 - c). Solve for c per channel so another colour
+ * raising a cannot dim this one. Even at full strength c <= 112/255, giving a gain below 1.8. */
+export function dodge(map: LightMap, out: Uint8ClampedArray): void {
+  const light = map.data;
+  const channel = (n: number, a: number) => n ? 255 * (112 * n) / (143 * a + 112 * n) : 0;
+  for (let i = 0; i < light.length; i += 4) {
+    const a = light[i + 3]!;
+    out[i] = channel(light[i]!, a);
+    out[i + 1] = channel(light[i + 1]!, a);
+    out[i + 2] = channel(light[i + 2]!, a);
+    out[i + 3] = a;
+  }
+}
+
+/** Square premultiplied colour. When shading paints the light mask is applied later, with destination-in. */
+export function bright(map: LightMap | null, rgba: Uint8ClampedArray): void {
+  for (let i = 0; i < rgba.length; i += 4) {
+    const r = rgba[i]!, g = rgba[i + 1]!, b = rgba[i + 2]!, a = rgba[i + 3]! / 255;
+    const peak = Math.max(r, g, b);
+    const energy = peak * a / 255;
+    if (energy < 0.22 || (map && !map.data[i + 3])) {
+      rgba[i + 3] = 0;
+      continue;
+    }
+    const k = 255 / (peak * peak);
+    rgba[i] = r * r * k;
+    rgba[i + 1] = g * g * k;
+    rgba[i + 2] = b * b * k;
+    rgba[i + 3] = (map ? map.data[i + 3]! : 255) * energy * energy;
+  }
+}
+
+export function createCanvasLightPass() {
+  let small: CanvasRenderingContext2D | undefined;
+  let tint: CanvasRenderingContext2D | undefined;
+  let localRenderer: ReturnType<typeof canvasRenderer> | undefined;
+  let halo: CanvasRenderingContext2D | undefined;
+  let mask: ImageData | undefined;
+  let game: Game | undefined;
+  let opaque = false;
+  const fit = (ctx: CanvasRenderingContext2D, width: number, height: number) => {
+    if (ctx.canvas.width !== width) ctx.canvas.width = width;
+    if (ctx.canvas.height !== height) ctx.canvas.height = height;
+    return ctx;
+  };
+  const blend = (ctx: Game, layer: HTMLCanvasElement, w: number, h: number, mode: GlobalCompositeOperation, strength: number) => {
+    ctx.save();
+    try {
+      ctx.resetTransform();
+      ctx.globalCompositeOperation = mode;
+      ctx.globalAlpha *= strength;
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(layer, 0, 0, w, h);
+    } finally {
+      ctx.restore();
+    }
+  };
+  return {
+    relight(ctx: Game, map: LightMap) {
+      const { width, height } = map;
+      const source = fit(tint ??= context(), width, height);
+      if (!mask || mask.width !== width || mask.height !== height) mask = source.createImageData(width, height);
+      dodge(map, mask.data);
+      source.putImageData(mask, 0, 0);
+      if (game !== ctx) {
+        game = ctx;
+        opaque = 'getContextAttributes' in ctx && ctx.getContextAttributes?.().alpha === false;
+      }
+      // An opaque game needs no copy. Otherwise mask out holes on a normal compositing surface,
+      // not a CPU readback canvas. The light mask itself stays available for bloom.
+      if (!opaque) {
+        source.globalCompositeOperation = 'destination-in';
+        source.drawImage(ctx.canvas, 0, 0, width, height);
+      }
+      blend(ctx, source.canvas, ctx.canvas.width, ctx.canvas.height, 'color-dodge', map.relight);
+    },
+    bloom(ctx: Game, map: LightMap, effects: HTMLCanvasElement, frame: Frame, view: DOMMatrix): number {
+      const local = localLayers(frame);
+      if (!local.items.length) return 0;
+      const { width, height } = map;
+      const { width: w, height: h } = effects;
+      const source = fit(small ??= context(), width, height);
+      localRenderer ??= canvasRenderer(source.canvas, true);
+      const calls = localRenderer.draw(local, new DOMMatrix().scale(width / w, height / h).multiply(view));
+      if (!calls) return 0;
+      const field = fit(tint ??= context(), width, height);
+      if (!mask || mask.width !== width || mask.height !== height) mask = field.createImageData(width, height);
+      if (!map.relight) mask.data.set(map.data);
+      if (!map.relight || !opaque) field.putImageData(mask, 0, 0);
+      source.resetTransform();
+      source.globalCompositeOperation = 'destination-in';
+      source.drawImage(field.canvas, 0, 0);
+      // On browsers without filter use an extra smooth downsample and bilinear upsample for a soft tent blur.
+      const scale = typeof source.filter === 'string' ? 1 : 4;
+      const blur = fit(halo ??= context(), Math.ceil(width / scale), Math.ceil(height / scale));
+      blur.globalCompositeOperation = 'copy';
+      if (scale === 1) blur.filter = `blur(${Math.max(1.5, Math.min(width, height) / 42)}px)`;
+      else blur.imageSmoothingQuality = 'high';
+      blur.drawImage(source.canvas, 0, 0, blur.canvas.width, blur.canvas.height);
+      blend(ctx, blur.canvas, w, h, 'screen', map.bloom);
+      return calls + 1;
+    },
+    dispose() {
+      localRenderer?.dispose();
+      for (const ctx of [tint, small, halo]) if (ctx) ctx.canvas.width = ctx.canvas.height = 0;
+      localRenderer = tint = small = halo = mask = game = undefined;
     },
   };
 }

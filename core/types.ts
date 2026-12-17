@@ -898,7 +898,7 @@ export interface VfxOptions {
    * playing effect, and each period of a looping one; a flash over the limit is not drawn.
    */
   flashSafe?: boolean;
-  /** Set true to let effects light the scene, on a host that can show lights (three.js, OpenGames 3D). Default false: effects' lights are skipped. */
+  /** Set true to let effects light the scene, on a host that can show lights (three.js, OpenGames 3D, Canvas 2D with bridge lights on). Default false: effects' lights are skipped. */
   lights?: boolean;
   /**
    * True when the host hands the renderer its picture (DrawOptions.scene), so warps can run. The Canvas 2D bridge
