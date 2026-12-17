@@ -2,6 +2,48 @@
   "v": 1,
   "id": "cosmic.crescent-orbit",
   "search": {
+    "en": {
+      "e": [
+        "crescent planet circling star",
+        "striped planet in orbit",
+        "rim lit planet orbit",
+        "planet following elliptical track",
+        "orbiting world with bright crescent",
+        "banded planet around sun"
+      ],
+      "c": [
+        "planet revolving around star",
+        "glowing crescent on planet",
+        "tilted orbit line",
+        "orbiting gas giant",
+        "small solar system animation",
+        "planetary orbit diagram",
+        "planet with illuminated edge",
+        "star and orbiting moon",
+        "elliptical space trajectory",
+        "moving planet icon",
+        "orbit ring around star"
+      ],
+      "l": [
+        "astronomy map",
+        "celestial spell focus",
+        "space strategy interface",
+        "planetarium display",
+        "cosmic loading icon",
+        "star system selector"
+      ]
+    },
+    "zh": {
+      "e": [
+        "新月状行星公转",
+        "条纹行星绕恒星"
+      ],
+      "c": [
+        "椭圆轨道",
+        "星球边缘发光",
+        "星系地图"
+      ]
+    },
     "variants": {
       "barkMark": {
         "e": [
@@ -12,7 +54,30 @@
           "luminous tree rune",
           "small moon sigil"
         ]
+      },
+      "iceMoon": {
+        "e": [
+          "pale moon in blue orbit"
+        ],
+        "c": [
+          "high circular satellite path",
+          "small frosty moon",
+          "blue orbital ring"
+        ]
+      },
+      "emberGiant": {
+        "e": [
+          "copper planet orbiting red star"
+        ],
+        "c": [
+          "giant planet sweeping low",
+          "descending ember orbit",
+          "red sun flyby"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T18:49:21.798Z",
+    "src": "6f865511e5cdd8428a81d04cb4f756df24e7748a3c80d55c99a84bcca477128e"
   }
 }

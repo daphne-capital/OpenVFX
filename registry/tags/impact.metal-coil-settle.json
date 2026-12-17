@@ -2,6 +2,48 @@
   "v": 1,
   "id": "impact.metal-coil-settle",
   "search": {
+    "en": {
+      "e": [
+        "compressed spring popping up",
+        "coil bouncing back into shape",
+        "metal spring release animation",
+        "spring oscillating to rest",
+        "wire coil springing upright",
+        "spring expands then settles"
+      ],
+      "c": [
+        "bouncy metal spring",
+        "helical spring vibration",
+        "spring stretching and squashing",
+        "coil returning to normal",
+        "vertical spring bounce",
+        "spring under load released",
+        "wound wire spring",
+        "spring overshoot",
+        "metal helix expanding",
+        "springy boing",
+        "shock absorber rebound"
+      ],
+      "l": [
+        "jump pad reset",
+        "spring loaded trap",
+        "mechanical toy",
+        "platformer bounce",
+        "suspension physics",
+        "elastic motion"
+      ]
+    },
+    "zh": {
+      "e": [
+        "压缩弹簧回弹",
+        "金属弹簧振动停止"
+      ],
+      "c": [
+        "螺旋弹簧伸展",
+        "弹簧上下弹跳",
+        "减震弹簧"
+      ]
+    },
     "variants": {
       "bouncingRing": {
         "e": [
@@ -11,7 +53,30 @@
         "c": [
           "ring wobbling to rest"
         ]
+      },
+      "heavyGauge": {
+        "e": [
+          "thick copper suspension spring rebound"
+        ],
+        "c": [
+          "short stiff coil",
+          "heavy spring kick",
+          "slow shock absorber bounce"
+        ]
+      },
+      "fineWire": {
+        "e": [
+          "thin return spring vibrating"
+        ],
+        "c": [
+          "tall narrow wire coil",
+          "trigger spring release",
+          "rapid spring flutter"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T18:49:21.798Z",
+    "src": "72cecb073a19d0c4bc99d4b1c58e041f8dda1ff88157db8b55a8cb4ab75228ea"
   }
 }
