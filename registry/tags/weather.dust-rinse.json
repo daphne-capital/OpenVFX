@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "weather.dust-rinse",
+  "src": {
+    "effects/weather/dust-rinse.ts": "5d43e5aacdf00a695136495f8b4ce20f035c00f7139efdf17f9736fce0e0de43"
+  },
+  "kind": "drops",
+  "kind2": "creep",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather",
+      "water",
+      "screen"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T05:35:34.451Z",
+  "passes": 1,
+  "note": "no objects; dust film, drops and motes",
+  "flags": [],
   "search": {
     "variants": {
       "sunlight": {

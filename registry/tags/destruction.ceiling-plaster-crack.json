@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "destruction.ceiling-plaster-crack",
+  "src": {
+    "effects/destruction/ceiling-plaster-crack.ts": "f2f999fd43b6fc19b8f561acb5b9a1b565dee50f8b43125cf9b7dde3c662e636"
+  },
+  "kind": "branch",
+  "kind2": "debris",
+  "objects": [
+    "ceiling"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "destruction",
+      "earth"
+    ],
+    "c": [
+      "impact",
+      "smoke"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T05:35:34.361Z",
+  "passes": 1,
+  "note": "cracks, dust clouds and plaster chunks remain",
+  "flags": [],
   "search": {
     "variants": {
       "grayPlaster": {

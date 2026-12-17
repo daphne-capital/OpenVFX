@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "water.drifting-threads",
+  "src": {
+    "effects/water/drifting-threads.ts": "faba2342f9fcdf44e2cae6b703a1b4ed274bd8b5b1d77f2705e02e57d5c093ff"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "liquid",
+      "ambient"
+    ],
+    "c": [
+      "trail"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T05:35:34.497Z",
+  "passes": 1,
+  "note": "no objects; drifting threads, wake and bubbles",
+  "flags": [],
   "search": {
     "variants": {
       "lightTrail": {

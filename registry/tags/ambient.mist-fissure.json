@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "ambient.mist-fissure",
+  "src": {
+    "effects/ambient/mist-fissure.ts": "19ab9a83e6f9ef4ed969077c7cb15bf855619ef30c851cb9ec892e154762c814"
+  },
+  "kind": "vapour",
+  "kind2": "branch",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient",
+      "smoke",
+      "earth"
+    ],
+    "c": [
+      "arcane",
+      "light"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T05:35:34.523Z",
+  "passes": 1,
+  "note": "no objects; glowing crack, mist spiral and wisps",
+  "flags": [],
   "search": {
     "variants": {
       "lightWave": {

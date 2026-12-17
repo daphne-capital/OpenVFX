@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "nature.creeping-moss",
+  "src": {
+    "effects/nature/creeping-moss.ts": "1844227e0725fffdffb218d2fb9e0cd84218695f82ccb4b6e433960f830b25c7"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "earth"
+    ],
+    "c": [
+      "ambient",
+      "debuff"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T05:35:34.252Z",
+  "passes": 1,
+  "note": "no objects; moss mat, runners and spores",
+  "flags": [],
   "search": {
     "variants": {
       "fadingAway": {

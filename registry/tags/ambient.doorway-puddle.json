@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "ambient.doorway-puddle",
+  "src": {
+    "effects/ambient/doorway-puddle.ts": "5922d07fd2378324ca63ec35819c1fde1c611b2ea8fbea6157fc797e5af66978"
+  },
+  "kind": "reflect",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient",
+      "water",
+      "weather"
+    ],
+    "c": [
+      "liquid",
+      "wind"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T05:35:34.473Z",
+  "passes": 1,
+  "note": "no objects; puddle reflection and ripples",
+  "flags": [],
   "search": {
     "variants": {
       "cloudReflection": {

@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "impact.bouncing-cushions",
+  "src": {
+    "effects/impact/bouncing-cushions.ts": "4d3cedffebeef8f5571aae6b229f119b28a941a8fb1584195d19ed33fc3d430d"
+  },
+  "kind": "jolt",
+  "kind2": null,
+  "objects": [
+    "cushions"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "smoke",
+      "jump"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T05:35:34.109Z",
+  "passes": 1,
+  "note": "shadow and dust puffs remain",
+  "flags": [],
   "search": {
     "variants": {
       "springBack": {
