@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "tech.fastener-dust-puff",
+  "search": {
+    "variants": {
+      "shelfPuff": {
+        "e": [
+          "small dust puff on shelf",
+          "dust lifting off shelf"
+        ],
+        "c": [
+          "dusty ledge"
+        ]
+      }
+    }
+  }
+}

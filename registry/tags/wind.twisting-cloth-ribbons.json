@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "wind.twisting-cloth-ribbons",
+  "search": {
+    "variants": {
+      "greyRibbons": {
+        "e": [
+          "twisting grey ribbons rising",
+          "grey cloth ribbons twisting",
+          "grey fabric strips spiral up"
+        ],
+        "c": [
+          "grey ribbons"
+        ]
+      }
+    }
+  }
+}

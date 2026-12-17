@@ -1,0 +1,70 @@
+import { defineEffect, keys } from '../../core/index.ts';
+import type { Fx } from '../../core/types.ts';
+import { dropletSurface, tileBeads, tileGleams } from '../../shapes/tile-droplets.ts';
+
+export default defineEffect({
+  id: 'water.tile-droplets',
+  title: 'Tiny sparkling tile droplets',
+  category: 'water',
+  use: 'Place at the centre of a wet patch to catch glints on beaded water, or hide the surface over existing art.',
+  find: {
+    en: ['tiny sparkling tile droplets', 'wet bathroom tiles', 'water beads on ceramic', 'glistening condensation', 'shower floor glints'],
+    zh: ['瓷砖上闪闪发亮的小水珠', '浴室地砖水滴', '凝露反光', '水珠闪光'],
+  },
+  events: ['weather.rain'],
+  timing: 'loop', duration: 3, release: 0.55,
+  kind: 'drops', objects: ['surface'], elemental: true,
+  extent: 2, extentMax: 2.5,
+  params: {
+    radius: { default: 2, min: 1.3, max: 2.5, about: 'Half the width of the wet patch.' },
+    density: { default: 0.72, min: 0.46, max: 1, about: 'Fraction of the surface sites that collect water.' },
+    bead: { default: 0.225, min: 0.15, max: 0.28, about: 'Radius of the largest bead relative to its spacing.' },
+    tiles: { default: 4, min: 2, max: 7, about: 'Number of tile widths across the patch.' },
+    knit: { default: 0, min: 0, max: 1, about: 'Blend from glazed ceramic at 0 to soft knitted yarn at 1.' },
+    flare: { default: 0.35, min: 0.19, max: 0.39, about: 'Length of the four rays on each glint.' },
+    linger: { default: 0.17, min: 0.09, max: 0.31, about: 'How long each droplet catches the passing light.' },
+  },
+  variants: {
+    wool: {
+      about: 'Pearls of rain sparkle on the ribbed stitches of a wool cloth.',
+      params: { knit: 1, density: 0.56, bead: 0.26, linger: 0.24 },
+      parts: { surface: { colors: ['#a65362', '#71304b', '#ffc493'] } },
+    },
+    mist: {
+      about: 'A fine silvery mist beads across a grid of small mosaic tiles.',
+      colors: ['#89cdc8', '#356e95', '#d8fff5'],
+      params: { density: 1, bead: 0.16, tiles: 6, flare: 0.23 },
+    },
+    dusk: {
+      about: 'Large drops hold lingering sunset reflections on broad terracotta slabs.',
+      colors: ['#fc9857', '#994162', '#ffd587'], speed: 0.7,
+      params: { tiles: 2, bead: 0.28, density: 0.49, linger: 0.29 },
+    },
+  },
+  build(fx) { wetPatch(fx, false); },
+  reduced(fx) { wetPatch(fx, true); },
+});
+
+function wetPatch(fx: Fx, calm: boolean) {
+  const p = fx.p;
+  const r = p.radius * Math.sqrt(fx.intensity);
+  const size = [r, r * 0.75] as const;
+  const close = { size: keys([0, 1], [0.28, 0.86], [0.7, 0.18], [0.86, 0]) };
+  const seed = fx.rand.next() * 17;
+  const field = {
+    seed, rows: 4.9, density: Math.min(1, p.density * Math.sqrt(fx.intensity)), bead: p.bead,
+    phase: (u: number) => u * (calm ? 1 : 2) + seed, linger: p.linger,
+  };
+  fx.shape(dropletSurface, {
+    name: 'surface', size, close, color: 'secondary', color2: 'primary', color3: 'accent', glow: 0,
+    p: { tiles: p.tiles, knit: p.knit, drift: (u) => (calm ? 0 : 0.13) * Math.sin(u * Math.PI * 2) },
+  });
+  fx.shape(tileBeads, {
+    name: 'beads', size, close, color: 'primary', color2: 'secondary', color3: 'core', glow: 0, p: field,
+  });
+  fx.shape(tileGleams, {
+    name: 'sparkles', size, close, color: 'accent', color2: 'primary', color3: 'core', glow: 0.38,
+    p: { ...field, flare: p.flare * (calm ? 0.65 : 1) },
+  });
+  fx.sound('sparkle', { at: 0.12, pitch: 1.18, volume: 0.16 });
+}

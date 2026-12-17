@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "water.tile-droplets",
+  "search": {
+    "variants": {
+      "wool": {
+        "e": [
+          "sparkling droplets on wool cloth",
+          "water beads on knitwear"
+        ],
+        "c": [
+          "wet knitted fabric",
+          "glistening wool"
+        ]
+      }
+    }
+  }
+}

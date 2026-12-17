@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "impact.sawdust-puff",
+  "search": {
+    "variants": {
+      "impact": {
+        "e": [
+          "tiny dust puff on impact",
+          "small dust hit",
+          "light impact dust"
+        ],
+        "c": [
+          "dry ground contact",
+          "dusty collision"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "smoke.blade-steam-puffs",
+  "search": {
+    "variants": {
+      "mold": {
+        "e": [
+          "small steam puffs from mold",
+          "casting mold steam"
+        ],
+        "c": [
+          "cooling metal die"
+        ]
+      }
+    }
+  }
+}

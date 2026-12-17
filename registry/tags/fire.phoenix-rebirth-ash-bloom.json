@@ -2,7 +2,7 @@
   "v": 1,
   "id": "fire.phoenix-rebirth-ash-bloom",
   "src": {
-    "effects/fire/phoenix-rebirth-ash-bloom.ts": "a7997b91a8d393ae2a202af09ee0acf6a3a4bcbe536673fec441f784f475af9b"
+    "effects/fire/phoenix-rebirth-ash-bloom.ts": "1f17dde0b9f88a45420188d55b3cd1627c599383bef09d1fe0b362c53a657493"
   },
   "kind": "glow",
   "kind2": "motes",
@@ -128,6 +128,18 @@
           "gusting ash grit plume",
           "triple pulsing heat haze",
           "stormy ember heap"
+        ]
+      },
+      "roseBloom": {
+        "e": [
+          "rising rose glowing bloom",
+          "pink glowing flower bloom",
+          "rose petal glow"
+        ],
+        "c": [
+          "rose pink bloom of embers",
+          "glowing pink flower fire",
+          "blooming rose of light"
         ]
       }
     },

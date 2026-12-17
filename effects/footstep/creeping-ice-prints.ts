@@ -396,6 +396,21 @@ export default defineEffect({
       params: { steps: 3, stride: 1.1, printSize: 0.94, rimeReach: 1.3, snowKick: 16, coldMist: 18 },
       pitch: 0.72,
     },
+    powderSteps: {
+      about: 'Each footfall kicks up a puff of loose white snow and leaves a blue-grey print behind.',
+      colors: ['#deefff', '#627f9c', '#ffffff'],
+      intensity: 1.5,
+      density: 1.65,
+      glow: 0.25,
+      params: { steps: 3, stride: 1, printSize: 0.82, creepTime: 1.04, snowKick: 18, coldMist: 4 },
+      parts: {
+        snowBed: { off: true },
+        frostRime: { off: true },
+        iceGlints: { off: true },
+        light: { off: true },
+        snowPuff: { colors: ['#ffffff', '#b9daf8', '#f0f8ff'], size: 2.2 },
+      },
+    },
     bareTrack: {
       about: 'Compact icy footprints without the snowdrift bed, ready to overlay directly onto a game snow ground.',
       colors: ['#b5ecff', '#3a6b9e', '#ffffff'],

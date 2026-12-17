@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "id": "light.two-tone-flicker-line",
+  "search": {
+    "variants": {
+      "sequence": {
+        "e": [
+          "sequential flickering track lines",
+          "lights flicker one after another"
+        ],
+        "c": [
+          "track lines lighting in turn"
+        ]
+      },
+      "strobe": {
+        "e": [
+          "fast strobing two lines",
+          "pink cyan flicker lines"
+        ],
+        "c": [
+          "two strobing neon lines"
+        ]
+      },
+      "slantWire": {
+        "e": [
+          "tilted flickering wires",
+          "slanted sparking wire"
+        ],
+        "c": [
+          "heavy tilted flicker wires"
+        ]
+      }
+    }
+  }
+}
