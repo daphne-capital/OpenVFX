@@ -24,6 +24,36 @@
   "note": "fullscreen colour drain wash remains",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "pigment drains downward to gray",
+        "screen color recedes into grey",
+        "colored veil drains to gray",
+        "downward color drain transition",
+        "pale grey overtakes color",
+        "pigment wash fading down",
+        "screen pigment draining away"
+      ],
+      "c": [
+        "descending color boundary",
+        "vertical fading color wash",
+        "grey veil screen transition",
+        "color draining from scene",
+        "washed out memory fade",
+        "rippling color drain",
+        "screen bleaching downward",
+        "fading colored streaks"
+      ],
+      "l": [
+        "fading memory",
+        "melancholy transition",
+        "flashback ending",
+        "screen mood shift",
+        "desaturated overlay",
+        "dream fading",
+        "scene transition"
+      ]
+    },
     "variants": {
       "dusk": {
         "e": [
@@ -33,7 +63,28 @@
         "c": [
           "twilight losing color"
         ]
+      },
+      "tide": {
+        "e": [
+          "turquoise scalloped tide drains"
+        ],
+        "c": [
+          "silver foam color boundary",
+          "aqua tide receding"
+        ]
+      },
+      "ink": {
+        "e": [
+          "purple ink draining streaks"
+        ],
+        "c": [
+          "narrow dark pigment trails",
+          "rapid violet ink drain"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T05:19:26.618Z",
+    "src": "ccaeef8a8802bab2d61b5849b0d5226eaf7311ed879eb8307b75c473ce579237"
   }
 }

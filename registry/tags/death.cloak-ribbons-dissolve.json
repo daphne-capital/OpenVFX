@@ -24,6 +24,36 @@
   "note": "hem wave, eroding veil, ribbons, shreds and motes remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "cloak unravels into ribbons",
+        "disintegrating shroud strips",
+        "robe dissolves into wisps",
+        "rising shredded cloak",
+        "cloak breaks into motes",
+        "vanishing tattered mantle",
+        "fabric strips float upward"
+      ],
+      "c": [
+        "spectral robe disappearance",
+        "rising curling strips",
+        "shredded fabric particles",
+        "cloak death animation",
+        "magical cloak dispersal",
+        "ribbons and sparks",
+        "ghostly garment fading",
+        "unraveling cloth strips"
+      ],
+      "l": [
+        "character death",
+        "stealth disappearance",
+        "spirit departure",
+        "magical teleport",
+        "phantom fading",
+        "fantasy defeat",
+        "rising light trails"
+      ]
+    },
     "variants": {
       "curlingLight": {
         "e": [
@@ -33,7 +63,46 @@
         "c": [
           "glowing ribbon unravel"
         ]
+      },
+      "phantomShroud": {
+        "e": [
+          "violet spectral cloak shreds"
+        ],
+        "c": [
+          "indigo ghostly mantle",
+          "blue wisps from fabric"
+        ]
+      },
+      "emberMantle": {
+        "e": [
+          "burning crimson cloak unraveling"
+        ],
+        "c": [
+          "golden cinder ribbons",
+          "fiery mantle disintegration"
+        ]
+      },
+      "silkVanish": {
+        "e": [
+          "teal stealth cloak strips"
+        ],
+        "c": [
+          "emerald silk disappearance",
+          "clean narrow fabric lift"
+        ]
+      },
+      "royalBanner": {
+        "e": [
+          "plum gold ceremonial cloak dissolve"
+        ],
+        "c": [
+          "regal draped ribbons",
+          "broad royal mantle fade"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T05:19:26.618Z",
+    "src": "6a5c9f3b09b28b42b6adbde567290ce290ec64f275391478475e9a06cd738c61"
   }
 }
