@@ -25,6 +25,49 @@
   "note": "ripples and reflections remain without the gills",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "ripples from fish gills",
+        "fish breath surface waves",
+        "gill beats stirring water",
+        "resting fish breathing ripples",
+        "twin waves from gills",
+        "ripples flanking a breathing fish"
+      ],
+      "c": [
+        "mirrored crescent ripples",
+        "fish idle water movement",
+        "waves spreading both ways",
+        "breathing pulses in water",
+        "symmetrical surface arcs",
+        "gills opening and closing",
+        "fish near the surface",
+        "small waves either side",
+        "fluttering crescent wavelets",
+        "outward curved pulses",
+        "pond fish disturbance"
+      ],
+      "l": [
+        "aquarium idle animation",
+        "fishing spot clue",
+        "quiet koi pond",
+        "aquatic creature movement",
+        "subtle water motion",
+        "pond life"
+      ]
+    },
+    "zh": {
+      "e": [
+        "鱼鳃呼吸波纹",
+        "鱼鳃扇动水波",
+        "鱼呼吸两侧涟漪"
+      ],
+      "c": [
+        "对称弧形水纹",
+        "鱼群活动水波",
+        "水面微动"
+      ]
+    },
     "variants": {
       "layered": {
         "e": [
@@ -34,7 +77,30 @@
         "c": [
           "pond surface disturbance"
         ]
+      },
+      "panting": {
+        "e": [
+          "rapid fish panting waves",
+          "choppy gill beat ripples"
+        ],
+        "c": [
+          "short agitated wave pulses",
+          "fast shallow breathing"
+        ]
+      },
+      "twilight": {
+        "e": [
+          "two violet fish breath waves",
+          "slow purple gill swells"
+        ],
+        "c": [
+          "dusk pond breathing",
+          "wide violet wave pair"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T23:49:36.468Z",
+    "src": "514b08db31659babd5cba087cd05912f853285d917735568f854a6d7d6f93d00"
   }
 }
