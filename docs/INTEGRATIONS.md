@@ -28,6 +28,7 @@ the game calls every frame, and what does not work. Every host file starts with 
 - **Customise** any effect without editing it: see [Customise any effect](#customise-any-effect).
 - **Player settings.** Pass `reducedMotion` (in a browser, from `matchMedia('(prefers-reduced-motion: reduce)')`),
   `density` from the game's quality setting, and `backdrop: 'light'` when effects are drawn over a bright scene.
+  For a mix of bright and dark areas, use [automatic backdrops](#automatic-backdrops).
   Leave `flashSafe` on. When the player changes reduced motion or density while the game runs, call the player's
   `setOptions({ reducedMotion, density })`: it applies to effects played after the call, and its `options` show
   what is in effect.
@@ -292,7 +293,7 @@ on a stage of that theme, in both renderers.
 | `hue` | Turns every colour round the colour wheel, after `colors`. | Degrees; 0 |
 | `saturation` | How vivid the colours are; 0 is grey. | 0..4; 1 |
 | `brightness` | How light the colours are: 0.5 darker, 1.5 lighter. | 0..4; 1 |
-| `backdrop` | What this play is drawn over, `'dark'` or `'light'`, when it differs from the game's. | The game's |
+| `backdrop` | What this play is drawn over: `'dark'`, `'light'` or [`'auto'`](#automatic-backdrops) to measure the picture under it. | The game's |
 | **Art style** | | |
 | `theme` | Plays it in another art style than the game's: a theme object, such as `toon`. | The game's |
 | `edge` | Edge softness: 0 a hard cut, 1 a soft glow. | 0..1; the theme's |
@@ -402,6 +403,35 @@ To look before choosing, from a clone: `node tools/render.mjs <id> --mix neon~to
 --from 1 --count 10` draws ten generated styles over every effect, and `node tools/permute.mjs looks` a run of looks
 by number.
 
+## Automatic backdrops
+
+A glow that stands out in a dark cave can disappear against snow. Set `backdrop: 'auto'` to choose the theme's
+usual or light-background colours separately for each play, even when both halves of the screen are visible at once.
+
+```ts
+const fx = createVfx({ theme: neon, effects: EFFECTS, unit: 48, yDown: true, backdrop: 'auto' });
+fx.play('pickup.coin', { x: 120, y: 90 });
+fx.play('heal.aura', { x: 640, y: 240, backdrop: 'light' }); // pin just this play
+```
+
+You can also set `profile: { backdrop: 'auto' }` as a default, or opt in on one play, cue or style. A play's style
+wins over the player's `backdrop`, which wins over the profile. Without a readable picture, an automatic play uses
+the player's fixed backdrop, then the profile's fixed backdrop, then `'dark'`. Omitting the setting keeps the
+usual dark backdrop and does not read the scene.
+
+On the first draw after a play starts, the host measures the visible area around its position, using the effect's
+extent, unit size, scale and camera. All plays due on a frame share one 64 by 40 picture. One-shots keep that
+choice. Loops, sustained and reactive effects check again every quarter second of game time, so they can follow
+`moveTo`, `follow` or a moving camera. A small change around the brightness threshold does not switch the colours.
+
+- The Canvas 2D bridge and both OpenGames 2D hosts use the world drawn so far. Call them before drawing the HUD.
+- `mountCanvas` uses its `background` colour or picture, otherwise its `scene` provider. A warp and a measurement
+  can share the same picture. A readable canvas, image or video under a game overlay also works, including the
+  game canvas in Phaser and PixiJS. Draw before a WebGL game discards its drawing buffer.
+- A page overlay, a plain HTML element, three.js, OpenGames 3D and a player used without a picture use the fallback.
+  So do unreadable cross-origin pictures and areas that are entirely transparent or off screen. CSS behind a
+  transparent canvas is not part of the picture.
+
 ## A web game with its own effects canvas
 
 `hosts/canvas.ts`. `mountCanvas(canvas, options)` draws on a canvas you give it. To lay effects over a game canvas
@@ -424,7 +454,8 @@ with `preserveDrawingBuffer` or the effects are drawn in the same task as the ga
 
 `hosts/canvas2d.ts` draws on a hidden canvas and copies the result into the game's own context wherever the game
 calls `bridge.draw(ctx, fx)`, usually after the world and before the HUD. Create the player with `createVfx`,
-choose `unit` and pass `yDown: true` and `sceneImage: true`.
+choose `unit` and pass `yDown: true` and `sceneImage: true` for warps. [Automatic backdrops](#automatic-backdrops)
+work on both the WebGL2 and Canvas 2D paths, independently of `sceneImage`.
 
 The bridge tries WebGL2 first. If the browser blocks it or cannot create a context, the same code runs with
 Canvas 2D automatically. If the bridge loses its WebGL2 context later, it switches to Canvas 2D on the next

@@ -228,6 +228,13 @@ instead of light. Effects name roles and read the theme's numbers; they never br
 `fx.recoloured(part?)` (and `Look.recoloured` inside a layer) tells an effect whether the game gave this play, or
 that part, colours of its own, for the rare effect that draws a fixed dark or light tone unless recoloured.
 
+With [automatic backdrops](INTEGRATIONS.md#automatic-backdrops), `Look.backdrop` is still always dark or light.
+When `vfx.needsBackdrop` is true, a host can pass a third argument to `vfx.frame(view, seamless, probe)`. The probe
+receives the centre x and y and half-width and half-height in host units. It returns mean brightness from 0 to 1,
+or null for no picture. The player calls it after resolving motion, before drawing layers. A changed choice rebuilds
+the play with the same seed, clock and simulation state, without replacing the requested style. A host that omits
+the probe needs no change.
+
 ## Events, bindings and the fallback
 
 `events/vocabulary.ts` lists the game events OpenVFX understands, each a `moment` or a `state`.

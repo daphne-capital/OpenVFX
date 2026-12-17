@@ -45,6 +45,10 @@ stage.endFrame(frame);
 the stage's context with the transform, alpha, composite, filter and shadow reset, so whatever state the game left
 does not leak in.
 
+For levels that mix dark and bright areas, pass `backdrop: 'auto'` to either 2D host or to a single play.
+Stage2D measures the scene texture before bloom and tone mapping; StageCanvas2D measures the canvas. Both use
+the stage camera. Stage3D has no scene picture to sample and uses the [player's fallback](INTEGRATIONS.md#automatic-backdrops).
+
 **Stage3D**:
 
 ```ts
@@ -159,7 +163,7 @@ One file, `engine/render2d/renderer2d.ts` (87 lines added, 2 removed), plus one 
   y down), the target size, the device pixel ratio, whether the target is HDR, and, if asked, `scene`.
 - `scene` is a copy of the scene target made by one blit just before the command: everything the game drew earlier
   in the frame and nothing drawn after, at the target's size and format, bottom row first like any GL render target.
-  It is made only on frames that ask for it (frames with a warp).
+  It is made only for a warp or when an automatic backdrop measurement is due. Both share one copy.
 - **GL state: reset, not saved.** After the command the stage re-binds its target, resets the viewport, turns depth,
   stencil, scissor and culling off, restores the colour mask, premultiplied blending and texture unit 0, and unbinds
   the vertex array. That is all the state its later draws rely on (each batch binds its own program, buffers and

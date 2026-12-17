@@ -71,6 +71,9 @@ function frame(dt: number): void {
 }
 ```
 
+With [`backdrop: 'auto'`](INTEGRATIONS.md#automatic-backdrops), both bridge paths sample the canvas before
+drawing the effects, through the same camera. No extra scene provider is needed.
+
 Proven by `node tools/hosts-check.mjs --only canvas2d`: every line of the table above, plus the camera two ways.
 
 `node tools/bridge-check.mjs` also exercises the [Canvas 2D fallback](INTEGRATIONS.md#a-canvas-2d-game).
