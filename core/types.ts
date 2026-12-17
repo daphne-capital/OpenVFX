@@ -857,7 +857,12 @@ export interface Binding extends Styling {
   hold?: number;
 }
 
+/** A scheduled cue. `time` is on the player's clock, `age` is in the effect's own seconds. */
+export interface StandardEvent extends SignalEvent { time: number; age: number }
+
 export interface VfxOptions {
+  /** Opt in to start, peak, impact, end and normalized authored cues. Leaves on.signal and onSignal unchanged. */
+  onStandard?(event: StandardEvent): void;
   theme: Theme;
   element?: Element | null;
   effects: readonly EffectDef[];

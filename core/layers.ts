@@ -59,6 +59,8 @@ export interface Run {
 
 export interface Layer {
   draw(run: Run): void;
+  /** A light's strength before release, without placing it or writing a frame. */
+  lightAt?(clock: Pick<Run, 'age' | 'stopAge' | 'rise'>): number;
   /** A sim layer's state so far, which a play restyled while it runs hands to the layer built in its place. */
   mem?: SimMem;
 }
@@ -121,7 +123,7 @@ function compilePaint(paint: Paint, look: Look): PaintFn {
 
 interface Clock { at: number; dur: number; loop: boolean; stop: boolean; ground: boolean }
 
-function clockOf(spec: LayerTiming, def: EffectDef): Clock {
+export function clockOf(spec: LayerTiming, def: EffectDef): Clock {
   const cyclic = def.timing === 'loop' || def.timing === 'sustained' || def.timing === 'reactive';
   const start = spec.at ?? 0;
   const stop = spec.when === 'stop';
@@ -137,7 +139,7 @@ function clockOf(spec: LayerTiming, def: EffectDef): Clock {
 const PHASE = { u: 0, k: 0 };
 /** A time difference this small is rounding, not time: 0.15 - 0.1 is a hair under 0.05 in floating point. */
 const TICK = 1e-9;
-function phase(c: Clock, run: Run, m: Mods): number {
+function phase(c: Clock, run: Pick<Run, 'age' | 'stopAge'>, m: Mods): number {
   let lt = (run.age - (c.stop ? run.stopAge : 0) - c.at - m.delay) * m.rate;
   // A layer asked for exactly at its start or its end is showing, whichever way the subtraction rounded: a delayed
   // part or play then draws the frames of an undelayed one, only later.
@@ -716,6 +718,10 @@ function lightLayer(spec: LightSpec, def: EffectDef, look: Look, m: Mods): Layer
   const clock = clockOf(spec, def);
   const rgb = look.rgb[spec.color];
   return {
+    lightAt(run) {
+      if (clock.stop || phase(clock, run, m) < 0) return 0;
+      return at(spec.intensity, PHASE.u, 1) * (clock.loop ? run.rise : 1) * m.opacity;
+    },
     draw(run) {
       if (!run.lights || phase(clock, run, m) < 0) return;
       ending(spec, clock, run, m);

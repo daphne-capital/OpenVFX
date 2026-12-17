@@ -3,6 +3,7 @@ import { compose, Groups, sequence } from './compose.ts';
 import { clamp01, ease } from './curve.ts';
 import { effectsById, MAX_FADE } from './define.ts';
 import { paintSlots } from './describe.ts';
+import { StandardBatch } from './events-standard.ts';
 import { FlashLimiter } from './flash.ts';
 import type { FlashStart } from './flash.ts';
 import { Frame, Place } from './frame.ts';
@@ -712,11 +713,13 @@ class System {
       ticked[i] = inst ? this.tick(inst, this.time) : false;
     }
     this.limiter.clock(this.time, this.insts);
+    const standard = this.options.onStandard ? new StandardBatch() : null;
     let ended: { id: string; done: () => void }[] | null = null;
     for (let i = this.insts.length - 1; i >= 0; i -= 1) {
       const inst = this.insts[i];
       if (!inst) continue;
       if (ticked[i] === true) {
+        if (standard && inst.alive) standard.collect(inst, this.time - dt, inst.stopFresh);
         this.fire(inst, inst.prevAge, inst.rawAge);
         inst.prevAge = inst.rawAge;
       }
@@ -729,6 +732,7 @@ class System {
       }
     }
     // After the loop: a callback may play or kill other effects.
+    if (standard && this.options.onStandard) standard.send(this.options.onStandard, message => this.warn(message));
     if (ended) {
       for (const e of ended) {
         try {
