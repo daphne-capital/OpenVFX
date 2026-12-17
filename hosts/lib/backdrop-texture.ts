@@ -14,6 +14,12 @@ export function textureProbe(gl: WebGL2RenderingContext) {
       const draw = gl.getParameter(gl.DRAW_FRAMEBUFFER_BINDING);
       const buffer = gl.getParameter(gl.RENDERBUFFER_BINDING);
       const scissor = gl.isEnabled(gl.SCISSOR_TEST);
+      // A stage can leave a pack buffer or a subrectangle bound. readPixels into a typed array needs neither.
+      // Each row is 256 bytes, already aligned for every legal PACK_ALIGNMENT.
+      const pack = gl.getParameter(gl.PIXEL_PACK_BUFFER_BINDING);
+      const stride = gl.getParameter(gl.PACK_ROW_LENGTH);
+      const rows = gl.getParameter(gl.PACK_SKIP_ROWS);
+      const pixels = gl.getParameter(gl.PACK_SKIP_PIXELS);
       try {
         src ??= gl.createFramebuffer();
         dst ??= gl.createFramebuffer();
@@ -34,9 +40,17 @@ export function textureProbe(gl: WebGL2RenderingContext) {
         gl.blitFramebuffer(0, 0, width, height, 0, 0, WIDTH, HEIGHT, gl.COLOR_BUFFER_BIT, gl.LINEAR);
         gl.bindFramebuffer(gl.READ_FRAMEBUFFER, dst);
         bytes ??= new Uint8Array(WIDTH * HEIGHT * 4);
+        if (pack) gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+        if (stride) gl.pixelStorei(gl.PACK_ROW_LENGTH, 0);
+        if (rows) gl.pixelStorei(gl.PACK_SKIP_ROWS, 0);
+        if (pixels) gl.pixelStorei(gl.PACK_SKIP_PIXELS, 0);
         gl.readPixels(0, 0, WIDTH, HEIGHT, gl.RGBA, gl.UNSIGNED_BYTE, bytes);
         return inView(pixelsProbe(bytes, WIDTH, HEIGHT, true), view, true);
       } finally {
+        if (pack) gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pack);
+        if (stride) gl.pixelStorei(gl.PACK_ROW_LENGTH, stride);
+        if (rows) gl.pixelStorei(gl.PACK_SKIP_ROWS, rows);
+        if (pixels) gl.pixelStorei(gl.PACK_SKIP_PIXELS, pixels);
         if (scissor) gl.enable(gl.SCISSOR_TEST);
         gl.bindRenderbuffer(gl.RENDERBUFFER, buffer);
         gl.bindFramebuffer(gl.READ_FRAMEBUFFER, read);
