@@ -2,7 +2,7 @@
   "v": 1,
   "id": "wind.worlds-fairs",
   "src": {
-    "effects/wind/worlds-fairs.ts": "e4a73e9141630faec56aff1bade3019f346fc24359e28f11183c646267909a51"
+    "effects/wind/worlds-fairs.ts": "99f53ca3edcf781e504572414cd2292bc8f60543cde8f1f4718229cdf0b2d6d9"
   },
   "kind": "shadow",
   "kind2": "lightcast",
@@ -122,6 +122,32 @@
         ],
         "l": [
           "paused memory room"
+        ]
+      },
+      "wetRoof": {
+        "e": [
+          "window light on wet roof",
+          "warm window reflection wet roof",
+          "amber window pane light roof"
+        ],
+        "c": [
+          "storm lamp roof glow",
+          "rainy roof window pane glints",
+          "warm window glow wet slate",
+          "night window reflection sparkling roof"
+        ]
+      },
+      "sunGlare": {
+        "e": [
+          "bright sun glare drifting slowly",
+          "slow drifting bright sun glare",
+          "golden sunlight glare drifting patch"
+        ],
+        "c": [
+          "sun spot drift across surface",
+          "shimmering sun glare slow drift",
+          "bright warm sunlight reflection glare",
+          "dazzling sunbeam glare with glints"
         ]
       }
     },

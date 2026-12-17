@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.storm-glass-flasks",
   "src": {
-    "effects/weather/storm-glass-flasks.ts": "789f1dbfcde349abbe8d18a54b7d18ba2cb2245b74aba98b02be1f38be526d17"
+    "effects/weather/storm-glass-flasks.ts": "7e0b2ca5a971f1ab29e12eb02ac53c392bc7b347640e3e34e6bdd718378d758c"
   },
   "kind": "growth",
   "kind2": "branch",
@@ -116,6 +116,30 @@
           "brisk mini crystal flask",
           "soft barometric pocket glass",
           "tiny nautical weather vial"
+        ]
+      },
+      "capsuleFrost": {
+        "e": [
+          "frost growing inside capsule wall",
+          "cryogenic frost inside glass capsule",
+          "ice crystals climbing capsule wall"
+        ],
+        "c": [
+          "frozen cryo chamber crystal growth",
+          "icy veins inside sealed capsule",
+          "cold glass tube frost creeping"
+        ]
+      },
+      "trappedEmbers": {
+        "e": [
+          "trapped embers inside glass",
+          "glowing embers in glass jar",
+          "floating fire sparks inside bottle"
+        ],
+        "c": [
+          "smoked glass ember jar",
+          "captured orange embers in flask",
+          "burning ash motes inside glass"
         ]
       }
     },

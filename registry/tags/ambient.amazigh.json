@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.amazigh",
   "src": {
-    "effects/ambient/amazigh.ts": "7da506d37bf8ed79b8bf28e692b7715b98356f547c55857e366cdae78b22a68f"
+    "effects/ambient/amazigh.ts": "733f1f562ae15eea2b25bd0f8012c960fa3d652bb17b87cee16d674943ff675d"
   },
   "kind": "sweep",
   "kind2": null,
@@ -131,6 +131,20 @@
           "diagonal shadow over layered rock",
           "shaded stone wall strata",
           "sunlit limestone turning to shade"
+        ]
+      },
+      "blueToGold": {
+        "e": [
+          "stone room blue to gold",
+          "stone chamber blue to gold",
+          "blue to gold stone wall"
+        ],
+        "c": [
+          "trance chamber dusk to dawn",
+          "stone room dawn light shift",
+          "twilight blue to golden stone",
+          "golden light washing blue masonry",
+          "blue stone turning warm gold"
         ]
       }
     },

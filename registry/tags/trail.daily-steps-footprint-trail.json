@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.daily-steps-footprint-trail",
   "src": {
-    "effects/trail/daily-steps-footprint-trail.ts": "6ac3850c10f3775fb729fd240b052026a917841b8b6e667979fd787d796299d5"
+    "effects/trail/daily-steps-footprint-trail.ts": "f444851f34664e1ec25983dac264ced3c5fde40d614982e4655edb3febf83b3d"
   },
   "kind": "trace",
   "kind2": "glints",
@@ -115,6 +115,32 @@
           "brisk minimal step feedback",
           "no spray subtle footsteps",
           "short walking indicator"
+        ]
+      },
+      "dewSparkleGrass": {
+        "e": [
+          "fading dew sparkles in grass",
+          "morning dew grass sparkles",
+          "twinkling dew drops on lawn"
+        ],
+        "c": [
+          "shimmering wet meadow grass",
+          "soft fading lawn glints",
+          "dawn grass sparkle patch",
+          "dewy green turf twinkles"
+        ]
+      },
+      "meadowGlintTrail": {
+        "e": [
+          "meadow grass glint trail",
+          "sunlit grass sparkle path",
+          "curving meadow dew trail"
+        ],
+        "c": [
+          "glinting green grass runway",
+          "shimmering lawn path sweep",
+          "bright grass streak trail",
+          "dew line stitched path"
         ]
       }
     },

@@ -138,6 +138,12 @@ export default defineEffect({
       about: 'A fog-choked hollow: thick mist bleaching every ridge to a ghost of itself, with drifting wisps.',
       colors: ['#5a7a72', '#9db3b4', '#b9c4c8', '#eef2f2'], params: { hazeDensity: 2, fadeDistance: 1.6, valley: 1.5, wisps: 2.2, sun: 0.2 },
     },
+    driftingPass: {
+      about: 'A pale bank of fog drifts between two dark blue ridges.',
+      colors: ['#102d40', '#244561', '#628b9b', '#f4ffff'],
+      params: { ridgeCount: 2, hazeDensity: 0.5, relief: 1.45, valley: 1.55, drift: 1, wisps: 0.8, sun: 0, height: 5 },
+      parts: { valley: { brightness: 1.35 } },
+    },
     mini: {
       about: 'A small framed vista, a few ridges wide, for a menu backdrop or a window.',
       params: { width: 5, height: 3, ridgeCount: 3, wisps: 0.5 }, volume: 0.6,

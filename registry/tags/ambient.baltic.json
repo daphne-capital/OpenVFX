@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.baltic",
   "src": {
-    "effects/ambient/baltic.ts": "55c8766dc2558dc4f7278ee3fc425f0eebc9bedcf46e7595634c82fa0561a8e5"
+    "effects/ambient/baltic.ts": "9384b5c85ac26e2f57bc0826ac4602f84ac1e5240a885afe12bcf87be8de5812"
   },
   "kind": "glints",
   "kind2": null,
@@ -141,6 +141,30 @@
         "c": [
           "blue green shallows",
           "cloudy shore wash"
+        ]
+      },
+      "silverRockGlint": {
+        "e": [
+          "faint silver glint on rocks",
+          "subtle silver sparkle on stones",
+          "soft glint on grey rocks"
+        ],
+        "c": [
+          "starlit stone shimmer",
+          "pale rock gleam",
+          "dim metallic stone glint"
+        ]
+      },
+      "shinyRockWash": {
+        "e": [
+          "water washing shiny rock",
+          "water washing over wet rocks",
+          "wave rinsing glossy dark stones"
+        ],
+        "c": [
+          "wet rock water rinse",
+          "foamy wave over shiny stones",
+          "glinting wet shore rocks"
         ]
       }
     },

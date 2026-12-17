@@ -1,16 +1,16 @@
 {
   "id": "ambient.appalachian",
-  "author": "build-1",
+  "author": "astra-build-103",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/appalachian.ts": "e99850addec49d4d9ecf10e2c700261f0e0818ec84f5306bc6dffefea2d7ea95",
+    "effects/ambient/appalachian.ts": "3a064f4d24e1048f80930b1cbe6f8edf518c279bd0fee4499457adf344afa0c4",
     "shapes/ambient-appalachian.ts": "46084b43bfaa0eb18f42a731ddd6d6e277f4f1b11611aab58b9eed834618af6c",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "fbfaeaca1da9630907bbce5f5c79a5bada6c2a307096629ddf850760bb2f88d5",
-  "at": "2026-12-16T13:18:48.416Z",
+  "at": "2026-12-17T02:13:14.438Z",
   "history": []
 }

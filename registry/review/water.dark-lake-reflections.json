@@ -1,15 +1,15 @@
 {
   "id": "water.dark-lake-reflections",
-  "author": "build2-41",
+  "author": "build3-165",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/water/dark-lake-reflections.ts": "01ea8bc0ef6dbf2f8d17466325973b07a9f8a5b33821bb2b04992250b582629d",
+    "effects/water/dark-lake-reflections.ts": "52243edecc58daa9e310aefddc629d18a891e876896a39875a98e2360ec174d2",
     "shapes/water-dark-lake-reflections.ts": "77015c67f84b8d2a6a492de52135be567c50fe0293c1e3a817ee12ac91075c02"
   },
   "sheet": "56ef2f9632837159fa85d4efb7fad2ecceace03833b4237e35b8803db6734203",
-  "at": "2026-12-16T23:14:18.982Z",
+  "at": "2026-12-17T02:07:07.275Z",
   "history": []
 }

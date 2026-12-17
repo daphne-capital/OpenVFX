@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.battle-royale",
   "src": {
-    "effects/ambient/battle-royale.ts": "6ac6db8f1117b9ceef80ed8955df83b4f060c891196db8004862782ab9256d07"
+    "effects/ambient/battle-royale.ts": "c76b9b4a44b614e5c205d9a06e00774b72d3f0994916214f43e643283005fe46"
   },
   "kind": "fog",
   "kind2": "drops",
@@ -132,6 +132,21 @@
           "quiet eerie white haze",
           "silent border fog",
           "soft ghostly barrier"
+        ]
+      },
+      "rainWall": {
+        "e": [
+          "slanted grey rain wall sweeping",
+          "sweeping grey rain wall",
+          "slanted rain curtain",
+          "squall line rain curtain"
+        ],
+        "c": [
+          "monsoon rain wall",
+          "windblown grey downpour",
+          "overcast sweeping rainstorm",
+          "driving rain curtain",
+          "stormy grey rain sheet"
         ]
       }
     },

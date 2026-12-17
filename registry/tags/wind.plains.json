@@ -2,7 +2,7 @@
   "v": 1,
   "id": "wind.plains",
   "src": {
-    "effects/wind/plains.ts": "6c9b2a5c57ebe620c4e5ad68c8120ff777c62c80d25e40676ca3bba2035e2793"
+    "effects/wind/plains.ts": "7e169c1548ca901f3c4bd2653ad34636beac3a8baff35015389b419904212822"
   },
   "kind": "wave",
   "kind2": "sweep",
@@ -129,6 +129,30 @@
           "short blooming grass",
           "spring meadow breeze",
           "floral seed heads"
+        ]
+      },
+      "lavender": {
+        "e": [
+          "purple flowers swaying wave",
+          "swaying lavender field",
+          "purple flower meadow wave"
+        ],
+        "c": [
+          "violet blooms breeze",
+          "crocus meadow wave",
+          "purple petals wind"
+        ]
+      },
+      "pollen": {
+        "e": [
+          "wind flipping blades with pollen",
+          "windblown grass with pollen",
+          "grass breeze pollen cloud"
+        ],
+        "c": [
+          "golden pollen wind",
+          "pollen drifting over grass",
+          "flipping grass blades breeze"
         ]
       }
     },

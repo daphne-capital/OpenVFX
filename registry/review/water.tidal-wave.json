@@ -1,16 +1,16 @@
 {
   "id": "water.tidal-wave",
-  "author": "neon",
+  "author": "build3-168",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/water/tidal-wave.ts": "87e1a4b07b28e70bc5d2710cfdffc64536d970ebe74f4e7e909bb188d480651b",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "effects/water/tidal-wave.ts": "4b2e7dbc42a61e1b78c8c26f5b97dd900fd437b3495ea28e67c63cb918edb20f",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/tidal-wave.ts": "9ca9ecc8b1445f07e7c5cc98be10cce700a5ddd4eb4403e306dd22eadabbd3c3"
   },
-  "sheet": "78d134a59965427a075bc24b309764dc7aff27f586dc2b6510461ed7b2726ec5",
-  "at": "2026-12-14T14:05:14.616Z",
+  "sheet": "8bf4c9993d22c9e8e0901284344f83b8b2be60ca2d3acfce6f655631683929a8",
+  "at": "2026-12-17T02:08:25.731Z",
   "history": []
 }

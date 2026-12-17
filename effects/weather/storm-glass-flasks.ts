@@ -244,6 +244,8 @@ export default defineEffect({
   id: 'weather.storm-glass-flasks',
   title: 'Storm Glass Flasks',
   category: 'weather',
+  kind: 'growth',
+  objects: ['flask'],
   source: 'storm-glass-flasks/camphor-fern-unfurl',
   use: 'White camphor specks drift through the clear liquid of a sealed storm flask and unfold branch by branch into lacy crystalline fern fronds that signal an approaching squall.',
   find: {
@@ -342,6 +344,33 @@ export default defineEffect({
       scale: 0.78,
       speed: 1.12,
       params: { flaskScale: 0.82, frondCount: 3, growthRate: 1.35, liquidLevel: 0.5, specks: 12, glints: 8 },
+    },
+    capsuleFrost: {
+      about: 'Cryogenic frost creeping up the inner wall of a tall sealed glass capsule with crisp icy crystal veins and pale-blue glow.',
+      colors: ['#5eb8e6', '#14334d', '#aef2ff', '#ffffff'],
+      speed: 0.8,
+      stretch: [0.84, 1.16],
+      params: { frondCount: 5, growthRate: 0.72, branchSpread: 0.56, flaskScale: 1.24, liquidLevel: 0.85, crystalGlow: 1.55, glints: 14 },
+      parts: {
+        chill: { off: true },
+        specks: { off: true },
+        veins: { size: 1.6, brightness: 1.3 },
+        fronds: { size: 0.9, brightness: 1.15 },
+      },
+    },
+    trappedEmbers: {
+      about: 'Fiery orange-gold embers drifting and rising inside a dark smoked-glass jar with warm inner glow and no frost fronds.',
+      colors: ['#ff5e14', '#b8250a', '#ffaa2b', '#fff5cc'],
+      speed: 0.88,
+      params: { flaskScale: 1.38, liquidLevel: 0.74, crystalGlow: 1.35, specks: 46, glints: 32 },
+      parts: {
+        flask: { colors: ['#8ea0b2', '#221514', '#ff5e14', '#ffd899'] },
+        fronds: { off: true },
+        veins: { off: true },
+        chill: { off: true },
+        specks: { size: 1.45, brightness: 1.25 },
+        glints: { size: 1.2, speed: 1.05 },
+      },
     },
   },
   build(fx) {

@@ -11,6 +11,8 @@ export default defineEffect({
   id: 'wind.worlds-fairs',
   title: 'Rib comb shadows',
   category: 'wind',
+  kind: 'shadow',
+  objects: [],
   use: 'Afternoon sun through a glass-and-iron hall: a slow comb of rib shadows crossing a bright floor, with dust in the light. Play it on the ground where the hall is and stop it when the scene changes.',
   find: {
     en: ['glass hall', 'rib shadows', 'sunbeam', 'sunlight through windows', 'god rays', 'dust motes', 'greenhouse', 'train station', 'light and shadow', 'world fair'],
@@ -53,6 +55,21 @@ export default defineEffect({
     stilled: {
       about: 'A held moment: the comb does not slide and the dust hangs almost still.',
       params: { drift: 0, dust: 8, glints: 3 },
+      speed: 0.5,
+    },
+    wetRoof: {
+      about: 'Warm window light cast across a dark wet roof, with crisp pane shadows and twinkling rain glints.',
+      colors: { primary: '#ffd270', secondary: '#142640', accent: '#ff9436', core: '#fff9e6' },
+      params: { ribSpacing: 0.26, sunAngle: 0.38, shadowWidth: 0.34, reach: 0.95, drift: 0, span: 0.8, glare: 0.92, dust: 0, glints: 20 },
+      parts: { dust: { off: true }, glints: { size: 1.4 } },
+      speed: 0.85,
+    },
+    sunGlare: {
+      about: 'Bright golden-white sun glare drifting slowly across a surface, with sparkling glints and no dark shadow bars.',
+      colors: { primary: '#fff2a6', secondary: '#e88d1a', accent: '#ffd252', core: '#ffffff' },
+      params: { ribSpacing: 0.4, sunAngle: -0.45, shadowWidth: 0.28, reach: 0.8, drift: 1, span: 0.95, glare: 1, dust: 0, glints: 20 },
+      parts: { shadows: { off: true }, dust: { off: true }, sunlight: { blend: 'normal' }, glints: { size: 1.45 } },
+      glow: 1.2,
       speed: 0.5,
     },
   },

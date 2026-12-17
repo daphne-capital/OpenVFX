@@ -305,6 +305,8 @@ export default defineEffect({
   id: 'trail.daily-steps-footprint-trail',
   title: 'Daily Steps Footprint Trail',
   category: 'trail',
+  kind: 'trace',
+  objects: [],
   use: 'A steady chain of alternating footprints presses into sunrise-lit morning dew, with the final print sparkling longest.',
   find: {
     en: ['footprint trail', 'daily steps', 'morning dew', 'sunrise footprints', 'walking path', 'dew sparkle', 'step tracker'],
@@ -352,6 +354,32 @@ export default defineEffect({
       parts: { dewDrops: { off: true } },
       speed: 1.35,
       volume: 0.7,
+    },
+    dewSparkleGrass: {
+      about: 'Softly fading silver-mint dew sparkles and drifting mist motes scattered across lush green meadow grass without footprints.',
+      colors: ['#5ec97e', '#1f6638', '#d6fff2', '#ffffff'],
+      params: { printCount: 7, dewSparkle: 1.3, stepGap: 0.54, strideWidth: 0.62, pathCurve: -0.25, sunRays: 0.4, dewDrops: 34 },
+      parts: {
+        footprints: { off: true },
+        stepTrail: { off: true },
+        sunriseWash: { off: true },
+        dewField: { stretch: [0.95, 1.38] },
+        dewSparkles: { colors: ['#b8f6ff', '#e8ffff', '#ffffff'], size: 0.98 },
+      },
+      speed: 0.8,
+      glow: 1.1,
+    },
+    meadowGlintTrail: {
+      about: 'A bright curving dew-glint ribbon and tight line of sunlit sparkles sweeping across meadow grass without footprints.',
+      colors: ['#a8f078', '#2a753c', '#f2ffba', '#ffffff'],
+      params: { printCount: 7, dewSparkle: 1.05, stepGap: 0.64, strideWidth: 0.14, pathCurve: 0.68, sunRays: 0.75, dewDrops: 26 },
+      parts: {
+        footprints: { off: true },
+        sunriseWash: { off: true },
+        stepTrail: { size: 1.85, colors: ['#e8ff9e', '#469e4d', '#ffffff'] },
+      },
+      speed: 1.15,
+      glow: 1.25,
     },
   },
   build(fx) {

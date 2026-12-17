@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.audit-trail-footprints",
   "src": {
-    "effects/trail/audit-trail-footprints.ts": "59c5d0fe1ea4eeb2ead62d330fd3481c4efd66487fff99a67de02c18ca5c078b"
+    "effects/trail/audit-trail-footprints.ts": "3a1d69580f73f21c1a33c127baacf4fee1cf6afcce0d32c488165acc15697eb6"
   },
   "kind": "lamprow",
   "kind2": "trail",
@@ -117,6 +117,17 @@
           "narrow gait floor tracks",
           "calm brief footprint log",
           "small tile step path"
+        ]
+      },
+      "duneTracks": {
+        "e": [
+          "fading footprints on sand",
+          "sandy footsteps",
+          "beach tracks fading away"
+        ],
+        "c": [
+          "walking across dunes",
+          "sand prints"
         ]
       }
     },

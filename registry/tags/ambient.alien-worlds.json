@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.alien-worlds",
   "src": {
-    "effects/ambient/alien-worlds.ts": "ee6e840960a8cac3667a417039fb2cada4da000a07fef53d104b367deba6b649"
+    "effects/ambient/alien-worlds.ts": "78d73e5b1bdbec6f9a07b04c261058a5e28fc7dcdfcc62cc0c331445a6f69ee0"
   },
   "kind": "drops",
   "kind2": "fog",
@@ -118,6 +118,32 @@
           "heavy quiet fog",
           "sparse gentle droplets",
           "deep hazy atmosphere"
+        ]
+      },
+      "morningHaze": {
+        "e": [
+          "golden morning haze over water",
+          "sunrise glow through pond mist",
+          "warm golden mist over lake"
+        ],
+        "c": [
+          "amber morning fog",
+          "sunbeams over calm water",
+          "dawn mist shimmering water",
+          "golden sunrise atmosphere"
+        ]
+      },
+      "coldMist": {
+        "e": [
+          "cold blue mist over water",
+          "arctic blue haze over water",
+          "chilly blue fog over water"
+        ],
+        "c": [
+          "cold hovering lake mist",
+          "pale frosty water shimmer",
+          "arctic ocean haze",
+          "winter river fog"
         ]
       }
     },

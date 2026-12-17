@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.cloth-off-stone",
   "src": {
-    "effects/earth/cloth-off-stone.ts": "7afa7abf0a0972a030b945085206e13f752edfdc935e5f02c095269d4b26c6b9"
+    "effects/earth/cloth-off-stone.ts": "eeb8285a4a22ef267277ddab4f5fe90d8e6d68071a4979ea23696667df9b9739"
   },
   "kind": "peel",
   "kind2": "grains",
@@ -127,6 +127,30 @@
           "clean mossy rock uncover",
           "ruin tarp dropping softly",
           "curled green cover reveal"
+        ]
+      },
+      "cloakSpecks": {
+        "e": [
+          "grey specks sliding off cloak",
+          "grey grit falling off cloak",
+          "sleet specks off dark cloak"
+        ],
+        "c": [
+          "dust shedding from cloak",
+          "specks dropping off fabric",
+          "dark cape shedding grey grit"
+        ]
+      },
+      "glowFadeCloth": {
+        "e": [
+          "colored glow fading off cloth",
+          "glowing aura fading from fabric",
+          "luminous glow draining off cloth"
+        ],
+        "c": [
+          "magic cloth glow fading",
+          "bright shimmer leaving drape",
+          "colorful light fading off fabric"
         ]
       }
     },

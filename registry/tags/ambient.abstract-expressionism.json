@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.abstract-expressionism",
   "src": {
-    "effects/ambient/abstract-expressionism.ts": "cee3ade83b0f9ef2bab71e83b0eda9b9fad4f313d140d13d48604813e7d8e27c"
+    "effects/ambient/abstract-expressionism.ts": "728242f6ce5ac11640583e0942952471cf2f68de4c4a881a511a6d34d8d54abd"
   },
   "kind": "drops",
   "kind2": null,
@@ -18,13 +18,11 @@
       "ambient"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:build3-173",
   "at": "2026-12-16T21:36:07.099Z",
   "passes": 2,
   "note": "paint drips, splats and sheen remain",
-  "flags": [
-    "basic-shape:brush"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -122,6 +120,19 @@
           "tiny canvas edge drips",
           "subtle brief paint run",
           "miniature pigment threads"
+        ]
+      },
+      "rockInk": {
+        "e": [
+          "dark ink dripping down rock",
+          "bistre cliff drip lines",
+          "dark ink stone drips"
+        ],
+        "c": [
+          "slow sepia cliff seepage",
+          "dark cavern wall drips",
+          "vertical black ink runnels",
+          "heavy dark ink trickles"
         ]
       }
     },

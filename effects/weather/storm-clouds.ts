@@ -266,6 +266,8 @@ export default defineEffect({
   id: 'weather.storm-clouds',
   title: 'Storm clouds',
   category: 'weather',
+  kind: 'fog',
+  objects: [],
   use: 'Dark storm clouds roll in across the top of the view, with patches of underlight, sagging torn wisps and internal sheet lightning. Play it over the scene and stop it when the storm clears.',
   find: {
     en: ['storm clouds', 'dark clouds', 'thunderhead', 'overcast', 'storm sky', 'sheet lightning', 'squall', 'weather', 'clouds'],
@@ -294,6 +296,16 @@ export default defineEffect({
     virga: { default: 6, min: 0, max: 18, about: 'Faint evaporating moisture trails hanging beneath heavy cloud bellies per second; 0 for none.' },
   },
   variants: {
+    cloudburst: {
+      about: 'White sheet lightning flickers through slate clouds above a dense curtain of silver rain.',
+      colors: ['#89adce', '#1b2a42', '#e7f7ff'],
+      params: { coverage: 1.1, darkness: 0.95, flicker: 2.3, virga: 18, wisps: 1, sag: 1.4, underlight: 0.6 },
+      density: 4, speed: 1.2, intensity: 1.55,
+      parts: {
+        sheetFlash: { size: 1.25, colors: ['#d3f0ff', '#9adaff', '#ffffff'] },
+        virga: { colors: ['#d5f2ff', '#88b9ef', '#b9daff'], size: 1, stretch: [1, 2.3], offset: [0, -1.2], brightness: 1.3 },
+      },
+    },
     overcast: {
       about: 'Quiet pale overcast sky: lighter, flatter rolling clouds with no internal lightning or moisture trails.',
       colors: ['#7c9cc2', '#4c617a', '#b8d0eb'],

@@ -349,6 +349,8 @@ export default defineEffect({
   id: 'water.hot-tub-jet-columns',
   title: 'Hot Tub Jet Columns',
   category: 'water',
+  kind: 'liquid',
+  objects: ['tubDeck', 'pumpLamp'],
   source: 'hot-tub-jet-columns/tub-pump-wake-hum',
   use: 'A hot-tub pump under the seat lights a small green lamp with a low hum, shivering the water in each nozzle before thin columns of water lift cleanly out.',
   find: {
@@ -445,6 +447,22 @@ export default defineEffect({
       colors: ['#56d6b5', '#1d4f59', '#9ef0ff'],
       params: { jetCount: 2, sprayHeight: 0.85, shiverAmp: 0.5, dropCount: 0, bubbleCount: 24 },
       parts: { sprayDrops: { off: true } },
+    },
+    chainJets: {
+      about: 'Six bare water jets erupting outward in a staggered chain reaction from rippling water with arcing spray.',
+      colors: ['#2bb8ff', '#0b478a', '#8af2ff'],
+      speed: 1.15,
+      params: {
+        pumpRampSpeed: 0.65,
+        jetCount: 6,
+        sprayHeight: 1.95,
+        columnWidth: 1.0,
+        tubSpan: 2.1,
+        shiverAmp: 0.9,
+        dropCount: 64,
+        bubbleCount: 24,
+      },
+      parts: { tubDeck: { off: true }, pumpLamp: { off: true } },
     },
   },
   build(fx) {

@@ -215,6 +215,8 @@ export default defineEffect({
   id: 'trail.tonfa-twirl-streaks',
   title: 'Tonfa Twirl Streaks',
   category: 'trail',
+  kind: 'trail',
+  objects: ['baton'],
   use: 'A short side-handle tonfa spins continuously around the grip hand, layering pale luminous crescents into a glowing whirling band.',
   find: {
     en: ['tonfa twirl', 'baton spin trail', 'crescent arc loop', 'weapon spin', 'martial arts twirl', 'glowing baton streak'],
@@ -283,6 +285,27 @@ export default defineEffect({
       about: 'A clean silent stealth spin: compact dark-violet baton arc with no inner counter-trail or spark spray.',
       colors: ['#8b5cf6', '#2b1452', '#e2d4ff'],
       params: { batonRadius: 0.9, trailLength: 0.42, glowCore: 0.5, innerTrail: 0, sparks: 0 },
+    },
+    refractionBand: {
+      about: 'A translucent prismatic refraction band sweeping over a dark metallic spinning baton with separated cyan, magenta and gold spectral fringes.',
+      colors: ['#38e8ff', '#6d28d9', '#e8f9ff'],
+      glow: 0.85,
+      params: {
+        trailLength: 0.84,
+        spinRate: 2,
+        glowCore: 0.82,
+        batonRadius: 1.32,
+        bandWidth: 1.78,
+        tilt: 0.18,
+        innerTrail: 1.65,
+        sparks: 0,
+      },
+      parts: {
+        baton: { colors: ['#2b3648', '#1e293b', '#cbd5e1'] },
+        glowBand: { colors: ['#38e8ff', '#7c3aed', '#e0f7ff'], blend: 'screen' },
+        outerArc: { colors: ['#38e8ff', '#ff2ebd', '#facc15'], blend: 'screen', size: 1.12, rotation: 0.05 },
+        innerArc: { colors: ['#34f5c5', '#38bdf8', '#f472b6'], blend: 'screen', size: 1.35 },
+      },
     },
   },
   build(fx) {

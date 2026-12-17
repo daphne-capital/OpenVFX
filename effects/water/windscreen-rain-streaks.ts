@@ -229,6 +229,8 @@ export default defineEffect({
   id: 'water.windscreen-rain-streaks',
   title: 'Windscreen Rain Streaks',
   category: 'water',
+  kind: 'drops',
+  objects: ['canopyFrame'],
   use: 'Raindrops gather along the top bow of a cockpit canopy, slide down in short jerks leaving thin wet trails, and merge pairwise into faster gleaming streaks.',
   find: {
     en: [
@@ -332,6 +334,36 @@ export default defineEffect({
       colors: ['#4ef0c8', '#1b4a4a', '#a6ff7a', '#f2fff9'],
       params: { beadCount: 5, slideSpeed: 0.75, dropRate: 0, glintRate: 0 },
       parts: { rainDrops: { off: true }, beadGlints: { off: true } },
+    },
+    warmWindow: {
+      about: 'Honey light catches slow rain trails on the outside of a warm amber window.',
+      colors: ['#ffca72', '#a84215', '#ff962d', '#fff8d5'],
+      params: { beadCount: 9, slideSpeed: 0.72, trailWidth: 1.5, beadSize: 1, glintRate: 3, dropRate: 9 },
+      stretch: [0.94, 1.34],
+      speed: 0.78,
+      glow: 0.55,
+    },
+    crosswind: {
+      about: 'Wind drives fine silver rain diagonally across a blue window.',
+      colors: ['#91cdf5', '#273e61', '#d0ecff', '#f7fdff'],
+      params: { beadCount: 9, slideSpeed: 1.4, trailWidth: 1.5, beadSize: 0.82, glintRate: 0, dropRate: 0 },
+      parts: {
+        beadTrails: { rotation: -0.62, size: 0.79 },
+        mergeStreaks: { rotation: -0.62, size: 0.79 },
+      },
+    },
+    stoneRunoff: {
+      about: 'Slow trickles leave dark wet streaks when layered over pale stone.',
+      colors: ['#373333', '#504944', '#647278', '#c5d1d4'],
+      params: {
+        beadCount: 10, slideSpeed: 0.65, trailWidth: 1.85, beadSize: 1.15,
+        jerkiness: 0.3, glintRate: 0, dropRate: 0,
+      },
+      parts: { canopyFrame: { off: true }, mergeStreaks: { size: 1.6, blend: 'multiply' } },
+      stretch: [1.35, 1.9],
+      blend: 'normal',
+      glow: 0,
+      speed: 0.5,
     },
   },
   build(fx) {

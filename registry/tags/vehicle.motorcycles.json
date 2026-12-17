@@ -2,7 +2,7 @@
   "v": 1,
   "id": "vehicle.motorcycles",
   "src": {
-    "effects/vehicle/motorcycles.ts": "c2bbc1cbf0a737f5d21a5b9d2eecbf5bd1017b3661e62ac0d01930163271a16b"
+    "effects/vehicle/motorcycles.ts": "2683d01dc012867d316d07f3cfcdc6689457b7062c7ace7e5a8638fca896dfff"
   },
   "kind": "strips",
   "kind2": null,
@@ -21,15 +21,11 @@
       "dash"
     ]
   },
-  "by": "text:claude-haiku-5-5",
+  "by": "migrate:build3-163",
   "at": "2026-12-16T04:13:46.469Z",
   "passes": 2,
   "note": "only speed streaks remain; no cloth",
-  "flags": [
-    "moving-matter:jacket",
-    "moving-matter:hem",
-    "moving-matter:sleeves"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -126,6 +122,30 @@
           "soft twilight wind streaks",
           "evening cruise cloth",
           "quiet road breeze"
+        ]
+      },
+      "coldDraft": {
+        "e": [
+          "coat hem lifting cold draft",
+          "coat hem lifted by draft",
+          "wool coat billowing icy air"
+        ],
+        "c": [
+          "cold draft lifting fabric edge",
+          "chilly breeze under coat tail",
+          "winter wind lifting cloth hem"
+        ]
+      },
+      "clothStrips": {
+        "e": [
+          "cloth strips fluttering in wind",
+          "cloth ribbons fluttering in wind",
+          "linen strips streaming in breeze"
+        ],
+        "c": [
+          "loose fabric streamers flapping",
+          "frayed cloth ribbons in airflow",
+          "trailing fabric strips blowing"
         ]
       }
     },

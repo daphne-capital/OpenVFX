@@ -1,15 +1,15 @@
 {
   "id": "ambient.battle-royale",
-  "author": "build-8",
+  "author": "build3-180",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/battle-royale.ts": "6ac6db8f1117b9ceef80ed8955df83b4f060c891196db8004862782ab9256d07",
+    "effects/ambient/battle-royale.ts": "c76b9b4a44b614e5c205d9a06e00774b72d3f0994916214f43e643283005fe46",
     "shapes/ambient-battle-royale.ts": "69a2fb71f3b9471b71d6a3290fdce9f08809281399215d6947b9d0564a88bcdf"
   },
   "sheet": "3c57cb6e15706c269bbf975d6522d2a2429b901fb892f624634eff2598048531",
-  "at": "2026-12-16T13:58:44.916Z",
+  "at": "2026-12-17T02:17:03.359Z",
   "history": []
 }

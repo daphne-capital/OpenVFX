@@ -1,15 +1,15 @@
 {
   "id": "shadow.curtain-wall-shadows",
-  "author": "build3-25",
+  "author": "astra-build-107",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/shadow/curtain-wall-shadows.ts": "ab0161d1d5a64b800264a914d6e5374d8a25c6f3a5efa0d22192795aee67a941",
+    "effects/shadow/curtain-wall-shadows.ts": "16001612297fdc6776f364e926d75f68a7d199b643ec5681e88efe15e68e8d24",
     "shapes/shadow-curtain-wall.ts": "2cadaf51ab0fb92e0fa06058558d9e2116979526c627c61fb2d83a4f1dade5f5"
   },
   "sheet": "4c759f275188922dcc5a7b08b3fce7b64f3683f6217505ca6ae99bd7338ce8af",
-  "at": "2026-12-17T00:17:54.773Z",
+  "at": "2026-12-17T02:20:02.704Z",
   "history": []
 }

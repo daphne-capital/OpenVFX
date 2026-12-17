@@ -1,15 +1,15 @@
 {
   "id": "wind.worlds-fairs",
-  "author": "sonnet-213",
+  "author": "build3-171",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/wind/worlds-fairs.ts": "e4a73e9141630faec56aff1bade3019f346fc24359e28f11183c646267909a51",
+    "effects/wind/worlds-fairs.ts": "99f53ca3edcf781e504572414cd2292bc8f60543cde8f1f4718229cdf0b2d6d9",
     "shapes/wind-vault.ts": "e8d44079d4ef65f0d33f37909e4ed864d50a0fb1a1d9a8b4596581bed5c90088"
   },
   "sheet": "aa4403f9273d8498d9cc8915fcee122cb9f623b29e9a9ea4e8acd95d067c6487",
-  "at": "2026-12-15T22:20:13.229Z",
+  "at": "2026-12-17T02:13:31.194Z",
   "history": []
 }

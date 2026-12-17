@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/alien-worlds.ts": "ee6e840960a8cac3667a417039fb2cada4da000a07fef53d104b367deba6b649",
+    "effects/ambient/alien-worlds.ts": "78d73e5b1bdbec6f9a07b04c261058a5e28fc7dcdfcc62cc0c331445a6f69ee0",
     "shapes/ambient-shaft.ts": "0b616a29fe73ee33a3fda073a389414cf225c2debebf99ba1bb2353ab05efd06",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 74,
@@ -38,13 +38,17 @@
       "diamond",
       "toxic",
       "gale",
-      "mist"
+      "mist",
+      "morningHaze",
+      "coldMist"
     ],
     "variantReach": {
       "diamond": 6.225,
       "toxic": 6.225,
       "gale": 6.225,
-      "mist": 6.225
+      "mist": 6.225,
+      "morningHaze": 11.537,
+      "coldMist": 7.475
     },
     "closest": {
       "id": "light.caustics",

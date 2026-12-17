@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.tidal-wave",
   "src": {
-    "effects/water/tidal-wave.ts": "87e1a4b07b28e70bc5d2710cfdffc64536d970ebe74f4e7e909bb188d480651b"
+    "effects/water/tidal-wave.ts": "4b2e7dbc42a61e1b78c8c26f5b97dd900fd437b3495ea28e67c63cb918edb20f"
   },
   "kind": "liquid",
   "kind2": "spray",
@@ -128,6 +128,32 @@
           "dark indigo sea surge",
           "bioluminescent crest",
           "midnight neon wave"
+        ]
+      },
+      "darkSurge": {
+        "e": [
+          "dark water surging up",
+          "dark water surge",
+          "rising dark water wave"
+        ],
+        "c": [
+          "murky water surge",
+          "deep dark tide rising",
+          "stormy dark water splash",
+          "black water swell"
+        ]
+      },
+      "ghostly": {
+        "e": [
+          "ghostly grey water wave fading",
+          "ghostly grey wave",
+          "fading phantom water wave"
+        ],
+        "c": [
+          "spectral mist wave",
+          "pale grey ghostly tide",
+          "ethereal fading sea swell",
+          "haunted grey mist surge"
         ]
       }
     },

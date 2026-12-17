@@ -1,16 +1,16 @@
 {
   "id": "ambient.amazigh",
-  "author": "build3-98",
+  "author": "build3-183",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/amazigh.ts": "7da506d37bf8ed79b8bf28e692b7715b98356f547c55857e366cdae78b22a68f",
+    "effects/ambient/amazigh.ts": "733f1f562ae15eea2b25bd0f8012c960fa3d652bb17b87cee16d674943ff675d",
     "shapes/ambient-tabia.ts": "7c265c5a3917639368d8e3a31882332a10278683f0a385011df29fe9519e9d64",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "5d89e1fcecddbee1b2c6448eac0d45a8476bf0912eaffd5856a3a998a9d73bbf",
-  "at": "2026-12-17T01:28:53.949Z",
+  "at": "2026-12-17T02:20:07.543Z",
   "history": []
 }

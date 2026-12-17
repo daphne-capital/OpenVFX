@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.beanbag-kick-arc",
   "src": {
-    "effects/ambient/beanbag-kick-arc.ts": "1ee676612d36968d9329420816f0904990a41bf95b1b749b0930255f6052df81"
+    "effects/ambient/beanbag-kick-arc.ts": "d62b060b0b18a04f5fac32120f2070543c1990592dfbf749e931fbbdf42e2310"
   },
   "kind": "trace",
   "kind2": null,
@@ -132,6 +132,15 @@
           "compact pocket pattern",
           "fast light fabric snip",
           "narrow seam trim"
+        ]
+      },
+      "luminousStitches": {
+        "e": [
+          "glowing stitches tracing fabric",
+          "gold stitches edging canvas"
+        ],
+        "c": [
+          "sewing pattern"
         ]
       }
     },

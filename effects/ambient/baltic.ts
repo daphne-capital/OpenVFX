@@ -185,6 +185,30 @@ export default defineEffect({
       about: 'A red low sun: warm pink water and long, deep amber glints from the side.',
       colors: ['#c4475e', '#ff9a4a', '#ffe2b0'], params: { sunAngle: 12, glint: 1.4 },
     },
+    silverRockGlint: {
+      about: 'A faint silver glint catches dark grey rocks along a dry line with no sea or foam.',
+      colors: { primary: '#565e69', secondary: '#262b33', accent: '#5c6470', core: '#c2ccd8' },
+      params: { lumps: 5, lumpSize: 1.3, lineLength: 0.95, glint: 0.45, sunAngle: 52, foam: 0, spray: 0 },
+      parts: {
+        sun: { off: true },
+        sea: { off: true },
+        shallows: { off: true },
+        light: { off: true },
+        amber: { off: false, colors: { secondary: '#242931', accent: '#545c67', core: '#8d97a4' } },
+        glints: { off: false, colors: { core: '#c0cbd8', accent: '#758191' }, brightness: 0.72 },
+      },
+      glow: 0.32,
+    },
+    shinyRockWash: {
+      about: 'Clear rippling water washes over large dark shiny rocks with bright wet glints.',
+      colors: { primary: '#4991a8', secondary: '#1d4d60', accent: '#77bfd2', core: '#ecf8fc' },
+      params: { stormHeight: 1.3, sunAngle: 52, foamDepth: 0.8, lumps: 4, lumpSize: 1.6, lineLength: 0.9, glint: 1.05, foam: 16, spray: 12 },
+      parts: {
+        sun: { off: true },
+        amber: { colors: { secondary: '#1b1f26', accent: '#606975', core: '#edf6fc' } },
+        glints: { colors: { core: '#f4fbff', accent: '#b8d7e8' } },
+      },
+    },
   },
   build(fx) {
     tide(fx, false);

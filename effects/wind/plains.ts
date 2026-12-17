@@ -93,6 +93,8 @@ export default defineEffect({
   id: 'wind.plains',
   title: 'Wind over grass',
   category: 'wind',
+  kind: 'wave',
+  objects: ['soil'],
   source: 'plains/wind-over-bluestem',
   use: 'A gust rolls across tall grass on a prairie or savanna: play it centred on the field, with its roots at the bottom of the strip, and stop it when the wind drops.',
   find: {
@@ -138,6 +140,23 @@ export default defineEffect({
     meadow: {
       about: 'A short, lush spring meadow seen close up, with tiny flowers for seed heads.',
       colors: ['#58c24a', '#2e8a3e', '#ff7ab8', '#fff6c8'], params: { bladeLength: 0.7, stemDensity: 5.5, chaff: 20 }, particleSize: 1.3,
+    },
+    lavender: {
+      about: 'A dense bed of purple flowers swaying in a gentle wave, shedding violet petals into the breeze.',
+      colors: ['#b044ff', '#7024d6', '#ff85fa', '#f6dcff'],
+      params: { gusts: 1, spacing: 8, bladeLength: 0.85, bandWidth: 1.6, stemDensity: 5.8, flatten: 0.85, sway: 1.4, chaff: 30, sheen: 1.1 },
+      parts: {
+        soil: { colors: ['#2f7d40'] },
+        chaff: { colors: ['#ff88fa', '#d46bff', '#ffe8ff'], size: 1.7, density: 1.6, glow: 1.2 },
+      },
+    },
+    pollen: {
+      about: 'Wind flipping green blades to their pale undersides while lifting a thick cloud of golden pollen.',
+      colors: ['#48b848', '#2a7a38', '#ffe436', '#e8ffc4'],
+      params: { gusts: 2, spacing: 8, bladeLength: 1.3, bandWidth: 2.0, stemDensity: 4.5, flatten: 1.2, sway: 0.9, chaff: 40, sheen: 1.2 },
+      parts: {
+        chaff: { colors: ['#ffe838', '#fff58a', '#ffbb1c'], size: 1.9, density: 2.5, glow: 1.4 },
+      },
     },
   },
   build(fx) {

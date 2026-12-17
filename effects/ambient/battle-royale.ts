@@ -145,6 +145,15 @@ export default defineEffect({
       params: { advance: 0, rain: 0, billows: 0, murk: 0.85, density: 0.55 },
       parts: { mist: { off: true } },
     },
+    rainWall: {
+      about: 'A tall, sweeping grey wall of heavily slanted rain, for a squall line or monsoon curtain.',
+      colors: ['#8d98a4', '#414b56', '#b8c3ce'],
+      wind: 20,
+      speed: 1.25,
+      glow: 0.7,
+      params: { width: 12, height: 5.8, advance: 3, rain: 3, rolls: 0.45, lean: 2, shade: 1.2, murk: 0.9, billows: 0, density: 0.82 },
+      parts: { drops: { size: 0.95, brightness: 0.85 } },
+    },
   },
   build(fx) {
     front(fx, false);

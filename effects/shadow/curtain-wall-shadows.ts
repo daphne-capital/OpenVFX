@@ -494,6 +494,14 @@ export default defineEffect({
       params: { width: 2.6, height: 4.1, folds: 3, swell: 1.4, slant: -0.35 },
       parts: { hemShadow: { off: true } },
     },
+    heavyDrape: {
+      about: 'Broad folds of burgundy cloth sway slowly in a steady draft.',
+      colors: ['#ba3653', '#601732', '#ee7973'],
+      speed: 0.86,
+      glow: 0,
+      params: { width: 3.8, height: 4.2, folds: 4, swell: 1.55, breathRate: 1, slant: -0.08, sheer: 0.2, dust: 0 },
+      parts: { windowSpill: { off: true }, foldRims: { off: true }, wallDust: { off: true } },
+    },
   },
   build(fx) {
     make(fx, false);

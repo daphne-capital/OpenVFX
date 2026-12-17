@@ -62,6 +62,8 @@ export default defineEffect({
   id: 'ambient.abstract-expressionism',
   title: 'Dripping paint',
   category: 'ambient',
+  kind: 'drops',
+  objects: ['brush'],
   use: 'Enamel paint drips down a canvas: threads of colour fall from a loaded brush and swell into beads. Play it at the middle of the canvas and stop it when the painting is finished.',
   find: {
     en: ['dripping paint', 'paint drip', 'enamel drip', 'abstract painting', 'pour painting', 'paint threads', 'wet paint'],
@@ -100,6 +102,13 @@ export default defineEffect({
     mini: {
       about: 'A short drip from a small brush for a corner of the canvas.',
       params: { fallHeight: 2, spread: 2.5, columns: 3, splats: 3, beadSize: 0.8 },
+    },
+    rockInk: {
+      about: 'Tall, slow dark bistre-ink drips running down a rock or cliff face, with no brush bar or glow.',
+      colors: ['#14100e', '#2b221d', '#52433a', '#7a675b'],
+      glow: 0.1,
+      params: { columns: 6, dripRate: 1, lineWeight: 1.15, beadSize: 1.15, fallHeight: 4.6, spread: 5.2, splats: 0 },
+      parts: { brush: { off: true }, sheen: { off: true } },
     },
   },
   build(fx) {

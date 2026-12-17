@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.appalachian",
   "src": {
-    "effects/ambient/appalachian.ts": "e99850addec49d4d9ecf10e2c700261f0e0818ec84f5306bc6dffefea2d7ea95"
+    "effects/ambient/appalachian.ts": "3a064f4d24e1048f80930b1cbe6f8edf518c279bd0fee4499457adf344afa0c4"
   },
   "kind": "fog",
   "kind2": null,
@@ -134,6 +134,17 @@
           "tiny framed hills",
           "miniature skyline banner",
           "ui card landscape"
+        ]
+      },
+      "driftingPass": {
+        "e": [
+          "fog drifting between ridges",
+          "two ridges with fog",
+          "drifting valley mist"
+        ],
+        "c": [
+          "foggy mountain pass",
+          "mist between hills"
         ]
       }
     },

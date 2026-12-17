@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.storm-clouds",
   "src": {
-    "effects/weather/storm-clouds.ts": "fe37cadd9446d13cfd54cdd2b12f7af174d4309104b60cf8d7eb9a7c2cb01911"
+    "effects/weather/storm-clouds.ts": "43d8b6e1741a252ef4196acc64a3fd5893db4136b46ef0aabbe5e804871113ac"
   },
   "kind": "fog",
   "kind2": null,
@@ -125,6 +125,17 @@
           "late afternoon purple front",
           "sunset rimmed thundercloud",
           "twilight gold storm clouds"
+        ]
+      },
+      "cloudburst": {
+        "e": [
+          "lightning flash heavy rain",
+          "downpour with sheet lightning",
+          "flashing rain cloud"
+        ],
+        "c": [
+          "thunderstorm",
+          "torrential rain"
         ]
       }
     },

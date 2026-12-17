@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.hot-tub-jet-columns",
   "src": {
-    "effects/water/hot-tub-jet-columns.ts": "749742db1c59391d7f7978573276b27ee925ff5be14938278a6107238ba107c4"
+    "effects/water/hot-tub-jet-columns.ts": "0cb230bab054d05ff9d16e1a5696e53d08409e8752f8681b0310437528540724"
   },
   "kind": "liquid",
   "kind2": "bubbles",
@@ -120,6 +120,19 @@
           "calm shimmer nozzles",
           "soft twin water columns",
           "subtle tub ripples"
+        ]
+      },
+      "chainJets": {
+        "e": [
+          "chain reaction water jets",
+          "cascading water jets",
+          "staggered water jet burst"
+        ],
+        "c": [
+          "sequential geyser jets",
+          "ripple triggered water streams",
+          "outward water jet wave",
+          "six bare water jets"
         ]
       }
     },

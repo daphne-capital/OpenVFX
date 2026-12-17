@@ -18,6 +18,8 @@ export default defineEffect({
   id: 'vehicle.motorcycles',
   title: 'Jacket in the slipstream',
   category: 'vehicle',
+  kind: 'strips',
+  objects: ['jacket', 'hem', 'sleeves'],
   use: 'A rider at highway speed: the jacket flaps, its hem snaps and each gust fans the sleeves out behind them. Place it on the rider and point it the way the bike travels (+x).',
   find: {
     en: ['motorcycle', 'rider jacket', 'slipstream', 'wind flap', 'highway speed', 'cloth in wind', 'biker', 'speed lines'],
@@ -45,6 +47,32 @@ export default defineEffect({
     leather: { about: 'A heavy black leather jacket: a short, stiff tail that barely flaps, in dull steel colours.', colors: ['#5a5f69', '#23262c', '#c9d1dc', '#ffffff'], params: { flap: 0.12, flapRate: 4, hemLength: 0.6, cloth: 0.7, gust: 0.3 } },
     scarlet: { about: 'A long scarlet cape-like jacket that streams far behind a slow cruise.', colors: ['#e0243c', '#7a0a1c', '#ffb347', '#fff0d0'], speed: 0.8, params: { hemLength: 1.7, flap: 0.5, sleeve: 1.4, windSpeed: 7 } },
     dusk: { about: 'A calm highway at dusk: gentle teal flutter with only a few faint wind streaks.', colors: ['#3fd0c9', '#17506b', '#ffd27a', '#ffffff'], params: { flap: 0.18, flapRate: 4, streaks: 5, gust: 0.4 } },
+    coldDraft: {
+      about: 'A heavy wool coat hem lifting upward in a slow, icy draft with pale frost streaks.',
+      colors: ['#6b86a3', '#2b3c50', '#b8e6ff', '#f0faff'],
+      speed: 0.5,
+      glow: 0.55,
+      params: { flap: 0.24, flapRate: 3, windSpeed: 5.5, hemLength: 1.35, gust: 1, cloth: 0.8, streaks: 16 },
+      parts: {
+        sleeves: { off: true },
+        jacket: { rotation: -0.42, offset: [-0.15, -0.08] },
+        hem: { rotation: -0.42, offset: [-0.15, -0.08], brightness: 0.9 },
+        streaks: { rotation: -0.42, size: 0.85, brightness: 0.9 },
+      },
+    },
+    clothStrips: {
+      about: 'Loose linen cloth strips and ribbons streaming and fluttering apart in a steady wind.',
+      colors: ['#e2d2b7', '#8c7658', '#f5e8d0', '#fffaf0'],
+      speed: 0.85,
+      glow: 0.3,
+      params: { flap: 0.34, flapRate: 6, windSpeed: 7.5, hemLength: 1.45, gust: 0.95, sleeve: 1.45, cloth: 0.25, streaks: 10 },
+      parts: {
+        jacket: { offset: [0.22, -0.04], size: 0.8 },
+        hem: { offset: [0.22, -0.22], size: 1.45, brightness: 0.85 },
+        sleeves: { size: 1 },
+        streaks: { size: 0.7, brightness: 0.7 },
+      },
+    },
   },
   source: 'motorcycles/jacket-in-the-slipstream',
   build(fx) {

@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/balkan.ts": "fef70069bc60ee825438d18045e03085c54792997753a5b5c41cc11c6615696f",
+    "effects/ambient/balkan.ts": "c448ce477f4a0613a24332cc02763c221857d61a77d7d0084989a157a8b53f86",
     "shapes/ambient-balkan.ts": "f8c33c9072dcd33da045317161d3e45ad6353078fc0a6bffe4b51dff78fdf245",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "c448fcde",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 10,
@@ -36,13 +36,15 @@
       "gold",
       "cowbells",
       "jingle",
-      "silver"
+      "silver",
+      "leatherGlints"
     ],
     "variantReach": {
       "gold": 1.6,
       "cowbells": 1.6,
       "jingle": 1.6,
-      "silver": 1.6
+      "silver": 1.6,
+      "leatherGlints": 1.6
     },
     "closest": {
       "id": "dash.rhythm-dash-stripe-charge",

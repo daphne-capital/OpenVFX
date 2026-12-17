@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.balkan",
   "src": {
-    "effects/ambient/balkan.ts": "fef70069bc60ee825438d18045e03085c54792997753a5b5c41cc11c6615696f"
+    "effects/ambient/balkan.ts": "c448ce477f4a0613a24332cc02763c221857d61a77d7d0084989a157a8b53f86"
   },
   "kind": "jolt",
   "kind2": null,
@@ -117,6 +117,20 @@
         "c": [
           "winter procession bells",
           "quiet silver strap"
+        ]
+      },
+      "leatherGlints": {
+        "e": [
+          "fading metal glints on leather",
+          "brass glints on leather strap",
+          "leather harness metal gleam",
+          "gleaming brass leather belt"
+        ],
+        "c": [
+          "harness brass buckle glint",
+          "leather strap metal shimmer",
+          "fading metallic leather sparkle",
+          "studded leather strap sheen"
         ]
       }
     },

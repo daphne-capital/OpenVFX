@@ -16,6 +16,8 @@ export default defineEffect({
   id: 'weather.skyscrapers',
   title: 'Sunrise band sweep',
   category: 'weather',
+  kind: 'sweep',
+  objects: ['facade', 'frame'],
   use: 'A glass tower at dawn: a band of low sun rolls down its face floor by floor, each panel flaring white before it settles back to sky blue. Place it on a tower or a city backdrop.',
   find: {
     en: ['skyscraper', 'glass tower', 'sunrise', 'sun glare', 'glass facade', 'curtain wall', 'sun band', 'office tower', 'city dawn', 'reflection sweep'],
@@ -59,6 +61,13 @@ export default defineEffect({
     scan: {
       about: 'A quick thin scan line of light that crosses the tower in a moment.',
       params: { pace: 1.8, bandWidth: 1, glints: 0.6, flecks: 4 },
+    },
+    lightsOut: {
+      about: 'Office windows light up amber and fade to black floor by floor from the roof down.',
+      colors: ['#ffab40', '#030713', '#263758', '#ffda84'],
+      speed: 0.75,
+      params: { floors: 6, cols: 5, height: 1.5, span: 1, bandWidth: 5, tilt: 0, pace: 0.6, sheen: 0, glints: 0, flecks: 0 },
+      parts: { sun: { off: true }, glow: { off: true }, light: { off: true } },
     },
   },
   build(fx) {

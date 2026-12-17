@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.tonfa-twirl-streaks",
   "src": {
-    "effects/trail/tonfa-twirl-streaks.ts": "7f9f56fff790be8e8f5b04e2e1037d6344e49f86c50f94de95afd223df58496a"
+    "effects/trail/tonfa-twirl-streaks.ts": "ee362d81cc45e20599817b88d0eca9b7d439d3a43f5de61712b39a5540caca04"
   },
   "kind": "trail",
   "kind2": null,
@@ -120,6 +120,20 @@
           "compact shadow ninja twirl",
           "clean purple stealth arc",
           "subtle dark melee spin"
+        ]
+      },
+      "refractionBand": {
+        "e": [
+          "refraction band over spinning baton",
+          "prismatic baton spin band",
+          "refracted light baton twirl"
+        ],
+        "c": [
+          "chromatic dispersion baton ring",
+          "iridescent spinning tonfa shimmer",
+          "spectral prism weapon whirl",
+          "glassy rainbow baton arc",
+          "optical shimmer tonfa spin"
         ]
       }
     },

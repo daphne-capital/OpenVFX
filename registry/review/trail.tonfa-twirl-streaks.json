@@ -1,15 +1,15 @@
 {
   "id": "trail.tonfa-twirl-streaks",
-  "author": "neon",
+  "author": "build3-162",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/trail/tonfa-twirl-streaks.ts": "7f9f56fff790be8e8f5b04e2e1037d6344e49f86c50f94de95afd223df58496a",
+    "effects/trail/tonfa-twirl-streaks.ts": "ee362d81cc45e20599817b88d0eca9b7d439d3a43f5de61712b39a5540caca04",
     "shapes/trail-tonfa-twirl-streaks.ts": "351250ad7adc33b7d309d372481b0c2b89425ba4b3886b9d1520cd0e5447e91a"
   },
   "sheet": "fc7e81f9d42f120099a15f98a2281bf0202a5e78cdd9e417870c13b527600633",
-  "at": "2026-12-15T21:09:44.866Z",
+  "at": "2026-12-17T02:05:55.082Z",
   "history": []
 }

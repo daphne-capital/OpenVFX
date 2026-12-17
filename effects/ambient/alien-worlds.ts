@@ -32,6 +32,8 @@ export default defineEffect({
   id: 'ambient.alien-worlds',
   title: 'Methane drizzle',
   category: 'ambient',
+  kind: 'drops',
+  objects: ['dunes'],
   use: 'An alien or frozen world has a slow methane drizzle falling through orange haze onto the dunes: play it centred on the landscape and stop it when the rain ends.',
   find: {
     en: ['methane rain', 'alien rain', 'cold drizzle', 'alien world', 'orange haze', 'hazy sky', 'light rain', 'drizzle', 'exoplanet weather', 'dune rain'],
@@ -73,6 +75,32 @@ export default defineEffect({
     mist: {
       about: 'A near-still mist: a few slow beads in a deep haze, with no bands of light.',
       params: { density: 0.6, haze: 1.8, length: 0.7, slant: 0, bands: 0 }, speed: 0.7,
+    },
+    morningHaze: {
+      about: 'Warm golden morning haze drifting low over shimmering water with soft sunbeams.',
+      colors: ['#ffe270', '#f5b83d', '#ffe078', '#fff9db'],
+      params: { density: 1.3, slant: 0.12, haze: 2, bands: 3, area: 11, height: 4.5, glints: 2.8, reach: 2.4 },
+      parts: {
+        drops: { off: true },
+        farDrops: { off: true },
+        bands: { colors: ['#fff0a8', '#ffd257'], stretch: [1.8, 1] },
+        dunes: { colors: ['#3b7d94', '#ebb446'], size: 1.35 },
+        glints: { colors: ['#ffd866', '#fff2b8', '#ffffff'] },
+      },
+      glow: 1.35, speed: 0.55,
+    },
+    coldMist: {
+      about: 'Cold blue mist hovering low over dark water with pale icy surface shimmers.',
+      colors: ['#8ed8ff', '#3a8fd6', '#b8e8ff', '#eef9ff'],
+      params: { density: 1.1, slant: 0, haze: 2, bands: 0, area: 11, height: 4.2, glints: 2.2, reach: 2.4 },
+      parts: {
+        drops: { off: true },
+        farDrops: { off: true },
+        bands: { off: true },
+        dunes: { colors: ['#246299', '#6fb6eb'], size: 1.35 },
+        glints: { colors: ['#6cc4f5', '#b8e6ff', '#f0faff'] },
+      },
+      glow: 1.25, speed: 0.45,
     },
   },
   build(fx) {

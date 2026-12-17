@@ -114,6 +114,28 @@ export default defineEffect({
       colors: ['#cfe3ff', '#3c4f7a', '#8fb4ff', '#ffffff'], params: { swing: 0.25, strideRate: 1, tufts: 0, clinks: 2 },
       parts: { tufts: { off: true } }, speed: 0.8,
     },
+    leatherGlints: {
+      about: 'A dark leather harness strap crossed by slow fading brass metal glints, with the hanging bells removed.',
+      colors: ['#d49b38', '#6b3a1e', '#f5c74c', '#fff6d1'],
+      params: { beltWeight: 1.45, strideRate: 1, swing: 0.1, sag: 0.05, glints: 12, clinks: 0, tufts: 0 },
+      parts: {
+        bells: { off: true },
+        clinks: { off: true },
+        tufts: { off: true },
+        shine: { opacity: 0.22, offset: [0, 0.28] },
+        glints: {
+          colors: ['#fffbe6', '#ffd24d'],
+          offset: [0, 0.2],
+          stretch: [0.92, 0.4],
+          size: 2.2,
+          density: 1.8,
+          speed: 0.55,
+          glow: 1.4,
+        },
+      },
+      speed: 0.85,
+      volume: 0.2,
+    },
   },
   build(fx) {
     make(fx, false);

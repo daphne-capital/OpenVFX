@@ -1,15 +1,15 @@
 {
   "id": "wind.plains",
-  "author": "sonnet-75",
+  "author": "build3-169",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/wind/plains.ts": "6c9b2a5c57ebe620c4e5ad68c8120ff777c62c80d25e40676ca3bba2035e2793",
+    "effects/wind/plains.ts": "7e169c1548ca901f3c4bd2653ad34636beac3a8baff35015389b419904212822",
     "shapes/wind-plains.ts": "4fc1a2495fa5c8ea15db4db85be899d282a807fe26082ede498225ae62b92075"
   },
   "sheet": "cd06a2d97529124e661d2f9653c902295fdcf1d4a07651e28279b75568302096",
-  "at": "2026-12-15T22:20:11.511Z",
+  "at": "2026-12-17T02:12:58.526Z",
   "history": []
 }

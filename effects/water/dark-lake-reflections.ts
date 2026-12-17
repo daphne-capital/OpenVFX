@@ -287,6 +287,21 @@ export default defineEffect({
       colors: ['#d14b60', '#4d1b33', '#ffa88a'],
       params: { lakeWidth: 1.75, lakeHeight: 1.15, blur: 0.55, darkness: 0.76, waveFreq: 3, glitter: 0.72 },
     },
+    faintRipples: {
+      about: 'Faint, slow horizontal water ripples drifting softly across calm water and fading to stillness without shoreline or mist.',
+      colors: ['#2c6b8a', '#1a4259', '#64aed0'],
+      speed: 0.55,
+      intensity: 0.9,
+      glow: 0.22,
+      params: { lakeWidth: 3.2, lakeHeight: 1.75, blur: 0.85, darkness: 0.25, waveAmp: 0.16, waveFreq: 1, glitter: 0.75, mist: 0 },
+      parts: {
+        shoreBank: { off: true },
+        darkReflections: { off: true },
+        waterBasin: { off: true },
+        lakeMist: { off: true },
+        dimGlints: { off: true },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

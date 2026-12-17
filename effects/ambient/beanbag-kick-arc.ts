@@ -155,6 +155,8 @@ export default defineEffect({
   id: 'ambient.beanbag-kick-arc',
   title: 'Beanbag canvas panel cut',
   category: 'ambient',
+  kind: 'trace',
+  objects: ['panels', 'scissors'],
   source: 'beanbag-kick-arc/beanbag-canvas-panel-cut',
   use: 'Curved stiff canvas beanbag panels lie flat on a table while tailor scissors run around each edge, leaving a glowing dotted cut line that fades as each cut panel lifts away. Place flat on a craft table or workbench.',
   find: {
@@ -180,6 +182,15 @@ export default defineEffect({
     chalkDust: { default: 12, min: 0, max: 28, about: 'Fine tailor chalk motes lifting from the glowing dotted cut lines; 0 for none.' },
   },
   variants: {
+    luminousStitches: {
+      about: 'Glowing gold stitches trace the edges of four midnight blue canvas panels before the fabric lifts away.',
+      colors: ['#4f82ca', '#18315d', '#ffb533'],
+      parts: { scissors: { off: true } },
+      params: { panelCount: 4, panelCurve: 0.8, patternRadius: 2.2, dashDensity: 11, seamAllowance: 0.04, threadSnips: 0, chalkDust: 0 },
+      glow: 2,
+      speed: 0.75,
+      volume: 0,
+    },
     sailcloth: {
       about: 'Heavy cream-and-ochre sailcloth cut into six wide panels with a broad seam allowance and generous chalk dust.',
       colors: ['#f0c97a', '#6e5236', '#fff2b8'],

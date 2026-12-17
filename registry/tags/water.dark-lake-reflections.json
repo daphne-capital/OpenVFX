@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.dark-lake-reflections",
   "src": {
-    "effects/water/dark-lake-reflections.ts": "01ea8bc0ef6dbf2f8d17466325973b07a9f8a5b33821bb2b04992250b582629d"
+    "effects/water/dark-lake-reflections.ts": "52243edecc58daa9e310aefddc629d18a891e876896a39875a98e2360ec174d2"
   },
   "kind": "reflect",
   "kind2": null,
@@ -132,6 +132,19 @@
           "blood dusk dark water",
           "red purple evening lake",
           "deep sunset forest cove"
+        ]
+      },
+      "faintRipples": {
+        "e": [
+          "faint water ripples fading still",
+          "gentle calm water ripples",
+          "soft fading water ripples"
+        ],
+        "c": [
+          "subtle lake surface ripples",
+          "quiet drifting pond ripples",
+          "slow calm water shimmer",
+          "paddleboard calm water ripples"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.dust-settling-clear-sky",
   "src": {
-    "effects/weather/dust-settling-clear-sky.ts": "9249ec18c41788daadfe9d8b54a7b05bcaa9fda73a9ba69bf991d4ce6aca0c43"
+    "effects/weather/dust-settling-clear-sky.ts": "0e9c794f1557836d523357856f0688e96f39a5ff2ec729ca1dab45da8a833bf9"
   },
   "kind": "fog",
   "kind2": "lightcast",
@@ -127,6 +127,17 @@
           "compact cliff dust clearing",
           "gentle canyon haze drop",
           "small desert window light"
+        ]
+      },
+      "faintDustPatches": {
+        "e": [
+          "faint dust patches settling",
+          "settling dust patches",
+          "low drifting dust"
+        ],
+        "c": [
+          "faint ground haze",
+          "pale dust motes"
         ]
       }
     },

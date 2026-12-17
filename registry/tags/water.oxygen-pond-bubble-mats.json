@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.oxygen-pond-bubble-mats",
   "src": {
-    "effects/water/oxygen-pond-bubble-mats.ts": "fc0189d72a3313b04d5da79a4afbccdb943330431697ac17e361ee7bfae49e6a"
+    "effects/water/oxygen-pond-bubble-mats.ts": "f257289f1a060b090e92eb3d90c85a6fef10e57fd62bf0ad84b2e4c2ee529d57"
   },
   "kind": "bubbles",
   "kind2": null,
@@ -127,6 +127,32 @@
         ],
         "l": [
           "post rain street puddle"
+        ]
+      },
+      "yellowPollenStreaks": {
+        "e": [
+          "floating yellow streaks on pond",
+          "yellow pollen streaks on pond",
+          "windrow pollen stripes on water",
+          "floating yellow scum stripes"
+        ],
+        "c": [
+          "pollen film on green pond",
+          "yellow surface streaks water",
+          "drifting pollen lines pond"
+        ]
+      },
+      "channelBubbleBurst": {
+        "e": [
+          "water channel bubble ring burst",
+          "bubbling water channel ring burst",
+          "aerated channel bubble pulse",
+          "water trough bubble ring"
+        ],
+        "c": [
+          "hydroponic channel bubble burst",
+          "water pump ripple bubble burst",
+          "fast cyan bubble ring splash"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.windscreen-rain-streaks",
   "src": {
-    "effects/water/windscreen-rain-streaks.ts": "4a26577029eb2429901a42cd08682f2a61c5cb0eae1fb8f66e3fb757e925939b"
+    "effects/water/windscreen-rain-streaks.ts": "5e65af7789f7882b5be9ee778e004cc836174279e47ba8c7df500c463db546c3"
   },
   "kind": "drops",
   "kind2": null,
@@ -117,6 +117,33 @@
           "sleek clean glass",
           "no extra rain glints",
           "sparse quiet streaks"
+        ]
+      },
+      "warmWindow": {
+        "e": [
+          "rain streaks outside warm window",
+          "amber window rain"
+        ],
+        "c": [
+          "raindrops on warm glass"
+        ]
+      },
+      "crosswind": {
+        "e": [
+          "diagonal rain streaks on window",
+          "slanted window rain"
+        ],
+        "c": [
+          "windblown rain on glass"
+        ]
+      },
+      "stoneRunoff": {
+        "e": [
+          "wet dark streaks stone",
+          "dark water streaks"
+        ],
+        "c": [
+          "runoff on pale stone"
         ]
       }
     },

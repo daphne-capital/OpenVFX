@@ -255,6 +255,8 @@ export default defineEffect({
   id: 'weather.dust-settling-clear-sky',
   title: 'Dust Settling Clear Sky',
   category: 'weather',
+  kind: 'fog',
+  objects: [],
   source: 'dust-settling-clear-sky/ostrane-ochre-haze-thinning',
   use: 'Play over desert plains, canyons or post-sandstorm skies while thick ochre dust settles downward, golden sunbeams pierce through and a clear sky band opens from the top down.',
   find: {
@@ -357,6 +359,22 @@ export default defineEffect({
       colors: ['#f08c00', '#7f4f24', '#a5d8ff'],
       params: { skySpan: 1.1, shaftCount: 2, dustRate: 10, drainRate: 0.6 },
       parts: { sunDisc: { off: true } },
+    },
+    faintDustPatches: {
+      about: 'Small patches of pale sandy dust settle into a thin haze close to the ground.',
+      colors: ['#c3ab8d', '#9f896e', '#d5c7b5'],
+      speed: 0.75,
+      glow: 0,
+      intensity: 0.7,
+      params: { skySpan: 1.45, hazeDensity: 0.65, goldShift: 0.3, dustRate: 38, glints: 0 },
+      parts: {
+        skyBand: { off: true },
+        sunDisc: { off: true },
+        sunShafts: { off: true },
+        light: { off: true },
+        dustVeil: { stretch: [1, 1.15] },
+        settlingDust: { size: 0.85, offset: [0, -0.56] },
+      },
     },
   },
   build(fx) {

@@ -71,6 +71,18 @@ export default defineEffect({
         sun: { off: true },
       },
     },
+    blueToGold: {
+      about: 'A broad stone chamber wall shifting smoothly from deep twilight blue into luminous dawn gold with drifting motes.',
+      colors: ['#f0bc30', '#1850bf', '#ffe066', '#fff7d6'],
+      glow: 0.85,
+      params: { courses: 6, sunAngle: 22, grain: 1.5, formwork: 0.55, width: 1.2, slide: 2.8, motes: 16, glints: 9 },
+      parts: {
+        tower: { stretch: [1.62, 0.78] },
+        sun: { off: true },
+        motes: { size: 1.45 },
+        glints: { size: 1.35 },
+      },
+    },
   },
   build(fx) {
     const flat = fx.look.solid > 0;

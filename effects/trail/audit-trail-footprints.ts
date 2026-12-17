@@ -212,6 +212,8 @@ export default defineEffect({
   id: 'trail.audit-trail-footprints',
   title: 'Audit Trail Footprints',
   category: 'trail',
+  kind: 'lamprow',
+  objects: ['tileGrid'],
   source: 'audit-trail-footprints/quillgrid-footprint-sequence',
   use: 'A row of glowing footprints appears one by one across a pale data-world tile grid, holds for a beat, and dims in order from the oldest step toward the walker.',
   find: {
@@ -235,6 +237,15 @@ export default defineEffect({
     logSparks: { default: 16, min: 0, max: 36, about: 'Total data sparks kicked up across the logged steps; 0 for none.' },
   },
   variants: {
+    duneTracks: {
+      about: 'Soft ochre footprints fade one by one across sand.',
+      colors: ['#a78356', '#ad8758', '#805f40', '#795738'],
+      blend: 'normal',
+      glow: 0,
+      speed: 0.78,
+      params: { trailReach: 3.7, printSize: 1.22, printSpacing: 0.94, strideWidth: 0.58, glowHold: 0.56, logSparks: 0 },
+      parts: { tileGrid: { off: true }, ledgerTrace: { off: true }, stepPulse: { off: true }, stepLight: { off: true } },
+    },
     forensic: {
       about: 'A golden forensic scan with a fine tile grid, a wide bright ledger trace, tightly logged steps and a long hold.',
       colors: ['#ffb830', '#2e86ab', '#ffe88a'],

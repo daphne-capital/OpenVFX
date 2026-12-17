@@ -344,7 +344,7 @@ export default defineEffect({
   extentMax: 3.9,
   elemental: true,
   kind: 'peel',
-  objects: ['stone'],
+  objects: ['stone', 'cloth', 'clothHem'],
   params: {
     stoneWidth: {
       default: 1,
@@ -420,6 +420,35 @@ export default defineEffect({
       colors: ['#3d8c5a', '#48544c', '#a8d96c'],
       params: { clothSize: 1.18, slipSpeed: 0.72, slideDir: -0.55, flutter: 0.32, curlRadius: 0.78, gritCount: 0 },
       parts: { grit: { off: true } },
+    },
+    cloakSpecks: {
+      about: 'Crisp grey specks and fine sleet grit sliding downward off a dark billowing cloak with no stone block.',
+      colors: ['#646e7d', '#313743', '#c8d0da', '#e6ebf0'],
+      params: { clothSize: 1.36, stoneWidth: 0.8, slipSpeed: 0.64, slideDir: 0.12, flutter: 0.55, curlRadius: 0.34, dustCount: 46, gritCount: 38 },
+      parts: {
+        stone: { off: true },
+        dustVeil: { off: true },
+        cloth: { colors: ['#5c6574', '#2c323d', '#8e98a6'] },
+        clothHem: { colors: ['#9aa3b0', '#697280', '#404754'], alpha: 0.75 },
+        stoneDust: { colors: ['#ced5de', '#9aa3b0', '#6c7582'], size: 0.65, offset: [0.42, -0.2] },
+        grit: { colors: ['#dfe4eb', '#a7b0bc', '#757e8a'], size: 1.35, offset: [0.42, -0.2] },
+      },
+      glow: 0.35,
+    },
+    glowFadeCloth: {
+      about: 'A vibrant magenta-and-gold colored glow and luminous motes drifting and fading off a billowing cloth with no stone.',
+      colors: ['#e63992', '#56236e', '#ffbe3b', '#fff2b2'],
+      params: { clothSize: 1.36, stoneWidth: 0.76, slipSpeed: 0.6, slideDir: 0.12, flutter: 0.85, curlRadius: 0.5, dustCount: 48, gritCount: 0 },
+      parts: {
+        stone: { off: true },
+        grit: { off: true },
+        cloth: { colors: ['#d6388c', '#532469', '#f7b02e'], glow: 1.4 },
+        clothHem: { colors: ['#fff2b2', '#ffa630', '#ff409e'], glow: 1.7 },
+        dustVeil: { colors: ['#ffc440', '#ff429f', '#9436ff'], glow: 1.85, size: 1.6, alpha: 0.72, offset: [0.42, -0.18] },
+        stoneDust: { colors: ['#ffd95c', '#ff54a8', '#a352eb'], glow: 1.85, size: 1.25, offset: [0.42, -0.18] },
+      },
+      glow: 1.55,
+      speed: 0.85,
     },
   },
   build(fx) {

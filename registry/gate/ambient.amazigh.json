@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/amazigh.ts": "7da506d37bf8ed79b8bf28e692b7715b98356f547c55857e366cdae78b22a68f",
+    "effects/ambient/amazigh.ts": "733f1f562ae15eea2b25bd0f8012c960fa3d652bb17b87cee16d674943ff675d",
     "shapes/ambient-tabia.ts": "7c265c5a3917639368d8e3a31882332a10278683f0a385011df29fe9519e9d64",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
@@ -35,14 +35,16 @@
       "cold",
       "noon",
       "keep",
-      "quarryShadow"
+      "quarryShadow",
+      "blueToGold"
     ],
     "variantReach": {
       "desert": 1.95,
       "cold": 1.95,
       "noon": 1.95,
       "keep": 2.921,
-      "quarryShadow": 2.719
+      "quarryShadow": 2.719,
+      "blueToGold": 2.916
     },
     "closest": {
       "id": "ambient.dia-de-muertos",
