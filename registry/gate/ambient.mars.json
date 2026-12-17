@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/mars.ts": "061ac2f9137efaec321d6da95125505c1d47b28c331124dfbbec2518643df221",
+    "effects/ambient/mars.ts": "7a72f1dade377fb3db6b119f325df4e285ae0d1a86aa015ec9012c20817cc522",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "core": "6c72e12c",
@@ -40,7 +40,8 @@
       "giant",
       "sawdust",
       "seedWhirl",
-      "pollenFizz"
+      "pollenFizz",
+      "snowVortex"
     ],
     "variantReach": {
       "mars": 2.761,
@@ -50,7 +51,8 @@
       "giant": 3.566,
       "sawdust": 2.309,
       "seedWhirl": 2.681,
-      "pollenFizz": 1.973
+      "pollenFizz": 1.973,
+      "snowVortex": 2.395
     },
     "closest": {
       "id": "smoke.column",

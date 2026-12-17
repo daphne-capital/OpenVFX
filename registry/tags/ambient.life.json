@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.life",
   "src": {
-    "effects/ambient/life.ts": "0b1fa722cd01f54347a2e3eba2c81a8d843f7be58b638c6104e5711e01d459cb"
+    "effects/ambient/life.ts": "08f34016f200239bb209d8961dd8929004bad26dffe491b727a3d91becb05926"
   },
   "kind": "growth",
   "kind2": null,
@@ -123,6 +123,19 @@
           "purple venomous plant",
           "corrupted stiff stem",
           "blighted magic sprout"
+        ]
+      },
+      "glowing": {
+        "e": [
+          "glowing seeds sprouting",
+          "glowing sprout",
+          "magic seed growing",
+          "luminous seedling"
+        ],
+        "c": [
+          "bioluminescent plant sprout",
+          "glowing magic seed grows",
+          "enchanted seedling light"
         ]
       }
     },

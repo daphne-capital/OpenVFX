@@ -1,16 +1,16 @@
 {
   "id": "ambient.models",
-  "author": "sonnet-94",
+  "author": "build-d-498",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/models.ts": "aebf369f82248b8142c16af198f70ab009aca31d35f5c9000d408680762d1295",
+    "effects/ambient/models.ts": "e9d098100a00936f22efec9fae0eb41e1aa2210977bb3651a84ebe4bc1f726c4",
     "shapes/ambient-models.ts": "f261fd0cbc9ccbd9e4c42d6ad597415e077138195131efe51e2e238aae2f8360",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "d95607bfe0108acaa927c9b1093fc60a4e87eba38c81bef11a74634db5cdd254",
-  "at": "2026-12-15T21:52:51.143Z",
+  "at": "2026-12-17T09:11:19.328Z",
   "history": []
 }

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.military-sf",
   "src": {
-    "effects/ambient/military-sf.ts": "4834394919d38ffdba1d6d9b525e61cf44ced2b58712a6ab2a0d95dc682fbcc7"
+    "effects/ambient/military-sf.ts": "ae1bf289925f27a6fe4f356251e4a2a7bfcacb83123725350af6f65b7f3644ab"
   },
   "kind": "trail",
   "kind2": "vapour",
@@ -116,6 +116,21 @@
         "c": [
           "gentle drifting capsule",
           "thick smoke trail glide"
+        ]
+      },
+      "fallingWeight": {
+        "e": [
+          "falling weight fading streak",
+          "falling weight streak",
+          "dropped weight trail",
+          "falling counterweight trail",
+          "plumb weight drop streak"
+        ],
+        "c": [
+          "heavy weight falling",
+          "belfry counterweight drop",
+          "falling metal weight",
+          "steep falling weight"
         ]
       }
     },

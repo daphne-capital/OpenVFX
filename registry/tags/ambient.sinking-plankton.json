@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.sinking-plankton",
+  "search": {
+    "variants": {
+      "glimmeringCloud": {
+        "e": [
+          "glimmering plankton cloud sinking",
+          "sinking bioluminescent plankton"
+        ],
+        "c": [
+          "underwater glowing particles"
+        ]
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.kinetics",
   "src": {
-    "effects/ambient/kinetics.ts": "263d842c6692ada6e26a2b9eb3d7ccf4d04b686819db6da29458a1ca92c59d35"
+    "effects/ambient/kinetics.ts": "60c37a6c251c131c3f6eff4965a330c2fe9b930a766384017ee44c01ecd18c79"
   },
   "kind": "figure",
   "kind2": null,
@@ -121,6 +121,19 @@
           "bold charging stride",
           "thick limb burst run",
           "forceful footfall kick"
+        ]
+      },
+      "walkAway": {
+        "e": [
+          "peeling character line walking away",
+          "stick figure walking away",
+          "character walks away",
+          "heel peeling off ground",
+          "slow walk away"
+        ],
+        "c": [
+          "figure leaving calmly",
+          "walking character outline"
         ]
       }
     },

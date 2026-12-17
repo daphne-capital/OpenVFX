@@ -1,0 +1,20 @@
+{
+  "v": 1,
+  "id": "light.stage-light-sticker",
+  "search": {
+    "variants": {
+      "crowdLights": {
+        "e": [
+          "flickering small lights in crowd",
+          "concert crowd lighter lights",
+          "swaying phone lights crowd"
+        ],
+        "c": [
+          "flickering crowd torches",
+          "audience lights flickering",
+          "stadium crowd lighters"
+        ]
+      }
+    }
+  }
+}

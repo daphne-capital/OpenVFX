@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.low-countries",
   "src": {
-    "effects/ambient/low-countries.ts": "952bf4a9a0922c553acca8b51bf8c91be45f1c78ced17c7b81b2ef11e5f0c9da"
+    "effects/ambient/low-countries.ts": "45f384e3e1cf12e0c6f3f386c168fd106ff3dd1a42807df0a2c130c6714f1eee"
   },
   "kind": "sweep",
   "kind2": null,
@@ -121,6 +121,18 @@
           "panoramic crop row sweep",
           "wide climbing camera view",
           "many narrow field bands"
+        ]
+      },
+      "colorBands": {
+        "e": [
+          "colored bands drifting outward",
+          "colored bands sliding out",
+          "colorful bands sweeping across",
+          "bright color stripes drift"
+        ],
+        "c": [
+          "drifting rainbow bands",
+          "color bands wipe"
         ]
       }
     },

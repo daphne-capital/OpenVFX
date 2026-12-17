@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.loading-states",
   "src": {
-    "effects/ambient/loading-states.ts": "e0a667f006f2317fe87ede2b00159c963da5c91b122f4754941c7c3129e1990e"
+    "effects/ambient/loading-states.ts": "e2014af407e9640eb7fef84f4ab74eff45f4898b73d932c57c79ef12fe059f1b"
   },
   "kind": "orbit",
   "kind2": "vapour",
@@ -132,6 +132,19 @@
           "simple tidy busy ring",
           "plain orbiting arc loader",
           "no ripples clean circle"
+        ]
+      },
+      "potRipples": {
+        "e": [
+          "steaming pot water surface rings",
+          "steaming pot water rings",
+          "pot water surface ripples",
+          "simmering pot ripples steam"
+        ],
+        "c": [
+          "boiling water ripples",
+          "hot pot steam rings",
+          "cooking pot water ripples"
         ]
       }
     },

@@ -18,6 +18,8 @@ export default defineEffect({
   id: 'ambient.megastructures',
   title: 'Panel lattice around a star',
   category: 'ambient',
+  kind: 'growth',
+  objects: ['shell', 'builder'],
   use: 'A star ringed by a growing shell of panels: a megastructure being built, a station sphere or a sci-fi map landmark. Play it at the star and stop it when the structure is gone.',
   find: {
     en: ['megastructure', 'dyson swarm', 'dyson sphere', 'panel lattice', 'solar shell', 'star shell', 'orbital panels', 'space station', 'terraforming', 'construction'],
@@ -58,6 +60,16 @@ export default defineEffect({
     dusk: {
       about: 'A red dwarf at dusk: a small dim star behind a dark, fully perforated shell with slow starlight.',
       colors: ['#ff7a3c', '#ffb878', '#d83c2a'], params: { dim: 1, starSize: 0.7, starlight: 4, flash: 0.5 },
+    },
+    crystalRing: {
+      about: 'A pale winter sun encircled by a luminous icy crystal ring with a soft travelling glint.',
+      colors: ['#ffe8a3', '#9ce4ff', '#6ed2ff'],
+      glow: 1.35,
+      params: { rings: 1, panels: 8, radius: 1.65, dim: 0, assembly: 3, flash: 0.5, starSize: 1.15, starlight: 0 },
+      parts: {
+        builder: { off: true },
+        shell: { saturation: 1.2 },
+      },
     },
   },
   build(fx) {

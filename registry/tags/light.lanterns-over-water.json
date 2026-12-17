@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.lanterns-over-water",
+  "search": {
+    "variants": {
+      "waterBloom": {
+        "e": [
+          "lantern bloom washing over water",
+          "lantern light on lake"
+        ],
+        "c": [
+          "golden ripples on water"
+        ]
+      }
+    }
+  }
+}

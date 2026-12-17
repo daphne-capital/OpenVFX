@@ -96,6 +96,8 @@ export default defineEffect({
   id: 'ambient.models',
   title: 'Headlamp round the bend',
   category: 'ambient',
+  kind: 'sweep',
+  objects: ['track'],
   use: 'A model train or a lamp-lit track bend is running: play it at the top of the bend while the train circles, and stop it when it halts.',
   find: {
     en: ['model railway', 'miniature train', 'headlamp', 'train lamp', 'railway curve', 'model train', 'track bend', 'rail sheen', 'locomotive light', 'diorama'],
@@ -137,6 +139,15 @@ export default defineEffect({
     brass: {
       about: 'Polished brass rails that flare with sheen as the beam crosses them, with two lamps.',
       colors: ['#ffd36b', '#b9852e', '#8a5a1c', '#fff4cf'], params: { sheen: 2, lamps: 2, spacing: 0.45, gauge: 0.7 },
+    },
+    ghostSweep: {
+      about: 'A ghostly curved sweep of pale spectral light arcing through the dark with no rails.',
+      colors: ['#5cf5e6', '#217882', '#82fff0', '#ebfffd'],
+      speed: 0.65,
+      glow: 1.6,
+      opacity: 0.85,
+      params: { lamps: 3, spacing: 0.15, radius: 1.7, bend: 2.2, beam: 2 },
+      parts: { track: { off: true }, lamp: { off: true }, beam: { size: 1.35 } },
     },
   },
   build(fx) {

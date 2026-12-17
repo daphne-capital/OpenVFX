@@ -1,0 +1,15 @@
+{
+  "id": "nature.spreading-moss",
+  "author": "astra-build-1192",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/spreading-moss.ts": "b42c153fe61af5a475e15f612073bc4839c6faed2d2e595a705ca59946958cc3",
+    "shapes/spreading-moss.ts": "7b88dae5fea88ed30c0f84782dd887154dbc72c7018a256be18cfa9e43913dd2"
+  },
+  "sheet": "be0e928e6a609a3ca1bbed463bdafc903ea0a0c5b66267e1e71a02ce37162006",
+  "at": "2026-12-17T08:46:56.649Z",
+  "history": []
+}

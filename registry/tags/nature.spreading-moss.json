@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "nature.spreading-moss",
+  "search": {
+    "variants": {
+      "carvedGrooves": {
+        "e": [
+          "moss spreading over carved grooves",
+          "moss fills carved channels"
+        ],
+        "c": [
+          "mossy stone seal"
+        ]
+      },
+      "stoneNumbers": {
+        "e": [
+          "green moss filling stone numbers",
+          "moss fills engraved digits"
+        ],
+        "c": [
+          "mossy stone marker"
+        ]
+      }
+    }
+  }
+}

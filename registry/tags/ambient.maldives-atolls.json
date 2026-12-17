@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.maldives-atolls",
   "src": {
-    "effects/ambient/maldives-atolls.ts": "3f5f7cad26df48e605e866b79dad8a4ccb034942d61f8c87c3a5de53c0a0fa13"
+    "effects/ambient/maldives-atolls.ts": "bc7b7a304d2e7a5fd957e1cc188be6d6209d4dde6d5ccb30f5d0e5e06a465b32"
   },
   "kind": "reflect",
   "kind2": null,
@@ -164,6 +164,19 @@
           "vibrating dark pond surface ripples",
           "thunder boom water ring tremor",
           "pulsing silver puddle ripple rings"
+        ]
+      },
+      "calmWaveReflection": {
+        "e": [
+          "calm ocean wave reflection",
+          "glassy ocean swell sun glint",
+          "calm sea water shimmer reflection"
+        ],
+        "c": [
+          "sunlit ocean ripples water caustics",
+          "peaceful blue sea light glints",
+          "slow glassy ocean surface waves",
+          "shimmering calm water light ripples"
         ]
       }
     },

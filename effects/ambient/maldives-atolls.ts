@@ -137,6 +137,21 @@ export default defineEffect({
         glints: { off: true },
       },
     },
+    calmWaveReflection: {
+      about: 'A calm ocean expanse with slow, glassy swells, shimmering caustic light reflections and twinkling sun glints with no reef or surf.',
+      colors: ['#8ce0ff', '#10446e', '#d8f6ff'],
+      intensity: 1.35,
+      glow: 1.2,
+      params: { radius: 2.1, rimWidth: 0.5, swellHeight: 0.8, breakSpeed: 1, crests: 5, irregular: 0.14, foam: 0.4, coral: 0, caustics: 1.5, spray: 0, glints: 8 },
+      parts: {
+        reef: { off: true },
+        breakers: { off: true },
+        spray: { off: true },
+        lagoon: { colors: ['#d6f6ff', '#175b8c', '#07223d'], size: 1.75, brightness: 1.1 },
+        swells: { colors: ['#88d6fa', '#1e699c', '#e6f8ff'], brightness: 0.95 },
+        glints: { colors: ['#f0fbff', '#b0e6ff', '#ffffff'], size: 1.65, brightness: 1.3 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

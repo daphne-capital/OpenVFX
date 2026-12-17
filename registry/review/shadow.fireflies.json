@@ -1,0 +1,15 @@
+{
+  "id": "shadow.fireflies",
+  "author": "astra-build-1193",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/shadow/fireflies.ts": "5f3ed48fff4d49de11461d1e19b4d9af8968d6a5bef4eb41fab0a5be255a94cb",
+    "shapes/shadow-fireflies.ts": "1efd235a503a3d226eb37a1db14e6d85c189d29daab5e5d8a64da937cd37fc43"
+  },
+  "sheet": "a137b41b40999fc8b8132fbbb0e634cc22ce77ae7f9cc09fcd07081a0e085714",
+  "at": "2026-12-17T08:47:56.242Z",
+  "history": []
+}

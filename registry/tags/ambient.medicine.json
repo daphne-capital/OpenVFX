@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.medicine",
   "src": {
-    "effects/ambient/medicine.ts": "ebc17f52abe56d9d9e5530a15cfda6218f74c7fce4f26af6f2c75f1478003215"
+    "effects/ambient/medicine.ts": "aab56590a077c766baf24b40e553bd18246edb4c964886a677bd516e59d3aa6b"
   },
   "kind": "creep",
   "kind2": "sweep",
@@ -128,6 +128,20 @@
         ],
         "l": [
           "deep clinic checkup"
+        ]
+      },
+      "scanLine": {
+        "e": [
+          "horizontal scan line highlight",
+          "horizontal scan line sweep",
+          "glowing horizontal laser scan line",
+          "flat horizontal scanner bar"
+        ],
+        "c": [
+          "match scan line highlight",
+          "ui item scan sweep",
+          "object inspection scan bar",
+          "clean cyan scan line"
         ]
       }
     },

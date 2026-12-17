@@ -46,6 +46,7 @@ export default defineEffect({
     mini: { about: 'A small, quick puff of cloud over one spot, for a room or a doorway.', scale: 0.5, speed: 1.5, params: { rings: 3, hold: 0 } },
     arcane: { about: 'A violet magic veil: bold glowing rims on every ring and a flurry of lights.', colors: ['#7b4bd8', '#2a1560', '#ff7ad9', '#ffffff'], params: { rimWidth: 0.045, glints: 28, density: 0.7 } },
     mountainWisps: { about: 'Thin, wind-blown alpine cloud wisps that drift apart and clear into open sky.', colors: ['#e8f2fc', '#93b0cc', '#f2f8ff', '#ffffff'], speed: 0.9, stretch: [1.3, 0.68], wind: 4, params: { density: 0.56, rings: 3, billow: 1, crisp: 0, hold: 0.08, stagger: 0.65, wisps: 24 }, parts: { rings: { off: true }, glints: { off: true }, wisps: { size: 1.45, stretch: [1.6, 0.65], colors: ['#c8dcf0', '#83a0bf', '#dae9f7'] } } },
+    mistRings: { about: 'A staggered sequence of soft, billowing vapour rings expanding outward in misty waves.', colors: ['#b8d0e3', '#6e8ba6', '#bdd5e8', '#e6f2fa'], speed: 1.25, glow: 1.05, params: { radius: 4.4, rings: 6, stagger: 0.58, hold: 0, crisp: 1, billow: 0.6, rimWidth: 0.05, wisps: 28 }, parts: { fog: { off: true }, glints: { off: true }, wisps: { size: 1.7, colors: ['#9ab7cf', '#607d96', '#cde0ef'] } } },
   },
   source: 'open-world/fog-peel-on-the-spire',
   build(fx) {

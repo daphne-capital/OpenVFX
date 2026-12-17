@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.gold-cup-sweep",
+  "search": {
+    "variants": {
+      "staticReveal": {
+        "e": [
+          "gold cup emerging from static",
+          "trophy through television snow"
+        ],
+        "c": [
+          "glitch trophy reveal"
+        ]
+      }
+    }
+  }
+}

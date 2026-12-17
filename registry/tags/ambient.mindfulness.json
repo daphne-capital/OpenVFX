@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.mindfulness",
   "src": {
-    "effects/ambient/mindfulness.ts": "6b9365d4769041fbc68ce743178391bddc7e734f231592baf27bdaf1ed99fd2d"
+    "effects/ambient/mindfulness.ts": "8680e120f042cafc7f1b35f3a2da234084092d7cb942cefcae0827734351a59b"
   },
   "kind": "cord",
   "kind2": null,
@@ -118,6 +118,20 @@
           "taut emerald string",
           "luminous green knots",
           "clean jade tally"
+        ]
+      },
+      "hangingNet": {
+        "e": [
+          "hanging net knot counter",
+          "fishing net knot counter",
+          "hanging net knot tally",
+          "rope net knot counter"
+        ],
+        "c": [
+          "fishing net kill feed",
+          "woven rope net counter",
+          "hemp net tally line",
+          "nautical knot counter"
         ]
       }
     },

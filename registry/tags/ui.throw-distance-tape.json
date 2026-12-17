@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "ui.throw-distance-tape",
+  "search": {
+    "variants": {
+      "closingIn": {
+        "e": [
+          "glowing distance closing in",
+          "closing in distance marker",
+          "glowing range closing in"
+        ],
+        "c": [
+          "shrinking glowing distance tape",
+          "proximity distance closing beam"
+        ]
+      }
+    }
+  }
+}

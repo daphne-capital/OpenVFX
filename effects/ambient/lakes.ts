@@ -53,6 +53,8 @@ export default defineEffect({
   id: 'ambient.lakes',
   title: 'Still lake',
   category: 'ambient',
+  kind: 'reflect',
+  objects: ['sky', 'shore'],
   use: 'A windless lake at dusk: the sky, the far treeline and the setting sun held upside down in the water. Play it as a panel or a backdrop window and stop it when the scene ends.',
   find: {
     en: ['lake', 'pond', 'reflection', 'still water', 'sunset', 'dusk', 'mirror lake', 'shoreline', 'calm water', 'treeline'],
@@ -90,6 +92,11 @@ export default defineEffect({
     midnight: {
       about: 'A moonlit lake with a cold blue sky, a pale high light and clouds of midges.',
       colors: ['#4a5fa8', '#101a4a', '#050a22', '#e8f0ff'], params: { sun: 0.8, midges: 12, mist: 1 },
+    },
+    shallows: {
+      about: 'Bright, calm daylight shallows filling most of the window, with a low far bank, for a team wading through.',
+      colors: ['#7ec8e3', '#2f7f9a', '#0f3a52', '#fff6d0'], params: { horizon: 0.25, sun: 0.9, clarity: 0.85, trees: 0.4, ripple: 0.4, mist: 0, midges: 1 },
+      parts: { mist: { off: true } },
     },
   },
   build(fx) {

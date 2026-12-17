@@ -5,6 +5,8 @@ export default defineEffect({
   id: 'ambient.low-countries',
   title: 'Striped field sweep',
   category: 'ambient',
+  kind: 'sweep',
+  objects: ['beds', 'blooms'],
   use: 'A scene opens on rows of flower beds or crops: parallel bands slide in one after another, ripen from deep to pale colour and slide out. Play it over the field area.',
   find: {
     en: ['striped field sweep', 'flower fields', 'bulb fields', 'tulip rows', 'crop stripes', 'field reveal', 'landscape bands', 'colour sweep'],
@@ -45,6 +47,11 @@ export default defineEffect({
     wide: {
       about: 'A wide, slow, high view: many thin bands over a broad field, with the camera climbing far.',
       params: { stripes: 12, sweepSpeed: 0.95, fieldWidth: 3.6, fieldHeight: 2.2, planted: 0.6, rise: 1.4 },
+    },
+    colorBands: {
+      about: 'Bright coloured bands drifting outward across the frame and sliding away, with no mist or petals.',
+      colors: { secondary: '#0077ff', primary: '#ff2e93', accent: '#ffd000', core: '#8b5cf6' },
+      params: { stripes: 7, sweepSpeed: 1.0, fieldWidth: 3.1, fieldHeight: 1.8, planted: 0.85, bloom: 1, haze: 0, petals: 0, rise: 0 },
     },
   },
   build(fx) {

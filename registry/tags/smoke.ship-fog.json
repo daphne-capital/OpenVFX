@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "smoke.ship-fog",
+  "search": {
+    "variants": {
+      "whiteMist": {
+        "e": [
+          "thick white mist parting",
+          "dense fog splitting apart"
+        ],
+        "c": [
+          "mist clearing"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "nature.running-sap",
+  "search": {
+    "variants": {
+      "amberPuddles": {
+        "e": [
+          "amber glowing sap puddles pulsing",
+          "pulsing resin pools"
+        ],
+        "c": [
+          "glowing amber puddles"
+        ]
+      }
+    }
+  }
+}

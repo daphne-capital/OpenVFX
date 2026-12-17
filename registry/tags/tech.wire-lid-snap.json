@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "tech.wire-lid-snap",
+  "search": {
+    "variants": {
+      "shadowSweep": {
+        "e": [
+          "opening lid shadow sweep",
+          "hinged lid casts shadow"
+        ],
+        "c": [
+          "supply case opens in sunlight"
+        ]
+      }
+    }
+  }
+}

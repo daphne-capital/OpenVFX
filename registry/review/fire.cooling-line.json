@@ -1,0 +1,15 @@
+{
+  "id": "fire.cooling-line",
+  "author": "build-d-473",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/fire/cooling-line.ts": "0feb98527f0826829e572be4555006461d029b36795f3c0b1b31cac8097914d3",
+    "shapes/cooling-line.ts": "d3e91586936004bc658dcbee40fe1648a69320a127a082773314d78cf3668420"
+  },
+  "sheet": "1ec2864ad140e7cf8a1276cc8aad19bc64f7ce0f0038045b9783f1a9172ed98c",
+  "at": "2026-12-17T09:05:37.933Z",
+  "history": []
+}

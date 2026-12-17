@@ -12,6 +12,8 @@ export default defineEffect({
   id: 'ambient.letters-diaries',
   title: 'Ink thread from a nib',
   category: 'ambient',
+  kind: 'trace',
+  objects: ['paper', 'nib'],
   source: 'letters-diaries/ink-thread-from-nib',
   use: 'A fountain pen writes a glossy line across a sheet of paper, over and over, until the game stops it. Place it where a letter, a diary page or a signature is being written.',
   find: {
@@ -52,6 +54,11 @@ export default defineEffect({
     lowInk: {
       about: 'The pen is nearly dry: the thread breaks into dashes almost at once and loses its shine.',
       colors: ['#46506b', '#2a2f45', '#c9d1e8'], params: { reservoir: 0.3, sheen: 0.15, nibWidth: 0.1, spatter: 0 },
+    },
+    tape: {
+      about: 'A long, thin, nearly straight ink line drawn steadily along a cream paper strip, like a recorder trace on paper tape.',
+      colors: ['#1d2b4d', '#3b4a73', '#efe3c2'],
+      params: { lineLength: 4.4, waviness: 0.05, waves: 1, nibWidth: 0.1, reservoir: 1, feedRate: 1.8, spatter: 0, glints: 1, sheen: 0.4 },
     },
     inkOnly: {
       about: 'Only the ink thread and its droplets, with no paper and no pen, to write over a page the game already draws.',

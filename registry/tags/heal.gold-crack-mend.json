@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "heal.gold-crack-mend",
+  "search": {
+    "variants": {
+      "glowingLine": {
+        "e": [
+          "glowing crack healing line",
+          "jade fracture mending"
+        ],
+        "c": [
+          "green hairline repair"
+        ]
+      }
+    }
+  }
+}

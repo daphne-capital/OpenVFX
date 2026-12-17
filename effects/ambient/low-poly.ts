@@ -14,6 +14,8 @@ export default defineEffect({
   id: 'ambient.low-poly',
   title: 'Ridge shadow sweep',
   category: 'ambient',
+  kind: 'sweep',
+  objects: ['farRange', 'nearRange'],
   use: 'A faceted mountain range behind the action: low sun crosses it and each triangle flips from shadow to gold. Play it along the ground line; stop it when the scene changes.',
   find: {
     en: ['low poly', 'mountains', 'ridge', 'shadow sweep', 'sunrise', 'faceted terrain', 'stylized landscape', 'sun shadow', 'golden hour', 'polygon hills'],
@@ -54,6 +56,10 @@ export default defineEffect({
     mesa: {
       about: 'A low, wide red desert: few flat ridges and a long, slow band of gold light with no far range.',
       colors: ['#e9a24a', '#7a2f1c', '#ffcf7d', '#fff0c8'], params: { facets: 6, ridgeHeight: 0.4, duty: 0.8, farRange: 0, sunAngle: 0.2 },
+    },
+    boneRidges: {
+      about: 'Jagged sun-bleached desert bone ridges in chalky ivory and dusty sand shadows under a harsh desert sun.',
+      colors: ['#f7f0e1', '#8d7356', '#dfd0b8', '#fff4d2'], params: { facets: 11, ridgeHeight: 0.88, duty: 0.82, shade: 0.85, farRange: 0.65, sun: 1.2, sunAngle: 0.25, glints: 2 }, speed: 0.85,
     },
   },
   build(fx) {

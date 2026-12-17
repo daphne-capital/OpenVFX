@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.open-world",
   "src": {
-    "effects/ambient/open-world.ts": "5f093069c31924f27d64f41d5ce6ef1a729a25385ad78fcb8f45d2860a82feaf"
+    "effects/ambient/open-world.ts": "5e215242a52861bfc490738bbfb4e5e5824747b8f26ce1a0bb5f31a6c6fc8836"
   },
   "kind": "fog",
   "kind2": null,
@@ -142,6 +142,21 @@
           "chinook arch cloud wisps",
           "pale mountain haze lifting",
           "windswept cloud veil clearing"
+        ]
+      },
+      "mistRings": {
+        "e": [
+          "expanding mist rings sequence",
+          "expanding vapour rings",
+          "staggered mist ring waves",
+          "concentric fog ring pulses"
+        ],
+        "c": [
+          "blooming vapour ring sweep",
+          "pulsing steam rings outward",
+          "soft billowing cloud rings",
+          "transonic vapour ring burst",
+          "ripple of mist circles"
         ]
       }
     },

@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "fire.cooling-line",
+  "search": {
+    "variants": {
+      "moltenTip": {
+        "e": [
+          "glowing molten tip cooling red",
+          "molten tip cooling red",
+          "hot tip cooling red"
+        ],
+        "c": [
+          "glowing heated rod tip",
+          "molten metal tip cooling"
+        ]
+      }
+    }
+  }
+}

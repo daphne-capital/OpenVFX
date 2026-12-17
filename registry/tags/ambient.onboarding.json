@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.onboarding",
   "src": {
-    "effects/ambient/onboarding.ts": "6a55ac8022087bb72fe9776776b30d461532be33a6a6dcdc4df3fb707d2605cd"
+    "effects/ambient/onboarding.ts": "6639c95a29f6fe22c1c8b9581d8f2f0f6c52954cb9933c0c35b75ae83caee165"
   },
   "kind": "other",
   "kind2": null,
@@ -120,6 +120,20 @@
           "top down veil sweep",
           "heavy bold ring",
           "chunky cartoon prompt"
+        ]
+      },
+      "pointer": {
+        "e": [
+          "pointer",
+          "ui cursor click",
+          "mouse arrow pointer",
+          "cursor click ripple"
+        ],
+        "c": [
+          "arrow cursor tap",
+          "interface click indicator",
+          "standalone pointer click",
+          "button click cursor"
         ]
       }
     },

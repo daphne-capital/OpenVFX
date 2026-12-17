@@ -411,6 +411,18 @@ export default defineEffect({
       glow: 1.45,
       params: { dialRadius: 1.45, targetWeight: 0.84, overshootAngle: 0.42, needleDamping: 0.4, dialGlow: 1.8, ticks: 16, glints: 0, counterDust: 0 },
     },
+    goldGlintShake: {
+      about: 'A golden weighing scale rattling through lively multi-bounce needle swings while bright gold glints and shimmering dust burst off the dial.',
+      colors: ['#ffd700', '#4f3208', '#ffe866'],
+      speed: 1.35,
+      intensity: 1.25,
+      glow: 1.15,
+      params: { dialRadius: 1.55, targetWeight: 0.56, overshootAngle: 1.0, needleDamping: 0.4, dialGlow: 1.15, ticks: 16, glints: 34, counterDust: 26 },
+      parts: {
+        brassGlints: { colors: ['#fffbe0', '#ffd700', '#ffaa00'], size: 1.55, brightness: 1.25 },
+        counterDust: { colors: ['#ffe45c', '#b37a10', '#fff4b0'], size: 1.25, brightness: 1.2 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

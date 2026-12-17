@@ -1,0 +1,82 @@
+import { defineEffect, ease, fall, keys } from '../../core/index.ts';
+import { coolingPlate, coolingSurface, coolingBloom } from '../../shapes/cooling-tile.ts';
+
+export default defineEffect({
+  id: 'light.cooling-tile',
+  title: 'Glowing orange tile cooling down',
+  category: 'light',
+  use: 'Centre on a board square as its heat retreats to the middle and the tile becomes safe.',
+  find: {
+    en: ['glowing orange tile cooling down', 'hot plate losing heat', 'fading molten square'],
+    zh: ['橙色发光地砖冷却', '降温的铁板', '熔岩方块熄灭'],
+  },
+  events: ['ui.ready'],
+  kind: 'glow',
+  objects: ['tile'],
+  timing: 'once',
+  duration: 1.6,
+  extent: 1.75,
+  extentMax: 2.3,
+  elemental: true,
+  params: {
+    radius: { default: 1.55, min: 1, max: 2.1, about: 'Half size of the tile and its surrounding heat.' },
+    corner: { default: 0.15, min: 0.04, max: 0.36, about: 'Rounding of the four corners.' },
+    bevel: { default: 0.11, min: 0.065, max: 0.21, about: 'Width of the raised metal rim.' },
+    cooling: { default: 0.77, min: 0.46, max: 0.95, about: 'Fraction of the play spent losing heat.' },
+    grain: { default: 0.21, min: 0.04, max: 0.4, about: 'Roughness of the cooling boundary.' },
+    reach: { default: 0.17, min: 0.08, max: 0.23, about: 'How far the glow spreads beyond the rim.' },
+    count: { default: 19, min: 6, max: 52, about: 'Number of hot flakes released.' },
+    flakeSize: { default: 0.115, min: 0.07, max: 0.19, about: 'Half width of the largest flakes.' },
+  },
+  variants: {
+    whiteFlakes: {
+      about: 'Loose orange flakes turn white in the air as a hot coating cools.',
+      parts: { tile: { off: true }, heat: { off: true }, aura: { off: true } },
+      colors: { primary: '#ff5b00', secondary: '#ff8a12', core: '#ffffff' },
+      params: { count: 52, flakeSize: 0.19, cooling: 0.84 },
+    },
+    frost: {
+      about: 'A thick blue rim surrounds a quick frost blue cooldown.',
+      colors: ['#199cde', '#2c3789', '#a6fffe'], params: { bevel: 0.2, cooling: 0.48, corner: 0.31 },
+    },
+    forge: {
+      about: 'A broad slab holds a ragged patch of heat and sheds heavy sparks.',
+      params: { radius: 1.95, cooling: 0.94, grain: 0.4, count: 36, flakeSize: 0.12, corner: 0.05 },
+    },
+  },
+  build(fx) {
+    const { radius, corner, bevel, grain, cooling, reach, count, flakeSize } = fx.p;
+    const k = Math.sqrt(fx.intensity);
+    const span = radius*k;
+    const dur = 1.6;
+    const shrink = fall(0.72, ease.inOut);
+    const footprint = (u: number) => span * shrink(u);
+    const warm = (part: string) => !fx.recoloured(part) && !fx.look.element;
+    const heat = (u: number) => Math.max(0, 1-u/cooling);
+    fx.shape(coolingBloom, {
+      name: 'aura', dur, size: footprint, color: warm('aura') ? 'bad' : 'primary',
+      color2: warm('aura') ? 'gold' : 'accent', glow: 0.9,
+      p: { corner, reach, heat: u => 0.01 + heat(u)*0.99 },
+    });
+    fx.shape(coolingPlate, {
+      name: 'tile', dur, size: footprint, color: 'primary', color2: 'secondary', color3: 'accent',
+      glow: 0, p: { corner, bevel },
+    });
+    fx.shape(coolingSurface, {
+      name: 'heat', dur, size: footprint, color: warm('heat') ? 'bad' : 'primary',
+      color2: warm('heat') ? 'gold' : 'secondary', color3: warm('heat') ? 'core' : 'accent', glow: 0.27,
+      p: { corner, bevel, heat, grain },
+    });
+    fx.sprites({
+      name: 'flakes', sprite: 'shard', count: count*fx.intensity,
+      from: { shape: 'disc', r: span*0.64 }, emit: cooling*0.76, life: [0.58, 0.82],
+      gravity: -1.65, speed: [0.45, 1.1], drag: 1.9, rot: [0, 6.28], spin: [-5, 5],
+      size: [flakeSize*0.55, flakeSize], aspect: [1.05, 1.7],
+      sizeOver: keys([0,0.25], [0.14,1], [0.78,1.1], [1,0]),
+      alphaOver: fall(0.8),
+      color: warm('flakes') ? ['bad', 'gold', 'core'] : ['primary', 'secondary', 'core', 'core', 'core'],
+      glow: 0.52,
+    });
+    fx.sound('sweep', { volume: 0.32, pitch: 0.7 });
+  },
+});

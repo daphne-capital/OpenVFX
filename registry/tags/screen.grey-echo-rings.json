@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "screen.grey-echo-rings",
+  "search": {
+    "variants": {
+      "slowMetal": {
+        "e": [
+          "slow metal rings fading",
+          "polished steel rings expanding"
+        ],
+        "c": [
+          "silver circles fade out"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "earth.glowing-sand-tiles",
+  "search": {
+    "variants": {
+      "fineSandDust": {
+        "e": [
+          "fine sand dust settling",
+          "sand dust falling gently",
+          "settling sand dust"
+        ],
+        "c": [
+          "drifting desert dust",
+          "falling silt grains"
+        ]
+      }
+    }
+  }
+}

@@ -15,6 +15,8 @@ export default defineEffect({
   id: 'ambient.materials',
   title: 'Knot in the split',
   category: 'ambient',
+  kind: 'branch',
+  objects: [],
   use: 'Wood splits along its grain and meets a knot: a plank cracking, a log being cleaved, a wooden door giving way. Play it on the knot, with the plank standing up, the crack coming from above.',
   find: {
     en: ['wood split', 'knot', 'plank splitting', 'wood grain', 'splinters', 'cleaving a log', 'timber crack', 'wood breaking', 'peeling wood'],
@@ -61,6 +63,20 @@ export default defineEffect({
     bare: {
       about: 'Only the plank and its grain: no chips and no peeling halves, just the crack and the splinters.',
       params: { chips: 0 }, parts: { peel: { off: true } },
+    },
+    redKnot: {
+      about: 'A dull red wood knot with muted crimson growth rings and bowing wood grain, without splitting or splinters.',
+      colors: { primary: '#96282e', secondary: '#52171b', accent: '#751f24', core: '#b5464c' },
+      glow: 0.18,
+      shake: 0,
+      params: { knotWidth: 1.25, grainLines: 8, grainSlope: 0.08, chips: 0 },
+      parts: {
+        knot: { size: 1.22 },
+        grain: { colors: { primary: '#943439', secondary: '#5c1e22' } },
+        peel: { off: true },
+        crack: { off: true },
+        splinters: { off: true },
+      },
     },
   },
   build(fx) {

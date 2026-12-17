@@ -330,6 +330,8 @@ export default defineEffect<LinenParams>({
   id: 'ambient.linen-bleaching-lawns',
   title: 'Linen Bleaching Lawns',
   category: 'ambient',
+  kind: 'peel',
+  objects: ['lawn', 'basket', 'sheet', 'bolt'],
   use: 'A bolt of pale linen unrolls from a wicker basket across a wet morning lawn and settles flat with a gentle ripple. Place it where cloth is laid out along the +x direction.',
   find: {
     en: ['linen', 'bleaching lawn', 'cloth unroll', 'fabric roll', 'wicker basket', 'dawn meadow', 'sheet ripple', 'linen bolt'],
@@ -416,6 +418,14 @@ export default defineEffect<LinenParams>({
       colors: ['#4c7dff', '#1e3570', '#8cf0ff', '#d6ecff'],
       params: { clothWidth: 1.4, rippleSpread: 1.6, rippleWaves: 3, weaveContrast: 1.6, dewDrops: 28 },
       speed: 0.9,
+    },
+    breathingCloth: {
+      about: 'A broad flat sheet of pale woven fabric with slow, soft ripples swelling gently across it like calm breathing.',
+      colors: ['#e9e1d2', '#7a8a98', '#c8d4dc', '#f5f0e6'],
+      params: { clothWidth: 1.75, clothLength: 3.6, unrollSpeed: 1.55, rippleSpread: 1.5, rippleWaves: 3, weaveContrast: 0.9, dewDrops: 0 },
+      parts: { lawn: { off: true }, basket: { off: true }, bolt: { off: true }, dew: { off: true }, ripple: { off: true } },
+      glow: 0.45,
+      speed: 0.5,
     },
   },
   build(fx) {

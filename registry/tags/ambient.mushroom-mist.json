@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.mushroom-mist",
+  "search": {
+    "variants": {
+      "circlingLights": {
+        "e": [
+          "glowing mushrooms with circling lights",
+          "fairy lights orbiting mushrooms"
+        ],
+        "c": [
+          "enchanted forest fungi"
+        ]
+      }
+    }
+  }
+}

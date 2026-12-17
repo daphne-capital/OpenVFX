@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.models",
   "src": {
-    "effects/ambient/models.ts": "aebf369f82248b8142c16af198f70ab009aca31d35f5c9000d408680762d1295"
+    "effects/ambient/models.ts": "e9d098100a00936f22efec9fae0eb41e1aa2210977bb3651a84ebe4bc1f726c4"
   },
   "kind": "sweep",
   "kind2": null,
@@ -115,6 +115,20 @@
         "c": [
           "twin lamp warm reflection",
           "shiny vintage model rails"
+        ]
+      },
+      "ghostSweep": {
+        "e": [
+          "ghostly curved light sweep",
+          "spectral light arc",
+          "ghostly light sweep",
+          "phantom beam curve"
+        ],
+        "c": [
+          "spectral wiper arc",
+          "haunted sweeping glow",
+          "eerie cyan light beam",
+          "curving ghostly flashlight"
         ]
       }
     },

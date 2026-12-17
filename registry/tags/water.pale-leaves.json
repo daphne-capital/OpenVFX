@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.pale-leaves",
+  "search": {
+    "variants": {
+      "paleGlints": {
+        "e": [
+          "pale glints along leaves",
+          "sparkling leaf veins"
+        ],
+        "c": [
+          "light on foliage"
+        ]
+      }
+    }
+  }
+}

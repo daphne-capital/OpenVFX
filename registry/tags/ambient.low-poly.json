@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.low-poly",
   "src": {
-    "effects/ambient/low-poly.ts": "0c73383b808e4f5f694a5aca2cbab9bb7dfe803172bf57cf5075ce1acaaffb51"
+    "effects/ambient/low-poly.ts": "b086349faec458b81ee0387a1831b8bd4b9a9d3a44927527e6651bcde8b40cad"
   },
   "kind": "sweep",
   "kind2": null,
@@ -125,6 +125,19 @@
           "wide arid red hills",
           "slow desert sunlight band",
           "flat topped polygon mesas"
+        ]
+      },
+      "boneRidges": {
+        "e": [
+          "sun bleached desert bone ridges",
+          "desert bone ridges",
+          "bleached bone mountain ridge"
+        ],
+        "c": [
+          "arid white desert cliffs",
+          "pale badlands desert peaks",
+          "sun scorched bone badlands",
+          "ivory desert ridge skyline"
         ]
       }
     },

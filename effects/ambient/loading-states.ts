@@ -65,6 +65,8 @@ export default defineEffect({
   id: 'ambient.loading-states',
   title: 'Kettle ring',
   category: 'ambient',
+  kind: 'orbit',
+  objects: ['lid'],
   use: 'Something is working or waiting: a ring of light laps a lid while steam rises, a calm busy-indicator; play it centred on the thing that is busy and stop it when the work ends.',
   find: {
     en: ['loading', 'waiting', 'progress', 'busy', 'spinner', 'kettle', 'boiling', 'processing', 'please wait', 'steam'],
@@ -111,6 +113,12 @@ export default defineEffect({
     bare: {
       about: 'Just the lid and its ring: no steam and no ripples, for a tidy busy-indicator.',
       parts: { steam: { off: true }, hum: { off: true } },
+    },
+    potRipples: {
+      about: 'Steaming pot water surface with steady concentric rings and rising steam, without the spinning orbit ring.',
+      colors: ['#205f7a', '#164259', '#9beeff', '#ffffff'],
+      params: { ripples: 3, steam: 14, steamRise: 0.9, knob: 0.08 },
+      parts: { orbit: { off: true }, hum: { size: 1.1 } }, glow: 1.1,
     },
   },
   build(fx) {

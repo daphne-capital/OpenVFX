@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/luggage-scale-needle.ts": "ea4f686f62b70c10b5c513ba79a6a3aa833a5a6a4e4280d0d64ba2b58e2dc0b9",
+    "effects/ambient/luggage-scale-needle.ts": "094a7e01393bcc1b2cc939f07f92472605b48652f317e72e5c780d29b366d877",
     "shapes/ambient-luggage-scale-needle.ts": "a856f5d1bc467b9a68529b2b83c72a5dcf760c3b90d178afe64216db21aa9b0e"
   },
   "core": "6c72e12c",
@@ -39,14 +39,16 @@
       "overweightAlarm",
       "carryOnLight",
       "nightTerminal",
-      "redTremble"
+      "redTremble",
+      "goldGlintShake"
     ],
     "variantReach": {
       "vintageBrass": 2.74,
       "overweightAlarm": 3.59,
       "carryOnLight": 1.889,
       "nightTerminal": 2.747,
-      "redTremble": 2.744
+      "redTremble": 2.744,
+      "goldGlintShake": 2.937
     },
     "closest": {
       "id": "ui.pacenote-card-scribbles",

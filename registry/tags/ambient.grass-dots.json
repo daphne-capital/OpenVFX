@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.grass-dots",
+  "search": {
+    "variants": {
+      "mapReady": {
+        "e": [
+          "map dots turning steady green",
+          "map markers going green"
+        ],
+        "c": [
+          "locations coming online"
+        ]
+      }
+    }
+  }
+}

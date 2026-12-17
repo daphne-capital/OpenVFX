@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.cooling-tile",
+  "search": {
+    "variants": {
+      "whiteFlakes": {
+        "e": [
+          "orange flakes cooling white",
+          "glowing flakes turn white"
+        ],
+        "c": [
+          "cooling embers"
+        ]
+      }
+    }
+  }
+}

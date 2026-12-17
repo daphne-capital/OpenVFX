@@ -88,6 +88,8 @@ export default defineEffect({
   id: 'ambient.medicine',
   title: 'Chest film develops',
   category: 'ambient',
+  kind: 'creep',
+  objects: ['film'],
   use: 'A blank film sheet darkens from its edges inward and a ribcage slowly appears on it; play it over a scan screen or a medical menu.',
   find: {
     en: ['x-ray', 'chest film', 'radiograph', 'film develops', 'medical scan', 'xray reveal', 'ribs', 'scan result'],
@@ -127,6 +129,20 @@ export default defineEffect({
     full: {
       about: 'A tall film showing every rib, taking its time to develop, for a full examination screen.',
       params: { filmHeight: 3.2, filmWidth: 2.4, ribCount: 9, exposureTime: 1.8, ribDelay: 0.8 },
+    },
+    scanLine: {
+      about: 'A clean glowing horizontal scan line sweeping down with no film or ribs, for highlighting a match, row or scanned object.',
+      colors: ['#26d8ff', '#0b63b8', '#4ee8ff'],
+      speed: 1.6,
+      glow: 1.4,
+      params: { beam: 2, filmWidth: 2.6, filmHeight: 1.8, exposureTime: 1.8, grain: 0 },
+      parts: {
+        film: { off: true },
+        ribs: { off: true },
+        lightbox: { off: true },
+        grain: { off: true },
+        beam: { speed: 0.7 },
+      },
     },
   },
   build(fx) {

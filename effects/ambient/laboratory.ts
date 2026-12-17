@@ -185,6 +185,7 @@ export default defineEffect({
   id: 'ambient.laboratory',
   title: 'Slow focus knob',
   category: 'ambient',
+  objects: ['knob'],
   use: 'A microscope or lab bench scene: a brass focus knob turns step by step while a smear of pale cells sharpens into crisp outlines and a veil of haze peels off. Play it on the lens or the bench and stop it when the player leaves.',
   find: {
     en: ['focus knob', 'microscope', 'laboratory', 'lab bench', 'cells', 'blur to sharp', 'rack focus', 'petri dish', 'slide', 'lens', 'science'],
@@ -232,6 +233,10 @@ export default defineEffect({
     clear: {
       about: 'A clean lens with no haze at all, one wide twist and a held, steady focus.',
       params: { turns: 2, turnArc: 0.3, hazeDepth: 0, wisps: 0, wander: 0 }, parts: { haze: { off: true }, wisps: { off: true } },
+    },
+    depthDrift: {
+      about: 'A bare microscope field with no knob: deep haze and a wide focus that keeps drifting blurry and sharp again.',
+      params: { turns: 6, turnArc: 0.05, hazeDepth: 6, wander: 1.6, radius: 1.6, cells: 5, wisps: 22 }, parts: { knob: { off: true } }, speed: 0.8,
     },
   },
   build(fx) {

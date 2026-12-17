@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "weather.snow-loops",
+  "search": {
+    "variants": {
+      "liquidGlaze": {
+        "e": [
+          "floating liquid glaze loops drifting",
+          "floating glaze loops",
+          "glossy liquid loops drifting"
+        ],
+        "c": [
+          "floating syrupy rings",
+          "drifting pearlescent loops"
+        ]
+      }
+    }
+  }
+}

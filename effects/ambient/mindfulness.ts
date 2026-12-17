@@ -195,6 +195,12 @@ export default defineEffect({
       colors: ['#3ddc97', '#17805a', '#d6ffe9'], params: { sag: 0, reach: 4, warmth: 1.8, knotSize: 1.3 },
       parts: { motes: { off: true } },
     },
+    hangingNet: {
+      about: 'A hanging woven hemp and sea-twine net whose knots light with a warm tally ring as each one is counted.',
+      colors: ['#c9ad7c', '#5a6e63', '#7c9a8b'], glow: 0.6,
+      params: { sag: 1, twist: 1.6, cordWidth: 1.6, gap: 0.9, reach: 3.8, knotSize: 1.25, pace: 3, warmth: 1.25, motes: 0 },
+      parts: { cord: { off: true }, strands: { glow: 0.3 }, thumb: { colors: '#e3a844' } },
+    },
   },
   build(fx) {
     build(fx, false);

@@ -1,0 +1,14 @@
+{
+  "id": "ambient.sinking-plankton",
+  "author": "astra-build-1214",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/sinking-plankton.ts": "c05aa9db43792cefd058a19874bd94fe97784e2cf0c6cf8d1f20cf4688c04d68"
+  },
+  "sheet": "8952234167be21514aa9110409f16033fffc6a0b75f6c87784dbdcf4d097d654",
+  "at": "2026-12-17T09:21:04.876Z",
+  "history": []
+}

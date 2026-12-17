@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.letters-diaries",
   "src": {
-    "effects/ambient/letters-diaries.ts": "27c9f14eae3af7f805629cf11635c54237f694d7bf45a19e8bc3e6bd3aad3586"
+    "effects/ambient/letters-diaries.ts": "889b0fa0fcfad0d1c5e5bf21720e1de4399620af663cbc7f11a6dab7cea1e382"
   },
   "kind": "trace",
   "kind2": null,
@@ -131,6 +131,17 @@
           "no paper ink trail",
           "transparent page handwriting",
           "isolated ink droplets"
+        ]
+      },
+      "tape": {
+        "e": [
+          "ink line on paper tape",
+          "recorder trace on paper strip",
+          "thin ink line on tape"
+        ],
+        "c": [
+          "long straight ink line",
+          "chart recorder pen trace"
         ]
       }
     },

@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "fire.ember-threads",
+  "search": {
+    "variants": {
+      "coolingAsh": {
+        "e": [
+          "cooling ember ash thread",
+          "dying ember ash filament"
+        ],
+        "c": [
+          "smouldering ash strand",
+          "fading ember thread"
+        ]
+      },
+      "frayingDark": {
+        "e": [
+          "fraying dark threads drifting",
+          "tattered dark threads"
+        ],
+        "c": [
+          "unravelling charcoal strands",
+          "drifting dark fibres"
+        ]
+      }
+    }
+  }
+}

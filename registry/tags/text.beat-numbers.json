@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "text.beat-numbers",
+  "search": {
+    "variants": {
+      "raindrops": {
+        "e": [
+          "raindrops brightening corner number",
+          "raindrop beat counter"
+        ],
+        "c": [
+          "rain rhythm score"
+        ]
+      }
+    }
+  }
+}

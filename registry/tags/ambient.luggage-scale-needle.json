@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.luggage-scale-needle",
   "src": {
-    "effects/ambient/luggage-scale-needle.ts": "ea4f686f62b70c10b5c513ba79a6a3aa833a5a6a4e4280d0d64ba2b58e2dc0b9"
+    "effects/ambient/luggage-scale-needle.ts": "094a7e01393bcc1b2cc939f07f92472605b48652f317e72e5c780d29b366d877"
   },
   "kind": "hud",
   "kind2": null,
@@ -142,6 +142,19 @@
           "red zone needle vibration",
           "glowing crimson pressure dial",
           "crimson backlit dial tremble"
+        ]
+      },
+      "goldGlintShake": {
+        "e": [
+          "shaking scale with gold glints",
+          "gold glinting shaking scale",
+          "golden trembling weighing scale"
+        ],
+        "c": [
+          "rattling gold dial sparks",
+          "golden scale sparkle glints",
+          "shimmering gold weight gauge",
+          "bouncing gold needle glints"
         ]
       }
     },

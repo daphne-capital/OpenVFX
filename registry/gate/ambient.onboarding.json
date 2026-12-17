@@ -4,13 +4,15 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/onboarding.ts": "6a55ac8022087bb72fe9776776b30d461532be33a6a6dcdc4df3fb707d2605cd",
+    "effects/ambient/onboarding.ts": "6639c95a29f6fe22c1c8b9581d8f2f0f6c52954cb9933c0c35b75ae83caee165",
     "shapes/ambient-onboarding.ts": "e121a9fd2c04583aecbdfc2de510b064393caf8a6aaa95022819c5b1fe1cb89a",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "dd695054",
-  "warned": [],
+  "core": "6c72e12c",
+  "warned": [
+    "no-kind"
+  ],
   "numbers": {
     "particles": 8,
     "particlesAtMax": 24,
@@ -38,13 +40,15 @@
       "night",
       "gold",
       "soft",
-      "bold"
+      "bold",
+      "pointer"
     ],
     "variantReach": {
       "night": 2.434,
       "gold": 3.438,
       "soft": 2.555,
-      "bold": 3.364
+      "bold": 3.364,
+      "pointer": 2.985
     },
     "closest": {
       "id": "weather.sandstorm",

@@ -19,6 +19,7 @@ export default defineEffect({
   id: 'ambient.onboarding',
   title: 'Tutorial spotlight',
   category: 'ambient',
+  objects: ['pointer'],
   use: 'A tutorial or first-run hint: play it on the button or object the player should use next. A dark veil slides over the rest of the screen, a rounded spotlight opens round the target and a pointer clicks it.',
   find: {
     en: ['tutorial', 'onboarding', 'spotlight', 'highlight button', 'coach mark', 'first run hint', 'dim screen', 'focus ring', 'iris menu'],
@@ -57,6 +58,18 @@ export default defineEffect({
     bold: {
       about: 'A heavy comic-book highlight: a thick ring, a big pointer and a veil that sweeps in from above.',
       params: { ringWidth: 0.18, pointerSize: 1.5, slideAngle: 270, dimLevel: 0.75, standoff: 0.8 },
+    },
+    pointer: {
+      about: 'A standalone UI arrow cursor that glides in and clicks with a crisp ripple, without the dark veil or spotlight ring.',
+      params: { irisRadius: 0.5, stretch: 1, pointerSize: 1.5, sparks: 0 },
+      parts: {
+        veil: { off: true },
+        ring: { off: true },
+        sparks: { off: true },
+        pointer: { offset: [-0.16, 0.14] },
+        ripple: { size: 0.85 },
+      },
+      speed: 1.4,
     },
   },
   build(fx) {

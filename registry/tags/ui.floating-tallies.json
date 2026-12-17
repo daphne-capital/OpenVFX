@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "id": "ui.floating-tallies",
+  "search": {
+    "variants": {
+      "slidingGlow": {
+        "e": [
+          "tally marks glowing and sliding",
+          "sliding tally marks"
+        ],
+        "c": [
+          "glowing score counter"
+        ]
+      },
+      "fadingRow": {
+        "e": [
+          "fading tally mark row",
+          "tally marks fading away"
+        ],
+        "c": [
+          "vanishing score marks"
+        ]
+      },
+      "appearingRow": {
+        "e": [
+          "tally marks appearing row",
+          "tally marks appearing sequentially"
+        ],
+        "c": [
+          "counting score strokes"
+        ]
+      }
+    }
+  }
+}

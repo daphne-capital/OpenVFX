@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "text.letters-to-dust",
+  "search": {
+    "variants": {
+      "floating": {
+        "e": [
+          "glowing floating letters trailing dust",
+          "rising text with dust trails"
+        ],
+        "c": [
+          "floating magic text"
+        ]
+      }
+    }
+  }
+}

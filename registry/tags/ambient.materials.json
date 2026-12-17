@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.materials",
   "src": {
-    "effects/ambient/materials.ts": "1f6f92a447becaa5afe3cc23ba1f243d2b2d0c0f2bed55b97155cbba271618ef"
+    "effects/ambient/materials.ts": "2f3e1676642b689e171cdb45e9fd6620aeaefff8ee2285023d1330b3a64ebd24"
   },
   "kind": "branch",
   "kind2": null,
@@ -140,6 +140,21 @@
         ],
         "l": [
           "subtle timber stress cue"
+        ]
+      },
+      "redKnot": {
+        "e": [
+          "dull red wood knot",
+          "red wood knot",
+          "muted red wood knot",
+          "dark red knot in wood",
+          "crimson wood knot"
+        ],
+        "c": [
+          "dull red knot glow",
+          "red timber knot",
+          "redwood grain knot",
+          "burgundy wood knot"
         ]
       }
     },

@@ -1,0 +1,15 @@
+{
+  "id": "smoke.ship-fog",
+  "author": "astra-build-1202",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/smoke/ship-fog.ts": "5ac8fd4dfdd78b5555a4d07497433002465a80d174152419865b0c631cf5111f",
+    "shapes/ship-fog.ts": "55d5621893d9d45443aafc301b48ab4f894f300f4dfdb37114505c3cd1b9dd5f"
+  },
+  "sheet": "11a661e9af8b879f8c843a42c394414365b89da7323decc1c860af1fd5ce1394",
+  "at": "2026-12-17T09:12:46.851Z",
+  "history": []
+}

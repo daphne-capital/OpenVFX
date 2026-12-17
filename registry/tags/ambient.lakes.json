@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.lakes",
   "src": {
-    "effects/ambient/lakes.ts": "1e9928a4dbebdcf862cfb4141a6c93c3a769246233669c5bcca6bef16736ddde"
+    "effects/ambient/lakes.ts": "561e820ffb1f1f7c49c5ebc2981ea91057118bbf5972f9228c43ba37d61ac7db"
   },
   "kind": "reflect",
   "kind2": null,
@@ -120,6 +120,18 @@
           "cold night sky pond",
           "pale moon on water",
           "firefly night lakeside"
+        ]
+      },
+      "shallows": {
+        "e": [
+          "calm water behind wading team",
+          "calm shallow water",
+          "wading through shallows",
+          "bright calm lake daylight"
+        ],
+        "c": [
+          "still shallow lake backdrop",
+          "wading river crossing backdrop"
         ]
       }
     },

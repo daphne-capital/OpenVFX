@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.mist-fissure",
   "src": {
-    "effects/ambient/mist-fissure.ts": "5347337084ae56f071a5ce3e14e9f7ab45108f9f831d40d79b431f4086c75f5c"
+    "effects/ambient/mist-fissure.ts": "0e62e0b12dd23f103f9a380d1b817c2acf2bf4652a7ae78d5458578247b911ff"
   },
   "kind": "vapour",
   "kind2": "branch",
@@ -101,6 +101,20 @@
           "purple perfume wisp",
           "soft violet smoke curl",
           "pale purple haze"
+        ]
+      },
+      "coldVapor": {
+        "e": [
+          "cold vapor curling past quay",
+          "cold vapor curling upward",
+          "pale cold sea smoke spiral",
+          "cold mist curling over water"
+        ],
+        "c": [
+          "harbour sea smoke curling",
+          "chilly frost vapor wisp",
+          "icy pale mist drifting",
+          "dawn dock vapor plume"
         ]
       }
     },

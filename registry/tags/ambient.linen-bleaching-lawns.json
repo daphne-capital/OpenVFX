@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.linen-bleaching-lawns",
   "src": {
-    "effects/ambient/linen-bleaching-lawns.ts": "170bea0fd6514c3e60ba1a4b7b8177516d5a701ef51d33c28687fcd299279ab1"
+    "effects/ambient/linen-bleaching-lawns.ts": "3f7528a7e971ff1e5cd981d1bf27a821e94908c33fbabfd462d9cdbb4f164ea6"
   },
   "kind": "peel",
   "kind2": "deform",
@@ -123,6 +123,18 @@
           "heavy folded dyed fabric",
           "slow deep blue ripples",
           "rinsed indigo textile strip"
+        ]
+      },
+      "breathingCloth": {
+        "e": [
+          "fabric rippling like slow breathing",
+          "breathing cloth ripple",
+          "flat sheet slow waves"
+        ],
+        "c": [
+          "linen sheet rising and falling",
+          "soft cloth swelling slowly",
+          "calm fabric ripple"
         ]
       }
     },

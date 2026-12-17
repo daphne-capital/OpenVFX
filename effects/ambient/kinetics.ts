@@ -175,6 +175,8 @@ export default defineEffect({
   id: 'ambient.kinetics',
   title: 'Motion and Momentum',
   category: 'ambient',
+  kind: 'figure',
+  objects: ['arms', 'legs', 'torso'],
   use: 'A character breaks into a run from standing: tipping forward, a heel peeling off and the strides lengthening. Play it at their starting feet, as a start-of-run flourish or a tutorial cue.',
   find: {
     en: ['first stride', 'run start', 'start running', 'sprint start', 'break into a run', 'accelerate', 'momentum', 'stride', 'runner', 'stick figure run', 'motion'],
@@ -216,6 +218,10 @@ export default defineEffect({
     lunge: {
       about: 'A heavy launch: a deep tip, a high heel, long strides and thick limbs throwing up dust.',
       colors: ['#c8372d', '#7a1f4a', '#ffb84d'], params: { lean: 0.85, heelLift: 1.2, stride: 1.1, limbs: 1.5, dust: 2.2, steps: 4 },
+    },
+    walkAway: {
+      about: 'A calm walk away: three even, upright steps with the back heel peeling off each time, soft arms and a faint trail.',
+      colors: ['#2a5d9e', '#3f7fd0', '#79b4ff'], params: { steps: 3, lean: 0.25, lengthen: 0, stride: 0.8, heelLift: 1.1, armSwing: 0.5, wake: 0.6, dust: 0.6, limbs: 1.2 },
     },
   },
   build(fx) {

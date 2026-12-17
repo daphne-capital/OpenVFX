@@ -1,0 +1,14 @@
+{
+  "id": "ui.floating-tallies",
+  "author": "astra-build-1209",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ui/floating-tallies.ts": "05fae4dce75a235f0435c40d409f1ecaacbd4ef7b9a8103ec9e62b8fba1bcfef"
+  },
+  "sheet": "55833c46f579d400c2d5b7f86de1e15380195769c9849116a00be3488b118b6c",
+  "at": "2026-12-17T09:19:37.322Z",
+  "history": []
+}

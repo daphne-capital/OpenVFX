@@ -1,0 +1,15 @@
+{
+  "id": "ambient.grass-dots",
+  "author": "astra-build-1213",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/grass-dots.ts": "434e9517c1c4479ffc0ae8e970a625c69656b7ec051144563b411d435126d595",
+    "shapes/grass-dots.ts": "ec5151cb39d3c29ce1827dcc2d408b9762134b2f8332d3a54c55d62205d16fa1"
+  },
+  "sheet": "b9601204f66de26b88e5c8c9fc9b310b0e21a8a438c07c80cbbe6a46ad07413b",
+  "at": "2026-12-17T09:23:54.656Z",
+  "history": []
+}

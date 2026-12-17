@@ -25,6 +25,8 @@ export default defineEffect({
   id: 'ambient.life',
   title: 'Living ecosystems',
   category: 'ambient',
+  kind: 'growth',
+  objects: ['soil'],
   use: 'A seed sprouts: a bean splits, a root slips down, the stem pushes up through the soil and lifts two seed leaves. Play it on the spot where something should grow, such as a garden plot, a planted seed or a level-up of a farm.',
   find: {
     en: ['seed', 'sprout', 'germination', 'bean', 'seedling', 'plant grows', 'grow plant', 'garden', 'farm', 'planting', 'life'],
@@ -65,6 +67,10 @@ export default defineEffect({
       about: 'A poisonous sprout: glowing violet vine with a stiff, thick stem, no soil thrown up and no roots.',
       colors: ['#b36bff', '#4f2dff', '#7dfcff'], params: { thickness: 1.5, stemBend: 0.5 },
       parts: { root: { off: true }, crumbs: { off: true } },
+    },
+    glowing: {
+      about: 'A magic seed sprouting in bright glowing cyan-green light, with a soft halo around the stem and leaves.',
+      colors: ['#6dffd0', '#3dff9a', '#fffbb0'], glow: 2, intensity: 1.3, params: { huskDelay: 0.35, leafSize: 1.2 },
     },
   },
   build(fx) {

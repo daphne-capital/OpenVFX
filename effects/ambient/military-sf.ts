@@ -11,6 +11,8 @@ export default defineEffect({
   id: 'ambient.military-sf',
   title: 'Pod reentry streak',
   category: 'ambient',
+  kind: 'trail',
+  objects: ['pod'],
   use: 'A drop pod falls from the upper left with a glowing nose and a layered streak, slows through cloud and sinks from sight; play it just above where the pod ends its fall.',
   find: {
     en: ['pod reentry', 'reentry streak', 'drop pod', 'capsule descent', 'orbital drop', 'atmosphere entry', 'heat shield', 'falling capsule', 'military sci-fi'],
@@ -53,6 +55,16 @@ export default defineEffect({
     drift: {
       about: 'A lazy glide: a shallow, slow fall through a thick bank of cloud under a cooling nose.',
       params: { angle: 22, flight: 2, streak: 0.3, cool: 3, clouds: 24, shed: 14 },
+    },
+    fallingWeight: {
+      about: 'A heavy metallic weight dropping steeply with a clean fading streak and no sparks, clouds or nose flare.',
+      colors: ['#cfd5dc', '#7d8692', '#eef2f6'],
+      glow: 0.3,
+      params: { angle: 80, flight: 1.25, drop: 5.6, streak: 0.48, wake: 1.0, cool: 2.8, podSize: 1.0, clouds: 0, shed: 0 },
+      parts: {
+        heat: { off: true },
+        pod: { colors: ['#9ca2aa', '#6a707a', '#dce0e6'] },
+      },
     },
   },
   build(fx) {
