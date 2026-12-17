@@ -333,6 +333,8 @@ export default defineEffect({
   id: 'ui.vaccination-card-stamp-glow',
   title: 'Vaccination Card Stamp Glow',
   category: 'ui',
+  kind: 'sweep',
+  objects: ['cardStock', 'boxGrid', 'stampSeal'],
   source: 'vaccination-card-stamp-glow/record-card-fiber-shimmer',
   use: 'Display on a UI record plaque, desk inspection panel or verification card: low raking light slides across a fibrous cream record card, catching tiny grain ridges in slow waves around its printed boxes and glowing ink stamp until stopped.',
   find: {
@@ -431,6 +433,20 @@ export default defineEffect({
       parts: { fiberGlints: { off: true }, edgeGlint: { off: true } },
       volume: 0.5,
       shake: 0,
+    },
+    purpleInkBloom: {
+      about: 'A vivid purple ink stamp blooming with a wide luminous violet halo across dark plum-tinted paper.',
+      colors: ['#322640', '#6d3b9e', '#c04dff'],
+      glow: 1.45,
+      params: { grainDepth: 1.25, waveWidth: 1.45, waveSpeed: 2, stampGlow: 1.9, fiberGlints: 18 },
+      parts: { boxGrid: { off: true } },
+    },
+    goldStampInlay: {
+      about: 'A glowing gold stamp inlay set into a dark slate plaque with warm metallic sheen and fine gold glints.',
+      colors: ['#26232b', '#7a5c1e', '#ffd24d'],
+      glow: 1.4,
+      params: { grainDepth: 1.5, lightAngle: 0.35, waveWidth: 1.35, stampGlow: 1.85, fiberGlints: 20 },
+      parts: { boxGrid: { off: true } },
     },
   },
   build(fx) {

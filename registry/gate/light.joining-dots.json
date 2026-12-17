@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/joining-dots.ts": "3f9857635c48b207f316dbb68a3131d2c7d3c6fa4847836393e40e55091cb750",
+    "effects/light/joining-dots.ts": "42544635e9cc5976a1328e85fd80646ea6658d3cd7b47c51149557d4290e8bde",
     "shapes/joining-dot.ts": "e54be9081a3fea715b79559fd68462a14a31b6974bcaed894cbf1a2cd1977793"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -32,12 +32,16 @@
     "variants": [
       "connectDots",
       "goldenChain",
-      "starThread"
+      "starThread",
+      "rainbowShrink",
+      "stitchDots"
     ],
     "variantReach": {
       "connectDots": 2.859,
       "goldenChain": 2.511,
-      "starThread": 2.505
+      "starThread": 2.505,
+      "rainbowShrink": 3.431,
+      "stitchDots": 2.651
     },
     "closest": {
       "id": "ambient.tightened-cord-beads",

@@ -1,15 +1,15 @@
 {
   "id": "earth.cooling-ember-cracks",
-  "author": "astra-build-1087",
+  "author": "build-d-910",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/earth/cooling-ember-cracks.ts": "e42665d2c52bf22bddccdb480501a2ed0bd2e2dabb54f3c9cbf4a44df61ecda0",
+    "effects/earth/cooling-ember-cracks.ts": "4a72d5f109c46ff4082e3ce58086059b2ed1a96e1f173ec05e6e3455ea3f8175",
     "shapes/cooling-ember-cracks.ts": "ea2810a459ef3295c9369409256611d18185c73e6295eace741ccaabaa82ef19"
   },
   "sheet": "5ceff400384da31417977dafe92ae47ab9d15447b10aae16d056d00771f1d471",
-  "at": "2026-12-17T05:40:04.407Z",
+  "at": "2026-12-17T12:24:50.267Z",
   "history": []
 }

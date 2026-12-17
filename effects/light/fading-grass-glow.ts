@@ -48,6 +48,19 @@ export default defineEffect({
       params: { blades: 14, spread: 1.45, focus: 0.2 },
       speed: 1.45,
     },
+    warmMound: {
+      about: 'A warm golden mound of light shrinks inward and fades away.',
+      colors: { gold: '#ffae38', primary: '#ff9626', secondary: '#c85a10', good: '#9a3e08', accent: '#ffd275', core: '#fff6d6' },
+      parts: { grass: { off: true }, pollen: { off: true } },
+      params: { radius: 1.75, focus: 0.18, linger: 0.15, cooling: 0.25 },
+    },
+    orangeToViolet: {
+      about: 'An orange pool of light shifts to violet as it fades.',
+      colors: { gold: '#ff7b1c', primary: '#ff943d', secondary: '#7e2eff', good: '#4d18b8', accent: '#b76eff', core: '#fff1d6' },
+      parts: { grass: { off: true } },
+      params: { cooling: 1, radius: 1.65, linger: 0.28, motes: 8 },
+      speed: 0.9,
+    },
   },
   build(fx) {
     const p = fx.p;

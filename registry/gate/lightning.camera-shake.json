@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/lightning/camera-shake.ts": "5052d06f570704dc604489407c91fda5ace7aefa687f4fc29697075c903bf8fc",
+    "effects/lightning/camera-shake.ts": "fcf67f2de701b392f3c75e1499f2a05c7a496956de9c9a55220810e7e78f8803",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/bolt.ts": "7d789c996fb78864fc6e21446121dfed60f5c568a5be79fd1560b9c6b5cef142",
     "shapes/lightning-camera-shake.ts": "3fb716b0a939b954cf868a2afe99d53d8e9f8fe04588f246fe400b2a7630f88b"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [
     "flash-stacked"
   ],
@@ -45,14 +45,18 @@
       "thunderSlam",
       "staticPulse",
       "stormRumble",
-      "frostSnap"
+      "frostSnap",
+      "sharpRecoil",
+      "impactShake"
     ],
     "variantReach": {
       "electricGlow": 3.308,
       "thunderSlam": 3.316,
       "staticPulse": 2.322,
       "stormRumble": 3.606,
-      "frostSnap": 2.898
+      "frostSnap": 2.898,
+      "sharpRecoil": 3.425,
+      "impactShake": 3.261
     },
     "closest": {
       "id": "impact.parry-perfect-ring-flash",

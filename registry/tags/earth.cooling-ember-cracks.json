@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.cooling-ember-cracks",
   "src": {
-    "effects/earth/cooling-ember-cracks.ts": "e42665d2c52bf22bddccdb480501a2ed0bd2e2dabb54f3c9cbf4a44df61ecda0"
+    "effects/earth/cooling-ember-cracks.ts": "4a72d5f109c46ff4082e3ce58086059b2ed1a96e1f173ec05e6e3455ea3f8175"
   },
   "kind": "branch",
   "kind2": null,
@@ -79,6 +79,16 @@
         "c": [
           "spent ash glowing veins",
           "fine dying ember seams"
+        ]
+      },
+      "oilySheen": {
+        "e": [
+          "fading oily sheen on stone",
+          "oil slick on stone",
+          "iridescent sheen on stone"
+        ],
+        "c": [
+          "oily stone shimmer"
         ]
       }
     },

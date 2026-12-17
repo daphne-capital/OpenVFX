@@ -76,6 +76,11 @@ export default defineEffect({
       about: 'Cold silver light runs quickly over a narrow frostbound cask.',
       colors: ['#7197cc', '#443777', '#adffff'], params: { speed: 1.7, bow: 0.045, thickness: 0.11, boards: 10 },
     },
+    silverRing: {
+      about: 'Faint silver ring brightening smoothly without a barrel.',
+      parts: { barrel: { off: true } }, colors: ['#8a95a5', '#c5d0de', '#f2f7ff'],
+      params: { tilt: 0.66, radius: 0.75, ripple: 0, thickness: 0.085, travel: 0.32, speed: 0.85, size: 1.9 },
+    },
   },
   build: fx => mark(fx, false),
   reduced: fx => mark(fx, true),

@@ -154,6 +154,13 @@ export default defineEffect({
       params: { density: 1.5, drift: 0.35, beams: 6, beamAngle: 28, beamWidth: 0.7, sweeps: 1, height: 1.2, specks: 14 },
       parts: { outlines: { off: true }, beams: { brightness: 0.7 } },
     },
+    warehouseHaze: {
+      about: 'Steady broad orange light shafts cutting down through thick, slow, dusty warehouse haze with drifting specks and no dancers.',
+      colors: ['#ff7b1c', '#5e4535', '#b8763e', '#ffd28a'],
+      glow: 1.15,
+      params: { density: 1.5, drift: 0.35, beams: 4, beamAngle: 16, beamWidth: 1.7, sweeps: 0, dancers: 0, height: 1.4, specks: 12 },
+      parts: { outlines: { off: true }, beams: { brightness: 1.1 } },
+    },
   },
   build(fx) {
     make(fx, false);

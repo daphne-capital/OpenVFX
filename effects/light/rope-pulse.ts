@@ -114,6 +114,12 @@ export default defineEffect({
       params: { sag: 1.94, thickness: 0.48, turns: 10 }, speed: 0.73,
       colors: ['#549dec', '#333b83', '#52fff4'],
     },
+    meterCrawl: {
+      about: 'A slow luminous pulse crawls steadily along a flat gauge bar.',
+      params: { span: 6.4, sag: 0.1, thickness: 0.34, turns: 24, travel: 0.74, tail: 0.42, flare: 0.54 },
+      speed: 0.55,
+      colors: ['#2dd4bf', '#134e4a', '#ccfbf1'],
+    },
   },
   build: fx => send(fx, false),
   reduced: fx => send(fx, true),

@@ -282,6 +282,20 @@ export default defineEffect({
       colors: ['#a78bfa', '#3b0764', '#ec4899'],
       params: { blockWidth: 1.22, cutDepth: 0.55, curlSize: 0.65, chipCount: 0 },
     },
+    softLightGrooves: {
+      about: 'Soft warm light gently tracing a luminous groove across a dark grained wood panel.',
+      colors: ['#8b5a34', '#4a2c18', '#ffd89b'],
+      speed: 0.75,
+      glow: 1.45,
+      shake: 0,
+      volume: 0,
+      params: { chipCount: 0, blockWidth: 2.15, cutDepth: 0.62, woodGlow: 1.6, cutSpeed: 0.7, curlSize: 0.5, grainDensity: 14 },
+      parts: {
+        workBench: { off: true },
+        woodCurl: { size: 0.2 },
+        carvingKnife: { off: true },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

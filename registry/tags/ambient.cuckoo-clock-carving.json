@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.cuckoo-clock-carving",
   "src": {
-    "effects/ambient/cuckoo-clock-carving.ts": "16703838bdab7021beeb652c2479778e85055aa2b03293ca07c8212ecfc9e38b"
+    "effects/ambient/cuckoo-clock-carving.ts": "262af59422216ef30fbedd538aa63498ab01a9e906e3daaff76d71c5d7795e5d"
   },
   "kind": "trace",
   "kind2": "spray",
@@ -134,6 +134,17 @@
         ],
         "c": [
           "single linden shaving falling"
+        ]
+      },
+      "softLightGrooves": {
+        "e": [
+          "soft light tracing wood grooves",
+          "light tracing wood grooves",
+          "warm glow on wood grain"
+        ],
+        "c": [
+          "luminous carved wood groove",
+          "soft light on timber"
         ]
       }
     },

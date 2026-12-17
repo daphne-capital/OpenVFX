@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.barge-lantern-wake",
   "src": {
-    "effects/light/barge-lantern-wake.ts": "f864fbce31269e4608bf167d02743b352eb62ca897add591862ddef4b46620d7"
+    "effects/light/barge-lantern-wake.ts": "ef343c0cdb90666e9328053909d8209843439e7ebc6bf9317dc9be6d79ebb8f5"
   },
   "kind": "glow",
   "kind2": "rings",
@@ -141,6 +141,28 @@
           "deep sea glowing pearl lantern",
           "opalescent ocean hanging light",
           "bioluminescent underwater lantern drift"
+        ]
+      },
+      "glowingInkRipples": {
+        "e": [
+          "glowing ink ripples behind boat",
+          "luminous ink wake ripples",
+          "glowing ink water wake"
+        ],
+        "c": [
+          "dark ink boat trail",
+          "ink ripple wake"
+        ]
+      },
+      "hangingLamp": {
+        "e": [
+          "swinging hanging lamp settling",
+          "swaying hanging lamp",
+          "standalone hanging lantern"
+        ],
+        "c": [
+          "swinging oil lamp",
+          "hanging iron lantern"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.insects",
   "src": {
-    "effects/ambient/insects.ts": "c2ee58df5e547ba4a190c3adcf7636a3dd6fc4e03691ebbee7ba8f2c69183d7b"
+    "effects/ambient/insects.ts": "508af2c8a04b2009fdfec545a8d6c1acb9beb6bae32407db97cc99147ca792c2"
   },
   "kind": "figure",
   "kind2": "rings",
@@ -132,6 +132,17 @@
         "c": [
           "fast wing flash",
           "grey flickering wings"
+        ]
+      },
+      "airDistortion": {
+        "e": [
+          "tiny insect air distortion",
+          "insect air ripple",
+          "bug wing air disturbance"
+        ],
+        "c": [
+          "tiny insect vortex rings",
+          "hovering bug air shimmer"
         ]
       }
     },

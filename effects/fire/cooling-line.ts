@@ -284,7 +284,7 @@ export default defineEffect({
   // Max length 3.8 (half 1.9) + tipSize 0.82 + bloom/sparks reach ~3.45; rising smoke at max curve 0.55 reaches ~3.1.
   extentMax: 3.6,
   elemental: true,
-  kind: 'trace',
+  kind: 'rim',
   objects: [],
   params: {
     length: { default: 3.0, min: 1.0, max: 3.8, about: 'Length of the glowing cooling line, in units.' },
@@ -328,6 +328,17 @@ export default defineEffect({
       speed: 0.8,
       params: { length: 2.6, width: 0.32, curve: 0.24, tipSize: 0.14, coolSpeed: 0.6, roughness: 1.25, sparks: 0, smoke: 18 },
       parts: { bloom: { off: true } },
+    },
+    goldMetal: {
+      about: 'A sleek glowing gold line etched across dark brushed metal with a warm metallic sheen and fine sparks.',
+      colors: ['#ffc824', '#4d5866', '#fff2a6'],
+      glow: 1.15,
+      params: { length: 3.4, width: 0.2, curve: 0.12, tipSize: 0.14, coolSpeed: 0.6, roughness: 0.2, sparks: 8, smoke: 0 },
+      parts: {
+        crust: { colors: ['#525e6b', '#2b323b', '#9aa8b8'] },
+        coreLine: { colors: ['#ffd033', '#ff9d00', '#fff8cc'] },
+        tip: { colors: ['#ffbe1a', '#ffe066', '#fffbe0'] },
+      },
     },
   },
   build(fx) {

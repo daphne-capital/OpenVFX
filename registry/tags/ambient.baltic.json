@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.baltic",
   "src": {
-    "effects/ambient/baltic.ts": "ca597b12b923f347e27c7dab9c1b560375ae8c79b2c947022b2c14c0102c6641"
+    "effects/ambient/baltic.ts": "e7d6bb7e282a44e87afa769d979c84c1e5d6146657cff8ff07d13d671eb9abc5"
   },
   "kind": "glints",
   "kind2": null,
@@ -191,6 +191,18 @@
           "lacy sea foam on stones",
           "receding foam on wet rocks",
           "coastal stones sea foam"
+        ]
+      },
+      "glintingOceanMist": {
+        "e": [
+          "glinting ocean mist particles",
+          "ocean mist particles",
+          "sparkling sea spray"
+        ],
+        "c": [
+          "glinting sea mist",
+          "ocean spray droplets",
+          "shimmering coastal mist"
         ]
       }
     },

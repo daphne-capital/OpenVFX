@@ -175,6 +175,21 @@ export default defineEffect({
         haze: { size: 1.25 },
       },
     },
+    hilltopFog: {
+      about: 'Thick pale fog rolling over dark hilltop silhouettes, hiding the crests in mist.',
+      colors: ['#0c1218', '#1f2d38', '#8ea3b0', '#e4edf2'],
+      intensity: 1.25,
+      glow: 0.35,
+      params: {
+        ridgeCount: 3, hazeDensity: 2, fadeDistance: 1.8, relief: 1.35, rugged: 1.15,
+        width: 9, height: 4.5, valley: 1.6, drift: 1, wisps: 3, sun: 0,
+      },
+      parts: {
+        valley: { brightness: 1.35 },
+        haze: { size: 1.45, brightness: 1.2 },
+        slope: { brightness: 0.75 },
+      },
+    },
   },
   source: 'appalachian/ridge-blue-layers',
   build(fx) {

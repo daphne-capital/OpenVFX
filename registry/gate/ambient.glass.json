@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/glass.ts": "1299773523d542bb63a7787f2667e0af775005f9bcd64a2226c3d3cd829a7729",
+    "effects/ambient/glass.ts": "76c9d31e6c9be58c47a337e7518a6d4565313d323b8398041e3415e9f9ab5f3e",
     "shapes/ambient-glass.ts": "d0da5bab03244676ecb6e02d86a44aa6fe375af46de499b13bfb6d5bc861f8bc",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 11,
@@ -41,7 +41,8 @@
       "mini",
       "huge",
       "gob",
-      "moltenDrop"
+      "moltenDrop",
+      "coolingMatte"
     ],
     "variantReach": {
       "cobalt": 2.31,
@@ -49,7 +50,8 @@
       "mini": 1.85,
       "huge": 2.41,
       "gob": 2.31,
-      "moltenDrop": 1.842
+      "moltenDrop": 1.842,
+      "coolingMatte": 2.115
     },
     "closest": {
       "id": "status.invincible",

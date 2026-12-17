@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.grass-dots",
   "src": {
-    "effects/ambient/grass-dots.ts": "434e9517c1c4479ffc0ae8e970a625c69656b7ec051144563b411d435126d595"
+    "effects/ambient/grass-dots.ts": "8dfbdfe01b4b6789e61306773120987270b2a4a43db9d720b3a8d99f101e9c56"
   },
   "kind": "glints",
   "kind2": null,
@@ -34,6 +34,17 @@
         ],
         "c": [
           "locations coming online"
+        ]
+      },
+      "frostRime": {
+        "e": [
+          "white rime sparkling on grass",
+          "frost sparkling on grass",
+          "rime frost grass"
+        ],
+        "c": [
+          "frosted grass glints",
+          "icy grass sparkles"
         ]
       }
     }

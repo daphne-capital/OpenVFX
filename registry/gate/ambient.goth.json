@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/goth.ts": "6ac527df19aaec314de16d739d5139afa3399903e4d1e18dfcdf06d45d8edfc6",
+    "effects/ambient/goth.ts": "3b09421ff1867cea6e50ba9964a85516d305d4d06e0202cb745c294c35d44518",
     "shapes/ambient-goth.ts": "adbed881f840b376c7fb7cb566e12adf04af5a0f7cf596b25cfda7e2a938ccaa"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 47,
@@ -37,7 +37,8 @@
       "mist",
       "searchlightMist",
       "settlingHaze",
-      "carnivalHaze"
+      "carnivalHaze",
+      "warehouseHaze"
     ],
     "variantReach": {
       "toxic": 6,
@@ -46,7 +47,8 @@
       "mist": 6,
       "searchlightMist": 6,
       "settlingHaze": 5.499,
-      "carnivalHaze": 6
+      "carnivalHaze": 6,
+      "warehouseHaze": 6
     },
     "closest": {
       "id": "nature.vegetation-front-advance",

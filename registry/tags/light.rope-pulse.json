@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.rope-pulse",
   "src": {
-    "effects/light/rope-pulse.ts": "f963ed976b56829ef321bb68179ce6cd502b9326f2f41189426c6fffd10b1756"
+    "effects/light/rope-pulse.ts": "c47696086439199d31eec8d6b7c5df4f04f9315934eac19d215a8443a491801c"
   },
   "kind": "pathpulse",
   "kind2": null,
@@ -33,6 +33,17 @@
         ],
         "c": [
           "golden tether spark"
+        ]
+      },
+      "meterCrawl": {
+        "e": [
+          "crawling light pulse along meter",
+          "slow light pulse along bar",
+          "gauge bar light crawl"
+        ],
+        "c": [
+          "meter charge pulse",
+          "progress bar glow travel"
         ]
       }
     }

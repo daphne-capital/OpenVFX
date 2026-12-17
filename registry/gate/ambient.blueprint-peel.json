@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/blueprint-peel.ts": "f2ce93c1a46fbdc4b3e52d94ad52c6b8a11647c1c1ce6f54e11d7b3b7e4dc095",
+    "effects/ambient/blueprint-peel.ts": "ddab9fdc2fe2cba9962bc7e517473ce0e8c00443eb7cb01ee1fde15e636a24d5",
     "shapes/blueprint-peel.ts": "06d7c50ccd174a108d6f17499cacd8724759b5856a9af9aadc1e5dcc73dcf402"
   },
   "core": "6c72e12c8",
@@ -31,13 +31,15 @@
       "redSediment",
       "cyanotype",
       "quickStudy",
-      "amberRock"
+      "amberRock",
+      "paperSky"
     ],
     "variantReach": {
       "redSediment": 2.146,
       "cyanotype": 1.882,
       "quickStudy": 1.501,
-      "amberRock": 2.097
+      "amberRock": 2.097,
+      "paperSky": 3.282
     },
     "closest": {
       "id": "water.ice-wall-breach",

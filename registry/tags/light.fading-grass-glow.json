@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.fading-grass-glow",
   "src": {
-    "effects/light/fading-grass-glow.ts": "b1eb0e8ce8a6d60d6744dbd4805ad2e5129142c46f51a7cecb5aae57e108cd31"
+    "effects/light/fading-grass-glow.ts": "322bfd8f714f5080bc61af9dd987b32202ebaae5e6d3a5cc8aa3814c509c77de"
   },
   "kind": "glow",
   "kind2": null,
@@ -34,6 +34,26 @@
         ],
         "c": [
           "meadow at dusk"
+        ]
+      },
+      "warmMound": {
+        "e": [
+          "inward fading warm mound glow",
+          "shrinking warm mound light"
+        ],
+        "c": [
+          "fading amber dome glow",
+          "receding golden light pool"
+        ]
+      },
+      "orangeToViolet": {
+        "e": [
+          "orange light fading to violet",
+          "orange to violet glow"
+        ],
+        "c": [
+          "amber fading to purple light",
+          "sunset light fading violet"
         ]
       }
     }

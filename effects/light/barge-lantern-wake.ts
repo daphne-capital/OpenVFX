@@ -436,6 +436,32 @@ export default defineEffect({
         embers: { offset: [0, -0.3], colors: ['#f2fcff', '#7ce8ff', '#ffd9f6'] },
       },
     },
+    glowingInkRipples: {
+      about: 'Luminous dark-indigo ink wake ripples trailing behind a boat with bright glowing edges and no lantern above.',
+      colors: ['#24345c', '#0b0e1c', '#74f7e8'],
+      glow: 1.25,
+      params: { hornGlow: 1.5, swayRate: 1, swayArc: 0.22, lanternScale: 1.16, wakeSpread: 1.52, paneSlide: 1.35, haloReach: 0.55, emberRate: 0 },
+      parts: {
+        lantern: { off: true },
+        embers: { off: true },
+        lanternAura: { offset: [0, -0.63], stretch: [1.3, 0.34] },
+        wakeGlow: { offset: [0, 0.78] },
+        wakeRipples: { offset: [0, 0.78] },
+      },
+    },
+    hangingLamp: {
+      about: 'A standalone warm wrought-iron hanging lamp gently swinging and settling in place with no barge wake below.',
+      colors: ['#ffcf75', '#5e3d24', '#fff2c4'],
+      speed: 0.7,
+      params: { hornGlow: 1.2, swayRate: 1, swayArc: 0.34, lanternScale: 1.15, paneSlide: 1.1, haloReach: 1.15, emberRate: 0 },
+      parts: {
+        wakeGlow: { off: true },
+        wakeRipples: { off: true },
+        embers: { off: true },
+        lantern: { offset: [0, -0.3] },
+        lanternAura: { offset: [0, -0.3] },
+      },
+    },
   },
   source: 'barge-lantern-wake/gunwale-horn-lantern-glow',
   build(fx) {

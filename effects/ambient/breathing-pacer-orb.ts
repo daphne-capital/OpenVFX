@@ -334,6 +334,26 @@ export default defineEffect<PacerParams>({
         orb: { rotation: Math.PI / 2, stretch: [1.18, 0.82] },
       },
     },
+    steamyLantern: {
+      about: 'Warm amber lantern pulsing gently inside a wide pale mist halo with drifting steam wisps and rising vapor motes.',
+      colors: ['#ffc978', '#6e4e35', '#e4ecf0', '#fff8e6'],
+      glow: 0.95,
+      params: {
+        swellDepth: 0.65,
+        cyclePeriod: 1.5,
+        coreGlow: 1.45,
+        orbSize: 1.2,
+        paperRibs: 8,
+        haloSpread: 1.65,
+        moteCount: 28,
+      },
+      parts: {
+        pacerRing: { off: true },
+        halo: { colors: ['#dce6eb', '#8c9aa3', '#ffe4b5'], size: 1.25 },
+        breathArc: { colors: ['#edf3f7', '#ffffff', '#d4dfe6'], size: 1.15 },
+        motes: { colors: ['#f2f6f9', '#dce6eb', '#b8c7d1'], size: 1.4 },
+      },
+    },
   },
   build(fx) {
     buildPacer(fx, false);

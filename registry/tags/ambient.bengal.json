@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.bengal",
   "src": {
-    "effects/ambient/bengal.ts": "77fdaa8c98647bbb16cd961bd8baf116c88f52d64e13348dba962163a418589d"
+    "effects/ambient/bengal.ts": "5af876404a9c6ad3a4ce25a3273dd5c7229f6f7f6ea428bffa0349cc271cfb0e"
   },
   "kind": "reflect",
   "kind2": "liquid",
@@ -166,6 +166,17 @@
           "shimmering intertidal rock ledge",
           "wet coastal basalt glints",
           "drying tidal rock sheen"
+        ]
+      },
+      "darkSandTide": {
+        "e": [
+          "receding tide on dark sand",
+          "ebb tide dark sand",
+          "tide going out black sand"
+        ],
+        "c": [
+          "wet dark sand beach",
+          "volcanic beach low tide"
         ]
       }
     },

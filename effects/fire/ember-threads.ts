@@ -288,7 +288,7 @@ export default defineEffect({
   release: RELEASE,
   extent: 2.65,
   extentMax: 4.5,
-  kind: 'cord',
+  kind: 'strips',
   objects: [],
   elemental: true,
   params: {
@@ -330,6 +330,13 @@ export default defineEffect({
       glow: 1.15,
       speed: 0.72,
       params: { count: 4, length: 3.7, width: 0.115, spread: 1.25, wave: 0.34, fray: 0, embers: 18, cinders: 0, drift: 0.7 },
+    },
+    mossThreads: {
+      about: 'Faintly glowing mossy green threads drift softly while shedding frayed fibres and falling moss flecks.',
+      colors: ['#6ea84f', '#2f5228', '#9fd676', '#c8f0a4'],
+      glow: 0.34,
+      speed: 0.65,
+      params: { count: 5, length: 3.3, width: 0.105, spread: 1.35, wave: 0.46, fray: 1.65, embers: 0, cinders: 18, drift: 0.5 },
     },
   },
   build(fx) {

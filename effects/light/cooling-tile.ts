@@ -11,7 +11,7 @@ export default defineEffect({
     zh: ['橙色发光地砖冷却', '降温的铁板', '熔岩方块熄灭'],
   },
   events: ['ui.ready'],
-  kind: 'glow',
+  kind: 'creep',
   objects: ['tile'],
   timing: 'once',
   duration: 1.6,
@@ -42,6 +42,16 @@ export default defineEffect({
     forge: {
       about: 'A broad slab holds a ragged patch of heat and sheds heavy sparks.',
       params: { radius: 1.95, cooling: 0.94, grain: 0.4, count: 36, flakeSize: 0.12, corner: 0.05 },
+    },
+    amberToBlue: {
+      about: 'A warm amber light cools across its glowing surface into luminous blue.',
+      colors: { primary: '#38a0ff', secondary: '#1c5ec4', accent: '#a8e4ff', core: '#fff1c2' },
+      parts: {
+        heat: { colors: { primary: '#ff9614', secondary: '#ffc447', accent: '#fff4cc' } },
+        aura: { colors: { primary: '#ff9c1a', accent: '#52b8ff' } },
+        flakes: { colors: { primary: '#ffaa24', secondary: '#5cc4ff', core: '#e6f7ff' } },
+      },
+      params: { corner: 0.36, bevel: 0.065, cooling: 0.85, reach: 0.23, grain: 0.12, count: 14 },
     },
   },
   build(fx) {

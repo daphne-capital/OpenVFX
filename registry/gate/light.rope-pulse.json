@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/rope-pulse.ts": "f963ed976b56829ef321bb68179ce6cd502b9326f2f41189426c6fffd10b1756",
+    "effects/light/rope-pulse.ts": "c47696086439199d31eec8d6b7c5df4f04f9315934eac19d215a8443a491801c",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/light-rope-pulse.ts": "053706430aaa2c61753caba78955a8fc61d9a628af39f0b0473f1f7dc1b93ba0"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -34,12 +34,14 @@
     "variants": [
       "flash",
       "tightrope",
-      "hawser"
+      "hawser",
+      "meterCrawl"
     ],
     "variantReach": {
       "flash": 4.413,
       "tightrope": 3.927,
-      "hawser": 4.211
+      "hawser": 4.211,
+      "meterCrawl": 4.041
     },
     "closest": {
       "id": "tech.strip-compression",

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.crystal-light-column",
   "src": {
-    "effects/ice/crystal-light-column.ts": "d17be1fa71c8d7a914714aa66140206f7ec38202e5bcbec6af5046e4c3483c8f"
+    "effects/ice/crystal-light-column.ts": "e9dfeff46a591a190992b51f1fd98ec072baa76859382bfb08ed4887a54e4cee"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -34,6 +34,17 @@
         "c": [
           "thawing ice crystals",
           "heat ray on ice"
+        ]
+      },
+      "warmLight": {
+        "e": [
+          "warm light through ice crystals",
+          "golden light on ice crystals",
+          "sunlight through ice crystals"
+        ],
+        "c": [
+          "amber beam on frost",
+          "warm sunbeam on ice"
         ]
       }
     }

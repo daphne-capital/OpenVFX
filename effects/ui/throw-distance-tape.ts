@@ -381,7 +381,7 @@ export default defineEffect({
   extent: 2.55,
   extentMax: 3.75,
   elemental: true,
-  kind: 'trace',
+  kind: 'hud',
   objects: [],
   params: {
     tapeLength: {
@@ -453,6 +453,13 @@ export default defineEffect({
       about: 'A wide high-contrast amber warning tape closing partway in with slow tension and dense rising embers.',
       colors: ['#ffaa00', '#5a1e00', '#ff3355', '#fff2cc'],
       params: { closeIn: 0.65, tapeWidth: 0.76, tickCount: 14, unrollSpeed: 0.68, sparkCount: 26, moteCount: 24 },
+    },
+    connectingLine: {
+      about: 'A slim glowing marker line stretching cleanly between start and end beacons with a bright tracer pulse.',
+      colors: ['#38e8ff', '#165a9c', '#7dffb3', '#f2ffff'],
+      glow: 1.3,
+      params: { tapeLength: 4.2, tapeWidth: 0.28, unrollSpeed: 1.35, markerSize: 0.54, sparkCount: 0, moteCount: 8 },
+      parts: { tickMarks: { off: true } },
     },
   },
   build(fx) {

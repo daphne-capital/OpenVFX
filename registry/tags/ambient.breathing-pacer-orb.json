@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.breathing-pacer-orb",
   "src": {
-    "effects/ambient/breathing-pacer-orb.ts": "3fa45a1a9322baf8bdb64aa3c9a5257baaf1fa0de334cc9f2c2831412733915f"
+    "effects/ambient/breathing-pacer-orb.ts": "148242642ec483b407af84806b1f3be1e9a6c502f0d5f5617c3de0e6075150ab"
   },
   "kind": "glow",
   "kind2": null,
@@ -134,6 +134,17 @@
           "warm embers behind ribs",
           "slow amber ribcage pulse",
           "dark ribs lantern core"
+        ]
+      },
+      "steamyLantern": {
+        "e": [
+          "steamy lantern glow pulsing",
+          "steamy lantern glow",
+          "pulsing steamy lantern"
+        ],
+        "c": [
+          "misty warm lantern",
+          "steaming amber lantern"
         ]
       }
     },

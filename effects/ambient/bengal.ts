@@ -86,6 +86,19 @@ export default defineEffect({
         glints: { size: 1.7, brightness: 1.35, offset: [0, -0.32] },
       },
     },
+    darkSandTide: {
+      about: 'Cool sea water recedes slowly across wet dark sand, leaving a glossy charcoal sheen and faint glints.',
+      colors: ['#4da6bd', '#635347', '#c2d8e3', '#f2fbff'],
+      stretch: [1.18, 0.78],
+      params: { drain: 0.92, width: 0.8, sheen: 1.9, drips: 0, glints: 16 },
+      parts: {
+        roots: { off: true },
+        reflections: { off: true },
+        drips: { off: true },
+        mud: { brightness: 1.15 },
+        glints: { size: 1.5 },
+      },
+    },
   },
   source: 'bengal/tidal-creek-drain',
   build(fx) {

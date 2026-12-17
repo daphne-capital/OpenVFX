@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.blocky-hill-mist",
   "src": {
-    "effects/ambient/blocky-hill-mist.ts": "f29abf495dbfc150367422a93fc9204da7bda1823d8cbf724730c338155d29bd"
+    "effects/ambient/blocky-hill-mist.ts": "d412f0a45244a2502cd2a600bd2b495b0e2e73282ff250c71ac0d511785ff59e"
   },
   "kind": "fog",
   "kind2": null,
@@ -185,6 +185,17 @@
         "c": [
           "warm underlit mist",
           "amber lit low mist"
+        ]
+      },
+      "redStoneMist": {
+        "e": [
+          "red mist rising from stone",
+          "crimson fog over grey stone",
+          "red vapor from stone"
+        ],
+        "c": [
+          "blood mist stone",
+          "red fog rocks"
         ]
       }
     },

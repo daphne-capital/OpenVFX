@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.stacked-drum-glow",
   "src": {
-    "effects/light/stacked-drum-glow.ts": "f0fa72dd2c6b6bc4f119f09e3918066eb8bc603a71da6af732fdf59818f1b7b5"
+    "effects/light/stacked-drum-glow.ts": "3589f1011a3b7be9a51af0753c470a4a9459baeb2f63c9c6e697c4bddf6c23f7"
   },
   "kind": "glow",
   "kind2": null,
@@ -33,6 +33,28 @@
         ],
         "c": [
           "glowing palm impression"
+        ]
+      },
+      "hoopGhost": {
+        "e": [
+          "fading glowing hoop ghost",
+          "glowing hoop afterimage",
+          "ghostly fading ring"
+        ],
+        "c": [
+          "spectral cyan hoop",
+          "fading light arc"
+        ]
+      },
+      "violetDecay": {
+        "e": [
+          "stepped violet glow decay",
+          "cascading purple glow rings",
+          "stacked violet light fade"
+        ],
+        "c": [
+          "stepped purple afterglow",
+          "violet ring cascade"
         ]
       }
     }

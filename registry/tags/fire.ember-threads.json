@@ -2,7 +2,7 @@
   "v": 1,
   "id": "fire.ember-threads",
   "src": {
-    "effects/fire/ember-threads.ts": "607399760516f1c9096b60c0fd1222d640852c0f76028623e027b5c19da39b7a"
+    "effects/fire/ember-threads.ts": "66580fca23393e35162c6ef6d941a8d935a1f366d8072d0d5de316af1e4bd3cd"
   },
   "kind": "strips",
   "kind2": "motes",
@@ -42,6 +42,17 @@
         "c": [
           "unravelling charcoal strands",
           "drifting dark fibres"
+        ]
+      },
+      "mossThreads": {
+        "e": [
+          "faintly glowing moss threads falling",
+          "glowing moss threads",
+          "falling moss filaments"
+        ],
+        "c": [
+          "luminous moss strands",
+          "drifting green moss fibres"
         ]
       }
     }

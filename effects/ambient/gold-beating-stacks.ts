@@ -357,6 +357,13 @@ export default defineEffect({
       parts: { windowBeam: { off: true } },
       speed: 1.25,
     },
+    creasedParchment: {
+      about: 'Warm aged parchment sheets unfolding flat with crisp creases, matte paper tones and light dust, with no pouch or window beam.',
+      colors: ['#e8d5b0', '#8c6e46', '#f7ebd2'],
+      params: { packetCount: 2, sheetSize: 1.35, fanSpread: 0.55, foldSpeed: 0.85, membraneSheen: 0.35, moteCount: 6 },
+      parts: { pouch: { off: true }, windowBeam: { off: true }, glints: { off: true } },
+      glow: 0.15,
+    },
   },
   build(fx) {
     buildGoldBeating(fx, false);

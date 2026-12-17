@@ -140,6 +140,16 @@ export default defineEffect({
         rafter: { colors: ['#6e5038', '#382618', '#b89468', '#fff4d6'], stretch: [1.35, 1] },
       },
     },
+    glowingRopeGrip: {
+      about: 'A thick, brightly glowing braided rope line hanging taut with luminous grip highlights and no spider or rafter.',
+      colors: ['#ffcf66', '#8a5618', '#fff0b3', '#ffffff'],
+      glow: 1.8,
+      params: { length: 3.6, drop: 0.6, coil: 2.8, spin: 0, width: 2.4, glow: 2, sway: 0.15, glint: 1.5, motes: 12, spider: 0 },
+      parts: {
+        rafter: { off: true },
+        spider: { off: true },
+      },
+    },
   },
   source: 'african-folklore/thread-paid-out',
   build(fx) {

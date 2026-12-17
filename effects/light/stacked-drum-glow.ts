@@ -45,6 +45,20 @@ export default defineEffect({
       params: { radius: 0.84, ties: 3, decay: 0.72, depth: 0.31 },
       colors: ['#8d83ff', '#1e306a', '#85e8fa', '#ffffff'], speed: 0.78,
     },
+    hoopGhost: {
+      about: 'A single ghostly glowing hoop lingers and fades in the air.',
+      params: { count: 1, radius: 1.25, tilt: 0.42, decay: 0.72 },
+      colors: ['#7be8ff', '#2a4d69', '#a8f0ff', '#eefcff'],
+      glow: 1.3, speed: 0.75,
+      parts: { drums: { off: true }, strike: { off: true } },
+    },
+    violetDecay: {
+      about: 'Three stacked violet glow rings dim in a stepped vertical cascade.',
+      params: { count: 3, radius: 1.15, depth: 0.3, tilt: 0.34, decay: 0.52 },
+      colors: ['#9b4dff', '#3c1361', '#d28eff', '#f5e6ff'],
+      glow: 1.2,
+      parts: { drums: { off: true }, strike: { off: true } },
+    },
   },
   build(fx) {
     const { radius, depth, tilt, ties, decay, stamp } = fx.p;

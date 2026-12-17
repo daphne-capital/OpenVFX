@@ -71,7 +71,7 @@ export default defineEffect({
   duration,
   extent: 2.5,
   extentMax: 3.25,
-  kind: 'glow',
+  kind: 'trace',
   objects: [],
   params: {
     count: { default: 8, min: 4, max: 12, about: 'Number of glowing dots in the row.' },
@@ -94,6 +94,17 @@ export default defineEffect({
     starThread: {
       about: 'Many small stars gather along a fine violet thread.',
       colors: ['#af88ff', '#6543df', '#77e6ff'], params: { count: 12, radius: 0.1, width: 0.05, spread: 1.8 },
+    },
+    rainbowShrink: {
+      about: 'Wide rainbow light collapses inward into a single luminous line.',
+      colors: ['#ff4785', '#24d8ff', '#ffe042', '#b4ff66'], glow: 1.3,
+      params: { count: 12, length: 4.8, radius: 0.19, spread: 1.9, width: 0.08, joinTime: 0.17, halo: 4.8 },
+    },
+    stitchDots: {
+      about: 'A neat row of warm glowing stitch dots linked by a fine luminous thread.',
+      colors: ['#d97706', '#f59e0b', '#fb7185', '#fff7ed'], glow: 0.85,
+      params: { count: 11, length: 4.6, radius: 0.11, spread: 0, width: 0.044, joinTime: 0.46, halo: 2.4 },
+      parts: { radiance: { off: true } },
     },
   },
   build: fx => join(fx, false),

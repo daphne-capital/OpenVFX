@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/smoke/ship-fog.ts": "5ac8fd4dfdd78b5555a4d07497433002465a80d174152419865b0c631cf5111f",
+    "effects/smoke/ship-fog.ts": "15972c3b9075fd56aab735b7cf5f3d15b9fd157f7812b09952aeb9e4c7ad5486",
     "shapes/ship-fog.ts": "55d5621893d9d45443aafc301b48ab4f894f300f4dfdb37114505c3cd1b9dd5f"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -33,12 +33,16 @@
     "variants": [
       "whiteMist",
       "ghostFerry",
-      "dawnPilot"
+      "dawnPilot",
+      "stoneFog",
+      "pondweedPath"
     ],
     "variantReach": {
       "whiteMist": 3.6,
       "ghostFerry": 3.6,
-      "dawnPilot": 3.6
+      "dawnPilot": 3.6,
+      "stoneFog": 3.6,
+      "pondweedPath": 3.6
     },
     "closest": {
       "id": "light.contact-sheet-lightbox",

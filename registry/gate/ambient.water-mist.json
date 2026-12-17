@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/water-mist.ts": "b6394e29462962347c37fc396de403dfe062a4189120b00d2dbd9e52f4629b40",
+    "effects/ambient/water-mist.ts": "c3b8a34f7ab9ad403dee903d94154fd27133ee964e29cab79cd8c4960e320d59",
     "shapes/ambient-water-mist.ts": "da36fc9bdf7202866c9547c8cb9acf7a10347919aab7f1c1e058a8bc97ede73f"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -31,12 +31,14 @@
     "variants": [
       "rooftops",
       "marsh",
-      "alpine"
+      "alpine",
+      "bathroomVapour"
     ],
     "variantReach": {
       "rooftops": 3.967,
       "marsh": 3.967,
-      "alpine": 3.151
+      "alpine": 3.151,
+      "bathroomVapour": 2.76
     },
     "closest": {
       "id": "light.airfield-sunset-silhouette-row",

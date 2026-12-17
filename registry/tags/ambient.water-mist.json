@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.water-mist",
   "src": {
-    "effects/ambient/water-mist.ts": "b6394e29462962347c37fc396de403dfe062a4189120b00d2dbd9e52f4629b40"
+    "effects/ambient/water-mist.ts": "c3b8a34f7ab9ad403dee903d94154fd27133ee964e29cab79cd8c4960e320d59"
   },
   "kind": "fog",
   "kind2": null,
@@ -34,6 +34,17 @@
         ],
         "c": [
           "fog over sleeping town"
+        ]
+      },
+      "bathroomVapour": {
+        "e": [
+          "bathroom vapour lifting",
+          "shower steam rising",
+          "warm bath vapour"
+        ],
+        "c": [
+          "steamy bathroom mist",
+          "hot water steam"
         ]
       }
     }

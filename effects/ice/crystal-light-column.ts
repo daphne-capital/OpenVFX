@@ -98,6 +98,16 @@ export default defineEffect({
       colors: ['#34ffc0', '#297ca1', '#79ffef'], speed: 1.42,
       params: { height: 3.2, width: 1.28, crystalSize: 1.34, spread: 1.17, count: 44 },
     },
+    warmLight: {
+      about: 'Warm golden light shines down through a tall cluster of pale blue ice crystals.',
+      params: { thaw: 0.73, width: 1.12, crystalSize: 2.45, spread: 0.78, poolRadius: 0.95, count: 18 },
+      colors: ['#8ceeff', '#2e6db8', '#e6fbff'],
+      glow: 1.2,
+      parts: {
+        beam: { colors: ['#ffd270', '#ff8c3a', '#fff6d1'] },
+        splinters: { colors: ['#fff4cc', '#ffbe66', '#9ceeff'] },
+      },
+    },
   },
   build(fx) { column(fx, false); },
   reduced(fx) { column(fx, true); },

@@ -485,6 +485,27 @@ export default defineEffect({
         glints: { colors: ['#ffffff', '#c7dcff', '#eef5ff'], size: 1.4 },
       },
     },
+    cellarSunbeam: {
+      about: 'A warm golden sunbeam slanting steeply into a dark cellar, illuminating sparse floating dust motes.',
+      colors: ['#ffe08a', '#9e621c', '#fff6d4'],
+      glow: 1.25,
+      params: {
+        count: 1.25,
+        dropletSize: 0.68,
+        area: 6.2,
+        drift: 0.38,
+        buoyancy: -0.15,
+        beamAngle: 38,
+        beamWidth: 0.36,
+        beamStrength: 1.55,
+      },
+      parts: {
+        beads: { off: true },
+        droplets: { off: true },
+        fineDroplets: { colors: ['#ffe6a8', '#b8823c'], size: 0.72 },
+        glints: { colors: ['#fff5cc', '#ffd269', '#ffffff'], size: 0.55 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

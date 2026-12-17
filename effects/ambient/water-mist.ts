@@ -89,6 +89,13 @@ export default defineEffect({
       colors: ['#76bce2', '#20447c', '#a0cdf1', '#edfaff'],
       params: { thickness: 0.6, rise: 2.68, span: 2.74, curl: 1.32 },
     },
+    bathroomVapour: {
+      about: 'Warm white bathroom vapour lifts gently upward without a water surface.',
+      colors: ['#e2ebf0', '#9fb3c2', '#f2ece4', '#ffffff'],
+      params: { span: 2.4, rise: 2.6, drift: 0.2, curl: 1.15, thickness: 0.82 },
+      parts: { surface: { off: true } },
+      speed: 0.85,
+    },
   },
   build(fx) { draw(fx, false); },
   reduced(fx) { draw(fx, true); },

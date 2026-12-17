@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.glass",
   "src": {
-    "effects/ambient/glass.ts": "1299773523d542bb63a7787f2667e0af775005f9bcd64a2226c3d3cd829a7729"
+    "effects/ambient/glass.ts": "76c9d31e6c9be58c47a337e7518a6d4565313d323b8398041e3415e9f9ab5f3e"
   },
   "kind": "liquid",
   "kind2": null,
@@ -147,6 +147,17 @@
           "cooling molten glass",
           "hanging drip",
           "slow glowing drip"
+        ]
+      },
+      "coolingMatte": {
+        "e": [
+          "glowing molten glass cooling matte",
+          "molten glass cooling to matte",
+          "hot glass cooling dull"
+        ],
+        "c": [
+          "cooling glass gob",
+          "dimming molten glass"
         ]
       }
     },

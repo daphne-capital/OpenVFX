@@ -96,6 +96,13 @@ export default defineEffect({
       colors: ['#ff8a1f', '#ffd27a', '#b83a0a', '#fff1c2'], parts: { pipe: { off: true }, furnace: { off: true } },
       params: { gatherSize: 0.7, sag: 1.2, dripSpeed: 0.6, glowLevel: 0.8, embers: 0, drips: 1, swirl: 0 }, speed: 0.8,
     },
+    coolingMatte: {
+      about: 'A gather of glowing molten glass that dims and cools into a dull, matte charcoal-amber finish.',
+      colors: ['#5c4c46', '#2e2a2c', '#3d3738', '#ffb338'],
+      parts: { pipe: { off: true }, furnace: { off: true }, haze: { off: true } },
+      params: { gatherSize: 1.05, sag: 0.65, dripSpeed: 0.8, glowLevel: 0.4, embers: 3, drips: 0, swirl: 0.35 },
+      glow: 0.35, speed: 0.85,
+    },
   },
   build(fx) {
     const S = 1.3 * fx.p.gatherSize;

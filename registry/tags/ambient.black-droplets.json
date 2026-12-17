@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.black-droplets",
   "src": {
-    "effects/ambient/black-droplets.ts": "d15a5d2bedb76e6c6a3f5350fefffaa15ac0e9fc3442665f2c335956b035e4db"
+    "effects/ambient/black-droplets.ts": "590d3de19838b81e91061b7c9445626a8040f47088a24db4b829416692a2dfb2"
   },
   "kind": "motes",
   "kind2": "lightcast",
@@ -183,6 +183,17 @@
         "c": [
           "dark glass bubble shimmer",
           "volcanic glass bubble glints"
+        ]
+      },
+      "cellarSunbeam": {
+        "e": [
+          "sunbeam slanting into dark cellar",
+          "slanted cellar sunbeam",
+          "sunbeam in dark room"
+        ],
+        "c": [
+          "shaft of sunlight in darkness",
+          "dusty sunbeam ray"
         ]
       }
     },

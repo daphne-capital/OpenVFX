@@ -128,6 +128,18 @@ export default defineEffect({
         powder: { sprite: 'puff', opacity: 0.34, size: 2.55, density: 1.1, offset: [-0.05, 0.02] },
       },
     },
+    roofGrit: {
+      about: 'Rippling gusts sweep dark gravel grit and fine dust low across a slate roof.',
+      colors: ['#9aa0a8', '#4b5058', '#ddd6c8'],
+      speed: 1.12,
+      glow: 0.08,
+      params: { span: 1.86, count: 34, grain: 0.078, speed: 2.35, lift: 0.72, width: 0.095 },
+      parts: {
+        gust: { opacity: 0.72 },
+        grit: { sprite: 'shard', opacity: 0.95, size: 1.05, density: 1.4, speed: 1.08 },
+        powder: { opacity: 0.55, size: 0.85, density: 1.15 },
+      },
+    },
   },
   build(fx) { breeze(fx, false); },
   reduced(fx) { breeze(fx, true); },

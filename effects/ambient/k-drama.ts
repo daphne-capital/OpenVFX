@@ -166,6 +166,18 @@ export default defineEffect({
         flakes: { off: true }, lamp: { off: true }, light: { off: true },
       },
     },
+    amberFlakes: {
+      about: 'Slow grey flakes drift gently down through a warm pool of amber light.',
+      colors: ['#ffb326', '#d97b00', '#ffe099'],
+      params: { flakes: 62, lit: 18, fall: 0.55, sway: 1.1, lamp: 1.7, cone: 1.8 },
+      particleSize: 1.8, volume: 0,
+      parts: {
+        breath: { off: true },
+        lamp: { off: false, colors: '#ff9d14', saturation: 1.4, size: 1.45 },
+        flakes: { off: false, colors: ['#b8bcc4', '#8e939c', '#6e737c'], blend: 'normal', glow: 0.15 },
+        lit: { colors: ['#c8c0b4', '#9a938a', '#78726b'], blend: 'normal', glow: 0.25 },
+      },
+    },
   },
   source: 'k-drama/words-in-soft-flakes',
   build(fx) {

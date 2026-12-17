@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.horses",
   "src": {
-    "effects/ambient/horses.ts": "d24a6092565b3151175127ba97e00a8a534c6e32769acf69e7d80b0485ceb528"
+    "effects/ambient/horses.ts": "9a37a2e9c5d6f537dd8bb343f953fb83b7e625048ced728ae7800955b215986c"
   },
   "kind": "spray",
   "kind2": null,
@@ -154,6 +154,17 @@
           "clods thrown from hoof",
           "scattered dirt chunks",
           "clod spray"
+        ]
+      },
+      "dryingMud": {
+        "e": [
+          "drying mud kicking up dirt",
+          "drying mud dirt kick",
+          "kicking up mud and dirt"
+        ],
+        "c": [
+          "crusted mud clods",
+          "dry mud spray"
         ]
       }
     },

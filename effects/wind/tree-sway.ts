@@ -69,7 +69,7 @@ export default defineEffect({
   id: 'wind.tree-sway',
   title: 'Trees swaying in the breeze',
   category: 'wind',
-  kind: 'wave',
+  kind: 'jolt',
   objects: ['canopy', 'trunks'],
   use: 'Place at ground level in the middle of a grove for a gentle breeze moving from tree to tree.',
   find: {
@@ -106,6 +106,14 @@ export default defineEffect({
       parts: { canopy: { off: true }, trunks: { off: true } },
       params: { lights: 19, spark: 0.255, curl: 1.1, height: 3.65 },
       colors: ['#fcaf29', '#c7622b', '#ef5849'],
+    },
+    shiveringBranches: {
+      about: 'Bare branches shiver and whip back and forth in brisk gusts.',
+      parts: { canopy: { off: true } },
+      colors: ['#9e8c7a', '#8c6a50', '#c8beb2'],
+      speed: 2.2,
+      intensity: 1.35,
+      params: { trees: 5, height: 3.6, bend: 0.2, lag: 0.28, trunk: 0.2, lights: 5, spark: 0.08 },
     },
   },
   build(fx) { grove(fx, false); },

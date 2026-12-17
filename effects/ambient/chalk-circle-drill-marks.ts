@@ -385,6 +385,28 @@ export default defineEffect({
         drillMarks: { size: 1.15 },
       },
     },
+    pastelChalkLine: {
+      about: 'A dusty chalk line that sweeps in and shifts across soft pastel pink, mint, lavender, and buttercup hues.',
+      colors: ['#ffadd2', '#a8f0d8', '#c8b6ff'],
+      glow: 0.9,
+      params: {
+        radius: 1.4,
+        ringWidth: 1.15,
+        chalkGrain: 0.72,
+        dustCount: 38,
+        liftHeight: 1.05,
+        strokeTime: 0.65,
+        fadeSpeed: 0.9,
+      },
+      parts: {
+        drillMarks: { off: true },
+        claySpecks: { off: true },
+        chalkRing: { colors: ['#ffadd2', '#c8b6ff', '#fff3b0'] },
+        chalkStroke: { colors: ['#a8f0d8', '#a0dcff', '#ffadd2'] },
+        powderWave: { colors: ['#c8b6ff', '#fff3b0', '#a8f0d8'] },
+        chalkDust: { colors: ['#fff3b0', '#ffadd2', '#a8f0d8'] },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

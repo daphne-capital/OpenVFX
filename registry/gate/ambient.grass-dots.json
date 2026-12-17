@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/grass-dots.ts": "434e9517c1c4479ffc0ae8e970a625c69656b7ec051144563b411d435126d595",
+    "effects/ambient/grass-dots.ts": "8dfbdfe01b4b6789e61306773120987270b2a4a43db9d720b3a8d99f101e9c56",
     "shapes/grass-dots.ts": "ec5151cb39d3c29ce1827dcc2d408b9762134b2f8332d3a54c55d62205d16fa1"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -31,12 +31,14 @@
     "variants": [
       "mapReady",
       "moonlit",
-      "wildflowers"
+      "wildflowers",
+      "frostRime"
     ],
     "variantReach": {
       "mapReady": 2.88,
       "moonlit": 2.88,
-      "wildflowers": 2.88
+      "wildflowers": 2.88,
+      "frostRime": 2.88
     },
     "closest": {
       "id": "ui.new-high-score-flare",

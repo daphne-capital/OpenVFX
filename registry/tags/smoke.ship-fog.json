@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.ship-fog",
   "src": {
-    "effects/smoke/ship-fog.ts": "5ac8fd4dfdd78b5555a4d07497433002465a80d174152419865b0c631cf5111f"
+    "effects/smoke/ship-fog.ts": "15972c3b9075fd56aab735b7cf5f3d15b9fd157f7812b09952aeb9e4c7ad5486"
   },
   "kind": "fog",
   "kind2": null,
@@ -34,6 +34,26 @@
         ],
         "c": [
           "mist clearing"
+        ]
+      },
+      "stoneFog": {
+        "e": [
+          "thick fog covering stone entrance",
+          "heavy grey entrance fog"
+        ],
+        "c": [
+          "stone doorway mist",
+          "dense slate fog bank"
+        ]
+      },
+      "pondweedPath": {
+        "e": [
+          "parting green pondweed path",
+          "green pondweed opening path"
+        ],
+        "c": [
+          "floating duckweed parting",
+          "swamp algae channel"
         ]
       }
     }

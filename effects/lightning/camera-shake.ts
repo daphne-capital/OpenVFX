@@ -456,6 +456,24 @@ export default defineEffect({
       params: { jag: 0.85, frequency: 28, shake: 0.28, glowSize: 1.25, shockSize: 2.2, bolts: 5 },
       parts: { electricGlow: { delay: 0.04, opacity: 0.75 } },
     },
+    sharpRecoil: {
+      about: 'A standalone sharp-recoil screen jolt with crisp shaking frame brackets, fast kinetic edge tremor bands and no lightning bolts.',
+      colors: ['#e8f0f8', '#687890', '#ffffff'],
+      speed: 1.4,
+      shake: 1.5,
+      glow: 0.6,
+      params: { shake: 0.62, frequency: 28, frameSize: 2.55, shockSize: 1.2, sparks: 0 },
+      parts: { bolts: { off: true }, electricGlow: { off: true }, sparks: { off: true }, shock: { opacity: 0.35 } },
+    },
+    impactShake: {
+      about: 'A heavy camera shake impact with a central shockwave ring, shuddering frame brackets, edge tremor bands and flying impact sparks, without lightning.',
+      colors: ['#ffcf70', '#d85820', '#fff6dc'],
+      shake: 1.6,
+      speed: 1.05,
+      glow: 0.85,
+      params: { shake: 0.58, frequency: 22, frameSize: 2.45, shockSize: 2.4, sparks: 22 },
+      parts: { bolts: { off: true }, electricGlow: { off: true } },
+    },
   },
   build(fx) {
     make(fx, false);

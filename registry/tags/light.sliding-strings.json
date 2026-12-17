@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.sliding-strings",
   "src": {
-    "effects/light/sliding-strings.ts": "33e1c661cb627900b7030aed88730a8d17b6bbf7c6f26385d4ad1e0a532ae3d0"
+    "effects/light/sliding-strings.ts": "34da8c2b7cef3eaefd007f5f2ad553a20f18a9b24012909877eebf7cf1b02907"
   },
   "kind": "pathpulse",
   "kind2": null,
@@ -33,6 +33,28 @@
         ],
         "c": [
           "glowing coin shower"
+        ]
+      },
+      "swayingCords": {
+        "e": [
+          "swaying hanging cords walking",
+          "swaying hanging cords",
+          "swinging hanging ropes"
+        ],
+        "c": [
+          "dangling cords swaying",
+          "hanging rope curtain"
+        ]
+      },
+      "tubeBeads": {
+        "e": [
+          "light beads sliding on tube",
+          "glowing beads on tube",
+          "light beads on vertical tube"
+        ],
+        "c": [
+          "neon tube sliding lights",
+          "cyan beads sliding down rod"
         ]
       }
     }

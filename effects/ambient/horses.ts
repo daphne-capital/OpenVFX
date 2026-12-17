@@ -77,6 +77,12 @@ export default defineEffect({
       params: { strides: 5, reach: 0.8, clods: 2, weight: 1.5, fan: 0.35, kick: 0.6, grit: 18, dust: 8 },
       parts: { clods: { off: true }, glints: { off: true }, light: { off: true }, dust: { size: 1.65 }, grit: { size: 0.75 }, scuff: { size: 0.75 } },
     },
+    dryingMud: {
+      about: 'Crusted drying mud kicking up clods, dry grit and dusty puffs from the ground.',
+      colors: ['#8c633b', '#b89264', '#dbc39a'], speed: 0.75, scale: 1.45, glow: 0.2,
+      params: { strides: 2, reach: 0.8, clods: 12, weight: 1.35, fan: 1.35, kick: 1.05, grit: 30, dust: 6 },
+      parts: { glints: { off: true }, light: { off: true }, scuff: { size: 0.85 }, clods: { size: 1.2 }, grit: { size: 1.15 }, dust: { size: 1.3 } },
+    },
   },
   build(fx) {
     const n = fx.intensity;

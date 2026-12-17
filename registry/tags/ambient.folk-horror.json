@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.folk-horror",
   "src": {
-    "effects/ambient/folk-horror.ts": "17ce19890c8f581418ca76c1b848f73c27632c503a79a732da9fbb06311057e4"
+    "effects/ambient/folk-horror.ts": "d6bbb7e73b26168c9f8aca1496ca6be8e2685db7e1b825a69ef25f5d5ef14691"
   },
   "kind": "strips",
   "kind2": null,
@@ -171,6 +171,17 @@
           "tall reeds by water",
           "something moving through reeds",
           "swamp reeds in wind"
+        ]
+      },
+      "lightTrailStalks": {
+        "e": [
+          "swaying stalks trailing light",
+          "glowing swaying stalks",
+          "stalks shedding light motes"
+        ],
+        "c": [
+          "luminous grass in wind",
+          "bioluminescent reeds"
         ]
       }
     },

@@ -1,15 +1,15 @@
 {
   "id": "ambient.farmland",
-  "author": "build-d-390",
+  "author": "build-d-846",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/farmland.ts": "31370c1f37af1d06d4855ce9778576a9653531a0adee7624be805fa13967cdfb",
+    "effects/ambient/farmland.ts": "3ad88c84dd11ae991b07a13f9a1060e4f6c8adbe32e2ffb2f6c7e29ac87858a9",
     "shapes/ambient-farmland.ts": "c500aeb788f4bf5aa13d13db98864d812e62e6cf42da816d98fef2f43b697836"
   },
   "sheet": "d69a676313557b82fd5dd71c53a3ff5590b3d16ab748448a3e23d9776ba04951",
-  "at": "2026-12-17T08:14:57.337Z",
+  "at": "2026-12-17T12:02:06.570Z",
   "history": []
 }

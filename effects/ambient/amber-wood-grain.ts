@@ -15,7 +15,7 @@ export default defineEffect({
   duration: 2.8,
   extent: 2.35,
   extentMax: 2.72,
-  kind: 'glow',
+  kind: 'creep',
   objects: ['surface'],
   params: {
     length: { default: 2.1, min: 1.65, max: 2.44, about: 'Half the length of the lit panel.' },
@@ -41,6 +41,12 @@ export default defineEffect({
       about: 'A cool moonlit glimmer crosses the coarse grain of a washed up plank.',
       colors: ['#599999', '#344869', '#a0fff2'],
       params: { grain: 4, depth: 0.92, peak: 0.54 },
+    },
+    woodWhorl: {
+      about: 'A moving amber light sweeps across a dense swirling wood grain whorl.',
+      colors: ['#d98836', '#7a3f1a', '#ffe09e'],
+      speed: 1.35,
+      params: { length: 2.05, depth: 1.48, grain: 11, knot: 0.49, spread: 0.92, peak: 0.38, heat: 0.84 },
     },
   },
   build(fx) {

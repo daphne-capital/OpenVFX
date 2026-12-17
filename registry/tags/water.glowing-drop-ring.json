@@ -28,10 +28,14 @@
       "molten": {
         "e": [
           "molten droplets arcing in ring",
-          "circular lava splash"
+          "circular lava splash",
+          "glowing slag drops spraying",
+          "molten slag drop spray",
+          "hot metal drops spraying"
         ],
         "c": [
-          "volcanic eruption"
+          "volcanic eruption",
+          "glowing lava droplets spray"
         ]
       }
     }

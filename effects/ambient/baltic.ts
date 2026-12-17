@@ -239,6 +239,22 @@ export default defineEffect({
       speed: 0.8,
       glow: 0.12,
     },
+    glintingOceanMist: {
+      about: 'Fine ocean mist puffs and bright glinting spray particles drift and sparkle in the sea air.',
+      colors: { primary: '#5ca9c2', secondary: '#24586e', accent: '#9ee0f0', core: '#f2fcff' },
+      params: { stormHeight: 1.6, sunAngle: 55, foamDepth: 2, lumps: 12, lumpSize: 0.6, lineLength: 1.2, glint: 0.55, foam: 48, spray: 40 },
+      parts: {
+        sun: { off: true },
+        amber: { off: true },
+        sea: { off: true },
+        shallows: { off: true },
+        light: { off: true },
+        foam: { colors: { primary: '#9cd8eb', core: '#edfaff' }, size: 1.45, brightness: 0.62 },
+        spray: { colors: { primary: '#a8ecff', core: '#ffffff' }, size: 1.05, brightness: 1.1 },
+        glints: { colors: { core: '#ffffff', accent: '#a8ecff' }, size: 0.65, brightness: 0.9 },
+      },
+      glow: 0.65,
+    },
   },
   build(fx) {
     tide(fx, false);

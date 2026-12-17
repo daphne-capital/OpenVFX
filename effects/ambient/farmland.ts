@@ -251,6 +251,19 @@ export default defineEffect({
       about: 'A sparse row of tall green trunks with leafy crowns, swaying as one wide gust passes through.',
       colors: ['#5fae4a', '#4a3a28', '#c8f090'], params: { height: 2.4, earSize: 1.8, density: 0.4, depth: 2, waveLength: 3.5, stiffness: 1.3, glint: 0.3, seeds: 1.5 },
     },
+    husks: {
+      about: 'Loose golden grain husks and chaff tossed and swept across a visible breeze.',
+      colors: ['#d9a84e', '#8c5e1a', '#ffdf85'],
+      intensity: 1.8,
+      glow: 0.4,
+      params: { seeds: 3, sheen: 1.1, width: 10, depth: 4, gusts: 2, waveLength: 2 },
+      parts: {
+        stalks: { off: true },
+        ears: { off: true },
+        glints: { off: true },
+        seeds: { size: 3.2 },
+      },
+    },
   },
   build(fx) {
     meadow(fx, false);

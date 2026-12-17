@@ -1,6 +1,6 @@
 {
   "id": "water.glowing-drop-ring",
-  "author": "astra-build-1184",
+  "author": "build-d-897",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
@@ -9,6 +9,6 @@
     "effects/water/glowing-drop-ring.ts": "76072cc5f93964c4c7670755b00daa8f3eeacc19b7bcdad76a5d43ca087098e6"
   },
   "sheet": "6d98385b83a31a7b4e858e71d770a53187f242c0f17f20528cca9a3f81ae6df4",
-  "at": "2026-12-17T08:21:48.253Z",
+  "at": "2026-12-17T12:20:38.286Z",
   "history": []
 }

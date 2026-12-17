@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.joining-dots",
   "src": {
-    "effects/light/joining-dots.ts": "3f9857635c48b207f316dbb68a3131d2c7d3c6fa4847836393e40e55091cb750"
+    "effects/light/joining-dots.ts": "42544635e9cc5976a1328e85fd80646ea6658d3cd7b47c51149557d4290e8bde"
   },
   "kind": "trace",
   "kind2": null,
@@ -31,6 +31,28 @@
         ],
         "c": [
           "connect the dots"
+        ]
+      },
+      "rainbowShrink": {
+        "e": [
+          "rainbow light shrinking into line",
+          "rainbow dots collapsing into line",
+          "prismatic light joining into line"
+        ],
+        "c": [
+          "colorful light beam line",
+          "neon rainbow glow row"
+        ]
+      },
+      "stitchDots": {
+        "e": [
+          "glowing stitch dots on paper",
+          "glowing dotted stitch line",
+          "warm glowing stitch thread"
+        ],
+        "c": [
+          "sewn line of glowing dots",
+          "paper craft glowing dots"
         ]
       }
     }

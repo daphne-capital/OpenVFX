@@ -2,7 +2,7 @@
   "v": 1,
   "id": "fire.cooling-line",
   "src": {
-    "effects/fire/cooling-line.ts": "0feb98527f0826829e572be4555006461d029b36795f3c0b1b31cac8097914d3"
+    "effects/fire/cooling-line.ts": "afb718f197e3fbd1e2c76876523cc380fc3d6ee0c5949e6598076220e37032c5"
   },
   "kind": "rim",
   "kind2": null,
@@ -33,6 +33,17 @@
         "c": [
           "glowing heated rod tip",
           "molten metal tip cooling"
+        ]
+      },
+      "goldMetal": {
+        "e": [
+          "gold lines glowing on metal",
+          "glowing gold line on metal",
+          "golden metal seam"
+        ],
+        "c": [
+          "gilded metal glow",
+          "gold trim glowing"
         ]
       }
     }

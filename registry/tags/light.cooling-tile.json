@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.cooling-tile",
   "src": {
-    "effects/light/cooling-tile.ts": "dbe350af05ddb3168b07d8c72b3628015d139076d812291287f48f15ba67666d"
+    "effects/light/cooling-tile.ts": "695b5fee5bc8b03d99855c6d898712c7842ad3149a05f964667c1593950c93e2"
   },
   "kind": "creep",
   "kind2": null,
@@ -34,6 +34,17 @@
         ],
         "c": [
           "cooling embers"
+        ]
+      },
+      "amberToBlue": {
+        "e": [
+          "amber light cooling to blue",
+          "amber glow fading to blue",
+          "orange light turning blue"
+        ],
+        "c": [
+          "warm to cool light",
+          "cooling amber panel"
         ]
       }
     }

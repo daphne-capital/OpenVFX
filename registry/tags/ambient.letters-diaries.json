@@ -114,12 +114,14 @@
       "lowInk": {
         "e": [
           "dry pen dashed ink",
-          "skipping low ink line"
+          "skipping low ink line",
+          "ink line thins into dashes"
         ],
         "c": [
           "fading broken pen stroke",
           "empty cartridge writing",
-          "scratched dry nib"
+          "scratched dry nib",
+          "ink thinning into dashes"
         ]
       },
       "inkOnly": {

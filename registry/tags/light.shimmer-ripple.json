@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.shimmer-ripple",
   "src": {
-    "effects/light/shimmer-ripple.ts": "2dca37e3cd543ae1052cbb0254e3be696562d10988cf6ac15c2554eab25e4f6d"
+    "effects/light/shimmer-ripple.ts": "6976c85ed6e4531bb105848da8d9e7e573fddc516c0e3b50f14bf823b57c7ef6"
   },
   "kind": "rings",
   "kind2": null,
@@ -33,6 +33,26 @@
         "c": [
           "sunlight on grass",
           "meadow shimmer"
+        ]
+      },
+      "fingertipRing": {
+        "e": [
+          "soft light ring under fingertip",
+          "fingertip touch light ring"
+        ],
+        "c": [
+          "soft tap feedback ring",
+          "gentle circular touch ripple"
+        ]
+      },
+      "boltGlint": {
+        "e": [
+          "faint glint ring around bolt",
+          "metallic glint ring"
+        ],
+        "c": [
+          "bolt shimmer highlight ring",
+          "subtle steel glint halo"
         ]
       }
     }

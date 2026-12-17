@@ -294,6 +294,14 @@ export default defineEffect({
       params: { floodGlow: 0.25, shadowLength: 1.85, stripeCount: 7, duskTint: 0.4, cheers: 0, duskDust: 4 },
       parts: { crowdWave: { off: true } },
     },
+    trayRowWave: {
+      about: 'Clean wave sweeping across stepped tray rows with floodlights, flashes and dust turned off.',
+      colors: ['#38bdf8', '#334155', '#e2e8f0'],
+      speed: 1.15,
+      params: { stripeCount: 5, shadowLength: 0.45, duskTint: 0.3, floodGlow: 0.4, waveHeight: 1.65, cheers: 0, duskDust: 0 },
+      parts: { floodlights: { off: true } },
+      volume: 0.5,
+    },
   },
   build(fx) {
     make(fx, false);

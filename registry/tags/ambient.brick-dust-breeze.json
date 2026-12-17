@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.brick-dust-breeze",
   "src": {
-    "effects/ambient/brick-dust-breeze.ts": "bbb8a1961fcd8c5b1bfe00a2496b6f1693d2785c3cd67454d5c64065c1bcec79"
+    "effects/ambient/brick-dust-breeze.ts": "063f488d3941aa5f270a8afc2d44eff3fd34326d7a59cfc548a47fdcbce0c440"
   },
   "kind": "motes",
   "kind2": null,
@@ -163,6 +163,17 @@
           "white dust cloud blowing right",
           "fine white powder gust dispersal",
           "windblown white powder motes puffs"
+        ]
+      },
+      "roofGrit": {
+        "e": [
+          "rippling grit blowing across roof",
+          "grit blowing across roof",
+          "rooftop grit breeze"
+        ],
+        "c": [
+          "wind sweeping slate roof dust",
+          "gravel dust gust on roof"
         ]
       }
     },

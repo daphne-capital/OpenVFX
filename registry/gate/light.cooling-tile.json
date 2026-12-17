@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/cooling-tile.ts": "dbe350af05ddb3168b07d8c72b3628015d139076d812291287f48f15ba67666d",
+    "effects/light/cooling-tile.ts": "695b5fee5bc8b03d99855c6d898712c7842ad3149a05f964667c1593950c93e2",
     "shapes/cooling-tile.ts": "22045a2ede53b4d123806c8beead8ca0dd7bba28f33bac57e43216e364cf7d9c"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 19,
@@ -32,12 +32,14 @@
     "variants": [
       "whiteFlakes",
       "frost",
-      "forge"
+      "forge",
+      "amberToBlue"
     ],
     "variantReach": {
       "whiteFlakes": 1.549,
       "frost": 1.55,
-      "forge": 1.95
+      "forge": 1.95,
+      "amberToBlue": 1.553
     },
     "closest": {
       "id": "tech.shader-compile-swirl",

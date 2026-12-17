@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/k-drama.ts": "797169a5bc1d3ca3fec37822365feb4e7a5067251b7e23d67cc634cceaa8c8a9",
+    "effects/ambient/k-drama.ts": "bbac7014cb79db0fc9f0a80b3146156bba073aca2a0e42a582ab2746d1bcd4a9",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 72,
@@ -41,7 +41,8 @@
       "snowfall",
       "sparklingSnow",
       "emberAsh",
-      "blueMist"
+      "blueMist",
+      "amberFlakes"
     ],
     "variantReach": {
       "blizzard": 4.055,
@@ -52,7 +53,8 @@
       "snowfall": 3.976,
       "sparklingSnow": 4.024,
       "emberAsh": 4.183,
-      "blueMist": 1.319
+      "blueMist": 1.319,
+      "amberFlakes": 3.995
     },
     "closest": {
       "id": "ambient.anatomy",

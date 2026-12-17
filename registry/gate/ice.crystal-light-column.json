@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/crystal-light-column.ts": "d17be1fa71c8d7a914714aa66140206f7ec38202e5bcbec6af5046e4c3483c8f",
+    "effects/ice/crystal-light-column.ts": "e9dfeff46a591a190992b51f1fd98ec072baa76859382bfb08ed4887a54e4cee",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/crystal-light-column.ts": "37153df869beeac24b38cea74a4cedc9ee5d42002f9f908f7869d862f2b4e5fb"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 18,
@@ -35,12 +35,14 @@
     "variants": [
       "melting",
       "needle",
-      "polarBurst"
+      "polarBurst",
+      "warmLight"
     ],
     "variantReach": {
       "melting": 2.913,
       "needle": 2.913,
-      "polarBurst": 2.317
+      "polarBurst": 2.317,
+      "warmLight": 2.913
     },
     "closest": {
       "id": "arcane.astral-projection-drift",

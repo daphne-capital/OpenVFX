@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/shimmer-ripple.ts": "2dca37e3cd543ae1052cbb0254e3be696562d10988cf6ac15c2554eab25e4f6d",
+    "effects/light/shimmer-ripple.ts": "6976c85ed6e4531bb105848da8d9e7e573fddc516c0e3b50f14bf823b57c7ef6",
     "shapes/shimmer-ripple.ts": "3448df1781dfe8c0438d4e050f9a45404502d968ef8324763fb652570dc169b3"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 16,
@@ -36,13 +36,17 @@
       "grass",
       "mirage",
       "frostEcho",
-      "whisper"
+      "whisper",
+      "fingertipRing",
+      "boltGlint"
     ],
     "variantReach": {
       "grass": 2.2,
       "mirage": 2.8,
       "frostEcho": 2.2,
-      "whisper": 1.716
+      "whisper": 1.716,
+      "fingertipRing": 0.841,
+      "boltGlint": 1.573
     },
     "closest": {
       "id": "energy.air-ripple-flash",

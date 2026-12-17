@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.grandstand-crowd-waves",
   "src": {
-    "effects/ambient/grandstand-crowd-waves.ts": "76cabd38dc8f55dd474560b92852be5afa9dac92e9de0ba7e23f67eea0c490f8"
+    "effects/ambient/grandstand-crowd-waves.ts": "f880764d0ce6503cdfd0ba338d135abb27ab0a26c860b89fa0b1aceb5b758ec8"
   },
   "kind": "wave",
   "kind2": "shadow",
@@ -146,6 +146,17 @@
         "c": [
           "stadium lights going out",
           "long shadows over empty stand"
+        ]
+      },
+      "trayRowWave": {
+        "e": [
+          "wave across tray rows",
+          "tray rows wave",
+          "ripple across tray rows"
+        ],
+        "c": [
+          "sweeping wave over tray",
+          "row ripple"
         ]
       }
     },

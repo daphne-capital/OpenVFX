@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/fading-grass-glow.ts": "b1eb0e8ce8a6d60d6744dbd4805ad2e5129142c46f51a7cecb5aae57e108cd31",
+    "effects/light/fading-grass-glow.ts": "322bfd8f714f5080bc61af9dd987b32202ebaae5e6d3a5cc8aa3814c509c77de",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/fading-grass-glow.ts": "c7f97355ce9ca4263681fe940814e4ecf262e04fddc2d9c9a9951245bf1790a2"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 14,
@@ -34,12 +34,16 @@
     "variants": [
       "blueHour",
       "fireflies",
-      "frost"
+      "frost",
+      "warmMound",
+      "orangeToViolet"
     ],
     "variantReach": {
       "blueHour": 1.633,
       "fireflies": 1.633,
-      "frost": 2.059
+      "frost": 2.059,
+      "warmMound": 1.749,
+      "orangeToViolet": 1.65
     },
     "closest": {
       "id": "ice.snow-volleyball-sprays",

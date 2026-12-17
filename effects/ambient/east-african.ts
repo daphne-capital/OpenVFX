@@ -137,6 +137,11 @@ export default defineEffect({
       speed: 0.7,
       params: { columns: 1, rows: 5, sunAngle: 28, depth: 1, groove: 0.14, glint: 0.45, beamWidth: 0.6, rest: 0.12, dust: 5 },
     },
+    poreShadows: {
+      about: 'A slanted beam of light slides across tiny surface pores, stretching their shadows long.',
+      colors: ['#c99e76', '#3d2616', '#f2d2a2', '#fff3dc'],
+      params: { columns: 6, rows: 6, sunAngle: 22, depth: 1, groove: 0.45, beamWidth: 0.32, rest: 0.15, glint: 0.3, dust: 4 },
+    },
   },
   source: 'east-african/raking-sun-on-teak',
   build(fx) {

@@ -50,7 +50,7 @@ export default defineEffect({
   id: 'ambient.grass-dots',
   title: 'Green dots in grass',
   category: 'ambient',
-  kind: 'motes',
+  kind: 'glints',
   objects: ['tallGrass', 'blades'],
   use: 'Mark a patch of grass with little pulsing green lights by playing this at the centre of the patch.',
   find: {
@@ -89,6 +89,16 @@ export default defineEffect({
       about: 'A dense strip of short grass dotted with small golden lights for a summer meadow.',
       parts: { dots: { colors: '#ffbe34' }, ripples: { off: true } },
       params: { tufts: 12, height: 1.26, radius: 0.11, count: 15, pulse: 0.3 },
+    },
+    frostRime: {
+      about: 'Crisp white rime crystals sparkle briskly across a stiff patch of frosted grass.',
+      colors: ['#e8f6ff', '#5d7d7c', '#c7e6f5', '#ffffff'],
+      glow: 1.2,
+      parts: {
+        dots: { colors: ['#ffffff', '#dff5ff', '#ffffff'] },
+        ripples: { colors: ['#e8f8ff', '#ffffff', '#c7e8ff'] },
+      },
+      params: { count: 15, radius: 0.09, pulse: 0.9, beats: 4, sway: 0.06, tufts: 10 },
     },
   },
   build(fx) { patch(fx, false); },

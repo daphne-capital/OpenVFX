@@ -2,7 +2,7 @@
   "v": 1,
   "id": "wind.tree-sway",
   "src": {
-    "effects/wind/tree-sway.ts": "134c1770b94b3665b44fb1919957086ca997d2bfa143b32e4ba011855be6afa1"
+    "effects/wind/tree-sway.ts": "480b81e1ff974ed089006e7db7eade532910322dbf0c842cc4834fd58d52881e"
   },
   "kind": "jolt",
   "kind2": "motes",
@@ -34,6 +34,17 @@
         ],
         "c": [
           "windblown firefly trail"
+        ]
+      },
+      "shiveringBranches": {
+        "e": [
+          "branches shivering in gusts",
+          "bare branches in wind",
+          "shivering tree branches"
+        ],
+        "c": [
+          "windy bare trees",
+          "branches shaking in wind"
         ]
       }
     }

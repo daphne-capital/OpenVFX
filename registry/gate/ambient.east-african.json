@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/east-african.ts": "024ec0090f2641b8516bffcefa3bf0fdc0b75c57ab07299e7e9570ededc7186f",
+    "effects/ambient/east-african.ts": "08c98b9f92797affe707cbc003e82edfca8c1f3573b0bf2910e429ac5d9ea96a",
     "shapes/ambient-relief.ts": "faafaa962675e0d6860f77a8e21008e45931e7bcc7e7ea8f7dde4959bab131b2"
   },
   "core": "6c72e12c8",
@@ -38,7 +38,8 @@
       "sandGrooves",
       "firelight",
       "strawLattice",
-      "dampTimber"
+      "dampTimber",
+      "poreShadows"
     ],
     "variantReach": {
       "noon": 2.4,
@@ -48,7 +49,8 @@
       "sandGrooves": 2.4,
       "firelight": 2.4,
       "strawLattice": 2.333,
-      "dampTimber": 2.4
+      "dampTimber": 2.4,
+      "poreShadows": 2.4
     },
     "closest": {
       "id": "ambient.renaissance",

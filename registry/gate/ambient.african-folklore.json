@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/african-folklore.ts": "9d675bc217d2cb7b4906bd759dc8e766b04b9f2e1692e04f1ad0be2a7e20d14f",
+    "effects/ambient/african-folklore.ts": "b057addfec3df0cd257a271be569c163a736c85ecb8606490b23f53509412730",
     "shapes/ambient-thread.ts": "a6abb3989d01ebe9fc0bfafce340c7da68cb7691cfa5cc29c74ee032cd67d60c"
   },
   "core": "6c72e12c8",
@@ -36,7 +36,8 @@
       "swift",
       "ghost",
       "crimsonCobweb",
-      "risingLight"
+      "risingLight",
+      "glowingRopeGrip"
     ],
     "variantReach": {
       "moonlit": 2.45,
@@ -44,7 +45,8 @@
       "swift": 2.8,
       "ghost": 2.45,
       "crimsonCobweb": 2.5,
-      "risingLight": 2.6
+      "risingLight": 2.6,
+      "glowingRopeGrip": 2.45
     },
     "closest": {
       "id": "ambient.waters",

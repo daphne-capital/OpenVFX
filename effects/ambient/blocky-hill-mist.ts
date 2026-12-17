@@ -451,6 +451,22 @@ export default defineEffect({
       glow: 1.55,
       speed: 0.72,
     },
+    redStoneMist: {
+      about: 'Crimson mist and buoyant red vapor rise from stepped grey stone.',
+      colors: ['#747780', '#343740', '#a8abb5', '#e6e8ed'],
+      params: {
+        hillWidth: 4.4, hillHeight: 2.8, blockSteps: 4, emergeHeight: 0.95,
+        mistLevel: 0.62, mistDensity: 1.45, drift: 0.35, puffCount: 24,
+      },
+      parts: {
+        backMist: { colors: ['#b8222a', '#590d14', '#e0353b', '#ff8a80'], size: 1.15 },
+        frontMist: { colors: ['#cc242b', '#660e16', '#eb3b42', '#ff9994'], size: 1.12, offset: [0, 0.08] },
+        mistWisps: { colors: ['#d92b32', '#6e1018', '#ff595e', '#ffb3b0'] },
+        mistMotes: { colors: ['#d92930', '#690f17', '#f5494f', '#ffa8a3'] },
+      },
+      glow: 0.95,
+      speed: 0.85,
+    },
   },
   build(fx) {
     make(fx, false);

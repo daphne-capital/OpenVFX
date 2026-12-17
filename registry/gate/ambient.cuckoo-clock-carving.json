@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/cuckoo-clock-carving.ts": "16703838bdab7021beeb652c2479778e85055aa2b03293ca07c8212ecfc9e38b",
+    "effects/ambient/cuckoo-clock-carving.ts": "262af59422216ef30fbedd538aa63498ab01a9e906e3daaff76d71c5d7795e5d",
     "shapes/ambient-cuckoo-clock-carving.ts": "c106e8399ab520150045ff19ace8dfe650be446ded87a06ce33c015da0895daa"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 21,
@@ -40,14 +40,16 @@
       "lindenWarm",
       "pineChalet",
       "deepGouge",
-      "cleanScribe"
+      "cleanScribe",
+      "softLightGrooves"
     ],
     "variantReach": {
       "fallingLinden": 1.791,
       "lindenWarm": 2.207,
       "pineChalet": 2.207,
       "deepGouge": 2.824,
-      "cleanScribe": 1.972
+      "cleanScribe": 1.972,
+      "softLightGrooves": 2.15
     },
     "closest": {
       "id": "light.xray-light-box-glow",

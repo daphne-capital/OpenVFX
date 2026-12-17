@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ui.throw-distance-tape",
   "src": {
-    "effects/ui/throw-distance-tape.ts": "ecd313893c6f6b51842733dd5451a77483e542df636e47bb80dc4eb21ece8ec9"
+    "effects/ui/throw-distance-tape.ts": "ae517bfbb2d39e564748da6d4422d41a4f2264b9c084ab78b5da19c9fd61e7e7"
   },
   "kind": "hud",
   "kind2": "trace",
@@ -33,6 +33,17 @@
         "c": [
           "shrinking glowing distance tape",
           "proximity distance closing beam"
+        ]
+      },
+      "connectingLine": {
+        "e": [
+          "connecting glowing marker lines",
+          "glowing marker line",
+          "glowing connecting line"
+        ],
+        "c": [
+          "marker link beam",
+          "luminous guide line"
         ]
       }
     }

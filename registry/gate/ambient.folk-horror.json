@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/folk-horror.ts": "17ce19890c8f581418ca76c1b848f73c27632c503a79a732da9fbb06311057e4"
+    "effects/ambient/folk-horror.ts": "d6bbb7e73b26168c9f8aca1496ca6be8e2685db7e1b825a69ef25f5d5ef14691"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 8,
@@ -37,7 +37,8 @@
       "sparse",
       "eveningPoles",
       "reedsParting",
-      "sunlitGrainDust"
+      "sunlitGrainDust",
+      "lightTrailStalks"
     ],
     "variantReach": {
       "storm": 2.898,
@@ -47,7 +48,8 @@
       "sparse": 2.257,
       "eveningPoles": 2.943,
       "reedsParting": 2.881,
-      "sunlitGrainDust": 2.73
+      "sunlitGrainDust": 2.73,
+      "lightTrailStalks": 3.2
     },
     "closest": {
       "id": "trail.streaming-braid",

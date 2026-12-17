@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.air-light-waves",
   "src": {
-    "effects/ambient/air-light-waves.ts": "d204585b7f26fdf4a6913e8e0f107134e7f0595f64c63ae23eafcb87248b223a"
+    "effects/ambient/air-light-waves.ts": "dd38d92dde363f0abc7f1c82d7e1a0a499bb3b15ad865c6b783023633b119af4"
   },
   "kind": "shimmer",
   "kind2": null,
@@ -108,6 +108,17 @@
           "quick wind gust ripples",
           "fast crosswind currents",
           "purple wind ribbons"
+        ]
+      },
+      "lamplight": {
+        "e": [
+          "shimmering air bends lamp light",
+          "heat shimmer over lamp",
+          "lamp light air distortion"
+        ],
+        "c": [
+          "wavy warm lantern glow",
+          "amber light ripples in air"
         ]
       }
     },

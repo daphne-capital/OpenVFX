@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/fire/ember-threads.ts": "607399760516f1c9096b60c0fd1222d640852c0f76028623e027b5c19da39b7a"
+    "effects/fire/ember-threads.ts": "66580fca23393e35162c6ef6d941a8d935a1f366d8072d0d5de316af1e4bd3cd"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 37,
@@ -35,13 +35,15 @@
       "coolingAsh",
       "frayingDark",
       "emberStorm",
-      "spiritSilk"
+      "spiritSilk",
+      "mossThreads"
     ],
     "variantReach": {
       "coolingAsh": 2.033,
       "frayingDark": 3.633,
       "emberStorm": 3.886,
-      "spiritSilk": 2.069
+      "spiritSilk": 2.069,
+      "mossThreads": 2.897
     },
     "closest": {
       "id": "light.star-projector-night-light",

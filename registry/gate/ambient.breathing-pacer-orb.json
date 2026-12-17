@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/breathing-pacer-orb.ts": "3fa45a1a9322baf8bdb64aa3c9a5257baaf1fa0de334cc9f2c2831412733915f",
+    "effects/ambient/breathing-pacer-orb.ts": "148242642ec483b407af84806b1f3be1e9a6c502f0d5f5617c3de0e6075150ab",
     "shapes/ambient-breathing-pacer-orb.ts": "da45cae2335e3fe44b29a8fa12e613704875c3eaa1d79b83db7f1bd1c112af56"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 12,
@@ -39,14 +39,16 @@
       "deepBreath",
       "quietCore",
       "lotusDawn",
-      "ribcageLantern"
+      "ribcageLantern",
+      "steamyLantern"
     ],
     "variantReach": {
       "paperLantern": 2.2,
       "deepBreath": 3.234,
       "quietCore": 1.443,
       "lotusDawn": 2.375,
-      "ribcageLantern": 2.752
+      "ribcageLantern": 2.752,
+      "steamyLantern": 3.03
     },
     "closest": {
       "id": "earth.quicksand",

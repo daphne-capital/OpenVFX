@@ -91,6 +91,18 @@ export default defineEffect({
       colors: ['#ffcb96', '#754460', '#fc8262', '#ffe8ae'],
       params: { height: 1.94, shipSize: 1.44, beam: 1.25, wake: 1.36 }, speed: 1.32,
     },
+    stoneFog: {
+      about: 'Thick slate-grey fog rolls heavily across a stone entrance.',
+      colors: ['#bcc5cc', '#4e5860', '#85919a', '#dfe6eb'],
+      parts: { ship: { off: true }, beacon: { off: true }, wake: { off: true } },
+      params: { height: 3.2, gap: 0.3, billow: 0.72, drift: 0.5 }, speed: 0.82,
+    },
+    pondweedPath: {
+      about: 'Dense green pondweed banks part slowly to open a narrow water path.',
+      colors: ['#3d8546', '#163a21', '#74b34f', '#b4e078'],
+      parts: { ship: { off: true }, beacon: { off: true }, wake: { off: true } },
+      params: { height: 3.05, gap: 0.62, billow: 1.76, drift: 0.45 }, speed: 0.85,
+    },
   },
   build(fx) { crossing(fx, false); },
   reduced(fx) { crossing(fx, true); },

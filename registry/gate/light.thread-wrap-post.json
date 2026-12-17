@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/thread-wrap-post.ts": "77193ac7832024c01643f770d978e2454df9caf810644e01de6742345b601eea",
+    "effects/light/thread-wrap-post.ts": "5245cf092c2b28f3689518a2035bc36a18d93dd63cce2bc14a50844f7110641a",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/light-thread-wrap-post.ts": "58710b166c45463b81c0caadcbbbe9f4cef63da1827ce2c4c97b03beea2d8211",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 16,
@@ -40,13 +40,19 @@
       "fuzzy",
       "doubleHelix",
       "goldenSeal",
-      "violetWeave"
+      "violetWeave",
+      "plantSpiral",
+      "glossySleeve",
+      "kelpTail"
     ],
     "variantReach": {
       "fuzzy": 1.724,
       "doubleHelix": 1.78,
       "goldenSeal": 1.67,
-      "violetWeave": 1.487
+      "violetWeave": 1.487,
+      "plantSpiral": 1.698,
+      "glossySleeve": 1.598,
+      "kelpTail": 1.822
     },
     "closest": {
       "id": "light.lamp-wick-trim-flicker",

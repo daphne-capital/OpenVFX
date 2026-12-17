@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.amber-wood-grain",
   "src": {
-    "effects/ambient/amber-wood-grain.ts": "dc23aabcb619bc29f4ccd74f1a360a3c9943f83defd2ab89216c881acaa5076c"
+    "effects/ambient/amber-wood-grain.ts": "baa671adb8f03102717ea17474d00714cb6948d9ef023627ee06413a25314937"
   },
   "kind": "creep",
   "kind2": "glow",
@@ -108,6 +108,17 @@
           "pale washed up plank",
           "silvery wood grain glow",
           "coastal driftwood light"
+        ]
+      },
+      "woodWhorl": {
+        "e": [
+          "moving wood grain whorl",
+          "swirling wood grain knot",
+          "amber wood whorl"
+        ],
+        "c": [
+          "glowing timber rings",
+          "wood grain swirl"
         ]
       }
     },

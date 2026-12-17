@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.goth",
   "src": {
-    "effects/ambient/goth.ts": "6ac527df19aaec314de16d739d5139afa3399903e4d1e18dfcdf06d45d8edfc6"
+    "effects/ambient/goth.ts": "3b09421ff1867cea6e50ba9964a85516d305d4d06e0202cb745c294c35d44518"
   },
   "kind": "lightcast",
   "kind2": "fog",
@@ -156,6 +156,17 @@
           "colorful lights in smoke",
           "funfair night haze",
           "dim colored stage lights fog"
+        ]
+      },
+      "warehouseHaze": {
+        "e": [
+          "orange lights through warehouse haze",
+          "orange light shafts in haze",
+          "warehouse haze with orange beams"
+        ],
+        "c": [
+          "industrial amber fog lights",
+          "dusty warehouse orange spotlights"
         ]
       }
     },

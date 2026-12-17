@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.east-african",
   "src": {
-    "effects/ambient/east-african.ts": "024ec0090f2641b8516bffcefa3bf0fdc0b75c57ab07299e7e9570ededc7186f"
+    "effects/ambient/east-african.ts": "08c98b9f92797affe707cbc003e82edfca8c1f3573b0bf2910e429ac5d9ea96a"
   },
   "kind": "shadow",
   "kind2": null,
@@ -162,6 +162,17 @@
         "c": [
           "morning shadows on wet timber",
           "damp wooden wall dawn"
+        ]
+      },
+      "poreShadows": {
+        "e": [
+          "slanted beam stretching pore shadows",
+          "slanted beam pore shadows",
+          "stretching pore shadows"
+        ],
+        "c": [
+          "raking light on pores",
+          "angled sunbeam over surface pores"
         ]
       }
     },

@@ -1,15 +1,15 @@
 {
   "id": "light.cooling-tile",
-  "author": "astra-build-1200",
+  "author": "build-d-918",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/cooling-tile.ts": "dbe350af05ddb3168b07d8c72b3628015d139076d812291287f48f15ba67666d",
+    "effects/light/cooling-tile.ts": "695b5fee5bc8b03d99855c6d898712c7842ad3149a05f964667c1593950c93e2",
     "shapes/cooling-tile.ts": "22045a2ede53b4d123806c8beead8ca0dd7bba28f33bac57e43216e364cf7d9c"
   },
   "sheet": "1a5a842ebe60019da9130be6de62fb2b9e7b2526f782918026bdfb0f7e1d3d68",
-  "at": "2026-12-17T08:55:01.482Z",
+  "at": "2026-12-17T12:27:28.931Z",
   "history": []
 }

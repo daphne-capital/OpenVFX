@@ -171,6 +171,12 @@ export default defineEffect({
       about: 'Only the rings: the wing and its arc are gone and the vortices hang and drift on their own.',
       params: { drift: 1.4, vortexWidth: 1.4 }, parts: { wing: { off: true }, sweep: { off: true }, hinge: { off: true } },
     },
+    airDistortion: {
+      about: 'Tiny, fast air ripples and faint vortex rings stirred up by a minute hovering insect.',
+      colors: ['#4b8cc4', '#2e5f8a', '#b8e0ff'], scale: 0.85, glow: 0.4, intensity: 0.85,
+      params: { beats: 4, arc: 0.95, wingLength: 0.75, vortexWidth: 0.9, drift: 1, ringWeight: 0.8, blur: 0.9, puffs: 4 },
+      parts: { hinge: { off: true }, wing: { size: 0.7 } },
+    },
   },
   build(fx) {
     make(fx, false);

@@ -1,17 +1,17 @@
 {
   "id": "light.barge-lantern-wake",
-  "author": "build3-72",
+  "author": "build-d-916",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/barge-lantern-wake.ts": "f864fbce31269e4608bf167d02743b352eb62ca897add591862ddef4b46620d7",
+    "effects/light/barge-lantern-wake.ts": "ef343c0cdb90666e9328053909d8209843439e7ebc6bf9317dc9be6d79ebb8f5",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/light-barge-lantern-wake.ts": "82c78801b90d7a662775b29c2c673da3a1408ec1bdc0512592df66e71ddaeca6",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "b89ea8dbdd479d1ceb3f8eb98f83033d1f7bc74c39a194b8bf950a9562e17a22",
-  "at": "2026-12-17T01:13:42.906Z",
+  "at": "2026-12-17T12:26:37.821Z",
   "history": []
 }

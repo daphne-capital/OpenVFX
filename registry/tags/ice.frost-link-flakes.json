@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.frost-link-flakes",
   "src": {
-    "effects/ice/frost-link-flakes.ts": "d2cdae7673022cf4ce1aa3a37addc0ffbc4f71c00dfa7d766dd867899e7ed937"
+    "effects/ice/frost-link-flakes.ts": "02d0dd0812dfb1887f9905fcd523dac48a72019928e9c1ca2c2928b74aecff79"
   },
   "kind": "motes",
   "kind2": null,
@@ -35,6 +35,26 @@
         "c": [
           "soft glowing snow flakes",
           "pale sparkling flakes falling"
+        ]
+      },
+      "buckleGlitter": {
+        "e": [
+          "icy buckle glitter falling",
+          "falling icy glitter",
+          "frosty glitter cascade"
+        ],
+        "c": [
+          "sparkling ice dust falling"
+        ]
+      },
+      "rimeCloudFall": {
+        "e": [
+          "falling rime cloud from cable",
+          "falling rime cloud",
+          "cold frost vapour cloud sinking"
+        ],
+        "c": [
+          "rime mist spilling downward"
         ]
       }
     }

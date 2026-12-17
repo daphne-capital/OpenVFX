@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.african-folklore",
   "src": {
-    "effects/ambient/african-folklore.ts": "9d675bc217d2cb7b4906bd759dc8e766b04b9f2e1692e04f1ad0be2a7e20d14f"
+    "effects/ambient/african-folklore.ts": "b057addfec3df0cd257a271be569c163a736c85ecb8606490b23f53509412730"
   },
   "kind": "cord",
   "kind2": null,
@@ -147,6 +147,17 @@
           "spirit thread ascending to rafters",
           "glowing strand rising to wood",
           "vertical glowing light thread"
+        ]
+      },
+      "glowingRopeGrip": {
+        "e": [
+          "glowing rope grip line",
+          "glowing climbing rope",
+          "luminous braided rope"
+        ],
+        "c": [
+          "rope grip highlight",
+          "glowing tether line"
         ]
       }
     },

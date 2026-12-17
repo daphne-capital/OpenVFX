@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/fire/cooling-line.ts": "0feb98527f0826829e572be4555006461d029b36795f3c0b1b31cac8097914d3",
+    "effects/fire/cooling-line.ts": "afb718f197e3fbd1e2c76876523cc380fc3d6ee0c5949e6598076220e37032c5",
     "shapes/cooling-line.ts": "d3e91586936004bc658dcbee40fe1648a69320a127a082773314d78cf3668420"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 22,
@@ -39,14 +39,16 @@
       "laserCut",
       "weldBead",
       "plasmaScar",
-      "emberCrack"
+      "emberCrack",
+      "goldMetal"
     ],
     "variantReach": {
       "moltenTip": 2.033,
       "laserCut": 2.674,
       "weldBead": 2.62,
       "plasmaScar": 2.491,
-      "emberCrack": 2.26
+      "emberCrack": 2.26,
+      "goldMetal": 2.48
     },
     "closest": {
       "id": "signature.night-bolt",

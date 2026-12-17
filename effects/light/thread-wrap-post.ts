@@ -654,6 +654,35 @@ export default defineEffect({
       params: { strands: 3, turns: 4, threadWidth: 0.068, postWidth: 0.36, fuzz: 0.78, sparks: 0 },
       parts: { halo: { delay: 0.1 } },
     },
+    plantSpiral: {
+      about: 'A bright spiral strand winding upward around a slender green plant stem with gentle floating pollen.',
+      colors: ['#8ce99a', '#2b6e34', '#d8f5a2', '#f4fce3'],
+      params: { strands: 1, turns: 5, threadWidth: 0.088, postWidth: 0.22, postHeight: 2.05, fuzz: 0.18, wrapSpeed: 0.92, sparks: 12 },
+      parts: {
+        post: { colors: ['#2b6e34', '#1b4322'] },
+        halo: { opacity: 0.55 },
+      },
+    },
+    glossySleeve: {
+      about: 'Wide, tightly packed glossy bands forming a sleek luminous sleeve wrapping around a smooth cylinder.',
+      colors: ['#66d9e8', '#343a40', '#c5f6fa', '#ffffff'],
+      glow: 0.85,
+      params: { strands: 3, turns: 6, threadWidth: 0.17, postWidth: 0.44, postHeight: 1.55, fuzz: 0.1, wrapSpeed: 1.12, sparks: 4 },
+      parts: {
+        post: { colors: ['#495057', '#212529'] },
+        fuzz: { opacity: 0.35 },
+      },
+    },
+    kelpTail: {
+      about: 'A bioluminescent glowing tail coiling up a tall dark kelp stem with rising underwater motes.',
+      colors: ['#20c997', '#164a38', '#63e6be', '#e6fcf5'],
+      glow: 1.15,
+      speed: 0.9,
+      params: { strands: 1, turns: 4, threadWidth: 0.11, postWidth: 0.21, postHeight: 2.2, fuzz: 0.14, wrapSpeed: 0.88, sparks: 26 },
+      parts: {
+        post: { colors: ['#1b4d3e', '#0d2b22'] },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

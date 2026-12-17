@@ -64,6 +64,12 @@ export default defineEffect({
       about: 'Amber rock strata panels unroll in layered slabs.',
       colors: ['#e8941a', '#73350c', '#ffd875'], params: { strata: 1, grid: 4, gap: 0.22, curl: 0.15, angle: 0.24 },
     },
+    paperSky: {
+      about: 'Pale sky-blue paper sheets peel back in broad curls for a scene transition.',
+      colors: ['#68b8f8', '#3478c6', '#f8fbff'],
+      params: { width: 2.15, gap: 0.08, curl: 0.18, angle: 0.34, grid: 3, stagger: 0.24, strata: 1 },
+      scale: 1.35, speed: 0.9,
+    },
   },
   build(fx) { peel(fx, false); },
   reduced(fx) { peel(fx, true); },

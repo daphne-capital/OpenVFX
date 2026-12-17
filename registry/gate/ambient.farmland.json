@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/farmland.ts": "31370c1f37af1d06d4855ce9778576a9653531a0adee7624be805fa13967cdfb",
+    "effects/ambient/farmland.ts": "3ad88c84dd11ae991b07a13f9a1060e4f6c8adbe32e2ffb2f6c7e29ac87858a9",
     "shapes/ambient-farmland.ts": "c500aeb788f4bf5aa13d13db98864d812e62e6cf42da816d98fef2f43b697836"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [
     "has-event"
   ],
@@ -41,7 +41,8 @@
       "barley",
       "moonlit",
       "sunset",
-      "treeline"
+      "treeline",
+      "husks"
     ],
     "variantReach": {
       "breeze": 5.001,
@@ -49,7 +50,8 @@
       "barley": 5.398,
       "moonlit": 4.223,
       "sunset": 5.398,
-      "treeline": 5.387
+      "treeline": 5.387,
+      "husks": 6.897
     },
     "closest": {
       "id": "ambient.folk-horror",
