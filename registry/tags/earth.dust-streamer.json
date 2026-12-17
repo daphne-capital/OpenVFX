@@ -22,5 +22,86 @@
   "at": "2026-12-17T12:02:10.327Z",
   "passes": 1,
   "note": "no objects; dust streamer, powder and grains remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "wavy dust trail dissipating",
+        "curling dust ribbon",
+        "dash trail turning to dust",
+        "sand streak breaking up",
+        "dust wake dissolving into grains",
+        "s shaped dust trail",
+        "dust wisp falling apart"
+      ],
+      "c": [
+        "sprint dust trail",
+        "wispy sand wake",
+        "lingering dash dust",
+        "curved particle streak",
+        "dirt trail fading away",
+        "winding trail of grit",
+        "windblown dust strand",
+        "drifting dust clumps",
+        "sand swirl trail",
+        "powder trail dispersing",
+        "settling dust particles"
+      ],
+      "l": [
+        "speed burst aftermath",
+        "dodge roll dust",
+        "offroad racing",
+        "windy dunes",
+        "running on dirt",
+        "quick turn"
+      ]
+    },
+    "zh": {
+      "e": [
+        "弯曲尘带消散",
+        "冲刺扬尘拖尾",
+        "沙尘尾迹碎散"
+      ],
+      "c": [
+        "沙粒飘落",
+        "粉尘轨迹",
+        "跑动尘烟"
+      ]
+    },
+    "variants": {
+      "desert": {
+        "e": [
+          "low amber racing dust",
+          "desert racer sand wake"
+        ],
+        "c": [
+          "golden dune trail",
+          "lingering tire dust"
+        ]
+      },
+      "ash": {
+        "e": [
+          "thick volcanic ash wake",
+          "grey ash clumps dropping"
+        ],
+        "c": [
+          "short ash plume",
+          "falling cinders"
+        ]
+      },
+      "frost": {
+        "e": [
+          "blue frost trail disintegrating",
+          "powder wake shedding ice crystals"
+        ],
+        "c": [
+          "snow skid trail",
+          "icy turn spray"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T16:41:13.577Z",
+    "src": "3bbcb50a3aa5d9726822f271233c0caf9f9dc6c75c9f2d51fa14eeda0c7ea86c"
+  }
 }
