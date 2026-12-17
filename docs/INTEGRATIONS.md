@@ -226,7 +226,8 @@ the parameters and their ranges, and `node tools/render.mjs <id> --takes 12` sho
 Pass `level` to `play` or `cue`, or call `handle.style({ level: charge })`. The nearest finite value wins and
 is clamped to 0..1. It multiplies the combined `intensity` by `0.25 + 0.75 * level` before the usual 0.25..3
 clamp. With intensity 1, levels 0, 0.5 and 1 give 0.25, 0.625 and 1. Zero is weak, not invisible; use `opacity: 0`
-to hide a play. As with intensity, changing level rebuilds layers and restarts simulations at the current age.
+to hide a play. You can drive level every frame. Simulations keep their state and read the new strength from
+`io.intensity`. Layers that used `fx.intensity` at build time are rebuilt to update their sizes and counts.
 
 `level` only controls intensity. A reactive input can be a trigger, a signed position or a request to keep
 animating automatically. Even a default of 0 can mean “not triggered”. Use `handle.set(name, value)` for those
@@ -239,7 +240,8 @@ clears, a shield that reddens as it weakens. Each option given replaces the one 
 rest stay; `params` merge by name, and `parts` part by part and option by option.
 
 - Options read when a frame is drawn change it at once: `opacity`, `light`, `scale`, `stretch`, `mirror`, `spin`,
-  `order`, `shake`, `zoom`, `hitstop`, `volume`, `pitch`, `sounds`, `clip` and `speed`.
+  `order`, `shake`, `zoom`, `hitstop`, `volume`, `pitch`, `sounds`, `clip` and `speed`. `level` is live unless the
+  effect built its layers from intensity, as described above.
 - The others rebuild its layers, and it goes on from the moment it is at, drawn as if it had always had the new
   style. Ramp forces and sizes a little each frame rather than all at once, or the change shows as a jump.
 - A sim goes on from where it is, unless `density`, `intensity`, `params`, a `variant`, `reduced`, or a part's

@@ -242,7 +242,7 @@ export function restyled<T extends Styling>(own: T, changes: Styling): T {
 
 /** Options that are read as the effect is drawn or as its events are sent: changing them needs no rebuild of its layers. */
 const LIVE: ReadonlySet<string> = new Set([
-  'opacity', 'light', 'scale', 'stretch', 'mirror', 'spin', 'order', 'shake', 'zoom', 'hitstop', 'volume', 'pitch', 'sounds', 'clip', 'speed', 'delay',
+  'level', 'opacity', 'light', 'scale', 'stretch', 'mirror', 'spin', 'order', 'shake', 'zoom', 'hitstop', 'volume', 'pitch', 'sounds', 'clip', 'speed', 'delay',
 ]);
 
 /** Whether handle.style(changes) must build the effect's layers again. `floor`: the play has a floor, whose height follows its scale. */
@@ -259,7 +259,7 @@ export function needsBuild(changes: Styling, floor: boolean): boolean {
  * part's density, speed or delay, or a part switched on or off) starts it again instead, replayed to this moment.
  */
 export function keepsSims(changes: Styling): boolean {
-  if ('density' in changes || 'intensity' in changes || 'level' in changes || 'params' in changes || 'variant' in changes || 'vary' in changes || 'reduced' in changes) return false;
+  if ('density' in changes || 'intensity' in changes || 'params' in changes || 'variant' in changes || 'vary' in changes || 'reduced' in changes) return false;
   // Objects switched on or off switch parts on or off.
   if ('objects' in changes) return false;
   for (const part of Object.values(changes.parts ?? {})) {

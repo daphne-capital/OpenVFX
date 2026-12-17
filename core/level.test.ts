@@ -84,3 +84,39 @@ for (const [def, inputs] of [[trap, ['triggered']], [recall, ['progress']], [lea
     assert.notDeepEqual(plain(0.8), forced(0.8), 'the controls affect the frame');
   });
 }
+
+for (const baked of [false, true]) {
+  test(`driving level keeps a minute of sim state (${baked ? 'built size' : 'live reads'})`, () => {
+    let builds = 0; let inits = 0; let steps = 0; let lastStep = 0;
+    let drawn: number[] = [];
+    const def: EffectDef = { ...recall, build(fx) {
+      builds++;
+      const size = baked ? fx.intensity : undefined;
+      fx.sim({
+        init() { inits++; return 0; },
+        step(_s, _dt, _t, _rng, io) { steps++; lastStep = io.intensity; },
+        draw(_s, _pen, _t, io) { drawn = [size ?? fx.intensity, fx.intensity, io.intensity]; },
+      });
+    } };
+    const vfx = createVfx({ theme: neon, effects: [def] });
+    const h = vfx.play(def, { intensity: 2 });
+    vfx.update(60);
+    vfx.frame();
+    assert.equal(steps, 3600);
+    for (let i = 0; i < 60; i++) {
+      const level = i / 60;
+      h.style({ level });
+      vfx.update(1 / 60);
+      vfx.frame();
+      const intensity = 2 * (0.25 + 0.75 * level);
+      assert.deepEqual(drawn, [intensity, intensity, intensity]);
+      assert.equal(lastStep, intensity);
+      assert.equal(inits, 1);
+      assert.equal(steps, 3601 + i);
+    }
+    if (!baked) assert.equal(builds, 1);
+    h.style({ intensity: 1 });
+    vfx.frame();
+    assert.equal(inits, 2, 'ordinary intensity restyles still reset a sim');
+  });
+}

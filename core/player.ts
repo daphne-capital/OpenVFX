@@ -30,6 +30,7 @@ const PATH_CAP = 512;
 type Pieces = (Styling | undefined)[];
 /** An effect built under one style: what a restyle replaces in one go. */
 interface Built {
+  liveStrength: Builder['strength'] | null;
   look: Look; reduced: boolean; art: Art | null; layers: Layer[]; timed: Timed[];
   motion: ((age: number) => Vec2) | null; grounded: boolean; flashClocks: readonly FlashClock[];
 }
@@ -40,6 +41,7 @@ class Inst implements Run, Handle {
   look!: Look;
   readonly seed: number;
   intensity = 1;
+  private liveStrength: Builder['strength'] | null = null;
   layers: Layer[] = [];
   timed: Timed[] = [];
   readonly inputs = new Map<string, number>();
@@ -151,6 +153,7 @@ class Inst implements Run, Handle {
   /** Take up what a style says that is read as the effect is drawn: no layer has to be built again for these. */
   private dress(st: Style): void {
     this.st = st;
+    this.intensity = st.intensity;
     this.opacity = st.opacity;
     this.lightGain = st.light;
     this.order = st.order;
@@ -179,13 +182,15 @@ class Inst implements Run, Handle {
     if (reduced && def.reduced) def.reduced(b);
     else def.build(b);
     return {
+      // A build that read intensity may have baked it into sizes or counts. Otherwise only live reads need updating.
+      liveStrength: b.strength.read ? null : b.strength,
       look, reduced, art, layers: b.layers, timed: b.timed, motion: b.motionFn,
       grounded: b.uses.some((u) => u.ground === true), flashClocks: b.flashClocks,
     };
   }
 
   private adopt(b: Built): void {
-    this.look = b.look; this.reduced = b.reduced; this.art = b.art; this.intensity = this.st.intensity;
+    this.look = b.look; this.reduced = b.reduced; this.art = b.art; this.liveStrength = b.liveStrength;
     this.layers = b.layers; this.timed = b.timed; this.motion = b.motion; this.grounded = b.grounded; this.flashClocks = b.flashClocks;
   }
 
@@ -206,7 +211,8 @@ class Inst implements Run, Handle {
     const st = resolveStyle(this.def, [...this.pieces.slice(0, last), next], warn);
     checkParams(this.def, [changes], warn);
     let built: Built | null = null;
-    if (needsBuild(changes, st.floor !== null || this.st.floor !== null)) {
+    const resize = 'level' in changes && !this.liveStrength && st.intensity !== this.intensity;
+    if (resize || needsBuild(changes, st.floor !== null || this.st.floor !== null)) {
       try {
         built = this.assemble(st);
       } catch (error) {
@@ -234,6 +240,7 @@ class Inst implements Run, Handle {
       this.adopt(built);
       if (this.flashClocks.length > 0) sys.limiter.catchUp(this);
     }
+    if (this.liveStrength) this.liveStrength.value = st.intensity;
     // Silenced: a looping sound it has started is ended.
     if (st.volume <= 0) this.endLoops();
   }
