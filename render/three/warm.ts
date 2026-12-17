@@ -35,9 +35,38 @@ export function createWarmup(THREE: Pick<typeof T, 'Group'>, meshes: Meshes) {
     if (building !== 0) return;
     for (const material of retired) material.dispose();
     retired.length = 0;
+    if (disposed) {
+      for (const entry of watches.values()) entry.remove();
+      watches.clear();
+    }
   };
   /** For each WebGLRenderer, the ways of drawing that the plan has been built for: see wayOf. */
   const builtFor = new WeakMap<T.WebGLRenderer, Set<string>>();
+  // A restored renderer has the same identity but none of its programs. Stop waiting for the old context
+  // (compileAsync may never settle), and let the first draw after restoration discover the new one.
+  const watches = new Map<T.WebGLRenderer, { pending: Set<() => void>; remove(): void }>();
+  const watch = (r: T.WebGLRenderer) => {
+    const existing = watches.get(r);
+    if (existing) return existing;
+    const pending = new Set<() => void>();
+    const lost = (): void => {
+      builtFor.delete(r);
+      for (const cancel of pending) cancel();
+    };
+    const restored = (): void => {
+      builtFor.delete(r);
+      if (!disposed) meshes.queueAll();
+    };
+    const canvas = r.domElement;
+    canvas?.addEventListener('webglcontextlost', lost);
+    canvas?.addEventListener('webglcontextrestored', restored);
+    const entry = { pending, remove() {
+      canvas?.removeEventListener('webglcontextlost', lost);
+      canvas?.removeEventListener('webglcontextrestored', restored);
+    } };
+    watches.set(r, entry);
+    return entry;
+  };
   /** What the last build was done with, for a warm-up that is given no renderer of its own. */
   let last: Required<WarmOn> | null = null;
   /** Builds under way. No first draw is asked for meanwhile: it would wait for the build. */
@@ -50,8 +79,15 @@ export function createWarmup(THREE: Pick<typeof T, 'Group'>, meshes: Meshes) {
   const wayOf = (to: T.WebGLRenderTarget | null): string =>
     (to ? ((to as { isXRRenderTarget?: boolean }).isXRRenderTarget === true ? 'xr' : 'target') : 'screen');
 
-  /** Have three build a program for every mesh there is, as `webgl` draws them into `to`. Resolves false if it could not. */
-  const build = (webgl: T.WebGLRenderer, camera: T.Camera, to: T.WebGLRenderTarget | null): Promise<boolean> => {
+  /** Have three build the plan as it draws into `to`. A lost context is not a shader failure. */
+  const build = (webgl: T.WebGLRenderer, camera: T.Camera, to: T.WebGLRenderTarget | null): Promise<boolean | 'lost'> => {
+    const { pending } = watch(webgl);
+    if (webgl.getContext?.().isContextLost()) return Promise.resolve('lost');
+    let cancel: () => void;
+    const lost = new Promise<'lost'>((resolve) => {
+      cancel = () => resolve('lost');
+      pending.add(cancel);
+    });
     let ways = builtFor.get(webgl);
     if (!ways) {
       ways = new Set();
@@ -91,10 +127,11 @@ export function createWarmup(THREE: Pick<typeof T, 'Group'>, meshes: Meshes) {
       // A lost context, or a renderer that is not three's WebGLRenderer: the programs are built as they are drawn.
       compiling = Promise.reject(error);
     }
-    return compiling.then(() => true, (error: unknown) => {
+    return Promise.race([lost, compiling.then(() => true, (error: unknown) => {
       console.warn(`OpenVFX: three could not build the effects' programs ahead of time: ${error instanceof Error ? error.message : String(error)}`);
       return false;
-    }).finally(() => {
+    })]).finally(() => {
+      pending.delete(cancel);
       building -= 1;
       release();
     });
@@ -113,7 +150,7 @@ export function createWarmup(THREE: Pick<typeof T, 'Group'>, meshes: Meshes) {
       scheduled -= 1;
       if (disposed) return;
       void build(r, camera, to).then((ok) => {
-        if (ok && !disposed) meshes.queueAll();
+        if (ok === true && !disposed) meshes.queueAll();
       });
     }, 0);
   };
@@ -181,7 +218,8 @@ export function createWarmup(THREE: Pick<typeof T, 'Group'>, meshes: Meshes) {
         report.parallel = (use.webgl.extensions as { has?: (name: string) => boolean } | undefined)?.has?.('KHR_parallel_shader_compile') === true;
         const to = use.target === undefined ? use.webgl.getRenderTarget() : use.target;
         void build(use.webgl, use.camera, to).then((ok) => {
-          if (ok) {
+          if (ok === 'lost') report.lost = true;
+          else if (ok) {
             report.built = mine.length;
             // The build went through every mesh, so every program asked for so far is due a first draw this way.
             if (!disposed) meshes.queueAll();
