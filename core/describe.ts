@@ -6,7 +6,7 @@ import { programKey } from './glsl.ts';
 import type { ProgramBlend, ProgramUse } from './glsl.ts';
 import { Builder } from './layers.ts';
 import type { LayerUse } from './layers.ts';
-import { profileOptions } from './profile.ts';
+import { profileFallback, profileOptions } from './profile.ts';
 import { resolveIntensity, resolveLook, resolveParams, resolveStyle } from './resolve.ts';
 import { partLook, slotsOf, styledLook, styledTheme } from './style.ts';
 import type { PartMods, Style } from './style.ts';
@@ -119,7 +119,7 @@ export interface WarmOptions {
 
 /** The part of a game's options that decides which programs its effects can need. */
 export type ProgramSource = Pick<VfxOptions, 'theme' | 'effects'>
-  & Partial<Pick<VfxOptions, 'element' | 'styles' | 'events' | 'combos' | 'backdrop' | 'sceneImage' | 'profile' | 'gravity'>>;
+  & Partial<Pick<VfxOptions, 'element' | 'styles' | 'events' | 'combos' | 'backdrop' | 'sceneImage' | 'profile' | 'gravity' | 'density'>>;
 
 /** A Builder that also keeps the program each layer it is given is drawn with. Nothing it builds is ever drawn. */
 class Probe extends Builder {
@@ -255,15 +255,24 @@ function programsUnder(game: ProgramSource, def: EffectDef, seen: readonly (Styl
   for (const trial of trials) {
     const st = resolveStyle(def, trial.styles, () => {}, game);
     const reduced = trial.reduced === true || st.reduced;
-    const b = new Probe({
+    const options: ConstructorParameters<typeof Builder>[0] = {
       def, look: lookUnder(game, def, st, looks), params: resolveParams(def, trial.params ? ends(def, trial.params) : st.params),
       intensity: trial.intensity === undefined ? st.intensity : resolveIntensity(trial.intensity), text: trial.bare ? '' : '1', seed: 1,
       density: 1, reduced, inputs: new Map(), aim: { target: trial.bare ? null : [1, 0] }, parts: st.parts, flash: st.flash,
       particleSize: st.particleSize,
-    }, game.sceneImage === true);
+    };
+    let b = new Probe(options, game.sceneImage === true);
     try {
       if (reduced && def.reduced) def.reduced(b);
       else def.build(b);
+      if (st.profileHidden) {
+        const fallback = profileFallback(def, st, b.uses, (game.density ?? 1) * st.density, reduced);
+        if (fallback) {
+          b = new Probe({ ...options, parts: fallback.parts }, game.sceneImage === true);
+          if (reduced && def.reduced) def.reduced(b);
+          else def.build(b);
+        }
+      }
     } catch {
       // What it declared before it threw still counts.
     }

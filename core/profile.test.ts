@@ -4,7 +4,11 @@ import blast from '../effects/explosion/blast.ts';
 import anvil from '../effects/impact/anvil-sparks.ts';
 import crumbs from '../effects/impact/bouncing-crumbs.ts';
 import hit from '../effects/impact/hit-spark.ts';
+import direction from '../effects/screen/damage-direction.ts';
+import health from '../effects/screen/low-health.ts';
 import column from '../effects/smoke/column.ts';
+import warning from '../effects/ui/map-warning-ring.ts';
+import progress from '../effects/ui/progress-icon.ts';
 import { fire } from '../elements/index.ts';
 import { neon } from '../themes/neon.ts';
 import { programsOf } from './describe.ts';
@@ -20,6 +24,14 @@ const plain: EffectDef = { ...hit, roles: undefined };
 const hide = { burst: { off: true }, ring: { off: true } };
 const top = { view: 'top' } as const;
 const real = { look: 'real' } as const;
+const noCues = { ...real, hideCues: true } as const;
+const warnings: EffectDef[] = [
+  { ...progress, roles: { well: 'cue', fill: 'cue', rim: 'cue', check: 'cue' } },
+  { ...health, roles: { vignette: 'cue', veins: 'cue', pulseRim: 'cue' } },
+  { ...warning, roles: { rim: 'cue', lining: 'cue', echo: 'cue' } },
+  { ...direction, roles: { wedge: 'cue', rim: 'cue', notch: 'cue' } },
+];
+const impact: EffectDef = { ...hit, roles: { burst: 'cue', ring: 'cue', sparks: 'physical', embers: 'physical', light: 'light' } };
 
 function draw(def: EffectDef, game: Partial<VfxOptions> = {}, play: PlayOptions = {}, t = 0.08, view?: View) {
   const vfx = createVfx({ theme: neon, effects: [def], lights: true, ...game });
@@ -44,8 +56,42 @@ test('no profile, an empty profile and the conventional defaults draw the same f
   assert.ok(base.lights.length && base.markCount);
 });
 
+test('small, tiny and real keep gameplay cues, including effects made entirely of cues', () => {
+  for (const profile of [{ size: 'small' }, { size: 'tiny' }, real] as const) {
+    for (const def of warnings) {
+      const frame = draw(def, { profile }, {}, 0.4).frame;
+      const base = draw(def, {}, {}, 0.4).frame;
+      assert.ok(base.items.length > 0, def.id);
+      assert.deepEqual(frame.items.map(i => i.kind), base.items.map(i => i.kind), def.id);
+    }
+    assert.deepEqual(shapes(draw(impact, { profile }).frame), ['burst', 'ring']);
+  }
+  assert.deepEqual(shapes(draw(impact, { profile: { hideCues: true } }).frame), []);
+  assert.deepEqual(shapes(draw(impact, { profile: noCues }, { parts: { ring: { off: false } } }).frame), ['ring']);
+});
+
+test('profile switches cannot remove the last visible part, even when cues are explicitly hidden', () => {
+  for (const def of warnings) {
+    assert.ok(draw(def, { profile: noCues }, {}, 0.4).frame.items.length > 0, def.id);
+  }
+  const ornaments: EffectDef = { ...warning, roles: { rim: 'ornament', lining: 'ornament', echo: 'ornament' } };
+  assert.ok(draw(ornaments, { profile: real }, {}, 0.4).frame.items.length > 0);
+  const mixed: EffectDef = { ...warning, roles: { rim: 'ornament', lining: 'cue', echo: 'physical' } };
+  for (const play of [{ params: { embers: 0 }, parts: { sparks: { off: true } } }, { density: 0 }]) {
+    const frame = draw(impact, { profile: noCues }, play).frame;
+    assert.equal(frame.markCount, 0);
+    assert.deepEqual(shapes(frame), ['burst', 'ring']);
+  }
+  const play = { parts: { echo: { off: true } } };
+  assert.deepEqual(draw(mixed, { profile: noCues }, play, 0.4).frame,
+    draw(mixed, {}, { saturation: 0.85, parts: { ...play.parts, rim: { off: true } } }, 0.4).frame);
+});
+
 test('real is equivalent to a named part restyle, preserves lights and matter, and skips untagged definitions', () => {
-  const { frame } = draw(tagged, { profile: real });
+  const withCue = draw(tagged, { profile: real }).frame;
+  assert.deepEqual(shapes(withCue), ['ring']);
+  assert.deepEqual(withCue, draw(tagged, {}, { parts: { burst: { off: true } }, saturation: 0.85 }).frame);
+  const { frame } = draw(tagged, { profile: noCues });
   assert.deepEqual(frame, draw(tagged, {}, { parts: hide, saturation: 0.85 }).frame);
   assert.deepEqual(shapes(frame), []);
   assert.equal(frame.lights.length, 1);
@@ -55,14 +101,14 @@ test('real is equivalent to a named part restyle, preserves lights and matter, a
 
 test('an explicit style, a binding, a play and a live restyle can replace profile defaults, including with 1', () => {
   const styles = Object.freeze({ '*': { saturation: 1, parts: { ring: { off: false } } }, [tagged.id]: { gravity: 1 } });
-  const vfx = createVfx({ theme: neon, effects: [], lights: true, profile: { ...top, ...real }, styles,
+  const vfx = createVfx({ theme: neon, effects: [], lights: true, profile: { ...top, ...noCues }, styles,
     events: { blow: { effect: tagged.id, parts: { burst: { off: false } } } } });
   vfx.add(tagged);
   const handle = vfx.cue('blow', { seed: 7 });
   vfx.setTime(0.08);
   assert.deepEqual(vfx.frame(), draw(tagged).frame);
   assert.equal(vfx.options.styles, styles);
-  const play = draw(tagged, { profile: { ...top, ...real } }, { gravity: 1, saturation: 1 });
+  const play = draw(tagged, { profile: { ...top, ...noCues } }, { gravity: 1, saturation: 1 });
   assert.deepEqual(play.frame, draw(tagged, {}, { parts: hide }).frame);
   play.handle.style({ parts: { ring: { off: false } } });
   assert.deepEqual(shapes(play.vfx.frame()), ['ring']);
@@ -73,9 +119,13 @@ test('an explicit style, a binding, a play and a live restyle can replace profil
 });
 
 test('warm-up follows profile part switches and the styles that override them', () => {
-  const game = { theme: neon, effects: [tagged], profile: real };
+  const game = { theme: neon, effects: [tagged], profile: noCues };
   const programs = (options: VfxOptions) => [...programsOf(options)].map(p => p.shape?.name ?? p.kind);
+  assert.deepEqual(programs({ ...game, profile: real }), ['ring', 'marks']);
   assert.deepEqual(programs(game), ['marks']);
+  // The chip variant switches the ring off explicitly, leaving the burst as its only fallback.
+  assert.deepEqual(programs({ ...game, density: 0 }), ['ring', 'marks', 'burst']);
+  assert.deepEqual(programs({ ...game, effects: [impact], density: 0 }), ['burst', 'ring', 'marks']);
   assert.deepEqual(programs({ ...game, styles: { '*': { parts: { ring: { off: false } } } } }), ['ring', 'marks']);
 });
 
@@ -84,11 +134,13 @@ test('size and quality multiply the global budget without changing the unit; sma
     assert.equal(sizeClass(pixels), size);
     for (const [quality, factor] of [['low', 0.5], ['mid', 0.75], ['high', 1]] as const) {
       const density = detail * factor;
-      const expected = draw(tagged, { density, unit: 48 }, detail < 1 ? { parts: hide } : {}).frame;
+      const expected = draw(tagged, { density, unit: 48 }, size === 'tiny' ? { parts: { burst: { off: true } } } : {}).frame;
+      const hidden = draw(tagged, { density, unit: 48 }, { parts: hide, saturation: 0.85 }).frame;
       for (const value of [size, pixels]) {
         const { vfx, frame } = draw(tagged, { unit: 48, profile: { size: value, quality } });
         assert.equal(vfx.options.density, density);
         assert.deepEqual(frame, expected);
+        assert.deepEqual(draw(tagged, { unit: 48, profile: { ...noCues, size: value, quality } }).frame, hidden);
       }
     }
   }

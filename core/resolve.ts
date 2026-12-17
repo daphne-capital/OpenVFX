@@ -105,7 +105,11 @@ export function resolveStyle(def: EffectDef, styles: readonly (Styling | undefin
   if (off) list.push(off);
   if (game && (game.profile || game.gravity !== undefined)) {
     const defaults = profileStyle(game, def, list);
-    if (defaults) list.unshift(defaults);
+    if (defaults) {
+      const style = mergeStyles([defaults, ...list]);
+      if (defaults.parts) style.profileHidden = defaults.parts;
+      return style;
+    }
   }
   return mergeStyles(list);
 }

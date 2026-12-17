@@ -131,11 +131,14 @@ All fields of `Profile` (`core/context.ts`) are optional. `core/profile.ts` maps
 - `view: 'iso'` halves the vertical span of 2D ground layers (`groundSquash: 0.5`) without flattening upright
   layers. `'3d'` leaves projection to the host: `fx.frame(view)` takes the camera's `right`, `up` and `normal`
   and the ground's `groundX`, `groundY` and `groundN`. It does not create a camera or change gravity.
-- `look: 'game'` leaves the art alone. `'real'` sets `saturation: 0.85` and turns off parts marked `cue` or
-  `ornament` in the effect's `roles`. A definition without roles keeps its original colours and parts.
+- `look: 'game'` leaves the art alone. `'real'` sets `saturation: 0.85` and hides parts marked `ornament` in
+  the effect's `roles`. A definition without roles keeps its original colours and parts.
+- Gameplay cues such as warnings, telegraphs and damage indicators stay on by default at every size and look.
+  Set `profile.hideCues: true` to hide parts marked `cue`. If the profile would leave no drawable layer, the
+  player keeps the remaining cues, or ornaments if there are no cues. Explicit part switches still win.
 - `size` describes pixels per effect unit, not a change to `unit` or `scale`. Below 12 is `'tiny'`, 12 to under
   32 is `'small'`, 32 to under 80 is `'normal'`, 80 to under 160 is `'large'`, and 160 or more is `'huge'`.
-  Tiny and small hide cues and ornaments and use half and three quarters of the particles respectively. Other
+  Tiny hides ornaments and uses half the particles. Small uses three quarters and keeps every part. Other
   sizes leave detail alone. `quality` multiplies that budget: `'low'` by 0.5, `'mid'` by 0.75, `'high'` by 1.
   The example uses 0.75 × 0.75 = 0.5625 of the normal particle density.
 - `backdrop: 'dark'` or `'light'` selects the player's backdrop. `'auto'` leaves the default (`'dark'`) in place

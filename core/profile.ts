@@ -1,6 +1,8 @@
 // Defaults for a game, not another layer of multipliers. Resolve the camera and particle budget once, and the
 // named parts at play time: a game may pass a definition directly, install it later, or restyle a running play.
 import type { Profile, SizeClass } from './context.ts';
+import type { LayerUse } from './layers.ts';
+import type { Style } from './style.ts';
 import type { EffectDef, PartStyle, Styling, VfxOptions } from './types.ts';
 
 /** On-screen pixels per effect unit, independent of the host's world units and the scale of a particular play. */
@@ -39,17 +41,44 @@ export function profileStyle(game: VfxOptions, def: EffectDef, styles: readonly 
   let defaults: Styling | undefined;
   if (Number.isFinite(gravity) && !styles.some(s => Number.isFinite(s?.gravity))) defaults = { gravity };
   if (!profile || !def.roles) return defaults;
-  const size = sizeClass(profile.size);
-  if (profile.look !== 'real' && size !== 'tiny' && size !== 'small') return defaults;
+  const hideOrnaments = profile.look === 'real' || sizeClass(profile.size) === 'tiny';
+  if (!hideOrnaments && !profile.hideCues) return defaults;
   const roles = Object.entries(def.roles);
   if (!roles.length) return defaults;
   if (profile.look === 'real' && !styles.some(s => Number.isFinite(s?.saturation))) (defaults ??= {}).saturation = 0.85;
+
   const parts: Record<string, PartStyle> = Object.create(null);
   for (const [name, role] of roles) {
-    if (role === 'cue' || role === 'ornament') {
-      parts[name] = { off: true };
-      (defaults ??= {}).parts = parts;
-    }
+    if (!(role === 'ornament' && hideOrnaments || role === 'cue' && profile.hideCues)) continue;
+    // A game switch (including a variant or objects: false) is never ours to undo.
+    if (styles.some(s => typeof s?.parts?.[name]?.off === 'boolean')) continue;
+    parts[name] = { off: true };
+    (defaults ??= {}).parts = parts;
   }
   return defaults;
+}
+
+/** Some parts in a role map may not exist in this build. If only hidden layers can draw, rebuild with the
+ * cues restored, or the ornaments if there are no cues. Tied parts may be different phases of one signal. */
+export function profileFallback(def: EffectDef, st: Style, uses: readonly LayerUse[], density: number, reduced: boolean): Style | undefined {
+  if (!st.profileHidden || !st.parts) return;
+  const restore: string[] = [];
+  let cue = false;
+  for (const use of uses) {
+    if (use.kind === 'light' || use.empty || (use.flash && !st.flash) || (reduced && (use.flash || use.warp))) continue;
+    const name = use.name;
+    const part = name === undefined ? undefined : st.parts[name];
+    if (part?.opacity === 0 || part?.size === 0) continue;
+    if ((use.kind === 'sprites' || use.kind === 'sim') && (!density || part?.density === 0)) continue;
+    if (!part?.off || name === undefined) return;
+    if (!Object.hasOwn(st.profileHidden, name)) continue;
+    if (def.roles?.[name] === 'cue') cue = true;
+    restore.push(name);
+  }
+  if (!restore.length) return;
+  const parts = { ...st.parts };
+  for (const name of restore) {
+    if (!cue || def.roles?.[name] === 'cue') parts[name] = { ...parts[name]!, off: false };
+  }
+  return { ...st, parts, profileHidden: undefined };
 }

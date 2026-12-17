@@ -58,8 +58,8 @@ a chain) in `core/options.ts`. Give them in three places:
 - for the whole game: in `styles`, by effect id or `'*'` for every effect.
 
 For game-wide defaults, give `createVfx` a [game profile](ARCHITECTURE.md#game-profile). For example,
-`profile: { view: 'top', size: 'small', quality: 'mid' }` spreads rising particles across the map, hides small
-decorative details where the effect identifies them, and reduces particle counts. Explicit options win.
+`profile: { view: 'top', size: 'small', quality: 'mid' }` spreads rising particles across the map and reduces
+particle counts without hiding gameplay cues. Explicit options win.
 
 `events` and `styles` go in the options of `createVfx`, or of the host, which takes the same options. Where several
 apply, they combine in this order, the nearest last: `'*'`, the effect's style, the event's binding, the `shared`

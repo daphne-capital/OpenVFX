@@ -20,6 +20,8 @@ export interface Profile {
   view?: ViewKind;
   /** Default 'game'. */
   look?: LookKind;
+  /** Ask to hide gameplay cues where other parts can carry the effect. Default false. */
+  hideCues?: boolean;
   /** A class, or the on-screen pixels one effect unit spans. Default 'normal'. */
   size?: SizeClass | number;
   /** What effects play over. 'auto' measures it where the host can see the scene. Default: the player's backdrop. */

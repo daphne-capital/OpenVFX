@@ -9,7 +9,7 @@ import { Frame, Place } from './frame.ts';
 import type { Art, ClipArea } from './frame.ts';
 import type { FlashClock, Layer, Run, Timed } from './layers.ts';
 import { Builder } from './layers.ts';
-import { profileOptions } from './profile.ts';
+import { profileFallback, profileOptions } from './profile.ts';
 import { checkParams, clipArea, dot, finite, floorIn, isElement, keepsSims, needsBuild, notElement, resolveLook, resolveParams, resolveStyle, restyled, sharedChain, view2d } from './resolve.ts';
 import { hash } from './rng.ts';
 import { styledLook, styledTheme } from './style.ts';
@@ -178,6 +178,10 @@ class Inst implements Run, Handle {
     });
     if (reduced && def.reduced) def.reduced(b);
     else def.build(b);
+    if (st.profileHidden) {
+      const fallback = profileFallback(def, st, b.uses, this.grain * st.density, reduced);
+      if (fallback) return this.assemble(fallback);
+    }
     return {
       look, reduced, art, layers: b.layers, timed: b.timed, motion: b.motionFn,
       grounded: b.uses.some((u) => u.ground === true), flashClocks: b.flashClocks,
