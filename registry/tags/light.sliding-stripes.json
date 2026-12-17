@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "light.sliding-stripes",
+  "search": {
+    "variants": {
+      "shirtLight": {
+        "e": [
+          "widening light stripe clothes",
+          "sunlight widening across shirt"
+        ],
+        "c": [
+          "fabric light sweep"
+        ]
+      },
+      "greenSmear": {
+        "e": [
+          "green light stripe smearing",
+          "smeared green light band"
+        ],
+        "c": [
+          "emerald light trail"
+        ]
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.rock-cycle",
   "src": {
-    "effects/earth/rock-cycle.ts": "5e3e94b9d3a060ea39a2e1b0b34eb6f8b07a8f65a2aea31f10aec61b667fbc36"
+    "effects/earth/rock-cycle.ts": "587fa8999b2742f266a8519b4a2541e4c05df233bc5f480d630ff294c0c91a00"
   },
   "kind": "grains",
   "kind2": "rings",
@@ -147,6 +147,17 @@
           "falling sugar crystal dust",
           "bright white sparkling specks",
           "fine salt sprinkle sparkle"
+        ]
+      },
+      "dustVeil": {
+        "e": [
+          "falling grain dust veil",
+          "fine dust falling",
+          "golden grain curtain"
+        ],
+        "c": [
+          "grain elevator dust",
+          "wheat dust settling"
         ]
       }
     },

@@ -348,6 +348,20 @@ export default defineEffect({
         siftedDust: { size: 1.05, offset: [0, -1.2], speed: 0.8 },
       },
     },
+    charcoalRune: {
+      about: 'A dark rune appears in a smudge of charcoal rubbed across warm wooden floorboards.',
+      colors: ['#34251e', '#614436', '#120e10'],
+      glow: 0,
+      params: { dustFineness: 0.55, settleSpeed: 1.55, floorRadius: 2, sigilGlow: 1.25, rakeSweep: 0, dustCount: 18, hazeCount: 16 },
+      parts: {
+        floorBoards: { colors: ['#ffc17c', '#e7a261', '#ffd494'], brightness: 1.08 },
+        dustFilm: { brightness: 0.08 },
+        dustHaze: { size: 1.9, stretch: [1.45, 0.8], offset: [0, -0.95] },
+        siftedDust: { size: 0.75, offset: [0, -1.45], brightness: 0.25 },
+        sigilArcs: { off: true },
+        light: { off: true },
+      },
+    },
     sweetPowderHaze: {
       about: 'A drifting veil of sweet powdered sugar: soft pastel cream-and-rose powder haze and fine sparkling grains falling gently through the air.',
       colors: ['#ffe0ec', '#f8cfb4', '#fff4d6'],

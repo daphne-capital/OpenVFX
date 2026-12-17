@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "weather.sunlit-clouds",
+  "search": {
+    "variants": {
+      "opposingBands": {
+        "e": [
+          "opposing cloud bands drifting",
+          "clouds drifting opposite ways"
+        ],
+        "c": [
+          "two layers of moving clouds"
+        ]
+      }
+    }
+  }
+}

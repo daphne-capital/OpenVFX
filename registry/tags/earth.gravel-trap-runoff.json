@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.gravel-trap-runoff",
   "src": {
-    "effects/earth/gravel-trap-runoff.ts": "185a58c0e9fa5fe374a1d4c6c1d7b7a880bab9646eeb6abb29c2d24e4e07a79b"
+    "effects/earth/gravel-trap-runoff.ts": "7afe9d9694fdab4146563e9f1378201e55f612af8b8a1128460236cf0aef7d3d"
   },
   "kind": "spray",
   "kind2": null,
@@ -116,6 +116,17 @@
         "c": [
           "white gravel haze",
           "dry twilight dust"
+        ]
+      },
+      "railSand": {
+        "e": [
+          "grit burst onto rail",
+          "locomotive sanding jet",
+          "sand under driving wheel"
+        ],
+        "c": [
+          "traction sand spray",
+          "wheel rail grit"
         ]
       }
     },

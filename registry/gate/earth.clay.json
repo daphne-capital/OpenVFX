@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/clay.ts": "8e2ef28cd6086b526ed95527187a3676cd17393a778dff7c4cfc8ae151a6fca5",
+    "effects/earth/clay.ts": "21423439167ae4327566a247be928e997a1c145d19b885f14556e423eed596eb",
     "shapes/earth-clay.ts": "0cb07c2df280fcd9332c9ed99249ed0e8299fdc6b5d533a05bc540e8ee6caa90"
   },
   "core": "6c72e12c8",
@@ -35,6 +35,7 @@
       "deep",
       "petite",
       "glowStamp",
+      "dustyStamp",
       "flourHandprint"
     ],
     "variantReach": {
@@ -43,6 +44,7 @@
       "deep": 4.2,
       "petite": 2.55,
       "glowStamp": 3.3,
+      "dustyStamp": 3.45,
       "flourHandprint": 4.343
     },
     "closest": {

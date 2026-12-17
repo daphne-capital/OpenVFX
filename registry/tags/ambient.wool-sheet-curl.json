@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.wool-sheet-curl",
+  "search": {
+    "variants": {
+      "softGleam": {
+        "e": [
+          "soft gleam along wool curls",
+          "sheen across curled fleece"
+        ],
+        "c": [
+          "light on knitted blanket"
+        ]
+      }
+    }
+  }
+}

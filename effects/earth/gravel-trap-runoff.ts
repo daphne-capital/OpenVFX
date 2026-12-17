@@ -252,6 +252,8 @@ export default defineEffect({
   id: 'earth.gravel-trap-runoff',
   title: 'Gravel Trap Run-Off',
   category: 'earth',
+  kind: 'spray',
+  objects: ['rutBed'],
   source: 'gravel-trap-runoff/gravel-trap-stone-spray',
   use: 'Wheels bite into a motorsport gravel trap, throwing a fan of crushed stones, skidding wakes and grit dust forward along +x before dropping and settling. Place at the wheel contact point.',
   find: {
@@ -294,6 +296,22 @@ export default defineEffect({
       colors: ['#ff4757', '#78202c', '#ffd32a', '#ffffff'],
       speed: 1.35,
       params: { sprayArc: 0.35, stoneSize: 0.72, throwReach: 3.0, gritSparks: 26 },
+    },
+    railSand: {
+      about: 'A low burst of sandy grit scatters forward from the wheel–rail contact point.',
+      colors: ['#e5b968', '#966032', '#f9d998', '#fff4d8'],
+      speed: 1.2,
+      glow: 0.16,
+      shake: 0,
+      density: 1.5,
+      params: {
+        stoneCount: 56, stoneSize: 0.8, sprayArc: 0.25, settleSpeed: 1.35,
+        throwReach: 2.65, rutSize: 0.65, gritSparks: 0, dustCount: 12,
+      },
+      parts: {
+        rutBed: { off: true }, roostWave: { off: true }, skidTrails: { off: true }, light: { off: true },
+        dustCloud: { size: 0.68, colors: ['#b78a5e', '#ddba88'] },
+      },
     },
     duskChalk: {
       about: 'A dry pale limestone trap at dusk: slow wide lavender-amber dust veil lingering high with no ground rut decal.',

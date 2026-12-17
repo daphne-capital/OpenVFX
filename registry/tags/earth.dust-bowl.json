@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.dust-bowl",
   "src": {
-    "effects/earth/dust-bowl.ts": "1bd7fc7defda7315b37c64318c23b890b69ac9ca588102d9813ff9797b9d67d3"
+    "effects/earth/dust-bowl.ts": "f870c0da7ec6b289949b8f3080a36ed69d2c317046d067e127d69eab70ee6fb0"
   },
   "kind": "fog",
   "kind2": "wash",
@@ -142,6 +142,17 @@
         "c": [
           "haze rolling away",
           "pale blue mist wall"
+        ]
+      },
+      "rotorWash": {
+        "e": [
+          "soil dust lifting under blades",
+          "rotor wash dust",
+          "drone downwash lifting dirt"
+        ],
+        "c": [
+          "propeller blowing loose soil",
+          "dust under helicopter rotors"
         ]
       }
     },

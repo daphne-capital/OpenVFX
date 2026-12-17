@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ice.sparkling-crystal-fall",
+  "search": {
+    "variants": {
+      "sunlit": {
+        "e": [
+          "falling ice in light",
+          "sunlit ice shards"
+        ],
+        "c": [
+          "ice catching sunlight"
+        ]
+      }
+    }
+  }
+}

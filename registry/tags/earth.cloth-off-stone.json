@@ -85,12 +85,15 @@
         "e": [
           "falling pale dust from stone",
           "pale dust sifting off stone",
-          "pale dust from weathered stone"
+          "pale dust from weathered stone",
+          "flour crumbs sliding off stone",
+          "flour falling off rock"
         ],
         "c": [
           "stone dust falling",
           "chalky dust off rock",
-          "dust drifting from statue"
+          "dust drifting from statue",
+          "powdery crumbs on stone"
         ]
       },
       "royalShroud": {

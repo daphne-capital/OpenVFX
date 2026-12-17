@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "earth.nest-dust-rings",
+  "search": {
+    "variants": {
+      "palePulse": {
+        "e": [
+          "pulsing ring of pale dust",
+          "light powder ripples"
+        ],
+        "c": [
+          "chalk dust pulse"
+        ]
+      }
+    }
+  }
+}

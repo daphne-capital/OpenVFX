@@ -1,15 +1,15 @@
 {
   "id": "earth.fossils",
-  "author": "astra-build-1903",
+  "author": "astra-build-1964",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/earth/fossils.ts": "682eaffd661b7ad9a3d81224338269695ebe80a2fd261bf13c9560a55ce1ff50",
+    "effects/earth/fossils.ts": "332c2bc77c4445baa7952bb292b2371c6d609eb2c0200bdfd4e7c89361a74326",
     "shapes/earth-fossil.ts": "c6116205707f7b87630e9f0f09cdae091d724b85bd646ed6d353d211c9889d09"
   },
   "sheet": "7093525f7021aeb9de1d575845bf16510751846b63263c6cee34bea31d1c2d74",
-  "at": "2026-12-17T19:27:38.841Z",
+  "at": "2026-12-17T19:51:20.966Z",
   "history": []
 }

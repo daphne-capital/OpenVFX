@@ -1,0 +1,15 @@
+{
+  "id": "weather.sky-arc",
+  "author": "astra-build-1918",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/weather/sky-arc.ts": "c1be9465bee74d8adf1de395af024bd5fedfe5199f41ef59ff5b72fb7b6ecf87",
+    "shapes/sky-arc.ts": "2a9a9617e0332d2d8f160c2e924d988954b09203cba0682702ea4d08bc40ddf4"
+  },
+  "sheet": "9da22ef7123d8d663025bfebb131235ee950ce699faaefde2ec93b913c5316ab",
+  "at": "2026-12-17T19:41:53.498Z",
+  "history": []
+}

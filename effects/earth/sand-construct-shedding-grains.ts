@@ -439,6 +439,22 @@ export default defineEffect({
         dustVeil: { offset: [-0.3, 0.14], stretch: [1.45, 0.95] },
       },
     },
+    thinSandSheet: {
+      about: 'A thin curtain of fine golden sand pours straight down with loose grains along its edges.',
+      colors: ['#d9aa65', '#af7940', '#e6bd80', '#ffe3ac'],
+      glow: 0,
+      density: 3.5,
+      scale: 1.3,
+      params: { grainCount: 52, slideAngle: 0.15, shoulderWidth: 0.95, grainSize: 0.55, streamWidth: 1.8, bounceHeight: 0.3, dustAmount: 22 },
+      parts: {
+        constructShoulder: { off: true },
+        duneBase: { off: true },
+        shoulderGlow: { off: true },
+        slideStreams: { offset: [-0.22, 0.17], rotation: -0.075, size: 2.2, stretch: [1, 1.65] },
+        shedGrains: { offset: [-0.15, 0.17], rotation: -0.06, stretch: [0.95, 1.65] },
+        dustVeil: { offset: [-0.21, 0.17], rotation: -0.08, stretch: [1, 1.4] },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

@@ -243,6 +243,8 @@ export default defineEffect({
   id: 'earth.pillar-figures-shoulder-load',
   title: 'Pillar Figures Shoulder Load',
   category: 'earth',
+  kind: 'glints',
+  objects: ['bearer'],
   source: 'pillar-figures-shoulder-load/vaskholm-bearer-eye-glint',
   use: 'A carved stone balcony bearer figure shifts subtly under its overhead lintel load as warm lamplight glints slide across its two shallow stone eyes and fine grit falls from the joint.',
   find: {
@@ -271,6 +273,13 @@ export default defineEffect({
     shiver: { default: 1, min: 0.15, max: 2, about: 'Subtle stone weight-shift heave and breath motion under the overhead balcony load.' },
   },
   variants: {
+    sunlitCarving: {
+      about: 'A slow glint of sunlight crosses the carved eyes and brow of a pale limestone figure.',
+      colors: ['#bcb6a9', '#475261', '#f7e3b0', '#fffdf5'],
+      speed: 0.8,
+      glow: 0.32,
+      params: { glintRate: 1, eyeSize: 0.7, lampWarmth: 1.1, pillarHeight: 1.85, loadStrain: 0.2, strainArcs: 0, grit: 0, shiver: 0.15 },
+    },
     vaskholmLamp: {
       about: 'Warm amber hall lamplight raking across a sandstone bearer with steady golden eye glints and gentle falling grit.',
       colors: ['#d6a168', '#64748b', '#fbbf24', '#fef3c7'],

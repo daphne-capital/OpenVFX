@@ -251,6 +251,8 @@ export default defineEffect({
   id: 'earth.rock-dust-fertiliser-spread',
   title: 'Olivine flour fan',
   category: 'earth',
+  kind: 'grains',
+  objects: ['fieldBed', 'spreaderArm'],
   source: 'rock-dust-fertiliser-spread/olivine-flour-fan',
   use: 'A boom spreader swings continuously across a bare field and flings out a wide fan of crushed olivine rock-dust powder that hangs briefly before dropping. Place it behind the spreader facing +y.',
   find: {
@@ -337,6 +339,22 @@ export default defineEffect({
       scale: 0.82,
       params: { armSpeed: 3, fanWidth: 0.85, fanReach: 1.45, dustRate: 0, grainRate: 32, glintRate: 22 },
       parts: { flourCloud: { off: true } },
+    },
+    whitePowderPuffs: {
+      about: 'Soft puffs of white powder drift apart as fine grains settle beneath them.',
+      colors: ['#f7f6f3', '#a1a6af', '#ffffff', '#ffffff'],
+      speed: 0.82,
+      glow: 0,
+      params: { fanWidth: 1.55, fanReach: 1.35, flourDensity: 1.35, dustRate: 32, grainRate: 42, glintRate: 0, dropWeight: 1.35 },
+      parts: {
+        fieldBed: { off: true },
+        flourFan: { off: true },
+        sweepTrails: { off: true },
+        spreaderArm: { off: true },
+        light: { off: true },
+        flourCloud: { size: 1.12 },
+        olivineGrains: { size: 0.55 },
+      },
     },
   },
   build(fx) {

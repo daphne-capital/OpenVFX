@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "ambient.spark-hole",
+  "search": {
+    "variants": {
+      "driftDown": {
+        "e": [
+          "tiny gold sparks drifting down",
+          "falling golden flecks",
+          "floating gold spark shower"
+        ],
+        "c": [
+          "glitter falling slowly"
+        ]
+      }
+    }
+  }
+}

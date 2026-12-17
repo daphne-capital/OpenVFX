@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.soapstone-carver-chips",
   "src": {
-    "effects/earth/soapstone-carver-chips.ts": "b2951d99905369ad207552ed36dda9b0734d56df91f9c985510f3afd119761ce"
+    "effects/earth/soapstone-carver-chips.ts": "38945a714930d471d93a02c8a96aa2ca3185b0c46a6405d428c92f68938782d5"
   },
   "kind": "spray",
   "kind2": "vapour",
@@ -117,6 +117,16 @@
           "quiet carving bench",
           "gentle dust trickle",
           "compact sculpture cut"
+        ]
+      },
+      "bluePowderPuff": {
+        "e": [
+          "blue powder puff on stone",
+          "blue rock dust puff"
+        ],
+        "c": [
+          "cobalt powder cloud",
+          "blue dust on grey stone"
         ]
       }
     },

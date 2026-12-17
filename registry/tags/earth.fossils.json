@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.fossils",
   "src": {
-    "effects/earth/fossils.ts": "682eaffd661b7ad9a3d81224338269695ebe80a2fd261bf13c9560a55ce1ff50"
+    "effects/earth/fossils.ts": "332c2bc77c4445baa7952bb292b2371c6d609eb2c0200bdfd4e7c89361a74326"
   },
   "kind": "grains",
   "kind2": "vapour",
@@ -142,6 +142,17 @@
         "c": [
           "sweep up breadcrumbs",
           "gentle pastry brush strokes"
+        ]
+      },
+      "copperPatina": {
+        "e": [
+          "brush clearing chalky copper film",
+          "brushing verdigris off copper",
+          "sweep away green patina"
+        ],
+        "c": [
+          "clean tarnished copper",
+          "brush lifting chalk dust"
         ]
       }
     },

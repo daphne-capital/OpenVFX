@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.glove-outline",
+  "search": {
+    "variants": {
+      "paleFade": {
+        "e": [
+          "faint pale glove outline fading",
+          "fading pearl glove glow"
+        ],
+        "c": [
+          "glove enchantment wearing off"
+        ]
+      }
+    }
+  }
+}

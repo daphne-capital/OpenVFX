@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.sand-ripples",
   "src": {
-    "effects/earth/sand-ripples.ts": "ce9aed7b2864a90f5d57d72b79203a96e0ff99472e125b4a17ac9d40aae7d371"
+    "effects/earth/sand-ripples.ts": "a275b8082e652cd58e6d1acc3745b95bad29718b1188199d95b9986e57a25757"
   },
   "kind": "rings",
   "kind2": "grains",
@@ -121,6 +121,17 @@
           "quick settling step dust",
           "compact beach step wave",
           "light walk sand disturbance"
+        ]
+      },
+      "dimplePulse": {
+        "e": [
+          "pulsing light rings from dimples",
+          "glowing rings from a dimple",
+          "cyan ripple pulse"
+        ],
+        "c": [
+          "concentric light waves",
+          "radiating neon ripples"
         ]
       }
     },

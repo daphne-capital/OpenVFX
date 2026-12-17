@@ -238,6 +238,8 @@ export default defineEffect({
   id: 'earth.soapstone-carver-chips',
   title: 'Soapstone Carving Chips',
   category: 'earth',
+  kind: 'spray',
+  objects: ['quarryWall', 'ferns'],
   source: 'soapstone-carver-chips/soapstone-quarry-face-dust',
   use: 'A saw bites into a stepped soapstone quarry wall, throwing carved stone chips and lifting a slow pale sheet of talc powder downhill onto the ferns below; play it for quarrying, stone-carving or earth strikes.',
   find: {
@@ -328,6 +330,20 @@ export default defineEffect({
       colors: ['#ffe3d6', '#7d4f58', '#f5b841', '#fffaf5'],
       speed: 0.78,
       params: { wallScale: 1.28, dustSpread: 1.6, fernReach: 1.45, windPull: 1.55 },
+    },
+    bluePowderPuff: {
+      about: 'A compact puff of cobalt powder blooms against grey stone and drifts off the edge.',
+      colors: ['#2464ed', '#193fa4', '#548eff', '#79c8ff'],
+      speed: 1.35,
+      glow: 0.15,
+      params: { wallScale: 1.32, cutDepth: 0.4, dustSpread: 0.94, windPull: 0.62, powderPuffs: 42, chipCount: 0 },
+      parts: {
+        quarryWall: { colors: ['#acaea9', '#565965', '#d5cec0', '#f4f1ed'] },
+        talcCloud: { size: 2.55 },
+        ferns: { off: true },
+        dustSheet: { off: true },
+        light: { off: true },
+      },
     },
     benchOffcut: {
       about: 'A compact quiet studio soapstone trim: smaller stone block, gentle narrow drift and zero flying chips.',

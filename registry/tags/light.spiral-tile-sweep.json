@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.spiral-tile-sweep",
+  "search": {
+    "variants": {
+      "poolShadow": {
+        "e": [
+          "pool shadow stretching across tiles",
+          "lengthening poolside shadow"
+        ],
+        "c": [
+          "blue shade crossing mosaic floor"
+        ]
+      }
+    }
+  }
+}

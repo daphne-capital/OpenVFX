@@ -1,15 +1,15 @@
 {
   "id": "earth.copper-edged-stones",
-  "author": "astra-build-1855",
+  "author": "astra-build-1948",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/earth/copper-edged-stones.ts": "856fb3b41acfd89507c93ad2fa56e86dc8912ce5bc71ac90aebec8801483e70c",
+    "effects/earth/copper-edged-stones.ts": "207028e7667bae0ba03e44e1e4ed90e35f8dbc1aa3ba27da684ebc92d7f246ac",
     "shapes/copper-edged-stones.ts": "439b89a63048ca991ea14db3a9076ddf6c1a47871aa1988067929a92eb7d02ae"
   },
   "sheet": "9e936d876bc09e4fc44bffa7e93283dbd023dfe189461c462f04eb9280f65daf",
-  "at": "2026-12-17T18:55:46.223Z",
+  "at": "2026-12-17T19:44:39.289Z",
   "history": []
 }

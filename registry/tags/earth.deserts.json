@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.deserts",
   "src": {
-    "effects/earth/deserts.ts": "119d9f2703a92901756639250939d73268a73ec9e504e1abe8c25abe7fc065cb"
+    "effects/earth/deserts.ts": "ffc4c87d46014bbbac3859f03908de0aff1ee625f63d125b74be6bcf5e746d40"
   },
   "kind": "grains",
   "kind2": null,
@@ -142,6 +142,17 @@
           "swirling sandstorm",
           "windblown dust cloud",
           "drifting sand grains"
+        ]
+      },
+      "tidalRipples": {
+        "e": [
+          "underwater sand ridges shifting",
+          "seabed sand ripples",
+          "submerged dune"
+        ],
+        "c": [
+          "current sweeping sand",
+          "drifting silt"
         ]
       }
     },

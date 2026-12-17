@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "liquid.swelling-domes",
+  "search": {
+    "variants": {
+      "mudBurst": {
+        "e": [
+          "swelling mud dome burst",
+          "mud bubble popping"
+        ],
+        "c": [
+          "bubbling mud pool",
+          "clay splatter"
+        ]
+      }
+    }
+  }
+}

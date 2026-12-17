@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.clay",
   "src": {
-    "effects/earth/clay.ts": "8e2ef28cd6086b526ed95527187a3676cd17393a778dff7c4cfc8ae151a6fca5"
+    "effects/earth/clay.ts": "21423439167ae4327566a247be928e997a1c145d19b885f14556e423eed596eb"
   },
   "kind": "deform",
   "kind2": null,
@@ -136,6 +136,17 @@
         "c": [
           "white handprint fading away",
           "hand mark in flour"
+        ]
+      },
+      "dustyStamp": {
+        "e": [
+          "clay stamp impression with dust",
+          "dusty clay palm stamp",
+          "dry terracotta handprint"
+        ],
+        "c": [
+          "dust puff on impact",
+          "pressed clay seal"
         ]
       }
     },

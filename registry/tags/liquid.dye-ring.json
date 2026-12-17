@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "liquid.dye-ring",
+  "search": {
+    "variants": {
+      "slate": {
+        "e": [
+          "expanding liquid rings on slate",
+          "concentric water ripples"
+        ],
+        "c": [
+          "rain on wet stone"
+        ]
+      },
+      "puddle": {
+        "e": [
+          "wavering colored ring on puddle",
+          "wobbling dye ripple"
+        ],
+        "c": [
+          "oil film on water"
+        ]
+      }
+    }
+  }
+}

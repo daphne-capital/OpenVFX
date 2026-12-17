@@ -1,15 +1,15 @@
 {
   "id": "earth.rock-dust-fertiliser-spread",
-  "author": "neon",
+  "author": "astra-build-1933",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/earth/rock-dust-fertiliser-spread.ts": "48059201cd8cb923752e18c3b8e3bd4e2172e3657506b9eb9b85b01ecfd8bc0a",
+    "effects/earth/rock-dust-fertiliser-spread.ts": "ff5f15147845c01afd79aa91ff498d87bbf5bce939b7032e297f353b20b66fd0",
     "shapes/earth-rock-dust-fertiliser-spread.ts": "53c5552d69afab88a3eedf4349db2423c21ded1d1b605edbc32565d25e45416e"
   },
   "sheet": "b1e9f224ded3df37157af62656e7020be130d5ca3e0a2e30e6f79ad38618a299",
-  "at": "2026-12-15T14:01:17.652Z",
+  "at": "2026-12-17T19:39:51.847Z",
   "history": []
 }

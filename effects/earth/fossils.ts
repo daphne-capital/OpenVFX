@@ -215,6 +215,16 @@ export default defineEffect({
       params: { boneThickness: 0.1, reach: 0.85, density: 0.52, drift: 0.45, lift: 0.7, grainSize: 1.5, settle: 1.9 },
       parts: { bone: { off: true }, matrix: { off: true }, drifts: { off: true } },
     },
+    copperPatina: {
+      about: 'A stiff brush sweeps chalky green patina off a curved copper strip.',
+      colors: ['#8dd9be', '#604032', '#47b39c', '#e3f3df'], glow: 0, scale: 1.2,
+      params: { boneLength: 2.7, boneThickness: 0.29, reach: 0.94, density: 2.5, drift: 0.2, lift: 1, grainSize: 1, settle: 1.5 },
+      parts: {
+        matrix: { off: true }, drifts: { off: true },
+        bone: { colors: ['#d47849', '#783620', '#914126', '#ffcb8f'] },
+        brush: { colors: ['#e9d4a6', '#cb8a50', '#98aba6', '#fff1ce'] },
+      },
+    },
     tiny: {
       about: 'A small find, like a tooth or a shell: a short bone, a small brush stroke and fine grains.',
       scale: 0.6, params: { boneLength: 1.8, grainSize: 0.7, boneThickness: 0.12, density: 0.8 },

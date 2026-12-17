@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.dust-revealed-floor-sigil",
   "src": {
-    "effects/earth/dust-revealed-floor-sigil.ts": "0aaa0c240257b4b3a38b2a6881e34d0117af93f501e68b871f3e05931752bdff"
+    "effects/earth/dust-revealed-floor-sigil.ts": "c7f4dfd3815a331be28ac06cd8f1a1158391852a452c91c4e061c7881f5ae197"
   },
   "kind": "creep",
   "kind2": "lightcast",
@@ -157,6 +157,17 @@
         "c": [
           "glitter settling on wood",
           "sunlit dust near ground"
+        ]
+      },
+      "charcoalRune": {
+        "e": [
+          "smudged dark rune on wood",
+          "charcoal rune on floorboards",
+          "sooty wooden floor sigil"
+        ],
+        "c": [
+          "dark symbol on timber",
+          "smudged charcoal mark"
         ]
       }
     },

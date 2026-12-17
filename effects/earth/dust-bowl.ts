@@ -169,6 +169,12 @@ export default defineEffect({
       params: { wallHeight: 4.8, thickness: 6, rollSpeed: 1, lean: 0.08, billow: 0.55, skyDarkness: 0, posts: 0, grit: 0, dust: 0 },
       parts: { sun: { off: true }, light: { off: true } },
     },
+    rotorWash: {
+      about: 'Rotor wash lifts loose brown soil into low drifting puffs with streaks of grit beneath the blades.',
+      colors: ['#966b44', '#a17a57', '#d3ad7e', '#e4c398'], speed: 1.7, density: 1.8, shake: 0, glow: 0,
+      params: { wallHeight: 1.6, thickness: 2.4, billow: 0.75, lean: 0.28, rollSpeed: 1, skyDarkness: 0, posts: 0, dust: 24, grit: 12 },
+      parts: { sun: { off: true }, light: { off: true }, wall: { size: 0.65 }, dust: { size: 1.45 } },
+    },
     gale: {
       about: 'A fast, ragged, heavily leaning wall flinging a storm of grit, for a violent storm.',
       params: { rollSpeed: 2, billow: 1, lean: 0.5, grit: 40, dust: 20 }, shake: 1.5,

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "aura.skater-balance",
+  "search": {
+    "variants": {
+      "settlingRings": {
+        "e": [
+          "wobbling rings settling down",
+          "tilted hoops leveling out"
+        ],
+        "c": [
+          "stack of light rings"
+        ]
+      }
+    }
+  }
+}

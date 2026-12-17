@@ -162,6 +162,12 @@ export default defineEffect({
         glints: { size: 1.25, colors: ['#ffcb62', '#724623', '#ffab45', '#fff3bf'] },
       },
     },
+    gaugeWarning: {
+      about: 'A thin amber crack glows across the gauge glass with short forks and bright glints at the bends.',
+      colors: ['#ff731c', '#8a271b', '#ffc340', '#fff9cb'], glow: 1.85, speed: 0.68, shake: 0, sound: false,
+      params: { length: 1.24, width: 0.062, bend: 0.86, forks: 4, reach: 0.59, travel: 0.18, glint: 0.18 },
+      parts: { edge: { size: 1.25 }, facets: { size: 0.85 }, splits: { size: 1.25 } },
+    },
     iceRefraction: {
       about: 'Multiple bright icy refraction lines and specular glints shift across a clear frozen surface.',
       element: 'ice', colors: ['#7cf2ff', '#1e76cc', '#d4faff', '#ffffff'], glow: 2, speed: 0.72, shake: 0, sound: false,

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.mending-ripples",
+  "search": {
+    "variants": {
+      "darkWake": {
+        "e": [
+          "dark wake smoothing on water",
+          "dark ripples settling"
+        ],
+        "c": [
+          "water settling after passage"
+        ]
+      }
+    }
+  }
+}

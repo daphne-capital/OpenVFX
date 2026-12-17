@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.reed-waves",
+  "search": {
+    "variants": {
+      "milestone": {
+        "e": [
+          "rising wave milestone glow",
+          "golden level up waves"
+        ],
+        "c": [
+          "achievement light surge"
+        ]
+      }
+    }
+  }
+}

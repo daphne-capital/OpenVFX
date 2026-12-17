@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "weather.sky-arc",
+  "search": {
+    "variants": {
+      "paleBlue": {
+        "e": [
+          "pale blue sky brightening",
+          "sky fading to daylight"
+        ],
+        "c": [
+          "clear morning sky"
+        ]
+      }
+    }
+  }
+}

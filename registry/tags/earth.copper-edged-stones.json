@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.copper-edged-stones",
   "src": {
-    "effects/earth/copper-edged-stones.ts": "856fb3b41acfd89507c93ad2fa56e86dc8912ce5bc71ac90aebec8801483e70c"
+    "effects/earth/copper-edged-stones.ts": "207028e7667bae0ba03e44e1e4ed90e35f8dbc1aa3ba27da684ebc92d7f246ac"
   },
   "kind": "rim",
   "kind2": null,
@@ -106,6 +106,17 @@
         "c": [
           "teal edged slate",
           "green mineral crust"
+        ]
+      },
+      "coolingGold": {
+        "e": [
+          "gold rim darkening to red",
+          "gold edge fading to crimson",
+          "red and gold outline"
+        ],
+        "c": [
+          "faceted glowing rim",
+          "moving gold highlight"
         ]
       }
     },

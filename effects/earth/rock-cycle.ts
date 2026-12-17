@@ -149,6 +149,14 @@ export default defineEffect({
       about: 'A shallow puddle with quick rings and a thin bed, for a small stream or a rain-fed pool.',
       scale: 0.7, params: { waterDepth: 1.8, ripples: 6, bedHeight: 0.5, valleyWidth: 2.6 },
     },
+    dustVeil: {
+      about: 'Fine wheat-colored grains drift down through a soft veil of dust.',
+      colors: ['#b77d3e', '#85512d', '#995628', '#e9bf83'],
+      glow: 0.12,
+      density: 1.6,
+      params: { cloud: 1.4, ripples: 0, driftSpeed: 1.3, grainSize: 0.92, density: 2.4, waterDepth: 4.2, sway: 0.35 },
+      parts: { bed: { off: true }, waterline: { off: true }, cloud: { size: 0.42 } },
+    },
     saltGlint: {
       about: 'Coarse crystalline salt grains falling briskly through clear air, glinting bright with no water or bed.',
       colors: ['#7e8996', '#535c68', '#e5c068', '#f4f7fb'],

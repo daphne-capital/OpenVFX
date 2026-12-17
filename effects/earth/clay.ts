@@ -126,6 +126,12 @@ export default defineEffect({
         dust: { blend: 'add', colors: ['#ffc845', '#ff8014', '#ffec8f', '#ffffff'], size: 2.3, speed: 1.35, brightness: 1.4 },
       },
     },
+    dustyStamp: {
+      about: 'A palm stamp leaves a deep impression in dry red clay as a puff of pale dust spreads from its rim.',
+      colors: ['#bf5932', '#82371e', '#ee9b60', '#ffdfab'], glow: 0, density: 2,
+      params: { depth: 1.5, rebound: 0.8, ridges: 1, spread: 0.35, size: 1.15, crumbs: 2, dust: 16, lip: 1.7 },
+      parts: { dust: { colors: ['#c67740', '#e99c5a', '#ffc784', '#ffe9ca'], size: 3, speed: 0.55 } },
+    },
     flourHandprint: {
       about: 'A pale flour handprint slowly fades as a puff of powder drifts away from the palm.',
       colors: ['#fffbed', '#e2d7c1', '#fffef8', '#ffffff'], glow: 0, shake: 0, speed: 0.8, density: 2,

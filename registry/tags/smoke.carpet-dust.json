@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "smoke.carpet-dust",
+  "search": {
+    "variants": {
+      "underwater": {
+        "e": [
+          "underwater dust cloud rising",
+          "seabed silt plume"
+        ],
+        "c": [
+          "sediment stirred by fins"
+        ]
+      }
+    }
+  }
+}

@@ -320,6 +320,14 @@ export default defineEffect({
       colors: ['#c9a468', '#5e4626', '#fae7b4'],
       params: { maxRadius: 1.25, count: 4, thickness: 0.85, settleTime: 0.68, craterDepth: 1.15, grainCount: 16, dustCount: 8 },
     },
+    dimplePulse: {
+      about: 'Concentric rings of cyan light pulse outward from a dimple with an indigo rim.',
+      colors: ['#42cfff', '#241961', '#a4fffc'],
+      glow: 1.45,
+      shake: 0,
+      params: { maxRadius: 2.25, count: 4, thickness: 0.65, settleTime: 1.24, craterDepth: 1.65, wobble: 0, grainCount: 0, dustCount: 0 },
+      parts: { sprayArcs: { off: true } },
+    },
   },
   build(fx) {
     make(fx, false);

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "earth.sand-sound-wave",
+  "search": {
+    "variants": {
+      "rolling": {
+        "e": [
+          "rolling sand sound wave",
+          "rolling sonic sand ridges"
+        ],
+        "c": [
+          "desert bass ripple"
+        ]
+      }
+    }
+  }
+}

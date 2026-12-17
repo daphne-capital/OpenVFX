@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "light.surface-sweep",
+  "search": {
+    "variants": {
+      "tickingShadow": {
+        "e": [
+          "ticking shadow sweep across surface",
+          "stepped shadow sweep"
+        ],
+        "c": [
+          "moving shade",
+          "clocklike shadow movement"
+        ]
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.microburst-dust-fan",
   "src": {
-    "effects/earth/microburst-dust-fan.ts": "14b43ee998456d36ee39b46dbd33f383cc0bc38383fe4e36a681a0ac9b1d98cf"
+    "effects/earth/microburst-dust-fan.ts": "5a7f2f9b311667a28a6f5e6db55ef04142ca3e442f83ff9c53b753d1edbde486"
   },
   "kind": "wave",
   "kind2": "rings",
@@ -143,6 +143,17 @@
         "c": [
           "road dust blast",
           "sonic dust pulse"
+        ]
+      },
+      "seagrassSilt": {
+        "e": [
+          "underwater dust puff from grass",
+          "seagrass silt puff",
+          "underwater grass dust cloud"
+        ],
+        "c": [
+          "sediment stirred from eelgrass",
+          "seabed grass silt burst"
         ]
       }
     },

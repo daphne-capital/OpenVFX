@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.glass-fracture-line",
   "src": {
-    "effects/destruction/glass-fracture-line.ts": "3b3368889028a429153c4f8c694c11a7532e820b72166ff850bfa291d4d66f22"
+    "effects/destruction/glass-fracture-line.ts": "a34431e6e41214230f6dc4346412a82f023ea8e92fa77f4a14ac8db23c5f9a38"
   },
   "kind": "branch",
   "kind2": null,
@@ -175,6 +175,17 @@
         "c": [
           "rail journey montage",
           "glowing waypoint trail"
+        ]
+      },
+      "gaugeWarning": {
+        "e": [
+          "glowing crack on glass gauge",
+          "amber gauge glass fracture",
+          "glowing hairline glass crack"
+        ],
+        "c": [
+          "charge meter crack warning",
+          "cracked vial warning"
         ]
       }
     },

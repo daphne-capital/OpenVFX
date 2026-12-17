@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "ice.herd-snow-slide",
+  "search": {
+    "variants": {
+      "smallPile": {
+        "e": [
+          "snow pile small slide",
+          "small snow mound slips",
+          "sliding heap of snow"
+        ],
+        "c": [
+          "mini avalanche",
+          "loose snow tumble"
+        ]
+      }
+    }
+  }
+}

@@ -313,6 +313,22 @@ export default defineEffect({
         chaffDust: { size: 1.22, colors: ['#be966c', '#996543', '#a97f56', '#d0ad81'] },
       },
     },
+    seagrassSilt: {
+      about: 'A soft puff of pale silt drifts out of a patch of seagrass as the blades slowly bend and rise underwater.',
+      colors: ['#93c6cb', '#167e73', '#49d9a5', '#adf2bf'],
+      speed: 0.52,
+      glow: 0.2,
+      density: 2,
+      shake: 0,
+      volume: 0,
+      params: { fieldRadius: 1.4, ringSpeed: 0.5, grassLean: 1.1, recovery: 1.45, dustPuffs: 28, fanSpokes: 14 },
+      parts: {
+        gustRing: { off: true },
+        downrushCore: { off: true },
+        dustFan: { size: 0.85, colors: ['#bdb798', '#588d94', '#b7d5c7', '#c5dac9'] },
+        chaffDust: { size: 1.06, colors: ['#d8cdaa', '#93b8b6', '#a4c4b5', '#e5ebcc'] },
+      },
+    },
     pureGrassWave: {
       about: 'A clean meadow wind-wave pressing the tall grass flat without lifted dust puffs or radial dust spokes.',
       params: { dustPuffs: 0, grassLean: 1.65, recovery: 1.5 },

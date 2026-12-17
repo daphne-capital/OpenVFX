@@ -138,6 +138,17 @@ export default defineEffect({
         cascade: { off: true },
       },
     },
+    tidalRipples: {
+      about: 'A gentle current shifts sand ridges across a shallow seabed and lifts fine silt over the crest.',
+      colors: ['#c9ba88', '#006888', '#9efffa'],
+      speed: 0.7, glow: 0.9,
+      params: { width: 2.75, slipHeight: 1.15, ripples: 9, crestSpeed: 1, grainSize: 0.8, hops: 16, spill: 16, haze: 9 },
+      parts: {
+        glint: { colors: ['#62d6da', '#e0fff7'], offset: [0, -0.15] },
+        haze: { colors: ['#28c5db', '#7ff7fa'], stretch: [2.4, 0.75], rotation: 0.35, offset: [-1.8, -1.02], alpha: 0.6 },
+        light: { colors: ['#39bacc'] },
+      },
+    },
   },
   source: 'deserts/crest-migration',
   build(fx) {

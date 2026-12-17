@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "nature.spinning-leaf",
+  "search": {
+    "variants": {
+      "pointerShadow": {
+        "e": [
+          "spinning leaf pointer shadow",
+          "rotating leaf cursor",
+          "leaf marker with shadow"
+        ],
+        "c": [
+          "foliage selection indicator"
+        ]
+      }
+    }
+  }
+}

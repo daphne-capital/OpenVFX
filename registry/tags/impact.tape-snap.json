@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "impact.tape-snap",
+  "search": {
+    "variants": {
+      "frameHalves": {
+        "e": [
+          "tape snapping two frame halves",
+          "split frame tape break"
+        ],
+        "c": [
+          "ribbon tearing between brackets"
+        ]
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.crack-spread",
   "src": {
-    "effects/destruction/crack-spread.ts": "6d0724a4fe6a644eb8e599be1aa45100eee5846e733dc373ffe9d4da0f869b14"
+    "effects/destruction/crack-spread.ts": "072e90280bebe121bc33d9ee3f867853a1f1c7ea38a1713b0e3644c6b477a42b"
   },
   "kind": "branch",
   "kind2": null,
@@ -140,6 +140,17 @@
         "c": [
           "grooves narrowing to hairlines",
           "radial seams healing"
+        ]
+      },
+      "threadPulse": {
+        "e": [
+          "pulsing radial thread cracks",
+          "pulsing hairline fractures",
+          "glowing radial cracks"
+        ],
+        "c": [
+          "fine branching fissures",
+          "violet crack pulse"
         ]
       }
     },

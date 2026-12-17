@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ui.chip-sheen",
+  "search": {
+    "variants": {
+      "silverRings": {
+        "e": [
+          "silver sheen sliding across rings",
+          "silver ring reflection sweep"
+        ],
+        "c": [
+          "polished jewelry gleam"
+        ]
+      }
+    }
+  }
+}

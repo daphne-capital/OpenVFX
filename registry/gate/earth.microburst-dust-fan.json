@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/microburst-dust-fan.ts": "14b43ee998456d36ee39b46dbd33f383cc0bc38383fe4e36a681a0ac9b1d98cf",
+    "effects/earth/microburst-dust-fan.ts": "5a7f2f9b311667a28a6f5e6db55ef04142ca3e442f83ff9c53b753d1edbde486",
     "shapes/earth-microburst-dust-fan.ts": "e1fbfaaf8d3ecbd6eac952d0d9d4ece8f7b370a8419dd8d0948b3393cd4162cf"
   },
   "core": "6c72e12c8",
@@ -38,6 +38,7 @@
       "redEarthGale",
       "meadowBreeze",
       "hornBlast",
+      "seagrassSilt",
       "pureGrassWave"
     ],
     "variantReach": {
@@ -46,6 +47,7 @@
       "redEarthGale": 2.321,
       "meadowBreeze": 1.467,
       "hornBlast": 2.981,
+      "seagrassSilt": 1.905,
       "pureGrassWave": 2.188
     },
     "closest": {

@@ -1,0 +1,15 @@
+{
+  "id": "liquid.dye-ring",
+  "author": "astra-build-1927",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/liquid/dye-ring.ts": "f644dea1432d7ab91fe3572e0db243a1f26d0ee717c065390dd606b3bd7f5aaf",
+    "shapes/dye-meniscus.ts": "9f175a7846079391ea4fc2b446abd8bd38bdda9df2e4988afeccc314e8b97089"
+  },
+  "sheet": "4ec4fbf9d4c9e2eab7c61549085c48dd6e10e50e9c6f8c5545e59df6ffa907d1",
+  "at": "2026-12-17T19:41:12.838Z",
+  "history": []
+}

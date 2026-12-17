@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/dust-revealed-floor-sigil.ts": "0aaa0c240257b4b3a38b2a6881e34d0117af93f501e68b871f3e05931752bdff",
+    "effects/earth/dust-revealed-floor-sigil.ts": "c7f4dfd3815a331be28ac06cd8f1a1158391852a452c91c4e061c7881f5ae197",
     "shapes/earth-dust-revealed-floor-sigil.ts": "94f8d1fd899df9d74c6fc4c510e2ba276776bf48d3692f1f204afc899e68d8d8"
   },
   "core": "6c72e12c8",
@@ -41,6 +41,7 @@
       "chalkTrace",
       "cellarDraft",
       "goldFloorHaze",
+      "charcoalRune",
       "sweetPowderHaze"
     ],
     "variantReach": {
@@ -50,6 +51,7 @@
       "chalkTrace": 1.645,
       "cellarDraft": 2.434,
       "goldFloorHaze": 2.368,
+      "charcoalRune": 2.632,
       "sweetPowderHaze": 1.818
     },
     "closest": {

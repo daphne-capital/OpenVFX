@@ -1,15 +1,15 @@
 {
   "id": "earth.sand-ripples",
-  "author": "build3-60",
+  "author": "astra-build-1979",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/earth/sand-ripples.ts": "ce9aed7b2864a90f5d57d72b79203a96e0ff99472e125b4a17ac9d40aae7d371",
+    "effects/earth/sand-ripples.ts": "a275b8082e652cd58e6d1acc3745b95bad29718b1188199d95b9986e57a25757",
     "shapes/earth-sand-ripples.ts": "017d0693a224a9e0aefa898e19783ccfbfcdf6765379836a972e31041ca84869"
   },
   "sheet": "cd42ebcb4e76379a688a46e7844933d2979afa1a465c765c124b2770fa8d811f",
-  "at": "2026-12-17T01:05:54.239Z",
+  "at": "2026-12-17T19:57:00.671Z",
   "history": []
 }

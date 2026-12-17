@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "trail.spark-ribbons",
+  "search": {
+    "variants": {
+      "dragonTail": {
+        "e": [
+          "dragon tail spark ribbon",
+          "fiery serpentine spark trail"
+        ],
+        "c": [
+          "dragon tail whip"
+        ]
+      }
+    }
+  }
+}

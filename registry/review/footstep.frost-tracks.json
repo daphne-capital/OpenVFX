@@ -1,0 +1,15 @@
+{
+  "id": "footstep.frost-tracks",
+  "author": "astra-build-1970",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/footstep/frost-tracks.ts": "bd566f2dd5bd0cf65dc81fbfbd854d304d72a1ba96cf1576df297ba6a4f2125a",
+    "shapes/frost-tracks.ts": "4a0d684cdbf8b6f6556d52350d814c71d6168c895db2368b8ec534902b601410"
+  },
+  "sheet": "51d23f44f56d4f21f6fffc9e15cce544b210937e2493fb141ab554bcc893b362",
+  "at": "2026-12-17T19:59:20.103Z",
+  "history": []
+}

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "earth.sinking-straw",
+  "search": {
+    "variants": {
+      "spinningTrail": {
+        "e": [
+          "spinning straw dust trail",
+          "tumbling hay dust wake"
+        ],
+        "c": [
+          "rolling wheat sheaf"
+        ]
+      }
+    }
+  }
+}
