@@ -343,6 +343,21 @@ export default defineEffect({
         capLight: { off: true },
       },
     },
+    glitteringRimThaw: {
+      about: 'Glittering ice melts away from a narrow blue rim, leaving a wet edge behind.',
+      colors: ['#398bb6', '#7bdfff', '#d5faff', '#ffffff'],
+      params: { spotCount: 2, spotSpread: 1, sheenRim: 1.8, mistDensity: 0, liftRate: 0.55 },
+      speed: 0.8,
+      glow: 0.78,
+      parts: {
+        iceCap: { stretch: [1, 0.14], offset: [-0.54, -0.2] },
+        ridgeCrest: { stretch: [1.85, 1.2], offset: [2.81, 0.2], speed: 1.1 },
+        dustStreams: { off: true },
+        dustGrains: { off: true },
+        sheenGlints: { stretch: [1.1, 0.21], offset: [-0.59, -0.13], size: 3.8, speed: 1.08 },
+        capLight: { off: true },
+      },
+    },
     quietDrift: {
       about: 'A sparse, slow-motion whisper of wind-borne grains drifting across a pair of small dark spots.',
       scale: 0.78,

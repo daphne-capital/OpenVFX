@@ -1,16 +1,16 @@
 {
   "id": "ice.ice-shelf-heat-pillars",
-  "author": "astra-build-2386",
+  "author": "astra-build-2433",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ice/ice-shelf-heat-pillars.ts": "9d73dff2d01756c907ea0357f6ee34bfcc5dacf67f75cec6a816c748f0250004",
+    "effects/ice/ice-shelf-heat-pillars.ts": "ccf136da1a079dec7ea418c9e7db853f03d99e23ad4271274e9263227ffacbd1",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/ice-ice-shelf-heat-pillars.ts": "c5ec3ca1613c0408a3a919a0e01e1f505a6d8b746f0ae6aee85ed476557f7f6e"
   },
   "sheet": "9d6eb2ccce263c2445a34077e040894531892aefc3e4ceb65c5f0abdb7b98704",
-  "at": "2026-12-17T21:57:32.735Z",
+  "at": "2026-12-17T22:12:54.657Z",
   "history": []
 }

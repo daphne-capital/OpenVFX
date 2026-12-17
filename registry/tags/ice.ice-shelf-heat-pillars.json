@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.ice-shelf-heat-pillars",
   "src": {
-    "effects/ice/ice-shelf-heat-pillars.ts": "9d73dff2d01756c907ea0357f6ee34bfcc5dacf67f75cec6a816c748f0250004"
+    "effects/ice/ice-shelf-heat-pillars.ts": "ccf136da1a079dec7ea418c9e7db853f03d99e23ad4271274e9263227ffacbd1"
   },
   "kind": "vapour",
   "kind2": "glow",
@@ -197,6 +197,16 @@
         "c": [
           "subglacial water currents",
           "ripples under frozen lake"
+        ]
+      },
+      "redUnderlight": {
+        "e": [
+          "reddish glow beneath stretched surface",
+          "red glow under taut sheet"
+        ],
+        "c": [
+          "pulsing red underlight",
+          "thin surface lit from below"
         ]
       }
     },

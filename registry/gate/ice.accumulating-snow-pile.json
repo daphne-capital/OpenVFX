@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/accumulating-snow-pile.ts": "9fdde870c6028a7d1424c3fe23d5f7040d0403e9c2be9e486627ce611ebb5f8d",
+    "effects/ice/accumulating-snow-pile.ts": "50e9f505897a838a6cfa70aec00c711576cf26e0bef49da030cab202a0215353",
     "shapes/settled-snow.ts": "bb2e495c19dafedb96df61f5ef54663fad25f0032974759f9af7eb84633bab2c"
   },
   "core": "6c72e12c8",
@@ -39,6 +39,7 @@
       "dirtPile",
       "greySediment",
       "frostCrystals",
+      "springThaw",
       "sparklingMelt"
     ],
     "variantReach": {
@@ -50,6 +51,7 @@
       "dirtPile": 2.153,
       "greySediment": 2.267,
       "frostCrystals": 2.375,
+      "springThaw": 2.521,
       "sparklingMelt": 1.991
     },
     "closest": {

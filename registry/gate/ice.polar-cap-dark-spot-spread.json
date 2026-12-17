@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/polar-cap-dark-spot-spread.ts": "e4716798cf540548be032beb12195498baeef48e13af5fdcb18a08cefbd71bcf",
+    "effects/ice/polar-cap-dark-spot-spread.ts": "33b9ea842f40a8cca74177372044b23224fd4b7707f244d97e9b34102e2bf9ff",
     "shapes/ice-polar-cap-dark-spot-spread.ts": "1c4d5565e2d935557bd26ae099dd2c90825f554573abb85237159a37b1aa8288"
   },
   "core": "6c72e12c8",
@@ -42,6 +42,7 @@
       "cryoBloom",
       "dryingStain",
       "ridgeMist",
+      "glitteringRimThaw",
       "quietDrift"
     ],
     "variantReach": {
@@ -50,6 +51,7 @@
       "cryoBloom": 3.033,
       "dryingStain": 3.781,
       "ridgeMist": 3.039,
+      "glitteringRimThaw": 2.493,
       "quietDrift": 2.201
     },
     "closest": {

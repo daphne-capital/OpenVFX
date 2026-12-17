@@ -15,7 +15,7 @@ export default defineEffect({
   duration: 0.86,
   extent: 1.68,
   extentMax: 2.36,
-  kind: 'spray',
+  kind: 'deform',
   objects: [],
   params: {
     count: { default: 11, min: 5, max: 14, about: 'Number of dents in the cluster.' },
@@ -30,6 +30,12 @@ export default defineEffect({
     hail: { about: 'Many small dimples across a wide area for a hail strike.', params: { count: 14, radius: 1.21, size: 0.16, spread: 1.05 } },
     hammered: { about: 'A few deep impressions for a battered metal panel.', params: { count: 5, size: 0.32, depth: 0.71, speed: 4.6 } },
     graze: { about: 'A shallow line of short-lived marks for a glancing hit.', params: { spread: 0.38, depth: 0.45, linger: 0.36 }, speed: 1.3 },
+    rimGleam: {
+      about: 'A silver gleam catches the raised rims of dark dents in steel.',
+      colors: ['#172231', '#8296ae', '#ffffff'],
+      params: { count: 5, radius: 1.08, spread: 0.95, size: 0.32, depth: 0.66, speed: 2.4, linger: 0.73 },
+      parts: { flecks: { off: true }, glints: { colors: ['#dcf4ff', '#ffffff'], size: 0.85 } },
+    },
   },
   build(fx) {
     const p = fx.p;

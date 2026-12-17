@@ -119,6 +119,16 @@ export default defineEffect({
       about: 'Light wafer flakes leap high in a narrow spray and rebound sharply.',
       colors: ['#ffba59', '#bf5822', '#ffe59f'], params: { speed: 10, spread: 3.1, bounce: 0.67, count: 33, size: 0.125 },
     },
+    stampedEdge: {
+      about: 'A short line of golden crumbs breaks free from a stamped edge and tumbles down.',
+      colors: ['#d17b29', '#90411c', '#ffcb6b'], gravity: -0.12,
+      params: { count: 30, size: 0.16, speed: 6, spread: 3.6, grains: 42, spin: 8 },
+      parts: {
+        chunks: { rotation: Math.PI, stretch: [0.41, 0.25], size: 3.2 },
+        flakes: { rotation: Math.PI, offset: [0.66, 0], stretch: [0.44, 0.22], size: 3.5 },
+        grains: { rotation: Math.PI, offset: [-0.63, 0], stretch: [0.48, 0.27], size: 3.9 },
+      },
+    },
     greyCrumbs: {
       about: 'Fine grey crumbs and charcoal shavings drop cleanly off a blade and settle with a low hop.',
       colors: ['#9ea0a3', '#57595c', '#d7d9dc'], gravity: 1.15,

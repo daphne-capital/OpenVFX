@@ -136,6 +136,19 @@ export default defineEffect({
         powder: { off: true },
       },
     },
+    springThaw: {
+      about: 'Two low snowdrifts shrink away to reveal a strip of green ground.',
+      colors: ['#e1f2ff', '#92bbd6', '#ffffff'],
+      glow: 0,
+      speed: 0.72,
+      params: { radius: 2.12, depth: 1.55, pace: 0.44, rounding: 0.65, crust: 0.32, flakes: 78 },
+      parts: {
+        flakes: { speed: 1.55 },
+        powder: { off: true },
+        snowbank: { stretch: [1, 0.28], colors: ['#5caa38', '#357129', '#a0d654'] },
+        drifts: { speed: 1.48, stretch: [1.08, 1.25] },
+      },
+    },
     sparklingMelt: {
       about: 'Delicate sparkling snowflakes drift down and melt into shimmering water droplets before reaching the ground.',
       colors: ['#ddf4ff', '#6ec0f5', '#ffffff'],

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.spinning-splinters",
   "src": {
-    "effects/ice/spinning-splinters.ts": "ae95887af97f73d6c47b582ed96e455b045ebd605ffa3f5d43f1124b71717e0f"
+    "effects/ice/spinning-splinters.ts": "b5f38531401881c30428ac9d65ac0243c438801f541d1cced59331e004ad3079"
   },
   "kind": "orbit",
   "kind2": "debris",
@@ -163,6 +163,17 @@
         "c": [
           "turquoise swirling current",
           "silver blades circling"
+        ]
+      },
+      "underIce": {
+        "e": [
+          "rotating light under clear ice",
+          "turquoise glow beneath ice",
+          "light circling under ice"
+        ],
+        "c": [
+          "glowing ice ring",
+          "frozen halo"
         ]
       }
     },

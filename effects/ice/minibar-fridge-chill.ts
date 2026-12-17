@@ -303,6 +303,17 @@ export default defineEffect({
       params: { doorHeight: 0.7, sliverWidth: 1.15, wedgeLength: 3.3, hingeSkew: -0.08, fadeSpeed: 0.65, frostMist: 1.8, chillDrops: 0 },
       parts: { lightWedge: { off: true }, doorSeal: { off: true }, sealEdge: { off: true }, fridgeLight: { off: true } },
     },
+    underDoorFog: {
+      about: 'Pale grey fog creeps out beneath a dark door and curls along the floor.',
+      colors: ['#b4c0ca', '#536170', '#e0e7eb'],
+      speed: 0.32,
+      glow: 0.08,
+      params: {
+        doorHeight: 1.65, sliverWidth: 0.78, sealGlow: 0.35, wedgeLength: 2.65,
+        hingeSkew: -0.04, fadeSpeed: 0.7, frostMist: 1.8, chillDrops: 0,
+      },
+      parts: { lightWedge: { off: true }, sealEdge: { off: true }, fridgeLight: { off: true } },
+    },
     miniCooler: {
       about: 'A compact under-desk mini cooler cracking open with a short narrow light wedge and no cold vapour particles.',
       params: { doorHeight: 0.75, wedgeLength: 1.3, sliverWidth: 0.5, chillDrops: 0 },

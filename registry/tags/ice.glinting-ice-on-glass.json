@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ice.glinting-ice-on-glass",
+  "search": {
+    "variants": {
+      "creepingBranches": {
+        "e": [
+          "ice branches creeping across glass",
+          "branching frost on windows"
+        ],
+        "c": [
+          "slow window freeze"
+        ]
+      },
+      "featherFrost": {
+        "e": [
+          "feathery ice spreads across glass",
+          "window frost ferns"
+        ],
+        "c": [
+          "delicate frost patterns"
+        ]
+      }
+    }
+  }
+}

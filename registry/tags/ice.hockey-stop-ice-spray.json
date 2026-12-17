@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.hockey-stop-ice-spray",
   "src": {
-    "effects/ice/hockey-stop-ice-spray.ts": "014f08478c0b0d76343e2b0f2258f046b1a01d38f79071a6675ff2b2341b8cbd"
+    "effects/ice/hockey-stop-ice-spray.ts": "0fee8df2e5136741692b7b4216e1edca11ed1fefbad529c0f9b29fbc8e375236"
   },
   "kind": "spray",
   "kind2": "trail",
@@ -141,6 +141,17 @@
         "c": [
           "frost plume",
           "snow cloud burst"
+        ]
+      },
+      "pinkSnowFrost": {
+        "e": [
+          "pink snow fading under frost",
+          "pink snow fading",
+          "frost on pink snow"
+        ],
+        "c": [
+          "rosy snow powder",
+          "lingering frost crystals"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "impact.ground-slam",
   "src": {
-    "effects/impact/ground-slam.ts": "8081172f21f5119373215c8f14804d59fbe9365e2f09acbadb7fe0339d12fa58"
+    "effects/impact/ground-slam.ts": "3ed829f3de620824f92048909872540e7cc9cbc34df3316960fedc536282d6ef"
   },
   "kind": "rings",
   "kind2": "spray",
@@ -127,6 +127,14 @@
           "small fast crack star",
           "minor pebble ground hit",
           "snappy light landing"
+        ]
+      },
+      "clayFissure": {
+        "e": [
+          "impact lighting thin clay fissure",
+          "glowing clay crack",
+          "hairline fracture in clay",
+          "dry clay splits on impact"
         ]
       }
     },

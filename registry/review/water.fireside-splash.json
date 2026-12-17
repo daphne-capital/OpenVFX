@@ -1,0 +1,14 @@
+{
+  "id": "water.fireside-splash",
+  "author": "astra-build-2436",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/fireside-splash.ts": "6a59a8938b9475d57b6b7c2c2ac9707fdff443d804ffa75adcc27c190660ea5c"
+  },
+  "sheet": "81fa46b46b0148399cb8167520961d626c9530aadc109c0b584a2c2d062654ee",
+  "at": "2026-12-17T22:16:54.998Z",
+  "history": []
+}

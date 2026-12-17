@@ -472,6 +472,20 @@ export default defineEffect({
         light: { colors: ['#ffffff', '#e0f7ff', '#ffffff', '#ffffff'], size: 1.4, glow: 2, brightness: 1.5 },
       },
     },
+    underIce: {
+      about: 'Two turquoise bands of light turn beneath a rim of clear ice facets.',
+      colors: ['#0affd6', '#009ad7', '#defffa', '#ffffff'],
+      speed: 0.65,
+      scale: 1.35,
+      params: { count: 9, radius: 0.92, splinterSize: 0.68, spin: 0, tumble: 0, tilt: 0.72, arcWidth: 0.28, chips: 0 },
+      parts: {
+        splinters: { colors: ['#a7d9f4', '#39689a', '#d2edff', '#f6ffff'], glow: 0.18 },
+        arcs: { size: 2.6, glow: 1.55, brightness: 1.2 },
+        frost: { off: true },
+        flash: { off: true },
+        ring: { off: true },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

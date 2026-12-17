@@ -2,7 +2,7 @@
   "v": 1,
   "id": "impact.cartoon-dust-cloud-scuffle",
   "src": {
-    "effects/impact/cartoon-dust-cloud-scuffle.ts": "ae66aa35b2b36d820002c007d5d01b41a54de0443c7ccff7ec1cc751528b693d"
+    "effects/impact/cartoon-dust-cloud-scuffle.ts": "ca6bb93349fc83226991211c051af8dc49d5a64d9f80bbf69967a1a6e473d088"
   },
   "kind": "vapour",
   "kind2": null,
@@ -116,6 +116,17 @@
           "schoolyard chalk dust swirl",
           "reverse spinning white puff",
           "extra floating comic stars"
+        ]
+      },
+      "bouncePuffs": {
+        "e": [
+          "bouncing object dust puffs",
+          "ball bounce dust",
+          "dust kickup on rebound"
+        ],
+        "c": [
+          "light landing dust",
+          "small ground puffs"
         ]
       }
     },

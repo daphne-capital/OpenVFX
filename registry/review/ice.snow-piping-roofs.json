@@ -1,6 +1,6 @@
 {
   "id": "ice.snow-piping-roofs",
-  "author": "astra-build-2355",
+  "author": "astra-build-2447",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
@@ -10,6 +10,6 @@
     "shapes/ice-snow-piping-roofs.ts": "2ec426e671981fc9f1fa0be5b6cdb2008563e931be88ea601a0ca856f04e2fc0"
   },
   "sheet": "e5ab2624a312196918032e12af9efd486ebe3e6af112e983fe6dfb0dc8c55e35",
-  "at": "2026-12-17T21:49:37.356Z",
+  "at": "2026-12-17T22:17:09.743Z",
   "history": []
 }

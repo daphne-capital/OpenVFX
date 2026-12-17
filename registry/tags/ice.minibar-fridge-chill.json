@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.minibar-fridge-chill",
   "src": {
-    "effects/ice/minibar-fridge-chill.ts": "c2a3a99e293b89045d49c345e4067af2623c4b01c4ed835afc18a410a647c8b9"
+    "effects/ice/minibar-fridge-chill.ts": "24a1d7dbcdebf6126dd9f8a5997ea07893fdd969db1225ca0f5c3e25ef61183a"
   },
   "kind": "lightcast",
   "kind2": "fog",
@@ -137,6 +137,17 @@
           "dark room",
           "low fog spreading across floor",
           "chilled vapor drifting along ground"
+        ]
+      },
+      "underDoorFog": {
+        "e": [
+          "fog creeping under door",
+          "mist seeping beneath door",
+          "floor fog from doorway"
+        ],
+        "c": [
+          "low drifting mist",
+          "cold vapor across floor"
         ]
       }
     },

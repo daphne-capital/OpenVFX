@@ -1,14 +1,14 @@
 {
   "id": "impact.bouncing-crumbs",
-  "author": "build3-280",
+  "author": "astra-build-2413",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/impact/bouncing-crumbs.ts": "cda4aa4d66426f96219637b5dc1f521bc1e06677e7fb1afeefa4a7cb4f786748"
+    "effects/impact/bouncing-crumbs.ts": "7432c94e0844df4d15eb5088f2c46a46bc17de1c8f04c9ff6203cc05726c32bd"
   },
   "sheet": "a42178dcf614f07aaf11611825bbfa677a3c4409eccb2c48038539e990dbf7ff",
-  "at": "2026-12-17T03:23:57.528Z",
+  "at": "2026-12-17T22:06:27.614Z",
   "history": []
 }

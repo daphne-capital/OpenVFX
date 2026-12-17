@@ -103,6 +103,17 @@ export default defineEffect({
     spread: { default: 1.24, min: 0.6, max: 1.83, about: 'Angle of the fan of snow in radians.' },
   },
   variants: {
+    warmPuff: {
+      about: 'Soft peach puffs shake loose a spray of icy white snow.',
+      colors: ['#c5ecff', '#709bcc', '#95cee9', '#ffffff'], speed: 1.32, glow: 0.22,
+      params: { count: 32, size: 0.082, speed: 3.75, spread: 1.52, girth: 0.81, sway: 0.22 },
+      parts: {
+        arms: { off: true }, body: { off: true }, face: { off: true }, cap: { off: true },
+        nose: { off: true }, scarf: { off: true },
+        clumps: { colors: ['#ffb685', '#dc7158', '#ff924a', '#ffe5b8'], size: 2.25, offset: [0, 0.12] },
+        powder: { offset: [0, -0.38], delay: 0.065, size: 1.27 },
+      },
+    },
     featherDust: {
       about: 'Three quick shakes scatter pale powder from the edges of a feathered sprite.',
       colors: ['#e7e8e9', '#b3b6bc', '#dedee2', '#fafafa'], speed: 1.55, glow: 0, density: 1.85,

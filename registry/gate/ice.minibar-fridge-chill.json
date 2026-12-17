@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/minibar-fridge-chill.ts": "c2a3a99e293b89045d49c345e4067af2623c4b01c4ed835afc18a410a647c8b9",
+    "effects/ice/minibar-fridge-chill.ts": "24a1d7dbcdebf6126dd9f8a5997ea07893fdd969db1225ca0f5c3e25ef61183a",
     "shapes/ice-minibar-fridge-chill.ts": "51ee358925ec905cef1e976564584351b54881c0ec941e02040ae032c396de28"
   },
   "core": "6c72e12c8",
@@ -42,6 +42,7 @@
       "quickPeek",
       "warmPantry",
       "lightsOutMist",
+      "underDoorFog",
       "miniCooler"
     ],
     "variantReach": {
@@ -50,6 +51,7 @@
       "quickPeek": 1.703,
       "warmPantry": 2.165,
       "lightsOutMist": 2.858,
+      "underDoorFog": 2.429,
       "miniCooler": 1.538
     },
     "closest": {

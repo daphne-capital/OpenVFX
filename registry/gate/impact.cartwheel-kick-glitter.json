@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/impact/cartwheel-kick-glitter.ts": "d1e58a84ceedf3440b6615037968dd5f309dd0dfb024e6aaed11a5daf6f372be",
+    "effects/impact/cartwheel-kick-glitter.ts": "afd90640ff4666eddc64b7c7ecda00a2be121b0927ef3107de19c1356ca564a0",
     "shapes/impact-cartwheel-kick-glitter.ts": "47b5b3600104325c842115efc77b8388afc5dff9cdb1269417d6cc24f636c20a"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 45,
@@ -42,7 +42,8 @@
       "quickStep",
       "cometKick",
       "bristleGoldFlick",
-      "rooftopJumpSparks"
+      "rooftopJumpSparks",
+      "fallingGlitterBurst"
     ],
     "variantReach": {
       "stageGold": 2.735,
@@ -50,7 +51,8 @@
       "quickStep": 1.362,
       "cometKick": 3.64,
       "bristleGoldFlick": 1.673,
-      "rooftopJumpSparks": 1.522
+      "rooftopJumpSparks": 1.522,
+      "fallingGlitterBurst": 2.219
     },
     "closest": {
       "id": "footstep.splash",

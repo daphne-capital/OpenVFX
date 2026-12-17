@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "light.rainbow-ring-shift",
+  "search": {
+    "variants": {
+      "rainbow": {
+        "e": [
+          "rainbow",
+          "standalone rainbow arc",
+          "rainbow after rain"
+        ],
+        "c": [
+          "multicolored arch",
+          "sky rainbow"
+        ]
+      }
+    }
+  }
+}

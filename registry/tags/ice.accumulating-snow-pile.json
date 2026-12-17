@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.accumulating-snow-pile",
   "src": {
-    "effects/ice/accumulating-snow-pile.ts": "9fdde870c6028a7d1424c3fe23d5f7040d0403e9c2be9e486627ce611ebb5f8d"
+    "effects/ice/accumulating-snow-pile.ts": "50e9f505897a838a6cfa70aec00c711576cf26e0bef49da030cab202a0215353"
   },
   "kind": "grains",
   "kind2": "motes",
@@ -177,6 +177,17 @@
         "c": [
           "fine grey grains settling",
           "heap of grey sand"
+        ]
+      },
+      "springThaw": {
+        "e": [
+          "receding snow revealing green ground",
+          "spring snowmelt",
+          "snow melting off grass"
+        ],
+        "c": [
+          "shrinking white drifts",
+          "green hillside emerging"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "impact.sesame-press-drip",
   "src": {
-    "effects/impact/sesame-press-drip.ts": "1a9efe0acc15afc26319846ede6ae35928ed1c33b8e89c65511665a0ae48ce5c"
+    "effects/impact/sesame-press-drip.ts": "147655371a18048c45cd9cccc0f9f810900a1ceec97e33001198e3517db9844d"
   },
   "kind": "rings",
   "kind2": "drops",
@@ -132,6 +132,17 @@
           "small press rim",
           "light oil droplets",
           "brisk table craft tap"
+        ]
+      },
+      "wallKnock": {
+        "e": [
+          "wall knock ripple wave",
+          "wall tap shock ring",
+          "knock sound wave"
+        ],
+        "c": [
+          "door knock ripple",
+          "surface vibration ring"
         ]
       }
     },

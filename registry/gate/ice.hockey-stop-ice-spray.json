@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/hockey-stop-ice-spray.ts": "014f08478c0b0d76343e2b0f2258f046b1a01d38f79071a6675ff2b2341b8cbd",
+    "effects/ice/hockey-stop-ice-spray.ts": "0fee8df2e5136741692b7b4216e1edca11ed1fefbad529c0f9b29fbc8e375236",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/ice-hockey-stop-ice-spray.ts": "b27df34f60eaccf637003655f9e73ceae58deb2605932f955cb6aa72a57b64d4",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
@@ -44,6 +44,7 @@
       "quickPivot",
       "snowTracks",
       "highIceFan",
+      "pinkSnowFrost",
       "slushSpray"
     ],
     "variantReach": {
@@ -52,6 +53,7 @@
       "quickPivot": 1.997,
       "snowTracks": 2.031,
       "highIceFan": 3.021,
+      "pinkSnowFrost": 1.994,
       "slushSpray": 3.51
     },
     "closest": {

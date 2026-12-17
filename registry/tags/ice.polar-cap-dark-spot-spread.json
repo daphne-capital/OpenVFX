@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.polar-cap-dark-spot-spread",
   "src": {
-    "effects/ice/polar-cap-dark-spot-spread.ts": "e4716798cf540548be032beb12195498baeef48e13af5fdcb18a08cefbd71bcf"
+    "effects/ice/polar-cap-dark-spot-spread.ts": "33b9ea842f40a8cca74177372044b23224fd4b7707f244d97e9b34102e2bf9ff"
   },
   "kind": "creep",
   "kind2": "vapour",
@@ -134,6 +134,17 @@
         "c": [
           "windblown hilltop haze",
           "fog along a ridgeline"
+        ]
+      },
+      "glitteringRimThaw": {
+        "e": [
+          "glittering ice melts off rim",
+          "sparkling frost thaws",
+          "ice melts from edge"
+        ],
+        "c": [
+          "wet rim",
+          "glinting ice crystals"
         ]
       }
     },
