@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "spawn.morphing",
+  "src": {
+    "effects/spawn/morphing.ts": "78eb7018384b463d9f1152ed806e88c19df7cad4a72e41841b04d9ff26189b7e"
+  },
+  "roles": {
+    "chrome": "physical",
+    "gleam": "light",
+    "ripples": "physical",
+    "drops": "physical",
+    "glints": "ornament",
+    "light": "light"
+  },
+  "by": {
+    "chrome": "undecided",
+    "gleam": "emission",
+    "ripples": "material",
+    "drops": "material",
+    "glints": "sparkle-sprite",
+    "light": "light-layer"
+  }
+}

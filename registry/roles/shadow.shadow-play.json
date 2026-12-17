@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "shadow.shadow-play",
+  "src": {
+    "effects/shadow/shadow-play.ts": "2b6c2f0840288d02ceff6ec8ddfb1484def3bb952f543601ef9eab6d89238d36"
+  },
+  "roles": {
+    "doorway": "physical",
+    "shadow": "physical",
+    "glints": "ornament",
+    "dust": "physical",
+    "flecks": "physical",
+    "light": "light"
+  },
+  "by": {
+    "doorway": "object",
+    "shadow": "material",
+    "glints": "sparkle-sprite",
+    "dust": "material",
+    "flecks": "material",
+    "light": "light-layer"
+  }
+}

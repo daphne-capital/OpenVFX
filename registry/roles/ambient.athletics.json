@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "ambient.athletics",
+  "src": {
+    "effects/ambient/athletics.ts": "b19a8086945165a3898f44095cd1b629e006ae648a6154dea0d38c8ad43c07c3"
+  },
+  "roles": {
+    "net": "physical",
+    "rush": "physical",
+    "shock": "physical",
+    "ball": "physical",
+    "streak": "physical",
+    "dust": "physical"
+  },
+  "by": {
+    "net": "object",
+    "rush": "particles",
+    "shock": "undecided",
+    "ball": "object",
+    "streak": "material",
+    "dust": "material"
+  }
+}

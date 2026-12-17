@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "tech.terminals",
+  "src": {
+    "effects/tech/terminals.ts": "ee10d748325f0952c837be5dfac70f049b33543c7cdda186d1370e5f0acfbce9"
+  },
+  "roles": {
+    "echo": "physical",
+    "halo": "light",
+    "rule": "physical",
+    "caret": "physical"
+  },
+  "by": {
+    "echo": "undecided",
+    "halo": "emission",
+    "rule": "undecided",
+    "caret": "undecided"
+  }
+}

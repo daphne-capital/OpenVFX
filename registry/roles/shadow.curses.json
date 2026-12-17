@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "shadow.curses",
+  "src": {
+    "effects/shadow/curses.ts": "24e18c7b6a0ab79edbb905c58d76e0e9aba94a50c058c6847eca8e982144890d"
+  },
+  "roles": {
+    "glow": "light",
+    "mark": "physical",
+    "ring": "physical",
+    "echo": "physical",
+    "vapor": "physical",
+    "light": "light"
+  },
+  "by": {
+    "glow": "emission",
+    "mark": "undecided",
+    "ring": "undecided",
+    "echo": "undecided",
+    "vapor": "material",
+    "light": "light-layer"
+  }
+}

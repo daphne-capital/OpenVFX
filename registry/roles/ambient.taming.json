@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.taming",
+  "src": {
+    "effects/ambient/taming.ts": "4515ab84175b9cb863351ac96eedff6b75bae62ed800c4ca62c64155b8c70c6d"
+  },
+  "roles": {
+    "rope": "physical",
+    "line": "physical",
+    "flecks": "physical",
+    "glow": "light",
+    "flash": "light",
+    "shock": "physical",
+    "sparks": "physical",
+    "stars": "ornament"
+  },
+  "by": {
+    "rope": "material",
+    "line": "moving-ribbon",
+    "flecks": "material",
+    "glow": "emission",
+    "flash": "emission",
+    "shock": "undecided",
+    "sparks": "material",
+    "stars": "star-mark"
+  }
+}

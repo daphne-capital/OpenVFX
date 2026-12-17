@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.plumb-bob-alignment",
+  "src": {
+    "effects/ambient/plumb-bob-alignment.ts": "2f0f972bd8ed010b0d67db91be4a6178b6839623cb20779f7e4ee9d806888f78"
+  },
+  "roles": {
+    "plumbMark": "physical",
+    "swingArc": "physical",
+    "cord": "physical",
+    "bob": "physical",
+    "glint": "light",
+    "tap": "physical",
+    "dust": "physical"
+  },
+  "by": {
+    "plumbMark": "object",
+    "swingArc": "material",
+    "cord": "object",
+    "bob": "object",
+    "glint": "emission",
+    "tap": "particles",
+    "dust": "material"
+  }
+}

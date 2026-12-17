@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "tech.transformer-coil-hum",
+  "src": {
+    "effects/tech/transformer-coil-hum.ts": "3ebc2bf9341b202062bd21ba1ba921c627209163490b6863d5ff83f3823dd696"
+  },
+  "roles": {
+    "humRings": "physical",
+    "coreStack": "physical",
+    "fluxArcs": "physical",
+    "corona": "physical",
+    "ironDust": "physical",
+    "light": "light"
+  },
+  "by": {
+    "humRings": "undecided",
+    "coreStack": "object",
+    "fluxArcs": "material",
+    "corona": "particles",
+    "ironDust": "material",
+    "light": "light-layer"
+  }
+}

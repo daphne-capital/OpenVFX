@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "tech.iron-tip-tinning",
+  "src": {
+    "effects/tech/iron-tip-tinning.ts": "f517f99d55230ed1aa8609691b62e3240268a87aa4c657a72b1286634c45a817"
+  },
+  "roles": {
+    "tip": "physical",
+    "sheen": "light",
+    "flakes": "physical",
+    "specks": "physical",
+    "glints": "ornament",
+    "light": "light"
+  },
+  "by": {
+    "tip": "object",
+    "sheen": "emission",
+    "flakes": "material",
+    "specks": "material",
+    "glints": "sparkle-sprite",
+    "light": "light-layer"
+  }
+}

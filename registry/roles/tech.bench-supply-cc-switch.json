@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "tech.bench-supply-cc-switch",
+  "src": {
+    "effects/tech/bench-supply-cc-switch.ts": "f6de84f5b81e8de2848f97608e4434faccfa2ea691f9f0491c8641aa0182639b"
+  },
+  "roles": {
+    "halo": "light",
+    "ledBars": "physical",
+    "segments": "physical",
+    "tripRing": "physical",
+    "sparks": "physical",
+    "light": "light"
+  },
+  "by": {
+    "halo": "emission",
+    "ledBars": "undecided",
+    "segments": "undecided",
+    "tripRing": "undecided",
+    "sparks": "material",
+    "light": "light-layer"
+  }
+}

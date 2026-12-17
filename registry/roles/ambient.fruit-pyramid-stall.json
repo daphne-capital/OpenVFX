@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "ambient.fruit-pyramid-stall",
+  "src": {
+    "effects/ambient/fruit-pyramid-stall.ts": "eb38c4b72c1710b55d463019c30f68d7c4aeada7931663f343e61a390e0d6de6"
+  },
+  "roles": {
+    "board": "physical",
+    "fruit": "physical",
+    "thudRing": "physical",
+    "dust": "physical",
+    "glints": "ornament",
+    "light": "light"
+  },
+  "by": {
+    "board": "object",
+    "fruit": "object",
+    "thudRing": "undecided",
+    "dust": "material",
+    "glints": "sparkle-sprite",
+    "light": "light-layer"
+  }
+}

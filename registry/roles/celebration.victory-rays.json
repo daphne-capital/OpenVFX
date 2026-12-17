@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "celebration.victory-rays",
+  "src": {
+    "effects/celebration/victory-rays.ts": "0e2a691c71aa220b484402146ec81ca9ddcdd06f0a229c69613a80352763ed8c"
+  },
+  "roles": {
+    "rays": "light",
+    "glow": "light",
+    "ring": "physical",
+    "star": "ornament",
+    "sparkles": "ornament",
+    "motes": "physical",
+    "light": "light"
+  },
+  "by": {
+    "rays": "emission",
+    "glow": "emission",
+    "ring": "undecided",
+    "star": "star-mark",
+    "sparkles": "symbol",
+    "motes": "material",
+    "light": "light-layer"
+  }
+}

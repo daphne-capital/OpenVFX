@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "debuff.chalk-threshold-mark-hex",
+  "src": {
+    "effects/debuff/chalk-threshold-mark-hex.ts": "405991c038e333dedc82d1fcf1dc4be56eb47111e4087c1a53dd79f0b505dafd"
+  },
+  "roles": {
+    "doorstep": "physical",
+    "chalkMark": "physical",
+    "hexHalo": "cue",
+    "chalkTip": "physical",
+    "chalkDust": "physical",
+    "chalkGrit": "physical",
+    "light": "light"
+  },
+  "by": {
+    "doorstep": "object",
+    "chalkMark": "undecided",
+    "hexHalo": "signal-ring",
+    "chalkTip": "material",
+    "chalkDust": "material",
+    "chalkGrit": "material",
+    "light": "light-layer"
+  }
+}

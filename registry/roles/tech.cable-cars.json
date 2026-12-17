@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "tech.cable-cars",
+  "src": {
+    "effects/tech/cable-cars.ts": "4a0333cd597a1a3433bbbceb470aa9e359c1fe61b51b3a243dfb91e19b48bf7b"
+  },
+  "roles": {
+    "pylons": "physical",
+    "cable": "physical",
+    "cabins": "physical",
+    "twang": "physical",
+    "flecks": "physical",
+    "light": "light"
+  },
+  "by": {
+    "pylons": "object",
+    "cable": "undecided",
+    "cabins": "object",
+    "twang": "undecided",
+    "flecks": "material",
+    "light": "light-layer"
+  }
+}

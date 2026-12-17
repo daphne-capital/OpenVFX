@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "id": "light.soft-focus-diffusion-glow",
+  "src": {
+    "effects/light/soft-focus-diffusion-glow.ts": "9ff07d4f6e311303b3963f45b2341f7a260fa26faf5a9813a283f8af97c6aa57"
+  },
+  "roles": {
+    "halo": "light",
+    "rays": "light",
+    "bleedRing": "physical",
+    "motes": "physical",
+    "glints": "ornament"
+  },
+  "by": {
+    "halo": "emission",
+    "rays": "emission",
+    "bleedRing": "undecided",
+    "motes": "material",
+    "glints": "sparkle-sprite"
+  }
+}

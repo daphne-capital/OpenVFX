@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "ambient.breathing-pacer-orb",
+  "src": {
+    "effects/ambient/breathing-pacer-orb.ts": "148242642ec483b407af84806b1f3be1e9a6c502f0d5f5617c3de0e6075150ab"
+  },
+  "roles": {
+    "halo": "light",
+    "orb": "physical",
+    "core": "light",
+    "pacerRing": "physical",
+    "breathArc": "physical",
+    "motes": "physical"
+  },
+  "by": {
+    "halo": "emission",
+    "orb": "material",
+    "core": "lit-layer",
+    "pacerRing": "undecided",
+    "breathArc": "material",
+    "motes": "material"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "tech.vial-sequence",
+  "src": {
+    "effects/tech/vial-sequence.ts": "bf9b8e234d3f9879e843b90212ec62573ce7846241cdcdc046d6d33d801bb7cf"
+  },
+  "roles": {
+    "samples": "physical",
+    "pulse": "physical",
+    "glints": "light"
+  },
+  "by": {
+    "samples": "object",
+    "pulse": "undecided",
+    "glints": "emission"
+  }
+}

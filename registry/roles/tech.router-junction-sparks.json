@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "tech.router-junction-sparks",
+  "src": {
+    "effects/tech/router-junction-sparks.ts": "8b2d67167a6393706f71d368866eae32df9c5b707693e5d8a6519a29b6b1b199"
+  },
+  "roles": {
+    "cabinet": "physical",
+    "routeTrace": "physical",
+    "levers": "physical",
+    "clackRings": "physical",
+    "sparks": "physical",
+    "glints": "ornament",
+    "light": "light"
+  },
+  "by": {
+    "cabinet": "object",
+    "routeTrace": "undecided",
+    "levers": "object",
+    "clackRings": "undecided",
+    "sparks": "material",
+    "glints": "sparkle-sprite",
+    "light": "light-layer"
+  }
+}

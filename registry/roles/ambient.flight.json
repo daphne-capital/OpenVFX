@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "ambient.flight",
+  "src": {
+    "effects/ambient/flight.ts": "9a8cdba62c4d95ee223a0a1353266484c448c8036dd19fc1829413aab9a86cca"
+  },
+  "roles": {
+    "sheet": "physical",
+    "line": "physical",
+    "sunlight": "light",
+    "crystals": "physical",
+    "glints": "ornament",
+    "light": "light"
+  },
+  "by": {
+    "sheet": "particles",
+    "line": "moving-ribbon",
+    "sunlight": "emission",
+    "crystals": "material",
+    "glints": "sparkle-sprite",
+    "light": "light-layer"
+  }
+}

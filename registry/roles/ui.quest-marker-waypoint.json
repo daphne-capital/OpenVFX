@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "ui.quest-marker-waypoint",
+  "src": {
+    "effects/ui/quest-marker-waypoint.ts": "2f22fbb75fea96fb5819eacc97610b12db6d9083390e76c7bc81da9705b05840"
+  },
+  "roles": {
+    "shadow": "physical",
+    "tag": "physical",
+    "pulse": "cue",
+    "motes": "physical",
+    "glints": "ornament",
+    "light": "light"
+  },
+  "by": {
+    "shadow": "material",
+    "tag": "object",
+    "pulse": "signal-ring",
+    "motes": "material",
+    "glints": "sparkle-sprite",
+    "light": "light-layer"
+  }
+}

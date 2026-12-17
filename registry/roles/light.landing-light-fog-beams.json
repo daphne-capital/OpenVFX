@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "id": "light.landing-light-fog-beams",
+  "src": {
+    "effects/light/landing-light-fog-beams.ts": "90997bf644052924788fb2bcdd6dc6545aec30b41ef19a8b9c6e389756b279e8"
+  },
+  "roles": {
+    "runwayWash": "light",
+    "fogBeams": "physical",
+    "nosePod": "physical",
+    "lampFlares": "light",
+    "mistMotes": "physical"
+  },
+  "by": {
+    "runwayWash": "projected-light",
+    "fogBeams": "material",
+    "nosePod": "object",
+    "lampFlares": "emission",
+    "mistMotes": "material"
+  }
+}

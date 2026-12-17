@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "id": "light.blinking-tiny-warm-ring",
+  "src": {
+    "effects/light/blinking-tiny-warm-ring.ts": "6398bb57df493e521940cf6e316b9b28aff7f3afe94038baad2105d46ae43800"
+  },
+  "roles": {
+    "halo": "light",
+    "echo": "physical",
+    "ring": "physical",
+    "glints": "light",
+    "embers": "physical"
+  },
+  "by": {
+    "halo": "emission",
+    "echo": "undecided",
+    "ring": "undecided",
+    "glints": "emission",
+    "embers": "material"
+  }
+}

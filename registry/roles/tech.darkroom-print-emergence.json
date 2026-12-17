@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "tech.darkroom-print-emergence",
+  "src": {
+    "effects/tech/darkroom-print-emergence.ts": "e330bb5c07d1361c9e6e362276c20f62ce66dca655648108d382d1feb903322f"
+  },
+  "roles": {
+    "cone": "light",
+    "bench": "physical",
+    "lamp": "physical",
+    "humWaves": "physical",
+    "motes": "physical",
+    "glints": "ornament"
+  },
+  "by": {
+    "cone": "lit-layer",
+    "bench": "object",
+    "lamp": "object",
+    "humWaves": "material",
+    "motes": "material",
+    "glints": "sparkle-sprite"
+  }
+}

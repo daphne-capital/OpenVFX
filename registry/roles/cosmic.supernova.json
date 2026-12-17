@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "cosmic.supernova",
+  "src": {
+    "effects/cosmic/supernova.ts": "991ca2607a38cb7707c89c547a512ccd1ed734f855879cfdb0fdba5753e4f68d"
+  },
+  "roles": {
+    "collapse": "physical",
+    "flash": "light",
+    "sphere": "light",
+    "shock": "physical",
+    "shell": "physical",
+    "ejecta": "physical",
+    "remnant": "light",
+    "light": "light"
+  },
+  "by": {
+    "collapse": "particles",
+    "flash": "emission",
+    "sphere": "glow-shape",
+    "shock": "undecided",
+    "shell": "particles",
+    "ejecta": "particles",
+    "remnant": "glow-shape",
+    "light": "light-layer"
+  }
+}

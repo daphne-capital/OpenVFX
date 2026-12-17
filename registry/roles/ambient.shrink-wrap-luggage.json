@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "ambient.shrink-wrap-luggage",
+  "src": {
+    "effects/ambient/shrink-wrap-luggage.ts": "1ec3bb0fbbfe2ba9e99e004fd91798d42027e7506e1ab73cf0ae0d636a1d51f5"
+  },
+  "roles": {
+    "turntable": "physical",
+    "suitcase": "physical",
+    "filmRibbon": "physical",
+    "filmSpool": "physical",
+    "sheenGlints": "ornament",
+    "boothLight": "light"
+  },
+  "by": {
+    "turntable": "object",
+    "suitcase": "object",
+    "filmRibbon": "material",
+    "filmSpool": "object",
+    "sheenGlints": "sparkle-sprite",
+    "boothLight": "light-layer"
+  }
+}

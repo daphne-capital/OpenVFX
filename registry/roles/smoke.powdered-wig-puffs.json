@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "smoke.powdered-wig-puffs",
+  "src": {
+    "effects/smoke/powdered-wig-puffs.ts": "5b877238c89801e66f7dc264c63aa4b3f36b207623da856e6d7608ed1ac674c9"
+  },
+  "roles": {
+    "lamplight": "light",
+    "boxLid": "physical",
+    "tapRings": "physical",
+    "bloomCloud": "physical",
+    "powderPuffs": "physical",
+    "furPuff": "physical",
+    "siftGrains": "physical"
+  },
+  "by": {
+    "lamplight": "lit-layer",
+    "boxLid": "object",
+    "tapRings": "undecided",
+    "bloomCloud": "material",
+    "powderPuffs": "material",
+    "furPuff": "object",
+    "siftGrains": "material"
+  }
+}

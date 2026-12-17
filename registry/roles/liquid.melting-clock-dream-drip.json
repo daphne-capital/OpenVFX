@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "liquid.melting-clock-dream-drip",
+  "src": {
+    "effects/liquid/melting-clock-dream-drip.ts": "59e6c0845a5a2a4696976a902bf95d41eab8fc631df3df489ec1200206158f95"
+  },
+  "roles": {
+    "puddle": "physical",
+    "ripples": "physical",
+    "clockFace": "physical",
+    "clockHands": "physical",
+    "drips": "physical",
+    "glints": "ornament",
+    "light": "light"
+  },
+  "by": {
+    "puddle": "material",
+    "ripples": "material",
+    "clockFace": "object",
+    "clockHands": "object",
+    "drips": "material",
+    "glints": "sparkle-sprite",
+    "light": "light-layer"
+  }
+}

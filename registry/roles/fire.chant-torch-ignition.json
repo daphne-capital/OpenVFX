@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "fire.chant-torch-ignition",
+  "src": {
+    "effects/fire/chant-torch-ignition.ts": "1458dfd6bb0fd6dfd13fd4b8f70795ffc1a127056df7bb7d3c9883569eb5c7a8"
+  },
+  "roles": {
+    "torches": "physical",
+    "chantPulses": "physical",
+    "chantRibbon": "physical",
+    "sparks": "physical",
+    "smoke": "physical",
+    "light": "light"
+  },
+  "by": {
+    "torches": "object",
+    "chantPulses": "scene-shape",
+    "chantRibbon": "material",
+    "sparks": "material",
+    "smoke": "material",
+    "light": "light-layer"
+  }
+}

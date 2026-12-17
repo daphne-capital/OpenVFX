@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.samurai-cinema",
+  "src": {
+    "effects/ambient/samurai-cinema.ts": "2e2f6191181088b5fb4dd1ff3bfbf48fd5de442cf2a6c7d147b1dd18e6b3be40"
+  },
+  "roles": {
+    "blur": "physical",
+    "echo": "physical",
+    "arc": "physical",
+    "glint": "ornament",
+    "sparks": "physical",
+    "glints": "ornament",
+    "light": "light"
+  },
+  "by": {
+    "blur": "moving-ribbon",
+    "echo": "moving-ribbon",
+    "arc": "material",
+    "glint": "sparkle-burst",
+    "sparks": "material",
+    "glints": "sparkle-sprite",
+    "light": "light-layer"
+  }
+}

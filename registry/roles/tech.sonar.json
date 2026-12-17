@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "tech.sonar",
+  "src": {
+    "effects/tech/sonar.ts": "fd23402612cac9076d617ae652e6cd387b8ba728adc4292b5aa2294af9274bec"
+  },
+  "roles": {
+    "scope": "physical",
+    "sweep": "physical",
+    "blips": "physical",
+    "ping": "physical"
+  },
+  "by": {
+    "scope": "object",
+    "sweep": "undecided",
+    "blips": "undecided",
+    "ping": "undecided"
+  }
+}

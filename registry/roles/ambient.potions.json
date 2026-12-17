@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "id": "ambient.potions",
+  "src": {
+    "effects/ambient/potions.ts": "fc63aa420d15924d32b864c6cbea28e22bb6ff874eba2271d78ef47869088ea7"
+  },
+  "roles": {
+    "broth": "light",
+    "surface": "physical",
+    "bubbles": "physical",
+    "glints": "ornament",
+    "steam": "physical"
+  },
+  "by": {
+    "broth": "lit-layer",
+    "surface": "undecided",
+    "bubbles": "material",
+    "glints": "sparkle-sprite",
+    "steam": "material"
+  }
+}

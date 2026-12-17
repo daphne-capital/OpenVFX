@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "projectile.thrown-blade",
+  "src": {
+    "effects/projectile/thrown-blade.ts": "e87c13648c890a17c4f3ccebae5c404df852bc994f0e371f4fb51d8f3d176432"
+  },
+  "roles": {
+    "trail": "physical",
+    "smear": "physical",
+    "blade": "physical",
+    "glint": "cue",
+    "impact": "cue",
+    "sparks": "physical",
+    "light": "light"
+  },
+  "by": {
+    "trail": "material",
+    "smear": "scene-shape",
+    "blade": "object",
+    "glint": "impact-burst",
+    "impact": "signal-ring",
+    "sparks": "material",
+    "light": "light-layer"
+  }
+}

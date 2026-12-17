@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "earth.cave-stalagmite-guardian-rise",
+  "src": {
+    "effects/earth/cave-stalagmite-guardian-rise.ts": "bfc6bb964d71dc75567dbf6d4b610130ad074984c3e4c03ce325b7b99c6de09c"
+  },
+  "roles": {
+    "caveFloor": "physical",
+    "humRings": "physical",
+    "columns": "physical",
+    "corePulse": "physical",
+    "dust": "physical",
+    "drips": "physical",
+    "light": "light"
+  },
+  "by": {
+    "caveFloor": "object",
+    "humRings": "undecided",
+    "columns": "object",
+    "corePulse": "scene-shape",
+    "dust": "material",
+    "drips": "material",
+    "light": "light-layer"
+  }
+}

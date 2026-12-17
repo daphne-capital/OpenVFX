@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "id": "light.stance-weight-shift-glow",
+  "src": {
+    "effects/light/stance-weight-shift-glow.ts": "81c76837bfdc311c2b88ab94817b59c220c64dbf4e9aade950e74da8ca3af9de"
+  },
+  "roles": {
+    "earthPrint": "light",
+    "pressureRings": "cue",
+    "weightArcs": "physical",
+    "dampGlints": "ornament",
+    "earthDust": "physical"
+  },
+  "by": {
+    "earthPrint": "lit-layer",
+    "pressureRings": "signal-ring",
+    "weightArcs": "material",
+    "dampGlints": "sparkle-sprite",
+    "earthDust": "material"
+  }
+}

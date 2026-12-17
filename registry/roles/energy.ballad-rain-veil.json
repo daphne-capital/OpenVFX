@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "energy.ballad-rain-veil",
+  "src": {
+    "effects/energy/ballad-rain-veil.ts": "31bd8b5e6b6edb22bdba8eb1398684fd310d1da5bb06d381938c32b0619c36fe"
+  },
+  "roles": {
+    "curtain": "physical",
+    "glowCore": "light",
+    "ribbons": "physical",
+    "noteRing": "physical",
+    "drops": "physical",
+    "shimmer": "light"
+  },
+  "by": {
+    "curtain": "undecided",
+    "glowCore": "lit-layer",
+    "ribbons": "material",
+    "noteRing": "undecided",
+    "drops": "material",
+    "shimmer": "emission"
+  }
+}

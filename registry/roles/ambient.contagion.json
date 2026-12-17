@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "ambient.contagion",
+  "src": {
+    "effects/ambient/contagion.ts": "b557324a8e0e01bf763665e874dc0c988ea00c16c3edce98ae8a84e44a688538"
+  },
+  "roles": {
+    "pop": "light",
+    "cloud": "physical",
+    "husk": "physical",
+    "specks": "physical",
+    "glints": "ornament",
+    "light": "light"
+  },
+  "by": {
+    "pop": "glow-shape",
+    "cloud": "material",
+    "husk": "particles",
+    "specks": "material",
+    "glints": "sparkle-sprite",
+    "light": "light-layer"
+  }
+}

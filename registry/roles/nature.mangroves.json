@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "id": "nature.mangroves",
+  "src": {
+    "effects/nature/mangroves.ts": "7082a9485de5779ff5bc4efb29c9da0f85a05191e97a1484616d7ab253f60d40"
+  },
+  "roles": {
+    "water": "physical",
+    "roots": "physical",
+    "drips": "physical",
+    "glints": "light",
+    "light": "light"
+  },
+  "by": {
+    "water": "material",
+    "roots": "object",
+    "drips": "material",
+    "glints": "emission",
+    "light": "light-layer"
+  }
+}

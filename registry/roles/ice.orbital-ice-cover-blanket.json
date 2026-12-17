@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ice.orbital-ice-cover-blanket",
+  "src": {
+    "effects/ice/orbital-ice-cover-blanket.ts": "c7a6126004e4cc5ca0d9cd8641ba8c405e39ca06c75e6e150ee03fa31934e8a4"
+  },
+  "roles": {
+    "iceBed": "physical",
+    "sheet": "physical",
+    "hemRibbons": "physical",
+    "drum": "physical",
+    "frostSpray": "physical",
+    "edgeGlints": "ornament",
+    "light": "light"
+  },
+  "by": {
+    "iceBed": "object",
+    "sheet": "scene-shape",
+    "hemRibbons": "material",
+    "drum": "object",
+    "frostSpray": "material",
+    "edgeGlints": "sparkle-sprite",
+    "light": "light-layer"
+  }
+}

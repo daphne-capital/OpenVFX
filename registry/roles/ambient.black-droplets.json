@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "ambient.black-droplets",
+  "src": {
+    "effects/ambient/black-droplets.ts": "590d3de19838b81e91061b7c9445626a8040f47088a24db4b829416692a2dfb2"
+  },
+  "roles": {
+    "lightField": "light",
+    "fineDroplets": "physical",
+    "droplets": "physical",
+    "beads": "physical",
+    "glints": "ornament",
+    "light": "light"
+  },
+  "by": {
+    "lightField": "emission",
+    "fineDroplets": "material",
+    "droplets": "material",
+    "beads": "material",
+    "glints": "sparkle-sprite",
+    "light": "light-layer"
+  }
+}
