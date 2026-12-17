@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.powwow",
   "src": {
-    "effects/ambient/powwow.ts": "a068eb12d8a597000c25ec57d229044dcd0b1b31a16d057ae62bf9088270c024"
+    "effects/ambient/powwow.ts": "5ae46e4502fd491f43c21cb6877ff36f604301b2053860c56c7a1210b2d51903"
   },
   "kind": "glints",
   "kind2": "rings",
@@ -114,6 +114,21 @@
           "winter night bell glints",
           "wide icy silver sparkle",
           "chilly blue starlight rings"
+        ]
+      },
+      "metalWave": {
+        "e": [
+          "light wave on metal",
+          "steel light wave",
+          "metallic light ripple",
+          "light sweep on steel",
+          "glint wave on metal"
+        ],
+        "c": [
+          "metal sheen sweep",
+          "steel ripple echo",
+          "chrome light wave",
+          "shimmering metal rail"
         ]
       }
     },

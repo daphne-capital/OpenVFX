@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.rope-pulse",
+  "search": {
+    "variants": {
+      "flash": {
+        "e": [
+          "rope pulse flash",
+          "quick flash along a cord"
+        ],
+        "c": [
+          "golden tether spark"
+        ]
+      }
+    }
+  }
+}

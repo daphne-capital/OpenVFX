@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.pepper-mill-crank",
   "src": {
-    "effects/ambient/pepper-mill-crank.ts": "ea50dd619f5971d849a591b959591c9b62e1ac25ad344d44cb81281aa357cc3a"
+    "effects/ambient/pepper-mill-crank.ts": "79bf9619d4bc3c6293bcf79a7134743f53b4076c8a2691e08d26c0e4bb076842"
   },
   "kind": "sweep",
   "kind2": "motes",
@@ -120,6 +120,21 @@
           "faint wood grain",
           "soft narrow counter",
           "no light shaft"
+        ]
+      },
+      "honeyWoodGleam": {
+        "e": [
+          "warm honey wood gleam",
+          "honey wood sheen",
+          "warm amber wood glow",
+          "golden wood light sweep",
+          "sunlit honey timber shine"
+        ],
+        "c": [
+          "polished honey oak luster",
+          "warm wood grain glint",
+          "sunlit wooden surface gleam",
+          "golden amber wood shimmer"
         ]
       }
     },

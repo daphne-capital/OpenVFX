@@ -82,6 +82,19 @@ export default defineEffect({
         confetti: { off: true },
       },
     },
+    glowingBanners: {
+      about: 'A row of glowing cut paper banners fluttering along a bright hanging line without lettering.',
+      colors: ['#ff2d7a', '#18e0cf', '#ffaa14', '#fff2b2'],
+      glow: 2,
+      speed: 0.85,
+      params: { letters: 6, size: 0.88, pace: 0.11, tilt: 0.1, drop: 0.55, flutter: 0.7, curl: 0.45, glue: 0, tear: 1, confetti: 24 },
+      parts: {
+        sheet: { stretch: [0.92, 0.05], offset: [0, 0.64], blend: 'add', colors: ['#fff0b2', '#ffaa22', '#ffe066'] },
+        scraps: { stretch: [0.76, 1.25], brightness: 1.2, saturation: 1.2 },
+        letters: { off: true },
+        confetti: { blend: 'add', size: 1.6, colors: ['#ffe670', '#ff5599', '#66ffee'] },
+      },
+    },
   },
   build(fx) {
     const flat = fx.look.solid > 0;

@@ -1,0 +1,15 @@
+{
+  "id": "nature.lengthening-field-shadows",
+  "author": "astra-build-1235",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/lengthening-field-shadows.ts": "9f803c3bbc86c636af748d7bdd663438f2105550121d6939e0b10ae6b5c0dee9",
+    "shapes/lengthening-field-shadows.ts": "569c8591edf4efd563f7377b184de95822b910ae08a224bded9138c32b1ab3eb"
+  },
+  "sheet": "d56165e3144ab9fc783e7a37a73c92330eea2b4109a56e3f76ecaedbf902aa9c",
+  "at": "2026-12-17T09:46:17.813Z",
+  "history": []
+}

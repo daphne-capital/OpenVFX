@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "earth.slab-lift",
+  "search": {
+    "variants": {
+      "heavySlab": {
+        "e": [
+          "stone slab lifting dust thud",
+          "heavy stone slab landing"
+        ],
+        "c": [
+          "falling stone dust puff"
+        ]
+      }
+    }
+  }
+}

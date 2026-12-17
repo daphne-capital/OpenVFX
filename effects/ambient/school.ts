@@ -87,6 +87,19 @@ export default defineEffect({
       },
       sounds: { sweep: { off: true }, sparkle: { off: true } },
     },
+    windblownSparkle: {
+      about: 'Windblown grit and dust particles swept across a low golden sunbeam, sparkling brightly in the sunlight.',
+      colors: ['#ffdf80', '#e09a2b', '#fffef2', '#ffec9e'], speed: 1.3, glow: 1.2, intensity: 1.25, gravity: 0.05, wind: 2.2,
+      params: { dust: 4, motes: 20, glitter: 40, beamWidth: 1.6, lightAngle: 0.72, sink: 0.1, board: 1.8, draftSpeed: 2, sweep: 0.85 },
+      parts: {
+        eraser: { off: true },
+        dust: { off: true },
+        beam: { offset: [-1.2, 0], brightness: 0.75 },
+        glitter: { size: 1.35, offset: [-1.25, 0.1], brightness: 1.25 },
+        motes: { size: 1.25, offset: [-1.4, 0.15] },
+      },
+      sounds: { sweep: { off: true } },
+    },
   },
   source: 'school/chalk-dust-sunbeam',
   build(fx) {

@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/rice-paddies.ts": "b693840afc4f16fa462a1e9fe7177e8cc9aef96c7945f30d50185c9826b58606",
+    "effects/ambient/rice-paddies.ts": "267288f3fd448e4ac0c647baf076bdab07abc8aa145276ca0762be9d23aa0177",
     "shapes/ambient-rice-paddies.ts": "13db44351660149f92ebdda2e868a9744014f8a2f5827359f91be6f5ff6ccf30"
   },
-  "core": "a2781fb3",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 9,
@@ -36,14 +36,16 @@
       "glass",
       "windy",
       "mini",
-      "jade"
+      "jade",
+      "cave"
     ],
     "variantReach": {
       "dusk": 1.976,
       "glass": 1.976,
       "windy": 1.982,
       "mini": 1.193,
-      "jade": 1.976
+      "jade": 1.976,
+      "cave": 2.1
     },
     "closest": {
       "id": "cosmic.nebula",

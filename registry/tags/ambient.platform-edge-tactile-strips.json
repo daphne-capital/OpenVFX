@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.platform-edge-tactile-strips",
   "src": {
-    "effects/ambient/platform-edge-tactile-strips.ts": "e98e2730a5b97307e4d71ba8033ded1b74ccdbff483e696dae3d04b731039cb3"
+    "effects/ambient/platform-edge-tactile-strips.ts": "8d11c6836873b4fb354579fd339ab95f0dbf3c96b9340c65872a0dfaecc3c1dc"
   },
   "kind": "sweep",
   "kind2": "lamprow",
@@ -119,6 +119,20 @@
           "calm flashless floor strip",
           "gentle quiet paving",
           "minimalist dustless edge"
+        ]
+      },
+      "trainLightDust": {
+        "e": [
+          "train light lifting platform dust",
+          "train headlight platform dust",
+          "subway headlight dust motes",
+          "headlight sweeping station dust"
+        ],
+        "c": [
+          "sweeping beam lifting dust",
+          "platform dust in light",
+          "metro platform dust haze",
+          "train light dust drift"
         ]
       }
     },

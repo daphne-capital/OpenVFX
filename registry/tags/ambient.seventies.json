@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.seventies",
   "src": {
-    "effects/ambient/seventies.ts": "ae0439bb951817cb6c4d415b2bf4103559162e65ba5fff2316b8e5c0ab5a5ea8"
+    "effects/ambient/seventies.ts": "eb87ffc1b90062564e67547447f360f62044df91b63b61c53a5cc81bfa06220d"
   },
   "kind": "sweep",
   "kind2": null,
@@ -120,6 +120,20 @@
           "sparkle rain polish wipe",
           "high gloss glass sheen",
           "blindingly bright shine"
+        ]
+      },
+      "dimming": {
+        "e": [
+          "room panels dimming to dark",
+          "wall panels dimming dark",
+          "dimming room wall panels"
+        ],
+        "c": [
+          "panels fading to black",
+          "lights out wall shadow",
+          "room shutdown dark sweep",
+          "shadow crossing wall panels",
+          "power down panel blackout"
         ]
       }
     },

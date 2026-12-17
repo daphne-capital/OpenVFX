@@ -1,14 +1,14 @@
 {
   "id": "ambient.school",
-  "author": "build-d-39",
+  "author": "build-d-614",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/school.ts": "7ac63bedca73b388568f6a1fcabb623f89c1ecd6826e23f715402ec942481e44"
+    "effects/ambient/school.ts": "b9d3d39057e2cbab938a4774fad288dd16a9deeabecfe04972858a5df94cb8d8"
   },
   "sheet": "f5abc6c3cc3e6e95dc9e7bea002b4d0accf1c539430005fb98f35125c4945b65",
-  "at": "2026-12-17T04:44:36.199Z",
+  "at": "2026-12-17T10:11:31.116Z",
   "history": []
 }

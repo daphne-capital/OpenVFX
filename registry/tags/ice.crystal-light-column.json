@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "ice.crystal-light-column",
+  "search": {
+    "variants": {
+      "melting": {
+        "e": [
+          "ice crystals melting under beam",
+          "sunbeam melting ice"
+        ],
+        "c": [
+          "thawing ice crystals",
+          "heat ray on ice"
+        ]
+      }
+    }
+  }
+}

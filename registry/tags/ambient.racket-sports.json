@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.racket-sports",
   "src": {
-    "effects/ambient/racket-sports.ts": "7e1becc081b255242234c3dffac18407f29c7614d754dc8a5bef1d0d5c4accb8"
+    "effects/ambient/racket-sports.ts": "6d5355c5292050dbf4c92580f82a4aa0d1f7e537ce457c9859b0e213bab8b855"
   },
   "kind": "rings",
   "kind2": null,
@@ -124,6 +124,20 @@
         "c": [
           "chalk fuzz cloud strike",
           "dull clay bounce"
+        ]
+      },
+      "lightStrings": {
+        "e": [
+          "vibrating light strings",
+          "glowing vibrating strings",
+          "luminous string vibration",
+          "shimmering light strings"
+        ],
+        "c": [
+          "glowing harp strings",
+          "vibrating energy threads",
+          "golden light web vibration",
+          "resonant light filaments"
         ]
       }
     },

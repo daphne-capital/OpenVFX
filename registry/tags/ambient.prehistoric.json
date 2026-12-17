@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.prehistoric",
   "src": {
-    "effects/ambient/prehistoric.ts": "dbaa3e67a6b9a5ca44c46fb776a4097fcf077300ee978027a1e0fe2e3af90c27"
+    "effects/ambient/prehistoric.ts": "db5a7243466a45d289281b96becaca7ec9615d14be839299faec5c83883a83c4"
   },
   "kind": "strips",
   "kind2": null,
@@ -147,6 +147,20 @@
           "sunny oasis frond fan breeze",
           "glowing sunbeam fern leaves waving",
           "bright yellow tipped forest ferns"
+        ]
+      },
+      "tallGrassWave": {
+        "e": [
+          "tall grass parting in wave",
+          "tall grass stalks parting",
+          "grass parting wave ripple"
+        ],
+        "c": [
+          "wild rice stalks parting",
+          "meadow grass bending wave",
+          "marsh reeds swaying wake",
+          "standalone tall grass wake",
+          "green stalks ripple wave"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.rust-flake-joint-loosen",
   "src": {
-    "effects/ambient/rust-flake-joint-loosen.ts": "c59ec37ec6a0fb5f3b2b9bd769b74c195d3e7052a1e318e59d308dc3fe3e08c1"
+    "effects/ambient/rust-flake-joint-loosen.ts": "300f99cc35ec115da099c83193f062fdfce49f96b0be4cb3986cc2c29874ce63"
   },
   "kind": "peel",
   "kind2": null,
@@ -122,6 +122,20 @@
           "slow gentle rust drift",
           "dull matte bronze scales",
           "quiet sleeping guardian"
+        ]
+      },
+      "blisteredMetal": {
+        "e": [
+          "blistered metal flakes peeling off",
+          "peeling metal flakes",
+          "blistered metal peeling"
+        ],
+        "c": [
+          "burnt paint peeling off",
+          "heat blistered metal chips",
+          "scorched metal scales flaking",
+          "charred metal flakes falling",
+          "overheated metal flaking off"
         ]
       }
     },

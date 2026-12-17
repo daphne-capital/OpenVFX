@@ -15,6 +15,8 @@ export default defineEffect({
   id: 'ambient.raids',
   title: 'Chalk sigil stamp',
   category: 'ambient',
+  kind: 'glyph',
+  objects: [],
   use: 'A raid leader or caller marks a spot: place it on the arena floor where the sigil should land, and it drops, stamps and fades to a scuff.',
   find: {
     en: ['sigil', 'chalk', 'rune', 'stamp', 'raid marker', 'ground marker', 'summoning circle', 'caller mark', 'arena', 'floor decal'],
@@ -56,6 +58,19 @@ export default defineEffect({
     arcane: {
       about: 'An arcane circle: violet and cyan, a triple-pointed star in thin lines that lingers a long while.',
       colors: ['#8a5cff', '#2fd0ff', '#d9c6ff', '#ffffff'], params: { points: 3, chalk: 0.6, fadeTime: 1.4, scuff: 0.45 },
+    },
+    forgedEmblem: {
+      about: 'A cooling stamped metal emblem: a heavy six-pointed brand punches down with hot sparks and pale steam, glowing ember-orange before settling into dull iron.',
+      colors: ['#e06a22', '#9c3214', '#a8b5c2', '#ffe6bf'],
+      speed: 0.85,
+      params: { stampHeight: 1, radius: 1.3, points: 6, chalk: 2.2, fadeTime: 1.4, scuff: 0.6, dustCount: 26, flecks: 18 },
+      parts: {
+        sigil: { glow: 0.45 },
+        glow: { colors: ['#ff731c', '#cc2e0c', '#ffc95c'], size: 1.15 },
+        shock: { colors: ['#ff8c38', '#ffd480', '#fff2cc'], size: 0.88 },
+        dust: { colors: ['#dce5ee', '#a8b6c4', '#f2f6fa'], size: 1.8, speed: 0.7, glow: 0.2 },
+        flecks: { colors: ['#ff9424', '#ffd866', '#fff7d6'], size: 1.4, glow: 1 },
+      },
     },
   },
   source: 'raids/chalk-sigil-stamp',

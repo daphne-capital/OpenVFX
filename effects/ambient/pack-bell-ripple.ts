@@ -352,6 +352,22 @@ export default defineEffect({
         lightFlecks: { colors: ['#fff5bd', '#ff9426', '#ff4800'], stretch: [0.95, 0.65], offset: [0, 0.14] },
       },
     },
+    dustyChime: {
+      about: 'Weathered bronze bells chiming slowly with glowing acoustic arcs wrapped in a warm sunlit dust haze and drifting dust motes.',
+      colors: ['#f0be59', '#8a5828', '#ffefc2', '#fff9e6'],
+      speed: 0.65,
+      glow: 1.45,
+      density: 1.65,
+      params: { bellCount: 3, shiverRate: 1, shiverSwing: 0.48, strapGlow: 1.2, strapSpan: 0.94, rippleReach: 1.6, fleckRate: 12, dustRate: 24 },
+      parts: {
+        rippleWaves: { off: true },
+        girthStrap: { colors: ['#6b4a2b', '#332011', '#a67b4b'], brightness: 0.45 },
+        packBells: { colors: ['#f5be51', '#995c24', '#fff2bf'], saturation: 1.25, brightness: 1.2 },
+        chimeArcs: { colors: ['#fff2ba', '#f0b954', '#c98830'], saturation: 1.2, brightness: 1.32 },
+        lightFlecks: { colors: ['#fff2c2', '#e8be6b', '#bd8f40'], stretch: [1.15, 1.3], offset: [0, -0.22], speed: 0.55, brightness: 0.78 },
+        caravanDust: { colors: ['#ecd09b', '#bd9459', '#fff3d6'], size: 3.1, stretch: [1.45, 1.45], offset: [0, 0.52], speed: 0.52, brightness: 0.72 },
+      },
+    },
   },
   build(fx) {
     chime(fx, false);

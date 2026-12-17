@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.rice-paddies",
   "src": {
-    "effects/ambient/rice-paddies.ts": "b693840afc4f16fa462a1e9fe7177e8cc9aef96c7945f30d50185c9826b58606"
+    "effects/ambient/rice-paddies.ts": "267288f3fd448e4ac0c647baf076bdab07abc8aa145276ca0762be9d23aa0177"
   },
   "kind": "reflect",
   "kind2": "liquid",
@@ -132,6 +132,21 @@
           "green gold water",
           "steep broad hillside",
           "verdant mountain farm"
+        ]
+      },
+      "cave": {
+        "e": [
+          "water shines down cave terraces",
+          "cave water terraces",
+          "shining cave terraces",
+          "flowstone terrace sheen",
+          "rimstone cave pools"
+        ],
+        "c": [
+          "travertine cave terraces",
+          "wet limestone cave steps",
+          "underground mineral pool terraces",
+          "grotto stepped water"
         ]
       }
     },

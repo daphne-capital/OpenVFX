@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.pool-towel-stack-fold",
   "src": {
-    "effects/ambient/pool-towel-stack-fold.ts": "c973ecfacaa81c06dbbc8f430f70fe17d74b56251f25cccb27c6043612d1f393"
+    "effects/ambient/pool-towel-stack-fold.ts": "058e84b96ec1fe88a2f24796559a3dc0c3deae9b5b6a2de283666636effa48d1"
   },
   "kind": "peel",
   "kind2": null,
@@ -143,6 +143,20 @@
           "soaked fabric folding slowly",
           "glossy wet cloth sheen",
           "damp slate cloth water glints"
+        ]
+      },
+      "rubyPlumSheen": {
+        "e": [
+          "shifting ruby plum fabric sheen",
+          "ruby plum cloth sheen",
+          "ruby plum fabric shimmer",
+          "shifting plum velvet sheen"
+        ],
+        "c": [
+          "burgundy silk cloth shimmer",
+          "crimson plum textile gloss",
+          "ruby velvet nap sheen",
+          "glossy plum fabric sweep"
         ]
       }
     },

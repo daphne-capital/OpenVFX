@@ -140,6 +140,12 @@ export default defineEffect({
       parts: { giant: { off: true }, dust: { off: true }, spores: { offset: [2.0, 0.8], alpha: 0.75 } },
       params: { height: 1.7, leaf: 0.23, spacing: 0.6, bow: 0.65, spring: 0.65, stride: 1.2, spores: 8 },
     },
+    tallGrassWave: {
+      about: 'Dense tall green grass stalks parting in a rolling wave with light drifting pollen and no creature.',
+      colors: { primary: '#2d8a32', secondary: '#18521c', accent: '#9ed938', core: '#eaffb3' },
+      parts: { giant: { off: true }, dust: { off: true } },
+      params: { spacing: 0.45, stride: 2.5, spring: 0.65, bow: 1.55, height: 1.7, leaf: 0.1, spores: 4 },
+    },
   },
   build(fx) {
     wake(fx, false);

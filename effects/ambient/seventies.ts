@@ -12,6 +12,8 @@ export default defineEffect({
   id: 'ambient.seventies',
   title: 'Varnished pine panel',
   category: 'ambient',
+  kind: 'sweep',
+  objects: ['panel'],
   use: 'A retro room or a loading flourish: a bare pine wall panel wipes from dull to glossy amber as a varnish sweep crosses it. Play it over the wall it should reveal.',
   find: {
     en: ['varnish', 'pine panel', 'wood panel', 'wood grain', 'seventies', 'retro wall', 'glossy wood', 'wood reveal', 'knotty pine', 'polish'],
@@ -51,6 +53,13 @@ export default defineEffect({
     glassy: {
       about: 'A mirror finish: flat wood under a very bright sweep with a rain of glints.',
       colors: ['#e0a84a', '#6b3f12', '#ffffff', '#ffd27a'], params: { grainDepth: 0.2, sheen: 2, glints: 3, knots: 0.3 },
+    },
+    dimming: {
+      about: 'Flat room wall panels dimming smoothly from lit to deep dark across a slow sweep.',
+      colors: ['#16151b', '#050508', '#24222c', '#3d3c47'],
+      glow: 0,
+      params: { boards: 6, grainDepth: 0, sheen: 0, sweepSpan: 0.65, knots: 0, grainDensity: 0.5, panelWidth: 1.3, panelHeight: 1.25, halo: 0, glints: 0 },
+      parts: { panel: { brightness: 1.45 }, light: { off: true } },
     },
   },
   build(fx) {

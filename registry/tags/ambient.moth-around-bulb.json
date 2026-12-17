@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.moth-around-bulb",
+  "search": {
+    "variants": {
+      "brightShade": {
+        "e": [
+          "winged insect circling bright shade",
+          "moth around glowing lampshade"
+        ],
+        "c": [
+          "bug orbiting lamp"
+        ]
+      }
+    }
+  }
+}

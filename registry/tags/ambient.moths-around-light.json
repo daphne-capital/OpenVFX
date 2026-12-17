@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.moths-around-light",
+  "search": {
+    "variants": {
+      "candleFlame": {
+        "e": [
+          "circling insects flame",
+          "moths around candle flame"
+        ],
+        "c": [
+          "bugs drawn to fire"
+        ]
+      }
+    }
+  }
+}

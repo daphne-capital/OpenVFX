@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/school.ts": "7ac63bedca73b388568f6a1fcabb623f89c1ecd6826e23f715402ec942481e44"
+    "effects/ambient/school.ts": "b9d3d39057e2cbab938a4774fad288dd16a9deeabecfe04972858a5df94cb8d8"
   },
   "core": "6c72e12c",
   "warned": [],
@@ -37,7 +37,8 @@
       "sunset",
       "cleanup",
       "shadedDust",
-      "sunlitGravelDust"
+      "sunlitGravelDust",
+      "windblownSparkle"
     ],
     "variantReach": {
       "dusty": 2.752,
@@ -45,7 +46,8 @@
       "sunset": 3.819,
       "cleanup": 3.009,
       "shadedDust": 2.598,
-      "sunlitGravelDust": 2.932
+      "sunlitGravelDust": 2.932,
+      "windblownSparkle": 6.084
     },
     "closest": {
       "id": "vehicle.formation-lap-warmup",

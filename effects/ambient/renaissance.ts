@@ -140,6 +140,17 @@ export default defineEffect({
         glints: { size: 0.6, opacity: 0.65, glow: 0.45 },
       },
     },
+    dryingStreet: {
+      about: 'Dark rain-soaked asphalt dries from its ragged edges into pale grey pavement with fading wet glints.',
+      colors: ['#858b94', '#1b2028', '#525963', '#eaf3ff'], stretch: [1.3, 0.64], glow: 0.12, volume: 0.22,
+      params: { size: 1.5, dryingSpeed: 0.9, patchWidth: 0.68, patchHeight: 0.52, rough: 1.2, grain: 2, tone: 0.18, sheen: 0, glints: 16 },
+      parts: {
+        seam: { off: true },
+        sheen: { off: true },
+        patch: { rotation: 0.16 },
+        glints: { size: 0.55, opacity: 0.72, glow: 0.45 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

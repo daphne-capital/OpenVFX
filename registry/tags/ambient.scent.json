@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.scent",
   "src": {
-    "effects/ambient/scent.ts": "5057416159fd1a21aeaadf8f9616793074901873201d12ee481081a05255117b"
+    "effects/ambient/scent.ts": "d18d84670bc4a9cfb6bf93b1579b9d91f59e987b0dcd9e35c7b3ea5f735675a1"
   },
   "kind": "vapour",
   "kind2": "lightcast",
@@ -132,6 +132,19 @@
           "evening golden droplet glints",
           "broad warm light shaft mist",
           "dusk lit sparkling spray"
+        ]
+      },
+      "fountain": {
+        "e": [
+          "fountain droplets flickering in sunlight",
+          "fountain spray in sunlight",
+          "sunlit fountain mist spray",
+          "water droplets glinting in sunlight"
+        ],
+        "c": [
+          "sunlit water spray sparkle",
+          "shimmering fountain water mist",
+          "sparkling water mist in sunbeam"
         ]
       }
     },

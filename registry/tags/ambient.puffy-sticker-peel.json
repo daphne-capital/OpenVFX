@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.puffy-sticker-peel",
   "src": {
-    "effects/ambient/puffy-sticker-peel.ts": "2c57daf6635b98f247d00794a155092128bfb3b34b4b10d5dc089a4463bc5e81"
+    "effects/ambient/puffy-sticker-peel.ts": "ee3ec30de81edf4433b5b4cd660f04e70554288065b6c4785cd8802c5dc38203"
   },
   "kind": "peel",
   "kind2": null,
@@ -131,6 +131,18 @@
           "matte cream red star sticker",
           "paper sticker press down flat",
           "sticker edge curling then pressing"
+        ]
+      },
+      "cornerLightLeak": {
+        "e": [
+          "paper corner lifting light leak",
+          "paper corner light leak",
+          "curling paper corner glow"
+        ],
+        "c": [
+          "poster corner curl light",
+          "parchment corner lifting glow",
+          "warm light under paper"
         ]
       }
     },

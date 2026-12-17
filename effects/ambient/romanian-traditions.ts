@@ -132,6 +132,16 @@ export default defineEffect({
       about: 'A small, wide cottage wall with a few broad bands and plenty of dust in the light.',
       params: { bands: 4, wallWidth: 6.5, wallHeight: 2.2, dust: 18 },
     },
+    morningFade: {
+      about: 'A broad warm gold morning light wash swells gently across the scene and fades out with shimmering sunlit motes.',
+      colors: ['#ffd700', '#d97706', '#ffb703'], glow: 1.55,
+      params: { wallWidth: 4.6, wallHeight: 2.6, sunrise: 5.8, dust: 22, bands: 3 },
+      parts: {
+        wall: { off: true }, eaves: { off: true },
+        bloom: { size: 1.9, stretch: [1, 1.3], colors: ['#d97706', '#ffb703'], saturation: 1.35, alpha: 1.45 },
+        dust: { size: 1.9, colors: ['#f59e0b', '#c26900', '#ffd000'] },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

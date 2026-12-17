@@ -1,15 +1,15 @@
 {
   "id": "ambient.performance",
-  "author": "build3-225",
+  "author": "build-d-543",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/performance.ts": "650f01dc8c74eba86bd31b01c5458062d757c269dd55ee56f4cd60f4b2d2e228",
+    "effects/ambient/performance.ts": "b151af0fd44e423075d09d3404c0753f98e48a1f1dd8c6aa2aa6157a06937980",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "a917ea3b774dbed295ff9f62570d09811178e42c837323a3fe49a4f2178ff6d6",
-  "at": "2026-12-17T02:42:26.037Z",
+  "at": "2026-12-17T09:39:30.474Z",
   "history": []
 }

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.lamp-moths",
+  "search": {
+    "variants": {
+      "streetLight": {
+        "e": [
+          "insects circling glowing street light",
+          "moths around streetlamp"
+        ],
+        "c": [
+          "bugs at night"
+        ]
+      }
+    }
+  }
+}

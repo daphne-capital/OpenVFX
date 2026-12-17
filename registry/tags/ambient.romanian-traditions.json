@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.romanian-traditions",
   "src": {
-    "effects/ambient/romanian-traditions.ts": "5606e9c488aaecf4eb617de79acd056808616ef5224e43957b00ede54056dc75"
+    "effects/ambient/romanian-traditions.ts": "6a8a87a554bd83e036ccad008323a9016c454f54415c67c1cc08fed7aeb934ac"
   },
   "kind": "wash",
   "kind2": null,
@@ -129,6 +129,20 @@
         "c": [
           "sunlit floating dust",
           "rising morning light"
+        ]
+      },
+      "morningFade": {
+        "e": [
+          "warm gold morning light fade",
+          "golden sunrise light fade",
+          "warm golden dawn wash",
+          "morning sunlight fade out"
+        ],
+        "c": [
+          "soft gold dawn glow",
+          "sunrise ambient golden light",
+          "warm amber morning sheen",
+          "watch end sunrise fade"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.plumb-bob-alignment",
   "src": {
-    "effects/ambient/plumb-bob-alignment.ts": "0ea21902c32ff5ae752e621b22f56df57360ed36720d21ace83bfb77e2583a18"
+    "effects/ambient/plumb-bob-alignment.ts": "2f0f972bd8ed010b0d67db91be4a6178b6839623cb20779f7e4ee9d806888f78"
   },
   "kind": "jolt",
   "kind2": "sweep",
@@ -123,6 +123,21 @@
           "workshop chalk cloud",
           "carpentry dust swing",
           "powdered alignment check"
+        ]
+      },
+      "necklaceGlint": {
+        "e": [
+          "swaying necklace glint",
+          "swaying pendant glint",
+          "gold necklace sparkle",
+          "swinging pendant necklace",
+          "hanging jewelry glint"
+        ],
+        "c": [
+          "gold pendant shimmer",
+          "necklace star glint",
+          "swinging locket sparkle",
+          "dangling amulet gleam"
         ]
       }
     },

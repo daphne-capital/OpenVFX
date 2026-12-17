@@ -25,6 +25,8 @@ export default defineEffect({
   id: 'ambient.quantum',
   title: 'Glancing pion strike',
   category: 'ambient',
+  kind: 'trail',
+  objects: [],
   use: 'A particle meets a fixed target and scatters, as in a bubble-chamber photograph: science scenes, particle-physics puzzles, a collision in a lab or a cosmic ray hitting armour. Place it on the target; the particle arrives from the left.',
   find: {
     en: ['particle collision', 'pion strike', 'particle tracks', 'bubble chamber', 'scattering', 'subatomic', 'cosmic ray', 'particle impact', 'collision debris'],
@@ -65,6 +67,21 @@ export default defineEffect({
     ember: {
       about: 'A hot, close strike: an orange spray from a large target, with a short approach.',
       colors: ['#ff9f3a', '#e04a1f', '#fff0b0', '#ffd23f'], params: { approach: 1.8, targetSize: 0.6, spray: 10, trackLength: 2 },
+    },
+    spaceImpact: {
+      about: 'A space impact without a target ring, bursting into bright starlight fragments and straight debris streaks.',
+      colors: ['#fff2a6', '#7b61ff', '#7ce8ff', '#ffffff'],
+      intensity: 1.4,
+      density: 1.4,
+      glow: 1.25,
+      shake: 1.4,
+      params: { impactAngle: 0.5, approach: 1.6, trackLength: 4, spray: 10, fan: 3.6, curl: 0, thickness: 0.55, targetSize: 0.8, bits: 30 },
+      parts: {
+        target: { off: true },
+        bits: { size: 1.45, speed: 0.68 },
+        flash: { size: 0.85 },
+        tracks: { brightness: 0.75 },
+      },
     },
   },
   build(fx) {

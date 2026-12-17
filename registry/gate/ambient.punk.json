@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/punk.ts": "fc14f30fecef45562bea7447e2bef9c7c4166c418d7e6d7d6a054f87f5c4e0c6",
+    "effects/ambient/punk.ts": "b80268f2d7746e2b4e06260c2e2331cc498a6317da6e33dc7ee572ee95d33e3a",
     "shapes/ambient-scrap.ts": "a6f7ef72fe8b65d1d72b77c2c2a23cc2965f35807ad0516bd8665e1ca0c484a1"
   },
   "core": "6c72e12c",
@@ -37,7 +37,8 @@
       "tiny",
       "glued",
       "slow",
-      "greenBadge"
+      "greenBadge",
+      "glowingBanners"
     ],
     "variantReach": {
       "xerox": 2.795,
@@ -45,7 +46,8 @@
       "tiny": 1.661,
       "glued": 2.793,
       "slow": 2.917,
-      "greenBadge": 2.447
+      "greenBadge": 2.447,
+      "glowingBanners": 2.644
     },
     "closest": {
       "id": "ambient.ski-touring-skin-climb",

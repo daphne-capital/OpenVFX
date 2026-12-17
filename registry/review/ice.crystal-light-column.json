@@ -1,0 +1,16 @@
+{
+  "id": "ice.crystal-light-column",
+  "author": "astra-build-1228",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ice/crystal-light-column.ts": "d17be1fa71c8d7a914714aa66140206f7ec38202e5bcbec6af5046e4c3483c8f",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/crystal-light-column.ts": "37153df869beeac24b38cea74a4cedc9ee5d42002f9f908f7869d862f2b4e5fb"
+  },
+  "sheet": "16eccf00d13b1360a28579805512a18fc553315804872c94f333b879856d574f",
+  "at": "2026-12-17T09:37:21.360Z",
+  "history": []
+}

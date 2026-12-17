@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.wet-floor-sweep",
+  "search": {
+    "variants": {
+      "creepingDark": {
+        "e": [
+          "creeping dark wet band",
+          "slow shadow on puddles"
+        ],
+        "c": [
+          "damp hallway"
+        ]
+      }
+    }
+  }
+}

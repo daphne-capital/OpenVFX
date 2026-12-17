@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.grit-spill",
+  "search": {
+    "variants": {
+      "greyEdge": {
+        "e": [
+          "grey grit spilling over edge",
+          "gravel spilling off ledge"
+        ],
+        "c": [
+          "loose stones falling"
+        ]
+      }
+    }
+  }
+}

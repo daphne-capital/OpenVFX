@@ -11,6 +11,8 @@ export default defineEffect({
   id: 'ambient.scent',
   title: 'Perfume spritz',
   category: 'ambient',
+  kind: 'vapour',
+  objects: ['nozzle'],
   source: 'scent/spritz-in-backlight',
   use: 'A bottle, atomizer or spray can is pressed once. Play it at the nozzle and point it the way it sprays; a shaft of sunlight crosses the fan so each droplet flashes as it passes.',
   find: {
@@ -55,6 +57,18 @@ export default defineEffect({
     dusk: {
       about: 'Backlit by a low evening sun: a broad amber shaft, a warm mist and many bright glints.',
       colors: ['#ff9a4d', '#b8482a', '#ffd27a', '#fff3d6'], params: { beam: 2, glints: 26, mist: 20 },
+    },
+    fountain: {
+      about: 'Sunlit fountain spray: sparkling water droplets and fine mist flickering with bright glints across a shaft of sunlight.',
+      colors: ['#4cd4ff', '#2196d4', '#fff0a6', '#ffffff'],
+      params: { sprayAngle: 1.3, reach: 2.2, drops: 100, dropSize: 1.25, mist: 18, beam: 1.35, glints: 30, linger: 1.2 },
+      parts: {
+        nozzle: { off: true },
+        droplets: { rotation: 0.16, colors: ['#4cd4ff', '#2196d4', '#d8f6ff', '#ffffff'] },
+        mist: { rotation: 0.16, colors: ['#6cd8ff', '#2a9fd6', '#ccf2ff', '#ffffff'] },
+        shaft: { speed: 1.25, colors: ['#fff4b8', '#ffe484', '#fff8d6', '#ffffff'] },
+        glints: { size: 2, speed: 0.8, offset: [0, 0.22], colors: ['#fff0a6', '#ffd666', '#fff2a8', '#ffffff'] },
+      },
     },
   },
   build(fx) {

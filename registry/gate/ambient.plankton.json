@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/plankton.ts": "ab6667c0c687e72543a87dd1f8c62845495e5ad7ad09ab1fbd7c2a414052597a",
+    "effects/ambient/plankton.ts": "1646b6e37f1e1b97e2dda9603ce3424c937dad5ee4ba75085d305b8bb0beb2cc",
     "shapes/ambient-plankton.ts": "0d66a2b9330438ecedefeade318d0936d51a1c54a168fd70da3d0f7d5723291a",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
@@ -39,7 +39,8 @@
       "darting",
       "lionsMane",
       "blueHaze",
-      "siltBell"
+      "siltBell",
+      "bluePulseRing"
     ],
     "variantReach": {
       "moon": 3.423,
@@ -47,7 +48,8 @@
       "darting": 3.211,
       "lionsMane": 4.029,
       "blueHaze": 5.125,
-      "siltBell": 3.874
+      "siltBell": 3.874,
+      "bluePulseRing": 4.072
     },
     "closest": {
       "id": "ambient.porter-basket-frame",

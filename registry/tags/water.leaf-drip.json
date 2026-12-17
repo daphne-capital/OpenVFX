@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.leaf-drip",
+  "search": {
+    "variants": {
+      "wetLeaf": {
+        "e": [
+          "droplet splashes on wet leaf",
+          "rain hits leaf"
+        ],
+        "c": [
+          "water splashing on foliage"
+        ]
+      }
+    }
+  }
+}

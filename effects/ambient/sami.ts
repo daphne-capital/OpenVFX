@@ -104,6 +104,8 @@ export default defineEffect({
   id: 'ambient.sami',
   title: 'Hooves break the crust',
   category: 'ambient',
+  kind: 'branch',
+  objects: ['crust'],
   use: 'A herd steps across wind-packed snow: play it on the snowfield where the line of animals crosses and stop it when they have passed.',
   find: {
     en: ['hooves break the crust', 'snow crust', 'cracking snow', 'reindeer on snow', 'footprints in snow', 'snow cracks', 'breaking through snow', 'tundra', 'hoofprints'],
@@ -152,6 +154,20 @@ export default defineEffect({
     lone: {
       about: 'A single slow animal: few pits, wide apart, with long cracks reaching between them.',
       params: { holes: 3, spacing: 2, pace: 0.9, reach: 1.4, network: 1 },
+    },
+    saltCrust: {
+      about: 'Bleached white crust splitting into sharp branching crack networks, for salt pans and alkali flats.',
+      colors: ['#ffffff', '#eef2f5', '#dae1e8', '#ffffff'],
+      glow: 0.35,
+      params: {
+        holes: 4, spacing: 1.55, pace: 0.35, holeSize: 0.2, reach: 1.35, hardness: 0.75,
+        crackTime: 0.75, rays: 4, branches: 1, network: 1, crackWidth: 1.3, powder: 10, glints: 2,
+      },
+      parts: {
+        cracks: { colors: ['#121820', '#2a343f'], blend: 'normal' },
+        holes: { off: true },
+        drift: { off: true },
+      },
     },
   },
   build(fx) {

@@ -178,6 +178,8 @@ export default defineEffect({
   id: 'ambient.rc-pylon-race',
   title: 'RC Pylon Race',
   category: 'ambient',
+  kind: 'sweep',
+  objects: ['toolbox'],
   use: 'An open metal field toolbox rests on a grass strip with a smear of castor oil across its tray, catching the climbing morning sun in a slow shimmering streak before drying to a dull film on stop.',
   find: {
     en: [
@@ -270,6 +272,21 @@ export default defineEffect({
       about: 'Cool silver-cyan fuel sheen shimmering across a brushed aluminum field tray in crisp early air.',
       colors: ['#92e3ff', '#28394d', '#d9f8ff'],
       params: { wipeSpread: 1.6, oilSheen: 1.4, sunPasses: 3, vaporRate: 22 },
+    },
+    coldMorningShimmer: {
+      about: 'Crisp pale-blue morning air shimmer with a soft sunlit haze shaft, drifting frost mist, and fine air glints without the toolbox.',
+      colors: ['#a6d9f5', '#5a82a6', '#eaf7ff'],
+      params: { oilSheen: 0.9, wipeSpread: 1.7, boxScale: 1.32, sunPasses: 2, vaporRate: 26, glintRate: 20 },
+      parts: {
+        toolbox: { off: true },
+        sheenArc: { off: true },
+        oilStreak: { offset: [0.04, 0.22], stretch: [1.3, 1.22], saturation: 0.8 },
+        oilVapor: { offset: [0, 0.14], size: 1.24, stretch: [1.38, 1.22], saturation: 0.82 },
+        sunGlints: { offset: [0, 0.18], size: 0.58, stretch: [1.36, 1.24] },
+      },
+      speed: 0.68,
+      glow: 1.15,
+      density: 1.3,
     },
   },
   build(fx) {

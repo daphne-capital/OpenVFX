@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.sliding-strings",
+  "search": {
+    "variants": {
+      "slidingCoins": {
+        "e": [
+          "sliding coins of light",
+          "golden discs sliding down"
+        ],
+        "c": [
+          "glowing coin shower"
+        ]
+      }
+    }
+  }
+}

@@ -104,6 +104,8 @@ export default defineEffect({
   id: 'ambient.orchards',
   title: 'Petal fall',
   category: 'ambient',
+  kind: 'motes',
+  objects: ['branch', 'blossoms', 'grass'],
   use: 'A breeze lifts blossom petals off a flowering branch and they turn edge-on as they sink into the grass. Play it along an orchard row, a garden path or a shrine, and stop it when the season ends.',
   find: {
     en: ['petals falling', 'cherry blossom', 'blossom', 'orchard', 'spring breeze', 'falling petals', 'sakura', 'flower petals'],
@@ -148,6 +150,22 @@ export default defineEffect({
     shrine: {
       about: 'A low shrine row: a short, narrow stretch of blossom with big petals.',
       params: { span: 1.6, height: 2.2, petalSize: 1.6, density: 6 },
+    },
+    goldenDusk: {
+      about: 'Golden sunlight fading off drifting petals, warm gold at the top softening into muted dusk tones as they fall.',
+      colors: ['#ffd700', '#f5a830', '#c86e58', '#6c4755'],
+      glow: 1.6,
+      intensity: 1.25,
+      speed: 0.85,
+      params: { density: 20, drift: 0.4, height: 3.4, span: 2.6, petalSize: 1.9, flutter: 0.35, sway: 0.7, tumble: 0.75, settle: 0 },
+      parts: {
+        branch: { off: true },
+        blossoms: { off: true },
+        grass: { off: true },
+        settled: { off: true },
+        petals: { brightness: 1.2, saturation: 1.15 },
+        light: { colors: ['#ffd700'], brightness: 2.2, size: 1.4 },
+      },
     },
   },
   build(fx) {

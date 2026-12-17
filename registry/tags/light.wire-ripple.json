@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.wire-ripple",
+  "search": {
+    "variants": {
+      "bronzePluck": {
+        "e": [
+          "plucked bronze wire light streak",
+          "golden string vibration"
+        ],
+        "c": [
+          "pluck a bronze string"
+        ]
+      }
+    }
+  }
+}

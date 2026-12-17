@@ -1,0 +1,15 @@
+{
+  "id": "light.sliding-strings",
+  "author": "astra-build-1230",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/sliding-strings.ts": "33e1c661cb627900b7030aed88730a8d17b6bbf7c6f26385d4ad1e0a532ae3d0",
+    "shapes/light-sliding-strings.ts": "eb3fee2a22a5622fc4c51f51c997c11f9dc861fb1bae62ef6613c69a0b9a57a7"
+  },
+  "sheet": "3ff5c0e6793428b0b2050b89caa28e213555a173d3489f347ada84ec5197310c",
+  "at": "2026-12-17T10:05:42.266Z",
+  "history": []
+}

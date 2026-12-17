@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.seabirds",
   "src": {
-    "effects/ambient/seabirds.ts": "efdad47a04d506f1e7732288d032d4d2c05deea656454e6c747168a4e223b607"
+    "effects/ambient/seabirds.ts": "7b2a78eda80a2239de06f1b4f7934e3373d8d2dda27f143c5844bb93c855523d"
   },
   "kind": "figure",
   "kind2": "spray",
@@ -123,6 +123,19 @@
           "thick glossy candy track",
           "sprayless neon pink glide",
           "sweet gooey downhill slide"
+        ]
+      },
+      "snowStreamers": {
+        "e": [
+          "white snow streamers sliding down",
+          "sliding white snow ribbons",
+          "snow streamers down slope"
+        ],
+        "c": [
+          "downhill snow chute streaks",
+          "avalanche snow ribbons",
+          "falling snow powder trails",
+          "white frost streamers"
         ]
       }
     },

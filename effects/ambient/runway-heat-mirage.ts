@@ -242,6 +242,8 @@ export default defineEffect({
   id: 'ambient.runway-heat-mirage',
   title: 'Runway Heat Mirage',
   category: 'ambient',
+  kind: 'shimmer',
+  objects: ['tarmacStrip'],
   use: 'Place along a sun-baked runway, desert highway or hot tarmac strip where a still sheet of false water gleams over shimmering asphalt.',
   find: {
     en: ['runway heat mirage', 'tarmac sheen', 'false water puddle', 'heat shimmer', 'desert road mirage', 'airfield haze'],
@@ -287,6 +289,21 @@ export default defineEffect({
       colors: ['#d6f3ff', '#7b8fa3', '#fff4cc'],
       params: { poolWidth: 1.5, shimmerHeight: 1.15, wobbleSpeed: 3, glintRate: 12 },
       parts: { tarmacStrip: { off: true } },
+    },
+    heatBarrier: {
+      about: 'A vertical shimmering amber-gold heat wave barrier wall with rippling thermal bands, glints, and rising heat wisps.',
+      colors: ['#ff7417', '#a82c08', '#ffcf4d', '#fff3bd'],
+      glow: 1.15,
+      intensity: 1.1,
+      density: 1.3,
+      params: { sheenStrength: 1.85, poolWidth: 1.45, wobbleSpeed: 4, horizonThin: 0.15, shimmerHeight: 1.25, glintRate: 9, heatWisps: 24 },
+      parts: {
+        tarmacStrip: { off: true },
+        miragePool: { rotation: Math.PI / 2, stretch: [1.15, 2.2], offset: [0.32, 0], brightness: 0.72, colors: ['#ff6814', '#8f2206', '#ffb033'] },
+        shimmerWaves: { rotation: Math.PI / 2, stretch: [1.18, 1.45], offset: [0.95, 0], size: 1.35, colors: ['#ffd04d', '#ff6414'] },
+        horizonGlints: { rotation: Math.PI / 2, offset: [0.18, 0], colors: ['#fff4c2', '#ffb238'] },
+        heatWisps: { stretch: [0.5, 1.4], offset: [0, -0.25], size: 1.3, colors: ['#ff9c2a', '#ffe066'] },
+      },
     },
   },
   build(fx) {

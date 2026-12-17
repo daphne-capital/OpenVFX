@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/puffy-sticker-peel.ts": "2c57daf6635b98f247d00794a155092128bfb3b34b4b10d5dc089a4463bc5e81",
+    "effects/ambient/puffy-sticker-peel.ts": "ee3ec30de81edf4433b5b4cd660f04e70554288065b6c4785cd8802c5dc38203",
     "shapes/ambient-puffy-sticker-peel.ts": "11258b188a980f73f328f498bcb84a3a38a861faa9cd3fe5ea1cb5b2989507d7",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
@@ -40,14 +40,16 @@
       "foilStar",
       "matteAlbum",
       "retroCoral",
-      "cornerFlatten"
+      "cornerFlatten",
+      "cornerLightLeak"
     ],
     "variantReach": {
       "bubblegumPop": 3.067,
       "foilStar": 3.067,
       "matteAlbum": 3.06,
       "retroCoral": 3.833,
-      "cornerFlatten": 1.955
+      "cornerFlatten": 1.955,
+      "cornerLightLeak": 2.089
     },
     "closest": {
       "id": "energy.ballad-rain-veil",

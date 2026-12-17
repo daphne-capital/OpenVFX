@@ -1,15 +1,15 @@
 {
   "id": "ambient.renaissance",
-  "author": "build3-231",
+  "author": "build-d-596",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/renaissance.ts": "a53f11dcbe0fd0c04e6a3ada57c56ab8cc268bec1d36cd2f40c8d70184e99da0",
+    "effects/ambient/renaissance.ts": "7fb680cf0a5af7041613bc847375f802ef0fcc685241f1cd5ed47eb3a83504ab",
     "shapes/ambient-plaster.ts": "270657e631ebd4d23044966059b54a6b3eb0ebf754c85744f1ca687d1c92a6cc"
   },
   "sheet": "8b7e8584c9f5323c25121b9aa1e02f0560e297853db73d415aa36f55878613f7",
-  "at": "2026-12-17T02:48:59.650Z",
+  "at": "2026-12-17T10:01:36.371Z",
   "history": []
 }

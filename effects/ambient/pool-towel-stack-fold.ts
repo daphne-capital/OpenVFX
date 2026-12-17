@@ -377,6 +377,14 @@ export default defineEffect({
       params: { towelSize: 1.32, stackLayers: 1, cornerCount: 2, foldDepth: 1, clothSheen: 1.1, pullSpeed: 0.68, lint: 0, glints: 12 },
       parts: { lint: { off: true }, settleRing: { colors: ['#5cb8e6', '#2a6c94', '#a8f0ff'] } },
     },
+    rubyPlumSheen: {
+      about: 'A plush ruby-and-plum fabric swatch with a broad luminous ruby-rose sheen shifting smoothly across the cloth.',
+      colors: ['#a8143c', '#42124c', '#e64d80'],
+      speed: 0.74,
+      glow: 0.55,
+      params: { towelSize: 1.7, stackLayers: 1, cornerCount: 1, foldDepth: 0.35, clothSheen: 2, pullSpeed: 0.55, lint: 0, glints: 0 },
+      parts: { settleRing: { off: true }, pullSwish: { off: true }, lint: { off: true }, glints: { off: true } },
+    },
   },
   build(fx) {
     make(fx, false);

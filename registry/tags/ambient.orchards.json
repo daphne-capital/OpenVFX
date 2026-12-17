@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.orchards",
   "src": {
-    "effects/ambient/orchards.ts": "6fb28a663d9b437e6eec239e2aafd24572bd19f7ac0e0d43f2e2e20f486b605f"
+    "effects/ambient/orchards.ts": "7b2645314b27367dfe066fd481b3f21b1f534c2f943e657d31f66cabd37ff5f7"
   },
   "kind": "motes",
   "kind2": null,
@@ -22,15 +22,11 @@
       "wind"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:build-d-531",
   "at": "2026-12-16T21:36:09.135Z",
   "passes": 2,
   "note": "falling petals, settled petals and light remain",
-  "flags": [
-    "moving-matter:branch",
-    "moving-matter:blossoms",
-    "moving-matter:grass"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -137,6 +133,19 @@
           "low hanging floral branch",
           "big drifting petals",
           "temple garden petals"
+        ]
+      },
+      "goldenDusk": {
+        "e": [
+          "golden sunlight fading off petals",
+          "sunset gold drifting petals",
+          "golden dusk petal fall"
+        ],
+        "c": [
+          "sunlit petals fading to dusk",
+          "warm amber sunset petals",
+          "fading golden hour blossom",
+          "glowing sunset flower petals"
         ]
       }
     },

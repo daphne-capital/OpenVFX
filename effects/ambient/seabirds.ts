@@ -10,6 +10,8 @@ export default defineEffect({
   id: 'ambient.seabirds',
   title: 'Tobogganing run',
   category: 'ambient',
+  kind: 'figure',
+  objects: ['penguin'],
   use: 'A penguin flops onto its belly at an ice lip and skids down a glossy chute, spraying snow, to vanish into a drift at the bottom. Play it at the top of the slope for a colony scene, a cheerful pickup or a level opening.',
   find: {
     en: ['penguin slide', 'tobogganing', 'belly slide', 'ice chute', 'snow spray', 'penguin', 'sliding on ice', 'sledding', 'seabird'],
@@ -47,6 +49,19 @@ export default defineEffect({
     jelly: {
       about: 'A glowing pink slide that leaves a thick, shining track and no spray at all.',
       colors: ['#ff5fa8', '#7a1d5e', '#ffb4d9', '#fff0f8'], params: { sheen: 2, spray: 8 }, parts: { glints: { off: true } },
+    },
+    snowStreamers: {
+      about: 'White snow streamers sliding steeply down a slope with trailing powder and a bottom drift.',
+      colors: ['#f5faff', '#e4f1ff', '#ffffff', '#ffffff'],
+      glow: 0.85,
+      params: { run: 3.8, drop: 3, slide: 1.4, spray: 62, fan: 1.6, sheen: 1.7 },
+      parts: {
+        penguin: { off: true },
+        sheen: { offset: [0.48, 0.32], delay: 0.12, size: 2.1 },
+        spray: { offset: [0.15, 0.1], size: 1.35 },
+        glints: { offset: [0.2, 0.15], size: 1.3 },
+        drift: { offset: [0.2, 0.1], size: 1.35 },
+      },
     },
   },
   build(fx) {

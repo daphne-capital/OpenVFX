@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.philippines",
   "src": {
-    "effects/ambient/philippines.ts": "b25480a6ac5a8412402d90862ef1bda2b5824fadade59559bcc4f5387dc4e339"
+    "effects/ambient/philippines.ts": "87bcede765cefbb57b250672eeb48696d3a02ca3864428c82f4ebfd51eebc31e"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -126,6 +126,20 @@
           "worn rustic star lamp",
           "muted warm aged glow",
           "quiet dusty porch lantern"
+        ]
+      },
+      "ashen": {
+        "e": [
+          "ash settling on dim lanterns",
+          "ash on dim lantern",
+          "ashen dim lantern",
+          "falling ash on lantern"
+        ],
+        "c": [
+          "dusty dim lantern",
+          "soot settling on lantern",
+          "dim lantern in ash",
+          "ash flakes around lantern"
         ]
       }
     },

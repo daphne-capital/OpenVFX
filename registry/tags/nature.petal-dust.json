@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "nature.petal-dust",
+  "search": {
+    "variants": {
+      "turnBrown": {
+        "e": [
+          "falling petals turn brown",
+          "pink petals turning brown"
+        ],
+        "c": [
+          "withering flower petals"
+        ]
+      }
+    }
+  }
+}

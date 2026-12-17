@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/orchards.ts": "6fb28a663d9b437e6eec239e2aafd24572bd19f7ac0e0d43f2e2e20f486b605f"
+    "effects/ambient/orchards.ts": "7b2645314b27367dfe066fd481b3f21b1f534c2f943e657d31f66cabd37ff5f7"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 47,
@@ -37,14 +37,16 @@
       "autumn",
       "gale",
       "still",
-      "shrine"
+      "shrine",
+      "goldenDusk"
     ],
     "variantReach": {
       "apple": 3.631,
       "autumn": 4.71,
       "gale": 5.229,
       "still": 3.22,
-      "shrine": 2.469
+      "shrine": 2.469,
+      "goldenDusk": 3.049
     },
     "closest": {
       "id": "water.ocean-science",

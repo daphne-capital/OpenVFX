@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.plankton",
   "src": {
-    "effects/ambient/plankton.ts": "ab6667c0c687e72543a87dd1f8c62845495e5ad7ad09ab1fbd7c2a414052597a"
+    "effects/ambient/plankton.ts": "1646b6e37f1e1b97e2dda9603ce3424c937dad5ee4ba75085d305b8bb0beb2cc"
   },
   "kind": "glow",
   "kind2": null,
@@ -151,6 +151,20 @@
           "deep sea bronze bell rings",
           "sinking underwater dust rings",
           "seafloor bell stirred sediment"
+        ]
+      },
+      "bluePulseRing": {
+        "e": [
+          "blue bioluminescent pulse ring",
+          "glowing blue underwater pulse ring",
+          "bioluminescent ocean ripple ring"
+        ],
+        "c": [
+          "deep sea blue light pulse",
+          "underwater glowing cyan ring",
+          "ocean bioluminescence flash ripple",
+          "luminous blue plankton pulse ring",
+          "aquatic glowing ring halo"
         ]
       }
     },

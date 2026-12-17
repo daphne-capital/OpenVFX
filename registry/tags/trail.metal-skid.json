@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "trail.metal-skid",
+  "search": {
+    "variants": {
+      "brightToken": {
+        "e": [
+          "sliding token bright streak",
+          "gold coin speed trail"
+        ],
+        "c": [
+          "sliding game piece"
+        ]
+      }
+    }
+  }
+}

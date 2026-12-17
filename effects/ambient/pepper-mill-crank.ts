@@ -325,6 +325,8 @@ export default defineEffect({
   id: 'ambient.pepper-mill-crank',
   title: 'Pepper mill crank',
   category: 'ambient',
+  kind: 'sweep',
+  objects: ['woodenCounter', 'walnutMill'],
   source: 'pepper-mill-crank/walnut-pepper-mill-grain-gloss',
   use: 'Play for a warm kitchen or craft still-life accent: a lathe-turned walnut pepper mill rests on a worn wooden counter while a slow window light sweep glides across the lacquer and brightens the wood grain.',
   find: {
@@ -420,6 +422,26 @@ export default defineEffect({
       params: { millScale: 0.78, lacquerSheen: 0.45, counterWidth: 2.2, moteRate: 0 },
       parts: { kitchenShaft: { off: true } },
       volume: 0.4,
+    },
+    honeyWoodGleam: {
+      about: 'A warm honey-toned wooden surface catching a slow golden sheen sweep under a sunlit shaft with drifting honey motes.',
+      colors: ['#f2a838', '#8c4614', '#fff1a8'],
+      glow: 1.3,
+      params: {
+        lacquerSheen: 1.8,
+        grainDepth: 1.25,
+        lightSweep: 1,
+        millScale: 0.95,
+        counterWidth: 3.4,
+        shaftStrength: 1.45,
+        moteRate: 20,
+      },
+      parts: {
+        walnutMill: { off: true },
+        lacquerSheenBand: { off: true },
+        woodenCounter: { offset: [0, 0.8], stretch: [1, 1.85] },
+        kitchenShaft: { offset: [0, -0.15], stretch: [1.15, 0.9] },
+      },
     },
   },
   build(fx) {

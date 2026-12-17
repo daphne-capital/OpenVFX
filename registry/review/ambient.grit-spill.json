@@ -1,0 +1,15 @@
+{
+  "id": "ambient.grit-spill",
+  "author": "astra-build-1225",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/grit-spill.ts": "d5554e45e7fc7f2a27c4bb86757b83137bca942e5b2d76f5f515f3c6ca46a653",
+    "shapes/grit-outlet.ts": "5d771bab3a48acb9f553f55130e7a220454dbdf693369f82765129c7b5ac40c3"
+  },
+  "sheet": "3375717687104680d1118904daadca2c26b5d17877b33e36493f368ecec49d44",
+  "at": "2026-12-17T09:32:32.948Z",
+  "history": []
+}

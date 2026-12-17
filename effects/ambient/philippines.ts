@@ -13,6 +13,8 @@ export default defineEffect({
   id: 'ambient.philippines',
   title: 'Star lantern',
   category: 'ambient',
+  kind: 'lightcast',
+  objects: ['star', 'string', 'tassel'],
   use: 'A festival lantern hangs and turns, its ribs throwing narrow wedges of warm light across the wall. Play it at the lantern for a fiesta, a street at Christmas or a craft stall, and stop it when the night ends.',
   find: {
     en: ['parol', 'star lantern', 'paper lantern', 'festival lantern', 'fiesta', 'christmas lantern', 'bamboo lantern', 'hanging lantern', 'warm light', 'filipino'],
@@ -61,6 +63,21 @@ export default defineEffect({
       about: 'An old lantern with thick, stained paper: a dull brown glow with only short wedges and few sparks.',
       colors: { primary: '#c98a3c', secondary: '#6e4b1e', accent: '#e0b070', core: '#fff0d0' },
       params: { paper: 0.9, reach: 3.2, size: 2.4, wedge: 0.55, warmth: 1, embers: 4, sway: 0.08 },
+    },
+    ashen: {
+      about: 'A dim, still amber lantern veiled in pale grey ash drifting and settling across it.',
+      colors: { primary: '#a66d34', secondary: '#45382e', accent: '#c98e4c', core: '#f0cfa0' },
+      intensity: 1.8,
+      density: 1.8,
+      glow: 0.7,
+      gravity: 3.5,
+      wind: 0.45,
+      params: { ribs: 10, paper: 0.85, reach: 2.8, size: 2.1, wedge: 0.45, warmth: 0.9, turn: 0, embers: 20, tassel: 0.6, sway: 0.04 },
+      parts: {
+        tassel: { off: true },
+        wedges: { brightness: 0.75 },
+        embers: { colors: ['#e2ded7', '#aba69e', '#6d6963'], blend: 'normal', offset: [0, 1.1], rotation: Math.PI, stretch: [1.1, 0.7], size: 1.8, speed: 0.8 },
+      },
     },
   },
   build(fx) {

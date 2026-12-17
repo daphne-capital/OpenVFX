@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.performance",
   "src": {
-    "effects/ambient/performance.ts": "650f01dc8c74eba86bd31b01c5458062d757c269dd55ee56f4cd60f4b2d2e228"
+    "effects/ambient/performance.ts": "b151af0fd44e423075d09d3404c0753f98e48a1f1dd8c6aa2aa6157a06937980"
   },
   "kind": "spray",
   "kind2": "motes",
@@ -150,6 +150,20 @@
           "bright floating parchment strips",
           "luminous fluttering spell slips",
           "shimmering ember paper ribbons"
+        ]
+      },
+      "crumblingStrips": {
+        "e": [
+          "crumbling paper strips falling",
+          "falling shredded paper strips",
+          "tumbling torn paper strips",
+          "matte paper strips collapse"
+        ],
+        "c": [
+          "shredded paper wall crumble",
+          "falling parchment strip cascade",
+          "weathered cardboard shreds dropping",
+          "dry paper debris shower"
         ]
       }
     },

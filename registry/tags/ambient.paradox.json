@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.paradox",
   "src": {
-    "effects/ambient/paradox.ts": "394b6259f5fa15a428525a15321ca0a1e270edb6d82086aa4ea660c1de40450d"
+    "effects/ambient/paradox.ts": "b557441854a2a3c6333afc4132af6c595208af29389d28c6f6004c6c9a93bcb2"
   },
   "kind": "pathpulse",
   "kind2": "cord",
@@ -173,6 +173,20 @@
           "shimmering loose fibre strands",
           "golden sky glowing strands",
           "bright light on loose threads"
+        ]
+      },
+      "goldStitch": {
+        "e": [
+          "glowing gold thread stitching",
+          "golden thread needle stitch",
+          "luminous gold embroidery knot"
+        ],
+        "c": [
+          "shimmering gold sewing thread",
+          "bright golden seam stitching",
+          "needle sewing glowing gold",
+          "radiant gold thread gleam",
+          "magic golden stitched knot"
         ]
       }
     },

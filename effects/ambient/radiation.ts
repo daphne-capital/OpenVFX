@@ -16,6 +16,8 @@ export default defineEffect({
   id: 'ambient.radiation',
   title: 'Blue cone trail',
   category: 'ambient',
+  kind: 'trail',
+  objects: [],
   use: 'A fast particle, a charged bolt or a glowing fleck dives through clear water or glass: play it at the middle of its path, pointing the way it travels.',
   find: {
     en: ['cherenkov', 'blue cone', 'radiation glow', 'reactor pool', 'particle trail', 'fleck in water', 'nuclear glow', 'fast particle', 'water tank'],
@@ -54,6 +56,18 @@ export default defineEffect({
     quick: {
       about: 'A fast, short flash: a small bright fleck and a stub of a cone, with no bubbles.',
       params: { length: 3, dive: 4, glare: 1, ring: 0.9, specks: 0 }, speed: 1.6,
+    },
+    fogTrail: {
+      about: 'A warm glowing trail gliding softly through thick pale fog, leaving rising motes behind.',
+      colors: ['#ffd166', '#e08a2e', '#ffebb3', '#fffaf0'],
+      params: { angle: 11, length: 4.8, clarity: 0.3, dive: 6.2, slope: -4, glare: 1.85, specks: 3 },
+      parts: {
+        water: { colors: ['#b8cddb', '#87a3b5', '#dfebf2', '#f2f7fa'], size: 1.4, stretch: [1.3, 0.85], brightness: 1.8 },
+        cone: { off: true },
+        ring: { off: true },
+        specks: { size: 4.5, stretch: [1.4, 0.9], delay: 0.24, speed: 1.28 },
+      },
+      density: 3, speed: 0.7, glow: 1.4,
     },
   },
   build(fx) {

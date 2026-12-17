@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.bamboo-ascent",
+  "search": {
+    "variants": {
+      "fogGrove": {
+        "e": [
+          "dark stalks in fog",
+          "misty bamboo forest"
+        ],
+        "c": [
+          "fog drifting across bamboo"
+        ]
+      }
+    }
+  }
+}

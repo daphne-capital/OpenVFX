@@ -165,6 +165,20 @@ export default defineEffect({
       about: 'Deep green-gold water on a steep, broad staircase of paddies, for a lush valley.',
       colors: ['#3fbf6a', '#1f5a3a', '#d8e85a', '#f4ffd0'], params: { depth: 0.9, rows: 7, stagger: 1, bank: 0.2 },
     },
+    cave: {
+      about: 'Dark wet limestone cave terraces with shining mineral water stepping down curved rimstone pools.',
+      colors: ['#1f6b7a', '#4a423a', '#7ecad6', '#eefcff'],
+      glow: 1.25,
+      params: {
+        rows: 6, width: 1.5, bow: 0.42, bank: 0.24, stagger: 0.4, depth: 0.85,
+        settle: 1.0, ripple: 0.2, shine: 2, warm: 0.45, midges: 0,
+      },
+      parts: {
+        clouds: { off: true },
+        midges: { off: true },
+        banks: { colors: ['#52483e', '#a3937e', '#302a24'] },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

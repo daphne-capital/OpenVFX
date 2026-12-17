@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.runway-heat-mirage",
   "src": {
-    "effects/ambient/runway-heat-mirage.ts": "e092a20c6779baf6ddbcc23216eaa677d406fa43a801f75702699320c8cdeea7"
+    "effects/ambient/runway-heat-mirage.ts": "4ca007a6f6d0bd1bcce87e8f0972bcd0527e286893902ba970a54b8f7c22b928"
   },
   "kind": "shimmer",
   "kind2": "reflect",
@@ -118,6 +118,20 @@
           "no road white plains haze",
           "dry lake bed shimmer",
           "open desert heat lake"
+        ]
+      },
+      "heatBarrier": {
+        "e": [
+          "shimmering heat wave barrier",
+          "heat wave barrier wall",
+          "amber thermal shimmer barrier"
+        ],
+        "c": [
+          "scorching heat haze wall",
+          "vertical desert heat shield",
+          "rippling thermal boundary line",
+          "wavy heat haze curtain",
+          "glowing orange heat wall"
         ]
       }
     },

@@ -155,6 +155,8 @@ export default defineEffect({
   id: 'ambient.racket-sports',
   title: 'Sweet spot ripple',
   category: 'ambient',
+  kind: 'rings',
+  objects: ['strings'],
   use: 'A ball meets the middle of a racket, paddle or net. Play it on the face of the racket: a ring of ripples crosses the string bed, which rings and settles.',
   find: {
     en: ['racket', 'racquet', 'string bed', 'sweet spot', 'ripple', 'tennis', 'badminton', 'ball strike', 'net vibration', 'paddle'],
@@ -203,6 +205,15 @@ export default defineEffect({
       about: 'A dusty clay court strike: an orange-brown bed throwing a lot of fuzz, with a dull ring and no flash.',
       colors: ['#d9692e', '#a8431c', '#ffd9a8'],
       params: { motes: 18, hum: 0.35, force: 1.3 }, parts: { impact: { off: true } }, pitch: 0.85,
+    },
+    lightStrings: {
+      about: 'Pure luminous strings of light bowing and humming with vibration, with no strike flash, rings or dust.',
+      colors: ['#ffffff', '#ffe470', '#ffae38'],
+      glow: 2.2,
+      intensity: 1.5,
+      params: { bed: 1.75, strings: 5, tension: 1, force: 1.65, wavelength: 1.2, hum: 1, stringWidth: 1.35, motes: 0 },
+      parts: { ripples: { off: true }, impact: { off: true } },
+      shake: 0,
     },
   },
   build(fx) {

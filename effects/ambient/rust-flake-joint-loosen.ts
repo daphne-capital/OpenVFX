@@ -265,6 +265,8 @@ export default defineEffect({
   id: 'ambient.rust-flake-joint-loosen',
   title: 'Rust Flake Joint Loosen',
   category: 'ambient',
+  kind: 'peel',
+  objects: ['cuirass'],
   use: 'Thin rust scales lift and curl outward like dry leaves from a weathered iron warden cuirass, ticking loose to drift onto the stone floor and expose pale bare-metal patches beneath.',
   find: {
     en: ['rust flake', 'cuirass', 'iron warden', 'peeling rust', 'ochre scale', 'corroded armour', 'joint loosen', 'oxide dust'],
@@ -353,6 +355,14 @@ export default defineEffect({
       speed: 0.78,
       params: { scaleCount: 8, plateSize: 0.82, glintRate: 0, jointCreak: 0.5 },
       parts: { floorDrift: { opacity: 0.85 } },
+    },
+    blisteredMetal: {
+      about: 'Generic heat-blistered metal flakes and charred steel scales peeling off and tumbling loose with subtle dust and glints, without the cuirass or floor pile.',
+      colors: ['#c46e42', '#7a8a9c', '#e6d8c5'],
+      glow: 0.18,
+      intensity: 1.25,
+      params: { flakeCurl: 1.85, scaleCount: 34, ochreTint: 1.0, plateSize: 1.05, fallSpread: 1.25, dustRate: 10, glintRate: 10, jointCreak: 0.6 },
+      parts: { cuirass: { off: true }, floorDrift: { off: true }, rustScales: { size: 1.65 }, oxideDust: { opacity: 0.65 } },
     },
   },
   build(fx) {

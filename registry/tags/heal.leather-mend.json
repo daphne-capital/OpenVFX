@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "heal.leather-mend",
+  "search": {
+    "variants": {
+      "wall": {
+        "e": [
+          "wall crack closing into line",
+          "seal cracked plaster",
+          "mend split wall"
+        ],
+        "c": [
+          "wall repair"
+        ]
+      }
+    }
+  }
+}

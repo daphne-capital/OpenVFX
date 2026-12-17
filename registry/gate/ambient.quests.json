@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/quests.ts": "717b5df533cf1e54a55b04ad12f0b9c1477982701d3d6089eb032d2f40cace89",
+    "effects/ambient/quests.ts": "57644d0405f6ec24aa7c38516e6f591b6a0dc7cca3e4c7eaf1ceb31954aa621f",
     "shapes/ambient-exclamation.ts": "89c56c0e75dbc7407be51cbd1f1307e1a94362a2b0c87c427f44c7bebc02388c",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 7,
@@ -37,14 +37,16 @@
       "ready",
       "urgent",
       "done",
-      "tiny"
+      "tiny",
+      "scatterGlow"
     ],
     "variantReach": {
       "available": 1.39,
       "ready": 2.8,
       "urgent": 2.89,
       "done": 1.5,
-      "tiny": 1.161
+      "tiny": 1.161,
+      "scatterGlow": 2.58
     },
     "closest": {
       "id": "light.pwm-dimming-shimmer",

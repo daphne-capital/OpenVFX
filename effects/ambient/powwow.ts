@@ -111,6 +111,8 @@ export default defineEffect({
   id: 'ambient.powwow',
   title: 'Cone chime ripple',
   category: 'ambient',
+  kind: 'glints',
+  objects: [],
   use: 'A dancer\'s skirt of rolled metal cones catches the light as they step: each cone glints in turn and sends a soft chime ring out across the air. Place it at the hem and stop it when the dance ends.',
   find: {
     en: ['jingle', 'cone chime', 'chime ripple', 'skirt shimmer', 'dance shimmer', 'metal cones', 'jingle dress', 'light on metal', 'powwow'],
@@ -139,6 +141,17 @@ export default defineEffect({
     slow: { about: 'A slow, solemn step: few cones ringing wide, soft rings one after another.', speed: 0.7, params: { cones: 6, reach: 1.1, sweep: 1.2, sway: 0.3 } },
     gold: { about: 'Warm gold cones in lamplight, ringing without any specks.', colors: ['#ffc93d', '#c9791c', '#fff1b0'], params: { shimmer: 0, air: 0.8 } },
     frost: { about: 'Cold silver cones on a winter night: pale blue rings, a wide skirt and a still hem.', colors: ['#9fd8ff', '#4f7fd6', '#ffffff'], params: { spread: 2.2, sway: 0 } },
+    metalWave: {
+      about: 'A gleaming wave of light sweeping across brushed steel, with crisp glints and sleek overlapping ripples.',
+      colors: ['#cdd9e6', '#647b91', '#fff8ee'],
+      glow: 1.1,
+      params: { cones: 14, spread: 1.5, sweep: 1.15, reach: 0.65, sway: 0, shimmer: 0, glint: 0.28, air: 0.85 },
+      parts: {
+        air: { stretch: [1.0, 0.34] },
+        ripple: { stretch: [0.95, 0.42] },
+        glint: { stretch: [1.15, 0.52] },
+      },
+    },
   },
   source: 'powwow/cone-chime-ripple',
   build(fx) {

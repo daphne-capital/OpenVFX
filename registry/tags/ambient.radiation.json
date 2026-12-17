@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.radiation",
   "src": {
-    "effects/ambient/radiation.ts": "79a19931d03adcec40d20e118164f8ac8a1570198417c48b4c61b117d22b2968"
+    "effects/ambient/radiation.ts": "e610c2e95199a272f756ccab9c412daa853678e3df68bd0b631d985a0bcf9200"
   },
   "kind": "trail",
   "kind2": "rings",
@@ -113,6 +113,20 @@
         "c": [
           "snappy bright fleck dart",
           "instant bubble free flash"
+        ]
+      },
+      "fogTrail": {
+        "e": [
+          "glowing trail in fog",
+          "mist path lantern",
+          "glowing mist trail",
+          "foggy glowing path"
+        ],
+        "c": [
+          "lantern light in fog",
+          "wisp trail in mist",
+          "amber glow in haze",
+          "light trail through fog"
         ]
       }
     },

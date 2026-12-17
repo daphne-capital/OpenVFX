@@ -99,6 +99,22 @@ export default defineEffect({
       glow: 1.0,
       wind: 12,
     },
+    goldStitch: {
+      about: 'Glowing gold thread stitched by a gleaming needle into a tight luminous knot, with a warm golden pulse running along the taut strands.',
+      colors: ['#ffd700', '#e59f00', '#ffef8a', '#fffce0'],
+      params: { fiber: 0.15, knot: 0.52, reach: 1.3, spread: 0.42, wave: 0.12, pulseSpeed: 1.1, pulseLength: 0.45, fibres: 16, tipSize: 0.65 },
+      parts: {
+        lens: { off: true },
+        needle: { colors: ['#e8e2cc', '#fff7cc'], glow: 0.9, size: 1.1 },
+        knot: { glow: 1.2 },
+        threads: { glow: 1.25 },
+        pulse: { colors: ['#fff8bd', '#ffd700'], glow: 1.45 },
+        tips: { colors: ['#ffd700', '#fff8bd'], glow: 1.2 },
+        fibres: { size: 1.1, glow: 1.3 },
+      },
+      intensity: 1.15,
+      glow: 1.4,
+    },
   },
   source: 'paradox/third-end-of-the-thread',
   build(fx) {

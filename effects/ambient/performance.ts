@@ -152,6 +152,12 @@ export default defineEffect({
       params: { amount: 12, tumble: 3.5, curl: 0.95, updraft: 2.2, strips: 5, fall: 1.1, paper: 1.4, spread: 2.0 },
       parts: { strip: { size: 1.25, brightness: 1.25 }, confetti: { size: 1.1, brightness: 1.3 }, glints: { size: 1.3 } },
     },
+    crumblingStrips: {
+      about: 'Dense matte paper strips crumbling loose and tumbling straight down in a heavy cascade.',
+      colors: ['#ede4d3', '#b89c78', '#7a6b5b', '#d6ccbc'], glow: 0,
+      params: { amount: 42, tumble: 3.4, curl: 0.98, fall: 3.4, paper: 1.1, strips: 0, spread: 2.1 },
+      parts: { updraft: { off: true }, glints: { off: true }, light: { off: true } },
+    },
   },
   build(fx) {
     confetti(fx, false);

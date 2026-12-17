@@ -92,6 +92,8 @@ export default defineEffect({
   id: 'ambient.quests',
   title: 'Quest marker',
   category: 'ambient',
+  kind: 'glyph',
+  objects: ['mark'],
   use: 'A giver of tasks or a goal in the world: a golden exclamation mark hovers and bobs over its head. Play it on the character, and raise `near` as the player walks within range.',
   find: {
     en: ['quest marker', 'exclamation mark', 'quest giver', 'objective marker', 'available quest', 'hovering mark', 'npc marker', 'task icon'],
@@ -136,6 +138,13 @@ export default defineEffect({
     tiny: {
       about: 'A small marker for a crowded map or a far-off giver.',
       params: { markSize: 0.8, haloSize: 0.8, bobHeight: 0.08, glints: 1, thickness: 1.25 }, volume: 0.3, scale: 0.9,
+    },
+    scatterGlow: {
+      about: 'An upright bouncing marker that scatters bright glowing sparks all around in a wide pulsing halo.',
+      colors: ['#47e8ff', '#1c78e8', '#fff0a8'],
+      params: { bobs: 3, bobHeight: 0.48, tilt: 0, near: 1, markSize: 1.15, glints: 10, glowPulse: 1.5, haloSize: 1.05, thickness: 1.1 },
+      gravity: 0, glow: 1.35, density: 1.5,
+      parts: { glints: { size: 1.15, glow: 1.5 } },
     },
   },
   build(fx) {
