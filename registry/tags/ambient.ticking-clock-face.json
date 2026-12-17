@@ -2,6 +2,49 @@
   "v": 1,
   "id": "ambient.ticking-clock-face",
   "search": {
+    "en": {
+      "e": [
+        "clock lighting up each second",
+        "ticking backlit wall clock",
+        "clock hands stepping around dial",
+        "clock glow between ticks",
+        "analog clock flashing rhythmically",
+        "wall clock ticking loop",
+        "dial brightening on tick"
+      ],
+      "c": [
+        "moving second hand",
+        "round clock with numbers",
+        "glowing clock hands",
+        "analogue timepiece",
+        "illuminated clock dial",
+        "clock ticking animation",
+        "clock face pulsing light",
+        "three hand clock",
+        "ticking clock icon",
+        "clock counting seconds"
+      ],
+      "l": [
+        "time passing",
+        "waiting room clock",
+        "timed puzzle",
+        "deadline approaching",
+        "timer display",
+        "tick tock"
+      ]
+    },
+    "zh": {
+      "e": [
+        "钟面随秒针闪亮",
+        "挂钟滴答明暗变化",
+        "发光指针时钟"
+      ],
+      "c": [
+        "秒针跳动",
+        "圆形钟表",
+        "计时动画"
+      ]
+    },
     "variants": {
       "wallFlash": {
         "e": [
@@ -30,6 +73,9 @@
           "soft ticking clock glow"
         ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T17:43:36.839Z",
+    "src": "76532563432d65238f96d69342788f31454889c310559601f2278d32af536c26"
   }
 }

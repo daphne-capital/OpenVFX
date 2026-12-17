@@ -2,6 +2,49 @@
   "v": 1,
   "id": "ambient.flour-cling",
   "search": {
+    "en": {
+      "e": [
+        "flour streak on towel",
+        "flour settling into folds",
+        "apron smeared with flour",
+        "flour caught in creases",
+        "white flour on linen",
+        "powder brush across cloth",
+        "flour dusting a tea towel"
+      ],
+      "c": [
+        "powdery apron stain",
+        "white specks on fabric",
+        "flour spill",
+        "dust settling on clothes",
+        "diagonal powder smear",
+        "cloth collecting dust",
+        "baking mess on apron",
+        "flour covered rag",
+        "speckled kitchen cloth",
+        "powder residue on folds"
+      ],
+      "l": [
+        "baking minigame",
+        "bread making",
+        "messy kitchen",
+        "pastry preparation",
+        "bakery scene",
+        "cooking mishap"
+      ]
+    },
+    "zh": {
+      "e": [
+        "围裙沾面粉",
+        "面粉落在布褶里",
+        "茶巾上的面粉痕"
+      ],
+      "c": [
+        "粉末附着",
+        "布料白色粉点",
+        "烘焙撒粉"
+      ]
+    },
     "variants": {
       "paleSpecks": {
         "e": [
@@ -11,7 +54,30 @@
         "c": [
           "powder dusted fabric"
         ]
+      },
+      "bakersApron": {
+        "e": [
+          "blue apron coated in flour",
+          "thick flour on rumpled apron"
+        ],
+        "c": [
+          "dusty blue workwear",
+          "dense baking flour smear"
+        ]
+      },
+      "cocoa": {
+        "e": [
+          "cocoa streak on tea towel",
+          "brown crumbs on pale cloth"
+        ],
+        "c": [
+          "coarse chocolate dust",
+          "narrow cocoa smear"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T17:43:36.839Z",
+    "src": "6de0c50dcfabacfc5bebf1eef11a909444a4c3d84febf961f1966dba1d050f91"
   }
 }
