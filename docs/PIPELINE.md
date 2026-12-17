@@ -81,7 +81,8 @@ preserves these filters and the exclusion of authors and fixers from their own r
 | `automigrate` | 1 effect | tool | yes | a clean migration made by `node tools/migrate.mjs auto`, with no model |
 | `fix` | 1 effect | standard | yes | a rejected effect fixed as its review notes say, or an effect that fails the gate fixed as its failing checks say; gate passed, review requested again |
 | `lead` | 1 kind | strong | yes | the kind's lead effect widened to the kind's shared parameters and modes |
-| `build` | 1 effect | standard | yes | a new effect for a build gap: a benchmark request nothing fits, or a required keyword with no match |
+| `variant` | 1 effect, up to 6 requests | standard | yes | new named variants of an existing effect for benchmark gaps a judge called close to it, built only from options, each with search words (`node tools/words.mjs variant`); nothing else in the file changes; gate passed, review requested |
+| `build` | 1 effect | standard | yes | a new effect for a build gap: a benchmark request nothing fits (up to 4 alike requests share one build, the others as its variants), or a required keyword with no match |
 | `review` | 1 effect | strong | yes | a critic verdict through `tools/review.mjs`; theme grades into the tags record |
 | `assign` | 200 families | cheap | no | `catalog/kinds/<domain>.json` |
 | `judge` | 40 links, cards | cheap | no | graded links (`text:<model>`) |

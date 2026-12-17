@@ -60,6 +60,20 @@ test('collect: a tags record for the effect, none for the control', async () => 
   assert.ok(rec.src['effects/ambient/fx-migrate-lamp.ts']);
 });
 
+test('collect keeps the search words and learned queries other jobs wrote', async () => {
+  const f = makeRepo();
+  try {
+    const search = { en: { e: ['lamp glow'] }, variants: { dim: { e: ['dim lamp'] } } };
+    // An older tag pass on an earlier source, with words and a learned query added since.
+    f.json(`registry/tags/${ID}.json`, { v: 1, id: ID, src: { [FILE]: 'old' }, kind: 'glow', objects: [], search, learned: ['lamp in fog'] });
+    f.commit('fixture');
+    const [job] = await tag.plan(f.ctx);
+    const [file] = await tag.collect(job, { model: 'm', effects: [answer()] }, f.ctx);
+    assert.deepEqual(file.json.search, search);
+    assert.deepEqual(file.json.learned, ['lamp in fog']);
+  } finally { f.done(); }
+});
+
 test('a one-off: other:<words> is accepted and stored as kind other with its words', async () => {
   const one = answer({ kind: 'other:lamp flicker', kind2: 'glow' });
   assert.deepEqual((await tag.accept(r.job, { model: 'm', effects: [one, control()] }, r.ctx)).errors, []);

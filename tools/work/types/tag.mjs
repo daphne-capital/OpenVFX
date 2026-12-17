@@ -231,6 +231,9 @@ Then run the done command given below.
       const file = effectFile(a.id);
       const screened = prev?.screen?.src === record.src[file];
       if (screened) record.screen = prev.screen;
+      // Search words and learned queries come from other jobs (words, bench, variant): a tag pass keeps them.
+      if (prev?.search) record.search = prev.search;
+      if (prev?.learned) record.learned = prev.learned;
       if (prev?.src?.[file] === record.src[file] || screened) {
         if (prev.themes) record.themes = prev.themes;
         if (prev.themesBy) record.themesBy = prev.themesBy;

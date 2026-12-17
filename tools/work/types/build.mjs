@@ -3,12 +3,17 @@
 // latest run still finds none: tools/lib/bench.mjs), from required coverage gaps after judging has exhausted their
 // candidates (when a keyword set is required), and from unfinished effect/<id> worktrees or saved draft sources.
 // Both are read-only inputs.
+// Benchmark gaps close to an existing effect go to `variant` jobs first (tools/work/types/variant.mjs). The rest are
+// grouped by shared words: one build makes one effect for up to GROUP related requests, the others as its variants.
+// A single request's build waits while a variant job or a group holds that request, and is offered only while the
+// request is still an open gap.
 import { execFileSync } from 'node:child_process';
 import { existsSync, lstatSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, effectFile, existingJobs, isEffectId, isKind, kindIds, readJsonOr, sha256 } from '../../lib/evidence.mjs';
 import { compiledDir } from '../../lib/links.mjs';
 import { openGaps } from '../../lib/bench.mjs';
+import { buildBusy, groupsHolding, openGapSet, variantHeld, variantRouting } from './variant.mjs';
 import { buildGapsOf } from '../../coverage.mjs';
 import { readFields } from '../../migrate.mjs';
 import { allowedBy } from '../state.mjs';
@@ -20,6 +25,43 @@ const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
 const git = (cwd, ...a) => execFileSync('git', ['--no-optional-locks', '-C', cwd, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
 const shapeStem = (id) => `shapes/${id.replace('.', '-')}`;
 const hasShape = (r) => r.shapes?.length !== 0; // Older jobs did not list their source shapes.
+
+/** Requests per group build, and how alike two requests must be to share one. */
+export const GROUP = 4;
+export const ALIKE = 0.55;
+const GROUP_STOP = new Set(('a an the and or of for with on in to at from by into onto over under up down out off is are its it as that this '
+  + 'then than very each two three one some few many small big large tiny huge soft hard bright dark slow fast quick little').split(' '));
+const stem = (w) => (w.length > 5 && w.endsWith('ing') ? w.slice(0, -3) : w.length > 4 && /(sh|ch|x|ss)es$/.test(w) ? w.slice(0, -2)
+  : w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);
+const tokens = (q) => [...new Set((String(q).toLowerCase().match(/[a-z]+/g) ?? []).filter((w) => !GROUP_STOP.has(w)).map(stem))];
+
+/**
+ * Requests in groups of at most `size`, each request once: a group is a request and the others most like it (shared
+ * words weighted by how rare they are, as a share of the smaller request's weight, at least `alike`). In order.
+ */
+export function groupRequests(requests, { size = GROUP, alike = ALIKE } = {}) {
+  const items = requests.map((r) => ({ r, t: tokens(r.q) }));
+  const df = new Map();
+  for (const { t } of items) for (const w of t) df.set(w, (df.get(w) ?? 0) + 1);
+  // Rarity over at least 200 requests, so a short list still weighs a shared everyday word lightly.
+  const n = Math.max(items.length, 200);
+  const weight = (ws) => ws.reduce((sum, w) => sum + Math.log((n + 1) / ((df.get(w) ?? 0) + 1)), 0);
+  const score = (a, b) => {
+    const shared = a.filter((w) => b.includes(w));
+    return shared.length ? weight(shared) / (Math.min(weight(a), weight(b)) || 1) : 0;
+  };
+  const used = new Set();
+  const groups = [];
+  for (const [i, a] of items.entries()) {
+    if (used.has(i)) continue;
+    used.add(i);
+    const near = items.map((b, j) => ({ j, s: used.has(j) ? 0 : score(a.t, b.t) })).filter((x) => x.s >= alike)
+      .sort((x, y) => y.s - x.s || x.j - y.j).slice(0, size - 1);
+    near.forEach((x) => used.add(x.j));
+    groups.push([a.r, ...near.map((x) => items[x.j].r)]);
+  }
+  return groups;
+}
 
 function resumePaths(r) {
   const stem = shapeStem(r.id);
@@ -131,17 +173,37 @@ export default {
       busyK.add(g.k);
       jobs.push({ id: `build-${slug(g.k)}-${sha256(g.k).slice(0, 6)}`, priority: Number(g.priority) || 0, in: { keyword: g.k, set: g.set ?? null, why: g.why ?? null } });
     }
-    // Benchmark requests that nothing fits.
-    for (const g of ctx?.work ? openGaps(root, ctx.work) : []) {
-      if (busyK.has(g.q)) continue;
-      busyK.add(g.q);
-      jobs.push({ id: `build-${slug(g.q)}-${sha256(g.q).slice(0, 6)}`, priority: 5, in: { keyword: g.q, set: 'bench', why: g.note || null } });
+    // Benchmark requests that nothing fits: not those a variant job takes or holds, nor those a build is making or a
+    // group holds. Alike requests share one build; a request that has its own job keeps it unless it joins a group.
+    if (ctx?.work) {
+      const toVariant = new Set([...variantRouting(ctx).values()].flat().map((r) => r.q));
+      const held = variantHeld(ctx);
+      const busy = buildBusy(ctx);
+      const free = openGaps(root, ctx.work).filter((g) => !toVariant.has(g.q) && !held.has(g.q) && !busy.has(g.q));
+      for (const group of groupRequests(free)) {
+        const [g, ...also] = group;
+        if (also.length) {
+          const key = group.map((x) => x.q).join('\n');
+          jobs.push({ id: `build-group-${slug(g.q)}-${sha256(key).slice(0, 6)}`, priority: 6, in: { keyword: g.q, set: 'bench', why: g.note || null, also: also.map((x) => ({ q: x.q, note: x.note || null })) } });
+          continue;
+        }
+        if (busyK.has(g.q)) continue;
+        busyK.add(g.q);
+        jobs.push({ id: `build-${slug(g.q)}-${sha256(g.q).slice(0, 6)}`, priority: 5, in: { keyword: g.q, set: 'bench', why: g.note || null } });
+      }
     }
     return jobs;
   },
 
   ready(job, ctx) {
     const r = job.in.resume;
+    if (!r && job.in.set === 'bench' && ctx?.work) {
+      // Only while its request is an open gap that no variant job and no other group holds.
+      const open = openGapSet(ctx);
+      const held = new Set(variantHeld(ctx));
+      for (const other of groupsHolding(ctx)) if (other.id !== job.id) for (const q of other.qs) held.add(q);
+      return [job.in.keyword, ...(job.in.also ?? []).map((a) => a.q)].some((q) => open.has(q) && !held.has(q));
+    }
     if (!r?.saved) return true;
     if (existsSync(join(rootOf(ctx), effectFile(r.id)))) return false;
     try { return checkedDraft(ctx.work, { ...r.saved, id: r.id }).dir === r.dir; }
@@ -172,6 +234,14 @@ export default {
         'Leave all other files in place. Never copy old records, queue entries or generated files.',
       ] : [
         `"${j.keyword}" still needs a match${j.set === 'bench' ? ' (a benchmark request no effect fits)' : j.set ? ` (required set ${j.set})` : ''}. ${j.why ?? ''}`,
+        ...(j.also?.length ? [
+          'These related benchmark requests share this build:',
+          ...j.also.map((a, i) => `  ${i + 1}. "${a.q}"${a.note ? `  (grader: ${a.note})` : ''}`),
+          'Make ONE effect whose default answers the first request, with a named variant for each related request it can',
+          'show with options (colours, params, parts). Leave out a request that needs a different effect: it gets its',
+          'own build later. After the gate passes, give each such variant search words:',
+          '  node tools/words.mjs variant <id> <variant> --e "<the request in at most 5 words>" --e "..." --c "..."',
+        ] : []),
         'In the target checkout run node tools/vfx.mjs find "<keyword>" and read registry/llms.txt. If an effect',
         'already fits, give the job back with fail --why "<id> fits: <one line>".',
         'Choose an id <category>.<name> in kebab case, no brand, game or character names.',

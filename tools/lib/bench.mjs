@@ -237,3 +237,22 @@ export function openGaps(root, work) {
   const r = latestRun(work);
   return r ? report(r, loadGrades(root)).gaps : [];
 }
+
+/**
+ * Open build gaps whose results include one a grader called close (c: the right idea, wrong flavour or details), on
+ * a single effect: a variant of that effect may answer them. [{ q, from, note, e, o }], e the first close effect.
+ */
+export function closeGaps(root, work) {
+  const r = latestRun(work);
+  if (!r) return [];
+  const graded = loadGrades(root);
+  const gaps = new Map(report(r, graded).gaps.map((g) => [g.q, g]));
+  const out = [];
+  for (const x of r.results) {
+    const g = gaps.get(x.q);
+    if (!g) continue;
+    const c = x.top.find((t) => !t.e.includes('+') && graded.grades.get(resultKey(x.q, t.e, t.o))?.g === 'c');
+    if (c) out.push({ q: g.q, from: g.from, note: g.note ?? '', e: c.e, o: c.o ?? {} });
+  }
+  return out;
+}

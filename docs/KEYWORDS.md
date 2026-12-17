@@ -112,8 +112,12 @@ The open-query benchmark measures how well any words are answered:
   the search-word misses and the build gaps.
 
 A grade is kept for its query, effect and options, so a later run reuses it and only new results need grading. A
-miss teaches search: the query joins that effect's `learned` words. A gap becomes work for a new effect. The
-catalogue is a test set and a source of ideas for new effects.
+miss teaches search: the query joins that effect's `learned` words. A gap becomes work: when a judge called one of
+its results close (`c`), a `variant` job gives that effect a named variant for it, built only from options, with the
+request among the variant's search words (`node tools/words.mjs variant`). A variant takes minutes where a new
+effect takes much longer, and most gaps are close to something. Only the rest become new effects, alike requests
+sharing one build (one effect, the others as its variants). The catalogue is a test set and a source of ideas for
+new effects.
 
 The sets in `keywords/required.json` are reported, not required. `node tools/coverage.mjs numbers` prints how many
 members of each set have a match, and the share of catalogue keywords with one.

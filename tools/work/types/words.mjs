@@ -2,8 +2,8 @@
 // words a game or an agent sends reach the closest effect. A data job: the worker opens each effect's small matrix
 // picture (<work>/screen/sheets/<id>.<hash>.look.jpg, made by `node tools/work/types/screen.mjs prepare`) and its
 // card, and writes phrases for the effect and for each of its variants. Planned for every effect whose tags record
-// has no search words yet; collect merges `search` into registry/tags/<id>.json and leaves its other fields as they
-// are. The keyword index reads them (tools/lib/searchwords.mjs).
+// has no search words for the effect yet (a variant's words from tools/words.mjs alone do not count); collect merges
+// `search` into registry/tags/<id>.json, keeps those variant words, and leaves its other fields as they are. The keyword index reads them (tools/lib/searchwords.mjs).
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { existingJobs, readJsonOr, sha256 } from '../../lib/evidence.mjs';
@@ -56,7 +56,7 @@ export default {
     const lookFor = pictures(ctx);
     const need = [];
     for (const e of ctx.effects()) {
-      if (busy.has(e.id) || ctx.tags(e.id)?.search || !records.has(e.id)) continue;
+      if (busy.has(e.id) || ctx.tags(e.id)?.search?.en || !records.has(e.id)) continue;
       const look = lookFor(e.id, fileHash(ctx.root, e.file));
       if (look) need.push(card(records.get(e.id), look));
     }
@@ -148,7 +148,7 @@ One entry per input effect, in input order. Then run the done command given belo
       const file = `effects/${a.id.replace('.', '/')}.ts`;
       if (!c || !existsSync(join(ctx.root, file))) continue;
       const tags = ctx.tags(a.id) ?? { v: 1, id: a.id };
-      if (tags.search) continue; // a later job already wrote them; never overwrite on collection
+      if (tags.search?.en) continue; // a later job already wrote them; never overwrite on collection
       const levels = (value) => {
         const g = graded(value);
         return Object.fromEntries(LEVELS.map((k) => [k, [...new Set(g[k].map(phraseOf))]]).filter(([, list]) => list.length));
@@ -157,7 +157,8 @@ One entry per input effect, in input order. Then run the done command given belo
       const search = {
         en: levels(a.en),
         ...(Object.keys(zh).length ? { zh } : {}),
-        variants: Object.fromEntries(Object.entries(a.variants ?? {}).map(([name, value]) => [name, levels(value)])),
+        // A variant's words written for the requests it answers (tools/words.mjs) are kept.
+        variants: { ...Object.fromEntries(Object.entries(a.variants ?? {}).map(([name, value]) => [name, levels(value)])), ...(tags.search?.variants ?? {}) },
         by: out.by, at, src: fileHash(ctx.root, file),
       };
       files.push({ path: `registry/tags/${a.id}.json`, json: { ...tags, search } });

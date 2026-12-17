@@ -35,6 +35,7 @@ const tests = [
   'tools/work/types/migrate.test.mjs',
   'tools/work/types/review.test.mjs',
   'tools/work/types/tag.test.mjs',
+  'tools/work/types/variant.test.mjs',
   'tools/work/types/words.test.mjs',
 ];
 

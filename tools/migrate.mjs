@@ -57,6 +57,30 @@ const splice = (src, edits) => {
 };
 
 /** The definition's current kind, objects, aliases, id and category, as values (null when absent or not literal). */
+/**
+ * The definition's variants: { names, bodies, outside } where names are the variant names in order, bodies maps each
+ * name to its text, and outside is the rest of the file with the variants block taken out, without whitespace or
+ * commas (equal outsides: only the variants changed). Null when there is no definition or variants is not written
+ * as an object literal.
+ */
+export function readVariants(src) {
+  const obj = definitionObject(parse(src));
+  if (!obj) return null;
+  const squeeze = (t) => t.replace(/[\s,]+/g, '');
+  const p = prop(obj, 'variants');
+  if (!p) return { names: [], bodies: {}, outside: squeeze(src) };
+  if (!ts.isObjectLiteralExpression(p.initializer)) return null;
+  const names = [];
+  const bodies = {};
+  for (const v of p.initializer.properties) {
+    const name = propName(v);
+    if (!name) return null;
+    names.push(name);
+    bodies[name] = squeeze(v.getText());
+  }
+  return { names, bodies, outside: squeeze(src.slice(0, p.getStart()) + src.slice(p.getEnd())) };
+}
+
 /** True once an effect file has been through migration: it declares its objects (an empty list for none); a one-off declares no kind. */
 export function isMigrated(src) {
   const f = readFields(src);
