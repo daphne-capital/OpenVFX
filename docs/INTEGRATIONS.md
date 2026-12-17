@@ -479,7 +479,8 @@ lights. An effect without lights casts none. Pass `light: 0` on a play to turn i
 - **Bloom** softens the bright parts of local effects into a halo, visible even over black. The bridge works at
   a quarter of the width and height. It leaves the game picture and full-screen flashes out of the blur.
 - **Relight** brightens the surface under a light. Black stays black, the gain is at most about 1.8 times, and
-  overlapping lights take the strongest value per colour channel instead of adding up. WebGL2 uploads the game
+  overlapping lights take the strongest value per colour channel instead of adding up. Both paths taper the
+  gain near white. Halos can differ because the fallback approximates shader shapes and blur. WebGL2 uploads the game
   picture once on these frames, sharing it with warps. Without `sceneImage: true`, or if the fixed-size target
   differs from the size of the game canvas, only bloom runs.
 

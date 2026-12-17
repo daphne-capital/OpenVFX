@@ -37,7 +37,7 @@ test('the Canvas bridge lights real surfaces on WebGL2, after context loss and w
         try { return createCanvas2dBridge({ warm: false, lights: true }); }
         finally { HTMLCanvasElement.prototype.getContext = get; }
       }
-      function sample(b, { sceneImage = true, disk = false, dark = false, flash = false, copies = 1, reducedMotion = false } = {}) {
+      function sample(b, { sceneImage = true, disk = false, dark = false, flash = false, copies = 1, reducedMotion = false, pale = false } = {}) {
         const def = { ...strike, reduced: undefined, build(fx) {
           fx.light({ color: 'primary', radius: 2.2, intensity: 100 });
           if (disk) fx.shape(disc, { size: 0.4, color: 'core', glow: 0 });
@@ -47,14 +47,14 @@ test('the Canvas bridge lights real surfaces on WebGL2, after context loss and w
         for (let i = 0; i < copies; i++) fx.play(def, { x: 40, y: 25, colors: { primary: '#ff0000', core: dark ? '#191919' : '#fff' } });
         ctx.resetTransform();
         ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 320, 180);
-        if (!disk) { ctx.fillStyle = '#505050'; ctx.fillRect(0, 0, 110, 180); }
+        if (!disk) { ctx.fillStyle = pale ? '#c8c0b0' : '#505050'; ctx.fillRect(0, 0, 110, 180); }
         ctx.setTransform(2, 0, 0, 2, 15, 7);
         b.draw(ctx, fx);
         const pixel = (x, y) => Array.from(ctx.getImageData(x, y, 1, 1).data);
-        return { center: pixel(95, 57), edge: pixel(121, 57), far: pixel(290, 150), tx: ctx.getTransform().e };
+        return { center: pixel(95, 57), side: pixel(20, 57), edge: pixel(121, 57), far: pixel(290, 150), tx: ctx.getTransform().e };
       }
       const run = (b) => ({
-        one: sample(b), double: sample(b, { copies: 2 }), calm: sample(b, { reducedMotion: true }),
+        one: sample(b), pale: sample(b, { pale: true }), double: sample(b, { copies: 2 }), calm: sample(b, { reducedMotion: true }),
         missing: sample(b, { sceneImage: false }), halo: sample(b, { disk: true, sceneImage: false }),
         smoke: sample(b, { disk: true, dark: true, sceneImage: false }), flash: sample(b, { flash: true, sceneImage: false }),
       });
@@ -84,6 +84,9 @@ test('the Canvas bridge lights real surfaces on WebGL2, after context loss and w
     assert.deepEqual(result.recovered, result.webgl.one);
     assert.deepEqual(result.blocked, result.webgl.halo);
     assert.deepEqual(result.lost, result.fallback);
+    const red = result.webgl.pale.side[0];
+    assert.ok(red > 200 && red < 250, 'partial light on a pale surface keeps highlight detail');
+    assert.ok(Math.abs(red - result.fallback.pale.side[0]) <= 3, 'both paths taper the gain near white');
     for (const { one, double, calm, missing, halo, smoke, flash } of [result.webgl, result.fallback]) {
       assert.deepEqual(one, double);
       assert.equal(one.tx, 15);

@@ -293,8 +293,10 @@ void main() {
     return;
   }
   vec4 scene = texture(picture, uv);
-  vec3 light = texture(field, vec2(uv.x, 1.0 - uv.y)).rgb;
-  vec3 lit = min(vec3(scene.a), scene.rgb * (1.0 + 0.8 * strength.y * light));
+  vec4 light = texture(field, vec2(uv.x, 1.0 - uv.y));
+  // Match Canvas colour dodge: limit the gain to available headroom before applying field opacity.
+  vec3 gain = scene.rgb * (112.0 / 143.0) * light.rgb;
+  vec3 lit = scene.rgb + strength.y * min(gain, (scene.a - scene.rgb) * light.a);
   vec3 screen = lit + (1.0 - lit) * halo;
   // This layer will go back over the original canvas. Do not composite a translucent surface twice.
   float a = scene.a == 1.0 ? 1.0 : dot(halo, vec3(0.2126, 0.7152, 0.0722));
