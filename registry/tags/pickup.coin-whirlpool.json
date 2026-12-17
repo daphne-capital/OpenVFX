@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "id": "pickup.coin-whirlpool",
+  "search": {
+    "variants": {
+      "drain": {
+        "e": [
+          "tight coin drain",
+          "coins down small drain"
+        ],
+        "c": [
+          "cool water"
+        ]
+      },
+      "jackpot": {
+        "e": [
+          "golden coin whirlpool jackpot",
+          "wide sparkling gold pool"
+        ],
+        "c": [
+          "gold"
+        ]
+      },
+      "cursed": {
+        "e": [
+          "cursed coin sinkhole",
+          "tarnished coins sinking violet"
+        ],
+        "c": [
+          "violet"
+        ]
+      }
+    }
+  }
+}

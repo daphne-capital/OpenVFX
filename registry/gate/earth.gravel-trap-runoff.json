@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/gravel-trap-runoff.ts": "9da8c8ae38564a3687f2cdd6ba4182618352841d8e7eb2afdcd94dd66bb39edc",
+    "effects/earth/gravel-trap-runoff.ts": "8be7dd6f4fc6e9bedb29b30037996f7c1828d9718aada2c993f6d08abd81cd22",
     "shapes/earth-gravel-trap-runoff.ts": "298b2965ba7e11e267332f7ce41c50b658b4503ba8ba327c61b1c920e1590e79"
   },
   "core": "6c72e12c8",
@@ -42,6 +42,7 @@
       "kerbClip",
       "railSand",
       "dustyTireTracks",
+      "moonlitTireTracks",
       "duskChalk"
     ],
     "variantReach": {
@@ -50,6 +51,7 @@
       "kerbClip": 2.766,
       "railSand": 1.542,
       "dustyTireTracks": 2.83,
+      "moonlitTireTracks": 3.226,
       "duskChalk": 2.003
     },
     "closest": {

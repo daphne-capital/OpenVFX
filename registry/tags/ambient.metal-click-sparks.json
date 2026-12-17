@@ -1,0 +1,36 @@
+{
+  "v": 1,
+  "id": "ambient.metal-click-sparks",
+  "search": {
+    "variants": {
+      "clampSnap": {
+        "e": [
+          "metal clamp snapping sparks",
+          "clamp snaps shut sparks",
+          "metal clamp spark snap"
+        ],
+        "c": [
+          "hard clamp snap sparks"
+        ]
+      },
+      "clasp": {
+        "e": [
+          "tiny clasp click sparks",
+          "jewelry clasp snap glint"
+        ],
+        "c": [
+          "small clasp sparkle"
+        ]
+      },
+      "lighter": {
+        "e": [
+          "flint lighter sparks",
+          "lighter flick sparks"
+        ],
+        "c": [
+          "slow falling orange sparks"
+        ]
+      }
+    }
+  }
+}

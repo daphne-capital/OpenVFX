@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "ambient.dust-around-cable",
+  "search": {
+    "variants": {
+      "wheel": {
+        "e": [
+          "tiny dust around wheel",
+          "dust swirling wheel rim",
+          "specks circling a wheel"
+        ],
+        "c": [
+          "dust ring on a wheel"
+        ]
+      }
+    }
+  }
+}

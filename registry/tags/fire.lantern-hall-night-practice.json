@@ -2,7 +2,7 @@
   "v": 1,
   "id": "fire.lantern-hall-night-practice",
   "src": {
-    "effects/fire/lantern-hall-night-practice.ts": "33bfcda8ff8bcd6d2fff065062b4ee952ed6a5bc398f0cc41a5e6f68c7d1a0a8"
+    "effects/fire/lantern-hall-night-practice.ts": "cfc92a4e6f38ec48456e9acefc5702ac9ea3156a25283fc7a0190b5dd2bae6a2"
   },
   "kind": "lamprow",
   "kind2": "glow",
@@ -118,6 +118,17 @@
           "simple lantern floor pools",
           "sparkless lamp lighting",
           "minimal hall illumination"
+        ]
+      },
+      "puddleGlow": {
+        "e": [
+          "warm lantern pools puddles",
+          "lantern glow wet ground",
+          "rainy night lanterns"
+        ],
+        "c": [
+          "lamplight reflected on puddles",
+          "glowing lanterns in rain"
         ]
       }
     },

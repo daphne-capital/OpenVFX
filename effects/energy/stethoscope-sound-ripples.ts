@@ -341,6 +341,8 @@ export default defineEffect({
   id: 'energy.stethoscope-sound-ripples',
   title: 'Stethoscope Sound Ripples',
   category: 'energy',
+  kind: 'rings',
+  objects: ['mat', 'tubing', 'bell'],
   use: 'A brushed-metal stethoscope bell sets down lightly on a practice mat and sends pale acoustic rings widening, thinning and fading across its face. Use for gentle check-ups, acoustic scans, rhythm listening or calm pings.',
   find: {
     en: [
@@ -423,6 +425,13 @@ export default defineEffect({
       colors: ['#6be0ff', '#2c5ca8', '#a8f8ff', '#ffffff'],
       params: { ringReach: 2.0, ringWidth: 0.075, ringSpacing: 0.46, glints: 20 },
       parts: { echoWave: { off: true } },
+    },
+    wallEcho: {
+      about: 'Four pale sound rings spread across the wall behind them, each fainter than the last.',
+      colors: ['#b9e4ee', '#47535f', '#85b6cf', '#eefaff'],
+      speed: 0.8,
+      params: { ringCount: 4, ringSpacing: 0.22, ringReach: 1.7, ringWidth: 0.115, echoGlow: 1.2 },
+      parts: { mat: { off: true }, echoWave: { off: true }, tubing: { off: true }, bell: { off: true }, glints: { off: true } },
     },
     pocketBell: {
       about: 'A compact paediatric stethoscope bell sending out a single quick, delicate sound ring.',

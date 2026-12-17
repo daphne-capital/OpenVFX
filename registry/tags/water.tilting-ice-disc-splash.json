@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "water.tilting-ice-disc-splash",
+  "search": {
+    "variants": {
+      "darkCurtain": {
+        "e": [
+          "dark water curtain splashing",
+          "black water sheet crashing down",
+          "heavy dark water splash"
+        ],
+        "c": [
+          "dark water curtain splashing down"
+        ]
+      }
+    }
+  }
+}

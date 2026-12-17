@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/soapstone-carver-chips.ts": "808c7d161d778260701102b158fefd836ed1dc9b11175df1af61144e4ce546d3",
+    "effects/earth/soapstone-carver-chips.ts": "48fc4317697ab0e4592946b444844c83ed28081aa29a8a64cb80705e3759cf79",
     "shapes/earth-soapstone-carver-chips.ts": "4085c731b92989e58e4a4bc1dafd74958154e9380f460cbae1a197012dff705d"
   },
   "core": "6c72e12c8",
@@ -40,6 +40,7 @@
       "wetSteatite",
       "roseAlabaster",
       "bluePowderPuff",
+      "greyRockPuff",
       "settlingPowder",
       "benchOffcut"
     ],
@@ -48,6 +49,7 @@
       "wetSteatite": 2,
       "roseAlabaster": 3.096,
       "bluePowderPuff": 2.621,
+      "greyRockPuff": 2.355,
       "settlingPowder": 2.117,
       "benchOffcut": 1.457
     },

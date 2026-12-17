@@ -1,0 +1,15 @@
+{
+  "id": "cosmic.planet-horizon",
+  "author": "astra-build-2111",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/cosmic/planet-horizon.ts": "bdfbafc1d0a68e6de8dcc61ebeb502dd3b7474d7e11c2911b079290cfe23ff5f",
+    "shapes/planet-horizon.ts": "46cf288852025bde2667334b82f48a6ac97dffcbe799596f97eb1f6dad6989a9"
+  },
+  "sheet": "fcd25bbbda336a5e2ceb956edf9c8e6042e6b81f8785cd357c5b4aeb2f09318c",
+  "at": "2026-12-17T20:48:59.742Z",
+  "history": []
+}

@@ -138,6 +138,12 @@ export default defineEffect({
       params: { depth: 1.15, rebound: 0.75, ridges: 0, size: 1.5, crumbs: 18, dust: 0, lip: 1.7 },
       parts: { crumbs: { size: 1.8, speed: 0.5 } },
     },
+    shadedStamp: {
+      about: 'A dark shadow gathers along the inside edge of a palm stamp in red clay as the lip rises.',
+      colors: ['#a04b29', '#723218', '#ec995b', '#ffdab2'], glow: 0, shake: 0, speed: 0.75,
+      params: { depth: 1.45, rebound: 0.8, ridges: 6, spread: 0.25, size: 1.65, crumbs: 0, dust: 0, lip: 2 },
+      parts: { ridges: { size: 0.51, speed: 1.15, colors: ['#6c321e', '#592819', '#763b24', '#924626'] } },
+    },
     flourHandprint: {
       about: 'A pale flour handprint slowly fades as a puff of powder drifts away from the palm.',
       colors: ['#fffbed', '#e2d7c1', '#fffef8', '#ffffff'], glow: 0, shake: 0, speed: 0.8, density: 2,

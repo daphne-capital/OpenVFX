@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "trail.stick-swing",
+  "search": {
+    "variants": {
+      "faintHook": {
+        "e": [
+          "swinging hook leaving faint trail",
+          "grappling hook sweep"
+        ],
+        "c": [
+          "hook swing"
+        ]
+      }
+    }
+  }
+}

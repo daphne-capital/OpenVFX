@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.clay",
   "src": {
-    "effects/earth/clay.ts": "b03be4ca8294e7fb64756a73d8c45553fee7f71708d9873279cd534e6f6f60ef"
+    "effects/earth/clay.ts": "73d07f6ff9361a37fb93ba74203bed2678e45411281c41ead73d030d19da7c52"
   },
   "kind": "deform",
   "kind2": null,
@@ -158,6 +158,17 @@
         "c": [
           "muddy palm on a boulder",
           "fading silt handprint"
+        ]
+      },
+      "shadedStamp": {
+        "e": [
+          "deepening shade inside stamped clay",
+          "clay stamp inner shadow",
+          "darkening clay handprint"
+        ],
+        "c": [
+          "shadow inside a palm print",
+          "shaded terracotta impression"
         ]
       }
     },

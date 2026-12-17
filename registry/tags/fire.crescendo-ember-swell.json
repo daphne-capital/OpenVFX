@@ -2,7 +2,7 @@
   "v": 1,
   "id": "fire.crescendo-ember-swell",
   "src": {
-    "effects/fire/crescendo-ember-swell.ts": "bbb1b504c5f2dc4e861e684d66ad907d7f965e6cc28296f7d09aabe1cb6eb828"
+    "effects/fire/crescendo-ember-swell.ts": "9a92a98715583dece22630fbd36e78e5d8fb77f40b7622e2876216db90791e62"
   },
   "kind": "glow",
   "kind2": "motes",
@@ -116,6 +116,17 @@
           "mystic blue music wave",
           "celestial magic sound burst",
           "ethereal bard melody"
+        ]
+      },
+      "brassRimBeat": {
+        "e": [
+          "brass horn rim beat glow",
+          "golden horn bell pulse",
+          "horn rim flashes gold"
+        ],
+        "c": [
+          "brass instrument beat",
+          "single musical accent"
         ]
       }
     },

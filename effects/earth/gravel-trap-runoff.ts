@@ -326,6 +326,19 @@ export default defineEffect({
         dustCloud: { size: 0.69, colors: ['#ceb28e', '#b39775'] },
       },
     },
+    moonlitTireTracks: {
+      about: 'Silver tire tracks catch the moonlight and linger on dark pavement.',
+      colors: ['#0c1220', '#d3e0f1', '#36425a', '#ffffff'],
+      speed: 0.3,
+      glow: 0,
+      shake: 0,
+      params: { rutSize: 1.8, settleSpeed: 0.65, gritSparks: 0, dustCount: 10, sprayArc: 0.25, throwReach: 2 },
+      parts: {
+        roostWave: { off: true }, skidTrails: { off: true }, stones: { off: true },
+        light: { off: true }, rutBed: { size: 1.52 },
+        dustCloud: { size: 0.65, colors: ['#62738c', '#33445c'] },
+      },
+    },
     duskChalk: {
       about: 'A dry pale limestone trap at dusk: slow wide lavender-amber dust veil lingering high with no ground rut decal.',
       colors: ['#e0b8ff', '#5e3d7a', '#ffbe6b', '#fff8eb'],

@@ -1,0 +1,14 @@
+{
+  "id": "trail.stick-swing",
+  "author": "astra-build-2089",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/trail/stick-swing.ts": "c2b6e916376d6c9c68e4dacf2c8837ccefc617b66ba4f98218df79577aff97ed"
+  },
+  "sheet": "d2ffeeaa5093bcb8acd872c6ddeb73ab6195e77d0699a678e971c2d6b36a09c9",
+  "at": "2026-12-17T20:40:14.475Z",
+  "history": []
+}

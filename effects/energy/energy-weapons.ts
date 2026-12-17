@@ -254,6 +254,8 @@ export default defineEffect({
   id: 'energy.energy-weapons',
   title: 'Dusty laser line',
   category: 'energy',
+  kind: 'lightcast',
+  objects: ['emitter'],
   use: 'A thin laser beam held steady from a pointer or sight across a dusty room: motes the beam crosses flare and leave a faint glowing trail. Play it at the emitter and stop it when the beam goes off.',
   find: {
     en: ['laser pointer', 'laser sight', 'dusty beam', 'laser beam', 'red laser line', 'tripwire laser', 'beam through dust', 'aiming laser', 'scanner beam'],
@@ -296,6 +298,12 @@ export default defineEffect({
     cannon: {
       about: 'A heavy, wide beam of white-hot energy that scatters through the dust and lights the room.',
       colors: ['#ffa21f', '#ff4a00', '#fff1b8'], params: { beamWidth: 0.25, haze: 2, flare: 1.6, spot: 2 }, glow: 1.3,
+    },
+    skyScan: {
+      about: 'Green laser dots light up from left to right along a rising arc in the sky.',
+      colors: ['#00b85a', '#008b78', '#30ff92'], speed: 0.32, glow: 0.65,
+      params: { reach: 6.2, lensCurve: 1.4, beamWidth: 0.18, dust: 18, drift: 0.35, flare: 1.15, afterglow: 0.24 },
+      parts: { beam: { off: true }, haze: { off: true }, emitter: { off: true }, spot: { off: true }, dust: { size: 3 } },
     },
     still: {
       about: 'Still air: a fine clean line through a few motes that barely move, for a quiet, tense scene.',

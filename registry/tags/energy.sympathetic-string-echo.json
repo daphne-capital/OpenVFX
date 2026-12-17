@@ -2,7 +2,7 @@
   "v": 1,
   "id": "energy.sympathetic-string-echo",
   "src": {
-    "effects/energy/sympathetic-string-echo.ts": "ee8184bc5efaf7da784fd29b7fbda59d4ff16672028c6c8f95f9694aeeda7f8d"
+    "effects/energy/sympathetic-string-echo.ts": "9f286f75155b87edc9cc2ef1d0743937c27a159e8524f98e4c062a5a2cccb772"
   },
   "kind": "wave",
   "kind2": null,
@@ -117,6 +117,17 @@
           "brisk sparking bridge echo",
           "no ring jewel harp strum",
           "lively small green resonance"
+        ]
+      },
+      "woodShiver": {
+        "e": [
+          "curved wooden side shivering",
+          "vibrating wood grain",
+          "shuddering wooden soundboard"
+        ],
+        "c": [
+          "instrument body trembling",
+          "resonant wooden panel"
         ]
       }
     },

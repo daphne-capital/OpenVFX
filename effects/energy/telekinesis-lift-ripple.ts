@@ -264,6 +264,8 @@ export default defineEffect({
   id: 'energy.telekinesis-lift-ripple',
   title: 'Telekinesis Lift Ripple',
   category: 'energy',
+  kind: 'rings',
+  objects: [],
   source: 'telekinesis-lift-ripple/tarn-cup-halo-lift',
   use: 'An object lifts off a surface under telekinetic grip as wobbling pale halo rings rise around it and ripple outward. Play it at the base of the lifted prop or character.',
   find: {
@@ -358,6 +360,23 @@ export default defineEffect({
       about: 'A quick wrist-flick lift: compact, crisp and fast with three tight rings and no lingering strands.',
       speed: 1.4,
       params: { ringCount: 3, haloWidth: 0.75, liftHeight: 0.85, strands: 0, motes: 8, dust: 4 },
+    },
+    floatingIceRipples: {
+      about: 'Blue ripples with frosty white rims drift upward through glints of ice.',
+      colors: ['#65ceff', '#2761c4', '#bffaff', '#f6ffff'],
+      speed: 0.65,
+      glow: 0.35,
+      params: {
+        ringCount: 3,
+        haloWidth: 1.65,
+        liftHeight: 1.55,
+        wobble: 0.48,
+        ringThickness: 0.62,
+        strands: 0,
+        motes: 22,
+        dust: 0,
+      },
+      parts: { anchor: { off: true }, liftField: { off: true }, motes: { size: 1.45 } },
     },
   },
   build(fx) {

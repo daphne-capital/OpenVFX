@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.gravel-trap-runoff",
   "src": {
-    "effects/earth/gravel-trap-runoff.ts": "9da8c8ae38564a3687f2cdd6ba4182618352841d8e7eb2afdcd94dd66bb39edc"
+    "effects/earth/gravel-trap-runoff.ts": "8be7dd6f4fc6e9bedb29b30037996f7c1828d9718aada2c993f6d08abd81cd22"
   },
   "kind": "spray",
   "kind2": null,
@@ -138,6 +138,17 @@
         "c": [
           "dirt road skid marks",
           "sandy wheel tracks"
+        ]
+      },
+      "moonlitTireTracks": {
+        "e": [
+          "silvered tire tracks at night",
+          "moonlit tire tracks",
+          "silver tyre marks"
+        ],
+        "c": [
+          "night road skid marks",
+          "moonlight on wheel tracks"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "energy.air-ripple-flash",
   "src": {
-    "effects/energy/air-ripple-flash.ts": "0b5f54d5e818b86d371ca2b221e9f3319f6a776941dbe26d4c38975b945a6cc9"
+    "effects/energy/air-ripple-flash.ts": "b45faea236c51251d713823eb1446b0a65881140ca3544fb0b94dc035fd855b3"
   },
   "kind": "rings",
   "kind2": null,
@@ -157,6 +157,17 @@
         "c": [
           "golden refraction wave",
           "metallic sonic ring"
+        ]
+      },
+      "claspGlint": {
+        "e": [
+          "metal clasp flash drink ripple",
+          "tray clip glint",
+          "silver flash and drink ripple"
+        ],
+        "c": [
+          "carhop tray",
+          "soda surface ripples"
         ]
       }
     },

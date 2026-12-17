@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "tech.swinging-power-cables",
+  "search": {
+    "variants": {
+      "splash": {
+        "e": [
+          "swinging glowing cable splash",
+          "live wire splashing water"
+        ],
+        "c": [
+          "dangling cable hits water"
+        ]
+      }
+    }
+  }
+}

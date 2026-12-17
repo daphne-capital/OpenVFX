@@ -2,7 +2,7 @@
   "v": 1,
   "id": "explosion.gold-rush",
   "src": {
-    "effects/explosion/gold-rush.ts": "38aa0f8f2ce95447939aec529d38126d8a4b38d44adec1cd6a3743f0717ffc1c"
+    "effects/explosion/gold-rush.ts": "4814f39033d7e106633991adbe98248b47690edebcd9078fdcfec42d6c977284"
   },
   "kind": "liquid",
   "kind2": "glints",
@@ -123,6 +123,18 @@
           "glittering fine gravel",
           "shimmering ore bed",
           "dazzling wet sandbar"
+        ]
+      },
+      "rainCobbles": {
+        "e": [
+          "water drops on cobbles",
+          "rain darkening stones",
+          "wet stone cobbles",
+          "raindrops soaking pebbles"
+        ],
+        "c": [
+          "wet grey cobblestones in rain",
+          "drops spatter dark stone"
         ]
       }
     },

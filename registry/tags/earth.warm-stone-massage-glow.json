@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.warm-stone-massage-glow",
   "src": {
-    "effects/earth/warm-stone-massage-glow.ts": "e0613b3e9e4a729eb95ece7397df5461006ba871d83719e3503a5e455a854968"
+    "effects/earth/warm-stone-massage-glow.ts": "aae99492c62fb96fce938c845bcf8b066b0d12d4de85d48afcc6786393d567e6"
   },
   "kind": "creep",
   "kind2": "glow",
@@ -138,6 +138,18 @@
         "c": [
           "embers drifting from hearth",
           "fireside warmth"
+        ]
+      },
+      "chalkLateSun": {
+        "e": [
+          "warm late sun on chalk",
+          "chalk stones in evening sun",
+          "golden hour on white stones"
+        ],
+        "c": [
+          "pale stones with golden light",
+          "sunset glow on chalk",
+          "low sun on white rock"
         ]
       }
     },

@@ -117,6 +117,8 @@ export default defineEffect({
   id: 'energy.ring-sports',
   title: 'Rope ripple',
   category: 'energy',
+  kind: 'cord',
+  objects: ['apron', 'posts'],
   use: 'A wrestler or boxer leans on the ropes of a ring: play it at the ring\'s centre, set `lean` live, and stop it when the fighter lets go.',
   find: {
     en: ['ring ropes', 'rope ripple', 'boxing ring', 'wrestling ring', 'rope shiver', 'wave along a cable', 'tight rope vibration'],
@@ -143,6 +145,12 @@ export default defineEffect({
     taut: {
       about: 'Tight steel cable: a thin rope that barely sags and shivers fast and short.',
       params: { tension: 2, sag: 0.25, ropeWidth: 0.09, shiver: 0.3, crests: 3 },
+    },
+    cableSnap: {
+      about: 'A single steel ring cable snaps back from a deep pull and sends ripples racing in both directions.',
+      colors: ['#a3d9f8', '#18283c', '#b66235', '#fff3ce'],
+      params: { size: 2.12, tension: 1.55, waveSpeed: 1.5, sag: 1, ropeWidth: 0.16, shiver: 1, crests: 2, tape: 0 },
+      parts: { lowRope: { off: true } },
     },
     slack: {
       about: 'Loose old ropes: a deep sag and a slow, long wobble that rings on.',

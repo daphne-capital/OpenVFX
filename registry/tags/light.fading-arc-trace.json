@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "id": "light.fading-arc-trace",
+  "search": {
+    "variants": {
+      "silverSlime": {
+        "e": [
+          "thin silver slime curve",
+          "silver slime strand",
+          "thin silver goo line"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "shield.scrape-fan",
+  "author": "astra-build-2120",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/shield/scrape-fan.ts": "7822f7bb0e8f4aa06bbc3bddeabade418d34e63ec0b3dab9279f2cfc2af310f1"
+  },
+  "sheet": "0b7ab19b95490300476445372a6672b31c54bb8743edf778cfd02344b104356c",
+  "at": "2026-12-17T20:49:47.595Z",
+  "history": []
+}

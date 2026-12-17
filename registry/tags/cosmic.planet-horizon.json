@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "cosmic.planet-horizon",
+  "search": {
+    "variants": {
+      "slowArcTrail": {
+        "e": [
+          "slow glowing planet arc trail",
+          "orbital light trail"
+        ],
+        "c": [
+          "blue arc over planet"
+        ]
+      }
+    }
+  }
+}

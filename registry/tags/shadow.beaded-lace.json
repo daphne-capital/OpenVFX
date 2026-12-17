@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "shadow.beaded-lace",
+  "search": {
+    "variants": {
+      "wallShadow": {
+        "e": [
+          "soft lace shadow on wall",
+          "diffuse curtain lace shadow"
+        ],
+        "c": [
+          "filtered light through lace"
+        ]
+      }
+    }
+  }
+}

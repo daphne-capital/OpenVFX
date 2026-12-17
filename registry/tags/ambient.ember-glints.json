@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.ember-glints",
+  "search": {
+    "variants": {
+      "emberWave": {
+        "e": [
+          "ember wave sweeping across screen",
+          "sweeping wave of embers"
+        ],
+        "c": [
+          "sweeping wall of sparks"
+        ]
+      }
+    }
+  }
+}

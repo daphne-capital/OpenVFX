@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "shield.scrape-fan",
+  "search": {
+    "variants": {
+      "waterFan": {
+        "e": [
+          "water ripples swinging in fan",
+          "swaying fan shaped wake",
+          "swinging water ripple fan"
+        ],
+        "c": [
+          "paddle sweep ripples"
+        ]
+      }
+    }
+  }
+}

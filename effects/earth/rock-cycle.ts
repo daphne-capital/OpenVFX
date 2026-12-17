@@ -175,6 +175,13 @@ export default defineEffect({
       params: { valleyWidth: 2, waterDepth: 5, grainSize: 0.77, driftSpeed: 2.2, density: 2.5, sway: 0, ripples: 0, cloud: 0.8 },
       parts: { bed: { off: true }, waterline: { off: true }, cloud: { size: 0.25 } },
     },
+    gildedSlate: {
+      about: 'Fine gold dust glitters as it settles onto a ledge of layered slate.',
+      colors: ['#d68c1e', '#bd7526', '#ffcd45', '#fff6c4'],
+      glow: 1.8,
+      params: { grainSize: 1.25, driftSpeed: 1.6, density: 2.4, valleyWidth: 2.85, waterDepth: 2.6, bands: 4, bedHeight: 1.5, sway: 0.45, cloud: 0, ripples: 0 },
+      parts: { waterline: { off: true }, bed: { colors: ['#677183', '#313240', '#474e60'] }, silt: { offset: [0, -0.18] } },
+    },
   },
   source: 'rock-cycle/grain-rain',
   build(fx) {

@@ -452,6 +452,12 @@ export default defineEffect({
       params: { cobbleCount: 2, sunAngle: 2.85, glowDepth: 0.65, warmthReach: 0.75, moteRate: 8 },
       parts: { sheenSparks: { off: true } },
     },
+    chalkLateSun: {
+      about: 'Pale chalk-white stones lit by low late sun that stains them with a soft golden-peach glow.',
+      colors: ['#ffc277', '#d9d2c4', '#ffa763', '#fffaf0'],
+      speed: 0.85,
+      params: { cobbleCount: 3, sunAngle: 2.7, glowDepth: 1.3, sheenStrength: 0.7, moteRate: 10, warmthReach: 1.15 },
+    },
   },
   build(fx) {
     buildStones(fx, false);

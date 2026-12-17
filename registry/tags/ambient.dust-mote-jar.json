@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.dust-mote-jar",
+  "search": {
+    "variants": {
+      "cracked": {
+        "e": [
+          "cracked jar glowing motes",
+          "fractured glass with glowing dust"
+        ],
+        "c": [
+          "damaged relic jar"
+        ]
+      }
+    }
+  }
+}

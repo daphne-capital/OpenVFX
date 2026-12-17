@@ -267,6 +267,8 @@ export default defineEffect({
   id: 'energy.taut-string-web-twang',
   title: 'Taut String Web Twang',
   category: 'energy',
+  kind: 'cord',
+  objects: ['cliffs'],
   use: 'Thin moonlit energy wires stretched across a dark chasm from cliff lip to cliff lip, sagging and humming brighter toward the middle with standing-wave vibrations and resonance sparks.',
   find: {
     en: ['taut string', 'chasm span', 'glowing wire', 'harp string', 'catenary', 'twang', 'hum', 'cliff anchor', 'resonance'],
@@ -355,6 +357,12 @@ export default defineEffect({
       colors: ['#63f5b8', '#214d4a', '#e8ff78'],
       params: { spanWidth: 1.85, spanSag: 0.28, humWidth: 0.75, moteRate: 0, sparkRate: 14 },
       parts: { hum: { opacity: 0.85 } },
+    },
+    ballastCords: {
+      about: 'Five heavy steel-blue ballast cords pulled taut yet sagging deep under their load, barely trembling, with a dim low hum and no sparks.',
+      colors: ['#9fb4cc', '#2b3442', '#d9e4f0'],
+      speed: 0.7,
+      params: { stringGlow: 0.7, spanSag: 0.68, twangAmp: 0.3, stringCount: 5, humWidth: 0.7, sparkRate: 0, moteRate: 6 },
     },
   },
   build(fx) {

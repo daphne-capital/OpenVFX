@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.swinging-hooks",
+  "search": {
+    "variants": {
+      "heavy": {
+        "e": [
+          "heavy metal hook swinging slowly",
+          "slow swinging crane hook"
+        ],
+        "c": [
+          "hanging steel cargo hook"
+        ]
+      }
+    }
+  }
+}

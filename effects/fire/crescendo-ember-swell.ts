@@ -256,6 +256,8 @@ export default defineEffect({
   title: 'Crescendo Ember Swell',
   source: 'crescendo-ember-swell/tinderhorn-breath-kindle',
   category: 'fire',
+  kind: 'glow',
+  objects: ['hornBell'],
   use: 'A tilted coiled tinderhorn bell fills with a swelling red-gold ember glow on a long breath, pulsing harmonic heat arcs and lifting a curling stream of rising sparks toward the rafters.',
   find: {
     en: ['tinderhorn', 'crescendo ember', 'fire horn', 'ember swell', 'musical fire', 'rising sparks', 'brass flame', 'bard fire'],
@@ -335,6 +337,14 @@ export default defineEffect({
       about: 'A punchy copper-gold blast with a brisk short breath, oversized horn bell, and bright sweeping sparks.',
       colors: ['#ff9c2a', '#7d3412', '#fff0a6'],
       params: { breathLength: 0.62, hornSize: 1.6, glowWarmth: 1.45, sparkBurst: 28 },
+    },
+    brassRimBeat: {
+      about: 'A brass horn flashes gold around its flared rim on a single short beat.',
+      colors: ['#d99a30', '#713815', '#ffdd73'],
+      speed: 1.65,
+      glow: 0.68,
+      params: { breathLength: 0.55, hornSize: 1.75, glowWarmth: 1.1, emberCount: 0, sparkBurst: 0 },
+      parts: { emberCurl: { off: true }, soundWaves: { off: true }, swellRing: { off: true } },
     },
     astralFlute: {
       about: 'A cool cyan-violet arcane note rising high in a wide spiral curl with luminous embers and bright harmonics.',

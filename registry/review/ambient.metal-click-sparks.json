@@ -1,0 +1,15 @@
+{
+  "id": "ambient.metal-click-sparks",
+  "author": "sonnet-build-2144",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/metal-click-sparks.ts": "feda777a08e58308e938858c44e1ac8a97c9be52bd3a934ebc857b91ed56cd53",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "d496a85c946a788e38e9d99e99988265817a416542ea778fcec4e7d5341d9194",
+  "at": "2026-12-17T20:52:49.924Z",
+  "history": []
+}

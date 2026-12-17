@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/warm-stone-massage-glow.ts": "e0613b3e9e4a729eb95ece7397df5461006ba871d83719e3503a5e455a854968",
+    "effects/earth/warm-stone-massage-glow.ts": "aae99492c62fb96fce938c845bcf8b066b0d12d4de85d48afcc6786393d567e6",
     "shapes/earth-warm-stone-massage-glow.ts": "58d93357f689be13796c1adf1f7700df6e03046a35520c19840710f61fa2ff29"
   },
   "core": "6c72e12c8",
@@ -42,7 +42,8 @@
       "singleMonolith",
       "jadeSpring",
       "hearthFirelight",
-      "duskCooling"
+      "duskCooling",
+      "chalkLateSun"
     ],
     "variantReach": {
       "riverAmber": 2.216,
@@ -50,7 +51,8 @@
       "singleMonolith": 3.966,
       "jadeSpring": 2.216,
       "hearthFirelight": 2.481,
-      "duskCooling": 2.216
+      "duskCooling": 2.216,
+      "chalkLateSun": 2.388
     },
     "closest": {
       "id": "water.ocean-ridge-spreading-zone",

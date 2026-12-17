@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "ambient.fog-web-threads",
+  "search": {
+    "variants": {
+      "thinFog": {
+        "e": [
+          "fog",
+          "thinning mist",
+          "pale fog bank"
+        ],
+        "c": [
+          "no generic ambient fog"
+        ]
+      }
+    }
+  }
+}

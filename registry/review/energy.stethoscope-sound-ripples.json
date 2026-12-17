@@ -1,15 +1,15 @@
 {
   "id": "energy.stethoscope-sound-ripples",
-  "author": "neon",
+  "author": "astra-build-2103",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/energy/stethoscope-sound-ripples.ts": "8f37dfcc871008761aa39a14720779af2ac22af5abb0792a92c1a7e0eb7ce727",
+    "effects/energy/stethoscope-sound-ripples.ts": "0679111ea27ad60039baaac05648b0c8e430b057e261ab5c4ecec2a8dab43546",
     "shapes/energy-stethoscope-sound-ripples.ts": "518dfd15acd37e8ecd27a64434fcc844fc6b4c15903d3d29838f684e7a93d674"
   },
   "sheet": "257df14d3f62925a97b7e2461696b78c82a5c822dfeabb1bca22d4408fb822b8",
-  "at": "2026-12-15T19:26:18.083Z",
+  "at": "2026-12-17T20:39:10.461Z",
   "history": []
 }

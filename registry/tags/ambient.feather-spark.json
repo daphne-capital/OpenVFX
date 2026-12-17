@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.feather-spark",
+  "search": {
+    "variants": {
+      "faintPulse": {
+        "e": [
+          "faint blue spark pulsing slowly",
+          "single soft blue glint"
+        ],
+        "c": [
+          "slow pulsing light"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.swinging-red-lights",
+  "search": {
+    "variants": {
+      "sensorBeam": {
+        "e": [
+          "red sensor beam shadow flicker",
+          "flickering red security scanner"
+        ],
+        "c": [
+          "sweeping detector light"
+        ]
+      }
+    }
+  }
+}

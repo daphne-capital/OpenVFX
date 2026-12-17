@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "earth.hole-dust-puff",
+  "search": {
+    "variants": {
+      "mini": {
+        "e": [
+          "tiny dust puff",
+          "small tack dust",
+          "tiny puff from hole"
+        ],
+        "c": [
+          "tiny tack-sized dust puff"
+        ]
+      }
+    }
+  }
+}

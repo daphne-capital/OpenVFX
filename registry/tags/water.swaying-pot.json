@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.swaying-pot",
+  "search": {
+    "variants": {
+      "hangingShadows": {
+        "e": [
+          "hanging pots swaying shadows",
+          "swinging pots casting shadows"
+        ],
+        "c": [
+          "suspended pottery moving shadows"
+        ]
+      }
+    }
+  }
+}

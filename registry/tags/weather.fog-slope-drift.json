@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "weather.fog-slope-drift",
+  "search": {
+    "variants": {
+      "flashes": {
+        "e": [
+          "quick bright flashes slope",
+          "flashing hillside",
+          "sparkling flashes on hill"
+        ],
+        "c": [
+          "bright flashes"
+        ]
+      }
+    }
+  }
+}

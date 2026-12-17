@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.rock-cycle",
   "src": {
-    "effects/earth/rock-cycle.ts": "86688ad9f97f3a71b7b7d14ac9f09d47451a98c4c8997df585b5622dc16c2dc7"
+    "effects/earth/rock-cycle.ts": "2d8b6ff4e9d3702e66130d421ffd61694e9a10c2732347f142ac58e813b61282"
   },
   "kind": "grains",
   "kind2": "rings",
@@ -170,6 +170,17 @@
         "c": [
           "metal shavings",
           "falling metallic particles"
+        ]
+      },
+      "gildedSlate": {
+        "e": [
+          "glittering dust settling on rocks",
+          "gold dust on slate",
+          "sparkling dust on stone"
+        ],
+        "c": [
+          "glints falling onto a ledge",
+          "gold flecks over bedrock"
         ]
       }
     },

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.concrete-caustics",
+  "search": {
+    "variants": {
+      "lightStreaks": {
+        "e": [
+          "wobbling light streaks on concrete",
+          "wavering pool light bands"
+        ],
+        "c": [
+          "sunlight on a quay"
+        ]
+      }
+    }
+  }
+}

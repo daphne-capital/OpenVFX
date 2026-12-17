@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "smoke.tiny-puff-fade",
+  "search": {
+    "variants": {
+      "ventDust": {
+        "e": [
+          "vent dust puff glow",
+          "dust puff fading"
+        ],
+        "c": [
+          "dust puffing from a vent"
+        ]
+      }
+    }
+  }
+}

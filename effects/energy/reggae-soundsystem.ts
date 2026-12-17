@@ -164,6 +164,7 @@ export default defineEffect({
     tweeter: { about: 'A small bright speaker: quick light ticks, a small cone and a few fast specks.', params: { beats: 8, coneRadius: 0.6, coneTravel: 0.1, bassDepth: 0.4, airReach: 1.1, airLife: 0.6, airRings: 1, dustCount: 3, dustPull: 2 } },
     greenGoldRed: { about: 'Roots colours: green cone, gold rings and red dust on a warm glow.', colors: ['#2eb85c', '#ffd23f', '#e63946', '#fff4c2'] },
     wall: { about: 'A stack of bass: huge cone, thick rings and heavy dust all over the place.', params: { coneRadius: 1.3, ringWidth: 0.24, dustCount: 20, airRings: 4, bassDepth: 1.4 } },
+    haloRing: { about: 'A bright thick ring of glowing air pulsing out around the speaker, with no dust.', params: { airRings: 1, ringWidth: 0.26, airReach: 1.4, airLife: 1.2, bassDepth: 0.6, coneRadius: 0.8 }, colors: ['#4a3b2a', '#fff2a8', '#ffd23f', '#ffffff'], parts: { dust: { off: true } } },
     hush: { about: 'Only the cone and its rim: no rings of air and no dust, for a quiet idle.', parts: { air: { off: true }, dust: { off: true } } },
   },
   source: 'reggae-soundsystem/cone-breath',

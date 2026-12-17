@@ -2,7 +2,7 @@
   "v": 1,
   "id": "fire.dimming-lamp-flame-hex",
   "src": {
-    "effects/fire/dimming-lamp-flame-hex.ts": "309effa1030979583be68660b89895c30427b50f58be52d07777083355489b45"
+    "effects/fire/dimming-lamp-flame-hex.ts": "1614ff97b823cf54b0bdfdacc0854d42805ecea17ccbaae5cd672d34b769be49"
   },
   "kind": "creep",
   "kind2": "flame",
@@ -139,6 +139,18 @@
         "c": [
           "oil lamp at sunrise",
           "faint peach wick"
+        ]
+      },
+      "swayingSootFlame": {
+        "e": [
+          "swaying oil flame rising soot",
+          "oil lamp flame soot",
+          "swaying lamp flame",
+          "rising soot wisps"
+        ],
+        "c": [
+          "flickering oil lantern smoke",
+          "sooty lamp flame"
         ]
       }
     },

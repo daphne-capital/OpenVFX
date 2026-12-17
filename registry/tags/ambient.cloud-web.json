@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "ambient.cloud-web",
+  "search": {
+    "variants": {
+      "silverWall": {
+        "e": [
+          "underwater silver web wall growing",
+          "rising silver mesh barrier"
+        ],
+        "c": [
+          "underwater net forming",
+          "silver water curtain"
+        ]
+      }
+    }
+  }
+}

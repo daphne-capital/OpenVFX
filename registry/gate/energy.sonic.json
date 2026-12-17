@@ -4,11 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/energy/sonic.ts": "dda4930cfc27a0c95c89e90e85bf03b3711ed2e6adcc70f9668b00de5a289a04",
+    "effects/energy/sonic.ts": "9ec26ab9f9e6b3602d16b38225f4c636f1d3d6dd73fdf133c28bc556522a0e44",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "109f58a6",
+  "core": "6c72e12c8",
   "warned": [
+    "disc-hole-zero",
     "forces-kept",
     "flash-stacked"
   ],
@@ -39,12 +40,14 @@
       "whisper",
       "shriek",
       "attic",
+      "canopyEcho",
       "spectral"
     ],
     "variantReach": {
       "whisper": 3.441,
       "shriek": 7.752,
       "attic": 5.205,
+      "canopyEcho": 4.18,
       "spectral": 5.301
     },
     "closest": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "energy.energy-weapons",
   "src": {
-    "effects/energy/energy-weapons.ts": "6bf5c244ecbeb1497d2c5e6811622ff56e418ee46481455e7309640f805287f6"
+    "effects/energy/energy-weapons.ts": "a297b1acce86de84d472ab129c4d02c45f141ee09d1483acaefb2a7267c87726"
   },
   "kind": "lightcast",
   "kind2": "motes",
@@ -20,13 +20,11 @@
       "light"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:astra-build-2081",
   "at": "2026-12-16T21:36:16.157Z",
   "passes": 2,
   "note": "haze, laser beam, spot, dust and glints remain",
-  "flags": [
-    "basic-shape:emitter"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -132,6 +130,16 @@
         "c": [
           "sparse dust ray",
           "fine stealth line"
+        ]
+      },
+      "skyScan": {
+        "e": [
+          "laser scan dots in sky",
+          "green laser scan dots"
+        ],
+        "c": [
+          "rising arc of light dots",
+          "sky scanning lights"
         ]
       }
     },

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.swinging-spoon-arc",
+  "search": {
+    "variants": {
+      "tableLamp": {
+        "e": [
+          "swinging lamp light arcs table",
+          "pendant light sweeping tabletop"
+        ],
+        "c": [
+          "hanging lamp swings over table"
+        ]
+      }
+    }
+  }
+}

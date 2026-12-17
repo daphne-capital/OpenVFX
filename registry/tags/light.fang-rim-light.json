@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "light.fang-rim-light",
+  "search": {
+    "variants": {
+      "risingFalling": {
+        "e": [
+          "thin rim light rising falling",
+          "rim light swelling and fading",
+          "pulsing thin rim light"
+        ],
+        "c": [
+          "rim light rising falling"
+        ]
+      }
+    }
+  }
+}

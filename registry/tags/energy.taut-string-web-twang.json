@@ -2,7 +2,7 @@
   "v": 1,
   "id": "energy.taut-string-web-twang",
   "src": {
-    "effects/energy/taut-string-web-twang.ts": "5ced93486c0c8b9e3eac60b3cd8d742c00215d7756d2db1c1b0c8c5a9cb28283"
+    "effects/energy/taut-string-web-twang.ts": "b96a14ad3118726eff0cf3f63d36499fdd0531159bc25aeb130e717ba3aa801a"
   },
   "kind": "cord",
   "kind2": null,
@@ -116,6 +116,19 @@
           "tight short gap strings",
           "clean humming silver span",
           "no mote emerald threads"
+        ]
+      },
+      "ballastCords": {
+        "e": [
+          "taut ballast cords sagging",
+          "heavy sagging cables",
+          "loaded steel cords",
+          "slack heavy ropes",
+          "drooping taut wires"
+        ],
+        "c": [
+          "steel cables sagging under load",
+          "heavy cords hanging low"
         ]
       }
     },

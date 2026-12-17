@@ -1,0 +1,15 @@
+{
+  "id": "ambient.swinging-flower",
+  "author": "astra-build-2070",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/swinging-flower.ts": "27234cc2de24e20423582849eb747d7eaa1427ee3eadf4044b53b6c4cb3e65f7",
+    "shapes/swinging-flower.ts": "df9876c43c678f7e86b0abf7e5e2e185ebc5e909c63be493fce760e2ddcbadf6"
+  },
+  "sheet": "5597ce754fdbf27e3e7de2dd6730a5570dc8b7d21bd396d544771e5f8e3bf172",
+  "at": "2026-12-17T20:35:10.660Z",
+  "history": []
+}

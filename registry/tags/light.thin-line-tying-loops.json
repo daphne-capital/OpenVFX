@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.thin-line-tying-loops",
+  "search": {
+    "variants": {
+      "blockTrace": {
+        "e": [
+          "glowing square loop line",
+          "line drawing boxy blocks"
+        ],
+        "c": [
+          "bright line tracing blocks"
+        ]
+      }
+    }
+  }
+}

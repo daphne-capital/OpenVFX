@@ -327,6 +327,21 @@ export default defineEffect({
       hitstop: 0,
       zoom: 0,
     },
+    claspGlint: {
+      about: 'A four-point silver glint flashes on a tray clasp as shallow amber ripples spread across the drink to its right.',
+      colors: ['#d97922', '#742e16', '#ffd479'],
+      params: { radius: 2.35, ripples: 2, thickness: 0.95, flarePoints: 4, flashSize: 1.55, flashStrength: 0.5, streaks: 0, motes: 0 },
+      parts: {
+        flash: { colors: ['#e1f3ff', '#435f81', '#83a8ce'], offset: [-1.85, 0.55], speed: 1.35, stretch: [1.18, 0.8] },
+        ripples: { offset: [1.3, -0.5], stretch: [1, 0.5], delay: 0.045 },
+        echoRing: { colors: ['#ffc36d', '#ae4b16', '#ffe0a4'], offset: [1.3, -0.5], stretch: [1, 0.5], delay: 0.075 },
+      },
+      speed: 0.8,
+      glow: 0.38,
+      shake: 0,
+      hitstop: 0,
+      zoom: 0,
+    },
   },
   build(fx) {
     make(fx, false);

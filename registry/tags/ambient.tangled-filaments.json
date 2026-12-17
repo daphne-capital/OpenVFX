@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.tangled-filaments",
+  "search": {
+    "variants": {
+      "straighten": {
+        "e": [
+          "glowing tangled strands straightening out",
+          "luminous threads pulling taut"
+        ],
+        "c": [
+          "untangling glowing fibers"
+        ]
+      }
+    }
+  }
+}

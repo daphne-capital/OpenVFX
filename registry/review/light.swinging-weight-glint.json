@@ -1,0 +1,15 @@
+{
+  "id": "light.swinging-weight-glint",
+  "author": "sonnet-build-2090",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/swinging-weight-glint.ts": "cb1e52c60a689836c0935aaa66624c74548670db931f85630dc2eb0cfba49ce1",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "bf32571679b8350c2a19af23706c0e58294e0e2310f0562e7ca04c0fe6e3a1d1",
+  "at": "2026-12-17T20:36:48.238Z",
+  "history": []
+}

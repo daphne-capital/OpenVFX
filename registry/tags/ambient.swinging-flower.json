@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.swinging-flower",
+  "search": {
+    "variants": {
+      "nightGarden": {
+        "e": [
+          "dark flowers pulsing with light",
+          "glowing violet blossoms"
+        ],
+        "c": [
+          "enchanted night garden"
+        ]
+      }
+    }
+  }
+}

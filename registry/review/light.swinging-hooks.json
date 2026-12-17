@@ -1,0 +1,15 @@
+{
+  "id": "light.swinging-hooks",
+  "author": "astra-build-2077",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/swinging-hooks.ts": "54137e82c99a34779be7827da9ad86a4b10279995ff0a11d1fbb605022df7744",
+    "shapes/swinging-hooks.ts": "556107ec1c25e5fa2eedf7a239fa07a43806618247b543086de862a94e0c5ce4"
+  },
+  "sheet": "c7d4703c03d1dbb176d553f050ba62f96adbcaca77b33492b0944ffd7cc20271",
+  "at": "2026-12-17T20:38:51.660Z",
+  "history": []
+}

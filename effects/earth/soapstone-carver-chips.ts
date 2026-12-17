@@ -345,6 +345,20 @@ export default defineEffect({
         light: { off: true },
       },
     },
+    greyRockPuff: {
+      about: 'A puff of fine grey powder billows from a dark rock face and thins as it drifts away.',
+      colors: ['#a2a4a6', '#727477', '#898b8e', '#cdced0'],
+      speed: 1.6,
+      glow: 0,
+      params: { wallScale: 1.32, cutDepth: 0.35, dustSpread: 0.9, windPull: 1.55, powderPuffs: 38, chipCount: 0 },
+      parts: {
+        quarryWall: { size: 0.86, colors: ['#827e79', '#454446', '#a49e95', '#bcb7af'] },
+        talcCloud: { size: 2.95 },
+        ferns: { off: true },
+        dustSheet: { off: true },
+        light: { off: true },
+      },
+    },
     settlingPowder: {
       about: 'A pale ivory cloud of fine powder drifts to the right and settles as it thins.',
       colors: ['#eee6d5', '#bcb6ab', '#e1d6c1', '#fffdf4'],

@@ -1,0 +1,14 @@
+{
+  "id": "tech.swinging-power-cables",
+  "author": "astra-build-2087",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/swinging-power-cables.ts": "7e8a3f8b9409b7d4385f705090e941320e61143f13ab6ecc7210009d0ec785ff"
+  },
+  "sheet": "ce06a89e0d6c6ac05806c851d6539e6ba42d1f1bf5f84be90de0c508f6e192d6",
+  "at": "2026-12-17T20:46:14.382Z",
+  "history": []
+}

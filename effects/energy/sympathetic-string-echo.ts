@@ -160,6 +160,8 @@ export default defineEffect({
   id: 'energy.sympathetic-string-echo',
   title: 'Sympathetic String Echo',
   category: 'energy',
+  kind: 'wave',
+  objects: ['soundboard', 'echoStrings'],
   source: 'sympathetic-string-echo/ashwood-grain-ripple-sweep',
   use: 'A low resonant tone ripples across a pale ashwood soundboard in luminous grain waves while sympathetic strings shiver in harmonic echoes and lift fine dust; place on an acoustic prop or resonance caster.',
   find: {
@@ -210,6 +212,14 @@ export default defineEffect({
     },
   },
   variants: {
+    woodShiver: {
+      about: 'The curved sides of a bare soundboard shiver as fast ripples run through the wood grain.',
+      colors: ['#b77345', '#824421', '#e3a263', '#ffedc5'],
+      glow: 0.08,
+      speed: 1.3,
+      params: { boardScale: 1.25, grainDepth: 1.3, rippleSpeed: 4.2, dustCount: 0, bridgeSparks: 0 },
+      parts: { echoStrings: { off: true }, resonanceRings: { off: true }, light: { off: true } },
+    },
     amberAshwood: {
       about: 'Warm varnished ashwood resonance: rich golden grain troughs, steady amber waves and dense rising soundboard dust.',
       colors: ['#e8a64d', '#6e3b17', '#ffe885', '#fff8e0'],
