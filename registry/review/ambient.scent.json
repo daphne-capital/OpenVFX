@@ -1,15 +1,15 @@
 {
   "id": "ambient.scent",
-  "author": "build-d-613",
+  "author": "astra-build-1485",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/scent.ts": "d18d84670bc4a9cfb6bf93b1579b9d91f59e987b0dcd9e35c7b3ea5f735675a1",
+    "effects/ambient/scent.ts": "ed036f23151cf9b0c45de5ad36b643c522bbdc3bbd29da374e1468537bd74fba",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "7f85d4a68d664728c17c470618ca54b14e0cb8583ecb40129b891da5804d0978",
-  "at": "2026-12-17T10:10:38.363Z",
+  "at": "2026-12-17T16:25:35.157Z",
   "history": []
 }

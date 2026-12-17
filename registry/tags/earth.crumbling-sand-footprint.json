@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "earth.crumbling-sand-footprint",
+  "search": {
+    "variants": {
+      "wetGlow": {
+        "e": [
+          "glowing footprints on wet sand",
+          "luminous beach tracks"
+        ],
+        "c": [
+          "bioluminescent shoreline footsteps"
+        ]
+      }
+    }
+  }
+}

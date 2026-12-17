@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "weather.star-heat-haze",
+  "search": {
+    "variants": {
+      "orangeHaze": {
+        "e": [
+          "stars dimming behind orange haze",
+          "orange haze obscuring stars"
+        ],
+        "c": [
+          "smoky orange night sky"
+        ]
+      }
+    }
+  }
+}

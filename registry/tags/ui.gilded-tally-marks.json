@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ui.gilded-tally-marks",
+  "search": {
+    "variants": {
+      "onPaper": {
+        "e": [
+          "glowing tally marks on paper",
+          "luminous count on notebook"
+        ],
+        "c": [
+          "ruled score slip"
+        ]
+      },
+      "flickering": {
+        "e": [
+          "glowing tally marks flickering",
+          "flickering five count"
+        ],
+        "c": [
+          "pulsing tally strokes"
+        ]
+      }
+    }
+  }
+}

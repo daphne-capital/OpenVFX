@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.glass",
   "src": {
-    "effects/ambient/glass.ts": "2af139708e823d2ceb6a99f63cee00f26e20dc8a9a46d661eca0a85ce8510330"
+    "effects/ambient/glass.ts": "69ab9600b8b10fd00e7434ac06847064687c65cf31c49dbb356a24359b16142b"
   },
   "kind": "liquid",
   "kind2": null,
@@ -169,6 +169,17 @@
         "c": [
           "glowing orange droplet",
           "glass mould leak"
+        ]
+      },
+      "coolingDrips": {
+        "e": [
+          "molten glass drips cooling",
+          "cooling molten glass droplets",
+          "hot glass dripping"
+        ],
+        "c": [
+          "glass beads losing their glow",
+          "amber glass drips"
         ]
       }
     },

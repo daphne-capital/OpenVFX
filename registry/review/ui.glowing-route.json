@@ -1,0 +1,16 @@
+{
+  "id": "ui.glowing-route",
+  "author": "astra-build-1441",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ui/glowing-route.ts": "d8962f74e40b0569134c05e1118087623dc7efe61f44776bf3ae2c8cdf66801f",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/route-marker.ts": "725f3a958b3a36f4f03e70ea89b50dd7b8768bb44454425735c6aa8f6a704e26"
+  },
+  "sheet": "ff3627435e54970976e7fc4585c8781beb3668439fcc9faca755f85be02a8845",
+  "at": "2026-12-17T16:05:30.886Z",
+  "history": []
+}

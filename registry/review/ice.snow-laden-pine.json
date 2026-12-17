@@ -1,0 +1,15 @@
+{
+  "id": "ice.snow-laden-pine",
+  "author": "astra-build-1486",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ice/snow-laden-pine.ts": "d39f7612e24255e3a192615923b60b11447718a8c57cac4c205ee577436e0157",
+    "shapes/snow-laden-pine.ts": "53f0bb3a7f9772d180df25137c6c12e00832f8f24c4e7e9669ee41de224e1b98"
+  },
+  "sheet": "50f3027ed56891b84b40f5bb3b455dd155f935550500012ea7feb30690ded537",
+  "at": "2026-12-17T16:34:28.110Z",
+  "history": []
+}

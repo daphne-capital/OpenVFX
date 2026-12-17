@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.slasher",
   "src": {
-    "effects/ambient/slasher.ts": "b42126eec0e6e501909edfae4ae7a52b89985c6598ae54d7f6d2106804e30aa2"
+    "effects/ambient/slasher.ts": "1bc8db7a1c8c0dad6240d0b629654863502f8d493f48a8961544e1803d2e5768"
   },
   "kind": "deform",
   "kind2": "wash",
@@ -121,6 +121,17 @@
         "c": [
           "stark doorway figure",
           "clean pale mask"
+        ]
+      },
+      "foggedPane": {
+        "e": [
+          "pale face on foggy window",
+          "face behind misted glass",
+          "ghost at the window"
+        ],
+        "c": [
+          "fogged window",
+          "ghostly face"
         ]
       }
     },

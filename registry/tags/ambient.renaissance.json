@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.renaissance",
   "src": {
-    "effects/ambient/renaissance.ts": "7fb680cf0a5af7041613bc847375f802ef0fcc685241f1cd5ed47eb3a83504ab"
+    "effects/ambient/renaissance.ts": "ff2900ddfd8d3406f0fdfaf93e896069cf700263a897de931e757ed91ad3848a"
   },
   "kind": "creep",
   "kind2": null,
@@ -172,6 +172,17 @@
         "c": [
           "pavement dry patch retreat",
           "damp tarmac evaporating"
+        ]
+      },
+      "dryingRock": {
+        "e": [
+          "wet rock drying in patches",
+          "damp stone drying out",
+          "rain soaked rock drying"
+        ],
+        "c": [
+          "water evaporating from stone",
+          "wet granite fading dry"
         ]
       }
     },

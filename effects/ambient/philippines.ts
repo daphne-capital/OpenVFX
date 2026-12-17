@@ -124,6 +124,17 @@ export default defineEffect({
         embers: { colors: ['#ffffff', '#ffe066', '#ffb833'], size: 1.4, speed: 1.3, stretch: [1.6, 0.7], brightness: 1.3 },
       },
     },
+    giltRosette: {
+      about: 'A gold flower ornament turns slowly around a faceted central star.',
+      colors: { primary: '#f6aa12', secondary: '#874306', accent: '#ffac04', core: '#ffdd63' },
+      glow: 0.45,
+      params: { ribs: 12, size: 1.55, paper: 0, warmth: 1, reach: 2.65, wedge: 0.9, turn: 1, embers: 0 },
+      parts: {
+        string: { off: true },
+        tassel: { off: true },
+        wedges: { brightness: 2, colors: ['#ff9e00', '#ffbf0a'] },
+      },
+    },
   },
   build(fx) {
     const R = fx.p.size;

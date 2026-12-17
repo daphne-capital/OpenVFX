@@ -307,6 +307,13 @@ export default defineEffect({
       params: { reach: 3.1, segmentCount: 5, snapSpeed: 0.6, shaftWidth: 1.6, clampSize: 1.5, sparks: 26 },
       speed: 0.8, pitch: 0.8, shake: 1.5,
     },
+    frostLock: {
+      about: 'Frost chips scatter from the metal collars as a short steel shaft locks into place.',
+      colors: ['#7694ad', '#283d55', '#aceaff'],
+      params: { reach: 1.2, segmentCount: 2, snapSpeed: 0.75, shaftWidth: 1.65, clampSize: 0.5, lockGlint: 0.65, streakWidth: 0, sparks: 28 },
+      parts: { lockRings: { off: true }, sparks: { size: 0.78 }, light: { off: true } },
+      speed: 0.72, glow: 0.18, density: 1.8, scale: 1.45,
+    },
     rhythmicClicks: {
       about: 'Six sequential steel lock rings, sharp glints and metallic sparks firing along a line in crisp rhythmic clicks without the pole.',
       colors: ['#f0b24a', '#4b5563', '#9fc2e6'],

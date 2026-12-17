@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.shipwrecks",
   "src": {
-    "effects/ambient/shipwrecks.ts": "5436bbc2eb774b2be7630f22e9937b685015194e992bda8e55e354cba3ba6bf3"
+    "effects/ambient/shipwrecks.ts": "3c816f51b7124228e1787a9416872b0b97f7d77661decefce79e719203c23b74"
   },
   "kind": "debris",
   "kind2": "grains",
@@ -204,6 +204,17 @@
         "c": [
           "disturbed seabed",
           "bottom feeding"
+        ]
+      },
+      "settlingMud": {
+        "e": [
+          "underwater brown mud cloud settling",
+          "brown silt settling underwater",
+          "sinking mud plume"
+        ],
+        "c": [
+          "disturbed sediment settling on seabed",
+          "murky pond bottom"
         ]
       }
     },

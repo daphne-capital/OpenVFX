@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "trail.glowing-spheres",
+  "search": {
+    "variants": {
+      "fruit": {
+        "e": [
+          "fruit sphere leaving glowing trail",
+          "cherry with luminous tail"
+        ],
+        "c": [
+          "flying fruit pickup"
+        ]
+      },
+      "returnSpin": {
+        "e": [
+          "spinning sphere reversing with trail",
+          "returning orb with light trail"
+        ],
+        "c": [
+          "boomerang ball"
+        ]
+      }
+    }
+  }
+}

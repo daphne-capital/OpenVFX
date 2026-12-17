@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.moon-mobile",
+  "search": {
+    "variants": {
+      "inSync": {
+        "e": [
+          "orbiting moons glowing in sync",
+          "synchronized crescent moon orbit"
+        ],
+        "c": [
+          "circling moons pulse together"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "arcane.floating-spoons",
+  "search": {
+    "variants": {
+      "kitchenBand": {
+        "e": [
+          "floating spoons striking metal pots",
+          "levitating spoons drumming on cookware"
+        ],
+        "c": [
+          "enchanted kitchen percussion"
+        ]
+      }
+    }
+  }
+}

@@ -140,6 +140,17 @@ export default defineEffect({
         glints: { size: 0.6, opacity: 0.65, glow: 0.45 },
       },
     },
+    dryingRock: {
+      about: 'A dark wet patch on grainy grey rock dries unevenly from the edges as its glints fade.',
+      colors: ['#979994', '#24313a', '#565d5f', '#e4f6ff'], glow: 0, volume: 0.18,
+      params: { dryingSpeed: 0.9, patchWidth: 0.52, patchHeight: 0.25, rough: 1.2, grain: 2, tone: 0, sheen: 0, glints: 18 },
+      parts: {
+        seam: { off: true },
+        patch: { rotation: 0.52, size: 1.35 },
+        sheen: { off: true },
+        glints: { rotation: 0.52, size: 0.68, opacity: 0.78 },
+      },
+    },
     dryingStreet: {
       about: 'Dark rain-soaked asphalt dries from its ragged edges into pale grey pavement with fading wet glints.',
       colors: ['#858b94', '#1b2028', '#525963', '#eaf3ff'], stretch: [1.3, 0.64], glow: 0.12, volume: 0.22,

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ui.scan-line-fade",
+  "search": {
+    "variants": {
+      "highlight": {
+        "e": [
+          "horizontal scan line highlight",
+          "single scanning bar"
+        ],
+        "c": [
+          "cyan scanner sweep"
+        ]
+      }
+    }
+  }
+}

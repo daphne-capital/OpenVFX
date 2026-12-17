@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "portal.heat-shimmer-doorway",
+  "search": {
+    "variants": {
+      "openingSteps": {
+        "e": [
+          "shimmering doorway opening steps",
+          "portal stairs unfolding"
+        ],
+        "c": [
+          "glowing staircase"
+        ]
+      }
+    }
+  }
+}

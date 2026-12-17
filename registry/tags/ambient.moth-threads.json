@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.moth-threads",
+  "search": {
+    "variants": {
+      "petalWake": {
+        "e": [
+          "moths trailing drifting petals",
+          "moths shedding flower petals"
+        ],
+        "c": [
+          "pink moths with petal trails"
+        ]
+      }
+    }
+  }
+}

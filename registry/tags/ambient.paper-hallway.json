@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.paper-hallway",
+  "search": {
+    "variants": {
+      "glowingFold": {
+        "e": [
+          "bright glowing paper fold line",
+          "luminous origami crease"
+        ],
+        "c": [
+          "golden paper seam"
+        ]
+      },
+      "reopen": {
+        "e": [
+          "paper folding and reopening",
+          "sheet folds then unfolds"
+        ],
+        "c": [
+          "opening folded paper"
+        ]
+      }
+    }
+  }
+}

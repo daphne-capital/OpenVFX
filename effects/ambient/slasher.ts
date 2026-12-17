@@ -12,6 +12,8 @@ export default defineEffect({
   id: 'ambient.slasher',
   title: 'Focus pull to the mask',
   category: 'ambient',
+  kind: 'deform',
+  objects: ['door', 'mask'],
   use: 'A pale mask grows out of a dark doorway behind the action while the soft foreground blurs away, a slow focus pull to the threat; play it behind the talking character and stop it when the scare is over.',
   find: {
     en: ['focus pull', 'rack focus', 'pale mask', 'horror', 'slasher', 'doorway', 'stalker', 'suspense', 'creeping dread', 'masked figure', 'out of focus'],
@@ -51,6 +53,15 @@ export default defineEffect({
     bare: {
       about: 'Only the mask and its doorway: no out-of-focus lights and no glowing eyes.',
       params: { bokeh: 0 }, parts: { eyes: { off: true } },
+    },
+    foggedPane: {
+      about: 'A pale face slowly comes into focus behind a wide, misted blue window.',
+      colors: ['#acc8d0', '#89abb3', '#394f5d', '#dcebea'],
+      params: { doorWidth: 2.4, doorHeight: 1.8, pull: 3.2, grow: 0.1, blur: 0.65, figure: 1.05, bokeh: 16, bokehSize: 0.8, sway: 0.2 },
+      parts: {
+        eyes: { off: true }, bokeh: { size: 1.3 }, halo: { size: 1.25 },
+        mask: { colors: ['#e0e6e5', '#bccacb', '#d2e2e3', '#eaf2ee'], blend: 'add' },
+      },
     },
   },
   source: 'slasher/soft-foreground-pull',

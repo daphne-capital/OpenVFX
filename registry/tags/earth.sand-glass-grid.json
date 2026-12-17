@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "earth.sand-glass-grid",
+  "search": {
+    "variants": {
+      "sandStrike": {
+        "e": [
+          "sand strike glowing glass tube",
+          "lightning fused sand tube"
+        ],
+        "c": [
+          "glowing fulgurite"
+        ]
+      }
+    }
+  }
+}

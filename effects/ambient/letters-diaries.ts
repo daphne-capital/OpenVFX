@@ -60,6 +60,12 @@ export default defineEffect({
       colors: ['#1d2b4d', '#3b4a73', '#efe3c2'],
       params: { lineLength: 4.4, waviness: 0.05, waves: 1, nibWidth: 0.1, reservoir: 1, feedRate: 1.8, spatter: 0, glints: 1, sheen: 0.4 },
     },
+    pulledThread: {
+      about: 'A bright gold thread pulls from left to right with a slight ripple along its length.',
+      colors: ['#ffe35a', '#bb640c', '#fff3a0'],
+      parts: { paper: { off: true }, nib: { off: true } },
+      params: { lineLength: 4.4, feedRate: 2.6, nibWidth: 0.17, waviness: 0.1, waves: 1, reservoir: 1, sheen: 1, spatter: 0, glints: 0 },
+    },
     inkOnly: {
       about: 'Only the ink thread and its droplets, with no paper and no pen, to write over a page the game already draws.',
       parts: { paper: { off: true }, nib: { off: true } }, params: { nibWidth: 0.2, spatter: 14, glints: 6 },

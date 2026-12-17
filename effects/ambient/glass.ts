@@ -105,6 +105,13 @@ export default defineEffect({
       },
       params: { gatherSize: 0.76, sag: 1.2, dripSpeed: 1.9, glowLevel: 0.8, embers: 17, drips: 3, swirl: 0.25 }, speed: 1.35,
     },
+    coolingDrips: {
+      about: 'White-hot glass stretches and sheds a string of molten beads as it cools to deep amber.',
+      colors: ['#913419', '#f88c32', '#74271b', '#fff4bb'],
+      parts: { pipe: { off: true }, furnace: { off: true }, drips: { size: 1.9 } },
+      params: { gatherSize: 0.8, sag: 1.1, dripSpeed: 2, glowLevel: 0.45, embers: 0, drips: 3, swirl: 0.3, spin: 0.75 },
+      speed: 0.7, scale: 1.15, glow: 0.55,
+    },
     coolingMatte: {
       about: 'A gather of glowing molten glass that dims and cools into a dull, matte charcoal-amber finish.',
       colors: ['#5c4c46', '#2e2a2c', '#3d3738', '#ffb338'],

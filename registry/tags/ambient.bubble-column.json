@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.bubble-column",
+  "search": {
+    "variants": {
+      "spiral": {
+        "e": [
+          "glowing spiral rising bubbles",
+          "helical bubble stream"
+        ],
+        "c": [
+          "twisting underwater bubbles"
+        ]
+      },
+      "goldEmbers": {
+        "e": [
+          "gold embers rising in column",
+          "vertical golden cinder stream"
+        ],
+        "c": [
+          "sparks floating up"
+        ]
+      }
+    }
+  }
+}

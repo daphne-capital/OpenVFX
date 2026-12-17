@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.twilight-cloud-rim",
+  "search": {
+    "variants": {
+      "goldLining": {
+        "e": [
+          "gold light along cloud edge",
+          "cloud with golden lining"
+        ],
+        "c": [
+          "sunset cloud backlight"
+        ]
+      }
+    }
+  }
+}

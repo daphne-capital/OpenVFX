@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "fire.cooling-ridge",
+  "search": {
+    "variants": {
+      "tinySparks": {
+        "e": [
+          "tiny hot sparks cooling orange",
+          "white hot sparks turn orange"
+        ],
+        "c": [
+          "scatter of orange embers"
+        ]
+      }
+    }
+  }
+}

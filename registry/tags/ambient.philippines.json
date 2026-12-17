@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.philippines",
   "src": {
-    "effects/ambient/philippines.ts": "029d0f869b8ba3be5a5ba49d0616f4896328197dcdfe9dfd8def22e8adc0b01e"
+    "effects/ambient/philippines.ts": "7de36ab977ef590d46ed7cc8fc42d7e3ae45476f78211094cd658d3e31f3d4f1"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -175,6 +175,17 @@
         "c": [
           "origami star light",
           "whirling paper glow"
+        ]
+      },
+      "giltRosette": {
+        "e": [
+          "turning gold flower ornament",
+          "spinning golden rosette",
+          "rotating floral medallion"
+        ],
+        "c": [
+          "gold flower",
+          "ornamental sunburst"
         ]
       }
     },

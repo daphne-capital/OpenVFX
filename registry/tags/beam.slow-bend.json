@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "beam.slow-bend",
+  "search": {
+    "variants": {
+      "lightShadow": {
+        "e": [
+          "light beam bending shadow",
+          "curved light ray casting shadow"
+        ],
+        "c": [
+          "bent ray of light"
+        ]
+      }
+    }
+  }
+}

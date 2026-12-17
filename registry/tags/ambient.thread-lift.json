@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.thread-lift",
+  "search": {
+    "variants": {
+      "softLoops": {
+        "e": [
+          "soft fabric loops lifting",
+          "raised yarn loops"
+        ],
+        "c": [
+          "cloth pile rising"
+        ]
+      }
+    }
+  }
+}

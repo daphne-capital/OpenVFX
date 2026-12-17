@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "pickup.hay-wagon",
+  "search": {
+    "variants": {
+      "glowing": {
+        "e": [
+          "glowing hay bales stacking",
+          "luminous straw bundles piling up"
+        ],
+        "c": [
+          "golden harvest reward"
+        ]
+      }
+    }
+  }
+}

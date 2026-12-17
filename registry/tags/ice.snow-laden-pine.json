@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ice.snow-laden-pine",
+  "search": {
+    "variants": {
+      "slidingSnow": {
+        "e": [
+          "snow sliding off pine branches",
+          "pine boughs shedding snow"
+        ],
+        "c": [
+          "snow falling from evergreen"
+        ]
+      }
+    }
+  }
+}

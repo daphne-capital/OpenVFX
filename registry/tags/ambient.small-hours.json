@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.small-hours",
   "src": {
-    "effects/ambient/small-hours.ts": "a511751f6a56cc95e8fa1a67cb9fa8961c2b917663aa10be1f68e2e6cc0d8c25"
+    "effects/ambient/small-hours.ts": "692e7c8a878d03ee81ec1022ed36253161e4dbd3a82ad31e45dd12d009d11c2f"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -134,6 +134,17 @@
           "closing hallway door light",
           "thin fluorescent light shaft",
           "fading cold light beam"
+        ]
+      },
+      "foldingFlare": {
+        "e": [
+          "folding wedge warm flare",
+          "amber light fan",
+          "golden wedge flare"
+        ],
+        "c": [
+          "retracting cone of light",
+          "orange triangular flash"
         ]
       }
     },

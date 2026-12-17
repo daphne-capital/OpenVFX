@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "wind.ribbon-flick",
+  "search": {
+    "variants": {
+      "waterRibbons": {
+        "e": [
+          "water ribbons rippling in gusts",
+          "windblown water streamers"
+        ],
+        "c": [
+          "rippling blue streams"
+        ]
+      }
+    }
+  }
+}

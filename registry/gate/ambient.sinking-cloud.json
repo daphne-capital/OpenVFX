@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/sinking-cloud.ts": "629291f23d356687d4cb27759a543a96c33fd2120ff437eed216be84d2caaa1e"
+    "effects/ambient/sinking-cloud.ts": "a6b1848205f067680673ab415dd2249dbc09949a62dd72d30bdca8877cd93761"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 157,
@@ -35,6 +35,7 @@
       "toxicFallout",
       "dreamMist",
       "woodDust",
+      "fogCurtain",
       "sandStreaks"
     ],
     "variantReach": {
@@ -43,6 +44,7 @@
       "toxicFallout": 2.552,
       "dreamMist": 2.552,
       "woodDust": 2.553,
+      "fogCurtain": 3.049,
       "sandStreaks": 3.489
     },
     "closest": {

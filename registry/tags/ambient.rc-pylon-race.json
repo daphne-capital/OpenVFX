@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.rc-pylon-race",
   "src": {
-    "effects/ambient/rc-pylon-race.ts": "ff55c7e6cfc596c82a641ce290e845b3fe930c5491fbc8c9d88f53c0cdecfe7a"
+    "effects/ambient/rc-pylon-race.ts": "8e5e5f32fd17ab4803ad42929779cf43875a51f7610b99fe2b301b7760cb2228"
   },
   "kind": "sweep",
   "kind2": "creep",
@@ -139,6 +139,17 @@
           "specular highlight sweep",
           "clean surface glint",
           "polished chrome shimmer"
+        ]
+      },
+      "silverLidShimmer": {
+        "e": [
+          "shimmering reflection on metal lid",
+          "silver lid shimmer",
+          "toolbox lid glint"
+        ],
+        "c": [
+          "light sweeping across steel",
+          "polished metal reflection"
         ]
       }
     },

@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "light.golden-scale-tip",
+  "search": {
+    "variants": {
+      "coinScale": {
+        "e": [
+          "tipping coin scale beam",
+          "weighing coins on scales"
+        ],
+        "c": [
+          "merchant payout",
+          "weighing treasure"
+        ]
+      }
+    }
+  }
+}

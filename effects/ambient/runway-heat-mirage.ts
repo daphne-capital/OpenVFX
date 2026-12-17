@@ -290,6 +290,18 @@ export default defineEffect({
       params: { poolWidth: 1.5, shimmerHeight: 1.15, wobbleSpeed: 3, glintRate: 12 },
       parts: { tarmacStrip: { off: true } },
     },
+    copperTrack: {
+      about: 'Copper heat waves ripple down a narrow asphalt track as flecks of hot air rise from its surface.',
+      colors: ['#d5723f', '#392a2c', '#ffa363', '#ffdab0'],
+      glow: 0.78,
+      params: { sheenStrength: 1.55, poolWidth: 0.82, wobbleSpeed: 3, shimmerHeight: 1.05, glintRate: 0, heatWisps: 7 },
+      parts: {
+        tarmacStrip: { stretch: [1, 1.6] },
+        miragePool: { off: true },
+        horizonGlints: { off: true },
+        shimmerWaves: { rotation: -Math.PI / 2, offset: [-0.6, -0.15], size: 1.42, colors: ['#ffaf74', '#c25929'] },
+      },
+    },
     heatBarrier: {
       about: 'A vertical shimmering amber-gold heat wave barrier wall with rippling thermal bands, glints, and rising heat wisps.',
       colors: ['#ff7417', '#a82c08', '#ffcf4d', '#fff3bd'],

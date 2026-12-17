@@ -146,6 +146,12 @@ export default defineEffect({
       parts: { giant: { off: true }, dust: { off: true } },
       params: { spacing: 0.45, stride: 2.5, spring: 0.65, bow: 1.55, height: 1.7, leaf: 0.1, spores: 4 },
     },
+    marshReedWake: {
+      about: 'Tall, straw-tipped marsh reeds part in a narrow wake and spring upright behind it.',
+      colors: { primary: '#57863f', secondary: '#205e54', accent: '#c89b46', core: '#fff0c1' },
+      parts: { giant: { off: true }, dust: { off: true } },
+      params: { spacing: 0.46, stride: 1.9, spring: 0.9, bow: 1.38, height: 1.7, leaf: 0.11, spores: 0 },
+    },
     windBentFronds: {
       about: 'Lush green palm and fern fronds bending deeply in a strong sweeping wind, with no creature.',
       colors: { primary: '#2a9d48', secondary: '#175c2a', accent: '#8fe665', core: '#e6ffd6' },

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "vehicle.wheel-sparks",
+  "search": {
+    "variants": {
+      "cobbles": {
+        "e": [
+          "hot sparks arcing onto cobbles",
+          "sparks bouncing on paving stones"
+        ],
+        "c": [
+          "cobblestone road sparks"
+        ]
+      }
+    }
+  }
+}

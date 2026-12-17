@@ -1,0 +1,15 @@
+{
+  "id": "vehicle.wheel-sparks",
+  "author": "astra-build-1481",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/vehicle/wheel-sparks.ts": "d8ea0784fdf64ebec0c340cf52022bc748cd064dcaf947d6388dc4e187d295fe",
+    "shapes/wheel-sparks.ts": "08e29addb2d1b00301154a2b5315b7db2589ccaee3c1da0328e51dfd903153cc"
+  },
+  "sheet": "eb164d380bd0ad2b5515f9f6fbd0c958ec0b23bfca92727d0c4393cc5aed46d4",
+  "at": "2026-12-17T16:32:29.026Z",
+  "history": []
+}

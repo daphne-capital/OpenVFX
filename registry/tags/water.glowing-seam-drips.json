@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.glowing-seam-drips",
+  "search": {
+    "variants": {
+      "iceFerns": {
+        "e": [
+          "glowing ice ferns dripping water",
+          "luminous frost fern meltwater"
+        ],
+        "c": [
+          "melting crystal leaves"
+        ]
+      }
+    }
+  }
+}

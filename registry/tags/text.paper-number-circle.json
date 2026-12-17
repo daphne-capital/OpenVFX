@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "text.paper-number-circle",
+  "search": {
+    "variants": {
+      "smallFade": {
+        "e": [
+          "small glowing numbers fading",
+          "tiny luminous digits fade away"
+        ],
+        "c": [
+          "vanishing number ring"
+        ]
+      }
+    }
+  }
+}

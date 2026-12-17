@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/shipwrecks.ts": "5436bbc2eb774b2be7630f22e9937b685015194e992bda8e55e354cba3ba6bf3",
+    "effects/ambient/shipwrecks.ts": "3c816f51b7124228e1787a9416872b0b97f7d77661decefce79e719203c23b74",
     "shapes/ambient-shipwrecks.ts": "c94da07472d6110db6645f5f18ab0b5a5b55d0c403ccf22e7c2e50b6f73288d4",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
@@ -46,6 +46,7 @@
       "siltPuff",
       "sandRise",
       "moteCurrent",
+      "settlingMud",
       "sandFan"
     ],
     "variantReach": {
@@ -59,6 +60,7 @@
       "siltPuff": 2.975,
       "sandRise": 4.016,
       "moteCurrent": 4.165,
+      "settlingMud": 5.352,
       "sandFan": 3.292
     },
     "closest": {

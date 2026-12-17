@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "trail.pennant-swing",
+  "search": {
+    "variants": {
+      "swingingSeed": {
+        "e": [
+          "swinging seed glowing trail",
+          "luminous seed arc"
+        ],
+        "c": [
+          "green seed with light trail"
+        ]
+      },
+      "fadingGold": {
+        "e": [
+          "fading gold circular trails",
+          "golden orbit streaks"
+        ],
+        "c": [
+          "gold light fading in circles"
+        ]
+      }
+    }
+  }
+}

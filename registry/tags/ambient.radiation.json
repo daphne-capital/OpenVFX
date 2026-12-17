@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.radiation",
   "src": {
-    "effects/ambient/radiation.ts": "6593e3da6fdc6ed398513ae844e17a7b424b67ed3ce7588fa5de25de2e7e36a9"
+    "effects/ambient/radiation.ts": "7b2c2f417f295969cf74f2999d4137f5a39fa320acaa2bf9d1dde28b1bed209e"
   },
   "kind": "trail",
   "kind2": "rings",
@@ -138,6 +138,17 @@
         "c": [
           "murky water light beam",
           "deep sea torch"
+        ]
+      },
+      "spectralLance": {
+        "e": [
+          "spectral lance with water trail",
+          "ghostly spear trailing bubbles",
+          "violet lance with watery wake"
+        ],
+        "c": [
+          "magic water projectile",
+          "ethereal bolt with ripple"
         ]
       }
     },

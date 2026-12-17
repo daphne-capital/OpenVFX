@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/runway-heat-mirage.ts": "4ca007a6f6d0bd1bcce87e8f0972bcd0527e286893902ba970a54b8f7c22b928",
+    "effects/ambient/runway-heat-mirage.ts": "630fc70b22cac6ff28eb0a9a8c9d8c0f3edbd50ea352479d41a37a2495380023",
     "shapes/ambient-runway-heat-mirage.ts": "8a67ba56b65138370d9c2966b489e03a1707e243f138c5487195178fe98f18ee"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 18,
@@ -38,6 +38,7 @@
       "sunsetStrip",
       "glassyCalm",
       "saltFlat",
+      "copperTrack",
       "heatBarrier"
     ],
     "variantReach": {
@@ -45,6 +46,7 @@
       "sunsetStrip": 2.564,
       "glassyCalm": 1.479,
       "saltFlat": 1.487,
+      "copperTrack": 1.647,
       "heatBarrier": 1.653
     },
     "closest": {

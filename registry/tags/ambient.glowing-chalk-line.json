@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "ambient.glowing-chalk-line",
+  "search": {
+    "variants": {
+      "nightWriting": {
+        "e": [
+          "glowing chalk writing in dark",
+          "luminous cursive chalk lettering",
+          "glowing handwritten go"
+        ],
+        "c": [
+          "night chalk message"
+        ]
+      }
+    }
+  }
+}

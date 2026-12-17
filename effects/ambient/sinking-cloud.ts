@@ -330,6 +330,18 @@ export default defineEffect({
         grains: { size: 0.96 },
       },
     },
+    fogCurtain: {
+      about: 'A broad curtain of cool grey fog drops in soft overlapping folds.',
+      colors: ['#94a9b6', '#607587', '#bdcdd5', '#c2d1da'],
+      glow: 0,
+      params: { density: 2.2, area: 8, height: 5.2, sink: 1.7, sway: 0.08, cloudSize: 1.6, grains: 0 },
+      parts: {
+        veil: { offset: [0, 0.55], stretch: [0.86, 0.82], size: 1.95 },
+        clouds: { stretch: [0.86, 1.12], size: 1.62 },
+        wisps: { off: true },
+        motes: { off: true },
+      },
+    },
     sandStreaks: {
       about: 'Vertical curtains of golden sand streaks and fine grit falling straight down from a dusty desert cloud base.',
       colors: ['#d4a162', '#734d27', '#f5d48e', '#fff4d6'],

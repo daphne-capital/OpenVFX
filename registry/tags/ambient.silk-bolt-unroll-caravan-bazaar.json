@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.silk-bolt-unroll-caravan-bazaar",
   "src": {
-    "effects/ambient/silk-bolt-unroll-caravan-bazaar.ts": "d7d55df2ad2c4c91d91982043108de20429d45626a0aa219bd882ec4b476f202"
+    "effects/ambient/silk-bolt-unroll-caravan-bazaar.ts": "290521ab1d025ecd454f6aecb1529592eb0a769406f53bacca1c5124c46254ae"
   },
   "kind": "peel",
   "kind2": null,
@@ -123,6 +123,17 @@
         "c": [
           "fast compact cloth flick",
           "light rustling thin band"
+        ]
+      },
+      "paperRoll": {
+        "e": [
+          "rolled paper unwinding on table",
+          "paper roll unfurling",
+          "paper unrolling across desk"
+        ],
+        "c": [
+          "sheet curling over table edge",
+          "parchment unrolling"
         ]
       }
     },

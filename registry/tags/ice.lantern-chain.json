@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ice.lantern-chain",
+  "search": {
+    "variants": {
+      "bluePulse": {
+        "e": [
+          "pulsing blue ice around lanterns",
+          "blue ice lantern pulse"
+        ],
+        "c": [
+          "glowing frozen path lights"
+        ]
+      }
+    }
+  }
+}

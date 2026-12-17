@@ -1,15 +1,15 @@
 {
   "id": "ambient.performance",
-  "author": "build-d-980",
+  "author": "astra-build-1447",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/performance.ts": "bd76605c8f8deb0c8a974d6c3386ab922bb267d1cc478865da96eebc60acc8b0",
+    "effects/ambient/performance.ts": "a373b1d61fbd5ea7229448dde6661df840f03e5f977c311eb4130b5dec62f8d8",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "a917ea3b774dbed295ff9f62570d09811178e42c837323a3fe49a4f2178ff6d6",
-  "at": "2026-12-17T12:46:49.678Z",
+  "at": "2026-12-17T16:06:13.043Z",
   "history": []
 }

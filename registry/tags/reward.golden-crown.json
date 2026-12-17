@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "reward.golden-crown",
+  "search": {
+    "variants": {
+      "slowSparks": {
+        "e": [
+          "slow rising sparks fading out",
+          "floating golden sparks"
+        ],
+        "c": [
+          "embers drifting upward"
+        ]
+      }
+    }
+  }
+}

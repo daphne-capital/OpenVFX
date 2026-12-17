@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.performance",
   "src": {
-    "effects/ambient/performance.ts": "bd76605c8f8deb0c8a974d6c3386ab922bb267d1cc478865da96eebc60acc8b0"
+    "effects/ambient/performance.ts": "a373b1d61fbd5ea7229448dde6661df840f03e5f977c311eb4130b5dec62f8d8"
   },
   "kind": "spray",
   "kind2": "motes",
@@ -175,6 +175,17 @@
         "c": [
           "loose parchment paper",
           "paper fluttering in air"
+        ]
+      },
+      "paperScrap": {
+        "e": [
+          "paper scrap fluttering to grass",
+          "single pink confetti flake",
+          "one falling paper scrap"
+        ],
+        "c": [
+          "drifting paper",
+          "fluttering pink confetti"
         ]
       }
     },

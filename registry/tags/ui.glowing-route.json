@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ui.glowing-route",
+  "search": {
+    "variants": {
+      "jars": {
+        "e": [
+          "glowing line between jars",
+          "light connecting two jars"
+        ],
+        "c": [
+          "energy transfer between bottles"
+        ]
+      }
+    }
+  }
+}

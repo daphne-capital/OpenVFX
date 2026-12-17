@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.scent",
   "src": {
-    "effects/ambient/scent.ts": "d18d84670bc4a9cfb6bf93b1579b9d91f59e987b0dcd9e35c7b3ea5f735675a1"
+    "effects/ambient/scent.ts": "ed036f23151cf9b0c45de5ad36b643c522bbdc3bbd29da374e1468537bd74fba"
   },
   "kind": "vapour",
   "kind2": "lightcast",
@@ -145,6 +145,17 @@
           "sunlit water spray sparkle",
           "shimmering fountain water mist",
           "sparkling water mist in sunbeam"
+        ]
+      },
+      "goldToRose": {
+        "e": [
+          "gold mist droplets fading rose",
+          "golden spray turning pink",
+          "gold to rose mist"
+        ],
+        "c": [
+          "sunlit droplets fading pink",
+          "rose gold perfume spray"
         ]
       }
     },
