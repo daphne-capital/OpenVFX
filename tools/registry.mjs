@@ -16,6 +16,7 @@ import { ROOT, writeEffectIndex } from './lib/effects.mjs';
 import { PLAIN_DIR, writePlain } from './lib/plain.mjs';
 import { PREBUILT_DIR, writePrebuilt } from './lib/prebuilt.mjs';
 import { buildRegistry } from './lib/registry.mjs';
+import { checkFit } from './lib/fit.mjs';
 
 /** Files only this generator writes into registry/. Anything else there (signatures.json, gate/) belongs to the gate. */
 const OWNED_DIR = 'registry/effects';
@@ -86,7 +87,7 @@ export function windowsLineEndings(sources, root = ROOT) {
 
 export async function verify() {
   const built = await buildRegistry();
-  return { ...built, stale: staleFiles(built.outputs) };
+  return { ...built, stale: staleFiles(built.outputs), fitProblems: checkFit().bad };
 }
 
 /**
@@ -151,12 +152,14 @@ async function main(argv) {
     return 2;
   }
   if (argv.includes('--verify')) {
-    const { stale, warnings } = await verify();
+    const { stale, warnings, fitProblems } = await verify();
+    for (const line of fitProblems) console.error(`registry/fit/${line}`);
     for (const w of warnings) console.warn(`warning: ${w}`);
     if (stale.length > 0) {
       console.error(`The registry is stale. Run node tools/registry.mjs. Stale files:\n${stale.map((s) => `  ${s}`).join('\n')}`);
       return 1;
     }
+    if (fitProblems.length) return 1;
     console.log('The registry is up to date.');
     return 0;
   }
