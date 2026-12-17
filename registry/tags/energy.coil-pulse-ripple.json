@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "energy.coil-pulse-ripple",
+  "src": {
+    "effects/energy/coil-pulse-ripple.ts": "1a6972c1aceaf7f4fca3011856157548c984d8a5f8d3dc47243c90c104c3287d"
+  },
+  "kind": "rings",
+  "kind2": "branch",
+  "objects": [
+    "coil"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy",
+      "lightning",
+      "tech"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gemini-3.1-flash-lite",
+  "at": "2026-12-17T00:07:18.096Z",
+  "passes": 1,
+  "note": "core, pulse ripples, arcs, sparks and motes remain",
+  "flags": []
+}

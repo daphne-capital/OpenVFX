@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.black-droplets",
+  "src": {
+    "effects/ambient/black-droplets.ts": "75cd834acc8891f5849c5faa2974f8f8655d09c957ee2f6afe5af7b0b915e534"
+  },
+  "kind": "motes",
+  "kind2": "lightcast",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient",
+      "shadow",
+      "light"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:gemini-3.1-flash-lite",
+  "at": "2026-12-17T00:07:18.057Z",
+  "passes": 1,
+  "note": "light veil, drifting droplets, beads and glints remain",
+  "flags": []
+}

@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "nature.bird-sky-trails",
+  "src": {
+    "effects/nature/bird-sky-trails.ts": "f38cd961645ee090930f09a775ad520d35d904559eab988895572d6512abf383"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [
+    "birds"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail",
+      "nature",
+      "wind"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-3.1-flash-lite",
+  "at": "2026-12-17T00:07:18.386Z",
+  "passes": 1,
+  "note": "sky trails, wake streams, wisps, feathers and glints remain",
+  "flags": [
+    "moving-matter:birds"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "weather.blizzard-tower-spiral",
+  "src": {
+    "effects/weather/blizzard-tower-spiral.ts": "7cd77351bb1f5e73cf4316cc2a9ed47f5cbcfca58120dbae3500e663553b4129"
+  },
+  "kind": "vortex",
+  "kind2": null,
+  "objects": [
+    "tower"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather",
+      "ice",
+      "wind"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-3.1-flash-lite",
+  "at": "2026-12-17T00:07:18.138Z",
+  "passes": 1,
+  "note": "spiral snow bands, snowfall, ice shards and drift remain",
+  "flags": []
+}

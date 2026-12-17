@@ -20,9 +20,9 @@
       "liquid"
     ]
   },
-  "by": "text:gemini-2.5-flash",
-  "at": "2026-12-16T23:51:53.794Z",
-  "passes": 1,
+  "by": "text:gemini-3.1-flash-lite",
+  "at": "2026-12-17T00:07:18.290Z",
+  "passes": 2,
   "note": "water ripples, splash crown and spray remain",
   "flags": [
     "moving-matter:bird"

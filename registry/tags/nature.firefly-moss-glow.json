@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "nature.firefly-moss-glow",
+  "src": {
+    "effects/nature/firefly-moss-glow.ts": "d293bef6b95dc2c6ef759be5fabe43427918678322a668952ed17dcc8dc6d009"
+  },
+  "kind": "flock",
+  "kind2": "glints",
+  "objects": [
+    "moss"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "ambient",
+      "light"
+    ],
+    "c": [
+      "aura"
+    ]
+  },
+  "by": "text:gemini-3.1-flash-lite",
+  "at": "2026-12-17T00:07:18.326Z",
+  "passes": 1,
+  "note": "fireflies, glow pools, glints and spores remain",
+  "flags": []
+}

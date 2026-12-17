@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ice.amber-drop-frost",
+  "src": {
+    "effects/ice/amber-drop-frost.ts": "68e786ddd8f55a6d532de59edad6dd038a8d0d4b0874d827f281cefa612ba36b"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [
+    "drop"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "debuff",
+      "status"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-3.1-flash-lite",
+  "at": "2026-12-17T00:07:18.259Z",
+  "passes": 1,
+  "note": "split: drop is resin prop; frost and chips remain",
+  "flags": []
+}

@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "light.dancer-wood-reflection",
+  "src": {
+    "effects/light/dancer-wood-reflection.ts": "6f67d5f630c1edfaadc0461397b26145333096f3266830075d90cc77f0600fea"
+  },
+  "kind": "reflect",
+  "kind2": null,
+  "objects": [
+    "woodFloor"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "shadow",
+      "ambient"
+    ],
+    "c": [
+      "aura"
+    ]
+  },
+  "by": "text:gemini-3.1-flash-lite",
+  "at": "2026-12-17T00:07:18.430Z",
+  "passes": 1,
+  "note": "grain sheen, dancer reflection, contact glow and motes remain",
+  "flags": []
+}

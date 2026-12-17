@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ui.braided-trim-spark-frame",
+  "src": {
+    "effects/ui/braided-trim-spark-frame.ts": "0b2a01611d00512d532a473b7b1745ccad2c79b38be5e556b5ab2153c87f5316"
+  },
+  "kind": "hud",
+  "kind2": "trace",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "reward",
+      "pickup"
+    ],
+    "c": [
+      "celebration"
+    ]
+  },
+  "by": "text:gemini-3.1-flash-lite",
+  "at": "2026-12-17T00:07:18.223Z",
+  "passes": 1,
+  "note": "braided frame, clasps, glints and sparks remain",
+  "flags": []
+}

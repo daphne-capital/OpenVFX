@@ -17,13 +17,13 @@
       "projectile"
     ],
     "c": [
-      "light"
+      "celebration"
     ]
   },
-  "by": "text:gemini-2.5-flash",
-  "at": "2026-12-16T23:51:53.592Z",
-  "passes": 1,
-  "note": "arched three-stripe flight ribbon and glints remain",
+  "by": "text:gemini-3.1-flash-lite",
+  "at": "2026-12-17T00:07:17.996Z",
+  "passes": 2,
+  "note": "motion trail ribbons and glints remain",
   "flags": [
     "moving-matter:net",
     "moving-matter:ball"

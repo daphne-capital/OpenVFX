@@ -5,7 +5,7 @@
     "effects/ambient/board-piece-dust.ts": "f08aa19948c5bd6f8fafff4af2d78f823271b01788dbaf2b88ba25c4b59ea0eb"
   },
   "kind": "vapour",
-  "kind2": "jolt",
+  "kind2": null,
   "objects": [
     "board",
     "pieces"
@@ -13,18 +13,18 @@
   "bare": "y",
   "cats": {
     "y": [
+      "smoke",
       "footstep",
-      "impact",
-      "smoke"
+      "impact"
     ],
     "c": [
       "ambient"
     ]
   },
-  "by": "text:gemini-2.5-flash",
-  "at": "2026-12-16T23:51:53.302Z",
-  "passes": 1,
-  "note": "impact rings, floor scuffs, dust plumes and grit remain",
+  "by": "text:gemini-3.1-flash-lite",
+  "at": "2026-12-17T00:07:17.952Z",
+  "passes": 2,
+  "note": "dust plumes, ground scuffs, impact rings and grit remain",
   "flags": [
     "moving-matter:pieces"
   ]
