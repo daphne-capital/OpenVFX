@@ -1,0 +1,15 @@
+{
+  "id": "light.bubble-rack-focus",
+  "author": "astra-build-2611",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/bubble-rack-focus.ts": "edfeba770dc59405be0ba405bc4f20a11dda65bbe5c7d3c98afe55271498feee",
+    "shapes/bubble-focus.ts": "1691e65e81fae1ddb4d269e53f40f844c80b3937fd3ff5e5937de815d5d7de58"
+  },
+  "sheet": "3034daddd8591b45704d7b3b172e4816d6a67f5061c64fd02a47ab90266ff07a",
+  "at": "2026-12-17T23:41:08.686Z",
+  "history": []
+}

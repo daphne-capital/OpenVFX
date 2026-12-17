@@ -1,0 +1,15 @@
+{
+  "id": "smoke.gas-crawlers",
+  "author": "astra-build-2626",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/smoke/gas-crawlers.ts": "f60d6cd5d216ac39f974ca11db4f7b1d3304b7fe5dd705cfdd189c984b74d0ca",
+    "shapes/gas-crawlers.ts": "94a9c67e153a328849e0955fa4ba340c5470a876ece67d9275f7a05d3359c34b"
+  },
+  "sheet": "91ebeec0c14b572e8e7b0dd6cc8fb726b50e432346debd0d9ef3e15e4f7a0d26",
+  "at": "2026-12-17T23:49:00.955Z",
+  "history": []
+}

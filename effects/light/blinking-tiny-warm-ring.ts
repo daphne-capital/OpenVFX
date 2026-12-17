@@ -441,6 +441,15 @@ export default defineEffect({
       density: 2.6,
       glow: 1.3,
     },
+    towerBeacon: {
+      about: 'A red obstruction light blinks every two seconds to mark a tower for passing aircraft.',
+      colors: ['#ff2518', '#bf0008', '#ff3016', '#ffe6d4'],
+      params: { radius: 0.26, thickness: 0.36, blinkRate: 1, duty: 0.28, restGlow: 0.06, glints: 8, embers: 0 },
+      parts: { echo: { off: true }, ring: { size: 0.48 }, halo: { size: 0.72 }, glints: { size: 0.24 } },
+      intensity: 1.5,
+      glow: 2,
+      volume: 0,
+    },
     brassHoleGlint: {
       about: 'A tiny polished brass hole rim catching crisp golden glints of light.',
       colors: ['#cfa03c', '#45290b', '#ffe699', '#fffbe6'],

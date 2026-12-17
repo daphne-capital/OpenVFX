@@ -421,6 +421,21 @@ export default defineEffect({
         lampGlows: { size: 1.12 },
       },
     },
+    glowingSnowSteam: {
+      about: 'Pale blue steam glows in soft wisps above a bank of snow.',
+      colors: ['#88b2d4', '#42648f', '#dcf9ff'],
+      speed: 0.6,
+      glow: 0.95,
+      density: 1.4,
+      gravity: -1.65,
+      params: { sources: 3, campSpan: 1.4, poolRadius: 0.89, postHeight: 0.78, flicker: 0.22, snowDrift: 1.6, snowRate: 35, glintRate: 0 },
+      parts: {
+        campStakes: { off: true },
+        lampCord: { off: true },
+        lampGlows: { off: true },
+        snowfall: { colors: ['#1c3c45', '#132939', '#293950'], size: 16, stretch: [0.77, 1.67], offset: [0, -0.76] },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

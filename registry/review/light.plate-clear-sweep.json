@@ -1,0 +1,15 @@
+{
+  "id": "light.plate-clear-sweep",
+  "author": "astra-build-2606",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/plate-clear-sweep.ts": "78243268e35cca3a1e99b822f80f45e9d53c8a70875882d2bc0f8028c56f606a",
+    "shapes/plate-clear-sweep.ts": "26af2875dda54631defd1858fd23dee08a6f8840e3c6e27703a02655df2e4bff"
+  },
+  "sheet": "167f8853e4c78f2d726a0652c76268d30003799b2ee4404636a028bb88cef76b",
+  "at": "2026-12-17T23:39:46.564Z",
+  "history": []
+}

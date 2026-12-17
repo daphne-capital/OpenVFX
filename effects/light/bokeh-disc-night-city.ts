@@ -308,6 +308,18 @@ export default defineEffect({
         rainGlints: { size: 0.72, colors: ['#ffffff', '#4978ad', '#d2ecff', '#ffffff'] },
       },
     },
+    windshieldHeadlights: {
+      about: 'Pairs of pale headlights blur into soft pools of light through a rain-speckled windshield.',
+      colors: ['#fff1ca', '#94c2ed', '#bddfff', '#fffffb'],
+      speed: 0.55,
+      params: { avenueWidth: 2.08, discRadius: 1.32, flowSpeed: 1, smearLength: 0.32, rimCrisp: 0.15, glints: 24, redShare: 0.25 },
+      parts: {
+        avenueBokeh: { colors: ['#344f70', '#102339', '#784326'] },
+        lightTrails: { off: true },
+        bokehOrbs: { off: true },
+        rainGlints: { size: 0.5, colors: ['#a9c9e2', '#6189aa', '#84accf', '#d4e9fa'] },
+      },
+    },
     amberCabRank: {
       about: 'Warm golden taxi-rank glow: broad amber and copper bokeh clusters with dense drifting city orbs and minimal taillight share.',
       colors: ['#ff9c38', '#4a1f24', '#ffe270', '#fff9e0'],

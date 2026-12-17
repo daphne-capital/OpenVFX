@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.cache-warm-cascade",
   "src": {
-    "effects/light/cache-warm-cascade.ts": "72cbdf42b21178f541933986e4caef881b83f684a93e5255b2161135efae33a3"
+    "effects/light/cache-warm-cascade.ts": "b9467b7c189a5665a2de1db993d100dd06f90764ea1db750fe7a77d483840df5"
   },
   "kind": "lamprow",
   "kind2": null,
@@ -138,6 +138,17 @@
         ],
         "c": [
           "rows of sunset lights"
+        ]
+      },
+      "scoreboardFlash": {
+        "e": [
+          "flashing scoreboard lamp cascade",
+          "scoreboard light chase",
+          "scoreboard lamps flashing upward"
+        ],
+        "c": [
+          "amber lamp rows",
+          "arcade score display"
         ]
       }
     },

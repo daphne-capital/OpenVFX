@@ -466,6 +466,22 @@ export default defineEffect({
         motes: 14,
       },
     },
+    overheadPulse: {
+      about: 'Three warm white overhead lights pulse in unison, casting soft cones onto the floor.',
+      colors: ['#fff1d6', '#d5a878', '#ffdbab'],
+      parts: { poles: { off: true } },
+      params: {
+        lampCount: 3,
+        spacing: 1.9,
+        height: 2.8,
+        coneSpread: 1.2,
+        dimDepth: 0.8,
+        warmth: 0.35,
+        pulseRate: 2,
+        phaseLag: 0,
+        motes: 0,
+      },
+    },
   },
   build(fx) {
     make(fx, false);

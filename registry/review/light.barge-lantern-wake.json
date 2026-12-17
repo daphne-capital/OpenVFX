@@ -1,17 +1,17 @@
 {
   "id": "light.barge-lantern-wake",
-  "author": "astra-build-2558",
+  "author": "astra-build-2634",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/barge-lantern-wake.ts": "1343fd6a73ce7902d9bbd9035c2d70a85dd29addf5adfb715b429182f9beeee0",
+    "effects/light/barge-lantern-wake.ts": "979f080b4251b0d392866733a62f5a4a5249f93becd59d7114643baa4d05ce57",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/light-barge-lantern-wake.ts": "82c78801b90d7a662775b29c2c673da3a1408ec1bdc0512592df66e71ddaeca6",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "b89ea8dbdd479d1ceb3f8eb98f83033d1f7bc74c39a194b8bf950a9562e17a22",
-  "at": "2026-12-17T23:19:54.978Z",
+  "at": "2026-12-17T23:42:51.336Z",
   "history": []
 }

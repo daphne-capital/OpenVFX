@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/blinking-tiny-warm-ring.ts": "6398bb57df493e521940cf6e316b9b28aff7f3afe94038baad2105d46ae43800",
+    "effects/light/blinking-tiny-warm-ring.ts": "d5e7caaf826ea330422ab318d3c357422bdcfff8bba3684c4e165b9487358a61",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/blinking-tiny-warm-ring.ts": "0a8a863462d0e1657ed56215e9de8fffa949dfe24dcb29d59aee74e8577cf08b",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 5,
@@ -43,6 +43,7 @@
       "hearthJewel",
       "frostSignet",
       "emberCircle",
+      "towerBeacon",
       "brassHoleGlint"
     ],
     "variantReach": {
@@ -54,6 +55,7 @@
       "hearthJewel": 1.035,
       "frostSignet": 0.821,
       "emberCircle": 0.923,
+      "towerBeacon": 0.398,
       "brassHoleGlint": 0.391
     },
     "closest": {

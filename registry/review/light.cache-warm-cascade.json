@@ -1,15 +1,15 @@
 {
   "id": "light.cache-warm-cascade",
-  "author": "astra-build-160",
+  "author": "astra-build-2621",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/cache-warm-cascade.ts": "72cbdf42b21178f541933986e4caef881b83f684a93e5255b2161135efae33a3",
+    "effects/light/cache-warm-cascade.ts": "b9467b7c189a5665a2de1db993d100dd06f90764ea1db750fe7a77d483840df5",
     "shapes/light-cache-warm-cascade.ts": "69c9e1574e26583596bb2c407af5886777fb75dfc85d3dd161ddb51f4f6e1742"
   },
   "sheet": "6bf269c7a19ec2162e741713d33f2b811d6261c79f0476799430d66d3168568a",
-  "at": "2026-12-17T03:30:00.302Z",
+  "at": "2026-12-17T23:39:01.698Z",
   "history": []
 }

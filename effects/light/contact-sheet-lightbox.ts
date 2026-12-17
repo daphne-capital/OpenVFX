@@ -243,6 +243,8 @@ export default defineEffect({
   id: 'light.contact-sheet-lightbox',
   title: 'Contact Sheet Lightbox',
   category: 'light',
+  kind: 'glow',
+  objects: ['glass', 'frames'],
   source: 'contact-sheet-lightbox/lightbox-warmup-glass',
   use: 'A milky studio light table warms up with hairline flickers until its backlit glass glows evenly beneath a contact-sheet film strip and keeper ring. Play it for inspection or selection.',
   find: {
@@ -339,6 +341,14 @@ export default defineEffect({
       colors: ['#6cf2b8', '#1c6e54', '#e6ff9c'],
       params: { glassWarmth: 1.15, bulbFlicker: 1.25, edgeFalloff: 0.8 },
       parts: { frames: { off: true } },
+    },
+    tableStripes: {
+      about: 'Two golden stripes sweep across a light table as the glass warms to amber.',
+      colors: ['#d78b3a', '#64311f', '#ffca56'],
+      speed: 0.55,
+      glow: 0.72,
+      params: { panelWidth: 2.15, panelHeight: 0.98, glassWarmth: 0.65, bulbFlicker: 0.65, edgeFalloff: 0.52, motes: 0 },
+      parts: { frames: { off: true }, mark: { off: true }, sparks: { off: true }, flickers: { size: 3 } },
     },
   },
   build(fx) {

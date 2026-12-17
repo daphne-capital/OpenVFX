@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.city-street-lamps",
   "src": {
-    "effects/light/city-street-lamps.ts": "1dc0ff3df515a9c6f671ee4081f101f6af752774c9bd7789ca1a2366db2a049c"
+    "effects/light/city-street-lamps.ts": "d18bfab215d983e9ea5ae47261eda7c1e025564c349cba763e3783260e1355d1"
   },
   "kind": "lamprow",
   "kind2": "lightcast",
@@ -119,6 +119,17 @@
           "dimming overhead work lamps",
           "factory floor light cones dimming",
           "mill bay lamps power down"
+        ]
+      },
+      "overheadPulse": {
+        "e": [
+          "overhead lights pulsing warm white",
+          "synchronized pulsing downlights",
+          "warm white ceiling lights"
+        ],
+        "c": [
+          "soft beams brightening together",
+          "pulsing pools of light"
         ]
       }
     },

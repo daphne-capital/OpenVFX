@@ -1,0 +1,15 @@
+{
+  "id": "light.ruby-halo",
+  "author": "astra-build-2625",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/ruby-halo.ts": "51d40d5f2b9c24ec21980b95a619045f5fec14d840d36058c90f4768cb40cc4e",
+    "shapes/ruby-halo.ts": "0b37975d5f7983b9de3f82f657c1cc526d6d2545eee370afdbddac7d95c29ccf"
+  },
+  "sheet": "c58bd8d716848c26fcc4e839a36d2138df50845b7c438c81ddb3cd3df958d3c0",
+  "at": "2026-12-17T23:45:19.153Z",
+  "history": []
+}

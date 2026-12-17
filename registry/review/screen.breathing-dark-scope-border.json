@@ -1,0 +1,15 @@
+{
+  "id": "screen.breathing-dark-scope-border",
+  "author": "astra-build-2587",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/screen/breathing-dark-scope-border.ts": "929f80a165647d37380f87ffc0665b74857cbf0bdc1765457f4cedaec198fc5d",
+    "shapes/breathing-dark-scope-border.ts": "a617a9b4cbd5a809d234bd6aac883aa2923098773b5fa40af74cf873f256510c"
+  },
+  "sheet": "942435cb40d08472ae2872c14d171ab91a996fb86f6836624e5fd824d1fccf6b",
+  "at": "2026-12-17T23:36:56.936Z",
+  "history": []
+}

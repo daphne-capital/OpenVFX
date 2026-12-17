@@ -112,6 +112,17 @@ export default defineEffect({
         thread: { offset: [0.95, 0.45], rotation: 3.1416, size: 1.45 },
       },
     },
+    scrollSeal: {
+      about: 'A fine line of pale gold sweeps along a scroll edge and briefly holds the seam in ivory light.',
+      colors: { primary: '#f6cf84', secondary: '#b47935', core: '#fffce9' },
+      speed: 0.9, glow: 0.68,
+      params: { length: 4.8, width: 0.14, bend: 0.3, turns: 0.62, drawTime: 0.36, drift: 0.5, bloom: 2.1 },
+      parts: {
+        halo: { stretch: [1, 0.05], size: 1.18 },
+        edge: { stretch: [1, 0.05] },
+        thread: { stretch: [1, 0.05], size: 0.84, delay: 0.035 },
+      },
+    },
     crackingLines: {
       about: 'Two thin bright light lines split apart from a shared fracture point like hairline cracks flashing open.',
       colors: ['#2ebbff', '#1b6dd6', '#58d0ff'],

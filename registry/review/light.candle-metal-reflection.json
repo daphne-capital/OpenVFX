@@ -1,15 +1,15 @@
 {
   "id": "light.candle-metal-reflection",
-  "author": "build2-22",
+  "author": "astra-build-2627",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/candle-metal-reflection.ts": "8fa02eb91633f10c23b6b9b05e7f4f411379799fb9ae3b02c434165aabeffa3d",
+    "effects/light/candle-metal-reflection.ts": "f470d8e47ddf2e0251188104af1884564d6b9d696dbd2bcab6df25637840fd17",
     "shapes/light-candle-metal-reflection.ts": "b10d1cd2c42b89f81e716d34e0c8ac18b54120a505b764e1ad67f88b8c8f551a"
   },
   "sheet": "760928ab1a8c804c35a3602f78a69659448fcad5d1ccefdbe9c9eef6060484d8",
-  "at": "2026-12-16T22:46:51.501Z",
+  "at": "2026-12-17T23:40:15.557Z",
   "history": []
 }

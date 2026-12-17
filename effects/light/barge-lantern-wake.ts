@@ -423,6 +423,18 @@ export default defineEffect({
         wakeRipples: { offset: [0, 0.78] },
       },
     },
+    bendingReflection: {
+      about: 'A swaying lantern casts a broken golden reflection that bends across blue water ripples.',
+      colors: ['#ffac43', '#503029', '#fff3ae'],
+      speed: 0.78,
+      params: { hornGlow: 1.35, swayArc: 0.4, paneSlide: 1.45, wakeSpread: 1.12, emberRate: 0 },
+      parts: {
+        lanternAura: { off: true },
+        lantern: { offset: [0, 0.4], size: 0.78 },
+        wakeGlow: { stretch: [1.14, 2.05], offset: [0, 1.1], colors: ['#ffb536', '#154966', '#fff4af'] },
+        wakeRipples: { stretch: [1.5, 1], offset: [0, 0.12], colors: ['#3aa3bc', '#225582', '#98dded'] },
+      },
+    },
     underwaterPearl: {
       about: 'A luminous mother-of-pearl lantern swaying gently underwater with an opalescent halo and rising bubble motes, with surface wakes switched off.',
       colors: ['#d8f6ff', '#1e7694', '#ffccf5'],

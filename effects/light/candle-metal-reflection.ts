@@ -351,6 +351,14 @@ export default defineEffect({
       params: { bend: 0.85, causticReach: 1.25 },
       parts: { metalSurface: { off: true } },
     },
+    curvedMirrorWobble: {
+      about: 'Pale bands of reflected light wobble across a curved silver mirror.',
+      colors: ['#adceed', '#344e69', '#d8f5ff', '#ffffff'],
+      params: { bend: 1.25, flicker: 1, flickerRate: 1, metalWidth: 2.8, causticReach: 1.08, glintRate: 0 },
+      parts: { bentReflection: { off: true } },
+      speed: 1.35,
+      glow: 0.35,
+    },
   },
   build(fx) {
     make(fx, false);

@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/cache-warm-cascade.ts": "72cbdf42b21178f541933986e4caef881b83f684a93e5255b2161135efae33a3",
+    "effects/light/cache-warm-cascade.ts": "b9467b7c189a5665a2de1db993d100dd06f90764ea1db750fe7a77d483840df5",
     "shapes/light-cache-warm-cascade.ts": "69c9e1574e26583596bb2c407af5886777fb75dfc85d3dd161ddb51f4f6e1742"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 23,
@@ -40,7 +40,8 @@
       "kilnPreheat",
       "quietLedger",
       "amberPanel",
-      "peachHorizon"
+      "peachHorizon",
+      "scoreboardFlash"
     ],
     "variantReach": {
       "tallowShrine": 2.035,
@@ -48,7 +49,8 @@
       "kilnPreheat": 2.384,
       "quietLedger": 1.337,
       "amberPanel": 2.035,
-      "peachHorizon": 2.442
+      "peachHorizon": 2.442,
+      "scoreboardFlash": 2.5
     },
     "closest": {
       "id": "ambient.fruit-pyramid-stall",

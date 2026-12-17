@@ -1,15 +1,15 @@
 {
   "id": "light.amber-camp-lights-on-snow",
-  "author": "astra-build-2573",
+  "author": "astra-build-2632",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/amber-camp-lights-on-snow.ts": "b644a1b354f6d307ed52d0ad1aa0aa0b8538e213a2ff4e516111c59cf286a60d",
+    "effects/light/amber-camp-lights-on-snow.ts": "65d0d60a5520709eaf8527eb2e3d3b8a74caf1aacdb1486a1804beb4ddf52f92",
     "shapes/light-amber-camp-lights-on-snow.ts": "04ebcb7101f2cf917b54ff75cdb8f147bd6538fad8004d4a524ff09ec2ca0146"
   },
   "sheet": "e1fba5fcb9fafdb6b5633bb03c041becdb0de349cf9cb8feef35f38c238d8aa4",
-  "at": "2026-12-17T23:26:12.766Z",
+  "at": "2026-12-17T23:44:39.507Z",
   "history": []
 }

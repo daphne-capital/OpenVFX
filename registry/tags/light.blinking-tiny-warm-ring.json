@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.blinking-tiny-warm-ring",
   "src": {
-    "effects/light/blinking-tiny-warm-ring.ts": "6398bb57df493e521940cf6e316b9b28aff7f3afe94038baad2105d46ae43800"
+    "effects/light/blinking-tiny-warm-ring.ts": "d5e7caaf826ea330422ab318d3c357422bdcfff8bba3684c4e165b9487358a61"
   },
   "kind": "rings",
   "kind2": "glow",
@@ -172,6 +172,18 @@
           "tiny brass ring glint",
           "small brass grommet shine",
           "brass aperture light catch"
+        ]
+      },
+      "towerBeacon": {
+        "e": [
+          "tower marker blinking for plane",
+          "blinking red tower beacon",
+          "aviation obstruction light"
+        ],
+        "c": [
+          "aircraft warning light",
+          "radio mast warning beacon",
+          "red tower light at night"
         ]
       }
     },

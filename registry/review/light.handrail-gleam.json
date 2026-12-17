@@ -1,0 +1,14 @@
+{
+  "id": "light.handrail-gleam",
+  "author": "astra-build-2618",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/handrail-gleam.ts": "71e65a85615b74dc2844e743a828507ceca1a40b70d4abfa4b5d61a64b153162"
+  },
+  "sheet": "fab5323e8dcce96fe84083057f2fc504154088f03aaba3070a64eccb73960170",
+  "at": "2026-12-17T23:45:15.295Z",
+  "history": []
+}

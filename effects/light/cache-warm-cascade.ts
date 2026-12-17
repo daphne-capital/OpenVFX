@@ -356,6 +356,16 @@ export default defineEffect({
       params: { shelfRows: 3, tilesPerRow: 7, rowGap: 0.52, wallWidth: 4.2, frontGlowSpeed: 1.24, motes: 0, sparks: 0 },
       parts: { cascadeWave: { off: true } },
     },
+    scoreboardFlash: {
+      about: 'Rows of amber scoreboard lamps flash upward to a red strip at the top.',
+      colors: ['#ffbd23', '#0a1528', '#ff431a', '#fffad6'],
+      speed: 1.5,
+      params: {
+        shelfRows: 5, tilesPerRow: 7, rowGap: 0.82, wallWidth: 4.3,
+        frontGlowSpeed: 0.84, tileWarmth: 1.45, motes: 0, sparks: 0,
+      },
+      parts: { tallowFlames: { off: true }, cascadeWave: { off: true }, horizonGlints: { off: true } },
+    },
   },
   source: 'cache-warm-cascade/tallow-stack-first-row',
   build(fx) {

@@ -254,6 +254,8 @@ export default defineEffect({
   id: 'light.cel-animation-backlight',
   title: 'Cel Animation Backlight',
   category: 'light',
+  kind: 'lightcast',
+  objects: ['frostedGlass', 'acetateStack'],
   source: 'cel-animation-backlight/acetate-stack-glow-through',
   use: 'A stack of clear painted acetate cel sheets rests over a lit frosted glass table as backlight climbs through each layer in turn. Place it on a studio desk, drafting prop or glowing arcane altar and stop it to click the lamp off.',
   find: {
@@ -352,6 +354,12 @@ export default defineEffect({
       speed: 0.65,
       params: { glowStrength: 0.45, sheetCount: 3, layerGap: 0.16, dust: 6 },
       parts: { celSpecks: { off: true } },
+    },
+    glassPulse: {
+      about: 'Turquoise light pulses through violet frosted glass and catches along the front edge.',
+      colors: ['#006c85', '#311072', '#51ffda'],
+      glow: 1.2,
+      params: { sheetCount: 2, layerGap: 0.12, sheetSkew: 0, glassTilt: 0.52, climbSpeed: 2, glowStrength: 0.88, dust: 0 },
     },
     compactPeg: {
       about: 'Small two-sheet key-frame check over a narrow tabletop lightbox with no studio dust.',

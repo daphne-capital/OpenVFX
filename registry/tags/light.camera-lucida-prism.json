@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.camera-lucida-prism",
   "src": {
-    "effects/light/camera-lucida-prism.ts": "e6b0a20362d477efe0892d31912c4718da2461bd625319d3548b27083b4a0399"
+    "effects/light/camera-lucida-prism.ts": "b13827a84ef67b8f507b13191e18550f213ea4fe06fb9bb46111217e47086652"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -128,6 +128,16 @@
           "slow cool beam",
           "bright paper pool",
           "compact night prism"
+        ]
+      },
+      "faintGlassRim": {
+        "e": [
+          "faint pulsing glass edge rim",
+          "subtle glass rim pulse",
+          "dim blue glass edge"
+        ],
+        "c": [
+          "soft prism edge glow"
         ]
       }
     },

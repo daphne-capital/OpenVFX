@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.bokeh-disc-night-city",
   "src": {
-    "effects/light/bokeh-disc-night-city.ts": "b5c3bbae5f43355cec9607b9fc844ec0b4b98ebed8a8005fd6aeeeef4000ab85"
+    "effects/light/bokeh-disc-night-city.ts": "64e979528cb972537815d25bdbda6e7a45febcba8837e09e6fbc08437a5cb2c1"
   },
   "kind": "glints",
   "kind2": "trail",
@@ -126,6 +126,17 @@
         ],
         "c": [
           "winter road at night"
+        ]
+      },
+      "windshieldHeadlights": {
+        "e": [
+          "blurred headlights on windshield",
+          "out of focus headlights",
+          "oncoming headlight bokeh"
+        ],
+        "c": [
+          "night driving through rain",
+          "wet windshield reflections"
         ]
       }
     },

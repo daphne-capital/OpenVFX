@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.bending-glow-line",
   "src": {
-    "effects/light/bending-glow-line.ts": "b0603c3db146278d5bc0344379c8a1c4901e9cf84ede065dcf975e921fccf4e0"
+    "effects/light/bending-glow-line.ts": "1610eeee8e928a9ce55877712771526f2a619ff28363e3aa40ed68fca4aa6819"
   },
   "kind": "trace",
   "kind2": null,
@@ -137,6 +137,17 @@
         "c": [
           "pale wake on water",
           "blue green river bend"
+        ]
+      },
+      "scrollSeal": {
+        "e": [
+          "pale light sealing scroll edge",
+          "golden scroll seam",
+          "ivory light sealing parchment"
+        ],
+        "c": [
+          "glowing page edge",
+          "thin gold sealing line"
         ]
       }
     },

@@ -1,0 +1,15 @@
+{
+  "id": "smoke.orange-backlit-cloud",
+  "author": "astra-build-2592",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/smoke/orange-backlit-cloud.ts": "13af7a19e5ecbb774f1f9b7aa7b02c4f2ad9e44ae3de9c7793ff1ca2249bd633",
+    "shapes/smoke-bank.ts": "498a6eca31a7fcab7793d8d506e544d1adb6aa0f56e29cd99a7c5f0cda9466a2"
+  },
+  "sheet": "5e1a352b65e382eed75ce0b3af4bd781bc3e332c122e5f3497db4cb0e7097b49",
+  "at": "2026-12-17T23:36:58.266Z",
+  "history": []
+}
