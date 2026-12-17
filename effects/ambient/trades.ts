@@ -200,6 +200,26 @@ export default defineEffect({
       about: 'Only the sparks and the bead: no plate, no seam and no blanket, to lay over a game\'s own bench.',
       parts: { plate: { off: true }, seam: { off: true }, blanket: { off: true } },
     },
+    coolingSeam: {
+      about: 'A white-hot gleam travels along a metal seam, leaving a cool silver line on the steel.',
+      colors: ['#ffb45c', '#384859', '#7892a6'],
+      scale: 1.5,
+      params: { plate: 3.4, runTime: 1.8, beadSize: 0.78 },
+      parts: {
+        blanket: { off: true }, spatter: { off: true }, specks: { off: true }, arc: { off: true },
+        plate: { size: 1.6, offset: [0, 0.1] },
+        seam: { size: 1.55 },
+        bead: {
+          offset: [0, -0.09],
+          colors: [
+            { at: 0, color: '#7892a6' },
+            { at: 0.3, color: '#dc6037' },
+            { at: 0.65, color: '#ffb45c' },
+            { at: 1, color: '#fffbe1' },
+          ],
+        },
+      },
+    },
     thermalAfterimage: {
       about: 'A glowing infrared heat-print along a weld seam that sweeps hot across the steel plate and lingers as a cooling thermal gradient.',
       colors: ['#ff5a0a', '#24186b', '#d41252'],

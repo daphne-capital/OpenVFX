@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "cosmic.crescent-orbit",
+  "search": {
+    "variants": {
+      "barkMark": {
+        "e": [
+          "tiny glowing crescent on bark",
+          "amber crescent trail marker"
+        ],
+        "c": [
+          "luminous tree rune",
+          "small moon sigil"
+        ]
+      }
+    }
+  }
+}

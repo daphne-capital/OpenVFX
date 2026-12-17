@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "water.muddy-wheel-tracks",
+  "search": {
+    "variants": {
+      "wetFloor": {
+        "e": [
+          "wheel tracks on wet floor",
+          "wet tire marks",
+          "damp tyre prints"
+        ],
+        "c": [
+          "wet floor",
+          "wheel tracks"
+        ]
+      }
+    }
+  }
+}

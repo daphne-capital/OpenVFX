@@ -440,6 +440,20 @@ export default defineEffect({
         tension: { brightness: 1.25 },
       },
     },
+    pouchDrawstring: {
+      about: 'A short flax drawstring for a cloth pouch pulls tight between two russet knots.',
+      colors: ['#ffe1a5', '#b87c43', '#b15332', '#f0ba75'],
+      speed: 0.72,
+      glow: 0,
+      shake: 0,
+      params: { length: 2.55, thickness: 0.145, slack: 0.96, vibration: 0.09, sparks: 0 },
+      parts: {
+        anchors: { size: 0.86, colors: ['#ad6547', '#803e29', '#b86342', '#df9863'] },
+        tension: { off: true },
+        popRings: { off: true },
+        beads: { off: true },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

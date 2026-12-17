@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.vibrato-heat-wobble",
   "src": {
-    "effects/ambient/vibrato-heat-wobble.ts": "2b73b9bb4cdaf426bef159254e101c37123b00bccb8cd22f64b08d68a800457c"
+    "effects/ambient/vibrato-heat-wobble.ts": "50c4ee9bdc897764e44501868327b8e66df95b81b0c65e0b2b76897f494f0f4a"
   },
   "kind": "shimmer",
   "kind2": "rings",
@@ -164,6 +164,18 @@
           "smoldering brown heat distortion",
           "dark undulating thermal ripples",
           "charred amber shimmer across beam"
+        ]
+      },
+      "gaspRing": {
+        "e": [
+          "heat haze ring from gasping",
+          "gasp breath ripple",
+          "hot breath ring",
+          "gasping heat shimmer"
+        ],
+        "c": [
+          "panting in heat",
+          "short puff of breath"
         ]
       }
     },

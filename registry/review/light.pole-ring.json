@@ -1,0 +1,15 @@
+{
+  "id": "light.pole-ring",
+  "author": "astra-build-1520",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/pole-ring.ts": "2f6cda02622bb5f66ea377dbe5de83df549a9fc83541d07bb41e813e5ccdca2b",
+    "shapes/pole-wave.ts": "2e8d3a6b8f6f26a591fbac0aa0f333024707919236f3839de2d97d73166e03aa"
+  },
+  "sheet": "04fcc9a44bee82063894b62fe3d04f084dfe1d8646b1d07fe2e9204a7118219f",
+  "at": "2026-12-17T16:51:02.150Z",
+  "history": []
+}

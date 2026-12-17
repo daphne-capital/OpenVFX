@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/sunrise-training-silhouette.ts": "ef775305790021798b9f54044f2910dff7d965072837358248c3452eadffbbd9",
+    "effects/ambient/sunrise-training-silhouette.ts": "48cac8c53249ed698260e587404b89000d0fee0e600d45f85863f8effb45dae0",
     "shapes/ambient-sunrise-training-silhouette.ts": "fc7d848a7fc12567b8cecbf07e3848da8dfd64f391fe0cc8dce7eb875bdaecc3"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 20,
@@ -39,6 +39,7 @@
       "mistyBlue",
       "briskWarmup",
       "stillSilhouette",
+      "rainbowDew",
       "greenDewHover"
     ],
     "variantReach": {
@@ -46,6 +47,7 @@
       "mistyBlue": 1.572,
       "briskWarmup": 1.572,
       "stillSilhouette": 1.572,
+      "rainbowDew": 1.854,
       "greenDewHover": 1.373
     },
     "closest": {

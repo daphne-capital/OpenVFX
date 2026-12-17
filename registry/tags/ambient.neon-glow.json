@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.neon-glow",
+  "search": {
+    "variants": {
+      "neonSign": {
+        "e": [
+          "neon sign",
+          "glowing arrow sign"
+        ],
+        "c": [
+          "illuminated direction marker"
+        ]
+      }
+    }
+  }
+}

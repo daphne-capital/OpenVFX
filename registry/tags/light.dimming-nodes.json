@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.dimming-nodes",
+  "search": {
+    "variants": {
+      "dawn": {
+        "e": [
+          "nodes dimming at dawn",
+          "relay lights fading at sunrise"
+        ],
+        "c": [
+          "daybreak network shutdown"
+        ]
+      }
+    }
+  }
+}

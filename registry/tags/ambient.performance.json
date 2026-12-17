@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.performance",
   "src": {
-    "effects/ambient/performance.ts": "a373b1d61fbd5ea7229448dde6661df840f03e5f977c311eb4130b5dec62f8d8"
+    "effects/ambient/performance.ts": "7d9f9be523525e931fdfe45ca7b8e10362f612cb13a6f7d5f5b599bb8b157593"
   },
   "kind": "spray",
   "kind2": "motes",
@@ -186,6 +186,17 @@
         "c": [
           "drifting paper",
           "fluttering pink confetti"
+        ]
+      },
+      "ticketStub": {
+        "e": [
+          "paper stub fluttering down aisle",
+          "falling ticket stub",
+          "single fluttering paper ticket"
+        ],
+        "c": [
+          "theater aisle",
+          "dropped admission ticket"
         ]
       }
     },

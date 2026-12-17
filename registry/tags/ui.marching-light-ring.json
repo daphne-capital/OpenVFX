@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "ui.marching-light-ring",
+  "search": {
+    "variants": {
+      "fillingLights": {
+        "e": [
+          "small lights filling ring",
+          "circular progress lights",
+          "clockwise filling light bulbs"
+        ],
+        "c": [
+          "charging indicator"
+        ]
+      }
+    }
+  }
+}

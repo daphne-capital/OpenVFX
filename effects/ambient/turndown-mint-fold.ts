@@ -324,6 +324,13 @@ export default defineEffect({
       params: { ringSpread: 2, ringGlow: 0.62, dustCount: 30, ringWidth: 1.4, echoDelay: 0.28, shimmerLobes: 4, glintCount: 8 },
       parts: { carpetSeam: { off: true }, wheelContact: { off: true } },
     },
+    torchlightRing: {
+      about: 'A ring of warm torchlight spreads across the ground as orange embers rise and fade.',
+      colors: ['#ff7415', '#a83e09', '#ffcd5b'],
+      glow: 1.35,
+      params: { ringSpread: 2.1, ringGlow: 1.65, ringWidth: 1.05, shimmerLobes: 5, dustCount: 18 },
+      parts: { carpetSeam: { off: true }, wheelContact: { off: true }, echoRing: { off: true }, brassGlints: { off: true } },
+    },
     softLightCircle: {
       about: 'A clean expanding soft light circle that blooms smoothly outward with a gentle luminous halo and fades away.',
       colors: ['#ffe29c', '#dfb86b', '#fff9e8'],

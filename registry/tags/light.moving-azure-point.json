@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.moving-azure-point",
+  "search": {
+    "variants": {
+      "winking": {
+        "e": [
+          "moving light points winking",
+          "drifting lights blinking independently"
+        ],
+        "c": [
+          "twinkling blue motes"
+        ]
+      }
+    }
+  }
+}

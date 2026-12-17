@@ -1,0 +1,15 @@
+{
+  "id": "ui.marching-light-ring",
+  "author": "astra-build-1499",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ui/marching-light-ring.ts": "405dbbb35f7917953ecab648cabc12474cb0383645869330f3f12e0fb31347bc",
+    "shapes/marching-light-ring.ts": "057600c9f91ebd31be72c339329886a46fc8efc977a0f47a4775ff92bb921b3a"
+  },
+  "sheet": "2bfa5f4be917bded8b75c9713976c0d805d86cfab97bdc9e818c8e7a5a05d142",
+  "at": "2026-12-17T16:43:40.185Z",
+  "history": []
+}

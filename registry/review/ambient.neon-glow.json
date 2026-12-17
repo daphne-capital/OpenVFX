@@ -1,0 +1,15 @@
+{
+  "id": "ambient.neon-glow",
+  "author": "astra-build-1545",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/neon-glow.ts": "f592ff4a3000e42d2cc01e62bc62210f8447dfca03e5ed06bc880db08adc4879",
+    "shapes/neon-bend.ts": "1e986551d775e5fb132e4d62fd97bc171ff50e4b627b4f5dd3dfb78a573aa1eb"
+  },
+  "sheet": "dec433346731d5ae4c26ea88b5cd609aced56a62c149298057b93f44c33c2d3f",
+  "at": "2026-12-17T17:06:18.749Z",
+  "history": []
+}

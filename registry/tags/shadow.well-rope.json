@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "shadow.well-rope",
+  "search": {
+    "variants": {
+      "slideOff": {
+        "e": [
+          "dark shadow sliding off rope",
+          "shadow peeling away from cord"
+        ],
+        "c": [
+          "moving light over hanging rope"
+        ]
+      }
+    }
+  }
+}

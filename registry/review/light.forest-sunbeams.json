@@ -1,0 +1,15 @@
+{
+  "id": "light.forest-sunbeams",
+  "author": "astra-build-1556",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/forest-sunbeams.ts": "27383dd5e29eedae6355eeb47656de26291bd343946f4b6fe9d71080e04be95f",
+    "shapes/forest-sunbeams.ts": "dbb0efc844c98e236d1890585511fd55a1ef69132d172d6057a57d950388b123"
+  },
+  "sheet": "cc8b90d45663a6b26780eef2992f25a4e82ebe668a89452423c920e3a18c87dd",
+  "at": "2026-12-17T17:07:39.653Z",
+  "history": []
+}

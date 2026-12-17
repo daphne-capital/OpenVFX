@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/sweets.ts": "c22ce4a27803259b5d7c455dfa1ae94a41abe8da24bca85f663a36ab28078b3f",
+    "effects/ambient/sweets.ts": "07a67b5196bde76367c83a20f471b3e83028f89d980d1444f9b295a9b0e990dd",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [
     "disc-hole-zero"
   ],
@@ -41,14 +41,16 @@
       "chewy",
       "glass",
       "berry",
-      "moltenGlass"
+      "moltenGlass",
+      "coolingGlass"
     ],
     "variantReach": {
       "mint": 2.945,
       "chewy": 2.345,
       "glass": 3.745,
       "berry": 2.091,
-      "moltenGlass": 3.05
+      "moltenGlass": 3.05,
+      "coolingGlass": 2.409
     },
     "closest": {
       "id": "tech.packet-convoy-lanes",

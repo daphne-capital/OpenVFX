@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.forest-sunbeams",
+  "search": {
+    "variants": {
+      "whiteToOrange": {
+        "e": [
+          "sunbeam shifting white to orange",
+          "daylight warming to tangerine"
+        ],
+        "c": [
+          "sunset through forest leaves"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ui.orange-bar-refill-sweep",
+  "search": {
+    "variants": {
+      "palePatch": {
+        "e": [
+          "soft pale patch refilling bar",
+          "gentle meter refill glow"
+        ],
+        "c": [
+          "pale energy bar recharge"
+        ]
+      }
+    }
+  }
+}

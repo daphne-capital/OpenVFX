@@ -173,7 +173,10 @@
           "low blue mist over cobbles",
           "blue mist over cobbles",
           "low blue cobble mist",
-          "blue fog over cobblestones"
+          "blue fog over cobblestones",
+          "ground mist over pavement",
+          "low fog over paving stones",
+          "mist on cobbled pavement"
         ],
         "c": [
           "dusk blue stone yard mist",

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.metal-latch-flash",
+  "search": {
+    "variants": {
+      "brightSnap": {
+        "e": [
+          "brief bright metal latch flash",
+          "silver bolt flashes shut"
+        ],
+        "c": [
+          "quick door catch glint"
+        ]
+      }
+    }
+  }
+}

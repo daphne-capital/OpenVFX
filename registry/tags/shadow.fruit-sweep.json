@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "shadow.fruit-sweep",
+  "search": {
+    "variants": {
+      "flatSheet": {
+        "e": [
+          "moving shadows across flat sheet",
+          "shade sliding across paper"
+        ],
+        "c": [
+          "diagonal window shadows"
+        ]
+      },
+      "darkBar": {
+        "e": [
+          "moving dark shadow bar",
+          "sliding vertical shadow strip"
+        ],
+        "c": [
+          "passing band of shade"
+        ]
+      }
+    }
+  }
+}

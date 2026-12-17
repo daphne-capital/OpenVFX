@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "impact.metal-coil-settle",
+  "search": {
+    "variants": {
+      "bouncingRing": {
+        "e": [
+          "bouncing metal ring settling",
+          "steel hoop bouncing flat"
+        ],
+        "c": [
+          "ring wobbling to rest"
+        ]
+      }
+    }
+  }
+}

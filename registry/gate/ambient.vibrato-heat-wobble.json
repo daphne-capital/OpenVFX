@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/vibrato-heat-wobble.ts": "2b73b9bb4cdaf426bef159254e101c37123b00bccb8cd22f64b08d68a800457c",
+    "effects/ambient/vibrato-heat-wobble.ts": "50c4ee9bdc897764e44501868327b8e66df95b81b0c65e0b2b76897f494f0f4a",
     "shapes/ambient-vibrato-heat-wobble.ts": "0e898f581b89f65b59db8e7a8e283b288e35dd3ddc99ce2f24aa739f8e6b3690",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 40,
@@ -45,6 +45,7 @@
       "sonicHaze",
       "reedWhisper",
       "coalHeat",
+      "gaspRing",
       "darkHeatRipples"
     ],
     "variantReach": {
@@ -54,6 +55,7 @@
       "sonicHaze": 2.786,
       "reedWhisper": 1.925,
       "coalHeat": 1.996,
+      "gaspRing": 1.357,
       "darkHeatRipples": 2.179
     },
     "closest": {

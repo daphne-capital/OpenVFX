@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/tissue-box-flutter.ts": "fb36ad105a192dc7413cf23a29e6dca4c20a8ed68bfde38fc79d1bd27983fca0",
+    "effects/ambient/tissue-box-flutter.ts": "48db15d06ada3043c5626c4bf4a43ca88e1ec0c432165542605de4b82bb27cdf",
     "shapes/ambient-tissue-box-flutter.ts": "39aa30d9423d0c64297cb1f61c24980547419e72b69978c02e6f5866411bd661"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 18,
@@ -42,6 +42,7 @@
       "stillMini",
       "closingBoxShadow",
       "paperSheetBreeze",
+      "warmPaperPatch",
       "whitePaperRibbon"
     ],
     "variantReach": {
@@ -51,6 +52,7 @@
       "stillMini": 1.117,
       "closingBoxShadow": 2.331,
       "paperSheetBreeze": 2.107,
+      "warmPaperPatch": 2.868,
       "whitePaperRibbon": 3.603
     },
     "closest": {

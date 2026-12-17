@@ -1,0 +1,15 @@
+{
+  "id": "light.dimming-nodes",
+  "author": "astra-build-1549",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/dimming-nodes.ts": "83fce1189509ee36d37cea43928ab2c8e521f9ffab3c0f33b43dfaa6c198fcae",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "59727310730d7263f287a155fec95c583d1a2a021dd4df4b65593f4a2965a869",
+  "at": "2026-12-17T17:08:05.389Z",
+  "history": []
+}

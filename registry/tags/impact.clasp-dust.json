@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "impact.clasp-dust",
+  "search": {
+    "variants": {
+      "metalBin": {
+        "e": [
+          "metal bin puffing dust",
+          "dusty bin lid closing"
+        ],
+        "c": [
+          "trash can dust cloud"
+        ]
+      }
+    }
+  }
+}

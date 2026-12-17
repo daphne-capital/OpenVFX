@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.tightened-cord-beads",
   "src": {
-    "effects/ambient/tightened-cord-beads.ts": "ffa230e128a96e69764c6ba565ced9f18a314f3efef48e7a8ad8f9519616da86"
+    "effects/ambient/tightened-cord-beads.ts": "83759241f6f295aaba3b27467a7714aec632cd59a6f80b89d6d6482d415fdb8c"
   },
   "kind": "cord",
   "kind2": null,
@@ -215,6 +215,17 @@
         "c": [
           "breaking wave crest",
           "sea spray"
+        ]
+      },
+      "pouchDrawstring": {
+        "e": [
+          "cloth pouch cord pulling tight",
+          "pouch drawstring tightening",
+          "braided drawstring pulled taut"
+        ],
+        "c": [
+          "cinch a coin purse",
+          "tighten a bag cord"
         ]
       }
     },

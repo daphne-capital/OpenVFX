@@ -1,0 +1,15 @@
+{
+  "id": "tech.gear-flash",
+  "author": "astra-build-1555",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/gear-flash.ts": "229b8f5928d8c94e3860d6ee2ef94054fd626c2b35d58d2835c2aca9df81a7cf",
+    "shapes/gear-flash.ts": "e790dba8c28fd553648b0e83e34d869c298d481e41037c6bfb580f487caf6a77"
+  },
+  "sheet": "6ec33ec63678419641173b3e6d607008d127e725a994276a5ae495aaead96720",
+  "at": "2026-12-17T17:08:41.613Z",
+  "history": []
+}

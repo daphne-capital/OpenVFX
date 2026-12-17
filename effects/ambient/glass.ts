@@ -119,6 +119,13 @@ export default defineEffect({
       params: { gatherSize: 1.05, sag: 0.65, dripSpeed: 0.8, glowLevel: 0.4, embers: 3, drips: 0, swirl: 0.35 },
       glow: 0.35, speed: 0.85,
     },
+    fadingGlow: {
+      about: 'A bead of hot glass cools from pale gold to deep red as its amber glow fades.',
+      colors: ['#58130c', '#ef641b', '#a72c12', '#ffe496'],
+      parts: { pipe: { off: true }, furnace: { off: true }, haze: { size: 1.45 } },
+      params: { gatherSize: 1.25, sag: 0.3, dripSpeed: 0.5, glowLevel: 0.4, embers: 0, drips: 0, swirl: 0, spin: 0.5 },
+      speed: 0.7, volume: 0,
+    },
   },
   build(fx) {
     const S = 1.3 * fx.p.gatherSize;

@@ -61,6 +61,12 @@ export default defineEffect({
       params: { folds: 1, pullLength: 5, thickness: 0.72, thread: 0.08, sag: 0.35, hold: 0.28, sheen: 1.8, crumbs: 0, gloves: 0.6 },
       parts: { hands: { colors: ['#4a1c10', '#e03c00', '#ffd866'] }, glints: { off: true } },
     },
+    coolingGlass: {
+      about: 'Molten glass stretches into a fine strand that darkens as the last bright streak of heat passes along it.',
+      colors: ['#ff5718', '#457a91', '#ffba59', '#fff2bd'], speed: 0.65, glow: 1.25,
+      params: { folds: 1, pullLength: 4.8, thickness: 0.8, thread: 0.08, sag: 0.7, hold: 0.3, sheen: 2, crumbs: 0 },
+      parts: { hands: { off: true }, glints: { off: true }, glow: { off: true } },
+    },
   },
   source: 'sweets/golden-taffy-pull',
   build(fx) {

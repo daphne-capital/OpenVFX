@@ -385,6 +385,19 @@ export default defineEffect({
         paperWhisper: { offset: [0, -0.22] },
       },
     },
+    warmPaperPatch: {
+      about: 'A kraft paper flap lifts to reveal a small honey-colored paper patch beneath it.',
+      colors: ['#ffca88', '#d68951', '#ffbc58', '#ffedb5'],
+      glow: 0.12,
+      scale: 1.5,
+      params: { boxWidth: 1.76, flapAngle: 0.75, hingeSoftness: 1.35, sheetHeight: 0.48, sheetFlutter: 0.25, shadowDepth: 1.08, lintCount: 0 },
+      parts: {
+        boxBody: { off: true },
+        hingeCrease: { off: true },
+        paperWhisper: { off: true },
+        topSheet: { offset: [-0.34, -0.14], stretch: [0.81, 1.08] },
+      },
+    },
     whitePaperRibbon: {
       about: 'A slender white paper ribbon fluttering in a breeze with soft curling air trails and no box.',
       colors: ['#f2f2f4', '#c8c8ce', '#ffffff', '#ffffff'],

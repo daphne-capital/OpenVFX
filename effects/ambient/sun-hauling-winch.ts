@@ -424,6 +424,8 @@ export default defineEffect({
   id: 'ambient.sun-hauling-winch',
   title: 'Sun Hauling Winch',
   category: 'ambient',
+  kind: 'sky',
+  objects: ['capstanWinch', 'pulleyBlock', 'haulRope'],
   source: 'sun-hauling-winch/capstan-bar-crew-heave',
   use: 'A whimsical dawn crew leans into wooden capstan bars to wind a taut hemp line over a snatch block, hoisting a heavy glowing sun orb higher over a mountain ridge until settled on stop.',
   find: {
@@ -514,6 +516,19 @@ export default defineEffect({
       colors: ['#9ce6ff', '#27466e', '#e3fbff'],
       speed: 0.82,
       params: { crewCount: 2, ropeTension: 1.65, sunGlow: 0.55, ropeDust: 26, sunSparks: 0 },
+    },
+    ironCounterweight: {
+      about: 'A brass pulley turns slowly as a winch balances a broad iron weight on a taut cable.',
+      colors: ['#e4a047', '#61778b', '#ffe2a2'],
+      speed: 0.7,
+      glow: 0,
+      params: { crewCount: 4, heaveRate: 1, sunHeight: 0.1, sunGlow: 0.3, winchScale: 1.24, ropeTension: 1.55, ropeDust: 0, sunSparks: 0 },
+      parts: {
+        pulleyBlock: { size: 1.29 },
+        capstanWinch: { size: 0.84 },
+        haulRope: { colors: ['#adbcc4', '#b8cbd5', '#879bab'] },
+        risingSun: { colors: ['#536675', '#718595', '#405362'], size: 0.94, stretch: [0.59, 1.12] },
+      },
     },
     silentHoist: {
       about: 'Calm twilight hold: compact paused capstan keeping a serene violet-rose sun poised mid-ridge with glints and no dust.',

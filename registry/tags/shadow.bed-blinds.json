@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "shadow.bed-blinds",
+  "search": {
+    "variants": {
+      "bookshelves": {
+        "e": [
+          "moving shadow across bookshelves",
+          "shade sweeping over books"
+        ],
+        "c": [
+          "library bookcase shadow"
+        ]
+      }
+    }
+  }
+}

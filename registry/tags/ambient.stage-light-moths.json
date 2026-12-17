@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.stage-light-moths",
+  "search": {
+    "variants": {
+      "blackout": {
+        "e": [
+          "stage lights dropping dark",
+          "theater spotlight blackout"
+        ],
+        "c": [
+          "stage lights going out"
+        ]
+      }
+    }
+  }
+}

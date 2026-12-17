@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "weather.snow-streamers",
+  "search": {
+    "variants": {
+      "snowSlide": {
+        "e": [
+          "white snow streamers sliding down",
+          "sliding snow ribbons"
+        ],
+        "c": [
+          "snow sliding downhill"
+        ]
+      }
+    }
+  }
+}

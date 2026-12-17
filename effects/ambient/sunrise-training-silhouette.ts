@@ -336,6 +336,22 @@ export default defineEffect({
       params: { foldDepth: 0.55, dewCount: 7, glintSize: 0.75, sunSize: 1.15 },
       parts: { spineRibbon: { off: true } },
     },
+    rainbowDew: {
+      about: 'Rainbow glints shimmer on dewy grass beneath a golden sunrise.',
+      colors: ['#ffc75c', '#163e39', '#ff7548', '#fff8dc'],
+      speed: 0.8,
+      gravity: 0.14,
+      glow: 0.46,
+      scale: 1.22,
+      density: 1.36,
+      params: { sunSize: 1.04, rimGlow: 0.85, dewCount: 29, rollSpeed: 0.45, glintSize: 1.45 },
+      parts: {
+        practitioner: { off: true },
+        spineRibbon: { off: true },
+        dewLift: { colors: ['#7926ff', '#009aff', '#10e8ad', '#fff323'], offset: [-0.1, -0.17] },
+        dewSettle: { colors: ['#ff8420', '#c21aff', '#ff2845', '#ff39af'], offset: [0.12, -0.7], size: 1.12 },
+      },
+    },
     greenDewHover: {
       about: 'Luminous green dew sparks and emerald motes hovering gently across midair on their own.',
       colors: ['#18c948', '#0c6e32', '#64e854', '#b8ffc4'],

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.overhead-lamp",
+  "search": {
+    "variants": {
+      "brightBloom": {
+        "e": [
+          "bright overhead lamp bloom",
+          "steady glowing ceiling light"
+        ],
+        "c": [
+          "warm pendant light halo"
+        ]
+      }
+    }
+  }
+}

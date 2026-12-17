@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.street-spectrum",
   "src": {
-    "effects/ambient/street-spectrum.ts": "998e83c92de3769d15d0aa79396b1184ccc6457af773f25b45c6049d916512df"
+    "effects/ambient/street-spectrum.ts": "90f97ce59981f1c1c25fe99c181a9942bed51fb1cc5ebc3bbdf6271c04643375"
   },
   "kind": "sweep",
   "kind2": null,
@@ -125,6 +125,17 @@
           "golden glare across street",
           "bright heat glare down street",
           "blinding noon street wash"
+        ]
+      },
+      "tighteningBands": {
+        "e": [
+          "wavy light bands tighten across",
+          "rippling bands draw together",
+          "contracting waves of light"
+        ],
+        "c": [
+          "turquoise and violet stripes",
+          "closely spaced glowing waves"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.sinking-cloud",
   "src": {
-    "effects/ambient/sinking-cloud.ts": "a6b1848205f067680673ab415dd2249dbc09949a62dd72d30bdca8877cd93761"
+    "effects/ambient/sinking-cloud.ts": "037bf2c8d7ebd9df4e27248dfd1a08d43dbab9f6d0bfed2be0df14f2b3815275"
   },
   "kind": "vapour",
   "kind2": "motes",
@@ -124,6 +124,17 @@
         "c": [
           "wall of grey mist",
           "fog pouring down"
+        ]
+      },
+      "gildedFlecks": {
+        "e": [
+          "gilded flecks drifting down",
+          "falling gold leaf",
+          "drifting gold flakes"
+        ],
+        "c": [
+          "golden dust",
+          "amber glints"
         ]
       }
     },

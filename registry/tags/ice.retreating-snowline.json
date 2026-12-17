@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ice.retreating-snowline",
+  "search": {
+    "variants": {
+      "warmLights": {
+        "e": [
+          "moving line of warm lights",
+          "rising row of golden lights"
+        ],
+        "c": [
+          "amber glints in a row"
+        ]
+      }
+    }
+  }
+}

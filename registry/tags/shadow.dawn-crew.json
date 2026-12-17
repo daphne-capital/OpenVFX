@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "shadow.dawn-crew",
+  "search": {
+    "variants": {
+      "leafBed": {
+        "e": [
+          "long shadow shortening on leaves",
+          "receding shadow over foliage"
+        ],
+        "c": [
+          "sunrise on leaf litter"
+        ]
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.runway-heat-mirage",
   "src": {
-    "effects/ambient/runway-heat-mirage.ts": "630fc70b22cac6ff28eb0a9a8c9d8c0f3edbd50ea352479d41a37a2495380023"
+    "effects/ambient/runway-heat-mirage.ts": "8f7f13b714a50f88676ed225533f78413e6de9871521b67d6b157a35815c0fe7"
   },
   "kind": "shimmer",
   "kind2": "reflect",
@@ -143,6 +143,17 @@
         "c": [
           "hot asphalt",
           "sun baked racing strip"
+        ]
+      },
+      "warmSpray": {
+        "e": [
+          "warm water spray heat haze",
+          "heated water spray",
+          "heat shimmer over spray"
+        ],
+        "c": [
+          "steaming fountain",
+          "hot spring mist"
         ]
       }
     },

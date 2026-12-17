@@ -342,6 +342,20 @@ export default defineEffect({
         motes: { off: true },
       },
     },
+    gildedFlecks: {
+      about: 'Bright flecks of gold leaf drift down among tiny glints of amber dust.',
+      colors: ['#f19d16', '#a8580d', '#ffda58', '#fff3b0'],
+      glow: 1.05,
+      speed: 0.72,
+      params: { density: 1.28, area: 5.6, height: 5.6, sink: 0.96, sway: 1.1, grains: 2.5, rise: -0.12 },
+      parts: {
+        veil: { off: true },
+        clouds: { size: 0.23, colors: ['#ffc536', '#cb7812', '#ffeaa1'] },
+        wisps: { off: true },
+        motes: { size: 0.68, colors: ['#ffc12b', '#b86a0b', '#ffe999'] },
+        grains: { size: 1.46 },
+      },
+    },
     sandStreaks: {
       about: 'Vertical curtains of golden sand streaks and fine grit falling straight down from a dusty desert cloud base.',
       colors: ['#d4a162', '#734d27', '#f5d48e', '#fff4d6'],

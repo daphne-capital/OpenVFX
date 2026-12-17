@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.philippines",
   "src": {
-    "effects/ambient/philippines.ts": "7de36ab977ef590d46ed7cc8fc42d7e3ae45476f78211094cd658d3e31f3d4f1"
+    "effects/ambient/philippines.ts": "a8769a34fc6ce49be025e1d1c8fda3baf9786521078a4e30116f3484635e9262"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -186,6 +186,17 @@
         "c": [
           "gold flower",
           "ornamental sunburst"
+        ]
+      },
+      "rustEmbers": {
+        "e": [
+          "rust lantern beam embers",
+          "rust red lantern sparks",
+          "lantern beams with rising embers"
+        ],
+        "c": [
+          "amber light rays",
+          "hanging star lantern"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.turndown-mint-fold",
   "src": {
-    "effects/ambient/turndown-mint-fold.ts": "c2e20228cbcee7a9a571ebd5a9c1465436135f799ff9848b050c25250cb0cfdc"
+    "effects/ambient/turndown-mint-fold.ts": "dfdbadedde28633e2febdb0a1ffc3a43620ba61d148f0f8c89f546dd561f6be9"
   },
   "kind": "rings",
   "kind2": null,
@@ -164,6 +164,16 @@
           "soft luminous ripple",
           "warm light pulse ring",
           "gentle radial light"
+        ]
+      },
+      "torchlightRing": {
+        "e": [
+          "expanding ring of warm torchlight",
+          "spreading torchlight circle",
+          "amber ring with embers"
+        ],
+        "c": [
+          "torch lights the ground"
         ]
       }
     },

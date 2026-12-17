@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "nature.owl-head-turn",
+  "search": {
+    "variants": {
+      "bowingInTurn": {
+        "e": [
+          "birds bowing in turn",
+          "owls nod in sequence"
+        ],
+        "c": [
+          "owl curtain call"
+        ]
+      }
+    }
+  }
+}

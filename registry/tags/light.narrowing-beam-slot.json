@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "light.narrowing-beam-slot",
+  "search": {
+    "variants": {
+      "stoneHit": {
+        "e": [
+          "narrow beam hitting stone",
+          "thin light beam on rock",
+          "sunbeam striking stone slab"
+        ],
+        "c": [
+          "altar light"
+        ]
+      }
+    }
+  }
+}

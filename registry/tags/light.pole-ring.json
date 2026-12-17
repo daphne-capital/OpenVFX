@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.pole-ring",
+  "search": {
+    "variants": {
+      "tanDust": {
+        "e": [
+          "tan dust ring around pole",
+          "dust ripple around post"
+        ],
+        "c": [
+          "sand shockwave around pole"
+        ]
+      }
+    }
+  }
+}
