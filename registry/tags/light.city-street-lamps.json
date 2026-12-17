@@ -25,6 +25,35 @@
   "note": "light pools, cones, halos and motes remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "streetlights fade and brighten",
+        "row of breathing streetlights",
+        "pulsating sidewalk lamp posts",
+        "streetlight row dimming loop",
+        "lampposts glowing in sequence",
+        "city lamps alternating brightness"
+      ],
+      "c": [
+        "glowing roadside lamps",
+        "pools of street light",
+        "streetlight halo loop",
+        "lamps along pavement",
+        "urban lamp post lights",
+        "night street illumination",
+        "lamplight on sidewalk",
+        "lights dim in waves"
+      ],
+      "l": [
+        "city at night",
+        "evening boulevard",
+        "urban ambience",
+        "quiet street scene",
+        "nighttime environment",
+        "street lighting",
+        "town background"
+      ]
+    },
     "variants": {
       "twoPulsing": {
         "e": [
@@ -37,7 +66,50 @@
           "pair of glowing streetlamps",
           "pulsing warm street lights"
         ]
+      },
+      "sodiumDusk": {
+        "e": [
+          "five orange boulevard lamps",
+          "sodium streetlights at dusk"
+        ],
+        "c": [
+          "overlapping amber light pools",
+          "orange avenue lighting"
+        ]
+      },
+      "coolFog": {
+        "e": [
+          "blue white foggy streetlights",
+          "three misty led lamps"
+        ],
+        "c": [
+          "cool night lamp halos",
+          "street lamps through haze"
+        ]
+      },
+      "alleyPair": {
+        "e": [
+          "pink violet alley lamps",
+          "two narrow alley lights"
+        ],
+        "c": [
+          "dim rose light pair",
+          "slow purple alley glow"
+        ]
+      },
+      "neonRain": {
+        "e": [
+          "cyan green cascading streetlights",
+          "four emerald avenue lamps"
+        ],
+        "c": [
+          "neon streetlight wave",
+          "teal lamps pulse sequentially"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T05:35:34.956Z",
+    "src": "2121986b3f1a96b079b44a93c6dd93427d766639d577f56a6a222d088cee3bc0"
   }
 }

@@ -24,6 +24,35 @@
   "note": "no object; fog veil, wisps and puffs",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "curling mist trail fades",
+        "fog wake dissolving away",
+        "drifting vapor path disappears",
+        "misty trail after vanishing",
+        "wispy fog trail disperses",
+        "fading curling vapor wake"
+      ],
+      "c": [
+        "thin cloud drifting away",
+        "disappearing mist wisp",
+        "smoky trail fades",
+        "curling haze dispersal",
+        "evaporating cloud strip",
+        "ghostly vapor wake",
+        "fading mist ribbon",
+        "wind disperses fog"
+      ],
+      "l": [
+        "character disappearance",
+        "ghostly movement",
+        "stealth escape",
+        "misty magic",
+        "ethereal atmosphere",
+        "vanishing act",
+        "spectral trail"
+      ]
+    },
     "variants": {
       "dotGrid": {
         "e": [
@@ -33,7 +62,30 @@
         "c": [
           "dissolve a digital display"
         ]
+      },
+      "seaBreeze": {
+        "e": [
+          "sea spray strand blows away",
+          "thin windblown ocean mist"
+        ],
+        "c": [
+          "quick coastal spray",
+          "breeze carries sea vapor"
+        ]
+      },
+      "bog": {
+        "e": [
+          "pale green swamp fog bank",
+          "slow bog mist trail"
+        ],
+        "c": [
+          "lingering marsh haze",
+          "green swamp vapor"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T05:35:34.956Z",
+    "src": "c155d98d5a078e3c16a21248705ece7d23737b6c104f0df798c813de2afa37af"
   }
 }

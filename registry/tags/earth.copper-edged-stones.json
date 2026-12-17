@@ -27,6 +27,35 @@
   "note": "copper rim glow, edge arcs and sparks remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "dark rocks copper rims",
+        "copper outlined stone cluster",
+        "metal edged black stones",
+        "glinting edges on rocks",
+        "copper bevel stone facets",
+        "glowing rims on dark stones"
+      ],
+      "c": [
+        "faceted stones with sparks",
+        "outlined masonry blocks",
+        "metallic rock highlights",
+        "glowing stone edges",
+        "dark stone fragments",
+        "stone rim glints",
+        "chiseled stone glow",
+        "polished mineral edges"
+      ],
+      "l": [
+        "ancient masonry",
+        "forge relic",
+        "temple stones",
+        "earth magic",
+        "mineral cluster",
+        "enchanted rock",
+        "underground chamber"
+      ]
+    },
     "variants": {
       "spinningHot": {
         "e": [
@@ -47,7 +76,30 @@
           "dark masonry chamber fading outward",
           "recessed stone walls dimming"
         ]
+      },
+      "verdigrisPatina": {
+        "e": [
+          "teal patina edged stones",
+          "verdigris temple stone rims"
+        ],
+        "c": [
+          "oxidized stone highlights",
+          "weathered teal masonry"
+        ]
+      },
+      "forgeBrand": {
+        "e": [
+          "copper bevel basalt slabs",
+          "two forged stone slabs"
+        ],
+        "c": [
+          "hammered copper stone edges",
+          "sparking heavy masonry"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T05:35:34.956Z",
+    "src": "615e3a29ba5737dc65ffc011ba1631e57c0beb89dbf26eeb97082c80a5aa01cd"
   }
 }

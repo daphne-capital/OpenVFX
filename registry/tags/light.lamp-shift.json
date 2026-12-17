@@ -27,6 +27,35 @@
   "note": "colour-shifting light rays remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "blue indicator turns amber",
+        "lamp changes blue to yellow",
+        "blue warning beacon turns orange",
+        "color changing status lamp",
+        "indicator bulb changes hue",
+        "blue amber signal transition"
+      ],
+      "c": [
+        "changing indicator light",
+        "glowing signal dome",
+        "status beacon update",
+        "lamp color transition",
+        "light bulb state change",
+        "signal light glow",
+        "indicator rays",
+        "animated control lamp"
+      ],
+      "l": [
+        "interface status change",
+        "machine state signal",
+        "dashboard indicator",
+        "system notification",
+        "electronic panel light",
+        "warning indicator",
+        "device feedback"
+      ]
+    },
     "variants": {
       "whiteToAmber": {
         "e": [
@@ -55,6 +84,9 @@
           "alarm indicator"
         ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T05:35:34.956Z",
+    "src": "007ad9ad70b5b165f79141c126cfcdd41316ff01237f622bbad8ad47cc094bac"
   }
 }
