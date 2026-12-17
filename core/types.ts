@@ -721,7 +721,10 @@ export interface Styling {
   lift?: number;
   /** Position jitter of particles, 0 to 1, in place of the element's. */
   jitter?: number;
-  /** Changes to named parts: { ring: { colors: '#ffffff' }, sparks: { off: true } }. An effect's `info` lists its parts. */
+  /**
+   * Change parts by name or by role: { '@cue': { off: true }, ring: { colors: '#ffffff' } }. A name wins over
+   * @physical, @light, @cue or @ornament in the same style. A part without a role only responds to its name.
+   */
   parts?: Readonly<Record<string, PartStyle>>;
   /**
    * false: leave out the effect's object parts (EffectDef.objects), the thing it happens to, so a game that draws its

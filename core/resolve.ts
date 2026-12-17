@@ -99,6 +99,24 @@ export function resolveStyle(def: EffectDef, styles: readonly (Styling | undefin
   while (at >= 0 && list[at]?.vary === undefined) at -= 1;
   const take = at >= 0 ? varyOf(list[at]?.vary) : null;
   if (take) list.splice(at, 0, { params: varied(def, take.seed, take.amount, mergeStyles(list.slice(0, at)).params) });
+  // Expand within each style, before the ordinary part-by-part merge. An explicit name replaces the role's
+  // whole PartStyle here, independent of key order. Never change a shared style, binding or variant in place.
+  if (def.roles) {
+    for (const [i, style] of list.entries()) {
+      const parts = style?.parts;
+      if (!parts || typeof parts !== 'object' || !Object.keys(parts).some((key) => key.startsWith('@'))) continue;
+      const expanded: Record<string, PartStyle> = { ...parts };
+      for (const [name, role] of Object.entries(def.roles)) {
+        const key = `@${role}`;
+        if (Object.hasOwn(parts, key) && !Object.hasOwn(parts, name)) {
+          const part = parts[key];
+          if (part) expanded[name] = part;
+        }
+        delete expanded[key];
+      }
+      list[i] = { ...style, parts: expanded };
+    }
+  }
   // Styling.objects: false leaves out the effect's object parts, laid over everything so no part style brings one back.
   const off = objectsOff(def, list);
   if (off) list.push(off);
