@@ -362,8 +362,8 @@ export function mountOpenGames2D(stage: Stage2DLike, options: OpenGamesOptions):
   const pan = (x: number, y: number): number =>
     lastViewProj[15] === 0 ? 0 : Math.max(-1, Math.min(1, (lastViewProj[0] ?? 0) * x + (lastViewProj[4] ?? 0) * y + (lastViewProj[12] ?? 0))) * 0.7;
   const bridge = createOpenGamesBridge(options, (o) => warmAdded(createVfx({ ...o, yDown: true, sceneImage: true }),
-    (added) => renderer.warm(warmList({ ...options, effects: added, sceneImage: true }, options.warm))), pan);
-  const warmed = renderer.warm(warmList({ ...options, sceneImage: true }, options.warm));
+    (added) => renderer.warm(warmList({ ...o, effects: added, sceneImage: true }, options.warm))), pan);
+  const warmed = renderer.warm(warmList(bridge.vfx.options, options.warm));
   return {
     get vfx() { return bridge.vfx; },
     play: bridge.play,

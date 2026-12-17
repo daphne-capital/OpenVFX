@@ -58,8 +58,8 @@ export function mountOpenGamesCanvas(stage: StageCanvas2DLike, options: OpenGame
   const viewProj = new Float32Array(16);
   const pan = (x: number, y: number): number => Math.max(-1, Math.min(1, (2 * stage.worldToScreen(x, y).x) / Math.max(1, stage.width) - 1)) * 0.7;
   const bridge = createOpenGamesBridge(options, (o) => warmAdded(createVfx({ ...o, yDown: true, sceneImage: true }),
-    (added) => renderer.warm(warmList({ ...options, effects: added, sceneImage: true }, options.warm))), pan);
-  const warmed = renderer.warm(warmList({ ...options, sceneImage: true }, options.warm));
+    (added) => renderer.warm(warmList({ ...o, effects: added, sceneImage: true }, options.warm))), pan);
+  const warmed = renderer.warm(warmList(bridge.vfx.options, options.warm));
 
   /** World to clip space, read from the stage's own projection: it is affine, so three points give all of it. */
   const camera = (cssW: number, cssH: number): Float32Array => {
