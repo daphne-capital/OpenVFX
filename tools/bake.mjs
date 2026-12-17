@@ -952,7 +952,7 @@ export async function bakeOne(page, given, o) {
     sections,
     frames: sheetFrames,
     events,
-    omitted: omittedOf(plan),
+    omitted: omittedOf(plan, o.lights),
     notes: [
       ...plan.notes,
       ...(repeat ? [repeatNote(repeat)] : []),
@@ -1136,16 +1136,16 @@ function declaredTime(declared, e) {
  * layer carries `opacity` (opacity, its part's opacity and, for a flash, Styling.flash); one the style turns to 0 is
  * not listed. In reduced motion the player draws no flash and no scene warp, so neither is listed.
  */
-function omittedOf(plan) {
+function omittedOf(plan, lights) {
   const styled = (plan.style !== null && plan.style !== undefined) || plan.members !== undefined;
   const members = plan.members ?? [{ def: plan.def, record: plan.record, names: plan.names, st: plan.st, speed: plan.speed, start: 0 }];
   const out = [];
-  for (const m of members) out.push(...omittedOfOne(m, plan.members ? m.def.id : null, styled));
+  for (const m of members) out.push(...omittedOfOne(m, plan.members ? m.def.id : null, styled, lights));
   return plan.members ? out.sort((a, b) => a.at - b.at) : out;
 }
 
 /** What one effect's cell cannot hold, at its start (`m.start`) in the sheet's time; `effect` names it in a combo. */
-function omittedOfOne(m, effect, style) {
+function omittedOfOne(m, effect, style, lights) {
   const { record, names, st, speed, start } = m;
   const tag = effect ? { effect } : {};
   const out = [];
@@ -1165,7 +1165,8 @@ function omittedOfOne(m, effect, style) {
       const gain = st.light * st.opacity * (part?.opacity ?? 1);
       if (style && gain <= 0) return;
       out.push({ ...tag, kind: 'light', when: r.when, at: round(start + r.at / speed), duration: round(r.dur / speed), color: r.color, radius: r.radius, ...(style ? { gain: round(gain, 4) } : {}),
-        why: 'The canvas host draws no lights. A game with dynamic lights can add one here.' });
+        why: lights ? 'The PNGs contain no dynamic lighting. Use frames[].lights to light the scene.'
+          : 'The canvas host draws no lights. A game with dynamic lights can add one here.' });
     }
   });
   return out;

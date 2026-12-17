@@ -112,6 +112,13 @@ test('CLI bakes with and without --lights: schema, core samples and unchanged de
       assert.ok(validate(SCHEMA, sheet).some((e) => e.includes(`.lights[0].${key}`)));
       light[key] = value;
     }
+    assert.ok(sheet.omitted.some((item) => item.kind === 'light'));
+    for (const [i, item] of sheet.omitted.entries()) {
+      if (item.kind !== 'light') continue;
+      assert.equal(item.why, 'The PNGs contain no dynamic lighting. Use frames[].lights to light the scene.');
+      assert.equal(original.omitted[i].why, 'The canvas host draws no lights. A game with dynamic lights can add one here.');
+      item.why = original.omitted[i].why; // Compare everything except the two explicitly checked additions.
+    }
     for (const frame of sheet.frames) delete frame.lights;
     assert.equal(`${JSON.stringify(sheet, null, 2)}\n`, bytes, id);
   }
