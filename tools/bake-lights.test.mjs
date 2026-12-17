@@ -9,7 +9,7 @@ import { test } from 'node:test';
 import { createVfx } from '../core/index.ts';
 import { loadDef, optionsFrom, planSheet, SCHEMA } from './bake.mjs';
 import { ROOT } from './lib/effects.mjs';
-import { dedupeFrames, sampleTimes, validate } from './lib/sheet.mjs';
+import { cutCell, decodePng, dedupeFrames, sampleTimes, validate } from './lib/sheet.mjs';
 import { browserStatus } from './lib/test-kit.mjs';
 import { planLoop } from './stage/bake-plan.ts';
 
@@ -74,7 +74,9 @@ async function checkCurve(sheet) {
   }
 }
 
-test('CLI bakes with and without --lights: schema, core samples and unchanged default files', {
+// Only the unflagged bake must match a pre-change export. These three fixtures also happen to keep
+// their sampling grid and holds when lit, so keep the stricter atlas byte check for them specifically.
+test('unflagged CLI matches the baseline; three unchanged layouts keep their PNGs and export core lights', {
   skip: browser.ok ? false : browser.reason,
 }, async (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'openvfx-bake-contract-'));
@@ -104,6 +106,9 @@ test('CLI bakes with and without --lights: schema, core samples and unchanged de
     assert.deepEqual(validate(SCHEMA, original), []);
     assert.deepEqual(validate(SCHEMA, sheet), []);
     assert.ok(original.frames.every((f) => !Object.hasOwn(f, 'lights')));
+    assert.deepEqual(sheet.sections, original.sections, id);
+    const timing = ({ start, duration, held }) => [start, duration, held];
+    assert.deepEqual(sheet.frames.map(timing), original.frames.map(timing), id);
     await checkCurve(sheet);
     const light = sheet.frames.find((f) => f.lights.length).lights[0];
     for (const [key, bad] of [['intensity', -1], ['radius', -1], ['r', 1.1], ['x', null]]) {
@@ -122,4 +127,40 @@ test('CLI bakes with and without --lights: schema, core samples and unchanged de
     for (const frame of sheet.frames) delete frame.lights;
     assert.equal(`${JSON.stringify(sheet, null, 2)}\n`, bytes, id);
   }
+});
+
+// A light may also extend an intro (tested above). Here the underlying sample times stay fixed, but
+// the last identical drawings need separate cells to follow a changing light through the outro.
+test('a lit torch splits an outro hold without changing the pixels at corresponding samples', {
+  skip: browser.ok ? false : browser.reason,
+}, (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'openvfx-bake-holds-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const id = 'fire.chant-torch-ignition';
+  function bake(lights) {
+    const out = join(dir, lights ? 'lit' : 'plain');
+    execFileSync(process.execPath, ['tools/bake.mjs', id, '--software', '--out', out, ...(lights ? ['--lights'] : [])], { cwd: ROOT });
+    const sheet = JSON.parse(readFileSync(join(out, id + '.neon.json'), 'utf8'));
+    assert.deepEqual(validate(SCHEMA, sheet), []);
+    const pages = sheet.images.premultiplied.pages.map(({ image }) => decodePng(readFileSync(join(out, image))));
+    const samples = sheet.frames.flatMap((frame) => {
+      const page = pages[frame.page];
+      const pixels = cutCell(page.data, page.width, frame.x, frame.y, sheet.cell.width);
+      return Array(frame.held ?? 1).fill(pixels);
+    });
+    return { sheet, samples };
+  }
+  const plain = bake(false);
+  const lit = bake(true);
+  assert.equal(lit.sheet.length, plain.sheet.length);
+  assert.equal(lit.sheet.stopAt, plain.sheet.stopAt);
+  assert.equal(lit.sheet.fps, plain.sheet.fps);
+  assert.ok(lit.sheet.frameCount > plain.sheet.frameCount);
+  assert.ok(lit.sheet.sections.outro.count > plain.sheet.sections.outro.count);
+  assert.equal(lit.samples.length, plain.samples.length);
+  for (const [i, pixels] of plain.samples.entries()) assert.deepEqual(lit.samples[i], pixels, 'sample ' + i);
+  const held = plain.sheet.frames.at(-1).held;
+  assert.ok(held > 1);
+  assert.ok(new Set(lit.sheet.frames.slice(-held).map((f) => JSON.stringify(f.lights))).size > 1);
+  t.diagnostic(`torch: ${plain.sheet.frameCount} plain / ${lit.sheet.frameCount} lit frames, ${lit.samples.length} matching samples`);
 });

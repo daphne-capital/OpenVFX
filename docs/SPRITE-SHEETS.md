@@ -143,7 +143,8 @@ a frame might contain this field:
   scene, so `omitted` still lists the light declarations. Do not apply their gain a second time.
 - A hold merges frames only when their lights also match. A one-off light can extend the intro. Use the full
   `sections.loop` for playback: `loop.repeats` describes repeated **pixels**, not necessarily repeated lights.
-  The filenames are unchanged. Use a different `--out` to keep both bakes.
+  Changing lights can split an outro hold and change frame counts, atlas layout and PNG bytes. The filenames
+  are unchanged. Use a different `--out` to keep both bakes.
 
 ### What is not bakeable
 
