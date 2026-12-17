@@ -67,6 +67,8 @@ export default defineEffect({
   id: 'ambient.summer-holidays',
   title: 'Summer Heat Mirage',
   category: 'ambient',
+  kind: 'shimmer',
+  objects: ['van'],
   use: 'Midday heat over tarmac: a distant van, or any bright object, stretches and swims in wavering strips, and rejoins when a cloud passes. Place it on the ground where the thing stands; stop it to let the shimmer melt away.',
   find: {
     en: ['heat haze', 'mirage', 'summer heat', 'ice cream van', 'tarmac shimmer', 'midday heat', 'heat shimmer', 'hot road', 'summer holidays'],
@@ -111,6 +113,12 @@ export default defineEffect({
     glitchy: {
       about: 'A broken mirage: coarse chunky strips jumping fast, never rejoining, with no light on the ground.',
       params: { strips: 7, shimmerSpeed: 12, shimmer: 0.2, breakup: 0.6, cloud: 0, sheen: 0 }, parts: { sheen: { off: true } },
+    },
+    distantLights: {
+      about: 'Heat shimmer ripples through a band of amber and blue lights along a distant skyline.',
+      colors: { accent: '#ff7e19', core: '#2699f3' }, glow: 1.65,
+      params: { size: 2.1, hazeDepth: 1.7, sheen: 1.2, motes: 14 },
+      parts: { van: { off: true }, motes: { speed: 0.55, stretch: [1.5, 0.62], offset: [0, -0.28], size: 2.6 } },
     },
   },
   build(fx) {

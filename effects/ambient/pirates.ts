@@ -100,6 +100,8 @@ export default defineEffect({
   id: 'ambient.pirates',
   title: 'Lemon-juice treasure map',
   category: 'ambient',
+  kind: 'creep',
+  objects: ['sheet', 'lamp'],
   use: 'A blank parchment is warmed by a lamp until faint brown routes bloom in from its edges and each darkens into a crisp cross; play it on the map\'s middle.',
   find: {
     en: ['treasure map', 'secret map', 'invisible ink', 'lemon juice', 'parchment reveal', 'x marks the spot', 'pirate map', 'hidden message'],
@@ -138,6 +140,12 @@ export default defineEffect({
     blueprint: {
       about: 'Cyan lines straight as a ruler on cool paper, for a ship\'s plan or a heist map.',
       colors: ['#4cc9ff', '#1b6fb3', '#e6f6ff', '#0b3a66'], params: { warmth: 0.2, meander: 0, routes: 4, mottle: 0.1 },
+    },
+    amberWarmth: {
+      about: 'A warm amber paper sheet bathed in a soft fading golden glow, with no map lines or marks.',
+      colors: ['#ffbf00', '#b35c0a', '#ff9500', '#ffe08a'],
+      params: { warmth: 1.2, mottle: 0.25, wisps: 0 },
+      parts: { routes: { off: true }, marks: { off: true } },
     },
   },
   build(fx) {

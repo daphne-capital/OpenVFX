@@ -110,6 +110,8 @@ export default defineEffect({
   id: 'ambient.fae',
   title: 'Fairy ring',
   category: 'ambient',
+  kind: 'creep',
+  objects: [],
   use: 'A ring of enchanted ground: a dark band of grass with pale shoots standing along its inner edge. Play it on the floor round the spot a game marks as faerie ground, and stop it when the spell lifts.',
   find: {
     en: ['fairy ring', 'fae circle', 'mushroom ring', 'enchanted circle', 'magic circle', 'sacred ground', 'faerie ground', 'dark grass ring', 'toadstool circle', 'spore ring'],
@@ -151,6 +153,30 @@ export default defineEffect({
     meadow: {
       about: 'A plain dark turf ring in a field: no front, no motes and no light, only the grass and its shoots.',
       params: { front: 0, motes: 0, glow: 0 }, parts: { front: { off: true }, motes: { off: true }, glow: { off: true } },
+    },
+    fadingGleam: {
+      about: 'A pale silvery-mint gleam ring that brightens and fades across a quiet ring of green grass.',
+      speed: 0.85, glow: 1.8,
+      params: { radius: 1.7, bandWidth: 0.44, darkness: 0.95, patches: 0.45, shoots: 26, shootHeight: 0.75, front: 1.6, motes: 0, glow: 1.5 },
+      parts: {
+        turf: { colors: ['#3ca342', '#236b2c', '#66c758'], brightness: 1.15 },
+        shoots: { colors: ['#4eb848', '#2c7a30', '#7ae068'] },
+        front: { colors: ['#80ffd4', '#a6ffe2', '#ccfff0'], brightness: 1.6, blend: 'add' },
+        glow: { colors: ['#66ffc2', '#99ffd6', '#e0fff2'], brightness: 1.3, blend: 'add' },
+        motes: { off: true },
+      },
+    },
+    morningGlow: {
+      about: 'A radiant golden glowing ring resting over bright sunlit morning grass with rising dew motes.',
+      glow: 2, intensity: 1.2,
+      params: { radius: 1.55, bandWidth: 0.56, darkness: 1.2, patches: 0.45, shoots: 34, shootHeight: 0.9, front: 1.3, motes: 14, glow: 2 },
+      parts: {
+        turf: { colors: ['#6ee344', '#3da632', '#b8ff6b'], brightness: 1.25 },
+        shoots: { colors: ['#8bf054', '#50b83c', '#d8ff70'], brightness: 1.15 },
+        front: { colors: ['#ffae00', '#ffc824', '#ffe04d'], brightness: 1.6, blend: 'add' },
+        glow: { colors: ['#ffaa00', '#ffcc29', '#ffe866'], brightness: 1.5, blend: 'add' },
+        motes: { colors: ['#ffd038', '#ffe066', '#fff299'], size: 1.2, blend: 'add' },
+      },
     },
   },
   build(fx) {

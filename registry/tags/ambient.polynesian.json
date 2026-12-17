@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.polynesian",
   "src": {
-    "effects/ambient/polynesian.ts": "877638f82efb063e14634b77765af8689f09e2df925f5b80a4b4c0499281349a"
+    "effects/ambient/polynesian.ts": "cf25dbeb0a667bed97f3c64df37e0f4f3a555280a6bdc6830754e0b8e904308e"
   },
   "kind": "cord",
   "kind2": null,
@@ -19,14 +19,11 @@
       "vehicle"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:build3-117",
   "at": "2026-12-16T21:36:09.260Z",
   "passes": 2,
   "note": "seam light, lashing cord, knots and chips remain",
-  "flags": [
-    "split-shape:hulls:ambient-hull#hull",
-    "moving-matter:hulls"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -133,6 +130,19 @@
           "unstrained wide gap",
           "chipless soft wrap",
           "relaxed boat binding"
+        ]
+      },
+      "parcelCinch": {
+        "e": [
+          "cord cinching tight around parcel",
+          "hemp cord tightening brown parcel",
+          "twine wrapping courier package tight"
+        ],
+        "c": [
+          "parcel string knot cinch",
+          "kraft package hemp binding",
+          "tightening twine around box",
+          "courier parcel lashing"
         ]
       }
     },

@@ -67,6 +67,8 @@ export default defineEffect({
   id: 'ambient.ancient-rome',
   title: 'Aqueduct arcade shadows',
   category: 'ambient',
+  kind: 'shadow',
+  objects: ['arches'],
   use: 'A Roman aqueduct on a hillside: a row of stone arches carries a water channel, and the sun throws each pier\'s shadow across the water in slanted bands that slide along it. Place it as scenery behind the action.',
   find: {
     en: ['aqueduct', 'roman arches', 'arcade', 'stone arches', 'ancient rome', 'shadow bands', 'water channel', 'sunlit ruins'],
@@ -107,6 +109,26 @@ export default defineEffect({
     mini: {
       about: 'A small close-up of a few arches, for a diorama or a thumbnail.',
       params: { arches: 4, length: 3, height: 1, channelWidth: 0.4, glints: 3, dust: 2 }, scale: 0.8,
+    },
+    deckShadow: {
+      about: 'Slanted dark shadow bands sliding steadily across a warm sunlit deck strip with no arches or water sparkles.',
+      colors: ['#b8926a', '#261e18', '#cca87e', '#b89670'],
+      speed: 1.3,
+      params: { arches: 3, length: 5.6, height: 0.9, channelWidth: 1.1, pier: 0.25, sunAngle: 35, drift: 1, shadow: 0.65, glints: 0, dust: 0 },
+      parts: { arches: { off: true }, sun: { off: true }, water: { offset: [0, -0.6], stretch: [1, 1.35] } },
+    },
+    moonlightStone: {
+      about: 'Bright silver moonlight stripes slanting across dark weathered stone masonry under a pale moon.',
+      colors: ['#636c7a', '#161b26', '#dce4f0', '#eef4ff'],
+      params: { arches: 7, length: 5.6, height: 1.1, channelWidth: 1, pier: 0.44, sunAngle: 40, drift: 1, shadow: 0.95, glints: 0, dust: 0 },
+      parts: { sun: { alpha: 0.55, scale: 0.65 } },
+    },
+    chaseDashes: {
+      about: 'Bright luminous dashes chasing briskly along a sleek horizontal band.',
+      colors: ['#2b3b5c', '#35486e', '#fff6a8', '#ffffff'],
+      speed: 1.4,
+      params: { arches: 8, length: 5.8, height: 0.9, channelWidth: 0.42, pier: 0.5, sunAngle: 64, drift: 3, shadow: 1, glints: 0, dust: 0 },
+      parts: { arches: { off: true }, sun: { off: true }, water: { offset: [0, -0.45], brightness: 1.2 } },
     },
   },
   source: 'ancient-rome/arcade-shadows',

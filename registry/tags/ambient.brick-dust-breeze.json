@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.brick-dust-breeze",
   "src": {
-    "effects/ambient/brick-dust-breeze.ts": "ea9551251e4fe928a0ef639bc0783acbc7a0e1266a9361dde8bf6c8542d4a26a"
+    "effects/ambient/brick-dust-breeze.ts": "2c57171e9de2b243923f4fe2493ac5cbec14bb1ed90b4c7eae4517cff3474906"
   },
   "kind": "motes",
   "kind2": null,
@@ -109,6 +109,19 @@
           "falling stone chunks",
           "cracked masonry debris",
           "coarse gravel off ledge"
+        ]
+      },
+      "crossGusts": {
+        "e": [
+          "crossing gusts of faint particles",
+          "crossing air currents particles",
+          "faint drifting crosswind motes"
+        ],
+        "c": [
+          "intersecting wind streams",
+          "air vent particle currents",
+          "subtle cross draft dust",
+          "bare wind gusts faint motes"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.folk-horror",
   "src": {
-    "effects/ambient/folk-horror.ts": "29b317ec922fb4edacbc99993651128970278a7ca5e0e1534470cb7c0e7b1398"
+    "effects/ambient/folk-horror.ts": "bbe9f18dc214104c1a8a7af5a9db3e0ee74b4195cc59e2fa58c7cb9fc7ea5114"
   },
   "kind": "strips",
   "kind2": null,
@@ -130,6 +130,20 @@
         "c": [
           "barren dry field",
           "scant rural weeds"
+        ]
+      },
+      "eveningPoles": {
+        "e": [
+          "evening breeze through tall poles",
+          "dusk wind past tall poles",
+          "twilight breeze across wooden poles",
+          "gentle wind through upright poles"
+        ],
+        "c": [
+          "dusk pole murmur",
+          "twilight bamboo poles wind",
+          "evening dusk posts breeze",
+          "sunset wind through pilings"
         ]
       }
     },

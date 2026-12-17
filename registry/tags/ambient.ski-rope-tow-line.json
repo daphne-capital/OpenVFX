@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.ski-rope-tow-line",
   "src": {
-    "effects/ambient/ski-rope-tow-line.ts": "77aa9a2551f68ce39b23ce96146b05696e78452da2d0b483f29e6b3748ad1631"
+    "effects/ambient/ski-rope-tow-line.ts": "91fb550d99cd2a820b20f8274cdca9556a963544ac9f4a3c0842cf76986634c0"
   },
   "kind": "cord",
   "kind2": "pathpulse",
@@ -116,6 +116,26 @@
         "c": [
           "chunky braid soft sag",
           "gentle learner slope lift"
+        ]
+      },
+      "vibratingRope": {
+        "e": [
+          "shaking stretched rope",
+          "vibrating taut cable",
+          "quivering hemp rope"
+        ],
+        "c": [
+          "tension vibration"
+        ]
+      },
+      "warmLights": {
+        "e": [
+          "moving line of warm lights",
+          "drifting row of lights",
+          "flickering amber lights"
+        ],
+        "c": [
+          "golden motes"
         ]
       }
     },

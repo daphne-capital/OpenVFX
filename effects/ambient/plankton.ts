@@ -101,6 +101,8 @@ export default defineEffect({
   id: 'ambient.plankton',
   title: 'Jellyfish bell',
   category: 'ambient',
+  kind: 'glow',
+  objects: ['bell', 'fringe'],
   use: 'A moon jellyfish rowing through the water: place it in an underwater scene; its bell squeezes, pushes a ring of water down past its trailing fringe, relaxes and rises, until the game stops it.',
   find: {
     en: ['jellyfish', 'moon jelly', 'bell pulse', 'plankton', 'underwater', 'sea life', 'bioluminescent', 'deep sea ambient'],
@@ -131,6 +133,8 @@ export default defineEffect({
     abyssal: { about: 'A huge deep-sea jelly glowing violet and green: slow pulses, a long fringe and a cloud of plankton.', colors: ['#6a3dff', '#10063a', '#37ffc8'], params: { pulses: 1, bell: 1.4, trail: 3.4, depth: 1.25, motes: 26 } },
     darting: { about: 'A small quick jelly rowing three times a loop with a hard squeeze and a short fringe.', params: { pulses: 3, bell: 0.7, trail: 1.5, squeeze: 0.8, push: 0.8 } },
     lionsMane: { about: 'A flame-coloured jelly with a wide, flat bell and a long, restless fringe.', colors: ['#ff8a3d', '#8a1f00', '#ffe08a'], params: { pulses: 1, depth: 0.7, frill: 12, trail: 3.5, sway: 0.5, bell: 1.25 } },
+    blueHaze: { about: 'A soft pulsing blue underwater haze with drifting luminous motes and no jellyfish body.', colors: ['#0088ff', '#003e9e', '#38d0ff'], glow: 1.5, intensity: 1.3, params: { pulses: 1, bell: 1.5, drift: 0, motes: 30 }, parts: { bell: { off: true }, fringe: { off: true }, wake: { off: true }, glow: { colors: ['#0088ff', '#0048b8', '#42d4ff'], size: 1.3, stretch: [1.3, 1.05], offset: [0, -0.6], saturation: 1.45, brightness: 1.35 }, motes: { colors: ['#2ca8ff', '#0c52a8', '#8ce8ff'], size: 2.4 } } },
+    siltBell: { about: 'A submerged bronze-teal bell pulsing wide sandy silt rings and stirred sediment downward.', colors: ['#6bb5ab', '#234a52', '#e0c07a'], glow: 0.85, params: { pulses: 3, bell: 1.15, depth: 1.3, squeeze: 0.25, push: 1.35, frill: 4, drift: 0, motes: 28 }, parts: { fringe: { off: true }, wake: { colors: ['#dfc084', '#9a7b47', '#fff0ce'], size: 1.2, stretch: [1.3, 0.95], brightness: 1.45 }, motes: { colors: ['#e3c892', '#9c8052', '#fff2d2'], size: 1.8 }, glow: { colors: ['#4a9498', '#1a3d45', '#b0d8d2'], brightness: 0.85 } } },
   },
   source: 'plankton/bell-rowing',
   build(fx) {

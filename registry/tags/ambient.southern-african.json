@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.southern-african",
   "src": {
-    "effects/ambient/southern-african.ts": "a37355b5fcc055972437deeee34bde67c2a247ee000dc055885070aeed6afff8"
+    "effects/ambient/southern-african.ts": "1e55454d4d0f2c86d7fdbafe7ed7c8c9c0f64fa4030ef08194fe723f16e3deed"
   },
   "kind": "trace",
   "kind2": null,
@@ -137,6 +137,19 @@
         ],
         "l": [
           "minimal grid mask"
+        ]
+      },
+      "faintChalk": {
+        "e": [
+          "faint chalk lines fading away",
+          "chalk measure marks fading",
+          "pale chalk lines vanish"
+        ],
+        "c": [
+          "tailor chalk guidelines",
+          "soft white chalk grid",
+          "vanishing chalk sketch marks",
+          "dusty chalk outline fading"
         ]
       }
     },

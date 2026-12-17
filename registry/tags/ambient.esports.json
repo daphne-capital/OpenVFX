@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.esports",
   "src": {
-    "effects/ambient/esports.ts": "266acf961a56169c55db41e2eaec51afc71a925d29ea52efe219901b0f9a699b"
+    "effects/ambient/esports.ts": "7d2cf0f97a89fdbdde6d80909f63eb28c9556caa471ab4bd0df196e144080217"
   },
   "kind": "rim",
   "kind2": null,
@@ -126,6 +126,20 @@
           "no bracket vignette",
           "clean rimless flash",
           "minimal edge wash"
+        ]
+      },
+      "brass": {
+        "e": [
+          "slow pulsing brass border",
+          "pulsing brass frame",
+          "glowing brass border"
+        ],
+        "c": [
+          "warm metallic border glow",
+          "slow golden frame pulse",
+          "bronze screen edge rim",
+          "breathing antique brass rim",
+          "warm gold viewport frame"
         ]
       }
     },

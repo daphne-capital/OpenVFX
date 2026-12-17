@@ -1,17 +1,17 @@
 {
   "id": "ambient.fae",
-  "author": "sonnet-22",
+  "author": "build3-108",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/fae.ts": "c2745f7c0bcf988e152db1ecd5acf96c06a50577c260bf5253af05b0704252ce",
+    "effects/ambient/fae.ts": "aafa6fba16bafba07ac3c71c11a7ec008fbdb385371e4b995121f577e5420333",
     "shapes/ambient-fae.ts": "32e488a593af0d32aa9122549bf301da676a7b057a597df1ca605e1487376cfa",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "e4fe94bb30233a456a7244faba2d25661558c8ba979f67c40e927cdb2da22e44",
-  "at": "2026-12-15T15:26:04.924Z",
+  "at": "2026-12-17T01:36:10.700Z",
   "history": []
 }

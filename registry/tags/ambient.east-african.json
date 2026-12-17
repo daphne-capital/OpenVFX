@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.east-african",
   "src": {
-    "effects/ambient/east-african.ts": "ed37bb383ceee26f7ff6a33dce3409ad6cbbcfc42366851d6067d0557836b6e2"
+    "effects/ambient/east-african.ts": "e68f85ee176bcf5a00d69a1fe0c5c7adc81a74624d5bf6b162bdb9cf22489e1f"
   },
   "kind": "shadow",
   "kind2": null,
@@ -117,6 +117,26 @@
           "cool silver beam",
           "no dust motes",
           "nocturnal panel relief"
+        ]
+      },
+      "sandGrooves": {
+        "e": [
+          "moving light revealing sand grooves",
+          "sunbeam crossing raked sand"
+        ],
+        "c": [
+          "parallel sand furrows",
+          "light over sand ridges"
+        ]
+      },
+      "firelight": {
+        "e": [
+          "firelight moving across wood",
+          "firelit wooden planks"
+        ],
+        "c": [
+          "hearth glow on timber",
+          "embers drifting over wood"
         ]
       }
     },

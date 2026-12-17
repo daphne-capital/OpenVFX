@@ -12,6 +12,8 @@ export default defineEffect({
   id: 'ambient.life-stages',
   title: 'Doorframe growth marks',
   category: 'ambient',
+  kind: 'trace',
+  objects: ['frame'],
   use: 'A growth chart: pencil ticks climb a wooden doorframe, each with a handwritten year. Play it beside a character who is growing up, and stop it when the scene moves on.',
   find: {
     en: ['growth chart', 'height marks', 'doorframe notches', 'growing up', 'life stages', 'aging', 'pencil marks on wall', 'family memories'],
@@ -53,6 +55,18 @@ export default defineEffect({
     bare: {
       about: 'Ticks on plain wood with no years and no dust, a quiet marker for a small moment.',
       params: { grain: 0, years: 0, dust: 0 }, parts: { glow: { off: true } }, volume: 0.6,
+    },
+    climbingFlashes: {
+      about: 'Broad gold flashes race up a narrow wooden frame and flare at the top.',
+      colors: ['#ffac30', '#633220', '#a45c2d', '#ffdd91'], speed: 1.65, glow: 2.2,
+      params: { width: 0.88, ticks: 7, spacing: 0.48, tickLength: 0.85, pencil: 1.7, age: 0.85, years: 0, dust: 8 },
+      parts: { notches: { offset: [0.115, 0] }, glow: { offset: [0.115, 0] }, dust: { offset: [0.115, 0] } },
+    },
+    glowingPost: {
+      about: 'Short blue marks light up one by one along a dark wooden post.',
+      colors: ['#37cdff', '#512d21', '#a8683f', '#b7ffff'], speed: 0.65, glow: 1.65,
+      params: { width: 0.9, ticks: 6, spacing: 0.58, tickLength: 0.42, pencil: 1.45, grain: 1.45, age: 1, years: 0, dust: 0 },
+      parts: { notches: { offset: [0.345, 0] }, glow: { offset: [0.345, 0] } },
     },
   },
   build(fx) {

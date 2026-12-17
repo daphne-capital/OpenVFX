@@ -23,6 +23,8 @@ export default defineEffect({
   id: 'ambient.school',
   title: 'Chalk dust in a sunbeam',
   category: 'ambient',
+  kind: 'lightcast',
+  objects: ['eraser'],
   use: 'A classroom or study scene comes alive: an eraser wipes a board and the chalk dust drifts into a window\'s sunbeam, glitters there and sinks. Place it at the middle of the foot of the board; the beam falls to the right.',
   find: {
     en: ['chalk dust', 'sunbeam', 'classroom', 'school', 'blackboard', 'light shaft', 'dust motes', 'eraser', 'library', 'god rays'],
@@ -62,6 +64,16 @@ export default defineEffect({
     cleanup: {
       about: 'Chalk everywhere: a wide board wiped fast, with no specks sinking in the beam.',
       params: { board: 4, sweep: 0.35, dust: 30, draftSpeed: 1.6 }, parts: { motes: { off: true } }, speed: 1.2,
+    },
+    shadedDust: {
+      about: 'Cool grey dust motes settle slowly in a shaded corner.',
+      colors: ['#b9bec7', '#758899', '#9eaac1', '#8798ad'], speed: 0.45, glow: 0, blend: 'normal',
+      params: { motes: 15, beamWidth: 1.6, lightAngle: 0.34, sink: 0.5, board: 2.4, dust: 20, draftSpeed: 0.5, sweep: 0.85 },
+      parts: {
+        eraser: { off: true }, glitter: { off: true }, beam: { off: true },
+        dust: { rotation: -1.5, size: 1.8, offset: [0.95, 0.7] },
+      },
+      sounds: { sweep: { off: true }, sparkle: { off: true } },
     },
   },
   source: 'school/chalk-dust-sunbeam',

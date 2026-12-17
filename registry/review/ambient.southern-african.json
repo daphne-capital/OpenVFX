@@ -1,15 +1,15 @@
 {
   "id": "ambient.southern-african",
-  "author": "sonnet-133",
+  "author": "build3-120",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/southern-african.ts": "a37355b5fcc055972437deeee34bde67c2a247ee000dc055885070aeed6afff8",
+    "effects/ambient/southern-african.ts": "1e55454d4d0f2c86d7fdbafe7ed7c8c9c0f64fa4030ef08194fe723f16e3deed",
     "shapes/ambient-wall.ts": "37aa1b993e9ba7cbf0d0f4954a5ce101b6da95b7f31345a5732f9bf9372a67f6"
   },
   "sheet": "4cede3be74c66adec84c2177b30aca8bfefa7dfb9fdf47685b80c1eaa7644533",
-  "at": "2026-12-15T22:17:16.018Z",
+  "at": "2026-12-17T01:43:50.024Z",
   "history": []
 }

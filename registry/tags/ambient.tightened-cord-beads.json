@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.tightened-cord-beads",
   "src": {
-    "effects/ambient/tightened-cord-beads.ts": "ebb9a9913767ca96b8b9f436b31d86e0a589af14fcfabcb40c82734dd26bef23"
+    "effects/ambient/tightened-cord-beads.ts": "2ff1fe2db667c4728afb2f285c959d654d9f9f13ba6a249c322e14995312eda6"
   },
   "kind": "cord",
   "kind2": null,
@@ -21,13 +21,11 @@
       "ui"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:build3-124",
   "at": "2026-12-17T00:33:16.516Z",
   "passes": 2,
   "note": "tightening cord, tension pulse, rings and sparks remain",
-  "flags": [
-    "moving-matter:anchors"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -131,6 +129,30 @@
         ],
         "l": [
           "mystic spell link"
+        ]
+      },
+      "wireCondensation": {
+        "e": [
+          "condensation beads on metal wires",
+          "water droplets on steel wire",
+          "dew beads forming on wire"
+        ],
+        "c": [
+          "moisture drops on wire rack",
+          "condensation droplets metal line",
+          "cold wire dew condensation"
+        ]
+      },
+      "tentRopeGlow": {
+        "e": [
+          "glowing lines along tent ropes",
+          "luminous line on guy rope",
+          "glowing light thread tent cord"
+        ],
+        "c": [
+          "lit camp guy line glow",
+          "golden glow on taut rope",
+          "night tent rope light streak"
         ]
       }
     },

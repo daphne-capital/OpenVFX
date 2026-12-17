@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.renaissance",
   "src": {
-    "effects/ambient/renaissance.ts": "a23bb7eeaa8cff4b41a9594813b08c5d3fd4100fec5c87d9fbf63daf2edaaea3"
+    "effects/ambient/renaissance.ts": "e673145cdc208cd1a7531e669507d364b3b04577a965b95fc456c8e694303a6c"
   },
   "kind": "creep",
   "kind2": null,
@@ -115,6 +115,39 @@
         "c": [
           "no glare wall repair",
           "subtle dry plaster"
+        ]
+      },
+      "dryingSoil": {
+        "e": [
+          "wet soil lightening as drying",
+          "wet soil drying",
+          "mud patch drying out",
+          "damp earth turning lighter"
+        ],
+        "c": [
+          "soil moisture evaporating"
+        ]
+      },
+      "adhesiveSeam": {
+        "e": [
+          "wet adhesive seam dries",
+          "glue bead setting",
+          "drying glue line",
+          "adhesive curing"
+        ],
+        "c": [
+          "sealant setting"
+        ]
+      },
+      "roadPaint": {
+        "e": [
+          "road paint patches refill",
+          "worn lane marking restored",
+          "yellow road stripe repainted",
+          "road paint filling in"
+        ],
+        "c": [
+          "traffic line repair"
         ]
       }
     },

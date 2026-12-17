@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.life-stages",
   "src": {
-    "effects/ambient/life-stages.ts": "bca60237da5811015bc8bc3bb364ef6db2868d221cdf400bf38084b6488a4ebb"
+    "effects/ambient/life-stages.ts": "2fa9ec7071a215e98149489d3b851ee49f3ac7a146c046ffa24477c878265e42"
   },
   "kind": "trace",
   "kind2": null,
@@ -119,6 +119,26 @@
           "minimal doorframe marks",
           "simple quiet wood ticks",
           "clean dustless notch line"
+        ]
+      },
+      "climbingFlashes": {
+        "e": [
+          "climbing flashes up wooden frame",
+          "gold flashes race upward",
+          "wooden doorframe lights up"
+        ],
+        "c": [
+          "gold bars climbing a post"
+        ]
+      },
+      "glowingPost": {
+        "e": [
+          "sequential glowing wooden post marks",
+          "blue notches light sequentially",
+          "glowing marks on wood"
+        ],
+        "c": [
+          "blue lights on timber"
         ]
       }
     },

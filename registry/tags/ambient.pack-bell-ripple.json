@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.pack-bell-ripple",
   "src": {
-    "effects/ambient/pack-bell-ripple.ts": "3ae560222e7f16bf87496a4ffe98c03b4a7ba5bb560c0d859bf811d1e3b6fee6"
+    "effects/ambient/pack-bell-ripple.ts": "eb240a495af0ca0421f0a042acdff5666b5854b40d616bece2a49a8cf80fb1eb"
   },
   "kind": "cord",
   "kind2": "jolt",
@@ -118,6 +118,19 @@
           "slow resting sway",
           "short quiet strap",
           "three soft bells"
+        ]
+      },
+      "windyStrap": {
+        "e": [
+          "windy strap edge ripples",
+          "crosswind webbing edge flutter",
+          "fluttering strap wind ripples"
+        ],
+        "c": [
+          "wind blown webbing band",
+          "taut strap breeze waves",
+          "highline webbing wind shimmer",
+          "rippling canvas strap edges"
         ]
       }
     },

@@ -76,6 +76,8 @@ export default defineEffect({
   id: 'ambient.east-african',
   title: 'Raking sun on carved wood',
   category: 'ambient',
+  kind: 'shadow',
+  objects: [],
   use: 'Morning sun slides across a carved door, a panelled wall or a relief: every raised panel throws a thin shadow that lengthens. Place it on the carving; the game draws the wood.',
   find: {
     en: ['raking light', 'carved door', 'relief', 'sunrise on wood', 'panel shadows', 'swahili door', 'zanzibar door', 'sunbeam', 'morning light'],
@@ -105,6 +107,20 @@ export default defineEffect({
     dawn: { about: 'Low gold sun: long sideways shadows and a narrow band of warm light.', colors: ['#ffb347', '#a3481c', '#ffe3a6'], params: { sunAngle: 12, depth: 1, beamWidth: 0.25, dust: 16 } },
     deep: { about: 'Heavily carved door: wide grooves, many small panels and deep shadows.', params: { columns: 5, rows: 5, groove: 0.4, depth: 1, glint: 1 } },
     moonlit: { about: 'Cold night light on the same carving, with no dust.', colors: ['#9ec5ff', '#2c3f8c', '#e8f2ff'], params: { glint: 0.4, beamWidth: 0.6 }, parts: { dust: { off: true } } },
+    sandGrooves: {
+      about: 'A narrow sweep of pale gold reveals parallel furrows in raked sand.',
+      colors: ['#deb278', '#9c702e', '#ffda84', '#fff0cd'],
+      parts: { edge: { off: true } },
+      speed: 0.75,
+      params: { columns: 1, rows: 6, sunAngle: 61, depth: 0.88, groove: 0.14, beamWidth: 0.4, rest: 0.29, dust: 3 },
+    },
+    firelight: {
+      about: 'Orange firelight sways across wooden planks as flecks of ember drift through the glow.',
+      colors: ['#ff650e', '#54180b', '#ff750d', '#ffb639'],
+      intensity: 1.2,
+      speed: 1.65,
+      params: { columns: 4, rows: 1, sunAngle: 34, depth: 0.9, groove: 0.12, glint: 0.47, beamWidth: 0.55, rest: 0.14, dust: 9 },
+    },
   },
   source: 'east-african/raking-sun-on-teak',
   build(fx) {

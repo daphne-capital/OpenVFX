@@ -221,6 +221,8 @@ export default defineEffect({
   id: 'ambient.pack-bell-ripple',
   title: 'Pack bell ripple',
   category: 'ambient',
+  kind: 'cord',
+  objects: ['girthStrap', 'packBells'],
   source: 'pack-bell-ripple/caravan-girth-strap-shiver',
   use: 'A row of small brass bells hangs from a curved caravan leather girth strap, shivering in a steady step rhythm and throwing tiny flecks of light that dance along the strap. Place it on a pack animal, wagon or caravan harness.',
   find: {
@@ -306,6 +308,20 @@ export default defineEffect({
       speed: 0.78,
       params: { bellCount: 3, shiverRate: 1, shiverSwing: 0.5, strapGlow: 0.65, fleckRate: 0, dustRate: 0 },
       parts: { lightFlecks: { off: true }, caravanDust: { off: true } },
+    },
+    windyStrap: {
+      about: 'A taut woven strap fluttering in a crosswind with crisp wind-driven ripples racing along its edges and no hanging bells.',
+      colors: ['#c89456', '#664322', '#dff8ff', '#ffffff'],
+      speed: 1.35,
+      params: { bellCount: 7, shiverRate: 4, shiverSwing: 1.85, strapGlow: 1.55, strapSpan: 1.15, fleckRate: 0, dustRate: 0 },
+      parts: {
+        packBells: { off: true },
+        chimeArcs: { off: true },
+        lightFlecks: { off: true },
+        caravanDust: { off: true },
+        girthStrap: { colors: ['#c89456', '#664322', '#ffe9c2'], stretch: [1.02, 0.52] },
+        rippleWaves: { colors: ['#dff8ff', '#72d6ff', '#ffffff'], stretch: [1.02, 0.28], offset: [0, 0.27] },
+      },
     },
   },
   build(fx) {

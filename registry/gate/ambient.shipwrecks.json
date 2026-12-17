@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/shipwrecks.ts": "d239ea4c6b062da0017717a933a056d7fd6d2d15bbd547ea530146116396dcad",
+    "effects/ambient/shipwrecks.ts": "df31f9ce4eac0c2d37b783f3263fa1fd295e4d3acdbff377c1a7d715162b3d52",
     "shapes/ambient-shipwrecks.ts": "c94da07472d6110db6645f5f18ab0b5a5b55d0c403ccf22e7c2e50b6f73288d4",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 20,
@@ -40,14 +40,20 @@
       "swamp",
       "skiff",
       "stormed",
-      "gilded"
+      "gilded",
+      "sandSwirl",
+      "sandFurrow",
+      "siltPuff"
     ],
     "variantReach": {
       "deep": 3.872,
       "swamp": 3.872,
       "skiff": 2.391,
       "stormed": 4.556,
-      "gilded": 3.05
+      "gilded": 3.05,
+      "sandSwirl": 4.426,
+      "sandFurrow": 3.872,
+      "siltPuff": 2.975
     },
     "closest": {
       "id": "water.hand-washing-soap-bubbles",

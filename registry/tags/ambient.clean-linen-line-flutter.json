@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.clean-linen-line-flutter",
   "src": {
-    "effects/ambient/clean-linen-line-flutter.ts": "df6b4610cd9494b89a1e70fe16190075fb3d0b0f6f0266adcf83637b748d6f99"
+    "effects/ambient/clean-linen-line-flutter.ts": "50bc4f9edf9976876d3a85bddd23b10d43c61d9bba7c4a1c7491d1cdb24d1118"
   },
   "kind": "strips",
   "kind2": null,
@@ -22,18 +22,14 @@
       "light"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:astra-build-75",
   "at": "2026-12-16T21:36:10.077Z",
   "passes": 2,
   "note": "sun breeze ribbons, water drops and sun motes remain",
   "fixes": [
     "bare y -> c: little-left"
   ],
-  "flags": [
-    "moving-matter:cottonLine",
-    "moving-matter:linenSheet",
-    "moving-matter:woodenPegs"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -129,6 +125,26 @@
           "no drips calm laundry",
           "crisp windless fabric",
           "already dry quiet sheet"
+        ]
+      },
+      "drippingRope": {
+        "e": [
+          "wet rope dripping water",
+          "rain soaked clothesline",
+          "water drops from rope"
+        ],
+        "c": [
+          "dripping cord"
+        ]
+      },
+      "gustingRope": {
+        "e": [
+          "vibrating taut ropes wind gust",
+          "rope shaking in wind",
+          "trembling clothesline"
+        ],
+        "c": [
+          "windblown cord"
         ]
       }
     },

@@ -1,14 +1,14 @@
 {
   "id": "ambient.folk-horror",
-  "author": "sonnet-161",
+  "author": "build3-107",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/folk-horror.ts": "29b317ec922fb4edacbc99993651128970278a7ca5e0e1534470cb7c0e7b1398"
+    "effects/ambient/folk-horror.ts": "bbe9f18dc214104c1a8a7af5a9db3e0ee74b4195cc59e2fa58c7cb9fc7ea5114"
   },
   "sheet": "d9d295d3e821be05b38a482d010c44883b0fde9f2c145493c58174d06d991e63",
-  "at": "2026-12-15T22:15:27.652Z",
+  "at": "2026-12-17T01:38:42.876Z",
   "history": []
 }

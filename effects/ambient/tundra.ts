@@ -15,6 +15,8 @@ export default defineEffect({
   id: 'ambient.tundra',
   title: 'Frost cracks',
   category: 'ambient',
+  kind: 'creep',
+  objects: [],
   use: 'The first hard frost reaches bare ground and splits it into frozen polygons. Play it with the origin at the middle of the patch of ground that freezes.',
   find: {
     en: ['frost cracks', 'frozen ground', 'tundra', 'permafrost', 'ice cracks', 'rime', 'freeze', 'winter', 'polygon cracks'],
@@ -53,6 +55,12 @@ export default defineEffect({
     tiny: {
       about: 'A small patch of frost on a rock or a window sill, quick and fine.',
       params: { radius: 1.2, crackSpacing: 0.45, crackSpeed: 1.5, glints: 8, chill: 3 }, speed: 1.2,
+    },
+    thinIce: {
+      about: 'Fine fractures spread through thin blue ice and catch the light in brief glints.',
+      colors: ['#9be7fa', '#235174', '#d0fcff', '#ffffff'],
+      params: { radius: 1.8, crackSpacing: 1.4, crackSpeed: 0.93, crackWidth: 0.8, rimeGlow: 0.65, soilTone: 0.1, glints: 38, chill: 0 },
+      parts: { front: { off: true }, chips: { off: true }, glints: { size: 2.5 } },
     },
   },
   build(fx) {

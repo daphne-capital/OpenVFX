@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/east-african.ts": "ed37bb383ceee26f7ff6a33dce3409ad6cbbcfc42366851d6067d0557836b6e2",
+    "effects/ambient/east-african.ts": "e68f85ee176bcf5a00d69a1fe0c5c7adc81a74624d5bf6b162bdb9cf22489e1f",
     "shapes/ambient-relief.ts": "faafaa962675e0d6860f77a8e21008e45931e7bcc7e7ea8f7dde4959bab131b2"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 18,
@@ -34,13 +34,17 @@
       "noon",
       "dawn",
       "deep",
-      "moonlit"
+      "moonlit",
+      "sandGrooves",
+      "firelight"
     ],
     "variantReach": {
       "noon": 2.4,
       "dawn": 2.4,
       "deep": 2.4,
-      "moonlit": 2.4
+      "moonlit": 2.4,
+      "sandGrooves": 2.4,
+      "firelight": 2.4
     },
     "closest": {
       "id": "ambient.renaissance",

@@ -20,6 +20,8 @@ export default defineEffect({
   id: 'ambient.melanesian',
   title: 'Vine measure',
   category: 'ambient',
+  kind: 'cord',
+  objects: ['platform', 'ground'],
   use: 'A vine is paid out from a timber platform and measured against the drop, until its tip hangs just above the ground. Play it at the platform edge, the point the vine hangs from, to mark a measured jump or a tower drop.',
   find: {
     en: ['vine', 'land diving', 'tower jump', 'rope drop', 'measured drop', 'bungee', 'rope measure', 'platform', 'hanging vine', 'rope unrolls'],
@@ -65,6 +67,24 @@ export default defineEffect({
     quick: {
       about: 'A quick check: a short vine dropped in a flash with no marks or loose fibres.',
       speed: 1.4, params: { length: 2, marks: 0, fibres: 0 }, parts: { fibres: { off: true } },
+    },
+    hangingVine: {
+      about: 'A lush green hanging vine unfurling in a slow, gentle wave with shedding leaf motes.',
+      colors: ['#47b854', '#1b5e2e', '#9fe88a', '#e3ffd9'], speed: 0.75, glow: 0.3,
+      params: { length: 4.1, drop: 1.25, marks: 0, sway: 2, stretch: 0, thick: 0.22, fibres: 18 },
+      parts: { platform: { off: true }, ground: { off: true }, tip: { off: true } },
+    },
+    caveRoot: {
+      about: 'A thick earthy brown cave root hanging and swaying gently while shedding fine dust.',
+      colors: ['#8c6239', '#3d2614', '#c7a47c', '#ebd8be'], speed: 0.7, glow: 0.15,
+      params: { length: 4.4, drop: 1.25, marks: 0, sway: 1.8, stretch: 0, thick: 0.34, fibres: 28 },
+      parts: { platform: { off: true }, ground: { off: true }, tip: { off: true } },
+    },
+    budStrand: {
+      about: 'A slender bright-green botanical strand unrolling smoothly from a glowing lime bud.',
+      colors: ['#16b848', '#085926', '#22dd55', '#8fff73'], glow: 0.5,
+      params: { length: 3.7, drop: 1.2, marks: 0, sway: 1.6, stretch: 0, thick: 0.22, fibres: 14 },
+      parts: { platform: { off: true }, ground: { off: true }, tip: { size: 1.05 } },
     },
   },
   build(fx) {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.circus",
   "src": {
-    "effects/ambient/circus.ts": "7a2ac2f8c5af5119b0e7d7555f8648fa3360c1665d35bf4aa757bd72f9396aaf"
+    "effects/ambient/circus.ts": "df5d028d230455c29fe8d7a6ef39577d7f6507fbd9dabf63265a611c77a829b3"
   },
   "kind": "trail",
   "kind2": null,
@@ -126,6 +126,20 @@
           "ground graze streak",
           "shallow low swing",
           "sawdust cloud sweep"
+        ]
+      },
+      "flourDust": {
+        "e": [
+          "soft flour dust arc fading",
+          "soft flour dust arc",
+          "fading flour dust trail"
+        ],
+        "c": [
+          "pale baking dust sweep",
+          "gentle powder dust curve",
+          "dough kneading flour arc",
+          "drifting white powder arc",
+          "soft chalky dust fade"
         ]
       }
     },

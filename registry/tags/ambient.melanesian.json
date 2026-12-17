@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.melanesian",
   "src": {
-    "effects/ambient/melanesian.ts": "f2f43f7b10e7a755152b33b0705cd78ac9d319f50a625ba12acfa87083dc76c7"
+    "effects/ambient/melanesian.ts": "bfde25e2f54c27e90febfb73dcc327c0ae6d6aa552c9936bbea9202c6af6f9f1"
   },
   "kind": "cord",
   "kind2": null,
@@ -20,14 +20,11 @@
       "jump"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:build3-111",
   "at": "2026-12-16T21:36:09.442Z",
   "passes": 2,
   "note": "vine, measuring marks, pulse, tip light and fibres remain",
-  "flags": [
-    "moving-matter:platform",
-    "moving-matter:ground"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -145,6 +142,39 @@
         ],
         "l": [
           "fast scout gauge"
+        ]
+      },
+      "hangingVine": {
+        "e": [
+          "hanging vines gentle wave",
+          "swaying green hanging vine",
+          "waving hanging moss strand"
+        ],
+        "c": [
+          "gentle forest vine sway",
+          "jungle hanging tendril wave"
+        ]
+      },
+      "caveRoot": {
+        "e": [
+          "swaying hanging cave roots",
+          "brown hanging root swaying",
+          "cave ceiling dangling root"
+        ],
+        "c": [
+          "earthy cavern root curtain",
+          "dusty underground root sway"
+        ]
+      },
+      "budStrand": {
+        "e": [
+          "green strand unrolling from bud",
+          "bud unrolling green tendril",
+          "glowing lime bud strand"
+        ],
+        "c": [
+          "growing botanical green vine",
+          "unfurling luminous plant shoot"
         ]
       }
     },

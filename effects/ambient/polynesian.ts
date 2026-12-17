@@ -19,6 +19,8 @@ export default defineEffect({
   id: 'ambient.polynesian',
   title: 'Lashing cord',
   category: 'ambient',
+  kind: 'cord',
+  objects: ['hulls'],
   use: 'Two long hulls are bound into one craft: play it centred between them, seen from above, as the lashings go on and draw them together.',
   find: {
     en: ['lashing', 'lashing cord', 'canoe lashing', 'catamaran', 'binding hulls', 'rope wrap', 'cord binding', 'knotted rope', 'outrigger'],
@@ -62,6 +64,18 @@ export default defineEffect({
     loose: {
       about: 'Loosely tied: the cord only draws the hulls partway together and shakes no chips loose.',
       params: { tension: 0.4, windTime: 1.2, chips: 0 },
+    },
+    parcelCinch: {
+      about: 'A wrapped brown parcel cinched tight by criss-crossing hemp cord and neat knots.',
+      colors: ['#e6cd96', '#9e7040', '#d4b476', '#f7e9c6'],
+      glow: 0.25,
+      shake: 1.2,
+      params: { length: 0.9, thickness: 0.4, bow: 6, hullGap: 0.3, tension: 1, spacing: 0.4, cordWidth: 0.85, windTime: 0.6, chips: 0 },
+      parts: {
+        hulls: { colors: ['#a67948', '#9c7041', '#b08352'], glow: 0 },
+        seam: { colors: ['#664422'], alpha: 0.35, glow: 0 },
+        knots: { colors: ['#dec186', '#f2dfb3'], size: 0.72, glow: 0.1 },
+      },
     },
   },
   build(fx) {

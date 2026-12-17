@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/tundra.ts": "2f21322d5048013a0a6c7f7dda568ca575a8f7b1cf5b920f734eea3d597e116a",
+    "effects/ambient/tundra.ts": "56878ec86c0d561311f74c154b4c5ed88e3c6ab929a7f071b189db8ee5064b5b",
     "shapes/ambient-tundra.ts": "35f5f35e1c444d529e6e390d193f291eec35b5997f0d9390aed0059f78f85267",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 15,
@@ -39,13 +39,15 @@
       "permafrost",
       "glacier",
       "drought",
-      "tiny"
+      "tiny",
+      "thinIce"
     ],
     "variantReach": {
       "permafrost": 2.53,
       "glacier": 2.53,
       "drought": 2.53,
-      "tiny": 1.38
+      "tiny": 1.38,
+      "thinIce": 2.07
     },
     "closest": {
       "id": "energy.stethoscope-sound-ripples",

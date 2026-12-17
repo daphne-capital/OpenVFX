@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/tightened-cord-beads.ts": "ebb9a9913767ca96b8b9f436b31d86e0a589af14fcfabcb40c82734dd26bef23",
+    "effects/ambient/tightened-cord-beads.ts": "2ff1fe2db667c4728afb2f285c959d654d9f9f13ba6a249c322e14995312eda6",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/tightened-cord-beads.ts": "e19c56368eb8821142899d8d01a959fc7d8426ec44f17ad2b6944a113f9c3a55"
   },
@@ -40,13 +40,17 @@
       "pearlStrand",
       "jadePrayer",
       "emberWire",
-      "arcaneThread"
+      "arcaneThread",
+      "wireCondensation",
+      "tentRopeGlow"
     ],
     "variantReach": {
       "pearlStrand": 2.15,
       "jadePrayer": 2.766,
       "emberWire": 2.204,
-      "arcaneThread": 2.78
+      "arcaneThread": 2.78,
+      "wireCondensation": 2.473,
+      "tentRopeGlow": 2.568
     },
     "closest": {
       "id": "ambient.selfie-stick-extend-click",

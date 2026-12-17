@@ -130,6 +130,8 @@ export default defineEffect({
   id: 'ambient.baltic',
   title: 'Amber tide line',
   category: 'ambient',
+  kind: 'glints',
+  objects: ['amber', 'sea', 'shallows'],
   use: 'A beach after a storm: a wave rolls in and leaves a line of amber lumps that glint in the low sun before the next wave covers them. Play it along the shore line of a scene.',
   find: {
     en: ['amber', 'tide line', 'beach', 'shore', 'waves', 'foam', 'storm aftermath', 'sea glass', 'baltic', 'coast'],
@@ -154,6 +156,13 @@ export default defineEffect({
     spray: { default: 14, min: 0, max: 40, about: 'Droplets thrown up with each wave that fall back down; 0 for none.' },
   },
   variants: {
+    cloudyWaterline: {
+      about: 'A milky blue-green waterline wobbles along the shore under a fringe of pale foam.',
+      colors: { primary: '#79a7a7', secondary: '#416574', accent: '#87b5b1', core: '#e1efea' },
+      params: { stormHeight: 2, foamDepth: 1.1, foam: 12, spray: 0, lineLength: 1.25 },
+      parts: { sun: { off: true }, amber: { off: true }, glints: { off: true }, light: { off: true } },
+      speed: 1.08,
+    },
     amberCoast: {
       about: 'The real thing: grey-green Baltic sea, pale foam and honey amber under a low gold sun.',
       colors: { primary: '#4a8a96', secondary: '#1f4a5c', accent: '#f0b03c', core: '#fff3d8' },

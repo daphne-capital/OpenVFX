@@ -61,7 +61,7 @@ export default defineEffect({
   },
   events: ['dash'],
   timing: 'once', duration: 1.9, center: [0.38, 0.44], extent: 2.18, extentMax: 3.1,
-  kind: 'spray', objects: ['bricks'],
+  kind: 'motes', objects: ['bricks'],
   params: {
     span: { default: 1.52, min: 1.1, max: 1.9, about: 'Half the length of the brick ledge.' },
     count: { default: 19, min: 8, max: 36, about: 'Number of loose grains caught by each gust.' },
@@ -74,6 +74,18 @@ export default defineEffect({
     whisper: { about: 'A slow trickle of fine dust lifts from a sheltered sill.', speed: 0.72, params: { grain: 0.058, count: 10, lift: 0.71 } },
     terracotta: { about: 'A strong gust strips a sunbaked red brick wall.', colors: ['#de7945', '#743635', '#ffce89'], params: { count: 33, speed: 2.32, width: 0.12 } },
     rubble: { about: 'Large crumbs tumble off a short broken ledge.', parts: { powder: { off: true } }, params: { grain: 0.115, span: 1.16, speed: 1.84 } },
+    crossGusts: {
+      about: 'Faint pale particles drift along two crossing air currents with no ledge.',
+      colors: ['#b8dced', '#7ba4bf', '#e6f3fa'],
+      glow: 0.25,
+      params: { span: 1.65, count: 28, grain: 0.068, speed: 2.25, lift: 1.05, width: 0.068 },
+      parts: {
+        bricks: { off: true },
+        gust: { opacity: 0.5, rotation: -0.52, offset: [0.05, 0.85] },
+        grit: { sprite: 'mote', opacity: 0.55, size: 0.95, density: 1.2, rotation: -0.58, offset: [0.1, 0.88], delay: 0.02 },
+        powder: { opacity: 0.52, size: 0.84, rotation: 0.28, offset: [-0.05, -0.25], delay: -0.04 },
+      },
+    },
   },
   build(fx) { breeze(fx, false); },
   reduced(fx) { breeze(fx, true); },

@@ -304,6 +304,8 @@ export default defineEffect({
   id: 'ambient.ski-rope-tow-line',
   title: 'Ski Rope Tow Line',
   category: 'ambient',
+  kind: 'cord',
+  objects: ['rope', 'posts'],
   source: 'ski-rope-tow-line/ski-rope-tow-strand-tension',
   use: 'Braided ski rope tow stretched uphill between steel anchor posts and spinning pulley sheaves, tightening from its catenary sag under load as a tension sheen travels up the strands and frost sheds into the snow.',
   find: {
@@ -380,6 +382,28 @@ export default defineEffect({
     },
   },
   variants: {
+    vibratingRope: {
+      about: 'A stretched hemp rope quivers rapidly between two fixed ends under tension.',
+      colors: ['#c08a52', '#59301c', '#eeb36c', '#fff0ce'],
+      speed: 3.1,
+      glow: 0.2,
+      params: { span: 2.25, slope: 0.25, sagDepth: 0.55, strandCount: 4, tensionSheen: 0.25, snow: 0, sparks: 0 },
+      parts: { rope: { off: false }, posts: { off: true }, light: { off: true }, sheen: { off: true } },
+    },
+    warmLights: {
+      about: 'A row of amber and golden lights drifts down and flickers out.',
+      colors: ['#ff9a2d', '#ff511b', '#ffbf50', '#fff5b2'],
+      speed: 0.74,
+      glow: 1.45,
+      params: { span: 2.28, slope: 0.25, sagDepth: 0.15, snow: 32, sparks: 0 },
+      parts: {
+        posts: { off: true },
+        light: { off: true },
+        rope: { off: true },
+        sheen: { off: true },
+        snow: { size: 3.8, stretch: [1, 0.68] },
+      },
+    },
     dawnFrost: {
       about: 'Quiet dawn frost tow: warm rose-gold sunrise sheen gliding over icy blue-silver strands with gentle sag and no sparks.',
       colors: ['#8fd4ff', '#2c4a73', '#ff9b7a', '#fff7f0'],

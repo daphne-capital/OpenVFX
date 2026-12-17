@@ -1,16 +1,16 @@
 {
   "id": "ambient.polynesian",
-  "author": "sonnet-127",
+  "author": "build3-117",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/polynesian.ts": "877638f82efb063e14634b77765af8689f09e2df925f5b80a4b4c0499281349a",
+    "effects/ambient/polynesian.ts": "cf25dbeb0a667bed97f3c64df37e0f4f3a555280a6bdc6830754e0b8e904308e",
     "shapes/ambient-hull.ts": "0f63d61c27f93c5e1071850f033d03ee65ac7a2c1bcfeb48f607e479f7475b07",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "eaa8d87530cdf7a6a02997ba7582b8639259d8fad0a2abd747a93b9c62394e37",
-  "at": "2026-12-15T18:08:28.055Z",
+  "at": "2026-12-17T01:40:19.850Z",
   "history": []
 }

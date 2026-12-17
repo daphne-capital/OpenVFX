@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.turndown-mint-fold",
   "src": {
-    "effects/ambient/turndown-mint-fold.ts": "58f725600b9840a854d83fee8379dbc77b7f3826dc7abc06b695f42a8f7909c4"
+    "effects/ambient/turndown-mint-fold.ts": "6860fa6156963b4ebbdf583b44d8e5d031e833a1140c442d710185be32262e40"
   },
   "kind": "rings",
   "kind2": null,
@@ -137,6 +137,19 @@
         ],
         "l": [
           "generic indoor floor cue"
+        ]
+      },
+      "snowRipples": {
+        "e": [
+          "soft concentric snow ripples fading",
+          "fading snow crust ripples",
+          "concentric snow ring ripples"
+        ],
+        "c": [
+          "gentle frost floor ripples",
+          "expanding icy snow rings",
+          "soft winter ground ripple",
+          "drifting snow dust ring"
         ]
       }
     },

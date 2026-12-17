@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.ancient-rome",
   "src": {
-    "effects/ambient/ancient-rome.ts": "76b948234b2e8a4fe9edaff74fe6160001e3ff92e0b47a5293518f404a825246"
+    "effects/ambient/ancient-rome.ts": "a0de66ac9eaaf0e500920e0c16d5b4e7f8b2c41cf77f5ced9c155a7e7ffeb71b"
   },
   "kind": "shadow",
   "kind2": null,
@@ -121,6 +121,42 @@
           "compact roman bridge",
           "close up arcade",
           "miniature water arches"
+        ]
+      },
+      "deckShadow": {
+        "e": [
+          "moving shadow band on deck",
+          "sliding deck shadow stripes",
+          "sunlit deck moving shadows"
+        ],
+        "c": [
+          "slanted shadows on timber",
+          "passing shadow strip",
+          "moving shade across platform"
+        ]
+      },
+      "moonlightStone": {
+        "e": [
+          "silver moonlight stripes on stone",
+          "moonlit stone shadow stripes",
+          "silver lunar bars on masonry"
+        ],
+        "c": [
+          "night stone arcade moonlight",
+          "pale moon shadow bands",
+          "dark stone silver light"
+        ]
+      },
+      "chaseDashes": {
+        "e": [
+          "bright dashes moving along band",
+          "chasing bright dashes on strip",
+          "luminous moving dash ribbon"
+        ],
+        "c": [
+          "glint chase pattern band",
+          "scrolling bright bars",
+          "animated dashed light strip"
         ]
       }
     },

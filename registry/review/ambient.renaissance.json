@@ -1,15 +1,15 @@
 {
   "id": "ambient.renaissance",
-  "author": "sonnet-158",
+  "author": "astra-build-79",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/renaissance.ts": "a23bb7eeaa8cff4b41a9594813b08c5d3fd4100fec5c87d9fbf63daf2edaaea3",
+    "effects/ambient/renaissance.ts": "e673145cdc208cd1a7531e669507d364b3b04577a965b95fc456c8e694303a6c",
     "shapes/ambient-plaster.ts": "270657e631ebd4d23044966059b54a6b3eb0ebf754c85744f1ca687d1c92a6cc"
   },
   "sheet": "8b7e8584c9f5323c25121b9aa1e02f0560e297853db73d415aa36f55878613f7",
-  "at": "2026-12-15T18:25:51.051Z",
+  "at": "2026-12-17T01:40:01.704Z",
   "history": []
 }

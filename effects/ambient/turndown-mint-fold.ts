@@ -222,6 +222,8 @@ export default defineEffect({
   id: 'ambient.turndown-mint-fold',
   title: 'Turndown Mint Fold',
   category: 'ambient',
+  kind: 'rings',
+  objects: ['carpetSeam', 'wheelContact'],
   use: 'A quiet floor light ripple for a passing cart, step or room interaction: a warm brass ring spreads across a carpet seam, lifting fine evening dust motes before thinning away.',
   find: {
     en: ['brass ring', 'carpet seam', 'floor ripple', 'turndown', 'hotel ambient', 'warm ring', 'dust motes', 'evening floor light'],
@@ -313,6 +315,14 @@ export default defineEffect({
       colors: ['#e8b648', '#483c59', '#ffe88a'],
       params: { ringSpread: 1.9, ringWidth: 1.25, shimmerLobes: 7 },
       parts: { carpetSeam: { off: true } },
+    },
+    snowRipples: {
+      about: 'Soft concentric snow-white and pale ice-blue ripples spreading and fading across the ground with light drifting frost dust.',
+      colors: ['#cfe6fa', '#76a9d6', '#f2f9ff'],
+      speed: 0.8,
+      glow: 0.55,
+      params: { ringSpread: 2, ringGlow: 0.62, dustCount: 30, ringWidth: 1.4, echoDelay: 0.28, shimmerLobes: 4, glintCount: 8 },
+      parts: { carpetSeam: { off: true }, wheelContact: { off: true } },
     },
   },
   build(fx) {

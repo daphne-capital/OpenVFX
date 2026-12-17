@@ -88,6 +88,8 @@ export default defineEffect({
   id: 'ambient.southern-african',
   title: 'Painted wall grid',
   category: 'ambient',
+  kind: 'trace',
+  objects: ['wall'],
   use: 'A faint chalk grid spreads over a plastered wall, thick dark lines follow it stroke by stroke into a firm frame, and on stop the chalk is brushed away. Place it at the centre of the wall or panel.',
   find: {
     en: ['painted wall', 'wall painting', 'grid', 'chalk grid', 'geometric pattern', 'hand drawn lines', 'mural', 'plaster wall', 'outline', 'drawing lines'],
@@ -135,6 +137,13 @@ export default defineEffect({
     bare: {
       about: 'Just the dark lines drawn on the scene with no plaster, chalk or dust, for laying the grid over a wall that is already there.',
       params: { chalk: 0, dust: 0, plaster: 0 }, volume: 0.6,
+    },
+    faintChalk: {
+      about: 'Faint, dusty pale chalk guidelines sketched lightly with no wall or heavy border, fading away cleanly when done.',
+      colors: ['#e6e4dc', '#d8d6ce', '#f2f0e8'],
+      params: { chalk: 0.85, weight: 0.02, plaster: 0, dust: 0, brush: 0, wobble: 0.7, pitch: 0.55, growTime: 1.5 },
+      parts: { frame: { off: true } },
+      opacity: 0.48, speed: 1.1, volume: 0.25,
     },
   },
   build(fx) {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.necromancy",
   "src": {
-    "effects/ambient/necromancy.ts": "f559540babeda61ceace1d1b8c9349cceb324a07eabaf76a42e02c6713b3677e"
+    "effects/ambient/necromancy.ts": "4ab59035e20f7d21fb000e51045605c61fd8fe236596ee60171a5f9ffb8f3b3f"
   },
   "kind": "trail",
   "kind2": null,
@@ -119,6 +119,30 @@
           "friendly amber orb",
           "clean lantern soul",
           "guiding light wisp"
+        ]
+      },
+      "greenThreads": {
+        "e": [
+          "curling green threads spreading",
+          "spreading green algae threads",
+          "coiling green filaments"
+        ],
+        "c": [
+          "green curling tendrils",
+          "spreading green strands",
+          "swirling green vine threads"
+        ]
+      },
+      "staticDust": {
+        "e": [
+          "pale electric threads in dust",
+          "pale static threads in dust",
+          "electric filaments in dust cloud"
+        ],
+        "c": [
+          "static charge threads in dust",
+          "crackle threads dusty haze",
+          "pale lightning threads dust"
         ]
       }
     },

@@ -70,6 +70,8 @@ export default defineEffect({
   id: 'ambient.renaissance',
   title: 'Drying plaster patch',
   category: 'ambient',
+  kind: 'creep',
+  objects: ['wall'],
   use: 'A fresco wall repaired in a day: a dark, glistening patch of fresh plaster that lightens to the colour of the wall as the scene passes, its joint shrinking to a hairline. Centre it on the patch of wall.',
   find: {
     en: ['wet plaster', 'fresco', 'drying plaster', 'plaster patch', 'wall repair', 'renaissance', 'venice', 'giornata', 'wall', 'time passing', 'drying paint'],
@@ -109,6 +111,24 @@ export default defineEffect({
     plain: {
       about: 'A matt plaster patch with no sheen and no sparkles, for a calm scene that should not shine.',
       params: { glints: 0, sheen: 0, grain: 1.5 }, parts: { glints: { off: true }, sheen: { off: true } }, volume: 0.4,
+    },
+    dryingSoil: {
+      about: 'A dark patch of wet soil lightens from its ragged edges until it blends into the dusty earth.',
+      colors: ['#bf9059', '#452b1c', '#825630', '#ffdda1'], glow: 0, volume: 0.25,
+      params: { dryingSpeed: 0.9, patchWidth: 0.64, patchHeight: 0.45, rough: 1.2, grain: 2, tone: 0, glints: 0, sheen: 0 },
+      parts: { seam: { off: true }, patch: { rotation: 0.37 } },
+    },
+    adhesiveSeam: {
+      about: 'A narrow bead of wet adhesive loses its shine and sets to a pale ivory seam.',
+      colors: ['#fff2c9', '#a66b2c', '#a57540', '#ffffff'], stretch: [1, 0.32], glow: 0.12, volume: 0.35,
+      params: { patchWidth: 0.75, patchHeight: 0.25, rough: 0.23, grain: 0.1, joint: 0.55, tone: 0.12, glints: 0, sheen: 2 },
+      parts: { wall: { off: true } },
+    },
+    roadPaint: {
+      about: 'Yellow road paint fills in a worn patch of dark asphalt across a lane marking.',
+      colors: ['#ffcc32', '#393a3b', '#e6a426', '#fff9ce'], stretch: [1, 0.22], glow: 0, volume: 0.5,
+      params: { patchWidth: 0.45, patchHeight: 0.66, rough: 1.1, grain: 1.8, tone: 0, glints: 0, sheen: 0, dryingSpeed: 0.95 },
+      parts: { seam: { off: true } },
     },
   },
   build(fx) {

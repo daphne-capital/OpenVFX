@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.pirates",
   "src": {
-    "effects/ambient/pirates.ts": "a3fe43f62641a9decb2bbf876546d3dfc0c09d508de33ca2998ebf893711f6c6"
+    "effects/ambient/pirates.ts": "2cf9219780b20f79c3971b99fcf207971e036165467f550c584a6bf37753a288"
   },
   "kind": "creep",
   "kind2": null,
@@ -125,6 +125,20 @@
           "ship deck blueprint reveal",
           "tactical heist layout map",
           "clean straight cyan chart"
+        ]
+      },
+      "amberWarmth": {
+        "e": [
+          "fading amber paper warmth",
+          "warm glowing amber paper",
+          "golden amber parchment glow",
+          "blank warm amber sheet"
+        ],
+        "c": [
+          "soft paper afterglow ember",
+          "fading golden parchment light",
+          "simple warm paper glow",
+          "lamplit blank amber parchment"
         ]
       }
     },

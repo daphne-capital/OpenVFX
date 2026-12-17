@@ -131,6 +131,8 @@ export default defineEffect({
   id: 'ambient.shipwrecks',
   title: 'Shipwrecks',
   category: 'ambient',
+  kind: 'debris',
+  objects: ['hull', 'bed'],
   use: 'A wreck comes to rest on the seabed: the hull settles stern first into the sand while a ring of silt climbs its sides. Play it where the wreck will lie.',
   find: {
     en: ['shipwreck', 'wreck', 'sunken ship', 'ship sinking', 'hull settles', 'seabed', 'silt cloud', 'sand settle', 'underwater ruin', 'sunk'],
@@ -172,6 +174,24 @@ export default defineEffect({
     gilded: {
       about: 'A treasure wreck: golden timbers and glints in the water, with no silt cloud at the end.',
       colors: ['#e9b93a', '#8a5a14', '#fff0a0', '#ffffff'], params: { bubbles: 26, berm: 0.6 }, parts: { silt: { off: true } },
+    },
+    sandSwirl: {
+      about: 'Swirling underwater sand clouds billowing in a current, with rising bubbles and no wreck.',
+      colors: ['#389ab8', '#b48f52', '#ebd092', '#dff8ff'], density: 1.4, intensity: 1.2, wind: 2.2,
+      params: { hullSize: 0.9, sinkSpeed: 1.5, silt: 44, climb: 2, bubbles: 14 },
+      parts: { hull: { off: true }, bed: { off: true }, glow: { alpha: 0.75 }, silt: { size: 1.2 } },
+    },
+    sandFurrow: {
+      about: 'An underwater sand furrow heaping up along the seabed with a low plume of silt and bubbles.',
+      colors: ['#3d8c9e', '#8d7248', '#d4b982', '#e4f4f6'],
+      params: { hullSize: 0.9, sinkSpeed: 1.7, berm: 1.5, silt: 18, climb: 0.55, bubbles: 9 },
+      parts: { hull: { off: true }, glow: { alpha: 0.5 } },
+    },
+    siltPuff: {
+      about: 'A small underwater silt cloud puffing gently off the seabed with a few tiny bubbles.',
+      colors: ['#2a7a8e', '#58665a', '#a69a70', '#d0f2f8'], scale: 0.78, speed: 1.25, density: 1.4, intensity: 1.25,
+      params: { hullSize: 0.6, sinkSpeed: 1.8, silt: 36, climb: 1.05, bubbles: 7 },
+      parts: { hull: { off: true }, bed: { off: true }, glow: { alpha: 0.45 }, silt: { size: 1.3, blend: 'normal' } },
     },
   },
   build(fx) {

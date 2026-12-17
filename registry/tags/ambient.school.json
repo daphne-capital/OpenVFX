@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.school",
   "src": {
-    "effects/ambient/school.ts": "b84157e612747d2ccd6291ff0038eda1fc7c80f9809e3a33ebd04c6323a617aa"
+    "effects/ambient/school.ts": "d5d15adec4c20147d30f001a0e800f2a418b2f391f5bc38f2fd24f11a600371d"
   },
   "kind": "lightcast",
   "kind2": "motes",
@@ -121,6 +121,16 @@
           "rapid wide board wiping",
           "messy chalk dust bursts",
           "energetic classroom cleaning"
+        ]
+      },
+      "shadedDust": {
+        "e": [
+          "slow dust settling in shade",
+          "dust drifting in shadow",
+          "falling grey motes"
+        ],
+        "c": [
+          "dusty dark corner"
         ]
       }
     },

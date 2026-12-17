@@ -345,6 +345,8 @@ export default defineEffect({
   id: 'ambient.clean-linen-line-flutter',
   title: 'Clean Linen Line Flutter',
   category: 'ambient',
+  kind: 'strips',
+  objects: ['cottonLine', 'linenSheet', 'woodenPegs'],
   source: 'clean-linen-line-flutter/linen-line-peg-tension',
   use: 'A damp linen sheet hangs from a cotton clothesline on three wooden pegs, drawing taut in the warm sun while gentle breezes ripple the cloth.',
   find: {
@@ -411,6 +413,33 @@ export default defineEffect({
     },
   },
   variants: {
+    drippingRope: {
+      about: 'Bright beads of water fall from a rain-soaked rope that bows under their weight.',
+      colors: ['#409dc4', '#7ecde3', '#cc9156', '#e7fcff'],
+      params: { sheetDrop: 0.85, lineSag: 0.1, clothWeight: 1.65, dripRate: 21, mistRate: 0 },
+      parts: {
+        cottonLine: { offset: [0, -0.73], size: 1.8, colors: ['#a3764c', '#905f43', '#dcab70'] },
+        waterDrops: { size: 1.4, offset: [0, 0.025] },
+        woodenPegs: { off: true },
+        linenSheet: { off: true },
+        sunBreeze: { off: true },
+        sunMotes: { off: true },
+      },
+    },
+    gustingRope: {
+      about: 'A taut flax rope shivers as quick streaks of wind pass over it.',
+      colors: ['#7db9cf', '#b5723c', '#d59951', '#e8faff'],
+      speed: 1.4,
+      params: { lineSag: 0.19, sheetDrop: 1.15, sheetWidth: 1.55, breezeStrength: 1.65, mistRate: 0, dripRate: 0 },
+      parts: {
+        cottonLine: { offset: [0, -0.64], speed: 3, size: 1.3 },
+        sunBreeze: { offset: [0, -0.15], speed: 1.35, colors: ['#4788a3', '#82cae4', '#82cae4', '#edffff'] },
+        woodenPegs: { off: true },
+        linenSheet: { off: true },
+        waterDrops: { off: true },
+        sunMotes: { off: true },
+      },
+    },
     morningSun: {
       about: 'Crisp sunlit ivory linen drying taut on a warm hemp cord with honey-oak pegs and sparkling mist.',
       colors: ['#f5efe0', '#8fa8bd', '#c97d3b', '#ffffff'],

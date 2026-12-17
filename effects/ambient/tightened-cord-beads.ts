@@ -279,7 +279,7 @@ export default defineEffect({
   title: 'Beads on tightened cord',
   category: 'ambient',
   kind: 'cord',
-  objects: [],
+  objects: ['anchors', 'beads'],
   use: 'A slack cord pulls taut and glossy beads appear along its length: play it where a strand snaps tight, charms materialize, or a progress tether locks in.',
   find: {
     en: [
@@ -336,6 +336,32 @@ export default defineEffect({
       colors: ['#9e5bff', '#2c1f7a', '#3cf0ff', '#f0e6ff'],
       params: { length: 4.3, beadCount: 5, beadSize: 0.25, slack: 0, vibration: 0.12, appearTime: 0.92 },
       parts: { sparks: { off: true } },
+    },
+    wireCondensation: {
+      about: 'Cool pale water droplets slowly condensing along a thin, straight steel wire.',
+      colors: ['#95d0ec', '#6e7c8a', '#c8e4f5', '#f2faff'],
+      glow: 0.28,
+      speed: 0.85,
+      shake: 0,
+      params: { length: 4.1, beadCount: 9, beadSize: 0.135, thickness: 0.058, slack: 0, vibration: 0.06, appearTime: 0.92, sparks: 0 },
+      parts: {
+        cord: { colors: ['#b8c6d6', '#697785', '#d4e0ec', '#f2f7fc'] },
+        anchors: { size: 0.72, colors: ['#8c9bab', '#566270', '#c4d0dd', '#e8f0f7'] },
+        tension: { off: true },
+        popRings: { off: true },
+      },
+    },
+    tentRopeGlow: {
+      about: 'Warm golden light lines glowing and sweeping along a taut braided tent guy-rope.',
+      colors: ['#ffe066', '#7a5f3e', '#fff0a8', '#fffdf0'],
+      glow: 1.55,
+      shake: 0,
+      params: { length: 4.4, thickness: 0.135, slack: 0.35, vibration: 0.1, sparks: 0 },
+      parts: {
+        beads: { off: true },
+        popRings: { off: true },
+        tension: { speed: 0.58 },
+      },
     },
   },
   build(fx) {

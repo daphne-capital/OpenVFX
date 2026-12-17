@@ -22,6 +22,8 @@ export default defineEffect({
   id: 'ambient.folk-horror',
   title: 'Wind-combed field',
   category: 'ambient',
+  kind: 'strips',
+  objects: ['hedge'],
   use: 'A breeze runs over a wheat field and every stalk bows the same way. Place it at the foot of the field, as a background for a village at midday, a ritual meadow or a quiet before something happens, and stop it when the scene changes.',
   find: {
     en: ['wheat field', 'wind through grass', 'wind combed field', 'folk horror', 'meadow', 'swaying crops', 'gust', 'tall grass', 'cornfield', 'harvest'],
@@ -68,6 +70,28 @@ export default defineEffect({
     sparse: {
       about: 'A thin, short crop: a few low stalks with a tall hedge close behind them.',
       params: { stalks: 8, height: 0.8, hedge: 1.2, field: 0.8 },
+    },
+    eveningPoles: {
+      about: 'An evening breeze sweeping through a row of tall upright poles in dusk light.',
+      colors: ['#7c6b85', '#554d6e', '#b3959c', '#ffe2c2'],
+      params: {
+        stalks: 8,
+        height: 1.9,
+        field: 1.25,
+        combAngle: 15,
+        sway: 0.2,
+        gustWidth: 1.5,
+        swaySpeed: 1,
+        shine: 0.5,
+        chaff: 18,
+      },
+      parts: {
+        hedge: { off: true },
+        stalks: { glow: 0.1 },
+        back: { glow: 0 },
+        gleam: { colors: ['#7c6cb8', '#d99870', '#ffe2c2'], alpha: 0.55 },
+        chaff: { colors: ['#ffe2c2', '#e8a074', '#a38bd4'] },
+      },
     },
   },
   source: 'folk-horror/wind-combed-field',

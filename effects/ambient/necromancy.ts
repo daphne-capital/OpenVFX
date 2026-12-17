@@ -21,6 +21,8 @@ export default defineEffect({
   id: 'ambient.necromancy',
   title: 'Wisp in a jar',
   category: 'ambient',
+  kind: 'trail',
+  objects: [],
   use: 'A jar is opened and a pale spirit rushes out of it. Play it at the jar\'s mouth: the wisp curls up to the ceiling, flares there and leaves a faint thread that fades.',
   find: {
     en: ['wisp', 'spirit in a jar', 'ghost release', 'soul escape', 'necromancy', 'will-o-wisp', 'ectoplasm', 'ghost curl'],
@@ -62,6 +64,26 @@ export default defineEffect({
       about: 'A warm golden will-o-wisp: a thin, straight-rising wisp with no mist, for a friendly guide spirit.',
       colors: ['#ffd060', '#ff9a2b', '#fff6d0'], params: { curl: 0.15, coils: 0.8, width: 0.14, mist: 0, sparks: 8 },
       parts: { mist: { off: true } },
+    },
+    greenThreads: {
+      about: 'Thin curling green threads spreading outward in wide coils, with no head, flare or mist.',
+      colors: ['#32e05c', '#147a34', '#a8ffbe'], stretch: [1.25, 0.95], glow: 0.65,
+      params: { wisps: 3, rush: 1.35, height: 2.9, curl: 0.78, coils: 2.3, width: 0.1, linger: 1.4, sparks: 0, mist: 0 },
+      parts: { head: { off: true }, flare: { off: true }, sparks: { off: true }, mist: { off: true } },
+    },
+    staticDust: {
+      about: 'Pale electric threads crackling quickly through a drifting cloud of muted dust.',
+      colors: ['#dff3ff', '#8ec2e6', '#ffffff'], stretch: [1.2, 0.95], pitch: 1.3,
+      params: { wisps: 3, rush: 0.55, height: 2.9, curl: 0.68, coils: 2.5, width: 0.1, linger: 1.35, sparks: 12, mist: 20 },
+      parts: {
+        head: { off: true },
+        flare: { off: true },
+        sparks: { size: 0.65 },
+        mist: {
+          colors: ['#968e83', '#5c564f', '#bfb7ac'], size: 1.45, stretch: [2.0, 1.4], offset: [0, 0.5],
+          delay: 0.08, speed: 0.55, brightness: 0.65, saturation: 0.45, blend: 'normal',
+        },
+      },
     },
   },
   build(fx) {

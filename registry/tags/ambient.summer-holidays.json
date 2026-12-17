@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.summer-holidays",
   "src": {
-    "effects/ambient/summer-holidays.ts": "f0b20484806307d3169624c78e6d2acbd3b7bcb0d9ba07e1744ca1ff7dbc632d"
+    "effects/ambient/summer-holidays.ts": "a373b1031e348eaa9d474eb47f97c3f02e4677904b3756c21a65a2ddd034e020"
   },
   "kind": "shimmer",
   "kind2": null,
@@ -122,6 +122,17 @@
           "jittery broken mirage",
           "fast horizontal tear",
           "unstable scanline flicker"
+        ]
+      },
+      "distantLights": {
+        "e": [
+          "heat shimmer distorting distant lights",
+          "wavering skyline lights",
+          "hot air over distant lights"
+        ],
+        "c": [
+          "distant city lights",
+          "horizon heat haze"
         ]
       }
     },

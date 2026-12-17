@@ -1,16 +1,16 @@
 {
   "id": "ambient.ancient-rome",
-  "author": "sonnet-147",
+  "author": "build3-99",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/ancient-rome.ts": "76b948234b2e8a4fe9edaff74fe6160001e3ff92e0b47a5293518f404a825246",
+    "effects/ambient/ancient-rome.ts": "a0de66ac9eaaf0e500920e0c16d5b4e7f8b2c41cf77f5ced9c155a7e7ffeb71b",
     "shapes/ambient-arcade.ts": "93b44a409debecd278ca7bd465dcc87df48269eb0d1451eec68960a53a808cd1",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "893eb660880159a64e3ed36c8e94228d9d271fa3ace2164033692bb6f9974e93",
-  "at": "2026-12-15T22:14:37.935Z",
+  "at": "2026-12-17T01:31:51.396Z",
   "history": []
 }

@@ -59,6 +59,8 @@ export default defineEffect({
   id: 'ambient.aquariums',
   title: 'Tank floor caustics',
   category: 'ambient',
+  kind: 'lightcast',
+  objects: [],
   use: 'The wavering net of sunlight on the floor of an aquarium or a pool; lay it on the ground under water scenes and stop it when the scene leaves the water.',
   find: {
     en: ['caustics', 'aquarium', 'fish tank', 'pool light', 'underwater light', 'water ripple light', 'sunlight on water', 'light net', 'water floor'],
@@ -103,6 +105,28 @@ export default defineEffect({
     still: {
       about: 'A glassy surface: slow, large, gentle cells with no finer net and no waves.',
       params: { chop: 0, waves: 0, fine: 0, speed: 1, cell: 0.8, motes: 2 },
+    },
+    silkNet: {
+      about: 'A shimmering sticky silk net of delicate pale threads studded with glistening dewdrop beads.',
+      colors: ['#dfe8ee', '#f6e7b8', '#ffffff'],
+      speed: 0.4,
+      glow: 0.7,
+      density: 1.4,
+      params: { cell: 0.62, speed: 1, chop: 0.22, waves: 1, bright: 1.2, line: 0.52, fine: 0.55, motes: 18 },
+      parts: {
+        glow: { off: true },
+        motes: { colors: ['#ffe896', '#fff9e0', '#ffffff'], size: 1.7, speed: 0.3 },
+      },
+    },
+    bubbleNet: {
+      about: 'A swaying underwater shimmer net filled with bright suspended rising bubbles.',
+      colors: ['#1cc4c8', '#7cf4e8', '#d8fcff'],
+      speed: 0.75,
+      density: 2.2,
+      params: { cell: 0.7, speed: 1, chop: 0.4, waves: 2, bright: 0.95, line: 0.72, fine: 0.35, motes: 20 },
+      parts: {
+        motes: { colors: ['#ffffff', '#c8faff', '#6aeaff'], size: 2.8, brightness: 1.3 },
+      },
     },
   },
   build(fx) {

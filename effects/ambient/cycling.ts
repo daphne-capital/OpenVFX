@@ -38,6 +38,8 @@ export default defineEffect({
   id: 'ambient.cycling',
   title: 'Wheel under a flickering lamp',
   category: 'ambient',
+  kind: 'orbit',
+  objects: ['rim', 'lamp'],
   use: 'A bicycle wheel turns under a failing streetlamp: each flicker freezes the spokes as bright lines, then they smear into a ghostly disc as the lamp falters. Play it on a bike wheel or as a mood backdrop, and stop it when the scene changes.',
   find: {
     en: ['bicycle wheel', 'bike spokes', 'spoke flicker', 'strobe', 'streetlamp flicker', 'wagon wheel effect', 'cycling', 'flickering light', 'stroboscopic'],
@@ -78,6 +80,12 @@ export default defineEffect({
     ghost: {
       about: 'A haunted wheel: almost all ghost disc, no sparks, and a soft blurred shadow.',
       colors: ['#9fb4ff', '#4c3fbf', '#e6ecff'], params: { smear: 1.6, glints: 0, shadow: 0.1, spokeWidth: 0.6 },
+    },
+    tireBlur: {
+      about: 'A spinning tire motion blur: heavy rubber rim, fast-strobing spokes and a thick circular blur with no streetlamp.',
+      colors: ['#6c7684', '#3b434f', '#9aa6b8'], speed: 1.8, glow: 0.45,
+      params: { radius: 1.2, spokes: 10, spokeWidth: 2, smear: 1.6, strobe: 6, twist: 3, glints: 0 },
+      parts: { lamp: { off: true }, shadow: { off: true }, glints: { off: true } },
     },
   },
   build(fx) {

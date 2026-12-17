@@ -36,6 +36,8 @@ export default defineEffect({
   id: 'ambient.circus',
   title: 'Chalk parabola',
   category: 'ambient',
+  kind: 'trail',
+  objects: [],
   use: 'A trapeze flyer swings out above the ring and leaves a chalk trail bending into a clean arc that flares at the top of the swing. Play it over the ring or a stage and leave it running as set dressing.',
   find: {
     en: ['circus', 'trapeze', 'chalk trail', 'parabola', 'arc trail', 'acrobat', 'swinging bar', 'big top', 'flyer', 'sawdust', 'swing arc'],
@@ -79,6 +81,22 @@ export default defineEffect({
     skim: {
       about: 'A low skimming swing that stays near the floor and hurls up a cloud of sawdust.',
       params: { height: 0.9, tilt: 0.5, pace: 1.3, sawdust: 40, dust: 14 },
+    },
+    flourDust: {
+      about: 'A soft fading arc of pale flour dust drifting gently without a bright flyer or apex flash.',
+      colors: ['#f6f0e4', '#d8cec0', '#fffdf8'],
+      glow: 0.35,
+      intensity: 1.4,
+      speed: 0.85,
+      gravity: 0.3,
+      params: { span: 2.8, height: 1.55, pace: 0.85, linger: 0.44, chalk: 0.34, dust: 60, sawdust: 0 },
+      parts: {
+        chalk: { size: 1.8, brightness: 0.85 },
+        flyer: { off: true },
+        apex: { off: true },
+        sawdust: { off: true },
+        light: { off: true },
+      },
     },
   },
   source: 'circus/chalk-parabola',

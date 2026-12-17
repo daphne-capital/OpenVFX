@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.aquariums",
   "src": {
-    "effects/ambient/aquariums.ts": "b6e5a64e776d8620dc70b2f80fe747d3b085e7ff1b9ef73901d87a500f2571e8"
+    "effects/ambient/aquariums.ts": "3607193c9806f687fd61b79acca1b5644c90b97380374eb4ed197b314d691972"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -130,6 +130,30 @@
           "peaceful still tank light",
           "soft smooth floor web",
           "tranquil waveless shimmer"
+        ]
+      },
+      "silkNet": {
+        "e": [
+          "shimmering sticky silk net",
+          "sticky spider silk web",
+          "glistening gossamer silk mesh"
+        ],
+        "c": [
+          "dewy spiderweb light lattice",
+          "shimmering honeydew thread net",
+          "pale sticky web threads"
+        ]
+      },
+      "bubbleNet": {
+        "e": [
+          "shimmering bubble net swaying underwater",
+          "underwater suspended bubble lattice",
+          "swaying aquatic bubble mesh"
+        ],
+        "c": [
+          "rising bubbles caustic net",
+          "submerged sparkling bubble web",
+          "glowing sea bubbles lattice"
         ]
       }
     },

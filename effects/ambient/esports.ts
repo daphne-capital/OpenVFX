@@ -70,6 +70,8 @@ export default defineEffect({
   id: 'ambient.esports',
   title: 'Camera frame pulse',
   category: 'ambient',
+  kind: 'rim',
+  objects: [],
   use: 'A competitive game: the edge of the camera frame lights up with each shot that lands and the glow runs inward, over a rim that keeps breathing until the round ends; play it over the whole screen.',
   find: {
     en: ['esports', 'pulse edge', 'camera frame', 'screen edge glow', 'hit confirm', 'broadcast overlay', 'hud frame', 'competitive', 'vignette pulse'],
@@ -112,6 +114,13 @@ export default defineEffect({
     bare: {
       about: 'Only the glow: no rim and no brackets.',
       parts: { rim: { off: true }, corners: { off: true } },
+    },
+    brass: {
+      about: 'A slow pulsing brass border frame with a thick warm metallic rim and a soft golden edge glow.',
+      colors: ['#e0a82e', '#854c0e', '#f2cc63', '#ffe599'],
+      params: { beats: 1, decay: 0, rimWidth: 0.018, breath: 0.95, pulseStrength: 0.95, glowFalloff: 2.0, depth: 0.09, inset: 0.02, roundness: 0.05 },
+      parts: { corners: { off: true } },
+      speed: 0.5,
     },
   },
   source: 'esports/pulse-edge',

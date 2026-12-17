@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.cycling",
   "src": {
-    "effects/ambient/cycling.ts": "f2a0983f7935c63a4e2ef6100ef14a7224674b86719609e83c38f6a2c888d079"
+    "effects/ambient/cycling.ts": "f38ff0161c5c4b549ad2cfa8f74b47cdc27bfa3e5d41d45d4a9b3693a51d435d"
   },
   "kind": "orbit",
   "kind2": "shadow",
@@ -20,13 +20,11 @@
       "vehicle"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:build3-103",
   "at": "2026-12-16T21:36:10.028Z",
   "passes": 2,
   "note": "split: shadow and spokes remain while rim and lamp are props",
-  "flags": [
-    "basic-shape:rim"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -123,6 +121,20 @@
           "phantom spinning rim",
           "eerie shadow bicycle",
           "spooky fading wheel"
+        ]
+      },
+      "tireBlur": {
+        "e": [
+          "spinning tire motion blur",
+          "fast spinning wheel blur",
+          "blurred vehicle tire spin"
+        ],
+        "c": [
+          "rolling tire speed blur",
+          "spinning wheel spoke smear",
+          "high speed tire rotation",
+          "heavy wheel spinning blur",
+          "rapid spinning car tire"
         ]
       }
     },
