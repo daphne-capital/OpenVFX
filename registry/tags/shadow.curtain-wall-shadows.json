@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "shadow.curtain-wall-shadows",
+  "src": {
+    "effects/shadow/curtain-wall-shadows.ts": "ab0161d1d5a64b800264a914d6e5374d8a25c6f3a5efa0d22192795aee67a941"
+  },
+  "kind": "shadow",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "ambient"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T00:44:37.324Z",
+  "passes": 1,
+  "note": "no objects; projected light, shadows and dust",
+  "flags": []
+}

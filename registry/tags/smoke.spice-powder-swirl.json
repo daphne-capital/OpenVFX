@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "smoke.spice-powder-swirl",
+  "src": {
+    "effects/smoke/spice-powder-swirl.ts": "e0c1e14e7445c908e06e64c2d251bca1b92b46a0eff97ac6825557a6ab3e5a8b"
+  },
+  "kind": "vortex",
+  "kind2": "grains",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke",
+      "wind"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T00:44:37.569Z",
+  "passes": 1,
+  "note": "no objects; swirling dust, grains and flakes",
+  "flags": []
+}

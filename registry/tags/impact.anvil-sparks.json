@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "impact.anvil-sparks",
+  "src": {
+    "effects/impact/anvil-sparks.ts": "f4cfe4bbba618bdbc75e0fd1b910b3f38823b8bf5a780758c67086ee989e7218"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [
+    "anvil"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact",
+      "fire"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T00:44:37.484Z",
+  "passes": 1,
+  "note": "strike flare, sparks and flecks remain",
+  "flags": [
+    "moving-matter:anvil"
+  ]
+}

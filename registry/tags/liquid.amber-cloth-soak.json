@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "liquid.amber-cloth-soak",
+  "src": {
+    "effects/liquid/amber-cloth-soak.ts": "3ea0cdcc512d848b873ebcc8ad9b561baed11c20c61562891947a801b9e04417"
+  },
+  "kind": "creep",
+  "kind2": "liquid",
+  "objects": [
+    "cloth"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid",
+      "status"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T00:44:37.655Z",
+  "passes": 1,
+  "note": "soak rim, stain, wick threads, bead and droplets remain",
+  "flags": []
+}

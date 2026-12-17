@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "light.window-flash",
+  "src": {
+    "effects/light/window-flash.ts": "d0e252c71bb16ae40eeb33b665335b6a116ceee6c2b5d47f245a7ab6849308c6"
+  },
+  "kind": "sweep",
+  "kind2": "glints",
+  "objects": [
+    "window"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T00:44:37.169Z",
+  "passes": 1,
+  "note": "pane flash, sheen, catchlight and spill remain",
+  "flags": []
+}

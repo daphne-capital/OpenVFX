@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "impact.crayon-snap",
+  "src": {
+    "effects/impact/crayon-snap.ts": "1ea17c8fa53cd6c42dcd771e1ced798b356d138ae6cc855953d63ce32013352d"
+  },
+  "kind": "debris",
+  "kind2": "vapour",
+  "objects": [
+    "crayon"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact",
+      "destruction"
+    ],
+    "c": [
+      "smoke"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T00:44:37.598Z",
+  "passes": 1,
+  "note": "powder puff, chips and grains remain",
+  "flags": [
+    "moving-matter:crayon"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "tech.light-ring-visor",
+  "src": {
+    "effects/tech/light-ring-visor.ts": "be68d1a602d649def576bdc00502c05ab81c8d6b67773bb9661414647d51795d"
+  },
+  "kind": "hud",
+  "kind2": "sweep",
+  "objects": [
+    "visor"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech",
+      "ui"
+    ],
+    "c": [
+      "light",
+      "aura"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T00:44:37.367Z",
+  "passes": 1,
+  "note": "light ring, scan sweep, HUD arcs and glints remain",
+  "flags": []
+}

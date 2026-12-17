@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "water.boat-rocking-rising-water",
+  "src": {
+    "effects/water/boat-rocking-rising-water.ts": "445783d16605ec58cc1bdde25527547e0e85fa73b15c2e4f2727ecfe0fa6fb3d"
+  },
+  "kind": "liquid",
+  "kind2": "jolt",
+  "objects": [
+    "boat"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "liquid"
+    ],
+    "c": [
+      "vehicle",
+      "ambient"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T00:44:37.395Z",
+  "passes": 1,
+  "note": "rising water swell, waterline and ripples remain",
+  "flags": []
+}

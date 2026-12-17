@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "smoke.clear-mask-fog",
+  "src": {
+    "effects/smoke/clear-mask-fog.ts": "44e9826dbb534fc79930fa6827fbe57bace3dcf6df9a307e30c9db8796d48dfe"
+  },
+  "kind": "fog",
+  "kind2": null,
+  "objects": [
+    "mask"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke",
+      "status"
+    ],
+    "c": [
+      "water",
+      "ambient"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T00:44:37.298Z",
+  "passes": 1,
+  "note": "breath fog, wisps, droplets and glints remain",
+  "flags": []
+}

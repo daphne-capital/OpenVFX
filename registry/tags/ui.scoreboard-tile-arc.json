@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ui.scoreboard-tile-arc",
+  "src": {
+    "effects/ui/scoreboard-tile-arc.ts": "f0afba6c45388f8cb1b6c02f64be93334ed502dde16810bd0827ec7f4405ad3a"
+  },
+  "kind": "trail",
+  "kind2": "hud",
+  "objects": [
+    "scoreboards"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "reward"
+    ],
+    "c": [
+      "trail"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T00:44:37.545Z",
+  "passes": 1,
+  "note": "arcing tile, trail, pulse and sparks remain",
+  "flags": []
+}

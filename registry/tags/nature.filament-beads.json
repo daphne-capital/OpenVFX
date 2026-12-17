@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "nature.filament-beads",
+  "src": {
+    "effects/nature/filament-beads.ts": "478d791b821a728656b6fbac134a74c33be3ac3e8ec23fdb8da429e8a17d176b"
+  },
+  "kind": "growth",
+  "kind2": null,
+  "objects": [
+    "filament"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "poison"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T00:44:37.637Z",
+  "passes": 1,
+  "note": "split: filament is the stem; beads, glints, spores remain",
+  "flags": []
+}

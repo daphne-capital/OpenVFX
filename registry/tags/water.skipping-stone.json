@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "water.skipping-stone",
+  "src": {
+    "effects/water/skipping-stone.ts": "551c178cb200d6eead89bbfa80eec08cdbda7e6cae02ab73d7cf27430675244e"
+  },
+  "kind": "rings",
+  "kind2": "spray",
+  "objects": [
+    "stone"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "impact"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T00:44:37.794Z",
+  "passes": 1,
+  "note": "skipping ripples, splash and spray remain",
+  "flags": []
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "light.seam-bloom",
+  "src": {
+    "effects/light/seam-bloom.ts": "c4da503419b473e024ece1410b84f523b27bcbf0a85baa608ac1e64c24952585"
+  },
+  "kind": "rim",
+  "kind2": "branch",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "arcane"
+    ],
+    "c": [
+      "energy",
+      "holy"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T00:44:37.776Z",
+  "passes": 1,
+  "note": "no objects; glowing seams, bloom, flares and sparks",
+  "flags": []
+}

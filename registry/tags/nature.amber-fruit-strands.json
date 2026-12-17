@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "nature.amber-fruit-strands",
+  "src": {
+    "effects/nature/amber-fruit-strands.ts": "3ebbbafc761cbc0a8e4e8aa9237882cbffaa01046087947b048917cdcc203f03"
+  },
+  "kind": "growth",
+  "kind2": null,
+  "objects": [
+    "stems",
+    "leaves"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "pickup"
+    ],
+    "c": [
+      "reward"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T00:44:37.420Z",
+  "passes": 1,
+  "note": "ripening amber fruit beads remain",
+  "flags": [
+    "moving-matter:stems",
+    "moving-matter:leaves"
+  ]
+}

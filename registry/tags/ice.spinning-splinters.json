@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ice.spinning-splinters",
+  "src": {
+    "effects/ice/spinning-splinters.ts": "2bb811fa56a312f399f76a6ffa7494d722b65b6b840d5201ed3c827dc4357175"
+  },
+  "kind": "orbit",
+  "kind2": "debris",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "aura"
+    ],
+    "c": [
+      "shield"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T00:44:37.681Z",
+  "passes": 1,
+  "note": "no objects; orbiting ice splinters, arcs and frost",
+  "flags": []
+}

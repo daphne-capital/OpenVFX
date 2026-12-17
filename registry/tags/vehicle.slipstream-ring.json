@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "vehicle.slipstream-ring",
+  "src": {
+    "effects/vehicle/slipstream-ring.ts": "b038219bd1f8819a0c4f7f55ff682a4b988c52ef8bc0d19a1a64b236f4752a88"
+  },
+  "kind": "trail",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "vehicle",
+      "wind"
+    ],
+    "c": [
+      "dash",
+      "trail"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T00:44:37.728Z",
+  "passes": 1,
+  "note": "no objects; slipstream ribbons and air ring",
+  "flags": []
+}

@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.bridge-deck-shaking-mist",
+  "src": {
+    "effects/ambient/bridge-deck-shaking-mist.ts": "ad27144e2bea037419e0229a87cdd4e3b1e38c207b9e96c7ac79fcef07c3611f"
+  },
+  "kind": "fog",
+  "kind2": "jolt",
+  "objects": [
+    "deck"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient",
+      "smoke"
+    ],
+    "c": [
+      "earth",
+      "impact"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T00:44:37.443Z",
+  "passes": 1,
+  "note": "mist banks, tremor arcs, wisps and debris remain",
+  "flags": []
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ui.balance-gauge-green",
+  "src": {
+    "effects/ui/balance-gauge-green.ts": "dd7e361be51483ee1ba514527c32d2593764c43ad62ce17f0a9e4fcd430223a5"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [
+    "gaugeFrame"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "status"
+    ],
+    "c": [
+      "buff"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T00:44:37.618Z",
+  "passes": 1,
+  "note": "gauge fill, needle, trail, lock pulse and sparks remain",
+  "flags": []
+}

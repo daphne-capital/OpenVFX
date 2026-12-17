@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.blue-dusk-cliff-fade",
+  "src": {
+    "effects/ambient/blue-dusk-cliff-fade.ts": "97a325ef50c7e7d12529f943b5f6891aba472c3efb3f567b85db18e0fb4b6225"
+  },
+  "kind": "wash",
+  "kind2": "fog",
+  "objects": [
+    "cliff"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient",
+      "weather"
+    ],
+    "c": [
+      "light",
+      "shadow"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T00:44:37.524Z",
+  "passes": 1,
+  "note": "dusk sky, afterglow rim, mist and stars remain",
+  "flags": []
+}

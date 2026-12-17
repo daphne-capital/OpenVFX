@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "nature.bark-darkening",
+  "src": {
+    "effects/nature/bark-darkening.ts": "3a17d52a8756cc5c8c9f245692d10647e7f68e13695e2c2c8de85933b73c9ef7"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [
+    "trunk"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "debuff"
+    ],
+    "c": [
+      "shadow",
+      "status"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T00:44:37.506Z",
+  "passes": 1,
+  "note": "split: trunk is the tree; stain, fissures, sheen, flakes remain",
+  "flags": []
+}
