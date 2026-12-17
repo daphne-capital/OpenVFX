@@ -382,6 +382,35 @@ export default defineEffect({
       params: { bleedRadius: 1.28, feather: 0.9, veins: 11, soakHalo: 1.05 },
       parts: { paper: { off: true } },
     },
+    wetPaperSeal: {
+      about: 'Damp crimson-clay paper wafer seal pressed onto cream parchment, glistening wet at first before drying to a flat matte finish.',
+      colors: ['#c97663', '#a65a49', '#d6c2a8', '#f2eadb'],
+      params: { bleedRadius: 0.70, bleedSpeed: 1.75, feather: 0.15, veins: 0, soakHalo: 0.28, wetPool: 1.6, paperSize: 1.72, spatter: 0 },
+      parts: {
+        paper: { colors: ['#f2eadb', '#c4b399', '#dfd1bc'] },
+        soakRim: { size: 0.92, colors: ['#d6c5ad', '#c2ae92', '#e2d4be'] },
+        wetCore: { size: 1.38, speed: 0.78, colors: ['#8a382c', '#5e2119', '#b55c4c', '#fff7ee'] },
+        veins: { off: true },
+        spatter: { off: true },
+        inkLight: { off: true },
+      },
+    },
+    sinkingInkSpecks: {
+      about: 'Dark ink bloom without paper dissolving into dense falling specks that sink slowly downward.',
+      colors: ['#263047', '#0e131e', '#56698f', '#98aac9'],
+      density: 3.0,
+      intensity: 1.1,
+      params: { bleedRadius: 0.62, bleedSpeed: 1.75, feather: 0.85, veins: 0, soakHalo: 0.30, wetPool: 0.50, spatter: 26 },
+      parts: {
+        paper: { off: true },
+        veins: { off: true },
+        soakRim: { speed: 2.2, size: 0.65, stretch: [0.88, 1.15] },
+        inkBlot: { speed: 2.2, size: 0.64, stretch: [0.88, 1.15] },
+        wetCore: { speed: 1.6, size: 0.68 },
+        spatter: { delay: 0.40, speed: 0.36, size: 1.05, stretch: [0.72, 1.38], offset: [0, 0.14], colors: ['#1f283b', '#0d111a', '#4e6085'] },
+        inkLight: { off: true },
+      },
+    },
   },
   build(fx) {
     buildInkBleed(fx, false);

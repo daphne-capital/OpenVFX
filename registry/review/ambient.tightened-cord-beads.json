@@ -1,16 +1,16 @@
 {
   "id": "ambient.tightened-cord-beads",
-  "author": "build3-242",
+  "author": "build-d-4",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/tightened-cord-beads.ts": "1b997d1cfa7570938130aec1eb4b68263abfd02118bbc959c3370f6c949e07c4",
+    "effects/ambient/tightened-cord-beads.ts": "6550602652f8d4cb9565fe133a0cf3162bccc13997c63f2fc2a5ee887060b41d",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/tightened-cord-beads.ts": "e19c56368eb8821142899d8d01a959fc7d8426ec44f17ad2b6944a113f9c3a55"
   },
   "sheet": "b8c63bf762da6473044340d58a74f85d59a34583f4e439e1797e707e0efc04ca",
-  "at": "2026-12-17T02:57:32.055Z",
+  "at": "2026-12-17T04:17:29.392Z",
   "history": []
 }

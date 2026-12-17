@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.wet-metal-glare",
   "src": {
-    "effects/light/wet-metal-glare.ts": "3ba5a317153301b4267040ae91c8885d67e1a20cd37b0919442e3a81f61ae29b"
+    "effects/light/wet-metal-glare.ts": "f50f2133385a4a5895e0af3128b35cb5139a4033ac2cb3f08493f45891733503"
   },
   "kind": "sweep",
   "kind2": null,
@@ -82,6 +82,19 @@
         "c": [
           "steep highlight sweep",
           "large drop sparkle"
+        ]
+      },
+      "stretchedCord": {
+        "e": [
+          "wet shine on stretched cord",
+          "wet sheen on taut string",
+          "glossy highlight on wet rope",
+          "stretched wet gut cord glint"
+        ],
+        "c": [
+          "taut damp wire sparkle",
+          "moisture glint along cord",
+          "wet string light sweep"
         ]
       }
     },

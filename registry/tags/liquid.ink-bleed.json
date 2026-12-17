@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.ink-bleed",
   "src": {
-    "effects/liquid/ink-bleed.ts": "26ad47aded85c6d82951e11b96572aa371f74b5df90ac4b8b0e6775935ac49bc"
+    "effects/liquid/ink-bleed.ts": "cf6c520c64ad2a3c38f85ef98787fded3f7a3a12236220904782afeadae45648"
   },
   "kind": "creep",
   "kind2": "branch",
@@ -132,6 +132,32 @@
           "creeping ink stain overlay",
           "floating ink spread",
           "ink blot without paper"
+        ]
+      },
+      "wetPaperSeal": {
+        "e": [
+          "wet paper seal drying matte",
+          "damp wafer seal drying",
+          "letter seal drying matte"
+        ],
+        "c": [
+          "wet wax paper seal",
+          "drying parchment stamp",
+          "matte crimson wafer seal",
+          "damp envelope paper seal"
+        ]
+      },
+      "sinkingInkSpecks": {
+        "e": [
+          "dark ink sinking into specks",
+          "sinking ink specks",
+          "ink dissolving into specks"
+        ],
+        "c": [
+          "falling dark ink droplets",
+          "ink bloom breaking apart",
+          "sinking black ink particles",
+          "dark ink settling flecks"
         ]
       }
     },

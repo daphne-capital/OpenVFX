@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/birds.ts": "0bc8c286bd1a7fdf442693d5c6e454f38da1c2f7aa11de3f66c6b16d9a5bb171",
+    "effects/nature/birds.ts": "5a3018f52e8a16320ceea3130ff04c6a7cbc9d81ba188c56ffd836957094da86",
     "shapes/nature-birds.ts": "83024ac31200e22cb253b93168307df3b143a1906b23684c022db38a37b791a4"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 17,
@@ -33,6 +33,7 @@
       "seam"
     ],
     "variants": [
+      "morningDew",
       "owl",
       "hummingbird",
       "peacock",
@@ -40,6 +41,7 @@
       "quill"
     ],
     "variantReach": {
+      "morningDew": 1.559,
       "owl": 1.559,
       "hummingbird": 1.17,
       "peacock": 2.316,

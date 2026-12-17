@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.taxiway-light-chase",
   "src": {
-    "effects/light/taxiway-light-chase.ts": "c59890713814c9a9f35aa27e3d4160478dffcf08b2c68c388e060a93a45090e8"
+    "effects/light/taxiway-light-chase.ts": "c560e7e81ed50e752cebed3831a41dce528f86b0a954153fb1b53964d4d50e64"
   },
   "kind": "lamprow",
   "kind2": "glow",
@@ -115,6 +115,24 @@
           "wide soft light pools",
           "compact misty lane lamps",
           "floating purple approach beacons"
+        ]
+      },
+      "amberSteps": {
+        "e": [
+          "step edge lights dim amber",
+          "amber stair lights"
+        ],
+        "c": [
+          "low stairway lighting"
+        ]
+      },
+      "overheadWave": {
+        "e": [
+          "overhead lights switching in wave",
+          "ceiling lights turning on"
+        ],
+        "c": [
+          "hallway light sequence"
         ]
       }
     },

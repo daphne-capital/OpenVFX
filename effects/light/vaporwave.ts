@@ -65,6 +65,8 @@ export default defineEffect({
   id: 'light.vaporwave',
   title: 'Grid floor ignition',
   category: 'light',
+  kind: 'lamprow',
+  objects: [],
   use: 'A dark floor lights up as a bright seam races across a perspective grid toward the horizon: a stage, an arena or a level coming alive. Play it centred on the spot the floor should light.',
   find: {
     en: ['vaporwave', 'synthwave', 'neon grid', 'grid floor', 'retro grid', 'grid ignition', 'outrun', 'light up floor', 'arena lights'],
@@ -100,6 +102,13 @@ export default defineEffect({
     quiet: {
       about: 'A slow, faint reveal with no sparks and no bloom, for a calm menu or a map screen.',
       speed: 0.8, params: { ignite: 1.4, sparks: 0, bloom: 0.3, afterglow: 0.35, width: 0.7 }, parts: { nodes: { off: true } },
+    },
+    lightBar: {
+      about: 'A single glowing floor light bar powering on with a bright core and soft halo, without the grid.',
+      colors: ['#2ef2ff', '#0088cc', '#9ef8ff', '#ffffff'],
+      speed: 1.4,
+      params: { horizon: -0.15, width: 2.5, ignite: 0.35, bloom: 1.6, sparks: 0 },
+      parts: { rows: { off: true }, columns: { off: true }, nodes: { off: true }, seam: { off: true } },
     },
   },
   source: 'vaporwave/grid-floor-ignition',

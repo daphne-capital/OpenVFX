@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/arcane/carved-knotwork.ts": "2b819346af7c1bf76118e01b1da9f81300e9e0964e68e9e6302149188c1a4b1a",
+    "effects/arcane/carved-knotwork.ts": "dd26f1f8ce675fcb175c2febced54c838314db21afb0472f8ccdce09c4cecffd",
     "shapes/carved-knotwork.ts": "2ef04d40461221655ba6d57210cee617d69604d9f32585a7cb43857aab73f923"
   },
   "core": "6c72e12c",
@@ -38,13 +38,17 @@
       "windPits",
       "ancientGold",
       "moonlit",
-      "cursedVoid"
+      "cursedVoid",
+      "wovenCrown",
+      "colorfulStone"
     ],
     "variantReach": {
       "windPits": 3.502,
       "ancientGold": 2.21,
       "moonlit": 2.21,
-      "cursedVoid": 2.638
+      "cursedVoid": 2.638,
+      "wovenCrown": 2.21,
+      "colorfulStone": 2.21
     },
     "closest": {
       "id": "energy.energy",

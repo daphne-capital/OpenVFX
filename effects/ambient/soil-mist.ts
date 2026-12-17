@@ -347,6 +347,19 @@ export default defineEffect({
       },
       params: { area: 9.2, height: 3.9, density: 1.65, driftSpeed: 3, parting: 0.36, billow: 1.55, soilDepth: 0.96, wisps: 21 },
     },
+    blueCobbles: {
+      about: 'Low blue dusk mist drifting softly over wet grey cobbles with parted stone gaps.',
+      colors: ['#227be6', '#333b46', '#69b8ff', '#d4ecff'],
+      speed: 0.8,
+      glow: 1.1,
+      parts: {
+        soilBed: { colors: ['#5c6876', '#282f38', '#8391a3', '#a6b3c4'] },
+        backMist: { offset: [0, -0.34], stretch: [1.04, 0.72] },
+        lowMist: { offset: [0, 0.06], stretch: [1.02, 0.88] },
+        dewMotes: { off: true },
+      },
+      params: { area: 8.6, height: 2.2, density: 1.2, driftSpeed: 1, parting: 0.46, billow: 1.0, soilDepth: 0.72, wisps: 12 },
+    },
   },
   build(fx) {
     make(fx, false);

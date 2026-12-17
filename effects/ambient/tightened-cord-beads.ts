@@ -378,6 +378,38 @@ export default defineEffect({
         sparks: { size: 0.7, offset: [0, -0.16], stretch: [0.95, 1.4], brightness: 0.85, colors: ['#5cb8ff', '#255c9e', '#a8ebff', '#eefbff'] },
       },
     },
+    postRopePull: {
+      about: 'Heavy braided hemp rope pulling taut from deep slack between two weathered wooden mooring posts.',
+      colors: ['#d9b474', '#7e592c', '#ebd09a', '#f5e2ba'],
+      glow: 0.05,
+      speed: 0.85,
+      shake: 1.25,
+      params: { length: 3.5, thickness: 0.18, slack: 1.22, vibration: 0.24, sparks: 12 },
+      parts: {
+        beads: { off: true },
+        popRings: { off: true },
+        tension: { off: true },
+        cord: { colors: ['#d9b474', '#7e592c', '#ebd09a', '#f5e2ba'] },
+        anchors: { size: 1.22, stretch: [0.85, 1.5], brightness: 0.88, colors: ['#52351b', '#754e2c', '#9c6e44', '#b88b5e'] },
+        sparks: { size: 0.65, brightness: 0.78, colors: ['#c9a972', '#7a5d36', '#e0c696', '#f2e4c4'] },
+      },
+    },
+    brassThreadSnap: {
+      about: 'Fine silk thread snapping sharply taut with a metallic glint between gleaming brass guide eyelets.',
+      colors: ['#fff7e6', '#bfb090', '#f5c84c', '#ffffff'],
+      glow: 0.55,
+      speed: 1.38,
+      shake: 1.15,
+      params: { length: 4.0, thickness: 0.055, slack: 0.95, vibration: 0.45, sparks: 16 },
+      parts: {
+        beads: { off: true },
+        popRings: { off: true },
+        cord: { colors: ['#fff7e6', '#bfb090', '#ffe6a3', '#ffffff'] },
+        anchors: { size: 1.55, colors: ['#a66e14', '#e8b33c', '#ffea94', '#fff7d1'] },
+        tension: { colors: ['#f5c84c', '#a87018', '#ffe894', '#fffbe6'] },
+        sparks: { size: 0.6, colors: ['#f2c249', '#9e6814', '#ffe88c', '#fff9d6'] },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

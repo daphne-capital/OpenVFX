@@ -385,6 +385,32 @@ export default defineEffect({
       params: { soakRadius: 1.38, weave: 0.92, wickThreads: 12, rimWidth: 1.05 },
       parts: { cloth: { off: true } },
     },
+    embroideryWeave: {
+      about: 'Vibrant multicolored woven embroidery pattern spreading outward across natural cloth with stitched threads.',
+      colors: ['#e02454', '#00c4b4', '#ffbe1a', '#fff6dc'],
+      params: { soakRadius: 1.32, soakSpeed: 0.95, weave: 1.0, wickThreads: 16, rimWidth: 0.85, clothSize: 1.88, droplets: 0 },
+      parts: {
+        cloth: { colors: ['#f4ead5', '#bfa378', '#dcc69e', '#fffaf0'] },
+        amberStain: { colors: ['#e02454', '#5c1d9e', '#ffbf1a', '#fff4c2'] },
+        soakRim: { colors: ['#ffbe1a', '#0c757d', '#00c4b4', '#e0fffc'] },
+        wickThreads: { colors: ['#ffd426', '#00cc7a', '#ff2957', '#fff8e0'], size: 1.15 },
+        amberBead: { off: true },
+        droplets: { off: true },
+      },
+    },
+    greenFilamentKnot: {
+      about: 'Luminous green filament knotted into the center of woven cloth with glowing threads extending along the weave.',
+      colors: ['#22dd55', '#0e7a34', '#7dffaa', '#e0ffe8'],
+      params: { soakRadius: 1.08, soakSpeed: 0.95, weave: 0.96, wickThreads: 8, rimWidth: 0.3, beadSize: 0.92, clothSize: 1.78, droplets: 0 },
+      parts: {
+        cloth: { colors: ['#353c52', '#1f2433', '#4c5675', '#d0d8eb'] },
+        amberStain: { off: true },
+        soakRim: { off: true },
+        droplets: { off: true },
+        amberBead: { colors: ['#22dd55', '#0a6628', '#9effba', '#e8fff0'], size: 0.78, speed: 0.46 },
+        wickThreads: { colors: ['#6bff9b', '#22dd55', '#b8ffcf', '#f0fff5'], size: 1.35 },
+      },
+    },
   },
   build(fx) {
     buildAmberClothSoak(fx, false);

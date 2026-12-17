@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.vaporwave",
   "src": {
-    "effects/light/vaporwave.ts": "c2520672d6716a2a97a4bd06fd9af291ef0804cf563c4600f91ca66dc220879a"
+    "effects/light/vaporwave.ts": "f4211ee53fe2653a82f7871730330d38e8e474bc88073d4114819591b460b315"
   },
   "kind": "lamprow",
   "kind2": "sweep",
@@ -115,6 +115,20 @@
           "faint wireframe floor",
           "slow map grid",
           "minimal floor lines"
+        ]
+      },
+      "lightBar": {
+        "e": [
+          "floor light bar powering on",
+          "glowing floor light bar",
+          "floor light strip igniting"
+        ],
+        "c": [
+          "neon light bar power on",
+          "horizontal floor light strip",
+          "cyan led light bar",
+          "emergency floor strip glow",
+          "stage light bar turning on"
         ]
       }
     },

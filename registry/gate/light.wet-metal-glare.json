@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/wet-metal-glare.ts": "3ba5a317153301b4267040ae91c8885d67e1a20cd37b0919442e3a81f61ae29b",
+    "effects/light/wet-metal-glare.ts": "f50f2133385a4a5895e0af3128b35cb5139a4033ac2cb3f08493f45891733503",
     "shapes/wet-metal-glare.ts": "a8803fa1be2d5697d243e198bed7c039e5984309ffd24efa441cc4fc92151f06"
   },
   "core": "6c72e12c",
@@ -31,12 +31,14 @@
     "variants": [
       "copper",
       "mist",
-      "glancing"
+      "glancing",
+      "stretchedCord"
     ],
     "variantReach": {
       "copper": 2.358,
       "mist": 2.236,
-      "glancing": 2.646
+      "glancing": 2.646,
+      "stretchedCord": 2.255
     },
     "closest": {
       "id": "tech.focal-plane-curtain-sweep",

@@ -16,6 +16,8 @@ export default defineEffect({
   id: 'ambient.madagascar',
   title: 'Baobab avenue at sunset',
   category: 'ambient',
+  kind: 'sky',
+  objects: ['trees'],
   use: 'A level, map or title scene needs a dry road lined with giant baobabs in the setting sun. Play it as the backdrop of the road and stop it when the scene changes.',
   find: {
     en: ['baobab', 'avenue of the baobabs', 'sunset road', 'madagascar', 'long shadows', 'dusty road', 'savanna sunset', 'golden hour', 'tree shadows'],
@@ -60,6 +62,12 @@ export default defineEffect({
     moonlit: {
       about: 'A silver night road under a cold moon, with faint shadows.',
       colors: ['#9fb6ff', '#2c3a78', '#f2f6ff', '#5f7fb8'], params: { sunAngle: 0.6, dustHaze: 4 }, parts: { shadows: { opacity: 0.5 } },
+    },
+    blackSilhouettes: {
+      about: 'Broad black baobab silhouettes block out the amber sky above a narrow road.',
+      colors: ['#ffae45', '#000000', '#ff6843', '#fff5c6'],
+      params: { pairs: 3, treeSpacing: 1.2, treeHeight: 1.45, crown: 1.1, roadWidth: 0.85, trunkBulge: 1.3, dustHaze: 0 },
+      parts: { trees: { colors: ['#000000', '#000000', '#000000', '#000000'] }, sky: { size: 1.8 }, shadows: { off: true } },
     },
   },
   build(fx) {

@@ -22,6 +22,8 @@ export default defineEffect({
   id: 'nature.birds',
   title: 'Feather zip',
   category: 'nature',
+  kind: 'trace',
+  objects: ['feather'],
   use: 'A feather, wing or bird-themed item restores itself, equips or becomes ready: play it where the feather sits and the hooks of its vane catch shut from base to tip.',
   find: {
     en: ['feather', 'preen', 'zipper', 'feather zip', 'bird', 'wing repair', 'hooks', 'barbs', 'plume', 'restore'],
@@ -45,6 +47,17 @@ export default defineEffect({
     fluff: { default: 8, min: 0, max: 18, about: 'How many loose downy bits drift off before the feather settles; 0 for none.' },
   },
   variants: {
+    morningDew: {
+      about: 'Pale blue beads sparkle along a broad teal feather like dew in the morning light.',
+      colors: ['#146568', '#11244a', '#6bd8ee'],
+      params: { hooks: 22, fatness: 1.3, tilt: 32, ruffle: 0.3, zipSpeed: 1.4, glints: 1.25, fluff: 18 },
+      parts: {
+        seam: { off: true },
+        hooks: { colors: ['#edffff', '#8deaff'], size: 1, delay: 0.4, blend: 'add' },
+        fluff: { colors: ['#b0f5ff', '#ffffff', '#85d3ff'], size: 2.2, delay: 0.25, blend: 'add' },
+        flare: { size: 0.5 },
+      },
+    },
     owl: {
       about: 'A broad, soft, slow-settling brown feather with many fine barbs, for night birds and quiet magic.',
       colors: ['#c4a574', '#6a5033', '#f1dcae'],

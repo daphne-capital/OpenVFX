@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "destruction.glowing-stone-collapse",
+  "search": {
+    "variants": {
+      "gauge": {
+        "e": [
+          "cracking glowing stone gauge",
+          "shattering rock meter"
+        ],
+        "c": [
+          "glowing stone progress bar"
+        ]
+      }
+    }
+  }
+}

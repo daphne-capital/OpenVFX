@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.puffy-sticker-peel",
   "src": {
-    "effects/ambient/puffy-sticker-peel.ts": "c4d0c1bdee5cb0b368ad5fcbe05b7ad10c433117f9a41d984e3db3ec9b2ea4a9"
+    "effects/ambient/puffy-sticker-peel.ts": "2c57daf6635b98f247d00794a155092128bfb3b34b4b10d5dc089a4463bc5e81"
   },
   "kind": "peel",
   "kind2": null,
@@ -119,6 +119,18 @@
           "chunky warm orange retro decal",
           "jaunty loose peach badge",
           "large vintage coral sticker"
+        ]
+      },
+      "cornerFlatten": {
+        "e": [
+          "sticker corners lifting then flattening",
+          "paper star sticker corner curl",
+          "sticker corner lift and flatten"
+        ],
+        "c": [
+          "matte cream red star sticker",
+          "paper sticker press down flat",
+          "sticker edge curling then pressing"
         ]
       }
     },

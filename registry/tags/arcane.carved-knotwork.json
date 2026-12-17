@@ -2,7 +2,7 @@
   "v": 1,
   "id": "arcane.carved-knotwork",
   "src": {
-    "effects/arcane/carved-knotwork.ts": "2b819346af7c1bf76118e01b1da9f81300e9e0964e68e9e6302149188c1a4b1a"
+    "effects/arcane/carved-knotwork.ts": "dd26f1f8ce675fcb175c2febced54c838314db21afb0472f8ccdce09c4cecffd"
   },
   "kind": "glyph",
   "kind2": "pathpulse",
@@ -124,6 +124,30 @@
           "dark surging arcane sparks",
           "five fold void knot",
           "corrupted glowing rune disc"
+        ]
+      },
+      "wovenCrown": {
+        "e": [
+          "glowing woven circle crown",
+          "golden braided ring crown",
+          "luminous woven halo crown"
+        ],
+        "c": [
+          "glowing golden wreath ring",
+          "braided light circlet",
+          "woven lantern ring"
+        ]
+      },
+      "colorfulStone": {
+        "e": [
+          "colorful circle glowing on stone",
+          "rainbow glowing ring on stone",
+          "multicolored glowing stone circle"
+        ],
+        "c": [
+          "vibrant lit stone mandala",
+          "festive glowing floor ring",
+          "neon prism carved stone"
         ]
       }
     },

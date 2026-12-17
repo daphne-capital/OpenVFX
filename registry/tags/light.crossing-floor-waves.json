@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.crossing-floor-waves",
+  "search": {
+    "variants": {
+      "meadow": {
+        "e": [
+          "woven bright waves crossing grass",
+          "light ribbons over grass"
+        ],
+        "c": [
+          "enchanted meadow"
+        ]
+      }
+    }
+  }
+}

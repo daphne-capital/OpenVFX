@@ -59,6 +59,19 @@ export default defineEffect({
       stretch: [1.25, 0.48],
       params: { sillHeight: 0.35, walkSpeed: 0.7, edgeSoftness: 1, size: 1.15, bars: 0, lean: 0.85, dimming: 1, dust: 16 },
     },
+    gateSunbeam: {
+      about: 'A crisp, slanted shaft of warm amber sunlight sweeping across the floor through a sliding warehouse gate, thick with glowing dust motes.',
+      colors: ['#e8a23c', '#9c581a', '#ffd978', '#fff4d4'],
+      speed: 0.85,
+      density: 1.8,
+      glow: 1.35,
+      params: { sillHeight: 0.35, walkSpeed: 1.4, edgeSoftness: 0.4, size: 1.35, bars: 0, lean: 0.9, dimming: 0.25, dust: 30 },
+      parts: {
+        patch: { stretch: [0.65, 1.3] },
+        halo: { stretch: [0.65, 1.3], brightness: 1.2 },
+        dust: { size: 1.4, brightness: 1.15 },
+      },
+    },
   },
   build(fx) {
     const { sillHeight: sill, walkSpeed, edgeSoftness: edge, size, bars, lean, dimming } = fx.p;

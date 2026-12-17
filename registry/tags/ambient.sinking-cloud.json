@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "ambient.sinking-cloud",
+  "search": {
+    "variants": {
+      "sinkingSand": {
+        "e": [
+          "slowly rising sinking sand",
+          "rising sinking sand",
+          "sinking sand particles"
+        ],
+        "c": [
+          "drifting desert sand dust",
+          "suspended golden sand"
+        ]
+      }
+    }
+  }
+}

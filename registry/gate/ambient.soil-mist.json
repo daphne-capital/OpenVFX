@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/soil-mist.ts": "713a0ede45a88cb3e9e55075feef438fff6df59b53462111015d826877e9531d",
+    "effects/ambient/soil-mist.ts": "5147feac9d8e24b626c06a1289b6c56d530ee240433757fe8882a5fca06cdfe2",
     "shapes/ambient-soil-mist.ts": "2d30af9cd91cb788be14addae848d88b534c1c2a79989ba2509bc2126a7c6ea6"
   },
   "core": "6c72e12c",
@@ -38,7 +38,8 @@
       "dawnClay",
       "frostFurrow",
       "nightMoor",
-      "darkShore"
+      "darkShore",
+      "blueCobbles"
     ],
     "variantReach": {
       "moonlitSoil": 3.589,
@@ -47,7 +48,8 @@
       "dawnClay": 4.998,
       "frostFurrow": 3.626,
       "nightMoor": 3.626,
-      "darkShore": 4.593
+      "darkShore": 4.593,
+      "blueCobbles": 4.383
     },
     "closest": {
       "id": "ambient.gospel-choir",

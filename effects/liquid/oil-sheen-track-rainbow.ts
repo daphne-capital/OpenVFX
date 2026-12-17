@@ -162,6 +162,8 @@ export default defineEffect({
   id: 'liquid.oil-sheen-track-rainbow',
   title: 'Oil Sheen Track Rainbow',
   category: 'liquid',
+  kind: 'creep',
+  objects: ['cracks'],
   use: 'A weeping gearbox or tank leaks an iridescent oil slick across cracked asphalt; place on the ground where thin-film rainbow bands shimmer and drip ripples spread until cleared.',
   find: {
     en: ['oil slick', 'oil sheen', 'rainbow puddle', 'track spill', 'iridescent oil', 'asphalt leak', 'gearbox drip', 'petrol sheen', 'pit lane'],
@@ -212,6 +214,38 @@ export default defineEffect({
       about: 'A quiet, compact pit-box oil spot with fine rainbow contours, no falling drips and no expanding ripples.',
       params: { slickSpread: 0.85, filmThickness: 1.25, drips: 0, glints: 8 },
       parts: { ripples: { off: true } },
+    },
+    clearDripGlint: {
+      about: 'Clear glossy oil drops falling into delicate translucent ripples with crisp specular glints.',
+      colors: ['#b8e2ff', '#6b9ec4', '#e4f4ff', '#ffffff'],
+      params: { slickSpread: 1.15, filmThickness: 0.35, seepRate: 3, sheenGain: 1.85, lobeJitter: 0.15, drips: 22, glints: 28 },
+      parts: {
+        cracks: { off: true },
+        slick: { off: true },
+        ripples: { size: 0.9, colors: ['#8bc0e0', '#eef8ff'] },
+        drips: { size: 1.7 },
+        glints: { size: 1.55, offset: [0, 0.38] },
+      },
+    },
+    mistyRainbowWater: {
+      about: 'A soft misty film drifting over and dimming a calm, pastel-prismatic pool of rainbow water.',
+      colors: ['#5cb5cc', '#8f77bd', '#cfa77e', '#d6e6f0'],
+      speed: 0.65,
+      glow: 0.4,
+      params: { slickSpread: 1.65, filmThickness: 1.55, seepRate: 1, sheenGain: 0.35, lobeJitter: 0.45, drips: 0, glints: 20 },
+      parts: {
+        cracks: { off: true },
+        slick: { alpha: 0.8 },
+        ripples: { alpha: 0.65, colors: ['#c8e2ee', '#e4f0f5'] },
+        glints: {
+          sprite: 'glow',
+          size: 5.5,
+          alpha: 0.18,
+          glow: 0,
+          blend: 'normal',
+          colors: ['#c4d8e6', '#9db5c8', '#dce8f0'],
+        },
+      },
     },
   },
   build(fx) {

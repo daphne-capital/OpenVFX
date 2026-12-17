@@ -12,6 +12,7 @@ export default defineEffect({
   id: 'liquid.painterly',
   title: 'Oil paint catching light',
   category: 'liquid',
+  objects: ['lamp'],
   use: 'A painterly backdrop, a title card or an item made of thick oil paint: play it on the spot where the paint should sit and stop it when the scene ends.',
   find: {
     en: ['oil paint', 'impasto', 'painterly', 'thick paint ridges', 'brush strokes lit by a lamp', 'paint texture light', 'canvas relief', 'specular paint', 'painting highlight'],
@@ -53,6 +54,12 @@ export default defineEffect({
     candle: {
       about: 'A dim candle low across the paint: a tight warm pool, a hard raking light and deep shadows.',
       colors: ['#8c4a2a', '#2a1410', '#ff9a3c', '#ffe9b0'], params: { lampReach: 0.5, lightAngle: -0.6, troughShade: 1, gloss: 1.1 },
+    },
+    seatSheen: {
+      about: 'A pale reflection slides across the padded ribs of a glossy seat.',
+      colors: ['#743121', '#2b1212', '#fff5e3', '#fffaf0'],
+      params: { ridgeCount: 6, ridgeHeight: 0.8, brushAngle: 0, strokeWave: 0, lightAngle: -0.35, lampReach: 1.15, gloss: 1.25 },
+      parts: { flecks: { off: true }, lamp: { off: true }, glints: { off: true } },
     },
   },
   build(fx) {

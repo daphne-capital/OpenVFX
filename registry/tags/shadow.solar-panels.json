@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "shadow.solar-panels",
+  "search": {
+    "variants": {
+      "circularSweep": {
+        "e": [
+          "circular shadow sweep dimming panels",
+          "eclipse crossing solar array"
+        ],
+        "c": [
+          "solar power interrupted"
+        ]
+      }
+    }
+  }
+}

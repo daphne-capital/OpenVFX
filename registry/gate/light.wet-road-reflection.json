@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/wet-road-reflection.ts": "fc4c3bd5a511ba586b86afa699f961ba85fda25982dfd9a7adb4cf34a88dd683",
+    "effects/light/wet-road-reflection.ts": "b76cb2d2495fa178121705b0ed7e30f9275df7d0e15e3bf962e448ba9c64e9ef",
     "shapes/wet-road-reflection.ts": "14071c099664489e87a454b3f97460081e50534a69d58d6a5da053ef82ef83de"
   },
   "core": "6c72e12c",
@@ -30,12 +30,14 @@
     "variants": [
       "blueGrey",
       "amber",
-      "brakeLights"
+      "brakeLights",
+      "deckPuddle"
     ],
     "variantReach": {
       "blueGrey": 2.8,
       "amber": 2.3,
-      "brakeLights": 2.3
+      "brakeLights": 2.3,
+      "deckPuddle": 2.35
     },
     "closest": {
       "id": "ui.counterstrike-timing-clock",

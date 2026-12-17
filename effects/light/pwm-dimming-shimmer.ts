@@ -355,6 +355,20 @@ export default defineEffect({
       params: { breathPeriod: 2, depthRange: 0.82, warmTint: 0.6, bulbSize: 0.85, haloReach: 1.65, shimmerBands: 3, dustCount: 0, glints: 0 },
       parts: { lamp: { off: true }, rays: { off: true }, pulseRing: { brightness: 1.35 } },
     },
+    dawnDimmingLamp: {
+      about: 'A warm amber filament lamp dimming deeply inside a wide rose-peach and morning-pink dawn light wash with gentle drifting dust.',
+      colors: ['#ff9624', '#6e2c0a', '#ffd48a', '#fff2d6'],
+      speed: 0.65,
+      glow: 1.15,
+      params: { breathPeriod: 2, depthRange: 0.88, warmTint: 1.6, bulbSize: 0.95, haloReach: 2.1, shimmerBands: 2, dustCount: 12, glints: 0 },
+      parts: {
+        halo: { colors: ['#ff7f54', '#d66fa0', '#ffdf9e'], stretch: [1.38, 1.05], offset: [0, 0.16], brightness: 1.25, saturation: 1.35 },
+        lamp: { colors: ['#ff9620', '#6e2c0a', '#ffd07a', '#fff0c2'] },
+        rays: { off: true },
+        pulseRing: { off: true },
+        dust: { colors: ['#ffd6a8', '#ff9878', '#f0a8c8'] },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

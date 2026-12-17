@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.bark-darkening",
   "src": {
-    "effects/nature/bark-darkening.ts": "3a17d52a8756cc5c8c9f245692d10647e7f68e13695e2c2c8de85933b73c9ef7"
+    "effects/nature/bark-darkening.ts": "12075d72ce0cb408206564c82d9dbba8226f7a3fd5cfdb797d43929ff363c965"
   },
   "kind": "creep",
   "kind2": null,
@@ -91,6 +91,19 @@
         "c": [
           "wood fissure overlay",
           "tree rot texture layer"
+        ]
+      },
+      "beamShine": {
+        "e": [
+          "darkening wood beam shine",
+          "shining wood beam darkening",
+          "smoked timber beam sheen"
+        ],
+        "c": [
+          "glossy wood beam stain",
+          "sooty wood beam sheen",
+          "darkening wooden pillar gleam",
+          "warm timber shine darkening"
         ]
       }
     },

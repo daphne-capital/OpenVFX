@@ -274,6 +274,8 @@ export default defineEffect<TaxiParams>({
   id: 'light.taxiway-light-chase',
   title: 'Taxiway Light Chase',
   category: 'light',
+  kind: 'lamprow',
+  objects: ['tarmac'],
   use: 'Paired blue edge lamps along a converging airfield taxiway switch on sequentially from near to far until both edges glow as two lines running into the dark.',
   find: {
     en: ['taxiway', 'runway lights', 'light chase', 'edge lamps', 'airfield', 'blue lamps', 'sequence lights', 'landing strip'],
@@ -337,6 +339,28 @@ export default defineEffect<TaxiParams>({
     },
   },
   variants: {
+    amberSteps: {
+      about: 'Dim amber lights mark both edges of a short flight of steps, one pair at a time.',
+      colors: ['#cc7113', '#5f2804', '#e38d23', '#ffb84b'],
+      params: { runLength: 2.85, laneWidth: 1.8, perspective: 0.55, pairCount: 7, stepDelay: 1.22, lampBrightness: 0.55, mistMotes: 0 },
+      parts: {
+        lamps: { rotation: Math.PI / 2 },
+        tarmac: { off: true },
+        edgeLines: { off: true },
+        flares: { off: true },
+        pools: { off: true },
+      },
+      intensity: 0.66,
+      glow: 0.4,
+    },
+    overheadWave: {
+      about: 'Two rows of cool white overhead lights switch on in a wave down a hall.',
+      colors: ['#c3ddff', '#727e9d', '#e5eeff', '#fffdfa'],
+      params: { runLength: 3.9, laneWidth: 1.48, perspective: 0.17, pairCount: 6, stepDelay: 1.55, lampBrightness: 1.1, mistMotes: 0 },
+      glow: 0.7,
+      parts: { tarmac: { off: true }, edgeLines: { off: true }, flares: { off: true } },
+      speed: 0.88,
+    },
     airfieldBlue: {
       about: 'Classic cobalt-blue taxiway edge lamps with bright cyan-white switch-on surges and crisp illuminated shoulders.',
       colors: ['#3b8eff', '#122b66', '#66f0ff', '#eef8ff'],

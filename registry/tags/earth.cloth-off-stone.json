@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.cloth-off-stone",
   "src": {
-    "effects/earth/cloth-off-stone.ts": "eeb8285a4a22ef267277ddab4f5fe90d8e6d68071a4979ea23696667df9b9739"
+    "effects/earth/cloth-off-stone.ts": "a55a2ff9821e64da40a665ef6977901957bb8f34871be0098a852dfc5bb1df67"
   },
   "kind": "peel",
   "kind2": "grains",
@@ -151,6 +151,18 @@
           "magic cloth glow fading",
           "bright shimmer leaving drape",
           "colorful light fading off fabric"
+        ]
+      },
+      "goldStatueDust": {
+        "e": [
+          "gold dust falling off statue",
+          "golden dust sifting off stone",
+          "gold dust shedding from monument"
+        ],
+        "c": [
+          "gilded statue waking dust",
+          "shimmering gold powder off pedestal",
+          "gold flecks falling off rock"
         ]
       }
     },

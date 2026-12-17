@@ -1,0 +1,85 @@
+import { defineEffect, keys, type Fx } from '../../core/index.ts';
+import { chamberRipple, dimChamber } from '../../shapes/pale-room-wave.ts';
+
+type Controls = 'radius' | 'breadth' | 'depth' | 'rise' | 'pace' | 'dust' | 'tiles' | 'lag';
+
+function illuminate(fx: Fx<Controls>, calm: boolean) {
+  const p = fx.p;
+  const size = p.radius * Math.sqrt(fx.intensity);
+  const front = (u: number) => calm ? 0.42 + 0.22 * u : 0.045 + 0.98 * (1 - (1 - u) ** p.pace);
+  const open = keys([0, 0], [0.18, 1], [0.84, 1], [1, 0]);
+  const illumination = (u: number) => front(Math.min(1, Math.max(0, (1.67 * u - 0.07) / 1.31)));
+  fx.shape(dimChamber, {
+    name: 'room', size, dur: 1.67, color: 'secondary', color2: 'primary', color3: 'accent', glow: 0,
+    p: {
+      opening: open, front: illumination, tiles: p.tiles, depth: p.depth, rise: p.rise,
+      tint: fx.recoloured('room') ? 1 : 0,
+    },
+  });
+  const weight = keys([0, 0], [0.13, 1], [0.53, 0.93], [0.82, 0.52], [1, 0]);
+  const geometry = { front, weight, depth: p.depth, rise: p.rise };
+  fx.shape(chamberRipple, {
+    name: 'crest', size, at: 0.07, dur: 1.31, color: 'primary', color2: 'core', color3: 'secondary',
+    glow: 0.72, p: { ...geometry, breadth: p.breadth },
+  });
+  fx.shape(chamberRipple, {
+    name: 'echo', size, at: 0.07 + p.lag, dur: 1.42 - p.lag, color: 'accent', color2: 'primary', color3: 'secondary',
+    glow: 0.58, p: { ...geometry, breadth: p.breadth * 0.5 },
+  });
+  fx.sprites({
+    name: 'dust', sprite: 'mote', at: 0.12, count: p.dust * fx.intensity, emit: 0.57,
+    from: { shape: 'box', w: 0.88 * size, h: 0.4 * size, at: [0, 0.1 * size] },
+    speed: [0.03, 0.25], gravity: -0.44, drag: 2, life: [0.46, 0.96],
+    color: ['core', 'primary', 'accent'], size: [0.013 * size, 0.028 * size],
+    sizeOver: keys([0, 0], [0.24, 1], [0.57, 0.68], [1, 0]), glow: 0.8,
+  });
+  fx.sound('sweep', { volume: 0.38, pitch: 0.84 });
+}
+
+export default defineEffect({
+  id: 'light.pale-room-wave',
+  title: 'Pale light wave',
+  category: 'light',
+  kind: 'rings',
+  objects: ['room'],
+  use: 'Play at the centre of a darkened room when a spell sends a pale wave of light over the floor and up the walls.',
+  find: {
+    en: ['darkened room pale light wave', 'spreading pale light wave', 'light ripple across floor', 'illuminate chamber', 'reveal pulse'],
+    zh: ['暗室光波', '苍白光波扩散', '地板光环', '照亮房间', '探测脉冲'],
+  },
+  events: ['spell.cast'],
+  timing: 'once',
+  duration: 1.8,
+  extent: 3.6,
+  extentMax: 5,
+  elemental: true,
+  params: {
+    radius: { default: 3.6, min: 2.2, max: 5, about: 'Half the width of the chamber in units.' },
+    breadth: { default: 0.072, min: 0.038, max: 0.12, about: 'Thickness of the leading wave as a share of the room radius.' },
+    depth: { default: 0.46, min: 0.32, max: 0.6, about: 'Foreshortening of the wave on the floor.' },
+    rise: { default: 1, min: 0, max: 1, about: 'How far light climbs the walls, with 0 for a flat ripple.' },
+    pace: { default: 1.45, min: 0.85, max: 2.3, about: 'How quickly light leaves the centre before slowing at the walls.' },
+    dust: { default: 25, min: 0, max: 60, about: 'Number of dust motes caught in the light, or 0 for none.' },
+    tiles: { default: 5, min: 3, max: 9, about: 'Number of floor tiles across half the room at the centre.' },
+    lag: { default: 0.19, min: 0.12, max: 0.31, about: 'Seconds between the first wave and its echo.' },
+  },
+  variants: {
+    spreading: {
+      about: 'A pale blue wave spreads over an existing floor without drawing the chamber.',
+      colors: ['#b1ddff', '#7798d7', '#d6d9ff', '#fffffe'], parts: { room: { off: true } },
+      params: { rise: 0, radius: 4.6, lag: 0.28, depth: 0.42, breadth: 0.095 },
+    },
+    candlelight: {
+      about: 'A slow golden wave lights a dusty shrine.',
+      colors: ['#ffce86', '#ab6542', '#ff9962', '#fff9dc'], speed: 0.73,
+      params: { breadth: 0.11, dust: 56, tiles: 3.5 },
+    },
+    sonar: {
+      about: 'A narrow green pulse scans the floor of a small chamber.',
+      colors: ['#5bffd3', '#217889', '#a4ff84', '#defff2'], speed: 1.45,
+      params: { depth: 0.36, dust: 0, radius: 2.5, breadth: 0.04, tiles: 8 },
+    },
+  },
+  build(fx) { illuminate(fx, false); },
+  reduced(fx) { illuminate(fx, true); },
+});

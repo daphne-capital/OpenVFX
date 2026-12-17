@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.pwm-dimming-shimmer",
   "src": {
-    "effects/light/pwm-dimming-shimmer.ts": "ea0f57e426c294d83aac2fc607b4088300e44adbc212bb6264692541b7db8842"
+    "effects/light/pwm-dimming-shimmer.ts": "db9212a97dd4a50c793810bd5103c6c67e0303fab1c85f10128f57a4e49196bc"
   },
   "kind": "glow",
   "kind2": null,
@@ -158,6 +158,19 @@
           "soft fading ring glow",
           "calm moonlit light ripple",
           "lamp free dimming wave"
+        ]
+      },
+      "dawnDimmingLamp": {
+        "e": [
+          "dawn light dimming warm lamps",
+          "dawn light dimming warm lamp",
+          "warm lamp dimming at dawn"
+        ],
+        "c": [
+          "morning dawn glow dimming bulb",
+          "rose peach sunrise lamp glow",
+          "morning light fading amber lamp",
+          "sunrise wash over warm bulb"
         ]
       }
     },

@@ -329,6 +329,31 @@ export default defineEffect({
       speed: 1.35,
       params: { radius: 1.85, lobes: 5, grooveWidth: 1.25, weaveDepth: 1.15, pitSize: 1.05, pulseStrength: 1.45, motes: 24 },
     },
+    wovenCrown: {
+      about: 'Floating golden woven circle crown with crisp interlaced glowing loops, warm drifting sparks and no stone slab.',
+      colors: ['#ffcf4d', '#b8560c', '#ffe994', '#fffbe6'],
+      glow: 1.0,
+      parts: {
+        stone: { off: true },
+        pits: { off: true },
+        pulse: { colors: ['#ffba26', '#d96b0b', '#fff0a6', '#ffffff'] },
+      },
+      params: { lobes: 6, grooveWidth: 0.82, weaveDepth: 1.35, pitSize: 0.5, pulseStrength: 1.05, glowBloom: 1.05, motes: 16 },
+    },
+    colorfulStone: {
+      about: 'Vibrant multi-colored circle of magenta, cyan, violet and gold light glowing brightly on a carved stone slab.',
+      colors: ['#ff1e8a', '#555c6b', '#00e5ff', '#ffe066'],
+      glow: 0.9,
+      parts: {
+        stone: { colors: ['#8e96a6', '#525866', '#a8b0bf', '#cbd2de'], saturation: 0.12, brightness: 1.18 },
+        knotwork: { colors: ['#ff1e8a', '#6b1fd6', '#ffb703', '#ff94c8'] },
+        pulse: { colors: ['#00e5c8', '#0088ff', '#00e5ff', '#70fff0'] },
+        pits: { colors: ['#ffbe0b', '#ff5400', '#ffd166', '#fff099'] },
+        halo: { colors: ['#ff1e8a', '#5e2bff', '#00e5ff', '#a8f0ff'], brightness: 0.75 },
+        motes: { colors: ['#ff1e8a', '#38ff9c', '#00e5ff', '#ffd166'] },
+      },
+      params: { lobes: 6, grooveWidth: 0.95, weaveDepth: 0.65, pitSize: 1.1, pulseStrength: 0.95, glowBloom: 0.88, motes: 22 },
+    },
   },
   build(fx) {
     make(fx, false);

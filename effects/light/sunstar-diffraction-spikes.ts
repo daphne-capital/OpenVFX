@@ -245,6 +245,8 @@ export default defineEffect({
   title: 'Sunstar Diffraction Spikes',
   source: 'sunstar-diffraction-spikes/six-blade-iris-sunstar',
   category: 'light',
+  kind: 'glints',
+  objects: [],
   use: 'A bright light source throws an optical lens sunstar: play on a glint, lamp, crit spark or reveal while diffraction spikes sprout from the polygonal iris and settle away.',
   find: {
     en: [
@@ -349,6 +351,14 @@ export default defineEffect({
       params: { bladeCount: 7, spikeWidth: 1.4, fanSplit: 0.85, twist: 0, irisRadius: 1.05 },
       speed: 0.75,
       shake: 0.4,
+    },
+    amethystBurst: {
+      about: 'Broad amethyst spikes burst from a hexagonal centre and shed tiny mint glints.',
+      colors: ['#ab72ff', '#5622b5', '#74ffdf'],
+      params: { bladeCount: 6, spikeLength: 2.1, spikeWidth: 1.9, fanSplit: 0.48, twist: 0, irisRadius: 0.84, glints: 23, dust: 0 },
+      parts: { corona: { off: true }, glints: { size: 1.27 } },
+      glow: 0.45,
+      speed: 1.35,
     },
   },
   build(fx) {

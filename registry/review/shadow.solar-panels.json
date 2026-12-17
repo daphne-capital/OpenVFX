@@ -1,0 +1,15 @@
+{
+  "id": "shadow.solar-panels",
+  "author": "astra-build-1017",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/shadow/solar-panels.ts": "18a24ebd95f2b8636be8bfed8c90a0bd88579a8c0443cc5b9de9aa17bbe184d3",
+    "shapes/solar-panels.ts": "8141fd0b1faa763b8832e883866c27757ee1b8c3a39e82534d904cb9e6714592"
+  },
+  "sheet": "f3ab1fca398179922740ec05e912c58be9ad3fe5bd3758a823eae4465e4fb555",
+  "at": "2026-12-17T04:25:10.451Z",
+  "history": []
+}

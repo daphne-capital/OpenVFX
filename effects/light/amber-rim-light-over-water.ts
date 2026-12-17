@@ -400,6 +400,21 @@ export default defineEffect({
       },
       pitch: 0.94,
     },
+    glassRimRipple: {
+      about: 'Crystalline aqua-white light rippling along a curved glass rim with shimmering caustic ribbons and sparkling edge glints.',
+      colors: ['#24b8e8', '#143f59', '#d8f8ff'],
+      glow: 0.9,
+      speed: 1.28,
+      params: { span: 2.85, rimThickness: 0.52, crestArch: 0.48, waveFreq: 1.85, shimmer: 1.4, raySpread: 0.25, glintRate: 18, mistRate: 0 },
+      parts: {
+        rimHalo: { off: true },
+        waterReflection: { off: true },
+        mistMotes: { off: true },
+        rippleBands: { offset: [0, 0.25], stretch: [0.92, 0.34], size: 0.78, colors: ['#28c4f2', '#104966', '#e6fbff'] },
+        waterGlints: { offset: [0, 0.27], stretch: [0.9, 0.42], size: 0.95, colors: ['#22b8e8', '#124a68', '#ffffff'] },
+      },
+      pitch: 1.38,
+    },
   },
   build(fx) {
     make(fx, false);

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.birds",
   "src": {
-    "effects/nature/birds.ts": "0bc8c286bd1a7fdf442693d5c6e454f38da1c2f7aa11de3f66c6b16d9a5bb171"
+    "effects/nature/birds.ts": "5a3018f52e8a16320ceea3130ff04c6a7cbc9d81ba188c56ffd836957094da86"
   },
   "kind": "trace",
   "kind2": null,
@@ -134,6 +134,17 @@
           "stiff sharp nib",
           "minimalist ink plume",
           "clean narrow shaft"
+        ]
+      },
+      "morningDew": {
+        "e": [
+          "dew sparkling on bird feathers",
+          "dewdrops on feather",
+          "sparkling wet plume"
+        ],
+        "c": [
+          "morning dew",
+          "glittering teal feather"
         ]
       }
     },

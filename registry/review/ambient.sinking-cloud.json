@@ -1,0 +1,14 @@
+{
+  "id": "ambient.sinking-cloud",
+  "author": "build-d-2",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/sinking-cloud.ts": "8af36cc3b57f6e67741a8828ecedc69aa77b032366092c8d6c48da58b39cab58"
+  },
+  "sheet": "5c110ecb975200f051ac6704a1759ca5143a456214c5cf649b6f13ced09ea879",
+  "at": "2026-12-17T04:25:25.426Z",
+  "history": []
+}

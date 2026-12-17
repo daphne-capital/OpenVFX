@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.amber-rim-light-over-water",
   "src": {
-    "effects/light/amber-rim-light-over-water.ts": "c4e4e553edb741a49c92e2ac361650a1c9a5058b41b9592fd04677739ba51d6f"
+    "effects/light/amber-rim-light-over-water.ts": "b5b48f69fe995d280153c049aa8e88bcad89e517c6c8eb8c5c5a11f23e390536"
   },
   "kind": "reflect",
   "kind2": "rim",
@@ -167,6 +167,20 @@
           "dusk trail horizon glint",
           "sunset crest sparkles",
           "warm sunset rays behind ridge"
+        ]
+      },
+      "glassRimRipple": {
+        "e": [
+          "rippling light on glass rim",
+          "shimmering glass bowl rim light",
+          "glass rim light ripple"
+        ],
+        "c": [
+          "rippling glass edge glow",
+          "crystalline glass rim shimmer",
+          "caustic light on glass edge",
+          "resonant glass rim highlight",
+          "aqua glass lip light wave"
         ]
       }
     },

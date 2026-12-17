@@ -401,6 +401,18 @@ export default defineEffect({
         streetMotes: { colors: ['#f0f9ff', '#9ec5e8', '#ffffff'] },
       },
     },
+    warmLanternBloom: {
+      about: 'Warm amber-gold lantern glow with rich mahogany shadows slowly expanding and breathing outward without cobbles.',
+      colors: ['#ff7a18', '#52170a', '#ffc145'],
+      speed: 0.65,
+      glow: 1.25,
+      params: { sway: 0.15, bobHeight: 0.52, poolRadius: 2.45, shadowBars: 5, shadowReach: 1.62, flicker: 0.42, motes: 14 },
+      parts: {
+        cobbles: { off: true },
+        lightPool: { brightness: 1.1, saturation: 1.35 },
+        castShadow: { colors: ['#8a3014', '#54180a', '#b84214'] },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

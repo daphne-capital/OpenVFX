@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.soil-mist",
   "src": {
-    "effects/ambient/soil-mist.ts": "713a0ede45a88cb3e9e55075feef438fff6df59b53462111015d826877e9531d"
+    "effects/ambient/soil-mist.ts": "5147feac9d8e24b626c06a1289b6c56d530ee240433757fe8882a5fca06cdfe2"
   },
   "kind": "fog",
   "kind2": null,
@@ -166,6 +166,20 @@
           "stormy beach ground mist",
           "island shore fog swell",
           "dark beach mist billows"
+        ]
+      },
+      "blueCobbles": {
+        "e": [
+          "low blue mist over cobbles",
+          "blue mist over cobbles",
+          "low blue cobble mist",
+          "blue fog over cobblestones"
+        ],
+        "c": [
+          "dusk blue stone yard mist",
+          "low mist over wet cobbles",
+          "blue ground fog over stone",
+          "cool blue street cobble fog"
         ]
       }
     },

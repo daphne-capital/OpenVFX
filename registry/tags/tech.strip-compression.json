@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "tech.strip-compression",
+  "search": {
+    "variants": {
+      "metalPress": {
+        "e": [
+          "flattening wave along metal strip",
+          "rolling steel strip flat"
+        ],
+        "c": [
+          "metal rolling mill"
+        ]
+      }
+    }
+  }
+}

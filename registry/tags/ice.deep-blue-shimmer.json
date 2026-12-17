@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ice.deep-blue-shimmer",
+  "search": {
+    "variants": {
+      "shadow": {
+        "e": [
+          "deep blue shadow spreading",
+          "creeping midnight shadow"
+        ],
+        "c": [
+          "expanding pool of darkness"
+        ]
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.wet-road-reflection",
   "src": {
-    "effects/light/wet-road-reflection.ts": "fc4c3bd5a511ba586b86afa699f961ba85fda25982dfd9a7adb4cf34a88dd683"
+    "effects/light/wet-road-reflection.ts": "b76cb2d2495fa178121705b0ed7e30f9275df7d0e15e3bf962e448ba9c64e9ef"
   },
   "kind": "reflect",
   "kind2": null,
@@ -110,6 +110,19 @@
           "braking car glare",
           "red wet asphalt glint",
           "traffic stop reflection"
+        ]
+      },
+      "deckPuddle": {
+        "e": [
+          "shivering deck puddle reflection",
+          "wet deck puddle shimmer",
+          "rippling puddle light reflection"
+        ],
+        "c": [
+          "boat deck rain puddle",
+          "harbour light water reflection",
+          "shimmering puddle no lanes",
+          "wet dock puddle glint"
         ]
       }
     },

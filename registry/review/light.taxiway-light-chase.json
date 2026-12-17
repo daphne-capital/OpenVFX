@@ -1,15 +1,15 @@
 {
   "id": "light.taxiway-light-chase",
-  "author": "neon",
+  "author": "astra-build-1012",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/taxiway-light-chase.ts": "c59890713814c9a9f35aa27e3d4160478dffcf08b2c68c388e060a93a45090e8",
+    "effects/light/taxiway-light-chase.ts": "c560e7e81ed50e752cebed3831a41dce528f86b0a954153fb1b53964d4d50e64",
     "shapes/light-taxiway-light-chase.ts": "33330b3712dc7d6dd2817afff49e89a58b35a4d35d2827d6f4e81069456005d0"
   },
   "sheet": "c05abd1773477e607fe609ebb9192db30b796a671e50f0b58f880a649f40c63d",
-  "at": "2026-12-15T20:25:57.635Z",
+  "at": "2026-12-17T04:21:40.108Z",
   "history": []
 }

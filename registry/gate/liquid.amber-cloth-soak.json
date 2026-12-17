@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/liquid/amber-cloth-soak.ts": "3ea0cdcc512d848b873ebcc8ad9b561baed11c20c61562891947a801b9e04417",
+    "effects/liquid/amber-cloth-soak.ts": "0c425cda5d4348498931df3fe46894a3ba725c8d59b483b91400fa7b9648bf5a",
     "shapes/liquid-amber-cloth-soak.ts": "0ffa83dbfefde22176226ef90021000f787c21c822e1cd44b3c382cb62d4c838"
   },
   "core": "6c72e12c",
@@ -39,14 +39,18 @@
       "crimsonBandage",
       "alchemicalOil",
       "quickSpill",
-      "stainOnly"
+      "stainOnly",
+      "embroideryWeave",
+      "greenFilamentKnot"
     ],
     "variantReach": {
       "honeyResin": 2.11,
       "crimsonBandage": 2.141,
       "alchemicalOil": 2.294,
       "quickSpill": 1.157,
-      "stainOnly": 2.135
+      "stainOnly": 2.135,
+      "embroideryWeave": 2.361,
+      "greenFilamentKnot": 2.235
     },
     "closest": {
       "id": "liquid.ink-bleed",

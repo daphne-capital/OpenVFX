@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.oil-sheen-track-rainbow",
   "src": {
-    "effects/liquid/oil-sheen-track-rainbow.ts": "b63afbdac86cc242eb3b5c60111aea1cdbd73addf0878d7ad7d72c8e893c26c7"
+    "effects/liquid/oil-sheen-track-rainbow.ts": "cd983b442ff8b3e1fa379006ee430215773b9e5027324f20d6c1f651fecc29cf"
   },
   "kind": "creep",
   "kind2": null,
@@ -119,6 +119,32 @@
           "no drips dry asphalt stain",
           "small subtle fuel sheen",
           "calm motionless oil patch"
+        ]
+      },
+      "clearDripGlint": {
+        "e": [
+          "clear oil drip glint",
+          "glossy clear oil drops gleaming",
+          "translucent oil drip sparkle"
+        ],
+        "c": [
+          "cutting oil bottle gleam",
+          "clear liquid drip specular glint",
+          "shiny clear lubricant drops",
+          "glassy oil drop ripple"
+        ]
+      },
+      "mistyRainbowWater": {
+        "e": [
+          "misty film dimming rainbow water",
+          "hazy mist over rainbow pool",
+          "dimmed iridescent water mist veil"
+        ],
+        "c": [
+          "dew settling on spectrum pools",
+          "foggy pastel prism water",
+          "soft bog mist rainbow puddle",
+          "muted rainbow water fog film"
         ]
       }
     },

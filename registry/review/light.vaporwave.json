@@ -1,15 +1,15 @@
 {
   "id": "light.vaporwave",
-  "author": "sonnet-126",
+  "author": "build-d-9",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/vaporwave.ts": "c2520672d6716a2a97a4bd06fd9af291ef0804cf563c4600f91ca66dc220879a",
+    "effects/light/vaporwave.ts": "f4211ee53fe2653a82f7871730330d38e8e474bc88073d4114819591b460b315",
     "shapes/light-grid.ts": "129643f7f1e9c702a2c00de2cd2b079aaf97277494a88f4e13e14f1e84dfff13"
   },
   "sheet": "9ca3a019ec3048baa00edb41c53fcdf1c6ec0ed845d93b7bf5211b4917ed7326",
-  "at": "2026-12-15T17:11:49.869Z",
+  "at": "2026-12-17T04:22:55.579Z",
   "history": []
 }

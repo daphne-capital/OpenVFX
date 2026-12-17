@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.ringed-moon",
+  "search": {
+    "variants": {
+      "lightRing": {
+        "e": [
+          "thin light ring around sphere",
+          "narrow luminous orbit"
+        ],
+        "c": [
+          "sphere with glowing ring"
+        ]
+      }
+    }
+  }
+}

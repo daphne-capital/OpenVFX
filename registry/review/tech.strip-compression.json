@@ -1,0 +1,15 @@
+{
+  "id": "tech.strip-compression",
+  "author": "astra-build-1013",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/strip-compression.ts": "cb6ff2445de0305551028c28b8af2aeb6b7c1173e974d64b755e39de8432dccf",
+    "shapes/tech-strip-compression.ts": "772615a3310f9da021c507be4b079162884eaad2bfc536737145cc85d7b5fec7"
+  },
+  "sheet": "e526646061d40210a377669052fae74111bf6d6daea91bac5dc81a12ea4d753b",
+  "at": "2026-12-17T04:19:46.342Z",
+  "history": []
+}

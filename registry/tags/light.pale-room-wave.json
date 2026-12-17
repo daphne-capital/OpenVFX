@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.pale-room-wave",
+  "search": {
+    "variants": {
+      "spreading": {
+        "e": [
+          "spreading pale light wave",
+          "expanding blue light ripple"
+        ],
+        "c": [
+          "floor light pulse"
+        ]
+      }
+    }
+  }
+}

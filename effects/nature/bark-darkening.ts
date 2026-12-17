@@ -186,6 +186,16 @@ export default defineEffect({
       parts: { trunk: { off: true } },
       params: { width: 0.74, edgeNoise: 0.22, patchiness: 0.82, flakes: 18 },
     },
+    beamShine: {
+      about: 'Slender timber beam with a warm glossy shine along the wood grain as dark soot creeps over the surface.',
+      colors: ['#c99357', '#2b1c12', '#6e472b'],
+      glow: 1.6,
+      stretch: [0.56, 1.18],
+      params: { width: 0.44, ridges: 4.5, darkness: 0.76, creepTime: 1.76, edgeNoise: 0.04, patchiness: 0.2, flakes: 0 },
+      parts: {
+        sheen: { colors: ['#fff2c8', '#f5be5e', '#d69742'], blend: 'add', brightness: 1.15 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

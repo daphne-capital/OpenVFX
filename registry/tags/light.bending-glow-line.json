@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.bending-glow-line",
+  "search": {
+    "variants": {
+      "tinyBrown": {
+        "e": [
+          "tiny brown line bending around",
+          "small curling brown stroke"
+        ],
+        "c": [
+          "wavy brown thread"
+        ]
+      }
+    }
+  }
+}

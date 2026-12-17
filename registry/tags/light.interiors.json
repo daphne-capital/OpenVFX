@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.interiors",
   "src": {
-    "effects/light/interiors.ts": "55be59279bdec16b148fdd11e56c03a5b6b7159e5a58e872f650c4f1c89cf1e2"
+    "effects/light/interiors.ts": "ec736858ac5588e8843c0e3a258679684c02de910e4bdc0ee1a18e4c4ed5f377"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -132,6 +132,20 @@
           "soft morning glow with motes",
           "golden dawn light across nest",
           "gentle warm daylight pool"
+        ]
+      },
+      "gateSunbeam": {
+        "e": [
+          "dusty sunbeam through sliding gate",
+          "warehouse door dusty sunbeam",
+          "sliding gate amber sunlight"
+        ],
+        "c": [
+          "dusty shaft of warehouse sunlight",
+          "warm amber light through doorway",
+          "golden dust motes in sunbeam",
+          "slanted sunbeam across dark floor",
+          "opening gate light sweep"
         ]
       }
     },

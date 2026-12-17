@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.madagascar",
   "src": {
-    "effects/ambient/madagascar.ts": "1b1b6cc73e0ef899d50a61d56402654b3aa7a42dcf10a413a5ecca9fdd326ea8"
+    "effects/ambient/madagascar.ts": "327d81d72d5ea506087d9a1e9f62e018dec206b432ffa17d50e032cbab390673"
   },
   "kind": "sky",
   "kind2": "fog",
@@ -138,6 +138,16 @@
         ],
         "l": [
           "midnight safari backdrop"
+        ]
+      },
+      "blackSilhouettes": {
+        "e": [
+          "black silhouettes blocking sky",
+          "black baobab silhouettes",
+          "trees silhouetted against sunset"
+        ],
+        "c": [
+          "dark canopy across sky"
         ]
       }
     },

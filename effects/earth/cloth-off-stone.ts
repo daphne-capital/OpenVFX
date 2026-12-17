@@ -450,6 +450,21 @@ export default defineEffect({
       glow: 1.55,
       speed: 0.85,
     },
+    goldStatueDust: {
+      about: 'Shimmering gold dust and fine gilded flecks sifting down off a carved stone statue with no cloth shroud.',
+      colors: ['#ffd700', '#5a534a', '#e8a820', '#fff2a6'],
+      params: { stoneWidth: 0.84, flutter: 0.72, slipSpeed: 0.85, dustCount: 56, gritCount: 36 },
+      parts: {
+        cloth: { off: true },
+        clothHem: { off: true },
+        stone: { colors: ['#9c9385', '#4c463f', '#e6b835'] },
+        dustVeil: { colors: ['#ffd700', '#d48f15', '#fff2a6'], size: 1.45, alpha: 0.68, glow: 1.1 },
+        stoneDust: { colors: ['#ffd700', '#de9b1a', '#fff4b8'], size: 1.25, glow: 1.35 },
+        grit: { colors: ['#ffd700', '#cc8712', '#fff6c4'], size: 1.05, glow: 1.2 },
+      },
+      glow: 1.1,
+      speed: 0.88,
+    },
   },
   build(fx) {
     make(fx, false);

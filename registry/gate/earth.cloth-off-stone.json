@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/cloth-off-stone.ts": "eeb8285a4a22ef267277ddab4f5fe90d8e6d68071a4979ea23696667df9b9739",
+    "effects/earth/cloth-off-stone.ts": "a55a2ff9821e64da40a665ef6977901957bb8f34871be0098a852dfc5bb1df67",
     "shapes/earth-cloth-off-stone.ts": "f76a885abc7e120d37970a1f3fd9a4c4f8c499474b03ed3134a716be9e8a5ae6"
   },
   "core": "6c72e12c",
@@ -42,7 +42,8 @@
       "templeLinen",
       "mossyTarp",
       "cloakSpecks",
-      "glowFadeCloth"
+      "glowFadeCloth",
+      "goldStatueDust"
     ],
     "variantReach": {
       "paleDust": 1.717,
@@ -50,7 +51,8 @@
       "templeLinen": 2.535,
       "mossyTarp": 2.949,
       "cloakSpecks": 2.583,
-      "glowFadeCloth": 2.564
+      "glowFadeCloth": 2.564,
+      "goldStatueDust": 1.42
     },
     "closest": {
       "id": "energy.ballad-rain-veil",

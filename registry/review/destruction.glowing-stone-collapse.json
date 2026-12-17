@@ -1,0 +1,15 @@
+{
+  "id": "destruction.glowing-stone-collapse",
+  "author": "astra-build-1015",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/destruction/glowing-stone-collapse.ts": "32cf6b3f0b47d31201bdb3e5acf13c98e3a137756212e828d9b891aba20345fc",
+    "shapes/glowing-stone-collapse.ts": "1e66af7821a974b253d65bed644c52d8f11bfa3bdde2aefa246f222d412be9ab"
+  },
+  "sheet": "50154ad8a5aaa756e83b22dd496ca45e4f94191767b1c0de43aada3761a05445",
+  "at": "2026-12-17T04:21:32.117Z",
+  "history": []
+}

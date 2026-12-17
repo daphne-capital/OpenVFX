@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.amber-cloth-soak",
   "src": {
-    "effects/liquid/amber-cloth-soak.ts": "3ea0cdcc512d848b873ebcc8ad9b561baed11c20c61562891947a801b9e04417"
+    "effects/liquid/amber-cloth-soak.ts": "0c425cda5d4348498931df3fe46894a3ba725c8d59b483b91400fa7b9648bf5a"
   },
   "kind": "creep",
   "kind2": "liquid",
@@ -130,6 +130,32 @@
           "backgroundless cloth stain",
           "banner overlay wet spot",
           "no swatch liquid seep"
+        ]
+      },
+      "embroideryWeave": {
+        "e": [
+          "spreading colorful embroidery weave",
+          "colorful embroidery weave",
+          "spreading embroidery pattern",
+          "cloth embroidery stitch weave"
+        ],
+        "c": [
+          "woven textile pattern spreading",
+          "multicolored cloth weave",
+          "embroidered fabric bloom"
+        ]
+      },
+      "greenFilamentKnot": {
+        "e": [
+          "green filament knotted into cloth",
+          "green thread knotted in cloth",
+          "glowing green filament on cloth",
+          "knotted green thread weave"
+        ],
+        "c": [
+          "green yarn tied in fabric",
+          "aurora thread woven into tapestry",
+          "glowing filament in cloth"
         ]
       }
     },

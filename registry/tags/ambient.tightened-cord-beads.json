@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.tightened-cord-beads",
   "src": {
-    "effects/ambient/tightened-cord-beads.ts": "1b997d1cfa7570938130aec1eb4b68263abfd02118bbc959c3370f6c949e07c4"
+    "effects/ambient/tightened-cord-beads.ts": "6550602652f8d4cb9565fe133a0cf3162bccc13997c63f2fc2a5ee887060b41d"
   },
   "kind": "cord",
   "kind2": null,
@@ -165,6 +165,32 @@
           "wet wire glowing rain drops",
           "neon drizzle beads overhead wire",
           "shimmering raindrop beads on wire"
+        ]
+      },
+      "postRopePull": {
+        "e": [
+          "rope pulling tight on post",
+          "mooring rope pulling tight",
+          "hemp rope tightening on post",
+          "taut mooring rope"
+        ],
+        "c": [
+          "rope cinching tight",
+          "heavy rope snapping taut",
+          "dock rope pulling taut"
+        ]
+      },
+      "brassThreadSnap": {
+        "e": [
+          "thread snapping tight on brass",
+          "silk thread snapping tight",
+          "thread pulling taut on brass",
+          "taut thread between brass"
+        ],
+        "c": [
+          "fine thread snapping taut",
+          "cocoon thread snapping tight",
+          "brass eyelet thread snap"
         ]
       }
     },
