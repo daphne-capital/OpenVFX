@@ -185,6 +185,24 @@ test('a layer waiting for its start or stop does not take slots away from a visi
   assert.equal(v.frame().markCount, 10);
 });
 
+test('a simulation cannot reorder partially emitted sprites under a generous cap', () => {
+  const mixed = probe((fx) => {
+    fx.sim({ name: 'custom', init: () => ({}), step() {}, draw(_, pen) {
+      pen.mark({ sprite: 'disc', x: 0, y: 0, size: 1, color: 'primary' });
+    } });
+    fx.sprites({ ...grains, emit: 1, speed: 1 });
+  });
+  const snapshot = (budget?: VfxOptions['budget']) => {
+    const v = player(budget);
+    v.play(mixed, { seed: 41 });
+    v.update(0.5);
+    const f = v.frame();
+    assert.equal(f.markCount, 11);
+    return f.marks.slice(0, f.markCount * MARK_FLOATS);
+  };
+  assert.deepEqual(snapshot({ particles: 10000 }), snapshot());
+});
+
 test('sim output, blend wrappers and a shape replaced by a mark obey the same cap without resetting sim state', () => {
   let initialised = 0;
   const mix = probe((fx) => {

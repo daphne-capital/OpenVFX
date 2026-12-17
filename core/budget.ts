@@ -176,29 +176,31 @@ export class Budget {
     const { hits, background, level } = this;
     // Scale the ceiling too. If demand is far above the hard limit, scaling demand alone would save no work.
     const capacity = this.particles === 0 ? 0 : Math.max(1, Math.floor(this.particles * level));
-    let known = 0;
-    let sims = 0;
+    let known = 0, sims = 0, active = 0;
     for (const play of plays) {
       for (const layer of play.layers) {
         const p = layer.particles;
         if (!p || !p.count) continue;
         p.level = level;
         p.candidates = p.limit = Math.max(1, Math.round(p.count * level));
-        if (play.age + 1e-9 < p.at + (p.onStop ? play.stopAge : 0)) p.limit = 0;
-        known += p.limit;
+        if (play.age + 1e-9 < p.at + (p.onStop ? play.stopAge : 0)) { p.limit = 0; continue; }
+        if (p.count === Infinity) sims++;
+        else known += p.limit;
+        active++;
       }
     }
-    if (known <= capacity) return;
+    if (capacity === Infinity || (!sims && known <= capacity)) return;
+    // Unknown sim demand alone must not shuffle a partially emitted layer that fits in full.
+    const contested = known + sims * Math.max(1, Math.floor(capacity / active)) > capacity;
     known = 0;
     for (const play of plays) {
       const group = play.cyclic || play.def.category === 'ambient' ? background : hits;
       for (const layer of play.layers) {
         const p = layer.particles;
         if (!p?.limit) continue;
-        p.limit = p.demand(play);
+        if (contested) p.limit = p.demand(play);
         if (!p.limit) continue;
-        if (p.count === Infinity) sims++;
-        else known += p.limit;
+        if (p.count !== Infinity) known += p.limit;
         group.push(p);
       }
     }
