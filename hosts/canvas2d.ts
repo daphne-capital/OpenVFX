@@ -338,7 +338,7 @@ function createGlLightPass(gl: WebGL2RenderingContext) {
   };
   const field = texture(), source = texture();
   let warped: WebGLTexture | null = null;
-  let sw = 0, sh = 0;
+  let fw = 0, fh = 0, sw = 0, sh = 0;
   return {
     draw(renderer: Gl2Renderer, frame: Frame, o: DrawOptions, map: LightMap, warp: boolean): number {
       const { width: w, height: h } = map;
@@ -364,7 +364,11 @@ function createGlLightPass(gl: WebGL2RenderingContext) {
       gl.bindTexture(gl.TEXTURE_2D, o.scene ?? field);
       gl.activeTexture(gl.TEXTURE1);
       gl.bindTexture(gl.TEXTURE_2D, field);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, map.data);
+      if (fw !== w || fh !== h) {
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+        fw = w; fh = h;
+      }
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, map.data);
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, bloom ? source : field);
       if (bloom) {
