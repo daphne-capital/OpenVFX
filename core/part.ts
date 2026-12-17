@@ -116,6 +116,7 @@ export function dressed(layer: Layer, look: Look): Layer {
     },
   };
   if (layer.mem) out.mem = layer.mem;
+  if (layer.particles) out.particles = layer.particles;
   return out;
 }
 

@@ -225,6 +225,7 @@ export function withCamera(vfx: Vfx, matrix: () => Affine): ReturnType<typeof cr
     add: (defs) => vfx.add?.(defs) ?? [],
     get time() { return vfx.time; },
     get active() { return vfx.active; },
+    get budgetLevel() { return vfx.budgetLevel ?? 1; },
     get look() { return vfx.look; },
     // Read through, not copied: setOptions() replaces the player's options object.
     get options() { return vfx.options; },

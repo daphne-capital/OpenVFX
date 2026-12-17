@@ -107,6 +107,57 @@ motion, the flash limit, lights and whether the host can hand over its picture.
 - `onEnd` in the play options is called once when the play finishes by itself, or after `stop()` once its release
   is over; not when it is killed, cleared or ended because its code failed.
 
+### Performance budgets
+
+Give `createVfx` a `budget` to share limits across all the effects on that player. Leave out any field to leave
+that resource alone. With no budget, the game controls density as before. These example limits are not defaults.
+
+```ts
+const fx = createVfx({
+  theme: neon, effects: EFFECTS,
+  budget: { particles: 4000, effects: 100, frameMs: 19, brightness: 80 },
+});
+const hit = fx.play('explosion.blast');
+if (!hit.alive) { /* No free effect slot, or the effect could not play. */ }
+// In the game loop, after fx.update(dt): fx.budgetLevel is the current automatic multiplier.
+```
+
+- **`particles`** caps the marks in one `frame()`, including pictures, shapes replaced with marks and `fx.sim`
+  output. It doesn't count ordinary shapes, text or ribbon vertices. When demand exceeds the cap, the player
+  estimates live births from each emitter's schedule and maximum lifetime. It keeps one mark per active emitter
+  when possible, then gives one-shots priority over ambient, looping, sustained and reactive plays. Within each
+  group it divides slots proportionally in play and layer order, independent of camera depth. A seeded shuffle
+  selects sprites without changing their birth times or indices. A clipped or faded mark doesn't spend a slot:
+  the layer tries more candidates, up to its quality level. It can still run out before filling its share. A custom
+  simulation has no declared count, so it gets a share of the slots and its pen stops submitting marks at that
+  limit. Its private state, `io.density` and fixed steps are left intact; this is not a cap on custom code or memory.
+- **`effects`** caps live plays, including delayed plays and releases. Each combo child needs its own slot.
+  At capacity a non-ambient `once` effect of at most one second (declared duration) can take the oldest looping,
+  sustained, reactive or ambient play's slot, then the oldest longer `once` play's slot. This ends the displaced
+  play immediately like `kill()`, without a release or `onEnd`, but only if the new effect builds successfully.
+  Other requests at capacity, including more hits when all slots hold short hits, return the usual inactive handle
+  (`id: 0`, `alive: false`) from `play` or `cue`. `stop()` normally lets the release finish. Thinning never ends a play.
+- **`frameMs`** sets a target for the interval passed to `update(dt)` in seconds, not the cost of a GPU draw.
+  Use elapsed frame time, not fixed physics steps, to adapt to slow devices. `core/budget.ts` averages those
+  intervals with a weight of 1/8 for each new sample, capped at twice the target. Six consecutive averages above
+  105% of target lower `fx.budgetLevel` by 0.25; 45 below 90% normally raise it by 0.25. If a raise forces a
+  drop within 45 updates, the next attempt needs four times as many fast frames (up to 2,880). A sustained
+  raise or a cost drop of more than 15% from the pre-raise average resets this wait.
+  The level runs from 1 down to 0.25. It scales new and running particle layers after game, play and part density,
+  without rewriting those settings. It scales the shared particle ceiling too, so a saturated player still does less
+  work on slow frames. It stays at 1 without `frameMs`. Seeking or drawing twice doesn't change it.
+- **`brightness`** limits a frame-wide estimate of stacked light. Add each visible scene light's intensity (with
+  `lights: true`) and `alpha × additive share` for each mark, shape and ribbon segment. Above the limit, the player
+  scales light intensities and additive alpha by `gain = limit / total`. On a mixed item the ordinary coverage
+  fades more gently, by `sqrt(gain)`. Fully plain items stay unchanged. This measures submissions, not pixel
+  colour, area or overlap. In particular, 2D light passes take a per-channel maximum rather than adding lights
+  together. Lower additive alpha can still switch bloom off abruptly at a renderer's bright-pass threshold.
+  The budget does not replace `flashSafe`.
+
+Counts round down. Zero allows no marks, live plays or additive light respectively. Negative and non-finite limits
+are ignored, as is a zero `frameMs`. Run `node tools/budget-bench.mjs` to compare CPU time and mark counts for
+10, 50 and 200 dense loops. The loose limits are a control: they do the bookkeeping without reducing the workload.
+
 ### Where styling sits
 
 Every play has a style: the options every effect takes (`Styling` in `core/types.ts`), merged by `mergeStyles` in

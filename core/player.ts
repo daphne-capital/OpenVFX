@@ -1,4 +1,5 @@
 // The player: start effects by id or by game event, advance or seek the clock, and get a frame of draw data.
+import { Budget } from './budget.ts';
 import { claimSurface, compose, Groups, sequence } from './compose.ts';
 import { clamp01, ease } from './curve.ts';
 import { effectsById, MAX_FADE } from './define.ts';
@@ -473,6 +474,7 @@ class Inst implements Run, Handle {
 class System {
   time = 0;
   readonly frameData = new Frame();
+  readonly budget?: Budget;
   readonly effects = new Map<string, EffectDef>();
   /** Effects by their former ids (EffectDef.aliases) that no given effect has as its own id. */
   readonly aliases = new Map<string, EffectDef>();
@@ -498,6 +500,10 @@ class System {
 
   constructor(options: VfxOptions) {
     this.options = options;
+    if (options.budget) {
+      this.budget = new Budget(options.budget);
+      this.frameData.markLimit = this.budget.particles;
+    }
     for (const def of options.effects) {
       this.effects.set(def.id, def);
       for (const event of def.events) if (!this.answers.has(event)) this.answers.set(event, def);
@@ -630,7 +636,13 @@ class System {
     return this.single(def, o, extra);
   }
 
+  // Every start, a surface's companion included, is admitted by the player's budget when it has one.
   private single(def: EffectDef, o: PlayOptions, extra?: PlayOptions, companion?: { defaults: Styling; id: number }): Handle {
+    if (!this.budget || this.budget.effects === Infinity) return this.start(def, o, extra, companion);
+    return this.budget.admit(this.insts, def, () => this.start(def, o, extra, companion)) ?? NO_HANDLE;
+  }
+
+  private start(def: EffectDef, o: PlayOptions, extra?: PlayOptions, companion?: { defaults: Styling; id: number }): Handle {
     if (!companion) this.counter += 1;
     try {
       // What the game changed about this play: its own options over the style it shares with a group, over the event
@@ -737,6 +749,7 @@ class System {
 
   update(dt: number): void {
     if (!(dt > 0) || dt === Number.POSITIVE_INFINITY) return;
+    this.budget?.step(dt);
     this.time += dt;
     // Effects that follow something move to where it is now (PlayOptions.follow).
     for (let i = 0, n = this.insts.length; i < n; i += 1) this.insts[i]?.track();
@@ -832,6 +845,7 @@ class System {
       if (order.length > 0 && (inst.depth !== (order[0]?.depth ?? 0) || inst.order !== (order[0]?.order ?? 0))) flat = false;
       order.push(inst);
     }
+    this.budget?.prepare(order);
     // Before any update or setTime the flash limiter has not reached the clock yet.
     this.limiter.clock(this.time, this.insts);
     // Effects are drawn far to near along the view direction, so a nearer effect is never hidden behind a farther
@@ -882,7 +896,7 @@ class System {
         front += 1;
       }
     }
-    return f;
+    return this.budget?.finish(f) ?? f;
   }
 
   clear(): void {
@@ -946,6 +960,8 @@ export interface Vfx {
   add?(effects: EffectDef | readonly EffectDef[]): EffectDef[];
   readonly time: number;
   readonly active: number;
+  /** Automatic particle density multiplier, 0.25..1. Always 1 without frameMs. Optional on older wrappers. */
+  readonly budgetLevel?: number;
   readonly look: Look;
   /** The options in effect: those given to createVfx, with the changes setOptions() made. */
   readonly options: VfxOptions;
@@ -973,7 +989,8 @@ export function createVfx(options: VfxOptions): VfxPlayer & Required<Pick<Vfx, '
     has: (effect) => sys.named(effect) !== undefined || sys.comboOf(effect) !== undefined,
     add: (defs) => sys.add(defs),
     get time() { return sys.time; },
-    get active() { return sys.insts.length; },
+    get active() { return sys.budget?.active(sys.insts) ?? sys.insts.length; },
+    get budgetLevel() { return sys.budget?.level ?? 1; },
     get look() { return sys.look; },
     get options() { return sys.options; },
   };

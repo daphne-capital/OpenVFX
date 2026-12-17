@@ -31,6 +31,9 @@ the game calls every frame, and what does not work. Every host file starts with 
   Leave `flashSafe` on. When the player changes reduced motion or density while the game runs, call the player's
   `setOptions({ reducedMotion, density })`: it applies to effects played after the call, and its `options` show
   what is in effect.
+- **Many effects at once.** Set a [performance budget](ARCHITECTURE.md#performance-budgets) to cap particles,
+  live plays or stacked light. Give `budget.frameMs` the target frame interval in milliseconds to adapt particle
+  density automatically. Read the current multiplier from `fx.budgetLevel`.
 - **Scene warps** (effects that bend the game's picture) run only where the host hands over the picture. Everywhere
   else the warp's fallback is drawn.
 
