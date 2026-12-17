@@ -1,15 +1,15 @@
 {
   "id": "ambient.ski-boot-buckle-clasps",
-  "author": "build-d-640",
+  "author": "astra-build-1507",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/ski-boot-buckle-clasps.ts": "ab034529fc8dc74c38eaf1214abbf16a8cdf1940be58706e6beebf0f05671dfa",
+    "effects/ambient/ski-boot-buckle-clasps.ts": "50a494f5c9d1d8548a37fd099cc8c38ba4ec59b73d0deb21d1d10fcfc3027319",
     "shapes/ambient-ski-boot-buckle-clasps.ts": "0705bd78991d0e06ba00c81af2d471586fdffcf5883f2d25ff5acba40dec4f84"
   },
   "sheet": "fb062cde9fa5c2def4327d354819cda062147469c3dbae3226a7dae96e19b293",
-  "at": "2026-12-17T10:24:39.483Z",
+  "at": "2026-12-17T16:36:59.668Z",
   "history": []
 }

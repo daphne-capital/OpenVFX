@@ -1,0 +1,15 @@
+{
+  "id": "light.ball-seams",
+  "author": "astra-build-1491",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/ball-seams.ts": "0c1675c1e9ff56918c2fc96c4c51f17064764fb6f36d031a4876ee3a18ebb1a8",
+    "shapes/ball-seams.ts": "dc8c6f1cb741e3f2143836b2bf8b9ccb987b461e3fad1ae60efd63acf0444ed7"
+  },
+  "sheet": "cbc9402bacb1459224eb7a95acbf427da522c3823de5f59cf2139839efa74ac8",
+  "at": "2026-12-17T16:37:23.520Z",
+  "history": []
+}

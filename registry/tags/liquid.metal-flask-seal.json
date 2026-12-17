@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "liquid.metal-flask-seal",
+  "search": {
+    "variants": {
+      "ripplingSteel": {
+        "e": [
+          "ripples on metal flask",
+          "waves across steel bottle"
+        ],
+        "c": [
+          "rippling metal surface"
+        ]
+      }
+    }
+  }
+}

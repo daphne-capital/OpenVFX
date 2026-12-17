@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.ball-seams",
+  "search": {
+    "variants": {
+      "stretched": {
+        "e": [
+          "glowing stretched ball seams",
+          "elongated ball seam lights"
+        ],
+        "c": [
+          "oval spin shot"
+        ]
+      }
+    }
+  }
+}
