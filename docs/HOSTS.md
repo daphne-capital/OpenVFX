@@ -71,6 +71,13 @@ function frame(dt: number): void {
 }
 ```
 
+With [`backdrop: 'auto'`](INTEGRATIONS.md#automatic-backdrops), both bridge paths sample the canvas before
+drawing the effects, through the same camera. No extra scene provider is needed. Set `backdropIntervalMs` on
+`createVfx` (default 200 ms, range 100–250 ms of game time). Plays share a 10 KiB snapshot. The first read
+and Canvas 2D fallback reads are synchronous; the WebGL2 bridge normally collects refreshes on a later draw.
+At 1280 × 720, bridge frames starting a read averaged 10.1 ms versus 6.2 ms without a new read in the
+[WebGL2 timing test](INTEGRATIONS.md#automatic-backdrops).
+
 Proven by `node tools/hosts-check.mjs --only canvas2d`: every line of the table above, plus the camera two ways.
 
 `node tools/bridge-check.mjs` also exercises the [Canvas 2D fallback](INTEGRATIONS.md#a-canvas-2d-game).

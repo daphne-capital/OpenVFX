@@ -1,4 +1,6 @@
 // The player: start effects by id or by game event, advance or seek the clock, and get a frame of draw data.
+import { AutoBackdrop, automatic, backdropOf } from './backdrop.ts';
+import type { BackdropProbe } from './backdrop.ts';
 import { Budget } from './budget.ts';
 import { claimSurface, compose, Groups, sequence } from './compose.ts';
 import { clamp01, ease } from './curve.ts';
@@ -154,6 +156,7 @@ class Inst implements Run, Handle {
 
   /** Take up what a style says that is read as the effect is drawn: no layer has to be built again for these. */
   private dress(st: Style): void {
+    this.auto = automatic(this.sys.options, st.backdrop) ? this.auto ?? new AutoBackdrop() : undefined;
     this.st = st;
     this.intensity = st.intensity;
     this.opacity = st.opacity;
@@ -168,7 +171,7 @@ class Inst implements Run, Handle {
   private assemble(st: Style): Built {
     const sys = this.sys;
     const def = this.def;
-    const look = sys.lookFor(def, st, this.element);
+    const look = sys.lookFor(def, st, this.element, this.auto?.choice);
     const game = sys.options.theme;
     const ink = look.rgb.ink;
     const gameInk = sys.plainLook.rgb.ink;
@@ -231,20 +234,43 @@ class Inst implements Run, Handle {
       this.rate = st.speed;
     }
     this.dress(st);
-    if (built) {
-      if (keepsSims(changes)) {
-        for (let i = 0; i < built.layers.length; i += 1) {
-          const from = this.layers[i]?.mem;
-          const to = built.layers[i]?.mem;
-          if (from && to) Object.assign(to, from);
-        }
-      }
-      this.adopt(built);
-      if (this.flashClocks.length > 0) sys.limiter.catchUp(this);
-    }
+    if (built) this.replace(built, keepsSims(changes));
     if (this.liveStrength) this.liveStrength.value = st.intensity;
     // Silenced: a looping sound it has started is ended.
     if (st.volume <= 0) this.endLoops();
+  }
+
+  private replace(built: Built, keep: boolean): void {
+    if (keep) {
+      for (let i = 0; i < built.layers.length; i += 1) {
+        const from = this.layers[i]?.mem;
+        const to = built.layers[i]?.mem;
+        if (from && to) Object.assign(to, from);
+      }
+    }
+    this.adopt(built);
+    if (this.flashClocks.length > 0) this.sys.limiter.catchUp(this);
+  }
+
+  // Keep the measurement separate from the style: restyling colours must not pin an automatic play to one look.
+  private auto?: AutoBackdrop;
+
+  needsBackdrop(now: number): boolean {
+    return this.auto !== undefined && this.alive && now >= this.start && this.auto.due(now, this.cyclic);
+  }
+
+  measure(probe: BackdropProbe): void {
+    const auto = this.auto;
+    if (!auto || !auto.due(this.sys.time, this.cyclic)) return;
+    const half = Math.abs(this.def.extent * this.s);
+    const stretch = this.st.stretch;
+    try {
+      auto.sample(this.sys.time, probe(this.ox, this.oy, half * (stretch?.[0] ?? 1), half * (stretch?.[1] ?? 1)));
+      if ((auto.choice ?? this.sys.look.backdrop) !== this.look.backdrop) this.replace(this.assemble(this.st), true);
+    } catch (error) {
+      auto.sample(this.sys.time, null);
+      this.sys.warn(`OpenVFX: could not adapt "${this.def.id}" to its backdrop: ${error instanceof Error ? error.message : String(error)}`);
+    }
   }
 
   /** Move to where the thing it follows is now (PlayOptions.follow). A callback that throws is dropped with a warning. */
@@ -515,8 +541,9 @@ class System {
     this.reduced = options.reducedMotion === true;
     const element = options.element == null || isElement(options.element) ? options.element ?? null : null;
     if (element !== (options.element ?? null)) this.warn(notElement(options.element, 'createVfx', 'with no element'));
-    this.look = resolveLook(options.theme, element, options.backdrop);
-    this.plainLook = resolveLook(options.theme, null, options.backdrop);
+    const backdrop = backdropOf(options);
+    this.look = resolveLook(options.theme, element, backdrop);
+    this.plainLook = resolveLook(options.theme, null, backdrop);
     this.limiter = new FlashLimiter(options.flashSafe !== false);
   }
 
@@ -550,11 +577,11 @@ class System {
   }
 
   /** The look an effect is drawn with under a style: the game's art style and backdrop unless the style asks for its own. */
-  lookFor(def: EffectDef, st: Style, own: Element | null | undefined): Look {
+  lookFor(def: EffectDef, st: Style, own: Element | null | undefined, measured?: Look['backdrop']): Look {
     const element = own === undefined ? this.look.element : own;
     const theme = styledTheme(this.options.theme, st);
-    const backdrop = st.backdrop ?? this.options.backdrop;
-    const games = theme === this.options.theme && backdrop === this.options.backdrop;
+    const backdrop = backdropOf(this.options, st.backdrop, measured);
+    const games = theme === this.options.theme && backdrop === this.look.backdrop;
     const used = def.elemental && element ? element : null;
     const base = games && !used ? this.plainLook : games && used === this.look.element ? this.look : resolveLook(theme, used, backdrop);
     // A list of colours is laid on the roles this effect really paints (found once per effect and look). Over a light
@@ -823,7 +850,8 @@ class System {
     inst.kill();
   }
 
-  frame(view?: View, seamless = false): Frame {
+  frame(view?: View, seamless = false, options?: FrameOptions): Frame {
+    const probe = options?.probe;
     if (view) this.view = view;
     const f = this.frameData;
     f.begin();
@@ -839,6 +867,7 @@ class System {
     for (const inst of this.insts) {
       if (!inst.alive || !this.tick(inst, this.time)) continue;
       if (inst.rawAge < 0 || inst.ended) continue;
+      if (probe) inst.measure(probe);
       inst.seamless = seamless;
       const n = this.view.normal;
       inst.depth = n[0] * inst.ox + n[1] * inst.oy + n[2] * inst.oz;
@@ -907,6 +936,11 @@ class System {
   }
 }
 
+export interface FrameOptions {
+  /** Brightness of the scene behind an automatic play, in host coordinates. */
+  probe?: BackdropProbe;
+}
+
 export interface Vfx {
   /** Start an effect by id (or by its definition). Never throws: unknown ids and broken effects warn once. */
   play(effect: string | EffectDef, options?: PlayOptions): Handle;
@@ -929,7 +963,9 @@ export interface Vfx {
    * Build the draw data for the current time. Pass the camera frame in 3D hosts. An effect whose code throws (a curve,
    * `each`, a sim, its motion) is ended and reported once through `on.warn`; the others are drawn as usual.
    */
-  frame(view?: View, seamless?: boolean): Frame;
+  frame(view?: View, seamless?: boolean, options?: FrameOptions): Frame;
+  /** A host with a picture can supply a brightness probe to frame() when an automatic play needs it. */
+  readonly needsBackdrop?: boolean;
   /** End everything at once, with no release: every effect playing, and every chain, group and combo still to come. */
   clear(): void;
   /**
@@ -981,7 +1017,8 @@ export function createVfx(options: VfxOptions): VfxPlayer & Required<Pick<Vfx, '
     cue: (event, o) => sys.cue(event, o),
     update: (dt) => sys.update(dt),
     setTime: (t) => sys.setTime(t),
-    frame: (view, seamless) => sys.frame(view, seamless),
+    frame: (view, seamless, opts) => sys.frame(view, seamless, opts),
+    get needsBackdrop() { return sys.insts.some((inst) => inst.needsBackdrop(sys.time)); },
     clear: () => sys.clear(),
     sequence: (steps, shared) => sys.groups.keep(sequence(plays, steps, shared)),
     compose: (steps, shared) => sys.groups.keep(compose(plays, steps, shared)),

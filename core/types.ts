@@ -1,7 +1,7 @@
 // The OpenVFX effect contract. Every effect file, theme, renderer and host is written against these types.
 // Rule of the whole library: what is drawn is a pure function of (effect, options, seed, age).
 import type { Blend, Clip, ColorStop, Combo, Floor, Picture, SoundAsset, SoundSwap, Vary } from './options.ts';
-import type { PartRole } from './context.ts';
+import type { PartRole, Profile } from './context.ts';
 // The richer options (a game's own pictures and audio, colour stops, blend, floor, clip, chain steps) live in options.ts.
 export type { Blend, Clip, ColorStop, Combo, Floor, Picture, SoundAsset, SoundSwap, Step, Vary } from './options.ts';
 
@@ -611,8 +611,8 @@ export interface Styling {
   saturation?: number;
   /** Multiplies how light the colours are: 0.5 darker, 1.5 lighter. Held to 0..4. Default 1. */
   brightness?: number;
-  /** What it is drawn over here, when that differs from the game's `backdrop`: colours are adjusted for it. */
-  backdrop?: 'dark' | 'light';
+  /** Override the game's backdrop for this play. 'auto' samples the picture where the host can see it. */
+  backdrop?: Profile['backdrop'];
   /**
    * One of the effect's named variants, a ready-made restyle such as 'toxic' or 'mini', or several to stack:
    * ['toxic', 'mini', 'slow'] lays each over the one before. Its `info` lists them.
@@ -898,8 +898,12 @@ export interface VfxOptions {
   yDown?: boolean;
   /** 2D only: vertical squash of ground-space layers. 1 is top-down, 0.45 suits a side or three-quarter view. */
   groundSquash?: number;
-  /** What the effects are drawn over. 'light' draws glow as colour instead of light, so it still reads. Default 'dark'. */
-  backdrop?: 'dark' | 'light';
+  /** The game's defaults. An explicit backdrop takes precedence over the profile's. */
+  profile?: Profile;
+  /** 'light' draws glow as colour. 'auto' measures the scene under each play on supported hosts. Default 'dark'. */
+  backdrop?: Profile['backdrop'];
+  /** Minimum game-time gap between automatic scene snapshots, in milliseconds. Default 200, held to 100..250. */
+  backdropIntervalMs?: number;
   /** 0..1 scales particle counts. Change it while the game runs with vfx.setOptions(). */
   density?: number;
   /**

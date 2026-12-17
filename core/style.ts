@@ -65,7 +65,7 @@ export interface Style {
   pictures: Partial<Record<ThemedSprite, Picture>> | null;
   lift: number | null;
   jitter: number | null;
-  backdrop: 'dark' | 'light' | null;
+  backdrop: NonNullable<Styling['backdrop']> | null;
   theme: Theme | null;
   edge: number | null;
   outline: number | null;
@@ -136,7 +136,7 @@ export function mergeStyles(list: readonly (Styling | undefined)[]): Style {
   let lift: number | null = null; let jitter: number | null = null;
   let edge: number | null = null; let outline: number | null = null; let pixel: number | null = null;
   let fps: number | null = null; let chunk: number | null = null; let solid: number | null = null;
-  let backdrop: 'dark' | 'light' | null = null;
+  let backdrop: Style['backdrop'] = null;
   let theme: Theme | null = null;
   let font: { family?: string; weight?: number; outline?: number } | null = null;
   let blend: Blend | null = null;
@@ -184,7 +184,7 @@ export function mergeStyles(list: readonly (Styling | undefined)[]): Style {
     if (num(s.fps)) fps = hold(s.fps, 0, 120);
     if (num(s.chunk)) chunk = hold(s.chunk, 0.25, 4);
     if (num(s.solid)) solid = hold(s.solid, 0, 1);
-    if (s.backdrop === 'dark' || s.backdrop === 'light') backdrop = s.backdrop;
+    if (s.backdrop === 'dark' || s.backdrop === 'light' || s.backdrop === 'auto') backdrop = s.backdrop;
     if (isTheme(s.theme)) theme = s.theme;
     if (isBlend(s.blend)) blend = s.blend;
     if (s.floor === null) floor = null;

@@ -1,6 +1,7 @@
 // What an effect declares, without playing it: its layer kinds, sounds, camera feel and signals. Generated files
 // (the registry, the gallery) and the gate read this instead of parsing effect source. Also here: the shader programs
 // a game's effects can need (programsOf), which a host hands its renderer to build before the first play.
+import { backdropOf } from './backdrop.ts';
 import { effectsById } from './define.ts';
 import { programKey } from './glsl.ts';
 import type { ProgramBlend, ProgramUse } from './glsl.ts';
@@ -118,7 +119,7 @@ export interface WarmOptions {
 
 /** The part of a game's options that decides which programs its effects can need. */
 export type ProgramSource = Pick<VfxOptions, 'theme' | 'effects'>
-  & Partial<Pick<VfxOptions, 'element' | 'styles' | 'events' | 'combos' | 'backdrop' | 'sceneImage'>>;
+  & Partial<Pick<VfxOptions, 'element' | 'styles' | 'events' | 'combos' | 'backdrop' | 'profile' | 'sceneImage'>>;
 
 /** A Builder that also keeps the program each layer it is given is drawn with. Nothing it builds is ever drawn. */
 class Probe extends Builder {
@@ -175,7 +176,7 @@ function ends(def: EffectDef, end: 'min' | 'max'): Record<string, number> {
 /** The look a play under style `st` is built with: the game's art style, element and backdrop unless the style has its own. */
 function lookUnder(game: ProgramSource, def: EffectDef, st: Style, looks: Map<string, Look>): Look {
   const theme = styledTheme(game.theme, st);
-  const backdrop = st.backdrop ?? game.backdrop ?? 'dark';
+  const backdrop = backdropOf(game, st.backdrop);
   const element = def.elemental ? (game.element ?? null) : null;
   if (theme !== game.theme) return styledLook(resolveLook(theme, element, backdrop), st);
   const key = `${element ? element.id : ''}|${backdrop}`;

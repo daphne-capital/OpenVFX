@@ -35,6 +35,8 @@ import type { WarmOptions } from '../core/describe.ts';
 import type { ClipArea, Frame, Styled } from '../core/frame.ts';
 import { MARK_FLOATS, RIBBON_FLOATS } from '../core/glsl.ts';
 import { createVfx } from '../core/player.ts';
+import { through } from './lib/backdrop-probe.ts';
+import { textureProbe } from './lib/backdrop-texture.ts';
 import { warmAdded } from './lib/warm.ts';
 import type { Vfx } from '../core/player.ts';
 import type { VfxOptions } from '../core/types.ts';
@@ -216,7 +218,12 @@ export function withCamera(vfx: Vfx, matrix: () => Affine): ReturnType<typeof cr
     cue: (event, options) => vfx.cue(event, options),
     update: (dt) => vfx.update(dt),
     setTime: (t) => vfx.setTime(t),
-    frame: (view, seamless) => transformFrame(vfx.frame(view, seamless), matrix()),
+    get needsBackdrop() { return vfx.needsBackdrop; },
+    frame(view, seamless, options) {
+      if (!options?.probe) return transformFrame(vfx.frame(view, seamless, options), matrix());
+      const m = matrix();
+      return transformFrame(vfx.frame(view, seamless, { ...options, probe: through(options.probe, m) }), m);
+    },
     clear: () => vfx.clear(),
     sequence: (steps, shared) => sequence(seen, steps, shared),
     compose: (steps, shared) => compose(seen, steps, shared),
@@ -237,8 +244,8 @@ export function withCamera(vfx: Vfx, matrix: () => Affine): ReturnType<typeof cr
 // ---------------------------------------------------------------- the overlay host
 
 /**
- * Player options without yDown (always true here) and sceneImage: the overlay is a separate canvas and never sees the
- * game's picture, so effects that bend it (scene warps) always draw their fallback.
+ * Player options without yDown (always true here) and sceneImage: the overlay draws into a separate canvas,
+ * so warps use their fallback even when a readable target lets it measure the backdrop.
  */
 export interface OverlayOptions extends Omit<VfxOptions, 'yDown' | 'sceneImage'> {
   /**
@@ -322,6 +329,7 @@ export function mountGameOverlay(target: HTMLElement, options: OverlayOptions): 
   // A camera is kept and turned into a matrix at draw time, after sync(), so a resize in the same frame is honoured.
   let camera: Camera2d | null = null;
   const viewProj = new Float32Array(16);
+  const backdrop = textureProbe(gl);
   const box: OverlayBox = { left: 0, top: 0, width: 0, height: 0, bufferWidth: 0, bufferHeight: 0, pixelRatio: 1, screenWidth: 1, screenHeight: 1 };
   // Layout position plus a correction measured from the two boxes, for when the overlay's containing block is not the
   // game canvas's offset parent (a transformed ancestor, for example).
@@ -412,7 +420,11 @@ export function mountGameOverlay(target: HTMLElement, options: OverlayOptions): 
       if (clock.disposed) return;
       host.sync();
       if (box.width < 1 || box.height < 1) return;
-      const frame = vfx.frame();
+      const measure = vfx.needsBackdrop && (target instanceof HTMLCanvasElement || target instanceof HTMLImageElement || target instanceof HTMLVideoElement);
+      if (measure && camera) cameraMatrix(camera, box.screenWidth, box.screenHeight, matrix);
+      const frame = measure
+        ? vfx.frame(undefined, false, { probe: through(backdrop.sample(vfx, target), matrix, box.screenWidth, box.screenHeight) })
+        : vfx.frame();
       // An idle overlay clears once and then leaves its canvas alone, so it costs nothing while no effect plays.
       // Before that it draws for as long as a shader built at mount still waits for its first, empty draw.
       if (frame.items.length === 0 && !drewLast && renderer.unprimed === 0) return;
@@ -420,7 +432,7 @@ export function mountGameOverlay(target: HTMLElement, options: OverlayOptions): 
       gl.viewport(0, 0, box.bufferWidth, box.bufferHeight);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
-      if (camera) cameraMatrix(camera, box.screenWidth, box.screenHeight, matrix);
+      if (!measure && camera) cameraMatrix(camera, box.screenWidth, box.screenHeight, matrix);
       screenViewProj(matrix, box.screenWidth, box.screenHeight, viewProj);
       renderer.draw(frame, { viewProj, width: box.bufferWidth, height: box.bufferHeight, pixelRatio: box.pixelRatio });
       drewLast = frame.items.length > 0;
@@ -430,6 +442,7 @@ export function mountGameOverlay(target: HTMLElement, options: OverlayOptions): 
       if (clock.disposed) return;
       clock.dispose();
       vfx.clear();
+      backdrop.dispose();
       renderer.dispose();
       if (!gl.isContextLost()) gl.getExtension('WEBGL_lose_context')?.loseContext();
       canvas.remove();
