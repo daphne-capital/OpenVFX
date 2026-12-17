@@ -25,6 +25,34 @@
   "note": "no objects; glowing trails, orbs and sparks",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "flickering crossing light ribbons",
+        "glowing orbs weave intersecting trails",
+        "looping intersecting luminous paths",
+        "sparkling crisscross light streams",
+        "orbiting lights weaving ribbons",
+        "multiple flickering arcs cross"
+      ],
+      "c": [
+        "swirling neon lines",
+        "spark trails around center",
+        "looping glowing strands",
+        "intertwined light arcs",
+        "orbiting points of light",
+        "luminous figure eight trails",
+        "dancing glowing ribbons",
+        "trails crossing with sparks"
+      ],
+      "l": [
+        "magic casting focus",
+        "energy gathering",
+        "fantasy particle loop",
+        "spell charge aura",
+        "neon light painting",
+        "mystical emitter"
+      ]
+    },
     "variants": {
       "orbSpray": {
         "e": [
@@ -35,7 +63,37 @@
           "orbiting orbs spraying spark trails",
           "triple glowing spheres with trails"
         ]
+      },
+      "fireflyWeb": {
+        "e": [
+          "five lime gold flickering trails"
+        ],
+        "c": [
+          "delicate firefly glints",
+          "thin rapid golden lines"
+        ]
+      },
+      "twinArcs": {
+        "e": [
+          "violet cyan figure eight ribbons"
+        ],
+        "c": [
+          "slow paired sweeping arcs",
+          "wide two color loops"
+        ]
+      },
+      "solarPulse": {
+        "e": [
+          "crimson amber pulsing ribbon knot"
+        ],
+        "c": [
+          "compact blazing loops",
+          "four fast solar ribbons"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T05:56:17.042Z",
+    "src": "12b9739b78d3d5311f9387b14612dd532a1002412da5d1ad6f79a5319813efc5"
   }
 }

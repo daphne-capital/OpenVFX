@@ -24,6 +24,34 @@
   "note": "no objects; moving cloud shade and light",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "cloud shadow crosses sunny ground",
+        "passing cloud darkens ground",
+        "cool shade sweeps over sunlight",
+        "sun returns after cloud shadow",
+        "cloud shade crossing light patch",
+        "moving cloud shadow on terrain"
+      ],
+      "c": [
+        "sunlit patch turns blue",
+        "shifting outdoor shade",
+        "light changes under cloud",
+        "soft shadow sweeping ground",
+        "sunlight briefly dims",
+        "cool shadow passes by",
+        "cloud cover lighting transition",
+        "sun and shade movement"
+      ],
+      "l": [
+        "outdoor weather ambience",
+        "daylight variation",
+        "storm approaching",
+        "landscape lighting",
+        "passing overcast",
+        "environmental light cue"
+      ]
+    },
     "variants": {
       "pottery": {
         "e": [
@@ -33,7 +61,28 @@
         "c": [
           "sunlight crossing a pottery display"
         ]
+      },
+      "squall": {
+        "e": [
+          "storm bank deep blue shade"
+        ],
+        "c": [
+          "heavy storm shadow",
+          "dark ground under squall"
+        ]
+      },
+      "sunset": {
+        "e": [
+          "violet shadow across amber sunbeam"
+        ],
+        "c": [
+          "quick sunset shade",
+          "narrow dusk shadow"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T05:56:17.042Z",
+    "src": "53b11437a2d3286bd0e1947ef88e2234a459c7699d576f7c1317d424cd43adac"
   }
 }

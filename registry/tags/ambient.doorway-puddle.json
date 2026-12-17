@@ -25,6 +25,34 @@
   "note": "no objects; puddle reflection and ripples",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "door light reflecting in puddle",
+        "wind ripples doorway reflection",
+        "doorway reflected in water",
+        "breeze across doorstep puddle",
+        "rippling door reflection",
+        "puddle beneath open doorway"
+      ],
+      "c": [
+        "light shimmering on puddle",
+        "windblown pool reflection",
+        "wavy window reflection",
+        "rippling reflective water",
+        "reflection broken by breeze",
+        "wet threshold reflection",
+        "puddle after rainfall",
+        "shimmering water patch"
+      ],
+      "l": [
+        "rainy doorstep",
+        "quiet outdoor ambience",
+        "wet ground detail",
+        "dusk porch scene",
+        "windy weather",
+        "water surface loop"
+      ]
+    },
     "variants": {
       "cloudReflection": {
         "e": [
@@ -34,7 +62,28 @@
         "c": [
           "sky in a rain puddle"
         ]
+      },
+      "porchLight": {
+        "e": [
+          "golden doorway reflected at dusk"
+        ],
+        "c": [
+          "porch light in water",
+          "warm light on pool"
+        ]
+      },
+      "gust": {
+        "e": [
+          "gust breaking puddle reflection"
+        ],
+        "c": [
+          "wind streaks on water",
+          "strong draught ripples"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T05:56:17.042Z",
+    "src": "5922d07fd2378324ca63ec35819c1fde1c611b2ea8fbea6157fc797e5af66978"
   }
 }

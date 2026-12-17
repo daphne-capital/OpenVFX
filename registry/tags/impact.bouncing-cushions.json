@@ -25,6 +25,34 @@
   "note": "shadow and dust puffs remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "cushions bounce with dust",
+        "pillows bouncing after landing",
+        "seat cushions squash and rebound",
+        "dusty pillows springing upward",
+        "two cushions bounce on floor",
+        "landing on dusty cushions"
+      ],
+      "c": [
+        "soft pillow impact",
+        "cushion landing dust",
+        "padded seat wobble",
+        "squishy pillows rebound",
+        "dust puffs from seating",
+        "jumping on couch cushions",
+        "soft objects bouncing",
+        "pillows settling after impact"
+      ],
+      "l": [
+        "cartoon landing",
+        "soft furniture animation",
+        "dusty attic scene",
+        "cozy room impact",
+        "padded floor landing",
+        "playful bounce"
+      ]
+    },
     "variants": {
       "springBack": {
         "e": [
@@ -34,7 +62,28 @@
         "c": [
           "sofa cushion rebound"
         ]
+      },
+      "attic": {
+        "e": [
+          "dusty old pillows bounce"
+        ],
+        "c": [
+          "flat cushions scatter dust",
+          "low dusty bounce"
+        ]
+      },
+      "feather": {
+        "e": [
+          "plump pillows floating high"
+        ],
+        "c": [
+          "light airy cushion bounce",
+          "soft pillows with little dust"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T05:56:17.042Z",
+    "src": "4d3cedffebeef8f5571aae6b229f119b28a941a8fb1584195d19ed33fc3d430d"
   }
 }

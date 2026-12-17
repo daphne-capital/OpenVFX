@@ -26,6 +26,34 @@
   "note": "cracks, dust clouds and plaster chunks remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "ceiling plaster cracks and falls",
+        "dust and chips from ceiling",
+        "overhead plaster breaks apart",
+        "falling debris from ceiling crack",
+        "ceiling fracture sheds dust",
+        "cracked ceiling showering fragments"
+      ],
+      "c": [
+        "dust falling from overhead",
+        "plaster chunks rain down",
+        "crumbling overhead beam",
+        "ceiling damage particles",
+        "fractured slab debris",
+        "dusty overhead impact",
+        "falling masonry flakes",
+        "shaking ceiling debris"
+      ],
+      "l": [
+        "building tremor warning",
+        "indoor destruction",
+        "cave in buildup",
+        "earthquake damage",
+        "old building collapse",
+        "footsteps above"
+      ]
+    },
     "variants": {
       "grayPlaster": {
         "e": [
@@ -37,7 +65,46 @@
           "chalky gray dust cracking",
           "grey plaster crumble dust"
         ]
+      },
+      "heavyCollapse": {
+        "e": [
+          "heavy ceiling collapse debris"
+        ],
+        "c": [
+          "dense plaster dust storm",
+          "large falling chunks"
+        ]
+      },
+      "fineSift": {
+        "e": [
+          "fine dust from hairline cracks"
+        ],
+        "c": [
+          "gentle dust curtain",
+          "powder sifting overhead"
+        ]
+      },
+      "bareCrack": {
+        "e": [
+          "ceiling crack without slab"
+        ],
+        "c": [
+          "plaster dust overlay",
+          "isolated overhead fracture"
+        ]
+      },
+      "tremorWarn": {
+        "e": [
+          "rapid ceiling fracture warning"
+        ],
+        "c": [
+          "imminent cave in cue",
+          "compact overhead tremor"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T05:56:17.042Z",
+    "src": "f2f999fd43b6fc19b8f561acb5b9a1b565dee50f8b43125cf9b7dde3c662e636"
   }
 }

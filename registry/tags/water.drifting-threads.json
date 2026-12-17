@@ -24,6 +24,34 @@
   "note": "no objects; drifting threads, wake and bubbles",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "pale fibers drifting underwater",
+        "white strands floating in current",
+        "threads curling downstream",
+        "submerged fibers waving gently",
+        "thin filaments drifting in water",
+        "floating strands in slow current"
+      ],
+      "c": [
+        "wavy lines underwater",
+        "wispy fibers in water",
+        "silken threads undulating",
+        "suspended strands in current",
+        "flowing underwater ribbons",
+        "fine threads with bubbles",
+        "curling filaments in liquid",
+        "drifting aquatic wisps"
+      ],
+      "l": [
+        "underwater ambience",
+        "gentle ocean current",
+        "submerged particles",
+        "calm aquatic scene",
+        "dreamy water motion",
+        "liquid flow detail"
+      ]
+    },
     "variants": {
       "lightTrail": {
         "e": [
@@ -33,7 +61,28 @@
         "c": [
           "glowing underwater wake"
         ]
+      },
+      "vortex": {
+        "e": [
+          "tangled curls in turquoise vortex"
+        ],
+        "c": [
+          "churning water filaments",
+          "loose swirling strands"
+        ]
+      },
+      "silk": {
+        "e": [
+          "golden silk in still water"
+        ],
+        "c": [
+          "long spaced golden fibers",
+          "floating silk in pool"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T05:56:17.042Z",
+    "src": "faba2342f9fcdf44e2cae6b703a1b4ed274bd8b5b1d77f2705e02e57d5c093ff"
   }
 }
