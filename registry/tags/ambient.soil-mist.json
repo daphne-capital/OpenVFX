@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.soil-mist",
   "src": {
-    "effects/ambient/soil-mist.ts": "5147feac9d8e24b626c06a1289b6c56d530ee240433757fe8882a5fca06cdfe2"
+    "effects/ambient/soil-mist.ts": "9bc1594400c98a2d7f0133898bd711e6c8cf3d1bd1ad1c94bf8c03e1ad577721"
   },
   "kind": "fog",
   "kind2": null,
@@ -180,6 +180,32 @@
           "low mist over wet cobbles",
           "blue ground fog over stone",
           "cool blue street cobble fog"
+        ]
+      },
+      "desertMistDome": {
+        "e": [
+          "grey mist dome over desert",
+          "grey vapour dome over sand",
+          "mist dome over desert wash",
+          "desert mist dome"
+        ],
+        "c": [
+          "grey fog over desert",
+          "vapour over desert sand",
+          "desert rain vapour dome"
+        ]
+      },
+      "waterRollingMist": {
+        "e": [
+          "grey mist rolling over water",
+          "grey fog over lake water",
+          "rolling mist over water",
+          "lake fog bank"
+        ],
+        "c": [
+          "grey mist over lake shore",
+          "fog rolling over water",
+          "low mist over dark water"
         ]
       }
     },

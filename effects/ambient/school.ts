@@ -75,6 +75,18 @@ export default defineEffect({
       },
       sounds: { sweep: { off: true }, sparkle: { off: true } },
     },
+    sunlitGravelDust: {
+      about: 'Warm orange gravel dust haze and settling grit suspended in low sunlight.',
+      colors: ['#ff8800', '#d4631c', '#ffd07a', '#ff9d2e'], speed: 0.85, glow: 0.55, intensity: 1.4, blend: 'normal',
+      params: { dust: 30, motes: 20, glitter: 24, beamWidth: 1.6, lightAngle: 0.75, sink: 0.65, board: 2.6, draftSpeed: 0.75, sweep: 0.45 },
+      parts: {
+        eraser: { off: true }, beam: { off: true },
+        dust: { size: 2.0, stretch: [1.25, 0.75], offset: [0.4, 0.4] },
+        motes: { size: 1.35, rotation: 0.72, stretch: [0.75, 0.75], offset: [0.25, -0.6] },
+        glitter: { size: 0.9, rotation: 0.72, stretch: [0.75, 0.75], offset: [0.25, -0.6] },
+      },
+      sounds: { sweep: { off: true }, sparkle: { off: true } },
+    },
   },
   source: 'school/chalk-dust-sunbeam',
   build(fx) {

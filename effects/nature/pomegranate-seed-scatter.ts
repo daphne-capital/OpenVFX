@@ -234,6 +234,8 @@ export default defineEffect({
   id: 'nature.pomegranate-seed-scatter',
   title: 'Pomegranate Seed Scatter',
   category: 'nature',
+  kind: 'debris',
+  objects: ['counter', 'fruit'],
   use: 'A dry crown atop a ripe pomegranate splits along a hairline seam with a soft snap, lifting pale rind chips and scattering glossy seeds onto a wooden market counter. Play it where the fruit opens.',
   find: {
     en: ['pomegranate', 'seed scatter', 'fruit crack', 'crown split', 'rind chips', 'pomegranate seeds', 'arils', 'fruit market'],
@@ -282,6 +284,27 @@ export default defineEffect({
     },
   },
   variants: {
+    crackedPit: {
+      about: 'A small chestnut brown fruit stone splits down the middle and sheds angular chips.',
+      colors: ['#a65929', '#462617', '#d98a44'],
+      glow: 0.15, stretch: [0.78, 1],
+      params: { fruitSize: 1.1, crownHeight: 0.5, seeds: 0, rindChips: 11, crackDepth: 1, crackSpeed: 1.55, scatterSpread: 1.55 },
+      parts: {
+        counter: { off: true }, juiceGlints: { off: true }, light: { off: true },
+        rindChips: { size: 1.65, colors: ['#c57437', '#803512', '#ffd785'] },
+      },
+    },
+    luminousSlice: {
+      about: 'Golden seeds light up along a freshly cut ruby fruit and scatter between the slices.',
+      colors: ['#bf1849', '#490a35', '#ff8667'],
+      params: { fruitSize: 1.52, crownHeight: 0.5, seeds: 15, rindChips: 0, crackDepth: 1, crackSpeed: 0.85, scatterSpread: 0.5 },
+      parts: {
+        counter: { off: true },
+        seeds: { size: 1.3, offset: [0, -0.21], colors: ['#fff161', '#ffb814', '#fffacd'] },
+        juiceGlints: { off: true },
+        light: { colors: '#ffae28' },
+      },
+    },
     rubyMarket: {
       about: 'Ripe crimson market pomegranate with creamy pith, a deep crown split and a lush shower of ruby seeds.',
       colors: ['#e6294f', '#6b0f26', '#ffe3a8'],

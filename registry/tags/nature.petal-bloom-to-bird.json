@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.petal-bloom-to-bird",
   "src": {
-    "effects/nature/petal-bloom-to-bird.ts": "84537c2c2985a77464f3b305912c3ca6564eedc9958bb288e0b9311f92ed1826"
+    "effects/nature/petal-bloom-to-bird.ts": "2d3271ac8abe274f2a0e00dc99ea2578aa6f762f204cc8860a32ba8f6a68da50"
   },
   "kind": "peel",
   "kind2": "spray",
@@ -120,6 +120,16 @@
           "minimal darting swallow",
           "clean quick bird morph",
           "tight quill launch"
+        ]
+      },
+      "quillFan": {
+        "e": [
+          "quills fanning into wing feathers",
+          "silver quill fan",
+          "feathers folding into wings"
+        ],
+        "c": [
+          "blue swallow rising"
         ]
       }
     },

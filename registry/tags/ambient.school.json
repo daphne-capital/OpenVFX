@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.school",
   "src": {
-    "effects/ambient/school.ts": "d5d15adec4c20147d30f001a0e800f2a418b2f391f5bc38f2fd24f11a600371d"
+    "effects/ambient/school.ts": "7ac63bedca73b388568f6a1fcabb623f89c1ecd6826e23f715402ec942481e44"
   },
   "kind": "lightcast",
   "kind2": "motes",
@@ -131,6 +131,20 @@
         ],
         "c": [
           "dusty dark corner"
+        ]
+      },
+      "sunlitGravelDust": {
+        "e": [
+          "orange sunlit gravel dust",
+          "sunlit gravel dust haze",
+          "warm orange gravel dust",
+          "orange dust haze settling"
+        ],
+        "c": [
+          "bocce court gravel dust",
+          "petanque pit dust haze",
+          "golden grit cloud",
+          "amber sunlit dust motes"
         ]
       }
     },

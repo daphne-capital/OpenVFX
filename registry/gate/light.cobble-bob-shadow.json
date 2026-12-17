@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/cobble-bob-shadow.ts": "584e9fe8cdcf662ef7fbb096ed8e9423ee9a434ee0c1be6d35f4e60ca16980cd",
+    "effects/light/cobble-bob-shadow.ts": "fb51f60767982ab54e999b5a692e15b8b7e523cf82897541f516f5929f28733d",
     "shapes/light-cobble-bob-shadow.ts": "ca6d80b5a61dc9512841a1de9c991047b45fb4da6524e0d8dc5e2d6b45a65f2b"
   },
   "core": "6c72e12c",
@@ -41,7 +41,9 @@
       "overlayOnly",
       "dropLampCage",
       "snowLantern",
-      "warmLanternBloom"
+      "warmLanternBloom",
+      "deckShadowSweep",
+      "sledSnowLights"
     ],
     "variantReach": {
       "amberWatch": 1.96,
@@ -50,7 +52,9 @@
       "overlayOnly": 2.24,
       "dropLampCage": 2.408,
       "snowLantern": 2.52,
-      "warmLanternBloom": 2.744
+      "warmLanternBloom": 2.744,
+      "deckShadowSweep": 3.369,
+      "sledSnowLights": 3.175
     },
     "closest": {
       "id": "ice.numb-fingers-frost-hex",

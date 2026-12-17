@@ -514,7 +514,7 @@ export default defineEffect({
   // moss quad 2.71 -> bottom -2.71 (3.13 from center y=0.42), top fireflies + halo ~3.85 (3.43 from center).
   extentMax: 4.0,
   elemental: true,
-  kind: 'motes',
+  kind: 'flock',
   objects: ['moss'],
   params: {
     fireflies: {
@@ -619,6 +619,25 @@ export default defineEffect({
       colors: ['#7ad7ff', '#1b3d7a', '#e8f7ff'],
       params: { fireflies: 22, hoverHeight: 1.1, glow: 1.45, blinkRate: 1.2, spores: 22 },
       parts: { moss: { off: true } },
+    },
+    crystalPatches: {
+      about: 'Clustered yellow crystal patches on the ground sparkling with crisp star glints across each facet, with hovering fireflies and rising spores turned off.',
+      colors: ['#ffe624', '#7a5204', '#fff7a8'],
+      params: {
+        fireflies: 14,
+        patchRadius: 1.85,
+        hoverHeight: 0.4,
+        blinkRate: 2.05,
+        flySize: 1.0,
+        glow: 0.55,
+        wander: 0.15,
+        spores: 0,
+      },
+      parts: {
+        fireflies: { off: true },
+        glowPools: { size: 0.7 },
+        glints: { size: 1.45 },
+      },
     },
   },
   build(fx) {

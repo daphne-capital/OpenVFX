@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.darkness",
   "src": {
-    "effects/shadow/darkness.ts": "e2bc53871f39d11d22d04bfb2b14cf4790083c2a745036f7cb8a83b14dc48ce2"
+    "effects/shadow/darkness.ts": "a4ce596b7b8084ca5856b7d552449839b5362e111adb12575b006df9ba26f89d"
   },
   "kind": "lightcast",
   "kind2": "motes",
@@ -116,6 +116,15 @@
         "c": [
           "rapid searching beam",
           "heavy dust panic sweep"
+        ]
+      },
+      "redHalo": {
+        "e": [
+          "flashlight beam leaving red halo",
+          "flashlight with red afterglow"
+        ],
+        "c": [
+          "sweeping torch trailing red dust"
         ]
       }
     },

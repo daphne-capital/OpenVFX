@@ -2,7 +2,7 @@
   "v": 1,
   "id": "portal.picnics",
   "src": {
-    "effects/portal/picnics.ts": "80a54c5ee488982361ccb7404d9b911d74285d15f6cf22ddda35eb4d84875c2a"
+    "effects/portal/picnics.ts": "5e9e96a9f207cc1ba7dbd8c061710d9f4b8d996a2ad2b19eb0fe2f1824af1eb2"
   },
   "kind": "strips",
   "kind2": "wave",
@@ -124,6 +124,20 @@
           "large bright squares",
           "carnival picnic mat",
           "vivid checked blanket"
+        ]
+      },
+      "yellowPaper": {
+        "e": [
+          "yellow paper corner fluttering",
+          "fluttering yellow paper corner",
+          "yellow sticky note fluttering",
+          "peeling yellow paper note"
+        ],
+        "c": [
+          "fluttering paper square",
+          "lifted note corner",
+          "yellow note in draft",
+          "curling paper sheet"
         ]
       }
     },

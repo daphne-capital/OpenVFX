@@ -116,8 +116,8 @@ export default defineEffect({
   id: 'portal.picnics',
   title: 'Checkered sail',
   category: 'portal',
-  kind: 'peel',
-  objects: [],
+  kind: 'strips',
+  objects: ['shadow', 'cloth', 'hem'],
   use: 'A red checkered picnic blanket lies on the grass; a gust catches one corner and lifts it like a sail, ripples run across the squares until the game stops it and the cloth sinks back down.',
   find: {
     en: ['picnic blanket', 'checkered cloth', 'gingham blanket', 'blanket in the wind', 'billowing cloth', 'picnic', 'tablecloth flutter', 'cloth ripple'],
@@ -158,6 +158,13 @@ export default defineEffect({
     festival: {
       about: 'A bold festival cloth: big yellow and green squares on a broad blanket without wind streaks.',
       colors: ['#ffc83d', '#1e9e5a', '#fff2c4', '#e5483c'], params: { squares: 5, size: 1.7 }, parts: { gust: { off: true } },
+    },
+    yellowPaper: {
+      about: 'A square sheet of yellow paper with one corner lifting and fluttering gently in a draft.',
+      colors: ['#ffe84d', '#ffe84d', '#ffffff', '#ffe84d'],
+      glow: 0,
+      params: { size: 1.1, lift: 1.0, ripple: 0.9, waves: 1.6, flutter: 3, turn: 0.2, gusts: 0, leaves: 0, shadow: 0.45 },
+      parts: { hem: { off: true } },
     },
   },
   source: 'picnics/checkered-sail',

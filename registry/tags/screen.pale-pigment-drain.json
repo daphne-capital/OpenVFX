@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "screen.pale-pigment-drain",
+  "search": {
+    "variants": {
+      "dusk": {
+        "e": [
+          "dusk color draining grey",
+          "sunset fading to gray"
+        ],
+        "c": [
+          "twilight losing color"
+        ]
+      }
+    }
+  }
+}

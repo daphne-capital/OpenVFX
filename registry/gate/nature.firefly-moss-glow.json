@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/firefly-moss-glow.ts": "d293bef6b95dc2c6ef759be5fabe43427918678322a668952ed17dcc8dc6d009",
+    "effects/nature/firefly-moss-glow.ts": "8d184add17bbcd73a4bd3ae7813f482940a63967ba37b0b6ff04e5e25ec45f71",
     "shapes/nature-firefly-moss-glow.ts": "4159a2ed6ec186c1f51fd87ef99e4faa66fe5aa2b3d83852bbfebd06d6277c98"
   },
   "core": "6c72e12c",
@@ -38,14 +38,16 @@
       "bogLanterns",
       "twilightSwarm",
       "emberCushions",
-      "floatingLights"
+      "floatingLights",
+      "crystalPatches"
     ],
     "variantReach": {
       "woodland": 2.301,
       "bogLanterns": 2.972,
       "twilightSwarm": 1.998,
       "emberCushions": 2.301,
-      "floatingLights": 1.59
+      "floatingLights": 1.59,
+      "crystalPatches": 2.665
     },
     "closest": {
       "id": "tech.battery-post-crust-fizz",

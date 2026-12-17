@@ -78,6 +78,18 @@ export default defineEffect({
       params: { width: 2.35, length: 1.55, spacing: 0.29, beam: 0.32, grain: 44, shimmer: 1.45, flare: 0.72 },
       parts: { lanePaint: { off: true } },
     },
+    goldSheen: {
+      about: 'A glossy wet gold sheen throws warm specular glare across a slick lacquered surface.',
+      colors: ['#ffd700', '#965d06', '#ffe96b', '#fff5b8'],
+      glow: 1.25,
+      intensity: 1.12,
+      speed: 0.85,
+      params: { width: 2.55, length: 1.65, spacing: 0.29, beam: 0.32, grain: 12, shimmer: 0.92, flare: 1.32 },
+      parts: {
+        lanePaint: { off: true },
+        glare: { brightness: 1.08 },
+      },
+    },
   },
   build(fx) { reflect(fx, false); },
   reduced(fx) { reflect(fx, true); },

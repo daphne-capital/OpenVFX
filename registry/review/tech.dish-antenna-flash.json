@@ -1,0 +1,16 @@
+{
+  "id": "tech.dish-antenna-flash",
+  "author": "astra-build-1033",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/dish-antenna-flash.ts": "b20430d302edb606488a45a72fc5ae44af12e41a2e0043357b3bfb677c82af08",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/tech-dish-antenna-flash.ts": "0606e57059fd7f493e670c67225cc036b303230c416b81882b932811729d012c"
+  },
+  "sheet": "c2ff345797799f7d1d85fb9db6cb7b1726e4bedbed1f11e8ffbf9560c035eb59",
+  "at": "2026-12-17T04:36:13.675Z",
+  "history": []
+}

@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/grass-light-line.ts": "29b0e0c8ef7a32965cd9b1faded703c4fc40db0bf40bfeef4237df2e93e1b7ce",
+    "effects/nature/grass-light-line.ts": "110e1a5aa23f3ad12c118e0d620c989e7e0e3d253a66241b06e27badd7de7a91",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/grass-light-line.ts": "d6ccf672504377f987d02c1073cc3047f0c5ba4bd981637cdc21709038b5b96c"
   },
@@ -34,12 +34,16 @@
     "variants": [
       "finish",
       "dew",
-      "beacon"
+      "beacon",
+      "seagrass",
+      "blueLights"
     ],
     "variantReach": {
       "finish": 3.981,
       "dew": 3.983,
-      "beacon": 3.358
+      "beacon": 3.358,
+      "seagrass": 4.362,
+      "blueLights": 3.2
     },
     "closest": {
       "id": "tech.race-telemetry-wall",

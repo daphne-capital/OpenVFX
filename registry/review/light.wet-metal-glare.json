@@ -1,15 +1,15 @@
 {
   "id": "light.wet-metal-glare",
-  "author": "build-d-10",
+  "author": "astra-build-1034",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/wet-metal-glare.ts": "f50f2133385a4a5895e0af3128b35cb5139a4033ac2cb3f08493f45891733503",
+    "effects/light/wet-metal-glare.ts": "9f56d225fe1526aa08e7285a1c634d1a4d4ddc107e273833e74a4cf06e657347",
     "shapes/wet-metal-glare.ts": "a8803fa1be2d5697d243e198bed7c039e5984309ffd24efa441cc4fc92151f06"
   },
   "sheet": "89ecb82f2b28d564a285d2582c6bba02891d02406713ed85ded58ca716a9353f",
-  "at": "2026-12-17T04:23:05.623Z",
+  "at": "2026-12-17T04:36:23.929Z",
   "history": []
 }

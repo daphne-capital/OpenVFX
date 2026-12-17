@@ -277,6 +277,8 @@ export default defineEffect({
   id: 'nature.spores',
   title: 'Spore burst',
   category: 'nature',
+  kind: 'motes',
+  objects: ['pod'],
   use: 'A fungus cap or plant pod contracts and puffs a soft fountain of glowing spores upward that spread, sway and drift slowly down. Play it at the base of the plant or creature.',
   find: {
     en: ['spore burst', 'spores', 'mushroom', 'fungus', 'puffball', 'pollen', 'nature puff', 'forest spores', 'bioluminescent'],
@@ -328,6 +330,13 @@ export default defineEffect({
       about: 'A colossal cavern shroom: a huge cap erupting a dense, towering umbrella of slow-falling spores.',
       colors: ['#7c5cff', '#2b1b78', '#5ef2d6'],
       params: { count: 64, height: 2.6, spread: 2.0, podSize: 1.55, puff: 12, fall: 0.7 },
+    },
+    blueBurst: {
+      about: 'Glowing blue particles burst upward in a wide fan and quickly fade.',
+      colors: ['#1275ff', '#2749ff', '#56caff'],
+      speed: 5,
+      glow: 1.45,
+      params: { count: 31, height: 2.05, spread: 2.2, sway: 0, sporeSize: 1.15, fall: 0.45, podSize: 0, puff: 0 },
     },
   },
   build(fx) {

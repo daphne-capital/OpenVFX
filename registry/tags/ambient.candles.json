@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.candles",
   "src": {
-    "effects/ambient/candles.ts": "06377f430ef41389d57e0eb90d201b8c0ab53d0275583ede8d76beaaedf800fc"
+    "effects/ambient/candles.ts": "5a977667882f0c1aba63ede30894b9020f1aeece14b9d1ec919df550506d119a"
   },
   "kind": "flame",
   "kind2": null,
@@ -154,6 +154,20 @@
           "bonfire flame tongue wind",
           "leaning fire sparks smoke",
           "wind swept roaring flame"
+        ]
+      },
+      "emberGust": {
+        "e": [
+          "flame bending and throwing embers",
+          "bending flame shedding hot embers",
+          "windblown flame throwing glowing embers",
+          "gust bending flame with embers"
+        ],
+        "c": [
+          "flame bent in gust sparks",
+          "fiery flame spraying orange embers",
+          "bent fire throwing cinder spray",
+          "gust on wick throwing sparks"
         ]
       }
     },

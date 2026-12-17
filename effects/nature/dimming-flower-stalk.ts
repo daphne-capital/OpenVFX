@@ -323,7 +323,7 @@ export default defineEffect({
   title: 'Dimming flower stalk',
   category: 'nature',
   kind: 'glow',
-  objects: ['stalk', 'leaves'],
+  objects: ['stalk', 'leaves', 'blossom'],
   use: 'A luminous flower on a tall stalk bows gracefully downward while its blossom curls, dims out, and sheds petals and fading spores. Place at the soil line when vitality, light or magic drains away.',
   find: {
     en: [
@@ -386,6 +386,18 @@ export default defineEffect({
       volume: 0.75,
       pitch: 1.25,
       params: { height: 1.70, bend: 1.2, thickness: 0.13, blossomSize: 0.56, petals: 3, haloSize: 0.72, shed: 4, spores: 10 },
+    },
+    amberFade: {
+      about: 'A standalone amber glow cooling smoothly into deep red ember with faint fading motes.',
+      colors: ['#ff2814', '#850a0a', '#e82a10', '#ffc400'],
+      glow: 1.35,
+      parts: {
+        stalk: { off: true },
+        leaves: { off: true },
+        blossom: { off: true },
+        petals: { off: true },
+      },
+      params: { height: 1.65, bend: 0.9, blossomSize: 0.5, haloSize: 1.5, dimSpan: 0.68, shed: 0, spores: 22 },
     },
   },
   build(fx) {

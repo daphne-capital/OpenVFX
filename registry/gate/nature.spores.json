@@ -4,15 +4,13 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/spores.ts": "1c6f59ebc831874d7e9f5e501b8d7bfc3df53395b3365d114ca94c5996eb1b45",
+    "effects/nature/spores.ts": "581875b7927609a381c50c7090e345f0fc5b072150b742a788fd5cc60ef875a4",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
     "shapes/spore-pod.ts": "0e24f6fed9b3c518af34e2a078f818000d2ecefc1f4600938364ed17e0476d81"
   },
-  "core": "a2781fb3",
-  "warned": [
-    "no-kind"
-  ],
+  "core": "6c72e12c",
+  "warned": [],
   "numbers": {
     "particles": 44,
     "particlesAtMax": 122,
@@ -43,14 +41,16 @@
       "toxic",
       "pollen",
       "fairy",
-      "giant"
+      "giant",
+      "blueBurst"
     ],
     "variantReach": {
       "bioluminescent": 3.759,
       "toxic": 2.432,
       "pollen": 2.902,
       "fairy": 1.388,
-      "giant": 4.57
+      "giant": 4.57,
+      "blueBurst": 3
     },
     "closest": {
       "id": "impact.critical-hit-number-pop",

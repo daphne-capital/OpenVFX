@@ -503,6 +503,31 @@ export default defineEffect({
       },
       speed: 0.75,
     },
+    coldThermal: {
+      about: 'Darkening cold water thermal plumes sinking beneath a chilled indigo lake surface with cool downward currents.',
+      colors: ['#1e4fc2', '#070e2e', '#4aa8ff'],
+      glow: 0.15,
+      params: {
+        glowDepth: 0.25,
+        plumeDrift: 1,
+        span: 2.5,
+        thickness: 0.55,
+        pillarCount: 4,
+        pillarHeight: 2.2,
+        ribbonWidth: 0.22,
+        bubbles: 0,
+        flakes: 26,
+      },
+      parts: {
+        shelf: { colors: ['#183c8f', '#070e2b', '#4298e8'], glow: 0.14, brightness: 0.85, blend: 'normal' },
+        pillars: { colors: ['#1d4fb8', '#050b24', '#3888e0'], glow: 0.1, brightness: 0.85, opacity: 0.95, blend: 'normal' },
+        ribbons: { colors: ['#1a469e', '#091845', '#3478c9'], glow: 0.05, opacity: 0.28, blend: 'normal' },
+        bubbles: { off: true },
+        flakes: { sprite: 'glow', colors: ['#2462cc', '#0a194d'], size: 2.8, opacity: 0.55, glow: 0.06, blend: 'normal' },
+        light: { off: true },
+      },
+      speed: 0.7,
+    },
   },
   build(fx) {
     make(fx, false);

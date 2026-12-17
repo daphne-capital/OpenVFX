@@ -65,7 +65,7 @@ export default defineEffect({
     en: ['bright line stretching across grass', 'glowing field boundary', 'light stripe on turf', 'grass finish line'],
     zh: ['草地上延伸的亮线', '发光的场地边界', '草坪终点线'],
   },
-  kind: 'sweep',
+  kind: 'trace',
   objects: ['grass'],
   events: ['checkpoint'],
   timing: 'once',
@@ -93,6 +93,24 @@ export default defineEffect({
     beacon: {
       about: 'Use a large violet glint to mark a short checkpoint.',
       colors: ['#cd74ff', '#573197', '#ff94d4'], params: { span: 4, count: 22, gleam: 0.8 },
+    },
+    seagrass: {
+      about: 'A cyan glint travels slowly through a meadow of tall, bending seagrass.',
+      colors: ['#128fb9', '#082e6a', '#22d5ae', '#bbffff'], speed: 0.72,
+      params: { height: 1.78, count: 37, bend: 0.85, width: 0.11, drawTime: 0.56, gleam: 0.77 },
+    },
+    blueLights: {
+      about: 'A row of blue lights comes on from left to right.',
+      params: { width: 0.23, span: 6.4 }, glow: 1.6,
+      parts: {
+        grass: { off: true }, stripe: { off: true }, glint: { off: true },
+        border: { colors: [
+          { at: 0.06, color: '#041139' }, { at: 0.125, color: '#37aaff' }, { at: 0.19, color: '#041139' },
+          { at: 0.31, color: '#041139' }, { at: 0.375, color: '#37aaff' }, { at: 0.44, color: '#041139' },
+          { at: 0.56, color: '#041139' }, { at: 0.625, color: '#37aaff' }, { at: 0.69, color: '#041139' },
+          { at: 0.81, color: '#041139' }, { at: 0.875, color: '#37aaff' }, { at: 0.94, color: '#041139' },
+        ] },
+      },
     },
   },
   build: fx => trace(fx, false),

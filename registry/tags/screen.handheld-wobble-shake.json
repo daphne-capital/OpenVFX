@@ -2,7 +2,7 @@
   "v": 1,
   "id": "screen.handheld-wobble-shake",
   "src": {
-    "effects/screen/handheld-wobble-shake.ts": "13822aa7d8f0f58c6d067fff9f23e5bcb614151cec91946cac7c30a225fe73a8"
+    "effects/screen/handheld-wobble-shake.ts": "5d64472681ea7d958297d32be482e16a4edbb2e48abfa3057844f8be626d17ba"
   },
   "kind": "jolt",
   "kind2": "hud",
@@ -128,6 +128,24 @@
         "c": [
           "minimal camera sway",
           "quiet viewfinder drift"
+        ]
+      },
+      "hallwayTilt": {
+        "e": [
+          "gentle camera tilt down hallway",
+          "slow camera roll"
+        ],
+        "c": [
+          "quiet corridor walk"
+        ]
+      },
+      "smoothStop": {
+        "e": [
+          "camera shake pausing smoothly",
+          "camera shake easing to rest"
+        ],
+        "c": [
+          "handheld camera steadies"
         ]
       }
     },

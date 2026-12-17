@@ -254,6 +254,15 @@ export default defineEffect({
       params: { height: 1.65, width: 1.05, lean: 74, draftSpeed: 1.4, gust: 1.3, recovery: 1.4, flicker: 1.5, flickerRate: 6, halo: 1.5, smoke: 1, flecks: 15, air: 12 },
       parts: { wax: { off: true } },
     },
+    emberGust: {
+      about: 'A fiery flame bending sharply in a gust and throwing a bright spray of hot embers.',
+      colors: ['#ffaa22', '#f24405', '#ffec80'],
+      glow: 1.3,
+      density: 2.8,
+      intensity: 1.25,
+      params: { height: 1.2, width: 0.95, lean: 85, draftSpeed: 1.8, gust: 1.3, recovery: 1.3, flicker: 1.7, flickerRate: 7, halo: 1, smoke: 0.25, flecks: 16, air: 0 },
+      parts: { wax: { off: true }, flecks: { size: 1.85, offset: [0.15, -0.08], colors: ['#ffe875', '#ff8c14', '#e83a00'] } },
+    },
   },
   source: 'candles/door-draft-lean',
   build(fx) {

@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/soil-mist.ts": "5147feac9d8e24b626c06a1289b6c56d530ee240433757fe8882a5fca06cdfe2",
+    "effects/ambient/soil-mist.ts": "9bc1594400c98a2d7f0133898bd711e6c8cf3d1bd1ad1c94bf8c03e1ad577721",
     "shapes/ambient-soil-mist.ts": "2d30af9cd91cb788be14addae848d88b534c1c2a79989ba2509bc2126a7c6ea6"
   },
   "core": "6c72e12c",
@@ -39,7 +39,9 @@
       "frostFurrow",
       "nightMoor",
       "darkShore",
-      "blueCobbles"
+      "blueCobbles",
+      "desertMistDome",
+      "waterRollingMist"
     ],
     "variantReach": {
       "moonlitSoil": 3.589,
@@ -49,7 +51,9 @@
       "frostFurrow": 3.626,
       "nightMoor": 3.626,
       "darkShore": 4.593,
-      "blueCobbles": 4.383
+      "blueCobbles": 4.383,
+      "desertMistDome": 4.136,
+      "waterRollingMist": 4.439
     },
     "closest": {
       "id": "ambient.gospel-choir",

@@ -360,6 +360,31 @@ export default defineEffect({
       },
       params: { area: 8.6, height: 2.2, density: 1.2, driftSpeed: 1, parting: 0.46, billow: 1.0, soilDepth: 0.72, wisps: 12 },
     },
+    desertMistDome: {
+      about: 'Thick grey vapour forms a soft billowing mist dome over warm dry desert sand.',
+      colors: ['#8c9298', '#565c63', '#bac1c8', '#e6eaee'],
+      speed: 0.7,
+      glow: 0.85,
+      parts: {
+        soilBed: { colors: ['#c79d68', '#8c6137', '#e3c08d', '#f2d9b1'], offset: [0, -0.04], stretch: [1.04, 0.76] },
+        backMist: { offset: [0, 0.02], stretch: [0.68, 1.04] },
+        lowMist: { offset: [0, 0.04], stretch: [0.84, 0.78] },
+        dewMotes: { off: true },
+      },
+      params: { area: 8.2, height: 3.9, density: 1.65, driftSpeed: 0, parting: 0.14, billow: 0.62, soilDepth: 0.8, wisps: 5 },
+    },
+    waterRollingMist: {
+      about: 'Dense neutral grey mist rolls steadily across dark steel-blue lake water in billowing banks.',
+      colors: ['#8d949b', '#525a63', '#c0c7ce', '#e6ebef'],
+      speed: 1.15,
+      glow: 0.9,
+      parts: {
+        soilBed: { colors: ['#2b648a', '#0e2d47', '#7ab3d4', '#cfe8f7'], offset: [0, -0.14], stretch: [1.04, 0.48] },
+        lowMist: { offset: [0, -0.04], stretch: [1.02, 0.90] },
+        dewMotes: { off: true },
+      },
+      params: { area: 8.8, height: 3.1, density: 1.5, driftSpeed: 2, parting: 0.34, billow: 1.2, soilDepth: 0.78, wisps: 18 },
+    },
   },
   build(fx) {
     make(fx, false);

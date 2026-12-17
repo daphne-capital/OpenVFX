@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.pomegranate-seed-scatter",
   "src": {
-    "effects/nature/pomegranate-seed-scatter.ts": "a2232cedb7532bb3ea60b206a21d8cdd93f3f54a956d8201c286494e7923999f"
+    "effects/nature/pomegranate-seed-scatter.ts": "366958b5314f16cf7fb745a15882f0df7b847d79bcd5d38e9bfd6f991b8abfbe"
   },
   "kind": "debris",
   "kind2": "spray",
@@ -20,16 +20,14 @@
       "destruction"
     ]
   },
-  "by": "text:gemini-3-flash",
+  "by": "migrate:astra-build-1031",
   "at": "2026-12-16T21:36:52.571Z",
   "passes": 2,
   "note": "crack seam, rind chips, scattering seeds and glints remain",
   "fixes": [
     "bare y -> c: little-left"
   ],
-  "flags": [
-    "moving-matter:fruit"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -139,6 +137,24 @@
           "tiny brisk fruit pop",
           "compact bud split",
           "light mini seed burst"
+        ]
+      },
+      "crackedPit": {
+        "e": [
+          "fruit stone splitting chips",
+          "cracked fruit pit"
+        ],
+        "c": [
+          "brown seed shell fragments"
+        ]
+      },
+      "luminousSlice": {
+        "e": [
+          "fruit slice seeds lighting up",
+          "glowing pomegranate seeds"
+        ],
+        "c": [
+          "golden lights inside cut fruit"
         ]
       }
     },

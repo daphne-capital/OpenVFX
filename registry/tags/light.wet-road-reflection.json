@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.wet-road-reflection",
   "src": {
-    "effects/light/wet-road-reflection.ts": "b76cb2d2495fa178121705b0ed7e30f9275df7d0e15e3bf962e448ba9c64e9ef"
+    "effects/light/wet-road-reflection.ts": "fc86c11cc4afab34faaf39e00dd83878c6deb92b890dd4f9fa2ce9b11a4fb3ba"
   },
   "kind": "reflect",
   "kind2": null,
@@ -123,6 +123,19 @@
           "harbour light water reflection",
           "shimmering puddle no lanes",
           "wet dock puddle glint"
+        ]
+      },
+      "goldSheen": {
+        "e": [
+          "wet gold sheen glare",
+          "glossy gold reflection",
+          "wet gold reflection",
+          "gilded varnish sheen"
+        ],
+        "c": [
+          "golden lacquer glare",
+          "metallic gold wet shimmer",
+          "golden specular sheen"
         ]
       }
     },

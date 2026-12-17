@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "screen.desaturation-wave",
+  "search": {
+    "variants": {
+      "coloredLight": {
+        "e": [
+          "colored light wave washing",
+          "coloured light wave wash"
+        ],
+        "c": [
+          "colored light wave",
+          "luminous color wave sweep"
+        ]
+      }
+    }
+  }
+}

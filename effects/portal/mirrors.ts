@@ -87,6 +87,8 @@ export default defineEffect({
   id: 'portal.mirrors',
   title: 'Drop in the silver',
   category: 'portal',
+  kind: 'rings',
+  objects: ['lamp'],
   use: 'A bead falls onto a polished mirror and rings race out, bending a reflected lamp into bright wavering arcs: for a droplet, a dropped orb or a magic touch on a mirror, mercury or glass pool. Place it where the drop lands.',
   find: {
     en: ['mirror ripple', 'drop on mirror', 'water drop rings', 'ripples', 'reflection ripple', 'silver pool', 'puddle drop', 'mercury drop', 'concentric rings'],
@@ -130,6 +132,28 @@ export default defineEffect({
     blackGlass: {
       about: 'Black glass with no visible lamp: only a violet drop and its rings, for a dark, empty room.',
       colors: ['#a46bff', '#2a0a5e', '#d9c2ff'], params: { rings: 5, ringWidth: 1.3 }, parts: { lamp: { off: true } },
+    },
+    poolPortal: {
+      about: 'A glowing mirror pool portal lighting up: a radiant central mirror glow, bright flash, cyan-blue ripples and rising light motes.',
+      colors: ['#16b8e8', '#1438b8', '#b8f4ff'], glow: 1.1, intensity: 1.25,
+      params: { dropSize: 1.4, rings: 6, reach: 1.75, ringWidth: 1.0, settle: 1.5, waver: 0.7, lamp: 0.5, lampAngle: 90, spray: 18, height: 0.8 },
+      parts: {
+        bead: { off: true },
+        reflection: { off: true },
+        lamp: { offset: [0, -1.3], size: 3.3, stretch: [0.95, 1.65] },
+        flash: { size: 1.7, speed: 0.45 },
+      },
+    },
+    gravelPuddle: {
+      about: 'An overcast raindrop hitting a gravel puddle: muted wet-stone ripples, fine splash droplets and no mirror lamp.',
+      colors: ['#95a4ad', '#6b655c', '#d4dce0'], glow: 0.2, volume: 0.7,
+      params: { dropSize: 0.65, rings: 6, reach: 1.55, ringWidth: 0.55, settle: 1.45, waver: 0.25, lamp: 0.4, lampAngle: 90, spray: 9, height: 1.9 },
+      parts: {
+        lamp: { off: true },
+        reflection: { off: true },
+        flash: { size: 0.4, brightness: 0.7 },
+        splash: { colors: ['#b5afa4', '#70695f', '#dce1e3'] },
+      },
     },
   },
   build(fx) {

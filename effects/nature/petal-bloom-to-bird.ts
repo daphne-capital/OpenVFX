@@ -263,6 +263,8 @@ export default defineEffect({
   title: 'Petal Bloom to Bird',
   source: 'petal-bloom-to-bird/peony-petal-hinge-fold',
   category: 'nature',
+  kind: 'peel',
+  objects: ['bloom', 'bird'],
   use: 'A hinged peony bloom tilts its petals inward, sharpens each central vein into a glowing crease, and curls into narrow feathers that lift away as a soaring swallow silhouette.',
   find: {
     en: ['petal bloom', 'peony bird', 'origami bird', 'flower shapeshift', 'petal swallow', 'feather fold', 'blossom flight', 'nature morph'],
@@ -327,6 +329,16 @@ export default defineEffect({
     },
   },
   variants: {
+    quillFan: {
+      about: 'Seven silver quills fan out and fold into the swept wings of a blue swallow.',
+      colors: ['#477ba7', '#172d51', '#a7d5ec'],
+      glow: 0.35,
+      params: {
+        hingeCount: 7, foldSpeed: 0.85, veinDepth: 1.28, curlStrength: 1.8,
+        wingLift: 1.45, shedPetals: 0, pollenCount: 0,
+      },
+      parts: { bloomRing: { off: true }, creaseArcs: { off: true } },
+    },
     sakuraSwallow: {
       about: 'A lush seven-petal spring blossom burst in pink, crimson, and warm gold with a wide soaring swallow.',
       colors: ['#ff88b8', '#c4366b', '#ffe291'],

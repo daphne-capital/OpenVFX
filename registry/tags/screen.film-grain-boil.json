@@ -2,7 +2,7 @@
   "v": 1,
   "id": "screen.film-grain-boil",
   "src": {
-    "effects/screen/film-grain-boil.ts": "240aaff3e57ba5a03873a887437f073b522f799fcce6e96a3f16a807f8c21956"
+    "effects/screen/film-grain-boil.ts": "eb2eb33f16bf1d1fdb46bfbde40fc176ed529a02668ca1dbb9784303e739a811"
   },
   "kind": "other",
   "kind2": null,
@@ -117,6 +117,32 @@
         "c": [
           "small home movie boil",
           "slow coarse 8mm noise"
+        ]
+      },
+      "squareCrosshatch": {
+        "e": [
+          "crosshatch strokes filling square",
+          "grey crosshatch square",
+          "hatched graphite square",
+          "diagonal ink hatching box"
+        ],
+        "c": [
+          "empty point grey hatch",
+          "sketch crosshatch tile fill",
+          "charcoal hatch pattern square"
+        ]
+      },
+      "freezingLightStrip": {
+        "e": [
+          "freezing light strip film grain",
+          "cold light strip grain",
+          "icy light sliver film",
+          "frozen film grain sweep"
+        ],
+        "c": [
+          "frost beam freezing grain",
+          "glacial light bar noise",
+          "power cut sliver freeze"
         ]
       }
     },

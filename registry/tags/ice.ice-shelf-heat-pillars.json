@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.ice-shelf-heat-pillars",
   "src": {
-    "effects/ice/ice-shelf-heat-pillars.ts": "21bca452459cbfee9e526adb9afbf5aedc7d435591e830e1674abc220a3ab2d9"
+    "effects/ice/ice-shelf-heat-pillars.ts": "d43bbb9ef60747331f8e89233e69b795290f2927fd9c2b141e148b84b3a6a8d0"
   },
   "kind": "vapour",
   "kind2": "glow",
@@ -167,6 +167,20 @@
           "ochre mud plume below ice",
           "brown silt billowing under shelf",
           "turbid rusty water beneath ice"
+        ]
+      },
+      "coldThermal": {
+        "e": [
+          "darkening cold water thermal",
+          "cold lake sinking surface",
+          "dark cold thermal plumes"
+        ],
+        "c": [
+          "chilled indigo water convection",
+          "sinking cold water currents",
+          "dark blue thermal vision",
+          "cooling surface downward plumes",
+          "cold underwater thermal sink"
         ]
       }
     },

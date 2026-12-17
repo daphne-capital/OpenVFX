@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "death.cloak-ribbons-dissolve",
+  "search": {
+    "variants": {
+      "curlingLight": {
+        "e": [
+          "curling light ribbon dissolve",
+          "curling light ribbon"
+        ],
+        "c": [
+          "glowing ribbon unravel"
+        ]
+      }
+    }
+  }
+}

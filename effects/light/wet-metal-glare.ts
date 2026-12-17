@@ -73,6 +73,30 @@ export default defineEffect({
       about: 'A quick narrow flash skims large drops at a steep angle.',
       params: { angle: 0.5, band: 0.1, crossing: 0.32, rays: 0.87, bead: 0.43 }, speed: 1.3,
     },
+    carvedLacquer: {
+      about: 'Lay this narrow amber sweep along a carved lacquer ridge to catch its raised edge.',
+      colors: ['#dd4625', '#500916', '#ffcc73'],
+      params: { span: 2, angle: -0.26, band: 0.12, rows: 3, bead: 0.34, crossing: 0.48 },
+      speed: 0.7, glow: 1.15,
+      parts: {
+        metal: { off: true },
+        sheen: { stretch: [1, 0.86], saturation: 0.8 },
+        droplets: { off: true },
+        flare: { off: true },
+      },
+    },
+    moonlitPaper: {
+      about: 'Layer a slow silver-blue reflection and fine drops over paper in moonlight.',
+      colors: ['#afc5e5', '#656e98', '#ecfaff'],
+      params: { span: 1.78, angle: 0.08, band: 0.39, rows: 5, bead: 0.27, crossing: 0.52 },
+      speed: 0.48, glow: 0.35,
+      parts: {
+        metal: { off: true },
+        sheen: { stretch: [1, 1.38], brightness: 0.78, saturation: 0.35 },
+        droplets: { stretch: [1, 1.38], brightness: 0.85, saturation: 0.4 },
+        flare: { off: true },
+      },
+    },
     stretchedCord: {
       about: 'A wet specular sheen and fine moisture glint sweep along a taut stretched cord.',
       colors: ['#e8d4b0', '#7a5c3a', '#f2fbff'],

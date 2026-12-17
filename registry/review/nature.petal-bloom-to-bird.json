@@ -1,17 +1,17 @@
 {
   "id": "nature.petal-bloom-to-bird",
-  "author": "neon",
+  "author": "astra-build-1029",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/nature/petal-bloom-to-bird.ts": "84537c2c2985a77464f3b305912c3ca6564eedc9958bb288e0b9311f92ed1826",
+    "effects/nature/petal-bloom-to-bird.ts": "2d3271ac8abe274f2a0e00dc99ea2578aa6f762f204cc8860a32ba8f6a68da50",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/nature-petal-bloom-to-bird.ts": "963060d784ff9cfea01eeb95fada82e41ccd7ef25ff910c3cdccd2c7fc90338c",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "4df850f6b98bf0befe69ece45f82986bf29b1544eb3fe47de18f9cbede62e0a5",
-  "at": "2026-12-15T07:33:28.721Z",
+  "at": "2026-12-17T04:33:02.576Z",
   "history": []
 }

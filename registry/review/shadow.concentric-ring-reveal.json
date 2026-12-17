@@ -1,0 +1,15 @@
+{
+  "id": "shadow.concentric-ring-reveal",
+  "author": "build-d-20",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/shadow/concentric-ring-reveal.ts": "152daa3baff8b02c4b7fcad3bab1a02e51d6e182be005e834a96f7813953edd5",
+    "shapes/concentric-ring-reveal.ts": "20a02cee6ba21fe3eb8ab481db9b16fbb619dd26b04ed8b17c42cf2944274e75"
+  },
+  "sheet": "e5115df4f5dd3927b5696e40cc2822c92ef380c1cedb4ea801dfa5c30fe32e09",
+  "at": "2026-12-17T04:37:13.530Z",
+  "history": []
+}

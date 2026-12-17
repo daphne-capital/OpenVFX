@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "liquid.sugar-syrup-trails",
+  "search": {
+    "variants": {
+      "sugarCrystals": {
+        "e": [
+          "sugar dissolving in liquid",
+          "sugar crystals dissolving in water"
+        ],
+        "c": [
+          "sweeten a drink"
+        ]
+      }
+    }
+  }
+}

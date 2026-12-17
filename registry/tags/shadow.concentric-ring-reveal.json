@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "shadow.concentric-ring-reveal",
+  "search": {
+    "variants": {
+      "glowingSnow": {
+        "e": [
+          "concentric glowing snow rings",
+          "glowing snow rings",
+          "concentric snow rings"
+        ],
+        "c": [
+          "glowing frost rings",
+          "luminous winter rings"
+        ],
+        "l": [
+          "icy concentric ripples"
+        ]
+      }
+    }
+  }
+}

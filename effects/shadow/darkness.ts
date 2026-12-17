@@ -168,6 +168,8 @@ export default defineEffect({
   id: 'shadow.darkness',
   title: 'Flashlight sweep',
   category: 'shadow',
+  kind: 'lightcast',
+  objects: [],
   use: 'Someone searches a dark place with a torch: a patrol, a stairwell, a stealth level. Play it at the lamp and stop it when the search ends; dust hangs in the air and blazes up wherever the cone crosses it.',
   find: {
     en: ['flashlight', 'torch', 'searchlight', 'beam sweep', 'dark room', 'dust motes', 'torchlight', 'headlamp', 'stealth', 'search beam'],
@@ -199,6 +201,16 @@ export default defineEffect({
     lamp: { default: 1, min: 0.5, max: 2, about: 'Size of the lamp head and its glow.' },
   },
   variants: {
+    redHalo: {
+      about: 'A pale flashlight beam sweeps past, leaving a red halo of glowing dust.',
+      colors: ['#ff1326', '#650219', '#ff1022'],
+      params: { beamWidth: 0.22, reach: 4, sweepArc: 0.63, hotCore: 0.6, dust: 150, flare: 1.75, linger: 1.15, lamp: 1.3 },
+      parts: {
+        beam: { colors: ['#ffffef', '#ffcbca', '#ffffff'] },
+        spot: { size: 1.85, delay: 0.085, colors: ['#ff0014', '#900014', '#ff0b15', '#fc0010'] },
+        dust: { size: 1.15 },
+      },
+    },
     searchlight: {
       about: 'A long, narrow searchlight that sweeps slowly across a wide arc over a thin haze of dust.',
       params: { reach: 7.5, beamWidth: 0.15, sweepArc: 1, dust: 40, hotCore: 0.6 },

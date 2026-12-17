@@ -326,6 +326,8 @@ export default defineEffect({
   title: 'Handheld Wobble Shake',
   source: 'handheld-wobble-shake/stride-sway-cobble-road',
   category: 'screen',
+  kind: 'jolt',
+  objects: [],
   use: 'A handheld camera walking over cobbles or uneven ground: place at screen centre while the viewfinder brackets, edge parallax, spirit level and scene sway with each stride until stopped.',
   find: {
     en: [
@@ -431,6 +433,26 @@ export default defineEffect({
       parts: { reticle: { off: true } },
       volume: 0.6,
       shake: 0.4,
+    },
+    hallwayTilt: {
+      about: 'The camera gently tilts from side to side on a slow walk down a hallway.',
+      colors: ['#b1c3c8', '#1b2b38', '#647b83'],
+      params: { steps: 1, swayWidth: 0.08, stepDip: 0.04, horizonTilt: 0.04, edgeParallax: 0.08, dust: 0 },
+      parts: { horizon: { off: true }, reticle: { off: true } },
+      glow: 0.18,
+      speed: 0.45,
+      shake: 0,
+      volume: 0,
+    },
+    smoothStop: {
+      about: 'A quick handheld shake eases smoothly to rest when the camera stops.',
+      colors: ['#c0dff3', '#203347', '#7194a6'],
+      params: { steps: 4, swayWidth: 0.29, stepDip: 0.11, horizonTilt: 0.018, edgeParallax: 0.1, dust: 0 },
+      parts: { horizon: { off: true }, reticle: { off: true } },
+      glow: 0.28,
+      speed: 0.55,
+      shake: 0,
+      volume: 0,
     },
   },
   build(fx) {

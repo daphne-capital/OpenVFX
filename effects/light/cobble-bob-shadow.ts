@@ -413,6 +413,36 @@ export default defineEffect({
         castShadow: { colors: ['#8a3014', '#54180a', '#b84214'] },
       },
     },
+    deckShadowSweep: {
+      about: 'A long, dark raking shadow sweeping slowly across an open ship deck under pale overcast light, with cobbles and motes off.',
+      colors: ['#c4d4e6', '#070b14', '#dce8f5'],
+      speed: 0.62,
+      glow: 0,
+      stretch: [1.28, 0.74],
+      params: { sway: 1.32, bobHeight: 0.36, poolRadius: 2.35, cobbleSize: 0.72, shadowBars: 2, shadowReach: 1.65, flicker: 0, motes: 0 },
+      parts: {
+        cobbles: { off: true },
+        lightRays: { off: true },
+        streetMotes: { off: true },
+        lightPool: { colors: ['#cad9eb', '#6a7f99', '#e2ecf7'], brightness: 0.92, saturation: 0.22 },
+        castShadow: { colors: ['#101826', '#05080f', '#0d1522'], brightness: 0.68 },
+      },
+    },
+    sledSnowLights: {
+      about: 'Low warm amber sled lamps gliding briskly over snow, throwing long cobalt-blue snow shadows and wind-blown ice motes.',
+      colors: ['#ffcf54', '#123878', '#d4f0ff'],
+      speed: 1.22,
+      glow: 1.35,
+      stretch: [1.26, 0.82],
+      params: { sway: 0.52, bobHeight: 0.42, poolRadius: 2.25, cobbleSize: 0.68, shadowBars: 3, shadowReach: 1.58, flicker: 0.1, motes: 26 },
+      parts: {
+        cobbles: { off: true },
+        lightPool: { colors: ['#ffd257', '#5a9be0', '#d8f2ff'], brightness: 1.15, saturation: 1.35 },
+        castShadow: { colors: ['#285fa8', '#0d295c', '#4b86cc'] },
+        lightRays: { colors: ['#ffe899', '#ffb830', '#fff8db'], brightness: 1.35, saturation: 1.3 },
+        streetMotes: { colors: ['#edf8ff', '#a8d8fa', '#ffffff'] },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

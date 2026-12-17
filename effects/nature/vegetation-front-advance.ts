@@ -314,6 +314,8 @@ export default defineEffect({
   id: 'nature.vegetation-front-advance',
   title: 'Vegetation Front Advance',
   category: 'nature',
+  kind: 'creep',
+  objects: ['plainPatch'],
   use: 'Play on barren stone or terraformed terrain as greenery claims the land: a bright knife-edge seam of sprouting verdure advances steadily across bare cracked rock while pollen lifts into the air.',
   find: {
     en: ['vegetation front', 'verdure line', 'knife edge green', 'terraforming', 'overgrowth', 'moss advance', 'nature spread', 'sprouting grass'],
@@ -392,6 +394,14 @@ export default defineEffect({
       params: { plainSpan: 1.0, edgeWidth: 0.65, sporeRate: 0, tendrilReach: 0 },
       parts: { knifeSeam: { off: true } },
       volume: 0.5,
+    },
+    forestBorder: {
+      about: 'Shimmering green-and-gold grass forest border with lush sunlit blades, crisp golden dew glints, rising shimmer motes, and no creeping tendrils.',
+      colors: ['#30bd4e', '#5c4b36', '#ffe052'],
+      glow: 1.25,
+      speed: 0.85,
+      params: { plainSpan: 1.65, frontSpeed: 1, edgeWidth: 0.75, greenDepth: 1.6, sproutHeight: 1.5, tendrilReach: 0, sporeRate: 42, dewGlow: 0.65 },
+      parts: { dewGlints: { colors: ['#fff8b8', '#ffdf4d'] } },
     },
   },
   source: 'vegetation-front-advance/verdure-knife-edge-line',

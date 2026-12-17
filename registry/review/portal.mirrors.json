@@ -1,16 +1,16 @@
 {
   "id": "portal.mirrors",
-  "author": "sonnet-85",
+  "author": "build-d-32",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/portal/mirrors.ts": "d61cf3feb9aada9795ebad26b089a8388c616f05ea61365c036c4183faceb097",
+    "effects/portal/mirrors.ts": "a265ed63f474ddd87bfcc01e5877fa3391e1922213f1907cb39e9964841a20a2",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/portal-mirrors.ts": "98f599c192701fbc0f7102d61c13b47b441dec8c916489e5d6604e1ae62502a8"
   },
   "sheet": "47af4f0cccd0119a5a48d55a0e0fe3a182daf99e7d4ffeb39ad4f51770c28b0a",
-  "at": "2026-12-15T15:49:17.536Z",
+  "at": "2026-12-17T04:40:51.796Z",
   "history": []
 }

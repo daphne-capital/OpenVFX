@@ -2,7 +2,7 @@
   "v": 1,
   "id": "portal.mirrors",
   "src": {
-    "effects/portal/mirrors.ts": "d61cf3feb9aada9795ebad26b089a8388c616f05ea61365c036c4183faceb097"
+    "effects/portal/mirrors.ts": "a265ed63f474ddd87bfcc01e5877fa3391e1922213f1907cb39e9964841a20a2"
   },
   "kind": "rings",
   "kind2": "reflect",
@@ -134,6 +134,32 @@
         "c": [
           "shadow mirror surface wave",
           "dark room pool ripple"
+        ]
+      },
+      "poolPortal": {
+        "e": [
+          "pool mirror portal lights up",
+          "glowing mirror pool portal",
+          "water mirror portal activation",
+          "luminous pool portal ripples"
+        ],
+        "c": [
+          "magic mirror pond awakens",
+          "cyan pool portal glow",
+          "shimmering reflection gate"
+        ]
+      },
+      "gravelPuddle": {
+        "e": [
+          "raindrop ripples in gravel puddle",
+          "gravel puddle raindrop rings",
+          "rain drop puddle ripple",
+          "overcast puddle water rings"
+        ],
+        "c": [
+          "rainy path puddle splash",
+          "wet stone puddle ripples",
+          "muted grey raindrop ripples"
         ]
       }
     },

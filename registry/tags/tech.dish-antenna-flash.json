@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "tech.dish-antenna-flash",
+  "search": {
+    "variants": {
+      "whiteFlash": {
+        "e": [
+          "white flash",
+          "single white light flash"
+        ],
+        "c": [
+          "bright point of light"
+        ]
+      }
+    }
+  }
+}
