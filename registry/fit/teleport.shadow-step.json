@@ -11,15 +11,15 @@
     },
     "view": {
       "side": "y",
-      "top": "c"
+      "top": "y"
     },
     "size": {
-      "tiny": "n",
+      "tiny": "c",
       "huge": "y"
     },
     "speed": {
-      "slow": "c",
-      "fast": "c"
+      "slow": "y",
+      "fast": "y"
     }
   },
   "by": "measure",

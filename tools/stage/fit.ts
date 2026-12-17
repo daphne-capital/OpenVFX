@@ -3,7 +3,7 @@ import { BG, BG_RGB, differs, session } from './stage.ts';
 import type { Variant } from './stage.ts';
 
 interface Probe {
-  id: string; stopAt: number; total: number; screen: boolean; off?: string[];
+  id: string; stopAt: number; total: number; screen: boolean; screenOnly: boolean; off?: string[];
   seenCoverage: number; pictures: boolean; quality: number;
 }
 
@@ -29,6 +29,7 @@ function grid(p: Probe) {
     ['tiny', 'tiny: 24 px at 1:1', 26, {}], ['huge', 'huge: 600 px, scaled to fit', 648, {}],
     ['slow', 'slow: 0.5x', tile, { style: { speed: 0.5 } }], ['fast', 'fast: 2x', tile, { style: { speed: 2 } }],
   ] as [string, string, number, Partial<Variant>][];
+  if (p.screenOnly) rows.length = 2; // Only backdrops and optional look apply to a full-screen play.
   if (p.off) rows.push(['real', `real: off ${p.off.join(', ') || '(none)'}`, tile,
     { style: { parts: Object.fromEntries(p.off.map((name) => [name, { off: true }])) } }]);
   const sheet = p.pictures ? canvas(columns * tile, rows.length * (tile + 20)) : null;

@@ -60,7 +60,8 @@ async function measure(ids, options) {
           if (def.id !== id) throw new Error(`source declares ${def.id}`);
           const { kinds } = describeEffect(def, THEMES[0]);
           const { metrics, jpg } = await page.evaluate((p) => window.__fit(p), {
-            id, ...span(def), screen: kinds.includes('post'), off, pictures: options.pictures,
+            id, ...span(def), screen: kinds.includes('post'), screenOnly: kinds.length === 1 && kinds[0] === 'post',
+            off, pictures: options.pictures,
             quality: LOOK.quality, seenCoverage: LIMITS.seenCoverage,
           });
           if (problems.length || warnings.length) throw new Error([...problems, ...warnings].join('; '));

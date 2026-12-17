@@ -50,29 +50,33 @@ function visible(m) {
 }
 
 export function grades(m) {
-  const retained = (x) => x.coverage / Math.max(0.00001, m.dark.coverage);
-  const view = (x) => worst(visible(x), atMost(x.spill, 0.025, 0.18), atLeast(retained(x), 0.4, 0.1),
-    atLeast(x.short / Math.max(1, m.dark.short), 0.4, 0.12));
-  const speed = (x) => worst(visible(x), atLeast(x.visibleFrames, 6, 3), atMost(x.change, 0.65, 0.9));
-  return {
-    backdrop: { dark: visible(m.dark), light: visible(m.light) },
-    view: { side: view(m.side), top: view(m.top) },
-    size: {
-      tiny: worst(visible(m.tiny), atLeast(Math.round(m.tiny.peak * 26 ** 2), 18, 4), atLeast(m.tiny.coverage * 26 ** 2, 16, 2)),
-      huge: worst(visible(m.huge), atLeast(retained(m.huge), 0.65, 0.25), atMost(m.huge.spill, 0.01, 0.1), atMost(m.huge.steps, 0.25, 0.65)),
-    },
-    speed: { slow: speed(m.slow), fast: speed(m.fast) },
-    ...(m.real ? { look: { game: visible(m.dark), real: worst(visible(m.real), atLeast(retained(m.real), 0.55, 0.15)) } } : {}),
-  };
+  const ratio = (x, key) => x[key] / Math.max(0.00001, m.dark[key]);
+  const fit = { backdrop: { dark: visible(m.dark), light: visible(m.light) } };
+  if (m.side) {
+    // Compare like with like: a dim play that holds up is not a failure of the camera, scale or clock.
+    const holds = (x) => worst(atLeast(ratio(x, 'peak'), 0.4, 0.1), atLeast(ratio(x, 'active'), 0.4, 0.1),
+      atLeast(ratio(x, 'coverage'), 0.4, 0.1), atLeast(ratio(x, 'contrast'), 0.75, 0.5));
+    const view = (x) => worst(holds(x), atMost(x.spill, 0.025, 0.18), atLeast(ratio(x, 'short'), 0.4, 0.12));
+    const speed = (x) => worst(holds(x), atLeast(x.visibleFrames, 6, 3), atMost(x.change, 0.65, 0.9));
+    fit.view = { side: view(m.side), top: view(m.top) };
+    fit.size = {
+      tiny: worst(holds(m.tiny), atLeast(Math.round(m.tiny.peak * 26 ** 2), 18, 4), atLeast(m.tiny.coverage * 26 ** 2, 16, 2)),
+      huge: worst(holds(m.huge), atLeast(ratio(m.huge, 'coverage'), 0.65, 0.25), atMost(m.huge.spill, 0.01, 0.1), atMost(m.huge.steps, 0.25, 0.65)),
+    };
+    fit.speed = { slow: speed(m.slow), fast: speed(m.fast) };
+  }
+  if (m.real) fit.look = { game: visible(m.dark), real: worst(visible(m.real), atLeast(ratio(m.real, 'coverage'), 0.55, 0.15)) };
+  return fit;
 }
 
-export function validFit(fit, look) {
-  const keys = Object.keys(axes).filter((k) => look || k !== 'look');
+export function validFit(fit, look, screenOnly = false) {
+  const keys = ['backdrop', ...(screenOnly ? [] : ['view', 'size', 'speed']), ...(look ? ['look'] : [])];
   return exact(fit, keys) && keys.every((k) => exact(fit[k], axes[k]) && axes[k].every((name) => ['y', 'c', 'n'].includes(fit[k][name])));
 }
 
 function validMetrics(metrics, look) {
-  const keys = ['dark', 'light', 'side', 'top', 'tiny', 'huge', 'slow', 'fast', ...(look ? ['real'] : [])];
+  const spatial = metrics?.side ? ['side', 'top', 'tiny', 'huge', 'slow', 'fast'] : [];
+  const keys = ['dark', 'light', ...spatial, ...(look ? ['real'] : [])];
   if (!exact(metrics, keys)) return false;
   return keys.every((key) => {
     const row = metrics[key];
@@ -95,7 +99,7 @@ export function problem(r, id, root = ROOT) {
   for (const [path, hash] of Object.entries(r.src)) {
     if (!existsSync(join(root, path)) || hash !== fileHash(root, path)) return `stale: ${path}`;
   }
-  if (!validFit(r.fit, look)) return 'invalid context grades';
+  if (!validFit(r.fit, look, !r.metrics?.side)) return 'invalid context grades';
   if (!validMetrics(r.metrics, look)) return 'invalid metrics';
   if (r.by === 'measure') {
     const expected = grades(r.metrics);
@@ -126,6 +130,6 @@ export function checkFit(root = ROOT, ids = []) {
 // Never trust a submitted source, path or metric. A new measurement or a previous critic wins a race with collection.
 export function adjudicate(current, key, answer, root) {
   if (!current || current.by !== 'measure' || problem(current, current.id, root) || key !== fingerprint(current)) return null;
-  if (!exact(answer, ['by', 'fit']) || !critic(answer.by) || !validFit(answer.fit, !!current.fit.look)) throw new Error('invalid critic answer');
+  if (!exact(answer, ['by', 'fit']) || !critic(answer.by) || !validFit(answer.fit, !!current.fit.look, !current.fit.view)) throw new Error('invalid critic answer');
   return { ...current, by: answer.by, fit: answer.fit };
 }

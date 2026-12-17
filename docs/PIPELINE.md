@@ -124,14 +124,16 @@ node tools/fit.mjs check
 
 `measure` writes one optional source record per effect. `--all` visits categories in turn, starting in the middle
 of each sorted list; omit `--limit` for the entire library. It uses one headless browser at a time, in batches of
-25. `--software` selects software rendering. `--pictures` also saves small `.look.jpg` grids under
+25. `--software` selects software rendering. The raw numbers can vary between GPU and software
+renderers; grades are generally stable. `--pictures` also saves small `.look.jpg` grids under
 `.work/context-fit/`. The tool keeps current critic grades. `check` (optionally followed by ids) rejects malformed
 records, stale sources and measured grades that disagree with their numbers. `node tools/registry.mjs --verify`
 only warns about those problems. Missing records are fine. Re-measure a stale record; rebuilding the registry does not renew it.
 
 `registry/fit/<id>.json` has `v: 1`, `id`, `src` (source paths mapped to SHA-256 hashes), `fit` (`ContextFit`
 in `core/context.ts`), `by` (`measure` or `critic:<name>`) and `metrics`. For example, `fit.size` might be
-`{"tiny":"c","huge":"y"}`. Each context has a row of numbers in `metrics`, such as `metrics.tiny.peak`.
+`{"tiny":"c","huge":"y"}`. Each applicable context has a row of numbers in `metrics`, such as `metrics.tiny.peak`.
+Whole-screen effects with only post layers omit `view`, `size`, `speed` and those six rows. Mixed effects retain them.
 `src` always includes the effect file. Only with a current `registry/roles/<id>.json` does it also include
 that file and grade `look`. Adding roles later does not invalidate a record without `look`; measure again to add it.
 
@@ -146,10 +148,11 @@ and mean fractions of pixels that count, `active` the fraction of samples with a
 Use the worst applicable grade. In each pair below the first limit qualifies for `y`, the second for `c`;
 missing both gives `n`. Retained coverage is mean coverage divided by the dark reference.
 
-- Every row needs peak coverage of at least 1.5% / 0.3%, active samples of at least 30% / 8%, and contrast of
-  at least 52 / 30. `backdrop.dark` and `backdrop.light` use these alone, with the player's `onLight` handling.
-- `view.side` uses gravity 1 and ground squash 0.45; `view.top` uses 0 and 1. Both need at least 40% / 10%
-  retained coverage and 40% / 12% of the reference's shorter bounding-box side at peak (`short`). The gate's
+- Backdrop and look need peak coverage of at least 1.5% / 0.3%, active samples of at least 30% / 8%, and contrast
+  of at least 52 / 30. Backdrop uses these alone, with the player's `onLight` handling.
+- View, size and speed instead compare with this effect's own dark row. They must retain at least 40% / 10%
+  of peak, active share and mean coverage, and 75% / 50% of contrast. Additional requirements follow.
+- `view.side` uses gravity 1 and ground squash 0.45; `view.top` uses 0 and 1. Both need at least 40% / 12% of the reference's shorter bounding-box side at peak (`short`). The gate's
   wider crop measures spill beyond the frame and off-canvas drawing weight. The larger fraction must be at most
   2.5% / 18%. Screen layers are excluded from that crop test.
 - `size.tiny` and `size.huge` frame the declared diameter at about 24 and 600 px (26 and 648 px with margin).

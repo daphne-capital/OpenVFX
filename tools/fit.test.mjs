@@ -69,6 +69,43 @@ test('grades distinguish contrast, disappearing or flattened views, sustained de
   assert.equal(grades({ ...m, light: { ...m.light, active: 0 } }).backdrop.light, 'n');
 });
 
+test('a dim baseline does not lower view, size or speed, but losing visibility relative to it does', () => {
+  const m = readings();
+  for (const row of Object.values(m)) row.contrast = 47;
+  assert.deepEqual(grades(m), {
+    backdrop: { dark: 'c', light: 'c' }, view: { side: 'y', top: 'y' },
+    size: { tiny: 'y', huge: 'y' }, speed: { slow: 'y', fast: 'y' },
+  });
+  m.top.contrast = 30;
+  m.tiny.contrast = 30;
+  m.fast.active = 0;
+  assert.equal(grades(m).view.top, 'c');
+  assert.equal(grades(m).size.tiny, 'c');
+  assert.equal(grades(m).speed.fast, 'n');
+});
+
+test('screen-only rows omit spatial and timing grades, including in picture judgements', (t) => {
+  const { root, id, save, ctx, record: r } = fixture(t);
+  const { dark, light } = r.metrics;
+  const full = r.fit;
+  r.metrics = { dark, light };
+  r.fit = grades(r.metrics);
+  assert.deepEqual(r.fit, { backdrop: full.backdrop });
+  assert.equal(problem(r, id, root), '');
+  assert.match(problem({ ...r, fit: full }, id, root), /grades/);
+  assert.match(problem({ ...r, metrics: { dark, light, slow: readings().slow } }, id, root), /metrics/);
+  save(fitFile(id), r);
+  const sheet = sheetOf(root, r);
+  mkdirSync(dirname(sheet), { recursive: true });
+  writeFileSync(sheet, 'fixture');
+  const [job] = fit.plan(ctx);
+  assert.doesNotMatch(fit.brief(job), /"view"|"size"|"speed"/);
+  const answer = { by: 'critic:test', fit: r.fit };
+  assert.equal(fit.accept(job, { ...answer, fit: full }).ok, false);
+  assert.equal(fit.accept(job, answer).ok, true);
+  assert.deepEqual(fit.collect(job, answer, ctx)[0].json, { ...r, ...answer });
+});
+
 test('no roles means no look; only cues and ornaments are removed; changed role or effect sources invalidate look', (t) => {
   const { root, id, file, save, record: r } = fixture(t);
   assert.deepEqual(inputs(root, id), { src: r.src });

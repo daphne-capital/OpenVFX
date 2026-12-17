@@ -8,18 +8,6 @@
     "backdrop": {
       "dark": "y",
       "light": "y"
-    },
-    "view": {
-      "side": "y",
-      "top": "y"
-    },
-    "size": {
-      "tiny": "y",
-      "huge": "y"
-    },
-    "speed": {
-      "slow": "y",
-      "fast": "y"
     }
   },
   "by": "measure",
@@ -36,52 +24,6 @@
       "active": 0.91667,
       "coverage": 0.85215,
       "contrast": 107.7851
-    },
-    "side": {
-      "peak": 1,
-      "active": 0.91667,
-      "coverage": 0.76497,
-      "contrast": 79.4587,
-      "short": 144,
-      "spill": 0
-    },
-    "top": {
-      "peak": 1,
-      "active": 0.91667,
-      "coverage": 0.76497,
-      "contrast": 79.4587,
-      "short": 144,
-      "spill": 0
-    },
-    "tiny": {
-      "peak": 1,
-      "active": 0.91667,
-      "coverage": 0.76529,
-      "contrast": 77.62033
-    },
-    "huge": {
-      "peak": 1,
-      "active": 0.91667,
-      "coverage": 0.76498,
-      "contrast": 81.21293,
-      "spill": 0,
-      "steps": 0
-    },
-    "slow": {
-      "peak": 1,
-      "active": 0.91667,
-      "coverage": 0.76497,
-      "contrast": 79.4587,
-      "visibleFrames": 352,
-      "change": 0.03609
-    },
-    "fast": {
-      "peak": 1,
-      "active": 0.91667,
-      "coverage": 0.76497,
-      "contrast": 79.4587,
-      "visibleFrames": 88,
-      "change": 0.10789
     }
   }
 }

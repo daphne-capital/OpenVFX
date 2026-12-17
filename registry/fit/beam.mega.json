@@ -18,8 +18,8 @@
       "huge": "y"
     },
     "speed": {
-      "slow": "y",
-      "fast": "y"
+      "slow": "c",
+      "fast": "c"
     }
   },
   "by": "measure",
