@@ -5,6 +5,7 @@
 //
 //   manifest.json         format, revision, registry revision, counts, priors, kinds, aliases, file hashes
 //   m/<revision>.json     a copy of each manifest built, so a game pinned to a revision keeps its answers
+//   fit/<revision>.json   optional context and theme grades by effect id, for profiled searches only
 //   t/<n>.<hash>.json     bucket n: { key: [number, value, ...] } for the keys whose hash falls in it
 //   e/<n>.<hash>.json     effects n*page.. as rows [id, title, timing, duration, needs, elemental, variants, target, q]
 //   l/<n>.<hash>.json     links n*page.. as rows [keyword ref, effect numbers, options, title, p, 'j'|'c']
@@ -23,6 +24,7 @@
 //   keywords/block.json                 terms that are never indexed
 //   keywords/i18n/<lang>.json           { v, lang, terms: { term in that language: [english tokens] } }
 //   catalog/domains/<domain>.json       idea and family titles (else their ids' words)
+//   registry/fit/<id>.json              context grades; theme grades come from tags
 //   registry/tags/<id>.json             `search` and `learned`: search words (tools/lib/searchwords.mjs). An effect's
 //                                       exact phrases join its own find phrases (every word counts, as for its own
 //                                       words); close and loose phrases become one link each with the p of their
@@ -31,6 +33,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, join } from 'node:path';
 import { ROOT } from './effects.mjs';
+import { searchFit } from './search-fit.mjs';
 import { compiledDir, forgetHashes, isCurrent, linkKey } from './links.mjs';
 import { bestJudged, pOfGrade, pOfRule, UNMEASURED_JUDGE, UNMEASURED_RULE } from './calibrate.mjs';
 import { TAG_P, blockedTerms, phraseOf, searchOf } from './searchwords.mjs';
@@ -53,6 +56,7 @@ export function keywordRow(record) {
     parts: (record.parts ?? []).map((p) => (typeof p === 'string' ? p : p.name)), params: Object.keys(record.params ?? {}),
     variants: (record.variants ?? []).map((v) => ({ name: v.name, about: v.about })), timing: record.timing, duration: record.duration,
     needs: record.needs ?? [], elemental: record.elemental === true, target: record.target === true,
+    ...(isObject(record.fit) ? { fit: record.fit } : {}),
     ...(typeof record.quality === 'number' ? { quality: record.quality } : {}),
     ...(Array.isArray(record.aliases) ? { aliases: record.aliases.map(String) } : {}),
     // objects: false is a play option for an effect whose file declares its objects; for one whose objects come from
@@ -84,6 +88,7 @@ function inputFiles(root, registry) {
     }
   }
   all('registry/tags');
+  all('registry/fit');
   all('catalog/domains');
   all('catalog/presets');
   all('keywords/links');
@@ -259,14 +264,20 @@ export async function readInputs(root = ROOT, registry = join(root, 'registry'))
   // a query naming some of their words still scores as it would on the effect's own words. Close and loose phrases
   // are one link each with their level's p; a variant's phrases, at every level, are links that play the variant.
   const blockedSet = blockedTerms(root);
+  // A standalone registry can supply the grades without the source folders. In a checkout, a removed grade
+  // must not survive the next rebuild just because index.json has not been regenerated yet.
+  const hasFit = existsSync(join(root, 'registry', 'fit'));
+  const hasTags = existsSync(join(root, 'registry', 'tags'));
   let tagged = 0;
   let tagLinks = 0;
   let tagOwn = 0;
   for (const row of rows) {
     const path = join(root, 'registry', 'tags', `${row.id}.json`);
-    if (!existsSync(path)) continue;
-    let s;
-    try { s = searchOf(readJson(path), blockedSet); } catch (error) { warnings.push(`registry/tags/${row.id}.json: ${error.message}`); continue; }
+    let tags, s;
+    try {
+      if (existsSync(path)) { tags = readJson(path); s = searchOf(tags, blockedSet); }
+    } catch (error) { warnings.push(`registry/tags/${row.id}.json: ${error.message}`); }
+    row.fit = searchFit(root, row.id, hasTags ? tags : row.fit, hasFit ? undefined : row.fit);
     if (!s) continue;
     const names = new Set((row.variants ?? []).map((v) => v.name));
     const n = new Map();
@@ -329,7 +340,8 @@ function writeAtomic(path, text) {
 }
 
 /** Only reuse a complete revision. Listing each folder once avoids a stat per link page. */
-function complete(dir, revision, find) {
+function complete(dir, revision, find, fit) {
+  if (fit && !existsSync(join(dir, 'fit', `${revision}.json`))) return false;
   try {
     const text = readFileSync(join(dir, 'manifest.json'), 'utf8');
     const manifest = JSON.parse(text);
@@ -372,7 +384,7 @@ export function writeIndex(dir, files, find, { keep = Infinity, verify = false }
       removed += 1;
     }
   }
-  const named = new Set();
+  const named = new Set(kept.map((f) => `fit/${f}`));
   for (const f of kept) for (const p of namedBy(dir, readJson(join(mdir, f)), find)) named.add(p);
   const visit = (rel) => {
     const at = join(dir, rel);
@@ -386,7 +398,7 @@ export function writeIndex(dir, files, find, { keep = Infinity, verify = false }
       }
     }
   };
-  for (const group of ['t', 'e', 'l', 'x']) visit(group);
+  for (const group of ['t', 'e', 'l', 'x', 'fit']) visit(group);
   return { written, removed, revisions: kept.length };
 }
 
@@ -396,7 +408,7 @@ export function writeIndex(dir, files, find, { keep = Infinity, verify = false }
  */
 export async function buildKeywords({ root = ROOT, registry = join(root, 'registry'), force = false, keep = Infinity, find } = {}) {
   const started = Date.now();
-  const findSource = [join(ROOT, 'core', 'find.ts'), import.meta.filename, join(import.meta.dirname, 'calibrate.mjs'), join(import.meta.dirname, 'links.mjs'), join(ROOT, 'elements', 'index.ts')]
+  const findSource = [join(ROOT, 'core', 'find.ts'), import.meta.filename, join(import.meta.dirname, 'search-fit.mjs'), join(import.meta.dirname, 'calibrate.mjs'), join(import.meta.dirname, 'links.mjs'), join(ROOT, 'elements', 'index.ts')]
     .map((file) => readFileSync(file, 'utf8')).join('\0');
   const hash = inputsHash(root, findSource, registry);
   const dir = join(registry, KEYWORD_DIR);
@@ -405,7 +417,7 @@ export async function buildKeywords({ root = ROOT, registry = join(root, 'regist
   try { last = readJson(stamp); } catch { /* a missing or invalid build receipt forces a rebuild */ }
   const f = find ?? (await import('../../core/find.ts'));
   const same = last?.inputs === hash;
-  if (!force && same && (keep === Infinity || jsonFiles(join(dir, 'm')).length <= keep) && complete(dir, last.revision, f)) {
+  if (!force && same && (keep === Infinity || jsonFiles(join(dir, 'm')).length <= keep) && complete(dir, last.revision, f, last.fit)) {
     return { changed: false, revision: last.revision, counts: last.counts, warnings: [], ms: { total: Date.now() - started } };
   }
   const read = await readInputs(root, registry);
@@ -420,7 +432,7 @@ export async function buildKeywords({ root = ROOT, registry = join(root, 'regist
   const wrote = writeIndex(dir, files, f, { keep, verify: force || same });
   const revision = JSON.parse(files.get('manifest.json')).revision;
   const counts = { ...read.counts, effects: index.effects.length, links: index.links.length, dropped: index.dropped.length, keys: index.postings.size, files: files.size };
-  writeAtomic(stamp, `${JSON.stringify({ inputs: hash, revision, counts })}\n`);
+  writeAtomic(stamp, `${JSON.stringify({ inputs: hash, revision, counts, fit: !!index.fit })}\n`);
   const warnings = [...read.warnings];
   if (index.dropped.length > 0) warnings.push(`${index.dropped.length} link(s) or kind(s) name an unavailable effect (missing or zero quality), for example: ${index.dropped.slice(0, 5).map((d) => `${d.id} -> ${d.e}`).join('; ')}`);
   return { changed: true, revision, counts, ...wrote, warnings, ms: { read: t1 - started, index: t2 - t1, split: t3 - t2, write: Date.now() - t3, total: Date.now() - started } };

@@ -9,6 +9,7 @@ import { ROOT, effectFiles, effectIndexSource } from './effects.mjs';
 import { readKinds } from './kinds.mjs';
 import { prebuiltBase } from './prebuilt.mjs';
 import { qualityOf, readTags } from './records.mjs';
+import { searchFit } from './search-fit.mjs';
 import { stripComments } from './scan.mjs';
 import { variantPair } from '../vfx.mjs';
 
@@ -415,6 +416,7 @@ export async function collect() {
       return { event, ...rest };
     });
     const files = w.files.map(fileInfo);
+    const tags = readTags(def.id);
     const record = {
       id: def.id, title: def.title, category: def.category, use: def.use,
       find: { en: [...def.find.en], zh: [...def.find.zh] },
@@ -430,7 +432,8 @@ export async function collect() {
       inputs: [...new Set([...code.matchAll(/\b(?:fx|io)\.input\(\s*'([^']+)'/g)].map((m) => m[1]))].sort(),
       bindings,
       verified: verifiedOf(def.id),
-      ...keywordFields(def, parts.map((p) => p.name), readTags(def.id), kindIds),
+      ...keywordFields(def, parts.map((p) => p.name), tags, kindIds),
+      fit: searchFit(ROOT, def.id, tags),
       quality: 0,
       snippet: '',
       requires: w.requires, packages: w.packages,
@@ -455,7 +458,7 @@ function compact(record) {
     extent: record.extent, center: record.center, elemental: record.elemental, needs: record.needs, params: record.params,
     layers: record.layers, parts: record.parts.map((p) => p.name), variants: record.variants.map((v) => ({ name: v.name, about: v.about })), sounds: [...new Set(record.sounds.map((s) => s.name))],
     feel: record.feel.length > 0, flash: record.flashes > 0, warp: record.warps > 0,
-    kind: record.kind, objects: record.objects, aliases: record.aliases, quality: record.quality,
+    kind: record.kind, objects: record.objects, aliases: record.aliases, quality: record.quality, fit: record.fit,
     verified: record.verified, files: record.files.map((f) => f.path), hash: record.hash,
   };
 }

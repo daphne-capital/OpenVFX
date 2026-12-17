@@ -25,6 +25,9 @@ export const HELP = `OpenVFX: ready-made game effects, copied into your game as 
                                                         their colour, style and element words ask for; --code
                                                         prints a whole page that plays the first, inline;
                                                         --revision <r> pins the answers to one index revision
+  node vfx.mjs find <words> --view top --look real      rank for the game; or give --profile '<json>'
+                                                        --size, --backdrop, --ambient, --quality and --theme
+                                                        can refine the profile; flags override JSON
   node vfx.mjs info <id> [--json]                       parameters, events, timing and a snippet
   node vfx.mjs add <id>... [--to <dir>] [--host canvas] [--theme neon] [--events] [--elements] [--js] [--force]
                                                         copy effects and the runtime they need into <dir>/vfx/
@@ -99,10 +102,36 @@ const fileOfEffect = (id, js = false) => `effects/${id.split('.')[0]}/${id.split
 
 // ---------------------------------------------------------------- arguments
 
-function parseArgs(argv) {
+const PROFILE_FIELDS = {
+  view: ['side', 'top', 'iso', '3d'], look: ['game', 'real'], size: ['tiny', 'small', 'normal', 'large', 'huge'],
+  backdrop: ['dark', 'light', 'auto'], quality: ['low', 'mid', 'high'], ambient: [],
+};
+
+function findProfile(flags) {
+  const fields = Object.keys(PROFILE_FIELDS);
+  if (flags.profile === undefined && !fields.some((key) => flags[key] !== undefined)) return undefined;
+  let profile;
+  try { profile = JSON.parse(flags.profile ?? '{}'); } catch { throw new Fail('--profile needs a JSON object', 2); }
+  if (!profile || typeof profile !== 'object' || Array.isArray(profile)) throw new Fail('--profile needs a JSON object', 2);
+  for (const key of fields) if (flags[key] !== undefined) profile[key] = flags[key];
+  if (flags.theme.length > 1) throw new Fail('find takes a single --theme', 2);
+  if (flags.theme.length) profile.theme = flags.theme[0];
+  if (flags.size !== undefined && Number.isFinite(Number(flags.size))) profile.size = Number(flags.size);
+  for (const [key, value] of Object.entries(profile)) {
+    if (key === 'theme' && typeof value === 'string' && /^[a-z0-9-]{1,40}$/.test(value)) continue;
+    if (key === 'ambient' && typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value)) continue;
+    if (key === 'size' && Number.isFinite(value) && value > 0) continue;
+    if (Object.hasOwn(PROFILE_FIELDS, key) && PROFILE_FIELDS[key].includes(value)) continue;
+    throw new Fail(`Invalid profile field ${JSON.stringify(key)}: ${JSON.stringify(value)}`, 2);
+  }
+  return Object.fromEntries([...fields, 'theme'].filter((key) => Object.hasOwn(profile, key)).map((key) => [key, profile[key]]));
+}
+
+function parseArgs(argv, command) {
   const words = [];
   const flags = { host: [], theme: [] };
   const valued = new Set(['to', 'from', 'host', 'theme', 'limit']);
+  if (command === 'find') for (const key of ['profile', 'revision', ...Object.keys(PROFILE_FIELDS)]) valued.add(key);
   const switches = new Set(['json', 'events', 'elements', 'force', 'help', 'js', 'code']);
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -601,7 +630,9 @@ function buildIndex(rows, input = {}) {
     });
     kinds = [...lead].sort((a, b) => cmp(a[0], b[0])).map(([cat, ord]) => ({ id: cat, words: words(cat).map(stem), lead: ord }));
   }
-  return { effects: entries, links, kinds, postings, aliases, priors: { ...PRIORS, ...input.priors }, dropped };
+  const graded = sorted.filter((r) => r.fit);
+  const fit = graded.length ? Object.fromEntries(graded.map((r) => [r.id, r.fit])) : void 0;
+  return { effects: entries, links, kinds, postings, aliases, priors: { ...PRIORS, ...input.priors }, dropped, ...fit ? { fit } : {} };
 }
 function addTranslations(postings, tables, blocked, cap) {
   const put2 = (key, found) => {
@@ -857,13 +888,59 @@ const canonical = (v) => {
   return JSON.stringify(v) ?? "null";
 };
 const answerOf = (m) => canonical(m.steps.map((s) => [s.effect, s.options]));
-const keep = (out, seen, m, limit) => {
-  const a = answerOf(m);
-  if (out.length < limit && !seen.has(a)) {
-    seen.add(a);
-    out.push(m);
+function withProfile(m, o) {
+  if (!o.profile) return m;
+  m.profile = o.profile;
+  const theme = (typeof o.theme === "string" ? o.theme : o.theme?.id) ?? o.profile.theme;
+  if (theme) for (const step of m.steps) step.options.theme = theme;
+  return m;
+}
+function fitFactor(m, fit, profile) {
+  const { view, look, backdrop, size } = profile;
+  let factor = 1;
+  for (const { effect, options } of m.steps) {
+    const f = fit[effect];
+    if (!f) continue;
+    const grades = [
+      view && f.view?.[view],
+      look && f.look?.[look],
+      (backdrop === "dark" || backdrop === "light") && f.backdrop?.[backdrop],
+      (size === "tiny" || size === "huge") && f.size?.[size],
+      typeof options.theme === "string" && f.themes?.[options.theme]
+    ];
+    if (grades.includes("n")) return 0.1;
+    if (grades.includes("c")) factor = 0.9;
   }
-};
+  return factor;
+}
+function answers(o, fit) {
+  const limit = Math.ceil(o.limit ?? 10);
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  const values = [];
+  const add = (match, pq) => {
+    const m = withProfile(match, o);
+    const key = answerOf(m);
+    if (seen.has(key)) return;
+    seen.add(key);
+    if (!o.profile || !fit) {
+      if (out.length < limit) out.push(m);
+      return;
+    }
+    const value = pq * fitFactor(m, fit, o.profile);
+    let i = out.length;
+    while (i > 0 && value > values[i - 1]) i--;
+    if (i >= limit) return;
+    out.splice(i, 0, m);
+    values.splice(i, 0, value);
+    if (out.length > limit) {
+      out.pop();
+      values.pop();
+    }
+  };
+  const full = (next) => !(out.length < limit) && next.pq <= (values.at(-1) ?? Infinity);
+  return { out, add, full };
+}
 function rank(rows, query, o = {}) {
   const p = plan(query, o.themes);
   const { index, lookup } = memoryIndex(rows, o.input ?? NO_INPUT);
@@ -871,18 +948,16 @@ function rank(rows, query, o = {}) {
   const n = index.effects.length;
   const themes = o.themes ?? [];
   const elements = o.elements ?? [];
-  const limit = o.limit ?? 10;
   const top = p.tokens.length > 0 ? score(p, use, n, index.priors) : [];
   if (top.length === 0) {
     const near = nearestKind(p, index.kinds);
-    return near ? [kindMatch(p, near, index.effects[near.kind.lead], index.priors, themes, elements)] : [];
+    return near ? [withProfile(kindMatch(p, near, index.effects[near.kind.lead], index.priors, themes, elements), o)] : [];
   }
-  const out = [];
-  const seen = /* @__PURE__ */ new Set();
+  const { out, full, add } = answers(o, index.fit);
   for (const s of top) {
-    if (out.length >= limit) break;
+    if (full(s)) break;
     const link = s.ord >= n ? index.links[s.ord - n] : void 0;
-    keep(out, seen, matchOf(s, p, (link ? link.e : [s.ord]).map((ord) => index.effects[ord]), link, themes, elements), limit);
+    add(matchOf(s, p, (link ? link.e : [s.ord]).map((ord) => index.effects[ord]), link, themes, elements), s.pq);
   }
   return out;
 }
@@ -947,8 +1022,10 @@ function splitIndex(index, o) {
     files,
     tables
   };
-  const text = JSON.stringify(body);
+  const fit = index.fit ? JSON.stringify(index.fit) : "";
+  const text = JSON.stringify(body) + fit;
   const revision = hex8(fnv1a(text)) + hex8(fnv1a(text, 16777619));
+  if (fit) out.set(`fit/${revision}.json`, fit);
   const manifest = { format: FIND_FORMAT, revision, registry: o.registry, ...body };
   const json = JSON.stringify(manifest);
   out.set("manifest.json", json);
@@ -969,6 +1046,16 @@ async function pathIn(store, group, n) {
   const hash = table[n % TABLE];
   if (!hash) throw new Error(`OpenVFX: the keyword index has no file ${group}/${n}.`);
   return filePath(group, n, hash);
+}
+async function readFit(store) {
+  const { revision } = store.manifest;
+  if (!/^[0-9a-f]{16}$/.test(revision)) return void 0;
+  try {
+    const data = await store.get(`fit/${revision}.json`);
+    if (data && typeof data === "object" && !Array.isArray(data)) return data;
+  } catch {
+  }
+  return void 0;
 }
 async function findIndexed(query, store, o = {}) {
   const m = store.manifest;
@@ -993,7 +1080,7 @@ async function findIndexed(query, store, o = {}) {
   }
   if (top.length === 0) {
     const near = nearestKind(p, (m.kinds ?? []).map(([id, lead, w]) => ({ id, lead, words: w })));
-    return near ? [kindMatch(p, near, await effectAt(near.kind.lead), m.priors, m.themes, m.elements)] : [];
+    return near ? [withProfile(kindMatch(p, near, await effectAt(near.kind.lead), m.priors, m.themes, m.elements), o)] : [];
   }
   const matchAt = async (s) => {
     if (s.ord < m.effects) return matchOf(s, p, [await effectAt(s.ord)], void 0, m.themes, m.elements);
@@ -1002,12 +1089,12 @@ async function findIndexed(query, store, o = {}) {
     return matchOf(s, p, await Promise.all(link.e.map(effectAt)), link, m.themes, m.elements);
   };
   const limit = o.limit ?? 10;
-  const out = [];
-  const seen = /* @__PURE__ */ new Set();
-  for (let i = 0; i < top.length && out.length < limit; ) {
+  const { out, add, full } = answers(o, o.profile ? await readFit(store) : void 0);
+  for (let i = 0; i < top.length && !full(top[i]); ) {
     const batch = top.slice(i, i + Math.max(1, limit - out.length) + 2);
     i += batch.length;
-    for (const match of await Promise.all(batch.map(matchAt))) keep(out, seen, match, limit);
+    const matches = await Promise.all(batch.map(matchAt));
+    matches.forEach((match, j) => add(match, batch[j].pq));
   }
   return out;
 }
@@ -1031,15 +1118,19 @@ function playOptions(match, extra = {}, themes = [], elements = []) {
   return { ...o, ...extra };
 }
 const optionCode = (options) => Object.entries(options).map(([k, v]) => (k === "theme" || k === "element") && typeof v === "string" ? `${k}: OpenVFX.${k === "theme" ? "THEMES" : "ELEMENTS"}.find((t) => t.id === '${v}')` : `${/^[A-Za-z_$][\w$]*$/.test(k) ? k : JSON.stringify(k)}: ${JSON.stringify(v)}`);
-function playCode(match, fx = "fx") {
+function playCode(match, fx = "fx", profile = match.profile) {
+  const setup = profile ? `const host = OpenVFX.mountCanvas(canvas, { theme: OpenVFX.neon, effects: OpenVFX.EFFECTS, profile: ${JSON.stringify(profile).replaceAll("<", "\\u003c")} });
+host.start();
+const ${fx} = host.vfx;
+` : "";
   const place = ["x", "y"];
   if (match.target) place.push("target: [x + 120, y]");
   if (match.needs.includes("text")) place.push("text: '+10'");
   if (match.steps && match.steps.length > 1) {
     const steps = match.steps.map((s) => `{ ${[`effect: '${s.effect}'`, ...optionCode(s.options)].join(", ")} }`);
-    return `${fx}.compose([${steps.join(", ")}], { ${place.join(", ")} });`;
+    return `${setup}${fx}.compose([${steps.join(", ")}], { ${place.join(", ")} });`;
   }
-  return `${fx}.play('${match.effect}', { ${[...place, ...optionCode(match.options)].join(", ")} });`;
+  return `${setup}${fx}.play('${match.effect}', { ${[...place, ...optionCode(match.options)].join(", ")} });`;
 }
 {
   COLOR_WORDS,
@@ -1127,7 +1218,7 @@ async function keywordStore(src, revision) {
   return {
     manifest,
     get: async (path) => {
-      if (!FILE.test(path)) throw new Fail(`Refused a malformed keyword index file name: ${JSON.stringify(path)}`);
+      if (!FILE.test(path) && !/^fit\/[0-9a-f]{16}\.json$/.test(path)) throw new Fail(`Refused a malformed keyword index file name: ${JSON.stringify(path)}`);
       return (await metaJson(src, `k/v1/${path}`)).value;
     },
   };
@@ -1137,9 +1228,9 @@ async function keywordStore(src, revision) {
  * Matches for words: through the registry's keyword index (links too) when it has one, else over index.json. With a
  * revision, through that pinned revision of the index. `revision` in the answer names the index revision used.
  */
-export async function findMatches(src, index, query, limit = 5, revision = undefined) {
+export async function findMatches(src, index, query, limit = 5, revision = undefined, profile = undefined) {
   const store = await keywordStore(src, revision);
-  const matches = store ? await findIndexed(query, store, { limit }) : rank(index.effects, query, { limit, themes: index.themes ?? [] });
+  const matches = store ? await findIndexed(query, store, { limit, profile }) : rank(index.effects, query, { limit, profile, themes: index.themes ?? [] });
   for (const m of matches) for (const step of m.steps) if (!ID.test(step.effect)) throw new Fail(`Refused a malformed effect id from the keyword index: ${JSON.stringify(step.effect)}`);
   return { matches, indexed: store !== null, revision: store?.manifest.revision };
 }
@@ -1151,17 +1242,20 @@ export function pageCode(match, index, query, revision = undefined) {
     const [category, name] = s.effect.split('.');
     return `<script src="${base}classic/effects/${category}/${name}.js"></script>`;
   });
+  const where = [revision && `revision: '${revision}'`, match.profile && `profile: ${JSON.stringify(match.profile)}`].filter(Boolean);
   return [
     '<canvas id="fx" width="640" height="360"></canvas>',
     `<script src="${base}openvfx.js"></script>`,
     ...scripts,
     '<script>',
-    "const host = OpenVFX.mountCanvas(document.getElementById('fx'), { theme: OpenVFX.neon, effects: OpenVFX.EFFECTS });",
-    'host.start();',
-    'const fx = host.vfx, x = 320, y = 180;',
+    ...(match.profile ? ["const canvas = document.getElementById('fx'), x = 320, y = 180;"] : [
+      "const host = OpenVFX.mountCanvas(document.getElementById('fx'), { theme: OpenVFX.neon, effects: OpenVFX.EFFECTS });",
+      'host.start();',
+      'const fx = host.vfx, x = 320, y = 180;',
+    ]),
     `// The answer to ${JSON.stringify(String(query))}${revision ? ` (keyword index revision ${revision})` : ''}, inline: this line needs no index at run time.`,
     playCode(match),
-    `// Or by words, loading the effect when asked${revision ? ', pinned to the same answers' : ''}: OpenVFX.play(host.vfx, ${JSON.stringify(String(query))}, { x, y }${revision ? `, { revision: '${revision}' }` : ''});`,
+    `// Or by words, loading the effect when asked${revision ? ', pinned to the same answers' : ''}: OpenVFX.play(host.vfx, ${JSON.stringify(String(query))}, { x, y }${where.length ? `, { ${where.join(', ')} }` : ''});`,
     '</script>',
   ].join('\n');
 }
@@ -1605,7 +1699,7 @@ function printInfo(record, entry, index) {
 
 export async function main(argv, out = console.log) {
   const [command, ...rest] = argv;
-  const { words: args, flags } = parseArgs(rest);
+  const { words: args, flags } = parseArgs(rest, command);
   const emit = (value, text) => out(flags.json ? JSON.stringify(value, null, 2) : text);
   switch (command) {
     case undefined:
@@ -1623,10 +1717,11 @@ export async function main(argv, out = console.log) {
     }
     case 'find': {
       if (args.length === 0) throw new Fail('Give some words to find: node vfx.mjs find "red explosion" --code', 2);
+      const profile = findProfile(flags);
       const src = openSource(flags.from);
       const index = await loadIndex(src);
       const query = args.join(' ');
-      const { matches, indexed, revision } = await findMatches(src, index, query, Number(flags.limit ?? 5), flags.revision === undefined ? undefined : String(flags.revision));
+      const { matches, indexed, revision } = await findMatches(src, index, query, Number(flags.limit ?? 5), flags.revision, profile);
       if (matches.length === 0) {
         emit({ query, matches }, `Nothing matches "${query}". Try a plainer word, such as hit, pickup, rain or explosion.`);
         return 0;
