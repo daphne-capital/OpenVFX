@@ -171,7 +171,7 @@ class Inst implements Run, Handle {
       ? { pixel: look.theme.pixel, edge: look.edge, outline: look.outline, ink: [ink[0], ink[1], ink[2]] as const } : null;
     const reduced = this.calm || st.reduced;
     const b = new Builder({
-      def, look, params: resolveParams(def, st.params), intensity: st.intensity, text: this.text, seed: this.seed,
+      def, look, params: resolveParams(def, st.params), intensity: st.intensity, level: st.level, text: this.text, seed: this.seed,
       density: this.grain * st.density, reduced, inputs: this.inputs, aim: this.aimState, parts: st.parts, flash: st.flash,
       particleSize: st.particleSize,
     });

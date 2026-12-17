@@ -161,7 +161,7 @@ const PLAY_KEYS: Record<keyof PlayOptions, true> = {
   hold: true, onSignal: true, onEnd: true, follow: true, shared: true,
   colors: true, hue: true, saturation: true, brightness: true, backdrop: true, variant: true, vary: true, theme: true, edge: true,
   outline: true, pixel: true, fps: true, chunk: true, solid: true, font: true, scale: true, stretch: true, delay: true,
-  intensity: true, speed: true, opacity: true, glow: true, density: true, particleSize: true, gravity: true, wind: true, spin: true,
+  intensity: true, level: true, speed: true, opacity: true, glow: true, density: true, particleSize: true, gravity: true, wind: true, spin: true,
   volume: true, pitch: true, sounds: true, shake: true, zoom: true, hitstop: true, flash: true, reduced: true, order: true,
   light: true, mirror: true, shapes: true, blend: true, floor: true, clip: true, lift: true, jitter: true, parts: true, objects: true, params: true,
 };
@@ -259,7 +259,7 @@ export function needsBuild(changes: Styling, floor: boolean): boolean {
  * part's density, speed or delay, or a part switched on or off) starts it again instead, replayed to this moment.
  */
 export function keepsSims(changes: Styling): boolean {
-  if ('density' in changes || 'intensity' in changes || 'params' in changes || 'variant' in changes || 'vary' in changes || 'reduced' in changes) return false;
+  if ('density' in changes || 'intensity' in changes || 'level' in changes || 'params' in changes || 'variant' in changes || 'vary' in changes || 'reduced' in changes) return false;
   // Objects switched on or off switch parts on or off.
   if ('objects' in changes) return false;
   for (const part of Object.values(changes.parts ?? {})) {

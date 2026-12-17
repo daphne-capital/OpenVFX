@@ -817,7 +817,7 @@ export const OPTION_GROUPS = [
   ['Colour', ['colors', 'hue', 'saturation', 'brightness', 'backdrop']],
   ['Art style', ['theme', 'edge', 'outline', 'pixel', 'fps', 'chunk', 'solid', 'font', 'shapes', 'blend']],
   ['Size and place', ['scale', 'stretch', 'mirror', 'spin', 'order', 'clip']],
-  ['Strength and time', ['intensity', 'speed', 'delay', 'opacity', 'glow', 'density', 'particleSize']],
+  ['Strength and time', ['intensity', 'level', 'speed', 'delay', 'opacity', 'glow', 'density', 'particleSize']],
   ['Forces', ['gravity', 'wind', 'lift', 'jitter', 'floor']],
   ['Sound', ['volume', 'pitch', 'sounds']],
   ['Camera and light', ['shake', 'zoom', 'hitstop', 'flash', 'light', 'reduced']],
