@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.amber-cloth-soak",
   "src": {
-    "effects/liquid/amber-cloth-soak.ts": "0c425cda5d4348498931df3fe46894a3ba725c8d59b483b91400fa7b9648bf5a"
+    "effects/liquid/amber-cloth-soak.ts": "ad23d9dc8a00e10f4cdd88bdd4ad6adb91d045ca0f9d8855f3d532ae22f51a6b"
   },
   "kind": "creep",
   "kind2": "liquid",
@@ -156,6 +156,20 @@
           "green yarn tied in fabric",
           "aurora thread woven into tapestry",
           "glowing filament in cloth"
+        ]
+      },
+      "oilOnMetal": {
+        "e": [
+          "oil drop spreading on metal",
+          "oil slick on metal",
+          "oil stain on steel",
+          "motor oil drop spreading"
+        ],
+        "c": [
+          "lubricant drop on metal",
+          "dark oil puddle spreading",
+          "machine oil slick",
+          "iridescent oil sheen"
         ]
       }
     },

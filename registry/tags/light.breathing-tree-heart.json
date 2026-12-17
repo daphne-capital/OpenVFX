@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.breathing-tree-heart",
+  "search": {
+    "variants": {
+      "chest": {
+        "e": [
+          "warm breathing glow in chest",
+          "chest light pulse"
+        ],
+        "c": [
+          "meditation torso glow"
+        ]
+      }
+    }
+  }
+}

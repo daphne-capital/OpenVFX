@@ -111,6 +111,15 @@ export default defineEffect({
       params: { size: 0.34, feed: 1.25, neck: 1.1, height: 2.25, ripple: 1.5, splash: 2, shine: 0.65 },
       parts: { spout: { off: true }, splash: { opacity: 0.5 } },
     },
+    shiningRings: {
+      about: 'Clear sunlit water drips from a spigot landing in wide, gleaming ripples that shine brightly across the surface.',
+      colors: ['#1ec8ff', '#155885', '#7ef4ff'], glow: 2, speed: 1.25,
+      params: { size: 0.36, feed: 2.8, neck: 0.85, bead: 0.34, height: 1.75, ripple: 1.85, splash: 7, shine: 1.8 },
+      parts: {
+        ripples: { colors: ['#28dcff', '#0c7cd4', '#b8fbff'], brightness: 1.55, saturation: 1.25 },
+        splash: { colors: ['#7ef4ff', '#1eb8ff', '#ffffff'], brightness: 1.5 },
+      },
+    },
   },
   build(fx) {
     const R = fx.p.size;

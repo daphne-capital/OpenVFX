@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.stage-circles",
+  "search": {
+    "variants": {
+      "steel": {
+        "e": [
+          "expanding light circle on steel",
+          "steel surface light ring"
+        ],
+        "c": [
+          "brushed metal lighting"
+        ]
+      }
+    }
+  }
+}

@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/pwm-dimming-shimmer.ts": "db9212a97dd4a50c793810bd5103c6c67e0303fab1c85f10128f57a4e49196bc",
+    "effects/light/pwm-dimming-shimmer.ts": "0c8d9c8142a90b79e47ae5023da929362da32fc05889fac67b2d88fa633256be",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/light-pwm-dimming-shimmer.ts": "16e01a0c5b3d6ae1fa0e79d5707156d0f1224b9164e4c96d1af5cb42bbce23fb",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
@@ -44,7 +44,8 @@
       "warmNestGlow",
       "warmGasBands",
       "slowDimmingWave",
-      "dawnDimmingLamp"
+      "dawnDimmingLamp",
+      "paleDiscShimmer"
     ],
     "variantReach": {
       "amberCabinet": 2.474,
@@ -54,7 +55,8 @@
       "warmNestGlow": 2.583,
       "warmGasBands": 4.476,
       "slowDimmingWave": 2.476,
-      "dawnDimmingLamp": 3.625
+      "dawnDimmingLamp": 3.625,
+      "paleDiscShimmer": 3.364
     },
     "closest": {
       "id": "water.smoothie-blend-swirl",

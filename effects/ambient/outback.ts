@@ -48,6 +48,8 @@ export default defineEffect({
   id: 'ambient.outback',
   title: 'Road train dust wake',
   category: 'ambient',
+  kind: 'vapour',
+  objects: [],
   use: 'A long road train hauls along a straight dirt highway and leaves a dust plume that hangs in the still air long after it has passed. Place it on the road; the train crosses left to right every few seconds until stopped.',
   find: {
     en: ['road train', 'outback', 'dust plume', 'dust wake', 'convoy', 'truck dust', 'desert highway', 'dirt road', 'red dust', 'trucks'],
@@ -92,6 +94,13 @@ export default defineEffect({
     plain: {
       about: 'Only the dust: no train, no road line and no haze, for a plume whose cause is off screen.',
       parts: { train: { off: true }, road: { off: true }, haze: { off: true } },
+    },
+    pair: {
+      about: 'Two cool-toned shapes passing together without road or haze, trailing a swirling plume of warm earth dust.',
+      colors: ['#c4d2e0', '#7c92a8', '#e2c598'],
+      glow: 0.35,
+      params: { trailerCount: 1, truckSize: 1.4, crossTime: 2, dustAmount: 1.2, dustHeight: 1.25, puffSize: 1.25, wakeLength: 2, swirl: 1.3 },
+      parts: { road: { off: true }, haze: { off: true }, dust: { colors: ['#e2c598', '#b59268', '#f2dec0'] } },
     },
   },
   source: 'outback/road-train-dust-wake',

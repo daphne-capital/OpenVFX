@@ -75,6 +75,16 @@ export default defineEffect({
       params: { strength: 1, pigment: 1, depth: 0.04, ripples: 2, width: 0.2, travel: 0.62 },
       speed: 3,
     },
+    stormWipe: {
+      about: 'A stormy grey weather front sweeps downward across the screen as a map wipe.',
+      colors: ['#7f858c', '#363b42', '#cbd0d6'],
+      parts: {
+        pigment: { off: true },
+        wash: { colors: '#4d535b' },
+      },
+      params: { strength: 0.94, depth: 0.15, ripples: 4, width: 0.1, travel: 0.72 },
+      speed: 1.7,
+    },
   },
   build(fx) { drain(fx, false); },
   reduced(fx) { drain(fx, true); },

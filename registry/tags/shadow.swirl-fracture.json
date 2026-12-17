@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "shadow.swirl-fracture",
+  "search": {
+    "variants": {
+      "midnight": {
+        "e": [
+          "dark blue swirl breaking apart",
+          "shattering navy spiral"
+        ],
+        "c": [
+          "blue vortex dispersing"
+        ]
+      },
+      "blueSpecks": {
+        "e": [
+          "swirling blue glowing specks",
+          "spiraling blue sparks"
+        ],
+        "c": [
+          "blue particle vortex"
+        ]
+      }
+    }
+  }
+}

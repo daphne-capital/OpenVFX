@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.strip-compression",
   "src": {
-    "effects/tech/strip-compression.ts": "cb6ff2445de0305551028c28b8af2aeb6b7c1173e974d64b755e39de8432dccf"
+    "effects/tech/strip-compression.ts": "c28057e171c15c02118d1366f8707cbb9b29b4788c3ef470f13d67adc9e73be4"
   },
   "kind": "deform",
   "kind2": null,
@@ -81,6 +81,19 @@
         "c": [
           "narrow golden strip pulse",
           "quick tight ribbon squeeze"
+        ]
+      },
+      "ribbonSheen": {
+        "e": [
+          "quick sheen along flat ribbon",
+          "fast gloss across flat ribbon",
+          "bright sheen sweeps satin ribbon"
+        ],
+        "c": [
+          "bookmark ribbon gleam",
+          "flat silk ribbon shine",
+          "glint sliding across smooth ribbon",
+          "satin band quick shimmer"
         ]
       }
     },

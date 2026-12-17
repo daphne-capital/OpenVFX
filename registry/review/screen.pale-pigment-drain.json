@@ -1,15 +1,15 @@
 {
   "id": "screen.pale-pigment-drain",
-  "author": "build-d-91",
+  "author": "build-d-136",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/screen/pale-pigment-drain.ts": "88ff46b45f0a5440abd31d02724b90a2cba402e02da14445a04907b7301a9692",
+    "effects/screen/pale-pigment-drain.ts": "4421301465b4c0ba19e5589facd1f05ed15842235366149f3c98a1019dc26f27",
     "shapes/pale-pigment-drain.ts": "c19f6d59ea0d83073d5f3695ee053e673c0b5f044b048bc79a132a6c74ec7884"
   },
   "sheet": "d52c9702258e803e79f739a530f3a7012ffa4569c1ba8d407d0bcb533be5bd96",
-  "at": "2026-12-17T05:22:01.361Z",
+  "at": "2026-12-17T05:54:09.039Z",
   "history": []
 }

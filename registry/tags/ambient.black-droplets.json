@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.black-droplets",
   "src": {
-    "effects/ambient/black-droplets.ts": "1132752a3c332ad54f3c07f01aee127eeebc9f443bed5d76649c4c2025f78395"
+    "effects/ambient/black-droplets.ts": "60c803bc20f7a52655434a4d975cf74b98f89a04dd611445c7ce941d13fb8876"
   },
   "kind": "motes",
   "kind2": "lightcast",
@@ -143,6 +143,20 @@
           "cinnamon powder drifting beam",
           "floating earth dust sunbeam",
           "warm brown motes light shaft"
+        ]
+      },
+      "whitePowder": {
+        "e": [
+          "white powder sinking in lamplight",
+          "white powder in lamplight",
+          "white dust settling in lamp"
+        ],
+        "c": [
+          "gypsum dust settling column",
+          "chalk dust in warm beam",
+          "falling white motes amber light",
+          "white ash sinking warm light",
+          "flour dust in lamp shaft"
         ]
       }
     },

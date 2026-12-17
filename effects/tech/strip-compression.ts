@@ -80,6 +80,17 @@ export default defineEffect({
       colors: ['#ffb526', '#a94817', '#ffef99'],
       params: { thickness: 0.7, depth: 0.48, span: 0.24, ribs: 21, travel: 0.45 },
     },
+    ribbonSheen: {
+      about: 'A quick bright sheen sweeps cleanly along a flat satin ribbon.',
+      colors: ['#c93b62', '#611630', '#f7b2c8', '#ffffff'],
+      speed: 1.6,
+      glow: 0.7,
+      params: { length: 5.4, thickness: 0.65, depth: 0.34, span: 0.56, travel: 0.42, flatten: 0 },
+      parts: {
+        ribs: { off: true },
+        pressure: { stretch: [1, 0.56], opacity: 0.9, blend: 'add' },
+      },
+    },
   },
   build(fx) { press(fx, false); },
   reduced(fx) { press(fx, true); },

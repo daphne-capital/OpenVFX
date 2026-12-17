@@ -247,6 +247,18 @@ export default defineEffect({
         },
       },
     },
+    shiftingSoapFilm: {
+      about: 'A translucent iridescent soap film shimmering with smoothly shifting rainbow interference bands and delicate pearlescent glints.',
+      colors: ['#5ef2ff', '#ff70e8', '#ffe966', '#ffffff'],
+      glow: 0.85,
+      params: { slickSpread: 1.4, filmThickness: 1.95, seepRate: 3, sheenGain: 1.65, lobeJitter: 0.15, drips: 0, glints: 12 },
+      parts: {
+        cracks: { off: true },
+        ripples: { off: true },
+        slick: { alpha: 0.58, stretch: [1.05, 1.38], glow: 0.85 },
+        glints: { size: 0.85, alpha: 0.7, stretch: [1.0, 1.25] },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

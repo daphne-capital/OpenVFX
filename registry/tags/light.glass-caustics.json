@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.glass-caustics",
   "src": {
-    "effects/light/glass-caustics.ts": "443e0971e084eeefc1665ce63f1372c0e5f85b9e79e139cd54c88921fc62d727"
+    "effects/light/glass-caustics.ts": "5972cdfc451c2c656e2dd964a5b3cab5361d0f0915fa61213cdd78883c2da02a"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -135,6 +135,34 @@
           "crystal inclusion glints",
           "sparkling quartz crystal flares",
           "shimmering specks in clear crystal"
+        ]
+      },
+      "fireflyJar": {
+        "e": [
+          "shimmering fireflies inside glass jar",
+          "glowing fireflies in glass jar",
+          "firefly jar light shimmer",
+          "fireflies drifting in jar"
+        ],
+        "c": [
+          "captured fireflies glowing glass",
+          "warm firefly lantern glow",
+          "lightning bugs in glass jar",
+          "jar of glowing bugs"
+        ]
+      },
+      "valveFlicker": {
+        "e": [
+          "pale light flickering inside valve",
+          "flickering pale vacuum tube glow",
+          "pale light in glass valve",
+          "triode valve light flicker"
+        ],
+        "c": [
+          "vintage radio tube pale glow",
+          "ghostly light inside glass bulb",
+          "pale filament flicker inside tube",
+          "thermionic valve pale shimmer"
         ]
       }
     },

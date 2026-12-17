@@ -1,15 +1,15 @@
 {
   "id": "shadow.cloud-cooling",
-  "author": "astra-build-1074",
+  "author": "astra-build-1091",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/shadow/cloud-cooling.ts": "53b11437a2d3286bd0e1947ef88e2234a459c7699d576f7c1317d424cd43adac",
+    "effects/shadow/cloud-cooling.ts": "02ba6e52e673c312dd45a6ce94ea6356eff81774f4a7ad7450a91be9b81d98b7",
     "shapes/cloud-cooling.ts": "19bf149355f5e2c8a4fc3b0d7a7f1bddb9474b4a9598b61f6e7724e9216355e2"
   },
   "sheet": "1ed4a9b82aff1760f26a043d823a8af4bd118d4b7a6a55825d3d4bc1f493492e",
-  "at": "2026-12-17T05:16:42.407Z",
+  "at": "2026-12-17T05:46:35.071Z",
   "history": []
 }

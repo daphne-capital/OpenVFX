@@ -1,0 +1,82 @@
+import { defineEffect, fade, keys, type Fx } from '../../core/index.ts';
+import { clothWave, wovenCloth } from '../../shapes/cloth-ripples.ts';
+
+type Params = 'radius' | 'folds' | 'weave' | 'width' | 'spacing' | 'count' | 'reach';
+
+function illuminate(fx: Fx<Params>, calm: boolean) {
+  const { radius, folds, weave, width, spacing, count, reach } = fx.p;
+  const size = radius * Math.sqrt(fx.intensity);
+  const phase = fx.rand.angle();
+  const turn = fx.rand.range(-0.12, 0.12);
+  const opening = keys([0, 0], [0.11, size], [0.67, size], [0.91, 0]);
+  fx.shape(wovenCloth, {
+    name: 'cloth', dur: 1.65, size: opening, rot: turn,
+    color: 'secondary', color2: 'primary', color3: 'accent',
+    p: { folds, phase, weave },
+  });
+
+  const n = Math.round(count);
+  for (let i = 0; i < n; i++) {
+    const f = i / (n - 1);
+    const end = reach * (1 - 0.31 * f);
+    const at = 0.08 + spacing * f;
+    fx.shape(clothWave, {
+      name: i === 0 ? 'crest' : 'echoes',
+      at, dur: 0.91, size: u => opening((at + 0.91 * u) / 1.65), rot: turn,
+      color: i === 0 ? 'primary' : 'accent', color2: 'secondary',
+      color3: 'core', glow: 0.52, alpha: fade(0.09, 0.36),
+      p: {
+        phase, folds,
+        radius: u => end * (calm ? 0.82 + 0.18 * u : 0.06 + 0.94 * u * (1.65 - 0.65 * u)),
+        width: u => width * (1 - 0.27 * f) * (1.25 - 0.63 * u),
+      },
+    });
+  }
+  fx.sound('sparkle', { at: 0.08, volume: 0.45, pitch: 0.78 });
+  fx.sound('sparkle', { at: 0.08 + spacing, volume: 0.28, pitch: 1.12 });
+}
+
+export default defineEffect({
+  id: 'light.cloth-ripples',
+  title: 'Expanding light rings on cloth',
+  category: 'light',
+  use: 'Place this at the centre of an enchanted fabric panel when its stitching comes alive.',
+  find: {
+    en: ['expanding light rings on cloth', 'glowing fabric ripples', 'light waves on folded silk'],
+    zh: ['布料上扩散的光环', '发光的织物波纹', '丝绸光波'],
+  },
+  events: ['ui.ready', 'checkpoint'],
+  kind: 'rings',
+  objects: ['cloth'],
+  timing: 'once',
+  duration: 1.65,
+  extent: 2,
+  extentMax: 2.8,
+  params: {
+    radius: { default: 1.9, min: 1.2, max: 2.7, about: 'Scales the whole patch and its light waves.' },
+    folds: { default: 0.73, min: 0, max: 1, about: 'Depth of the drape, with 0 for a pressed flat surface.' },
+    weave: { default: 22, min: 8, max: 34, about: 'Thread pairs across the fabric from coarse to fine.' },
+    width: { default: 0.078, min: 0.04, max: 0.1, about: 'Thickness of the bright bands across the cloth.' },
+    spacing: { default: 0.36, min: 0.22, max: 0.5, about: 'Seconds between the first crest and the last echo.' },
+    count: { default: 3, min: 2, max: 5, about: 'Number of rings sent out from the centre.' },
+    reach: { default: 0.65, min: 0.43, max: 0.69, about: 'How far the outer crest travels towards the hem.' },
+  },
+  variants: {
+    paleInner: {
+      about: 'Pale inner rings expand inside a marker or sigil over existing art.',
+      parts: { cloth: { off: true } }, colors: ['#bcdcff', '#6482bd', '#d5edf6', '#fffbe9'],
+      params: { folds: 0, reach: 0.58, width: 0.074, count: 4 },
+    },
+    brocade: {
+      about: 'Thick amber waves roll across deep crimson folds for a royal banner.',
+      colors: ['#ff962d', '#941638', '#ffe48a'], params: { folds: 1, count: 2, width: 0.1 },
+    },
+    gauze: {
+      about: 'Thin, quick echoes trace a fine green weave for a light spell.',
+      colors: ['#16f9be', '#13567a', '#e4ffb8'], speed: 1.4,
+      params: { weave: 33, count: 5, width: 0.04, folds: 0.34 },
+    },
+  },
+  build(fx) { illuminate(fx, false); },
+  reduced(fx) { illuminate(fx, true); },
+});

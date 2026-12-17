@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.pulsing-light-circle",
+  "search": {
+    "variants": {
+      "darkPush": {
+        "e": [
+          "expanding dark circle pushing rings",
+          "shadow disc radiating ripples"
+        ],
+        "c": [
+          "violet shockwave"
+        ]
+      }
+    }
+  }
+}

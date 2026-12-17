@@ -76,6 +76,12 @@ export default defineEffect({
       params: { width: 0.42, crossing: 0.65, depth: 0.39, softness: 0.06 },
       speed: 1.35,
     },
+    ashVeil: {
+      about: 'A broad veil of charcoal ash slowly dims the amber sunlight.',
+      colors: ['#807c7a', '#353438', '#ffab56', '#fff1bd'],
+      params: { width: 0.92, crossing: 0.89, softness: 0.31, billow: 0.1, track: -0.18 },
+      speed: 0.62,
+    },
   },
   build: fx => draw(fx),
   reduced: fx => draw(fx, true),

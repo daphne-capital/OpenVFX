@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.caravan-tent-lantern-glow",
   "src": {
-    "effects/light/caravan-tent-lantern-glow.ts": "89da683f62886b0c209b9b8355dc544ecd21492ecd08a3f56dad1c61e3d6e751"
+    "effects/light/caravan-tent-lantern-glow.ts": "71387a4359bc264c6e4b4a9bbcdecdacc41ba4c011347e176fa36f64a07dba07"
   },
   "kind": "glow",
   "kind2": null,
@@ -144,6 +144,16 @@
           "soft breathing amber lantern",
           "snuffing out warm lamp",
           "bare warm lantern bloom"
+        ]
+      },
+      "bucketGlow": {
+        "e": [
+          "warm amber glow under bucket",
+          "amber glow beneath pail",
+          "warm pool of light"
+        ],
+        "c": [
+          "golden ground glow"
         ]
       }
     },

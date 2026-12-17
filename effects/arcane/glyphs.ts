@@ -26,6 +26,8 @@ export default defineEffect({
   id: 'arcane.glyphs',
   title: 'Wet paint drip',
   category: 'arcane',
+  kind: 'drops',
+  objects: [],
   use: 'A glossy line of paint, a sign or a glowing glyph on a wall that has just been painted. Play it at the middle of the line and stop it when the wall is done: beads gather, stretch, let go and run down in thin wet tails.',
   find: {
     en: ['paint drip', 'wet paint', 'graffiti', 'dripping paint', 'sign', 'glyph', 'dripping ink', 'blood drip', 'wall writing'],
@@ -68,6 +70,21 @@ export default defineEffect({
     runny: {
       about: 'Thin runny paint: a long line with many fine beads that run fast, with a spray of flecks and a trembling edge.',
       speed: 1.2, params: { thickness: 0.6, beads: 4, hang: 0.4, dripLen: 4.2, flecks: 22, wobble: 2, lineLength: 4 },
+    },
+    dustDrop: {
+      about: 'A matte dusty drop that stretches slowly downward without a wall line, shedding fine dust motes as it falls.',
+      colors: ['#9e9588', '#665e54', '#c8c0b2', '#e2dcd0'],
+      speed: 0.5,
+      glow: 0,
+      params: { thickness: 1.8, beads: 1, hang: 0.62, dripLen: 4.5, gloss: 0, flecks: 24, wobble: 1.4, lineLength: 1.5 },
+      parts: { line: { off: true }, lamp: { off: true }, gloss: { off: true } },
+    },
+    inkTail: {
+      about: 'A dark indigo ink tail stretching down from a point and snapping off in a spray of ink flecks.',
+      colors: ['#262f6b', '#5268c4', '#8ea2f5', '#e4eaff'],
+      speed: 0.95,
+      params: { thickness: 1.8, beads: 1, hang: 0.5, dripLen: 4.5, gloss: 1.2, flecks: 24, wobble: 1.7, lineLength: 1.5 },
+      parts: { line: { off: true }, lamp: { off: true }, gloss: { off: true } },
     },
   },
   build(fx: Fx<Param>) {

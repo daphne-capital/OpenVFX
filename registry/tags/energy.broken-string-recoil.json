@@ -2,7 +2,7 @@
   "v": 1,
   "id": "energy.broken-string-recoil",
   "src": {
-    "effects/energy/broken-string-recoil.ts": "5b0208b4c47a880e57837fd52006d8ff6e31df5b28984486660ac54de142a076"
+    "effects/energy/broken-string-recoil.ts": "20a86e5f0bde3927090484d52351181017bda7cc01459f6e9fdcef92f9204169"
   },
   "kind": "cord",
   "kind2": "rings",
@@ -114,6 +114,20 @@
           "slow purple whip recoil",
           "lingering shadow string echoes",
           "arcane violet thread sever"
+        ]
+      },
+      "looseTwine": {
+        "e": [
+          "loose brown string uncoiling",
+          "brown twine uncoiling",
+          "hemp string unraveling",
+          "parcel twine loose curl"
+        ],
+        "c": [
+          "unwinding rope coil",
+          "loose cord unrolling",
+          "snapped hemp twine",
+          "tan string whipping loose"
         ]
       }
     },

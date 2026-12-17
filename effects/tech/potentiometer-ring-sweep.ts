@@ -201,6 +201,8 @@ export default defineEffect({
   id: 'tech.potentiometer-ring-sweep',
   title: 'Potentiometer Ring Sweep',
   category: 'tech',
+  kind: 'trail',
+  objects: ['track', 'wiper'],
   source: 'potentiometer-ring-sweep/potentiometer-wiper-arc-drag',
   use: 'A rotary brass wiper sweeps across a curved carbon track with graduated ticks, leaving a warm fading line of light behind its contact until stopped.',
   find: {
@@ -251,6 +253,13 @@ export default defineEffect({
     wideGauge: {
       about: 'A large illuminated instrument dial with a broad track, slow sweeping arm and long afterglow.',
       params: { radius: 2.0, trackWidth: 1.6, dragSpeed: 0.65, trailLength: 0.92, glowTint: 1.6 },
+    },
+    gaugeArc: {
+      about: 'A glowing cyan gauge arc sweeping up a graduated scale with no central knob or sparks.',
+      colors: ['#00a6ff', '#134278', '#5ce8ff'],
+      glow: 1.15,
+      params: { radius: 1.6, arcSpan: 0.66, trackWidth: 1.45, trailLength: 0.9, glowTint: 1.65, ticks: 13, dragSpeed: 1.2, crackle: 0 },
+      parts: { wiper: { off: true }, sparks: { off: true } },
     },
   },
   build(fx) {

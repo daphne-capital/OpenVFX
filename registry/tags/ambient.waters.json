@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.waters",
   "src": {
-    "effects/ambient/waters.ts": "df83cc8cbb8a84f17e51c9c6df931fe1fc0eaea39e8de5b2edb3b0af9ff141c8"
+    "effects/ambient/waters.ts": "3a912145202d5086a01755404af437229c0c8c36b52178700b705f936d28a4a5"
   },
   "kind": "drops",
   "kind2": "rings",
@@ -166,6 +166,20 @@
           "cavern ceiling water drop",
           "underground river drip ripple",
           "dark grotto water rings"
+        ]
+      },
+      "shiningRings": {
+        "e": [
+          "water drips making shining rings",
+          "shining water drip rings",
+          "gleaming spigot water ripples",
+          "bright dripping water rings"
+        ],
+        "c": [
+          "rain barrel spigot drip rings",
+          "sunlit water drop ripples",
+          "sparkling faucet drip rings",
+          "luminous dripping water circles"
         ]
       }
     },

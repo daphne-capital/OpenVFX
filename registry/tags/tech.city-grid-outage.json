@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "tech.city-grid-outage",
+  "search": {
+    "variants": {
+      "floating": {
+        "e": [
+          "glowing floating city grid",
+          "floating city hologram"
+        ],
+        "c": [
+          "illuminated city map"
+        ]
+      }
+    }
+  }
+}

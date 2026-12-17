@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "earth.cooling-ember-cracks",
+  "search": {
+    "variants": {
+      "ripple": {
+        "e": [
+          "rippling light in stone cracks",
+          "blue waves through rock fissures"
+        ],
+        "c": [
+          "enchanted stone floor"
+        ]
+      }
+    }
+  }
+}

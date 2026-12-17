@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.wet-road-reflection",
   "src": {
-    "effects/light/wet-road-reflection.ts": "fc86c11cc4afab34faaf39e00dd83878c6deb92b890dd4f9fa2ce9b11a4fb3ba"
+    "effects/light/wet-road-reflection.ts": "95127be4e6ba15cdbb60a00651117e2af4cdf9933b50e47f2469c61c064be268"
   },
   "kind": "reflect",
   "kind2": null,
@@ -136,6 +136,20 @@
           "golden lacquer glare",
           "metallic gold wet shimmer",
           "golden specular sheen"
+        ]
+      },
+      "lightStreak": {
+        "e": [
+          "wet road light streak",
+          "rainy street light streaks",
+          "wet asphalt light smear",
+          "passing headlight road streaks"
+        ],
+        "c": [
+          "crossing light smear stripe",
+          "rain slick lane streaks",
+          "night driving wet streaks",
+          "shimmering roadway light lines"
         ]
       }
     },

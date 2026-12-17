@@ -369,6 +369,21 @@ export default defineEffect({
         dust: { colors: ['#ffd6a8', '#ff9878', '#f0a8c8'] },
       },
     },
+    paleDiscShimmer: {
+      about: 'A flattened, pulsing pale pearl-ice shimmer cushion and soft rim ring breathing gently beneath a disc or puck.',
+      colors: ['#a4d8f8', '#4a78a3', '#d8f0ff', '#f5fbff'],
+      speed: 1.15,
+      stretch: [1.52, 0.56],
+      intensity: 1.15,
+      glow: 1.15,
+      params: { breathPeriod: 1, depthRange: 0.58, warmTint: 0.9, bulbSize: 0.65, haloReach: 1.65, shimmerBands: 4, dustCount: 0, glints: 0 },
+      parts: {
+        lamp: { off: true },
+        rays: { off: true },
+        halo: { saturation: 1.15 },
+        pulseRing: { brightness: 1.25, size: 0.96 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

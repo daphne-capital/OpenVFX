@@ -116,6 +116,16 @@ export default defineEffect({
         glints: { size: 1.35 },
       },
     },
+    dawnStrata: {
+      about: 'Broad sedimentary rock layers brightening from cool pre-dawn violet shadow into warm rose-amber sunrise light.',
+      colors: ['#e28452', '#26243d', '#ff9e4a', '#ffe7bd'],
+      glow: 0.95,
+      params: { courses: 12, sunAngle: -35, grain: 2, formwork: 2, width: 1.15, slide: 3.5, motes: 5, glints: 9 },
+      parts: {
+        tower: { stretch: [1.75, 0.56] },
+        sun: { size: 1.05, offset: [0, -0.62] },
+      },
+    },
   },
   build(fx) {
     const flat = fx.look.solid > 0;

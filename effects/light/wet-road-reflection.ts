@@ -90,6 +90,17 @@ export default defineEffect({
         glare: { brightness: 1.08 },
       },
     },
+    lightStreak: {
+      about: 'Long bright streaks of passing lights smear across rain-slick road lanes.',
+      colors: ['#fff0c4', '#415975', '#7ad9ff', '#ffffff'],
+      glow: 1.32,
+      intensity: 1.05,
+      speed: 1.65,
+      params: { width: 2.15, length: 2.65, spacing: 0.36, beam: 0.14, grain: 45, shimmer: 1.45, stripe: 0.036, flare: 1.38 },
+      parts: {
+        glare: { brightness: 1.15 },
+      },
+    },
   },
   build(fx) { reflect(fx, false); },
   reduced(fx) { reflect(fx, true); },

@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/tech/strip-compression.ts": "cb6ff2445de0305551028c28b8af2aeb6b7c1173e974d64b755e39de8432dccf",
+    "effects/tech/strip-compression.ts": "c28057e171c15c02118d1366f8707cbb9b29b4788c3ef470f13d67adc9e73be4",
     "shapes/tech-strip-compression.ts": "772615a3310f9da021c507be4b079162884eaad2bfc536737145cc85d7b5fec7"
   },
   "core": "6c72e12c",
@@ -32,12 +32,14 @@
     "variants": [
       "metalPress",
       "rubber",
-      "quickPulse"
+      "quickPulse",
+      "ribbonSheen"
     ],
     "variantReach": {
       "metalPress": 3.189,
       "rubber": 3.189,
-      "quickPulse": 3.189
+      "quickPulse": 3.189,
+      "ribbonSheen": 3.743
     },
     "closest": {
       "id": "wind.recycling",

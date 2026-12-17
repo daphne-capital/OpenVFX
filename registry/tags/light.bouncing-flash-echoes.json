@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "light.bouncing-flash-echoes",
+  "search": {
+    "variants": {
+      "delayedMirror": {
+        "e": [
+          "delayed mirror light flashes bouncing",
+          "delayed mirror light flashes",
+          "bouncing mirror flash echoes"
+        ],
+        "c": [
+          "mirror bounce flash"
+        ]
+      }
+    }
+  }
+}

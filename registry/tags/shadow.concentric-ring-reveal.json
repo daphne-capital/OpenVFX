@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.concentric-ring-reveal",
   "src": {
-    "effects/shadow/concentric-ring-reveal.ts": "152daa3baff8b02c4b7fcad3bab1a02e51d6e182be005e834a96f7813953edd5"
+    "effects/shadow/concentric-ring-reveal.ts": "32745f8a1a670c2ae7021264e6cb2d38f120cdcdb6123b9b1da6b043e7c8253e"
   },
   "kind": "rings",
   "kind2": null,
@@ -104,6 +104,30 @@
         "c": [
           "amber halo opening",
           "warm radiant ring crests"
+        ]
+      },
+      "moltenVortex": {
+        "e": [
+          "planetary vortex reveals molten bands",
+          "molten bands planetary storm vortex",
+          "swirling molten rings reveal"
+        ],
+        "c": [
+          "storm eye revealing lava bands",
+          "volcanic vortex molten rings",
+          "incandescent magma swirl bands"
+        ]
+      },
+      "rustGelRing": {
+        "e": [
+          "rust ring expanding in gel",
+          "rust rings diffusing in gel",
+          "expanding iron oxide gel rings"
+        ],
+        "c": [
+          "chemical precipitate ring in gel",
+          "rusty diffusion rings in gel",
+          "slow rust ring spreading outward"
         ]
       }
     },

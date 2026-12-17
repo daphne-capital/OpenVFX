@@ -411,6 +411,19 @@ export default defineEffect({
         wickThreads: { colors: ['#6bff9b', '#22dd55', '#b8ffcf', '#f0fff5'], size: 1.35 },
       },
     },
+    oilOnMetal: {
+      about: 'Glossy dark motor oil drop landing and spreading into an iridescent slick across a brushed steel plate.',
+      colors: ['#3b2a12', '#100c08', '#4e788a', '#eef6ff'],
+      params: { soakRadius: 1.16, soakSpeed: 0.76, weave: 0.2, wickThreads: 0, rimWidth: 0.98, beadSize: 1.52, clothSize: 1.88, droplets: 0 },
+      parts: {
+        cloth: { colors: ['#687380', '#58626e', '#7c8896', '#d4e0ec'] },
+        amberStain: { colors: ['#2b2112', '#100c08', '#4f6270', '#c8d4de'] },
+        soakRim: { colors: ['#6b572d', '#242e38', '#4e788a', '#dce8f2'] },
+        amberBead: { colors: ['#3b2a12', '#0d0a07', '#7c6742', '#eef6ff'], speed: 0.72 },
+        wickThreads: { off: true },
+        droplets: { off: true },
+      },
+    },
   },
   build(fx) {
     buildAmberClothSoak(fx, false);

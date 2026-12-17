@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.amazigh",
   "src": {
-    "effects/ambient/amazigh.ts": "bb3c515b27973e299ba792b79d51acbdfe24286802718281a62dcab6a7a95b46"
+    "effects/ambient/amazigh.ts": "c4ec7fbca53f7f73d7d24f11cad33651c68b19910615bdc388dfd31b71a7e62e"
   },
   "kind": "sweep",
   "kind2": null,
@@ -181,6 +181,19 @@
           "bioluminescent cave wall",
           "luminous cavern rock layers",
           "cavern wall glow ripple"
+        ]
+      },
+      "dawnStrata": {
+        "e": [
+          "rock layers brightening at dawn",
+          "sedimentary rock strata at sunrise",
+          "dawn light across rock layers"
+        ],
+        "c": [
+          "sunrise brightening layered cliff",
+          "wind scoured outcrop sunrise",
+          "morning glow on stone strata",
+          "layered rock warming at daybreak"
         ]
       }
     },

@@ -316,6 +316,21 @@ export default defineEffect({
       speed: 1.25,
       params: { tentSize: 1.2, ropeSpan: 0.7, embers: 6, sandDrift: 4 },
     },
+    bucketGlow: {
+      about: 'A compact pool of warm amber light pulses gently at the base of a bucket placed over it.',
+      colors: ['#ffbc37', '#ee7312', '#ffe6a1'],
+      speed: 0.72,
+      glow: 1.8,
+      params: { tentSize: 1.35, glowSpread: 1.2, breathDepth: 0.23, stripeTrim: 0.25 },
+      parts: {
+        tent: { off: true },
+        guyRopes: { off: true },
+        lantern: { size: 0.78, offset: [0, -0.55] },
+        light: { offset: [0, -0.55] },
+        embers: { off: true },
+        sandDrift: { off: true },
+      },
+    },
     fadingLantern: {
       about: 'Standalone hanging warm amber lantern glowing softly and fading out cleanly without the tent, ropes, ground spill or sparks.',
       colors: ['#ffaa38', '#8c3a10', '#ffe494'],

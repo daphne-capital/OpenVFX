@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.cloud-cooling",
   "src": {
-    "effects/shadow/cloud-cooling.ts": "53b11437a2d3286bd0e1947ef88e2234a459c7699d576f7c1317d424cd43adac"
+    "effects/shadow/cloud-cooling.ts": "02ba6e52e673c312dd45a6ce94ea6356eff81774f4a7ad7450a91be9b81d98b7"
   },
   "kind": "shadow",
   "kind2": null,
@@ -78,6 +78,17 @@
         "c": [
           "quick sunset shade",
           "narrow dusk shadow"
+        ]
+      },
+      "ashVeil": {
+        "e": [
+          "dimming sunlight under ash",
+          "ash cloud dims sunlight",
+          "ash darkens sunlit ground"
+        ],
+        "c": [
+          "volcanic ash shadow",
+          "smoky shade crossing sunlight"
         ]
       }
     },

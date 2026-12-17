@@ -429,6 +429,14 @@ export default defineEffect({
       params: { strandCount: 1, unwindSpeed: 0.88, strandWidth: 0.18, slopeDrop: 0.45, drapeWave: 0.38, dewCount: 0, fluffSparks: 0 },
       parts: { hillGlow: { off: true }, crestRing: { off: true }, skeinBall: { off: true } },
     },
+    pastelRibbons: {
+      about: 'Five wide candy-pastel pink, sky-blue, and butter-yellow ribbons rolling in lively wavy arcs without the skein or hillside.',
+      colors: ['#ff88d4', '#6edaff', '#ffe57f'],
+      scale: 1.22,
+      glow: 0.50,
+      params: { strandCount: 5, unwindSpeed: 0.90, strandWidth: 0.18, slopeDrop: 0.52, drapeWave: 0.38, dewCount: 0, fluffSparks: 0 },
+      parts: { hillGlow: { off: true }, crestRing: { off: true }, skeinBall: { off: true } },
+    },
   },
   build(fx) {
     make(fx, false);

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.pwm-dimming-shimmer",
   "src": {
-    "effects/light/pwm-dimming-shimmer.ts": "db9212a97dd4a50c793810bd5103c6c67e0303fab1c85f10128f57a4e49196bc"
+    "effects/light/pwm-dimming-shimmer.ts": "0c8d9c8142a90b79e47ae5023da929362da32fc05889fac67b2d88fa633256be"
   },
   "kind": "glow",
   "kind2": null,
@@ -171,6 +171,19 @@
           "rose peach sunrise lamp glow",
           "morning light fading amber lamp",
           "sunrise wash over warm bulb"
+        ]
+      },
+      "paleDiscShimmer": {
+        "e": [
+          "pulsing pale shimmer under disc",
+          "pale shimmer under puck",
+          "pulsing pale disc shimmer"
+        ],
+        "c": [
+          "air hockey puck cushion glow",
+          "flat pale pulsing shimmer pad",
+          "soft elliptical under disc glow",
+          "breathing pale ice cushion ring"
         ]
       }
     },

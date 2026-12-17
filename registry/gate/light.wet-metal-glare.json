@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/wet-metal-glare.ts": "9f56d225fe1526aa08e7285a1c634d1a4d4ddc107e273833e74a4cf06e657347",
+    "effects/light/wet-metal-glare.ts": "95af78c563aff80e5ef159f0138a280e9c951fe1d724c6b72452879086a52438",
     "shapes/wet-metal-glare.ts": "a8803fa1be2d5697d243e198bed7c039e5984309ffd24efa441cc4fc92151f06"
   },
   "core": "6c72e12c",
@@ -34,7 +34,8 @@
       "glancing",
       "carvedLacquer",
       "moonlitPaper",
-      "stretchedCord"
+      "stretchedCord",
+      "cardGlare"
     ],
     "variantReach": {
       "copper": 2.358,
@@ -42,7 +43,8 @@
       "glancing": 2.646,
       "carvedLacquer": 2.447,
       "moonlitPaper": 2.645,
-      "stretchedCord": 2.255
+      "stretchedCord": 2.255,
+      "cardGlare": 2.421
     },
     "closest": {
       "id": "tech.focal-plane-curtain-sweep",

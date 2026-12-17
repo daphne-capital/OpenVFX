@@ -412,6 +412,20 @@ export default defineEffect({
       params: { beadSize: 0.46, fallSpeed: 0.62, tintCool: 0.72, lensStrength: 0.4, shrink: 0.16, sparkles: 6, rippleSize: 0.95 },
       parts: { thimbleRim: { off: true }, lens: { off: true }, wake: { colors: ['#529e69', '#255c3a', '#a8e6bc'] } },
     },
+    leafDrop: {
+      about: 'A clear water drop swelling on a curved green leaf edge, sliding free with crisp sunlit glints and landing in a clean water ripple.',
+      colors: ['#56e0eb', '#187c8c', '#d2fbff', '#ffffff'],
+      scale: 1.0,
+      speed: 0.9,
+      glow: 0.8,
+      params: { beadSize: 0.48, fallSpeed: 0.92, tintCool: 0.45, lensStrength: 0.48, shrink: 0.24, sparkles: 9, rimWidth: 1.05, rippleSize: 1.15 },
+      parts: {
+        thimbleRim: { colors: ['#48bf56', '#1e7532', '#a8f593'], offset: [-0.13, 0.11], rotation: -0.18, size: 1.08 },
+        bead: { size: 0.96, stretch: [0.84, 1.22] },
+        lens: { alpha: 0.72, size: 0.85 },
+        wake: { colors: ['#62d482', '#26874a', '#d2ffde'], size: 1.25 },
+      },
+    },
   },
   build(fx) {
     eyeDrop(fx, false);

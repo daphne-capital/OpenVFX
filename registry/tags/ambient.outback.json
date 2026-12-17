@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.outback",
   "src": {
-    "effects/ambient/outback.ts": "b769f5f3336935dff19d0ad903d284b4fde6b1a2e0672e5408c76b11277da795"
+    "effects/ambient/outback.ts": "cdcd2bcabfd81a9802c9d3ca8216c380484b599284083e35d20b2f713d2252ef"
   },
   "kind": "vapour",
   "kind2": null,
@@ -131,6 +131,18 @@
           "pure dust trail only",
           "isolated dirt puffs",
           "floating roadless dust"
+        ]
+      },
+      "pair": {
+        "e": [
+          "two shapes passing with dust",
+          "two shapes passing",
+          "pair passing with dust"
+        ],
+        "c": [
+          "two silhouettes in dust",
+          "duo crossing dust trail",
+          "two figures dust wake"
         ]
       }
     },

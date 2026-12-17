@@ -1,0 +1,85 @@
+import { defineEffect, keys, type Fx } from '../../core/index.ts';
+import { coolingCrust } from '../../shapes/cooling-ember-cracks.ts';
+
+type Param = 'radius' | 'grain' | 'width' | 'heat' | 'ripple' | 'embers' | 'cooling';
+const duration = 2.2;
+
+function paint(fx: Fx<Param>, calm: boolean) {
+  const { radius, grain, width, heat, ripple, embers, cooling } = fx.p;
+  const span = radius * Math.sqrt(fx.intensity);
+  const size = keys([0, span], [0.8, span], [0.9, 0]);
+  const reach = keys([0, 0.18], [0.09, 0.94], [0.14, 1], [0.62, 1], [0.76, 0.72], [0.87, 0]);
+  const energy = keys([0, 0.45], [0.09, heat], [cooling, 0.54], [0.86, -0.32], [0.94, -0.7]);
+  const p = { grain, width, heat: energy, wave: calm ? 0 : ripple, reach, shift: fx.rand.next() * 9 };
+  fx.shape(coolingCrust, {
+    name: 'stone', dur: duration, space: 'ground', size, glow: 0,
+    color: 'secondary', color2: 'primary', color3: 'accent',
+    p: { ...p, stone: 1, tone: fx.recoloured('stone') ? 1 : 0 },
+  });
+  const toned = fx.recoloured('seams') || fx.look.element;
+  fx.shape(coolingCrust, {
+    name: 'seams', dur: duration, space: 'ground', size, glow: 0.46,
+    color: toned ? 'primary' : 'gold', color2: toned ? 'secondary' : 'bad',
+    color3: fx.look.backdrop === 'light' && !toned ? 'light' : 'core', p,
+  });
+  fx.sprites({
+    name: 'embers', at: 0.16, emit: 0.96, sprite: 'mote', count: fx.intensity * embers,
+    from: { shape: 'line', from: [-0.53 * span, 0], to: [0.53 * span, 0] },
+    life: [0.31, 0.66], speed: [0.08, 0.37],
+    gravity: calm ? -0.48 : -3.8, drag: 1.3, size: [0.06, 0.12],
+    sizeOver: keys([0, 0], [0.12, 1], [0.7, 0.54], [1, 0]),
+    color: fx.recoloured('embers') || fx.look.element ? ['core', 'accent', 'secondary'] : ['core', 'gold', 'bad'],
+    glow: 0.85,
+  });
+  fx.sound('heavy', { volume: 0.32, pitch: 0.76 });
+  fx.sound('sparkle', { at: 0.32, volume: 0.22, pitch: 0.66 });
+}
+
+export default defineEffect({
+  id: 'earth.cooling-ember-cracks',
+  title: 'Cooling ember cracks on stone',
+  category: 'earth',
+  use: 'Place on the ground after a fiery impact to let the heat recede into the deepest stone cracks.',
+  find: {
+    en: ['cooling ember cracks on stone', 'lava crust cooling', 'smouldering rock fissures'],
+    zh: ['岩石裂缝中的余烬', '熔岩冷却', '石缝余火'],
+  },
+  events: ['hit.heavy'],
+  timing: 'once',
+  duration,
+  extent: 2.2,
+  extentMax: 3.2,
+  kind: 'glow',
+  objects: ['stone'],
+  elemental: true,
+  params: {
+    radius: { default: 2.2, min: 1.5, max: 3.2, about: 'Radius of the fractured ground in units.' },
+    grain: { default: 2.65, min: 1.7, max: 4.1, about: 'Higher values break the stone into smaller plates.' },
+    width: { default: 0.112, min: 0.04, max: 0.16, about: 'Width of the fissures between plates.' },
+    heat: { default: 1.25, min: 0.85, max: 1.7, about: 'Peak heat at the centre of the stone.' },
+    ripple: { default: 0.09, min: 0, max: 0.58, about: 'Strength of outward light waves, 0 for still seams.' },
+    embers: { default: 23, min: 0, max: 54, about: 'Number of rising cinders, 0 for none.' },
+    cooling: { default: 0.54, min: 0.3, max: 0.72, about: 'Fraction of the duration before only buried heat remains.' },
+  },
+  variants: {
+    ripple: {
+      about: 'Bands of blue light ripple through the cracks of an enchanted stone floor.',
+      colors: ['#29bfea', '#243864', '#83ffdd', '#ecfffa'],
+      params: { ripple: 0.58, embers: 0, cooling: 0.72, grain: 3.5, heat: 1.02 },
+      speed: 0.72,
+    },
+    magma: {
+      about: 'Broad rivers of molten rock break through a fresh lava crust.',
+      colors: ['#ff7318', '#702537', '#ffbc26', '#fff5a6'],
+      params: { width: 0.14, grain: 1.9, embers: 46, heat: 1.58 },
+    },
+    ash: {
+      about: 'Fine ruby veins wink out quickly under a layer of spent ash.',
+      colors: ['#ec4527', '#483441', '#ff8e57'],
+      params: { width: 0.052, grain: 3.7, cooling: 0.32, embers: 7 },
+      speed: 1.35,
+    },
+  },
+  build(fx) { paint(fx, false); },
+  reduced(fx) { paint(fx, true); },
+});

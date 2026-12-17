@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/glass-caustics.ts": "443e0971e084eeefc1665ce63f1372c0e5f85b9e79e139cd54c88921fc62d727",
+    "effects/light/glass-caustics.ts": "5972cdfc451c2c656e2dd964a5b3cab5361d0f0915fa61213cdd78883c2da02a",
     "shapes/light-glass-caustics.ts": "653d287f0907d2159a79e7a966fe2e766b94415d7ee2637b0f01bbc6316c090d"
   },
   "core": "6c72e12c",
@@ -41,14 +41,18 @@
       "sunlitAmber",
       "prismCrystal",
       "frostedLens",
-      "crystalFlares"
+      "crystalFlares",
+      "fireflyJar",
+      "valveFlicker"
     ],
     "variantReach": {
       "lightArcs": 1.792,
       "sunlitAmber": 2.072,
       "prismCrystal": 1.792,
       "frostedLens": 1.4,
-      "crystalFlares": 1.792
+      "crystalFlares": 1.792,
+      "fireflyJar": 1.982,
+      "valveFlicker": 1.944
     },
     "closest": {
       "id": "light.storyteller-lamp-circle",

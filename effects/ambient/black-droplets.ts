@@ -420,6 +420,27 @@ export default defineEffect({
         glints: { colors: ['#e0a663', '#b37032', '#ffe0a8'], size: 0.62 },
       },
     },
+    whitePowder: {
+      about: 'Fine white powder motes sinking gently down through a warm shaft of lamplight.',
+      colors: ['#f2b548', '#8c4912', '#ffe099'],
+      glow: 0.72,
+      density: 1.55,
+      params: {
+        count: 2.15,
+        dropletSize: 0.72,
+        drift: 0.72,
+        buoyancy: -0.95,
+        beamAngle: 8,
+        beamWidth: 0.54,
+        beamStrength: 0.96,
+      },
+      parts: {
+        beads: { off: true },
+        droplets: { colors: ['#ffffff', '#eaf0f7', '#ffffff'], size: 0.84 },
+        fineDroplets: { colors: ['#ffffff', '#f2f6fb', '#ffffff'], size: 1.12 },
+        glints: { colors: ['#fff4d1', '#ffd780', '#ffffff'], size: 0.48 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

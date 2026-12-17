@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.cloth-ripples",
+  "search": {
+    "variants": {
+      "paleInner": {
+        "e": [
+          "expanding pale inner rings",
+          "pale concentric light waves"
+        ],
+        "c": [
+          "inner circle pulse"
+        ]
+      }
+    }
+  }
+}

@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/mist-fissure.ts": "19ab9a83e6f9ef4ed969077c7cb15bf855619ef30c851cb9ec892e154762c814",
+    "effects/ambient/mist-fissure.ts": "5347337084ae56f071a5ce3e14e9f7ab45108f9f831d40d79b431f4086c75f5c",
     "shapes/mist-fissure.ts": "1a8c19c7cf3c0e94a08c51ad7e6ecb563b8da125c1523f6f467008c6b49d006f"
   },
   "core": "6c72e12c",
@@ -36,13 +36,15 @@
       "blueMist",
       "lightWave",
       "sulphur",
-      "spirit"
+      "spirit",
+      "faintPurpleMist"
     ],
     "variantReach": {
       "blueMist": 1.914,
       "lightWave": 1.874,
       "sulphur": 1.847,
-      "spirit": 1.914
+      "spirit": 1.914,
+      "faintPurpleMist": 1.705
     },
     "closest": {
       "id": "water.geyser",

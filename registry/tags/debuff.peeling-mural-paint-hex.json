@@ -2,7 +2,7 @@
   "v": 1,
   "id": "debuff.peeling-mural-paint-hex",
   "src": {
-    "effects/debuff/peeling-mural-paint-hex.ts": "cbd32a668b0c3e041f612a4ebdaccc24098f43c4804600ef6ae698bcff65a4ac"
+    "effects/debuff/peeling-mural-paint-hex.ts": "9cbc9eb8b9435497447a56f4c39613af795bab6dc73ada4432299922fe11ad88"
   },
   "kind": "peel",
   "kind2": null,
@@ -119,6 +119,16 @@
         "c": [
           "wide cursed shrine scroll",
           "rapid scarlet wall rot"
+        ]
+      },
+      "bareSteel": {
+        "e": [
+          "peeling paint revealing bare metal",
+          "peeling paint on steel",
+          "red enamel peeling off metal"
+        ],
+        "c": [
+          "paint chips falling"
         ]
       }
     },

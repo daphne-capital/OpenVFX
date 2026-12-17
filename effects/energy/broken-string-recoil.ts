@@ -316,6 +316,8 @@ export default defineEffect({
   id: 'energy.broken-string-recoil',
   title: 'Broken String Recoil',
   category: 'energy',
+  kind: 'cord',
+  objects: [],
   use: 'A taut bowstring, musical cord or arcane tether snaps free and whips forward in undulating ribbons, flinging a curled fan of frayed sparks and an acoustic twang ring. Place it at the snap point, facing along +x.',
   find: {
     en: [
@@ -415,6 +417,26 @@ export default defineEffect({
       speed: 0.72,
       params: { waveAmp: 0.56, recoilLength: 2.2, ringSize: 1.85, sparkCount: 12, frays: 0 },
       parts: { echo: { speed: 0.85, brightness: 1.15 } },
+    },
+    looseTwine: {
+      about: 'Loose brown hemp twine uncoiling in soft wavy loops with no flash, sparks or glow.',
+      colors: ['#b8824e', '#6b401e', '#d6ad7e'],
+      glow: 0,
+      blend: 'normal',
+      speed: 0.58,
+      shake: 0,
+      params: { cordWidth: 0.14, waveAmp: 0.65, recoilLength: 2.3, recoilSpeed: 0.55, fanAngle: 0.72, frays: 0 },
+      parts: {
+        cord: { off: true },
+        snap: { off: true },
+        twangRing: { off: true },
+        sparks: { off: true },
+        frays: { off: true },
+        light: { off: true },
+        recoil: { colors: ['#b8824e', '#6b401e', '#d6ad7e'], blend: 'normal' },
+        echo: { colors: ['#8f5b30', '#4f2d12', '#b88858'], blend: 'normal', rotation: 0.28, delay: 0.01 },
+      },
+      sounds: { shoot: 'whoosh' },
     },
   },
   build(fx) {

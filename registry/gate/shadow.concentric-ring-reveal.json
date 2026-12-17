@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/shadow/concentric-ring-reveal.ts": "152daa3baff8b02c4b7fcad3bab1a02e51d6e182be005e834a96f7813953edd5",
+    "effects/shadow/concentric-ring-reveal.ts": "32745f8a1a670c2ae7021264e6cb2d38f120cdcdb6123b9b1da6b043e7c8253e",
     "shapes/concentric-ring-reveal.ts": "20a02cee6ba21fe3eb8ab481db9b16fbb619dd26b04ed8b17c42cf2944274e75"
   },
   "core": "6c72e12c",
@@ -40,14 +40,18 @@
       "eclipseVeil",
       "crimsonPulse",
       "cleanSweep",
-      "solarHalo"
+      "solarHalo",
+      "moltenVortex",
+      "rustGelRing"
     ],
     "variantReach": {
       "glowingSnow": 2.798,
       "eclipseVeil": 2.917,
       "crimsonPulse": 2.56,
       "cleanSweep": 2.202,
-      "solarHalo": 2.798
+      "solarHalo": 2.798,
+      "moltenVortex": 2.857,
+      "rustGelRing": 2.5
     },
     "closest": {
       "id": "earth.sand-ripples",

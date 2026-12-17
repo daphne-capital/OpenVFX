@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.oil-sheen-track-rainbow",
   "src": {
-    "effects/liquid/oil-sheen-track-rainbow.ts": "cd983b442ff8b3e1fa379006ee430215773b9e5027324f20d6c1f651fecc29cf"
+    "effects/liquid/oil-sheen-track-rainbow.ts": "5fcc0a7ac459ab5e8cbed41c724bea4f92ec1aca342cfdc637d2d3f24e68c8a9"
   },
   "kind": "creep",
   "kind2": null,
@@ -145,6 +145,20 @@
           "foggy pastel prism water",
           "soft bog mist rainbow puddle",
           "muted rainbow water fog film"
+        ]
+      },
+      "shiftingSoapFilm": {
+        "e": [
+          "shifting rainbow soap film",
+          "iridescent rainbow soap film",
+          "shimmering translucent soap membrane"
+        ],
+        "c": [
+          "rainbow soap bubble curtain",
+          "doorway soap sheen wash",
+          "pastel rainbow thin film",
+          "glinting iridescent soap sheen",
+          "prismatic soap film shimmer"
         ]
       }
     },

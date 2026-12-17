@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.dawn-yarn-unspooling",
   "src": {
-    "effects/light/dawn-yarn-unspooling.ts": "1ea6b15ec32a4141eca243c4604fb2226048d3eef752dfefa2890efe9d097e89"
+    "effects/light/dawn-yarn-unspooling.ts": "fc4c2dc5b031870e324e3964388d938148e2288d6a5fb7013a511cf7731cf143"
   },
   "kind": "trail",
   "kind2": "glow",
@@ -133,6 +133,20 @@
           "crawling wool string trail",
           "snaking cream yarn thread",
           "cozy loose knitting thread"
+        ]
+      },
+      "pastelRibbons": {
+        "e": [
+          "pastel color ribbons rolling",
+          "rolling pastel ribbons",
+          "candy pastel ribbon wave",
+          "pastel wavy light ribbons"
+        ],
+        "c": [
+          "multicolor pastel ribbons",
+          "pink blue yellow ribbons",
+          "pastel gradient ribbon trail",
+          "soft rainbow rolling strands"
         ]
       }
     },

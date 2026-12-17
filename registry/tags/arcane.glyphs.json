@@ -2,7 +2,7 @@
   "v": 1,
   "id": "arcane.glyphs",
   "src": {
-    "effects/arcane/glyphs.ts": "4b292698d29d6894a92afba512eafdd014d83c89f583fbd9b3f6187d5c19c53c"
+    "effects/arcane/glyphs.ts": "9f031c8303e8afe1e7e5565ebbc1292dee40bad80c7d1d41501089ffe3fcc315"
   },
   "kind": "drops",
   "kind2": null,
@@ -119,6 +119,30 @@
           "splattered liquid drips",
           "many rapid paint runs",
           "watery brush leak"
+        ]
+      },
+      "dustDrop": {
+        "e": [
+          "stretching dust drop falling slowly",
+          "slow falling dust drop",
+          "matte dust bead stretching"
+        ],
+        "c": [
+          "hanging dust droplet falling",
+          "dusty lint drop tail",
+          "soft powder drop falling"
+        ]
+      },
+      "inkTail": {
+        "e": [
+          "stretching ink tail breaking off",
+          "ink drop tail snapping off",
+          "stretching dark ink strand"
+        ],
+        "c": [
+          "wet ink tendril detaching",
+          "indigo ink drip breaking",
+          "ink blot tail pulling off"
         ]
       }
     },

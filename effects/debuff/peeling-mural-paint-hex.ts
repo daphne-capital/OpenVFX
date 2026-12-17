@@ -339,6 +339,8 @@ export default defineEffect({
   id: 'debuff.peeling-mural-paint-hex',
   title: 'Peeling Mural Paint Hex',
   category: 'debuff',
+  kind: 'peel',
+  objects: ['panel'],
   source: 'peeling-mural-paint-hex/sallowmere-lime-curl-edge',
   use: 'A quiet decay curse: a painted mural panel cracks at its corner and peels back into a tight shadow-casting curl over pale lime plaster, shedding paint flakes and chalk dust until the hex is cleared.',
   find: {
@@ -413,6 +415,13 @@ export default defineEffect({
       about: 'Dramatic cursed-shrine blister: oversized crimson vermilion mural peeling rapidly in wide scrolls with heavy paint flakes.',
       colors: ['#d93848', '#f2e4d5', '#ff9e64'],
       params: { panelSize: 1.65, hexRadius: 1.65, edgeWidth: 1.55, liftRate: 3, flakes: 26, limeDust: 26 },
+    },
+    bareSteel: {
+      about: 'Red enamel curls back to expose bare steel as chips of paint fall from the torn edge.',
+      colors: ['#cd3718', '#9aafc1', '#e2eff7'],
+      glow: 0,
+      params: { panelSize: 1.55, curlTightness: 1.5, edgeWidth: 0.65, peelDepth: 1.22, flakes: 11, limeDust: 0 },
+      parts: { hexRing: { off: true }, light: { off: true }, curlArc: { off: true }, flakes: { size: 1.15 } },
     },
   },
   build(fx) {

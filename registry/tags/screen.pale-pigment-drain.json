@@ -2,7 +2,7 @@
   "v": 1,
   "id": "screen.pale-pigment-drain",
   "src": {
-    "effects/screen/pale-pigment-drain.ts": "88ff46b45f0a5440abd31d02724b90a2cba402e02da14445a04907b7301a9692"
+    "effects/screen/pale-pigment-drain.ts": "4421301465b4c0ba19e5589facd1f05ed15842235366149f3c98a1019dc26f27"
   },
   "kind": "wash",
   "kind2": null,
@@ -94,6 +94,20 @@
           "bright white blue screen tint",
           "electric blue screen flash",
           "storm flash blue fade"
+        ]
+      },
+      "stormWipe": {
+        "e": [
+          "stormy grey map wipe",
+          "stormy gray map wipe",
+          "storm front sweep transition",
+          "grey weather front wipe"
+        ],
+        "c": [
+          "overcast grey screen wipe",
+          "storm cloud transition wipe",
+          "dark grey downward wipe",
+          "weather map sweep band"
         ]
       }
     },

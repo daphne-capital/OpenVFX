@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.eye-drop-droplet-sparkle",
   "src": {
-    "effects/water/eye-drop-droplet-sparkle.ts": "ff30bdb709cfbd4391ceb3c5e83ee33e870ee430d9e9cc00990fe481bbbeb23c"
+    "effects/water/eye-drop-droplet-sparkle.ts": "0f3b7e6d6450218280a600a7c7139f6e4fab5d211c0bc26400ef888291ced759"
   },
   "kind": "drops",
   "kind2": "glints",
@@ -155,6 +155,18 @@
           "wet stone moss droplet",
           "green tinted water bead",
           "humid cave moss drip"
+        ]
+      },
+      "leafDrop": {
+        "e": [
+          "water drop falling off leaf",
+          "dewdrop sliding off green leaf",
+          "leaf tip water drip"
+        ],
+        "c": [
+          "raindrop falling from leaf",
+          "green leaf dew bead",
+          "morning dew leaf drop"
         ]
       }
     },
