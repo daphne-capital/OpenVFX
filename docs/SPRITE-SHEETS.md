@@ -4,7 +4,8 @@
 a TexturePacker "JSON Hash" atlas file, and a sheet JSON with the pivot, the scale, the frame timing, the loop
 sections, the blend and the events. `tools/bake-check.mjs` checks every sheet against the live render and plays it
 in Phaser 4.2.1 and Phaser 3.90.0 to prove that it looks the same there. `examples/sprite-sheet/` is a minimal
-Phaser page that plays baked sheets.
+Phaser page that plays baked sheets. There are also example players for [Godot 4](../examples/sprite-sheet-godot/)
+and [Unity](../examples/sprite-sheet-unity/), both untested in their engines.
 
 A sheet is a recording. It plays one seed, one intensity, one set of params and one theme. The live player varies
 each play, follows a moving target and draws whole-screen layers. A sheet does none of that.
@@ -38,6 +39,7 @@ node tools/bake.mjs --combo-file strike-blast.json
 | `--picture kind=file.png` | none | the game's own picture in place of a particle kind's mark, or `parts.name=file.png` of a part's. See Pictures. |
 | `--combo '<json>'`, `--combo-file`, `--name` | none | bake a combo (several effects under one name) as one sheet, in place of effect ids. See Combos. |
 | `--out` | `.preview/sheets/` | output folder (git-ignored) |
+| `--lights` | off | record the core's active point lights in `frames[].lights` for the game to draw. See [Light curve](#light-curve). |
 | `--software` | off | software WebGL, for machines with no GPU |
 
 The cell always holds the effect's declared square plus the margin, so nothing is trimmed and the pivot never
@@ -77,6 +79,7 @@ A full neon bake of the 12 effects (`node tools/bake.mjs --all`) took 15.4 s her
 | `fps`, `stepped` | the bake rate; `stepped` is true for themes that hold each drawing (toon, pixel) |
 | `frameCount`, `columns`, `rows`, `cell`, `padding` | the grid. Cells are uniform and padded, and nothing is trimmed. |
 | `frames[]` | `name` (`<id>/0000`, or `<combo name>/0000`), `page`, `x`, `y`, `section`, `t` (the effect age drawn), `start`, `duration` (seconds), `grid`, `held` (how many identical frames were merged into this one) |
+| `frames[].lights` | only with `--lights`: an array of active point lights, empty when no lights are on |
 | `sections` | `once`, or `intro`, `loop`, `outro`: `from`, `count`, `start`, `duration`, `repeat` |
 | `length`, `stopAt`, `loop` | sheet length; for looping effects, when stop is called, and `loop.period`, `loop.resampled`, `loop.periodic`, `loop.plan` (why the loop starts where it does), and `loop.repeats` when the loop repeats inside itself (see Loops that repeat inside themselves) |
 | `pivot` | the effect's origin in the cell: `x`, `y` in pixels from the cell's top-left, and `u`, `v` from 0 to 1 |
@@ -115,6 +118,32 @@ Phaser's `this.load.atlas(key, png, atlasJson)` reads them directly.
   every layer drawn repeats sooner than the period, the loop is several identical runs. The bake measures this on
   the drawn frames, records the length of a run as `loop.repeats`, and says so in `notes`; the loop-variety check
   reports a warning.
+
+### Light curve
+
+```
+node tools/bake.mjs lightning.strike explosion.blast portal.swirl --lights
+```
+
+With `--lights`, each frame includes the lights the core computed at the same instant as the pixels. For example,
+a frame might contain this field:
+
+```json
+{"lights":[{"x":0,"y":-12,"z":0,"r":0.25,"g":0.85,"b":1,"radius":84,"intensity":2.4}]}
+```
+
+- `x`, `y`, `z` are offsets from the **pivot**, not the corner of the atlas. Positions and `radius` are in cell
+  pixels, right and down positive. The 2D bake has `z` zero. In a y-up world use `(x, -y, z) / pixelsPerUnit`
+  and `radius / pixelsPerUnit`, then apply the sprite's transform. A light can reach past the edge of the cell.
+- `r`, `g`, `b` are the core's screen colour channels from 0 to 1. `intensity` is brightness, not alpha: 1 is
+  torch-like, 3 is a blast, and larger values are possible. Adjust the gain for your engine's lighting model.
+  Colour, scale, fades, part settings and the style's `light` multiplier are already applied.
+- Replace the active lights when the frame changes. `[]` means turn them all off. The list may change length;
+  indices are not persistent light IDs. Without the flag there is no `lights` field. The PNGs do not light the
+  scene, so `omitted` still lists the light declarations. Do not apply their gain a second time.
+- A hold merges frames only when their lights also match. A one-off light can extend the intro. Use the full
+  `sections.loop` for playback: `loop.repeats` describes repeated **pixels**, not necessarily repeated lights.
+  The filenames are unchanged. Use a different `--out` to keep both bakes.
 
 ### What is not bakeable
 
@@ -451,8 +480,21 @@ this.add.sprite(x, y, 'strike')
 
 ## Unity and Godot: UNTESTED
 
-None of this has been run. No Unity or Godot import was attempted. These notes follow from the format and the blend
-math, and are untested in either engine:
+Two dependency-free examples read the sheet JSON and PNG atlas pages. Neither has been run in its engine.
+The sheet already has each atlas rectangle (`page`, `x`, `y`, `cell`), so the players do not need the duplicate
+TexturePacker JSON. Both keep each frame's duration, send events once per play at their sheet times, and drive
+one light from the brightest active sample. Listen before starting playback to catch events at time zero.
+
+- [Godot 4 scene script and setup](../examples/sprite-sheet-godot/README.md): a `Node2D` creates an
+  `AnimatedSprite2D` from the premultiplied pages and a `PointLight2D`. Connect `sheet_event` and `finished`.
+- [Unity component and setup](../examples/sprite-sheet-unity/README.md): `OpenVfxSheet` uses `SpriteRenderer`
+  with the straight-alpha pages and an optional child point `Light`. Subscribe to `SheetEventFired` and `Finished`.
+
+For `loop`, `sustained` and `reactive` sheets, the examples play the intro once if present and repeat the loop.
+Call `release()` (Godot) or `Release()` (Unity) to finish the current pass and play the outro. Releasing in the
+intro finishes that section and goes directly to the outro. A one-shot needs no release.
+
+For manual import or an exact blend instead of Unity's straight-alpha example:
 
 - **Unity (untested).**
   - Import the premultiplied PNG as a Sprite (Multiple).
