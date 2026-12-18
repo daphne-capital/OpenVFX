@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "nature.dawn-dragonflies",
+  "src": {
+    "effects/nature/dawn-dragonflies.ts": "a8f929cb2c8109facb4c8b59f107b1de3e1fefe755e9d8b717de507f194b38d9"
+  },
+  "kind": "flock",
+  "kind2": "sky",
+  "objects": [
+    "sun"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "water"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:05.213Z",
+  "passes": 1,
+  "note": "Dragonflies rise in staggered formation above small reflected highlights.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "weather.time-stop-rain",
+  "src": {
+    "effects/weather/time-stop-rain.ts": "f57515d12f889f8f720b128087d745d130939882c0affa5eb4c945f9ae5b055b"
+  },
+  "kind": "drops",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather",
+      "water",
+      "arcane"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:05.388Z",
+  "passes": 1,
+  "note": "Layers of raindrops pause in midair, glint and resume falling.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

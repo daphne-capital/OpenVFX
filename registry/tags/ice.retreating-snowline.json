@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "ice.retreating-snowline",
+  "src": {
+    "effects/ice/retreating-snowline.ts": "465b94564525d88ced51011d99e2362ce1eb7f9def426ceec51cd034133b43f8"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [
+    "mountain"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "nature",
+      "weather"
+    ],
+    "c": [
+      "water"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:08.996Z",
+  "passes": 1,
+  "note": "Split: mountain is terrain; retreating snow, meltwater and glints remain.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

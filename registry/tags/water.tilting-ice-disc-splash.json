@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "water.tilting-ice-disc-splash",
+  "src": {
+    "effects/water/tilting-ice-disc-splash.ts": "aa01b8ce39cafe5a039df635dcac36def06282a2808d2f18168a8942b5313deb"
+  },
+  "kind": "liquid",
+  "kind2": "spray",
+  "objects": [
+    "disc"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "impact",
+      "ice"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:07.908Z",
+  "passes": 1,
+  "note": "Foamy sheets, spray, ice chips and expanding ripples remain.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

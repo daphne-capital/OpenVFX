@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "light.overhead-lamp",
+  "src": {
+    "effects/light/overhead-lamp.ts": "4a7921930e38a5102da84abfbc7641fe36ec90dae1f11c7f4c7008861bac333a"
+  },
+  "kind": "lightcast",
+  "kind2": "glow",
+  "objects": [
+    "shade"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "beam"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:09.081Z",
+  "passes": 1,
+  "note": "The bright source, bloom, beam and pool flicker twice together.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

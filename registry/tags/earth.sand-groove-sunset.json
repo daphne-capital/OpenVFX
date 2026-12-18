@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "earth.sand-groove-sunset",
+  "src": {
+    "effects/earth/sand-groove-sunset.ts": "9f5ba362be8fadf516873ee260478dfa1e1b22f6affc224b38e53a1795599d34"
+  },
+  "kind": "shadow",
+  "kind2": "wash",
+  "objects": [
+    "sun",
+    "sand"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "earth",
+      "shadow",
+      "light"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:09.797Z",
+  "passes": 1,
+  "note": "Split: sun and sand set scenery; crest and grain highlights dim.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

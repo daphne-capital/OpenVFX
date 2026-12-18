@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "tech.swinging-power-cables",
+  "src": {
+    "effects/tech/swinging-power-cables.ts": "7e8a3f8b9409b7d4385f705090e941320e61143f13ab6ecc7210009d0ec785ff"
+  },
+  "kind": "cord",
+  "kind2": "pathpulse",
+  "objects": [
+    "plugs"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech",
+      "energy"
+    ],
+    "c": [
+      "lightning"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:08.044Z",
+  "passes": 1,
+  "note": "Insulated cords still swing, carrying bright pulses and spraying sparks.",
+  "flags": [
+    "moving-matter:plugs"
+  ],
   "search": {
     "en": {
       "e": [

@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "transition.bookmark-portal",
+  "src": {
+    "effects/transition/bookmark-portal.ts": "b9419d78b591cf074b66850ae243a0c2c03ec029f55c99ecd5ef0eddd02b57d5"
+  },
+  "kind": "transition",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "transition",
+      "screen"
+    ],
+    "c": [
+      "portal"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:05.759Z",
+  "passes": 1,
+  "note": "The bookmark and unfolding pleats form the screen wipe itself.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

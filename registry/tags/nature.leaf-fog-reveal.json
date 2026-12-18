@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "nature.leaf-fog-reveal",
+  "src": {
+    "effects/nature/leaf-fog-reveal.ts": "2e354def2af341f3e29ddf767858ab9bb231d65ee1707aa6ff88ef4829ac4d99"
+  },
+  "kind": "fog",
+  "kind2": null,
+  "objects": [
+    "leaves"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "weather"
+    ],
+    "c": [
+      "spawn"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:08.285Z",
+  "passes": 1,
+  "note": "Low haze parts and lifts away in wisps.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

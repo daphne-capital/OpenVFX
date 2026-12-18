@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "ambient.flower-mist",
+  "src": {
+    "effects/ambient/flower-mist.ts": "63f7fb87e660be78e2816a0fd96893b6eb75466dc2226fa8c11a8ef92abcef06"
+  },
+  "kind": "fog",
+  "kind2": null,
+  "objects": [
+    "foliage",
+    "flowers"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "weather"
+    ],
+    "c": [
+      "spawn"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:08.326Z",
+  "passes": 1,
+  "note": "Mist lifts and dissolves into wisps among dew motes.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

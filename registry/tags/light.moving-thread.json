@@ -1,6 +1,32 @@
 {
   "v": 1,
   "id": "light.moving-thread",
+  "src": {
+    "effects/light/moving-thread.ts": "e379a67c0b99bb593bf320062776e9ae4d3dac6b575de6014a787016dadba5b9"
+  },
+  "kind": "cord",
+  "kind2": "pathpulse",
+  "objects": [
+    "clasps"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "energy"
+    ],
+    "c": [
+      "tech",
+      "beam"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:06.476Z",
+  "passes": 1,
+  "note": "A pulse travels along a swaying filament between luminous pins.",
+  "flags": [
+    "moving-matter:clasps"
+  ],
   "search": {
     "en": {
       "e": [

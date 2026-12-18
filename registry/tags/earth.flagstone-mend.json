@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "earth.flagstone-mend",
+  "src": {
+    "effects/earth/flagstone-mend.ts": "3bfc24fc8aab9834d98034932db9af34c5cceb5558cbd0639c26360557f1e778"
+  },
+  "kind": "debris",
+  "kind2": "branch",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": [
+      "heal",
+      "arcane"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:07.048Z",
+  "passes": 1,
+  "note": "Sliding stone fragments reassemble, closing the seam amid loose chips.",
+  "flags": []
+}

@@ -1,6 +1,32 @@
 {
   "v": 1,
   "id": "trail.skyship-wake",
+  "src": {
+    "effects/trail/skyship-wake.ts": "c7b90846d40b651ff4aeb04e12b27bf3cea6c17bd15478a80832793fa24c9815"
+  },
+  "kind": "trail",
+  "kind2": "motes",
+  "objects": [
+    "ship"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail",
+      "vehicle",
+      "light"
+    ],
+    "c": [
+      "dash"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:07.689Z",
+  "passes": 1,
+  "note": "Engine glow leads curved twin contrails, a bright filament and drifting dust.",
+  "flags": [
+    "moving-matter:ship"
+  ],
   "search": {
     "en": {
       "e": [

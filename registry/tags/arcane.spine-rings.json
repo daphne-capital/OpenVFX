@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "arcane.spine-rings",
+  "src": {
+    "effects/arcane/spine-rings.ts": "28a7d4fa9ee90e4d9ad3e7c1c18f25b0e3c8cef70a45dc6f337d8b2f56760ba7"
+  },
+  "kind": "pathpulse",
+  "kind2": "lamprow",
+  "objects": [
+    "blade"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane",
+      "energy",
+      "light"
+    ],
+    "c": [
+      "buff",
+      "charge"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:06.660Z",
+  "passes": 1,
+  "note": "Light travels up a channel and illuminates successive hoops.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

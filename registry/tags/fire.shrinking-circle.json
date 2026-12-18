@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "fire.shrinking-circle",
+  "src": {
+    "effects/fire/shrinking-circle.ts": "53f3d8ad068cc73dc5bdd7e377c94a793e21f868a8142075d252ddfe8cf479e9"
+  },
+  "kind": "rings",
+  "kind2": "flame",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": [
+      "arcane",
+      "status"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:09.440Z",
+  "passes": 1,
+  "note": "Flickering flames and embers close inward around a bright rim.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

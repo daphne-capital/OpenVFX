@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "vehicle.car-window-pop",
+  "src": {
+    "effects/vehicle/car-window-pop.ts": "415673b04475c61ca4b300ae0a9f35ea39eb041d67073eaad432f422c324d73d"
+  },
+  "kind": "debris",
+  "kind2": "spray",
+  "objects": [
+    "door",
+    "seal"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "vehicle",
+      "destruction",
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:06.142Z",
+  "passes": 1,
+  "note": "Split: door and seal stay mounted; ejected pane becomes tumbling debris.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

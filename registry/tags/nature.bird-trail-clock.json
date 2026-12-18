@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "nature.bird-trail-clock",
+  "src": {
+    "effects/nature/bird-trail-clock.ts": "a6f67abeacfa6dd83108e0892ded3b1f18115a6030aaf5b00ddcd14589657ba3"
+  },
+  "kind": "trace",
+  "kind2": "hud",
+  "objects": [
+    "birds"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail",
+      "arcane",
+      "ui"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:08.673Z",
+  "passes": 1,
+  "note": "Two flight paths draw a clock with hour marks and hands.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

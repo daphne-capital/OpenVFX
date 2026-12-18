@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "earth.mud-sinkhole",
+  "src": {
+    "effects/earth/mud-sinkhole.ts": "ed8f1583ab9393d8c6b1d90238d820fa8dfeef6ca7a1950e21b21d37b1ff3095"
+  },
+  "kind": "vortex",
+  "kind2": "bubbles",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth",
+      "liquid"
+    ],
+    "c": [
+      "nature",
+      "debuff"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:07.561Z",
+  "passes": 1,
+  "note": "Mud swirls into a vent as bubbles split and spray droplets.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

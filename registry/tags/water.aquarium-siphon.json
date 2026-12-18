@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "water.aquarium-siphon",
+  "src": {
+    "effects/water/aquarium-siphon.ts": "42c9986f42dff0ea75c78ff2b7c3f7e673f1df95f4ba8328d540f7db44dd194b"
+  },
+  "kind": "vortex",
+  "kind2": "bubbles",
+  "objects": [
+    "hose"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "liquid",
+      "pickup"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:04.763Z",
+  "passes": 1,
+  "note": "Flakes and bubbles spiral inward along broken helical currents.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

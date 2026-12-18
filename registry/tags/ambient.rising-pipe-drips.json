@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "ambient.rising-pipe-drips",
+  "src": {
+    "effects/ambient/rising-pipe-drips.ts": "fb94e7574ce59d36428a96268f675606f51cf2036a0b427e47cefdbdc2a45326"
+  },
+  "kind": "drops",
+  "kind2": "bubbles",
+  "objects": [
+    "pipe"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid",
+      "water"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:08.418Z",
+  "passes": 1,
+  "note": "Condensation beads, rising coolant drops and bubbles remain.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

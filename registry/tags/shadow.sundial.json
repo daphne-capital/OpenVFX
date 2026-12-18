@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "shadow.sundial",
+  "src": {
+    "effects/shadow/sundial.ts": "7f6a2dfcfed07fb552ea28d837070f7137dc098bdf872d9f58148f694160b6ea"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "plate",
+    "hours",
+    "fin"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:09.887Z",
+  "passes": 1,
+  "note": "A rotating shadow shortens at noon and lengthens toward dusk.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

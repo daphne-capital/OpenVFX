@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "water.drying-puddle",
+  "src": {
+    "effects/water/drying-puddle.ts": "797bd62d0c2fa8b501571d8d08eeb5fbb5f7d1b06effc01611b83075e16bd817"
+  },
+  "kind": "creep",
+  "kind2": "reflect",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "liquid"
+    ],
+    "c": [
+      "earth"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:07.758Z",
+  "passes": 1,
+  "note": "Water and reflections recede, exposing pale mineral tide marks.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

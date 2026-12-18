@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "ambient.metal-latch-flash",
+  "src": {
+    "effects/ambient/metal-latch-flash.ts": "2e45fcebaef750af11d52ae1e3469c6428db465ea51894cc5ae94880f2a6c110"
+  },
+  "kind": "glints",
+  "kind2": null,
+  "objects": [
+    "latch"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "impact"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:08.820Z",
+  "passes": 1,
+  "note": "A single bright glint flashes among smaller sparks and fades.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

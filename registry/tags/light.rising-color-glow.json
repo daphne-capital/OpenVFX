@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "light.rising-color-glow",
+  "src": {
+    "effects/light/rising-color-glow.ts": "b5476c266076d72472bbcf894341502b4556710b61e968644d0e6292a4bf9704"
+  },
+  "kind": "glow",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "aura",
+      "buff"
+    ],
+    "c": [
+      "holy",
+      "heal"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:05.690Z",
+  "passes": 1,
+  "note": "Soft overlapping pools of light rise with fine dust.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

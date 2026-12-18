@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "ambient.rod-pulse",
+  "src": {
+    "effects/ambient/rod-pulse.ts": "4da6719ab925a906723ed823e45f9f2a2c90fab55d0802a0b0c11f7110e0d052"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [
+    "target"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "pickup",
+      "ui",
+      "light"
+    ],
+    "c": [
+      "aura"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:07.724Z",
+  "passes": 1,
+  "note": "A faint selection ring pulses together with its reflection.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

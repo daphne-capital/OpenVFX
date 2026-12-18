@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "light.fading-warm-band",
+  "src": {
+    "effects/light/fading-warm-band.ts": "b8eb6e7d5736c89a2a804006ff27e8ea8205857977a51cbd7531216134bad04d"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "beam"
+    ],
+    "c": [
+      "reward"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:03.994Z",
+  "passes": 1,
+  "note": "A narrow luminous band shifts and fades into slivers.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

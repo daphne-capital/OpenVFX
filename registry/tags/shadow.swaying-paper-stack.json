@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "shadow.swaying-paper-stack",
+  "src": {
+    "effects/shadow/swaying-paper-stack.ts": "d0e25848400c3e8bd80a85cd296d949704b12bab016a9b5a226d21027af8c43e"
+  },
+  "kind": "shadow",
+  "kind2": "jolt",
+  "objects": [
+    "pages",
+    "letter"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "wind"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:04.518Z",
+  "passes": 1,
+  "note": "Split: sheets are props; thin edge shadows and projected shade sway.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "shadow.canvas-pour",
+  "src": {
+    "effects/shadow/canvas-pour.ts": "b33c98ae23d79be5fd5179e1bdafd009e584f0422f50c813d9933c133c604507"
+  },
+  "kind": "liquid",
+  "kind2": "creep",
+  "objects": [
+    "canvas"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "liquid"
+    ],
+    "c": [
+      "arcane"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:06.575Z",
+  "passes": 1,
+  "note": "A twisting dark stream spatters and spreads into a stain.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

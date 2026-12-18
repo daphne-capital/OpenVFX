@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "ambient.ink-streamer",
+  "src": {
+    "effects/ambient/ink-streamer.ts": "0bc47fbabd5f5a69e63923815bb5ac5676ad9d668157697b2861cdcadf71f1df"
+  },
+  "kind": "creep",
+  "kind2": "strips",
+  "objects": [
+    "streamer",
+    "hem"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid",
+      "wind"
+    ],
+    "c": [
+      "signature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:07.225Z",
+  "passes": 1,
+  "note": "Split: streamer and hem are fabric; waving ink lines bleed outward.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

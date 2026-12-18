@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "light.warm-palm-glow",
+  "src": {
+    "effects/light/warm-palm-glow.ts": "2f521551f01afc1c4f8001f5f935170a0002332b33b853b551d46a6336763cd3"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [
+    "hand"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "charge"
+    ],
+    "c": [
+      "holy",
+      "heal"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:03.841Z",
+  "passes": 1,
+  "note": "Warm radiance spreads with a sweeping glint.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

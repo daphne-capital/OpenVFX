@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "water.hull-reflections",
+  "src": {
+    "effects/water/hull-reflections.ts": "862cbe2ae349455cd259d9684b90877ed86784089d34c488bafe466ad3218e9b"
+  },
+  "kind": "lightcast",
+  "kind2": "reflect",
+  "objects": [
+    "hull"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "light"
+    ],
+    "c": [
+      "vehicle"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:07.244Z",
+  "passes": 1,
+  "note": "Rippling water casts moving bands of color above the waterline.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

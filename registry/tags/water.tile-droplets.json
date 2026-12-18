@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "water.tile-droplets",
+  "src": {
+    "effects/water/tile-droplets.ts": "360a1016ec3b2ef814072384d671bebd7b6806245decd7be7d9a9ecf3951da07"
+  },
+  "kind": "drops",
+  "kind2": "glints",
+  "objects": [
+    "surface"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "liquid"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:07.968Z",
+  "passes": 1,
+  "note": "Water beads catch intermittent glints without the tiled backing.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "ambient.checked-shin-folds",
+  "src": {
+    "effects/ambient/checked-shin-folds.ts": "2408fa88fb0ddaa19561c512fa29f71b59051f939672fdc4bf367cc9f4a5c623"
+  },
+  "kind": "deform",
+  "kind2": null,
+  "objects": [
+    "shins",
+    "cloth",
+    "hems"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": [
+      "footstep"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:07.324Z",
+  "passes": 1,
+  "note": "All folds belong to the trousers; removing legs and clothing leaves nothing.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "light.underwater-sunbeam",
+  "src": {
+    "effects/light/underwater-sunbeam.ts": "559c98e524091ca9039df5467b341d8d45d62668bc52c5180327521a339a2f9f"
+  },
+  "kind": "lightcast",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "beam",
+      "water"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:03.528Z",
+  "passes": 1,
+  "note": "Swaying shafts illuminate ripples, caustics and drifting plankton.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

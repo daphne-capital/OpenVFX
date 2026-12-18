@@ -1,6 +1,32 @@
 {
   "v": 1,
   "id": "light.bounce-dots",
+  "src": {
+    "effects/light/bounce-dots.ts": "fe77b626975878021af0f6ad735913c909ba2a0257549a88f31e6305c45cc7ad"
+  },
+  "kind": "spray",
+  "kind2": "rings",
+  "objects": [
+    "character"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "jump",
+      "spawn"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:06.026Z",
+  "passes": 1,
+  "note": "Fans of glowing dots scatter over landing rings and a shadow.",
+  "flags": [
+    "moving-matter:character"
+  ],
   "search": {
     "en": {
       "e": [

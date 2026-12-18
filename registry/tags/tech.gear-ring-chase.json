@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "tech.gear-ring-chase",
+  "src": {
+    "effects/tech/gear-ring-chase.ts": "a8b7461c39b6280dd0eb3c4434e6c00085836bc44a4d193b20f8f7b0f6bdd4ed"
+  },
+  "kind": "lamprow",
+  "kind2": "orbit",
+  "objects": [
+    "wheel"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech",
+      "light"
+    ],
+    "c": [
+      "energy"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:06.752Z",
+  "passes": 1,
+  "note": "Flashing rings and echoes chase each other around the axle.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

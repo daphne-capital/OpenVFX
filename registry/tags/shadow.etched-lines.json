@@ -1,6 +1,26 @@
 {
   "v": 1,
   "id": "shadow.etched-lines",
+  "src": {
+    "effects/shadow/etched-lines.ts": "085d5560abddc99258abb65f330b61d995e09d790cb183497039cde87726ca14"
+  },
+  "kind": "shadow",
+  "kind2": "trace",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:07.392Z",
+  "passes": 1,
+  "note": "Fine shadows trace engraved grooves alongside bright bevels and lips.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

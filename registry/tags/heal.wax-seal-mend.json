@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "heal.wax-seal-mend",
+  "src": {
+    "effects/heal/wax-seal-mend.ts": "8b7e39295b3422a525af1920d5b5cd0bb1f6c872888cf7c9e78c008d4eeca76c"
+  },
+  "kind": "rim",
+  "kind2": "sweep",
+  "objects": [
+    "wax"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "heal",
+      "light"
+    ],
+    "c": [
+      "arcane"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:07.374Z",
+  "passes": 1,
+  "note": "Heated seam closes and a highlight sweeps across the join.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

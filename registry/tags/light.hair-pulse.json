@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "light.hair-pulse",
+  "src": {
+    "effects/light/hair-pulse.ts": "32d64fa047cd5610622d88799fee64dcb3d098a9b1ec60df908b781908a827ee"
+  },
+  "kind": "pathpulse",
+  "kind2": "sweep",
+  "objects": [
+    "strands"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "energy",
+      "buff"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:06.700Z",
+  "passes": 1,
+  "note": "Bright crests and trailing bands follow parallel curling paths.",
+  "flags": [],
   "search": {
     "en": {
       "e": [
