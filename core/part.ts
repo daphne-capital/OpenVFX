@@ -2,6 +2,7 @@
 // place (Styling.parts), the game's own pictures in place of marks, how the layer is laid over the game's picture,
 // and the floor its particles bounce on, and how a flat theme thins a shape. The layers call these; effect files never do.
 import { at } from './curve.ts';
+import type { Sheet } from './flipbook.ts';
 import { PICTURE_MARK } from './frame.ts';
 import type { Place } from './frame.ts';
 import type { Layer, Run } from './layers.ts';
@@ -68,8 +69,8 @@ export function pictureAspect(p: Picture): number {
 }
 
 /** The shape number, the fourth mark input and the width over height a picture mark is drawn with. */
-export function pictureMark(pic: Picture): { shape: number; param: number; aspect: number } {
-  return { shape: PICTURE_MARK, param: pic.tint === true ? 1 : 0, aspect: pictureAspect(pic) };
+export function pictureMark(pic: Picture, sheet?: Sheet | null): { shape: number; param: number; aspect: number } {
+  return { shape: PICTURE_MARK, param: pic.tint === true ? 1 : 0, aspect: sheet ? pictureAspect(pic) * sheet.rows / sheet.columns : pictureAspect(pic) };
 }
 
 /** The turn that stands a mark placed at `pl` upright on screen (Picture.upright). */

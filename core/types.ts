@@ -379,6 +379,8 @@ export interface Pen {
   mark(m: {
     x: number; y: number; z?: number; size: number; sprite: Sprite; color: Role | Rgb;
     alpha?: number; rot?: number; aspect?: number; glow?: number; rand?: number;
+    /** For animated pictures: seconds since birth and lifetime. Defaults to the simulation clock and effect duration. */
+    age?: number; life?: number;
   }): void;
 }
 

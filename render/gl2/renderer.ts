@@ -9,6 +9,7 @@ import {
   ribbonFragment, ribbonVertex, screenToPlane, shapeFragment, textFragment, warpFragment, withDefine, LIGHT_FRAGMENTS, LIGHT_VERTEX,
 } from '../../core/glsl.ts';
 import type { ProgramUse, WarmReport } from '../../core/glsl.ts';
+import { SHEET_FLOATS, sheetUniforms } from '../../core/sheet-uniforms.ts';
 import type { Picture } from '../../core/types.ts';
 
 export type { WarmReport } from '../../core/glsl.ts';
@@ -478,6 +479,7 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
   let lightGain = 0;
   const clipValues = new Float32Array(12);
   const planeValues = new Float32Array(9);
+  const sheet = new Float32Array(SHEET_FLOATS);
   const uvValues = new Float32Array(4);
   /** With `isolate`: what unit 1 held before this draw first bound a mask there (undefined: untouched). */
   let savedUnit1: WebGLTexture | null | undefined;
@@ -986,6 +988,8 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
           gl.bindTexture(gl.TEXTURE_2D, picture.texture);
           pictureUv(item.tex, picture.size, uvValues);
           gl.uniform4fv(loc(p, 'uTexUv'), uvValues);
+          sheetUniforms(sheet, item.tex, frame.lights);
+          gl.uniform4fv(loc(p, 'uSheet[0]'), sheet);
         }
         gl.bindVertexArray(marksVao);
         gl.bindBuffer(gl.ARRAY_BUFFER, marksBuffer);

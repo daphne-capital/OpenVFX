@@ -14,6 +14,7 @@ import {
 import type { ProgramBlend, ProgramUse, WarmReport } from '../../core/glsl.ts';
 import { createWarmup } from './warm.ts';
 import type { WarmOn } from './warm.ts';
+import { SHEET_FLOATS, sheetUniforms } from '../../core/sheet-uniforms.ts';
 import type { Picture } from '../../core/types.ts';
 
 export type { WarmOn } from './warm.ts';
@@ -429,7 +430,7 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
     const x = newExtras();
     const tex = { value: null };
     const texUv: V4 = { value: new THREE.Vector4() };
-    const uniforms = { uStyle: look.style, uInk: look.ink, uFloor: floor, uPull: pull, uTex: tex, uTexUv: texUv, ...clipSet(x) };
+    const uniforms = { uStyle: look.style, uInk: look.ink, uFloor: floor, uPull: pull, uTex: tex, uTexUv: texUv, uSheet: { value: new Float32Array(SHEET_FLOATS) }, ...clipSet(x) };
     const mat = material(src.marksVs, src.marksFs, uniforms, depthTest);
     return { mesh: mesh(g.geometry, mat, look, null), cap: 64, data: g.data, buffer: g.buffer, floor, pull, look, x, tex, texUv };
   });
@@ -457,6 +458,7 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
     if (item.tex && picture) {
       pictureUv(item.tex, picture.size, uvValues);
       s.texUv.value.fromArray(uvValues);
+      sheetUniforms(s.mesh.material.uniforms.uSheet!.value, item.tex, frame.lights);
     }
     if (count > s.cap) {
       let cap = s.cap;

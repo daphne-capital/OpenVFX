@@ -1,6 +1,7 @@
 // Shader sources shared by both renderers. Written once in GLSL ES 3.00; the two renderers differ only in
 // a short header and in how the final colour is written, so the same effect looks the same in every host.
 import type { ClipArea } from './frame.ts';
+import { SHEET_FS } from './flipbook-glsl.ts';
 import type { Picture, ShapeDef } from './types.ts';
 
 export type Target = 'gl2' | 'three';
@@ -228,6 +229,7 @@ export function marksVertex(target: Target, depth = false): string {
   return `${header(target, 'vs', depth)}
 in vec4 a0; in vec4 a1; in vec4 a2; in vec4 a3; in vec4 a4;
 uniform vec4 uStyle; // x: art pixel size in device pixels (0 off), w: viewport height in device pixels
+out vec3 vSheetPos; flat out vec3 vSheetCenter;
 out vec2 vUV; flat out vec4 vColor; flat out vec4 vA; flat out vec4 vB; out vec3 vfxClipH;
 void main() {${CORNER}
   vUV = corner;
@@ -249,6 +251,7 @@ void main() {${CORNER}
     if (pv > 1e-4 && pv < need) V *= need / pv;
   }
   vec3 world = a0.xyz + U * corner.x + V * corner.y;
+  vSheetPos = world; vSheetCenter = a0.xyz;
   gl_Position = VFX_VIEWPROJ * vec4(world, 1.0);
   vfxClipH = vec3(world.xy, 1.0);
   VFX_PULL(world, min(length(U), length(V)))
@@ -261,6 +264,7 @@ in vec2 vUV; flat in vec4 vColor; flat in vec4 vA; flat in vec4 vB;
 ${COMMON_FS}
 uniform sampler2D uTex; // picture marks: the item's picture, uploaded premultiplied
 uniform vec4 uTexUv;    // its region: uv of the top left corner, then width and height
+${SHEET_FS}
 const float R = 0.86;
 float sdMark(int s, vec2 p, float k, float rnd) {
   vec2 q = abs(p);
@@ -305,7 +309,7 @@ void main() {
   if (shape == 12) {
     // A picture of the game's own (PICTURE_MARK in core/frame.ts), filling the quad, top row at the mark's up side.
     // Sampled premultiplied so its edges filter cleanly, then turned back into straight colour; float 11 tints it.
-    vec4 t = textureLod(uTex, uTexUv.xy + vec2(uv.x * 0.5 + 0.5, 0.5 - uv.y * 0.5) * uTexUv.zw, 0.0);
+    vec4 t = uSheet[0].x > 0.0 ? sheetPixel(uv, vA.y) : textureLod(uTex, uTexUv.xy + vec2(uv.x * 0.5 + 0.5, 0.5 - uv.y * 0.5) * uTexUv.zw, 0.0);
     rgb = t.a > 0.0 ? t.rgb / t.a : vec3(0.0);
     if (vA.z > 0.5) rgb *= vColor.rgb;
     a = t.a;

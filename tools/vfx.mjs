@@ -29,7 +29,7 @@ export const HELP = `OpenVFX: ready-made game effects, copied into your game as 
                                                         --size, --backdrop, --ambient, --quality and --theme
                                                         can refine the profile; flags override JSON
   node vfx.mjs info <id> [--json]                       parameters, events, timing and a snippet
-  node vfx.mjs add <id>... [--to <dir>] [--host canvas] [--theme neon] [--events] [--elements] [--js] [--force]
+  node vfx.mjs add <id>... [--to <dir>] [--host canvas] [--theme neon] [--events] [--elements] [--js] [--force] [--sheet <preset.json>]
                                                         copy effects and the runtime they need into <dir>/vfx/
   node vfx.mjs list [--to <dir>] [--json]               what is installed
   node vfx.mjs verify [--to <dir>]                      re-check every file against vfx/vfx.lock.json
@@ -63,6 +63,7 @@ const DEVICE = /^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i;
  * backslashes, no device names. The files this tool generates itself can never come from a registry.
  */
 export function checkPath(p, { generated = false } = {}) {
+  if (generated && typeof p === 'string' && /^sheets\/(fireball|plume|puff|flame|wisp)\.png$/.test(p)) return p;
   const ok = typeof p === 'string' && p.length > 0 && p.length <= 200 && SAFE_PATH.test(p) && SAFE_EXT.test(p)
     && !p.split('/').some((s) => s === '.' || s === '..' || DEVICE.test(s));
   if (!ok) throw new Fail(`Refused an unsafe path from the registry: ${JSON.stringify(p)}`);
@@ -129,8 +130,9 @@ function findProfile(flags) {
 
 function parseArgs(argv, command) {
   const words = [];
-  const flags = { host: [], theme: [] };
+  const flags = { host: [], theme: [], sheet: [] };
   const valued = new Set(['to', 'from', 'host', 'theme', 'limit']);
+  if (command === 'add') valued.add('sheet');
   if (command === 'find') for (const key of ['profile', 'revision', ...Object.keys(PROFILE_FIELDS)]) valued.add(key);
   const switches = new Set(['json', 'events', 'elements', 'force', 'help', 'js', 'code']);
   for (let i = 0; i < argv.length; i += 1) {
@@ -148,7 +150,8 @@ function parseArgs(argv, command) {
     if (!valued.has(key)) throw new Fail(`Unknown option ${arg}. Run: node vfx.mjs help`, 2);
     const value = eq > 0 ? arg.slice(eq + 1) : argv[(i += 1)];
     if (value === undefined || value === '' || value.startsWith('--')) throw new Fail(`${arg} needs a value`, 2);
-    if (key === 'host' || key === 'theme') flags[key].push(...value.split(',').map((s) => s.trim()).filter(Boolean));
+    if (key === 'sheet') flags.sheet.push(value);
+    else if (key === 'host' || key === 'theme') flags[key].push(...value.split(',').map((s) => s.trim()).filter(Boolean));
     else flags[key] = value;
   }
   if (flags.limit !== undefined && !(Number.isInteger(Number(flags.limit)) && Number(flags.limit) > 0)) throw new Fail('--limit needs a whole number', 2);
@@ -1367,7 +1370,7 @@ function setsFor(sets, hosts, themes, extra) {
  * Install effects and runtime sets into <to>/vfx/. Plans every file first, fetches and checks every checksum,
  * and only then writes, so a bad download leaves the folder as it was.
  */
-async function install({ ids, to, from, hosts, themes, events, elements, force, js = false }) {
+async function install({ ids, to, from, hosts, themes, events, elements, force, js = false, sheets = [] }) {
   const target = resolve(to ?? '.');
   const vfxDir = join(target, 'vfx');
   const lock = readLock(vfxDir);
@@ -1396,6 +1399,19 @@ async function install({ ids, to, from, hosts, themes, events, elements, force, 
     plan.set(f.path, { ...f, from: from_ });
   };
   for (const n of setNames) for (const f of sets[n].files) want(f, n);
+  for (const path of sheets) {
+    const match = /(?:^|[\\/])(fireball|plume|puff|flame|wisp)\.json$/.exec(path);
+    if (!match) throw new Fail('--sheet needs a local simbake preset.json (fireball, plume, puff, flame or wisp)', 2);
+    const name = match[1];
+    for (const ext of ['json', 'png']) {
+      const file = name + '.' + ext;
+      const local = join(dirname(path), file);
+      if (!existsSync(local) || !statSync(local).isFile()) throw new Fail('Missing sheet file: ' + local);
+      const bytes = readFileSync(local);
+      if (ext === 'json' && JSON.parse(bytes).preset !== name) throw new Fail('Sheet preset mismatch: ' + local);
+      want({ path: 'sheets/' + file, local, bytes: bytes.length, sha256: sha256(bytes) }, 'simbake');
+    }
+  }
   const records = [];
   for (const entry of entries) {
     const record = await loadRecord(src, entry);
@@ -1453,10 +1469,10 @@ async function install({ ids, to, from, hosts, themes, events, elements, force, 
   }
 
   // Fetch and check everything before writing anything.
-  if (src.fresh) for (const f of plan.values()) src.fresh(f.path);
+  if (src.fresh) for (const f of plan.values()) if (!f.local) src.fresh(f.path);
   const data = new Map();
   for (const f of toFetch) {
-    const bytes = await src.file(f.path);
+    const bytes = f.local ? readFileSync(f.local) : await src.file(f.path);
     const source = f.source ?? f;
     if (bytes.length !== source.bytes || sha256(bytes) !== source.sha256) {
       throw new Fail(`Checksum mismatch for ${f.path} from ${src.label}: nothing was written. ${staleHint(src)}`);
@@ -1773,14 +1789,14 @@ export async function main(argv, out = console.log) {
         if (!lock) throw new Fail(`Nothing installed in ${resolve(flags.to ?? '.')}`, 2);
         ids = Object.keys(lock.effects);
         source ??= isUrl(lock.registry?.source ?? '') ? lock.registry.source : undefined;
-      } else if (ids.length === 0 && flags.host.length === 0 && flags.theme.length === 0 && !flags.events && !flags.elements) {
+      } else if (ids.length === 0 && flags.host.length === 0 && flags.theme.length === 0 && flags.sheet.length === 0 && !flags.events && !flags.elements) {
         throw new Fail('Give at least one effect id: node vfx.mjs add impact.hit-spark --to .', 2);
       }
       for (const id of ids) if (!ID.test(id)) {
         const index = await loadIndex(openSource(source));
         entryOf(index, id);
       }
-      const r = await install({ ids, to: flags.to, from: source, hosts: flags.host, themes: flags.theme, events: flags.events, elements: flags.elements, force: flags.force, js: flags.js === true });
+      const r = await install({ ids, to: flags.to, from: source, hosts: flags.host, themes: flags.theme, sheets: flags.sheet, events: flags.events, elements: flags.elements, force: flags.force, js: flags.js === true });
       const lines = [
         `Installed into ${r.vfxDir} from ${r.source} (registry ${r.index.version}, revision ${r.index.revision}).`,
         `Effects: ${r.effects.join(', ') || 'none'}`,

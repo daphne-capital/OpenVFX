@@ -18,6 +18,18 @@ export interface Picture {
   tint?: boolean;
   /** Keep it upright on screen in place of turning it the way the particle it replaces turns. Default false. */
   upright?: boolean;
+  /** Top-left, row-major cells inside region (or the whole image). Applies to marks, not clip masks. */
+  grid?: { columns: number; rows: number };
+  /** Number of occupied cells, default all. */
+  frames?: number;
+  /** Default 'life': play once across each particle's life. A number advances on its age in seconds. */
+  fps?: number | 'life';
+  /** Wrap into frame zero instead of holding the last frame. */
+  loop?: boolean;
+  /** Offset playback by a stable random cell per particle. */
+  randomStart?: boolean;
+  /** Decode a simbake sheet (density, heat, overhead light, density) instead of ordinary colour. */
+  matter?: boolean;
 }
 
 /** How what is drawn is laid over the game's picture. Left out, the theme's own mix of plain and added light is used. */

@@ -1,5 +1,7 @@
 // The sim layer: the escape hatch for effects that need real stepped particles. It runs at a fixed step and is
 // replayed from zero on a seek, so stepping and seeking still draw the same picture.
+import { sheetOf, sheetTime } from './flipbook.ts';
+import type { Sheet } from './flipbook.ts';
 import { ParticleSlots } from './budget.ts';
 import { clamp01 } from './curve.ts';
 import type { Place } from './frame.ts';
@@ -7,7 +9,7 @@ import type { Layer, Run } from './layers.ts';
 import { addOf, markShape, pictureMark, pictureOf, placed, SPRITE_SHAPES, uprightRot } from './part.ts';
 import type { Mods } from './part.ts';
 import { hash, Rng } from './rng.ts';
-import type { Look, Pen, SimIo, SimSpec, Vec2 } from './types.ts';
+import type { Look, Pen, Picture, SimIo, SimSpec, Vec2 } from './types.ts';
 
 const SIM_STEP = 1 / 60;
 /**
@@ -68,7 +70,7 @@ function release(env: number, solid: number): void {
   REL.s = flat ? env ** (solid * 0.5) : 1;
 }
 
-export function simLayer<S>(spec: SimSpec<S>, look: Look, index: number, density: number, mods: Mods): Layer {
+export function simLayer<S>(spec: SimSpec<S>, look: Look, index: number, density: number, mods: Mods, duration = 1): Layer {
   const start = spec.at ?? 0;
   const ground = spec.space === 'ground';
   const mem: SimMem = { state: null, steps: 0, seed: -1, stopSeen: Infinity, rng: new Rng(1) };
@@ -90,6 +92,8 @@ export function simLayer<S>(spec: SimSpec<S>, look: Look, index: number, density
   const particles = new ParticleSlots(Infinity, start + mods.delay);
   let first = 0;
   let fraction = 0;
+  const sheets = new Map<Picture, Sheet>();
+  let elapsed = 0;
   const pen: Pen = {
     mark(m) {
       if (!current || !place) return;
@@ -104,14 +108,18 @@ export function simLayer<S>(spec: SimSpec<S>, look: Look, index: number, density
       if (pic) {
         // One of the game's own pictures in place of the mark: drawn plain unless the game asked for added light.
         // The colour is sent as ever; a renderer multiplies the picture by it only when the picture asks (tint).
-        const as = pictureMark(pic);
+        const sheet = sheets.get(pic) ?? sheetOf(pic, look);
+        if (sheet && !sheets.has(pic)) sheets.set(pic, sheet);
+        const as = pictureMark(pic, sheet);
+        const age = m.age ?? elapsed;
+        const edge = sheet ? sheetTime(sheet, age, clamp01(age / (m.life || duration)), m.rand ?? 0) : look.edge;
         const tint = typeof m.color === 'string' ? look.rgb[m.color] : m.color;
         const before = frame.tex;
-        frame.tex = pic;
+        frame.tex = sheet ?? pic;
         release(current.env, look.solid);
         frame.mark(place, m.x, m.y, m.z ?? 0, m.size * look.chunk * mods.size * REL.s, as.aspect,
           pic.upright === true ? uprightRot(place, current.view) : (m.rot ?? 0), as.shape, tint[0], tint[1], tint[2],
-          (m.alpha ?? 1) * REL.a * current.opacity * mods.opacity, look.edge, as.param, addOf(look, 0), 0, m.rand ?? 0, 0);
+          (m.alpha ?? 1) * REL.a * current.opacity * mods.opacity, edge, as.param, addOf(look, 0), 0, m.rand ?? 0, 0);
         frame.tex = before;
         return;
       }
@@ -182,6 +190,7 @@ export function simLayer<S>(spec: SimSpec<S>, look: Look, index: number, density
       place = placed(run, ground, false, mods);
       first = run.frame.markCount;
       fraction = 1 - particles.level;
+      elapsed = lt;
       spec.draw(state, pen, lt, io);
       current = null;
     },
