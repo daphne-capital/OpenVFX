@@ -29,5 +29,79 @@
   "fixes": [
     "bare n -> c: little-left"
   ],
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "gift pouch reveals diamond",
+        "wobbling loot bag opens",
+        "cloth gift unwrapping",
+        "ribbon unties around jewel",
+        "gem pops from bundle",
+        "shaking parcel unfolds"
+      ],
+      "c": [
+        "opening a tied bag",
+        "mystery pouch reveal",
+        "bow coming undone",
+        "present unwrap animation",
+        "rocking gift bag",
+        "diamond prize reveal",
+        "fabric spreading open",
+        "jewel rising from cloth",
+        "sparkling gem reward",
+        "untie loot sack"
+      ],
+      "l": [
+        "surprise drop",
+        "daily gift",
+        "treasure opening",
+        "reward claim",
+        "premium currency pickup",
+        "festive present"
+      ]
+    },
+    "zh": {
+      "e": [
+        "包袱抖开露出宝石",
+        "解开蝴蝶结掉出钻石"
+      ],
+      "c": [
+        "礼包展开",
+        "神秘福袋开启"
+      ]
+    },
+    "variants": {
+      "velvet": {
+        "e": [
+          "slow plum gift unwrap"
+        ],
+        "c": [
+          "gold bow prize",
+          "purple velvet jewel pouch"
+        ]
+      },
+      "pocket": {
+        "e": [
+          "tiny green pouch opening"
+        ],
+        "c": [
+          "quick little loot bag",
+          "common drop unwrap"
+        ]
+      },
+      "festival": {
+        "e": [
+          "red gift bursts open"
+        ],
+        "c": [
+          "sparkling festive parcel",
+          "wildly shaking present"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T16:33:21.161Z",
+    "src": "79c8762a4920d7586a36b83ab040e782b69be608b52fb931445724c923bcbccc"
+  }
 }

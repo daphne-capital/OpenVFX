@@ -21,5 +21,79 @@
   "at": "2026-12-18T16:00:53.747Z",
   "passes": 1,
   "note": "Clock hands advance as each struck index flares and echoes outward.",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "clock flashes each hour",
+        "hour marker starburst",
+        "clock rim spark on hour",
+        "fast clock with hourly pulse",
+        "hour hand flare loop",
+        "clock strikes with light"
+      ],
+      "c": [
+        "spinning clock hands",
+        "glint on clock edge",
+        "pulsing analog clock",
+        "accelerated game time",
+        "watch face sparkle",
+        "clock tick ripple",
+        "rotating hour and minute hands",
+        "round clock halo",
+        "passing hours animation",
+        "flashing hour marks"
+      ],
+      "l": [
+        "time flies",
+        "day cycle timer",
+        "waiting screen",
+        "schedule reminder",
+        "time progression",
+        "clockwork hud"
+      ]
+    },
+    "zh": {
+      "e": [
+        "时钟整点闪光",
+        "钟面每小时亮起光圈"
+      ],
+      "c": [
+        "指针飞转",
+        "时间快进动画"
+      ]
+    },
+    "variants": {
+      "midnight": {
+        "e": [
+          "blue midnight clock silver flare"
+        ],
+        "c": [
+          "slow night clock",
+          "lingering silver hour glint"
+        ]
+      },
+      "pocketWatch": {
+        "e": [
+          "brass pocket watch glint"
+        ],
+        "c": [
+          "thick rimmed miniature clock",
+          "short watch flash"
+        ]
+      },
+      "sundial": {
+        "e": [
+          "daylight clock with radiating spokes"
+        ],
+        "c": [
+          "open sun timer",
+          "fan of hour rays"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T16:33:21.161Z",
+    "src": "d4f0c179869bb28db8668cfc053d84166beee73232a002b757bdaebb862cf244"
+  }
 }
