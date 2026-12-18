@@ -1,4 +1,4 @@
-import { defineEffect, ease, fade, fall, keys, ramp } from '../../core/index.ts';
+import { defineEffect, ease, fade, fall, keys, materialPaint, materialShape, ramp } from '../../core/index.ts';
 import type { Fx } from '../../core/index.ts';
 import { burst, disc, glow } from '../../shapes/basic.ts';
 import { novaBand, novaWake } from '../../shapes/nova.ts';
@@ -38,9 +38,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       at: 0.16,
       dur: flat ? 0.74 : 0.82,
       size: quad,
-      color: 'primary',
-      color2: 'secondary',
-      color3: 'secondary',
+      ...materialShape('lightning'),
       glow: soft ? 0.55 : 0.1,
       alpha: flat
         ? keys([0, 0], [0.1, 1], [0.94, 1], [1, 0])
@@ -118,9 +116,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
     dur: calm ? 0.64 : 0.4,
     size: quad,
     color: 'primary',
-    color2: calm ? 'primary' : 'core',
+    color2: calm ? 'primary' : 'accent',
     color3: 'secondary',
-    glow: soft ? (calm ? 0.3 : 0.96) : 0.25,
+    glow: soft ? (calm ? 0.3 : 0.68) : 0.25,
     alpha: flat
       ? 1
       : calm
@@ -131,7 +129,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       width: keys([0, peakBand * 0.58], [0.22, peakBand], [0.68, peakBand * 0.84], [0.94, 0], [1, 0]),
       spikes,
       jagged,
-      bloom: soft ? (calm ? 0.5 : 1.25) : 0,
+      bloom: soft ? (calm ? 0.5 : 0.78) : 0,
       crest: calm ? 0.25 : keys([0, 1.45], [0.55, 1.25], [1, 0.45]),
       phase,
     },
@@ -156,7 +154,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       rot: 'velocity',
       sizeOver: keys([0, 0.45], [0.2, 1.1], [0.7, 0.8], [1, 0]),
       alphaOver: fade(0.05, 0.3),
-      color: ['core', 'primary', 'secondary'],
+      color: materialPaint('lightning'),
       glow: 0.88,
     });
   }
@@ -177,10 +175,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
       speed: calm ? [2.4 * scaleR, 4.4 * scaleR] : [4.8 * scaleR, 8.6 * scaleR],
       drag: 4.8,
       size: [0.065, 0.11],
-      aspect: [2.2, 3.8],
+      aspect: [1.6, 2.7], rot: 'velocity', velocityStretch: { amount: 0.25, max: 2.6 },
       sizeOver: keys([0, 0.5], [0.18, 1], [0.72, 0.72], [1, 0]),
       alphaOver: fade(0.05, 0.32),
-      color: ['core', 'primary', 'secondary'],
+      material: 'embers', color: ['core', 'accent', 'primary', 'primary', 'secondary'],
       glow: 1,
     });
 
@@ -203,7 +201,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       aspect: [1.8, 3.0],
       sizeOver: keys([0, 0.55], [0.2, 1], [0.75, 0.7], [1, 0]),
       alphaOver: fade(0.05, 0.3),
-      color: ['core', 'primary', 'secondary'],
+      material: 'embers', color: ['core', 'accent', 'primary', 'primary', 'secondary'],
       glow: 1,
     });
 
@@ -226,7 +224,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       size: [0.065, 0.11],
       sizeOver: keys([0, 0.4], [0.2, 1], [0.75, 0.72], [1, 0]),
       alphaOver: fade(0.08, 0.32),
-      color: ['primary', 'secondary'],
+      material: 'embers', color: ['core', 'accent', 'primary', 'primary', 'secondary'],
       glow: 1,
     });
   }
