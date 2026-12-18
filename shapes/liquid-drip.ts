@@ -77,7 +77,8 @@ vec4 shape(vec2 uv) {
 
   // Glossy liquid shading: deeper c2 near lower rim, vibrant c0 body, bright curved c1 specular glint on upper-left.
   float shade = clamp((uv.y - (bulbY - bulbR * elong)) / max(2.0 * bulbR * elong, 0.1), 0.0, 1.0);
-  vec3 col = mix(c2, c0, 0.35 + 0.65 * shade);
+  vec3 col = mix(c2, c0, smoothstep(0.08, 0.56, shade));
+  col = mix(col, c1, 0.75 * smoothstep(0.42, 0.82, shade));
 
   // Inner bright refraction glow near the bottom belly of the hanging drop.
   float bellyD = length((uv - vec2(0.04 * bulbR, bulbY - 0.30 * bulbR * elong)) / max(bulbR * 0.55, 0.03));
@@ -142,7 +143,8 @@ vec4 shape(vec2 uv) {
              : (S > 0.5 ? 1.0 - smoothstep(-uvPx, uvPx, d) : fillw(d, 0.35));
 
   float shade = clamp((uv.y - (cy - R * el * 0.7)) / max(R * el * 1.6, 0.1), 0.0, 1.0);
-  vec3 col = mix(c2, c0, 0.3 + 0.7 * shade);
+  vec3 col = mix(c2, c0, smoothstep(0.08, 0.56, shade));
+  col = mix(col, c1, 0.75 * smoothstep(0.42, 0.82, shade));
 
   // Specular highlight on upper-left of the falling belly.
   vec2 hp = (uv - vec2(-0.30 * R, cy + 0.12 * R * el)) / max(vec2(0.22, 0.38) * R * (0.75 + 0.25 * p_gloss), vec2(0.02));

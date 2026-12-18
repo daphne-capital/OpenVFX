@@ -81,7 +81,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     pos: [xJit, pendCenterY],
     size: pendHalf,
     color: 'primary',
-    color2: 'core',
+    color2: 'accent',
     color3: 'secondary',
     glow: soft ? 0.45 : 0.1,
     p: {
@@ -112,7 +112,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     pos: fallPos,
     size: (u) => (dropActive(u) > 0 ? dropHalf : 0),
     color: 'primary',
-    color2: 'core',
+    color2: 'accent',
     color3: 'secondary',
     glow: soft ? 0.55 : 0.12,
     p: {
@@ -213,6 +213,8 @@ export default defineEffect({
   id: 'liquid.drip',
   title: 'Dripping',
   category: 'liquid',
+  kind: 'drops',
+  objects: ['pendant'],
   use: 'Water, acid, honey or oil drips from a ceiling, pipe or stalactite: place it at the drip point above the floor and set height to the drop distance.',
   find: {
     en: ['drip', 'dripping', 'water drip', 'leaking pipe', 'stalactite', 'ceiling drop', 'liquid drop', 'cave drip'],
@@ -235,7 +237,7 @@ export default defineEffect({
     ripple: { default: 1.0, min: 0.4, max: 2.0, about: 'How wide the thin concentric ripple ring spreads across the floor line.' },
     swell: { default: 0.72, min: 0.45, max: 0.85, about: 'Share of each 1.33 s cycle spent swelling and stretching before the drop breaks off.' },
     viscosity: { default: 0.45, min: 0.1, max: 1.0, about: 'How long and thick the liquid neck stretches before snapping: 0.1 crisp water, 1.0 heavy honey or slime.' },
-    droplets: { default: 6, min: 0, max: 16, about: 'Number of tiny splash droplets arcing upward from the impact.' },
+    droplets: { default: 6, min: 0, max: 16, about: 'Number of tiny splash droplets arcing upward from the impact; 0 for none.' },
     gloss: { default: 1.0, min: 0.2, max: 1.8, about: 'Strength of the bright specular highlight on the liquid drop and splash.' },
   },
   variants: {
@@ -255,7 +257,7 @@ export default defineEffect({
     cave: {
       about: 'A tall cavern stalactite drip: a long fall down to a wide, delicate ripple ring with minimal splash.',
       colors: ['#63d4ff', '#1c6ca8', '#e6f9ff'],
-      params: { height: 3.4, dropSize: 0.85, splash: 0.55, ripple: 1.75, droplets: 3 },
+      params: { height: 3.4, dropSize: 1.4, splash: 0.55, ripple: 1.75, droplets: 3 },
     },
     honey: {
       about: 'Thick golden honey dripping slowly: large glossy amber drops with maximum stretch and tiny splash.',
