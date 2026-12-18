@@ -1,13 +1,11 @@
 import { defineEffect, ease } from '../../core/index.ts';
-import type { Fx, Rgb, Role } from '../../core/index.ts';
+import type { Fx } from '../../core/index.ts';
 import { flashBloom, flashEdge, flashWash } from '../../shapes/flash.ts';
 
 type Params = 'strength' | 'fadeTime' | 'role' | 'linger' | 'edge' | 'focus';
 
 // 0.30 s total: fits the 0.15 s flash plus 0.11 s faint lingering edge with a clean zero tail for stepped themes.
 const DURATION = 0.3;
-
-const lum = (c: Rgb): number => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 
 /**
  * Shared builder for normal and reduced-motion (`calm`: drops all `flash: true` full-screen luminance jumps and
@@ -20,10 +18,6 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const power = Math.min(0.96, strength * (0.8 + 0.2 * fx.intensity));
   const edgeDur = Math.min(DURATION - 0.02, fadeTime + linger);
 
-  // On light backdrops some themes darken `core` toward ink so small particles stay legible; keep a flash glare
-  // lighter than its primary edge instead of inverting into a dark centre blotch.
-  const hotRole: Role = lum(fx.look.rgb.core) >= lum(fx.look.rgb.primary) ? 'core' : 'primary';
-  const bloomOuter: Role = hotRole === 'core' ? 'primary' : 'secondary';
   // Keep the peripheral edge faint enough to stay below WCAG flash luminance thresholds both in reduced motion and
   // when the flash limiter drops the main flash layers.
   const onLight = fx.look.backdrop === 'light';
@@ -47,20 +41,20 @@ function make(fx: Fx<Params>, calm: boolean): void {
   } else {
     // 1. Instant full-screen wash: jumps to peak in one frame and eases out smoothly over `fadeTime`.
     // Marked `flash: true` so reduced motion and the safety limiter can drop it.
-    const deep = role > 1;
     // Brief peak hold keeps the first stepped drawing (12-15 fps) bright and punchy before a smooth ease-out.
-    const hold = fx.look.theme.fps > 0 ? 0.26 : 0.14;
+    const hold = fx.look.theme.fps > 0 ? 0.38 : 0.14;
     fx.post(flashWash, {
       name: 'wash',
       dur: fadeTime,
       flash: true,
-      color: deep ? 'primary' : hotRole,
-      color2: deep ? 'secondary' : bloomOuter,
+      color: 'core',
+      color2: 'primary',
+      color3: 'secondary',
       alpha: (u) => {
-        const fall = u <= hold ? 1 : (1 - (u - hold) / (1 - hold)) ** 1.35;
+        const fall = u <= hold ? 1 : (1 - (u - hold) / (1 - hold)) ** 1.1;
         return power * fall;
       },
-      p: { mix: deep ? role - 1 : role, tint: deep ? 0 : 0.22, seed },
+      p: { mix: role, tint: 0.55, seed },
     });
 
     // 2. Anchored radial glare from the impact/camera centre, fading briskly inside the main flash.
@@ -70,8 +64,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
         dur: fadeTime * 0.82,
         anchored: true,
         flash: true,
-        color: hotRole,
-        color2: bloomOuter,
+        color: 'core',
+        color2: 'primary',
         alpha: (u) => Math.min(0.92, power * focus * 1.1) * (1 - ease.out(u)),
         p: { radius: 0.78 + 0.45 * focus, seed: (seed + 0.37) % 1 },
       });
@@ -103,6 +97,8 @@ export default defineEffect({
   id: 'screen.flash',
   title: 'Screen flash',
   category: 'screen',
+  kind: 'transition',
+  objects: [],
   use: 'An instant full-screen flash for a heavy hit, close explosion or camera flash; jumps to peak in one frame and leaves a faint warm edge that lingers briefly.',
   find: {
     en: ['screen flash', 'flash', 'camera flash', 'white flash', 'impact flash', 'hit flash', 'explosion flash', 'blinding flash'],
@@ -115,7 +111,7 @@ export default defineEffect({
   elemental: true,
   params: {
     strength: { default: 0.82, min: 0.25, max: 0.96, about: 'Peak brightness and opacity of the full-screen flash wash.' },
-    fadeTime: { default: 0.16, min: 0.08, max: 0.21, about: 'Seconds the main full-screen flash takes to ease out from its peak.' },
+    fadeTime: { default: 0.18, min: 0.08, max: 0.21, about: 'Seconds the main full-screen flash takes to ease out from its peak.' },
     role: { default: 0, min: 0, max: 2, about: 'Colour role of the flash: 0 is the hot core/light role, 1 the main primary colour, 2 the deeper secondary colour.' },
     linger: { default: 0.1, min: 0.04, max: 0.13, about: 'Extra seconds the faint warm edge lingers after the main flash fades.' },
     edge: { default: 0.48, min: 0.12, max: 0.85, about: 'Strength and width of the lingering peripheral edge glow.' },
@@ -123,9 +119,9 @@ export default defineEffect({
   },
   variants: {
     camera: {
-      about: 'A crisp white-blue camera flash: high peak strength, quick 0.11 s snap fade and a sharp central glare.',
+      about: 'A crisp white-blue camera flash: high peak strength, quick 0.16 s snap fade and a sharp central glare.',
       colors: ['#e8f4ff', '#8ab8ff', '#ffffff'],
-      params: { strength: 0.94, fadeTime: 0.11, focus: 0.9, edge: 0.22 },
+      params: { strength: 0.94, fadeTime: 0.16, focus: 0.9, edge: 0.22 },
       pitch: 1.4,
     },
     explosion: {
@@ -144,7 +140,7 @@ export default defineEffect({
     },
     subtle: {
       about: 'A gentle low-glare feedback pulse: soft wash with no central bloom and no camera shake, for frequent hits.',
-      params: { strength: 0.36, fadeTime: 0.1, edge: 0.3, focus: 0 },
+      params: { strength: 0.36, fadeTime: 0.18, edge: 0.3, focus: 0 },
       parts: { bloom: { off: true } },
       shake: 0,
       zoom: 0,
