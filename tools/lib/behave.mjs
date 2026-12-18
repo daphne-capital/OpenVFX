@@ -1,5 +1,6 @@
 // Behaviour checks that need no browser: the core turns an effect into plain frame data, so determinism, seeking,
 // bounds, endings, loop seams, reduced motion and cost are all measured here, in Node, in a few milliseconds.
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -45,24 +46,42 @@ const EXTENT_MAX_USED = 0.6;
 /** Seeds tried for bounds and cost. A trick that shows on one seed in eight is still caught. */
 const SEEDS = [1, 2, 3, 4, 5, 6, 7, 8];
 
-const CATALOG = join(import.meta.dirname, '..', '..', 'catalog', 'domains');
+const REPO = join(import.meta.dirname, '..', '..');
 const KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/**
+ * The text of a tracked file that a sparse checkout left out of this worktree (git marks it skip-worktree), read
+ * from the index; null for a file that is in the worktree, untracked, deleted, or outside a git checkout.
+ */
+function leftOutText(root, rel) {
+  const git = (args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26, windowsHide: true });
+  try {
+    return /^[Ss] /.test(git(['ls-files', '-v', '--', rel])) ? git(['show', `:${rel}`]) : null;
+  } catch {
+    return null;
+  }
+}
 
 /**
  * Why an effect's `source` does not name a catalogue idea ('<domain>/<idea id>', core/types.ts), or '' when it does
  * or is absent. Reads only the one domain file named; the strict form keeps the name from reaching any other path.
+ * A worktree whose sparse checkout leaves the catalogue out reads the file from the index instead: it is the same
+ * committed catalogue, only not written to that folder. A file that is simply absent still fails.
  */
-export function sourceProblem(source) {
+export function sourceProblem(source, root = REPO) {
   if (source === undefined) return '';
   const parts = typeof source === 'string' ? source.split('/') : [];
   const [domain = '', idea = ''] = parts;
   if (parts.length !== 2 || !KEBAB.test(domain) || !KEBAB.test(idea)) return `source "${String(source)}" is not '<domain>/<idea id>'`;
   let data;
   try {
-    data = JSON.parse(readFileSync(join(CATALOG, `${domain}.json`), 'utf8'));
+    data = JSON.parse(readFileSync(join(root, 'catalog', 'domains', `${domain}.json`), 'utf8'));
   } catch (error) {
     const missing = error instanceof Error && 'code' in error && error.code === 'ENOENT';
-    return missing ? `catalog/domains/${domain}.json does not exist` : `catalog/domains/${domain}.json cannot be read: ${error instanceof Error ? error.message : String(error)}`;
+    const kept = missing ? leftOutText(root, `catalog/domains/${domain}.json`) : null;
+    if (kept !== null) {
+      try { data = JSON.parse(kept); } catch (bad) { return `catalog/domains/${domain}.json cannot be read: ${bad instanceof Error ? bad.message : String(bad)}`; }
+    } else return missing ? `catalog/domains/${domain}.json does not exist` : `catalog/domains/${domain}.json cannot be read: ${error instanceof Error ? error.message : String(error)}`;
   }
   const families = Array.isArray(data?.families) ? data.families : [];
   const found = families.some((fam) => Array.isArray(fam?.ideas) && fam.ideas.some((i) => i?.id === idea));
