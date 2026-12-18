@@ -1,4 +1,5 @@
-import { bump, defineEffect, ease, fade, fall, keys, ramp } from '../../core/index.ts';
+import { bump, defineEffect, ease, fade, fall, keys, materialShape, ramp } from '../../core/index.ts';
+import { sparkStreaks } from '../../blocks/impact.ts';
 import type { Fx, Vec2 } from '../../core/index.ts';
 import { ring } from '../../shapes/basic.ts';
 import { chainBolt } from '../../shapes/chain-bolt.ts';
@@ -114,7 +115,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
     fx.shape(chainBolt, {
       name: 'bolts', at: tStart, dur, pos: mid, size: [quadW, quadH], rot: ang,
-      color: 'core', color2: 'primary', color3: 'secondary', glow: 0.92, alpha: alphaCurve,
+      ...materialShape('lightning'), glow: 0.92, alpha: alphaCurve,
       p: {
         halfLen,
         width: widthCurve,
@@ -142,13 +143,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
     if (flat) {
       fx.shape(solidRing, {
         name: 'rings', at: tHit, dur: hitDur, pos: b, size: ringR * 1.25,
-        color: 'primary', color2: 'core', glow: 0,
+        color: 'accent', color2: 'core', glow: 0,
         p: { radius: ramp(0.18, 0.86, ease.outCubic), width: ramp(0.22, 0) },
       });
     } else {
       fx.shape(ring, {
         name: 'rings', at: tHit, dur: hitDur, pos: b, size: ringR * 1.35,
-        color: 'primary', color2: 'core', glow: 0.9, alpha: fall(0.25, ease.out),
+        color: 'accent', color2: 'core', glow: 0.9, alpha: fall(0.25, ease.out),
         p: { radius: ramp(0.16, 0.84, ease.outCubic), width: ramp(0.15, 0.03, ease.out) },
       });
     }
@@ -160,13 +161,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
     fx.sprites({
       name: 'nodes', at: 0, sprite: 'glow', count: 1, life: 0.16, from: { shape: 'point', at: [0, 0] },
       speed: 0, size: 0.65 * k, sizeOver: ramp(0.75, 1.1, ease.out), alphaOver: ramp(0.85, 0, ease.out),
-      color: ['core', 'primary'], glow: 1,
+      color: ['core', 'accent'], glow: 1,
     });
   }
   fx.sprites({
     name: 'nodes', at: 0, sprite: 'flare', count: 1, life: 0.12, from: { shape: 'point', at: [0, 0] },
     speed: 0, size: 0.36 * k, sizeOver: keys([0, 0.6], [0.25, 1.15], [1, 0]), alphaOver: fall(0.4),
-    rot: fx.rand.angle(), spin: calm ? 0 : 4, color: ['core', 'primary'], glow: 0.95,
+    rot: fx.rand.angle(), spin: calm ? 0 : 4, color: ['core', 'accent'], glow: 0.95,
   });
 
   for (let i = 0; i < hops; i += 1) {
@@ -180,25 +181,23 @@ function make(fx: Fx<Params>, calm: boolean): void {
       fx.sprites({
         name: 'nodes', at: tHit, sprite: 'glow', count: 1, life: hitDur, from: { shape: 'point', at: b },
         speed: 0, size: (0.62 + 0.18 * falloff) * k, sizeOver: ramp(0.75, 1.1, ease.out),
-        alphaOver: ramp(0.78 * falloff, 0, ease.out), color: ['core', 'primary'], glow: 1,
+        alphaOver: ramp(0.78 * falloff, 0, ease.out), color: ['core', 'accent'], glow: 1,
       });
     }
     fx.sprites({
       name: 'nodes', at: tHit, sprite: 'flare', count: 1, life: 0.12, from: { shape: 'point', at: b },
       speed: 0, size: (0.28 + 0.12 * falloff) * k, sizeOver: keys([0, 0.55], [0.25, 1.15], [1, 0]), alphaOver: fall(0.4),
-      rot: fx.rand.angle(), spin: calm ? 0 : (i % 2 === 0 ? 4 : -4), color: ['core', 'primary'], glow: 0.95,
+      rot: fx.rand.angle(), spin: calm ? 0 : (i % 2 === 0 ? 4 : -4), color: ['core', 'accent'], glow: 0.95,
     });
 
     // Crisp sparks bursting outward at each struck point and arcing downward under real gravity.
     if (sparkCount > 0) {
       const spLifeMax = Math.min(0.28, Math.max(0.15, DURATION - tHit - 0.05));
-      const spLifeMin = spLifeMax * 0.55;
-      fx.sprites({
-        name: 'sparks', at: tHit, sprite: 'spark', count: Math.max(2, Math.round(sparkCount * falloff)) * k,
-        emit: 0.02, life: [spLifeMin, spLifeMax], from: { shape: 'disc', r: 0.08, at: b },
-        speed: calm ? [1.1, 2.2] : [2.5, 5.4], drag: 4.5, gravity: 8.5,
-        size: [0.048, 0.076], aspect: [2.4, 4.2], sizeOver: fall(0.3), alphaOver: fade(0.04, 0.3),
-        color: ['core', 'primary', 'secondary'], glow: 0.95,
+      const a = pts[i]!;
+      sparkStreaks(fx, '', {
+        at: tHit, duration: spLifeMax + 0.02, pos: b, count: Math.max(2, Math.round(sparkCount * falloff)),
+        dir: Math.atan2(b[1] - a[1], b[0] - a[0]), spread: 5.6,
+        speed: 6.5, gravity: 8.5, width: 0.065, material: 'lightning',
       });
     }
 
