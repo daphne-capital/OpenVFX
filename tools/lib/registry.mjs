@@ -11,6 +11,7 @@ import { shipped } from './simbake-presets.mjs';
 import { readRoles } from './role-record.mjs';
 import { prebuiltBase } from './prebuilt.mjs';
 import { qualityOf, readTags } from './records.mjs';
+import { readPhrases } from './i18n.mjs';
 import { searchFit } from './search-fit.mjs';
 import { stripComments } from './scan.mjs';
 import { BUILD_URL, variantPair } from '../vfx.mjs';
@@ -459,7 +460,10 @@ export async function collect() {
   }
   const elementNames = new Map(Object.entries(elementsMod).filter(([, v]) => ELEMENTS.includes(v)).map(([k, v]) => [v, k]));
   const aliases = aliasTable(effects.map((e) => e.def));
-  return { CATEGORIES, THEMES, ELEMENTS, EVENTS, BINDINGS, sets, effects, elementNames, kinds, aliases, fitWarnings };
+  const phraseWarnings = [];
+  const phrases = readPhrases(ROOT, effects.map((e) => e.record), aliases.table, phraseWarnings);
+  for (const { record } of effects) Object.assign(record.find, phrases.get(record.id));
+  return { CATEGORIES, THEMES, ELEMENTS, EVENTS, BINDINGS, sets, effects, elementNames, kinds, aliases, fitWarnings, phraseWarnings };
 }
 
 // ---------------------------------------------------------------- the generated files
@@ -513,7 +517,7 @@ export function kindsCoverage(data) {
 export function warningsOf(data) {
   const ids = new Set(data.effects.map((e) => e.record.id));
   const names = new Set(data.EVENTS.map((e) => e.name));
-  const out = [...(data.fitWarnings ?? [])];
+  const out = [...(data.fitWarnings ?? []), ...(data.phraseWarnings ?? [])];
   for (const [event, b] of Object.entries(data.BINDINGS)) {
     if (!names.has(event)) out.push(`events/bindings.ts binds "${event}", which is not in events/vocabulary.ts`);
     if (!ids.has(b.effect)) out.push(`events/bindings.ts binds "${event}" to "${b.effect}", which is not an effect`);
