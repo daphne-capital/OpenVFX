@@ -192,6 +192,7 @@ function renderHeader(rel, rootRel, basePath, currentSection, hasRegistry, lang,
       ${brand}
       <nav aria-label="Site navigation">
         ${links.join('\n        ')}
+        <label class="quality">${esc(ui.quality[0])} <select id="quality">${['auto', 'lite', 'balanced', 'high', 'best'].map((value, i) => `<option value="${value}">${esc(ui.quality[i + 1])}</option>`).join('')}</select><output id="quality-level"></output></label>
         ${langMenu}
       </nav>
     </div>
