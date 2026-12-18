@@ -6,26 +6,22 @@
   },
   "kind": "glyph",
   "kind2": "motes",
-  "objects": [
-    "paper"
-  ],
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "arcane"
+      "arcane",
+      "holy"
     ],
     "c": [
-      "holy",
       "shield"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T07:55:30.108Z",
-  "passes": 1,
-  "note": "Split: paper carries the marks; falling luminous seals and halos remain.",
-  "flags": [
-    "split-shape:paper:arcane-falling-talismans#paperWard"
-  ],
+  "at": "2026-12-18T10:21:08.147Z",
+  "passes": 2,
+  "note": "Stamped paper slips and halos form the falling spell itself.",
+  "flags": [],
   "search": {
     "en": {
       "e": [
