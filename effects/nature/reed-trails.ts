@@ -2,7 +2,7 @@ import { clamp01, defineEffect, ease } from '../../core/index.ts';
 import type { Fx, Vec2 } from '../../core/index.ts';
 
 function reeds(fx: Fx, calm: boolean) {
-  const { count, height, spread, bend, width, plume, trail, memory } = fx.p;
+  const { count, height, spread, bend, width, plume, trail, memory } = fx.p as Record<'count' | 'height' | 'spread' | 'bend' | 'width' | 'plume' | 'trail' | 'memory', number>;
   const n = Math.round(count);
   const weight = Math.sqrt(fx.intensity);
   const dur = fx.duration;

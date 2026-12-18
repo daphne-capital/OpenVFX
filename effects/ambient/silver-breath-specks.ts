@@ -30,7 +30,7 @@ function breath(fx: Fx<keyof typeof params>, calm: boolean) {
       if (!tint) {
         const luma = m.rgb[0] * 0.27 + m.rgb[1] * 0.58 + m.rgb[2] * 0.15;
         const shade = fx.look.backdrop === 'light' ? 0.64 : 1;
-        for (let j = 0; j < 3; j++) m.rgb[j] = shade * (0.1 * m.rgb[j] + 0.9 * luma);
+        for (let j = 0; j < 3; j++) m.rgb[j] = shade * (0.1 * m.rgb[j]! + 0.9 * luma);
       }
       const gleam = Math.sin(Math.PI * (m.u * 1.6 + m.r[0]));
       m.size *= 1 - (calm ? 0.1 : 0.36) * gleam * gleam;

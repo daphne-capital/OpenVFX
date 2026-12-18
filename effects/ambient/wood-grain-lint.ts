@@ -30,7 +30,7 @@ export default defineEffect({
       about: 'Tiny bright sparks skip along the wood when a tool scrapes it.',
       colors: ['#d37b39', '#a04e26', '#ffb42d', '#fff9bf'],
       speed: 1.65, params: { count: 14, length: 0.26, curl: 0.065, width: 0.075, sweep: 0.38 },
-      parts: { fibers: { off: true }, flecks: { glow: 1, scale: 1.18 } },
+      parts: { fibers: { off: true }, flecks: { glow: 1 } },
     },
     wool: {
       about: 'Dense pale wool curls stick to a wide strip of rough oak.',

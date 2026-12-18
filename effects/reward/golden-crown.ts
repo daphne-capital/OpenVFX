@@ -30,7 +30,7 @@ export default defineEffect({
   variants: {
     slowSparks: {
       about: 'Only drifting gold sparks that rise slowly and fade away above a reward.',
-      parts: { crown: { off: true }, sparks: { sprite: 'mote' } }, speed: 0.55,
+      parts: { crown: { off: true }, sparks: {} }, speed: 0.55,
       params: { count: 68, sparkSize: 0.084, rise: 4.1, spread: 0.82 },
     },
     iceQueen: {
@@ -68,6 +68,6 @@ export default defineEffect({
       size: [sparkSize * 1.3, sparkSize * 2.35], sizeOver: keys([0, 0], [0.32, 1], [0.67, 0.58], [1, 0]),
       color: ['gold', 'core', 'accent'], alphaOver: fade(0.14, 0.5), glow: 0.58,
     });
-    fx.sound('chime');
+    fx.sound('chime' as Parameters<typeof fx.sound>[0]);
   },
 });

@@ -4,7 +4,7 @@ import { knobMetal, knobSpark, knobSweep } from '../../shapes/knob-glint.ts';
 type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function dial(fx: Builder, calm: boolean) {
-  const { radius, teeth, bevel, pointer, span, glint, offset, pace } = fx.p;
+  const { radius, teeth, bevel, pointer, span, glint, offset, pace } = fx.p as Record<'radius' | 'teeth' | 'bevel' | 'pointer' | 'span' | 'glint' | 'offset' | 'pace', number>;
   const phase = offset + fx.rand.range(-0.18, 0.18);
   const angle = (u: number) => {
     const turn = 2 * Math.PI * u;

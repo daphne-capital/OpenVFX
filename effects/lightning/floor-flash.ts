@@ -54,13 +54,13 @@ export default defineEffect({
 
     // Each fork starts on a specific knee of the main path, not a point in free space.
     const spine = [[0, 0], [-0.26, 0.09], [0.45, 0.23], [0.12, 0.22], [0.77, 0.39],
-      [0.54, 0.44], [1.02, 0.57], [0.27, 0.52], [0.74, 0.68], [0.57, 0.73], [1.33, 0.9], [1.24, 1]];
+      [0.54, 0.44], [1.02, 0.57], [0.27, 0.52], [0.74, 0.68], [0.57, 0.73], [1.33, 0.9], [1.24, 1]] as const;
     const lean = fx.rand.range(-0.23, 0.23);
-    function channel(points: number[][], fork: boolean) {
+    function channel(points: readonly (readonly [number, number])[], fork: boolean) {
       const path = (s: number): [number, number] => {
         const place = s * (points.length - 1);
         const i = Math.min(points.length - 2, Math.floor(place));
-        const a = points[i], b = points[i + 1];
+        const a = points[i]!, b = points[i + 1]!;
         const y = a[1] + (b[1] - a[1]) * (place - i);
         return [(a[0] + (b[0] - a[0]) * (place - i) + lean * y) * bend * height * k, y * height * k];
       };

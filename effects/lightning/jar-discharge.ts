@@ -14,7 +14,7 @@ function draw(fx: Fx<Param>, calm: boolean) {
       width: u => thickness * weight * glass(u),
       path: (s, u) => {
         const i = Math.min(n - 1, Math.floor(s * n));
-        const a = points[i], b = points[i + 1], t = s * n - i;
+        const a = points[i]!, b = points[i + 1]!, t = s * n - i;
         const scale = calm ? 1 : 0.84 + 0.16 * glass(u);
         return [(a[0] + t * (b[0] - a[0])) * radius * scale, (a[1] + t * (b[1] - a[1])) * depth * scale];
       },
@@ -42,7 +42,7 @@ function draw(fx: Fx<Param>, calm: boolean) {
   const kinks = [0, -0.16, 0.47, 0.05, 0.94, 0.51, 1.11, 0.76, 1.46];
   const strike = (s: number, u: number): Vec2 => {
     const t = s * 8, i = Math.min(7, Math.floor(t));
-    const x = kinks[i] + (kinks[i + 1] - kinks[i]) * (t - i);
+    const x = kinks[i]! + (kinks[i + 1]! - kinks[i]!) * (t - i);
     const twitch = calm ? 0 : 0.24 * Math.sin(phase + 19 * s + 15 * u) * Math.sin(Math.PI * s);
     return [bend * (x + twitch), reach * s];
   };
@@ -56,7 +56,7 @@ function draw(fx: Fx<Param>, calm: boolean) {
     width: u => width * weight * pulse(u) * 0.36 });
 
   for (let j = 0; j < Math.round(forks); j++) {
-    const root = [0.375, 0.5, 0.875, 0.25][j];
+    const root = [0.375, 0.5, 0.875, 0.25][j]!;
     const side = j % 2 === 0 ? -1 : 1;
     const span = (0.72 + 0.36 * fx.rand.next()) * (j < 2 ? 1 : 0.62);
     fx.ribbon({

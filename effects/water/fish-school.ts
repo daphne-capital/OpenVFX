@@ -5,24 +5,24 @@ type SchoolFx = Parameters<NonNullable<Parameters<typeof defineEffect>[0]['build
 
 function swim(fx: SchoolFx, calm: boolean) {
   const p = fx.p;
-  const count = Math.min(8, Math.max(2, Math.round(p.count * Math.sqrt(fx.intensity))));
+  const count = Math.min(8, Math.max(2, Math.round(p.count! * Math.sqrt(fx.intensity))));
   const k = Math.sqrt(fx.intensity);
-  const box = Math.max(1, p.reach + 0.5 * (count - 1) * p.spacing * 0.91 + 1.26 * p.length + 0.05);
+  const box = Math.max(1, p.reach! + 0.5 * (count - 1) * p.spacing! * 0.91 + 1.26 * p.length! + 0.05);
   for (const lane of [-1, 1, 0]) {
     fx.shape(shoalRank, {
       name: lane < 0 ? 'lowerShoal' : lane > 0 ? 'upperShoal' : 'leaders',
       dur: 5, size: 3.6 * box * k, close: { size: fall(0, ease.out) },
       color: lane === 0 ? 'primary' : 'accent', color2: 'secondary', color3: lane > 0 ? 'primary' : 'core',
-      glow: fx.look.solid > 0 ? 0 : 0.16 + 0.35 * p.pulse,
+      glow: fx.look.solid > 0 ? 0 : 0.16 + 0.35 * p.pulse!,
       p: {
         lane, count: lane === 0 ? count : Math.max(2, count - 1),
-        reach: p.reach / box, height: p.height / box, spacing: p.spacing / box, length: p.length / box,
-        lag: p.lag, beat: p.beat * (calm ? 0.2 : 1), sheen: p.sheen * (calm ? 0.25 : 1),
-        cross: p.cross, pulse: p.pulse * (calm ? 0.15 : 1), calm: calm ? 1 : 0,
+        reach: p.reach! / box, height: p.height! / box, spacing: p.spacing! / box, length: p.length! / box,
+        lag: p.lag!, beat: p.beat! * (calm ? 0.2 : 1), sheen: p.sheen! * (calm ? 0.25 : 1),
+        cross: p.cross!, pulse: p.pulse! * (calm ? 0.15 : 1), calm: calm ? 1 : 0,
       },
     });
   }
-  fx.sound('whoosh', { gain: 0.12, pitch: 0.65 });
+  fx.sound('whoosh', { pitch: 0.65 });
 }
 
 export default defineEffect({

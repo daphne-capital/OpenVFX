@@ -349,7 +349,6 @@ export default defineEffect({
       colors: ['#fff0a8', '#ff9924', '#22eeff'],
       glow: 1.15,
       intensity: 1.1,
-      rotation: 0.78,
       parts: { motes: { off: true } },
       params: { trails: 2, radius: 1.4, weave: 0.28, width: 0.13, tailLength: 0.36, flicker: 0.2, orbSize: 0.15, sparks: 18, speed: 3 },
     },

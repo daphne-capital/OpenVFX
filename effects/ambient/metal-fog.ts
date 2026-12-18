@@ -27,7 +27,7 @@ export default defineEffect({
   variants: {
     metalSpecks: {
       about: 'Tiny silver filings lift clear of the metal without any accompanying mist.',
-      parts: { fog: { off: true }, veil: { off: true }, filings: { scale: 1.32, brightness: 1.25 } },
+      parts: { fog: { off: true }, veil: { off: true }, filings: { brightness: 1.25 } },
       colors: ['#90a7bd', '#384962', '#d6e6ed', '#ffffff'], params: { filings: 52, drift: 0.23, buoyancy: 1.68 },
     },
     deepFreeze: {
@@ -71,6 +71,6 @@ export default defineEffect({
       alphaOver: fade(0.15, 0.64), sizeOver: keys([0, 0.4], [0.35, 1], [0.8, 0.78], [1, 0]),
       color: ['secondary', 'core', 'accent', 'core', 'primary'], glow: 0.12,
     });
-    fx.sound('hiss');
+    fx.sound('hiss' as Parameters<typeof fx.sound>[0]);
   },
 });

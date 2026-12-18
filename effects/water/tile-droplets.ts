@@ -47,24 +47,24 @@ export default defineEffect({
 
 function wetPatch(fx: Fx, calm: boolean) {
   const p = fx.p;
-  const r = p.radius * Math.sqrt(fx.intensity);
+  const r = p.radius! * Math.sqrt(fx.intensity);
   const size = [r, r * 0.75] as const;
   const close = { size: keys([0, 1], [0.28, 0.86], [0.7, 0.18], [0.86, 0]) };
   const seed = fx.rand.next() * 17;
   const field = {
-    seed, rows: 4.9, density: Math.min(1, p.density * Math.sqrt(fx.intensity)), bead: p.bead,
-    phase: (u: number) => u * (calm ? 1 : 2) + seed, linger: p.linger,
+    seed, rows: 4.9, density: Math.min(1, p.density! * Math.sqrt(fx.intensity)), bead: p.bead!,
+    phase: (u: number) => u * (calm ? 1 : 2) + seed, linger: p.linger!,
   };
   fx.shape(dropletSurface, {
     name: 'surface', size, close, color: 'secondary', color2: 'primary', color3: 'accent', glow: 0,
-    p: { tiles: p.tiles, knit: p.knit, drift: (u) => (calm ? 0 : 0.13) * Math.sin(u * Math.PI * 2) },
+    p: { tiles: p.tiles!, knit: p.knit!, drift: (u) => (calm ? 0 : 0.13) * Math.sin(u * Math.PI * 2) },
   });
   fx.shape(tileBeads, {
     name: 'beads', size, close, color: 'primary', color2: 'secondary', color3: 'core', glow: 0, p: field,
   });
   fx.shape(tileGleams, {
     name: 'sparkles', size, close, color: 'accent', color2: 'primary', color3: 'core', glow: 0.38,
-    p: { ...field, flare: p.flare * (calm ? 0.65 : 1) },
+    p: { ...field, flare: p.flare! * (calm ? 0.65 : 1) },
   });
   fx.sound('sparkle', { at: 0.12, pitch: 1.18, volume: 0.16 });
 }

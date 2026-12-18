@@ -4,7 +4,7 @@ import { metalRunoff } from '../../shapes/metal-runoff.ts';
 type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function drain(fx: Builder, calm: boolean) {
-  const { span, fingers, depth, lag, gloss, drops, bead } = fx.p;
+  const { span, fingers, depth, lag, gloss, drops, bead } = fx.p as Record<'span' | 'fingers' | 'depth' | 'lag' | 'gloss' | 'drops' | 'bead', number>;
   const k = Math.sqrt(fx.intensity);
   const radius = 1.55 * k;
   const size = keys([0, 0], [0.1, radius], [0.76, radius], [0.93, 0], [1, 0]);

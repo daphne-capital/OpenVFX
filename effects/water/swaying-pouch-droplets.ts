@@ -5,13 +5,13 @@ function swing(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], c
   const p = fx.p;
   const phase = fx.rand.range(0, Math.PI * 2);
   const wave = (u: number) => Math.PI * 2 * u + phase;
-  const arc = p.sway * (1 - 0.43 * p.flatness) * (calm ? 0.12 : 1);
-  const count = Math.min(8, Math.max(1, Math.round(p.count * Math.sqrt(fx.intensity))));
+  const arc = p.sway! * (1 - 0.43 * p.flatness!) * (calm ? 0.12 : 1);
+  const count = Math.min(8, Math.max(1, Math.round(p.count! * Math.sqrt(fx.intensity))));
   const shared = {
     angle: (u: number) => arc * Math.sin(wave(u)),
     ripple: (u: number) => arc * 0.15 * Math.sin(wave(u) - 0.88),
-    width: p.fullness, flat: p.flatness, braid: p.cordSize,
-    count, radius: p.beadSize,
+    width: p.fullness!, flat: p.flatness!, braid: p.cordSize!,
+    count, radius: p.beadSize!,
     lightTurn: (u: number) => (calm ? 0.12 : 1) * Math.cos(wave(u) - 0.4),
   };
   const layer = {

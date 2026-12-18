@@ -3,7 +3,7 @@ import { defineEffect, fall } from '../../core/index.ts';
 type Brush = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function paint(fx: Brush, calm: boolean) {
-  const { length, width, bend, flame, frost, bubble, count } = fx.p;
+  const { length, width, bend, flame, frost, bubble, count } = fx.p as Record<'length' | 'width' | 'bend' | 'flame' | 'frost' | 'bubble' | 'count', number>;
   const tau = 2 * Math.PI;
   const weight = width * Math.sqrt(fx.intensity);
   const shut = (u: number) => Math.max(0, 1 - 1.4 * u) ** 1.4;
@@ -19,9 +19,9 @@ function paint(fx: Brush, calm: boolean) {
   // outside the visible wake so the three beats join across the loop boundary.
   for (let i = -3; i <= 3; i++) {
     const phase = (3 - i % 3) % 3;
-    const name = (['fire', 'ice', 'poison'] as const)[phase];
-    const tint = fx.recoloured(name) ? (['primary', 'secondary', 'accent'] as const)[phase]
-      : (['bad', fx.look.solid > 0 ? 'accent' : 'primary', 'good'] as const)[phase];
+    const name = (['fire', 'ice', 'poison'] as const)[phase]!;
+    const tint = fx.recoloured(name) ? (['primary', 'secondary', 'accent'] as const)[phase]!
+      : (['bad', fx.look.solid > 0 ? 'accent' : 'primary', 'good'] as const)[phase]!;
     const start = (u: number) => i + travel * u;
     const clip = {
       tail: (u: number) => clamp(-start(u)),
@@ -91,7 +91,7 @@ function paint(fx: Brush, calm: boolean) {
     size: [0.13 * weight, 0.26 * weight], aspect: [1.4, 2.9], sizeOver: fall(0.15),
     color: ['core', 'accent', 'secondary'], glow: 0.64, close,
   });
-  fx.sound('wind', { loop: true, volume: 0.24 });
+  fx.sound('wind' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.24 });
 }
 
 export default defineEffect({

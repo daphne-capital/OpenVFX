@@ -5,12 +5,12 @@ import { lookingGlass, mirrorBezel, peelingShade } from '../../shapes/mirror-lif
 function reflect(fx: Fx, calm: boolean) {
   const p = fx.p;
   const k = Math.sqrt(fx.intensity);
-  const count = Math.round(p.count);
+  const count = Math.round(p.count!);
   const start = fx.rand.next() * TAU;
   const show = keys([0, 0], [0.07, 0.82], [0.15, 1], [0.71, 1], [0.8, 0.92], [0.95, 0]);
-  const rock = (u: number) => calm ? 0 : Math.sin(u * p.beats * TAU);
-  const tilt = (u: number) => p.tilt * rock(u);
-  const width = (u: number) => p.radius * k * show(u);
+  const rock = (u: number) => calm ? 0 : Math.sin(u * p.beats! * TAU);
+  const tilt = (u: number) => p.tilt! * rock(u);
+  const width = (u: number) => p.radius! * k * show(u);
   const height = (u: number) => width(u) * 1.24;
   fx.shape(lookingGlass, {
     name: 'glass', dur: fx.duration, size: [width, height], rot: tilt,
@@ -20,7 +20,7 @@ function reflect(fx: Fx, calm: boolean) {
   fx.shape(mirrorBezel, {
     name: 'frame', dur: fx.duration, size: [width, height], rot: tilt,
     color: 'accent', color2: 'secondary', color3: 'core', glow: 0,
-    p: { rim: p.rim },
+    p: { rim: p.rim! },
   });
 
   // The root rides the glass at first. As each shade peels off, its head
@@ -36,7 +36,7 @@ function reflect(fx: Fx, calm: boolean) {
       return t * t * (3 - 2 * t);
     };
     const envelope = keys([0, 0], [0.16, 0.82], [0.32, 1], [0.72, 1], [0.85, 0.8], [0.97, 0]);
-    const breadth = k * p.size * (1 - 0.09 * Math.abs(lane)) * Math.min(1.25, 3.2 / count);
+    const breadth = k * p.size! * (1 - 0.09 * Math.abs(lane)) * Math.min(1.25, 3.2 / count);
     const sx = (u: number) => breadth * envelope(u);
     const sy = (u: number) => sx(u) * (1.1 + (calm ? 0.32 : 0.85 * Math.sin(Math.PI * u)));
     fx.shape(peelingShade, {
@@ -46,11 +46,11 @@ function reflect(fx: Fx, calm: boolean) {
         const t = clock(u);
         const rise = lift(u);
         const angle = tilt(t);
-        const x = p.radius * lane * (0.39 + p.spread * rise);
-        const y = p.radius * (0.05 - 0.32 * Math.abs(lane));
+        const x = p.radius! * lane * (0.39 + p.spread! * rise);
+        const y = p.radius! * (0.05 - 0.32 * Math.abs(lane));
         const sway = calm ? 0 : 0.1 * Math.sin(phase + TAU * u) + 0.52 * angle;
         return [k * (x * Math.cos(angle) - y * Math.sin(angle) - sway),
-          k * (y * Math.cos(angle) + x * Math.sin(angle) + p.lift * (calm ? 0.28 + 0.3 * rise : rise))];
+          k * (y * Math.cos(angle) + x * Math.sin(angle) + p.lift! * (calm ? 0.28 + 0.3 * rise : rise))];
       },
       rot: u => tilt(clock(u)) * 0.64 - lane * 0.22 * lift(u),
       color: fx.recoloured('shadows') ? 'secondary' : 'dark', color2: 'accent', color3: 'core', glow: 0,

@@ -10,11 +10,11 @@ function steam(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], c
   const warm = fx.recoloured('beam') ? 'primary' : 'gold';
   fx.shape(vaporLight, {
     name: 'beam', dur, size, color: warm, color2: 'secondary', glow: 0.45,
-    p: { spread: p.spread, span: p.shade, power: p.power }, close,
+    p: { spread: p.spread!, span: p.shade!, power: p.power! }, close,
   });
   fx.shape(vaporLamp, {
     name: 'lamp', dur, size, color: 'primary', color2: 'secondary', color3: 'core',
-    p: { span: p.shade }, close,
+    p: { span: p.shade! }, close,
   });
   for (const sign of [-1, 1]) {
     const front = sign > 0;
@@ -23,32 +23,32 @@ function steam(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], c
       color: front ? 'primary' : 'secondary', color2: front ? 'core' : 'accent', color3: front ? 'accent' : 'primary',
       glow: 0.18, close,
       p: {
-        shift: sign * p.breadth * 0.5, height: p.height * (front ? 0.9 : 1),
-        curl: p.curl * (front ? 0.8 : 1), breadth: p.breadth * (front ? 0.65 : 1),
+        shift: sign * p.breadth! * 0.5, height: p.height! * (front ? 0.9 : 1),
+        curl: p.curl! * (front ? 0.8 : 1), breadth: p.breadth! * (front ? 0.65 : 1),
         travel: u => phase + sign * 0.15 + (calm ? 0.036 * Math.sin(u * Math.PI * 2) : u),
       },
     });
   }
-  const count = Math.max(1, Math.round(p.count * fx.intensity));
+  const count = Math.max(1, Math.round(p.count! * fx.intensity));
   for (let i = 0; i < count; ++i) {
     const start = (i + phase) / count;
     fx.shape(vaporLoop, {
       name: 'curls', dur, size, color: i % 2 ? 'secondary' : 'primary', color2: 'accent', glow: 0.24,
       p: {
         age: u => (start + (calm ? 0.02 * Math.sin(u * Math.PI * 2) : u)) % 1,
-        radius: p.radius, height: p.height, curl: p.curl * 1.25, angle: i * 2.4,
+        radius: p.radius!, height: p.height!, curl: p.curl! * 1.25, angle: i * 2.4,
       }, close,
     });
   }
   fx.sprites({
-    name: 'mist', sprite: 'puff', rate: p.mist * fx.intensity, life: [1.5, 2],
-    gravity: calm ? -0.12 : -p.height * 0.32, speed: [0.02, 0.085],
+    name: 'mist', sprite: 'puff', rate: p.mist! * fx.intensity, life: [1.5, 2],
+    gravity: calm ? -0.12 : -p.height! * 0.32, speed: [0.02, 0.085],
     size: [0.055, 0.12], sizeOver: keys([0, 0.15], [0.48, 1.3], [1, 0]),
     color: ['primary', 'accent', 'secondary'], alpha: 0.36, glow: 0.14,
     alphaOver: keys([0, 0], [0.18, 1], [0.65, 0.84], [1, 0]),
     close: { size: keys([0, 1], [0.34, 0]) },
   });
-  fx.sound('wind', { loop: true, volume: 0.14 });
+  fx.sound('wind' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.14 });
 }
 
 export default defineEffect({

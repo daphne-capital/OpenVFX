@@ -30,7 +30,7 @@ function load(fx: Fx<Params>, calm: boolean) {
   });
   for (let i = 0; i < n; i++) {
     const row = i < 3 ? 0 : i < 5 ? 1 : 2;
-    const x = [-0.85, 0, 0.85, -0.425, 0.425, 0][i];
+    const x = [-0.85, 0, 0.85, -0.425, 0.425, 0][i]!;
     const y = 0.345 + (row + 0.5) * p.height;
     const at = start(i);
     const hit = at + flight;

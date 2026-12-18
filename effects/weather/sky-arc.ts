@@ -8,7 +8,7 @@ const smooth = (x: number) => {
 };
 
 function sunrise(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { bend, rise, width, mist, rays, reach, climb, stars } = fx.p;
+  const { bend, rise, width, mist, rays, reach, climb, stars } = fx.p as Record<'bend' | 'rise' | 'width' | 'mist' | 'rays' | 'reach' | 'climb' | 'stars', number>;
   const day = (u: number) => smooth(u / climb);
   const height = (u: number) => 0.32 + rise * (day(u) - 1) * (calm ? 0.16 : 1);
   const envelope = (u: number) => calm
@@ -30,7 +30,7 @@ function sunrise(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0],
     alpha: u => envelope(u) * (0.28 + 0.72 * day(u)) * Math.min(1, power), glow: 0.14,
     p: { height, bend, width, mist },
   });
-  fx.sound('chime', { at: duration * climb * 0.74, gain: 0.35 });
+  fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: duration * climb * 0.74 });
 }
 
 export default defineEffect({

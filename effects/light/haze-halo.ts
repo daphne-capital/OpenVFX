@@ -4,7 +4,7 @@ import { eclipseBand, eclipseMist } from '../../shapes/haze-halo.ts';
 type Fx = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function breathe(fx: Fx, calm: boolean) {
-  const { radius, beats, depth, width, bloom, curl, grain, density, drift } = fx.p;
+  const { radius, beats, depth, width, bloom, curl, grain, density, drift } = fx.p as Record<'radius' | 'beats' | 'depth' | 'width' | 'bloom' | 'curl' | 'grain' | 'density' | 'drift', number>;
   const scale = Math.sqrt(fx.intensity) * radius;
   const tau = Math.PI * 2;
   const start = fx.rand.range(0, tau);
@@ -31,7 +31,7 @@ function breathe(fx: Fx, calm: boolean) {
   fx.shape(eclipseBand, {
     name: 'crests', size, color: 'accent', color2: 'primary', glow: 0.34, close, p: { ...p, layer: 2 },
   });
-  fx.sound('hum', { loop: true, volume: 0.22, pitch: 0.72 });
+  fx.sound('hum' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.22, pitch: 0.72 });
 }
 
 export default defineEffect({

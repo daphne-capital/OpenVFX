@@ -2,7 +2,7 @@ import { defineEffect, keys } from '../../core/index.ts';
 import { paddlePair } from '../../shapes/chrome-paddle-flex.ts';
 
 function stroke(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { length, gap, thickness, swing, flex, snap, bloom } = fx.p;
+  const { length, gap, thickness, swing, flex, snap, bloom } = fx.p as Record<'length' | 'gap' | 'thickness' | 'swing' | 'flex' | 'snap' | 'bloom', number>;
   const size = keys([0, 0], [0.09, 0.96], [0.15, 1], [0.72, 1], [0.83, 0.82], [0.95, 0]);
   const throwAngle = keys([0, -0.31], [snap - 0.11, -0.42], [snap, swing], [snap + 0.1, swing*0.72],
     [snap + 0.17, swing*0.82], [0.68, -0.36], [0.76, -0.28], [1, -0.31]);

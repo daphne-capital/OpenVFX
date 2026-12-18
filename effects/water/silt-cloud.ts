@@ -3,7 +3,7 @@ import { siltBank } from '../../shapes/silt-bank.ts';
 
 function cloud(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
   const p = fx.p;
-  const radius = p.radius * Math.sqrt(fx.intensity);
+  const radius = p.radius! * Math.sqrt(fx.intensity);
   const motion = calm ? 0.24 : 1;
   const flat = fx.look.solid > 0;
   const sand = fx.recoloured('billows') ? 'primary' : 'gold';
@@ -12,22 +12,22 @@ function cloud(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], c
     name: 'billows', dur: 2.85, size: expansion,
     color: sand, color2: 'secondary', color3: 'accent', glow: 0,
     alpha: fade(0.09, 0.65),
-    p: { age: u => u, curl: p.curl * motion, loft: p.loft, fray: p.fray, flat: flat ? 1 : 0, drift: 0.09 * motion },
+    p: { age: u => u, curl: p.curl! * motion, loft: p.loft!, fray: p.fray!, flat: flat ? 1 : 0, drift: 0.09 * motion },
   });
 
   // A slow return current catches the fine grains before the heavier sand settles.
   for (const side of [-1, 1]) {
     fx.sprites({
-      name: 'grains', sprite: 'mote', count: 0.5 * p.count * fx.intensity, emit: 0.92,
+      name: 'grains', sprite: 'mote', count: 0.5 * p.count! * fx.intensity, emit: 0.92,
       life: [0.96, 1.68], speed: [0.34 * radius * motion, 1.12 * radius * motion],
-      dir: Math.PI / 2 - side * 0.9, spread: 0.72, drag: 1.55, gravity: 0.32 * radius * p.settle,
-      orbit: side * 0.35 * motion * p.curl, size: [0.012 * radius, 0.023 * radius],
+      dir: Math.PI / 2 - side * 0.9, spread: 0.72, drag: 1.55, gravity: 0.32 * radius * p.settle!,
+      orbit: side * 0.35 * motion * p.curl!, size: [0.012 * radius, 0.023 * radius],
       sizeOver: keys([0, 0.22], [0.16, 1], [0.56, 0.84], [1, 0]),
       color: ['accent', 'primary', 'secondary'], alphaOver: fade(0.09, 0.68), glow: 0.12,
     });
   }
   fx.sprites({
-    name: 'bubbles', sprite: 'mote', count: p.bubbles * fx.intensity, emit: 0.89,
+    name: 'bubbles', sprite: 'mote', count: p.bubbles! * fx.intensity, emit: 0.89,
     life: [1.02, 1.64], speed: [0.08 * radius, 0.41 * radius], spread: Math.PI,
     dir: Math.PI / 2, gravity: -0.56 * radius * motion, drag: 0.75,
     size: [0.025 * radius, 0.055 * radius], sizeOver: keys([0, 0], [0.17, 1], [0.7, 0.8], [1, 0]),

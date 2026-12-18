@@ -4,7 +4,7 @@ import { tubeFill } from '../../shapes/rising-tube.ts';
 type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function fillTube(fx: Builder, calm: boolean) {
-  const { radius, height, level, fillTime, ripple, count, bubbleSize, current, bore, tubes } = fx.p;
+  const { radius, height, level, fillTime, ripple, count, bubbleSize, current, bore, tubes } = fx.p as Record<'radius' | 'height' | 'level' | 'fillTime' | 'ripple' | 'count' | 'bubbleSize' | 'current' | 'bore' | 'tubes', number>;
   const group = Math.round(tubes);
   const size = (u: number) => {
     const open = Math.min(1, u / 0.12, (1 - u) / 0.21);
@@ -37,7 +37,7 @@ function fillTube(fx: Builder, calm: boolean) {
     name: 'glass', size, dur: 2.6, color: 'primary', color2: 'secondary', color3: 'core',
     glow: 0.15, p: { ...p, pass: 3 },
   });
-  fx.sound('splash', { at: 0.21, volume: 0.35 });
+  fx.sound('splash' as Parameters<typeof fx.sound>[0], { at: 0.21, volume: 0.35 });
 }
 
 export default defineEffect({

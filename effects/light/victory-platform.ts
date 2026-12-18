@@ -10,7 +10,7 @@ function smooth(x: number) {
 
 function reveal(fx: Builder, calm: boolean) {
   const k = Math.sqrt(fx.intensity);
-  const { radius, depth, height, spot, travel, sweep, sparks } = fx.p;
+  const { radius, depth, height, spot, travel, sweep, sparks } = fx.p as Record<'radius' | 'depth' | 'height' | 'spot' | 'travel' | 'sweep' | 'sparks', number>;
   const stageTime = 2.26;
   const land = sweep / stageTime;
   const rise = (u: number) => smooth(u / 0.115) * smooth((1 - u) / 0.18);
@@ -43,7 +43,7 @@ function reveal(fx: Builder, calm: boolean) {
     size: [0.072, 0.135], sizeOver: fall(0.31), color: ['core', 'accent', 'primary'], glow: 0.8,
   });
   fx.sound('whoosh', { at: 0.1 });
-  fx.sound('chime', { at: sweep });
+  fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: sweep });
   fx.signal('lit', sweep);
 }
 
@@ -72,7 +72,6 @@ export default defineEffect({
     platform: {
       about: 'A broad low platform without the award crest, lighting or fireworks for a landing point.',
       params: { radius: 1.74, depth: 0.32 }, parts: { beam: { off: true }, pool: { off: true }, sparks: { off: true }, crown: { off: true } },
-      sound: false,
     },
     gala: {
       about: 'A tall gold and plum podium with a slow, wide pool for an awards ceremony.',

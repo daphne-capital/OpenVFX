@@ -2,7 +2,9 @@ import { defineEffect, keys } from '../../core/index.ts';
 import { chaseWheel, chasePulses } from '../../shapes/gear-ring-chase.ts';
 
 function drive(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], reduced: boolean) {
-  const { radius, count, depth, web, lens, reach, beats, chase } = fx.p;
+  const { radius, count, depth, web, lens, reach, beats, chase } = fx.p as Record<
+    'radius' | 'count' | 'depth' | 'web' | 'lens' | 'reach' | 'beats' | 'chase', number
+  >;
   const n = Math.round(count);
   const size = radius * Math.sqrt(fx.intensity);
   const turn = reduced ? 0 : (u: number) => u;

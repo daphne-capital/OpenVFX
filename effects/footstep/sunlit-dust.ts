@@ -46,7 +46,7 @@ export default defineEffect({
     const glint = fx.recoloured('motes') ? 'accent' : 'gold';
     const tread = fx.recoloured('tread') ? 'secondary' : 'gold';
     // The lit column is fixed in space; only the length visible through the dust changes.
-    for (const [offset, breadth, reach] of [[0.12, 1, 1], [-0.22, 0.28, 0.77], [0.41, 0.14, 0.87]]) {
+    for (const [offset, breadth, reach] of [[0.12, 1, 1], [-0.22, 0.28, 0.77], [0.41, 0.14, 0.87]] as const) {
       fx.ribbon({
         name: 'sunbeams', at: 0.025, dur: 0.76,
         path(s, u) {
@@ -59,7 +59,7 @@ export default defineEffect({
       });
     }
     // Broken heel and forefoot bars remain on the ground as the loose powder lifts off.
-    for (const [x, length] of [[-0.28, 0.11], [-0.17, 0.12], [0.04, 0.135], [0.15, 0.15], [0.26, 0.12]]) {
+    for (const [x, length] of [[-0.28, 0.11], [-0.17, 0.12], [0.04, 0.135], [0.15, 0.15], [0.26, 0.12]] as const) {
       fx.ribbon({
         name: 'tread', space: 'ground', dur: 0.52,
         path: s => [(x + 0.045 * Math.abs(2 * s - 1)) * k, (2 * s - 1) * length * k],
@@ -93,6 +93,6 @@ export default defineEffect({
         p.alpha *= 0.42 + 0.58 * Math.exp(-3 * distance * distance);
       },
     });
-    fx.sound('step');
+    fx.sound('step' as Parameters<typeof fx.sound>[0]);
   },
 });

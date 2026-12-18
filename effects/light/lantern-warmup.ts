@@ -81,6 +81,6 @@ export default defineEffect({
       name: 'frame', dur, size: lamp, color: 'gold', color2: 'secondary', color3: 'accent', glow: 0,
       p: { heat },
     });
-    fx.sound('chime', { at: 0.12 + p.warmup*0.73, volume: 0.32 });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: 0.12 + p.warmup*0.73, volume: 0.32 });
   },
 });

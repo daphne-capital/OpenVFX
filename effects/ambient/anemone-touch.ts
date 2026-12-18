@@ -8,7 +8,7 @@ const smooth = (x: number) => {
 };
 
 function respond(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { pairs, spread, curl, girth, swell, fillTime, ripple } = fx.p;
+  const { pairs, spread, curl, girth, swell, fillTime, ripple } = fx.p as Record<'pairs' | 'spread' | 'curl' | 'girth' | 'swell' | 'fillTime' | 'ripple', number>;
   const k = Math.sqrt(fx.intensity);
   const size = 1.85 * k;
   const motion = calm ? 0.25 : 1;

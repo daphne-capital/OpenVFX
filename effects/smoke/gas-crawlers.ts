@@ -2,7 +2,7 @@ import { defineEffect, keys } from '../../core/index.ts';
 import { gasFold } from '../../shapes/gas-crawlers.ts';
 
 function cloud(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { radius, count, grain, swell, crawl, curl } = fx.p;
+  const { radius, count, grain, swell, crawl, curl } = fx.p as Record<'radius' | 'count' | 'grain' | 'swell' | 'crawl' | 'curl', number>;
   const size = radius * Math.sqrt(fx.intensity);
   const cells = Math.max(3, Math.round(count * Math.sqrt(fx.intensity)));
   const turn = 2 * Math.PI;
@@ -27,7 +27,7 @@ function cloud(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], c
       p: { ...p, layer }, close,
     });
   }
-  fx.sound('hiss', { loop: true, volume: 0.15 });
+  fx.sound('hiss' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.15 });
 }
 
 export default defineEffect({

@@ -75,7 +75,7 @@ export default defineEffect({
     });
     for (let i = 0; i < 7; i++) {
       const u = .09 + .108*i;
-      const x = [0,-.29,.29,-.29,0,.29,0][i];
+      const x = [0,-.29,.29,-.29,0,.29,0][i]!;
       const y = line(u) + .09*Math.sin(12*x + 3*line(u)) + .036*Math.sin(32*x)
         - length(u)*(.72+.28*Math.cos(9*x));
       fx.sprites({

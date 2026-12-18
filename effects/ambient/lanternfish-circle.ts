@@ -6,7 +6,7 @@ const period = 6;
 const turn = 2 * Math.PI;
 
 function school(fx: Build, calm: boolean) {
-  const { count, radius, tilt, length, depth, flashes, bloom, wag } = fx.p;
+  const { count, radius, tilt, length, depth, flashes, bloom, wag } = fx.p as Record<'count' | 'radius' | 'tilt' | 'length' | 'depth' | 'flashes' | 'bloom' | 'wag', number>;
   const n = Math.max(3, Math.round(count * Math.sqrt(fx.intensity)));
   const start = fx.rand.range(0, 1) * turn;
   const close = { size: (u: number) => Math.max(0, 1 - u * 1.45) ** 2 };
@@ -40,7 +40,7 @@ function school(fx: Build, calm: boolean) {
       p: { light, beat, depth },
     });
   }
-  fx.sound('chime', { gain: 0.13 });
+  fx.sound('chime' as Parameters<typeof fx.sound>[0], {});
 }
 
 export default defineEffect({

@@ -20,7 +20,7 @@ function boil(fx: Fx<Params>, calm: boolean): void {
   const n = Math.max(1, Math.round(vents));
   for (let i = 0; i < n; i++) {
     const side = i === 0 ? 0 : (i % 2 ? -1 : 1);
-    const h = height*k*[1, 0.68, 0.8, 0.48][i];
+    const h = height*k*[1, 0.68, 0.8, 0.48][i]!;
     const x = side*radius*k*(i === 3 ? 0.66 : i === 1 && n === 4 ? 0.32 : 0.4);
     fx.shape(tarFume, {
       name: 'smoke', dur: 3, pos: [x, h*0.5 - 0.06*k], size: [0.9*k, h*0.5],

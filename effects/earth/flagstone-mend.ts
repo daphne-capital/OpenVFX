@@ -2,7 +2,7 @@ import { defineEffect, fall, keys, ramp } from '../../core/index.ts';
 import { flagstoneBed } from '../../shapes/flagstone-bed.ts';
 
 function mend(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { radius, gap, slide, fault, thickness, chips, seam } = fx.p;
+  const { radius, gap, slide, fault, thickness, chips, seam } = fx.p as Record<'radius' | 'gap' | 'slide' | 'fault' | 'thickness' | 'chips' | 'seam', number>;
   const scale = radius * Math.sqrt(fx.intensity);
   const contact = 0.12 + slide;
   const size = keys([0, 0.73 * scale], [0.12, scale], [0.76, scale], [0.93, 0.4 * scale], [1, 0]);

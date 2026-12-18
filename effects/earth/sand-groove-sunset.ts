@@ -72,6 +72,6 @@ export default defineEffect({
       name: 'grains', dur: 3.6, size, color: 'accent', color2: 'core', glow: 0.35,
       p: { ...field, pass: 3 },
     });
-    fx.sound('wind');
+    fx.sound('wind' as Parameters<typeof fx.sound>[0]);
   },
 });

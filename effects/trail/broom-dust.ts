@@ -44,7 +44,7 @@ export default defineEffect({
       const at = stroke * t;
       const loft = 0.8 + 0.38 * Math.sin(i * 2.4);
       fx.sprites({
-        name: 'powder', at, from: { kind: 'point', at: [x, (0.05 + 0.09 * loft) * k] },
+        name: 'powder', at, from: { shape: 'point', at: [x, (0.05 + 0.09 * loft) * k] },
         sprite: 'puff', count: 3 * fx.intensity, life: [0.52, 0.83],
         dir: 2.66, spread: 1.3, speed: [drift * 0.28, drift * 1.2], drag: 1.6, gravity: -buoyancy * loft,
         size: [radius * 0.62, radius * 1.2], sizeOver: keys([0, 0.23], [0.26, 0.86], [0.7, 1.34], [1, 1.52]),
@@ -52,7 +52,7 @@ export default defineEffect({
         color: i % 3 === 0 ? ['primary', 'accent'] : ['secondary', 'primary'], glow: 0,
       });
       fx.sprites({
-        name: 'grit', at, from: { kind: 'point', at: [x, 0.04 * k] },
+        name: 'grit', at, from: { shape: 'point', at: [x, 0.04 * k] },
         sprite: 'mote', count: 3 * fx.intensity, life: [0.26, 0.52],
         dir: 2.14, spread: 1.4, speed: [0.5, 1.85], gravity: 3.8, drag: 1.2,
         size: [0.026, 0.063], sizeOver: keys([0, 0.56], [0.16, 1], [0.62, 0.83], [1, 0]),

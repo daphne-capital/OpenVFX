@@ -63,7 +63,7 @@ export default defineEffect({
     ];
     const count = Math.round(p.count);
     for (let i = 0; i < count; i++) {
-      const [ax, ay, tx, ty, sign] = fronds[i];
+      const [ax, ay, tx, ty, sign] = fronds[i]! as [number, number, number, number, number];
       const bx = tx + (fx.rand.range(0, 1) - 0.5) * 0.15;
       const by = ty + (fx.rand.range(0, 1) - 0.5) * 0.13;
       const bend = sign * p.curl;
@@ -95,6 +95,6 @@ export default defineEffect({
         });
       }
     }
-    fx.sound('chime', { at: 0.06 + 0.31 * p.grow, volume: 0.44 });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: 0.06 + 0.31 * p.grow, volume: 0.44 });
   },
 });

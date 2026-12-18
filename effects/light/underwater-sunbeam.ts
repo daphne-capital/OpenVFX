@@ -2,7 +2,7 @@ import { defineEffect, keys } from '../../core/index.ts';
 import { reefPool, sunShaft, waveLens } from '../../shapes/underwater-sunbeam.ts';
 
 function cast(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { sway, span, fan, reach, flecks, ripple, shadow } = fx.p;
+  const { sway, span, fan, reach, flecks, ripple, shadow } = fx.p as Record<'sway' | 'span' | 'fan' | 'reach' | 'flecks' | 'ripple' | 'shadow', number>;
   const size = reach * Math.sqrt(fx.intensity);
   const start = Math.PI * 0.25;
   const motion = calm ? 0.16 : 1;
@@ -29,7 +29,7 @@ function cast(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], ca
     sizeOver: keys([0, 0], [0.18, 0], [0.48, 1], [0.72, 0.76], [1, 0]),
     color: ['secondary', 'accent', 'core'], glow: 0.6, close: { size: keys([0, 1], [0.32, 0]) },
   });
-  fx.sound('hum', { loop: true, volume: 0.12, pitch: 0.75 });
+  fx.sound('hum' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.12, pitch: 0.75 });
 }
 
 export default defineEffect({

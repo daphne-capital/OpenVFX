@@ -5,7 +5,7 @@ const clamp = (x: number) => Math.max(0, Math.min(1, x));
 const tau = Math.PI * 2;
 
 function takeoff(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { count, span, height, spread, beats, sweep, grit } = fx.p;
+  const { count, span, height, spread, beats, sweep, grit } = fx.p as Record<'count' | 'span' | 'height' | 'spread' | 'beats' | 'sweep' | 'grit', number>;
   const birds = Math.max(3, Math.round(count * Math.sqrt(fx.intensity)));
   const width = spread * (calm ? 0.83 : 1);
   const travel = calm ? 0.52 : 1;
@@ -60,7 +60,7 @@ function takeoff(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0],
     const y = (t: number) => 0.16 + rise * (t * 1.54 - 0.54 * t * t)
       + 0.053 * travel * Math.cos(angle(t));
     const bank = (t: number) => 0.32 * Math.cos(t * 4 + phase) * travel;
-    const plumage = (['primary', 'accent', 'secondary'] as const)[i % 3];
+    const plumage = (['primary', 'accent', 'secondary'] as const)[i % 3]!;
     fx.ribbon({
       name: i % 2 === 0 ? 'leaders' : 'followers', at: start, dur: life, segments: 16,
       path: (s, t) => {

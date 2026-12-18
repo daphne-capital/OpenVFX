@@ -62,8 +62,8 @@ export default defineEffect({
       params: { radius: 1.23, seam: 0.048, delay: 0.55, chunks: 28, heft: 0.17, kick: 2.35, sparks: 38 },
       parts: {
         stone: { colors: ['#8279a1', '#342f49', '#cbc0dd'] },
-        rubble: { sprite: 'mote', size: 1.16, glow: 1, blend: 'add', colors: ['#ff3615', '#ff168b', '#ffbf00'] },
-        sparks: { sprite: 'mote', size: 2.05, glow: 1, colors: ['#13faff', '#12ff37', '#e0ff16'] },
+        rubble: { size: 1.16, glow: 1, blend: 'add', colors: ['#ff3615', '#ff168b', '#ffbf00'] },
+        sparks: { size: 2.05, glow: 1, colors: ['#13faff', '#12ff37', '#e0ff16'] },
         grit: { size: 3, glow: 1, blend: 'add', colors: ['#583aff', '#00bfff'] },
       },
     },
@@ -75,7 +75,7 @@ export default defineEffect({
       parts: {
         stone: { stretch: [1.08, 0.74], colors: ['#a79a88', '#494556', '#eed8aa'] },
         cracks: { stretch: [1.08, 0.74] },
-        rubble: { sprite: 'shard', colors: ['#b4a694', '#827563', '#494556'] },
+        rubble: { colors: ['#b4a694', '#827563', '#494556'] },
         grit: { colors: ['#a69b8d', '#695f56'] },
       },
     },
@@ -87,7 +87,7 @@ export default defineEffect({
       parts: {
         stone: { colors: ['#8e9eb0', '#4d5a69', '#d8e2ec'], stretch: [0.82, 1.36] },
         cracks: { stretch: [0.82, 1.36] },
-        rubble: { sprite: 'spark', glow: 1, blend: 'add', size: 0.48, density: 1.25, colors: ['#ffbe2e', '#ffe478', '#fff9d6'] },
+        rubble: { glow: 1, blend: 'add', size: 0.48, density: 1.25, colors: ['#ffbe2e', '#ffe478', '#fff9d6'] },
         sparks: { density: 1.75, size: 0.95 },
         grit: { glow: 1, blend: 'add', size: 1.35, density: 1.6, colors: ['#ffd24d', '#fff4bd'] },
       },

@@ -22,7 +22,7 @@ function reveal(fx: Fx<Controls>, calm: boolean) {
 
   // All blades meet at the same point even during the closing fold.
   const size = p.leafSize * k;
-  const blades = [
+  const blades: [number, number, number, number][] = [
     [-0.43, 1.16, 0.1, 0.88], [0.64, 1.01, -0.09, 0.92],
     [-0.87, 0.57, -0.13, 0.87], [0.17, 1.39, 0.09, 1.02],
     [0.88, 0.41, 0.13, 0.86], [-0.64, 0.13, -0.11, 0.7], [0.27, 0.71, -0.08, 0.79],

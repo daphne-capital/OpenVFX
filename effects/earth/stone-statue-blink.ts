@@ -9,24 +9,24 @@ function smooth(t: number) {
 function portrait(calm: boolean): Parameters<typeof defineEffect>[0]['build'] {
   return fx => {
     const p = fx.p;
-    const scale = p.size * Math.sqrt(fx.intensity);
-    const shut = .46 - p.hold / 2;
-    const lift = shut + p.hold;
+    const scale = p.size! * Math.sqrt(fx.intensity);
+    const shut = .46 - p.hold! / 2;
+    const lift = shut + p.hold!;
     const open = (u: number) => 1 - smooth((u - shut + .19) / .19) + smooth((u - lift) / .23);
     const size = (u: number) => scale * smooth(u / .12) * smooth((.975 - u) / .153);
     const common = { dur: 3.6, glow: 0, color: 'primary', color2: 'secondary', color3: 'accent' } as const;
-    const cuts = { base: p.plinthWidth, wear: p.wear, span: p.eyeWidth };
-    const field = Math.max(1, .24 * p.plinthWidth + p.shadeLength + .04);
+    const cuts = { base: p.plinthWidth!, wear: p.wear!, span: p.eyeWidth! };
+    const field = Math.max(1, .24 * p.plinthWidth! + p.shadeLength! + .04);
     fx.shape(stoneEffigy, {
       ...common, name: 'shadow', size: u => field * size(u), color: 'secondary', color2: 'primary',
-      p: { ...cuts, field, layer: 0, reach: u => .12 + (p.shadeLength - .12) * (calm ? .5 : smooth((u - .1) / .74)) },
+      p: { ...cuts, field, layer: 0, reach: u => .12 + (p.shadeLength! - .12) * (calm ? .5 : smooth((u - .1) / .74)) },
     });
     fx.shape(stoneEffigy, { ...common, name: 'plinth', size, p: { ...cuts, layer: 1 } });
     fx.shape(stoneEffigy, { ...common, name: 'mantle', size, p: { ...cuts, layer: 2 } });
     fx.shape(stoneEffigy, { ...common, name: 'stone', size, p: { ...cuts, layer: 3 } });
     fx.shape(stoneEffigy, {
       ...common, name: 'eyes', size, color: 'core',
-      p: { ...cuts, layer: 4, open, gaze: u => calm ? 0 : p.gaze * smooth((u - lift) / .19) },
+      p: { ...cuts, layer: 4, open, gaze: u => calm ? 0 : p.gaze! * smooth((u - lift) / .19) },
     });
     fx.sound('hit', { at: 3.6 * shut, volume: .18 });
     fx.sound('hit', { at: 3.6 * lift, volume: .1 });

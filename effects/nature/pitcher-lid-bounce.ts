@@ -7,7 +7,9 @@ const clamp = (n: number) => Math.max(0, Math.min(1, n));
 const smooth = (n: number) => clamp(n) ** 2 * (3 - 2 * clamp(n));
 
 function play(fx: Fx, calm: boolean) {
-  const { span, depth, flex, radius, height, spring, spray, breadth } = fx.p;
+  const { span, depth, flex, radius, height, spring, spray, breadth } = fx.p as Record<
+    'span' | 'depth' | 'flex' | 'radius' | 'height' | 'spring' | 'spray' | 'breadth', number
+  >;
   const first = 0.42;
   const launch = first + 0.12;
   const next = launch + spring;
@@ -62,7 +64,7 @@ function play(fx: Fx, calm: boolean) {
       point: u => 0.65 * smooth((first - u * duration) / 0.1),
     },
   });
-  for (const [at, strength] of [[first, 1], [next, 0.55]]) {
+  for (const [at, strength] of [[first, 1], [next, 0.55]] as const) {
     for (const side of [-1, 1]) fx.sprites({
       name: 'splash', at, sprite: 'mote', count: spray * strength * fx.intensity * 0.5,
       dir: Math.PI / 2 + side * 0.92, spread: 0.68, speed: [2.5 * strength * motion, 5.2 * strength * motion],

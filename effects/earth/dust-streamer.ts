@@ -15,7 +15,7 @@ function streamer(fx: Fx<Control>, calm: boolean) {
   // Adjacent wisps overlap until the narrow joins wear away.
   const cuts = [0, 0.17, 0.29, 0.5, 0.65, 0.76, 0.92, 1];
   for (let i = 0; i + 1 < cuts.length; i++) {
-    const a = cuts[i], b = cuts[i + 1];
+    const a = cuts[i]!, b = cuts[i + 1]!;
     const at = 0.34 * a * motion;
     const side = i % 2 === 0 ? 1 : -1;
     const hold = p.linger * (0.78 + 0.2 * b + 0.08 * side);
@@ -77,7 +77,7 @@ export default defineEffect({
   variants: {
     desert: { about: 'A low amber sand trail lingers behind a desert racer.', colors: ['#e8a750', '#a55632', '#ffda89'], params: { curl: 0.32, span: 6, linger: 1.2, count: 20 } },
     ash: { about: 'Heavy grey fragments drop from a short thick cloud of volcanic ash.', colors: ['#9999ac', '#51495f', '#ffd5b2'], gravity: 1.6, params: { span: 3.7, thickness: 0.51, grain: 0.105, count: 9 } },
-    frost: { about: 'A thin blue powder wake breaks into ice crystals after a fast turn.', colors: ['#75dbed', '#4986cc', '#dfedff'], params: { curl: 1.38, thickness: 0.25, scatter: 1.55, linger: 0.5 }, parts: { grains: { sprite: 'shard' } } },
+    frost: { about: 'A thin blue powder wake breaks into ice crystals after a fast turn.', colors: ['#75dbed', '#4986cc', '#dfedff'], params: { curl: 1.38, thickness: 0.25, scatter: 1.55, linger: 0.5 }, parts: { grains: {} } },
   },
   build(fx) { streamer(fx, false); },
   reduced(fx) { streamer(fx, true); },

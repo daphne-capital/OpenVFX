@@ -5,7 +5,7 @@ import { tapSheet } from '../../shapes/paper-stack-tap.ts';
 const unit = (x: number) => Math.max(0, Math.min(1, x));
 
 function stack(fx: Fx, calm: boolean) {
-  const { count, spread, depth, fold, gleam, tempo, width, bend } = fx.p;
+  const { count, spread, depth, fold, gleam, tempo, width, bend } = fx.p as Record<'count' | 'spread' | 'depth' | 'fold' | 'gleam' | 'tempo' | 'width' | 'bend', number>;
   const n = Math.round(count);
   const scale = Math.sqrt(fx.intensity);
   const step = tempo / (n - 1);
@@ -31,7 +31,7 @@ function stack(fx: Fx, calm: boolean) {
     const zoom = (u: number) => scale * close(at + u * dur) * ease.out(unit(u * dur / 0.14));
     const name = i === n - 1 ? 'cover' : 'pages';
     const tinted = fx.recoloured(name);
-    const stock = (['primary', 'secondary', 'accent'] as const)[(n - 1 - i) % 3];
+    const stock = (['primary', 'secondary', 'accent'] as const)[(n - 1 - i) % 3]!;
     const print = stock === 'secondary' ? 'primary' : 'secondary';
     const trim = stock === 'accent' ? 'primary' : 'accent';
     fx.shape(tapSheet, {

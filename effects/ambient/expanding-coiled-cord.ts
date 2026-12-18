@@ -8,20 +8,20 @@ const smooth = (x: number) => {
 
 function cord(fx: Fx, calm: boolean) {
   const p = fx.p;
-  const turns = Math.round(p.coilTurns);
+  const turns = Math.round(p.coilTurns!);
   const k = Math.sqrt(fx.intensity);
   const tilt = (fx.rand.next() - 0.5) * 0.16;
   const lean = 0.48 + fx.rand.next() * 0.09;
   const open = (u: number) => {
-    const t = smooth((u - 0.04) / p.unfold);
+    const t = smooth((u - 0.04) / p.unfold!);
     return calm ? 0.62 + 0.26 * t : t;
   };
   // Cross the subpixel part of the exit quickly rather than lingering as scattered dots.
-  const width = (u: number) => k * p.thickness * smooth(u / 0.11) * Math.sqrt(smooth((1 - u) / 0.18));
+  const width = (u: number) => k * p.thickness! * smooth(u / 0.11) * Math.sqrt(smooth((1 - u) / 0.18));
   // A thick jacket limits how closely adjacent turns can pack together.
-  const packing = smooth((turns * p.thickness / p.length - 0.25) / 0.35);
-  const span = (u: number) => p.length * (1 - p.slack * (1 - 0.48 * packing) * (1 - open(u)));
-  const radius = (u: number) => p.radius * (0.86 + 0.14 * open(u));
+  const packing = smooth((turns * p.thickness! / p.length! - 0.25) / 0.35);
+  const span = (u: number) => p.length! * (1 - p.slack! * (1 - 0.48 * packing) * (1 - open(u)));
+  const radius = (u: number) => p.radius! * (0.86 + 0.14 * open(u));
   const place = (x: number, y: number): Vec2 => [k * (x - tilt * y), k * (y + tilt * x)];
   const band = { dur: fx.duration * 0.925, head: 1, tail: 0, taper: () => 1, glow: 0 };
 
@@ -35,7 +35,7 @@ function cord(fx: Fx, calm: boolean) {
         const reach = span(u);
         const depth = Math.max(lean * r, 0.4 * reach / turns);
         const x = (t - 0.5) * reach + depth * Math.sin(a);
-        const sag = p.sag * 4 * t * (1 - t) * (1 - 0.75 * open(u));
+        const sag = p.sag! * 4 * t * (1 - t) * (1 - 0.75 * open(u));
         return place(x, r * Math.cos(a) - sag);
       };
       fx.ribbon({
@@ -43,7 +43,7 @@ function cord(fx: Fx, calm: boolean) {
         color: near ? ['accent', 'primary', 'primary', 'secondary'] : ['secondary', 'secondary', 'secondary', 'accent'],
       });
       fx.ribbon({
-        ...band, name: 'stripe', path, segments: 12, width: u => width(u) * p.stripe,
+        ...band, name: 'stripe', path, segments: 12, width: u => width(u) * p.stripe!,
         color: near ? ['primary', 'core', 'accent', 'accent'] : ['accent', 'primary', 'secondary', 'primary'],
       });
     }
@@ -51,10 +51,10 @@ function cord(fx: Fx, calm: boolean) {
 
   for (const side of [-1, 1]) {
     const path = (s: number, u: number): Vec2 => place(
-      side * (span(u) * 0.5 + p.lead * s), radius(u) * (1 - 0.7 * smooth(s)),
+      side * (span(u) * 0.5 + p.lead! * s), radius(u) * (1 - 0.7 * smooth(s)),
     );
     fx.ribbon({ ...band, name: 'leads', path, segments: 16, width, color: ['accent', 'primary', 'secondary'] });
-    fx.ribbon({ ...band, name: 'leads', path, segments: 16, width: u => width(u) * p.stripe, color: ['primary', 'core', 'accent'] });
+    fx.ribbon({ ...band, name: 'leads', path, segments: 16, width: u => width(u) * p.stripe!, color: ['primary', 'core', 'accent'] });
     fx.ribbon({
       ...band, name: 'leads', path, segments: 8, tail: 0.68, width: u => width(u) * 1.6,
       color: 'secondary', taper: s => 0.85 + 0.15 * smooth((s - 0.68) / 0.16),

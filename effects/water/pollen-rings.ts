@@ -28,7 +28,7 @@ export default defineEffect({
   variants: {
     flowerFall: {
       about: 'Play at a flower head to shed a soft shower of yellow dust without water underneath.',
-      parts: { ripples: { off: true }, rafts: { off: true }, dust: { scale: 1.35 } },
+      parts: { ripples: { off: true }, rafts: { off: true }, dust: {} },
       params: { shower: 76, spread: 1.1, dustSize: 0.17 }, gravity: 2.85, speed: 0.78,
       colors: ['#ffcf21', '#e99715', '#ffe563', '#fff6aa'],
     },
@@ -75,6 +75,6 @@ export default defineEffect({
         alphaOver: fade(0.1, 0.63), glow: 0.16,
       });
     }
-    fx.sound('splash');
+    fx.sound('splash' as Parameters<typeof fx.sound>[0]);
   },
 });

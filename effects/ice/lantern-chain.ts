@@ -5,7 +5,7 @@ const cycle = 3;
 const close = { size: keys([0, 1], [0.16, 0.98], [0.64, 0]) };
 
 function lightRow(fx: Fx, calm: boolean) {
-  const { count, spacing, radius, sag, crystals, pulse, spread, beats } = fx.p;
+  const { count, spacing, radius, sag, crystals, pulse, spread, beats } = fx.p as Record<'count' | 'spacing' | 'radius' | 'sag' | 'crystals' | 'pulse' | 'spread' | 'beats', number>;
   const n = Math.round(count);
   const k = Math.sqrt(fx.intensity);
   const pitch = spacing * k;

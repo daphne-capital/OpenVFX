@@ -11,8 +11,8 @@ function unfurl(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], 
   const p = fx.p;
   const k = Math.sqrt(fx.intensity);
   const phase = fx.rand.range(0, Math.PI * 2);
-  const reach = p.span + p.tails + 0.1;
-  const open = (u: number) => smooth((u * duration - 0.04) / p.unroll);
+  const reach = p.span! + p.tails! + 0.1;
+  const open = (u: number) => smooth((u * duration - 0.04) / p.unroll!);
   const leave = (u: number) => smooth((u - 0.77) / 0.2);
   const spread = (u: number) => calm ? 0.86 + 0.14 * open(u) : open(u) * (1 - leave(u));
   const common = {
@@ -21,13 +21,13 @@ function unfurl(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], 
     glow: 0,
   };
   const cloth = {
-    span: (u: number) => (0.23 + (p.span - 0.23) * spread(u)) / reach,
-    height: p.height / reach,
-    tail: (u: number) => p.tails * (0.14 + 0.86 * smooth((spread(u) - 0.46) / 0.54)) / reach,
-    roll: (u: number) => p.curl * (1 - 0.39 * spread(u)) / reach,
-    arch: (u: number) => (p.arch * spread(u) + (calm ? 0 : 0.06 * Math.sin(18 * u + phase))) / reach,
-    ripple: (u: number) => p.wave * (calm ? 0.08 : 1 - 0.65 * spread(u)) / reach,
-    trim: p.trim,
+    span: (u: number) => (0.23 + (p.span! - 0.23) * spread(u)) / reach,
+    height: p.height! / reach,
+    tail: (u: number) => p.tails! * (0.14 + 0.86 * smooth((spread(u) - 0.46) / 0.54)) / reach,
+    roll: (u: number) => p.curl! * (1 - 0.39 * spread(u)) / reach,
+    arch: (u: number) => (p.arch! * spread(u) + (calm ? 0 : 0.06 * Math.sin(18 * u + phase))) / reach,
+    ripple: (u: number) => p.wave! * (calm ? 0.08 : 1 - 0.65 * spread(u)) / reach,
+    trim: p.trim!,
   };
   fx.shape(ribbonBanner, {
     ...common, name: 'tails', color: 'accent', color2: 'secondary', color3: 'core', p: { ...cloth, layer: 0 },
@@ -42,7 +42,7 @@ function unfurl(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], 
     ...common, name: 'rolls', color: 'secondary', color2: 'accent', color3: 'core', p: { ...cloth, layer: 3 },
   });
   fx.sound('whoosh', { at: 0.05 });
-  fx.signal('revealed', p.unroll + 0.04);
+  fx.signal('revealed', p.unroll! + 0.04);
 }
 
 export default defineEffect({

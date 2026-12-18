@@ -8,7 +8,7 @@ function smooth(t: number) {
 }
 
 function pipe(fx: Fx, calm: boolean) {
-  const { turns, width, height, taper, stripes, piping, curl, bend } = fx.p;
+  const { turns, width, height, taper, stripes, piping, curl, bend } = fx.p as Record<'turns' | 'width' | 'height' | 'taper' | 'stripes' | 'piping' | 'curl' | 'bend', number>;
   const count = Math.round(turns);
   const k = Math.sqrt(fx.intensity);
   const dur = fx.duration;

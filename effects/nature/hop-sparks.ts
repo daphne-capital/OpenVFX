@@ -8,10 +8,10 @@ const arc = (u: number) => 4 * u * (1 - u);
 
 function flock(fx: Fx, calm: boolean) {
   const p = fx.p;
-  const step = p.spacing;
-  const hop = p.airtime;
+  const step = p.spacing!;
+  const hop = p.airtime!;
   const start = 0.14;
-  const last = start + 2 * p.stagger + hop;
+  const last = start + 2 * p.stagger! + hop;
   const settle = Math.max(1.5, last + 0.36);
   const k = Math.sqrt(fx.intensity);
   const base = (i: number) => (i - 1.5) * step;
@@ -20,18 +20,18 @@ function flock(fx: Fx, calm: boolean) {
   const fence = 1.5 * step + 0.35;
   fx.shape(hopPerch, {
     name: 'posts', dur: settle, color: 'secondary', color2: 'primary', color3: 'accent', glow: 0,
-    pos: u => [0, -p.postHeight * 0.9 * appear(u * settle)],
-    size: [fence, u => p.postHeight * appear(u * settle)],
+    pos: u => [0, -p.postHeight! * 0.9 * appear(u * settle)],
+    size: [fence, u => p.postHeight! * appear(u * settle)],
     p: { pitch: step / fence, breadth: u => 0.39 * appear(u * settle) / fence },
   });
   const showers: { time: number; tap: number; strength: number; count: number }[] = [];
 
   // The leading bird clears each perch before its neighbour takes it.
   for (let i = 2; i >= 0; i--) {
-    const at = start + (2 - i) * p.stagger;
+    const at = start + (2 - i) * p.stagger!;
     const x = base(i);
-    const height = p.height * (calm ? 0.32 : 1) * (0.90 + 0.10 * i);
-    const radius = p.birdSize * (i === 1 ? 0.87 : 1);
+    const height = p.height! * (calm ? 0.32 : 1) * (0.90 + 0.10 * i);
+    const radius = p.birdSize! * (i === 1 ? 0.87 : 1);
     const phase = (t: number) => clamp((t - at) / hop);
     const lift = (t: number) => arc(phase(t));
     const foot = (t: number) => height * lift(t);
@@ -42,18 +42,18 @@ function flock(fx: Fx, calm: boolean) {
     // A short broken filament follows the toes. In the relay it runs back along
     // the same arc, from the rightmost cap down the line to the left.
     const path = (s: number) => {
-      const f = p.reverse > 0.5 ? 1 - s : s;
-      const tooth = Math.sin(s * Math.PI * 11 + jitter) * arc(s) * p.kink;
+      const f = p.reverse! > 0.5 ? 1 - s : s;
+      const tooth = Math.sin(s * Math.PI * 11 + jitter) * arc(s) * p.kink!;
       return [x + f * step, height * arc(f) + tooth] as const;
     };
     fx.ribbon({
       name: 'charge', at, dur: hop * 1.6, segments: 28, path,
       head: u => clamp(u * 1.6), tail: u => clamp(u * 1.6 - 0.6),
-      width: u => p.strand * k * arc(u), taper: s => 0.65 + 0.35 * arc(s),
+      width: u => p.strand! * k * arc(u), taper: s => 0.65 + 0.35 * arc(s),
       color: ['secondary', 'primary', 'accent'], glow: 0.8,
     });
     fx.shape(burst, {
-      name: 'charge', at, dur: hop, pos: path, size: u => k * 2.5 * p.strand * arc(u),
+      name: 'charge', at, dur: hop, pos: path, size: u => k * 2.5 * p.strand! * arc(u),
       rot: u => jitter + u * 1.6, color: 'accent', color2: 'core', glow: 0.85,
       p: { spikes: 4, inner: 0.22, sharp: 1.9, jitter: 0.08 },
     });
@@ -67,7 +67,7 @@ function flock(fx: Fx, calm: boolean) {
 
     for (let beat = 0; beat < 2; beat++) {
       const time = at + hop * beat;
-      const tap = x + (p.reverse > 0.5 ? 1 - beat : beat) * step;
+      const tap = x + (p.reverse! > 0.5 ? 1 - beat : beat) * step;
       const strength = (beat ? 1 : 0.93) * (calm ? 0.6 : 1);
       fx.shape(burst, {
         name: 'contact', at: time, dur: 0.19, pos: [tap, 0],
@@ -75,7 +75,7 @@ function flock(fx: Fx, calm: boolean) {
         rot: fx.rand.angle(), color: 'accent', color2: 'core', glow: 0.7,
         p: { spikes: 7, inner: 0.24, sharp: 1.6, jitter: 0.32 },
       });
-      showers.push({ time, tap, strength, count: p.sparks * fx.intensity * (beat ? 1 : 0.8) });
+      showers.push({ time, tap, strength, count: p.sparks! * fx.intensity * (beat ? 1 : 0.8) });
     }
     fx.sound('sparkle', { at: at + hop, pitch: 1.02 + (2 - i) * 0.14, volume: 0.32 });
   }
@@ -84,7 +84,7 @@ function flock(fx: Fx, calm: boolean) {
     fx.sprites({
       name: 'sparks', at: time, from: { shape: 'point', at: [tap, 0] }, sprite: 'spark',
       count, life: [0.23, 0.38], dir: Math.PI / 2, spread: 3.65,
-      speed: [p.speed * 0.66 * strength, p.speed * strength], drag: 3.8, gravity: 9,
+      speed: [p.speed! * 0.66 * strength, p.speed! * strength], drag: 3.8, gravity: 9,
       size: [0.068, 0.102], aspect: [2.3, 3.9], sizeOver: fall(0.4),
       color: ['core', 'accent', 'primary'], glow: 0.9,
     });

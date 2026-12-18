@@ -6,7 +6,7 @@ const duration = 1.12;
 const unit = (n: number) => Math.max(0, Math.min(1, n));
 
 function exchange(fx: Fx, calm: boolean) {
-  const { spacing, radius, arc, travel, stamp, turn, trailWidth, tip, clicks } = fx.p;
+  const { spacing, radius, arc, travel, stamp, turn, trailWidth, tip, clicks } = fx.p as Record<'spacing' | 'radius' | 'arc' | 'travel' | 'stamp' | 'turn' | 'trailWidth' | 'tip' | 'clicks', number>;
   const k = Math.sqrt(fx.intensity);
   const half = spacing * 0.5 * k;
   const start = 0.16;

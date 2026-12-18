@@ -68,7 +68,7 @@ export default defineEffect({
     fx.shape(corridorBay, { ...bay(2, 0.28), name: 'lamps', color: 'primary', color2: 'core', glow: 0.72 });
     for (let i = 0; i < count; i++) {
       const near = (reverse ? count - 1 - i : i) / (count - 1);
-      fx.sound('click', { at: start + interval * i, volume: 0.25 + 0.5 * near, pitch: 1.18 - 0.45 * near });
+      fx.sound('click' as Parameters<typeof fx.sound>[0], { at: start + interval * i, volume: 0.25 + 0.5 * near, pitch: 1.18 - 0.45 * near });
     }
   },
 });

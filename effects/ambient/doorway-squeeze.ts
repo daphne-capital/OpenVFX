@@ -9,7 +9,7 @@ function between(a: number, b: number, u: number) {
 }
 
 function passage(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { gap, jamb, breadth, effort, reach, rays, stride } = fx.p;
+  const { gap, jamb, breadth, effort, reach, rays, stride } = fx.p as Record<'gap' | 'jamb' | 'breadth' | 'effort' | 'reach' | 'rays' | 'stride', number>;
   const clear = 0.32 + effort;
   const k = Math.sqrt(fx.intensity);
   const size = (u: number) => 1.6 * k * between(0, 0.115, u) * (1 - between(0.8, 0.975, u));

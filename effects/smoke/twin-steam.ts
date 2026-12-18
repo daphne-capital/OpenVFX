@@ -2,7 +2,7 @@ import { defineEffect, keys } from '../../core/index.ts';
 import { twinSteam } from '../../shapes/twin-steam.ts';
 
 function plumes(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { gap, lean, width, height, curl, twist, billows, fringe } = fx.p;
+  const { gap, lean, width, height, curl, twist, billows, fringe } = fx.p as Record<'gap' | 'lean' | 'width' | 'height' | 'curl' | 'twist' | 'billows' | 'fringe', number>;
   const reach = height / 1.73;
   const flow = (u: number) => calm ? 0.12 * Math.sin(u * Math.PI * 2) : u * Math.PI * 2;
   const weight = Math.sqrt(fx.intensity);

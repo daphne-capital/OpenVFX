@@ -38,7 +38,7 @@ function drift(fx: Fx<Params>, calm: boolean) {
       glow: flat ? 0 : 0.65, alpha: flat ? 1 : 0.76,
       p: flat ? { radius: 0.72, hole: -1, bloom: 0 } : { power: 2.2 }, close,
     });
-    const chord = (u: number) => {
+    const chord = (u: number): [number, number] => {
       const head = pos(u);
       const tail = pos(u - p.wake);
       return [head[0] - tail[0], head[1] - tail[1]];

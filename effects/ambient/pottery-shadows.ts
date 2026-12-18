@@ -4,7 +4,7 @@ import { jarCast, ledgeShade, potteryShelf, thrownClay } from '../../shapes/pott
 type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function lightShelf(fx: Builder, motion: number) {
-  const { height, breadth, depth, sweep, blur, band, spacing, fade } = fx.p;
+  const { height, breadth, depth, sweep, blur, band, spacing, fade } = fx.p as Record<'height' | 'breadth' | 'depth' | 'sweep' | 'blur' | 'band' | 'spacing' | 'fade', number>;
   const phase = fx.rand.range(-0.44, 0.44);
   const sun = (u: number) => sweep * (motion * Math.cos(phase + u * 2 * Math.PI) + (1 - motion) * 0.48);
   const strength = (u: number) => 1 - fade * (0.5 - 0.5 * Math.cos(2 * Math.PI * u)) * motion;
@@ -28,7 +28,7 @@ function lightShelf(fx: Builder, motion: number) {
     fx.shape(thrownClay, { ...plane, name: 'pots', color: 'primary', color2: 'secondary', color3: 'accent',
       p: { ...pot, sun, band } });
   }
-  fx.sound('wind', { loop: true, volume: 0.08 });
+  fx.sound('wind' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.08 });
 }
 
 export default defineEffect({

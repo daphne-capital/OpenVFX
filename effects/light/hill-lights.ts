@@ -74,7 +74,7 @@ function illuminate(fx: Fx<Params>, calm: boolean) {
     }
   }
   fx.sound('sparkle', { at: 0.12, pitch: 0.82, volume: 0.26 });
-  fx.sound('sparkle', { at: lamps[count-1].at, pitch: 1.17, volume: 0.18 });
+  fx.sound('sparkle', { at: lamps[count-1]!.at, pitch: 1.17, volume: 0.18 });
 }
 
 export default defineEffect({

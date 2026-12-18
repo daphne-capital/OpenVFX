@@ -12,45 +12,45 @@ function scrape(fx: Fx, calm: boolean) {
   const p = fx.p;
   const k = Math.sqrt(fx.intensity);
   const stand = keys([0, 0.7], [0.09, 1], [0.65, 1], [0.83, 0.74], [0.96, 0], [1, 0]);
-  const r = (u: number) => p.radius * stand(u);
-  const road = p.reach * 0.49 + 0.33;
+  const r = (u: number) => p.radius! * stand(u);
+  const road = p.reach! * 0.49 + 0.33;
   const recede = keys([0, 1], [0.69, 1], [0.83, 0.75], [0.94, 0], [1, 0]);
   fx.shape(skidPaving, {
-    name: 'cobbles', dur: fx.duration, size: [u => road * recede(u), u => p.depth * stand(u)],
-    pos: u => [(road - 0.61) * recede(u), -p.depth * stand(u)],
-    color: 'secondary', color2: 'primary', color3: 'accent', p: { blocks: p.blocks },
+    name: 'cobbles', dur: fx.duration, size: [u => road * recede(u), u => p.depth! * stand(u)],
+    pos: u => [(road - 0.61) * recede(u), -p.depth! * stand(u)],
+    color: 'secondary', color2: 'primary', color3: 'accent', p: { blocks: p.blocks! },
   });
   fx.shape(skidWheel, {
     name: 'wheel', dur: fx.duration, size: r, pos: u => [0, 0.94 * r(u)],
     color: 'secondary', color2: 'primary', color3: 'accent',
-    p: { turn: u => (calm ? 0 : p.spin) * u * (1.5 - 0.65 * u) },
+    p: { turn: u => (calm ? 0 : p.spin!) * u * (1.5 - 0.65 * u) },
   });
 
   // Each spark keeps its last few positions, including the actual bend at a ricochet.
-  const launch = p.sprayTime;
+  const launch = p.sprayTime!;
   const warm = fx.recoloured('sparks') ? 'primary' : 'gold';
   fx.sim<Chip[]>({
     name: 'sparks',
     init: () => [],
     step(chips, dt, t, rng, io) {
-      const n = Math.round(p.count * io.density * fx.intensity);
+      const n = Math.round(p.count! * io.density * fx.intensity);
       const due = Math.ceil(n * Math.min(1, t / launch));
       while (!io.stopped && chips.length < due) {
         const loft = rng.range(0.38, 1);
         const flight = 0.48 * loft;
-        const height = p.height * loft * loft * (calm ? 0.42 : 1);
+        const height = p.height! * loft * loft * (calm ? 0.42 : 1);
         chips.push({
           x: rng.range(0, 0.075), y: 0.026,
-          vx: p.reach * rng.range(0.88, 1.78) * (calm ? 0.66 : 1), vy: 4 * height / flight,
-          size: p.width * rng.range(0.62, 1.16) * k, age: 0, life: flight + rng.range(0.1, 0.22),
+          vx: p.reach! * rng.range(0.88, 1.78) * (calm ? 0.66 : 1), vy: 4 * height / flight,
+          size: p.width! * rng.range(0.62, 1.16) * k, age: 0, life: flight + rng.range(0.1, 0.22),
           hit: -1, trail: [],
         });
       }
-      const gravity = 8 * p.height / (0.48 * 0.48) * (calm ? 0.42 : 1) * io.gravity;
+      const gravity = 8 * p.height! / (0.48 * 0.48) * (calm ? 0.42 : 1) * io.gravity;
       const floor = io.floor?.y ?? 0;
       for (const c of chips) if (c.age < c.life) {
         c.trail.unshift({ x: c.x, y: c.y });
-        if (c.trail.length > Math.round(p.tail)) c.trail.pop();
+        if (c.trail.length > Math.round(p.tail!)) c.trail.pop();
         c.age += dt;
         c.vx += io.wind * dt;
         c.x += c.vx * dt;
@@ -58,7 +58,7 @@ function scrape(fx: Fx, calm: boolean) {
         c.vy -= gravity * dt;
         if (c.y <= floor && c.vy < 0) {
           c.y = floor;
-          c.vy *= -(io.floor?.bounce ?? p.bounce);
+          c.vy *= -(io.floor?.bounce ?? p.bounce!);
           c.vx *= 1 - (io.floor?.friction ?? 0.32);
           if (c.hit < 0) c.hit = c.age;
         }
@@ -69,13 +69,13 @@ function scrape(fx: Fx, calm: boolean) {
         const size = c.size * Math.min(1, (c.life - c.age) / 0.16);
         let x = c.x, y = c.y;
         for (let i = 0; i < c.trail.length; i++) {
-          const pt = c.trail[i];
+          const pt = c.trail[i]!;
           const dx = x - pt.x, dy = y - pt.y;
-          const w = size * (1 - i / (p.tail + 1)) * (fx.look.theme.pixel ? 0.68 : 1.38);
+          const w = size * (1 - i / (p.tail! + 1)) * (fx.look.theme.pixel ? 0.68 : 1.38);
           if (w > 0 && dx * dx + dy * dy > 0.00001) {
             pen.mark({ x: x - dx / 2, y: y - dy / 2, sprite: 'spark', size: w,
               rot: Math.atan2(dy, dx), aspect: 1 + Math.hypot(dx, dy) * 1.02 / w,
-              color: i < p.tail * 0.55 ? warm : i < p.tail * 0.8 ? 'accent' : 'secondary', glow: 0.85 });
+              color: i < p.tail! * 0.55 ? warm : i < p.tail! * 0.8 ? 'accent' : 'secondary', glow: 0.85 });
           }
           x = pt.x; y = pt.y;
         }
@@ -86,17 +86,17 @@ function scrape(fx: Fx, calm: boolean) {
     },
   });
   fx.sprites({
-    name: 'grit', sprite: 'spark', count: p.count * fx.intensity * 0.84, emit: launch,
+    name: 'grit', sprite: 'spark', count: p.count! * fx.intensity * 0.84, emit: launch,
     dir: 0.42, spread: 0.32, speed: [2, 5], gravity: 12, life: [0.09, 0.21],
-    size: [p.width, p.width * 1.6], aspect: [1.5, 3.6], sizeOver: fall(0.16),
+    size: [p.width!, p.width! * 1.6], aspect: [1.5, 3.6], sizeOver: fall(0.16),
     color: ['core', 'accent', 'primary'], glow: 0.86,
   });
   const flash = keys([0, 0.5], [0.14, 1], [0.52, 0.64], [1, 0]);
   fx.shape(skidFlash, {
-    name: 'contact', dur: launch + 0.14, size: [u => p.flare * k * flash(u) * 2.1, u => p.flare * k * flash(u)],
+    name: 'contact', dur: launch + 0.14, size: [u => p.flare! * k * flash(u) * 2.1, u => p.flare! * k * flash(u)],
     color: 'core', color2: 'primary', glow: 1,
   });
-  fx.light({ name: 'contact', radius: p.flare * 3, intensity: fall(0.2), dur: launch + 0.12, color: 'primary' });
+  fx.light({ name: 'contact', radius: p.flare! * 3, intensity: fall(0.2), dur: launch + 0.12, color: 'primary' });
   fx.sound('slash', { volume: 0.46, pitch: 1.35 });
   fx.sound('hit', { at: launch, volume: 0.22, pitch: 1.75 });
 }

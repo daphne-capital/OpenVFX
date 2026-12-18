@@ -5,7 +5,7 @@ type Pen = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function draw(fx: Pen, calm: boolean) {
   const k = Math.sqrt(fx.intensity);
-  const { land, reach, spacing, height, weight, radius, sparks } = fx.p;
+  const { land, reach, spacing, height, weight, radius, sparks } = fx.p as Record<'land' | 'reach' | 'spacing' | 'height' | 'weight' | 'radius' | 'sparks', number>;
   const flat = fx.look.solid > 0;
   const travel = calm ? 0 : 1;
   const settle = land / 1.16;
@@ -71,7 +71,7 @@ function draw(fx: Pen, calm: boolean) {
       width: u => k * 0.096 * Math.sin(Math.PI * Math.sqrt(u)), taper: s => 1.1 - s * 0.68,
     });
   }
-  fx.sound('pickup', { at: land });
+  fx.sound('pickup' as Parameters<typeof fx.sound>[0], { at: land });
 }
 
 export default defineEffect({

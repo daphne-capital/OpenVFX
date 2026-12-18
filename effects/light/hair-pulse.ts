@@ -3,7 +3,9 @@ import { defineEffect } from '../../core/index.ts';
 type Paint = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function paint(fx: Paint, calm: boolean) {
-  const { count, length, spread, curl, thickness, band, pace, lag } = fx.p;
+  const { count, length, spread, curl, thickness, band, pace, lag } = fx.p as Record<
+    'count' | 'length' | 'spread' | 'curl' | 'thickness' | 'band' | 'pace' | 'lag', number
+  >;
   const n = Math.round(count);
   const floor = curl === 0;
   const space = floor ? 'ground' : undefined;
@@ -61,7 +63,7 @@ function paint(fx: Paint, calm: boolean) {
       color: ['accent', 'core', 'accent'], glow: 0.95,
     });
   }
-  fx.sound('chime');
+  fx.sound('chime' as Parameters<typeof fx.sound>[0]);
 }
 
 export default defineEffect({

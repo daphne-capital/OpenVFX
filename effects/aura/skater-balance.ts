@@ -9,7 +9,7 @@ function balance(fx: Builder, calm: boolean) {
   const p = fx.p;
   const k = Math.sqrt(fx.intensity);
   const phase = fx.rand.range(0, 0.55);
-  const count = Math.round(p.count);
+  const count = Math.round(p.count!);
   const open = (u: number) => ease.outCubic(Math.min(1, u / 0.14));
   const close = (u: number) => {
     const t = Math.min(1, Math.max(0, (0.96 - u) / 0.26));
@@ -17,31 +17,31 @@ function balance(fx: Builder, calm: boolean) {
   };
   const size = (u: number) => k * open(u) * close(u);
   const rock = (u: number, i: number) => {
-    const left = Math.max(0, 1 - u / p.settle);
-    return (calm ? 0.16 : 1) * p.tilt * left * left * (3 - 2 * left)
-      * Math.cos(tau * (calm ? 0.6 : p.turns) * u + phase + i * 1.85);
+    const left = Math.max(0, 1 - u / p.settle!);
+    return (calm ? 0.16 : 1) * p.tilt! * left * left * (3 - 2 * left)
+      * Math.cos(tau * (calm ? 0.6 : p.turns!) * u + phase + i * 1.85);
   };
 
   // A skate edge scribes a short crescent beneath the supporting foot.
   fx.ribbon({
     name: 'edge', dur: duration, alpha: close, segments: 20, color: ['secondary', 'primary', 'core', 'accent'],
-    path: (s, u) => [size(u) * (s - 0.57) * p.radius * 1.32, size(u) * (0.28 * (s - 0.57) ** 2 - 0.008)],
-    width: u => size(u) * p.width * 0.78, taper: s => Math.sin(Math.PI * s), glow: 0.55,
+    path: (s, u) => [size(u) * (s - 0.57) * p.radius! * 1.32, size(u) * (0.28 * (s - 0.57) ** 2 - 0.008)],
+    width: u => size(u) * p.width! * 0.78, taper: s => Math.sin(Math.PI * s), glow: 0.55,
   });
 
   function rim(front: boolean) {
     for (let i = 0; i < count; i++) {
-      const radius = p.radius * (1 - i * 0.15);
+      const radius = p.radius! * (1 - i * 0.15);
       const point = (a: number, u: number): Point => {
         const tilt = rock(u, i);
         const x = Math.cos(a) * radius;
-        const y = Math.sin(a) * radius * p.depth;
-        const h = p.height + (i - (count - 1) / 2) * 0.22;
+        const y = Math.sin(a) * radius * p.depth!;
+        const h = p.height! + (i - (count - 1) / 2) * 0.22;
         return [size(u) * (x * Math.cos(tilt) - y * Math.sin(tilt)),
           size(u) * (h + x * Math.sin(tilt) + y * Math.cos(tilt))];
       };
       const path = (s: number, u: number) => point((s + (front ? 1 : 0)) * Math.PI, u);
-      const weight = (u: number) => size(u) * p.width * (front ? 1 : 0.78) / Math.sqrt(count);
+      const weight = (u: number) => size(u) * p.width! * (front ? 1 : 0.78) / Math.sqrt(count);
       fx.ribbon({
         name: 'ring', dur: duration, alpha: close, segments: 20, path, width: weight, taper: () => 1, glow: 0.45,
         color: front ? ['accent', 'primary', 'accent'] : ['accent', 'secondary', 'primary', 'accent'],
@@ -51,7 +51,7 @@ function balance(fx: Builder, calm: boolean) {
         color: front ? ['primary', 'core', 'core', 'primary'] : ['primary', 'accent', 'primary'], glow: 0.95,
       });
       // A travelling highlight passes the rim's high point as the spin slows.
-      const angle = (u: number) => phase + i * 2.1 + (calm ? 0.4 : p.spin) * tau * u * (1 - 0.46 * u);
+      const angle = (u: number) => phase + i * 2.1 + (calm ? 0.4 : p.spin!) * tau * u * (1 - 0.46 * u);
       fx.ribbon({
         name: 'glint', dur: duration, alpha: close, segments: 8, color: ['primary', 'core', 'core'], glow: 1,
         path: (s, u) => point(angle(u) - (1 - s) * 0.92, u),
@@ -65,7 +65,7 @@ function balance(fx: Builder, calm: boolean) {
   // The whole pose pivots on one blade; the shoulders counter the ring's tilt.
   function pose(x: number, y: number, u: number): Point {
     const a = -rock(u, 0) * 0.32;
-    const scale = size(u) * p.figure;
+    const scale = size(u) * p.figure!;
     return [scale * (x * Math.cos(a) - y * Math.sin(a)), scale * (x * Math.sin(a) + y * Math.cos(a))];
   }
   function stroke(a: Point, b: Point, c: Point, w: number, end: number, color: 'primary' | 'secondary' | 'accent' | 'core') {
@@ -76,7 +76,7 @@ function balance(fx: Builder, calm: boolean) {
         return pose(t * t * a[0] + 2 * s * t * b[0] + s * s * c[0],
           t * t * a[1] + 2 * s * t * b[1] + s * s * c[1], u);
       },
-      width: u => size(u) * p.figure * w, taper: s => 1 + (end / w - 1) * s,
+      width: u => size(u) * p.figure! * w, taper: s => 1 + (end / w - 1) * s,
     });
   }
   // Free leg, standing leg, boots and the narrow runner on the ice.
@@ -94,14 +94,14 @@ function balance(fx: Builder, calm: boolean) {
     fx.ribbon({
       name: 'skater', dur: duration, alpha: close, segments: 10, color, glow: 0.1,
       path: (s, u) => pose(x + (2 * s - 1) * r, y, u),
-      width: u => 2 * r * size(u) * p.figure, taper: s => Math.sqrt(4 * s * (1 - s)),
+      width: u => 2 * r * size(u) * p.figure!, taper: s => Math.sqrt(4 * s * (1 - s)),
     });
   }
   round(0.31, 1.61, 0.075, 'accent');
   round(0.44, 1.55, 0.14, 'primary');
   rim(true);
   fx.sound('sweep');
-  fx.sound('sparkle', { at: duration * p.settle });
+  fx.sound('sparkle', { at: duration * p.settle! });
 }
 
 export default defineEffect({

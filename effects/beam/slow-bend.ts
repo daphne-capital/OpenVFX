@@ -10,7 +10,7 @@ const smooth = (t: number) => {
 type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function draw(fx: Builder, calm: boolean) {
-  const { span, depth, sag, loadTime, bays, shadowGap } = fx.p;
+  const { span, depth, sag, loadTime, bays, shadowGap } = fx.p as Record<'span' | 'depth' | 'sag' | 'loadTime' | 'bays' | 'shadowGap', number>;
   const k = Math.sqrt(fx.intensity);
   const yieldAt = loadTime / duration;
   const start = 0.055;

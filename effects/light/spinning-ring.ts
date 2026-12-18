@@ -4,7 +4,7 @@ import { spinningFilament } from '../../shapes/spinning-filament.ts';
 type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function spin(fx: Builder, calm: boolean) {
-  const { radius, width, count, reach, flare, surge, sparks } = fx.p;
+  const { radius, width, count, reach, flare, surge, sparks } = fx.p as Record<'radius' | 'width' | 'count' | 'reach' | 'flare' | 'surge' | 'sparks', number>;
   const k = Math.sqrt(fx.intensity);
   const r = radius * k;
   const close = { size: keys([0, 1], [0.14, 1.025], [0.48, 0.56], [0.71, 0], [1, 0]) };
@@ -30,7 +30,7 @@ function spin(fx: Builder, calm: boolean) {
     sizeOver: fall(0.18), color: ['core', 'primary', 'secondary'], glow: 0.85,
     close: { size: keys([0, 1], [0.32, 0], [1, 0]) },
   });
-  fx.sound('tick', { volume: 0.24 });
+  fx.sound('tick' as Parameters<typeof fx.sound>[0], { volume: 0.24 });
 }
 
 export default defineEffect({

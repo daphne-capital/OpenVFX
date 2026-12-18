@@ -4,7 +4,7 @@ import { saddleSheen } from '../../shapes/amber-leather-sweep.ts';
 type Brush = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function paint(fx: Brush, calm: boolean) {
-  const { radius, height, stitches, grain, width, slope, crossing, cooling } = fx.p;
+  const { radius, height, stitches, grain, width, slope, crossing, cooling } = fx.p as Record<'radius' | 'height' | 'stitches' | 'grain' | 'width' | 'slope' | 'crossing' | 'cooling', number>;
   const strength = Math.sqrt(fx.intensity);
   const envelope = keys([0, 0], [0.08, 0.88], [0.17, 1], [0.74, 1], [0.85, 0.68], [0.95, 0]);
   const size = (u: number) => radius * strength * (fx.look.solid > 0 ? envelope(u) : 1);
@@ -31,7 +31,7 @@ function paint(fx: Brush, calm: boolean) {
     ...common, name: 'glint', color: 'primary', color2: 'gold', color3: 'core', glow: 0.45,
     p: { ...surface, pass: 3 },
   });
-  fx.sound('chime', { at: 0.5 * crossing, volume: 0.26 });
+  fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: 0.5 * crossing, volume: 0.26 });
 }
 
 export default defineEffect({

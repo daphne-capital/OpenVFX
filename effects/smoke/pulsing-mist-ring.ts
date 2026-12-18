@@ -4,7 +4,9 @@ import { mistBank, mistSeam } from '../../shapes/pulsing-mist-ring.ts';
 type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function breathe(fx: Builder, calm: boolean) {
-  const { radius, width, pulse, count, curl, thread, beats } = fx.p;
+  const { radius, width, pulse, count, curl, thread, beats } = fx.p as Record<
+    'radius' | 'width' | 'pulse' | 'count' | 'curl' | 'thread' | 'beats', number
+  >;
   const rate = calm ? 1 : Math.round(beats);
   const drift = calm ? 0.09 : 1;
   const phase = (u: number) => 0.5 - 0.5 * Math.cos(Math.PI * 2 * (rate * u + 0.09));
@@ -28,7 +30,7 @@ function breathe(fx: Builder, calm: boolean) {
     color: 'primary', color2: 'core', glow: 0.31,
     p: { width: u => thread * (0.62 + 0.72 * crest(u)), crest, drift },
   });
-  fx.sound('wind', { loop: true, volume: 0.15 });
+  fx.sound('wind' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.15 });
 }
 
 export default defineEffect({

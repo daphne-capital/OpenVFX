@@ -9,11 +9,11 @@ const smooth = (t: number) => {
 
 function rattle(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
   const p = fx.p;
-  const count = Math.round(p.count);
-  const tiers = Math.min(count, Math.round(p.tiers));
-  const size = p.size * Math.sqrt(fx.intensity);
-  const pitch = size * (1.63 + p.gap);
-  const strength = p.amplitude * (calm ? 0.18 : 1);
+  const count = Math.round(p.count!);
+  const tiers = Math.min(count, Math.round(p.tiers!));
+  const size = p.size! * Math.sqrt(fx.intensity);
+  const pitch = size * (1.63 + p.gap!);
+  const strength = p.amplitude! * (calm ? 0.18 : 1);
   const stained = fx.recoloured('crates') ? 1 : 0;
   const envelope = (u: number) => smooth(u / 0.08) * smooth((0.94 - u) / 0.13);
 
@@ -23,7 +23,7 @@ function rattle(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], 
     const floor = -(tiers - 1) * 0.73 * size;
     for (const sign of [-1, 1]) {
       fx.ribbon({
-        name: 'scuffs', at: 0.175 + p.travel * i / (count - 1), dur: 0.39,
+        name: 'scuffs', at: 0.175 + p.travel! * i / (count - 1), dur: 0.39,
         color: ['secondary', 'primary', 'accent'], glow: 0,
         path: (s, u) => [x + sign * size * (0.11 + 0.64 * s + 0.24 * u), floor - size * (0.8 + 0.06 * s)],
         width: u => size * 0.16 * Math.sin(Math.PI * u),
@@ -37,13 +37,13 @@ function rattle(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], 
       const column = i + row * 0.5;
       const x = (column - (count - 1) / 2) * pitch;
       const y = (row - (tiers - 1) / 2) * 1.46 * size;
-      const start = 0.12 + p.travel * (column + row * 0.36) / (count - 1);
+      const start = 0.12 + p.travel! * (column + row * 0.36) / (count - 1);
       const age = (u: number) => Math.max(0, u * duration - start);
       const hit = (u: number) => {
         const t = age(u);
         return smooth(t / 0.07) * smooth(1 - t / 0.56);
       };
-      const rock = (u: number) => strength * hit(u) * Math.sin(age(u) * (calm ? 9 : p.frequency) + 0.4);
+      const rock = (u: number) => strength * hit(u) * Math.sin(age(u) * (calm ? 9 : p.frequency!) + 0.4);
       const lift = (u: number) => size * (strength * hit(u) * 0.23 + Math.abs(rock(u)) * 0.49);
       const cx = (u: number) => x - size * rock(u) * 0.44;
       const cy = (u: number) => y + lift(u);
@@ -51,12 +51,12 @@ function rattle(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], 
         name: 'crates', dur: duration, pos: u => [cx(u), cy(u)], rot: rock,
         size: u => 1.28 * size * envelope(u), glow: 0,
         color: stained ? 'primary' : 'gold', color2: 'secondary', color3: 'accent',
-        p: { brace: p.brace, grain: (i + row * 3) * 0.71, stain: stained },
+        p: { brace: p.brace!, grain: (i + row * 3) * 0.71, stain: stained },
       });
       if (row === tiers - 1) {
         fx.shape(crateRattle, {
           name: 'ticks', dur: duration, pos: u => [cx(u), cy(u) + 1.1 * size],
-          size: u => size * p.ticks * Math.sqrt(hit(u)) * envelope(u),
+          size: u => size * p.ticks! * Math.sqrt(hit(u)) * envelope(u),
           color: 'accent', color2: 'core', glow: 0.12, p: { bend: rock },
         });
       }

@@ -2,7 +2,7 @@ import { defineEffect, keys } from '../../core/index.ts';
 import { shelfFrame, shelfLight, shelfReflection } from '../../shapes/shelf-cabinet.ts';
 
 function cabinet(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { rows, width, height, rail, span, depth, stagger, duty, bulbs } = fx.p;
+  const { rows, width, height, rail, span, depth, stagger, duty, bulbs } = fx.p as Record<'rows' | 'width' | 'height' | 'rail' | 'span' | 'depth' | 'stagger' | 'duty' | 'bulbs', number>;
   const k = Math.sqrt(fx.intensity);
   const common = {
     size: [width * k, height * k] as [number, number],
@@ -24,7 +24,7 @@ function cabinet(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0],
     ...common, name: 'cabinet', color: 'secondary', color2: 'accent', glow: 0,
     p: { rows: inputs.rows, rail },
   });
-  fx.sound('click');
+  fx.sound('click' as Parameters<typeof fx.sound>[0]);
 }
 
 export default defineEffect({

@@ -4,7 +4,7 @@ import { swingingHook } from '../../shapes/swinging-hooks.ts';
 type Builder = Parameters<typeof defineEffect>[0]['build'];
 
 const hang = (fx: Parameters<Builder>[0], calm: boolean) => {
-  const { count, length, size, gauge, arc, spacing, flare, stagger } = fx.p;
+  const { count, length, size, gauge, arc, spacing, flare, stagger } = fx.p as Record<'count' | 'length' | 'size' | 'gauge' | 'arc' | 'spacing' | 'flare' | 'stagger', number>;
   const n = Math.round(count);
   const phase = fx.rand.range(0, Math.PI * 2);
   const strength = Math.sqrt(fx.intensity);
@@ -38,7 +38,7 @@ const hang = (fx: Parameters<Builder>[0], calm: boolean) => {
       glow: 0.6, p: { ...p, part: 2 }, close,
     });
   }
-  fx.sound('chime', { gain: 0.18, pitch: 0.55 });
+  fx.sound('chime' as Parameters<typeof fx.sound>[0], { pitch: 0.55 });
 };
 
 export default defineEffect({

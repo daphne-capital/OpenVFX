@@ -3,7 +3,9 @@ import type { Fx } from '../../core/index.ts';
 import { frostGlint, frostVeil } from '../../shapes/cold-morning-air-shimmer.ts';
 
 function dawn(fx: Fx, calm: boolean) {
-  const { span, height, ripple, thickness, count, drift, glintSize, crystals } = fx.p;
+  const { span, height, ripple, thickness, count, drift, glintSize, crystals } = fx.p as Record<
+    'span' | 'height' | 'ripple' | 'thickness' | 'count' | 'drift' | 'glintSize' | 'crystals', number
+  >;
   const k = Math.sqrt(fx.intensity);
   const w = span * k;
   const h = height * k;

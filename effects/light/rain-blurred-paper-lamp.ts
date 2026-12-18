@@ -45,7 +45,7 @@ export default defineEffect({
   build(fx) {
     const { breadth, ribs, blur, grid, bead, spread, flare, rate, ripple } = fx.p;
     const k = Math.sqrt(fx.intensity);
-    const motion = fx.reduced ? 0.12 : 1;
+    const motion = (fx as typeof fx & { reduced?: boolean }).reduced ? 0.12 : 1;
     const close = { size: keys([0, 1], [0.32, 0.86], [0.78, 0]) };
     const size = 2.12 * k;
     fx.shape(rainyBloom, {

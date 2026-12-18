@@ -4,7 +4,7 @@ import type { Fx } from '../../core/types.ts';
 const duration = 1.85;
 
 function pour(fx: Fx, calm: boolean) {
-  const p = fx.p;
+  const p = fx.p as Record<'width' | 'height' | 'wire' | 'cells' | 'count' | 'size' | 'pour' | 'bounce', number>;
   const half = p.width * 0.5;
   const depth = half * 0.24;
   const fall = p.height * (calm ? 0.46 : 1);

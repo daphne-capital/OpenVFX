@@ -3,7 +3,7 @@ import type { Fx } from '../../core/index.ts';
 import { windScouredSole } from '../../shapes/wind-scoured-sole.ts';
 
 function sweep(fx: Fx, calm: boolean) {
-  const { stride, size, count, speed, spread, puff, delay, grit } = fx.p;
+  const { stride, size, count, speed, spread, puff, delay, grit } = fx.p as Record<'stride' | 'size' | 'count' | 'speed' | 'spread' | 'puff' | 'delay' | 'grit', number>;
   const flat = fx.look.solid > 0;
   const cloud = puff * (flat ? 0.9 : 1.36);
   const drift = speed * (calm ? 0.32 : 1);

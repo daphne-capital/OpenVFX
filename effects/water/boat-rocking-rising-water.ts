@@ -116,8 +116,8 @@ export default defineEffect({
       params: { rise: 1.58, swell: 0.06, cycles: 2.2, width: 2.28, ripples: 15 },
       parts: {
         boat: { off: true },
-        swell: { alpha: 0.58 },
-        waterline: { alpha: 0.82 },
+        swell: {},
+        waterline: {},
         ripples: { glow: 1.85 },
       },
     },

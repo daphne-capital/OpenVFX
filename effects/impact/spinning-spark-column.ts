@@ -4,13 +4,13 @@ import type { Fx, Vec2 } from '../../core/types.ts';
 function column(fx: Fx, calm: boolean) {
   const p = fx.p;
   const k = Math.sqrt(fx.intensity);
-  const half = p.height * 0.5 * k;
-  const radius = p.radius * k;
+  const half = p.height! * 0.5 * k;
+  const radius = p.radius! * k;
   const phase = fx.rand.angle();
-  const spin = (calm ? 0.45 : p.spin) * Math.PI * 2;
-  const rows = Math.round(p.rows);
-  const throwSpeed = p.throwSpeed * k * (calm ? 0.32 : 1);
-  const split = p.split;
+  const spin = (calm ? 0.45 : p.spin!) * Math.PI * 2;
+  const rows = Math.round(p.rows!);
+  const throwSpeed = p.throwSpeed! * k * (calm ? 0.32 : 1);
+  const split = p.split!;
 
   // The centre unzips first. Each ribbon hands its last position to a fan of free sparks.
   for (let i = 0; i < rows; i++) {
@@ -24,7 +24,7 @@ function column(fx: Fx, calm: boolean) {
       const base = phase + h * 5.5 + j * Math.PI + fx.rand.range(-0.12, 0.12);
       const orbit = radius * (0.83 + 0.17 * h * h) * fx.rand.range(0.9, 1.08);
       const length = fx.rand.range(1.15, 1.95);
-      const weight = p.width * k * fx.rand.range(0.78, 1.24);
+      const weight = p.width! * k * fx.rand.range(0.78, 1.24);
       const angle = (u: number) => {
         const t = at + u * (release - at);
         return base + spin * (0.68 + 0.52 * t) * t;
@@ -44,7 +44,7 @@ function column(fx: Fx, calm: boolean) {
       const side = tip[0] > 0 ? 1 : -1;
       fx.sprites({
         name: 'splinters', at: release - 0.025, from: { shape: 'point', at: tip },
-        sprite: 'spark', count: p.count * fx.intensity, emit: 0.045, life: [0.26, 0.55],
+        sprite: 'spark', count: p.count! * fx.intensity, emit: 0.045, life: [0.26, 0.55],
         dir: side > 0 ? -h * 0.24 : Math.PI + h * 0.24, spread: 1.32,
         speed: [throwSpeed * 0.35, throwSpeed], drag: 3.7, gravity: 3.8 * k,
         size: [weight * 0.33, weight * 0.64], aspect: [1.9, 4.3 - 1.35 * fx.look.solid],
@@ -56,16 +56,16 @@ function column(fx: Fx, calm: boolean) {
 
   fx.sprites({
     name: 'embers', sprite: 'mote', from: { shape: 'box', w: radius * 1.2, h: half * 1.85 },
-    count: rows * p.count * 2 * fx.intensity, emit: split, life: [0.22, 0.46],
+    count: rows * p.count! * 2 * fx.intensity, emit: split, life: [0.22, 0.46],
     speed: [0.08 * k, 0.52 * k], gravity: -1.8 * k, size: [0.045 * k, 0.115 * k],
     sizeOver: keys([0, 0], [0.26, 1], [1, 0]), color: ['accent', 'primary', 'secondary'], glow: 0.8,
   });
   fx.sprites({
     name: 'embers', sprite: 'spark', at: split, emit: 0.08, life: [0.33, 0.64],
     from: { shape: 'line', from: [0, -half * 0.8], to: [0, half * 0.8] },
-    count: rows * p.count * fx.intensity, dir: 0, spread: 2 * Math.PI,
+    count: rows * p.count! * fx.intensity, dir: 0, spread: 2 * Math.PI,
     speed: [0.1 * throwSpeed, 0.42 * throwSpeed], gravity: 5 * k, drag: 2.8,
-    size: [p.width * k * 0.25, p.width * k * 0.6], aspect: [1.1, 2.4],
+    size: [p.width! * k * 0.25, p.width! * k * 0.6], aspect: [1.1, 2.4],
     sizeOver: keys([0, 0.4], [0.18, 1], [0.66, 0.7], [1, 0]), color: ['core', 'accent', 'secondary'], glow: 0.75,
   });
   fx.sprites({

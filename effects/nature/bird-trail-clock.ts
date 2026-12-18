@@ -12,7 +12,7 @@ function smooth(v: number) {
 }
 
 function draw(fx: Parameters<Builder>[0], calm: boolean) {
-  const { radius, birdSize, weight, sweep, hour, reach, beats } = fx.p;
+  const { radius, birdSize, weight, sweep, hour, reach, beats } = fx.p as Record<'radius' | 'birdSize' | 'weight' | 'sweep' | 'hour' | 'reach' | 'beats', number>;
   const k = Math.sqrt(fx.intensity);
   const r = radius * k;
   const phase = fx.rand.range(0, turn);
@@ -105,7 +105,7 @@ function draw(fx: Parameters<Builder>[0], calm: boolean) {
       color: ['primary', 'core', 'accent'], glow: 0.08,
     });
   }
-  fx.sound('chime', { at: duration * sweep });
+  fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: duration * sweep });
 }
 
 export default defineEffect({

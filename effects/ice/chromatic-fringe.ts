@@ -77,6 +77,6 @@ export default defineEffect({
       ...common, name: 'reflection', color: 'secondary', color2: 'core',
       p: { ...surface, pass: 3 },
     });
-    fx.sound('hit', { gain: 0.22, pitch: 1.65 });
+    fx.sound('hit', { pitch: 1.65 });
   },
 });

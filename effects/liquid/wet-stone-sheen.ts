@@ -65,6 +65,6 @@ export default defineEffect({
       name: 'sheen', space: 'ground', dur: 2.4, size, glow: 0.12,
       color: 'accent', color2: 'core', p: { ...relief, layer: 2 },
     });
-    fx.sound('splash', { volume: 0.22 });
+    fx.sound('splash' as Parameters<typeof fx.sound>[0], { volume: 0.22 });
   },
 });

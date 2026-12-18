@@ -3,11 +3,11 @@ import type { Fx } from '../../core/index.ts';
 
 function shower(fx: Fx, calm: boolean) {
   const p = fx.p;
-  const count = Math.round(p.drops * Math.sqrt(fx.intensity));
+  const count = Math.round(p.drops! * Math.sqrt(fx.intensity));
   const start = fx.rand.angle();
-  const size = p.size * Math.pow(fx.intensity, 0.16) / fx.look.chunk;
+  const size = p.size! * Math.pow(fx.intensity, 0.16) / fx.look.chunk;
   const motion = calm ? 0.23 : 1;
-  const gravity = motion * 2 * p.fall / (0.9 * 0.9);
+  const gravity = motion * 2 * p.fall! / (0.9 * 0.9);
   const swell = keys([0, 0], [0.14, 1.1], [0.29, 1], [0.72, 0.94], [1, 0]);
 
   // A common launch keeps the falling beads on the same ellipse. Each bead
@@ -15,14 +15,14 @@ function shower(fx: Fx, calm: boolean) {
   for (let i = 0; i < count; i++) {
     const a = start + TAU * i / count;
     const x = Math.cos(a);
-    const y = p.depth * Math.sin(a);
+    const y = p.depth! * Math.sin(a);
     const at = fx.rand.range(0, 0.085);
     const radius = size * fx.rand.range(0.8, 1.15) * (1 - 0.28 * y);
-    const vx = motion * p.spread * x;
-    const vy = motion * p.spread * (1.4 + y);
+    const vx = motion * p.spread! * x;
+    const vy = motion * p.spread! * (1.4 + y);
     const launch = {
       at, count: 1, life: 0.9,
-      from: { shape: 'point', at: [x * p.radius, y * p.radius + 0.78 * motion] },
+      from: { shape: 'point', at: [x * p.radius!, y * p.radius! + 0.78 * motion] },
       dir: Math.atan2(vy, vx), spread: 0, speed: Math.hypot(vx, vy), gravity,
       sizeOver: swell,
     } as const;
@@ -33,7 +33,7 @@ function shower(fx: Fx, calm: boolean) {
     fx.sprites({
       ...launch, name: 'drops', sprite: 'drop', size: radius * 1.62, rot: -Math.PI / 2,
       color: i % 3 === 0 ? 'accent' : i % 3 === 1 ? 'secondary' : 'primary', glow: 0.28,
-      each(b) { b.aspect = 1 + p.stretch * b.u; },
+      each(b) { b.aspect = 1 + p.stretch! * b.u; },
     });
     fx.sprites({
       ...launch, name: 'shine', sprite: 'disc', size: radius * 0.34,

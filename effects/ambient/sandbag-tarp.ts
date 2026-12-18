@@ -49,7 +49,7 @@ export default defineEffect({
 });
 
 function cover(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-    const { span, height, bags, folds, drop, pull, billow } = fx.p;
+    const { span, height, bags, folds, drop, pull, billow } = fx.p as Record<'span' | 'height' | 'bags' | 'folds' | 'drop' | 'pull' | 'billow', number>;
     const scale = span * Math.sqrt(fx.intensity);
     const size = keys([0, 0], [0.08, scale], [0.79, scale], [0.86, scale * 0.9], [0.97, 0]);
     const reach = (u: number) => {

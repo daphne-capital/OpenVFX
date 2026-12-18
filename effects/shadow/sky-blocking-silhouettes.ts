@@ -37,7 +37,7 @@ export default defineEffect({
 });
 
 function crossing(fx: Fx, calm: boolean) {
-  const { radius, sun, count, span, spread, beats, bank } = fx.p;
+  const { radius, sun, count, span, spread, beats, bank } = fx.p as Record<'radius' | 'sun' | 'count' | 'span' | 'spread' | 'beats' | 'bank', number>;
   const size = radius * Math.sqrt(fx.intensity);
   const open = keys([0, 0], [0.14, 1], [0.83, 1], [0.97, 0]);
   const crossingSize = keys([0, 0], [0.14, 1], [0.8, 1], [0.87, 0]);

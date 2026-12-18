@@ -63,6 +63,6 @@ export default defineEffect({
       size: [fleckSize * 0.62, fleckSize], sizeOver: keys([0, 0], [0.23, 1], [0.65, 0.84], [1, 0]),
       color: ['core', 'primary', 'accent'], glow: 0.7, close: { size: keys([0, 1], [0.32, 0], [1, 0]) },
     });
-    fx.sound('hum', { loop: true, gain: 0.15 });
+    fx.sound('hum' as Parameters<typeof fx.sound>[0], { loop: true });
   },
 });

@@ -69,7 +69,7 @@ export default defineEffect({
           rot: side * 0.17, color: 'accent', color2: 'core', glow: 0.65,
         });
       }
-      fx.sound('step', { at: start });
+      fx.sound('step' as Parameters<typeof fx.sound>[0], { at: start });
     }
   },
 });

@@ -6,7 +6,7 @@ function loft(fx: Fx, calm: boolean) {
   const motion = calm ? 0.32 : 1;
   const pixel = fx.look.theme.pixel > 0;
   const flat = fx.look.solid > 0;
-  const gauge = (pixel ? 0.043 : 0.034 + 0.03 * fx.look.edge) * Math.min(1, Math.sqrt(p.length));
+  const gauge = (pixel ? 0.043 : 0.034 + 0.03 * fx.look.edge) * Math.min(1, Math.sqrt(p.length!));
   const colours: Role[] = ['primary', 'secondary', 'accent', 'primary', 'core'];
 
   // A warm pocket lifts the roots together. As it opens out, each free tip
@@ -16,32 +16,32 @@ function loft(fx: Fx, calm: boolean) {
     fx.sim({
       name,
       init(rng) {
-        return Array.from({ length: Math.ceil(count * p.amount * fx.intensity) }, (_, i) => {
+        return Array.from({ length: Math.ceil(count * p.amount! * fx.intensity) }, (_, i) => {
           const lane = rng.range(-1, 1);
           const phase = rng.angle();
-          const x = lane * p.spread;
+          const x = lane * p.spread!;
           return {
             x, y: rng.range(-0.12, 0.12) - lane * lane * 0.14,
             vx: lane * 0.72 * motion, vy: 0, phase, lane,
             birth: delay + rng.next() * 0.58, life: rng.range(1.72, 2.46),
             windage: rng.range(0.73, 1.14) * loftSpeed,
             turn: rng.range(-1, 1), tilt: rng.range(-1.28, 1.28),
-            long: length * p.length * rng.range(0.68, 1.18),
-            thick: p.width * (dust ? rng.range(0.58, 1.36) : rng.range(0.78, 1.22)),
-            colour: colours[i % colours.length],
+            long: length * p.length! * rng.range(0.68, 1.18),
+            thick: p.width! * (dust ? rng.range(0.58, 1.36) : rng.range(0.78, 1.22)),
+            colour: colours[i % colours.length]!,
           };
         });
       },
       step(hairs, dt, t, _rng, io) {
         const n = Math.round(hairs.length * io.density);
         for (let i = 0; i < n; i++) {
-          const h = hairs[i];
+          const h = hairs[i]!;
           const a = t - h.birth;
           if (a >= 0 && a < h.life) {
             const eddy = Math.sin(3.4 * a + h.phase) + 0.48 * Math.sin(4.1 * t);
-            const flow = 0.38 * h.lane + eddy * p.sway;
+            const flow = 0.38 * h.lane + eddy * p.sway!;
             h.vx += (motion * flow * 2.8 + io.wind - 2.8 * h.vx) * dt;
-            h.vy += (motion * p.rise * h.windage * io.gravity * (1 + 0.16 * eddy) - 2.8 * h.vy) * dt;
+            h.vy += (motion * p.rise! * h.windage * io.gravity * (1 + 0.16 * eddy) - 2.8 * h.vy) * dt;
             h.x += h.vx * dt;
             h.y += h.vy * dt;
             if (io.floor && h.y < io.floor.y) {
@@ -72,7 +72,7 @@ function loft(fx: Fx, calm: boolean) {
           const angle = Math.PI / 2 - 0.5 * h.lane + h.tilt * (0.32 + 0.38 * open)
             + motion * (0.29 * flutter + 0.41 * age * h.turn - 0.27 * h.vx);
           const dx = Math.cos(angle), dy = Math.sin(angle);
-          const curl = p.curl * (0.17 * h.turn + 0.07 * flutter * motion);
+          const curl = p.curl! * (0.17 * h.turn + 0.07 * flutter * motion);
           const span = h.long * size;
           const segments = length > 0.4 ? 7 : 5;
           for (let j = 0; j < segments; j++) {
@@ -94,7 +94,7 @@ function loft(fx: Fx, calm: boolean) {
   }
   plume('down', 24, 0.31, 0.12, 0.89);
   plume('hairs', 19, 0.57, 0, 1);
-  plume('dust', 26 * p.dust, 0, 0.24, 1.08);
+  plume('dust', 26 * p.dust!, 0, 0.24, 1.08);
   fx.sound('sweep', { volume: 0.13, pitch: 1.32 });
 }
 

@@ -5,7 +5,7 @@ type BellFx = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 const duration = 2.2;
 
 function toll(fx: BellFx, calm: boolean) {
-  const { size, swing, tempo, flare, radius, width, depth, bubbles, grit, buoyancy } = fx.p;
+  const { size, swing, tempo, flare, radius, width, depth, bubbles, grit, buoyancy } = fx.p as Record<'size' | 'swing' | 'tempo' | 'flare' | 'radius' | 'width' | 'depth' | 'bubbles' | 'grit' | 'buoyancy', number>;
   const k = Math.sqrt(fx.intensity);
   const arm = k * size;
   const angle = (t: number) => swing * (calm ? 0.18 : 1) * Math.sin(8.5 * t * tempo) * Math.exp(-1.52 * t);
@@ -52,7 +52,7 @@ function toll(fx: BellFx, calm: boolean) {
     const y = arm * (0.55 - 0.96 * Math.cos(theta) + sign * 0.46 * Math.sin(theta));
     const life = Math.min(0.88, duration - at - 0.24);
     fx.sprites({
-      name: 'bubbles', at, emit: 0.14, sprite: 'mote', from: { kind: 'point', at: [x, y] },
+      name: 'bubbles', at, emit: 0.14, sprite: 'mote', from: { shape: 'point', at: [x, y] },
       count: bubbles * fx.intensity * (1 - 0.2 * i), life: [0.62 * life, life],
       gravity: -buoyancy, speed: [0.35, 1.12], dir: i === 1 ? Math.PI : 0, spread: 0.72,
       size: [0.063 * k, 0.14 * k], sizeOver: keys([0, 0.4], [0.23, 1], [0.75, 0.93], [1, 0]),
@@ -65,14 +65,14 @@ function toll(fx: BellFx, calm: boolean) {
       const ox = arm * (0.96 * Math.sin(theta) + rim * Math.cos(theta));
       const oy = arm * (0.55 - 0.96 * Math.cos(theta) + rim * Math.sin(theta));
       fx.sprites({
-        name: 'grit', at: at + j * 0.033, emit: 0.1, sprite: 'shard', from: { kind: 'point', at: [ox, oy] },
+        name: 'grit', at: at + j * 0.033, emit: 0.1, sprite: 'shard', from: { shape: 'point', at: [ox, oy] },
         count: Math.floor((grains + 2 - j) / 3), life: [0.44, 0.74],
         gravity: 5.3, dir: sign * (1 - j) > 0 ? 0 : Math.PI, spread: 1.6, speed: [0.18, 1.05],
         size: [0.046 * k, 0.089 * k], sizeOver: fall(0.38), aspect: [1, 1.65],
         color: fx.recoloured('grit') ? 'primary' : 'gold', glow: 0,
       });
     }
-    fx.sound('chime', { at, pitch: 0.64 + 0.06 * i, volume: 0.79 - 0.24 * i });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], { at, pitch: 0.64 + 0.06 * i, volume: 0.79 - 0.24 * i });
   }
 }
 

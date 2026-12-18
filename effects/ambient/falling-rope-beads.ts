@@ -51,8 +51,8 @@ export default defineEffect({
 });
 
 function draw(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { span, sag, thickness, radius, delay, cascade, pull } = fx.p;
-  const count = Math.max(3, Math.round(fx.p.count * Math.sqrt(fx.intensity)));
+  const { span, sag, thickness, radius, delay, cascade, pull } = fx.p as Record<'span' | 'sag' | 'thickness' | 'radius' | 'delay' | 'cascade' | 'pull', number>;
+  const count = Math.max(3, Math.round(fx.p.count! * Math.sqrt(fx.intensity)));
   const end = delay + cascade + 0.42;
   const height = (s: number) => sag * (2 * s - 1) ** 2;
   const width = keys([0, 0], [0.07, 1], [0.78, 1], [1, 0]);
@@ -84,7 +84,7 @@ function draw(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], ca
     const paint = (dx: number, dy: number, scale: number, color: 'secondary' | 'primary' | 'core' | 'accent') => {
       const px = x + r * dx, py = y + r * dy;
       fx.sprites({
-        name: 'falling', at, sprite: 'disc', count: 1, from: { kind: 'point', at: [px, py] },
+        name: 'falling', at, sprite: 'disc', count: 1, from: { shape: 'point', at: [px, py] },
         speed: Math.abs(drift), dir: drift < 0 ? Math.PI : 0, spread: 0, gravity: pull * (calm ? 0.25 : 1),
         life: 0.54, size: 1.18 * r * scale / fx.look.chunk, sizeOver, alphaOver: 1, color, glow: 0,
       });
@@ -94,7 +94,7 @@ function draw(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], ca
     paint(-0.31, 0.4, 0.23, 'core');
     if (rank % 2 === 0) fx.sound('pop', { at, volume: 0.22, pitch: 1.25 - 0.36 * s });
     if (!calm) fx.sprites({
-      name: 'flecks', at, sprite: 'spark', count: 2 * fx.intensity, from: { kind: 'point', at: [x, top] },
+      name: 'flecks', at, sprite: 'spark', count: 2 * fx.intensity, from: { shape: 'point', at: [x, top] },
       life: [0.13, 0.25], speed: [0.55, 1.45], gravity: pull * 0.5, size: r * 0.33, sizeOver,
       color: ['core', 'accent'], glow: 0.4,
     });

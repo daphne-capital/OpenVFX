@@ -31,7 +31,7 @@ function grow(fx: Fx<Controls>, calm: boolean) {
     },
   });
   if (p.opening === 0) {
-    fx.sound('whoosh', { at: 0.28, gain: 0.35 });
+    fx.sound('whoosh', { at: 0.28 });
     return;
   }
   // Three tongues of hot air rise from the seam before the valves fly apart.
@@ -75,7 +75,7 @@ function grow(fx: Fx<Controls>, calm: boolean) {
     size: [0.038, 0.075], aspect: [2, 4.5], sizeOver: fall(0.12), color: ['core', 'accent', 'primary'], glow: 0.95,
   });
   fx.feel({ at: snap, shake: 0.08 });
-  fx.sound('charge', { gain: 0.24 });
+  fx.sound('charge', {});
   fx.sound('pop', { at: snap });
 }
 

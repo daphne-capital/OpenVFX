@@ -4,7 +4,7 @@ import { wallRelief } from '../../shapes/wall-relief.ts';
 const duration = 1.8;
 
 function ripple(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { radius, roundness, courses, depth, waves, settle, joints } = fx.p;
+  const { radius, roundness, courses, depth, waves, settle, joints } = fx.p as Record<'radius' | 'roundness' | 'courses' | 'depth' | 'waves' | 'settle' | 'joints', number>;
   const reach = radius * Math.sqrt(fx.intensity);
   const scale = keys([0, 0.74], [0.09, 1], [0.75, 1], [0.93, 0]);
   const pressure = keys([0, 0], [0.14, 1], [0.48, 0.86], [1, 0]);
@@ -29,7 +29,7 @@ function ripple(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], 
     name: 'crests', dur: duration, size, color: 'accent', color2: 'core', glow: 0,
     p: { ...p, pass: 2 },
   });
-  fx.sound('hit', { gain: 0.42, pitch: 0.64 });
+  fx.sound('hit', { pitch: 0.64 });
 }
 
 export default defineEffect({

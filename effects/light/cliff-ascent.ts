@@ -4,7 +4,7 @@ import { cliffAscent } from '../../shapes/cliff-ascent.ts';
 type Builder = Parameters<typeof defineEffect>[0]['build'];
 
 function climb(fx: Parameters<Builder>[0], calm: boolean) {
-  const { radius, count, breadth, relief, bloom, pace } = fx.p;
+  const { radius, count, breadth, relief, bloom, pace } = fx.p as Record<'radius' | 'count' | 'breadth' | 'relief' | 'bloom' | 'pace', number>;
   const bands = Math.round(count);
   const scale = radius * Math.sqrt(fx.intensity);
   const size = keys([0, 0], [0.05, scale * 0.86], [0.09, scale], [0.86, scale], [0.95, scale * 0.22], [0.98, 0], [1, 0]);

@@ -37,7 +37,7 @@ export default defineEffect({
 });
 
 function pop(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { height, rake, trim, travel, tumble, launch, chips, chipSize } = fx.p;
+  const { height, rake, trim, travel, tumble, launch, chips, chipSize } = fx.p as Record<'height' | 'rake' | 'trim' | 'travel' | 'tumble' | 'launch' | 'chips' | 'chipSize', number>;
   const scale = 2.1 * Math.sqrt(fx.intensity);
   const profile = { height, rake, rim: trim };
   const leave = keys([0, 1], [0.62, 1], [0.76, 0.85], [0.91, 0.22], [0.98, 0]);

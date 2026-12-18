@@ -8,7 +8,9 @@ function smooth(t: number) {
 }
 
 function selectRow(fx: Builder, calm: boolean) {
-  const { span, height, box, slide, weight, lettering, tabs } = fx.p;
+  const { span, height, box, slide, weight, lettering, tabs } = fx.p as Record<
+    'span' | 'height' | 'box' | 'slide' | 'weight' | 'lettering' | 'tabs', number
+  >;
   const k = Math.sqrt(fx.intensity);
   const dur = 1.5;
   const h = height * k;
@@ -49,9 +51,9 @@ function selectRow(fx: Builder, calm: boolean) {
       width: u => h * weight * 0.75 * smooth((arrive(u) - 0.55) / 0.4) * mark(u),
     });
   }
-  const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+  const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const;
   for (let i = 0; i < 4; i++) {
-    const a = corners[i], b = corners[(i + 1) % 4];
+    const a = corners[i]!, b = corners[(i + 1) % 4]!;
     fx.ribbon({ alpha, taper: () => 1,
       name: 'box', dur, color: 'accent', glow: 0,
       path: (s, u) => {
@@ -62,9 +64,9 @@ function selectRow(fx: Builder, calm: boolean) {
     });
   }
   const progress = (u: number) => calm ? mark(u) : smooth((u - lock + 0.035) / 0.16);
-  const tick = [[-0.64, 0], [-0.13, -0.5], [1.3, 1.16]];
+  const tick = [[-0.64, 0], [-0.13, -0.5], [1.3, 1.16]] as const;
   for (const outline of [true, false]) for (let i = 0; i < 2; i++) {
-    const a = tick[i], b = tick[i + 1];
+    const a = tick[i]!, b = tick[i + 1]!;
     const drawn = (u: number) => Math.max(0, Math.min(1, i ? (progress(u) - 0.28) / 0.72 : progress(u) / 0.28));
     fx.ribbon({ alpha, taper: () => 1,
       name: 'check', dur, color: outline ? 'ink' : 'core', glow: outline ? 0 : 0.15,
@@ -77,7 +79,7 @@ function selectRow(fx: Builder, calm: boolean) {
     name: 'name', dur, color: 'core',
     size: u => h * lettering * smooth((arrive(u) - 0.35) / 0.52) * mark(u),
   });
-  fx.sound('click', { at: lock * dur });
+  fx.sound('click' as Parameters<typeof fx.sound>[0], { at: lock * dur });
 }
 
 export default defineEffect({

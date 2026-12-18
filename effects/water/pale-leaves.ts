@@ -9,7 +9,7 @@ function garden(fx: Fx<Params>, calm: boolean) {
   const phase = fx.rand.next();
   const close = { size: keys([0, 1], [0.7, 0]) };
   const root = -0.47 * p.length;
-  const blades = [[0.06, 1], [-0.51, 0.83], [0.42, 0.89], [-1, 0.69], [0.94, 0.64]];
+  const blades: [number, number][] = [[0.06, 1], [-0.51, 0.83], [0.42, 0.89], [-1, 0.69], [0.94, 0.64]];
   const poses = blades.map(([lean, length], i) => {
     const seed = phase + i * 0.36;
     const t = (u: number) => TAU * (u + seed);

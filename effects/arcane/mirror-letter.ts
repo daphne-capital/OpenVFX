@@ -5,7 +5,7 @@ const duration = 1.65;
 type Builder = Parameters<typeof defineEffect>[0]['build'];
 
 function reveal(fx: Parameters<Builder>[0], calm: boolean) {
-  const { size, weight, spread, focusTime, drift, slant, copies } = fx.p;
+  const { size, weight, spread, focusTime, drift, slant, copies } = fx.p as Record<'size' | 'weight' | 'spread' | 'focusTime' | 'drift' | 'slant' | 'copies', number>;
   const flat = fx.look.solid > 0;
   const phase = fx.rand.range(0, Math.PI * 2);
   const focus = (u: number) => {
@@ -49,7 +49,7 @@ function reveal(fx: Parameters<Builder>[0], calm: boolean) {
     alpha: flat ? 1 : keys([0, 0], [0.13, 0.46], [focusTime, 1], [0.74, 1], [0.97, 0], [1, 0]),
     p: { width: weight, slant, focus, sweep },
   });
-  fx.sound('chime', { at: focusTime * duration });
+  fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: focusTime * duration });
 }
 
 export default defineEffect({

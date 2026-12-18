@@ -34,7 +34,7 @@ export default defineEffect({
 });
 
 function garden(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const p = fx.p;
+  const p = fx.p as Record<'span' | 'height' | 'leaves' | 'count' | 'lift' | 'drift' | 'radius' | 'blinks', number>;
   const key = fx.rand.range(0, 1);
   const size = p.span;
   const dur = 6;
@@ -60,5 +60,5 @@ function garden(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], 
       p: flight, close,
     });
   }
-  fx.sound('wind', { loop: true, volume: 0.08 });
+  fx.sound('wind' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.08 });
 }

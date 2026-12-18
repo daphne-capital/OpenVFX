@@ -3,7 +3,7 @@ import type { Fx } from '../../core/types.ts';
 import { forgePlate, forgeCoal, forgePool } from '../../shapes/ember-sink.ts';
 
 function sink(fx: Fx, calm: boolean) {
-  const { width, radius, depth, count, throwSpeed, sinkTime, plates } = fx.p;
+  const { width, radius, depth, count, throwSpeed, sinkTime, plates } = fx.p as Record<'width' | 'radius' | 'depth' | 'count' | 'throwSpeed' | 'sinkTime' | 'plates', number>;
   const impact = 0.46;
   const k = Math.sqrt(fx.intensity);
   const n = Math.round(plates);

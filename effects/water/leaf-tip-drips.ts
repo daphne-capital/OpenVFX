@@ -19,7 +19,7 @@ function rainOff(fx: Fx<Controls>, calm: boolean): void {
   } else {
     // Each blade rotates about its petiole. Compute its midpoint and angle from the same tip the water uses.
     const crown = 1.42;
-    for (const [x, y, bend] of [[-span, 0.55, -0.24], [span, 0.38, 0.22], [-0.09 * span, 0.04, 0.13]]) {
+    for (const [x, y, bend] of [[-span, 0.55, -0.24], [span, 0.38, 0.22], [-0.09 * span, 0.04, 0.13]] as const) {
       const dy = (crown - y) * depth;
       const length = Math.hypot(x, dy);
       tips.push([x, crown - dy]);
@@ -41,7 +41,7 @@ function rainOff(fx: Fx<Controls>, calm: boolean): void {
   const gravity = 2 * reach * (calm ? 0.38 : 1) / (life * life);
   const start = fx.rand.int(tips.length);
   for (let i = 0; i < n; i++) {
-    const [x, y] = tips[(start + i) % tips.length];
+    const [x, y] = tips[(start + i) % tips.length]!;
     const r = radius * fx.rand.range(0.83, 1.1) * Math.pow(fx.intensity, 0.16);
     const at = 0.47 + 1.06 * i / (n - 1) + fx.rand.range(-0.025, 0.025);
     const grow = Math.min(hang, at - 0.13, 1.06 * tips.length / (n - 1));

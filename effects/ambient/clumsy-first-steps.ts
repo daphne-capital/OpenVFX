@@ -30,9 +30,9 @@ function walk(fx: Fx<Controls>, calm: boolean) {
   const place = (u: number, x: number, y: number): Vec2 => [progression(u) + (x - progression(u)) * scale(u), y * scale(u)];
   const shoe = 0.365 * boots;
   const ankle = (u: number, near: boolean) => {
-    const first = Math.max(0, Math.min(1, (u - start) / (steps[0] - start)));
-    const second = Math.max(0, Math.min(1, (u - 0.435) / (steps[1] - 0.435)));
-    const last = Math.max(0, Math.min(1, (u - 0.63) / (steps[2] - 0.63)));
+    const first = Math.max(0, Math.min(1, (u - start) / (steps[0]! - start)));
+    const second = Math.max(0, Math.min(1, (u - 0.435) / (steps[1]! - 0.435)));
+    const last = Math.max(0, Math.min(1, (u - 0.63) / (steps[2]! - 0.63)));
     const arc = (t: number) => Math.sin(Math.PI * t);
     const kick = near ? arc(first) * (1.13 + 0.28 * Math.sin(first * 3 * Math.PI)) + 0.7 * arc(last) : 0.91 * arc(second);
     const x = near ? -1.27 + 1.25 * smooth(first) + 1.3 * smooth(last) + 0.16 * shake * Math.sin(2 * Math.PI * first) * arc(first)
@@ -43,9 +43,9 @@ function walk(fx: Fx<Controls>, calm: boolean) {
   };
 
   for (let i = 0; i < steps.length; i++) {
-    const at = dur * steps[i];
-    const x = reach * [-0.02, 0.63, 1.28][i] + 0.1 * shoe;
-    const weight = [1.2, 0.91, 0.74][i] * Math.sqrt(boots);
+    const at = dur * steps[i]!;
+    const x = reach * [-0.02, 0.63, 1.28][i]! + 0.1 * shoe;
+    const weight = [1.2, 0.91, 0.74][i]! * Math.sqrt(boots);
     const spread = weight * (calm ? 0.48 : 0.77) * Math.sqrt(fx.intensity);
     fx.shape(ring, {
       name: 'footfalls', at, dur: 0.33, pos: [x, 0], size: [spread, spread * 0.24],
@@ -80,20 +80,20 @@ function walk(fx: Fx<Controls>, calm: boolean) {
         name: 'legs', dur, color: shell, color2: near ? 'secondary' : 'accent', color3: 'core', glow: 0,
         pos: u => {
           const p = pose(u);
-          return place(u, (p[i].x + p[i + 1].x) / 2, (p[i].y + p[i + 1].y) / 2);
+          return place(u, (p[i]!.x + p[i + 1]!.x) / 2, (p[i]!.y + p[i + 1]!.y) / 2);
         },
         size: [u => {
           const p = pose(u);
-          return scale(u) * 0.61 * Math.hypot(p[i + 1].x - p[i].x, p[i + 1].y - p[i].y);
+          return scale(u) * 0.61 * Math.hypot(p[i + 1]!.x - p[i]!.x, p[i + 1]!.y - p[i]!.y);
         }, u => scale(u) * (i ? 0.142 : 0.17)],
         rot: u => {
           const p = pose(u);
-          return Math.atan2(p[i + 1].y - p[i].y, p[i + 1].x - p[i].x);
+          return Math.atan2(p[i + 1]!.y - p[i]!.y, p[i + 1]!.x - p[i]!.x);
         },
       });
     }
     fx.shape(disc, {
-      name: 'legs', dur, pos: u => { const knee = pose(u)[1]; return place(u, knee.x, knee.y); },
+      name: 'legs', dur, pos: u => { const knee = pose(u)[1]!; return place(u, knee.x, knee.y); },
       size: u => scale(u) * 0.191, color: 'secondary', color2: near ? 'accent' : 'primary', glow: 0,
       p: { radius: 0.85, hole: -0.12, bloom: 0 },
     });

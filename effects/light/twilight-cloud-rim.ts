@@ -70,6 +70,6 @@ export default defineEffect({
       ...common, name: 'rim', ...lightColors('rim'), glow: 0.25,
       p: { ...contour, pass: 2 },
     });
-    fx.sound('chime', { at: change * 2.4, volume: 0.28 });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: change * 2.4, volume: 0.28 });
   },
 });

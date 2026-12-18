@@ -2,7 +2,7 @@ import { defineEffect, keys } from '../../core/index.ts';
 import { brokenBow, shipsHelm, floePrism, hullWake } from '../../shapes/floating-boat-wreckage.ts';
 
 // Far ice sits above the hull in the view, near ice overlaps the waterline below it.
-const bergs = [
+const bergs: [number, number, number, number][] = [
   [-0.04, 0.87, 1.15, -0.16], [-1.18, -0.58, 0.83, 0.29], [1.3, 0.84, 0.81, -0.33],
   [0.45, -0.85, 0.92, 0.17], [-0.58, 0.74, 0.67, 0.42], [1.17, -0.69, 0.61, -0.37],
   [-1.38, 0.74, 0.55, 0.04], [-0.38, -1.14, 0.52, -0.22], [0.62, 1.06, 0.64, -0.29],
@@ -40,7 +40,7 @@ export default defineEffect({
     const p = fx.p;
     const scale = Math.sqrt(fx.intensity);
     const turn = Math.PI * 2;
-    const calm = fx.reduced ? 0.2 : 1;
+    const calm = (fx as typeof fx & { reduced?: boolean }).reduced ? 0.2 : 1;
     const phase = fx.rand.range(0, 1) * turn;
     const close = { size: keys([0, 1], [0.24, 0.9], [0.81, 0], [1, 0]) };
     const swell = (u: number, a: number) => Math.sin(turn * u * 2 + a) * 0.72 + Math.sin(turn * u + a) * 0.28;
@@ -53,7 +53,7 @@ export default defineEffect({
       x: x * p.radius, y: y * p.radius, h: h * p.crystalSize,
       tilt, phase: phase + 2.4 * i + fx.rand.range(0, 1) * 0.6,
     }));
-    for (const [x, y, h, a] of [[0.44, -0.39, p.bowSize, phase + 1.9], [-0.72, -0.31, p.wheelSize, phase]]) {
+    for (const [x, y, h, a] of [[0.44, -0.39, p.bowSize, phase + 1.9], [-0.72, -0.31, p.wheelSize, phase]] as const) {
       fx.shape(hullWake, {
         name: 'ripples', pos: drift(x, y, a), size: h * scale * p.wake,
         color: 'primary', color2: 'secondary', close,
@@ -85,6 +85,6 @@ export default defineEffect({
       color: 'accent', color2: 'primary', color3: 'core', glow: 0, close,
     });
     crystals(false);
-    fx.sound('chime', { gain: 0.25 });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], {});
   },
 });

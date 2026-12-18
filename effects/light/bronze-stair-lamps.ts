@@ -53,7 +53,7 @@ export default defineEffect({
       name: 'glints', dur, size, color: 'core', color2: 'accent', glow: 0.7, p: { ...p, layer: 4 },
     });
     for (let i = 0; i < count; i++) {
-      fx.sound('chime', { at: dur * (0.105 + sweep * i / (count - 1) + attack * 0.5), pitch: 1.25 - i * 0.09, gain: 0.22 });
+      fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: dur * (0.105 + sweep * i / (count - 1) + attack * 0.5), pitch: 1.25 - i * 0.09 });
     }
   },
 });

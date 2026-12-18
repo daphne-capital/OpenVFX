@@ -12,7 +12,7 @@ function weave(fx: Fx, calm: boolean) {
   const p = fx.p;
   const k = Math.sqrt(fx.intensity);
   const flat = fx.look.solid > 0;
-  const count = Math.max(3, Math.round(p.count * Math.sqrt(k) * (calm ? 0.7 : 1)));
+  const count = Math.max(3, Math.round(p.count! * Math.sqrt(k) * (calm ? 0.7 : 1)));
   const angle = fx.rand.angle();
   const parts = ['loops', 'wisps', 'twists'] as const;
   const roles = ['primary', 'secondary', 'accent'] as const;
@@ -24,27 +24,27 @@ function weave(fx: Fx, calm: boolean) {
     const dur = duration - at - 0.08;
     const weight = fx.rand.range(0.8, 1.08);
     const turns = fx.rand.range(1.48, 2.09);
-    const width = p.width * k * (j === 1 ? 0.87 : 1) * (fx.look.theme.pixel > 0 ? 1.65 : flat ? 1.28 : 1);
+    const width = p.width! * k * (j === 1 ? 0.87 : 1) * (fx.look.theme.pixel > 0 ? 1.65 : flat ? 1.28 : 1);
     const head = (u: number) => smooth(u / (calm ? 0.26 : 0.17));
     const unravel = 0.62 + 0.045 * j;
     const tail = (u: number) => smooth((u - unravel) / 0.25);
     const taper = (s: number) => 0.57 + 0.43 * Math.sin(Math.PI * s);
     const path = (s: number, u: number): [number, number] => {
       const t = u * dur;
-      const taut = p.tension * smooth((u - 0.14) / 0.38);
-      const curl = p.curl * (1 - taut);
+      const taut = p.tension! * smooth((u - 0.14) / 0.38);
+      const curl = p.curl! * (1 - taut);
       const a = s * tau * turns * (i % 2 ? -1 : 1) + phase + (calm ? 0.15 : 1.6) * u;
       const b = 0.47 + 0.53 * Math.sin(s * Math.PI);
-      const x = lane * p.spread + curl * b * (Math.sin(a) + 0.48 * Math.sin(1.53 * a + phase));
-      const y = (0.5 - s) * p.length * (1 + 0.48 * taut) + curl * (0.84 * Math.cos(a) + 0.26 * Math.cos(phase));
+      const x = lane * p.spread! + curl * b * (Math.sin(a) + 0.48 * Math.sin(1.53 * a + phase));
+      const y = (0.5 - s) * p.length! * (1 + 0.48 * taut) + curl * (0.84 * Math.cos(a) + 0.26 * Math.cos(phase));
       const travel = 0.5 * t * t * weight * (calm ? 0.17 : 1);
-      const height = k * y - p.drop * fx.look.gravity * travel;
+      const height = k * y - p.drop! * fx.look.gravity * travel;
       return [k * x + fx.look.wind * travel, Math.max(fx.look.floor?.y ?? -Infinity, height)];
     };
-    const strand = { name: parts[j], at, dur, path, head, tail, taper, segments: 36, color: roles[j] };
+    const strand = { name: parts[j]!, at, dur, path, head, tail, taper, segments: 36, color: roles[j]! };
     const thread = (u: number) => width * (1 - smooth((u - unravel - 0.04) / 0.21));
     fx.ribbon({ ...strand, width: thread, glow: 0.46 });
-    fx.ribbon({ ...strand, segments: 9, color: [roles[j], 'core', roles[j]], glow: 0.9,
+    fx.ribbon({ ...strand, segments: 9, color: [roles[j]!, 'core', roles[j]!], glow: 0.9,
       width: u => thread(u) * (flat ? 0.67 : 1.18),
       head: u => Math.min(head(u), 0.21 + 0.93 * u),
       tail: u => Math.max(tail(u), 0.93 * u),

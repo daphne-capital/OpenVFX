@@ -43,7 +43,7 @@ export default defineEffect({
     const smooth = (v: number) => unit(v) ** 2 * (3 - 2 * unit(v));
     const growth = (u: number) => size * ease.outCubic(unit(u * duration / start)) * (1 - smooth((u * duration - 1.23) / 0.38));
     const progress = (u: number) => smooth((u * duration - start) / strokeTime);
-    const point = (cut: number) => {
+    const point = (cut: number): [number, number] => {
       const a = (2 * cut - 1) * bend;
       const x = arc * Math.sin(a);
       const y = arc * (1 - Math.cos(a)) - 0.21;
@@ -104,6 +104,6 @@ export default defineEffect({
         },
       });
     }
-    fx.sound('hit', { at: start, gain: 0.23 });
+    fx.sound('hit', { at: start });
   },
 });

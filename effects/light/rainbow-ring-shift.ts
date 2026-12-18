@@ -4,7 +4,7 @@ import { rainbowBand } from '../../shapes/rainbow-band.ts';
 type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function spectrum(fx: Builder, calm: boolean) {
-  const { radius, width, span, softness, polish, twist, spacing } = fx.p;
+  const { radius, width, span, softness, polish, twist, spacing } = fx.p as Record<'radius' | 'width' | 'span' | 'softness' | 'polish' | 'twist' | 'spacing', number>;
   const size = (radius + width * 0.5 + softness * 1.4) * Math.sqrt(fx.intensity);
   const unit = 1 / (radius + width * 0.5 + softness * 1.4);
   const phase = (u: number) => calm || span <= 0.56 ? 0 : u;
@@ -21,7 +21,7 @@ function spectrum(fx: Builder, calm: boolean) {
       close: { size: keys([0, 1], [0.18, 0.94], [0.47, 0.44], [0.71, 0]) },
     });
   }
-  fx.sound('chime', { gain: 0.22 });
+  fx.sound('chime' as Parameters<typeof fx.sound>[0], {});
 }
 
 export default defineEffect({

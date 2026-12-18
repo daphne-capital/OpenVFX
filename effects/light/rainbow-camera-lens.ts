@@ -10,26 +10,26 @@ type LensBuilder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function expose(fx: LensBuilder, calm: boolean) {
   const p = fx.p;
-  const radius = p.radius * Math.sqrt(fx.intensity);
-  const rise = (u: number) => smooth(u / p.exposure);
-  const light = (u: number) => rise(u) * (1 - smooth((u - p.exposure) / 0.2));
+  const radius = p.radius! * Math.sqrt(fx.intensity);
+  const rise = (u: number) => smooth(u / p.exposure!);
+  const light = (u: number) => rise(u) * (1 - smooth((u - p.exposure!) / 0.2));
   const size = (u: number) => radius * (calm ? 1 : 0.72 + 0.28 * smooth(u / 0.2)) * (1 - smooth((u - 0.76) / 0.22));
   fx.shape(lensIris, {
     name: 'lens', dur: 1.4, size, color: 'secondary', color2: 'primary', color3: 'accent', glow: 0,
-    p: { blades: Math.round(p.blades), opening: u => 0.1 + (p.aperture - 0.1) * (calm ? 0.72 : light(u)),
+    p: { blades: Math.round(p.blades!), opening: u => 0.1 + (p.aperture! - 0.1) * (calm ? 0.72 : light(u)),
       turn: u => calm ? 0 : 0.48 * light(u), exposure: light },
   });
   fx.shape(lensCoating, {
     name: 'spectrum', dur: 1.4, size, color: 'primary', color2: 'secondary', color3: 'accent', glow: 0.18,
-    p: { radius: u => 0.56 + 0.06 * rise(u), band: p.band, sweep: u => calm ? 0 : p.sweep * rise(u),
+    p: { radius: u => 0.56 + 0.06 * rise(u), band: p.band!, sweep: u => calm ? 0 : p.sweep! * rise(u),
       exposure: light, dispersion: fx.recoloured('spectrum') ? 0 : 0.94 },
   });
   fx.shape(lensStar, {
-    name: 'flare', dur: 1.4, size: u => size(u) * p.reach * light(u) ** 2 * (calm ? 0.55 : 1),
+    name: 'flare', dur: 1.4, size: u => size(u) * p.reach! * light(u) ** 2 * (calm ? 0.55 : 1),
     color: 'core', color2: 'accent', glow: 0.75,
-    p: { bloom: u => (0.035 + 0.28 * p.aperture * light(u)) / p.reach },
+    p: { bloom: u => (0.035 + 0.28 * p.aperture! * light(u)) / p.reach! },
   });
-  fx.sound('click', { at: 1.4 * p.exposure });
+  fx.sound('click' as Parameters<typeof fx.sound>[0], { at: 1.4 * p.exposure! });
 }
 
 export default defineEffect({

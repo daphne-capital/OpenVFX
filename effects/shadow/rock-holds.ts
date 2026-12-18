@@ -2,7 +2,7 @@ import { clamp01, defineEffect, ease, TAU, type Fx } from '../../core/index.ts';
 import { crimp, gripPane } from '../../shapes/shadow-rock-holds.ts';
 
 function cast(fx: Fx, calm: boolean) {
-  const { count, radius, spacing, length, slant, swing, shrink, lip, bolt, glass } = fx.p;
+  const { count, radius, spacing, length, slant, swing, shrink, lip, bolt, glass } = fx.p as Record<'count' | 'radius' | 'spacing' | 'length' | 'slant' | 'swing' | 'shrink' | 'lip' | 'bolt' | 'glass', number>;
   const k = Math.sqrt(fx.intensity);
   const n = Math.round(count);
   const envelope = (u: number) => ease.smooth(clamp01(Math.min(u / .105, (1 - u) / .205)));

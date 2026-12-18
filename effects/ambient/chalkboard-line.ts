@@ -8,7 +8,7 @@ const smooth = (x: number) => {
 };
 
 function draw(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { reach, slope, bend, width, tooth, drawTime, stick, height, rim } = fx.p;
+  const { reach, slope, bend, width, tooth, drawTime, stick, height, rim } = fx.p as Record<'reach' | 'slope' | 'bend' | 'width' | 'tooth' | 'drawTime' | 'stick' | 'height' | 'rim', number>;
   const end = 0.18 + drawTime;
   const size = (u: number) => 2.35 * Math.sqrt(fx.intensity) *
     (calm ? 1 : smooth(u / 0.095)) * (1 - smooth((u - 0.78) / 0.195));
@@ -38,7 +38,7 @@ function draw(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], ca
       lift: (u) => calm ? 0 : 0.1 * smooth((u * duration - end) / 0.2),
     },
   });
-  fx.sound('click', { at: 0.18, volume: 0.25 });
+  fx.sound('click' as Parameters<typeof fx.sound>[0], { at: 0.18, volume: 0.25 });
   fx.signal('written', end);
 }
 

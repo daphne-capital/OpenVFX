@@ -4,7 +4,7 @@ import { plantCast } from '../../shapes/plant-cast.ts';
 type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function cast(fx: Builder, calm: boolean) {
-  const { reach, spread, blade, pairs, pulse, curl, softness, dew, depth } = fx.p;
+  const { reach, spread, blade, pairs, pulse, curl, softness, dew, depth } = fx.p as Record<'reach' | 'spread' | 'blade' | 'pairs' | 'pulse' | 'curl' | 'softness' | 'dew' | 'depth', number>;
   const size = 2 * Math.sqrt(fx.intensity);
   const start = fx.rand.range(0, Math.PI * 2);
   const strength = calm ? 0.15 : 1;
@@ -33,7 +33,7 @@ function cast(fx: Builder, calm: boolean) {
       },
     });
   }
-  fx.sound('wind', { loop: true, volume: 0.12 });
+  fx.sound('wind' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.12 });
 }
 
 export default defineEffect({

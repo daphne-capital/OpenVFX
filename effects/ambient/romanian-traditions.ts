@@ -138,7 +138,7 @@ export default defineEffect({
       params: { wallWidth: 4.6, wallHeight: 2.6, sunrise: 5.8, dust: 22, bands: 3 },
       parts: {
         wall: { off: true }, eaves: { off: true },
-        bloom: { size: 1.9, stretch: [1, 1.3], colors: ['#d97706', '#ffb703'], saturation: 1.35, alpha: 1.45 },
+        bloom: { size: 1.9, stretch: [1, 1.3], colors: ['#d97706', '#ffb703'], saturation: 1.35 },
         dust: { size: 1.9, colors: ['#f59e0b', '#c26900', '#ffd000'] },
       },
     },
@@ -148,7 +148,7 @@ export default defineEffect({
       params: { bands: 3, washDepth: 0.2, sunAngle: 0.15, sunrise: 6, shadow: 0, flare: 0.3, dust: 0 },
       parts: {
         eaves: { off: true },
-        bloom: { size: 1.6, alpha: 0.55 },
+        bloom: { size: 1.6 },
       },
     },
   },

@@ -3,13 +3,13 @@ import { heartwood } from '../../shapes/heartwood.ts';
 
 function draw(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
   const p = fx.p;
-  const size = p.radius * 1.48 * Math.sqrt(fx.intensity);
+  const size = p.radius! * 1.48 * Math.sqrt(fx.intensity);
   const close = { size: (u: number) => Math.pow(Math.max(0, 1 - u * 1.25), 2) };
   const beat = (lag: number) => (u: number) => {
     const wave = 0.5 - 0.5 * Math.cos(2 * Math.PI * (u - lag));
-    return calm ? 0.6 + 0.15 * wave : 1 - p.depth * (1 - wave * wave);
+    return calm ? 0.6 + 0.15 * wave : 1 - p.depth! * (1 - wave * wave);
   };
-  const grain = { rings: p.rings, rough: p.bark, reach: p.spread, air: p.halo };
+  const grain = { rings: p.rings!, rough: p.bark!, reach: p.spread!, air: p.halo! };
   fx.shape(heartwood, {
     name: 'wood', dur: 2, size, close, glow: 0,
     color: fx.recoloured('wood') ? 'secondary' : 'gold', color2: 'secondary', color3: 'accent',
@@ -17,11 +17,11 @@ function draw(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], ca
   });
   fx.shape(heartwood, {
     name: 'veins', dur: 2, size, close, color: 'primary', color2: 'accent', color3: 'core', glow: 0.65,
-    p: { ...grain, layer: 1, width: p.split, heat: beat(0) },
+    p: { ...grain, layer: 1, width: p.split!, heat: beat(0) },
   });
   fx.shape(heartwood, {
     name: 'rim', dur: 2, size, close, color: 'accent', color2: 'secondary', color3: 'primary', glow: 0.72,
-    p: { ...grain, layer: 2, width: p.rim, heat: beat(0.095) },
+    p: { ...grain, layer: 2, width: p.rim!, heat: beat(0.095) },
   });
   fx.sound('sparkle', { volume: 0.22 });
 }

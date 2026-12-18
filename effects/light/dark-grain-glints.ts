@@ -2,7 +2,7 @@ import { defineEffect, keys } from '../../core/index.ts';
 import { grainSun } from '../../shapes/grain-sun.ts';
 
 function surface(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: number) {
-  const { radius, across, depth, blade, reach, gleam, rays } = fx.p;
+  const { radius, across, depth, blade, reach, gleam, rays } = fx.p as Record<'radius' | 'across' | 'depth' | 'blade' | 'reach' | 'gleam' | 'rays', number>;
   const size = radius * Math.sqrt(fx.intensity);
   const p = { across, depth, blade, reach, gleam, rays, calm, power: Math.sqrt(fx.intensity) };
   const close = { size: keys([0, 1], [0.35, 0.78], [0.85, 0], [1, 0]) };
@@ -19,7 +19,7 @@ function surface(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0],
     ...base, name: 'sunStars', color: fx.recoloured('sunStars') ? 'primary' : 'gold',
     color2: 'accent', color3: 'core', glow: 0.72, p: { ...p, pass: 2 },
   });
-  fx.sound('chime', { gain: 0.14 });
+  fx.sound('chime' as Parameters<typeof fx.sound>[0], {});
 }
 
 export default defineEffect({

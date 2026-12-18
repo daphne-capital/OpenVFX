@@ -10,27 +10,27 @@ function smooth(x: number) {
 function swing(fx: Fx, calm: boolean) {
   const p = fx.p;
   const k = Math.sqrt(fx.intensity);
-  const length = p.length * k;
-  const thick = p.thickness * k;
-  const arc = p.arc;
+  const length = p.length! * k;
+  const thick = p.thickness! * k;
+  const arc = p.arc!;
   const lean = fx.rand.range(-0.09, 0.09);
   const continuous = p.duty === 1;
-  const count = continuous ? 1 : Math.round(p.count);
-  const progress = (u: number) => calm ? 0.72 : smooth((u - 0.08) / p.swingTime);
+  const count = continuous ? 1 : Math.round(p.count!);
+  const progress = (u: number) => calm ? 0.72 : smooth((u - 0.08) / p.swingTime!);
   const angle = (t: number) => lean + arc * (0.5 - t);
   const release = (u: number) => smooth((0.91 - u) / 0.19);
   const show = (u: number) => smooth(u / 0.13) * release(u);
-  const radius = length * p.curl;
+  const radius = length * p.curl!;
   const shank = length - radius;
   // The wake is laid down in world angle, not translated with the moving tip.
   const offset = Math.atan2(radius, length);
   const reach = Math.hypot(length, radius);
   const front = (u: number) => progress(u) - 0.015;
-  const back = (u: number) => calm ? 0.72 - p.trail : Math.max(progress(u) - p.trail, smooth((u - 0.56) / 0.37));
+  const back = (u: number) => calm ? 0.72 - p.trail! : Math.max(progress(u) - p.trail!, smooth((u - 0.56) / 0.37));
   for (let i = 0; i < count; i++) {
     const start = i / count;
-    const span = p.duty / count;
-    const age = (u: number) => continuous ? 0 : clamp((front(u) - start) / p.trail);
+    const span = p.duty! / count;
+    const age = (u: number) => continuous ? 0 : clamp((front(u) - start) / p.trail!);
     fx.ribbon({
       name: 'dashes', segments: continuous ? 48 : 8,
       path(s, u) {
@@ -40,7 +40,7 @@ function swing(fx: Fx, calm: boolean) {
       },
       head: u => clamp((front(u) - start) / span),
       tail: u => clamp((back(u) - start) / span),
-      width: u => k * p.width * (1 - 0.48 * age(u)) * show(u),
+      width: u => k * p.width! * (1 - 0.48 * age(u)) * show(u),
       taper: s => 0.86 + 0.14 * Math.sin(Math.PI * s),
       alpha: u => release(u) * (fx.look.solid > 0 ? 1 : 1 - 0.36 * age(u)),
       color: ['secondary', 'accent', 'primary'], glow: 0.65,
@@ -83,7 +83,7 @@ function swing(fx: Fx, calm: boolean) {
       alpha: release, width: u => thick * show(u), taper: s => 1 - 0.98 * s ** 4,
     });
   }
-  fx.sound('whoosh', { at: 0.08 + p.swingTime * 0.23, volume: 0.68 });
+  fx.sound('whoosh', { at: 0.08 + p.swingTime! * 0.23, volume: 0.68 });
 }
 
 export default defineEffect({

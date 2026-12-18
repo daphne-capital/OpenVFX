@@ -8,14 +8,14 @@ type Builder = Parameters<typeof defineEffect>[0]['build'];
 function play(fx: Parameters<Builder>[0], calm: boolean) {
   const p = fx.p;
   const k = Math.sqrt(fx.intensity);
-  const pair = p.boxes >= 1.5;
-  const scale = k * p.size;
+  const pair = p.boxes! >= 1.5;
+  const scale = k * p.size!;
   const settle = keys([0, 0.36], [0.09, calm ? 1 : 1.07], [0.18, 1], [0.76, 1], [0.84, 0.89], [0.96, 0], [1, 0]);
   const ringAt = 0.12;
   const wobble = (u: number) => {
     const t = u * duration - ringAt;
     const sway = (age: number) => age <= 0 ? 0 : Math.sin(29 * age) * Math.exp(-5.2 * age);
-    return calm ? 0 : p.rock * (sway(t) - 0.74 * sway(t - p.interval));
+    return calm ? 0 : p.rock! * (sway(t) - 0.74 * sway(t - p.interval!));
   };
   const timber = fx.recoloured('boxes');
   const box = (i: number) => {
@@ -23,7 +23,7 @@ function play(fx: Parameters<Builder>[0], calm: boolean) {
     const s = pair ? (i === 0 ? 0.82 : 0.67) : 1;
     const x = pair ? (i === 0 ? -0.54 : 0.57) : 0;
     const y = pair ? (i === 0 ? -0.06 : -0.19) : 0;
-    const lean = pair ? sign * -p.lean : -p.lean;
+    const lean = pair ? sign * -p.lean! : -p.lean!;
     const tilt = (u: number) => lean + wobble(u) * sign;
     // Pivot around whichever front corner is lower, keeping it on the floor.
     const foot = (u: number) => {
@@ -41,11 +41,11 @@ function play(fx: Parameters<Builder>[0], calm: boolean) {
     fx.shape(crateShade, {
       name: 'shadow', dur: duration, size: u => span * scale * settle(u), glow: 0,
       color: 'secondary', color2: 'dark',
-      p: { x: x / span, y: (y - 0.7 * s) / span, zoom: s / span, cast: p.shadow },
+      p: { x: x / span, y: (y - 0.7 * s) / span, zoom: s / span, cast: p.shadow! },
     });
   }
   for (const { x, s, tilt, foot } of boxes) {
-    const placement = { x: x / frame, y: (u: number) => foot(u) / frame, zoom: s / frame, tilt, brace: p.brace };
+    const placement = { x: x / frame, y: (u: number) => foot(u) / frame, zoom: s / frame, tilt, brace: p.brace! };
     const size = (u: number) => frame * scale * settle(u);
     fx.shape(chimeCrate, {
       name: 'boxes', dur: duration, size, glow: 0,
@@ -63,8 +63,8 @@ function play(fx: Parameters<Builder>[0], calm: boolean) {
   for (let beat = 0; beat < 2; beat++) {
     for (const sign of [-1, 1]) {
       for (let i = 0; i < 2; i++) {
-        const start = ringAt + beat * p.interval + i * 0.072;
-        const r = (u: number) => scale * (reach + (calm ? 0.12 : ease.outCubic(u)) * p.reach + i * 0.19);
+        const start = ringAt + beat * p.interval! + i * 0.072;
+        const r = (u: number) => scale * (reach + (calm ? 0.12 : ease.outCubic(u)) * p.reach! + i * 0.19);
         fx.ribbon({
           name: 'echoes', at: start, dur: 0.46, glow: 0.28,
           color: i === 0 ? ['primary', 'secondary', 'secondary', 'primary'] : ['core', 'accent', 'accent', 'core'],
@@ -72,14 +72,14 @@ function play(fx: Parameters<Builder>[0], calm: boolean) {
             const a = (s - 0.5) * (i === 0 ? 1.02 : 0.72);
             return [sign * Math.cos(a) * r(u), scale * 0.1 + Math.sin(a) * r(u)];
           },
-          width: u => scale * p.weight * (i === 0 ? 1 : 0.72) * Math.sin(Math.PI * Math.pow(u, 0.65)),
+          width: u => scale * p.weight! * (i === 0 ? 1 : 0.72) * Math.sin(Math.PI * Math.pow(u, 0.65)),
           taper: s => 0.1 + 0.9 * Math.sin(Math.PI * s),
         });
       }
     }
   }
 
-  const count = Math.max(2, Math.round(p.glints * k));
+  const count = Math.max(2, Math.round(p.glints! * k));
   const offset = fx.rand.range(0, 1) * 0.38;
   for (let i = 0; i < count; i++) {
     const start = 0.085 + (i / count) * 0.88;
@@ -87,7 +87,7 @@ function play(fx: Parameters<Builder>[0], calm: boolean) {
     const a = offset + i * 2.4;
     const x = Math.cos(a) * (pair ? 1.23 : 0.86);
     const y = 0.3 + Math.sin(a) * 0.79;
-    const radius = p.sparkSize * (0.72 + 0.54 * fx.rand.range(0, 1));
+    const radius = p.sparkSize! * (0.72 + 0.54 * fx.rand.range(0, 1));
     const span = 1.8;
     fx.shape(crateGlint, {
       name: 'glints', at: start, dur: life, size: scale * span, glow: 0.52,
@@ -99,8 +99,8 @@ function play(fx: Parameters<Builder>[0], calm: boolean) {
       },
     });
   }
-  fx.sound('chime', { at: ringAt });
-  fx.sound('chime', { at: ringAt + p.interval, pitch: 1.5 });
+  fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: ringAt });
+  fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: ringAt + p.interval!, pitch: 1.5 });
 }
 
 export default defineEffect({

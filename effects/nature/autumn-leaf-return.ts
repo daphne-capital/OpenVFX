@@ -31,7 +31,7 @@ const limbs: [Point, Point, Point, number][] = [
 const tips = [4, 8, 10, 13, 5, 2, 7, 14, 11, 12];
 
 function returnLeaves(fx: Parameters<Builder>[0], calm: boolean) {
-  const { count, leafSize, crown, swirl, flight, bark, scatter } = fx.p;
+  const { count, leafSize, crown, swirl, flight, bark, scatter } = fx.p as Record<'count' | 'leafSize' | 'crown' | 'swirl' | 'flight' | 'bark' | 'scatter', number>;
   const width = Math.sqrt(fx.intensity);
   const closing = (u: number) => smooth((0.965 - u) / 0.11);
   const retreat = (u: number) => calm ? 1 : closing(u);
@@ -53,7 +53,7 @@ function returnLeaves(fx: Parameters<Builder>[0], calm: boolean) {
 
   const total = Math.max(5, Math.round(count * Math.min(1.4, width)));
   for (let i = 0; i < total; i++) {
-    const tip = limbs[tips[i % tips.length]][2];
+    const tip = limbs[tips[i % tips.length]!]![2];
     const side = Math.sign(tip[0]);
     const row = Math.floor(i / tips.length);
     const phase = fx.rand.range(0, 1) * 6.283;
@@ -64,7 +64,7 @@ function returnLeaves(fx: Parameters<Builder>[0], calm: boolean) {
     const x1 = tip[0] * crown, y1 = tip[1];
     const delay = 0.075 + 0.21 * fx.rand.range(0, 1) + 0.028 * row;
     const fly = flight * (0.84 + 0.16 * fx.rand.range(0, 1));
-    const angle = [0.5, 1.92, -0.59, 2.88, -1.56][row] + rx * 2 + 0.18 * Math.sin(i * 3.7);
+    const angle = [0.5, 1.92, -0.59, 2.88, -1.56][row]! + rx * 2 + 0.18 * Math.sin(i * 3.7);
     const startAngle = (i % 2 ? 0.06 : Math.PI - 0.06) + rx;
     const progress = (u: number) => smooth((u - delay) / fly);
     const open = (u: number) => smooth((u - 0.022 * (i % 4)) / 0.065) * smooth((0.96 - 0.014 * (i % 4) - u) / 0.13);
@@ -94,8 +94,8 @@ function returnLeaves(fx: Parameters<Builder>[0], calm: boolean) {
       width: u => size * 0.07 * open(u), taper: s => 1 - s * 0.89,
     });
   }
-  fx.sound('whoosh', { at: 0.42, gain: 0.3 });
-  fx.sound('chime', { at: duration * (0.27 + flight), gain: 0.24 });
+  fx.sound('whoosh', { at: 0.42 });
+  fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: duration * (0.27 + flight) });
 }
 
 export default defineEffect({

@@ -8,12 +8,12 @@ function project(fx: Stage, calm: boolean) {
   const phase = fx.rand.range(0, Math.PI * 2);
   const travel = calm ? 0.08 : 1;
   const angle = (u: number) => phase + 2 * Math.PI * u;
-  const pan = (u: number) => p.sweep * travel * Math.sin(angle(u));
-  const turn = (u: number) => p.tilt + p.swing * travel * Math.cos(angle(u));
-  const size = p.size * Math.sqrt(fx.intensity);
+  const pan = (u: number) => p.sweep! * travel * Math.sin(angle(u));
+  const turn = (u: number) => p.tilt! + p.swing! * travel * Math.cos(angle(u));
+  const size = p.size! * Math.sqrt(fx.intensity);
   const close = { size: keys([0, 1], [0.28, 0.87], [0.78, 0], [1, 0]) };
   const inputs = {
-    pan, turn, radius: p.radius, cells: p.cells, bar: p.bar, depth: p.depth,
+    pan, turn, radius: p.radius!, cells: p.cells!, bar: p.bar!, depth: p.depth!,
     flat: fx.look.solid > 0 ? 1 : 0,
   };
   fx.shape(stageGobo, {
@@ -36,7 +36,7 @@ function project(fx: Stage, calm: boolean) {
     name: 'grid', size, dur: 4, close, color: 'primary', color2: 'core', color3: 'core',
     glow: 0.12, p: { ...inputs, layer: 4 },
   });
-  fx.sound('hum', { loop: true, volume: 0.12 });
+  fx.sound('hum' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.12 });
 }
 
 export default defineEffect({

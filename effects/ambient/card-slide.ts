@@ -5,7 +5,7 @@ const duration = 1.45;
 type DealContext = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function deal(fx: DealContext, calm: boolean) {
-  const p = fx.p;
+  const p = fx.p as Record<'cards' | 'wood' | 'depth' | 'slideTime' | 'distance' | 'turn' | 'cardSize' | 'blur' | 'pipSize', number>;
   const count = Math.round(p.cards);
   const size = 3.2 * Math.sqrt(fx.intensity);
   const limit = (x: number) => Math.max(0, Math.min(1, x));

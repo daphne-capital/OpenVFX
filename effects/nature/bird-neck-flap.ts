@@ -4,7 +4,7 @@ import { birdNeckFlap } from '../../shapes/bird-neck-flap.ts';
 type BirdBuilder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function bird(fx: BirdBuilder, calm: boolean) {
-  const { beats, amplitude, length, width, nod, crest, bill, flex } = fx.p;
+  const { beats, amplitude, length, width, nod, crest, bill, flex } = fx.p as Record<'beats' | 'amplitude' | 'length' | 'width' | 'nod' | 'crest' | 'bill' | 'flex', number>;
   const energy = calm ? 0.22 : Math.min(1.15, Math.sqrt(fx.intensity));
   const phase = fx.rand.range(0, Math.PI * 2);
   const angle = (u: number) => phase + u * Math.PI * 2 * (calm ? 1 : Math.round(beats));
@@ -43,7 +43,7 @@ function bird(fx: BirdBuilder, calm: boolean) {
     ...common, name: 'eye', color: 'accent', color2: 'secondary', color3: 'core',
     p: { piece: 5, nod: pose },
   });
-  fx.sound('whoosh', { gain: 0.15 });
+  fx.sound('whoosh', {});
 }
 
 export default defineEffect({

@@ -179,19 +179,19 @@ export default defineEffect({
       about: 'Swirling underwater sand clouds billowing in a current, with rising bubbles and no wreck.',
       colors: ['#389ab8', '#b48f52', '#ebd092', '#dff8ff'], density: 1.4, intensity: 1.2, wind: 2.2,
       params: { hullSize: 0.9, sinkSpeed: 1.5, silt: 44, climb: 2, bubbles: 14 },
-      parts: { hull: { off: true }, bed: { off: true }, glow: { alpha: 0.75 }, silt: { size: 1.2 } },
+      parts: { hull: { off: true }, bed: { off: true }, glow: {}, silt: { size: 1.2 } },
     },
     sandFurrow: {
       about: 'An underwater sand furrow heaping up along the seabed with a low plume of silt and bubbles.',
       colors: ['#3d8c9e', '#8d7248', '#d4b982', '#e4f4f6'],
       params: { hullSize: 0.9, sinkSpeed: 1.7, berm: 1.5, silt: 18, climb: 0.55, bubbles: 9 },
-      parts: { hull: { off: true }, glow: { alpha: 0.5 } },
+      parts: { hull: { off: true }, glow: {} },
     },
     siltPuff: {
       about: 'A small underwater silt cloud puffing gently off the seabed with a few tiny bubbles.',
       colors: ['#2a7a8e', '#58665a', '#a69a70', '#d0f2f8'], scale: 0.78, speed: 1.25, density: 1.4, intensity: 1.25,
       params: { hullSize: 0.6, sinkSpeed: 1.8, silt: 36, climb: 1.05, bubbles: 7 },
-      parts: { hull: { off: true }, bed: { off: true }, glow: { alpha: 0.45 }, silt: { size: 1.3, blend: 'normal' } },
+      parts: { hull: { off: true }, bed: { off: true }, glow: {}, silt: { size: 1.3, blend: 'normal' } },
     },
     sandRise: {
       about: 'A rising underwater sand cloud billowing straight up from the seabed with bubbles and no wreck.',
@@ -199,7 +199,7 @@ export default defineEffect({
       params: { hullSize: 0.75, sinkSpeed: 1.5, silt: 44, climb: 2, bubbles: 22 },
       parts: {
         hull: { off: true }, bed: { off: true },
-        glow: { colors: ['#2ca4cc', '#125a7a'], alpha: 0.95 },
+        glow: { colors: ['#2ca4cc', '#125a7a'] },
         silt: { size: 1.2, blend: 'normal' },
       },
     },
@@ -217,7 +217,7 @@ export default defineEffect({
       colors: ['#246179', '#69402a', '#b77b4d', '#c4e7eb'], gravity: -10, speed: 0.7, density: 1.8, intensity: 1.5, glow: 0.25,
       params: { hullSize: 0.75, sinkSpeed: 2, silt: 44, climb: 2, bubbles: 0 },
       parts: {
-        hull: { off: true }, bed: { off: true }, glow: { colors: ['#287e8a', '#154965'], alpha: 0.95 },
+        hull: { off: true }, bed: { off: true }, glow: { colors: ['#287e8a', '#154965'] },
         silt: { size: 1.75, blend: 'normal' },
       },
     },
@@ -226,7 +226,7 @@ export default defineEffect({
       colors: ['#1c7392', '#ac834e', '#f3d69c', '#c7f5ff'], gravity: 3.5, speed: 1.05, density: 1.65, intensity: 1.35,
       params: { hullSize: 0.6, sinkSpeed: 2, silt: 44, climb: 2, bubbles: 10 },
       parts: {
-        hull: { off: true }, bed: { off: true }, glow: { colors: ['#259bb0', '#105677'], alpha: 0.65 },
+        hull: { off: true }, bed: { off: true }, glow: { colors: ['#259bb0', '#105677'] },
         silt: { size: 1.05, blend: 'normal' }, bubbles: { size: 0.75 },
       },
     },

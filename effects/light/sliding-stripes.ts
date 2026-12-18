@@ -2,7 +2,7 @@ import { defineEffect } from '../../core/index.ts';
 import { slidingStripes } from '../../shapes/sliding-stripes.ts';
 
 function project(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { count, tilt, width, smear, fabric, widen, travel, radius } = fx.p;
+  const { count, tilt, width, smear, fabric, widen, travel, radius } = fx.p as Record<'count' | 'tilt' | 'width' | 'smear' | 'fabric' | 'widen' | 'travel' | 'radius', number>;
   const phase = (u: number) => (calm ? 0.045 * Math.sin(2 * Math.PI * u)
     : (u - 0.5) * Math.round(travel) + 0.035 * Math.sin(2 * Math.PI * u));
   const beam = (u: number) => width + (0.8 - width) * widen * (calm ? 0.5 : Math.sin(Math.PI * u) ** 2);

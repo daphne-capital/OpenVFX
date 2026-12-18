@@ -21,7 +21,7 @@ function pour(fx: Fx<Param>, calm: boolean) {
     if (fx.recoloured(part)) return undefined;
     return (mark: Particle) => {
       const grey = (mark.rgb[0] + mark.rgb[1] + mark.rgb[2]) / 3;
-      for (let i = 0; i < 3; i++) mark.rgb[i] = grey * 0.65 + mark.rgb[i] * 0.35;
+      for (let i = 0; i < 3; i++) mark.rgb[i] = grey * 0.65 + mark.rgb[i]! * 0.35;
     };
   }
   const sizeOver = keys([0, 0.52], [0.1, 1], [0.8, 1], [1, 0]);

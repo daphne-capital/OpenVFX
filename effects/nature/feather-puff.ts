@@ -11,25 +11,25 @@ function puff(fx: Fx, calm: boolean) {
   fx.shape(yieldingPillow, {
     name: 'cushion', dur: 1.78, color: 'primary', color2: 'secondary', color3: 'core',
     pos: [0, -0.19 * k], glow: 0,
-    size: [u => k * p.cushion * pillow(u) * (1 + 0.08 * press(u)), u => k * p.cushion * 0.54 * pillow(u)],
-    p: { dip: u => press(u) * p.sink * (calm ? 0.5 : 1) },
+    size: [u => k * p.cushion! * pillow(u) * (1 + 0.08 * press(u)), u => k * p.cushion! * 0.54 * pillow(u)],
+    p: { dip: u => press(u) * p.sink! * (calm ? 0.5 : 1) },
   });
 
   // Stagger the fan across two heights so even neighbouring quills drift apart.
-  const n = Math.max(3, Math.round(p.count * k * (calm ? 0.7 : 1)));
+  const n = Math.max(3, Math.round(p.count! * k * (calm ? 0.7 : 1)));
   for (let i = 0; i < n; i++) {
     const lane = (2 * i + 1 - n + rand.range(-0.36, 0.36)) / n;
     const side = lane > 0 ? 1 : -1;
     const small = i % 2 === 1;
     const phase = rand.angle();
     const at = 0.12 + rand.range(0, 0.13) + (small ? 0.07 : 0);
-    const dur = p.hang * rand.range(0.94, 1) * (small ? 0.84 : 1);
+    const dur = p.hang! * rand.range(0.94, 1) * (small ? 0.84 : 1);
     const rise = rand.range(1.22, 1.67);
-    const reach = lane * p.spread;
-    const high = p.loft * (1 - 0.48 * lane * lane) * (small ? 0.62 : 1) * rand.range(0.87, 1.07);
-    const radius = k * p.length * rand.range(0.86, 1.12) * (small ? 0.68 : 1);
+    const reach = lane * p.spread!;
+    const high = p.loft! * (1 - 0.48 * lane * lane) * (small ? 0.62 : 1) * rand.range(0.87, 1.07);
+    const radius = k * p.length! * rand.range(0.86, 1.12) * (small ? 0.68 : 1);
     const open = keys([0, 0], [0.11, 0.93], [0.19, 1], [0.66, 0.94], [0.84, 0.68], [0.99, 0]);
-    const wave = (u: number) => Math.sin(phase + u * p.flutter * 6.283) * drift;
+    const wave = (u: number) => Math.sin(phase + u * p.flutter! * 6.283) * drift;
     const tilt = rand.range(-0.4, 0.4);
     fx.shape(looseDown, {
       name: small ? 'tufts' : 'plumes', at, dur,
@@ -44,12 +44,12 @@ function puff(fx: Fx, calm: boolean) {
         return [k * drift * x + look.wind * time * time * 0.5, floor != null && floor <= 0 ? Math.max(floor, height) : height];
       },
       rot: u => (side < 0 ? Math.PI : 0) + side * (tilt + 0.98 * (1 - u) + wave(u) * 0.67),
-      size: [u => radius * open(u), u => radius * open(u) * p.width * (0.82 + 0.17 * wave(u))],
+      size: [u => radius * open(u), u => radius * open(u) * p.width! * (0.82 + 0.17 * wave(u))],
       p: { hand: side, bend: u => 0.38 + wave(u) * 0.15 },
     });
   }
   fx.sprites({
-    name: 'fluff', at: 0.17, sprite: 'petal', count: p.fluff * fx.intensity, emit: 0.2,
+    name: 'fluff', at: 0.17, sprite: 'petal', count: p.fluff! * fx.intensity, emit: 0.2,
     dir: Math.PI / 2, spread: 2.55, speed: [1.4 * drift, 3.25 * drift], drag: 2.4, gravity: 1.65,
     life: [0.55, 1.21], size: [0.04 * k, 0.08 * k], aspect: [1.2, 1.9],
     sizeOver: keys([0, 0], [0.18, 1], [0.52, 0.86], [1, 0]), color: ['core', 'accent', 'secondary'], glow: 0.1,

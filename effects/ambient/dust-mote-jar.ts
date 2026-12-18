@@ -4,7 +4,7 @@ import { dustJarGlass, dustJarOrbit } from '../../shapes/dust-mote-jar.ts';
 type JarBuilder = Parameters<typeof defineEffect>[0]['build'];
 
 function jar(fx: Parameters<JarBuilder>[0], calm: boolean) {
-  const { breadth, wall, cap, crack, count, grain, radius, pitch, turns, trail } = fx.p;
+  const { breadth, wall, cap, crack, count, grain, radius, pitch, turns, trail } = fx.p as Record<'breadth' | 'wall' | 'cap' | 'crack' | 'count' | 'grain' | 'radius' | 'pitch' | 'turns' | 'trail', number>;
   const size = 1.8 * Math.sqrt(fx.intensity);
   const close = { size: keys([0, 1], [0.12, 0.98], [0.57, 0.21], [0.74, 0]) };
   const glass = { breadth, wall, cap, crack };
@@ -37,7 +37,7 @@ function jar(fx: Parameters<JarBuilder>[0], calm: boolean) {
     name: 'reflections', size, close, color: 'core', color2: 'primary', color3: 'accent', glow: 0.12,
     p: { ...glass, plane: 2 },
   });
-  fx.sound('chime', { volume: 0.22 });
+  fx.sound('chime' as Parameters<typeof fx.sound>[0], { volume: 0.22 });
 }
 
 export default defineEffect({

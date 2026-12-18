@@ -58,7 +58,7 @@ export default defineEffect({
     for (let j = 0; j < 9; j++) {
       fx.sprites({
         name: 'flurries', sprite: 'mote', count: p.count * fx.intensity / 9, emit: 1.92,
-        at: 0.037 * ((j * 5) % 9), from: { kind: 'point', at: [(j - 4) * 0.425 * k, 2 * k] },
+        at: 0.037 * ((j * 5) % 9), from: { shape: 'point', at: [(j - 4) * 0.425 * k, 2 * k] },
         life: [0.76, 1.15], dir: 0, spread: 2.8, speed: [0.06, 0.32], gravity: 5.2 * k,
         size: [0.05 * k, 0.092 * k], sizeOver: u => settle(u / 0.12) * (1 - settle((u - 0.64) / 0.36)),
         color: ['core', 'accent'], glow: 0.16,
@@ -90,7 +90,7 @@ export default defineEffect({
         const x = span * (0.97 + 0.03 * Math.sin(a)) * side;
         const y = level - 0.15 - 0.035 * Math.cos(a) - bend(breakAt) + 0.064;
         fx.sprites({
-          name: 'powder', at: breakAt * duration, from: { kind: 'point', at: [scale * x, scale * y] },
+          name: 'powder', at: breakAt * duration, from: { shape: 'point', at: [scale * x, scale * y] },
           sprite: 'puff', count: (3 + 9 * p.slip) * fx.intensity, emit: 0.085,
           life: [0.27, 0.51], speed: [0.16 * k, 0.76 * k], dir: side > 0 ? 0 : Math.PI, spread: 0.56,
           gravity: 6.8 * k, size: [0.048 * k, (0.09 + 0.12 * p.slip) * k], sizeOver: fall(0.38),
@@ -98,6 +98,6 @@ export default defineEffect({
         });
       }
     }
-    fx.sound('whoosh', { at: duration * (p.release + 0.07), gain: 0.2 + 0.38 * p.slip });
+    fx.sound('whoosh', { at: duration * (p.release + 0.07) });
   },
 });

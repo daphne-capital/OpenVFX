@@ -82,7 +82,7 @@ export default defineEffect({
       parts: {
         bricks: { off: true },
         gust: { opacity: 0.5, rotation: -0.52, offset: [0.05, 0.85] },
-        grit: { sprite: 'mote', opacity: 0.55, size: 0.95, density: 1.2, rotation: -0.58, offset: [0.1, 0.88], delay: 0.02 },
+        grit: { opacity: 0.55, size: 0.95, density: 1.2, rotation: -0.58, offset: [0.1, 0.88], delay: 0.02 },
         powder: { opacity: 0.52, size: 0.84, rotation: 0.28, offset: [-0.05, -0.25], delay: -0.04 },
       },
     },
@@ -96,8 +96,8 @@ export default defineEffect({
       parts: {
         bricks: { off: true },
         gust: { off: true },
-        grit: { sprite: 'mote', opacity: 0.78, size: 0.82, density: 1.25, rotation: 0.18, offset: [0.02, 0.06], speed: 0.86 },
-        powder: { sprite: 'puff', opacity: 0.34, size: 3.15, density: 0.9, rotation: 0.16, offset: [-0.08, -0.02], delay: -0.05 },
+        grit: { opacity: 0.78, size: 0.82, density: 1.25, rotation: 0.18, offset: [0.02, 0.06], speed: 0.86 },
+        powder: { opacity: 0.34, size: 3.15, density: 0.9, rotation: 0.16, offset: [-0.08, -0.02], delay: -0.05 },
       },
     },
     balustradeDust: {
@@ -110,8 +110,8 @@ export default defineEffect({
       parts: {
         bricks: { off: true },
         gust: { opacity: 0.24, rotation: 0.32, offset: [-0.08, -0.22] },
-        grit: { sprite: 'shard', opacity: 0.88, size: 0.9, density: 1.25, rotation: 0.34, offset: [-0.08, -0.22], speed: 0.85 },
-        powder: { sprite: 'puff', opacity: 0.3, size: 1.95, density: 1.15, rotation: 0.34, offset: [-0.08, -0.22] },
+        grit: { opacity: 0.88, size: 0.9, density: 1.25, rotation: 0.34, offset: [-0.08, -0.22], speed: 0.85 },
+        powder: { opacity: 0.3, size: 1.95, density: 1.15, rotation: 0.34, offset: [-0.08, -0.22] },
       },
     },
     whitePowderPuffs: {
@@ -124,8 +124,8 @@ export default defineEffect({
       parts: {
         bricks: { off: true },
         gust: { opacity: 0.26, offset: [0, 0.06] },
-        grit: { sprite: 'mote', opacity: 0.85, size: 0.92, density: 1.35, rotation: -0.14, offset: [0, 0.06], speed: 1.05 },
-        powder: { sprite: 'puff', opacity: 0.34, size: 2.55, density: 1.1, offset: [-0.05, 0.02] },
+        grit: { opacity: 0.85, size: 0.92, density: 1.35, rotation: -0.14, offset: [0, 0.06], speed: 1.05 },
+        powder: { opacity: 0.34, size: 2.55, density: 1.1, offset: [-0.05, 0.02] },
       },
     },
     sleevePuff: {
@@ -138,8 +138,8 @@ export default defineEffect({
       parts: {
         bricks: { off: true },
         gust: { off: true },
-        grit: { sprite: 'mote', size: 0.95, opacity: 0.94, rotation: 0.1, speed: 1.22 },
-        powder: { sprite: 'puff', size: 3.2, opacity: 0.26, rotation: 0.26, delay: -0.06 },
+        grit: { size: 0.95, opacity: 0.94, rotation: 0.1, speed: 1.22 },
+        powder: { size: 3.2, opacity: 0.26, rotation: 0.26, delay: -0.06 },
       },
     },
     roofGrit: {
@@ -150,7 +150,7 @@ export default defineEffect({
       params: { span: 1.86, count: 34, grain: 0.078, speed: 2.35, lift: 0.72, width: 0.095 },
       parts: {
         gust: { opacity: 0.72 },
-        grit: { sprite: 'shard', opacity: 0.95, size: 1.05, density: 1.4, speed: 1.08 },
+        grit: { opacity: 0.95, size: 1.05, density: 1.4, speed: 1.08 },
         powder: { opacity: 0.55, size: 0.85, density: 1.15 },
       },
     },

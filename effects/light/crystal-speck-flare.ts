@@ -5,7 +5,7 @@ import { inclusionFlare, inclusionPrism } from '../../shapes/crystal-speck-flare
 const duration = 1.4;
 
 function illuminate(fx: Fx, calm: boolean) {
-  const { radius, width, count, spread, flareSize, linger, bevel } = fx.p;
+  const { radius, width, count, spread, flareSize, linger, bevel } = fx.p as Record<'radius' | 'width' | 'count' | 'spread' | 'flareSize' | 'linger' | 'bevel', number>;
   const scale = radius * Math.sqrt(fx.intensity);
   const body = keys([0, 0], [0.09, 0.94], [0.15, 1], [0.76, 1], [0.84, 0.88], [0.96, 0], [1, 0]);
   fx.shape(inclusionPrism, {

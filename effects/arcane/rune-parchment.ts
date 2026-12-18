@@ -2,7 +2,7 @@ import { defineEffect, ease, keys, clamp01, type Fx } from '../../core/index.ts'
 import { vellum, inscription, scrollAura } from '../../shapes/rune-parchment.ts';
 
 function reveal(fx: Fx, calm: boolean) {
-  const { width, length, curl, opening, weight, count, radiance } = fx.p;
+  const { width, length, curl, opening, weight, count, radiance } = fx.p as Record<'width' | 'length' | 'curl' | 'opening' | 'weight' | 'count' | 'radiance', number>;
   const reach = Math.sqrt(fx.intensity);
   const envelope = keys([0, 0], [0.08, 1], [0.79, 1], [0.92, 0.77], [0.98, 0]);
   const size = (u: number) => 2 * reach * envelope(u);

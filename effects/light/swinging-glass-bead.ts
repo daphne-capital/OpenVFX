@@ -4,7 +4,7 @@ import { swingingBead } from '../../shapes/swinging-glass-bead.ts';
 type Frame = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function swing(fx: Frame, calm: boolean) {
-  const { length, radius, swing, thickness, glint, focus, grain } = fx.p;
+  const { length, radius, swing, thickness, glint, focus, grain } = fx.p as Record<'length' | 'radius' | 'swing' | 'thickness' | 'glint' | 'focus' | 'grain', number>;
   const phase = fx.rand.range(0, Math.PI * 2);
   const sweep = (u: number) => Math.cos(u * Math.PI * 2 + phase);
   const angle = (u: number) => swing * (calm ? 0.09 : 1) * sweep(u);
@@ -28,7 +28,7 @@ function swing(fx: Frame, calm: boolean) {
     name: 'glint', size, color: fx.recoloured('glint', true) ? 'primary' : 'core', color2: 'primary',
     p: { ...p, layer: 2 }, close, glow: 0.52,
   });
-  fx.sound('chime');
+  fx.sound('chime' as Parameters<typeof fx.sound>[0]);
 }
 
 export default defineEffect({

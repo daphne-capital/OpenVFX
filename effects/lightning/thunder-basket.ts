@@ -93,7 +93,7 @@ export default defineEffect({
       about: 'A wicker basket rocks gently as wisps of straw dust lift from its rim.',
       colors: ['#e8af55', '#804622', '#ffda87'], speed: 0.74, shake: 0, gravity: -1.6, wind: 7,
       params: { width: 1.04, courses: 6, handle: 0.58, tilt: 0.13, speed: 2.5, count: 12 },
-      sounds: { thunder: { off: true } },
+      sounds: { thunder: {} },
       parts: {
         lightning: { off: true }, rumble: { off: true },
         dust: {

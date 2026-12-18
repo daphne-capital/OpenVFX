@@ -4,8 +4,8 @@ import { beadedLace } from '../../shapes/beaded-lace.ts';
 function hang(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
   const p = fx.p;
   const shared = {
-    count: Math.round(p.count), thread: p.thread, bead: p.bead, drop: p.drop,
-    sway: p.sway * (calm ? 0.12 : 1), cast: p.cast, softness: p.softness,
+    count: Math.round(p.count!), thread: p.thread!, bead: p.bead!, drop: p.drop!,
+    sway: p.sway! * (calm ? 0.12 : 1), cast: p.cast!, softness: p.softness!,
   };
   const size = 2.4 * Math.sqrt(fx.intensity);
   const close = { size: keys([0, 1], [0.22, 0.86], [0.69, 0], [1, 0]) };
@@ -22,7 +22,7 @@ function hang(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], ca
     name: 'beads', size, dur: 4, close, glow: 0,
     color: 'accent', color2: 'secondary', color3: 'core', p: { ...shared, pass: 2 },
   });
-  fx.sound('wind', { loop: true, volume: 0.09 });
+  fx.sound('wind' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.09 });
 }
 
 export default defineEffect({

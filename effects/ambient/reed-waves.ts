@@ -4,7 +4,7 @@ type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 const pi = Math.PI;
 
 function marsh(fx: Builder, calm: boolean) {
-  const { height, span, curl, thickness, waves, reeds, pollen, interval } = fx.p;
+  const { height, span, curl, thickness, waves, reeds, pollen, interval } = fx.p as Record<'height' | 'span' | 'curl' | 'thickness' | 'waves' | 'reeds' | 'pollen' | 'interval', number>;
   const k = Math.sqrt(fx.intensity);
   const flat = fx.look.solid > 0;
   const sway = calm ? 0 : 0.085;

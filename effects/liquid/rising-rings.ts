@@ -4,7 +4,7 @@ import { liftedWater, risingPool, surfaceWaves, vessel } from '../../shapes/risi
 type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function draw(fx: Builder, calm: boolean) {
-  const { radius, count, thickness, lift, fillHeight, wave, pace } = fx.p;
+  const { radius, count, thickness, lift, fillHeight, wave, pace } = fx.p as Record<'radius' | 'count' | 'thickness' | 'lift' | 'fillHeight' | 'wave' | 'pace', number>;
   const scale = 2 * Math.sqrt(fx.intensity);
   const phase = fx.rand.range(0, Math.PI * 2);
   const progress = (u: number) => {
@@ -45,7 +45,7 @@ function draw(fx: Builder, calm: boolean) {
       },
     });
   }
-  fx.sound('chime');
+  fx.sound('chime' as Parameters<typeof fx.sound>[0]);
 }
 
 export default defineEffect({

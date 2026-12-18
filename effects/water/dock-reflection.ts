@@ -2,7 +2,7 @@ import { defineEffect, ease, ramp } from '../../core/index.ts';
 import { dockReflection } from '../../shapes/dock-reflection.ts';
 
 function waterfront(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { bend, waves, depth, height, piles, weight, sun } = fx.p;
+  const { bend, waves, depth, height, piles, weight, sun } = fx.p as Record<'bend' | 'waves' | 'depth' | 'height' | 'piles' | 'weight' | 'sun', number>;
   const size = 2.4 * Math.sqrt(fx.intensity);
   const common = {
     dur: 4, size, glow: 0, close: { size: ramp(1, 0, ease.inOut) },

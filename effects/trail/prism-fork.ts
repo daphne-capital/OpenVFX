@@ -7,7 +7,7 @@ const smooth = (x: number) => clamp(x) ** 2 * (3 - 2 * clamp(x));
 const duration = 0.84;
 
 function paint(fx: Brush, calm: boolean) {
-  const { reach, width, spread, fork, bend, travel, count, radius } = fx.p;
+  const { reach, width, spread, fork, bend, travel, count, radius } = fx.p as Record<'reach' | 'width' | 'spread' | 'fork' | 'bend' | 'travel' | 'count' | 'radius', number>;
   const weight = Math.sqrt(fx.intensity) * (fx.look.theme.pixel > 0 ? 1.14 : 1);
   const stroke = width * weight;
   const lanes = Math.round(count);
@@ -22,7 +22,7 @@ function paint(fx: Brush, calm: boolean) {
   }
   const splitAt = (1 - (1 - fork) ** (1 / 1.55)) * travel;
   fx.sound('whoosh');
-  fx.sound('chime', { at: duration * splitAt });
+  fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: duration * splitAt });
 
   // The trailing edge catches the head only after the colours have separated.
   function beam(lane: number, tone: 'primary' | 'secondary' | 'accent', stem: boolean) {

@@ -5,7 +5,7 @@ const flight = 0.96;
 const apex = flight / 2;
 
 function toss(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { radius, height, flips, rim, reach, sparkCount, glintTime } = fx.p;
+  const { radius, height, flips, rim, reach, sparkCount, glintTime } = fx.p as Record<'radius' | 'height' | 'flips' | 'rim' | 'reach' | 'sparkCount' | 'glintTime', number>;
   const k = Math.sqrt(fx.intensity);
   const travel = calm ? 0.1 : 1;
   const top = calm ? height * 0.72 : height;

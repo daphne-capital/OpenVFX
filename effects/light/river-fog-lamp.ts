@@ -4,7 +4,7 @@ import { riverGlints, riverLamp, riverLaunch, riverMist } from '../../shapes/riv
 type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function passage(fx: Builder, calm: boolean) {
-  const { reach, spread, sweep, fog, ripples, boat, opening, current } = fx.p;
+  const { reach, spread, sweep, fog, ripples, boat, opening, current } = fx.p as Record<'reach' | 'spread' | 'sweep' | 'fog' | 'ripples' | 'boat' | 'opening' | 'current', number>;
   const motion = calm ? 0.14 : 1;
   const scale = 2.4 * Math.sqrt(fx.intensity);
   const envelope = keys([0, 0], [0.11, 1], [0.77, 1], [0.96, 0]);

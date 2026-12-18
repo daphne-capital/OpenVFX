@@ -73,7 +73,7 @@ export default defineEffect({
         eraser: { off: true }, glitter: { off: true }, beam: { off: true },
         dust: { rotation: -1.5, size: 1.8, offset: [0.95, 0.7] },
       },
-      sounds: { sweep: { off: true }, sparkle: { off: true } },
+      sounds: { sweep: {}, sparkle: {} },
     },
     sunlitGravelDust: {
       about: 'Warm orange gravel dust haze and settling grit suspended in low sunlight.',
@@ -85,7 +85,7 @@ export default defineEffect({
         motes: { size: 1.35, rotation: 0.72, stretch: [0.75, 0.75], offset: [0.25, -0.6] },
         glitter: { size: 0.9, rotation: 0.72, stretch: [0.75, 0.75], offset: [0.25, -0.6] },
       },
-      sounds: { sweep: { off: true }, sparkle: { off: true } },
+      sounds: { sweep: {}, sparkle: {} },
     },
     windblownSparkle: {
       about: 'Windblown grit and dust particles swept across a low golden sunbeam, sparkling brightly in the sunlight.',
@@ -98,7 +98,7 @@ export default defineEffect({
         glitter: { size: 1.35, offset: [-1.25, 0.1], brightness: 1.25 },
         motes: { size: 1.25, offset: [-1.4, 0.15] },
       },
-      sounds: { sweep: { off: true } },
+      sounds: { sweep: {} },
     },
   },
   source: 'school/chalk-dust-sunbeam',

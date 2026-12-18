@@ -9,7 +9,7 @@ function smooth(x: number) {
 }
 
 function fly(fx: Flight, calm: boolean) {
-  const { span, clearance, thickness, separation, rolls, aircraft, pass } = fx.p;
+  const { span, clearance, thickness, separation, rolls, aircraft, pass } = fx.p as Record<'span' | 'clearance' | 'thickness' | 'separation' | 'rolls' | 'aircraft' | 'pass', number>;
   const weight = Math.sqrt(fx.intensity);
   const phase = fx.rand.range(0, Math.PI * 2);
   const appear = (u: number) => smooth(u / (calm ? 0.22 : 0.08));

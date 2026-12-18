@@ -91,7 +91,7 @@ export default defineEffect({
   use: 'Place at the ground under a gust, banner storm or magic wind: long strips of cloth spin up in a twisting helix and drift away overhead.',
   find: {
     en: ['twisting airborne cloth ribbons', 'cloth ribbons in the wind', 'twisting ribbons rising', 'fabric strips twirling up', 'silk ribbons spiral in the air'],
-    zh: ['ÃƒÂ¦Ã¢â‚¬Â°Ã‚Â­ÃƒÂ¨Ã‚Â½Ã‚Â¬ÃƒÂ©Ã‚Â£Ã‹Å“ÃƒÂ¨Ã‹â€ Ã…Â¾ÃƒÂ§Ã…Â¡Ã¢â‚¬Å¾ÃƒÂ¥Ã‚Â¸Ã†â€™ÃƒÂ¦Ã‚ÂÃ‚Â¡', 'ÃƒÂ§Ã‚Â©Ã‚ÂºÃƒÂ¤Ã‚Â¸Ã‚Â­ÃƒÂ©Ã‚Â£Ã‹Å“ÃƒÂ¥Ã‚Â¸Ã‚Â¦', 'ÃƒÂ¥Ã‚Â¸Ã†â€™ÃƒÂ¥Ã‚Â¸Ã‚Â¦ÃƒÂ¦Ã¢â‚¬â€Ã¢â‚¬Â¹ÃƒÂ¨Ã‚Â½Ã‚Â¬ÃƒÂ¤Ã‚Â¸Ã…Â ÃƒÂ¥Ã‚ÂÃ¢â‚¬Â¡', 'ÃƒÂ©Ã‚Â£Ã…Â½ÃƒÂ¤Ã‚Â¸Ã‚Â­ÃƒÂ¤Ã‚Â¸Ã‚ÂÃƒÂ¥Ã‚Â¸Ã‚Â¦'],
+    zh: ['扭转飘舞的布条', '空中飘带', '布带旋转上升', '风中丝带'],
   },
   events: ['dash'],
   timing: 'once',

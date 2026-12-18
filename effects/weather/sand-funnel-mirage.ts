@@ -7,7 +7,7 @@ const tau = Math.PI * 2;
 const smooth = (x: number) => clamp01(x) ** 2 * (3 - 2 * clamp01(x));
 
 function whirl(fx: Fx, calm: boolean) {
-  const { height, radius, turns, wobble, grains, collapse, shimmer } = fx.p;
+  const { height, radius, turns, wobble, grains, collapse, shimmer } = fx.p as Record<'height' | 'radius' | 'turns' | 'wobble' | 'grains' | 'collapse' | 'shimmer', number>;
   const phase = fx.rand.int(1024) * tau / 1024;
   const force = Math.sqrt(fx.intensity);
   const flat = fx.look.solid > 0;

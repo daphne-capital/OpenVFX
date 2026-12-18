@@ -122,8 +122,8 @@ export default defineEffect({
       parts: {
         dune: { off: true }, glint: { off: true }, light: { off: true },
         grains: { offset: [-0.15, -0.1], size: 1.25 },
-        cascade: { rotation: 1.3, stretch: [1, 2.8], offset: [1.35, -0.6], size: 0.45, alpha: 0.38 },
-        haze: { colors: ['#99683e', '#ddb77d'], stretch: [3, 2.4], offset: [-3.45, -1.8], alpha: 0.28 },
+        cascade: { rotation: 1.3, stretch: [1, 2.8], offset: [1.35, -0.6], size: 0.45 },
+        haze: { colors: ['#99683e', '#ddb77d'], stretch: [3, 2.4], offset: [-3.45, -1.8] },
       },
     },
     sunStreaks: {
@@ -134,7 +134,7 @@ export default defineEffect({
       parts: {
         dune: { colors: ['#d69952', '#522c14', '#ffe094'] },
         glint: { colors: ['#ffe699', '#ffffff'], offset: [0, -0.2], speed: 1.5, blend: 'add' },
-        haze: { colors: ['#ffdf7d', '#ffffff'], stretch: [1.85, 0.32], rotation: 0.3, offset: [-1.85, -0.52], alpha: 1, blend: 'add' },
+        haze: { colors: ['#ffdf7d', '#ffffff'], stretch: [1.85, 0.32], rotation: 0.3, offset: [-1.85, -0.52], blend: 'add' },
         cascade: { off: true },
       },
     },
@@ -155,7 +155,7 @@ export default defineEffect({
       params: { width: 2.75, slipHeight: 1.15, ripples: 9, crestSpeed: 1, grainSize: 0.8, hops: 16, spill: 16, haze: 9 },
       parts: {
         glint: { colors: ['#62d6da', '#e0fff7'], offset: [0, -0.15] },
-        haze: { colors: ['#28c5db', '#7ff7fa'], stretch: [2.4, 0.75], rotation: 0.35, offset: [-1.8, -1.02], alpha: 0.6 },
+        haze: { colors: ['#28c5db', '#7ff7fa'], stretch: [2.4, 0.75], rotation: 0.35, offset: [-1.8, -1.02] },
         light: { colors: ['#39bacc'] },
       },
     },

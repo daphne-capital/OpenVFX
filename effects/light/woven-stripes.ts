@@ -4,7 +4,7 @@ import { wovenPick } from '../../shapes/woven-pick.ts';
 type Loom = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function weave(fx: Loom, calm: boolean) {
-  const { width, height, rows, threads, weight, buildTime } = fx.p;
+  const { width, height, rows, threads, weight, buildTime } = fx.p as Record<'width' | 'height' | 'rows' | 'threads' | 'weight' | 'buildTime', number>;
   const count = Math.round(rows);
   const size = width * Math.sqrt(fx.intensity);
   const duration = 1.8;
@@ -33,7 +33,7 @@ function weave(fx: Loom, calm: boolean) {
       p: { ...cloth, progress: u => (count + 0.5) * u, pass: 2 }, glow: 0.85,
     });
   }
-  fx.sound('pickup');
+  fx.sound('pickup' as Parameters<typeof fx.sound>[0]);
 }
 
 export default defineEffect({

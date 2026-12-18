@@ -29,9 +29,9 @@ function ricochet(fx: Fx<keyof typeof params>, calm: boolean) {
   const envelope = (t: number) => ease.outCubic(clamp(t / 0.15)) * clamp((finish - t) / 0.32);
 
   for (let i = 1; i <= 3; i++) {
-    const [x, y] = points[i];
+    const [x, y] = points[i]!;
     const sign = i === 2 ? -1 : 1;
-    const at = times[i];
+    const at = times[i]!;
     const depth = panelSize * 0.27;
     const press = (t: number) => calm ? 0 : Math.sin(Math.PI * clamp((t - at) / 0.19)) * 0.07 * k;
     const pad = (u: number) => envelope(u * finish) * (1 + press(u * finish) * 1.6);
@@ -49,12 +49,12 @@ function ricochet(fx: Fx<keyof typeof params>, calm: boolean) {
 
   // Clip each leg separately so the tail folds exactly at the striking rail, even after a second bounce.
   for (let i = 0; i < 4; i++) {
-    const [x, y] = points[i];
-    const dx = points[i + 1][0] - x;
-    const dy = points[i + 1][1] - y;
-    const start = times[i];
-    const leg = times[i + 1] - start;
-    const linger = Math.min(tail, i === 3 ? 0.1 : finish - times[i + 1]);
+    const [x, y] = points[i]!;
+    const dx = points[i + 1]![0] - x;
+    const dy = points[i + 1]![1] - y;
+    const start = times[i]!;
+    const leg = times[i + 1]! - start;
+    const linger = Math.min(tail, i === 3 ? 0.1 : finish - times[i + 1]!);
     const dur = calm ? finish : leg + linger;
     fx.ribbon({
       name: 'wake', at: calm ? 0 : start, dur, segments: 12,
@@ -94,15 +94,15 @@ function ricochet(fx: Fx<keyof typeof params>, calm: boolean) {
       if (calm) return [skew, height - shardSize * 0.6];
       const t = u * end;
       const j = segment(t);
-      const f = (t - times[j]) / (times[j + 1] - times[j]);
-      const [x, y] = points[j];
-      return [x + (points[j + 1][0] - x) * f, y + (points[j + 1][1] - y) * f];
+      const f = (t - times[j]!) / (times[j + 1]! - times[j]!);
+      const [x, y] = points[j]!;
+      return [x + (points[j + 1]![0] - x) * f, y + (points[j + 1]![1] - y) * f];
     },
     size: [radius, u => radius(u) * 0.62],
     rot: u => {
       if (calm) return 0.35;
       const j = segment(u * end);
-      return Math.atan2(points[j + 1][1] - points[j][1], points[j + 1][0] - points[j][0]);
+      return Math.atan2(points[j + 1]![1] - points[j]![1], points[j + 1]![0] - points[j]![0]);
     },
     color: 'accent', color2: 'secondary', color3: 'core', glow: 0.12,
   });

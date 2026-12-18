@@ -4,7 +4,7 @@ import { shakingBrassBell } from '../../shapes/shaking-brass-bell.ts';
 type Fx = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function toll(fx: Fx, calm: boolean) {
-  const { radius, swing, tempo, flare, grain, count, fall, scatter } = fx.p;
+  const { radius, swing, tempo, flare, grain, count, fall, scatter } = fx.p as Record<'radius' | 'swing' | 'tempo' | 'flare' | 'grain' | 'count' | 'fall' | 'scatter', number>;
   const scale = radius * Math.sqrt(fx.intensity);
   const beat = 0.19 / tempo;
   const arc = swing * (calm ? 0.18 : 1);
@@ -41,7 +41,7 @@ function toll(fx: Fx, calm: boolean) {
       sizeOver: keys([0,0.3],[0.28,1],[0.55,0.82],[1,0]), alpha: 0.48, glow: 0,
       color: fx.recoloured('powder') ? ['secondary','accent','primary'] : ['gold','core','gold'],
     });
-    fx.sound('chime', { at, volume: 0.65-i*0.12, pitch: 1.05-0.06*i });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], { at, volume: 0.65-i*0.12, pitch: 1.05-0.06*i });
   }
 }
 

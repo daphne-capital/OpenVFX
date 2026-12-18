@@ -4,7 +4,7 @@ import { lights } from '../../shapes/marching-light-ring.ts';
 type Builder = Parameters<typeof defineEffect>[0]['build'];
 
 function march(fx: Parameters<Builder>[0], calm: boolean) {
-  const { count, radius, width, length, turns, crest, charge } = fx.p;
+  const { count, radius, width, length, turns, crest, charge } = fx.p as Record<'count' | 'radius' | 'width' | 'length' | 'turns' | 'crest' | 'charge', number>;
   const n = Math.round(count);
   const travel = calm ? 0 : Math.round(turns) * n;
   const common = {
@@ -27,7 +27,7 @@ function march(fx: Parameters<Builder>[0], calm: boolean) {
     ...common, name: 'filaments', color: 'core', color2: 'core', glow: 0.64,
     p: { ...p, layer: 2 },
   });
-  fx.sound('tick', { volume: 0.24 });
+  fx.sound('tick' as Parameters<typeof fx.sound>[0], { volume: 0.24 });
 }
 
 export default defineEffect({

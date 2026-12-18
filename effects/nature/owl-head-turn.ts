@@ -10,7 +10,7 @@ function step(a: number, b: number, t: number) {
 }
 
 function perch(fx: OwlContext, calm: boolean) {
-  const { count, turn, bow, pause, eyes, tufts, moon, size } = fx.p;
+  const { count, turn, bow, pause, eyes, tufts, moon, size } = fx.p as Record<'count' | 'turn' | 'bow' | 'pause' | 'eyes' | 'tufts' | 'moon' | 'size', number>;
   const flock = Math.round(count);
   const scale = 1.75 * Math.sqrt(fx.intensity);
   const phase = calm ? 0 : 10;
@@ -44,7 +44,7 @@ function perch(fx: OwlContext, calm: boolean) {
       },
     });
   }
-  fx.sound('chime', { at: duration * pause, gain: 0.22, pitch: 0.64 });
+  fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: duration * pause, pitch: 0.64 });
 }
 
 export default defineEffect({

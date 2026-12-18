@@ -9,7 +9,7 @@ function smooth(t: number) {
 }
 
 function lift(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { reach, rise, depth, radius, travel, separation, vessel, drift } = fx.p;
+  const { reach, rise, depth, radius, travel, separation, vessel, drift } = fx.p as Record<'reach' | 'rise' | 'depth' | 'radius' | 'travel' | 'separation' | 'vessel' | 'drift', number>;
   const jar = Math.round(vessel);
   const closing = jar ? 0 : separation;
   const motion = calm ? 0.42 : 1;

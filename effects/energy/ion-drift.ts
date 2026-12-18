@@ -8,7 +8,7 @@ const close = {
 };
 
 function drift(fx: Builder, calm: boolean) {
-  const { gap, spread, count, radius, curl, wake, speed, rim } = fx.p;
+  const { gap, spread, count, radius, curl, wake, speed, rim } = fx.p as Record<'gap' | 'spread' | 'count' | 'radius' | 'curl' | 'wake' | 'speed' | 'rim', number>;
   const half = gap / 2;
   const flat = fx.look.solid > 0;
   const n = Math.max(4, Math.round(count * Math.sqrt(fx.intensity) * (calm ? 0.65 : 1)));

@@ -66,6 +66,6 @@ export default defineEffect({
       name: 'canvas', dur: 4, pos: [0, -1.41], size: unfold, color: 'primary', color2: 'secondary', color3: 'accent', glow: 0,
       p: { ...fabric, pass: 2 },
     });
-    fx.sound('pickup', { at: 0.42 + pour });
+    fx.sound('pickup' as Parameters<typeof fx.sound>[0], { at: 0.42 + pour });
   },
 });

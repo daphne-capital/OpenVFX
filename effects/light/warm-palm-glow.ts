@@ -68,6 +68,6 @@ export default defineEffect({
       ...common, name: 'glint', color: fx.recoloured('glint') ? 'primary' : 'gold', color2: fx.recoloured('glint') ? 'accent' : 'gold',
       p: { pair, radius: pool, sweep: drift, glint: 1, shine: (u: number) => glint * warmth(u) ** 2 },
     });
-    fx.sound('chime', { at: 0.18, volume: 0.36 });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: 0.18, volume: 0.36 });
   },
 });

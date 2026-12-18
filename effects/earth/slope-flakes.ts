@@ -57,7 +57,7 @@ export default defineEffect({
     const strata = [
       [0.32, -0.99, 0.89, 0.73, 0.34], [-0.33, -0.56, 1.05, 0.54, -0.09],
       [0.73, -0.33, 0.98, 0.56, 0.19], [-0.49, -0.17, 1.04, 0.36, -0.03],
-    ];
+    ] as const;
     for (const [s, h, length, depth, tilt] of strata) {
       fx.shape(shalePlate, {
         name: 'slope', dur: bankTime, pos: u => onFace(s * reveal(u), h * reveal(u)), rot: -angle + tilt,

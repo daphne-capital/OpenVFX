@@ -16,10 +16,10 @@ function draw(calm: boolean): Parameters<typeof defineEffect>[0]['build'] {
     for (const side of [-1, 1]) {
       const start = side > 0 ? 0.115 : 0.175;
       const dir = side > 0 ? 0.61 : Math.PI - 0.96;
-      const speed = p.speed * k * power;
-      const size = p.size * k * (1 + 0.63 * fx.look.edge);
+      const speed = p.speed! * k * power;
+      const size = p.size! * k * (1 + 0.63 * fx.look.edge);
       fx.sprites({
-        name: 'powder', sprite: 'puff', at: start, emit: 0.095, count: p.count * fx.intensity * 0.5,
+        name: 'powder', sprite: 'puff', at: start, emit: 0.095, count: p.count! * fx.intensity * 0.5,
         dir, spread: p.spread, speed: [speed * 0.75, speed], drag: 2.9, gravity: -1.5,
         life: [0.45, 0.64], size: [size * 0.64, size], aspect: [1, 1.4],
         sizeOver: keys([0, 0.22], [0.33, 1], [0.69, 1.15], [1, 0]),
@@ -27,28 +27,28 @@ function draw(calm: boolean): Parameters<typeof defineEffect>[0]['build'] {
         color: ['secondary', 'primary', 'accent'], glow: 0,
       });
       fx.sprites({
-        name: 'grit', sprite: 'mote', at: start, count: p.grit * fx.intensity * 0.5,
-        dir, spread: p.spread + 0.24, speed: [speed * 0.92, speed * 1.48], gravity: 7, drag: 2.6,
+        name: 'grit', sprite: 'mote', at: start, count: p.grit! * fx.intensity * 0.5,
+        dir, spread: p.spread! + 0.24, speed: [speed * 0.92, speed * 1.48], gravity: 7, drag: 2.6,
         life: [0.34, 0.62], size: [0.036 * k, 0.077 * k], aspect: [1, 1.6],
         sizeOver: keys([0, 0.45], [0.16, 1], [0.62, 0.78], [1, 0]),
         color: ['core', 'accent', 'secondary'], glow: 0.08,
       });
     }
     fx.sprites({
-      name: 'haze', sprite: 'puff', at: 0.16, emit: 0.08, count: p.count * fx.intensity * 0.42,
-      dir: 1.48, spread: p.spread * 0.94, speed: [0.49 * p.speed * k * power, 0.8 * p.speed * k * power],
+      name: 'haze', sprite: 'puff', at: 0.16, emit: 0.08, count: p.count! * fx.intensity * 0.42,
+      dir: 1.48, spread: p.spread! * 0.94, speed: [0.49 * p.speed! * k * power, 0.8 * p.speed! * k * power],
       drag: 2.55, gravity: -1.25, life: [0.46, 0.6],
-      size: [0.77 * p.size * k, 1.55 * p.size * k], aspect: [1.1, 1.5],
+      size: [0.77 * p.size! * k, 1.55 * p.size! * k], aspect: [1.1, 1.5],
       sizeOver: keys([0, 0.08], [0.47, 1.24], [0.75, 1.12], [1, 0]),
       alphaOver: keys([0, 0.35], [0.4, 0.76], [1, 0]),
       color: ['primary', 'accent', 'core'], glow: 0,
     });
     fx.shape(fastenerSeat, {
-      name: 'fastener', dur: 0.91, size: u => p.radius * k * hold(u),
+      name: 'fastener', dur: 0.91, size: u => p.radius! * k * hold(u),
       color: 'primary', color2: 'secondary', color3: 'core', glow: 0,
       p: {
-        slot: p.slot,
-        turn: u => 0.43 - p.turn * (calm ? 0.26 : 1) * ease.out(Math.min(1, Math.max(0, (u - 0.11) / 0.55))),
+        slot: p.slot!,
+        turn: u => 0.43 - p.turn! * (calm ? 0.26 : 1) * ease.out(Math.min(1, Math.max(0, (u - 0.11) / 0.55))),
       },
     });
     fx.sound('hit', { at: 0.11, volume: 0.24, pitch: 1.32 });

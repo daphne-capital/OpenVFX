@@ -2,7 +2,7 @@ import { defineEffect, keys, TAU } from '../../core/index.ts';
 import type { Fx } from '../../core/index.ts';
 
 function slope(fx: Fx, quiet: boolean) {
-  const { steep, banks, tear, wind, puffs, puffSize, flashes, glare } = fx.p;
+  const { steep, banks, tear, wind, puffs, puffSize, flashes, glare } = fx.p as Record<'steep' | 'banks' | 'tear' | 'wind' | 'puffs' | 'puffSize' | 'flashes' | 'glare', number>;
   const k = Math.sqrt(fx.intensity);
   const flat = fx.look.solid > 0;
   const shut = keys([0, 1], [0.5, 0]);

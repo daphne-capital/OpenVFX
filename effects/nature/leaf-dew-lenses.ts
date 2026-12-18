@@ -25,7 +25,7 @@ function paint(fx: Fx<Param>, calm: boolean) {
   });
 
   for (let i = 0; i < Math.round(count); i++) {
-    const [sx, sy, fraction] = sites[i];
+    const [sx, sy, fraction] = sites[i]!;
     const x = sx + (fx.rand.next() - 0.5) * 0.04;
     const y = sy * breadth;
     const start = 0.065 + 0.036 * i;

@@ -73,8 +73,8 @@ export default defineEffect({
         return smooth((dur * u - start) / (dur - 0.38 - start));
       };
       const bearing = (fx.rand.next() - 0.5) * 1.15;
-      const color = tones[i % 3];
-      const color2 = tones[(i + 1) % 3];
+      const color = tones[i % 3]!;
+      const color2 = tones[(i + 1) % 3]!;
       const shell = { pos, at, dur, size, color, color2, color3: 'core' } as const;
       fx.shape(soapFilm, {
         ...shell, name: i === 0 ? 'centerBubble' : 'satellites', glow: 0.08,

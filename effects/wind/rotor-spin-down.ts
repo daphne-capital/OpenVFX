@@ -6,28 +6,28 @@ const tau = Math.PI * 2;
 
 function coast(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
   const p = fx.p;
-  const blades = Math.round(p.count);
-  const radius = p.radius * Math.sqrt(fx.intensity);
-  const turns = calm ? 0.09 : p.turns;
-  const progress = (u: number) => Math.max(0, 1 - u / p.brake);
+  const blades = Math.round(p.count!);
+  const radius = p.radius! * Math.sqrt(fx.intensity);
+  const turns = calm ? 0.09 : p.turns!;
+  const progress = (u: number) => Math.max(0, 1 - u / p.brake!);
   // Integrate a steadily falling angular velocity. Once the brake catches,
   // hold the last angle long enough to see that the rotor has stopped.
   const angle = (u: number) => 0.28 - tau * turns * progress(u) ** 2.3;
   const collapse = keys([0, 1], [0.83, 1], [0.88, 0.87], [0.96, 0], [1, 0]);
   const size = (u: number) => radius * collapse(u);
-  const cups = p.cups > 0.5;
-  const sweep = cups ? 0 : p.sweep;
-  const chord = Math.min(p.chord, 0.99 / blades);
+  const cups = p.cups! > 0.5;
+  const sweep = cups ? 0 : p.sweep!;
+  const chord = Math.min(p.chord!, 0.99 / blades);
 
   for (let i = 0; i < blades; i++) {
     const phase = i * tau / blades - sweep;
     for (let j = 0; j < 2; j++) {
       const orbit = (cups ? 0.72 : 0.89) + (j ? 0.075 : -0.036);
-      const reach = p.wake * tau / blades * (j ? 0.62 : 1) * (calm ? 0.32 : 1);
+      const reach = p.wake! * tau / blades * (j ? 0.62 : 1) * (calm ? 0.32 : 1);
       fx.ribbon({
-        name: 'slipstream', dur: duration * p.brake,
+        name: 'slipstream', dur: duration * p.brake!,
         path: (s, u) => {
-          const a = angle(u * p.brake) + phase - (1 - s) * reach * (1 - u) ** 1.3;
+          const a = angle(u * p.brake!) + phase - (1 - s) * reach * (1 - u) ** 1.3;
           const r = radius * (orbit + 0.026 * (1 - s));
           return [Math.cos(a) * r, Math.sin(a) * r];
         },
@@ -42,19 +42,19 @@ function coast(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], c
     p: { blades, sweep, chord, cup: cups ? 1 : 0 },
   });
   fx.sprites({
-    name: 'dust', sprite: 'mote', count: p.dust * fx.intensity, at: 0.14, emit: 1.15,
+    name: 'dust', sprite: 'mote', count: p.dust! * fx.intensity, at: 0.14, emit: 1.15,
     life: [0.68, 1.18], dir: 0, spread: tau, speed: [1.1 * radius, 2.05 * radius], drag: 2.25,
     gravity: 2.25, size: [0.044, 0.081], sizeOver: keys([0, 0], [0.21, 1], [0.6, 0.86], [1, 0]),
     color: ['accent', 'primary', 'secondary'], glow: 0.12,
   });
   fx.shape(rotorBearing, {
-    name: 'bearing', dur: duration, size: u => size(u) * p.hub, rot: angle,
+    name: 'bearing', dur: duration, size: u => size(u) * p.hub!, rot: angle,
     color: 'accent', color2: 'secondary', color3: 'core',
-    p: { lock: keys([0, 0], [p.brake - 0.04, 0], [p.brake, 1], [0.88, 1]) },
+    p: { lock: keys([0, 0], [p.brake! - 0.04, 0], [p.brake!, 1], [0.88, 1]) },
   });
   fx.sound('whoosh', { pitch: 0.78, volume: 0.5 });
-  fx.sound('click', { at: duration * p.brake, volume: 0.38 });
-  fx.signal('stopped', duration * p.brake);
+  fx.sound('click' as Parameters<typeof fx.sound>[0], { at: duration * p.brake!, volume: 0.38 });
+  fx.signal('stopped', duration * p.brake!);
 }
 
 export default defineEffect({

@@ -100,7 +100,7 @@ export default defineEffect({
         window: { off: true },
         haze: { off: true },
         veil: { stretch: [1.2, 0.9] },
-        grit: { sprite: 'mote', size: 1.6, brightness: 1.15 },
+        grit: { size: 1.6, brightness: 1.15 },
       },
     },
     sinkingGrit: {
@@ -112,7 +112,7 @@ export default defineEffect({
         window: { off: true },
         haze: { off: true },
         veil: { rotation: -1.5708, offset: [-2.2, 2.3], opacity: 0.8 },
-        grit: { rotation: -1.5708, offset: [-2.2, 2.3], sprite: 'mote', size: 1.5 },
+        grit: { rotation: -1.5708, offset: [-2.2, 2.3], size: 1.5 },
       },
     },
   },

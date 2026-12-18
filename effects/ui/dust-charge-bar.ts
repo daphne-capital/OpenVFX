@@ -2,7 +2,7 @@ import { defineEffect, keys, type Fx } from '../../core/index.ts';
 import { dustChargeCells, dustChargeTrack } from '../../shapes/dust-charge-bar.ts';
 
 function draw(fx: Fx, calm: boolean) {
-  const { width, height, steps, chargeTime, grains, grainSize, drift, spread } = fx.p;
+  const { width, height, steps, chargeTime, grains, grainSize, drift, spread } = fx.p as Record<'width' | 'height' | 'steps' | 'chargeTime' | 'grains' | 'grainSize' | 'drift' | 'spread', number>;
   const k = Math.sqrt(fx.intensity);
   const w = width * k / 2;
   const h = height * k / 2;

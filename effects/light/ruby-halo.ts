@@ -40,26 +40,26 @@ function draw(calm: boolean): Parameters<typeof defineEffect>[0]['build'] {
     const p = fx.p;
     const start = fx.rand.range(0, Math.PI * 2);
     const power = Math.sqrt(fx.intensity);
-    const box = p.radius + 0.52;
+    const box = p.radius! + 0.52;
     const open = keys([0, 0], [0.09, 0.85], [0.19, 1.04], [0.32, 1], [0.73, 1], [0.84, 0.88], [0.96, 0]);
     const shine = keys([0, 0], [0.07, 0.45], [0.22, 1], [0.65, 1], [0.78, 0.86], [0.94, 0]);
-    const turns = p.speed * (calm ? 0.08 : 1);
+    const turns = p.speed! * (calm ? 0.08 : 1);
     const phase = (u: number) => start + turns * Math.PI * 2 * (1.4 * u - 0.4 * u * u);
-    const radius = (u: number) => p.radius / box * (1 - 0.32 * Math.pow(1 - u, 7));
+    const radius = (u: number) => p.radius! / box * (1 - 0.32 * Math.pow(1 - u, 7));
     const size = (u: number) => box * power * open(u);
     fx.shape(rubyCut, {
-      name: 'ruby', dur: 1.4, size: u => p.gemSize * power * open(u),
+      name: 'ruby', dur: 1.4, size: u => p.gemSize! * power * open(u),
       color: fx.recoloured('ruby') ? 'accent' : 'bad', color2: 'secondary', color3: 'core', glow: 0,
-      p: { table: p.table, phase },
+      p: { table: p.table!, phase },
     });
     fx.shape(rubyCorona, {
       name: 'ring', dur: 1.4, size, color: 'primary', color2: 'secondary', color3: 'core', glow: 0.48,
-      p: { radius, phase, width: u => p.width / box * shine(u), bloom: 0.36 / box },
+      p: { radius, phase, width: u => p.width! / box * shine(u), bloom: 0.36 / box },
     });
     fx.shape(rubyFlares, {
       name: 'glints', dur: 1.4, size, color: 'accent', color2: 'core', glow: fx.look.solid > 0 ? 0 : 0.8,
-      p: { radius, phase, count: Math.round(p.count), rays: u => p.rays / box * shine(u) },
+      p: { radius, phase, count: Math.round(p.count!), rays: u => p.rays! / box * shine(u) },
     });
-    fx.sound('chime');
+    fx.sound('chime' as Parameters<typeof fx.sound>[0]);
   };
 }

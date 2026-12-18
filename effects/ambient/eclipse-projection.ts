@@ -66,6 +66,6 @@ export default defineEffect({
       name: 'crescent', space: 'ground', size, close, color: 'gold', color2: 'secondary', color3: 'core',
       p: { ...p, layer: 1 }, glow: 0.28,
     });
-    fx.sound('hum', { loop: true, volume: 0.08 });
+    fx.sound('hum' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.08 });
   },
 });

@@ -15,34 +15,34 @@ function unfold(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], 
   const envelope = (u: number) => smooth(u / 0.105) * smooth((0.96 - u) / 0.16);
   const size = (u: number) => unit * envelope(u);
   const reach = (u: number) => {
-    const open = smooth((u - 0.045) / p.unroll) * smooth((0.865 - u) / 0.19);
+    const open = smooth((u - 0.045) / p.unroll!) * smooth((0.865 - u) / 0.19);
     const amount = calm ? 0.78 + 0.22*open : open;
-    return p.roll + (p.length - p.roll) * amount;
+    return p.roll! + (p.length! - p.roll!) * amount;
   };
-  const phase = (u: number) => start + u * p.cycles * (calm ? 0.28 : 1);
-  const page = { span: p.width, reach };
+  const phase = (u: number) => start + u * p.cycles! * (calm ? 0.28 : 1);
+  const page = { span: p.width!, reach };
   fx.shape(scrollLeaf, {
     name: 'parchment', dur: duration, size, color: 'primary', color2: 'secondary', color3: 'accent',
-    glow: 0, p: { ...page, phase, bow: p.bow },
+    glow: 0, p: { ...page, phase, bow: p.bow! },
   });
   fx.shape(scrollSign, {
     name: 'inscription', dur: duration, size, color: 'secondary', color2: 'core', glow: 0,
-    p: { ...page, roll: p.roll, seal: p.seal },
+    p: { ...page, roll: p.roll!, seal: p.seal! },
   });
   fx.shape(scrollRolls, {
     name: 'rollers', dur: duration, size, color: 'secondary', color2: 'core', color3: 'accent',
-    glow: 0, p: { ...page, roll: p.roll },
+    glow: 0, p: { ...page, roll: p.roll! },
   });
   fx.shape(scrollLights, {
     name: 'lights', dur: duration, size: u => unit * 1.19 * smooth(u / 0.19) * smooth((0.98-u) / 0.23),
     color: 'primary', color2: 'accent', color3: 'core', glow: 0.44,
     p: {
-      radius: p.radius, count: Math.round(p.count), spark: p.spark, phase,
-      turn: u => 2*Math.PI * (start + (calm ? 0.045 : p.turns) * u),
+      radius: p.radius!, count: Math.round(p.count!), spark: p.spark!, phase,
+      turn: u => 2*Math.PI * (start + (calm ? 0.045 : p.turns!) * u),
     },
   });
   fx.sound('whoosh');
-  fx.sound('chime', { at: duration * (p.unroll + 0.045) });
+  fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: duration * (p.unroll! + 0.045) });
 }
 
 export default defineEffect({

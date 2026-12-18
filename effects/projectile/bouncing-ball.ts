@@ -8,16 +8,16 @@ type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function bounce(fx: Builder, calm: boolean) {
   const p = fx.p;
-  const r = p.radius * Math.sqrt(fx.intensity);
-  const travel = p.distance * (calm ? 0.28 : 1);
-  const height = p.height * (calm ? 0.24 : 1);
-  const n = Math.round(p.bounces);
+  const r = p.radius! * Math.sqrt(fx.intensity);
+  const travel = p.distance! * (calm ? 0.28 : 1);
+  const height = p.height! * (calm ? 0.24 : 1);
+  const n = Math.round(p.bounces!);
   // Successive flight times scale with impact speed, heights with its square.
-  const first = flight * (1 - p.restitution) / (1 - p.restitution ** n);
+  const first = flight * (1 - p.restitution!) / (1 - p.restitution! ** n);
   const hops: { start: number; end: number; peak: number; speed: number }[] = [];
   let start = 0;
   for (let i = 0; i < n; i++) {
-    const speed = p.restitution ** i;
+    const speed = p.restitution! ** i;
     const end = start + first * speed;
     hops.push({ start, end, peak: height * speed * speed, speed });
     start = end;
@@ -25,14 +25,14 @@ function bounce(fx: Builder, calm: boolean) {
   const x = (t: number) => travel * (Math.min(1, t / flight) - 0.5);
   const size = (t: number) => Math.min(1, Math.max(0, (1.79 - t) / 0.2), 0.45 + 10 * t);
   function pose(t: number) {
-    const hop = hops.find(h => t <= h.end) ?? hops[n - 1];
+    const hop = hops.find(h => t <= h.end) ?? hops[n - 1]!;
     const f = Math.min(1, (t - hop.start) / (hop.end - hop.start));
     const rise = 4 * f * (1 - f) * hop.peak;
     const contact = Math.min(Math.abs(t - hop.start), Math.abs(t - hop.end));
     const squash = 1 - (calm ? 0.08 : 0.21) * hop.speed * Math.max(0, 1 - contact / 0.067);
     return { y: rise + r * size(t) * squash, squash };
   }
-  const trail = p.length * (calm ? 0.72 : 1);
+  const trail = p.length! * (calm ? 0.72 : 1);
   const trailEnd = flight + 0.14;
   fx.ribbon({
     name: 'trail', dur: trailEnd,
@@ -42,12 +42,12 @@ function bounce(fx: Builder, calm: boolean) {
       const t = head - (1 - s) * Math.min(head, trail * remaining);
       return [x(t), pose(t).y];
     },
-    width: u => r * p.width * Math.min(1, (1 - u) * trailEnd / (trailEnd - flight)),
+    width: u => r * p.width! * Math.min(1, (1 - u) * trailEnd / (trailEnd - flight)),
     taper: s => s ** 0.8, color: ['secondary', 'primary', 'accent'],
     alpha: fx.look.solid > 0 ? 0.72 : 0.32, glow: 0.18,
   });
   for (const hop of hops) {
-    const reach = r * p.ripple * hop.speed;
+    const reach = r * p.ripple! * hop.speed;
     fx.ribbon({
       name: 'contact', at: hop.end, dur: 0.17, space: 'ground',
       path(s, u) {
@@ -64,9 +64,9 @@ function bounce(fx: Builder, calm: boolean) {
     size: u => r * size(u * duration) / 0.73,
     color: 'primary', color2: 'secondary', color3: 'accent', glow: 0,
     p: {
-      axisX: u => Math.cos(x(u * duration) / p.radius),
-      axisY: u => -Math.sin(x(u * duration) / p.radius),
-      squash: u => pose(u * duration).squash, band: p.band,
+      axisX: u => Math.cos(x(u * duration) / p.radius!),
+      axisY: u => -Math.sin(x(u * duration) / p.radius!),
+      squash: u => pose(u * duration).squash, band: p.band!,
     },
   });
 }

@@ -9,7 +9,7 @@ function smooth(t: number) {
 }
 
 function fly(fx: Builder, calm: boolean) {
-  const { count, reach, spread, width, ripple, waves, opening, sail, bow } = fx.p;
+  const { count, reach, spread, width, ripple, waves, opening, sail, bow } = fx.p as Record<'count' | 'reach' | 'spread' | 'width' | 'ripple' | 'waves' | 'opening' | 'sail' | 'bow', number>;
   const phase = fx.rand.range(0, 1) * 6.283;
   const n = Math.round(count);
   const strength = Math.sqrt(fx.intensity);
@@ -38,8 +38,8 @@ function fly(fx: Builder, calm: boolean) {
       const bend = ripple * t * (calm ? 0.36 : 1) * (Math.sin(wave) + 0.22 * Math.sin(2 * wave + lane));
       return rotate(bend, -t * length, angle(u));
     };
-    const base = colors[i % 3];
-    const trim = colors[(i + 1) % 3];
+    const base = colors[i % 3]!;
+    const trim = colors[(i + 1) % 3]!;
     fx.ribbon({
       name: 'tails', dur, alpha, path, width: weight, glow: 0.08,
       taper: s => (0.48 + 0.52 * smooth(s * 4)) * (0.83 + 0.17 * Math.cos(12 * s + bias)),

@@ -7,13 +7,13 @@ function draw(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], ca
     const t = Math.min(1, Math.max(0, u));
     return t * t * (3 - 2 * t);
   };
-  const head = (u: number) => calm ? 1 : 1 - Math.pow(1 - Math.min(1, u / p.travel), 1.3);
+  const head = (u: number) => calm ? 1 : 1 - Math.pow(1 - Math.min(1, u / p.travel!), 1.3);
   const tail = (u: number) => calm ? 0 : smooth((u - 0.44) / 0.5);
   const envelope = (u: number) => calm ? smooth(u / 0.22) * (1 - smooth((u - 0.64) / 0.3)) : 1;
-  const size = p.reach * Math.sqrt(fx.intensity);
+  const size = p.reach! * Math.sqrt(fx.intensity);
   const path = {
-    head, tail, bend: p.bend, turns: p.turns, width: (u: number) => Math.max(0.001, p.width * envelope(u)),
-    spread: p.spread, grain: p.grain, density: p.density, sway: calm ? 0 : 1,
+    head, tail, bend: p.bend!, turns: p.turns!, width: (u: number) => Math.max(0.001, p.width! * envelope(u)),
+    spread: p.spread!, grain: p.grain!, density: p.density!, sway: calm ? 0 : 1,
   };
   const ground = {
     space: 'ground' as const, size, dur: 1.6,
@@ -29,7 +29,7 @@ function draw(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], ca
   });
   fx.shape(sandFurrow, {
     ...ground, name: 'grains', color: 'secondary', color2: 'primary', color3: 'accent',
-    p: { ...path, layer: 2, spread: (u: number) => p.spread * envelope(u) },
+    p: { ...path, layer: 2, spread: (u: number) => p.spread! * envelope(u) },
   });
   fx.sound('whoosh', { volume: 0.32, pitch: 0.72 });
 }

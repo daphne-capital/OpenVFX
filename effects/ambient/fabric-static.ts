@@ -107,7 +107,7 @@ export default defineEffect({
     jumpingSand: {
       about: 'Amber grains hop above a sandy surface as short static arcs strike between them.',
       particleSize: 1.8,
-      parts: { cloth: { off: true }, flecks: { colors: ['#a74e16', '#e68d25', '#ffdc76'], sprite: 'shard', blend: 'normal' } },
+      parts: { cloth: { off: true }, flecks: { colors: ['#a74e16', '#e68d25', '#ffdc76'], blend: 'normal' } },
       colors: ['#ffc059', '#cc651e', '#fff1a2'], params: { grains: 9, hop: 4.1, gap: 0.23, bend: 0.05, count: 23, weight: 0.052 },
     },
     wool: {

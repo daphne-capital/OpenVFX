@@ -7,16 +7,16 @@ const turn = 2 * Math.PI;
 function hang(fx: Builder, calm: boolean) {
   const p = fx.p;
   const close = { size: keys([0, 1], [0.28, 0.76], [0.68, 0], [1, 0]), alpha: keys([0, 1], [0.45, 1], [0.7, 0], [1, 0]) };
-  const gauge = p.gauge * Math.sqrt(fx.intensity);
-  const swing = p.swing * (calm ? 0.14 : 1);
+  const gauge = p.gauge! * Math.sqrt(fx.intensity);
+  const swing = p.swing! * (calm ? 0.14 : 1);
   const flat = fx.look.solid > 0;
-  const count = Math.round(p.count);
+  const count = Math.round(p.count!);
   // The centre lead reaches the origin twice a cycle. Shorter leads trail behind it.
   for (let i = count - 1; i >= 0; --i) {
     const side = Math.ceil(i / 2) * (i % 2 === 1 ? -1 : 1);
-    const anchor = side * p.spacing;
-    const length = p.length * (i === 0 ? 1 : 0.76 - 0.055 * i);
-    const phase = side * p.lag;
+    const anchor = side * p.spacing!;
+    const length = p.length! * (i === 0 ? 1 : 0.76 - 0.055 * i);
+    const phase = side * p.lag!;
     const w = gauge * (i === 0 ? 1 : 0.83);
     const tint = i % 2 === 0 ? 'primary' : 'accent';
     // Integrate a linearly changing tangent. The free end bends behind the mount
@@ -24,12 +24,12 @@ function hang(fx: Builder, calm: boolean) {
     function point(s: number, u: number, across = 0): [number, number] {
       const t = turn * (u - 0.25) + phase;
       const angle = swing * Math.sin(t) / (1 + 0.16 * Math.abs(side));
-      const bend = p.bend * (calm ? 0.25 : 1) * Math.sin(t) * Math.cos(t + 0.6);
+      const bend = p.bend! * (calm ? 0.25 : 1) * Math.sin(t) * Math.cos(t + 0.6);
       const half = bend * s * 0.5;
       const chord = length * s * (Math.abs(half) < 0.0001 ? 1 : Math.sin(half) / half);
       const a = angle + half;
       return [anchor + chord * Math.sin(a) + across * Math.cos(a + half),
-        p.length - chord * Math.cos(a) + across * Math.sin(a + half)];
+        p.length! - chord * Math.cos(a) + across * Math.sin(a + half)];
     }
     const path = (s: number, u: number) => point(s, u);
     const base = { dur: cycle, close, path, tail: 0, head: 0.94, segments: 12 };
@@ -40,9 +40,9 @@ function hang(fx: Builder, calm: boolean) {
       path: (s, u) => point(s, u, -w * 0.1) });
     const start = fx.rand.next() * 0.5;
     for (let j = 0; j < 2; ++j) {
-      const front = (u: number) => ((u * (calm ? 1 : 2) + start + j * 0.5) % 1) * (1 + p.packet);
+      const front = (u: number) => ((u * (calm ? 1 : 2) + start + j * 0.5) % 1) * (1 + p.packet!);
       fx.ribbon({ ...base, name: 'pulses', width: w * 0.8, color: 'core', glow: 1,
-        head: u => 0.84 * Math.min(1, front(u)), tail: u => 0.84 * Math.max(0, front(u) - p.packet),
+        head: u => 0.84 * Math.min(1, front(u)), tail: u => 0.84 * Math.max(0, front(u) - p.packet!),
         taper: s => 0.4 + 0.6 * s });
     }
     // Ribbed strain relief, a locking collar and paired exposed contacts.
@@ -60,17 +60,17 @@ function hang(fx: Builder, calm: boolean) {
     }
   }
   for (const at of [0.5, 1.5]) {
-    fx.sprites({ name: 'spray', at, count: p.drops * fx.intensity, sprite: 'spark',
-      dir: Math.PI / 2, spread: 1.32, speed: calm ? [0.7, 1.5] : [1.7, 3.9 + p.splash], gravity: 12,
+    fx.sprites({ name: 'spray', at, count: p.drops! * fx.intensity, sprite: 'spark',
+      dir: Math.PI / 2, spread: 1.32, speed: calm ? [0.7, 1.5] : [1.7, 3.9 + p.splash!], gravity: 12,
       life: [0.18, 0.42], size: [0.04, 0.08], aspect: [1.2, 2.4], sizeOver: fall(0.35),
       color: ['core', 'accent', 'primary'], glow: 0.65, close });
-    if (p.splash > 0) {
+    if (p.splash! > 0) {
       const progress = (u: number) => Math.min(1, Math.max(0, (u * cycle - at) / 0.46));
       fx.ribbon({ name: 'spray', dur: cycle, close, head: 1, tail: 0, color: 'accent',
-        width: u => 0.055 * p.splash * Math.sin(Math.PI * Math.sqrt(progress(u))), glow: 0.32,
+        width: u => 0.055 * p.splash! * Math.sin(Math.PI * Math.sqrt(progress(u))), glow: 0.32,
         path: (s, u) => {
           const v = progress(u);
-          const radius = p.splash * (0.09 + v * (2 - v));
+          const radius = p.splash! * (0.09 + v * (2 - v));
           return [radius * Math.cos(turn * s), 0.15 * radius * Math.sin(turn * s)];
         } });
     }

@@ -73,7 +73,7 @@ export default defineEffect({
       params: { length: 0.9, thickness: 0.4, bow: 6, hullGap: 0.3, tension: 1, spacing: 0.4, cordWidth: 0.85, windTime: 0.6, chips: 0 },
       parts: {
         hulls: { colors: ['#a67948', '#9c7041', '#b08352'], glow: 0 },
-        seam: { colors: ['#664422'], alpha: 0.35, glow: 0 },
+        seam: { colors: ['#664422'], glow: 0 },
         knots: { colors: ['#dec186', '#f2dfb3'], size: 0.72, glow: 0.1 },
       },
     },

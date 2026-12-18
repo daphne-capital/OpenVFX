@@ -4,7 +4,7 @@ import { bankingBird } from '../../shapes/banking-bird.ts';
 type Builder = Parameters<typeof defineEffect>[0]['build'];
 
 function flock(fx: Parameters<Builder>[0], calm: boolean) {
-  const { count, width, height, wingspan, travel, roll, ripple, beats } = fx.p;
+  const { count, width, height, wingspan, travel, roll, ripple, beats } = fx.p as Record<'count' | 'width' | 'height' | 'wingspan' | 'travel' | 'roll' | 'ripple' | 'beats', number>;
   const birds = Math.min(15, Math.max(6, Math.round(count * Math.sqrt(fx.intensity))));
   const motion = calm ? 0.18 : 1;
   const bell = (x: number) => Math.exp(-x * x);

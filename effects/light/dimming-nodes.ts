@@ -90,7 +90,7 @@ export default defineEffect({
     }
 
     for (let i = 0; i < n - 1; i++) {
-      const a = nodes[i], b = nodes[i + 1];
+      const a = nodes[i]!, b = nodes[i + 1]!;
       const dx = b.x - a.x, dy = b.y - a.y;
       const inset = Math.min(0.45, 0.92 * r / Math.hypot(dx, dy));
       fx.ribbon({
@@ -120,7 +120,7 @@ export default defineEffect({
         size: u => r * (0.19 + 0.98 * power(u)) * close(u), p: { radius: 0.58, hole: -0.2 },
         alpha: u => flat ? 1 : 0.16 + 0.84 * power(u), glow: 0.55,
       });
-      fx.sound('tick', { at: start + step * decay * 0.5, pitch: 1.25 - (start / sweep) * 0.6, volume: 0.22 });
+      fx.sound('tick' as Parameters<typeof fx.sound>[0], { at: start + step * decay * 0.5, pitch: 1.25 - (start / sweep) * 0.6, volume: 0.22 });
     }
     for (const { x, y, power } of nodes) {
       fx.ribbon({

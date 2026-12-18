@@ -2,7 +2,7 @@ import { clamp01, defineEffect, ease, type Fx } from '../../core/index.ts';
 import { rockContact, rollingStone } from '../../shapes/shadow-rolling-rocks.ts';
 
 function roll(fx: Fx, calm: boolean) {
-  const { count, radius, travel, spread, length, slope, spin, bevel } = fx.p;
+  const { count, radius, travel, spread, length, slope, spin, bevel } = fx.p as Record<'count' | 'radius' | 'travel' | 'spread' | 'length' | 'slope' | 'spin' | 'bevel', number>;
   const n = Math.round(count);
   const k = Math.sqrt(fx.intensity);
   const run = travel * (calm ? 0.22 : 1);

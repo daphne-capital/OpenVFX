@@ -78,7 +78,7 @@ function shower(fx: Fx<Params>, calm: boolean) {
           }
           pen.mark({ x: sx, y: sy, sprite: sparkle > 0 ? 'star' : 'disc', size: shine, color: 'core', glow: 0.75 });
         }
-        for (let i = 0; i < n; ++i) paint(drops[i]);
+        for (let i = 0; i < n; ++i) paint(drops[i]!);
       },
     });
   }

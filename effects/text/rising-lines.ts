@@ -8,7 +8,7 @@ const smooth = (x: number) => {
 };
 
 function draw(fx: Builder, calm: boolean) {
-  const { lines, height, rise, spacing, stagger, sweep, grid, blink, fade } = fx.p;
+  const { lines, height, rise, spacing, stagger, sweep, grid, blink, fade } = fx.p as Record<'lines' | 'height' | 'rise' | 'spacing' | 'stagger' | 'sweep' | 'grid' | 'blink' | 'fade', number>;
   const n = Math.round(lines);
   const k = Math.sqrt(fx.intensity);
   const flat = fx.look.solid > 0;
@@ -49,7 +49,7 @@ function draw(fx: Builder, calm: boolean) {
       const pulse = calm ? 1 : 1 - blink * smooth(4 * Math.cos(2 * Math.PI * (3 * u + phase * 0.08)));
       return pulse * smooth(u / 0.11) * smooth((0.96 - u) / fade);
     };
-    const color = (['accent', 'primary', 'secondary', 'primary'] as const)[i];
+    const color = (['accent', 'primary', 'secondary', 'primary'] as const)[i]!;
     fx.text({
       name: 'letters', at, dur: life, color,
       pos: u => [x(u), y(u)], size: u => cap * k * (flat ? Math.sqrt(opacity(u)) : 1),

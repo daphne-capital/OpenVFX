@@ -5,7 +5,9 @@ const duration = 4;
 type Builder = Parameters<typeof defineEffect>[0]['build'];
 
 function dawn(fx: Parameters<Builder>[0], calm: boolean) {
-  const { count, spread, length, slant, sun, pace, leaves, shade } = fx.p;
+  const { count, spread, length, slant, sun, pace, leaves, shade } = fx.p as Record<
+    'count' | 'spread' | 'length' | 'slant' | 'sun' | 'pace' | 'leaves' | 'shade', number
+  >;
   const n = Math.round(count);
   const smooth = (v: number) => {
     const t = Math.min(1, Math.max(0, v));

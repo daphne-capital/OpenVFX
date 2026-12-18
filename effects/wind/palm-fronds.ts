@@ -5,10 +5,10 @@ type Frame = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function crown(fx: Frame, calm: boolean) {
   const p = fx.p;
-  const count = Math.round(p.count);
-  const scale = p.length * Math.sqrt(fx.intensity);
-  const swing = p.rock * (calm ? 0.16 : 1);
-  const ripple = p.ripple * (calm ? 0.12 : 1);
+  const count = Math.round(p.count!);
+  const scale = p.length! * Math.sqrt(fx.intensity);
+  const swing = p.rock! * (calm ? 0.16 : 1);
+  const ripple = p.ripple! * (calm ? 0.12 : 1);
   const tau = Math.PI * 2;
   // Draw the high rear leaves first. The two long outside leaves bend down
   // towards the beach; shorter spears in the middle catch the wind last.
@@ -17,8 +17,8 @@ function crown(fx: Frame, calm: boolean) {
     const position = index / (count - 1);
     const side = position * 2 - 1;
     const outer = Math.abs(side);
-    const angle = Math.PI / 2 - side * p.spread + fx.rand.range(-0.05, 0.05);
-    const delay = p.lag * position + 0.18 * Math.sin(index * 4.3);
+    const angle = Math.PI / 2 - side * p.spread! + fx.rand.range(-0.05, 0.05);
+    const delay = p.lag! * position + 0.18 * Math.sin(index * 4.3);
     const phase = (u: number) => tau * u - delay;
     const drift = (u: number) => Math.sin(phase(u)) + 0.24 * Math.sin(2 * phase(u) - 0.7);
     const size = scale * (0.79 + 0.21 * outer + 0.045 * Math.sin(index * 3.7 + 1));
@@ -28,15 +28,15 @@ function crown(fx: Frame, calm: boolean) {
       color: j % 2 ? 'primary' : 'secondary', color2: j % 2 ? 'secondary' : 'primary',
       color3: 'accent', glow: 0.04,
       p: {
-        bow: u => side * p.arch + swing * 1.25 * Math.sin(phase(u) - 0.8),
-        breadth: p.width * (1 - 0.12 * outer), count: Math.round(p.leaflets),
+        bow: u => side * p.arch! + swing * 1.25 * Math.sin(phase(u) - 0.8),
+        breadth: p.width! * (1 - 0.12 * outer), count: Math.round(p.leaflets!),
         phase: u => 2 * phase(u) + 0.2 * index, flutter: ripple,
-        seed: index * 0.63, sweep: p.sweep,
+        seed: index * 0.63, sweep: p.sweep!,
       },
       close: { size: u => Math.pow(Math.max(0, 1 - u * 1.25), 2) },
     });
   }
-  fx.sound('wind', { loop: true, volume: 0.24 });
+  fx.sound('wind' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.24 });
 }
 
 export default defineEffect({

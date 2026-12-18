@@ -6,16 +6,16 @@ const duration = 5.4;
 
 function pave(fx: Builder, calm: boolean) {
   const p = fx.p;
-  const radius = p.radius * Math.sqrt(fx.intensity);
+  const radius = p.radius! * Math.sqrt(fx.intensity);
   const size = keys([0, 0], [0.055, radius * 0.88], [0.1, radius], [0.87, radius], [0.97, 0], [1, 0]);
   const travel = (u: number) => {
     const t = Math.min(1, Math.max(0, (u - 0.07) / 0.82));
-    const s = t + p.linger * Math.sin(2 * Math.PI * t) / (2 * Math.PI);
+    const s = t + p.linger! * Math.sin(2 * Math.PI * t) / (2 * Math.PI);
     return (2 * s - 1) * (calm ? 0.13 : 1.12);
   };
   const surface = {
-    rows: Math.round(p.rows), spokes: Math.round(p.arms) * 4, twist: p.twist,
-    gap: p.grout, slant: p.angle, beam: p.band, reach: p.stretch,
+    rows: Math.round(p.rows!), spokes: Math.round(p.arms!) * 4, twist: p.twist!,
+    gap: p.grout!, slant: p.angle!, beam: p.band!, reach: p.stretch!,
     flat: fx.look.solid > 0 ? 1 : 0, travel,
   };
   const common = { space: 'ground' as const, dur: duration, size, glow: 0 };
@@ -31,7 +31,7 @@ function pave(fx: Builder, calm: boolean) {
     ...common, name: 'glints', color: 'core', color2: 'primary', glow: 0.24,
     p: { ...surface, pass: 2 },
   });
-  fx.sound('chime', { volume: 0.14 });
+  fx.sound('chime' as Parameters<typeof fx.sound>[0], { volume: 0.14 });
 }
 
 export default defineEffect({

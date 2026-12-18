@@ -3,7 +3,7 @@ import type { Fx, Vec2 } from '../../core/index.ts';
 import { disc } from '../../shapes/basic.ts';
 
 function tuft(fx: Fx, calm: boolean) {
-  const { span, height, count, width, rebound, bounce, dew, taper } = fx.p;
+  const { span, height, count, width, rebound, bounce, dew, taper } = fx.p as Record<'span' | 'height' | 'count' | 'width' | 'rebound' | 'bounce' | 'dew' | 'taper', number>;
   const k = Math.sqrt(fx.intensity);
   const n = Math.max(6, Math.round(count * k));
   const dur = fx.duration;

@@ -5,7 +5,7 @@ type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 const duration = 1.8;
 
 function draw(fx: Builder, calm: boolean) {
-  const { radius, pitch, depth, arch, count, travel, width, film, glint } = fx.p;
+  const { radius, pitch, depth, arch, count, travel, width, film, glint } = fx.p as Record<'radius' | 'pitch' | 'depth' | 'arch' | 'count' | 'travel' | 'width' | 'film' | 'glint', number>;
   const span = radius * Math.sqrt(fx.intensity);
   const size = keys([0, 0], [0.05, 0.86 * span], [0.11, span], [0.79, span], [0.86, 0.91 * span], [0.96, 0]);
   const base = { dur: duration, size, glow: 0 };

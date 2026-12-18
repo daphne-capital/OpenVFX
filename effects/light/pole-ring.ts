@@ -4,7 +4,7 @@ import { beaconPole, poleWave } from '../../shapes/pole-wave.ts';
 type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function pulse(fx: Builder, calm: boolean) {
-  const { radius, depth, width, height, count, roughness, travel } = fx.p;
+  const { radius, depth, width, height, count, roughness, travel } = fx.p as Record<'radius' | 'depth' | 'width' | 'height' | 'count' | 'roughness' | 'travel', number>;
   const k = Math.sqrt(fx.intensity);
   const box = (radius + 1.8 * width) * k;
   const reach = radius * k / box;
@@ -41,7 +41,7 @@ function pulse(fx: Builder, calm: boolean) {
     sizeOver: keys([0, 0.3], [0.18, 1], [0.54, 0.74], [1, 0]), alphaOver: fall(0.45),
     color: ['core', 'accent', 'secondary'], glow: 0.72 * (1 - rough),
   });
-  fx.sound('chime');
+  fx.sound('chime' as Parameters<typeof fx.sound>[0]);
 }
 
 export default defineEffect({

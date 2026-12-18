@@ -8,7 +8,7 @@ function smooth(x: number) {
 }
 
 function unfold(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { radius, spread, folds, depth, opening, beam, flame, girth } = fx.p;
+  const { radius, spread, folds, depth, opening, beam, flame, girth } = fx.p as Record<'radius' | 'spread' | 'folds' | 'depth' | 'opening' | 'beam' | 'flame' | 'girth', number>;
   const phase = fx.rand.range(0, 6.28);
   const size = (u: number) => radius * Math.sqrt(fx.intensity) * smooth(u / 0.13) * smooth((0.98 - u) / 0.24);
   const open = (u: number) => smooth((u - 0.065) / opening) * smooth((0.96 - u) / 0.21);

@@ -10,9 +10,9 @@ function smooth(t: number) {
 function liftHair(fx: Builder, calm: boolean) {
   const p = fx.p;
   const k = Math.sqrt(fx.intensity);
-  const n = Math.max(7, Math.round(p.count * k));
+  const n = Math.max(7, Math.round(p.count! * k));
   const dur = 1.5;
-  const weight = p.thickness * k * (1 + 0.12 * fx.look.solid);
+  const weight = p.thickness! * k * (1 + 0.12 * fx.look.solid);
   const show = (u: number) => smooth(u / 0.09) * smooth((0.96 - u) / 0.17);
   const crown = (x: number) => -0.23 * x * x;
 
@@ -23,7 +23,7 @@ function liftHair(fx: Builder, calm: boolean) {
       name: 'roots', dur, segments: 10, head: 1, tail: 0,
       path(s, u) {
         const x = (2 * s - 1) * (1.1 - 0.045 * j) * show(u);
-        return [x * p.span, crown(x) + show(u) * (-j * weight * 0.96 + side * 0.036 * Math.sin(5 * s + j))];
+        return [x * p.span!, crown(x) + show(u) * (-j * weight * 0.96 + side * 0.036 * Math.sin(5 * s + j))];
       },
       width: u => weight * 1.8 * show(u), taper: s => Math.sin(Math.PI * s) ** 0.55,
       color: j % 2 ? ['secondary', 'primary', 'secondary'] : ['secondary', 'accent', 'secondary'],
@@ -35,19 +35,19 @@ function liftHair(fx: Builder, calm: boolean) {
   const hairs = Array.from({ length: n }, (_, i) => {
     const x = (2 * i / (n - 1) - 1) * 0.94 + 0.61 / n * Math.sin(i * 10.1);
     const phase = i * 2.4 + 0.6 * Math.sin(i * 1.7);
-    const length = p.length * (0.83 + 0.16 * Math.cos(phase) - 0.14 * x * x);
+    const length = p.length! * (0.83 + 0.16 * Math.cos(phase) - 0.14 * x * x);
     const delay = 0.05 + 0.1 * (x + 1) / 2 + 0.022 * Math.sin(phase);
     const side = x + 0.18 * Math.sin(phase) < 0 ? -1 : 1;
     const path = (s: number, u: number): [number, number] => {
-      const rise = smooth((u - delay) / p.rise);
+      const rise = smooth((u - delay) / p.rise!);
       const charge = rise * smooth((0.87 + 0.04 * x - u) / 0.23);
       const lift = calm ? 0.62 + 0.27 * charge : charge;
-      const bend = side * (1.29 + 0.36 * s) * (1 - lift) + p.fan * x * lift;
+      const bend = side * (1.29 + 0.36 * s) * (1 - lift) + p.fan! * x * lift;
       const angle = bend + 0.1 * Math.sin(phase + s * 3) + (calm ? 0 : 0.045 * charge * s * Math.sin(32 * u + phase));
       const reach = length * s * show(u);
-      const curl = p.curl * s * s * Math.sin(phase + 4.8 * s) * lift;
+      const curl = p.curl! * s * s * Math.sin(phase + 4.8 * s) * lift;
       const root = x * show(u);
-      return [root * p.span + reach * (Math.sin(angle) + curl), crown(root) + reach * Math.cos(angle)];
+      return [root * p.span! + reach * (Math.sin(angle) + curl), crown(root) + reach * Math.cos(angle)];
     };
     fx.ribbon({
       name: i % 3 === 0 ? 'wisps' : 'hairs', dur, path, segments: 12, head: 1, tail: 0,
@@ -68,19 +68,19 @@ function liftHair(fx: Builder, calm: boolean) {
       name: 'arcs', at: start * dur, dur: life * dur, segments: 20, head: 1, tail: 0,
       path(s, age) {
         const u = start + life * age;
-        const [ax, ay] = hairs[a](1, u);
-        const [bx, by] = hairs[b](1, u);
+        const [ax, ay] = hairs[a]!(1, u);
+        const [bx, by] = hairs[b]!(1, u);
         const t = s + 0.06 * Math.sin(2 * Math.PI * s) * Math.cos(j * 4.5);
         const zig = 1 - Math.abs(2 - 4 * ((t * (2 + j % 3 * 0.5) + 0.25) % 1));
-        const kick = zig * p.arc * (0.8 + 0.24 * Math.sin(7 * s + j));
-        return [ax + (bx - ax) * s - kick * 0.35, ay + (by - ay) * s + kick + p.arc * Math.sin(Math.PI * s)];
+        const kick = zig * p.arc! * (0.8 + 0.24 * Math.sin(7 * s + j));
+        return [ax + (bx - ax) * s - kick * 0.35, ay + (by - ay) * s + kick + p.arc! * Math.sin(Math.PI * s)];
       },
       width: u => weight * 1.9 * smooth(u / 0.16) * smooth((1 - u) / 0.56),
       color: ['accent', 'core', 'primary'], glow: 0.45,
     });
   }
   fx.sprites({
-    name: 'flecks', sprite: 'mote', count: p.flecks * fx.intensity, emit: 0.62,
+    name: 'flecks', sprite: 'mote', count: p.flecks! * fx.intensity, emit: 0.62,
     life: [0.42, 0.78], speed: [1.1, 2.35], dir: Math.PI / 2, spread: 2.6, gravity: -1.55,
     size: [0.055, 0.095], sizeOver: fall(0.55), color: ['accent', 'primary', 'core'], glow: 0.5,
   });

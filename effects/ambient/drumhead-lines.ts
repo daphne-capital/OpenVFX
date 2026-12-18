@@ -4,7 +4,7 @@ import { drumShell, drumSkin, drumLines } from '../../shapes/drumhead-lines.ts';
 type DrumBuilder = Parameters<typeof defineEffect>[0]['build'];
 
 function drum(fx: Parameters<DrumBuilder>[0], calm: boolean) {
-  const { radius, tilt, depth, count, width, bend, angle, beats } = fx.p;
+  const { radius, tilt, depth, count, width, bend, angle, beats } = fx.p as Record<'radius' | 'tilt' | 'depth' | 'count' | 'width' | 'bend' | 'angle' | 'beats', number>;
   const size = radius * Math.sqrt(fx.intensity);
   const close = { size: (u: number) => Math.pow(Math.max(0, 1 - u * 1.18), 2) };
   const frame = { size, dur: 3, close, glow: 0 };

@@ -50,7 +50,7 @@ export default defineEffect({
 });
 
 function crossing(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: number) {
-    const { length, gauge, tyre, count, water, bend, travel } = fx.p;
+    const { length, gauge, tyre, count, water, bend, travel } = fx.p as Record<'length' | 'gauge' | 'tyre' | 'count' | 'water' | 'bend' | 'travel', number>;
     const size = length * Math.sqrt(fx.intensity);
     const p = { gauge, tyre, count: Math.round(count), water, bend, travel, calm };
     const alpha = (u: number) => Math.min(1, Math.max(0, (0.92 - u) / 0.09));
@@ -64,5 +64,5 @@ function crossing(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0]
     fx.shape(wheelRut, {
       ...shared, name: 'ripples', color: 'core', color2: 'primary', p: { ...p, pass: 2 },
     });
-    fx.sound('splash');
+    fx.sound('splash' as Parameters<typeof fx.sound>[0]);
 }

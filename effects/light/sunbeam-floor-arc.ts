@@ -10,39 +10,39 @@ function cast(fx: Fx, quiet: boolean) {
   const k = Math.sqrt(fx.intensity);
   const phase = fx.rand.range(0, 6.283);
   const travel = (u: number) => (quiet ? 0.18 : 1) * Math.sin((u - 0.5) * 2.55);
-  const x = (u: number) => p.reach * travel(u);
-  const y = (u: number) => -p.bend * travel(u) ** 2;
+  const x = (u: number) => p.reach! * travel(u);
+  const y = (u: number) => -p.bend! * travel(u) ** 2;
   const open = (u: number) => {
-    const t = Math.min(1, u / p.fade, (1 - u) / p.fade);
+    const t = Math.min(1, u / p.fade!, (1 - u) / p.fade!);
     return t * t * (3 - 2 * t);
   };
-  const radius = (u: number) => p.radius * k * open(u);
+  const radius = (u: number) => p.radius! * k * open(u);
   const warm = fx.recoloured() ? 'primary' : 'gold';
   const foot = (u: number): [number, number] => [x(u), y(u)];
 
   fx.shape(sunSpill, {
     name: 'halo', dur: duration, space: 'ground', pos: foot,
     size: u => 1.86 * radius(u), color: 'accent', color2: 'secondary', glow: 0.9,
-    p: { depth: p.depth, spread: p.spread },
+    p: { depth: p.depth!, spread: p.spread! },
   });
   fx.shape(sunlitFloor, {
     name: 'disk', dur: duration, space: 'ground', pos: foot,
     size: radius, color: warm, color2: 'core', color3: 'secondary', glow: 0.32,
-    p: { depth: p.depth, xFloor: x, yFloor: y, radius, grain: p.seams },
+    p: { depth: p.depth!, xFloor: x, yFloor: y, radius, grain: p.seams! },
   });
   // The beam leans back towards the skylight as the footprint passes beneath it.
-  const box = Math.max(p.height * 0.6, p.radius * (0.99 + Math.abs(p.angle)));
+  const box = Math.max(p.height! * 0.6, p.radius! * (0.99 + Math.abs(p.angle!)));
   fx.shape(sunShaft, {
     name: 'beam', dur: duration, space: 'ground',
-    pos: u => [x(u), y(u) + 0.5 * p.height * k * open(u)], size: u => box * k * open(u),
+    pos: u => [x(u), y(u) + 0.5 * p.height! * k * open(u)], size: u => box * k * open(u),
     color: warm, color2: 'accent', color3: 'core', glow: 0.72,
     p: {
-      lean: u => (p.angle - 0.38 * travel(u)) * p.radius / box,
-      halfWidth: 0.83 * p.radius / box, height: p.height / box, haze: p.haze,
+      lean: u => (p.angle! - 0.38 * travel(u)) * p.radius! / box,
+      halfWidth: 0.83 * p.radius! / box, height: p.height! / box, haze: p.haze!,
       phase: u => phase + (quiet ? 0 : 4 * u),
     },
   });
-  fx.sound('shimmer', { volume: 0.16 });
+  fx.sound('shimmer' as Parameters<typeof fx.sound>[0], { volume: 0.16 });
 }
 
 export default defineEffect({

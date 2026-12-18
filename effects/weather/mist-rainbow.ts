@@ -67,6 +67,6 @@ export default defineEffect({
       p: { rise, band, reveal: fade(opening, 0.36), spectrum: fx.recoloured('rainbow') ? 0 : 0.9, drift: ramp(0, drift) },
     });
     cloud(true);
-    fx.sound('wind', { gain: 0.18 });
+    fx.sound('wind' as Parameters<typeof fx.sound>[0], {});
   },
 });

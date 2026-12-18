@@ -154,8 +154,8 @@ export default defineEffect({
       parts: {
         sheet: { colors: { primary: '#ebe6d8', secondary: '#c7c0b0', accent: '#dcd5c4', core: '#f4f0e6' } },
         lamp: { off: true },
-        routes: { colors: { secondary: '#6c707a' }, glow: 0, alpha: 0.58, speed: 1.35 },
-        marks: { colors: { primary: '#a6aab2', core: '#d4d7dc' }, glow: 0, alpha: 0.62, speed: 1.35 },
+        routes: { colors: { secondary: '#6c707a' }, glow: 0, speed: 1.35 },
+        marks: { colors: { primary: '#a6aab2', core: '#d4d7dc' }, glow: 0, speed: 1.35 },
         wisps: { off: true },
       },
     },

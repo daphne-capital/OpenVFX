@@ -5,16 +5,16 @@ import { flashCog, toothGlint } from '../../shapes/gear-flash.ts';
 function train(fx: Fx, calm: boolean) {
   const p = fx.p;
   const k = Math.sqrt(fx.intensity);
-  const unit = p.radius * k;
+  const unit = p.radius! * k;
   const arc = fx.rand.range(-0.24, 0.24);
-  const teeth = Math.round(p.teeth);
+  const teeth = Math.round(p.teeth!);
   const angle = Math.PI / 6;
   const gap = 0.83 * (2 - 4 / teeth);
   const start = 0.13;
   const life = 0.93;
   const settle = keys([0, 0.28], [0.12, 1], [0.73, 1], [0.84, 0.74], [0.96, 0], [1, 0]);
   const warm = !fx.recoloured('flashes');
-  const rolls = calm ? 0 : p.turn;
+  const rolls = calm ? 0 : p.turn!;
   for (const i of [-1, 0, 1]) {
     const x = i * Math.cos(angle) * gap * unit;
     const y = (Math.abs(i) * gap * Math.sin(angle) - 0.28) * unit;
@@ -22,12 +22,12 @@ function train(fx: Fx, calm: boolean) {
     const radius = unit * n / teeth;
     const contact = i === -1 ? Math.PI - angle : angle;
     const phase = i === 0 ? arc : contact + Math.PI + (Math.PI - (arc - contact) * teeth) / n;
-    const peak = start + (i + 1) * p.interval;
+    const peak = start + (i + 1) * p.interval!;
     fx.shape(flashCog, {
       name: 'gears', dur: life, pos: [x, y], size: u => radius * settle(u),
       color: 'secondary', color2: 'primary', color3: fx.recoloured('gears') ? 'accent' : 'gold', glow: 0,
       p: {
-        teeth: n, spokes: i === 0 ? 6 : 4, rim: p.rim,
+        teeth: n, spokes: i === 0 ? 6 : 4, rim: p.rim!,
         turn: u => phase + (i === 0 ? 1 : -teeth / n) * rolls * ease.out(u),
         stripe: u => (life * u - peak) * 8,
       },
@@ -36,10 +36,10 @@ function train(fx: Fx, calm: boolean) {
   for (const i of [-1, 0, 1]) {
     const x = i * Math.cos(angle) * gap * unit;
     const y = (Math.abs(i) * gap * Math.sin(angle) - 0.28) * unit;
-    const at = start + (i + 1) * p.interval;
+    const at = start + (i + 1) * p.interval!;
     const reach = (i === 0 ? 1 : 1 - 4 / teeth) * unit;
     const gy = y + reach * 0.22;
-    const glint = p.flare * k * (calm ? 0.6 : 1);
+    const glint = p.flare! * k * (calm ? 0.6 : 1);
     const flash = keys([0, 0], [0.23, 1], [0.45, 0.76], [1, 0]);
     fx.shape(toothGlint, {
       name: 'flashes', at: at - 0.065, dur: 0.28, pos: [x, gy],
@@ -53,9 +53,9 @@ function train(fx: Fx, calm: boolean) {
       p: { width: 0.24 },
     });
     fx.sprites({
-      name: 'sparks', at, sprite: 'spark', count: p.count * fx.intensity, emit: 0.06,
+      name: 'sparks', at, sprite: 'spark', count: p.count! * fx.intensity, emit: 0.06,
       from: { shape: 'ring', at: [x, gy], r: reach * 0.19 },
-      speed: [p.speed * 0.5, p.speed], gravity: 5, drag: 4.5, life: [0.19, 0.375],
+      speed: [p.speed! * 0.5, p.speed!], gravity: 5, drag: 4.5, life: [0.19, 0.375],
       size: [0.042, 0.078], sizeOver: fall(0.18), aspect: [1.8, 3.8],
       color: ['core', fx.recoloured('sparks') ? 'primary' : 'gold', 'secondary'], glow: 0.85,
     });

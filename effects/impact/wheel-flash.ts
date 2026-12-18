@@ -2,7 +2,7 @@ import { defineEffect, ease, fall, keys } from '../../core/index.ts';
 import { axleStar, struckWheel } from '../../shapes/wheel-flash.ts';
 
 function strike(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { radius, spokes, band, spoke, spin, size, sweep, count, reach, duration } = fx.p;
+  const { radius, spokes, band, spoke, spin, size, sweep, count, reach, duration } = fx.p as Record<'radius' | 'spokes' | 'band' | 'spoke' | 'spin' | 'size' | 'sweep' | 'count' | 'reach' | 'duration', number>;
   const k = Math.sqrt(fx.intensity);
   const r = radius * k;
   const start = fx.rand.range(0, 1) * Math.PI * 2;
@@ -93,7 +93,7 @@ export default defineEffect({
       about: 'A golden reflection runs up the rim of a wooden wagon wheel in sunlight.',
       colors: { primary: '#ce823c', secondary: '#6d361e', accent: '#ffd367', core: '#fffbd7' },
       params: { spokes: 10, spoke: 0.055, spin: 1.15, sweep: 1.2, duration: 0.42, band: 0.2 },
-      parts: { rays: { off: true } }, speed: 0.75, shake: 0, sound: false,
+      parts: { rays: { off: true } }, speed: 0.75, shake: 0,
     },
     steelCrash: {
       about: 'A broad steel rim kicks back behind a long shower of cold white rays.',

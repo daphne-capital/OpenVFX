@@ -8,7 +8,7 @@ const smooth = (v: number) => {
 };
 
 function swing(fx: Builder, calm: boolean) {
-  const { radius, width, sweep, persistence, size, flutter, count, roundness } = fx.p;
+  const { radius, width, sweep, persistence, size, flutter, count, roundness } = fx.p as Record<'radius' | 'width' | 'sweep' | 'persistence' | 'size' | 'flutter' | 'count' | 'roundness', number>;
   const k = Math.sqrt(fx.intensity);
   const flat = fx.look.solid > 0;
   const turn = (u: number) => smooth((u + 0.09) / 0.92);

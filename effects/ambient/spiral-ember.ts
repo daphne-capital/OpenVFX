@@ -4,7 +4,7 @@ import { glow } from '../../shapes/basic.ts';
 import { emberChip } from '../../shapes/ember-chip.ts';
 
 function windIn(fx: Fx, calm: boolean) {
-  const p = fx.p;
+  const p = fx.p as Record<'turns' | 'radius' | 'tilt' | 'memory' | 'width' | 'size' | 'tumble', number>;
   const k = Math.sqrt(fx.intensity);
   const phase = fx.rand.angle();
   const soft = fx.look.edge > 0.2;

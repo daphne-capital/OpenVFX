@@ -5,7 +5,7 @@ const duration = 3;
 const tau = Math.PI * 2;
 
 function scatter(fx: Fx, calm: boolean) {
-  const { count, size, spread, travel, curl, rock, scrape } = fx.p;
+  const { count, size, spread, travel, curl, rock, scrape } = fx.p as Record<'count' | 'size' | 'spread' | 'travel' | 'curl' | 'rock' | 'scrape', number>;
   const n = Math.max(3, Math.round(count * Math.sqrt(fx.intensity)));
   const quiet = calm ? 0.28 : 1;
   const scale = Math.sqrt(fx.intensity);

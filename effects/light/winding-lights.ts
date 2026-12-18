@@ -7,27 +7,27 @@ const unit = (n: number) => Math.max(0, Math.min(1, n));
 
 function draw(fx: Builder, calm: boolean) {
   const p = fx.p;
-  const count = Math.round(p.count);
+  const count = Math.round(p.count!);
   const k = Math.sqrt(fx.intensity);
   const phase = fx.rand.range(-0.3, 0.3);
-  const sweep = calm ? 0.09 : p.sweep;
+  const sweep = calm ? 0.09 : p.sweep!;
   const span = duration - 0.12 - sweep;
-  const wave = (s: number) => p.bend * (Math.sin(s * p.turns * Math.PI * 2 + phase) + 0.26 * Math.sin(s * Math.PI * 2 - 0.9));
+  const wave = (s: number) => p.bend! * (Math.sin(s * p.turns! * Math.PI * 2 + phase) + 0.26 * Math.sin(s * Math.PI * 2 - 0.9));
 
   // Recover the curve parameter at equal distances, including on the steep flanks.
   const lengths = [0];
   for (let i = 1; i <= 96; i++) {
-    lengths.push(lengths[i - 1] + Math.hypot(p.length / 96, wave(i / 96) - wave((i - 1) / 96)));
+    lengths.push(lengths[i - 1]! + Math.hypot(p.length! / 96, wave(i / 96) - wave((i - 1) / 96)));
   }
   function param(distance: number) {
-    const target = distance * lengths[96];
+    const target = distance * lengths[96]!;
     let lo = 0, hi = 96;
     while (hi - lo > 1) {
       const mid = (lo + hi) >> 1;
-      if (lengths[mid] < target) lo = mid;
+      if (lengths[mid]! < target) lo = mid;
       else hi = mid;
     }
-    return (lo + (target - lengths[lo]) / (lengths[hi] - lengths[lo])) / 96;
+    return (lo + (target - lengths[lo]!) / (lengths[hi]! - lengths[lo]!)) / 96;
   }
 
   // The fine filament stays behind the bright front and unthreads from the tail.
@@ -38,12 +38,12 @@ function draw(fx: Builder, calm: boolean) {
       name: side ? 'slipstream' : 'filament', dur: duration,
       path(s) {
         const t = param(s);
-        const drift = lane * p.gap * (0.7 + 0.3 * Math.sin(Math.PI * t));
-        return [(t - 0.5) * p.length, wave(t) + drift];
+        const drift = lane * p.gap! * (0.7 + 0.3 * Math.sin(Math.PI * t));
+        return [(t - 0.5) * p.length!, wave(t) + drift];
       },
       head: u => unit((u * duration - lag) / sweep),
       tail: u => unit((u * duration - span + 0.14 + lag) / sweep),
-      width: u => p.width * k * (side ? 0.72 : 1) * unit(u * 12) * unit((0.92 - u) * 4),
+      width: u => p.width! * k * (side ? 0.72 : 1) * unit(u * 12) * unit((0.92 - u) * 4),
       taper: s => Math.sin(Math.PI * s) ** 0.44,
       color: side ? ['secondary', 'accent', 'primary'] : ['secondary', 'primary', 'accent'],
       alpha: fx.look.solid > 0 ? 1 : side ? 0.77 : 0.92, glow: 0.52,
@@ -54,20 +54,20 @@ function draw(fx: Builder, calm: boolean) {
     const distance = i / (count - 1);
     const t = param(distance);
     const major = i % 4 === 0;
-    const radius = p.radius * k * (major ? 1.25 : 0.92) * fx.rand.range(0.92, 1.08);
+    const radius = p.radius! * k * (major ? 1.25 : 0.92) * fx.rand.range(0.92, 1.08);
     const role = i % 3 === 0 ? 'accent' : i % 3 === 1 ? 'primary' : 'secondary';
     const rise = calm ? 0.25 : 0.1;
     const envelope = (u: number) => Math.sin(unit(u / rise) * Math.PI / 2) * (1 - unit((u - rise) / (1 - rise)) ** 1.55);
     fx.shape(windingPearl, {
       name: major ? 'beacons' : 'lights', at: distance * sweep, dur: span,
-      pos: [(t - 0.5) * p.length, wave(t)],
+      pos: [(t - 0.5) * p.length!, wave(t)],
       size: u => radius * envelope(u) ** 0.62,
       color: role, color2: 'primary', color3: 'core', glow: 0.68,
       alpha: fx.look.solid > 0 ? 1 : envelope,
       p: { glint: u => (major ? 1 : 0.48) * (calm ? 0.4 : unit(1 - Math.abs(u - rise) * 3.5)) },
     });
   }
-  fx.sound('chime', { volume: 0.32 });
+  fx.sound('chime' as Parameters<typeof fx.sound>[0], { volume: 0.32 });
 }
 
 export default defineEffect({

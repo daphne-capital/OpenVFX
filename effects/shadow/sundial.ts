@@ -4,7 +4,7 @@ import { dialPin, dialShade, solarHours, sunPlate } from '../../shapes/sundial.t
 type DialFx = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function draw(fx: DialFx, calm: boolean) {
-  const { radius, count, rim, depth, reach, foot, sweep, softness } = fx.p;
+  const { radius, count, rim, depth, reach, foot, sweep, softness } = fx.p as Record<'radius' | 'count' | 'rim' | 'depth' | 'reach' | 'foot' | 'sweep' | 'softness', number>;
   const span = sweep * (calm ? 0.18 : 1);
   const start = Math.PI * 0.5 + span * 0.5;
   const bearing = (u: number) => start - span * (u + 0.035 * Math.sin(6.2831853 * u));
@@ -27,7 +27,7 @@ function draw(fx: DialFx, calm: boolean) {
     ...body, name: 'fin', color: 'accent', color2: 'secondary', color3: 'core',
     p: { foot, bearing },
   });
-  fx.sound('chime');
+  fx.sound('chime' as Parameters<typeof fx.sound>[0]);
 }
 
 export default defineEffect({

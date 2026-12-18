@@ -5,7 +5,7 @@ const pi = Math.PI;
 type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function settle(fx: Builder, calm: boolean) {
-  const { radius, wire, turns, height, depth, recoil, cycles, damping, lean } = fx.p;
+  const { radius, wire, turns, height, depth, recoil, cycles, damping, lean } = fx.p as Record<'radius' | 'wire' | 'turns' | 'height' | 'depth' | 'recoil' | 'cycles' | 'damping' | 'lean', number>;
   const count = Math.round(turns);
   const hoop = count === 1;
   const k = Math.sqrt(fx.intensity);

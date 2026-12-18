@@ -7,15 +7,15 @@ function drift(fx: Fx, calm: boolean) {
   const k = Math.sqrt(fx.intensity);
   const close = { size: keys([0, 1], [0.23, 0.86], [0.68, 0]) };
   const start = fx.rand.angle();
-  const total = Math.round(p.count * k * (calm ? 0.65 : 1));
+  const total = Math.round(p.count! * k * (calm ? 0.65 : 1));
   const n = Math.max(4, Math.round(total / 3 + 2));
-  const r = p.radius * k;
-  const hub = p.hubSize * k;
+  const r = p.radius! * k;
+  const hub = p.hubSize! * k;
   const turn = (u: number) => calm ? 0.06 * Math.sin(TAU * u) : TAU * u;
 
   fx.shape(axleHub, {
     name: 'hub', size: hub, color: 'primary', color2: 'secondary', color3: 'accent',
-    rot: u => start + turn(u), p: { bore: p.bore }, glow: 0, close,
+    rot: u => start + turn(u), p: { bore: p.bore! }, glow: 0, close,
   });
 
   // Stagger the lanes so two flakes passing in angle can still be read separately.
@@ -24,11 +24,11 @@ function drift(fx: Fx, calm: boolean) {
     const wave = fx.rand.angle();
     const lane = (i * 0.618034 + fx.rand.range(0, 0.13)) % 1;
     const base = hub + (r - hub) * (0.23 + 0.7 * lane);
-    const width = k * p.size * fx.rand.range(0.79, 1.24);
+    const width = k * p.size! * fx.rand.range(0.79, 1.24);
     const tilt = fx.rand.range(-1.3, 1.3);
     const cycles = 1 + fx.rand.int(3);
     const ripple = (u: number) => Math.sin(TAU * u * cycles + wave);
-    const swing = (calm ? 0.06 : 1) * p.flutter;
+    const swing = (calm ? 0.06 : 1) * p.flutter!;
     const face = (u: number) => 0.72 + swing * 0.32 * ripple(u);
     fx.shape(curledFlake, {
       name: 'flakes',
@@ -45,22 +45,22 @@ function drift(fx: Fx, calm: boolean) {
     });
   }
 
-  const speed = (calm ? 0.08 : 1) * p.speed;
+  const speed = (calm ? 0.08 : 1) * p.speed!;
   // Batch the smaller loose pieces together; only the larger folds need individual faces.
   fx.sprites({
-    name: 'flakes', sprite: 'shard', rate: p.count * fx.intensity * 0.39, life: [1.5, 2],
+    name: 'flakes', sprite: 'shard', rate: p.count! * fx.intensity * 0.39, life: [1.5, 2],
     from: { shape: 'ring', r: 0.79 * r }, orbit: [0.7 * speed, 1.1 * speed],
-    speed: [0, 0.09 * r * speed], rot: [0, TAU], spin: [-speed * p.flutter, speed * p.flutter],
-    size: [p.size * k * 0.45, p.size * k * 0.72], aspect: [1.1, 1.55],
+    speed: [0, 0.09 * r * speed], rot: [0, TAU], spin: [-speed * p.flutter!, speed * p.flutter!],
+    size: [p.size! * k * 0.45, p.size! * k * 0.72], aspect: [1.1, 1.55],
     color: ['secondary', 'accent', 'primary'], glow: 0,
     sizeOver: keys([0, 0], [0.16, 1], [0.76, 0.9], [1, 0]),
     close: { size: keys([0, 1], [0.35, 0]) },
   });
   fx.sprites({
-    name: 'crumbs', sprite: 'shard', rate: 0.65 * p.count * fx.intensity, life: [1.2, 2],
+    name: 'crumbs', sprite: 'shard', rate: 0.65 * p.count! * fx.intensity, life: [1.2, 2],
     from: { shape: 'ring', r: r * 0.61 }, orbit: [speed * 0.63, speed * 1.35],
     speed: [0, r * 0.21 * speed], drag: 0.7, rot: [0, TAU], spin: [-speed, speed],
-    size: [p.size * k * 0.22, p.size * k * 0.43], aspect: [1, 1.7],
+    size: [p.size! * k * 0.22, p.size! * k * 0.43], aspect: [1, 1.7],
     color: ['secondary', 'primary', 'accent'], glow: 0,
     sizeOver: keys([0, 0], [0.23, 1], [0.66, 0.85], [1, 0]),
     close: { size: keys([0, 1], [0.32, 0]) },

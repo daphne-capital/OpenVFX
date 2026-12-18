@@ -8,21 +8,21 @@ const close = { size: keys([0, 1], [0.35, 0.8], [0.84, 0], [1, 0]) };
 
 function flight(fx: Flight, calm: boolean) {
   const p = fx.p;
-  const count = Math.max(2, Math.round(p.count * Math.sqrt(fx.intensity)));
+  const count = Math.max(2, Math.round(p.count! * Math.sqrt(fx.intensity)));
   const flat = fx.look.solid > 0;
-  const size = p.wings * Math.sqrt(fx.intensity);
+  const size = p.wings! * Math.sqrt(fx.intensity);
   for (let i = 0; i < count; i++) {
-    const lane = (i / (count - 1) - 0.5) * p.spread;
+    const lane = (i / (count - 1) - 0.5) * p.spread!;
     const phase = wrap(i * 0.618 + fx.rand.range(0, 1) * 0.09);
     const angle = tau * fx.rand.range(0, 1);
     const radius = 1.23 * size * fx.rand.range(0.82, 1.08);
     const cycle = (u: number) => wrap(u + phase);
     const envelope = (t: number) => Math.max(0, Math.min(1, t * 8, (1 - t) * 6));
-    const sway = p.sway * (calm ? 0.25 : 1);
+    const sway = p.sway! * (calm ? 0.25 : 1);
     const x = (t: number) => lane + sway * (Math.sin(angle + tau * 1.5 * t) + 0.2 * Math.sin(3 * tau * t - angle));
-    const y = (t: number) => (t - 0.5) * p.height * (calm ? 0.48 : 1) + 0.09 * Math.sin(tau * 3 * t + angle);
-    const beat = (u: number) => Math.cos(angle + tau * cycle(u) * (calm ? 2 : p.beats));
-    const length = p.length * (calm ? 0.7 : 1);
+    const y = (t: number) => (t - 0.5) * p.height! * (calm ? 0.48 : 1) + 0.09 * Math.sin(tau * 3 * t + angle);
+    const beat = (u: number) => Math.cos(angle + tau * cycle(u) * (calm ? 2 : p.beats!));
+    const length = p.length! * (calm ? 0.7 : 1);
     const trailTime = (s: number, u: number) => cycle(u) - Math.min(length, cycle(u)) * (1 - s);
     fx.ribbon({
       name: 'threads', dur: 4, close: { size: close.size, alpha: keys([0, 1], [0.47, 1], [0.78, 0], [1, 0]) },
@@ -30,7 +30,7 @@ function flight(fx: Flight, calm: boolean) {
         const t = trailTime(s, u);
         return [x(t), y(t)];
       },
-      taper: s => Math.pow(s, 0.38), width: u => p.width * envelope(cycle(u)) * (flat ? 1.35 : 1),
+      taper: s => Math.pow(s, 0.38), width: u => p.width! * envelope(cycle(u)) * (flat ? 1.35 : 1),
       color: ['secondary', 'accent', 'primary', 'core'], glow: 0.8,
     });
     // One tumbling petal peels away from each thread on alternating sides.
@@ -39,9 +39,9 @@ function flight(fx: Flight, calm: boolean) {
     const side = i % 2 ? -1 : 1;
     fx.shape(silkMoth, {
       name: 'petals', dur: 4, close,
-      pos: u => [x(time(u)) + side * p.petals * drift(u) * 1.9, y(time(u))],
+      pos: u => [x(time(u)) + side * p.petals! * drift(u) * 1.9, y(time(u))],
       rot: u => angle + side * drift(u) * 4,
-      size: u => p.petals * envelope(cycle(u)) * Math.sin(Math.PI * drift(u)),
+      size: u => p.petals! * envelope(cycle(u)) * Math.sin(Math.PI * drift(u)),
       color: i % 2 ? 'secondary' : 'accent', color2: 'core', glow: 0.55, p: { petal: 1 },
     });
     fx.shape(silkMoth, {
@@ -53,7 +53,7 @@ function flight(fx: Flight, calm: boolean) {
       p: { fold: u => 0.74 + (calm ? 0.07 : 0.26) * beat(u), bloom: flat ? 0 : 0.5 },
     });
   }
-  fx.sound('chime', { volume: 0.18 });
+  fx.sound('chime' as Parameters<typeof fx.sound>[0], { volume: 0.18 });
 }
 
 export default defineEffect({

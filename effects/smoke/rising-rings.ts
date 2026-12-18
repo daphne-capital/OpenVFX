@@ -2,7 +2,7 @@ import { defineEffect } from '../../core/index.ts';
 import { smokeRoll } from '../../shapes/smoke-roll.ts';
 
 function rise(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { count, radius, height, width, tilt, spin, roughness, interval } = fx.p;
+  const { count, radius, height, width, tilt, spin, roughness, interval } = fx.p as Record<'count' | 'radius' | 'height' | 'width' | 'tilt' | 'spin' | 'roughness' | 'interval', number>;
   const n = Math.round(count);
   const k = Math.sqrt(fx.intensity);
   const life = 3.2 - interval * (n - 1);
@@ -17,7 +17,7 @@ function rise(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], ca
     const turn = (u: number) => phase + spin * (calm ? 0.06 : 1) * u * (1.4 - 0.4 * u) * Math.PI * 2;
     const fade = (u: number) => Math.min(1, u * 11, (1 - u) * 2.6);
     for (const [layer, name] of ['veil', 'rings', 'curls'].entries()) {
-      const opacity = [0.32, 0.86, 0.62][layer];
+      const opacity = [0.32, 0.86, 0.62][layer]!;
       fx.shape(smokeRoll, {
         name, at, dur: life, size, pos: (u: number) => [x(u), y(u)],
         color: 'primary', color2: 'secondary', color3: 'core', glow: 0,

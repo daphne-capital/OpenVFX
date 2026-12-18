@@ -16,9 +16,9 @@ function hop(fx: Fx<Params>, calm: boolean): void {
   // Both arcs start just after the compression pose. Keep the feet on the ground as the body flattens.
   function lift(u: number): number {
     const t = u * dur;
-    const a = t < beats[1] ? 0 : 1;
-    const start = beats[a] + 0.06;
-    const v = (t - start) / (beats[a + 1] - start);
+    const a = t < beats[1]! ? 0 : 1;
+    const start = beats[a]! + 0.06;
+    const v = (t - start) / (beats[a + 1]! - start);
     return Math.max(0, 4 * v * (1 - v)) * (a === 0 ? 1 : 0.66);
   }
   const contact = (u: number) => Math.max(0, ...beats.map(t => 1 - Math.abs(u * dur - t) / 0.108));

@@ -8,14 +8,14 @@ function instruments(fx: Builder, calm: boolean) {
   const turn = Math.PI * 2;
   const phase = (u: number) => turn*u;
   const sway = calm ? 0.16 : 1;
-  const heat = p.heat * sway * Math.sqrt(fx.intensity);
+  const heat = p.heat! * sway * Math.sqrt(fx.intensity);
   const close = { size: keys([0, 1], [0.18, 0.97], [0.52, 0.56], [0.85, 0]) };
   const common = {
-    phase, heat, frequency: p.ripples, weight: p.weight,
-    bank: (u: number) => p.bank * (0.32 + 0.68*sway*Math.sin(phase(u))),
+    phase, heat, frequency: p.ripples!, weight: p.weight!,
+    bank: (u: number) => p.bank! * (0.32 + 0.68*sway*Math.sin(phase(u))),
     pitch: (u: number) => sway*0.074*Math.sin(phase(u)*2 + 0.9),
-    level: (u: number) => p.power + sway*0.12*Math.sin(phase(u)*2),
-    bars: Math.round(p.bars), haze: p.haze * (calm ? 0.35 : 1),
+    level: (u: number) => p.power! + sway*0.12*Math.sin(phase(u)*2),
+    bars: Math.round(p.bars!), haze: p.haze! * (calm ? 0.35 : 1),
   };
   const glass = { size: p.radius, dur: 4, close, glow: 0.34 };
   fx.shape(cockpitGlass, {
@@ -36,7 +36,7 @@ function instruments(fx: Builder, calm: boolean) {
   fx.shape(cockpitGlass, {
     ...glass, name: 'lamps', color: 'accent', color2: 'primary', color3: 'core', p: { ...common, part: 4 },
   });
-  fx.sound('hum', { loop: true, volume: 0.13, pitch: 0.85 });
+  fx.sound('hum' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.13, pitch: 0.85 });
 }
 
 export default defineEffect({

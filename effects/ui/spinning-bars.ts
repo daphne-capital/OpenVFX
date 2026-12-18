@@ -6,22 +6,22 @@ type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function draw(fx: Builder, calm: boolean) {
   const p = fx.p;
-  const graph = Math.round(p.graph) === 1;
-  const n = Math.round(p.count);
-  const size = Math.sqrt(fx.intensity) * p.radius;
+  const graph = Math.round(p.graph!) === 1;
+  const n = Math.round(p.count!);
+  const size = Math.sqrt(fx.intensity) * p.radius!;
   const start = graph ? 0 : fx.rand.range(0, 1) * Math.PI * 2;
-  const spin = graph ? 0 : p.turns * Math.PI * 2 * (calm ? 0.045 : 1);
-  const shrink = (u: number) => Math.pow(Math.max(0, 1 - u / 0.94), p.decay);
+  const spin = graph ? 0 : p.turns! * Math.PI * 2 * (calm ? 0.045 : 1);
+  const shrink = (u: number) => Math.pow(Math.max(0, 1 - u / 0.94), p.decay!);
   const fade = (u: number) => Math.min(1, shrink(u) * 3);
   const turn = (u: number) => start + spin * u * (1.3 - 0.3 * u);
-  const width = (u: number) => size * Math.min(p.width, (graph ? 1.42 : 1.95) / n) * shrink(u);
+  const width = (u: number) => size * Math.min(p.width!, (graph ? 1.42 : 1.95) / n) * shrink(u);
 
   for (let i = 0; i < n; i++) {
     const x = 2 * (i + 0.5) / n - 1;
     const phase = i * Math.PI * 2 / n;
     const peak = graph
       ? (0.16 + 0.84 * Math.exp(-3.6 * x * x)) * (0.4 + 0.6 * fx.rand.range(0, 1))
-      : 1 - p.variation * (0.5 + 0.5 * Math.sin(phase * 2 + start));
+      : 1 - p.variation! * (0.5 + 0.5 * Math.sin(phase * 2 + start));
     const point = (s: number, u: number): [number, number] => {
       const r = size * shrink(u);
       if (graph) {
@@ -29,13 +29,13 @@ function draw(fx: Builder, calm: boolean) {
         return [size * x, r * peak * (2 * s - 1) * pulse];
       }
       const angle = phase + turn(u);
-      const distance = r * (p.gap + (1 - p.gap) * peak * s);
+      const distance = r * (p.gap! + (1 - p.gap!) * peak * s);
       return [Math.cos(angle) * distance, Math.sin(angle) * distance];
     };
 
     // Trace the actual tip at earlier ages, reeling in the last arc as the bars close.
-    const spacing = 0.66 / (n * p.turns);
-    const reach = graph ? p.trail : spacing * Math.tanh(p.trail / spacing);
+    const spacing = 0.66 / (n * p.turns!);
+    const reach = graph ? p.trail! : spacing * Math.tanh(p.trail! / spacing);
     const history = (u: number) => Math.min(u, reach * (calm ? 0.4 : 1), Math.max(0, 0.94 - u));
     fx.ribbon({
       name: 'trails', dur: duration, alpha: fade, segments: 18,

@@ -4,7 +4,7 @@ import { reefDawn } from '../../shapes/reef-sunrise.ts';
 type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function sunrise(fx: Builder, calm: boolean) {
-  const { count, height, foliage, spread, rays, sun, passage, ripples } = fx.p;
+  const { count, height, foliage, spread, rays, sun, passage, ripples } = fx.p as Record<'count' | 'height' | 'foliage' | 'spread' | 'rays' | 'sun' | 'passage' | 'ripples', number>;
   const k = Math.sqrt(fx.intensity);
   const phase = (u: number) => {
     const t = Math.min(1, Math.max(0, (u - 0.1) / passage));

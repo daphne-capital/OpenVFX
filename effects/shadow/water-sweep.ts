@@ -6,7 +6,7 @@ const duration = 2.4;
 type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function sweep(fx: Builder, calm: boolean) {
-  const { radius, span, lean, rows, swell, current, crossing } = fx.p;
+  const { radius, span, lean, rows, swell, current, crossing } = fx.p as Record<'radius' | 'span' | 'lean' | 'rows' | 'swell' | 'current' | 'crossing', number>;
   const size = radius * Math.sqrt(fx.intensity);
   const offset = fx.rand.range(-0.16, 0.16);
   const envelope = fade(0.16, 0.22);

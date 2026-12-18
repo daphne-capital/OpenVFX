@@ -68,6 +68,6 @@ export default defineEffect({
       size: u => p.radius * k * (1 - p.pulse * (1 - beat(u))),
       rot: u => 0.24 * Math.sin(2 * Math.PI * u), p: { waist: 0.31 }, close,
     });
-    fx.sound('chime');
+    fx.sound('chime' as Parameters<typeof fx.sound>[0]);
   },
 });

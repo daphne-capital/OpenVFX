@@ -74,12 +74,12 @@ export default defineEffect({
         p: { radius: u => r * 0.56 * open(u), neck: 0 },
       });
       fx.sprites({
-        name: 'drops', at: at + hold, count: 1, from: { kind: 'point', at: [x, y] }, sprite: 'mote', life: 0.7,
+        name: 'drops', at: at + hold, count: 1, from: { shape: 'point', at: [x, y] }, sprite: 'mote', life: 0.7,
         gravity: fallSpeed, speed: 0, size: r / fx.look.chunk, aspect: 1.28, rot: Math.PI / 2,
         sizeOver: keys([0, 1], [0.59, 0.96], [0.82, 0.68], [1, 0]),
         color: 'accent', glow: 0,
       });
-      fx.sound('drip', { at: at + hold, volume: 0.25, pitch: 1.15 - r });
+      fx.sound('drip' as Parameters<typeof fx.sound>[0], { at: at + hold, volume: 0.25, pitch: 1.15 - r });
     }
   },
 });

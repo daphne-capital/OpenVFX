@@ -5,14 +5,14 @@ type WebBuilder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function weave(fx: WebBuilder, calm: boolean) {
   const p = fx.p;
-  const size = p.radius * Math.sqrt(fx.intensity);
+  const size = p.radius! * Math.sqrt(fx.intensity);
   const flat = fx.look.solid > 0;
   const silk = {
     size, close: { size: keys([0, 1], [0.25, 0.84], [0.8, 0], [1, 0]) },
     p: {
-      rays: Math.round(p.spokes), rows: Math.round(p.loops), slack: p.slack,
-      sway: p.sway * (calm ? 0.09 : 1), weight: p.thread * (flat ? 1.24 : 1),
-      dew: p.droplets, gleam: calm ? 0.08 : 1,
+      rays: Math.round(p.spokes!), rows: Math.round(p.loops!), slack: p.slack!,
+      sway: p.sway! * (calm ? 0.09 : 1), weight: p.thread! * (flat ? 1.24 : 1),
+      dew: p.droplets!, gleam: calm ? 0.08 : 1,
     },
   };
   fx.shape(frostedSilk, {
@@ -25,13 +25,13 @@ function weave(fx: WebBuilder, calm: boolean) {
   });
   fx.shape(frostedSilk, {
     ...silk, name: 'rime', color: 'core', color2: 'primary', color3: 'accent',
-    glow: 0.5, p: { ...silk.p, weight: p.frost, layer: 2 },
+    glow: 0.5, p: { ...silk.p, weight: p.frost!, layer: 2 },
   });
   fx.shape(frostedSilk, {
     ...silk, name: 'droplets', color: 'accent', color2: 'secondary', color3: 'core',
-    glow: 0.45, p: { ...silk.p, weight: p.beadSize, layer: 3 },
+    glow: 0.45, p: { ...silk.p, weight: p.beadSize!, layer: 3 },
   });
-  fx.sound('wind', { loop: true, volume: 0.12 });
+  fx.sound('wind' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.12 });
 }
 
 export default defineEffect({

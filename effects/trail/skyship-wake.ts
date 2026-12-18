@@ -99,7 +99,7 @@ export default defineEffect({
       colors: ['#ff4338', '#b62d67', '#ffb355'], params: { wingspan: 0.57, bank: 0.85, flight: 0.7, width: 0.15, count: 32 } },
     aurora: { about: 'A large ship leaves three widely spaced streams of green and violet light.',
       colors: ['#33f5be', '#7858f2', '#c2ff60'], params: { wingspan: 1.1, width: 0.32, flight: 1.1, bank: 2.65 },
-      parts: { dust: { scale: 0.74 } } },
+      parts: { dust: {} } },
   },
   build(fx) { fly(fx, false); },
   reduced(fx) { fly(fx, true); },

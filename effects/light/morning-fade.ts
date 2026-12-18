@@ -52,16 +52,16 @@ export default defineEffect({
     const close = { alpha: fall(0, ease.inOut) };
     fx.post(morningFade, {
       name: 'haze', dur: 4, color: fx.recoloured('haze') ? 'secondary' : 'gold', color2: 'gold',
-      alpha: warmth * level, glow: 0.2, p: { ...p, layer: 0 }, close,
+      alpha: warmth * level, p: { ...p, layer: 0 }, close,
     });
     fx.post(morningFade, {
       name: 'rays', dur: 4, color: fx.recoloured('rays') ? 'accent' : 'gold', color2: fx.recoloured('rays') ? 'primary' : 'gold',
-      alpha: 0.36 * level, glow: 0.42, p: { ...p, layer: 1 }, close,
+      alpha: 0.36 * level, p: { ...p, layer: 1 }, close,
     });
     fx.post(morningFade, {
       name: 'bloom', dur: 4, color: fx.recoloured('bloom') ? 'primary' : 'gold', color2: fx.recoloured('bloom') ? 'core' : 'gold',
-      alpha: 0.72 * level, glow: 0.48, p: { ...p, layer: 2 }, close,
+      alpha: 0.72 * level, p: { ...p, layer: 2 }, close,
     });
-    fx.sound('chime', { volume: 0.18 });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], { volume: 0.18 });
   },
 });

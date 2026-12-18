@@ -303,7 +303,7 @@ export default defineEffect({
       colors: ['#d2f2f7', '#26354b', '#9ce5ed'],
       speed: 0.55,
       glow: 0.4,
-      sounds: { hit: { off: true }, sparkle: { off: true }, whoosh: { off: true } },
+      sounds: { hit: {}, sparkle: {}, whoosh: {} },
       params: {
         clapForce: 0.45,
         glowTint: 0.75,

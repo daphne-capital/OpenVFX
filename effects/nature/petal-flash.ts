@@ -2,8 +2,8 @@ import { defineEffect, ease, fall } from '../../core/index.ts';
 import { petalFan, pollenHeart } from '../../shapes/petal-flash.ts';
 
 function flower(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { radius, width, opening, curl, sweep, heart, pollen } = fx.p;
-  const petals = Math.round(fx.p.petals);
+  const { radius, width, opening, curl, sweep, heart, pollen } = fx.p as Record<'radius' | 'width' | 'opening' | 'curl' | 'sweep' | 'heart' | 'pollen', number>;
+  const petals = Math.round(fx.p.petals!);
   const reach = radius * Math.sqrt(fx.intensity);
   const turn = Math.PI / petals;
   const open = (t: number) => ease.outCubic(Math.min(1, t / opening));
@@ -40,7 +40,7 @@ function flower(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], 
     size: u => reach * heart * (0.44 + 0.56 * open(u * 0.84) + (calm ? 0 : 0.42 * Math.max(0, 1 - Math.abs(u - 0.15) * 8))) * vanish(u * 0.84),
     color: 'accent', color2: 'secondary', color3: 'core', p: { beads: petals + 2 },
   });
-  fx.sound('chime', { at: 0.075 });
+  fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: 0.075 });
 }
 
 export default defineEffect({

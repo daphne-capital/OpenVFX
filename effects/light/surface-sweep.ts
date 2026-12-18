@@ -5,7 +5,7 @@ type SweepContext = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 const duration = 1.6;
 
 function sweep(fx: SweepContext, calm: boolean) {
-  const { radius, height, tilt, bow, softness, depth, ticks } = fx.p;
+  const { radius, height, tilt, bow, softness, depth, ticks } = fx.p as Record<'radius' | 'height' | 'tilt' | 'bow' | 'softness' | 'depth' | 'ticks', number>;
   const size = radius * Math.sqrt(fx.intensity);
   const steps = Math.round(ticks);
   const front = (u: number) => {

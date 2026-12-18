@@ -307,7 +307,7 @@ export default defineEffect({
       },
       speed: 0.85,
       glow: 0,
-      parts: { sunGlint: false },
+      parts: {},
     },
     metalBlocks: {
       about: 'Heavy steel-grey metal blocks sliding down an iron chute and stacking with a lively bounce and crisp metallic sheen.',

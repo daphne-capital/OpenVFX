@@ -4,7 +4,7 @@ import { coldVaporBank } from '../../shapes/cold-vapor-bank.ts';
 type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function exhale(fx: Builder, calm: boolean) {
-  const { radius, thickness, folds, roll, expansion, count, fleckSize } = fx.p;
+  const { radius, thickness, folds, roll, expansion, count, fleckSize } = fx.p as Record<'radius' | 'thickness' | 'folds' | 'roll' | 'expansion' | 'count' | 'fleckSize', number>;
   const reach = radius * Math.sqrt(fx.intensity);
   const box = reach * (1 + thickness * 1.65);
   const flat = fx.look.solid > 0;

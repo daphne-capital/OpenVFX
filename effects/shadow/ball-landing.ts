@@ -2,7 +2,7 @@ import { defineEffect } from '../../core/index.ts';
 import { ballFootprint, paneledBall } from '../../shapes/ball-landing.ts';
 
 function drawLanding(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { radius, height, spread, depth, landing, rebound, slant } = fx.p;
+  const { radius, height, spread, depth, landing, rebound, slant } = fx.p as Record<'radius' | 'height' | 'spread' | 'depth' | 'landing' | 'rebound' | 'slant', number>;
   const flat = fx.look.solid > 0 ? 1 : 0;
   const k = Math.sqrt(fx.intensity);
   const turn = fx.rand.range(-0.16, 0.16);

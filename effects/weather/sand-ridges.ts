@@ -2,17 +2,17 @@ import { defineEffect, keys, TAU } from '../../core/index.ts';
 import type { Fx } from '../../core/index.ts';
 
 function dunes(fx: Fx, quiet: boolean) {
-  const { height, shade, drift, grains, length, grainSize, curl } = fx.p;
+  const { height, shade, drift, grains, length, grainSize, curl } = fx.p as Record<'height' | 'shade' | 'drift' | 'grains' | 'length' | 'grainSize' | 'curl', number>;
   const k = Math.sqrt(fx.intensity);
   const shut = keys([0, 1], [0.5, 0]);
   const close = { size: shut, alpha: shut };
   const flat = fx.look.solid > 0;
 
   for (let i = 0; i < 3; i++) {
-    const cx = [-0.54, 0.29, -0.16][i];
+    const cx = [-0.54, 0.29, -0.16][i]!;
     const y = 1.32 - i * 1.36;
-    const span = [2.38, 2.68, 2.84][i];
-    const peak = [0.42, 0.61, 0.34][i] + fx.rand.range(-0.04, 0.04);
+    const span = [2.38, 2.68, 2.84][i]!;
+    const peak = [0.42, 0.61, 0.34][i]! + fx.rand.range(-0.04, 0.04);
     const phase = fx.rand.angle();
     const swell = (s: number) => Math.sin(Math.PI * s);
     // The crest runs up a long shallow face and drops sharply into the lee.

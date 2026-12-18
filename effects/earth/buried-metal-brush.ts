@@ -8,8 +8,8 @@ const smooth = (x: number) => {
 
 function uncover(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
   const p = fx.p;
-  const r = p.radius * Math.sqrt(fx.intensity);
-  const pass = p.stroke;
+  const r = p.radius! * Math.sqrt(fx.intensity);
+  const pass = p.stroke!;
   const first = 0.16;
   const second = first + pass + 0.065;
   const free = second + pass;
@@ -18,13 +18,13 @@ function uncover(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0],
   const dur = 1.9;
   fx.shape(dugMedallion, {
     name: 'metal', dur, size, color: 'primary', color2: 'secondary', color3: 'core', glow: 0,
-    p: { shine: u => 2.1 * smooth((u * dur - free + 0.08) / 0.39) - 1.05, stamp: p.stamp },
+    p: { shine: u => 2.1 * smooth((u * dur - free + 0.08) / 0.39) - 1.05, stamp: p.stamp! },
   });
   fx.shape(siftedEarth, {
     name: 'soil', dur, size, color: 'accent', color2: 'secondary', color3: 'primary', glow: 0,
     p: {
       top: u => front((u * dur - first) / pass), bottom: u => -front((u * dur - second) / pass),
-      depth: p.depth, grit: p.texture,
+      depth: p.depth!, grit: p.texture!,
     },
   });
   for (let i = 0; i < 2; i++) {
@@ -37,16 +37,16 @@ function uncover(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0],
       pos: u => [r * sign * front(u) * (calm ? 0.65 : 1) + 0.72 * reach(u),
         r * (sign * 0.244 + 0.096 * (1 - lift(u))) + 0.39 * reach(u)],
       color: 'accent', color2: 'secondary', color3: 'core', glow: 0,
-      p: { fan: p.fan, flex: u => -sign * 0.12 * lift(u) },
+      p: { fan: p.fan!, flex: u => -sign * 0.12 * lift(u) },
     });
     // Release short fans of dirt from the contact line, not from the handle.
     for (let j = 0; j < 6; j++) {
       const t = 0.22 + j * 0.111;
       const x = sign * r * front(t);
       const y = sign * r * 0.225;
-      const speed = r * p.throw * (calm ? 0.35 : 1);
+      const speed = r * p.throw! * (calm ? 0.35 : 1);
       fx.sprites({
-        name: 'grit', at: at + t * pass, emit: 0.04, count: p.count * fx.intensity / 6,
+        name: 'grit', at: at + t * pass, emit: 0.04, count: p.count! * fx.intensity / 6,
         from: { shape: 'line', from: [x, y - 0.16 * r], to: [x, y + 0.16 * r] },
         sprite: 'shard', aspect: [1.05, 1.75], life: [0.15, 0.33], dir: i ? Math.PI - 0.34 : 0.58,
         spread: 1.58, speed: [0.72 * speed, 1.38 * speed], gravity: 5.3 * r, drag: 2.6,

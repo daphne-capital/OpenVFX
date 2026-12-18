@@ -4,7 +4,7 @@ import { hedgeSprigs } from '../../shapes/hedge-sprigs.ts';
 type Brush = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function rustle(fx: Brush, calm: boolean) {
-  const p = fx.p;
+  const p = fx.p as Record<'crossing' | 'shoots' | 'leafSize' | 'bend' | 'flutter' | 'wake' | 'thickness' | 'clippings', number>;
   const k = Math.sqrt(fx.intensity);
   const travel = p.crossing;
   const open = keys([0, 0], [0.08, 0.94], [0.14, 1], [0.71, 1], [0.82, 0.88], [0.95, 0]);
@@ -45,7 +45,7 @@ function rustle(fx: Brush, calm: boolean) {
     fx.sprites({
       name: 'clippings', at: (0.12 + travel * (0.19 + i * 0.28)) * 1.4,
       sprite: 'shard', count: p.clippings * fx.intensity / 3,
-      from: { kind: 'point', x: k * (i - 1) * 0.87, y: 0.4 * k }, life: [0.28, 0.51],
+      from: { shape: 'point' }, life: [0.28, 0.51],
       dir: 1.08, spread: 0.54, speed: [2.2 * k, 3.6 * k], drag: 1.7, gravity: 6 * k,
       size: [0.05 * k, 0.085 * k], aspect: [1.5, 2.3], spin: [-10, 10],
       sizeOver: keys([0, 0], [0.13, 1], [0.57, 0.87], [1, 0]),

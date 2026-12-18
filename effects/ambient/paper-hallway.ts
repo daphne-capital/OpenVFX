@@ -10,12 +10,12 @@ function smooth(t: number) {
 function foldPaper(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
   const p = fx.p;
   const lean = 0.16;
-  const peak = p.peak;
+  const peak = p.peak!;
   const press = (u: number) => smooth((u - 0.16) / (peak - 0.18)) * smooth((0.84 - u) / (0.8 - peak));
-  const fold = (u: number) => calm ? p.bend * (0.22 + 0.16 * press(u)) : p.bend * press(u);
-  const size = (u: number) => p.radius * Math.sqrt(fx.intensity) * smooth(u / 0.14) * smooth((0.95 - u) / 0.15);
+  const fold = (u: number) => calm ? p.bend! * (0.22 + 0.16 * press(u)) : p.bend! * press(u);
+  const size = (u: number) => p.radius! * Math.sqrt(fx.intensity) * smooth(u / 0.14) * smooth((0.95 - u) / 0.15);
   const shared = {
-    fold, height: p.height, ridges: Math.round(p.pleats), depth: p.depth, seam: p.line,
+    fold, height: p.height!, ridges: Math.round(p.pleats!), depth: p.depth!, seam: p.line!,
     gleam: (u: number) => 0.14 + 0.86 * press(u), lean,
   };
   fx.shape(paperHallway, {

@@ -14,14 +14,14 @@ function fracture(fx: Fx<Controls>, calm: boolean) {
   const ys = [-0.29, -0.12, -0.18, -0.11, -0.18, -0.04, 0.05, 0, 0.16, 0.1, 0.24, 0.19, 0.32, 0.24, 0.36];
   const nodes: Vec2[] = xs.map((x, i) => [
     x * p.length * k,
-    (ys[i] + (i === 7 ? 0 : (fx.rand.next() - 0.5) * 0.12)) * p.bend * k,
+    (ys[i]! + (i === 7 ? 0 : (fx.rand.next() - 0.5) * 0.12)) * p.bend * k,
   ]);
   // The cut and its reflections follow the same vertices even while the tip advances.
   function along(points: Vec2[]) {
     return (s: number): Vec2 => {
       const d = s * (points.length - 1);
       const i = Math.min(points.length - 2, Math.floor(d));
-      const a = points[i], b = points[i + 1];
+      const a = points[i]!, b = points[i + 1]!;
       return [a[0] + (b[0] - a[0]) * (d - i), a[1] + (b[1] - a[1]) * (d - i)];
     };
   }
@@ -37,8 +37,8 @@ function fracture(fx: Fx<Controls>, calm: boolean) {
   // Small cracks turn away from alternating sides of the break, with a late kink near the tip.
   const cuts = [4, 8, 10, 2, 6, 12, 5, 9, 3];
   for (let i = 0; i < Math.round(p.forks); i++) {
-    const j = cuts[i];
-    const [x, y] = nodes[j];
+    const j = cuts[i]!;
+    const [x, y] = nodes[j]!;
     const side = i % 2 ? 1 : -1;
     const dy = side * p.reach * (0.57 + fx.rand.next() * 0.43) * k;
     const dx = (fx.rand.next() - 0.43) * Math.abs(dy);
@@ -118,16 +118,16 @@ export default defineEffect({
   variants: {
     hairline: { about: 'A long fine blue split for a pane under light stress.', colors: ['#389bff', '#2347ac', '#42cedc'], params: { length: 1.78, width: 0.058, bend: 0.5, forks: 3, reach: 0.54 }, speed: 0.76 },
     splintered: { about: 'Long forks and a deep cut for a pane about to give way.', params: { width: 0.078, bend: 1.5, forks: 9, reach: 1.1 } },
-    frost: { about: 'A short icy break with broad glints for a frozen surface.', element: 'ice', params: { length: 1.17, glint: 0.41, travel: 0.14 }, speed: 1.25 },
+    frost: { about: 'A short icy break with broad glints for a frozen surface.', params: { length: 1.17, glint: 0.41, travel: 0.14 }, speed: 1.25 },
     blueIce: {
       about: 'Glowing blue fissures branch across the ice with flashes of pale cyan.',
-      element: 'ice', colors: ['#008bff', '#1231ac', '#61eaff', '#e8ffff'], glow: 1.6, speed: 0.84,
+      colors: ['#008bff', '#1231ac', '#61eaff', '#e8ffff'], glow: 1.6, speed: 0.84,
       params: { forks: 9, reach: 1.2, width: 0.088, bend: 1.14, glint: 0.21, travel: 0.24 },
       parts: { splits: { size: 1.75 }, facets: { size: 1.3 } },
     },
     fadingLine: {
       about: 'A thin bright line draws across the screen and dims from left to right.',
-      colors: ['#49cbff', '#147dca', '#80e2ff', '#ffffff'], glow: 1.5, speed: 0.65, shake: 0, sound: false,
+      colors: ['#49cbff', '#147dca', '#80e2ff', '#ffffff'], glow: 1.5, speed: 0.65, shake: 0,
       params: { bend: 0.4, length: 1.83, travel: 0.12, width: 0.078 },
       parts: {
         splits: { off: true }, facets: { off: true }, glints: { off: true },
@@ -136,7 +136,7 @@ export default defineEffect({
     },
     refractionLine: {
       about: 'A bright refractive light line with crisp specular glints shimmers cleanly across a surface.',
-      colors: ['#7cf6ff', '#2274cc', '#e2fcff', '#ffffff'], glow: 2, speed: 0.75, shake: 0, sound: false,
+      colors: ['#7cf6ff', '#2274cc', '#e2fcff', '#ffffff'], glow: 2, speed: 0.75, shake: 0,
       params: { bend: 0.4, length: 1.98, travel: 0.28, width: 0.068, glint: 0.28 },
       parts: {
         splits: { off: true }, facets: { off: true },
@@ -145,7 +145,7 @@ export default defineEffect({
     },
     powderHairline: {
       about: 'A fine dark crack creeps through pale powder with short splits along its chalky rim.',
-      colors: ['#b9b1a4', '#f6f3e9', '#91897e', '#292624'], glow: 0, speed: 0.62, shake: 0, sound: false,
+      colors: ['#b9b1a4', '#f6f3e9', '#91897e', '#292624'], glow: 0, speed: 0.62, shake: 0,
       params: { length: 1.86, width: 0.077, bend: 0.92, forks: 7, reach: 0.49, travel: 0.38 },
       parts: {
         glints: { off: true }, facets: { colors: ['#e3ded2', '#c5bbae', '#faf8f0'] },
@@ -154,7 +154,7 @@ export default defineEffect({
     },
     paleRoute: {
       about: 'A pale silver route traces across glass with a brief amber glimmer at each waypoint.',
-      colors: ['#d4e5f2', '#536c85', '#dce6ef', '#f4f7fb'], glow: 0.16, speed: 0.48, shake: 0, sound: false,
+      colors: ['#d4e5f2', '#536c85', '#dce6ef', '#f4f7fb'], glow: 0.16, speed: 0.48, shake: 0,
       params: { length: 1.92, width: 0.064, bend: 0.84, travel: 0.38, glint: 0.15 },
       parts: {
         splits: { off: true }, facets: { off: true },
@@ -164,13 +164,13 @@ export default defineEffect({
     },
     gaugeWarning: {
       about: 'A thin amber crack glows across the gauge glass with short forks and bright glints at the bends.',
-      colors: ['#ff731c', '#8a271b', '#ffc340', '#fff9cb'], glow: 1.85, speed: 0.68, shake: 0, sound: false,
+      colors: ['#ff731c', '#8a271b', '#ffc340', '#fff9cb'], glow: 1.85, speed: 0.68, shake: 0,
       params: { length: 1.24, width: 0.062, bend: 0.86, forks: 4, reach: 0.59, travel: 0.18, glint: 0.18 },
       parts: { edge: { size: 1.25 }, facets: { size: 0.85 }, splits: { size: 1.25 } },
     },
     narrowingSeam: {
       about: 'A bright gold seam narrows to an amber hairline as its glowing rim recedes.',
-      colors: ['#ffce52', '#ce5317', '#fff6c5', '#f99120'], glow: 1.35, speed: 0.7, shake: 0, sound: false,
+      colors: ['#ffce52', '#ce5317', '#fff6c5', '#f99120'], glow: 1.35, speed: 0.7, shake: 0,
       params: { bend: 0.4, length: 1.84, travel: 0.12, width: 0.09 },
       parts: {
         splits: { off: true }, facets: { off: true }, glints: { off: true },
@@ -180,7 +180,7 @@ export default defineEffect({
     },
     iceRefraction: {
       about: 'Multiple bright icy refraction lines and specular glints shift across a clear frozen surface.',
-      element: 'ice', colors: ['#7cf2ff', '#1e76cc', '#d4faff', '#ffffff'], glow: 2, speed: 0.72, shake: 0, sound: false,
+      colors: ['#7cf2ff', '#1e76cc', '#d4faff', '#ffffff'], glow: 2, speed: 0.72, shake: 0,
       params: { length: 1.65, width: 0.053, bend: 0.44, forks: 9, reach: 1.18, travel: 0.36, glint: 0.25 },
       parts: {
         bevel: { offset: [0, 0.38], rotation: -0.06, stretch: [1.08, 0.45] },

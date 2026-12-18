@@ -76,6 +76,6 @@ export default defineEffect({
       each(p) { p.rgb = [p.rgb[0] * 0.36, p.rgb[1] * 0.36, p.rgb[2] * 0.36]; },
     });
     fx.feel({ at: 0.44, shake: 0.09 });
-    fx.sound('splash', { at: 0.38 });
+    fx.sound('splash' as Parameters<typeof fx.sound>[0], { at: 0.38 });
   },
 });

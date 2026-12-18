@@ -5,31 +5,31 @@ type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function illuminate(fx: Builder, calm: boolean) {
   const p = fx.p;
-  const turns = Math.round(p.turns);
+  const turns = Math.round(p.turns!);
   const pitch = (0.69 - 0.15) / turns;
-  const size = p.radius * Math.sqrt(fx.intensity);
+  const size = p.radius! * Math.sqrt(fx.intensity);
   const power = keys([0, 0], [0.13, 1], [0.69, 1], [0.82, 0]);
   const footprint = keys([0, 0], [0.09, size], [0.76, size], [0.84, size * 0.84], [0.94, 0]);
   const reveal = keys([0, 0.55], [0.1, 1], [0.74, 1], [0.94, 0.56]);
   const scan = (u: number) => {
-    const t = Math.min(1, Math.max(0, (u - 0.08) / p.travel));
+    const t = Math.min(1, Math.max(0, (u - 0.08) / p.travel!));
     return (calm ? 0.21 : 0.67) * (2 * (t * 0.68 + 0.32 * t * t * (3 - 2 * t)) - 1) - 0.055;
   };
   const dur = 1.6;
   fx.shape(rimeHawser, {
     name: 'rope', dur, size: footprint, color: 'primary', color2: 'secondary', color3: 'accent',
     p: {
-      turns, pitch, flatten: p.flatten, twist: p.twist, rime: p.rime, scan, spread: p.spread,
-      gauge: u => pitch * p.thickness * reveal(u),
+      turns, pitch, flatten: p.flatten!, twist: p.twist!, rime: p.rime!, scan, spread: p.spread!,
+      gauge: u => pitch * p.thickness! * reveal(u),
     },
   });
   fx.shape(rimeSearchlight, {
     name: 'beam', dur, size: footprint, color: 'accent', color2: 'primary', color3: 'core', glow: 0.65,
-    p: { scan, spread: p.spread, power },
+    p: { scan, spread: p.spread!, power },
   });
   fx.shape(rimeFlakes, {
     name: 'crystals', dur, size: footprint, color: 'accent', color2: 'core', glow: 0.45,
-    p: { scan, pitch, spread: p.spread, flatten: p.flatten, scale: u => reveal(u) * p.crystalSize },
+    p: { scan, pitch, spread: p.spread!, flatten: p.flatten!, scale: u => reveal(u) * p.crystalSize! },
   });
   fx.sound('hit', { pitch: 1.6, volume: 0.35 });
 }

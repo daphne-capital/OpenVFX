@@ -4,8 +4,8 @@ import { backlitWallSequence } from '../../shapes/backlit-wall-sequence.ts';
 type WallBuilder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function illuminate(fx: WallBuilder, calm: number) {
-  const { span, radius, spread, rim, arch, linger } = fx.p;
-  const count = Math.round(fx.p.count);
+  const { span, radius, spread, rim, arch, linger } = fx.p as Record<'span' | 'radius' | 'spread' | 'rim' | 'arch' | 'linger', number>;
+  const count = Math.round(fx.p.count!);
   const offset = Math.floor(fx.rand.range(0, 5));
   const size = keys([0, 0], [0.08 + 0.08 * calm, 1], [0.83 - 0.06 * calm, 1], [0.95, 0], [1, 0]);
   const phase = (u: number) => (u - 0.12) * (count - 1) / 0.62;
@@ -16,7 +16,7 @@ function illuminate(fx: WallBuilder, calm: number) {
   fx.shape(backlitWallSequence, { ...surface, name: 'spill', color: 'primary', color2: 'accent', color3: 'secondary', glow: 0.75, p: { ...common, layer: 1 } });
   fx.shape(backlitWallSequence, { ...surface, name: 'rims', color: 'primary', color2: 'secondary', color3: 'core', glow: 0.35, p: { ...common, layer: 2 } });
   fx.shape(backlitWallSequence, { ...surface, name: 'plaques', color: 'accent', color2: 'secondary', color3: 'primary', glow: 0, p: { ...common, layer: 3 } });
-  fx.sound('chime', { at: 0.31 });
+  fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: 0.31 });
 }
 
 export default defineEffect({

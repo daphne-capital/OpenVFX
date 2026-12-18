@@ -3,7 +3,7 @@ import { defineEffect, fade, keys } from '../../core/index.ts';
 type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function lift(fx: Builder, calm: boolean) {
-  const { count, radius, rise, size, flutter, spacing, hollow } = fx.p;
+  const { count, radius, rise, size, flutter, spacing, hollow } = fx.p as Record<'count' | 'radius' | 'rise' | 'size' | 'flutter' | 'spacing' | 'hollow', number>;
   const lift = -(calm ? 0.95 : rise);
   const scale = size / Math.sqrt(fx.look.chunk);
   const pulse = keys([0, 0], [0.11, 0.82], [0.36, 1], [0.76, 0.94], [1, 0]);
@@ -11,13 +11,13 @@ function lift(fx: Builder, calm: boolean) {
   // every point in a flight starts on the same circumference.
   for (let band = 0; band < 3; band++) {
     const start = band * spacing;
-    const width = radius * [0.84, 1, 0.7][band];
-    const tint = (['primary', 'accent', 'secondary'] as const)[band];
+    const width = radius * [0.84, 1, 0.7][band]!;
+    const tint = (['primary', 'accent', 'secondary'] as const)[band]!;
     const n = Math.round(count * fx.intensity);
     const flight = {
       at: start, gravity: lift, life: [1.21, 1.12, 1.25][band],
       emit: 0.015 + (1 - hollow) * 0.24,
-      from: { shape: 'ring' as const, r: width * (1 - (1 - hollow) * [0.5, 0.16, 0.67][band]) },
+      from: { shape: 'ring' as const, r: width * (1 - (1 - hollow) * [0.5, 0.16, 0.67][band]!) },
       speed: [-width * (1 - hollow) * 0.46, width * (1 - hollow) * 0.34] as const,
       wobble: { amp: (calm ? 0.035 : flutter) * (1 - hollow * 0.95), freq: 1.2 },
     };

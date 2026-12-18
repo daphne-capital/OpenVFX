@@ -2,7 +2,7 @@ import { defineEffect, keys } from '../../core/index.ts';
 import { prismRotor } from '../../shapes/prism-rotor.ts';
 
 function wheel(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { radius, panes, turns, strobe, bore, gap, spread, bend } = fx.p;
+  const { radius, panes, turns, strobe, bore, gap, spread, bend } = fx.p as Record<'radius' | 'panes' | 'turns' | 'strobe' | 'bore' | 'gap' | 'spread' | 'bend', number>;
   const size = radius * Math.sqrt(fx.intensity) / 0.72;
   const close = { size: keys([0, 1], [0.18, 0.94], [0.66, 0.12], [0.8, 0], [1, 0]) };
   const phase = (u: number) => calm ? 0 : Math.round(turns) * u;
@@ -22,7 +22,7 @@ function wheel(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], c
     name: 'lens', size, close, dur: 2, glow: 0.32,
     color: 'core', color2: 'primary', color3: 'accent', p: { ...p, band: 2 },
   });
-  fx.sound('hum', { loop: true, volume: 0.22 });
+  fx.sound('hum' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.22 });
 }
 
 export default defineEffect({

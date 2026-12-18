@@ -4,7 +4,7 @@ import { chipSheen } from '../../shapes/chip-sheen.ts';
 const duration = 1.6;
 
 function sweep(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { count, arch, hole, span, slant, cut, reach, glide } = fx.p;
+  const { count, arch, hole, span, slant, cut, reach, glide } = fx.p as Record<'count' | 'arch' | 'hole' | 'span' | 'slant' | 'cut' | 'reach' | 'glide', number>;
   const radius = reach * Math.sqrt(fx.intensity);
   const size = keys([0, 0], [0.12, radius], [0.78, radius], [0.96, 0]);
   const travel = (u: number) => {

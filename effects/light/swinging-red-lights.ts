@@ -6,45 +6,45 @@ const close = { size: (u: number) => Math.max(0, 1 - u * 1.45) ** 2 };
 
 function hang(fx: Fx, calm: boolean) {
   const p = fx.p;
-  const count = Math.round(p.count);
+  const count = Math.round(p.count!);
   const k = Math.sqrt(fx.intensity);
   const phase = fx.rand.range(0, turn);
   const warning = (part: string) => fx.recoloured(part) ? 'primary' : 'bad';
-  const r = p.radius * k;
-  const arc = p.swing * (calm ? 0.12 : 1);
+  const r = p.radius! * k;
+  const arc = p.swing! * (calm ? 0.12 : 1);
   for (let i = 0; i < count; i++) {
-    const x = (i - (count - 1) / 2) * p.spacing * k;
+    const x = (i - (count - 1) / 2) * p.spacing! * k;
     const y = 1.55 * k;
-    const drop = (p.cable + 0.23 * (i % 2)) * k;
+    const drop = (p.cable! + 0.23 * (i % 2)) * k;
     const offset = phase + i * 0.81;
     const fault = fx.rand.range(0, turn);
     const angle = (u: number) => arc * Math.sin(turn * u + offset);
     const along = (u: number, length: number): [number, number] =>
       [x + length * Math.sin(angle(u)), y - length * Math.cos(angle(u))];
     const bulb = (u: number) => along(u, drop + 0.23 * r);
-    const reach = (u: number) => (y + p.reach * k) / Math.cos(angle(u));
+    const reach = (u: number) => (y + p.reach! * k) / Math.cos(angle(u));
     const aim = (u: number) => along(u, reach(u));
     const start = drop + 0.38 * r;
-    const width = p.spread * k;
+    const width = p.spread! * k;
     // A loose contact drops out in short pairs. The slower envelope staggers faults along the row.
     const power = (u: number) => {
       const cycle = turn * u;
       const dip = (0.5 + 0.5 * Math.cos(6 * cycle + fault + 0.65 * Math.sin(2 * cycle))) ** 5;
       const depth = 0.69 + 0.3 * Math.sin(2 * cycle + offset);
-      return calm ? 0.9 + 0.05 * Math.sin(cycle + offset) : 1 - p.flicker * dip * depth;
+      return calm ? 0.9 + 0.05 * Math.sin(cycle + offset) : 1 - p.flicker! * dip * depth;
     };
     const sweep = (u: number) => 0.67 * Math.sin(turn * u + offset + 0.75);
     const foot = (u: number) => width * (0.38 + 0.62 * power(u));
     fx.shape(pendantPool, {
       name: 'pool', pos: aim, color: warning('pool'), color2: 'secondary', color3: 'dark', glow: 0.25,
       size: [u => 1.4 * foot(u), u => 0.29 * foot(u)], close,
-      p: { shade: p.shadow, sweep },
+      p: { shade: p.shadow!, sweep },
     });
     fx.shape(pendantShaft, {
       name: 'beam', pos: u => along(u, (reach(u) + start) / 2), rot: angle,
       size: [width, u => (reach(u) - start) / 1.8], color: warning('beam'),
       color2: fx.recoloured('beam') ? 'secondary' : 'bad', color3: 'core', glow: 0.18, close,
-      p: { spread: 0.84, power, shade: p.shadow, sweep },
+      p: { spread: 0.84, power, shade: p.shadow!, sweep },
     });
     fx.shape(pendantGlass, {
       name: 'bulbs', pos: bulb, size: r * 2.35, rot: angle, color: warning('bulbs'),

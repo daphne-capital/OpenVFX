@@ -34,7 +34,7 @@ export default defineEffect({
 });
 
 function charge(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-    const { size, distance, stride, horn, count, speed, spread, wake } = fx.p;
+    const { size, distance, stride, horn, count, speed, spread, wake } = fx.p as Record<'size' | 'distance' | 'stride' | 'horn' | 'count' | 'speed' | 'spread' | 'wake', number>;
     const run = 0.84;
     const scale = keys([0, 0], [0.12, 1], [0.74, 1], [0.88, 0.8], [1, 0]);
     const x = (u: number) => distance * (calm ? 0.22 + 0.25*u : u*(0.52 + 0.48*u));

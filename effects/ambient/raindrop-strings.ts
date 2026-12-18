@@ -44,21 +44,21 @@ export default defineEffect({
 
 function hang(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
   const p = fx.p;
-  const count = Math.max(3, Math.min(10, Math.round(p.strings * Math.sqrt(fx.intensity))));
+  const count = Math.max(3, Math.min(10, Math.round(p.strings! * Math.sqrt(fx.intensity))));
   const close = { size: keys([0, 1], [0.17, 0.93], [0.78, 0]) };
   const phase = fx.rand.range(0, Math.PI * 2);
-  const cycle = calm ? 1 : Math.round(p.shimmer);
+  const cycle = calm ? 1 : Math.round(p.shimmer!);
   const colors = ['primary', 'secondary', 'accent'] as const;
   for (let i = 0; i < colors.length; i++) {
     const common = {
-      group: i, strands: count, spread: p.spread, reach: p.length, weight: p.weight,
-      radius: Math.min(p.radius, 0.8 * p.spread / (count - 1)), beads: p.beads,
-      bend: p.sway * (calm ? 0.12 : 1),
+      group: i, strands: count, spread: p.spread!, reach: p.length!, weight: p.weight!,
+      radius: Math.min(p.radius!, 0.8 * p.spread! / (count - 1)), beads: p.beads!,
+      bend: p.sway! * (calm ? 0.12 : 1),
       phase: (u: number) => 2 * Math.PI * u + phase,
       gleam: (u: number) => phase + cycle * u,
     };
-    const body = colors[i];
-    const rim = colors[(i + 1) % 3];
+    const body = colors[i]!;
+    const rim = colors[(i + 1) % 3]!;
     fx.shape(rainPendant, {
       name: 'threads', dur: 4, size: 2.25, color: rim, color2: body, close, p: { ...common, layer: 0 },
     });

@@ -2,7 +2,7 @@ import { defineEffect, keys } from '../../core/index.ts';
 import { ballSeams } from '../../shapes/ball-seams.ts';
 
 function spinBall(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { radius, turns, tilt, width, length, bow, laps } = fx.p;
+  const { radius, turns, tilt, width, length, bow, laps } = fx.p as Record<'radius' | 'turns' | 'tilt' | 'width' | 'length' | 'bow' | 'laps', number>;
   const envelope = keys([0, 0], [0.06, 0.68], [0.15, 1], [0.78, 1], [0.85, 0.84], [0.95, 0], [1, 0]);
   const scale = radius * Math.sqrt(fx.intensity) / 0.78;
   const size = (u: number) => scale * envelope(u);

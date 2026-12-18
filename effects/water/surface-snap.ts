@@ -8,10 +8,10 @@ const smooth = (x: number) => unit(x) ** 2 * (3 - 2 * unit(x));
 function pull(fx: Builder, calm: boolean) {
   const p = fx.p;
   const k = Math.sqrt(fx.intensity);
-  const snap = p.pullTime;
-  const height = p.height * (calm ? 0.6 : 1);
+  const snap = p.pullTime!;
+  const height = p.height! * (calm ? 0.6 : 1);
   const lean = (fx.rand.range(0, 1) - 0.5) * 0.36 * height;
-  const span = (height * 1.1 + p.bead + 0.12) / 1.8;
+  const span = (height * 1.1 + p.bead! + 0.12) / 1.8;
   const bridgeTime = snap + 0.33;
   const rise = (u: number) => smooth(u * bridgeTime / snap);
   const release = (u: number) => unit((u * bridgeTime - snap) / 0.33);
@@ -21,7 +21,7 @@ function pull(fx: Builder, calm: boolean) {
 
   fx.shape(tensionPool, {
     name: 'surface', dur: poolTime, color: 'primary', color2: 'secondary', color3: 'accent', glow: 0.08,
-    size: u => k * p.radius * (0.55 + 0.45 * ease.outCubic(unit(u * 5))) * (1 - smooth((u - 0.69) / 0.31)),
+    size: u => k * p.radius! * (0.55 + 0.45 * ease.outCubic(unit(u * 5))) * (1 - smooth((u - 0.69) / 0.31)),
     p: { radius: 0.92, depth: u => 0.21 + 0.035 * Math.sin(u * 12),
       phase: u => phase + u * (calm ? 3 : 9), ripple: u => 0.4 + 0.6 * smooth((u * poolTime - snap) / 0.12) },
   });
@@ -30,29 +30,29 @@ function pull(fx: Builder, calm: boolean) {
     color: 'primary', color2: 'secondary', color3: 'core', glow: 0.12,
     p: {
       span, height: u => 0.08 + (height - 0.08) * rise(u) + height * 0.09 * recoil(u),
-      lean: u => lean * rise(u), radius: p.bead, gap: recoil,
+      lean: u => lean * rise(u), radius: p.bead!, gap: recoil,
       bead: u => (0.68 + 0.32 * rise(u)) * (1 - smooth((release(u) - 0.32) / 0.65)),
-      foot: u => p.radius * (0.46 - 0.18 * rise(u)) * (1 - smooth(release(u) * 1.35)),
-      waist: u => p.thickness * (1 - 0.88 * rise(u)) * (1 - smooth(release(u) * 1.3)),
+      foot: u => p.radius! * (0.46 - 0.18 * rise(u)) * (1 - smooth(release(u) * 1.35)),
+      waist: u => p.thickness! * (1 - 0.88 * rise(u)) * (1 - smooth(release(u) * 1.3)),
     },
   });
   // The first returning wave starts at the foot when the ligament retracts.
   for (let i = 0; i < 2; i++) {
-    const wave = (u: number) => p.radius * k * (0.15 + (0.94 - 0.14 * i) * ease.outCubic(u));
+    const wave = (u: number) => p.radius! * k * (0.15 + (0.94 - 0.14 * i) * ease.outCubic(u));
     fx.ribbon({
       name: 'ripples', at: snap + 0.06 + i * 0.12, dur: 0.49, color: ['accent', 'core', 'primary', 'accent'],
-      width: u => k * p.rim * (1 - smooth(u)), glow: 0.18,
+      width: u => k * p.rim! * (1 - smooth(u)), glow: 0.18,
       path: (s, u) => [Math.cos(2 * Math.PI * s) * wave(u), Math.sin(2 * Math.PI * s) * wave(u) * 0.24],
     });
   }
   fx.sprites({
-    name: 'spray', at: snap + 0.11, sprite: 'mote', count: p.count * fx.intensity, life: [0.2, 0.49],
+    name: 'spray', at: snap + 0.11, sprite: 'mote', count: p.count! * fx.intensity, life: [0.2, 0.49],
     dir: Math.PI / 2, spread: 2.85,
     speed: [1.7, calm ? 1.95 : 4.3], drag: 2, gravity: 9, size: [0.055, 0.105],
     sizeOver: keys([0, 0.48], [0.2, 1], [0.65, 0.7], [1, 0]), color: ['core', 'accent', 'primary'], glow: 0.28,
   });
   fx.signal('snap', snap);
-  fx.sound('splash', { at: snap });
+  fx.sound('splash' as Parameters<typeof fx.sound>[0], { at: snap });
 }
 
 export default defineEffect({

@@ -4,7 +4,7 @@ import { flatColorRibbon } from '../../shapes/flat-color-ribbon.ts';
 type Builder = Parameters<typeof defineEffect>[0]['build'];
 
 function flow(fx: Parameters<Builder>[0], calm: boolean) {
-  const { span, width, bend, waves, spread, drift, taper } = fx.p;
+  const { span, width, bend, waves, spread, drift, taper } = fx.p as Record<'span' | 'width' | 'bend' | 'waves' | 'spread' | 'drift' | 'taper', number>;
   const k = Math.sqrt(fx.intensity);
   const turn = Math.PI * 2;
   const phase = fx.rand.range(-0.28, 0.28);

@@ -15,24 +15,24 @@ const tubes: Record<string, number> = {
 
 function reflect(fx: Fx, calm: boolean) {
   const p = fx.p;
-  const r = p.radius * Math.sqrt(fx.intensity);
+  const r = p.radius! * Math.sqrt(fx.intensity);
   const sign = Array.from((fx.label || 'OPEN').trim().toUpperCase() || 'OPEN').slice(0, 8);
   const [a = 0, b = 0, c = 0, d = 0, e = 0, f = 0, g = 0, h = 0] = sign.map(ch => tubes[ch] ?? 0);
   const common = {
-    space: 'ground' as const, size: [r, r * p.depth] as const,
+    space: 'ground' as const, size: [r, r * p.depth!] as const,
     close: { size: keys([0, 1], [0.25, 0.84], [0.7, 0], [1, 0]) },
   };
   const motion = calm ? 0.16 : 1;
   const phase = (u: number) => u * (calm ? 1 : 2);
-  const pool = { phase, rough: p.roughness, motion, drift: fx.rand.range(-0.12, 0.12) };
+  const pool = { phase, rough: p.roughness!, motion, drift: fx.rand.range(-0.12, 0.12) };
   fx.shape(streetPool, {
     ...common, name: 'puddle', color: 'secondary', color2: 'primary', color3: 'accent', glow: 0,
     p: pool,
   });
   fx.shape(wetLetters, {
     ...common, name: 'letters', color: 'accent', color2: 'core', color3: 'primary', glow: 0.35,
-    p: { a, b, c, d, e, f, g, h, count: sign.length, phase, bend: p.bend * motion,
-      weight: p.tube, height: p.height, frequency: p.frequency },
+    p: { a, b, c, d, e, f, g, h, count: sign.length, phase, bend: p.bend! * motion,
+      weight: p.tube!, height: p.height!, frequency: p.frequency! },
   });
   // Keep characters outside the tube alphabet in the host font, in sign order.
   sign.forEach((ch, i) => {
@@ -41,14 +41,14 @@ function reflect(fx: Fx, calm: boolean) {
     const x = (i + 0.5 - sign.length / 2) * pitch;
     fx.text({
       name: 'letters', text: ch, space: 'ground', color: 'accent', close: common.close,
-      size: r * Math.min(pitch * 0.7, p.depth * p.height * 0.44),
-      pos: u => [r * x, r * p.depth * 0.04 * motion * p.bend * Math.sin(phase(u) * Math.PI * 2 + i)],
-      rot: u => Math.PI + 0.08 * motion * p.bend * Math.sin(phase(u) * Math.PI * 2 + i),
+      size: r * Math.min(pitch * 0.7, p.depth! * p.height! * 0.44),
+      pos: u => [r * x, r * p.depth! * 0.04 * motion * p.bend! * Math.sin(phase(u) * Math.PI * 2 + i)],
+      rot: u => Math.PI + 0.08 * motion * p.bend! * Math.sin(phase(u) * Math.PI * 2 + i),
     });
   });
   fx.shape(streetPool, {
     ...common, name: 'ripples', color: 'primary', color2: 'core', glow: 0.18,
-    p: { ...pool, rings: 1, radius: p.ripple * (calm ? 0.62 : 1) },
+    p: { ...pool, rings: 1, radius: p.ripple! * (calm ? 0.62 : 1) },
   });
   fx.sound('rain', { loop: true, volume: 0.12 });
 }

@@ -47,7 +47,7 @@ export default defineEffect({
     const { spread, height, width, curl, depth } = fx.p;
     const count = Math.round(fx.p.count);
     const flat = fx.look.solid > 0;
-    const flow = fx.reduced ? 0 : Math.round(fx.p.speed);
+    const flow = (fx as typeof fx & { reduced?: boolean }).reduced ? 0 : Math.round(fx.p.speed);
     const strength = Math.min(1.45, Math.sqrt(fx.intensity));
     const close = {
       size: keys([0, 1], [.28, .95], [.58, .68], [.88, 0], [1, 0]),
@@ -81,6 +81,6 @@ export default defineEffect({
         p: { form: 0, phase: i * .47, curl, flow: flow ? 1 : 0 },
       });
     }
-    fx.sound('wind', { loop: true, volume: .1 });
+    fx.sound('wind' as Parameters<typeof fx.sound>[0], { loop: true, volume: .1 });
   },
 });

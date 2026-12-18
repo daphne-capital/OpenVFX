@@ -4,30 +4,30 @@ type Brush = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function volley(fx: Brush, calm: boolean) {
   const p = fx.p;
-  const count = Math.max(3, Math.round(p.count * Math.sqrt(fx.intensity) * (calm ? 0.5 : 1)));
+  const count = Math.max(3, Math.round(p.count! * Math.sqrt(fx.intensity) * (calm ? 0.5 : 1)));
   const lanes = Array.from({ length: count }, (_, i) => i);
   // Deal the landing sites without replacement so a volley covers the whole target.
   for (let i = count - 1; i > 0; i--) {
     const j = Math.floor(fx.rand.range(0, 1) * (i + 1));
-    [lanes[i], lanes[j]] = [lanes[j], lanes[i]];
+    [lanes[i], lanes[j]] = [lanes[j]!, lanes[i]!];
   }
   for (let i = 1; i < count - 1; i++) {
-    const gap = (lane: number) => Math.abs(lane - lanes[i - 1]);
-    if (gap(lanes[i]) <= 1) {
+    const gap = (lane: number) => Math.abs(lane - lanes[i - 1]!);
+    if (gap(lanes[i]!) <= 1) {
       const next = lanes.findIndex((lane, j) => j > i && gap(lane) > 1);
-      if (next !== -1) [lanes[i], lanes[next]] = [lanes[next], lanes[i]];
+      if (next !== -1) [lanes[i], lanes[next]] = [lanes[next]!, lanes[i]!];
     }
   }
   const weight = Math.sqrt(fx.intensity);
   for (let i = 0; i < count; i++) {
-    const x = p.spread * ((lanes[i] + 0.2 + 0.6 * fx.rand.range(0, 1)) / count - 0.5);
+    const x = p.spread! * ((lanes[i]! + 0.2 + 0.6 * fx.rand.range(0, 1)) / count - 0.5);
     const y = (fx.rand.range(0, 1) - 0.5) * 0.68;
-    const slope = p.slant + (fx.rand.range(0, 1) - 0.5) * 0.12;
-    const length = p.size * (0.89 + 0.21 * fx.rand.range(0, 1));
+    const slope = p.slant! + (fx.rand.range(0, 1) - 0.5) * 0.12;
+    const length = p.size! * (0.89 + 0.21 * fx.rand.range(0, 1));
     const width = length * weight * (fx.look.theme.pixel > 0 ? 1.42 : 1.26);
     const drop = calm ? 0.48 : 3.15 + 0.32 * fx.rand.range(0, 1);
-    const at = p.stagger * i / (count - 1);
-    const flight = (0.37 + fx.rand.range(0, 1) * 0.045) / p.speed;
+    const at = p.stagger! * i / (count - 1);
+    const flight = (0.37 + fx.rand.range(0, 1) * 0.045) / p.speed!;
     const dur = flight + 0.34;
     const phase = (u: number) => Math.min(1, u * dur / flight);
     const rise = (u: number) => drop * (1 - phase(u)) * (1 + 0.23 * phase(u));
@@ -38,7 +38,7 @@ function volley(fx: Brush, calm: boolean) {
       return [x - slope * h, y + h];
     };
     const wake = (u: number) => Math.min(1, phase(u) * 2.5, Math.max(0, (flight + 0.14 - dur * u) / 0.14));
-    const trailLength = (u: number) => Math.min((drop - rise(u)) / length + 0.08, wake(u) * p.length * (calm ? 0.36 : 1));
+    const trailLength = (u: number) => Math.min((drop - rise(u)) / length + 0.08, wake(u) * p.length! * (calm ? 0.36 : 1));
     fx.ribbon({ segments: 4,
       name: 'trails', at, dur, color: ['secondary', 'core', 'core', 'core'], glow: 0.62,
       path: (s, u) => point(u, 0.9 + (1 - s) * trailLength(u)),
@@ -64,7 +64,7 @@ function volley(fx: Brush, calm: boolean) {
       taper: s => Math.min(0.16 + s * 8, (1 - s) * 1.15),
     });
     for (const side of [-1, 1]) {
-      const reach = p.sparkle * (0.7 + 0.45 * fx.rand.range(0, 1)) * (calm ? 0.42 : 1);
+      const reach = p.sparkle! * (0.7 + 0.45 * fx.rand.range(0, 1)) * (calm ? 0.42 : 1);
       const lift = 0.24 + fx.rand.range(0, 1) * 0.74;
       fx.ribbon({ segments: 4,
         name: 'splinters', at: at + flight, dur: 0.22, color: ['accent', 'core', 'primary'], glow: 0.65,
@@ -76,8 +76,8 @@ function volley(fx: Brush, calm: boolean) {
       });
     }
   }
-  fx.sound('hit', { at: 0.39 / p.speed });
-  fx.sound('hit', { at: 0.39 / p.speed + p.stagger * 0.75 });
+  fx.sound('hit', { at: 0.39 / p.speed! });
+  fx.sound('hit', { at: 0.39 / p.speed! + p.stagger! * 0.75 });
 }
 
 export default defineEffect({

@@ -41,28 +41,28 @@ export default defineEffect({
 function draw(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
     const p = fx.p;
     const k = Math.sqrt(fx.intensity);
-    const wick = p.match >= 0.5;
+    const wick = p.match! >= 0.5;
     const dur = 2.1;
     const root = wick ? 0.125 : 0.16;
     const heat = (u: number) => {
-      const v = Math.min(1, u / p.rewind);
+      const v = Math.min(1, u / p.rewind!);
       return 1 - v*v*(3-2*v);
     };
     const close = keys([0, 1], [0.81, 1], [0.88, 0.84], [0.96, 0], [1, 0]);
     const wood = (index: number) => fx.shape(rewindWood, {
       name: 'wood', size: (u: number) => 1.5*k*close(u), dur, color: 'primary', color2: 'secondary', color3: 'accent', glow: 0,
-      p: { index, heat, span: p.span, thickness: p.thickness, match: wick ? 1 : 0 },
+      p: { index, heat, span: p.span!, thickness: p.thickness!, match: wick ? 1 : 0 },
     });
     if (!wick) { wood(0); wood(1); }
-    const box = Math.max(1.65, root + p.height*1.26);
+    const box = Math.max(1.65, root + p.height!*1.26);
     const fire = (inside: boolean) => fx.shape(rewindFlame, {
-      name: inside ? 'heart' : 'flames', size: box*k, dur: dur*p.rewind,
+      name: inside ? 'heart' : 'flames', size: box*k, dur: dur*p.rewind!,
       color: inside ? 'core' : 'primary', color2: inside ? 'accent' : 'secondary',
       color3: inside ? 'primary' : 'accent', glow: inside ? 0.36 : 0.12,
       p: {
-        heat: u => heat(u*p.rewind), root: root/box, wick: wick ? 1 : 0,
-        height: p.height*(inside ? 0.54 : 1)/box, width: p.spread*(inside ? 0.65 : 1)/box,
-        phase: u => 1.8-(calm ? 3 : 14)*u, sway: p.flicker*(calm ? 0.24 : 1),
+        heat: u => heat(u*p.rewind!), root: root/box, wick: wick ? 1 : 0,
+        height: p.height!*(inside ? 0.54 : 1)/box, width: p.spread!*(inside ? 0.65 : 1)/box,
+        phase: u => 1.8-(calm ? 3 : 14)*u, sway: p.flicker!*(calm ? 0.24 : 1),
       },
     });
     fire(false);
@@ -70,16 +70,16 @@ function draw(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], ca
     if (wick) wood(0);
     else { wood(2); wood(3); }
     // Small arcs run from the drifting tips back into the seat of the flame.
-    const n = Math.round(p.count*fx.intensity*(calm ? 0.24 : 1));
+    const n = Math.round(p.count!*fx.intensity*(calm ? 0.24 : 1));
     for (let i=0; i<n; i++) {
       const s = (i+0.5)/n;
       const side = i%2 ? 1 : -1;
-      const reach = (1-s*0.58) * p.spread * (wick ? 0.52 : 1);
+      const reach = (1-s*0.58) * p.spread! * (wick ? 0.52 : 1);
       const x = side * reach * (0.48+0.78*fx.rand.range(0, 1));
-      const y = (1-s*0.64) * p.height * (0.58+0.55*fx.rand.range(0, 1));
+      const y = (1-s*0.64) * p.height! * (0.58+0.55*fx.rand.range(0, 1));
       const curl = (fx.rand.range(0, 1)-0.5)*0.48;
       fx.ribbon({
-        name: 'cinders', at: dur*p.rewind*0.63*s, dur: dur*p.rewind*0.35,
+        name: 'cinders', at: dur*p.rewind!*0.63*s, dur: dur*p.rewind!*0.35,
         color: ['secondary', 'primary', 'accent', 'core'], glow: 0.68,
         path: a => [k*(x*(1-a*0.88)+curl*Math.sin(a*3.14)), k*(root+y*(1-a))],
         head: u => u*u, tail: u => Math.max(0,u*u-0.12),

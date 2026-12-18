@@ -4,7 +4,7 @@ import { brushPass } from '../../shapes/brush-pass.ts';
 const duration = 2.4;
 
 function draw(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { count, length, width, spacing, bend, grain, tempo } = fx.p;
+  const { count, length, width, spacing, bend, grain, tempo } = fx.p as Record<'count' | 'length' | 'width' | 'spacing' | 'bend' | 'grain' | 'tempo', number>;
   const rows = Math.round(count);
   const k = Math.sqrt(fx.intensity);
   const beat = tempo / rows;

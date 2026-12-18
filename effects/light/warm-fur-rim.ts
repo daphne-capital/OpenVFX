@@ -53,6 +53,6 @@ export default defineEffect({
       name: 'rim', size, color: 'gold', color2: 'primary', color3: 'core', glow: 0.14, close,
       p: { ...common, pass: 1 },
     });
-    fx.sound('chime', { gain: 0.17 });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], {});
   },
 });

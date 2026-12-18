@@ -16,9 +16,9 @@ function pen(s: number): Vec2 {
   const u = s * (writing.length - 1);
   const i = Math.min(writing.length - 2, Math.floor(u));
   const t = u - i;
-  const a = writing[Math.max(0, i - 1)], b = writing[i], c = writing[i + 1];
-  const d = writing[Math.min(i + 2, writing.length - 1)];
-  function axis(j: number) {
+  const a = writing[Math.max(0, i - 1)]!, b = writing[i]!, c = writing[i + 1]!;
+  const d = writing[Math.min(i + 2, writing.length - 1)]!;
+  function axis(j: 0 | 1) {
     const v = c[j] - b[j], m = (c[j] - a[j]) / 2, n = (d[j] - b[j]) / 2;
     return b[j] + t * (m + t * (3 * v - 2 * m - n + t * (m + n - 2 * v)));
   }
@@ -27,7 +27,7 @@ function pen(s: number): Vec2 {
 
 const duration = 2.4;
 function draw(fx: Fx, calm: boolean) {
-  const { length, slope, width, depth, dust, drawTime, script, bloom } = fx.p;
+  const { length, slope, width, depth, dust, drawTime, script, bloom } = fx.p as Record<'length' | 'slope' | 'width' | 'depth' | 'dust' | 'drawTime' | 'script' | 'bloom', number>;
   const k = Math.sqrt(fx.intensity), span = length * k / 2;
   const flat = fx.look.solid > 0, cursive = script >= 0.5;
   const phase = fx.rand.angle();

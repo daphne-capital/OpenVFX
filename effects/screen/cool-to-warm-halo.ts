@@ -51,7 +51,7 @@ export default defineEffect({
 
 function composeWash(calm: boolean): Parameters<typeof defineEffect>[0]['build'] {
   return (fx) => {
-    const { strength, thaw, radius, width, radiance, bloom } = fx.p;
+    const { strength, thaw, radius, width, radiance, bloom } = fx.p as Record<'strength' | 'thaw' | 'radius' | 'width' | 'radiance' | 'bloom', number>;
     const k = Math.sqrt(fx.intensity) * (calm ? 0.38 : 1);
     const warmth = (u: number) => smooth(thaw, 0.72, u);
     const reach = (u: number) => radius * (calm ? 0.86 : 0.38 + 0.62 * smooth(thaw * 0.55, 0.78, u));
@@ -66,13 +66,13 @@ function composeWash(calm: boolean): Parameters<typeof defineEffect>[0]['build']
     });
     fx.post(thawHeart, {
       name: 'bloom', dur: 2.4, color: fx.recoloured('bloom') ? 'accent' : 'gold', color2: 'core',
-      alpha: u => Math.min(0.65, bloom * k) * light(u) * smooth(thaw * 0.8, 0.55, u), glow: 0.42,
+      alpha: u => Math.min(0.65, bloom * k) * light(u) * smooth(thaw * 0.8, 0.55, u),
       p: { radius: u => reach(u) * 1.2 },
     });
     fx.post(thawHalo, {
       name: 'halo', dur: 2.4, color: flat && !fx.recoloured('halo') ? 'accent' : 'primary',
       color2: fx.recoloured('halo') ? 'accent' : 'gold', color3: 'core',
-      alpha: u => Math.min(1, radiance * k) * light(u), glow: 0.32,
+      alpha: u => Math.min(1, radiance * k) * light(u),
       p: { radius: reach, warmth, width },
     });
     fx.sound('shield', { at: thaw * 2.4, volume: 0.32, pitch: 1.2 });

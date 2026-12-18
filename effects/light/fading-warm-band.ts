@@ -97,6 +97,6 @@ export default defineEffect({
         alpha: flat ? finish : u => 0.86 * end(u),
       });
     }
-    fx.sound('chime', { volume: 0.23, pitch: 0.8 });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], { volume: 0.23, pitch: 0.8 });
   },
 });

@@ -3,7 +3,7 @@ import type { Fx } from '../../core/types.ts';
 import { swayingLeaf } from '../../shapes/swaying-paper-stack.ts';
 
 function sway(fx: Fx, calm: boolean) {
-  const { count, height, breadth, swing, curl, lag, shadow, fold } = fx.p;
+  const { count, height, breadth, swing, curl, lag, shadow, fold } = fx.p as Record<'count' | 'height' | 'breadth' | 'swing' | 'curl' | 'lag' | 'shadow' | 'fold', number>;
   const n = Math.round(count);
   const stackHeight = height*Math.min(1, (n-1)/5);
   const k = Math.sqrt(fx.intensity);

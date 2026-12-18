@@ -10,9 +10,9 @@ const smooth = (t: number) => {
 
 function roll(fx: Fx, calm: boolean) {
   const p = fx.p;
-  const n = Math.round(p.count);
-  const radius = p.radius * Math.sqrt(fx.intensity);
-  const dy = 1.7 * p.stagger;
+  const n = Math.round(p.count!);
+  const radius = p.radius! * Math.sqrt(fx.intensity);
+  const dy = 1.7 * p.stagger!;
   // Keep neighbouring centres a diameter apart as the two ranks become one line.
   const dx = Math.sqrt(4.04 - dy * dy);
   const half = (n - 1) / 2;
@@ -23,14 +23,14 @@ function roll(fx: Fx, calm: boolean) {
     const lane = i % 2 ? 1 : -1;
     const distance = index / half;
     const start = 0.008 + Math.abs(distance) * 0.039;
-    const contact = p.rollTime * (0.72 + 0.28 * Math.abs(distance));
+    const contact = p.rollTime! * (0.72 + 0.28 * Math.abs(distance));
     const angle = fx.rand.range(-3.14, 3.14);
-    const run = (calm ? 0.14 : 1) * p.travel * radius * distance;
+    const run = (calm ? 0.14 : 1) * p.travel! * radius * distance;
     const remaining = (u: number) => {
       const t = (u - start) / (contact - start);
       if (t < 1) return 1 - Math.max(0, t) * (1.48 - 0.48 * Math.max(0, t));
       const s = (t - 1) * 5;
-      return p.recoil * Math.abs(Math.sin(3.14 * s)) * Math.exp(-2.9 * s);
+      return p.recoil! * Math.abs(Math.sin(3.14 * s)) * Math.exp(-2.9 * s);
     };
     const pos = (u: number): [number, number] => [radius * dx * index + run * remaining(u), radius * lane * dy / 2];
     const size = (u: number) => radius * 1.14 * smooth((u - start) / 0.069) * (1 - smooth((u - 0.72 - start * 0.55) / 0.19));
@@ -57,15 +57,15 @@ function roll(fx: Fx, calm: boolean) {
     fx.shape(rollingBead, {
       name: 'beads', dur: duration, pos, size, color: coloured ? 'primary' : 'gold',
       color2: coloured ? 'secondary' : 'bad', color3: coloured ? 'accent' : 'gold', glow: 0,
-      p: { layer: 1, turn, bore: p.hole, glass: flat ? 0 : p.glass },
+      p: { layer: 1, turn, bore: p.hole!, glass: flat ? 0 : p.glass! },
     });
     fx.shape(rollingBead, {
       name: 'reflections', dur: duration, pos, size, color: fx.recoloured('reflections') ? 'core' : 'light', glow: 0.18,
-      p: { layer: 2, shine: p.shine },
+      p: { layer: 2, shine: p.shine! },
     });
   }
-  fx.sound('pop', { at: duration * p.rollTime * 0.8, pitch: 1.35, volume: 0.34 });
-  fx.sound('pop', { at: duration * p.rollTime, pitch: 1.7, volume: 0.26 });
+  fx.sound('pop', { at: duration * p.rollTime! * 0.8, pitch: 1.35, volume: 0.34 });
+  fx.sound('pop', { at: duration * p.rollTime!, pitch: 1.7, volume: 0.26 });
 }
 
 export default defineEffect({

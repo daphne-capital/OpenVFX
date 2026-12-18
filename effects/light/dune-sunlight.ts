@@ -53,13 +53,13 @@ export default defineEffect({
 
 function draw(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: number) {
     const p = fx.p;
-    const size = p.width * Math.sqrt(fx.intensity);
+    const size = p.width! * Math.sqrt(fx.intensity);
     const flat = fx.look.solid > 0 ? 1 : 0;
     const close = { size: keys([0, 1], [0.22, 0.84], [0.63, 0.14], [0.8, 0]) };
-    const sun = { radius: p.radius, reach: p.reach, spread: p.spread, flat, calm };
+    const sun = { radius: p.radius!, reach: p.reach!, spread: p.spread!, flat, calm };
     const sand = {
-      height: p.height, ripples: p.ripples, count: p.count, sparkle: p.sparkle,
-      cycles: calm ? 1 : Math.round(p.cycles), calm, flat,
+      height: p.height!, ripples: p.ripples!, count: p.count!, sparkle: p.sparkle!,
+      cycles: calm ? 1 : Math.round(p.cycles!), calm, flat,
     };
     fx.shape(duneSun, {
       name: 'rays', dur: 4, size, color: 'accent', color2: 'gold', glow: 0.42,
@@ -77,5 +77,5 @@ function draw(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], ca
       name: 'glints', dur: 4, size, color: 'primary', color2: fx.recoloured('glints') ? 'core' : 'light', glow: 0.62,
       p: { ...sand, layer: 1 }, close,
     });
-    fx.sound('chime', { gain: 0.14 });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], {});
 }

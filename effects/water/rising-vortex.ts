@@ -5,7 +5,9 @@ type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 const duration = 2.4;
 
 function spout(fx: Builder, calm: boolean) {
-  const { radius, height, turns, speed, sway, fullness, foam, power, spray } = fx.p;
+  const { radius, height, turns, speed, sway, fullness, foam, power, spray } = fx.p as Record<
+    'radius' | 'height' | 'turns' | 'speed' | 'sway' | 'fullness' | 'foam' | 'power' | 'spray', number
+  >;
   const k = Math.sqrt(fx.intensity);
   const size = 2 * k;
   const end = keys([0, 0], [0.08, 0.65], [0.19, 1], [0.76, 1], [0.87, 0.88], [0.96, 0]);

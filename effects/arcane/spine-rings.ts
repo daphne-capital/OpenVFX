@@ -5,14 +5,14 @@ type Builder = Parameters<typeof defineEffect>[0]['build'];
 
 function illuminate(fx: Parameters<Builder>[0], calm: boolean) {
   const p = fx.p;
-  const size = p.length * Math.sqrt(fx.intensity);
-  const beats = calm ? 1 : Math.round(p.beats);
+  const size = p.length! * Math.sqrt(fx.intensity);
+  const beats = calm ? 1 : Math.round(p.beats!);
   const start = fx.rand.range(0, 0.32);
   const clock = (u: number) => start + u * beats;
   const motion = calm ? 0.16 : 1;
   const close = { size: keys([0, 1], [0.22, 0.92], [0.68, 0.18], [0.84, 0]) };
   const hoops = {
-    count: Math.round(p.count), radius: p.radius, depth: p.depth, width: p.width, motion, clock,
+    count: Math.round(p.count!), radius: p.radius!, depth: p.depth!, width: p.width!, motion, clock,
   };
   fx.shape(spineHoops, {
     name: 'rings', size, dur: 3, close, color: 'secondary', color2: 'accent', color3: 'primary',
@@ -20,11 +20,11 @@ function illuminate(fx: Parameters<Builder>[0], calm: boolean) {
   });
   fx.shape(spineBlade, {
     name: 'blade', size, dur: 3, close, color: 'secondary', color2: 'primary', color3: 'accent',
-    p: { breadth: p.breadth }, glow: 0,
+    p: { breadth: p.breadth! }, glow: 0,
   });
   fx.shape(spineChannel, {
     name: 'spine', size, dur: 3, close, color: 'primary', color2: 'accent', color3: 'core', glow: 0.3,
-    p: { breadth: p.breadth, width: p.channel, motion, clock },
+    p: { breadth: p.breadth!, width: p.channel!, motion, clock },
   });
   fx.shape(spineHoops, {
     name: 'rings', size, dur: 3, close, color: 'primary', color2: 'accent', color3: 'core',

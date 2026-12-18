@@ -4,7 +4,7 @@ import { ring } from '../../shapes/basic.ts';
 import { divingSnake } from '../../shapes/diving-snake.ts';
 
 function slide(fx: Fx, calm: boolean) {
-  const p = fx.p;
+  const p = fx.p as Record<'entry' | 'radius' | 'bend' | 'girth' | 'waves' | 'bands' | 'grain' | 'drops', number>;
   const k = Math.sqrt(fx.intensity);
   const entry = p.entry;
   const dive = 1.68;

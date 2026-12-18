@@ -12,39 +12,39 @@ function draw(fx: Fx, calm: boolean) {
   const close = { size: keys([0, 1], [0.3, 0.86], [0.78, 0], [1, 0]) };
   const flat = fx.look.solid > 0;
   fx.shape(breathingVeil, {
-    name: 'mist', size: u => k * p.haze * (0.86 + 0.14 * breath(u)),
+    name: 'mist', size: u => k * p.haze! * (0.86 + 0.14 * breath(u)),
     color: 'primary', color2: 'secondary', color3: 'accent',
-    alpha: u => (flat ? 0.58 : 0.23) + p.pulse * breath(u) * (flat ? 0.36 : 0.5),
+    alpha: u => (flat ? 0.58 : 0.23) + p.pulse! * breath(u) * (flat ? 0.36 : 0.5),
     glow: 0.55, p: { breath, drift, silver: silver('mist') }, close,
   });
   // The tall central plume is flanked by two staggered pairs of shorter feathers.
-  const n = Math.round(p.count);
+  const n = Math.round(p.count!);
   for (let i = 0; i < n; i++) {
     const side = i % 2 ? -1 : 1;
     const rank = Math.ceil(i / 2);
     const offset = rank * side;
     const phase = fx.rand.range(0, tau);
     const sway = (u: number) => strength * Math.sin(tau * u + phase);
-    const height = k * p.length * (1 - 0.135 * rank);
+    const height = k * p.length! * (1 - 0.135 * rank);
     fx.shape(silverPlume, {
       name: 'feathers',
-      pos: u => [k * (p.spread * offset * (0.94 + 0.1 * breath(u)) + 0.045 * sway(u)),
-        k * (0.14 - 0.16 * rank + p.bob * (breath(u) - 0.5 + 0.25 * sway(u)))],
+      pos: u => [k * (p.spread! * offset * (0.94 + 0.1 * breath(u)) + 0.045 * sway(u)),
+        k * (0.14 - 0.16 * rank + p.bob! * (breath(u) - 0.5 + 0.25 * sway(u)))],
       size: u => height * (0.95 + 0.08 * breath(u)),
-      rot: u => -offset * p.fan + 0.1 * sway(u) - (i ? 0 : 0.14),
+      rot: u => -offset * p.fan! + 0.1 * sway(u) - (i ? 0 : 0.14),
       color: 'primary', color2: 'secondary', color3: 'core',
-      p: { width: p.width, bend: -side * 0.17, breath, silver: silver('feathers') },
+      p: { width: p.width!, bend: -side * 0.17, breath, silver: silver('feathers') },
       glow: 0.04, close,
     });
   }
   fx.sprites({
-    name: 'glints', sprite: 'flare', rate: p.glints * fx.intensity, life: [0.58, 1],
-    from: { shape: 'disc', r: k * p.haze * 0.55 }, gravity: calm ? -0.04 : -0.32,
+    name: 'glints', sprite: 'flare', rate: p.glints! * fx.intensity, life: [0.58, 1],
+    from: { shape: 'disc', r: k * p.haze! * 0.55 }, gravity: calm ? -0.04 : -0.32,
     size: [0.055 * k, 0.11 * k], sizeOver: keys([0, 0], [0.42, 1], [1, 0]),
     color: ['accent', 'core', 'primary'], glow: 0.85,
     close: { size: keys([0, 1], [0.32, 0], [1, 0]) },
   });
-  fx.sound('hum', { loop: true, gain: 0.12 });
+  fx.sound('hum' as Parameters<typeof fx.sound>[0], { loop: true });
 }
 
 export default defineEffect({

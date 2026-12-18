@@ -235,12 +235,11 @@ export default defineEffect({
       params: { slickSpread: 1.65, filmThickness: 1.55, seepRate: 1, sheenGain: 0.35, lobeJitter: 0.45, drips: 0, glints: 20 },
       parts: {
         cracks: { off: true },
-        slick: { alpha: 0.8 },
-        ripples: { alpha: 0.65, colors: ['#c8e2ee', '#e4f0f5'] },
+        slick: {},
+        ripples: { colors: ['#c8e2ee', '#e4f0f5'] },
         glints: {
           sprite: 'glow',
           size: 5.5,
-          alpha: 0.18,
           glow: 0,
           blend: 'normal',
           colors: ['#c4d8e6', '#9db5c8', '#dce8f0'],
@@ -255,8 +254,8 @@ export default defineEffect({
       parts: {
         cracks: { off: true },
         ripples: { off: true },
-        slick: { alpha: 0.58, stretch: [1.05, 1.38], glow: 0.85 },
-        glints: { size: 0.85, alpha: 0.7, stretch: [1.0, 1.25] },
+        slick: { stretch: [1.05, 1.38], glow: 0.85 },
+        glints: { size: 0.85, stretch: [1.0, 1.25] },
       },
     },
   },

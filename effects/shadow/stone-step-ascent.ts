@@ -2,7 +2,7 @@ import { defineEffect, keys } from '../../core/index.ts';
 import { ascentSky, ascentStone, ascentWalker } from '../../shapes/stone-step-ascent.ts';
 
 function climb(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { count, rise, depth, wear, height, scarf, sun, steps } = fx.p;
+  const { count, rise, depth, wear, height, scarf, sun, steps } = fx.p as Record<'count' | 'rise' | 'depth' | 'wear' | 'height' | 'scarf' | 'sun' | 'steps', number>;
   const people = Math.round(count);
   const size = 3 * Math.sqrt(fx.intensity);
   const dur = 3.6;

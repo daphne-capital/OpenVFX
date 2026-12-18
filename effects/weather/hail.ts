@@ -607,7 +607,7 @@ export default defineEffect({
     duskSparkles: {
       about: 'Glittering icy blue and warm sunset-amber sparkles drifting down at dusk with soft twilight haze.',
       colors: ['#6ed4ff', '#8e5ce0', '#ff9b5e'],
-      shapes: { disc: 'star', mote: 'star', shard: 'star' },
+      shapes: { mote: 'star', shard: 'star' },
       params: { density: 1.85, stoneSize: 1.28, bounce: 0.38, fallSpeed: 0.6, chips: 3, mist: 0.6 },
       speed: 0.55,
       glow: 1.4,

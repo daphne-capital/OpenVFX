@@ -8,16 +8,16 @@ const clamp = (v: number): number => Math.max(0, Math.min(1, v));
 function roll(fx: Fx, calm: boolean) {
   const p = fx.p;
   const k = Math.sqrt(fx.intensity);
-  const radius = p.caseSize * k;
-  const run = p.travel * k;
-  const count = calm ? 2 : Math.max(1, Math.round(p.count * k));
-  const lag = calm ? 0.025 : p.persistence;
+  const radius = p.caseSize! * k;
+  const run = p.travel! * k;
+  const count = calm ? 2 : Math.max(1, Math.round(p.count! * k));
+  const lag = calm ? 0.025 : p.persistence!;
   const phase = fx.rand.next() * Math.PI * 2;
   const travelTime = 0.76;
   const progress = (u: number) => clamp(u / travelTime);
   const x = (u: number) => run * (calm ? 0.12 : (ease.out(progress(u)) + progress(u) - 1) * 0.5);
   const y = (u: number) => calm ? 0 : radius * 0.044 * Math.sin(phase + 14 * u) * (1 - progress(u));
-  const lean = (u: number) => -p.tilt * (calm ? 0.45 : 0.25 + 0.75 * Math.sin(Math.PI * progress(u)));
+  const lean = (u: number) => -p.tilt! * (calm ? 0.45 : 0.25 + 0.75 * Math.sin(Math.PI * progress(u)));
   const open = (u: number) => ease.out(clamp(u / 0.12)) * ease.smooth(clamp((0.96 - u) / 0.21));
 
   // Each speed line spans two samples of the same wheel path, never extending beyond the launch point.
@@ -30,7 +30,7 @@ function roll(fx: Fx, calm: boolean) {
         const t = u * travelTime - (1 - s) * length;
         return [calm ? x(t) - radius * (1 - s) * 1.72 : x(t), y(t) + lane * radius];
       },
-      width: u => radius * p.streakWidth * open(u * travelTime) * (calm ? 0.6 : 1) * (1 - u ** 4),
+      width: u => radius * p.streakWidth! * open(u * travelTime) * (calm ? 0.6 : 1) * (1 - u ** 4),
       taper: s => Math.sin(Math.PI * s) ** 0.55,
       color: ['secondary', i === 1 ? 'accent' : 'primary', 'core'], glow: 0.32,
     });
@@ -50,7 +50,7 @@ function roll(fx: Fx, calm: boolean) {
       alpha: fx.look.solid > 0 ? 1 : strength,
       color: i === 0 ? 'primary' : 'secondary', color2: i === 0 ? 'secondary' : 'primary', color3: 'accent',
       glow: i === 0 ? 0.04 : 0.22,
-      p: { rim: i === 0 ? 1 : 0.21 - 0.088 * fraction, handle: p.handle },
+      p: { rim: i === 0 ? 1 : 0.21 - 0.088 * fraction, handle: p.handle! },
     });
   }
   fx.sound('whoosh');

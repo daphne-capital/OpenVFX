@@ -5,7 +5,7 @@ const period = 4;
 const tau = Math.PI * 2;
 
 function spin(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { radius, spread, count, grain, bloom, order, turns } = fx.p;
+  const { radius, spread, count, grain, bloom, order, turns } = fx.p as Record<'radius' | 'spread' | 'count' | 'grain' | 'bloom' | 'order' | 'turns', number>;
   const k = Math.sqrt(fx.intensity);
   const frame = radius + spread * 1.45 + grain * 3;
   const flat = fx.look.solid > 0;
@@ -31,7 +31,7 @@ function spin(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], ca
     p: { ...belt, turn: (u) => turn(u) + 0.38, count: Math.round(count * 0.31), spread: spread * (0.82 + 0.32 * order) / frame,
       grain: (1.38 + order * 0.55) * grain / frame, order, bloom: flat ? 0 : bloom },
   });
-  fx.sound('hum', { loop: true });
+  fx.sound('hum' as Parameters<typeof fx.sound>[0], { loop: true });
 }
 
 export default defineEffect({

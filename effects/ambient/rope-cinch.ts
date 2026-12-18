@@ -48,8 +48,8 @@ export default defineEffect({
 });
 
 function drawCinch(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { radius, slack, draw, height, thickness, lay } = fx.p;
-  const turns = Math.round(fx.p.turns);
+  const { radius, slack, draw, height, thickness, lay } = fx.p as Record<'radius' | 'slack' | 'draw' | 'height' | 'thickness' | 'lay', number>;
+  const turns = Math.round(fx.p.turns!);
   const k = Math.sqrt(fx.intensity);
   const finish = 0.085 + draw;
   // Keep the lowest hanging turn on the timber even with a short stake.
@@ -78,7 +78,7 @@ function drawCinch(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0
   });
   coil(2);
   coil(1);
-  fx.sound('whoosh', { at: 1.6*(finish-0.2), gain: 0.28 });
-  fx.sound('hit', { at: 1.6*finish, gain: 0.32 });
+  fx.sound('whoosh', { at: 1.6*(finish-0.2) });
+  fx.sound('hit', { at: 1.6*finish });
   fx.signal('taut', 1.6*finish);
 }

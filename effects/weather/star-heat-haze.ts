@@ -51,26 +51,26 @@ export default defineEffect({
 
 function sky(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
   const p = fx.p;
-  const size = p.radius * Math.sqrt(fx.intensity);
+  const size = p.radius! * Math.sqrt(fx.intensity);
   const phase = (u: number) => calm ? 0.85 + 0.22*Math.sin(u*2*Math.PI) : 2*Math.PI*u;
-  const air = { phase, depth: p.depth, ripple: p.ripple, travel: p.travel * (calm ? 0.4 : 1) };
-  const star = { ...air, bend: calm ? 0 : p.bend };
+  const air = { phase, depth: p.depth!, ripple: p.ripple!, travel: p.travel! * (calm ? 0.4 : 1) };
+  const star = { ...air, bend: calm ? 0 : p.bend! };
   const settle = (u: number) => Math.max(0, 1 - u / 0.78) ** 1.35;
   // Retire the quads after the light has died, without pulling the stars out of place.
   const retire = (u: number) => Math.max(0, Math.min(1, (0.88 - u) / 0.12));
   const close = { size: retire, p: { brilliance: settle } };
-  const point = p.size * (fx.look.solid > 0 ? 1.35 : 1);
+  const point = p.size! * (fx.look.solid > 0 ? 1.35 : 1);
   fx.shape(refractedStars, {
     name: 'stars', dur: 6, size, color: 'secondary', color2: 'primary', color3: 'accent', glow: 0.36,
-    p: { ...star, cells: p.count, radius: 0.029*point, brilliance: 1 }, close,
+    p: { ...star, cells: p.count!, radius: 0.029*point, brilliance: 1 }, close,
   });
   fx.shape(refractedStars, {
     name: 'starlight', dur: 6, size, color: 'accent', color2: 'primary', color3: 'core', glow: 0.64,
-    p: { ...star, cells: p.count*0.52, radius: 0.064*point, brilliance: 1 }, close,
+    p: { ...star, cells: p.count!*0.52, radius: 0.064*point, brilliance: 1 }, close,
   });
   fx.shape(nightThermals, {
     name: 'haze', dur: 6, size, color: 'primary', color2: 'secondary', color3: 'accent', glow: 0.08,
     p: { ...air, strength: 1 }, close: { size: retire, p: { strength: settle } },
   });
-  fx.sound('wind', { loop: true, volume: 0.14 });
+  fx.sound('wind' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.14 });
 }

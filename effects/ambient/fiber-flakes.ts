@@ -75,7 +75,7 @@ function drift(fx: Fx<Controls>, calm: boolean) {
     step(tufts, dt, t, rng, io) {
       const floor = io.floor;
       for (let i = 0; i < tufts.length; i++) {
-        const f = tufts[i];
+        const f = tufts[i]!;
         f.age += dt;
         f.phase += dt * f.turn;
         const drag = f.drag + 1.4 * Math.cos(f.phase) ** 2;
@@ -98,7 +98,7 @@ function drift(fx: Fx<Controls>, calm: boolean) {
     draw(tufts, pen, t, io) {
       const n = Math.round(tufts.length * io.density);
       for (let i = 0; i < n; i++) {
-        const f = tufts[i];
+        const f = tufts[i]!;
         const settle = clamp01(f.rest * 6);
         const edge = clamp01((half - Math.abs(f.x)) * 3) * clamp01((top + 0.3 - f.y) * 3);
         const radius = f.radius * edge * clamp01(f.age * 4) * clamp01((0.82 - f.rest) * 2.4)

@@ -36,7 +36,7 @@ function unlock(fx: Fx<Controls>, calm: boolean) {
     color: fx.recoloured('glints') ? 'core' : 'light', color2: 'accent', glow: 0.46,
     p: { radius: front, turn, rays: Math.round(glints), flare: u => 0.0001 + flare * scale / box * sparkle(u) },
   });
-  fx.sound('chime', { at: 0.08, pitch: 0.86, volume: 0.6 });
+  fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: 0.08, pitch: 0.86, volume: 0.6 });
 }
 
 export default defineEffect({

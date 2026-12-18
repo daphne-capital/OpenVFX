@@ -7,7 +7,7 @@ const clamp = (x: number) => Math.max(0, Math.min(1, x));
 const smooth = (x: number) => clamp(x) ** 2 * (3 - 2 * clamp(x));
 
 function draw(fx: Parameters<Builder>[0], calm: boolean) {
-  const { span, rise, ramp, pencil, weight, hatches, scratch, drawTime } = fx.p;
+  const { span, rise, ramp, pencil, weight, hatches, scratch, drawTime } = fx.p as Record<'span' | 'rise' | 'ramp' | 'pencil' | 'weight' | 'hatches' | 'scratch' | 'drawTime', number>;
   const k = Math.sqrt(fx.intensity);
   const phase = fx.rand.range(0, 1) * 6.28;
   const end = drawTime / duration;
@@ -88,8 +88,8 @@ function draw(fx: Parameters<Builder>[0], calm: boolean) {
   facet(1.015, 1.126, 0.186, 0, 'core');
   facet(1.052, 1.076, 0.188, 0, 'secondary');
   facet(1.126, 1.216, 0.177, 0, 'accent');
-  fx.sound('click');
-  fx.sound('click', { at: drawTime });
+  fx.sound('click' as Parameters<typeof fx.sound>[0]);
+  fx.sound('click' as Parameters<typeof fx.sound>[0], { at: drawTime });
 }
 
 export default defineEffect({

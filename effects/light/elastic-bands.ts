@@ -3,7 +3,7 @@ import { defineEffect } from '../../core/index.ts';
 const duration = 1.2;
 
 function draw(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { span, width, spacing, bow, pull, flecks, grain, bands } = fx.p;
+  const { span, width, spacing, bow, pull, flecks, grain, bands } = fx.p as Record<'span' | 'width' | 'spacing' | 'bow' | 'pull' | 'flecks' | 'grain' | 'bands', number>;
   const scale = Math.sqrt(fx.intensity);
   const flat = fx.look.solid > 0;
   const count = Math.round(bands);

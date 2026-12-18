@@ -7,7 +7,7 @@ function smooth(x: number) {
 }
 
 function rinse(fx: Fx, calm: boolean) {
-  const { radius, curl, washTime, stain, flow, bubbles } = fx.p;
+  const { radius, curl, washTime, stain, flow, bubbles } = fx.p as Record<'radius' | 'curl' | 'washTime' | 'stain' | 'flow' | 'bubbles', number>;
   const r = radius * Math.sqrt(fx.intensity);
   const phase = TAU * fx.rand.next();
   const spin = calm ? 0.14 : 1;

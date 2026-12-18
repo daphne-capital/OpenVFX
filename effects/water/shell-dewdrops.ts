@@ -2,7 +2,7 @@ import { defineEffect, keys } from '../../core/index.ts';
 import { dewLens, dewScallop, dewStar } from '../../shapes/shell-dewdrops.ts';
 
 // Centre, height and relative diameter of each pocket between the shell's flutes.
-const pockets = [
+const pockets: [number, number, number][] = [
   [-.35, .28, .97], [.25, .04, 1.12], [.26, .54, .74], [-.12, -.23, .66],
   [.63, .16, .59], [-.65, .02, .53], [-.12, .61, .51], [-.07, .22, .44],
   [.51, -.16, .43], [-.47, -.16, .38],

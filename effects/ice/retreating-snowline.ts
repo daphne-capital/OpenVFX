@@ -5,20 +5,20 @@ type Context = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function thaw(fx: Context, calm: boolean) {
   const p = fx.p;
-  const scale = p.radius * Math.sqrt(fx.intensity);
+  const scale = p.radius! * Math.sqrt(fx.intensity);
   const envelope = keys([0, 0], [0.09, 1], [0.81, 1], [0.97, 0]);
   const size = (u: number) => {
     const a = envelope(u);
     return scale * a*a*(3-2*a);
   };
   const level = (u: number) => {
-    const t = Math.max(0, Math.min(1, (u - 0.07) / p.thawTime));
+    const t = Math.max(0, Math.min(1, (u - 0.07) / p.thawTime!));
     const climb = t*t*(3-2*t);
-    return -0.57 + p.rise * (calm ? 0.24 + 0.5*climb : climb);
+    return -0.57 + p.rise! * (calm ? 0.24 + 0.5*climb : climb);
   };
   const profile = {
-    relief: p.relief, slope: p.slope, roughness: p.roughness, level,
-    count: Math.round(p.count), radius: p.glintSize, clock: (u: number) => u * (calm ? 0.42 : 2.7),
+    relief: p.relief!, slope: p.slope!, roughness: p.roughness!, level,
+    count: Math.round(p.count!), radius: p.glintSize!, clock: (u: number) => u * (calm ? 0.42 : 2.7),
   };
   fx.shape(snowSlope, {
     name: 'mountain', dur: 3, size, color: 'secondary', color2: 'accent', color3: 'primary',
@@ -34,9 +34,9 @@ function thaw(fx: Context, calm: boolean) {
   });
   fx.shape(snowSlope, {
     name: 'glints', dur: 3, size, color: 'core', color2: 'primary',
-    glow: 0.28, p: { ...profile, pass: 3, focus: p.focus },
+    glow: 0.28, p: { ...profile, pass: 3, focus: p.focus! },
   });
-  fx.sound('chime', { at: 0.31, gain: 0.22 });
+  fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: 0.31 });
 }
 
 export default defineEffect({

@@ -77,7 +77,7 @@ export default defineEffect({
     });
     const roots = [-0.135, 0.42, -0.52, 0.082, 0.594, -0.36];
     for (let i = 0; i < Math.round(count); i++) {
-      const x = roots[i];
+      const x = roots[i]!;
       const turn = i % 2 === 0 ? 1 : -1;
       const y = 0.19*x + 0.054*Math.sin(11*x) + 0.027*Math.sin(24*x+0.8) - 0.035;
       const at = 0.14 + spread * (0.23 + 0.89 * Math.abs(x));

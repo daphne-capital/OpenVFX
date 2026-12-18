@@ -3,7 +3,7 @@ import { roomBlinds } from '../../shapes/room-blinds.ts';
 import type { Fx } from '../../core/types.ts';
 
 function room(fx: Fx, calm: boolean) {
-  const { span, bars, width, tilt, travel, depth, shelves } = fx.p;
+  const { span, bars, width, tilt, travel, depth, shelves } = fx.p as Record<'span' | 'bars' | 'width' | 'tilt' | 'travel' | 'depth' | 'shelves', number>;
   const size = span * Math.sqrt(fx.intensity);
   const close = { size: ramp(1, 0, ease.outCubic) };
   const furniture = { size, close, glow: 0, dur: 6 };

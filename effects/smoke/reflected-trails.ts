@@ -47,7 +47,7 @@ function drift(fx: Fx<Controls>, reduced: boolean): void {
       },
     });
   }
-  fx.sound('wind', { loop: true, volume: 0.12 });
+  fx.sound('wind' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.12 });
 }
 
 export default defineEffect({

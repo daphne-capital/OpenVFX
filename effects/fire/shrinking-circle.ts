@@ -5,7 +5,7 @@ import { flameCollar } from '../../shapes/flame-collar.ts';
 const duration = 1.6;
 
 function burn(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { radius, count, height, width, curl, flicker, tension } = fx.p;
+  const { radius, count, height, width, curl, flicker, tension } = fx.p as Record<'radius' | 'count' | 'height' | 'width' | 'curl' | 'flicker' | 'tension', number>;
   const strength = Math.sqrt(fx.intensity);
   const span = radius * strength / 0.56;
   const shrink = (u: number) => span * Math.max(0, 1 - Math.pow(u, tension)) * (1 - u * 0.18);

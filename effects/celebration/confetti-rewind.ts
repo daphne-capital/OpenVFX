@@ -37,7 +37,7 @@ export default defineEffect({
 });
 
 function rewind(fx: Fx, calm: boolean) {
-  const { count, spread, height, size, curl, pull, bore } = fx.p;
+  const { count, spread, height, size, curl, pull, bore } = fx.p as Record<'count' | 'spread' | 'height' | 'size' | 'curl' | 'pull' | 'bore', number>;
   const colors = ['primary', 'accent', 'secondary'] as const;
   const reach = calm ? 0.56 : 1;
   const barrel = keys([0, 0.82], [0.08, 1], [0.79, 1], [0.85, calm ? 1 : 1.12], [0.9, 0.8], [1, 0]);
@@ -62,7 +62,7 @@ function rewind(fx: Fx, calm: boolean) {
         const h = height * reach * (j === 0 ? 0.9 : 0.67);
         fx.ribbon({
           name: 'streamers', dur: 1.18 + j * 0.07, segments: 42,
-          color: colors[j + 1],
+          color: colors[j + 1]!,
           path: (s, u) => {
             const a = s * 15 + j * 2 + u * (calm ? 0.4 : 2.4);
             const r = curl * reach * Math.sin(2.7 * s);
@@ -82,7 +82,7 @@ function rewind(fx: Fx, calm: boolean) {
         const turns = (calm ? 0.24 : 1.2 + fx.rand.next() * 1.6) * (i % 2 ? -1 : 1);
         fx.ribbon({
           name: 'confetti', dur: 0.9 + 0.39 * fx.rand.next(), segments: 3,
-          color: colors[i % 3],
+          color: colors[i % 3]!,
           path: (s, u) => {
             const t = 1 - Math.pow(u, pull);
             const spin = phase + turns * Math.PI * u;

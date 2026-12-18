@@ -2,7 +2,7 @@ import { defineEffect, ease, fall } from '../../core/index.ts';
 import { clayStampShard } from '../../shapes/clay-stamp-shard.ts';
 
 function fracture(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { radius, delay, scatter, spin, petals, chips, grit } = fx.p;
+  const { radius, delay, scatter, spin, petals, chips, grit } = fx.p as Record<'radius' | 'delay' | 'scatter' | 'spin' | 'petals' | 'chips' | 'grit', number>;
   const power = Math.sqrt(fx.intensity);
   const size = radius * power;
   const throwRatio = scatter * (calm ? 0.24 : 1);

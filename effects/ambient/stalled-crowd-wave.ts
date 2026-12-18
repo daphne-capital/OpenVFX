@@ -9,7 +9,7 @@ function smooth(t: number) {
 }
 
 function stands(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { seats, reach, widthBand, lift, pause, spacing, lamps, span } = fx.p;
+  const { seats, reach, widthBand, lift, pause, spacing, lamps, span } = fx.p as Record<'seats' | 'reach' | 'widthBand' | 'lift' | 'pause' | 'spacing' | 'lamps' | 'span', number>;
   const stop = 0.44;
   const sit = stop + pause;
   const front = (u: number) => {

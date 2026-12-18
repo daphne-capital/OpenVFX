@@ -7,7 +7,7 @@ const smooth = (v: number) => {
 };
 
 function pour(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { sheetWidth, reach, height, leafSize, recovery, count, poolSpread } = fx.p;
+  const { sheetWidth, reach, height, leafSize, recovery, count, poolSpread } = fx.p as Record<'sheetWidth' | 'reach' | 'height' | 'leafSize' | 'recovery' | 'count' | 'poolSpread', number>;
   const k = Math.sqrt(fx.intensity);
   const phase = Math.PI / 3;
   const plantLife = duration - 0.16;
@@ -38,7 +38,7 @@ function pour(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], ca
   });
   // The blades hinge at their own node. Each tip hangs below its shoulder until the water arrives.
   for (const [node, side, length, rise] of [[0.32, 1, 0.92, 0.26], [0.47, -1, 0.85, 0.36],
-    [0.68, 1, 0.77, 0.48], [0.82, -1, 0.67, 0.65], [0.98, 1, 0.48, 1.35]]) {
+    [0.68, 1, 0.77, 0.48], [0.82, -1, 0.67, 0.65], [0.98, 1, 0.48, 1.35]] as const) {
     const open = (u: number) => smooth((wet(u) - node * 0.28) / 0.72);
     const span = (u: number) => scale(u) * leafSize * length * (0.55 + 0.45 * open(u));
     const blade = (s: number, u: number): [number, number] => {
@@ -67,8 +67,8 @@ function pour(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], ca
   };
   for (const [i, color] of (['secondary', 'primary', 'core'] as const).entries()) {
     fx.ribbon({
-      name: 'stream', dur: 1.5, path: (s, u) => flow(s, u, [0, -0.05, -0.16][i]),
-      head: front, tail: back, width: u => sheetWidth * k * [1, 0.77, 0.23][i] * (1 - smooth((u - 0.83) / 0.17)),
+      name: 'stream', dur: 1.5, path: (s, u) => flow(s, u, [0, -0.05, -0.16][i]!),
+      head: front, tail: back, width: u => sheetWidth * k * [1, 0.77, 0.23][i]! * (1 - smooth((u - 0.83) / 0.17)),
       taper: s => (1 - 0.38 * s) * smooth(s * 8) + 0.42 * Math.pow(s, 9), color, glow: i === 2 ? 0.48 : 0.06,
     });
   }
@@ -89,7 +89,7 @@ function pour(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], ca
     life: [0.28, 0.5], size: fx.look.solid > 0 ? [0.042, 0.081] : [0.066, 0.125], sizeOver: fall(0.48),
     color: ['core', 'primary', 'secondary'], glow: 0.45,
   });
-  fx.sound('splash', { at: 0.36 });
+  fx.sound('splash' as Parameters<typeof fx.sound>[0], { at: 0.36 });
   fx.sound('heal', { at: 0.38 + recovery * 0.7 });
 }
 

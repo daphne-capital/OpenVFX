@@ -7,7 +7,9 @@ const clamp = (v: number) => Math.max(0, Math.min(1, v));
 const bell = (v: number) => Math.exp(-v * v);
 
 function flick(fx: Brush, calm: boolean) {
-  const { span, width, lift, ripples, speed, strands, spread, curl } = fx.p;
+  const { span, width, lift, ripples, speed, strands, spread, curl } = fx.p as Record<
+    'span' | 'width' | 'lift' | 'ripples' | 'speed' | 'strands' | 'spread' | 'curl', number
+  >;
   const k = Math.sqrt(fx.intensity);
   const flat = fx.look.solid > 0;
   const bands = Math.round(strands);

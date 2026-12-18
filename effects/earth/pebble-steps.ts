@@ -4,7 +4,7 @@ import { skippingPebbles, stairFlight } from '../../shapes/pebble-steps.ts';
 const duration = 2.8;
 
 function cascade(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { run, rise, depth, radius, jump, count, stagger, roundness } = fx.p;
+  const { run, rise, depth, radius, jump, count, stagger, roundness } = fx.p as Record<'run' | 'rise' | 'depth' | 'radius' | 'jump' | 'count' | 'stagger' | 'roundness', number>;
   const span = Math.max(2.6, run * 2.5 + depth * 0.5 + 0.25, rise * 2 + jump * 1.2 + radius * 2.4);
   const beat = 0.31;
   const start = 0.26;

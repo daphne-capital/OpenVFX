@@ -6,7 +6,7 @@ import { jumper } from '../../shapes/silk-jumper.ts';
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 
 function jump(fx: Fx, calm: boolean) {
-  const { distance, height, dots, bead, spiderSize, airtime, splash } = fx.p;
+  const { distance, height, dots, bead, spiderSize, airtime, splash } = fx.p as Record<'distance' | 'height' | 'dots' | 'bead' | 'spiderSize' | 'airtime' | 'splash', number>;
   const k = Math.sqrt(fx.intensity);
   const start = 0.19;
   const land = start + airtime;

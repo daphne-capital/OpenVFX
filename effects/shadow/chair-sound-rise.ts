@@ -12,7 +12,7 @@ function smooth(t: number) {
 }
 
 function cast(fx: Fx, calm: boolean) {
-  const { height, width, weight, lift, riseTime, count, reach, sway } = fx.p;
+  const { height, width, weight, lift, riseTime, count, reach, sway } = fx.p as Record<'height' | 'width' | 'weight' | 'lift' | 'riseTime' | 'count' | 'reach' | 'sway', number>;
   const k = Math.sqrt(fx.intensity);
   const pad = 1.18; // Match the transparent margin around the projected cutout.
   const lean = fx.rand.range(-0.045, 0.045);

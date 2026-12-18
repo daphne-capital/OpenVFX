@@ -3,7 +3,7 @@ import { defineEffect, keys } from '../../core/index.ts';
 type Builder = Parameters<typeof defineEffect>[0]['build'];
 
 function scatter(fx: Parameters<Builder>[0], travel: number) {
-  const { count, height, spread, size, interval, streak, grit } = fx.p;
+  const { count, height, spread, size, interval, streak, grit } = fx.p as Record<'count' | 'height' | 'spread' | 'size' | 'interval' | 'streak' | 'grit', number>;
   const lift = travel * height;
   const up = Math.PI / 2;
   const flat = fx.look.solid > 0;

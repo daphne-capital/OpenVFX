@@ -6,7 +6,7 @@ const duration = 1.35;
 type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function assemble(fx: Builder, calm: boolean) {
-  const { radius, pieces, travel, twist, seat, tooth, sparks, bore } = fx.p;
+  const { radius, pieces, travel, twist, seat, tooth, sparks, bore } = fx.p as Record<'radius' | 'pieces' | 'travel' | 'twist' | 'seat' | 'tooth' | 'sparks' | 'bore', number>;
   const clock = seat / duration;
   const move = calm ? 0.22 : 1;
   const close = (u: number) => Math.max(0, 1 - Math.pow(u / clock, 3));

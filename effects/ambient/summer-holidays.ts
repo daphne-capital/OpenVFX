@@ -128,7 +128,7 @@ export default defineEffect({
       parts: {
         van: { off: true },
         sheen: { offset: [0, 0.15], stretch: [0.95, 0.58], size: 1.3 },
-        motes: { offset: [0, 0.18], speed: 0.9, size: 2.2, stretch: [2.0, 0.6], alpha: 0.75 },
+        motes: { offset: [0, 0.18], speed: 0.9, size: 2.2, stretch: [2.0, 0.6] },
       },
     },
     goldFogShimmer: {
@@ -138,11 +138,11 @@ export default defineEffect({
       params: { size: 1.55, hazeDepth: 1.9, sheen: 2, motes: 10 },
       parts: {
         van: { off: true },
-        sheen: { offset: [0, 0.55], stretch: [1.1, 0.78], size: 1.35, alpha: 1 },
+        sheen: { offset: [0, 0.55], stretch: [1.1, 0.78], size: 1.35 },
         motes: {
           colors: ['#e8eff4', '#cdd8e0'],
           blend: 'normal',
-          offset: [0, 0.14], speed: 0.5, size: 9.5, stretch: [2.4, 1.25], alpha: 0.14,
+          offset: [0, 0.14], speed: 0.5, size: 9.5, stretch: [2.4, 1.25],
         },
       },
     },

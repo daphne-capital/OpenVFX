@@ -73,6 +73,6 @@ export default defineEffect({
       color: fx.recoloured('heart') ? 'accent' : 'gold', color2: fx.recoloured('heart') ? 'accent' : 'gold', color3: fx.recoloured('heart') ? 'core' : 'gold',
       p: { ...aperture, band: 2 },
     });
-    fx.sound('chime', { volume: 0.18, pitch: 0.75 });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], { volume: 0.18, pitch: 0.75 });
   },
 });

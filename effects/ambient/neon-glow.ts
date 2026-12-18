@@ -62,6 +62,6 @@ export default defineEffect({
       name: 'filament', size, dur: 2, color: 'core', color2: 'primary', color3: 'accent',
       p: { ...p, pass: 2 }, glow: 0.22, close,
     });
-    fx.sound('hum', { loop: true });
+    fx.sound('hum' as Parameters<typeof fx.sound>[0], { loop: true });
   },
 });

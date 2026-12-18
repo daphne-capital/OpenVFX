@@ -6,7 +6,7 @@ const duration = 2;
 const turn = 2 * Math.PI;
 
 function draw(fx: Builder, calm: boolean) {
-  const { span, bar, radius, depth, band, tremor, frequency, taps, echo, height } = fx.p;
+  const { span, bar, radius, depth, band, tremor, frequency, taps, echo, height } = fx.p as Record<'span' | 'bar' | 'radius' | 'depth' | 'band' | 'tremor' | 'frequency' | 'taps' | 'echo' | 'height', number>;
   const phase = fx.rand.range(0, 1) * turn;
   const k = Math.sqrt(fx.intensity);
   const size = (u: number) => 2 * k * ease.outCubic(Math.max(0, Math.min(1, u * 9, (0.95 - u) * 4.5)));
@@ -42,7 +42,7 @@ function draw(fx: Builder, calm: boolean) {
         ray: u => echo * (1 - u) * (1 - u) * 0.86, weight: u => 0.043 * (1 - u),
       },
     });
-    fx.sound('hit', { at, gain: 0.13 });
+    fx.sound('hit', { at });
   }
 }
 

@@ -6,33 +6,33 @@ type Fx = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 function scatter(fx: Fx, calm: boolean) {
   const p = fx.p;
   const k = Math.sqrt(fx.intensity);
-  const reach = p.radius * k;
+  const reach = p.radius! * k;
   const travel = calm ? 0.48 : 1;
   const phase = fx.rand.range(0, 1) * 6.28;
   const swell = (row: number) => {
     const width = reach * (1 - 0.09 * Math.abs(row));
-    const depth = p.depth * k;
+    const depth = p.depth! * k;
     const open = keys([0, 0], [0.12, 1], [0.69, 1], [0.84, 0.78], [0.97, 0]);
     fx.shape(shoalSwell, {
       name: 'waves', dur: 1.55, size: [(u) => width * Math.sqrt(open(u)), (u) => open(u) * depth],
       pos: u => [0, row * depth * 0.6 * open(u)],
       color: row === 0 ? 'primary' : 'secondary',
       color2: row === -1 ? 'accent' : row === 0 ? 'secondary' : 'primary', color3: 'core',
-      p: { phase: u => phase + row * 2.3 + (row === 1 ? -1 : 1) * travel * u * 7, chop: p.chop },
+      p: { phase: u => phase + row * 2.3 + (row === 1 ? -1 : 1) * travel * u * 7, chop: p.chop! },
     });
   };
   swell(1);
   swell(0);
-  const n = Math.round(p.count);
+  const n = Math.round(p.count!);
   for (let i = 0; i < n; i++) {
     const side = i % 2 === 0 ? 1 : -1;
     const rank = Math.floor(i / 2);
-    const launch = 0.04 + rank * p.stagger + fx.rand.range(0, 1) * 0.052;
+    const launch = 0.04 + rank * p.stagger! + fx.rand.range(0, 1) * 0.052;
     const flight = (0.85 - rank * 0.085 + fx.rand.range(0, 1) * 0.06);
     const start = side * reach * (0.045 + 0.03 * fx.rand.range(0, 1));
     const run = side * reach * (0.73 - 0.133 * rank + 0.06 * fx.rand.range(0, 1)) * travel;
-    const height = k * p.height * (1 - 0.24 * rank) * (0.87 + 0.16 * fx.rand.range(0, 1)) * travel;
-    const size = p.size * k * (1 - rank * 0.11) * (0.9 + fx.rand.range(0, 1) * 0.18);
+    const height = k * p.height! * (1 - 0.24 * rank) * (0.87 + 0.16 * fx.rand.range(0, 1)) * travel;
+    const size = p.size! * k * (1 - rank * 0.11) * (0.9 + fx.rand.range(0, 1) * 0.18);
     const growth = keys([0, 0], [0.13, 1], [0.86, 1], [1, 0]);
     fx.shape(skippingFish, {
       name: 'fish', at: launch, dur: flight,
@@ -42,7 +42,7 @@ function scatter(fx: Fx, calm: boolean) {
       p: { side, beat: u => travel * 0.13 * Math.sin(phase + u * 19 + i) },
     });
     // One continuous curved splash, from the inner lip to the taller outer lip.
-    const splash = k * (0.8 + p.drops / 55) * (calm ? 0.65 : 1);
+    const splash = k * (0.8 + p.drops! / 55) * (calm ? 0.65 : 1);
     fx.ribbon({
       name: 'splashes', at: launch + flight, dur: 0.36,
       path: (s, u) => {
@@ -56,14 +56,14 @@ function scatter(fx: Fx, calm: boolean) {
   }
   for (const side of [-1, 1]) {
     fx.sprites({
-      name: 'spray', sprite: 'spark', count: p.drops * fx.intensity, emit: 0.19, life: [0.29, 0.58],
-      dir: Math.PI / 2 - side * 0.54, spread: 0.43, speed: [3.8 * k * travel, p.speed * k * travel],
+      name: 'spray', sprite: 'spark', count: p.drops! * fx.intensity, emit: 0.19, life: [0.29, 0.58],
+      dir: Math.PI / 2 - side * 0.54, spread: 0.43, speed: [3.8 * k * travel, p.speed! * k * travel],
       gravity: 13 * k * travel, size: [0.05, 0.105], aspect: [1.25, 2.3], sizeOver: fall(0.62),
       color: ['core', 'primary', 'accent'], glow: 0.23,
     });
   }
   swell(-1);
-  fx.sound('splash');
+  fx.sound('splash' as Parameters<typeof fx.sound>[0]);
 }
 
 export default defineEffect({

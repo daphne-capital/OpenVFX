@@ -5,7 +5,7 @@ const smooth = (x: number) => clamp(x) ** 2 * (3 - 2 * clamp(x));
 const point = (s: number) => Math.sin(Math.PI * s) ** 0.7;
 
 function mend(fx: Fx, calm: boolean) {
-  const { length, cut, tilt, radius, depth, count, crest, seal } = fx.p;
+  const { length, cut, tilt, radius, depth, count, crest, seal } = fx.p as Record<'length' | 'cut' | 'tilt' | 'radius' | 'depth' | 'count' | 'crest' | 'seal', number>;
   const k = Math.sqrt(fx.intensity);
   const phase = fx.rand.angle();
   const weight = (1 + 0.22 * fx.look.solid) * k;

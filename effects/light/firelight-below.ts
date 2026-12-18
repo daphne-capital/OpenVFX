@@ -2,7 +2,7 @@ import { defineEffect, keys, type Fx } from '../../core/index.ts';
 import { fireSpill, reflectedFire } from '../../shapes/firelight-below.ts';
 
 function illuminate(fx: Fx, calm: boolean) {
-  const { width, reach, pulse, tongues, embers, reflection, flutter } = fx.p;
+  const { width, reach, pulse, tongues, embers, reflection, flutter } = fx.p as Record<'width' | 'reach' | 'pulse' | 'tongues' | 'embers' | 'reflection' | 'flutter', number>;
   const k = Math.sqrt(fx.intensity);
   const w = width * k;
   const h = reach * k;

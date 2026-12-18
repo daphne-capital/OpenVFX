@@ -2,7 +2,7 @@ import { defineEffect, keys } from '../../core/index.ts';
 import { crossingRipples } from '../../shapes/crossing-ripples.ts';
 
 function ripples(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { radius, spacing, depth, width, stagger, travel, film, flecks, echo } = fx.p;
+  const { radius, spacing, depth, width, stagger, travel, film, flecks, echo } = fx.p as Record<'radius' | 'spacing' | 'depth' | 'width' | 'stagger' | 'travel' | 'film' | 'flecks' | 'echo', number>;
   const box = radius + spacing + width * 3.5;
   const size = box * Math.sqrt(fx.intensity);
   const wave = {
@@ -24,7 +24,7 @@ function ripples(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0],
     name: 'glints', space: 'ground', dur, size, alpha, glow: 0.85,
     color: 'accent', color2: 'core', color3: 'core', p: { ...main, mode: 2 },
   });
-  fx.sound('splash', { volume: 0.42 });
+  fx.sound('splash' as Parameters<typeof fx.sound>[0], { volume: 0.42 });
 }
 
 export default defineEffect({

@@ -4,7 +4,7 @@ import { swellingSkin } from '../../shapes/swelling-skin.ts';
 type Builder = Parameters<typeof defineEffect>[0]['build'];
 
 function swell(fx: Parameters<Builder>[0], calm: boolean) {
-  const { count, height, breadth, depth, rise, stagger, shine, burst } = fx.p;
+  const { count, height, breadth, depth, rise, stagger, shine, burst } = fx.p as Record<'count' | 'height' | 'breadth' | 'depth' | 'rise' | 'stagger' | 'shine' | 'burst', number>;
   const size = 1.65 * Math.sqrt(fx.intensity);
   const crest = 0.14 + rise;
   const release = crest + 0.13;

@@ -33,7 +33,7 @@ export default defineEffect({
     iceKick: {
       about: 'Place at the heels for a quick cone of icy crystals thrown back by a sliding step.',
       colors: ['#73eaff', '#3470d5', '#cef9ff'], speed: 1.5,
-      parts: { cloth: { off: true }, wisps: { off: true }, dust: { sprite: 'shard' } },
+      parts: { cloth: { off: true }, wisps: { off: true }, dust: {} },
       params: { spread: 0.62, sway: 0.08, speed: 4.4, grain: 0.095, count: 87 },
     },
     swayingBand: {
@@ -53,7 +53,7 @@ export default defineEffect({
 });
 
 function weave(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { length, width, sway, cycles, count, speed, spread, grain } = fx.p;
+  const { length, width, sway, cycles, count, speed, spread, grain } = fx.p as Record<'length' | 'width' | 'sway' | 'cycles' | 'count' | 'speed' | 'spread' | 'grain', number>;
   const k = Math.sqrt(fx.intensity);
   const wave = sway * (calm ? 0.28 : 1);
   const phase = (u: number) => 2 * Math.PI * cycles * u * (calm ? 0.25 : 1);

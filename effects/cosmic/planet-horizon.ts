@@ -4,7 +4,7 @@ import { planetHorizon } from '../../shapes/planet-horizon.ts';
 type Builder = Parameters<NonNullable<Parameters<typeof defineEffect>[0]['build']>>[0];
 
 function horizon(fx: Builder, calm: boolean) {
-  const p = fx.p;
+  const p = fx.p as Record<'span' | 'bend' | 'width' | 'haze' | 'trail' | 'sun' | 'clouds', number>;
   const radius = p.span * Math.sqrt(fx.intensity);
   const phase = 0.04;
   const close = { size: keys([0, 1], [0.25, 0.91], [0.79, 0], [1, 0]) };

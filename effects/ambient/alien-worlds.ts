@@ -109,8 +109,8 @@ export default defineEffect({
       parts: {
         bands: { off: true },
         dunes: { off: true },
-        haze: { colors: ['#1e56c8', '#991ec8'], alpha: 0.75 },
-        farDrops: { colors: ['#3570d4'], alpha: 0.75 },
+        haze: { colors: ['#1e56c8', '#991ec8'] },
+        farDrops: { colors: ['#3570d4'] },
         drops: { colors: ['#00c8ff', '#ff14b8', '#8c2eff', '#eefcff'], size: 1.15, glow: 1.7 },
         glints: { colors: ['#ff14b8', '#00c4ff', '#9c38ff'], size: 2.15, density: 1.8, glow: 2.1 },
       },

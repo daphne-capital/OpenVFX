@@ -10,7 +10,9 @@ type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 type Point = [number, number];
 
 function bridge(fx: Builder, calm: boolean) {
-  const { span, sag, height, strands, gauge, curl, snap, scatter } = fx.p;
+  const { span, sag, height, strands, gauge, curl, snap, scatter } = fx.p as Record<
+    'span' | 'sag' | 'height' | 'strands' | 'gauge' | 'curl' | 'snap' | 'scatter', number
+  >;
   const n = Math.round(strands);
   const k = Math.sqrt(fx.intensity);
   const weight = gauge * (1 + 0.24 * fx.look.solid) * k;

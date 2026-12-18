@@ -50,8 +50,8 @@ export default defineEffect({
 });
 
 function drawRoute(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-    const { span, bend, travel, width, markerSize, vessel } = fx.p;
-    const legs = Math.round(fx.p.stops) - 1;
+    const { span, bend, travel, width, markerSize, vessel } = fx.p as Record<'span' | 'bend' | 'travel' | 'width' | 'markerSize' | 'vessel', number>;
+    const legs = Math.round(fx.p.stops!) - 1;
     const jar = Math.round(vessel);
     const phase = fx.rand.range(0, Math.PI * 2);
     const k = Math.sqrt(fx.intensity);
@@ -108,5 +108,5 @@ function drawRoute(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0
         color2: 'secondary', color3: 'core', p: { vessel: jar, charge },
       });
     }
-    fx.sound('click');
+    fx.sound('click' as Parameters<typeof fx.sound>[0]);
 }

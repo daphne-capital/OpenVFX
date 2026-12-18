@@ -66,9 +66,9 @@ export default defineEffect({
       colors: ['#96a8ff', '#4b59a8', '#c6d1ff'],
       params: { size: 0.9, tipWidth: 0.28, pressure: 0.45, nibEdge: 0.35, drawTime: 0.9, wobble: 0.15, stem: 0.8, splatter: 0, grain: 0 },
       parts: {
-        shade: { delay: 0.28, offset: [0.24, -0.08], rotation: -0.04, alpha: 0.5, glow: 0.25, colors: ['#7f8ee0'] },
-        sheen: { delay: 0.56, offset: [0.5, -0.16], rotation: -0.08, alpha: 0.32, glow: 0.15, colors: ['#8b99e0'] },
-        nib: { alpha: 0.4, size: 0.65 },
+        shade: { delay: 0.28, offset: [0.24, -0.08], rotation: -0.04, glow: 0.25, colors: ['#7f8ee0'] },
+        sheen: { delay: 0.56, offset: [0.5, -0.16], rotation: -0.08, glow: 0.15, colors: ['#8b99e0'] },
+        nib: { size: 0.65 },
       },
     },
     pencil: {

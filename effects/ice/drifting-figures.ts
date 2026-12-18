@@ -13,42 +13,42 @@ function drift(fx: Builder, calm: boolean) {
   const close = { size: (u: number) => Math.max(0, 1 - u * 1.8) ** 2 };
   const thaw = { size: (u: number) => Math.max(0, 1 - u * u * 1.46) ** 2 };
   const flat = fx.look.solid > 0;
-  const span = p.radius * k;
-  const glide = (u: number) => motion * p.travel * Math.sin(cycle(u));
+  const span = p.radius! * k;
+  const glide = (u: number) => motion * p.travel! * Math.sin(cycle(u));
 
   fx.shape(winterVeil, {
     name: 'mist', size: span, pos: [0, 0.42 * k], color: 'primary', color2: 'secondary', color3: 'core',
     glow: 0.45, alpha: flat ? 0.88 : 0.58, close,
-    p: { phase: cycle, drift: glide, loft: p.loft },
+    p: { phase: cycle, drift: glide, loft: p.loft! },
   });
   fx.shape(winterShelf, {
     name: 'ice', size: span, color: flat ? 'accent' : 'primary', color2: 'secondary', color3: flat ? 'primary' : 'accent',
-    glow: 0.08, close: thaw, p: { depth: p.depth, shine: u => glide(u) * 3.5 },
+    glow: 0.08, close: thaw, p: { depth: p.depth!, shine: u => glide(u) * 3.5 },
   });
 
-  const n = Math.max(1, Math.min(6, Math.round(p.count * k)));
+  const n = Math.max(1, Math.min(6, Math.round(p.count! * k)));
   for (let i = 0; i < n; i++) {
     const lane = (i % 2 === 0 ? 1 : -1) * Math.ceil(i / 2);
     const offset = (lane - (n % 2 === 0 ? 0.5 : 0)) * (1.22 / Math.max(n, 3));
     const wave = fx.rand.range(0, 1) * tau;
     const scale = (i === 0 ? 1 : 0.69 + 0.15 * fx.rand.range(0, 1)) * Math.min(1, 3.6 / n);
-    const h = p.height * scale * k;
+    const h = p.height! * scale * k;
     const x = (u: number) => span * (offset + glide(u) + 0.035 * motion * Math.sin(cycle(u) * 2 + wave));
-    const foot = (u: number) => span * p.depth * (0.13 + 0.22 * (1 - scale) + 0.074 * motion * Math.sin(cycle(u) + wave));
+    const foot = (u: number) => span * p.depth! * (0.13 + 0.22 * (1 - scale) + 0.074 * motion * Math.sin(cycle(u) + wave));
     const fold = (u: number) => wave + (calm ? 0.22 * Math.sin(cycle(u)) : u * tau * 2);
-    const reflection = span * p.depth * 0.36 * scale;
+    const reflection = span * p.depth! * 0.36 * scale;
     fx.shape(winterWraith, {
       name: 'reflections', pos: u => [x(u), foot(u) - reflection * 0.71], size: [h * 1.24, reflection * 1.24],
       color: 'primary', color2: 'secondary', color3: 'accent', glow: 0.1, alpha: flat ? 1 : 0.66,
-      close, p: { phase: fold, train: p.train, mirror: 1 },
+      close, p: { phase: fold, train: p.train!, mirror: 1 },
     });
     fx.shape(winterWraith, {
       name: 'figures', pos: u => [x(u), foot(u) + h * 0.64], size: h * 1.24,
       color: 'primary', color2: 'accent', color3: 'core', glow: 0.28,
-      close, p: { phase: fold, train: p.train },
+      close, p: { phase: fold, train: p.train! },
     });
   }
-  fx.sound('wind', { loop: true, volume: 0.18 });
+  fx.sound('wind' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.18 });
 }
 
 export default defineEffect({

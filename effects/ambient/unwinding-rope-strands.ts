@@ -8,7 +8,7 @@ const smooth = (x: number) => {
 };
 
 function unwind(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { length, gauge, turns, fan, curl, release, flecks, grain } = fx.p;
+  const { length, gauge, turns, fan, curl, release, flecks, grain } = fx.p as Record<'length' | 'gauge' | 'turns' | 'fan' | 'curl' | 'release' | 'flecks' | 'grain', number>;
   const k = Math.sqrt(fx.intensity);
   const radius = gauge * k;
   const span = length * k;
@@ -40,11 +40,11 @@ function unwind(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], 
     const name = names[i];
     fx.ribbon({
       name, dur: duration, alpha: close, path: (s, u) => point(s, u), segments: 56,
-      width: u => radius * weight(u), taper, color: colors[i], glow: 0,
+      width: u => radius * weight(u), taper, color: colors[i]!, glow: 0,
     });
     fx.ribbon({
       name, dur: duration, alpha: close, path: (s, u) => point(s, u, 0.23), segments: 56,
-      width: u => radius * 0.16 * weight(u), taper, color: [colors[i], 'core', colors[i], 'core'], glow: 0.08,
+      width: u => radius * 0.16 * weight(u), taper, color: [colors[i]!, 'core', colors[i]!, 'core'], glow: 0.08,
     });
     for (const fork of [-1, 1]) {
       fx.ribbon({
@@ -55,7 +55,7 @@ function unwind(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], 
           return [x + k * bend * (0.09 + 0.06 * fork), y + fork * bend * radius * (1.18 + 0.4 * Math.sin(4 * s + offset))];
         },
         width: u => radius * weight(u) * 0.44, taper: s => 1 - 0.78 * s,
-        color: [colors[i], colors[(i + 1) % 3]], glow: 0,
+        color: [colors[i]!, colors[(i + 1) % 3]!], glow: 0,
       });
     }
   }
@@ -65,7 +65,7 @@ function unwind(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], 
     const s = front(u);
     fx.sprites({
       name: 'fibres', at: u * duration, sprite: 'mote', count: Math.round(flecks * fx.intensity / 7),
-      from: { kind: 'point', at: [span * (s - 0.5), k * axis(s)] }, life: [0.24, 0.48],
+      from: { shape: 'point', at: [span * (s - 0.5), k * axis(s)] }, life: [0.24, 0.48],
       speed: [0.55 * k, (calm ? 0.78 : 2.25) * k], spread: turn, dir: 0, drag: 1.5,
       gravity: (calm ? 1.4 : 6.2) * k, size: [grain * k * 0.55, grain * k],
       sizeOver: fall(1, ease.in), color: ['core', 'accent', 'secondary'], glow: 0.1,

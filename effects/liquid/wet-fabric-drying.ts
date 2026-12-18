@@ -67,6 +67,6 @@ export default defineEffect({
     fx.shape(wetFabric, {
       name: 'beads', size, dur: 3, glow: 0, color: 'primary', color2: 'secondary', color3: 'core', p: { ...common, pass: 2 },
     });
-    fx.sound('splash', { at: 0.26 });
+    fx.sound('splash' as Parameters<typeof fx.sound>[0], { at: 0.26 });
   },
 });

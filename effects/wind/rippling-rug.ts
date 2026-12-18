@@ -2,7 +2,7 @@ import { defineEffect, keys } from '../../core/index.ts';
 import { ripplingRug } from '../../shapes/rippling-rug.ts';
 
 function weave(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const p = fx.p;
+  const p = fx.p as Record<'length' | 'depth' | 'waves' | 'border' | 'tassels' | 'fringe' | 'lift' | 'surge', number>;
   const strength = Math.sqrt(fx.intensity);
   const cloth = {
     size: p.length * strength,
@@ -18,7 +18,7 @@ function weave(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], c
   fx.shape(ripplingRug, { ...cloth, name: 'weave', color: 'secondary', color2: 'primary', color3: 'accent', p: { ...fold, layer: 0 } });
   fx.shape(ripplingRug, { ...cloth, name: 'diamonds', color: 'accent', color2: 'secondary', color3: 'core', p: { ...fold, layer: 1 } });
   fx.shape(ripplingRug, { ...cloth, name: 'gusts', color: 'secondary', color2: 'primary', p: { ...fold, layer: 3 } });
-  fx.sound('wind', { loop: true });
+  fx.sound('wind' as Parameters<typeof fx.sound>[0], { loop: true });
 }
 
 export default defineEffect({

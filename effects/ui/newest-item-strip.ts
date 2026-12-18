@@ -36,8 +36,8 @@ export default defineEffect({
 });
 
 function draw(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-    const { span, level, tile, lift, arrival, flare } = fx.p;
-    const count = Math.round(fx.p.count);
+    const { span, level, tile, lift, arrival, flare } = fx.p as Record<'span' | 'level' | 'tile' | 'lift' | 'arrival' | 'flare', number>;
+    const count = Math.round(fx.p.count!);
     const impact = arrival / 1.6;
     const open = keys([0, 0], [0.05, 0.88], [0.1, 1], [0.76, 1], [0.84, 0.91], [0.92, 0.28], [0.95, 0]);
     const land = (u: number) => ease.outCubic(Math.min(1, Math.max(0, (u - 0.07) / (impact - 0.07))));

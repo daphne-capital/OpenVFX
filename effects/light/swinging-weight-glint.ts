@@ -90,7 +90,7 @@ export default defineEffect({
   use: 'A heavy weight swings on a cord against a wall and flares with a glint each time it catches the light: a pendulum, a plumb bob, a clock weight, a hanging trap. Place it at the mount.',
   find: {
     en: ['swinging weight', 'pendulum glint', 'weight glinting on wall', 'swinging plumb bob', 'hanging weight shine', 'two weights swing reflecting light'],
-    zh: ['ÃƒÆ’Ã‚Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã‹Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¥Ãƒâ€¦Ã‚Â Ãƒâ€šÃ‚Â¨ÃƒÆ’Ã‚Â§Ãƒâ€¦Ã‚Â¡ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ÃƒÆ’Ã‚Â©ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã‚Â§ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â°Ãƒâ€šÃ‚Â©', 'ÃƒÆ’Ã‚Â©ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢Ãƒâ€¦Ã‚Â¸ÃƒÆ’Ã‚Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã‹Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¥Ãƒâ€šÃ‚ÂÃƒâ€šÃ‚ÂÃƒÆ’Ã‚Â¥ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â°', 'ÃƒÆ’Ã‚Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã‹Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â©ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒâ€šÃ‚Â¤ÃƒÆ’Ã‚Â©ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬ÂÃƒâ€šÃ‚ÂªÃƒÆ’Ã‚Â¥ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â°'],
+    zh: ['摆动的重物', '钟摆反光', '摆锤闪光'],
   },
   events: [],
   timing: 'sustained',
@@ -120,10 +120,10 @@ export default defineEffect({
   },
   build(fx) {
     make(fx, false);
-    fx.sound('shimmer');
+    fx.sound('shimmer' as Parameters<typeof fx.sound>[0]);
   },
   reduced(fx) {
     make(fx, true);
-    fx.sound('shimmer');
+    fx.sound('shimmer' as Parameters<typeof fx.sound>[0]);
   },
 });

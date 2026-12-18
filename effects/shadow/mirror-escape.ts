@@ -4,7 +4,7 @@ import { escapingShade, lookingGlass, mirrorBezel, mirrorSweep } from '../../sha
 const duration = 2.4;
 
 function play(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { breadth, rim, reach, bulk, folds, escape, shine, gaze } = fx.p;
+  const { breadth, rim, reach, bulk, folds, escape, shine, gaze } = fx.p as Record<'breadth' | 'rim' | 'reach' | 'bulk' | 'folds' | 'escape' | 'shine' | 'gaze', number>;
   const span = 2.1 * Math.sqrt(fx.intensity);
   const open = keys([0, 0], [0.07, 0.85], [0.14, 1], [0.76, 1], [0.83, 0.89], [0.92, 0.22], [0.965, 0]);
   const size = (u: number) => span * open(u);

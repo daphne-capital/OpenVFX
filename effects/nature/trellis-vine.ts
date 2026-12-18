@@ -11,12 +11,12 @@ function smooth(x: number) {
 function climb(fx: Fx, calm: boolean) {
   const p = fx.p;
   const k = Math.sqrt(fx.intensity);
-  const h = p.height * k;
-  const span = p.span * k;
-  const radius = p.radius * k;
-  const width = p.width * k;
-  const steps = 2 * Math.round(p.turns);
-  const finish = p.climb;
+  const h = p.height! * k;
+  const span = p.span! * k;
+  const radius = p.radius! * k;
+  const width = p.width! * k;
+  const steps = 2 * Math.round(p.turns!);
+  const finish = p.climb!;
   const open = (u: number) => smooth(u / 0.105);
   const close = (u: number) => 1 - smooth((u - 0.76) / 0.19);
   const growth = (u: number) => {
@@ -70,20 +70,20 @@ function climb(fx: Fx, calm: boolean) {
   turns(false);
   fx.ribbon({
     name: 'cane', dur: duration * 0.95, segments: 4, glow: 0, color: 'secondary',
-    path: s => [0, s * h * 0.975], width: u => p.cane * k * support(u),
+    path: s => [0, s * h * 0.975], width: u => p.cane! * k * support(u),
     taper: s => 1 - 0.23 * s,
   });
   fx.ribbon({
     name: 'cane', dur: duration * 0.95, segments: 4, glow: 0, color: 'accent',
-    path: s => [-0.22 * p.cane * k * (1 - 0.23 * s), s * h * 0.975],
-    width: u => 0.28 * p.cane * k * support(u),
+    path: s => [-0.22 * p.cane! * k * (1 - 0.23 * s), s * h * 0.975],
+    width: u => 0.28 * p.cane! * k * support(u),
   });
   turns(true);
 
   // A blade unfolds at each tangent once the shoot has reached it.
   for (let i = 1; i <= steps; ++i) {
     const side = sideAt(i);
-    const length = p.leaf * k * (0.85 + 0.13 * Math.sin(i * 2.3) - 0.18 * i / steps);
+    const length = p.leaf! * k * (0.85 + 0.13 * Math.sin(i * 2.3) - 0.18 * i / steps);
     const shoot = (u: number) => calm ? strength(u) : smooth((growth(u) - i / steps) * steps * 1.5 + (i === steps ? (u - finish - 0.025) * 12 : 0)) * close(u);
     const angle = 0.32 + 0.14 * Math.sin(i * 4.1) + fx.rand.range(0, 0.15);
     const blade = (s: number, u: number): [number, number] => {

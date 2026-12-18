@@ -42,7 +42,7 @@ export default defineEffect({
     const p = fx.p;
     const k = Math.sqrt(fx.intensity);
     const flat = fx.look.solid > 0;
-    const patch = [[0, 1, 1, 0.21], [-1, 0.66, 0.51, 0], [1, 0.53, 0.36, 0.11]].map(([side, scale, high, lag]) => {
+    const patch = ([[0, 1, 1, 0.21], [-1, 0.66, 0.51, 0], [1, 0.53, 0.36, 0.11]] as const).map(([side, scale, high, lag]) => {
       const r = p.radius * scale * k;
       const x = side * p.spread * k;
       const foot = (side === 0 ? 0.1 : side < 0 ? 0 : -0.06) * k;

@@ -4,7 +4,7 @@ import { wellCoping, wellMirror, wellSwell } from '../../shapes/well-ripples.ts'
 const duration = 3;
 
 function settle(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], quiet: boolean) {
-  const { radius, pitch, stones, rim, wall, count, breadth, travel, reflection } = fx.p;
+  const { radius, pitch, stones, rim, wall, count, breadth, travel, reflection } = fx.p as Record<'radius' | 'pitch' | 'stones' | 'rim' | 'wall' | 'count' | 'breadth' | 'travel' | 'reflection', number>;
   const size = radius * Math.sqrt(fx.intensity);
   const opening = 0.92 - rim;
   const flat = fx.look.solid > 0;

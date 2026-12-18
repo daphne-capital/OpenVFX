@@ -6,7 +6,7 @@ const period = 3;
 const close = { size: keys([0, 1], [0.12, 0.92], [0.48, 0], [1, 0]), alpha: keys([0, 1], [0.37, 1], [0.48, 0], [1, 0]) };
 
 function canopy(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { count, radius, length, girth, shake, bugSize, strands } = fx.p;
+  const { count, radius, length, girth, shake, bugSize, strands } = fx.p as Record<'count' | 'radius' | 'length' | 'girth' | 'shake' | 'bugSize' | 'strands', number>;
   const seed = fx.rand.range(0, 1) * tau;
   const surge = (u: number) => Math.pow(0.5 + 0.5 * Math.cos(tau * 2 * u + seed), 3);
   const span = 1.37;
@@ -61,7 +61,7 @@ function canopy(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], 
       },
     });
   }
-  fx.sound('hum', { loop: true, volume: 0.16, pitch: 1.6 });
+  fx.sound('hum' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.16, pitch: 1.6 });
 }
 
 export default defineEffect({

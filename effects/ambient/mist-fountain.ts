@@ -2,7 +2,7 @@ import { defineEffect, fade, keys } from '../../core/index.ts';
 import { mistFountain } from '../../shapes/ambient-mist-fountain.ts';
 
 function fountain(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { height, spread, blanket, depth, pulse, count, grain } = fx.p;
+  const { height, spread, blanket, depth, pulse, count, grain } = fx.p as Record<'height' | 'spread' | 'blanket' | 'depth' | 'pulse' | 'count' | 'grain', number>;
   const k = Math.sqrt(fx.intensity);
   const close = { size: keys([0, 1], [0.24, 0.75], [0.72, 0], [1, 0]) };
   const beat = calm ? pulse * 0.16 : pulse;

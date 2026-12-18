@@ -4,7 +4,7 @@ import { metalBand } from '../../shapes/metal-band.ts';
 type Painter = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function sweep(fx: Painter, calm: boolean) {
-  const { length, depth, tip, lean, width, lip, crossing, polish } = fx.p;
+  const { length, depth, tip, lean, width, lip, crossing, polish } = fx.p as Record<'length' | 'depth' | 'tip' | 'lean' | 'width' | 'lip' | 'crossing' | 'polish', number>;
   const k = length * Math.sqrt(fx.intensity);
   const open = keys([0, 0], [0.12, 1], [0.73, 1], [0.83, 0.6], [0.95, 0]);
   const center = (u: number) => {

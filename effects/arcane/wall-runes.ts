@@ -4,7 +4,7 @@ import { runeMasonry, wallInscription, runeGuides } from '../../shapes/wall-rune
 import type { Fx } from '../../core/index.ts';
 
 function inscribe(fx: Fx, calm: boolean) {
-  const { count, height, spacing, wake, weight, reach, jewel } = fx.p;
+  const { count, height, spacing, wake, weight, reach, jewel } = fx.p as Record<'count' | 'height' | 'spacing' | 'wake' | 'weight' | 'reach' | 'jewel', number>;
   const stones = Math.round(count);
   const size = (stones * 0.5 + 0.2) * spacing * Math.sqrt(fx.intensity);
   const common = {

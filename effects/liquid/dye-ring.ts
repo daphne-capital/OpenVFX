@@ -2,7 +2,7 @@ import { defineEffect, ease, keys } from '../../core/index.ts';
 import { dyeMeniscus } from '../../shapes/dye-meniscus.ts';
 
 function ripple(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { radius, width, wave, roll, spread, beads, echoes } = fx.p;
+  const { radius, width, wave, roll, spread, beads, echoes } = fx.p as Record<'radius' | 'width' | 'wave' | 'roll' | 'spread' | 'beads' | 'echoes', number>;
   const size = radius * 1.5 * Math.sqrt(fx.intensity);
   const phase = (u: number) => roll * u * (calm ? 0.18 : 1);
   const front = (u: number) => (1 - spread * (calm ? 0.32 : 1) * (1 - ease.outCubic(u))) / 1.5;
@@ -38,7 +38,7 @@ function ripple(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], 
       drift: u => 0.27 * ease.outCubic(Math.min(1, u * 2.2)) * (calm ? 0.48 : 1),
       width: u => width * 0.88 * body(u) * (0.25 + 0.75 * Math.min(1, u * 3)) },
   });
-  fx.sound('splash');
+  fx.sound('splash' as Parameters<typeof fx.sound>[0]);
 }
 
 export default defineEffect({

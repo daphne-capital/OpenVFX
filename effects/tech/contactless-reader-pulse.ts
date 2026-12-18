@@ -4,7 +4,7 @@ import { tapCard, tapReceipt, tapTerminal, tapWave } from '../../shapes/contactl
 const duration = 1.15;
 
 function tap(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { count, spread, thickness, reach, cardSize, readerSize, scanTime } = fx.p;
+  const { count, spread, thickness, reach, cardSize, readerSize, scanTime } = fx.p as Record<'count' | 'spread' | 'thickness' | 'reach' | 'cardSize' | 'readerSize' | 'scanTime', number>;
   const k = 1.65 * Math.sqrt(fx.intensity);
   const settle = keys([0, 0], [0.065, 0.92], [0.13, 1], [0.76, 1], [0.84, 0.91], [0.95, 0]);
   const size = (u: number) => k * settle(u);
@@ -49,7 +49,7 @@ function tap(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], cal
       weight: keys([0, 0], [0.12, 0.14], [0.78, 0.14], [1, 0.09]) },
   });
   fx.signal('read', accepted);
-  fx.sound('pickup', { at: accepted });
+  fx.sound('pickup' as Parameters<typeof fx.sound>[0], { at: accepted });
 }
 
 export default defineEffect({

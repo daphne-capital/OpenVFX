@@ -5,10 +5,10 @@ type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 function scrape(fx: Builder, calm: boolean) {
   const p = fx.p;
   const k = Math.sqrt(fx.intensity);
-  const c = Math.cos(p.tilt), d = Math.sin(p.tilt);
+  const c = Math.cos(p.tilt!), d = Math.sin(p.tilt!);
   const plane = (x: number, y: number): [number, number] => [k * (x * c - y * d), k * (x * d + y * c)];
-  const weight = k * p.width;
-  const phase = p.tilt * 2;
+  const weight = k * p.width!;
+  const phase = p.tilt! * 2;
   const taper = (s: number) => Math.sin(Math.PI * s) ** 0.65;
 
   // The two shoulders meet at the crown, then bow in to a point below the scrape.
@@ -35,21 +35,21 @@ function scrape(fx: Builder, calm: boolean) {
   }
 
   // The contact slides up the bevel. Each wave remembers where it broke free.
-  const count = Math.round(p.count);
+  const count = Math.round(p.count!);
   for (let i = 0; i < count; i++) {
     const order = i / (count - 1);
-    const launch = order * p.slide;
+    const launch = order * p.slide!;
     const offset = (order - 0.5) * (calm ? 0.16 : 0.7);
     const crest = (s: number, u: number, lip: number): [number, number] => {
       const travel = calm ? 0.46 + 0.15 * u - order * 0.29 : 1 - (1 - u) ** 1.65;
-      const radius = 0.12 + p.radius * travel - lip;
-      const sweep = calm ? 0 : p.swing * Math.sin(5.4 * (u + launch) - 0.7);
+      const radius = 0.12 + p.radius! * travel - lip;
+      const sweep = calm ? 0 : p.swing! * Math.sin(5.4 * (u + launch) - 0.7);
       const span = (0.65 + 0.35 * ease.outCubic(u)) * fall(0.66)(u);
-      const angle = (s - 0.5) * p.spread * span + sweep;
+      const angle = (s - 0.5) * p.spread! * span + sweep;
       const r = radius * (1 + 0.018 * Math.sin(9 * s + phase + i - 4 * u));
       return plane(r * Math.cos(angle), offset + r * Math.sin(angle));
     };
-    const swell = (u: number) => p.width * (0.45 + 0.85 * ease.outCubic(Math.min(1, u * 4))) * fall(0.44)(u);
+    const swell = (u: number) => p.width! * (0.45 + 0.85 * ease.outCubic(Math.min(1, u * 4))) * fall(0.44)(u);
     fx.ribbon({
       name: 'ripples', at: launch, dur: 0.58, color: ['secondary', i % 2 ? 'accent' : 'primary', 'secondary'],
       path: (s, u) => crest(s, u, 0), width: u => k * swell(u), taper,
@@ -63,14 +63,14 @@ function scrape(fx: Builder, calm: boolean) {
 
   for (const side of [-1, 1]) {
     fx.ribbon({
-      name: 'gouge', dur: p.slide + 0.16, color: ['accent', 'core', 'primary'], taper,
+      name: 'gouge', dur: p.slide! + 0.16, color: ['accent', 'core', 'primary'], taper,
       width: u => weight * (side === 1 ? 1.7 : 0.7) * fall(0.48)(u),
       path: (s, u) => plane(0.09 * side + (s - 0.5) * 0.27, (s - 0.5) * 1.55 + (calm ? 0 : 0.68 * (u - 0.5))),
     });
   }
   fx.sprites({
-    name: 'sparks', sprite: 'spark', count: p.sparks * fx.intensity, emit: p.slide * 0.75,
-    dir: p.tilt + 1.47, spread: 1.24, speed: calm ? [0.6, 1.7] : [4.5, 8.6], gravity: 5, drag: 2.8,
+    name: 'sparks', sprite: 'spark', count: p.sparks! * fx.intensity, emit: p.slide! * 0.75,
+    dir: p.tilt! + 1.47, spread: 1.24, speed: calm ? [0.6, 1.7] : [4.5, 8.6], gravity: 5, drag: 2.8,
     size: [0.065, 0.105], aspect: [1.9, 3.9], life: [0.21, 0.44], sizeOver: fall(0.22),
     color: ['core', 'accent', 'secondary'], glow: 0.75,
   });

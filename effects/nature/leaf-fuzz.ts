@@ -55,6 +55,6 @@ export default defineEffect({
       name: 'hairs', dur: 2, size, close, glow: 0, color: fx.recoloured('hairs') ? 'primary' : 'core',
       color2: fx.recoloured('hairs') ? 'accent' : 'light', p: { ...common, layer: 2 },
     });
-    fx.sound('shimmer', { at: 0.16, volume: 0.22 });
+    fx.sound('shimmer' as Parameters<typeof fx.sound>[0], { at: 0.16, volume: 0.22 });
   },
 });

@@ -4,7 +4,7 @@ import { stripPeel } from '../../shapes/strip-peel.ts';
 const duration = 2.4;
 
 function peel(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { count, breadth, length, radius, pace, tilt, pattern, gloss } = fx.p;
+  const { count, breadth, length, radius, pace, tilt, pattern, gloss } = fx.p as Record<'count' | 'breadth' | 'length' | 'radius' | 'pace' | 'tilt' | 'pattern' | 'gloss', number>;
   const n = Math.round(count);
   const k = Math.sqrt(fx.intensity);
   const unit = 2.15 * k * (n === 1 ? 1 : n === 2 ? 0.87 : 0.74);
@@ -37,7 +37,7 @@ function peel(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], ca
     fx.shape(stripPeel, { ...layer, name: 'curl', color: 'accent', color2: 'secondary', color3: 'primary', p: { ...p, pass: 1 } });
     fx.shape(stripPeel, { ...layer, name: 'selvage', color: 'core', color2: 'primary', color3: 'accent', p: { ...p, pass: 2 } });
   }
-  fx.sound('whoosh', { at: 0.21, gain: 0.26 });
+  fx.sound('whoosh', { at: 0.21 });
 }
 
 export default defineEffect({

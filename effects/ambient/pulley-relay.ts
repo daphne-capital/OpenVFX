@@ -4,13 +4,13 @@ import { pulleyRelay } from '../../shapes/pulley-relay.ts';
 const duration = 2.4;
 
 function train(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const count = Math.round(fx.p.count);
-  const bend = fx.p.bend * (calm ? 0.22 : 1);
-  const reach = fx.p.pitch * ((count - 1) / 2 + 0.72 + bend * 0.9) * Math.sqrt(fx.intensity);
+  const count = Math.round(fx.p.count!);
+  const bend = fx.p.bend! * (calm ? 0.22 : 1);
+  const reach = fx.p.pitch! * ((count - 1) / 2 + 0.72 + bend * 0.9) * Math.sqrt(fx.intensity);
   const size = (u: number) => reach * Math.min(1, Math.max(0, (0.956 - u) / 0.121)) ** 2;
   const motion = {
-    count, bend, arms: Math.round(fx.p.spokes), radius: fx.p.radius,
-    travel: fx.p.turns * (calm ? 0.08 : 1), lag: fx.p.stagger,
+    count, bend, arms: Math.round(fx.p.spokes!), radius: fx.p.radius!,
+    travel: fx.p.turns! * (calm ? 0.08 : 1), lag: fx.p.stagger!,
   };
   fx.shape(pulleyRelay, {
     name: 'belt', dur: duration, size, color: 'secondary', color2: 'core', glow: 0,
@@ -33,7 +33,7 @@ function train(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], c
     p: { ...motion, part: 3 },
   });
   for (let i = 0; i < count; i++) {
-    fx.sound('click', { at: duration * (0.085 + i * fx.p.stagger / (count - 1)), pitch: 0.78 + 0.1 * i });
+    fx.sound('click' as Parameters<typeof fx.sound>[0], { at: duration * (0.085 + i * fx.p.stagger! / (count - 1)), pitch: 0.78 + 0.1 * i });
   }
 }
 

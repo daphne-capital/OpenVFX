@@ -76,7 +76,7 @@ export default defineEffect({
       glow: 0,
       parts: {
         taps: { off: true },
-        shadow: { size: 1.25, stretch: [1.45, 0.65], offset: [0.24, -0.05], alpha: 1.55 },
+        shadow: { size: 1.25, stretch: [1.45, 0.65], offset: [0.24, -0.05] },
       },
     },
   },

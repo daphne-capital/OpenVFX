@@ -79,7 +79,7 @@ export default defineEffect({
     for (let i = 0; i < 3; i++) {
       fx.sprites({
         name: 'drops', sprite: 'disc', at: brushTime * (0.54 + 0.17*i), emit: brushTime * 0.12,
-        count: count * fx.intensity * [0.4, 0.35, 0.25][i], life: [0.48, 0.64],
+        count: count * fx.intensity * [0.4, 0.35, 0.25][i]!, life: [0.48, 0.64],
         dir: 0.92 + (i-1) * spread * 0.74, spread: spread * 0.69,
         speed: [speed * (i === 1 ? 0.51 : 0.68)*k, speed*(i === 0 ? 0.89 : 1.08)*k], gravity: 9*k, drag: 0.54,
         size: [radius * 0.57*k, radius * (flat ? 0.91 : 1.3)*k], aspect: [1, 1.46],
@@ -94,6 +94,6 @@ export default defineEffect({
       size: [radius * 0.28*k, radius * 0.59*k], sizeOver: ramp(1, 0),
       color: ['core', water], glow: 0.38,
     });
-    fx.sound('splash', { at: brushTime * 0.7 });
+    fx.sound('splash' as Parameters<typeof fx.sound>[0], { at: brushTime * 0.7 });
   },
 });

@@ -121,7 +121,7 @@ export default defineEffect({
       about: 'Bright silver moonlight stripes slanting across dark weathered stone masonry under a pale moon.',
       colors: ['#636c7a', '#161b26', '#dce4f0', '#eef4ff'],
       params: { arches: 7, length: 5.6, height: 1.1, channelWidth: 1, pier: 0.44, sunAngle: 40, drift: 1, shadow: 0.95, glints: 0, dust: 0 },
-      parts: { sun: { alpha: 0.55, scale: 0.65 } },
+      parts: { sun: {} },
     },
     chaseDashes: {
       about: 'Bright luminous dashes chasing briskly along a sleek horizontal band.',
@@ -140,8 +140,8 @@ export default defineEffect({
         arches: { off: true },
         sun: { off: true },
         water: { offset: [0, -0.85], stretch: [1, 1.9] },
-        glints: { offset: [0, -0.45], scale: 1.7, stretch: [1.4, 0.9] },
-        dust: { alpha: 0.7 },
+        glints: { offset: [0, -0.45], stretch: [1.4, 0.9] },
+        dust: {},
       },
     },
     greenWaterShadows: {
@@ -153,7 +153,7 @@ export default defineEffect({
         arches: { off: true },
         sun: { off: true },
         water: { offset: [0, -0.9], stretch: [1, 2] },
-        glints: { offset: [0, -0.45], scale: 1.4, alpha: 0.8 },
+        glints: { offset: [0, -0.45] },
       },
     },
     concreteShadow: {

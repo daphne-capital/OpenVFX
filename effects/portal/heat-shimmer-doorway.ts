@@ -2,7 +2,7 @@ import { defineEffect, ease, keys, type Fx } from '../../core/index.ts';
 import { mirageArch, mirageFront, mirageTread, mirageVeil } from '../../shapes/heat-shimmer-doorway.ts';
 
 function doorway(fx: Fx, calm: boolean) {
-  const p = fx.p;
+  const p = fx.p as Record<'span' | 'height' | 'opening' | 'wobble' | 'rim' | 'steps' | 'count' | 'radius' | 'thickness', number>;
   const k = Math.sqrt(fx.intensity);
   const w = k * p.span;
   const h = k * p.height;

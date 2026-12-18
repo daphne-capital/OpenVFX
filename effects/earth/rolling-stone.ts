@@ -4,7 +4,7 @@ import { rollingStone, skipDust, stoneShade } from '../../shapes/rolling-stone.t
 type Fx = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function roll(fx: Fx, calm: boolean) {
-  const { radius, travel, bounce, count, dust, billow, linger, spin } = fx.p;
+  const { radius, travel, bounce, count, dust, billow, linger, spin } = fx.p as Record<'radius' | 'travel' | 'bounce' | 'count' | 'dust' | 'billow' | 'linger' | 'spin', number>;
   const amount = Math.round(count);
   const k = Math.sqrt(fx.intensity);
   const range = travel * (calm ? 0.46 : 1);
@@ -15,18 +15,18 @@ function roll(fx: Fx, calm: boolean) {
   const distances = [1, 0.81, 0.69, 0.47];
   for (let i = 0; i < amount; ++i) {
     const delay = i * 0.064;
-    const y = ground[i];
+    const y = ground[i]!;
     const size = radius * k * (i === 0 ? 1 : 0.86 - 0.065 * i);
     const r = size / 0.84;
     const start = i * 1.83;
     const chip = Math.cos(i * 2.4);
-    const run = range * distances[i];
+    const run = range * distances[i]!;
     const x = (u: number) => run * u * (1.56 - 0.56 * u);
     const hop = (u: number) => {
       for (let j = 1; j < contacts.length; j++) {
-        if (u <= contacts[j]) {
-          const v = (u - contacts[j-1]) / (contacts[j] - contacts[j-1]);
-          return bounce * (calm ? 0.18 : 1) * heights[i] * 4 * v * (1 - v) * Math.pow(0.45, j - 1);
+        if (u <= contacts[j]!) {
+          const v = (u - contacts[j-1]!) / (contacts[j]! - contacts[j-1]!);
+          return bounce * (calm ? 0.18 : 1) * heights[i]! * 4 * v * (1 - v) * Math.pow(0.45, j - 1);
         }
       }
       return 0;
@@ -39,7 +39,7 @@ function roll(fx: Fx, calm: boolean) {
     });
     // The launch and each row of secondary impacts share a cloud, led by the largest stones.
     for (let j = 0; j < (i < 2 ? contacts.length : 0); j++) {
-      const u = contacts[j];
+      const u = contacts[j]!;
       const at = delay + dur * u;
       const weight = (1 - j * 0.14) * (i === 0 ? 1 : 0.61);
       const scale = weight * billow * k;

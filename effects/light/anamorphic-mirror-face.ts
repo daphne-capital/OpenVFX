@@ -4,7 +4,7 @@ import { bentPortrait, lookingGlass, mirrorGleam } from '../../shapes/anamorphic
 type Builder = Parameters<typeof defineEffect>[0]['build'];
 
 function mirror(fx: Parameters<Builder>[0], calm: boolean) {
-  const { radius, rim, width, bend, drift, speed, band, flutes } = fx.p;
+  const { radius, rim, width, bend, drift, speed, band, flutes } = fx.p as Record<'radius' | 'rim' | 'width' | 'bend' | 'drift' | 'speed' | 'band' | 'flutes', number>;
   const phase = fx.rand.range(0, Math.PI * 2);
   const strength = radius * Math.sqrt(fx.intensity);
   const angle = (u: number) => phase + (calm ? 0.23 : speed) * Math.PI * 2 * u;
@@ -30,7 +30,7 @@ function mirror(fx: Parameters<Builder>[0], calm: boolean) {
     ...shared, name: 'gleam', color: 'accent', color2: 'core',
     p: { edge: 1 - rim, band, travel: u => calm ? -0.62 + 0.1 * u : 0.77 * Math.sin(5.4*u - 1.2) },
   });
-  fx.sound('chime');
+  fx.sound('chime' as Parameters<typeof fx.sound>[0]);
 }
 
 export default defineEffect({

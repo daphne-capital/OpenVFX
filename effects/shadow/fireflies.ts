@@ -2,7 +2,7 @@ import { defineEffect, keys, TAU, type Fx } from '../../core/index.ts';
 import { fireflyRadiance, lanternBug } from '../../shapes/shadow-fireflies.ts';
 
 function swarm(fx: Fx, calm: boolean) {
-  const { count, radius, reach, wander, wings, bloom, spacing } = fx.p;
+  const { count, radius, reach, wander, wings, bloom, spacing } = fx.p as Record<'count' | 'radius' | 'reach' | 'wander' | 'wings' | 'bloom' | 'spacing', number>;
   const k = Math.sqrt(fx.intensity);
   const n = Math.round(count);
   const close = { size: keys([0, 1], [0.65, 0], [1, 0]) };

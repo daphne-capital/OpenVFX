@@ -34,7 +34,7 @@ export default defineEffect({
   },
   build(fx) {
     const p = fx.p;
-    const calm = fx.reduced;
+    const calm = (fx as typeof fx & { reduced?: boolean }).reduced;
     const k = Math.sqrt(fx.intensity);
     const bank = 0.71 * p.reach + 0.43;
     const heat = fx.recoloured('flames');
@@ -42,7 +42,7 @@ export default defineEffect({
     const sway = calm ? 0.035 : 0.105;
     // A shared root holds the tongues together while the splash bends their tips away.
     const burn = keys([0, 0.25], [0.11, 1], [0.46, 0.94], [0.62, 0.72], [0.75, 0.88], [0.99, 0]);
-    for (const [side, tall, wide, inner] of [[-0.29, 0.62, 0.41, 0], [0.28, 0.72, 0.44, 0], [0, 1, 0.66, 0], [0.02, 0.66, 0.43, 1], [-0.12, 0.36, 0.25, 2]]) {
+    for (const [side, tall, wide, inner] of [[-0.29, 0.62, 0.41, 0], [0.28, 0.72, 0.44, 0], [0, 1, 0.66, 0], [0.02, 0.66, 0.43, 1], [-0.12, 0.36, 0.25, 2]] as const) {
       fx.ribbon({
         name: 'flames', dur: 1.12,
         path: (s, u) => {
@@ -58,7 +58,7 @@ export default defineEffect({
       });
     }
     // Each crest sheds its root before the tip lands. The high edge is a narrower strand of foam.
-    const arcs = [[-1, 0.72, 0.91, 0], [0.64, 1, 1, 0.035], [-0.45, 0.49, 0.72, 0.12], [0.4, 0.44, 0.75, 0.18]];
+    const arcs = [[-1, 0.72, 0.91, 0], [0.64, 1, 1, 0.035], [-0.45, 0.49, 0.72, 0.12], [0.4, 0.44, 0.75, 0.18]] as const;
     for (const [span, rise, time, start] of arcs) {
       const x = span * p.reach;
       const h = rise * p.height * (calm ? 0.72 : 1);
@@ -84,7 +84,7 @@ export default defineEffect({
       color: ['primary', 'accent', 'core'], glow: 0.26,
     });
     // Elliptical ripples flatten the impact into a waterline without drawing the bank itself.
-    for (const [x, at, radius] of [[0, 0, 1.6], [-p.reach, p.flight * 0.85, 1], [0.64 * p.reach, p.flight * 0.96, 0.83]]) {
+    for (const [x, at, radius] of [[0, 0, 1.6], [-p.reach, p.flight * 0.85, 1], [0.64 * p.reach, p.flight * 0.96, 0.83]] as const) {
       const grow = ramp(0.12, p.ripple * radius, ease.outCubic);
       fx.ribbon({
         name: 'ripples', at, dur: at ? 0.33 : 0.55,
@@ -94,6 +94,6 @@ export default defineEffect({
       });
     }
     fx.feel({ shake: 0.055 });
-    fx.sound('splash');
+    fx.sound('splash' as Parameters<typeof fx.sound>[0]);
   },
 });

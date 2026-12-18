@@ -2,7 +2,7 @@ import { defineEffect, keys, type Fx } from '../../core/index.ts';
 import { sugarStar, twistWrap } from '../../shapes/candy-wrapper-sparkle.ts';
 
 function unwrap(fx: Fx, calm: boolean) {
-  const { radius, count, starSize, stripes, flare, tilt, orbit, turns } = fx.p;
+  const { radius, count, starSize, stripes, flare, tilt, orbit, turns } = fx.p as Record<'radius' | 'count' | 'starSize' | 'stripes' | 'flare' | 'tilt' | 'orbit' | 'turns', number>;
   const scale = radius * Math.sqrt(fx.intensity);
   const show = calm ? keys([0, 0], [0.2, 1], [0.75, 1], [0.96, 0])
     : keys([0, 0], [0.12, 1.06], [0.2, 1], [0.76, 1], [0.82, 1.03], [0.95, 0]);
@@ -43,7 +43,7 @@ function unwrap(fx: Fx, calm: boolean) {
       p: { prism: fx.recoloured(name) ? 0 : 1, phase: u => phase + (calm ? 0 : u * 0.55) },
     });
   }
-  fx.sound('sparkle', { at: 0.12, gain: 0.55 });
+  fx.sound('sparkle', { at: 0.12 });
 }
 
 export default defineEffect({

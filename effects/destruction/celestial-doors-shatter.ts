@@ -66,6 +66,6 @@ export default defineEffect({
     });
     fx.feel({ at, shake: 0.16 });
     fx.sound('hit', { at });
-    fx.sound('chime', { at: at + 0.076 });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: at + 0.076 });
   },
 });

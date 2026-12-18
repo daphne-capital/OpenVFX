@@ -4,7 +4,7 @@ import { frondShade } from '../../shapes/frond-shade.ts';
 type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function cast(fx: Builder, motion: number) {
-  const { reach, breadth, sway, spacing, blade, curl, softness } = fx.p;
+  const { reach, breadth, sway, spacing, blade, curl, softness } = fx.p as Record<'reach' | 'breadth' | 'sway' | 'spacing' | 'blade' | 'curl' | 'softness', number>;
   const size = reach * Math.sqrt(fx.intensity);
   const flat = fx.look.solid > 0;
   const phase = fx.rand.range(0, 1) * Math.PI * 2;
@@ -16,19 +16,19 @@ function cast(fx: Builder, motion: number) {
     const waved = (u: number) => Math.sin(2 * Math.PI * u + start);
     const tinted = fx.recoloured(name);
     fx.shape(frondShade, {
-      name, space: 'ground', dur: 6, size: size * [1, 0.92, 0.97][i],
-      color: fx.recoloured(name, true) ? 'primary' : roles[i], color2: tinted ? roles[i] : 'dark',
+      name, space: 'ground', dur: 6, size: size * [1, 0.92, 0.97][i]!,
+      color: fx.recoloured(name, true) ? 'primary' : roles[i]!, color2: tinted ? roles[i]! : 'dark',
       glow: 0, close: { size: u => Math.max(0, 1 - u * 1.2) ** 2 },
       p: {
         root: side * spacing,
         angle: u => -side * spacing * 0.77 + motion * sway * waved(u),
         bend: u => curl * Math.cos(start + 0.45) + motion * sway * 0.35 * Math.cos(4 * Math.PI * u + start),
         phase: start, breadth, blade, blur: softness,
-        weight: flat ? 1 : 0.74, tint: tinted ? 1 : [0.21, 0.15, 0.1][i],
+        weight: flat ? 1 : 0.74, tint: tinted ? 1 : [0.21, 0.15, 0.1][i]!,
       },
     });
   });
-  fx.sound('wind', { loop: true, volume: 0.14 });
+  fx.sound('wind' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.14 });
 }
 
 export default defineEffect({

@@ -38,7 +38,7 @@ function prayer(fx: Fx<Param>, calm: boolean) {
     p: { layer: 2 },
   });
   for (let i = 0; i < cycles; i++) {
-    fx.sound('chime', { at: dur * (0.14 + 0.65 * i / (cycles - 1)), volume: 0.22, pitch: i % 2 ? 1.25 : 1 });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: dur * (0.14 + 0.65 * i / (cycles - 1)), volume: 0.22, pitch: i % 2 ? 1.25 : 1 });
   }
 }
 

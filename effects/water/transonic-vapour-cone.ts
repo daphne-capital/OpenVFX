@@ -330,12 +330,10 @@ export default defineEffect({
         },
         saltSheet: {
           colors: ['#320308', '#120103', '#7a0a14'],
-          alpha: 0.65,
         },
         shallowRipples: {
           colors: ['#ff5544', '#ff2424', '#cc0e16'],
           blend: 'add',
-          alpha: 0.9,
         },
       },
     },

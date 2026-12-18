@@ -83,6 +83,6 @@ export default defineEffect({
       size: [0.028, 0.071], sizeOver: fade(0.22, 0.48), alphaOver: fade(0.19, 0.45),
       color: fx.recoloured('pollen') ? ['accent', 'primary', 'secondary'] : ['core', 'gold'], glow: 0.72,
     });
-    fx.sound('sparkle', { gain: 0.12 });
+    fx.sound('sparkle', {});
   },
 });

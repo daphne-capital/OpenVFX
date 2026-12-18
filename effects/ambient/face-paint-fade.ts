@@ -53,6 +53,6 @@ export default defineEffect({
       name: 'features', dur: 2.4, size, color: 'secondary', color2: 'core', color3: 'accent', glow: 0,
       p: { ...shared, pass: 2 },
     });
-    fx.sound('whoosh', { at: 2.4 * (0.1 + drain * 0.38), gain: 0.36 });
+    fx.sound('whoosh', { at: 2.4 * (0.1 + drain * 0.38) });
   },
 });

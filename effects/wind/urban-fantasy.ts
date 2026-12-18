@@ -166,7 +166,7 @@ export default defineEffect({
       glow: 1.4,
       shake: 0,
       params: { stalls: 7, spacing: 1.6, height: 2.0, sweep: 0.75, wake: 0.36, linger: 0.16, flare: 1.6, puddle: 0.9, street: 0.15, rattle: 1.6, gust: 0, debris: 0, rain: 0 },
-      parts: { lamps: { glow: 1.5 }, reflections: { alpha: 0.7 } },
+      parts: { lamps: { glow: 1.5 }, reflections: {} },
     },
     silverThreadLamps: {
       about: 'A line of lanterns lighting up sequentially as shimmering silver threads weave across the row.',
@@ -177,7 +177,7 @@ export default defineEffect({
       params: { stalls: 6, spacing: 2.0, height: 1.75, sweep: 0.8, wake: 0.45, linger: 0.3, flare: 1.3, puddle: 0.8, street: 1, rattle: 0.5, gust: 40, debris: 0, rain: 0 },
       parts: {
         stalls: { off: true },
-        reflections: { stretch: [1.0, 0.42], offset: [0, 0.45], glow: 1.3, alpha: 0.95 },
+        reflections: { stretch: [1.0, 0.42], offset: [0, 0.45], glow: 1.3 },
         lamps: { stretch: [0.85, 0.7], offset: [0, -0.25], colors: ['#fffaf0', '#f5c26b'], glow: 1.25 },
         gust: { stretch: [1.1, 0.65], offset: [1.8, -0.72], glow: 1.5, brightness: 1.25 },
       },

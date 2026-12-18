@@ -3,7 +3,7 @@ import type { Fx } from '../../core/index.ts';
 import { dustFold, dustReflection } from '../../shapes/rose-dust-haze.ts';
 
 function morning(fx: Fx, calm: boolean) {
-  const { width, depth, drift, curl, grains, grainSize, veil, water } = fx.p;
+  const { width, depth, drift, curl, grains, grainSize, veil, water } = fx.p as Record<'width' | 'depth' | 'drift' | 'curl' | 'grains' | 'grainSize' | 'veil' | 'water', number>;
   const k = Math.sqrt(fx.intensity);
   const w = width * k;
   const h = depth * k;

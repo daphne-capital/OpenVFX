@@ -5,7 +5,7 @@ import { spinningLeaf } from '../../shapes/spinning-leaf.ts';
 const duration = 2.4;
 
 function drift(fx: Fx, calm: boolean) {
-  const { size, breadth, turns, sway, drop, curl, ribs, offset } = fx.p;
+  const { size, breadth, turns, sway, drop, curl, ribs, offset } = fx.p as Record<'size' | 'breadth' | 'turns' | 'sway' | 'drop' | 'curl' | 'ribs' | 'offset', number>;
   const air = fx.look;
   const phase = fx.rand.range(-0.42, 0.42);
   const start = fx.rand.range(-0.85, -0.28);

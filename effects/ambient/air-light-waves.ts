@@ -121,7 +121,7 @@ export default defineEffect({
       about: 'Warm amber lamp light bends through shimmering ripples of air.',
       colors: ['#ffcf6e', '#c96b1f', '#fff3c4'], glow: 1.25,
       params: { curl: 0.44, waves: 2.2, threads: 6, width: 0.14, pace: 3, spread: 1.15, reach: 2.0, frame: 0 },
-      parts: { doorway: false },
+      parts: {},
     },
   },
   build: fx => draft(fx, false),

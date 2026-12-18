@@ -4,7 +4,7 @@ type Brush = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 const turn = 2 * Math.PI;
 
 function marsh(fx: Brush, calm: boolean) {
-  const { count, radius, depth, width, height, spread, sway, beats, line } = fx.p;
+  const { count, radius, depth, width, height, spread, sway, beats, line } = fx.p as Record<'count' | 'radius' | 'depth' | 'width' | 'height' | 'spread' | 'sway' | 'beats' | 'line', number>;
   const k = Math.sqrt(fx.intensity);
   const flat = fx.look.solid > 0;
   const close = {
@@ -48,7 +48,7 @@ function marsh(fx: Brush, calm: boolean) {
   }
 
   // Bent stems carry a velvet seed spike and a fine bare tip above it.
-  for (const [base, lean, length, offset] of [[-0.16, -0.31, 0.79, 0.2], [0.1, 0.27, 0.88, 1.8], [-0.02, -0.04, 1, 1]]) {
+  for (const [base, lean, length, offset] of [[-0.16, -0.31, 0.79, 0.2], [0.1, 0.27, 0.88, 1.8], [-0.02, -0.04, 1, 1]] as const) {
     const leanShift = fx.rand.range(-0.07, 0.07);
     const bend = (u: number) => (lean + leanShift) * spread + sway * (calm ? 0.12 : 1) * Math.sin(turn * u + offset);
     const stalk = (s: number, u: number): [number, number] => [
@@ -70,7 +70,7 @@ function marsh(fx: Brush, calm: boolean) {
       }, width: 0.026 * k, taper: s => Math.sin(Math.PI * s), color: 'core', glow: 0.15, close,
     });
   }
-  for (const [tip, rise, arch] of [[-0.94, 0.29, 0.24], [0.73, 0.52, 0.16], [-0.57, 0.59, 0.08], [0.98, 0.19, 0.31], [0.23, 0.65, 0.04], [-0.25, 0.38, 0.12]]) {
+  for (const [tip, rise, arch] of [[-0.94, 0.29, 0.24], [0.73, 0.52, 0.16], [-0.57, 0.59, 0.08], [0.98, 0.19, 0.31], [0.23, 0.65, 0.04], [-0.25, 0.38, 0.12]] as const) {
     fx.ribbon({
       name: 'reeds', dur: 4, segments: 11,
       path: (s, u) => [
@@ -87,7 +87,7 @@ function marsh(fx: Brush, calm: boolean) {
     width: u => weight * (0.8 + 1.65 * pulse(u, 0)), taper: s => Math.sin(Math.PI * s) ** 0.5,
     color: ['primary', 'core', 'core', 'primary'], alpha: u => flat ? 1 : 0.48 + 0.52 * pulse(u, 0), glow: 0.45, close,
   });
-  fx.sound('water', { loop: true, volume: 0.14 });
+  fx.sound('water' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.14 });
 }
 
 export default defineEffect({

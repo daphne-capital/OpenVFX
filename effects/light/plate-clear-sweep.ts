@@ -4,7 +4,7 @@ import { glazedPlate, plateResidue, plateSweep, polishStar } from '../../shapes/
 type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function polish(fx: Builder, calm: boolean) {
-  const { radius, tilt, rim, slope, breadth, travel, spots, glints } = fx.p;
+  const { radius, tilt, rim, slope, breadth, travel, spots, glints } = fx.p as Record<'radius' | 'tilt' | 'rim' | 'slope' | 'breadth' | 'travel' | 'spots' | 'glints', number>;
   const size = radius * Math.sqrt(fx.intensity);
   const life = 1.4;
   const enter = 0.14;
@@ -44,7 +44,7 @@ function polish(fx: Builder, calm: boolean) {
     });
   }
   fx.sound('whoosh', { at: enter });
-  fx.sound('chime', { at: finish });
+  fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: finish });
 }
 
 export default defineEffect({

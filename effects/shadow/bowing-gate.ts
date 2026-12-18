@@ -8,7 +8,7 @@ function smooth(t: number) {
 }
 
 function paint(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm = false) {
-  const { boards, span, bow, reach, rake, brace, peak } = fx.p;
+  const { boards, span, bow, reach, rake, brace, peak } = fx.p as Record<'boards' | 'span' | 'bow' | 'reach' | 'rake' | 'brace' | 'peak', number>;
   const size = (u: number) => 2.2 * Math.sqrt(fx.intensity) * smooth(u / 0.14) * smooth((0.935 - u) / 0.18);
   const strain = (u: number) => smooth((u - 0.12) / (peak - 0.12)) * smooth((0.83 - u) / (0.81 - peak));
   const bend = (u: number) => bow * (calm ? 0.48 + 0.17 * strain(u) : strain(u));

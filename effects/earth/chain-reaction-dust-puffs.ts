@@ -2,8 +2,8 @@ import { defineEffect, keys } from '../../core/index.ts';
 import type { Fx, Origin } from '../../core/types.ts';
 
 function cascade(fx: Fx, calm: boolean) {
-  const { reach, travel, radius, spread, grit, loft } = fx.p;
-  const n = Math.round(fx.p.count);
+  const { reach, travel, radius, spread, grit, loft } = fx.p as Record<'reach' | 'travel' | 'radius' | 'spread' | 'grit' | 'loft', number>;
+  const n = Math.round(fx.p.count!);
   const k = Math.sqrt(fx.intensity);
   const motion = calm ? 0.42 : 1;
   const flat = fx.look.solid > 0;

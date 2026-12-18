@@ -422,7 +422,7 @@ export default defineEffect({
       parts: {
         thimbleRim: { colors: ['#48bf56', '#1e7532', '#a8f593'], offset: [-0.13, 0.11], rotation: -0.18, size: 1.08 },
         bead: { size: 0.96, stretch: [0.84, 1.22] },
-        lens: { alpha: 0.72, size: 0.85 },
+        lens: { size: 0.85 },
         wake: { colors: ['#62d482', '#26874a', '#d2ffde'], size: 1.25 },
       },
     },
@@ -468,7 +468,7 @@ export default defineEffect({
       parts: {
         thimbleRim: { off: true },
         bead: { size: 1.06, stretch: [0.98, 1.0] },
-        wake: { colors: ['#d8f6ff', '#7ca6ff', '#f0e4ff'], size: 0.85, alpha: 0.72 },
+        wake: { colors: ['#d8f6ff', '#7ca6ff', '#f0e4ff'], size: 0.85 },
         lens: { colors: ['#eeddff', '#8cdfff', '#ffffff'], size: 1.04 },
         sparkles: { colors: ['#d4f4ff', '#82acff', '#e4c2ff', '#ffffff'], size: 1.02 },
         ripple: { colors: ['#c8ecff', '#a88cff', '#ffffff'] },

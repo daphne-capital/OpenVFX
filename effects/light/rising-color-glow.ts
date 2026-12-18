@@ -17,9 +17,9 @@ function lift(fx: Fx<GlowParam>, calm: boolean) {
   // A faster crest pulls free of the two shoulders. The same buoyancy carries
   // each colour's broad pool and its tighter interior, even in a crosswind.
   for (let i = 0; i < colors.length; i++) {
-    const x = side * [0.14, -0.72, 0.76][i] * p.spread * k;
+    const x = side * [0.14, -0.72, 0.76][i]! * p.spread * k;
     const life = 1.29 + i * (0.025 - 0.5 * (p.lag - 0.095));
-    const radius = width * [0.87, 1, 0.82][i];
+    const radius = width * [0.87, 1, 0.82][i]!;
     const flight = {
       at: p.lag * i, life, count: 1,
       from: { shape: 'point' as const, at: [x, 0] as [number, number] },
@@ -27,12 +27,12 @@ function lift(fx: Fx<GlowParam>, calm: boolean) {
       speed: 0, rot: Math.PI / 2, sizeOver: swell, alphaOver: breathe,
     };
     fx.sprites({
-      ...flight, name: 'aura', sprite: flat ? 'disc' : 'glow', color: colors[i],
+      ...flight, name: 'aura', sprite: flat ? 'disc' : 'glow', color: colors[i]!,
       size: radius * p.halo * (flat ? 0.32 : 0.86), aspect: 1.16, alpha: flat ? 1 : 0.95, glow: 0.62,
     });
     fx.sprites({
       ...flight, name: 'bloom', sprite: flat ? 'flare' : 'mote', size: radius * (flat ? 0.21 : 0.53),
-      color: [colors[i], colors[i], 'core', colors[i]], aspect: 1.28, glow: 0.72,
+      color: [colors[i]!, colors[i]!, 'core', colors[i]!], aspect: 1.28, glow: 0.72,
     });
   }
 
@@ -73,7 +73,7 @@ export default defineEffect({
       about: 'Three glowing loops of light rise in succession as a spell releases.',
       colors: ['#52eaff', '#8872ff', '#ff84d9'],
       params: { lag: 0.185, spread: 0.24, rise: 2.85, radius: 0.66, count: 6 },
-      parts: { bloom: { sprite: 'ring', scale: 1.35 }, aura: { opacity: 0.46 } },
+      parts: { bloom: { sprite: 'ring' }, aura: { opacity: 0.46 } },
     },
     sunrise: {
       about: 'A slow, broad amber glow rises out of a newly opened treasure chest.',

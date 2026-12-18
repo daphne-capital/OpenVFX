@@ -29,7 +29,7 @@ export default defineEffect({
       about: 'A thick ochre spike throws loose sand from its base for a dusty ground strike.',
       colors: ['#dc903c', '#925028', '#ffd588', '#fff2c5'], blend: 'normal',
       params: { foot: 0.51, dip: 0, width: 0.28, fill: 1, span: 1.42, count: 44, scatter: 1.25, attack: 0.16 },
-      parts: { sparks: { sprite: 'puff', particleSize: 1.45 }, filament: { off: true }, forks: { off: true } },
+      parts: { sparks: {}, filament: { off: true }, forks: { off: true } },
     },
     alarm: {
       about: 'A red double kick with a deep undershoot marks a critical overload.',
@@ -57,7 +57,7 @@ export default defineEffect({
     ];
     const draw = (points: Knot[], name: string, color: 'primary' | 'secondary' | 'accent' | 'core', width: number, glow: number) => {
       for (let i = 1; i < points.length; i++) {
-        const [x, y, a] = points[i - 1], [xx, yy, b] = points[i];
+        const [x, y, a] = points[i - 1]!, [xx, yy, b] = points[i]!;
         fx.ribbon({
           name, dur: life, color, glow, segments: i === 5 ? 12 : 4,
           path: (s, u) => [(x + (xx - x) * s) * k, (y + (yy - y) * s) * charge(u) * k],

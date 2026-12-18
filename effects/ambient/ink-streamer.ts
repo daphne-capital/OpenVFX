@@ -4,7 +4,7 @@ import { inkStreamer } from '../../shapes/ink-streamer.ts';
 type Brush = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function unfurl(fx: Brush, calm: boolean) {
-  const { length, breadth, billow, lines, bleed, pressure, flutter } = fx.p;
+  const { length, breadth, billow, lines, bleed, pressure, flutter } = fx.p as Record<'length' | 'breadth' | 'billow' | 'lines' | 'bleed' | 'pressure' | 'flutter', number>;
   const size = length * Math.sqrt(fx.intensity);
   const phase = fx.rand.range(0, Math.PI * 2);
   const rise = (v: number) => ease.outCubic(Math.max(0, Math.min(1, v)));

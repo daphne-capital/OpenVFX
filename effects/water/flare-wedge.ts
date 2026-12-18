@@ -2,7 +2,7 @@ import { defineEffect, keys } from '../../core/index.ts';
 import { flareWedge } from '../../shapes/flare-wedge.ts';
 
 function reflection(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { spread, rows, chop, flare, drift, gleam, reach } = fx.p;
+  const { spread, rows, chop, flare, drift, gleam, reach } = fx.p as Record<'spread' | 'rows' | 'chop' | 'flare' | 'drift' | 'gleam' | 'reach', number>;
   const size = reach * Math.sqrt(fx.intensity);
   const phase = (u: number) => u * 2 * Math.PI;
   const pulse = (u: number) => {
@@ -25,7 +25,7 @@ function reflection(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[
   fx.shape(flareWedge, {
     ...surface, name: 'glints', color: 'core', p: { ...p, pass: 3, gleam: calm ? gleam * 0.55 : gleam }, glow: 1,
   });
-  fx.sound('hum', { loop: true, volume: 0.12 });
+  fx.sound('hum' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.12 });
 }
 
 export default defineEffect({

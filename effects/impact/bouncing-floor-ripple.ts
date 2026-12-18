@@ -3,7 +3,7 @@ import { defineEffect, ease, fall } from '../../core/index.ts';
 type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function rebound(fx: Builder, calm: boolean) {
-  const { radius, height, width, depth, interval, count } = fx.p;
+  const { radius, height, width, depth, interval, count } = fx.p as Record<'radius' | 'height' | 'width' | 'depth' | 'interval' | 'count', number>;
   const k = Math.sqrt(fx.intensity);
   const flat = fx.look.solid > 0;
   const phase = fx.rand.range(0, Math.PI * 2);
@@ -17,7 +17,7 @@ function rebound(fx: Builder, calm: boolean) {
   for (let i = 0; i < 3; i++) {
     const at = i === 0 ? 0 : i === 1 ? beat : beat * 1.66;
     const flight = beat * (i === 0 ? 1 : 0.66);
-    const weight = [1, 0.74, 0.52][i];
+    const weight = [1, 0.74, 0.52][i]!;
     const dur = 0.69 * weight + 0.09;
     const size = reach * weight;
     const contact = i === 0 ? 0.16 : 0.35;

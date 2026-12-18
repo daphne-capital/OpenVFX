@@ -8,7 +8,7 @@ function smooth(a: number, b: number, u: number) {
 }
 
 function unfold(fx: Fx, calm: boolean) {
-  const p = fx.p;
+  const p = fx.p as Record<'lead' | 'length' | 'trim' | 'folds' | 'depth' | 'width' | 'notch', number>;
   const start = p.lead;
   const fade = (u: number) => smooth(0.06, 0.44, u) - smooth(0.56, 0.94, u);
   const spread = (u: number) => calm ? 1 : smooth(start, 0.46, u);
@@ -34,7 +34,7 @@ function unfold(fx: Fx, calm: boolean) {
     p: { tip, tone, width: p.width, notch: p.notch, trim, jewel: 0.58 },
   });
   fx.sound('whoosh', { at: duration * start });
-  fx.sound('chime', { at: duration * 0.5 });
+  fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: duration * 0.5 });
   fx.signal('covered', duration * 0.5);
 }
 

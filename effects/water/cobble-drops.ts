@@ -45,19 +45,19 @@ export default defineEffect({
 function shower(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], motion: number) {
     const p = fx.p;
     const seed = fx.rand.range(0, 8);
-    const count = Math.min(7, Math.max(1, Math.round(p.count * fx.intensity)));
-    const tile = { seed, gap: p.gap };
-    const hits = { ...tile, count, interval: p.interval };
-    const size = keys([0, 0], [0.07, p.radius], [0.78, p.radius], [0.88, p.radius * 0.72], [0.95, 0], [1, 0]);
+    const count = Math.min(7, Math.max(1, Math.round(p.count! * fx.intensity)));
+    const tile = { seed, gap: p.gap! };
+    const hits = { ...tile, count, interval: p.interval! };
+    const size = keys([0, 0], [0.07, p.radius!], [0.78, p.radius!], [0.88, p.radius! * 0.72], [0.95, 0], [1, 0]);
     const ground = { dur: 2.5, size, space: 'ground' as const, glow: 0 };
     fx.shape(cobbleBed, { ...ground, name: 'cobbles', color: 'primary', color2: 'secondary', color3: 'accent',
       p: { ...tile, tint: fx.recoloured('cobbles') ? 1 : 0.21 } });
     fx.shape(cobbleStain, { ...ground, name: 'wetSpots', color: 'secondary', color2: 'primary',
-      p: { ...hits, spread: p.spread, soak: p.soak, tint: fx.recoloured('wetSpots') ? 1 : 0.2 } });
-    fx.shape(cobbleCrown, { ...ground, name: 'splash', color: 'accent', color2: 'core', p: { ...hits, radius: p.ripple } });
+      p: { ...hits, spread: p.spread!, soak: p.soak!, tint: fx.recoloured('wetSpots') ? 1 : 0.2 } });
+    fx.shape(cobbleCrown, { ...ground, name: 'splash', color: 'accent', color2: 'core', p: { ...hits, radius: p.ripple! } });
     fx.shape(cobblePearl, { ...ground, name: 'drops', color: fx.recoloured('drops') ? 'primary' : 'accent', color2: 'secondary', color3: 'core',
-      p: { ...hits, bead: p.bead, quiver: p.quiver * motion, linger: p.linger, motion } });
+      p: { ...hits, bead: p.bead!, quiver: p.quiver! * motion, linger: p.linger!, motion } });
     for (let i = 0; i < count; i++) {
-      fx.sound('splash', { at: 0.18 + i * p.interval, volume: 0.14, pitch: 1.35 + 0.09 * ((i * 3) % 5) });
+      fx.sound('splash' as Parameters<typeof fx.sound>[0], { at: 0.18 + i * p.interval!, volume: 0.14, pitch: 1.35 + 0.09 * ((i * 3) % 5) });
     }
 }

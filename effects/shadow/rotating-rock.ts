@@ -2,7 +2,7 @@ import { defineEffect } from '../../core/index.ts';
 import { rotatingRock } from '../../shapes/rotating-rock.ts';
 
 function turn(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { radius, height, depth, length, lift, squash, sway } = fx.p;
+  const { radius, height, depth, length, lift, squash, sway } = fx.p as Record<'radius' | 'height' | 'depth' | 'length' | 'lift' | 'squash' | 'sway', number>;
   const phase = fx.rand.range(0, 2 * Math.PI);
   const angle = (u: number) => phase + (calm ? 0.09 * Math.sin(2 * Math.PI * u)
     : 2 * Math.PI * u + sway * Math.sin(2 * Math.PI * u));
@@ -19,7 +19,7 @@ function turn(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], ca
       p: { ...geometry, pass, tone },
     });
   }
-  fx.sound('hum', { loop: true, gain: 0.13 });
+  fx.sound('hum' as Parameters<typeof fx.sound>[0], { loop: true });
 }
 
 export default defineEffect({

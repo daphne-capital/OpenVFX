@@ -5,7 +5,7 @@ type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 const duration = 1.48;
 
 function flap(fx: Builder, calm: boolean) {
-  const { height, swing, squeeze, tempo, quilt, cuff, thumb, size } = fx.p;
+  const { height, swing, squeeze, tempo, quilt, cuff, thumb, size } = fx.p as Record<'height' | 'swing' | 'squeeze' | 'tempo' | 'quilt' | 'cuff' | 'thumb' | 'size', number>;
   const power = Math.sqrt(fx.intensity);
   const motion = calm ? 0.18 : 1;
   const phase = (u: number) => (u - 0.09) * tempo;

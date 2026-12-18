@@ -12,25 +12,25 @@ function cast(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], ca
   const size = 2.6 * Math.sqrt(fx.intensity);
   const tilt = fx.rand.range(-0.06, 0.06);
   const scale = (u: number) => size * smooth(u / 0.11) * smooth((0.985 - u) / 0.15);
-  const sweep = (u: number) => smooth((u - 0.05) / p.travel);
-  const angle = (u: number) => tilt + p.arc * (calm ? 0.14 + 0.24 * sweep(u) : 2 * sweep(u) - 1);
+  const sweep = (u: number) => smooth((u - 0.05) / p.travel!);
+  const angle = (u: number) => tilt + p.arc! * (calm ? 0.14 + 0.24 * sweep(u) : 2 * sweep(u) - 1);
   const sun = (u: number) => Math.sin(angle(u));
-  const reach = (u: number) => p.length * (calm ? 0.67 + 0.13 * sweep(u) : 0.26 + 0.74 * smooth((u - 0.09) / 0.73));
+  const reach = (u: number) => p.length! * (calm ? 0.67 + 0.13 * sweep(u) : 0.26 + 0.74 * smooth((u - 0.09) / 0.73));
 
   fx.shape(arcClearing, {
     name: 'ground', space: 'ground', dur: duration, size: scale,
     color: 'primary', color2: 'secondary', color3: 'accent', glow: 0,
-    p: { radius: p.radius, grain: p.grain, sun },
+    p: { radius: p.radius!, grain: p.grain!, sun },
   });
   fx.shape(arcUmbra, {
     name: 'shadow', space: 'ground', dur: duration, size: scale,
     color: 'secondary', color2: 'primary', color3: 'accent', glow: 0,
-    p: { angle, reach, width: p.width, softness: p.softness },
+    p: { angle, reach, width: p.width!, softness: p.softness! },
   });
   fx.shape(arcStone, {
     name: 'rock', dur: duration, size: scale,
     color: 'primary', color2: 'secondary', color3: 'accent', glow: 0,
-    p: { breadth: p.width, height: p.height, sun },
+    p: { breadth: p.width!, height: p.height!, sun },
   });
   fx.sound('sweep', { at: 0.28, volume: 0.24, pitch: 0.65 });
 }

@@ -2,7 +2,7 @@ import { defineEffect } from '../../core/index.ts';
 import { shadowChain } from '../../shapes/shadow-chain.ts';
 
 function climb(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { links, length, gauge, curl, climbTime, shell, sway, plume } = fx.p;
+  const { links, length, gauge, curl, climbTime, shell, sway, plume } = fx.p as Record<'links' | 'length' | 'gauge' | 'curl' | 'climbTime' | 'shell' | 'sway' | 'plume', number>;
   const phase = calm ? 0.3 : 0;
   const k = Math.sqrt(fx.intensity);
   const smooth = (x: number) => {

@@ -4,7 +4,7 @@ import { clearingRow } from '../../shapes/clearing-row.ts';
 type RowBuilder = Parameters<typeof defineEffect>[0]['build'];
 
 function clearRow(fx: Parameters<RowBuilder>[0], calm: boolean) {
-  const { width, columns, gap, grain, delay, sweep, scatter, chips } = fx.p;
+  const { width, columns, gap, grain, delay, sweep, scatter, chips } = fx.p as Record<'width' | 'columns' | 'gap' | 'grain' | 'delay' | 'sweep' | 'scatter' | 'chips', number>;
   const cells = Math.round(columns);
   const span = width * 0.5;
   const pitch = width / cells;
@@ -40,7 +40,7 @@ function clearRow(fx: Parameters<RowBuilder>[0], calm: boolean) {
     const x = (i + 0.5) * pitch - span;
     const at = delay + sweep * (0.31 + Math.abs(x) / span) / 1.8;
     fx.sprites({
-      name: 'chips', at, sprite: 'shard', from: { kind: 'point', at: [x, 0] },
+      name: 'chips', at, sprite: 'shard', from: { shape: 'point', at: [x, 0] },
       count: chips * fx.intensity, emit: 0.045, life: [0.16, 0.32],
       dir: Math.PI / 2, spread: Math.PI * 2, speed: [0.55 * scatter, scatter * (calm ? 0.65 : 1.6)],
       gravity: calm ? 0.6 : 3, drag: 2, size: [pitch * 0.13, pitch * 0.23], sizeOver: fall(0.32),

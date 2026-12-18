@@ -8,11 +8,11 @@ const clamp = (t: number) => Math.max(0, Math.min(1, t));
 function snap(fx: Fx, calm: boolean) {
   const p = fx.p;
   const k = Math.sqrt(fx.intensity);
-  const at = p.tension;
+  const at = p.tension!;
   const life = 0.86;
-  const reach = p.span * k;
-  const curl = p.curl * k * (calm ? 0.28 : 1) * (0.92 + fx.rand.next() * 0.16);
-  const depth = p.width * k;
+  const reach = p.span! * k;
+  const curl = p.curl! * k * (calm ? 0.28 : 1) * (0.92 + fx.rand.next() * 0.16);
+  const depth = p.width! * k;
   const height = curl * 1.65 + depth;
   const recoil = (u: number) => clamp((u * life - at) / (life - at));
   const draw = (u: number) => ease.outCubic(clamp(u * life / 0.105));
@@ -27,7 +27,7 @@ function snap(fx: Fx, calm: boolean) {
 
   for (const side of [-1, 1]) {
     // The two short grips become the edges of a split frame at full length.
-    const rail = (u: number) => reach * (0.06 + 0.58 * p.frame) * draw(u) * exit(u);
+    const rail = (u: number) => reach * (0.06 + 0.58 * p.frame!) * draw(u) * exit(u);
     const grip = (u: number) => side * anchor(u);
     fx.ribbon({
       name: 'frame', dur: life, segments: 2, taper: () => 1,
@@ -37,8 +37,8 @@ function snap(fx: Fx, calm: boolean) {
     for (const edge of [-1, 1]) {
       fx.ribbon({
         name: 'frame', dur: life, segments: 4, taper: () => 1,
-        path: (s, u) => [grip(u) - side * s * Math.min(reach, anchor(u)) * p.frame * draw(u) * exit(u), edge * rail(u)],
-        width: u => (0.065 + 0.048 * p.frame) * k * draw(u) * exit(u), color: ['secondary', 'primary', 'accent'],
+        path: (s, u) => [grip(u) - side * s * Math.min(reach, anchor(u)) * p.frame! * draw(u) * exit(u), edge * rail(u)],
+        width: u => (0.065 + 0.048 * p.frame!) * k * draw(u) * exit(u), color: ['secondary', 'primary', 'accent'],
       });
     }
 
@@ -49,7 +49,7 @@ function snap(fx: Fx, calm: boolean) {
         const v = (at + r * (life - at)) / life;
         return [side * lip(v), side * (bend(r) * exit(v) + edge * band(v) * 0.32 * s)];
       };
-      const width = (u: number) => p.trailWidth * k * pull(recoil(u)) * Math.sqrt(trailEnd(u));
+      const width = (u: number) => p.trailWidth! * k * pull(recoil(u)) * Math.sqrt(trailEnd(u));
       if (fx.look.edge > 0.2) {
         fx.ribbon({
           name: 'trails', dur: life, path, segments: 20, width: u => 2.8 * width(u),
@@ -67,13 +67,13 @@ function snap(fx: Fx, calm: boolean) {
       size: [u => (anchor(u) - lip(u)) / 1.76, height],
       p: {
         side, thick: u => band(u) / (2 * height), tear: u => pull(recoil(u)),
-        repeats: u => p.stripes * (1 - 0.38 * pull(recoil(u))),
+        repeats: u => p.stripes! * (1 - 0.38 * pull(recoil(u))),
         bend: u => bend(recoil(u)) * exit(u) / height,
         wave: u => (0.14 * curl / height) * exit(u) * (1 - clamp(u * life / at) + Math.sin(recoil(u) * 12) * pull(recoil(u))),
       },
     });
   }
-  const flash = p.flare * k * (calm ? 0.57 : 1);
+  const flash = p.flare! * k * (calm ? 0.57 : 1);
   if (fx.look.edge > 0.2) {
     fx.shape(glow, {
       name: 'snap', at, dur: 0.23, size: flash * 1.4, color: 'primary', glow: 1, alpha: fall(0.03),
@@ -84,7 +84,7 @@ function snap(fx: Fx, calm: boolean) {
     color: 'core', color2: 'accent', glow: 0.65, p: { spikes: 8, inner: 0.16, sharp: 2.3 },
   });
   fx.sprites({
-    name: 'fibres', at, sprite: 'shard', count: p.count * fx.intensity, life: [0.23, 0.52],
+    name: 'fibres', at, sprite: 'shard', count: p.count! * fx.intensity, life: [0.23, 0.52],
     dir: 0, spread: 6.28, speed: calm ? [0.8, 2] : [3, 6.4], drag: 3, gravity: 3,
     size: [0.048 * k, 0.083 * k], aspect: [1.3, 3], sizeOver: fall(0.18),
     color: ['core', 'accent', 'primary'], glow: 0.55,

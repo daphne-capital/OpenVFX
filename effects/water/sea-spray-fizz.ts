@@ -84,6 +84,6 @@ export default defineEffect({
         color: ['primary', 'secondary', 'secondary', 'core'], glow: 0.48,
       });
     }
-    fx.sound('splash');
+    fx.sound('splash' as Parameters<typeof fx.sound>[0]);
   },
 });

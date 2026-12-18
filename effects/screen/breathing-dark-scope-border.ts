@@ -2,7 +2,7 @@ import { defineEffect } from '../../core/index.ts';
 import { scopeShade, scopeScale, scopeSight } from '../../shapes/breathing-dark-scope-border.ts';
 
 function sight(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { radius, breath, softness, divisions, weight, gap } = fx.p;
+  const { radius, breath, softness, divisions, weight, gap } = fx.p as Record<'radius' | 'breath' | 'softness' | 'divisions' | 'weight' | 'gap', number>;
   const depth = breath * (calm ? 0.08 : 1) * Math.min(1.15, Math.sqrt(fx.intensity));
   const cycle = (u: number) => {
     // A short intake and a slower return, level at the turn of each breath.
@@ -25,7 +25,7 @@ function sight(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], c
     name: 'reticle', color: 'primary', color2: 'secondary', color3: 'accent', glow: 0,
     p: { radius: aperture, reference: radius, gap, weight },
   });
-  fx.sound('click');
+  fx.sound('click' as Parameters<typeof fx.sound>[0]);
 }
 
 export default defineEffect({

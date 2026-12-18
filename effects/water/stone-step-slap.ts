@@ -4,7 +4,7 @@ import { quaySteps, quaySurge } from '../../shapes/stone-step-slap.ts';
 const duration = 1.5;
 
 function surge(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { rise, height, arrival, sinking, foam, count, throwSpeed, width } = fx.p;
+  const { rise, height, arrival, sinking, foam, count, throwSpeed, width } = fx.p as Record<'rise' | 'height' | 'arrival' | 'sinking' | 'foam' | 'count' | 'throwSpeed' | 'width', number>;
   const hit = arrival / duration;
   const crest = height * (calm ? 0.65 : 1);
   const force = throwSpeed * (calm ? 0.58 : 1);
@@ -48,7 +48,7 @@ function surge(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], c
     color: ['core', 'primary', 'accent'], glow: 0.25,
   });
   fx.feel({ at: arrival, shake: 0.09 });
-  fx.sound('splash', { at: arrival });
+  fx.sound('splash' as Parameters<typeof fx.sound>[0], { at: arrival });
 }
 
 export default defineEffect({

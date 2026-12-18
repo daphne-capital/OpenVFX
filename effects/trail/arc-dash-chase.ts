@@ -3,7 +3,7 @@ import { defineEffect } from '../../core/index.ts';
 type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function chase(fx: Builder, calm: boolean) {
-  const { span, rise, count, width, length, pace, offset } = fx.p;
+  const { span, rise, count, width, length, pace, offset } = fx.p as Record<'span' | 'rise' | 'count' | 'width' | 'length' | 'pace' | 'offset', number>;
   const weight = width * Math.sqrt(fx.intensity);
   const n = Math.round(count);
   const step = 1.2 / n;

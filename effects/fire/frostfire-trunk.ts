@@ -2,7 +2,7 @@ import { defineEffect, fade, keys, type Fx } from '../../core/index.ts';
 import { lickingFire, rivenTrunk } from '../../shapes/frostfire-trunk.ts';
 
 function climb(fx: Fx, calm: boolean) {
-  const { girth, grain, height, spread, curl, climbTime, embers, flicker } = fx.p;
+  const { girth, grain, height, spread, curl, climbTime, embers, flicker } = fx.p as Record<'girth' | 'grain' | 'height' | 'spread' | 'curl' | 'climbTime' | 'embers' | 'flicker', number>;
   const strength = Math.sqrt(fx.intensity);
   const motion = calm ? 0.22 : 1;
   const rise = (u: number) => Math.min(1, u * 6, (1-u) * 3.8);
@@ -18,7 +18,7 @@ function climb(fx: Fx, calm: boolean) {
     [-0.38, 0.68, 0.94], [0.41, 0.89, 1.12], [0.03, 1.12, 0.86],
     [-0.53, 1.51, 1.09], [0.49, 1.82, 1.02], [-0.09, 2.04, 1.14],
     [0.34, 2.39, 0.93], [-0.39, 2.69, 1.01], [0.52, 2.98, 0.94],
-  ];
+  ] as const;
   for (const [i, [x, y, weight]] of sites.entries()) {
     const side = x < 0 ? -1 : 1;
     const at = 0.08 + climbTime * (0.58 * i / (sites.length-1) + 0.42 * y / 3);

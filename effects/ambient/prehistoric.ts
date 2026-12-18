@@ -137,7 +137,7 @@ export default defineEffect({
       about: 'Tall, lush green fronds with bright sunlit golden tips swaying gently in a warm breeze.',
       colors: { primary: '#1f7a3d', secondary: '#124d26', accent: '#fff06e', core: '#fffbe0' },
       speed: 0.55, glow: 1.35,
-      parts: { giant: { off: true }, dust: { off: true }, spores: { offset: [2.0, 0.8], alpha: 0.75 } },
+      parts: { giant: { off: true }, dust: { off: true }, spores: { offset: [2.0, 0.8] } },
       params: { height: 1.7, leaf: 0.23, spacing: 0.6, bow: 0.65, spring: 0.65, stride: 1.2, spores: 8 },
     },
     tallGrassWave: {

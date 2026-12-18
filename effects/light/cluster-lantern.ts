@@ -5,11 +5,11 @@ type Painter = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function illuminate(fx: Painter, calm: boolean) {
   const p = fx.p;
-  const body = p.radius * Math.sqrt(fx.intensity);
-  const cycles = calm ? 1 : Math.round(p.beats);
+  const body = p.radius! * Math.sqrt(fx.intensity);
+  const cycles = calm ? 1 : Math.round(p.beats!);
   const pulse = (u: number) => {
     const wave = 0.5 - 0.5 * Math.cos(2 * Math.PI * (cycles * u + 0.12));
-    return 0.54 + (wave * wave - 0.4) * p.depth * (calm ? 0.23 : 1);
+    return 0.54 + (wave * wave - 0.4) * p.depth! * (calm ? 0.23 : 1);
   };
   const echo = (u: number) => pulse(u - 0.047 / cycles);
   const close = { size: keys([0, 1], [0.18, 1.03], [0.72, 0], [1, 0]) };
@@ -18,25 +18,25 @@ function illuminate(fx: Painter, calm: boolean) {
   const life = { dur: 3, close };
 
   fx.shape(lanternLight, {
-    ...life, name: 'halo', size: u => body * p.reach * (flat ? 0.58 : 0.64 + 0.36 * echo(u)),
+    ...life, name: 'halo', size: u => body * p.reach! * (flat ? 0.58 : 0.64 + 0.36 * echo(u)),
     color: flat ? 'secondary' : warm, color2: flat ? 'accent' : 'secondary', color3: flat ? warm : 'primary', glow: flat ? 0 : 0.85,
     alpha: flat ? 1 : u => 0.34 + 0.51 * echo(u),
     p: { light: echo, softness: flat ? 0 : 1 },
   });
   fx.shape(lanternCluster, {
     ...life, name: 'cluster', size: body, color: 'secondary', color2: 'accent', color3: warm,
-    glow: 0, p: { count: Math.round(p.count), depth: p.cut, roundness: p.roundness, light: echo },
+    glow: 0, p: { count: Math.round(p.count!), depth: p.cut!, roundness: p.roundness!, light: echo },
   });
   fx.shape(lanternLight, {
-    ...life, name: 'heart', size: u => body * p.lamp * (0.55 + 0.2 * pulse(u)),
+    ...life, name: 'heart', size: u => body * p.lamp! * (0.55 + 0.2 * pulse(u)),
     color: warm, color2: warm, color3: 'core', glow: 0.15,
-    p: { light: pulse, softness: 0, aspect: 0.55 / p.breadth, taper: 1 - p.roundness },
+    p: { light: pulse, softness: 0, aspect: 0.55 / p.breadth!, taper: 1 - p.roundness! },
   });
   fx.shape(lanternCage, {
-    ...life, name: 'lantern', size: body * p.lamp, color: 'secondary', color2: 'accent', color3: warm,
-    glow: 0, p: { breadth: p.breadth, light: pulse },
+    ...life, name: 'lantern', size: body * p.lamp!, color: 'secondary', color2: 'accent', color3: warm,
+    glow: 0, p: { breadth: p.breadth!, light: pulse },
   });
-  fx.sound('hum', { loop: true, volume: 0.12 });
+  fx.sound('hum' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.12 });
 }
 
 export default defineEffect({

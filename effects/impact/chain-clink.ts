@@ -3,7 +3,7 @@ import type { Fx } from '../../core/index.ts';
 import { clinkGlint, forgedLink } from '../../shapes/chain-clink.ts';
 
 function clink(fx: Fx, calm: boolean) {
-  const { reach, gauge, slack, tilt, glint, grain, drop, strike } = fx.p;
+  const { reach, gauge, slack, tilt, glint, grain, drop, strike } = fx.p as Record<'reach' | 'gauge' | 'slack' | 'tilt' | 'glint' | 'grain' | 'drop' | 'strike', number>;
   const power = Math.sqrt(fx.intensity);
   const lean = tilt + fx.rand.range(-0.07, 0.07);
   const kick = fx.rand.range(-0.68, 0.68);

@@ -4,7 +4,7 @@ import { borer, gallery, timber } from '../../shapes/woodworm-trails.ts';
 const duration = 3.2;
 
 function burrow(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { count, radius, bend, grain, reach, pace, width } = fx.p;
+  const { count, radius, bend, grain, reach, pace, width } = fx.p as Record<'count' | 'radius' | 'bend' | 'grain' | 'reach' | 'pace' | 'width', number>;
   const rows = Math.round(count);
   const scale = Math.sqrt(fx.intensity) * 2.35;
   const envelope = keys([0, 0], [0.07, 1], [0.79, 1], [0.89, 0.81], [0.96, 0]);

@@ -5,7 +5,7 @@ type Context = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 const duration = 2.4;
 
 function eddy(fx: Context, calm: boolean) {
-  const { radius, arms, curl, speed, brake, breadth, pitch, grains, bubbles } = fx.p;
+  const { radius, arms, curl, speed, brake, breadth, pitch, grains, bubbles } = fx.p as Record<'radius' | 'arms' | 'curl' | 'speed' | 'brake' | 'breadth' | 'pitch' | 'grains' | 'bubbles', number>;
   const scale = radius * Math.sqrt(fx.intensity);
   const open = keys([0, 0], [0.13, 0.88], [0.24, 1], [0.68, 0.94], [0.84, 0.62], [0.96, 0]);
   const settle = keys([0, 1], [0.74, 1], [0.84, 0.9], [0.91, 0.64], [0.96, 0]);
@@ -13,7 +13,7 @@ function eddy(fx: Context, calm: boolean) {
   // Integral of a speed that loses a fraction of its momentum to water drag.
   const phase = (u: number) => 6.2831853 * speed * (calm ? 0.055 : 1) *
     ((1-brake) * u + brake * (1 - (1-u)**3) / 3);
-  const spiral = { phase, arms: Math.round(arms), curl, breadth, pitch, open, grit: fx.p.grit };
+  const spiral = { phase, arms: Math.round(arms), curl, breadth, pitch, open, grit: fx.p.grit! };
   fx.shape(siltSpiral, {
     name: 'current', dur: duration, size, color: 'secondary', color2: 'primary',
     p: { ...spiral, layer: 0 }, glow: 0.15,

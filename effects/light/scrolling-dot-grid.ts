@@ -4,7 +4,9 @@ import { scrollingDotGrid } from '../../shapes/scrolling-dot-grid.ts';
 type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function grid(fx: Builder, calm: boolean) {
-  const { count, radius, scroll, pulse, spread, pin, beats } = fx.p;
+  const { count, radius, scroll, pulse, spread, pin, beats } = fx.p as Record<
+    'count' | 'radius' | 'scroll' | 'pulse' | 'spread' | 'pin' | 'beats', number
+  >;
   const size = 2.4 * Math.sqrt(fx.intensity);
   // Whole pitches and whole waves per period keep the wrap invisible.
   const travel = calm ? 0 : Math.round(scroll);
@@ -30,7 +32,7 @@ function grid(fx: Builder, calm: boolean) {
     name: 'centres', dur: 4, size, color: 'accent', color2: 'core', glow: 0.35,
     p: { ...cell, layer: 2 }, close,
   });
-  fx.sound('hum', { loop: true, volume: 0.12 });
+  fx.sound('hum' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.12 });
 }
 
 export default defineEffect({

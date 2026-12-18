@@ -4,7 +4,7 @@ import { drumStand, ribbedDrum } from '../../shapes/spinning-drum.ts';
 type DrumBuilder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function spin(fx: DrumBuilder, calm: boolean) {
-  const { radius, span, turns, ribs, tickets, count, speed, spread, fleck } = fx.p;
+  const { radius, span, turns, ribs, tickets, count, speed, spread, fleck } = fx.p as Record<'radius' | 'span' | 'turns' | 'ribs' | 'tickets' | 'count' | 'speed' | 'spread' | 'fleck', number>;
   const scale = radius / 0.54 * Math.sqrt(fx.intensity);
   const open = keys([0, 0], [0.09, 1.04], [0.15, 1], [0.77, 1], [0.84, 1.025], [0.96, 0]);
   const size = (u: number) => scale * open(u);

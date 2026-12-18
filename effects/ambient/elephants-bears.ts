@@ -142,9 +142,9 @@ export default defineEffect({
       parts: {
         coat: { off: true },
         motes: { off: true },
-        sunbeam: { colors: ['#ffe5a3', '#fffaf0'], alpha: 0.5, offset: [0.22, -0.2] },
+        sunbeam: { colors: ['#ffe5a3', '#fffaf0'], offset: [0.22, -0.2] },
         dust: { colors: ['#6c80a6', '#425270', '#92a4c2'], size: 1.5, offset: [0, -0.45] },
-        lit: { colors: ['#fff9e8', '#ffe29e'], size: 1.9, alpha: 0.85, offset: [0.2, -0.1] },
+        lit: { colors: ['#fff9e8', '#ffe29e'], size: 1.9, offset: [0.2, -0.1] },
       },
       density: 1.75,
       glow: 0.75,

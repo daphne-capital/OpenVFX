@@ -4,7 +4,7 @@ import { flaskQuicksilver, flaskRipples, flaskVessel } from '../../shapes/metal-
 type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function seal(fx: Builder, calm: boolean) {
-  const { belly, neck, radius, gauge, lock, lobes, count, depth } = fx.p;
+  const { belly, neck, radius, gauge, lock, lobes, count, depth } = fx.p as Record<'belly' | 'neck' | 'radius' | 'gauge' | 'lock' | 'lobes' | 'count' | 'depth', number>;
   const size = 1.65 * Math.sqrt(fx.intensity);
   const close = (u: number) => {
     const t = Math.max(0, Math.min(1, (u - .08) / (lock - .08)));

@@ -25,14 +25,14 @@ function weave(fx: Fx<Param>, calm: boolean): void {
     const x = (t - Math.floor(t)) * n;
     const i = Math.floor(x) % n;
     const f = x - Math.floor(x);
-    const offset = bends[i] * (1 - f) + bends[(i + 1) % n] * f;
+    const offset = bends[i]! * (1 - f) + bends[(i + 1) % n]! * f;
     const r = radius * p.radius * (1 + p.sag * (offset - 0.76 * f * (1 - f)));
     const a = seed + turn * t;
     return [r * Math.cos(a), r * Math.sin(a)];
   }
   for (let i = 0; i < n; i++) {
     fx.ribbon({
-      name: 'spokes', path: s => point(i / n, s * reach[i]), segments: 2,
+      name: 'spokes', path: s => point(i / n, s * reach[i]!), segments: 2,
       taper: s => 0.52 + 0.62 * Math.sin(Math.PI * s), width: u => width * tension(u, i / n), color: ['secondary', 'accent', 'secondary'],
       glow: 0.18, close,
     });

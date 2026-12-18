@@ -9,7 +9,7 @@ function easeInOut(u: number, a: number, b: number) {
 }
 
 function liftSeam(fx: Fx, calm: boolean) {
-  const { count, height, gauge, reach, weave, catchTime, span } = fx.p;
+  const { count, height, gauge, reach, weave, catchTime, span } = fx.p as Record<'count' | 'height' | 'gauge' | 'reach' | 'weave' | 'catchTime' | 'span', number>;
   const loops = Math.round(count);
   const k = Math.sqrt(fx.intensity);
   const lean = fx.rand.range(-0.14, 0.12);

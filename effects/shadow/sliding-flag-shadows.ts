@@ -3,22 +3,22 @@ import { flagProjection } from '../../shapes/sliding-flag-shadows.ts';
 
 function project(fx: Fx, calm: boolean) {
   const { p, duration: dur } = fx;
-  const size = 2.6 * Math.sqrt(fx.intensity) * p.radius;
+  const size = 2.6 * Math.sqrt(fx.intensity) * p.radius!;
   const open = keys([0, 0], [0.05, 0.76], [0.12, 1], [0.81, 1], [0.89, 0.83], [0.97, 0]);
-  const drift = p.travel * (calm ? 0.18 : 1);
+  const drift = p.travel! * (calm ? 0.18 : 1);
   const phase = fx.rand.range(0, Math.PI * 2);
-  const lamp = Math.round(p.caster);
+  const lamp = Math.round(p.caster!);
   // Both halves of the projection move in the coordinates of the receiving boards.
   for (const [layer, name] of ['boards', 'poleShadow', 'clothShadow'].entries()) {
     fx.shape(flagProjection, {
       name, dur, size: u => size * open(u), glow: 0,
       color: 'primary', color2: 'secondary', color3: 'accent',
       p: {
-        layer, lamp, boards: Math.round(p.boards), span: p.span, notch: p.notch,
-        lean: p.lean, softness: p.softness, depth: p.depth,
+        layer, lamp, boards: Math.round(p.boards!), span: p.span!, notch: p.notch!,
+        lean: p.lean!, softness: p.softness!, depth: p.depth!,
         shift: u => drift * (1.65 * (u - 0.5) + 0.09 * Math.sin(2 * Math.PI * u)),
-        phase: u => phase - u * (calm ? 1.8 : 15) * p.speed,
-        ripple: p.ripple * (calm ? 0.38 : 1),
+        phase: u => phase - u * (calm ? 1.8 : 15) * p.speed!,
+        ripple: p.ripple! * (calm ? 0.38 : 1),
       },
     });
   }

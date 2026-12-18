@@ -4,7 +4,7 @@ import { frostPickets, snowVeil } from '../../shapes/frost-pickets.ts';
 type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function gust(fx: Builder, calm: boolean) {
-  const { strands, width, curl, spread, flakes, kick, picket, drift, travel } = fx.p;
+  const { strands, width, curl, spread, flakes, kick, picket, drift, travel } = fx.p as Record<'strands' | 'width' | 'curl' | 'spread' | 'flakes' | 'kick' | 'picket' | 'drift' | 'travel', number>;
   const k = Math.sqrt(fx.intensity);
   const windward = 0;
   const reach = 3.15;

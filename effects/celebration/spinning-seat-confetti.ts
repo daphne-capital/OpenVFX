@@ -55,7 +55,7 @@ function spill(fx: Fx<Controls>, calm: boolean): void {
       gravity: fall * (calm ? 0.66 : 1), size: [0.71 * w, 1.16 * w],
       sizeOver: keys([0, 0.25], [0.09, 1], [0.66, 1], [0.86, 0.72], [1, 0]),
       aspect: foil ? [2.3, 3.25] : [1.12, 1.95], rot: [0, TAU], spin: [-6 * tumble, 6 * tumble],
-      color: palette[i % palette.length], glow: foil ? 0.32 : 0,
+      color: palette[i % palette.length]!, glow: foil ? 0.32 : 0,
       each(p) {
         const face = 0.52 + 0.48 * Math.abs(Math.sin(p.r[0] * TAU + p.age * tumble * (6 + 4 * p.r[1])));
         p.size *= face;

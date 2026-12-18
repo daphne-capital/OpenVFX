@@ -318,7 +318,7 @@ export default defineEffect({
         flash: { off: true },
         streaks: { off: true },
         shimmer: { off: true },
-        echoRing: { colors: ['#ff6eb8', '#ffd95e', '#4ce6ff'], delay: 0.03, alpha: 0.82 },
+        echoRing: { colors: ['#ff6eb8', '#ffd95e', '#4ce6ff'], delay: 0.03 },
       },
       speed: 0.6,
       glow: 0.65,

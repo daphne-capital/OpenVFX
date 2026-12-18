@@ -4,8 +4,10 @@ import { tubeGlass, tubeRail, tubeSpill } from '../../shapes/overhead-tube-stutt
 type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function tubes(fx: Builder, calm: boolean) {
-  const { length, gauge, drop, flare, hang, outage, stagger, depth } = fx.p;
-  const rows = Math.round(fx.p.count);
+  const { length, gauge, drop, flare, hang, outage, stagger, depth } = fx.p as Record<
+    'length' | 'gauge' | 'drop' | 'flare' | 'hang' | 'outage' | 'stagger' | 'depth', number
+  >;
+  const rows = Math.round(fx.p.count!);
   const span = Math.max(length + 0.65, drop - 0.32, 0.8 + rows * gauge * 1.48 + hang);
   const close = { size: (u: number) => Math.max(0, 1 - u * 1.45) ** 2 };
   const size = span * Math.sqrt(fx.intensity);
@@ -42,7 +44,7 @@ function tubes(fx: Builder, calm: boolean) {
     name: 'electrodes', size, close, color: 'accent', color2: 'secondary', color3: 'core',
     p: { ...glass, starter: 1 },
   });
-  fx.sound('hum', { loop: true, volume: 0.16, pitch: 0.78 });
+  fx.sound('hum' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.16, pitch: 0.78 });
 }
 
 export default defineEffect({

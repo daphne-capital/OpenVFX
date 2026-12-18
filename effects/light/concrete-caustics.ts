@@ -2,7 +2,9 @@ import { defineEffect, keys } from '../../core/index.ts';
 import { concreteLight } from '../../shapes/concrete-caustics.ts';
 
 function reflect(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { radius, height, ripples, curl, width, drift, grain, stretch } = fx.p;
+  const { radius, height, ripples, curl, width, drift, grain, stretch } = fx.p as Record<
+    'radius' | 'height' | 'ripples' | 'curl' | 'width' | 'drift' | 'grain' | 'stretch', number
+  >;
   const size = radius * Math.sqrt(fx.intensity);
   const close = { size: keys([0, 1], [0.18, 0.84], [0.42, 0.35], [0.65, 0], [1, 0]) };
   const p = { height, ripples, curl, width, drift: drift * (calm ? 0.09 : 1), grain, stretch };
@@ -22,7 +24,7 @@ function reflect(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0],
     name: 'concrete', size, dur: 6, close, glow: 0,
     color: 'secondary', color2: 'primary', color3: 'core', p: { ...p, band: 3 },
   });
-  fx.sound('splash', { loop: true, volume: 0.12 });
+  fx.sound('splash' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.12 });
 }
 
 export default defineEffect({

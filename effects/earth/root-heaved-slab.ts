@@ -14,12 +14,12 @@ function heave(fx: Builder, calm: boolean) {
   const k = Math.sqrt(fx.intensity);
   const weight = (u: number) => k * smooth(0.42 + u * 8) * (1 - smooth((u - 0.73) / 0.23));
   const retract = (u: number) => smooth((u - 0.78) / 0.16);
-  const press = (u: number) => smooth((u - 0.09) / p.rise);
+  const press = (u: number) => smooth((u - 0.09) / p.rise!);
   const lift = (u: number) => (calm ? 0.65 : 1) * press(u);
-  const angle = (u: number) => p.tilt * lift(u);
-  const base = (u: number) => -0.48 + lift(u) * 0.22 + p.span * Math.sin(angle(u));
-  const cx = (u: number) => p.span * (Math.cos(angle(u)) - 1);
-  const roll = (u: number) => (calm ? 0.08 : 1) * p.tumble * smooth((u - 0.18) / 0.69);
+  const angle = (u: number) => p.tilt! * lift(u);
+  const base = (u: number) => -0.48 + lift(u) * 0.22 + p.span! * Math.sin(angle(u));
+  const cx = (u: number) => p.span! * (Math.cos(angle(u)) - 1);
+  const roll = (u: number) => (calm ? 0.08 : 1) * p.tumble! * smooth((u - 0.18) / 0.69);
 
   // A woody knee just under the leading edge. Quieter forks descend from
   // points on the moving cambium instead of sliding over it as it bends.
@@ -31,16 +31,16 @@ function heave(fx: Builder, calm: boolean) {
     const y = -0.88 + (contact + 0.86) * curve + 0.048 * Math.sin(18*s);
     return [x,y];
   }
-  const grow = (u: number) => 0.21 + 0.79 * ease.outCubic(Math.min(1, u / (p.rise + 0.18)));
-  for (const [at, dx, dy] of [[0.25,-0.69,-0.45], [0.42,0.14,-0.97], [0.57,0.43,-1.02], [0.76,0.77,-0.72], [0.85,-0.05,-0.63]]) {
+  const grow = (u: number) => 0.21 + 0.79 * ease.outCubic(Math.min(1, u / (p.rise! + 0.18)));
+  for (const [at, dx, dy] of [[0.25,-0.69,-0.45], [0.42,0.14,-0.97], [0.57,0.43,-1.02], [0.76,0.77,-0.72], [0.85,-0.05,-0.63]] as const) {
     fx.ribbon({
       name: 'rootlets', dur: duration, color: ['secondary','accent'], glow: 0,
-      head: u => smooth((grow(u) - at) * 5) * (1 - retract(u)), width: u => weight(u) * p.girth * 0.49,
+      head: u => smooth((grow(u) - at) * 5) * (1 - retract(u)), width: u => weight(u) * p.girth! * 0.49,
       taper: s => (1 - s) * (1 + 0.11 * Math.sin(s * 17)),
       path(s, u) {
         const [x, y] = root(at, u);
         const w = weight(u);
-        return [w * (x + dx * s + 0.075 * Math.sin(s * 8)), w * (y + dy * s * p.fork - 0.12 * Math.sin(s * 4))];
+        return [w * (x + dx * s + 0.075 * Math.sin(s * 8)), w * (y + dy * s * p.fork! - 0.12 * Math.sin(s * 4))];
       },
     });
   }
@@ -48,40 +48,40 @@ function heave(fx: Builder, calm: boolean) {
     const taper = (s: number) => (1 - s ** 2.5) * (0.92 + 0.07 * Math.sin(22*s) + 0.04 * Math.cos(47*s));
     fx.ribbon({
       name: 'root', dur: duration, head: grow, tail: retract, color, glow: 0,
-      width: u => weight(u) * p.girth * width, taper,
+      width: u => weight(u) * p.girth! * width, taper,
       path(s, u) {
         const [x,y] = root(s, u);
-        const bark = p.girth * taper(s) * offset;
+        const bark = p.girth! * taper(s) * offset;
         return [weight(u) * (x - bark * 0.5), weight(u) * (y + bark * (1 + 0.22 * Math.sin(s * 28)))];
       },
     });
   }
   // Keep the pivot under the left edge during the pry; rotate around the
   // centre of the freed slab for a throw, not around the point of leverage.
-  const mid = (p.depth + 0.29) / 2;
+  const mid = (p.depth! + 0.29) / 2;
   const box = (u: number) => 2.1 + 0.32 * Math.abs(Math.sin(roll(u)));
   const free = (u: number) => smooth(Math.abs(roll(u)) / 0.65);
   fx.shape(heavedConcrete, {
     name: 'slab', dur: duration, size: u => box(u) * weight(u),
     color: 'primary', color2: 'secondary', color3: 'core', glow: 0,
     p: {
-      box, span: p.span, depth: p.depth, turn: u => angle(u) + roll(u),
+      box, span: p.span!, depth: p.depth!, turn: u => angle(u) + roll(u),
       x: u => cx(u) + mid * (Math.sin(angle(u) + roll(u)) - Math.sin(angle(u))),
       y: u => base(u) + mid * (Math.cos(angle(u)) - Math.cos(angle(u) + roll(u))) - free(u) * lift(u) * 0.39,
-      split: u => smooth((u - 0.1) / (0.7 * p.rise)),
+      split: u => smooth((u - 0.1) / (0.7 * p.rise!)),
     },
   });
   for (const side of [-1,1]) {
     fx.sprites({
-      name: 'chips', sprite: 'shard', count: p.chips * fx.intensity, at: duration * (0.09 + 0.38 * p.rise),
+      name: 'chips', sprite: 'shard', count: p.chips! * fx.intensity, at: duration * (0.09 + 0.38 * p.rise!),
       emit: 0.13, life: [0.38,0.63],
       dir: Math.PI / 2 - side * 0.97, spread: 0.62, speed: [2.6*k, (calm ? 2.8 : 4.1)*k],
       gravity: 9*k, size: [0.058*k,0.115*k], aspect: [1,1.65], sizeOver: fall(0.58),
       color: ['core','primary','secondary'], glow: 0,
     });
   }
-  fx.sound('hit', { at: duration * (0.09 + 0.38 * p.rise), pitch: 0.64 });
-  fx.feel({ at: duration * (0.09 + 0.38 * p.rise), shake: 0.19 });
+  fx.sound('hit', { at: duration * (0.09 + 0.38 * p.rise!), pitch: 0.64 });
+  fx.feel({ at: duration * (0.09 + 0.38 * p.rise!), shake: 0.19 });
 }
 
 export default defineEffect({

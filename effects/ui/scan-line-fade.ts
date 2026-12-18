@@ -47,7 +47,7 @@ export default defineEffect({
 });
 
 function draw(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { count, span, height, weight, sweep, persistence, beam } = fx.p;
+  const { count, span, height, weight, sweep, persistence, beam } = fx.p as Record<'count' | 'span' | 'height' | 'weight' | 'sweep' | 'persistence' | 'beam', number>;
   const n = Math.round(count);
   const k = Math.sqrt(fx.intensity);
   const pitch = 2 * height / (n - 1);
@@ -99,5 +99,5 @@ function draw(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], ca
       width: u => beam * 1.5 * k * pulse(u), color: fx.recoloured('tips') ? 'accent' : 'good', glow: 0.7,
     });
   }
-  fx.sound('click');
+  fx.sound('click' as Parameters<typeof fx.sound>[0]);
 }

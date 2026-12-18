@@ -60,6 +60,6 @@ export default defineEffect({
       size: [0.038, 0.078], sizeOver: keys([0, 0.2], [0.18, 1], [0.65, 0.64], [1, 0]), alphaOver: fall(0.45),
       color: fx.recoloured('embers') ? ['accent', 'primary', 'secondary'] : ['gold', 'bad'], glow: 0.76,
     });
-    fx.sound('boom', { volume: 0.46 });
+    fx.sound('boom' as Parameters<typeof fx.sound>[0], { volume: 0.46 });
   },
 });

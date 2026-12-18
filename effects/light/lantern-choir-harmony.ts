@@ -558,7 +558,7 @@ export default defineEffect({
         chimeRings: { off: true },
         sparks: { off: true },
         leadLantern: { offset: [0.5, -0.06], stretch: [0.85, 1.05] },
-        rope: { alpha: 0.8, colors: ['#c8a67d', '#8c6a4a'] },
+        rope: { colors: ['#c8a67d', '#8c6a4a'] },
       },
       speed: 0.85,
       glow: 0.95,

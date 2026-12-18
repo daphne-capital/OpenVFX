@@ -4,7 +4,7 @@ import { sandTide } from '../../shapes/sand-tide.ts';
 const duration = 3.2;
 
 function beach(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-  const { radius, depth, bands, grain, gloss, drift, drying } = fx.p;
+  const { radius, depth, bands, grain, gloss, drift, drying } = fx.p as Record<'radius' | 'depth' | 'bands' | 'grain' | 'gloss' | 'drift' | 'drying', number>;
   const span = radius * Math.sqrt(fx.intensity);
   const smooth = (x: number) => {
     const t = Math.min(1, Math.max(0, x));
@@ -32,7 +32,7 @@ function beach(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], c
   fx.shape(sandTide, {
     ...base, name: 'sheen', color: 'accent', color2: 'core', color3: 'primary', p: { ...surface, pass: 2 },
   });
-  fx.sound('splash', { gain: 0.22 });
+  fx.sound('splash' as Parameters<typeof fx.sound>[0], {});
 }
 
 export default defineEffect({

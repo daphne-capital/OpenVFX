@@ -7,7 +7,7 @@ const smooth = (v: number) => {
 };
 
 const draw = (quiet: boolean): Parameters<typeof defineEffect>[0]['build'] => fx => {
-  const { span, rise, bend, posts, gauge, height, streak, flare, travel } = fx.p;
+  const { span, rise, bend, posts, gauge, height, streak, flare, travel } = fx.p as Record<'span' | 'rise' | 'bend' | 'posts' | 'gauge' | 'height' | 'streak' | 'flare' | 'travel', number>;
   const k = Math.sqrt(fx.intensity);
   const flat = fx.look.solid > 0;
   const show = (u: number) => smooth(u / 0.12) * smooth((0.9 - u) / 0.13);
@@ -79,7 +79,7 @@ const draw = (quiet: boolean): Parameters<typeof defineEffect>[0]['build'] => fx
   ray(-Math.PI / 4, 0.52, 0.27, true);
   ray(0, 0.77, 0.34, true);
   ray(Math.PI / 2, 0.92, 0.34, true);
-  fx.sound('chime');
+  fx.sound('chime' as Parameters<typeof fx.sound>[0]);
 };
 
 export default defineEffect({

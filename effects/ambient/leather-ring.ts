@@ -4,7 +4,7 @@ import { leatherBand, leatherSoil } from '../../shapes/leather-band.ts';
 type RingContext = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function spin(fx: RingContext, calm: boolean) {
-  const { radius, breadth, depth, tilt, stitches, plies, wear, soil, drive } = fx.p;
+  const { radius, breadth, depth, tilt, stitches, plies, wear, soil, drive } = fx.p as Record<'radius' | 'breadth' | 'depth' | 'tilt' | 'stitches' | 'plies' | 'wear' | 'soil' | 'drive', number>;
   const size = radius * Math.sqrt(fx.intensity);
   const angle = (u: number) => (calm ? 0.075 * Math.sin(u * Math.PI * 2)
     : u * Math.PI * 2 + drive * Math.sin(2 * Math.PI * u));

@@ -4,7 +4,7 @@ import { climateWorld, climateSun, climateBank } from '../../shapes/climate-glob
 type Painter = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function paint(fx: Painter, calm: boolean) {
-  const { radius, ice, tilt, sun, rays, cloud, rain, swing } = fx.p;
+  const { radius, ice, tilt, sun, rays, cloud, rain, swing } = fx.p as Record<'radius' | 'ice' | 'tilt' | 'sun' | 'rays' | 'cloud' | 'rain' | 'swing', number>;
   const k = radius * Math.sqrt(fx.intensity);
   const tau = 2 * Math.PI;
   const year = (u: number) => Math.sin(u * tau);

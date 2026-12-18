@@ -7,28 +7,28 @@ const turn = 2 * Math.PI;
 function draw(fx: Builder, calm: boolean) {
   const p = fx.p;
   const power = Math.sqrt(fx.intensity);
-  const radius = p.radius * power * (calm ? 0.82 : 1);
-  const climb = p.climb * power * (calm ? 0.32 : 1);
-  const thick = p.width * power;
+  const radius = p.radius! * power * (calm ? 0.82 : 1);
+  const climb = p.climb! * power * (calm ? 0.32 : 1);
+  const thick = p.width! * power;
   const phase = fx.rand.range(0, turn);
   const flat = fx.look.solid > 0;
   // Leave a full stepped frame at rest after the hoop closes.
   const end = (u: number) => Math.max(0, 1 - u / 0.88);
-  const shrink = (u: number) => Math.pow(end(u), p.pull);
+  const shrink = (u: number) => Math.pow(end(u), p.pull!);
   // The initial impulse lifts the hoop, then the spring gives a little before the final draw-in.
   const height = (u: number) => climb * (calm ? u : 1 - (1 - u) ** 2.4 +
     0.19 * Math.sin(3 * Math.PI * u) * (1 - u) ** 2);
-  const weight = (u: number) => thick * Math.pow(shrink(u), 0.7) * (flat ? end(u) ** (0.38 * p.fade) : 1);
-  const fade = (u: number) => flat ? Math.min(1, 12 * end(u)) : Math.pow(end(u), p.fade);
+  const weight = (u: number) => thick * Math.pow(shrink(u), 0.7) * (flat ? end(u) ** (0.38 * p.fade!) : 1);
+  const fade = (u: number) => flat ? Math.min(1, 12 * end(u)) : Math.pow(end(u), p.fade!);
   function point(a: number, u: number, offset = 0): [number, number] {
     const r = radius * shrink(u) + offset * weight(u);
-    return [r * Math.cos(a), height(u) + r * p.tilt * Math.sin(a)];
+    return [r * Math.cos(a), height(u) + r * p.tilt! * Math.sin(a)];
   }
 
   // A delayed lower lip peels away during the kick, not a second complete hoop.
   fx.ribbon({
     name: 'wake', dur: duration, head: 1, tail: 0,
-    path: (s, u) => point(Math.PI * (0.94 + 1.12 * s), u - p.lag * end(u) * (1 - (1 - u) ** 4), 0.48),
+    path: (s, u) => point(Math.PI * (0.94 + 1.12 * s), u - p.lag! * end(u) * (1 - (1 - u) ** 4), 0.48),
     width: u => weight(u) * (0.6 + 1.2 * Math.sin(Math.PI * u)),
     taper: s => Math.sin(Math.PI * s), color: ['primary', 'secondary', 'primary'],
     alpha: fade, glow: 0.38,
@@ -46,7 +46,7 @@ function draw(fx: Builder, calm: boolean) {
       color: ['accent', 'core', 'accent'], alpha: fade, glow: 0.85,
     });
   }
-  const count = Math.round(p.count);
+  const count = Math.round(p.count!);
   for (let i = 0; i < count; i++) {
     const start = phase + turn * i / count;
     fx.ribbon({

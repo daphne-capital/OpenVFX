@@ -6,8 +6,8 @@ type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 function strike(fx: Builder, calm: boolean) {
   const p = fx.p;
   const k = Math.sqrt(fx.intensity);
-  const radius = p.radius * k;
-  const count = Math.round(p.count);
+  const radius = p.radius! * k;
+  const count = Math.round(p.count!);
   const flat = fx.look.solid > 0;
 
   // Stagger the fronts but keep the reflected strip aligned across the pane.
@@ -17,23 +17,23 @@ function strike(fx: Builder, calm: boolean) {
     const span = calm ? 0.08 : 0.75 - 0.12 * depth;
     const end = calm ? 0.67 - 0.22 * depth : 0.87;
     fx.shape(glassPressureRing, {
-      name: 'rings', at: depth * p.delay, dur: 0.46 - 0.06 * depth, size: reach,
+      name: 'rings', at: depth * p.delay!, dur: 0.46 - 0.06 * depth, size: reach,
       color: i % 2 ? 'accent' : 'primary', color2: 'secondary', color3: 'core',
       alpha: flat ? 1 : fall(0.22), glow: 0.68,
       p: {
         radius: ramp(end - span, end, ease.out),
-        width: u => p.width * (1 - 0.28 * depth) * (1 - u * u),
-        shine: p.shine,
+        width: u => p.width! * (1 - 0.28 * depth) * (1 - u * u),
+        shine: p.shine!,
       },
     });
   }
 
   // Each radial fault kinks twice; a shorter splinter leaves the first elbow.
-  const faults = Math.round(p.faults);
+  const faults = Math.round(p.faults!);
   for (let i = 0; i < faults; i++) {
     const angle = (i * 6.2831853) / faults + 0.28 * Math.sin(i * 7.6 + 1);
     const x = Math.cos(angle), y = Math.sin(angle);
-    const length = k * p.crackLength * (0.77 + 0.23 * Math.sin(4.4 * i + 2));
+    const length = k * p.crackLength! * (0.77 + 0.23 * Math.sin(4.4 * i + 2));
     const side = i % 2 ? 1 : -1;
     for (let j = 0; j <= (i % 2); j++) {
       const along = j ? [0.36, 0.45, 0.57, 0.66] : [0.025, 0.36, 0.58, 1];
@@ -43,8 +43,8 @@ function strike(fx: Builder, calm: boolean) {
         path(s) {
           const a = Math.min(2, Math.floor(3 * s));
           const f = s * 3 - a;
-          const r = along[a] * (1 - f) + along[a + 1] * f;
-          const h = (across[a] * (1 - f) + across[a + 1] * f) * side;
+          const r = along[a]! * (1 - f) + along[a + 1]! * f;
+          const h = (across[a]! * (1 - f) + across[a + 1]! * f) * side;
           return [length * (r * x - h * y), length * (r * y + h * x)];
         },
         head: u => (calm ? 1 : Math.min(1, u * 5)) * (1 - Math.max(0, (u - 0.51) / 0.49) ** 2),
@@ -56,7 +56,7 @@ function strike(fx: Builder, calm: boolean) {
 
   // Two crossing slivers catch the light at the chip itself.
   for (const angle of [0.52, 2.09]) {
-    const len = k * p.flash * (angle < 1 ? 1 : 0.58);
+    const len = k * p.flash! * (angle < 1 ? 1 : 0.58);
     fx.ribbon({
       name: 'flash', dur: calm ? 0.28 : 0.19,
       path: (s, u) => {
@@ -69,7 +69,7 @@ function strike(fx: Builder, calm: boolean) {
   }
   const throwSpeed = calm ? 0.8 : 3.8;
   fx.sprites({
-    name: 'chips', sprite: 'shard', at: 0.025, count: p.chips * fx.intensity,
+    name: 'chips', sprite: 'shard', at: 0.025, count: p.chips! * fx.intensity,
     life: [0.24, 0.48], speed: [throwSpeed * 0.55, throwSpeed * 1.6], drag: 4.5,
     gravity: calm ? 0.8 : 4, size: [0.046, 0.087], aspect: [1.25, 2.35],
     sizeOver: fall(0.2), color: ['core', 'accent', 'secondary'], glow: 0.62,

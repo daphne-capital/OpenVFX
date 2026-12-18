@@ -4,7 +4,7 @@ import { burst, disc } from '../../shapes/basic.ts';
 import { swingingUtensil } from '../../shapes/swinging-spoon-arc.ts';
 
 function swing(fx: Fx, calm: boolean) {
-  const { radius, angle, breadth, persistence, width, glints, lamp, cadence } = fx.p;
+  const { radius, angle, breadth, persistence, width, glints, lamp, cadence } = fx.p as Record<'radius' | 'angle' | 'breadth' | 'persistence' | 'width' | 'glints' | 'lamp' | 'cadence', number>;
   const pendant = lamp >= 0.5;
   const k = Math.sqrt(fx.intensity);
   const dur = fx.duration;
@@ -46,14 +46,14 @@ function swing(fx: Fx, calm: boolean) {
 
   // Keep the outgoing stroke alive behind the return instead of folding a ribbon over itself.
   const memory = calm ? 0.37 : persistence;
-  for (const [start, end] of [[0, reversal], [reversal, 1]]) {
+  for (const [start, end] of [[0, reversal], [reversal, 1]] as const) {
     const at = (s: number, u: number) => {
       const past = Math.max(start, u - memory);
       const now = Math.min(u, end);
       return sweep(past + (now - past) * s);
     };
     const fade = (u: number) => envelope(u) * sat((u - start) * 12) * sat(1 - (u - end) / memory);
-    for (const [offset, thick, shine] of [[0, 1, 0.25], [0.06, 0.25, 0.8], [-0.105, 0.12, 0.5]]) {
+    for (const [offset, thick, shine] of [[0, 1, 0.25], [0.06, 0.25, 0.8], [-0.105, 0.12, 0.5]] as const) {
       fx.ribbon({ name: offset === 0 ? 'arc' : 'filaments', dur, segments: 32,
         path: (s, u) => point(at(s, u), radius * ((pendant ? 1.06 : 1) + offset * (1.15 - 0.55 * s))),
         tail: u => 1 - fade(u), alpha: u => sat(2 * fade(u)),

@@ -4,7 +4,7 @@ import { strawSheaf } from '../../shapes/straw-sheaf.ts';
 type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function settle(fx: Builder, calm: boolean) {
-  const { height, fan, spin, travel, count, spread, puffSize, sinkTime } = fx.p;
+  const { height, fan, spin, travel, count, spread, puffSize, sinkTime } = fx.p as Record<'height' | 'fan' | 'spin' | 'travel' | 'count' | 'spread' | 'puffSize' | 'sinkTime', number>;
   const force = calm ? 0.55 : 1;
   const roll = spin * force;
   const path = (u: number) => travel * force * (2 * u - 1);
@@ -35,14 +35,14 @@ function settle(fx: Builder, calm: boolean) {
     const at = t * sinkTime;
     const drift = side > 0 ? 0.38 : Math.PI - 0.38 - (i % 2) * travel * 0.46;
     fx.sprites({
-      name: 'dust', sprite: 'puff', at, emit: 0.065, from: [x, 0.025], count: count * fx.intensity,
+      name: 'dust', sprite: 'puff', at, emit: 0.065, count: count * fx.intensity,
       life: [0.33, 0.56], dir: drift, spread: 0.48,
       speed: [1.2 * spread * force, 2.65 * spread * force], drag: 3.4, gravity: -0.62,
       size: [0.61 * cloud, cloud], sizeOver: keys([0, 0.24], [0.36, 1], [0.67, 0.85], [1, 0]),
       color: ['secondary', i % 2 ? 'primary' : 'accent', 'secondary'], alphaOver: fall(0.46), glow: 0,
     });
     fx.sprites({
-      name: 'chaff', sprite: 'shard', at, from: [x, 0.06], count: count * 0.65 * fx.intensity,
+      name: 'chaff', sprite: 'shard', at, count: count * 0.65 * fx.intensity,
       life: [0.29, 0.49], dir: side > 0 ? 0.9 : Math.PI - 0.9, spread: 0.56,
       speed: [1.65 * force, 3.1 * force], gravity: 9 * force, drag: 1.6,
       size: [0.027 * k, 0.052 * k], aspect: [2.1, 3.6], sizeOver: fall(0.53, ease.out),
@@ -79,7 +79,7 @@ export default defineEffect({
   variants: {
     spinningTrail: { about: 'A tumbling golden sheaf leaves a trail of dusty curls behind it.', colors: ['#efb54a', '#97512e', '#ffe69e'], params: { spin: 1, travel: 0.76, height: 0.86, spread: 0.65, sinkTime: 1.23 } },
     quicksand: { about: 'An upright bundle drops straight into a thick bank of ochre dust.', colors: ['#d38c42', '#914925', '#ffdc81'], params: { spin: 0, travel: 0, puffSize: 0.24, count: 9, sinkTime: 0.78 } },
-    dryStubble: { about: 'A small fan of brittle stalks scatters chips in a thin haze.', params: { height: 0.74, fan: 1.3, count: 3, puffSize: 0.11, spread: 1.32 }, parts: { chaff: { scale: 1.45 } } },
+    dryStubble: { about: 'A small fan of brittle stalks scatters chips in a thin haze.', params: { height: 0.74, fan: 1.3, count: 3, puffSize: 0.11, spread: 1.32 }, parts: { chaff: {} } },
   },
   build(fx) { settle(fx, false); },
   reduced(fx) { settle(fx, true); },

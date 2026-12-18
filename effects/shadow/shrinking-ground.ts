@@ -58,6 +58,6 @@ export default defineEffect({
     projection('penumbra', 'accent', 1, cast, softness, 0.48, 0.56, 0.84);
     projection('umbra', 'primary', 0.94 - softness * 0.24, cast * 0.38, softness, 0.34, 0.74, 0.8);
     projection('contact', 'secondary', contact, -cast * 0.22, 0.44 + softness * 0.57, flat ? 0.19 : 0.3, 0.69, 0.72);
-    fx.sound('whoosh', { gain: 0.13 });
+    fx.sound('whoosh', {});
   },
 });

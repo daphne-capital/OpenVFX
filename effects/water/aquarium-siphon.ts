@@ -3,7 +3,9 @@ import { siphonHose } from '../../shapes/aquarium-siphon.ts';
 
 type Builder = Parameters<typeof defineEffect>[0]['build'];
 const draw = (fx: Parameters<Builder>[0], calm: boolean) => {
-  const { radius, depth, bore, bend, curl, count, flake, current, pull } = fx.p;
+  const { radius, depth, bore, bend, curl, count, flake, current, pull } = fx.p as Record<
+    'radius' | 'depth' | 'bore' | 'bend' | 'curl' | 'count' | 'flake' | 'current' | 'pull', number
+  >;
   const k = Math.sqrt(fx.intensity);
   const tau = Math.PI * 2;
   const shut = keys([0, 1], [0.28, 0.9], [0.8, 0]);
@@ -61,7 +63,7 @@ const draw = (fx: Parameters<Builder>[0], calm: boolean) => {
       close: { size: keys([0, 1], [0.43, 0]), alpha: keys([0, 1], [0.43, 0]) },
     });
   }
-  for (let i = 0; i < Math.round(fx.p.bubbles * fx.intensity); i++) {
+  for (let i = 0; i < Math.round(fx.p.bubbles! * fx.intensity); i++) {
     const phase = seed + fx.rand.range(0, tau);
     const offset = fx.rand.range(0, 1);
     const at = (u: number) => (offset + u * laps) % 1;
@@ -78,7 +80,7 @@ const draw = (fx: Parameters<Builder>[0], calm: boolean) => {
       close: { size: shut, alpha: shut },
     });
   }
-  fx.sound('wind', { loop: true, volume: 0.24, pitch: 1.3 });
+  fx.sound('wind' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.24, pitch: 1.3 });
 };
 
 export default defineEffect({

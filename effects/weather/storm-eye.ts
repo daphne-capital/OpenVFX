@@ -7,10 +7,10 @@ const period = 6;
 function cyclone(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], quiet: boolean) {
   const p = fx.p;
   const scale = Math.sqrt(fx.intensity);
-  const eye = p.radius * scale;
-  const depth = p.depth * scale;
+  const eye = p.radius! * scale;
+  const depth = p.depth! * scale;
   const size = eye + depth * 1.17;
-  const arms = Math.round(p.arms);
+  const arms = Math.round(p.arms!);
   const start = fx.rand.range(0, 1) * turn;
   const phase = (u: number) => quiet ? 0 : turn * u;
   const clear = keys([0, 1], [0.18, 0.92], [0.74, 0], [1, 0]);
@@ -20,7 +20,7 @@ function cyclone(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0],
   fx.shape(stormBank, {
     name: 'clouds', dur: period, size, color: 'secondary', color2: 'primary', color3: 'accent',
     glow: quiet ? 0 : 0.06, alpha: opacity, close: { p: { cover: clear }, alpha: fade },
-    p: { eye: eye / size, reach: depth / size, phase, arms, curl: p.curl, roughness: p.roughness, cover: 1 },
+    p: { eye: eye / size, reach: depth / size, phase, arms, curl: p.curl!, roughness: p.roughness!, cover: 1 },
   });
 
   // Offset, overlapping lips describe the inner wall without painting inside the eye.
@@ -28,7 +28,7 @@ function cyclone(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0],
   for (let i = 0; i < crests; i++) {
     const a = start + turn * i / crests;
     const span = fx.rand.range(1.32, 1.66);
-    const w = depth * p.lip * (0.7 + 0.3 * fx.rand.range(0, 1));
+    const w = depth * p.lip! * (0.7 + 0.3 * fx.rand.range(0, 1));
     fx.ribbon({
       name: 'eyewall', dur: period, color: ['primary', 'core', 'accent'], glow: 0.24,
       width: w, alpha: opacity, taper: s => Math.sin(Math.PI * s) ** 0.65, close: { size: clear, alpha: fade },
@@ -41,11 +41,11 @@ function cyclone(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0],
   }
 
   // Short streaks run faster than the cloud mass, following the same inward curl.
-  const n = Math.max(3, Math.round(p.streaks * fx.intensity * (quiet ? 0.5 : 1)));
+  const n = Math.max(3, Math.round(p.streaks! * fx.intensity * (quiet ? 0.5 : 1)));
   for (let i = 0; i < n; i++) {
     const a = start + turn * (i + fx.rand.range(0, 1)) / n;
     const lane = 0.24 + fx.rand.range(0, 1) * 0.64;
-    const length = p.length * (0.42 + fx.rand.range(0, 1) * 0.58);
+    const length = p.length! * (0.42 + fx.rand.range(0, 1) * 0.58);
     const width = depth * fx.rand.range(0.031, 0.064);
     const laps = 2 + i % 2;
     fx.ribbon({

@@ -76,7 +76,7 @@ export default defineEffect({
       p: { count: Math.round(sparks), depth, radius: u => 0.095 * k * power(u) },
     });
     fx.sound('zap', { at: start });
-    fx.sound('chime', { at: start + scan });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: start + scan });
     fx.signal('cured', start + scan);
   },
 });

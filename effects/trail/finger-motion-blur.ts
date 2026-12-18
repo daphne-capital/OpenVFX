@@ -2,7 +2,7 @@ import { defineEffect, keys, type Fx, type Vec2 } from '../../core/index.ts';
 import { swipeFinger } from '../../shapes/swipe-finger.ts';
 
 function swipe(fx: Fx, calm: boolean) {
-  const { reach, arc, width, exposure, handSize, spread } = fx.p;
+  const { reach, arc, width, exposure, handSize, spread } = fx.p as Record<'reach' | 'arc' | 'width' | 'exposure' | 'handSize' | 'spread', number>;
   const flat = fx.look.solid > 0;
   const k = Math.sqrt(fx.intensity);
   const dur = fx.duration;

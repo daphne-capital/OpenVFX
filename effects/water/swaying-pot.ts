@@ -47,19 +47,19 @@ export default defineEffect({
 
 function draw(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
   const a = fx.p;
-  const pair = Math.round(a.pots) - 1;
+  const pair = Math.round(a.pots!) - 1;
   const p = {
-    pair, hang: pair, opening: a.opening, depth: a.depth, rings: a.count,
-    sway: a.sway * (calm ? 0.16 : 1), drift: calm ? 0 : 1,
+    pair, hang: pair, opening: a.opening!, depth: a.depth!, rings: a.count!,
+    sway: a.sway! * (calm ? 0.16 : 1), drift: calm ? 0 : 1,
   };
   const layer = {
-    dur: 3, size: a.radius * Math.sqrt(fx.intensity), glow: 0,
+    dur: 3, size: a.radius! * Math.sqrt(fx.intensity), glow: 0,
     close: { size: keys([0, 1], [0.16, 0.93], [0.68, 0.08], [0.8, 0]) },
   };
-  fx.shape(potShadow, { ...layer, name: 'shadow', color: 'dark', p: { ...p, width: a.shadowWidth } });
+  fx.shape(potShadow, { ...layer, name: 'shadow', color: 'dark', p: { ...p, width: a.shadowWidth! } });
   fx.shape(potBelly, { ...layer, name: 'pot', color: 'accent', color2: 'secondary', color3: 'primary', p });
   fx.shape(potLip, { ...layer, name: 'rim', color: 'secondary', color2: 'accent', color3: 'core', p });
   fx.shape(potWater, { ...layer, name: 'water', color: 'primary', color2: 'secondary', color3: 'core', p });
-  fx.shape(potRipples, { ...layer, name: 'ripples', color: 'core', color2: 'secondary', color3: 'primary', p: { ...p, width: a.width } });
-  fx.sound('water', { loop: true, volume: 0.18 });
+  fx.shape(potRipples, { ...layer, name: 'ripples', color: 'core', color2: 'secondary', color3: 'primary', p: { ...p, width: a.width! } });
+  fx.sound('water' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.18 });
 }
