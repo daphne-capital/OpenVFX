@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shield.sonic-barrier-air-dome",
   "src": {
-    "effects/shield/sonic-barrier-air-dome.ts": "a047e8ec677ec4a7241b33cec217dbdb624a4f5a45d106c0d8dfd3c5be408c0b"
+    "effects/shield/sonic-barrier-air-dome.ts": "ec665f0f9043cce134ba4194193bd04bd904a15ac18f0d49cc45787990eb27a5"
   },
   "kind": "shimmer",
   "kind2": "rings",
@@ -139,6 +139,17 @@
         "c": [
           "rock climbing",
           "air shimmer"
+        ]
+      },
+      "vaporShimmer": {
+        "e": [
+          "wobbling vapor shimmers air",
+          "shimmering mist cloud",
+          "wavering steam haze"
+        ],
+        "c": [
+          "warm air shimmer",
+          "steam ward"
         ]
       }
     },

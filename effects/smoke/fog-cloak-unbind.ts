@@ -205,6 +205,8 @@ export default defineEffect({
   id: 'smoke.fog-cloak-unbind',
   title: 'Fog Cloak Unbind',
   category: 'smoke',
+  kind: 'vapour',
+  objects: ['cloakDrape', 'clasp'],
   use: 'A twin-leaf pewter shoulder clasp snaps open, releasing a layered mist-cloth cloak that parts across the shoulders and unravels into curling vapour ribbons and wisps.',
   find: {
     en: ['fog cloak', 'cloak unbind', 'pewter clasp', 'mist mantle', 'vapour wisps', 'shed cloak', 'fog unravel', 'shroud release'],
@@ -272,6 +274,17 @@ export default defineEffect({
     royalMantle: {
       about: 'Grand sweeping fog mantle: broad ceremonial shoulder drape with an oversized ornate clasp and heavy vapour clouds.',
       params: { cloakSpan: 1.95, claspSize: 1.55, breathGlow: 1.65, vapourPuffs: 26, wispCount: 28 },
+    },
+    shadowStretch: {
+      about: 'Four dark shadows stretch out to either side and dissolve into a bank of rising grey fog.',
+      colors: ['#242536', '#101322', '#393746', '#646779'],
+      speed: 0.63, glow: 0,
+      params: { claspTension: 0.4, releaseSpeed: 0.68, cloakSpan: 1.52, wispCurl: 0.35, wispCount: 0, vapourPuffs: 32 },
+      parts: {
+        clasp: { off: true }, claspFlash: { off: true }, cloakDrape: { off: true },
+        wispRibbons: { blend: 'multiply', size: 5.4, stretch: [0.9, 0.36], speed: 1.18 },
+        vapourPuffs: { colors: ['#849099', '#626e7b', '#9aa4a9', '#b2b9bb'], size: 3.8, stretch: [1.68, 1], delay: 0.14 },
+      },
     },
     silkVeil: {
       about: 'Whisper-light clasp release: slender parted mantle and curling ribbons with no billowing mist puffs or stray motes.',

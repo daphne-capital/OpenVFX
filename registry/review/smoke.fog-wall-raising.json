@@ -1,15 +1,15 @@
 {
   "id": "smoke.fog-wall-raising",
-  "author": "build-d-55",
+  "author": "astra-build-3799",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/smoke/fog-wall-raising.ts": "4755b25c379046f4a0e697c8433ee1068284f6e38368be4cc1e2ead4ad973f90",
+    "effects/smoke/fog-wall-raising.ts": "fbfb760a79f243018f2affd2b26b07bb2caf51ef66f279c22fba85a56dfc43e1",
     "shapes/smoke-fog-wall-raising.ts": "738c87ecf65199b0c8865382d3352fa0a062a8e733744676bf9d6068c51f3704"
   },
-  "sheet": "68639f26c7d17816de3ec52692ef851f310ed7a5abea60709541a2f102d6bd40",
-  "at": "2026-12-17T04:53:29.551Z",
+  "sheet": "995d978d39b4022aa071b1eb421bd5f3fe2c4427f4571f1ee6317f93a0b1d416",
+  "at": "2026-12-18T07:50:59.733Z",
   "history": []
 }

@@ -333,6 +333,14 @@ export default defineEffect({
       glow: 0.75,
       params: { bands: 4, thickness: 1.75, density: 1.85, drift: 2, wave: 0.75, span: 8.6, height: 3.9, wisps: 14 },
     },
+    grillSmoke: {
+      about: 'Thin ash-gray wisps curl up from a backyard grill and drift sideways in the breeze.',
+      colors: ['#b6b6b2', '#696c70', '#eee7da'],
+      speed: 0.72,
+      glow: 0,
+      parts: { streamers: { off: true }, mainBands: { off: true }, backBands: { size: 0.55, colors: ['#777a7c'] }, wisps: { size: 1.85 } },
+      params: { bands: 3, thickness: 1.3, density: 0.68, drift: 1, wave: 1.85, span: 6.2, height: 2.9, wisps: 21 },
+    },
     powderHaze: {
       about: 'Soft floating chalk-white powder haze billowing gently in place with dense drifting dust puffs.',
       colors: ['#f8f8f6', '#d2d4d8', '#ffffff'],

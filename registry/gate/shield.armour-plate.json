@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/shield/armour-plate.ts": "c7b50c6abe5cf433a06c92bede58717d9072da737df25d2b9e8071847800ed36",
+    "effects/shield/armour-plate.ts": "cb4ddc75d08f4a890d9d5bdbe6ffbb4329ed8957130b317a848af576888cd650",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/shield-armour-plate.ts": "7a54499fdb380e94965c2e864cbd936f5ce35dce94ceaaed678370ea7faab780",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
@@ -41,6 +41,7 @@
       "quiet",
       "rimGlint",
       "steelSheen",
+      "slidingGlint",
       "edgeSparks"
     ],
     "variantReach": {
@@ -51,6 +52,7 @@
       "quiet": 2.15,
       "rimGlint": 3.022,
       "steelSheen": 2.263,
+      "slidingGlint": 2.857,
       "edgeSparks": 2.871
     },
     "closest": {

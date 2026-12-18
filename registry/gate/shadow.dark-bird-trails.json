@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/shadow/dark-bird-trails.ts": "bc50d947f0e2769853245bcbba79af921b40399aaee9e5a8265447b2e9e26ee1",
+    "effects/shadow/dark-bird-trails.ts": "3f9844e3e875fb8472551940053b0adadfc80042fa487fba626482b3f2e28f40",
     "shapes/shadow-dark-bird-trails.ts": "977f11eb46e42dc7bbdc03fbd04452724ea084f271781883a6d89d68ddcfe4a8"
   },
   "core": "f2966018d",
@@ -40,6 +40,7 @@
       "turbineMist",
       "mistLight",
       "zigzagFlight",
+      "snowScatter",
       "phantomFlock"
     ],
     "variantReach": {
@@ -49,6 +50,7 @@
       "turbineMist": 2.715,
       "mistLight": 2.815,
       "zigzagFlight": 3.459,
+      "snowScatter": 3.45,
       "phantomFlock": 3.584
     },
     "closest": {

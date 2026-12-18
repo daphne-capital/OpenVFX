@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.dark-bird-trails",
   "src": {
-    "effects/shadow/dark-bird-trails.ts": "bc50d947f0e2769853245bcbba79af921b40399aaee9e5a8265447b2e9e26ee1"
+    "effects/shadow/dark-bird-trails.ts": "3f9844e3e875fb8472551940053b0adadfc80042fa487fba626482b3f2e28f40"
   },
   "kind": "trail",
   "kind2": "flock",
@@ -161,6 +161,17 @@
         "c": [
           "blue lightning bird",
           "glowing flight path"
+        ]
+      },
+      "snowScatter": {
+        "e": [
+          "bird shadow scattering snow flock",
+          "shadow birds scattering snow",
+          "flock kicking up powder snow"
+        ],
+        "c": [
+          "winter flock flyby",
+          "snow flurry behind birds"
         ]
       }
     },

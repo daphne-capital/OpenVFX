@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "nature.leaf-vein-pulse",
+  "src": {
+    "effects/nature/leaf-vein-pulse.ts": "454e50692bcb20d595451d16df207b77880588d7e557be65e1a02d066fdefc43"
+  },
+  "kind": "pathpulse",
+  "kind2": "branch",
+  "objects": [
+    "blade",
+    "stalk",
+    "veins"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "heal",
+      "light"
+    ],
+    "c": [
+      "buff"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T07:55:29.468Z",
+  "passes": 1,
+  "note": "Branching packets of light and pollen remain without the underlying leaf.",
+  "flags": []
+}

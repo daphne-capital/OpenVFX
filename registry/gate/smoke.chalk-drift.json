@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/smoke/chalk-drift.ts": "66d438dbb673213ac493bfd36dc667c2b883db789bf204e637725fc4104fe0cb"
+    "effects/smoke/chalk-drift.ts": "7bf3da17e3aa1b22a4d5bb6a0f71948c15af9be48ac13f8e0b3151d5cf1c7a45"
   },
-  "core": "6c72e12c",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 102,
@@ -30,12 +30,14 @@
     "variants": [
       "vapor",
       "handprint",
-      "pastel"
+      "pastel",
+      "shimmerPowder"
     ],
     "variantReach": {
       "vapor": 2.296,
       "handprint": 2.653,
-      "pastel": 2.533
+      "pastel": 2.533,
+      "shimmerPowder": 2.335
     },
     "closest": {
       "id": "light.thermal-blanket-shimmer",

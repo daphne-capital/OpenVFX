@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.frost-smoke-orchard",
   "src": {
-    "effects/smoke/frost-smoke-orchard.ts": "e1d191888b01ec767bc3cf6bf85900f47f022a0a253830669497d91ec1a1c78d"
+    "effects/smoke/frost-smoke-orchard.ts": "8dc34a044c9135cd112628058cbed3bc746ab24e6821e43a60a99362afa9cfe6"
   },
   "kind": "vapour",
   "kind2": "flame",
@@ -129,6 +129,17 @@
           "dreamlike warm kettle",
           "slow spring dusk glow",
           "soft pink frost heater"
+        ]
+      },
+      "windblownFire": {
+        "e": [
+          "wind bent fire smoke trail",
+          "windblown campfire smoke",
+          "sideways smoke with embers"
+        ],
+        "c": [
+          "campfire in a crosswind",
+          "gust blows smoke sideways"
         ]
       }
     },

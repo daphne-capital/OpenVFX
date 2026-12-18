@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.airfield-fog-burnoff",
   "src": {
-    "effects/smoke/airfield-fog-burnoff.ts": "0b24c4d54437eb05abe47b337ca5b22da99f71daef48ffb3ccfe288d5f7d8ce2"
+    "effects/smoke/airfield-fog-burnoff.ts": "bb50d7708eaafd66f6cd10c3fc5a468b12ceffcfa9a83f87454cdcb56e7b2a91"
   },
   "kind": "fog",
   "kind2": "peel",
@@ -143,6 +143,18 @@
           "mist rolling off river",
           "waterfront morning mist",
           "river haze dissipating"
+        ]
+      },
+      "hillsideMist": {
+        "e": [
+          "morning mist lifting off hills",
+          "hillside fog lifting",
+          "dawn mist over hills",
+          "rising mountain mist"
+        ],
+        "c": [
+          "sunlit valley fog",
+          "misty ridge at sunrise"
         ]
       }
     },

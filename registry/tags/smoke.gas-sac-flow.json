@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "smoke.gas-sac-flow",
+  "src": {
+    "effects/smoke/gas-sac-flow.ts": "1fc6d5111dbb0342b8db45550303c96b2764132b0390ee2c9e284d540b968b47"
+  },
+  "kind": "vapour",
+  "kind2": "deform",
+  "objects": [
+    "membrane"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke",
+      "nature"
+    ],
+    "c": [
+      "poison",
+      "energy"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T07:55:29.746Z",
+  "passes": 1,
+  "note": "Split: membrane encloses the sacs; luminous vapour and current remain.",
+  "flags": []
+}

@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/shadow/fabric-wave-floor.ts": "9b4985c9c8b8fb5313e689495f9ebdc68f149fbe79f608681238962655534cb5",
+    "effects/shadow/fabric-wave-floor.ts": "2cb48fd7a54fe9f1282aed9c219b9730b3e4e9df659ee227cda2e2e4a507cbcc",
     "shapes/shadow-fabric-wave-floor.ts": "49b81e5a8f73a8ab5aecc5c2ca993a732962af6b10770e43520d98c83dbb5596"
   },
   "core": "f2966018d",
@@ -38,6 +38,7 @@
       "velvetNight",
       "crimsonSilk",
       "crimsonTrail",
+      "twoToneStreamer",
       "phantomShroud",
       "goldenTapestry",
       "inkTide",
@@ -50,6 +51,7 @@
       "velvetNight": 1.922,
       "crimsonSilk": 1.922,
       "crimsonTrail": 2.4,
+      "twoToneStreamer": 2.4,
       "phantomShroud": 2.234,
       "goldenTapestry": 2.39,
       "inkTide": 1.922,

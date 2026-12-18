@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "smoke.quenched-note",
+  "src": {
+    "effects/smoke/quenched-note.ts": "7ca0589b9ab56e40ccfad5882f8ebc120a385c523e4ea4d03a4751cc8326eb19"
+  },
+  "kind": "vapour",
+  "kind2": "glyph",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke",
+      "water"
+    ],
+    "c": [
+      "debuff",
+      "arcane"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T07:55:29.375Z",
+  "passes": 1,
+  "note": "The musical glyph extinguishes amid steam wisps, ripples and spray.",
+  "flags": []
+}

@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "ambient.reef-crab-march",
+  "src": {
+    "effects/ambient/reef-crab-march.ts": "724f6954c3cc371493e73e9b43a4f3fec0ceafae1aae2eaf87e2bb2d35fe76ed"
+  },
+  "kind": "flock",
+  "kind2": "figure",
+  "objects": [
+    "reef",
+    "coral",
+    "crabs"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "nature",
+      "water"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T07:55:29.858Z",
+  "passes": 1,
+  "note": "Split: crabs are figures; lantern highlights alone may suggest a procession.",
+  "flags": [
+    "moving-matter:coral"
+  ]
+}

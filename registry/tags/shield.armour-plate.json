@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shield.armour-plate",
   "src": {
-    "effects/shield/armour-plate.ts": "c7b50c6abe5cf433a06c92bede58717d9072da737df25d2b9e8071847800ed36"
+    "effects/shield/armour-plate.ts": "cb4ddc75d08f4a890d9d5bdbe6ffbb4329ed8957130b317a848af576888cd650"
   },
   "kind": "peel",
   "kind2": null,
@@ -160,6 +160,17 @@
         "c": [
           "polished metal shine",
           "shimmering armour plates"
+        ]
+      },
+      "slidingGlint": {
+        "e": [
+          "sliding edge glint thinning out",
+          "tapering silver edge highlight",
+          "glint sliding up steel"
+        ],
+        "c": [
+          "metal edge shine",
+          "fading rim reflection"
         ]
       }
     },

@@ -379,6 +379,22 @@ export default defineEffect({
       parts: { apronLamps: { off: true } },
       params: { tarmacGloss: 1.4, peelWidth: 0.55 },
     },
+    hillsideMist: {
+      about: 'A low bank of blue-grey morning mist lifts in sunlit wisps along a hillside.',
+      colors: ['#b7d0dc', '#8eaabe', '#ffe0b4'],
+      speed: 0.32,
+      intensity: 1.6,
+      glow: 0,
+      opacity: 0.25,
+      params: { slabWidth: 2.36, slabDepth: 0.58, driftSpeed: 1.72, wispCount: 42, dewCount: 0 },
+      parts: {
+        tarmacSlab: { off: true },
+        apronLamps: { off: true },
+        mistBlanket: { off: true },
+        peelCurl: { off: true },
+        mistWisps: { size: 5 },
+      },
+    },
     riverMist: {
       about: 'A low pale morning mist bank rolling slowly off a wide river channel with rising vapor wisps and glistening water sparkles.',
       colors: ['#e6f7fa', '#4d9eb0', '#b8f0f8'],

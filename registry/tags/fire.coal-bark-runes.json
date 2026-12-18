@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "fire.coal-bark-runes",
+  "src": {
+    "effects/fire/coal-bark-runes.ts": "929784270fb3578fce05dbde0dfbf6c94ce6f8fd3920a33b7de3f6d12bab9242"
+  },
+  "kind": "glyph",
+  "kind2": "trace",
+  "objects": [
+    "bark",
+    "coal"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire",
+      "arcane"
+    ],
+    "c": [
+      "nature",
+      "light"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T07:55:28.876Z",
+  "passes": 1,
+  "note": "Charred rune strokes, afterglow, embers and sparks remain without writing implement.",
+  "flags": []
+}
