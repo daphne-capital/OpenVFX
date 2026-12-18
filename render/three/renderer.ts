@@ -885,6 +885,7 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
       const obj = item.kind === 'marks' || item.kind === 'field' ? drawMarks(frame, item, camera)
         : item.kind === 'ribbon' ? drawRibbon(frame, item, camera)
         : item.kind === 'mesh' ? drawSolid(frame, item, camera)
+        : item.kind === 'volume' ? drawShape(frame, item.fallback, camera)
         : item.kind === 'shape' ? drawShape(frame, item, camera)
         : drawText(frame, item, camera);
       if (!obj) return;

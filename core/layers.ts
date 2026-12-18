@@ -12,6 +12,7 @@ import { fieldPacket } from './field.ts';
 import type { FieldSpec } from './types.ts';
 import { materialLook } from './materials.ts';
 import type { Material } from './materials.ts';
+import { volumeLayer, type VolumeSpec } from './volume.ts';
 import { meshBatch } from './mesh.ts';
 import type { MeshSpec } from './mesh.ts';
 import { simLayer } from './sim.ts';
@@ -79,7 +80,8 @@ export interface LayerUse {
   material?: Material;
   materialRoles?: readonly Role[];
   materialColors?: readonly Rgb[];
-  kind: 'sprites' | 'field' | 'ribbon' | 'trail' | 'shape' | 'post' | 'text' | 'light' | 'sim' | 'mesh';
+  kind: 'sprites' | 'field' | 'ribbon' | 'trail' | 'shape' | 'post' | 'text' | 'light' | 'sim' | 'mesh' | 'volume';
+  sequence?: string;
   geometry?: MeshSpec['geometry'];
   /** The part this layer belongs to (LayerTiming.name), when it has one. */
   name?: string;
@@ -940,6 +942,18 @@ export class Builder implements Fx {
     const again = part !== null && typeof part.look.mark === 'object' && spec.name !== undefined && this.pictured.has(spec.name);
     if (part && typeof part.look.mark === 'object' && spec.name !== undefined) this.pictured.add(spec.name);
     this.layers.push(part && !again ? dressed(shapeLayer(def, spec, this.def, part.look, this.layers.length, part.mods), part.look) : OFF);
+  }
+  volume(spec: VolumeSpec): void {
+    const { fallback, sequence, material } = spec;
+    if (!fallback?.name || fallback.flash || fallback.warp) throw new Error('A volume needs an ordinary fallback shape');
+    this.uses.push({ kind: 'volume', name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start',
+      fallback: true, fallbackShape: true, shape: fallback.name, sequence, p: spec.p });
+    const flat: ShapeSpec = { ...spec, material, color: spec.color ?? 'core', color2: spec.color2 ?? 'primary',
+      color3: spec.color3 ?? 'secondary', glow: spec.glow ?? (material === 'fire' ? 0.65 : 0) };
+    const part = this.paintedPart(flat);
+    if (!part) { this.layers.push(OFF); return; }
+    const layer = shapeLayer(fallback, flat, this.def, part.look, this.layers.length, part.mods);
+    this.layers.push(dressed(volumeLayer(spec, layer), part.look));
   }
   mesh(spec: MeshSpec): void {
     this.uses.push({ kind: 'mesh', name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start', ground: true,

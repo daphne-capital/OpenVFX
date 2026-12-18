@@ -6,7 +6,7 @@ export type { Material } from './materials.ts';
 export * from './curve.ts';
 export { hash, hash01, noise1, Rng } from './rng.ts';
 export { Frame, Place, PICTURE_MARK } from './frame.ts';
-export type { Art, ClipArea, DrawItem, FieldItem, LightItem, MarksItem, MeshItem, RibbonItem, ShapeItem, Styled, TextItem } from './frame.ts';
+export type { Art, ClipArea, DrawItem, FieldItem, LightItem, MarksItem, MeshItem, VolumeItem, RibbonItem, ShapeItem, Styled, TextItem } from './frame.ts';
 export { createVfx, resolveLook, view2d } from './player.ts';
 export type { Vfx, VfxPlayer } from './player.ts';
 export { compose, sequence } from './compose.ts';

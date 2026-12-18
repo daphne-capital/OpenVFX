@@ -69,7 +69,8 @@ export interface TextItem extends Standing, Styled {
 /** A draw-sized packet, independent of particle count. See field.ts for the uniform layout. */
 export interface FieldItem extends Standing, Styled { kind: 'field'; count: number; data: Float32Array }
 export type { MeshItem } from './mesh.ts';
-export type DrawItem = import('./mesh.ts').MeshItem | MarksItem | RibbonItem | ShapeItem | TextItem | FieldItem;
+export type { VolumeItem } from './volume.ts';
+export type DrawItem = import('./volume.ts').VolumeItem | import('./mesh.ts').MeshItem | MarksItem | RibbonItem | ShapeItem | TextItem | FieldItem;
 export interface LightItem { x: number; y: number; z: number; r: number; g: number; b: number; intensity: number; radius: number }
 
 /** Per-play motion preference for hosts that need it. Keep the shared and baked light records plain. */
@@ -132,6 +133,8 @@ export class Place {
 export class Frame {
   /** Optional scene light from the game's profile, '#rrggbb', for renderers that model ambient lighting. */
   declare ambient?: string;
+  /** Remaining ray-march slots, only present when requested by a volume renderer. */
+  declare volumeSlots?: number;
   marks = new Float32Array(MARK_FLOATS * 1024);
   markCount = 0;
   /** Final ceiling even if a callback replaces an emitter after the frame was budgeted. */

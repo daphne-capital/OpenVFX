@@ -474,6 +474,7 @@ export interface ParamSpec {
   about: string;
 }
 
+export type { VolumeSpec } from './volume.ts';
 export type { MeshSpec } from './mesh.ts';
 export type { MeshKind } from './mesh-geometry.ts';
 /** What an effect file's `build` receives. K is the effect's own parameter names. */
@@ -507,6 +508,8 @@ export interface Fx<K extends string = string> {
   trail(spec: TrailSpec): void;
   shape(def: ShapeDef, spec: ShapeSpec): void;
   mesh(spec: import('./mesh.ts').MeshSpec): void;
+  /** Upright matter with a required shape fallback. See docs/VOLUMES.md. */
+  volume(spec: import('./volume.ts').VolumeSpec): void;
   post(def: ShapeDef, spec: PostSpec): void;
   text(spec: TextSpec): void;
   feel(spec: FeelSpec): void;
@@ -989,6 +992,8 @@ export interface VfxOptions {
   budget?: {
     /** Maximum particle marks submitted in one frame, including custom simulations. */
     particles?: number;
+    /** Maximum ray-marched boxes per frame. Overflow still draws the ordinary shape. */
+    volumes?: number;
     /** Maximum live plays, including those delayed or in release. */
     effects?: number;
     /** Target update interval in milliseconds. Slow frames turn particle density down automatically. */

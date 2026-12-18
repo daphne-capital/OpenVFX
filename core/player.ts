@@ -13,7 +13,7 @@ import { Frame, Place } from './frame.ts';
 import type { Art, ClipArea } from './frame.ts';
 import type { FlashClock, Layer, Run, Timed } from './layers.ts';
 import { Builder } from './layers.ts';
-import { profileFallback, profileOptions, warnProfile } from './profile.ts';
+import { profileFallback, profileOptions, volumeLimit, warnProfile } from './profile.ts';
 import { checkParams, clipArea, dot, finite, floorIn, isElement, keepsSims, needsBuild, notElement, resolveLook, resolveParams, resolveStyle, restyled, sharedChain, view2d } from './resolve.ts';
 import { hash } from './rng.ts';
 import { playOnSurface, reactionFor } from './surface.ts';
@@ -882,6 +882,10 @@ class System {
     if (view) this.view = view;
     const f = this.frameData;
     f.begin();
+    if (options?.volumes) {
+      const cap = volumeLimit(this.options.profile, this.options.budget?.volumes === undefined ? undefined : this.budget?.volumes);
+      f.volumeSlots = Math.floor(cap * (this.budget?.level ?? 1));
+    } else if (f.volumeSlots !== undefined) delete f.volumeSlots;
     const gn = this.view.groundN;
     f.ground[0] = gn[0]; f.ground[1] = gn[1]; f.ground[2] = gn[2];
     const theme = this.options.theme;
@@ -965,6 +969,8 @@ class System {
 }
 
 export interface FrameOptions {
+  /** Request optional ray-march packets instead of plain shapes. */
+  volumes?: boolean;
   /** Brightness of the scene behind an automatic play, in host coordinates. */
   probe?: BackdropProbe;
 }
