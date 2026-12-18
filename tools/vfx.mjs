@@ -1339,7 +1339,7 @@ export function search(index, query, limit = 10) {
   return rank(index.effects, query, { limit, themes: index.themes ?? [] }).filter((m) => m.kind === 'effect').map((m) => byId.get(m.id)).filter(Boolean);
 }
 
-export { rank, findIndexed, buildIndex, splitIndex, playCode };
+export { rank, findIndexed, buildIndex, splitIndex, playCode, EFFECT_CAP };
 
 /**
  * The registry's split keyword index (k/v1/), or null when it has none. Its numbers are checked before use. With a
