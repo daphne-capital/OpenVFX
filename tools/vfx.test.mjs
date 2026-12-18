@@ -858,7 +858,7 @@ describe('customising effects', () => {
   });
 
   /** The docs that show how to customise, and the heading of that section in each. */
-  const DOCS = { 'README.md': '## Customise any effect', 'docs/INTEGRATIONS.md': '## Customise any effect', '.agents/skills/openvfx-use/SKILL.md': '## 4. Make it match the game' };
+  const DOCS = { 'docs/INTEGRATIONS.md': '## Customise any effect', '.agents/skills/openvfx-use/SKILL.md': '## 4. Make it match the game' };
 
   /** The ts examples in a doc's customise section: the section, its import lines and its play lines. */
   function docExamples(file) {
@@ -879,7 +879,7 @@ describe('customising effects', () => {
     const ex = llmsExamples();
     for (const file of Object.keys(DOCS)) {
       const doc = docExamples(file);
-      if (file !== 'README.md') assert.ok(doc.section.includes(block), `${file} shows the llms.txt examples exactly as printed (copy them again after node tools/registry.mjs)`);
+      assert.ok(doc.section.includes(block), `${file} shows the llms.txt examples exactly as printed (copy them again after node tools/registry.mjs)`);
       assert.ok(doc.plays.length >= 3, `${file} has examples`);
       for (const line of doc.imports) assert.ok(ex.imports.includes(line) || /^import \{ (\w+) \} from '\.\/vfx\/themes\/\1\.ts';/.test(line), `${file}: ${line}`);
       for (const line of doc.plays) if (!ex.plays.includes(line)) checkPlay(line);
@@ -892,7 +892,7 @@ describe('customising effects', () => {
   });
 
   /** The guides that copy the made-styles example of llms.txt, and the heading of the section that holds it. */
-  const ENDLESS_DOCS = { 'README.md': '## Endless styles and elements', 'docs/INTEGRATIONS.md': '## Endless styles and elements', '.agents/skills/openvfx-use/SKILL.md': '## 5. Give the game a look of its own' };
+  const ENDLESS_DOCS = { 'docs/INTEGRATIONS.md': '## Endless styles and elements', '.agents/skills/openvfx-use/SKILL.md': '## 5. Give the game a look of its own' };
 
   test('the guides show the made-styles example of llms.txt exactly as printed', () => {
     const block = ['```ts', ...endlessBlock(), '```'].join('\n');
