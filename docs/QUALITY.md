@@ -25,6 +25,8 @@ Do not delay a confirmed hit to fit in a wind-up. A loop must cross its seam wit
 
 The **core** pins down the event. The **body** gives it weight and direction. **Sparks or debris** show speed and force. **Smoke or residue** tells us what was left behind. **Ground contact** places the action in space. **Light** ties it to nearby surfaces. A **screen response** can sell exceptional force when the host allows it. These are choices, not a shopping list. Name each layer and switch it off. If nothing useful disappears, leave it off.
 
+The library has a tool for each job ([AUTHORING](AUTHORING.md#layers)). Draw the body and the residue with a [matter shape](AUTHORING.md#matter-shapes) (fireball, billow, flame, splash, scorch) rather than stacked flat rings. Use a [field](AUTHORING.md#fields-many-particles) when the number of particles is the look, [velocity stretch](AUTHORING.md#velocity-stretch) for fast sparks, a [mesh](AUTHORING.md#ground-meshes) for debris and ground that must look solid, and one short [lens shape](AUTHORING.md#lens-shapes) for the screen response of a heavy moment. Every one of them falls back by itself on a simpler host.
+
 ## Colour
 
 Carry heat from a small, pale core through a stronger body to a cooler, quieter rim. Reverse the contrast for a dark effect but keep the order of attention. Use at most three distinct hues; vary value and saturation within them. Restyle the whole effect, including debris and light. Try a single colour, a contrasting pair and a flat theme. The beat and silhouette must survive all three.
