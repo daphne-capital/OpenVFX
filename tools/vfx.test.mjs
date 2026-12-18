@@ -16,7 +16,7 @@ import { writePlain } from './lib/plain.mjs';
 import { browserStatus } from './lib/test-kit.mjs';
 import { buildRegistry, interfaceMembers, sha256 } from './lib/registry.mjs';
 import { publish, staleFiles } from './registry.mjs';
-import { comboExample, customiseExample, endlessExamples, effectIndexSource as installedIndexSource, main as vfxMain, restyleExample, search as searchIndex, stackedExample, takeExample, variantExample } from './vfx.mjs';
+import { comboExample, customiseExample, endlessExamples, effectIndexSource as installedIndexSource, main as vfxMain, restyleExample, search as searchIndex, EFFECT_CAP, stackedExample, takeExample, variantExample } from './vfx.mjs';
 
 const VFX = join(ROOT, 'tools', 'vfx.mjs');
 const temps = [];
@@ -482,7 +482,8 @@ describe('customising effects', () => {
         const hits = searchIndex(all, name, all.effects.length);
         assert.deepEqual(hits.filter((hit) => !served(hit)).map((hit) => hit.id), [], `searching "${name}" serves no effect of quality 0`);
         tried += 1;
-        if (served(e)) assert.ok(hits.some((hit) => hit.id === e.id), `searching "${name}" finds ${e.id}`);
+        // The index keeps a word's strongest EFFECT_CAP effects (core/find.ts), so a word in more effects than that may leave the weakest out.
+        if (served(e)) assert.ok(hits.some((hit) => hit.id === e.id) || hits.length >= EFFECT_CAP, `searching "${name}" finds ${e.id}`);
       }
     }
     assert.ok(tried > 0);

@@ -439,6 +439,9 @@ const COLOR_WORDS = {
   silver: "#c0c0c0",
   teal: "#00b3b3",
   magenta: "#ff00ff",
+  brown: "#99552b",
+  grey: "#888888",
+  gray: "#888888",
   golden: "#ffd700",
   lime: "#bfff00",
   amber: "#ffbf00",
@@ -458,6 +461,57 @@ const ELEMENT_ALIASES = {
   toxic: "poison",
   magical: "arcane"
 };
+const MATERIALS = {
+  fire: { element: "fire", tint: "#ff881a" },
+  smoke: { element: "shadow", tint: "#999999" },
+  sparks: { element: "lightning", tint: "#ffcc55" },
+  electricity: { element: "lightning", tint: "#aa99ff" },
+  ice: { element: "ice", tint: "#99eeff" },
+  water: { element: "water", tint: "#3399ff" },
+  steam: { element: "water", tint: "#dceeff" },
+  dust: { element: "earth", tint: "#ca9966" },
+  poison: { element: "poison", tint: "#99dd22" },
+  holy: { element: "holy", tint: "#ffdd77" },
+  shadow: { element: "shadow", tint: "#7755aa" },
+  blood: { element: "blood", tint: "#cc1122" }
+};
+function materialId(word) {
+  const id = ELEMENT_ALIASES[word] ?? word;
+  return id === "lightning" ? "electricity" : Object.hasOwn(MATERIALS, id) ? id : void 0;
+}
+function materialOf(all) {
+  for (const word of all) {
+    const id = materialId(word);
+    if (id) return id;
+  }
+  return void 0;
+}
+const MANNER = {
+  tiny: { scale: 0.35 },
+  small: { scale: 0.65 },
+  big: { scale: 1.5 },
+  huge: { scale: 2 },
+  giant: { scale: 2.5 },
+  slow: { speed: 0.5 },
+  fast: { speed: 1.6 },
+  quick: { speed: 2 },
+  lingering: { speed: 0.4 },
+  faint: { intensity: 0.45, opacity: 0.5 },
+  soft: { intensity: 0.7, edge: 0.8 },
+  intense: { intensity: 1.6 },
+  violent: { intensity: 2 },
+  sparse: { density: 0.4 },
+  dense: { density: 1.8 },
+  wide: { stretch: [1, 1.6] },
+  narrow: { stretch: [1, 0.55] },
+  upward: { rotation: -Math.PI / 2 },
+  downward: { rotation: Math.PI / 2 },
+  leftward: { rotation: Math.PI },
+  rightward: { rotation: 0 },
+  clockwise: { spin: 2 },
+  counterclockwise: { spin: -2 }
+};
+const manner = (w) => Object.hasOwn(MANNER, w);
 const STOP_WORDS = /* @__PURE__ */ new Set(["a", "an", "the", "and", "of", "for", "with", "on", "vfx", "effects", "effect"]);
 const CJK = "[\\u3400-\\u9fff\\uf900-\\ufaff]";
 const CJK_RUN = new RegExp(`${CJK}+`, "g");
@@ -476,7 +530,7 @@ const phraseOf = (text) => String(text ?? "").toLowerCase().trim().replace(/\s+/
 const PRIORS = { own: 0.8, kind: 0.2, none: 0.05 };
 const variantsOf = (row) => (Array.isArray(row.variants) ? row.variants : []).map((v) => typeof v === "string" ? { name: v, about: "" } : { name: String(v?.name ?? ""), about: String(v?.about ?? "") });
 const paramNames = (row) => Array.isArray(row.params) ? [...row.params] : Object.keys(row.params ?? {});
-const unit = (x, fallback) => typeof x === "number" && Number.isFinite(x) ? Math.min(1, Math.max(0, x)) : fallback;
+const unit = (x, fallback2) => typeof x === "number" && Number.isFinite(x) ? Math.min(1, Math.max(0, x)) : fallback2;
 function put(keys, key, weight) {
   if (key && (keys.get(key) ?? 0) < weight) keys.set(key, weight);
 }
@@ -498,6 +552,10 @@ function effectKeys(row) {
   put(keys, `=${phraseOf(row.id)}`, 100);
   for (const alias of row.aliases ?? []) put(keys, `=${phraseOf(alias)}`, 100);
   for (const p of [row.title, ...row.find?.en ?? [], ...row.find?.zh ?? []]) put(keys, `=${phraseOf(p)}`, 20);
+  const short = words(row.id.split(".").at(-1)).join(" ");
+  for (const first of [row.find?.en?.[0], row.find?.zh?.[0]]) {
+    if (first) put(keys, `=${phraseOf(first)}`, phraseOf(first) === short ? 22 : 21);
+  }
   for (const p of row.find?.zh ?? []) putZh(keys, phraseOf(p));
   return keys;
 }
@@ -626,7 +684,16 @@ function buildIndex(rows, input = {}) {
   for (const k of input.kinds ?? []) {
     const lead = ordOf(k.lead);
     if (lead === void 0) dropped.push({ id: `kind:${k.id}`, e: k.lead });
-    else kinds.push({ id: k.id, words: [...new Set([...words(k.id), ...k.words.flatMap(words)].filter((w) => !STOP_WORDS.has(w)).map(stem))], lead });
+    else {
+      const vocabulary = [...words(k.id), ...k.words.flatMap(words)];
+      const modes = k.modes?.map((mode) => words(mode).map(stem).join(" ")).filter(Boolean).sort((a, b) => b.length - a.length);
+      kinds.push({
+        id: k.id,
+        words: [...new Set(vocabulary.filter((w) => !STOP_WORDS.has(w)).map(stem))],
+        lead,
+        ...modes?.length ? { modes } : {}
+      });
+    }
   }
   if (kinds.length === 0) {
     const lead = /* @__PURE__ */ new Map();
@@ -701,11 +768,13 @@ function plan(query, themes = []) {
   const themeSet = new Set(themes);
   const isStyle = (w) => STOP_WORDS.has(w) || Object.hasOwn(COLOR_WORDS, w) || themeSet.has(THEME_ALIASES[w] ?? w);
   const latin = [...new Set(all)];
-  const subject = latin.filter((w) => !isStyle(w));
+  const hasSubject = latin.some((w) => !isStyle(w) && !manner(w));
+  const search = (w) => !isStyle(w) && !(hasSubject && manner(w));
+  const subject = latin.filter(search);
   const cjk = [...new Set(phrase.match(CJK_RUN) ?? [])];
   const terms = subject.length > 0 || cjk.length > 0 ? [...subject, ...cjk] : latin;
   const tokens = terms.map((token) => ({ token, alts: altsOf(token) }));
-  const kept = all.filter((w) => !isStyle(w) || STOP_WORDS.has(w));
+  const kept = all.filter((w) => search(w) || STOP_WORDS.has(w));
   const core = cjk.length === 0 && kept.length > 0 && kept.length < all.length ? kept.join(" ") : void 0;
   return { phrase, all, tokens, ...core ? { core } : {} };
 }
@@ -738,6 +807,7 @@ function keysOf(p) {
 }
 const NEAR_LINK = 0.5;
 const ownFit = (score2, tokens) => Math.min(1, score2 / (10 * Math.max(1, tokens)));
+const specificity = (weight) => weight >= 22 ? 4 : weight === 21 ? 2.5 : weight ? 1.5 : 1;
 function score(p, lookup, effects = Infinity, priors = PRIORS) {
   const matched = /* @__PURE__ */ new Map();
   const total = /* @__PURE__ */ new Map();
@@ -779,11 +849,11 @@ function score(p, lookup, effects = Infinity, priors = PRIORS) {
     }
   }
   const exact = [...lookup.get(`=${p.phrase}`) ?? [], ...p.core ? lookup.get(`=${p.core}`) ?? [] : []];
-  const whole = /* @__PURE__ */ new Set();
+  const whole = /* @__PURE__ */ new Map();
   for (let i = 0; i + 1 < exact.length; i += 2) {
     const ord = exact[i];
     const w = note(ord, exact[i + 1]);
-    whole.add(ord);
+    whole.set(ord, Math.max(w, whole.get(ord) ?? 0));
     matched.set(ord, p.tokens.length);
     total.set(ord, Math.max(total.get(ord) ?? 0, 10 * p.tokens.length) + w);
   }
@@ -792,21 +862,49 @@ function score(p, lookup, effects = Infinity, priors = PRIORS) {
     const sc = total.get(ord) ?? 0;
     const q = prior.get(ord) ?? 1;
     const share = whole.has(ord) ? 1 : NEAR_LINK * Math.min(1, m / Math.max(1, size.get(ord) ?? 1)) * ownFit(sc, p.tokens.length);
-    out.push({ ord, matched: m, score: sc, pq: ord < effects ? priors.own * ownFit(sc, p.tokens.length) ** 2 * q : q * share, share, exact: whole.has(ord) });
+    const pq = ord < effects ? priors.own * ownFit(sc, p.tokens.length) ** 2 * q : q * share;
+    const order = pq * specificity(whole.get(ord) ?? 0);
+    out.push({ ord, matched: m, score: sc, pq, order, share, exact: whole.has(ord) });
   }
-  return out.sort((x, y) => y.pq - x.pq || y.matched - x.matched || Number(y.exact) - Number(x.exact) || y.score - x.score || x.ord - y.ord);
+  return out.sort((x, y) => y.order - x.order || y.matched - x.matched || Number(y.exact) - Number(x.exact) || y.score - x.score || x.ord - y.ord);
 }
+const KIND_WORDS = {
+  tornado: "vortex",
+  twister: "vortex",
+  whirlpool: "vortex",
+  whirlwind: "vortex",
+  cyclone: "vortex",
+  spark: "spray",
+  burst: "spray",
+  halo: "glow",
+  ribbon: "trail",
+  ember: "motes"
+};
+const shapeWords = (p) => p.tokens.map((t) => t.token).filter((w) => !materialId(w) || w === "sparks");
+const namesKind = (w, kind) => w === stem(kind.id) || KIND_WORDS[w] === kind.id;
 function nearestKind(p, kinds) {
-  const stems = [...new Set([...p.tokens.map((t) => t.token), ...p.all].filter((w) => !HAS_CJK.test(w)).map(stem))];
+  const said = ` ${p.all.map(stem).join(" ")} `;
+  const subject = shapeWords(p);
+  const stems = (subject.length ? subject : p.tokens.map((t) => t.token)).map(stem);
   let best = null;
+  let high = -1;
   for (const kind of kinds) {
-    const overlap = stems.filter((s) => kind.words.some((w) => w === s || s.length >= 3 && w.startsWith(s) || w.length >= 3 && s.startsWith(w))).length;
-    if (!best || overlap > best.overlap) best = { kind, overlap };
+    const mode = kind.modes?.find((m) => said.includes(` ${m} `));
+    const named = stems.some((w) => namesKind(w, kind));
+    const hits = stems.filter((w) => kind.words.includes(w) || namesKind(w, kind)).length;
+    const overlap = Math.max(hits, mode ? mode.split(" ").length : 0);
+    const value = overlap + (named ? 2 : 0) + (mode ? 2 : 0);
+    if (value > high) {
+      best = { kind, overlap, ...mode ? { mode } : {} };
+      high = value;
+    }
   }
   return best;
 }
 function styleFromWords(all, effect, themes = [], elements = []) {
   const style = {};
+  for (const w of all) if (manner(w)) Object.assign(style, MANNER[w]);
+  if (Array.isArray(style.stretch)) style.stretch = [...style.stretch];
   const palette = [...new Set(all.map((w) => COLOR_WORDS[w]).filter((c) => typeof c === "string"))].slice(0, 4);
   if (palette.length > 0) style.colors = palette;
   const theme = all.map((w) => THEME_ALIASES[w] ?? w).find((w) => themes.includes(w));
@@ -818,7 +916,7 @@ function styleFromWords(all, effect, themes = [], elements = []) {
   if (variant) style.variant = variant;
   return style;
 }
-function matchOf(s, p, effects, link, themes, elements) {
+function matchOf(s, p, priors, effects, link, themes, elements) {
   const steps = effects.map((e, i) => ({ effect: e.id, options: { ...link?.o[i] ?? {}, ...styleFromWords(p.all, e, themes, elements) } }));
   const first = effects[0];
   const q = effects.reduce((x, e) => x * e.q, 1);
@@ -829,7 +927,7 @@ function matchOf(s, p, effects, link, themes, elements) {
     title: link ? link.title : first.title,
     matched: s.matched,
     score: s.score,
-    p: link ? link.p * s.share : q > 0 ? s.pq / q : 0,
+    p: link ? link.p * s.share : priors.own * ownFit(s.score, p.tokens.length) ** 2,
     q,
     level: link ? link.level : "own",
     why: link ? `${link.level === "judged" ? "judged link" : "compiled"} ${link.id}` : "own keyword",
@@ -841,9 +939,32 @@ function matchOf(s, p, effects, link, themes, elements) {
     target: effects.some((e) => e.target)
   };
 }
+function fallback(p, kinds, best) {
+  if (best && best.p >= 0.7) return null;
+  const near = nearestKind(p, kinds);
+  if (!best) return near;
+  if (!near?.overlap) return null;
+  const subject = shapeWords(p).map(stem);
+  if (!subject.length) return null;
+  if (best.p < 0.2 && near.overlap * 2 >= subject.length) return near;
+  const mode = near.mode?.split(" ").filter((w) => !materialId(w) && !STOP_WORDS.has(w)).join(" ");
+  const named = subject.length === 1 && namesKind(subject[0], near.kind);
+  return materialOf(p.all) && (named || mode === subject.join(" ")) ? near : null;
+}
 function kindMatch(p, near, lead, priors, themes, elements) {
   const options = styleFromWords(p.all, lead, themes, elements);
+  const material = materialOf(p.all);
+  if (near.overlap && material) {
+    const hint = MATERIALS[material];
+    if (!options.element && lead.elemental && elements.includes(hint.element)) options.element = hint.element;
+    if (!options.colors && (!options.element || ["smoke", "steam", "dust", "sparks"].includes(material))) options.colors = [hint.tint];
+  }
   const pk = near.overlap > 0 ? priors.kind : priors.none;
+  const why = near.overlap ? [
+    `composed kind ${near.kind.id}`,
+    near.mode && `mode ${near.mode}`,
+    material && `material ${material}`
+  ].filter(Boolean).join(" ") : `nearest kind ${near.kind.id} (no word matched)`;
   return {
     kind: "kind",
     id: near.kind.id,
@@ -854,7 +975,7 @@ function kindMatch(p, near, lead, priors, themes, elements) {
     p: pk,
     q: lead.q,
     level: "kind",
-    why: `nearest kind ${near.kind.id}${near.overlap > 0 ? "" : " (no word matched)"}`,
+    why,
     options,
     steps: [{ effect: lead.id, options }],
     timing: lead.timing,
@@ -927,8 +1048,9 @@ function answers(o, fit) {
   const out = [];
   const seen = /* @__PURE__ */ new Set();
   const values = [];
-  const add = (match, pq) => {
+  const add = (match, order) => {
     const m = withProfile(match, o);
+    if (m.kind === "kind" && m.matched) m.why += ` ${JSON.stringify(m.options)}`;
     const key = answerOf(m);
     if (seen.has(key)) return;
     seen.add(key);
@@ -936,7 +1058,7 @@ function answers(o, fit) {
       if (out.length < limit) out.push(m);
       return;
     }
-    const value = pq * fitFactor(m, fit, o.profile);
+    const value = order * fitFactor(m, fit, o.profile);
     let i = out.length;
     while (i > 0 && value > values[i - 1]) i--;
     if (i >= limit) return;
@@ -947,7 +1069,7 @@ function answers(o, fit) {
       values.pop();
     }
   };
-  const full = (next) => !(out.length < limit) && next.pq <= (values.at(-1) ?? Infinity);
+  const full = (next) => !(out.length < limit) && next.order <= (values.at(-1) ?? Infinity);
   return { out, add, full };
 }
 function rank(rows, query, o = {}) {
@@ -958,15 +1080,17 @@ function rank(rows, query, o = {}) {
   const themes = o.themes ?? [];
   const elements = o.elements ?? [];
   const top = p.tokens.length > 0 ? score(p, use, n, index.priors) : [];
-  if (top.length === 0) {
-    const near = nearestKind(p, index.kinds);
-    return near ? [withProfile(kindMatch(p, near, index.effects[near.kind.lead], index.priors, themes, elements), o)] : [];
-  }
   const { out, full, add } = answers(o, index.fit);
+  const matchAt = (s) => {
+    const link = s.ord >= n ? index.links[s.ord - n] : void 0;
+    return matchOf(s, p, index.priors, (link ? link.e : [s.ord]).map((ord) => index.effects[ord]), link, themes, elements);
+  };
+  const first = top[0] && matchAt(top[0]);
+  const near = fallback(p, index.kinds, first);
+  if (near) add(kindMatch(p, near, index.effects[near.kind.lead], index.priors, themes, elements), top[0]?.order ?? 0);
   for (const s of top) {
     if (full(s)) break;
-    const link = s.ord >= n ? index.links[s.ord - n] : void 0;
-    add(matchOf(s, p, (link ? link.e : [s.ord]).map((ord) => index.effects[ord]), link, themes, elements), s.pq);
+    add(s === top[0] ? first : matchAt(s), s.order);
   }
   return out;
 }
@@ -1026,7 +1150,7 @@ function splitIndex(index, o) {
     elements: [...o.elements],
     cap: LINK_CAP,
     priors: index.priors,
-    kinds: index.kinds.map((k) => [k.id, k.lead, k.words]),
+    kinds: index.kinds.map((k) => k.modes ? [k.id, k.lead, k.words, k.modes] : [k.id, k.lead, k.words]),
     aliases: index.aliases,
     files,
     tables
@@ -1087,27 +1211,34 @@ async function findIndexed(query, store, o = {}) {
     for (const bucket of buckets) for (const key of keys) if (bucket && Object.hasOwn(bucket, key)) merged.set(key, bucket[key]);
     top = score(p, { get: (k) => merged.get(k) }, m.effects, m.priors);
   }
-  if (top.length === 0) {
-    const near = nearestKind(p, (m.kinds ?? []).map(([id, lead, w]) => ({ id, lead, words: w })));
-    return near ? [withProfile(kindMatch(p, near, await effectAt(near.kind.lead), m.priors, m.themes, m.elements), o)] : [];
-  }
   const matchAt = async (s) => {
-    if (s.ord < m.effects) return matchOf(s, p, [await effectAt(s.ord)], void 0, m.themes, m.elements);
+    if (s.ord < m.effects) return matchOf(s, p, m.priors, [await effectAt(s.ord)], void 0, m.themes, m.elements);
     const n = s.ord - m.effects;
     const link = fromLinkRow((await page("l", pageOf(n, m.page)))[n % m.page]);
-    return matchOf(s, p, await Promise.all(link.e.map(effectAt)), link, m.themes, m.elements);
+    return matchOf(s, p, m.priors, await Promise.all(link.e.map(effectAt)), link, m.themes, m.elements);
   };
   const limit = o.limit ?? 10;
   const { out, add, full } = answers(o, o.profile ? await readFit(store) : void 0);
+  const compose = async (first) => {
+    const kinds = (m.kinds ?? []).map(([id, lead, w, modes]) => ({ id, lead, words: w, modes }));
+    const near = fallback(p, kinds, first);
+    if (near) add(kindMatch(p, near, await effectAt(near.kind.lead), m.priors, m.themes, m.elements), top[0]?.order ?? 0);
+  };
+  if (!top.length) await compose();
   for (let i = 0; i < top.length && !full(top[i]); ) {
     const batch = top.slice(i, i + Math.max(1, limit - out.length) + 2);
-    i += batch.length;
     const matches = await Promise.all(batch.map(matchAt));
-    matches.forEach((match, j) => add(match, batch[j].pq));
+    if (i === 0) await compose(matches[0]);
+    i += batch.length;
+    matches.forEach((match, j) => add(match, batch[j].order));
   }
   return out;
 }
 const liveId = (id, aliases) => aliases && Object.hasOwn(aliases, id) ? aliases[id] : id;
+function targetOffset(rotation) {
+  const angle = typeof rotation === "number" ? rotation : 0;
+  return [Math.round(120 * Math.cos(angle)), Math.round(120 * Math.sin(angle))];
+}
 function playOptions(match, extra = {}, themes = [], elements = []) {
   const o = { ...match.options };
   if (typeof o.theme === "string") {
@@ -1122,7 +1253,10 @@ function playOptions(match, extra = {}, themes = [], elements = []) {
   }
   const x = typeof extra.x === "number" ? extra.x : 0;
   const y = typeof extra.y === "number" ? extra.y : 0;
-  if (match.target && extra.target === void 0) o.target = [x + 120, y];
+  if (match.target && extra.target === void 0) {
+    const [dx, dy] = targetOffset(extra.rotation ?? o.rotation);
+    o.target = [x + dx, y + dy];
+  }
   if (match.needs.includes("text") && extra.text === void 0) o.text = "+10";
   return { ...o, ...extra };
 }
@@ -1133,7 +1267,11 @@ host.start();
 const ${fx} = host.vfx;
 ` : "";
   const place = ["x", "y"];
-  if (match.target) place.push("target: [x + 120, y]");
+  if (match.target) {
+    const [dx, dy] = targetOffset(match.options.rotation);
+    const shift = (d) => d ? ` ${d > 0 ? "+" : "-"} ${Math.abs(d)}` : "";
+    place.push(`target: [x${shift(dx)}, y${shift(dy)}]`);
+  }
   if (match.needs.includes("text")) place.push("text: '+10'");
   if (match.steps && match.steps.length > 1) {
     const steps = match.steps.map((s) => `{ ${[`effect: '${s.effect}'`, ...optionCode(s.options)].join(", ")} }`);
@@ -1201,7 +1339,7 @@ export function search(index, query, limit = 10) {
   return rank(index.effects, query, { limit, themes: index.themes ?? [] }).filter((m) => m.kind === 'effect').map((m) => byId.get(m.id)).filter(Boolean);
 }
 
-export { rank, findIndexed, buildIndex, splitIndex, playCode };
+export { rank, findIndexed, buildIndex, splitIndex, playCode, EFFECT_CAP };
 
 /**
  * The registry's split keyword index (k/v1/), or null when it has none. Its numbers are checked before use. With a
