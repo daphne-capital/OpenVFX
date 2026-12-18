@@ -106,8 +106,11 @@ OpenVFX.play(host.vfx, 'red explosion', { x: 320, y: 180 });
   why, options, steps, ... }`, `kind` being `'effect'`, `'link'` or `'kind'`, `steps` every effect to play with its
   options (two for a pair), ranked by `p * q`. Colour words (`red`, `gold`), art styles (`pixel`, `cartoon`), element
   words for effects that take one (`icy`, `toxic`) and an effect's variant named in full become `options`.
-  To prefer [translated phrases](KEYWORDS.md#other-languages), pass `{ lang: document.documentElement.lang }` to
-  `find` or as the fourth argument of `play`. Without `lang` the original English/Chinese search is unchanged.
+  Without `lang`, search detects Cyrillic, Arabic, Hangul and Japanese kana. Han alone stays Chinese. Latin
+  queries try Spanish, Portuguese, French and German only if standard search matches nothing. A translated hit
+  reports its language in `match.lang`. Pass `{ lang: document.documentElement.lang }` to `find` or as the fourth
+  argument of `play` to prefer the page language; `en` and `zh` force standard search. See
+  [Other languages](KEYWORDS.md#other-languages) for the exact matching order.
 - `OpenVFX.load(id)` adds one effect's script and resolves with its definition (an earlier id loads the live one). It adds each script once however
   often it is asked for, and answers from `OpenVFX.EFFECTS` for an effect already there (with `openvfx.all.js`).
 - The index is fetched from `k/v1/` beside the runtime's registry, the scripts from the runtime's own folder. Pass

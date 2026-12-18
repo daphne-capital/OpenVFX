@@ -266,10 +266,11 @@ describe('core/find', () => {
     }
   });
 
-  test('only an explicit language can select a false friend or displace the word table', async () => {
+  test('standard hits protect false friends and the word table unless a language is explicit', async () => {
     const translated = { de: ['gift', 'brand', 'bad'], es: ['red', 'sin', 'once', 'moneda'], fr: ['pain'], ja: ['金币'] };
-    const base = [...rows, { id: 'scene.other', title: 'Other' }];
-    const data = [...rows, { id: 'scene.other', title: 'Other', find: translated }];
+    const english = { id: 'scene.words', title: 'Words', find: { en: ['gift', 'brand', 'bad', 'red', 'sin', 'once', 'pain'] } };
+    const base = [...rows, english, { id: 'scene.other', title: 'Other' }];
+    const data = [...rows, english, { id: 'scene.other', title: 'Other', find: translated }];
     const files = splitIndex(buildIndex(data, input), { registry: 'friends', themes, elements });
     const store = { manifest: JSON.parse(files.get('manifest.json')!), get: async (path: string) => JSON.parse(files.get(path)!) };
     for (const [lang, terms] of Object.entries(translated)) for (const q of terms) {
@@ -286,6 +287,56 @@ describe('core/find', () => {
       assert.deepEqual(rank(data, q, { ...opts, lang: 'es' }), rank(base, q, opts));
       assert.deepEqual(await findIndexed(q, store, { lang: 'es' }), rank(base, q, { ...opts, prefix: false }));
     }
+  });
+
+  test('detects distinctive scripts, keeps Han standard and falls back on a script miss', async () => {
+    const data = [
+      { id: 'storm.rain', title: 'Rain', find: { zh: ['大雨'] } },
+      { id: 'air.dust', title: 'Dust', find: { ru: ['пыль'], ar: ['غبار'], ko: ['먼지'], ja: ['砂ぼこり', 'ホコリ', '大雨'] } },
+    ];
+    const files = splitIndex(buildIndex(data), { registry: 'scripts', themes, elements });
+    const store = { manifest: JSON.parse(files.get('manifest.json')!), get: async (path: string) => JSON.parse(files.get(path)!) };
+    for (const [q, lang] of Object.entries({ ПЫЛЬ: 'ru', 'غُـبار': 'ar', 먼지: 'ko', 砂ぼこり: 'ja', ホコリ: 'ja' })) {
+      const hits = rank(data, q);
+      assert.equal(hits[0]?.lang, lang);
+      assert.equal(hits[0]?.effect, 'air.dust');
+      assert.deepEqual(await findIndexed(q, store), hits);
+      assert.equal(rank(data, q, { lang: 'en' })[0]?.lang, undefined);
+    }
+    for (const q of ['大雨', 'rain снег']) {
+      const hits = rank(data, q);
+      assert.equal(hits[0]?.effect, 'storm.rain');
+      assert.ok(!Object.hasOwn(hits[0]!, 'lang'));
+      assert.deepEqual(await findIndexed(q, store), hits);
+    }
+  });
+
+  test('Latin rescue chooses exact, matched, score and stable language order only after a total miss', async () => {
+    const data = [
+      { id: 'sky.rain', title: 'Rain' },
+      { id: 'sky.first', title: 'First', find: { es: ['bruma espesa', 'chispa', 'nube tenue', 'luz'] } },
+      { id: 'sky.second', title: 'Second', find: { pt: ['bruma', 'chispa', 'nube clara azul', 'luz brilhante'] } },
+      { id: 'sky.third', title: 'Third', find: { fr: ['étincelles', 'chispa', 'luz brillante'] } },
+      { id: 'sky.fourth', title: 'Fourth', find: { de: ['lichtblitz', 'chispa'] } },
+    ];
+    const files = splitIndex(buildIndex(data), { registry: 'rescue', themes, elements });
+    const paths: string[] = [];
+    const store = { manifest: JSON.parse(files.get('manifest.json')!), get: async (path: string) => { paths.push(path); return JSON.parse(files.get(path)!); } };
+    for (const [q, lang] of Object.entries({ bruma: 'pt', 'nube clara': 'pt', chispa: 'es', étincelles: 'fr', lichtblitz: 'de', 'luz brillante': 'fr' })) {
+      const hits = rank(data, q);
+      assert.equal(hits[0]?.lang, lang, q);
+      assert.deepEqual(await findIndexed(q, store), hits, q);
+      assert.equal(rank(data, q, { lang: 'en' })[0]?.lang, undefined);
+    }
+    for (const q of ['rain', 'rain chispa']) {
+      paths.length = 0;
+      const expected = await findIndexed(q, store, { lang: 'en' });
+      const standard = paths.splice(0);
+      assert.deepEqual(await findIndexed(q, store), expected);
+      assert.deepEqual(paths, standard);
+      assert.deepEqual(rank(data, q), expected);
+    }
+    assert.deepEqual(rank(data, 'qzxv'), rank(data, 'qzxv', { lang: 'en' }));
   });
 
   test('blocked terms are never indexed', () => {

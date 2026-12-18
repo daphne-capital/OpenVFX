@@ -124,7 +124,8 @@ to one by `node tools/hygiene.mjs fold`.
 
 ## Other languages
 
-Pass the page language explicitly. `OpenVFX.find`, the last argument of `OpenVFX.play`, `rank` and `findIndexed`
+Search works without a language hint. If you know the page language, pass it to avoid ambiguous spellings.
+`OpenVFX.find`, the last argument of `OpenVFX.play`, `rank` and `findIndexed`
 accept `lang`; `vfx.mjs find` and `search` take `--lang`. Use `es`, `pt`, `fr`, `de`, `ru`, `ar`, `ja` or `ko`.
 A regional tag such as `pt-BR` selects `pt`.
 
@@ -137,12 +138,20 @@ await OpenVFX.play(fx, 'lluvia de ceniza', { x, y }, { lang: 'es' });
 node vfx.mjs find "lluvia de ceniza" --lang es --code
 ```
 
-- With no `lang`, `en`, `zh` or an unsupported language, search uses only the original English/Chinese index.
-  It never guesses from a spelling like `gift`, `red` or `pain`. Literal effect ids also use this index.
-- An explicit supported language searches only that language's per-effect keys first (for example `de:gift`). A
-  hit uses those results without applying English style words: Spanish `red` does not tint the effect red.
-- If no translated token or phrase matches, the entire query goes through the original search, including its
-  existing `keywords/i18n/<lang>.json` term tables. These map terms to English tokens and work even without `lang`.
+- With no `lang`, Cyrillic tries `ru`, Arabic script `ar`, Hangul `ko`, and hiragana or katakana `ja`, in that
+  order of precedence. A miss continues to standard search. Han-only text stays on the Chinese path.
+- Standard search includes the existing `keywords/i18n/<lang>.json` term tables, which map terms to English
+  tokens. If it matches even one word, a Latin spelling such as `gift`, `red` or `pain` cannot displace the answer.
+- Only after a complete standard miss, a query containing Latin letters and no `lang` tries `es`, `pt`, `fr`, `de`.
+  Compare each language's first result by exact phrase, then most tokens matched, then highest score. Equal
+  results keep that language order. With no hit the usual nearest-kind fallback still applies.
+- Explicit `lang` disables detection and rescue. A supported translation language tries only its own keys first
+  (for example `de:gift`), then standard search. `en`, `zh`, unsupported languages and literal effect ids use
+  standard search directly.
+
+A per-effect translation hit sets `match.lang` (also in `vfx.mjs find --json`) and does not apply English styling:
+Spanish `red` does not tint the effect red. Standard results have no `lang` field. Split search reads only the
+buckets needed at each stage; ordinary English matches require no additional requests.
 
 Latin words lose accents and common articles and prepositions. Russian folds `ё` to `е`; Arabic ignores vowel
 marks and tatweel. Japanese and Korean match runs and substrings like Chinese, including kana and Hangul. Whole
