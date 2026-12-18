@@ -14,7 +14,7 @@ import {
 import { isMigrated, publishedIds, readFields } from '../../migrate.mjs';
 import { GATE_VERSION } from '../../lib/records.mjs';
 
-const SHARED = new Set(['shapes/basic.ts', 'shapes/screen.ts', 'shapes/warp.ts']);
+const SHARED = new Set(['shapes/basic.ts', 'shapes/screen.ts', 'shapes/warp.ts', 'shapes/lens.ts', 'shapes/matter.ts']);
 const rootOf = (ctx) => ctx?.root ?? ROOT;
 
 /** The effect's own shape files: shapes/ imports other than the shared ones. */
