@@ -260,6 +260,15 @@ describe('the prebuilt folder', () => {
     assert.ok(built.files.has(scripts[0].slice('vendor/'.length)));
   });
 
+  test('a classic block effect links to the runtime and describes its named layers', () => {
+    const script = 'classic/effects/lightning/floor-flash.js';
+    const v = runClassic([['openvfx.js', built.files.get('openvfx.js')], [script, built.files.get(script)]]);
+    assert.deepEqual(idsIn(v), ['lightning.floor-flash']);
+    const summary = v.describeEffect(v.EFFECTS[0], v.neon);
+    assert.ok(summary.parts.includes('contact'));
+    assert.deepEqual(Array.from(summary.sheetSlots), ['energy']);
+  });
+
   test('a second build gives the same bytes', async () => {
     const again = await buildPrebuilt({ revision: REVISION });
     assert.deepEqual([...again.files.keys()], [...built.files.keys()]);

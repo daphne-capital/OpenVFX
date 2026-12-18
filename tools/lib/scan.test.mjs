@@ -3,6 +3,8 @@
 // the repository, and asserts the scan reports exactly the rule that forbids it. The evasion and false-alarm tables
 // keep ways the old text-matching rules were beaten or tripped, so a later change cannot reopen them.
 import assert from 'node:assert/strict';
+import { writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { after, before, describe, test } from 'node:test';
 import { fileOf, mirror, readFixture } from './test-kit.mjs';
 
@@ -209,6 +211,14 @@ describe('each forbidden thing in an imported shape is reported', () => {
   test('a shape file importing an effect is reported', () => {
     const { rules } = scanMutant((t) => t, (n) => shapeFile(n, '', "import other from '../effects/impact/hit-spark.ts';"));
     assert.deepEqual(rules, ['imports']);
+  });
+
+  test('block imports cannot hide forbidden code or a shader dependency', () => {
+    writeFileSync(join(m.root, 'blocks', 'outer.ts'), "export * from './inner.ts';");
+    writeFileSync(join(m.root, 'blocks', 'inner.ts'), "import '../shapes/hidden.ts'; export const x = Math.random();");
+    m.writeShape('hidden.ts', shapeFile('hidden', '  if (uv.x > 0.5) discard;'));
+    const { rules } = scanMutant(addImport("import '../../blocks/outer.ts';"));
+    assert.deepEqual(rules, ['no-random', 'shape-discard']);
   });
 
   test('a shape imported by an imported shape is scanned too', () => {
