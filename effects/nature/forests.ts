@@ -114,6 +114,12 @@ export default defineEffect({
     leaves: { default: 0.7, min: 0, max: 2.5, about: 'Leaves turning down through the light per second; 0 for none.' },
   },
   variants: {
+    fenceSunlight: {
+      about: 'Slanting bands of golden sunlight fall across the boards when placed over a fence.',
+      colors: ['#ffca47', '#efa829', '#ffefac', '#ffc455'], glow: 0.32, speed: 0.65,
+      params: { area: 10, spacing: 1.32, size: 0.8, slide: 0.055, sway: 1, flutter: 0.045, gap: 3, trunk: 0.23, pinch: 0.14, shade: 0.6, leaves: 0, motes: 0 },
+      parts: { pool: { off: true }, flecks: { stretch: [0.4, 1.53], rotation: -0.82 }, trunks: { stretch: [0.61, 1.22] } },
+    },
     sunlitPlanks: {
       about: 'Patches of golden sunlight wobble across the floorboards when placed on a wooden floor.',
       colors: ['#ffe19a', '#d2904c', '#fff8d8', '#ffca76'], glow: 0.18,

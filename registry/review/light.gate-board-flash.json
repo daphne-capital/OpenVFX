@@ -1,0 +1,15 @@
+{
+  "id": "light.gate-board-flash",
+  "author": "astra-build-3413",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/gate-board-flash.ts": "901fc354fed2fb3a005ff747aaa426f0a038d8bb312f91fed82cadaaf67ba0fb",
+    "shapes/gate-board.ts": "40298c3f3082269367694d1f0687b86eb894967a20ece7ebb49bbaa3d35a2780"
+  },
+  "sheet": "9a1f8753c3321506b525a0b7a401f7db9ded355f4ffeeec930def08bbc27cfa4",
+  "at": "2026-12-18T05:11:12.891Z",
+  "history": []
+}

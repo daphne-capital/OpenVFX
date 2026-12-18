@@ -393,6 +393,8 @@ export default defineEffect({
   id: 'pickup.xp-orb-collect-stream',
   title: 'XP Orb Collect Stream',
   category: 'pickup',
+  kind: 'spray',
+  objects: [],
   source: 'xp-orb-collect-stream/xp-orb-kill-bloom-scatter',
   use: 'A defeated foe splits open into a ring of XP orbs that arc up, hang for a breath, and stream magnetically into the player; pass target for the player position.',
   find: {
@@ -459,6 +461,13 @@ export default defineEffect({
       speed: 1.3,
       params: { scatterCount: 5, orbSize: 0.72, popHeight: 0.65, scatterRadius: 0.65, hangTime: 0.16, streamArcs: 0, sparkles: 6 },
       parts: { streamArcs: { off: true } },
+    },
+    orangePlasma: {
+      about: 'A glowing stream of orange plasma bends toward the target and narrows to a hot yellow tip.',
+      colors: ['#ff7108', '#ff3904', '#ff9a18', '#ffdf73'],
+      glow: 2,
+      params: { streamReach: 3.25, hangTime: 0.15, streamArcs: 1, scatterCount: 6, scatterRadius: 0.5, popHeight: 2.1, orbSize: 1.65, sparkles: 0 },
+      parts: { orbs: { size: 0.28 }, splitBloom: { off: true }, collectPop: { off: true }, streamArcs: { size: 3.2 } },
     },
     soulSiphon: {
       about: 'A hypnotic slow-motion spirit siphon: glowing ice-blue and magenta wisps drifting across a long magnetic reach.',

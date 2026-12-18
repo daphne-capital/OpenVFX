@@ -128,6 +128,8 @@ export default defineEffect({
   id: 'nature.street-food',
   title: 'Wok flame',
   category: 'nature',
+  kind: 'flame',
+  objects: ['wall'],
   use: 'Greens hit a hot wok and a sheet of flame climbs its curved wall to the rim, flickers white and sinks back into the burner ring. Play it at the bottom of the wok.',
   find: {
     en: ['wok', 'wok hei', 'stir fry', 'street food', 'flame', 'cooking fire', 'kitchen', 'burner', 'flambe'],
@@ -168,6 +170,12 @@ export default defineEffect({
     mini: {
       about: 'A small pan on a camping stove: a low, calm flame and a few greens.',
       scale: 0.6, params: { height: 0.35, greens: 5, sparks: 6, ragged: 0.3 },
+    },
+    kilnIgnition: {
+      about: 'Twin amber flames flare white at the base as a kiln burner lights up.',
+      colors: { primary: '#ff9220', secondary: '#ff4015', accent: '#359aff', core: '#fffbd8' },
+      params: { wok: 0.85, depth: 0.85, burner: 0.95, height: 1.2, thick: 0.44, tongues: 7, ragged: 0.52, sparks: 4, rush: 2.2 },
+      parts: { wall: { off: true }, greens: { off: true } },
     },
     slow: {
       about: 'Slow motion: the flame climbs, hangs at the rim and sinks in a long breath.',

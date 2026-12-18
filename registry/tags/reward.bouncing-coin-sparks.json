@@ -2,7 +2,7 @@
   "v": 1,
   "id": "reward.bouncing-coin-sparks",
   "src": {
-    "effects/reward/bouncing-coin-sparks.ts": "26add2a34d21b7c0d0aee0b894d2e045793e5e989b4ee86ee31375e06704e56c"
+    "effects/reward/bouncing-coin-sparks.ts": "9d932c2dca9a3a7350ccd252fbe9bab5ec981f8dc3e0e61ef4d0cab06641f4ca"
   },
   "kind": "debris",
   "kind2": "spray",
@@ -131,6 +131,18 @@
           "floating arcane coins",
           "mystic glowing tokens",
           "magical loot bounce"
+        ]
+      },
+      "candyScatter": {
+        "e": [
+          "bouncing candy scatter on floor",
+          "candy buttons bouncing apart",
+          "spilled sweets",
+          "colorful candy drops"
+        ],
+        "c": [
+          "sweets tumbling across ground",
+          "scattered sugar drops"
         ]
       }
     },

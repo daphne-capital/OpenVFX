@@ -312,6 +312,22 @@ export default defineEffect({
         barleyPollen: { size: 1.05 },
       },
     },
+    silverSeedBreeze: {
+      about: 'Silver seeds blow right across a low bed of swaying green grass.',
+      colors: ['#dce2e8', '#adb6c1', '#fafcff'],
+      speed: 1.2,
+      scale: 1.35,
+      density: 2.6,
+      glow: 0.5,
+      params: { swellHeight: 0.7, swellPeriod: 1.1, fieldWidth: 1.65, stalkDensity: 16, moteRate: 0, seedRate: 24 },
+      parts: {
+        tideLightVeil: { off: true },
+        barleyField: { colors: ['#83c753', '#225332', '#72af4b'] },
+        swellRibbons: { off: true },
+        barleyPollen: { size: 1.85 },
+        light: { off: true },
+      },
+    },
     stormLull: {
       about: 'A sweeping coastal night squall: steep bright cyan swells surging rapidly across a broad hillside with bold wind ribbons.',
       colors: ['#32e0ff', '#183052', '#ffe07a'],

@@ -1,0 +1,15 @@
+{
+  "id": "water.fish-food-splash-rings",
+  "author": "astra-build-3407",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/fish-food-splash-rings.ts": "c93edaab09bf023ecfc8b7ef9ca6e58964a660de44a48dd528e54738e3a061dd",
+    "shapes/feed-pellet.ts": "93f1082f453d56900a397a19447f8c59ac6a187948f9500d0cc15fd10f5172e2"
+  },
+  "sheet": "dad84ea6f025e49cd82312e0e509756dc371cb0c03452f21487abb92dae4d58b",
+  "at": "2026-12-18T05:04:31.969Z",
+  "history": []
+}

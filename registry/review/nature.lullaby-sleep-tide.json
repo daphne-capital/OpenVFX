@@ -1,15 +1,15 @@
 {
   "id": "nature.lullaby-sleep-tide",
-  "author": "astra-build-3348",
+  "author": "astra-build-3415",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/nature/lullaby-sleep-tide.ts": "24346a7ef2dbd74e99a400826f8a5ef2673b1351608131d8f2115a5c2ebd7e23",
+    "effects/nature/lullaby-sleep-tide.ts": "64a3eb00036983d94f9344faf3803e9a763b3a27079f84e54a3c64d92e03a0a4",
     "shapes/nature-lullaby-sleep-tide.ts": "e36bacbe6344fd772c6d858b01dc0d043e009cd2d5e62c1b200fc2f8c613ad76"
   },
   "sheet": "e41e1f5aef7b2be9aa6deb933640eabc4400875c08cd66b1b8d14ac291540b2f",
-  "at": "2026-12-18T04:29:47.235Z",
+  "at": "2026-12-18T05:01:44.063Z",
   "history": []
 }

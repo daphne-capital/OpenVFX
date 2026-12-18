@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.regen-buff-leaf-spiral",
   "src": {
-    "effects/nature/regen-buff-leaf-spiral.ts": "0262ddb4fd00c08a4c433f697e0da19c09fa77c7159fe41bea1936da5eedb838"
+    "effects/nature/regen-buff-leaf-spiral.ts": "c24c7e454aab2d38edff96751084d323beb3a07c18f87178ea65d46651f63cdd"
   },
   "kind": "vortex",
   "kind2": "glow",
@@ -119,6 +119,17 @@
           "intense teal leaf storm",
           "heavy rapid foliage spin",
           "powerful druid cyclone"
+        ]
+      },
+      "shellGuide": {
+        "e": [
+          "fading spiral guide over shell",
+          "shell tracing overlay",
+          "stationary spiral guide"
+        ],
+        "c": [
+          "trace a shell spiral",
+          "fading double spiral"
         ]
       }
     },

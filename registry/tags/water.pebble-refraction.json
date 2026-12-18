@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.pebble-refraction",
+  "search": {
+    "variants": {
+      "heavyCrate": {
+        "e": [
+          "heavy crate water ring splash",
+          "cargo box plunging into water"
+        ],
+        "c": [
+          "wooden crate splash ripples"
+        ]
+      }
+    }
+  }
+}

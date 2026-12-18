@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/portal/light-door.ts": "d82d97e141d88cd589bb579bc5d0aae6fd375828f07940c0e78b22e0eb5800a0",
+    "effects/portal/light-door.ts": "fd6ec6a5fbb6cb3e46497be44b8cc84d9805a907ea554fbb494f69f1c91078bd",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/light-door.ts": "5ee96d43a869c6fa7c06b37803fdf99dde4e9755c4221e099a5649a4fb37e6db"
   },
-  "core": "a2781fb3",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 24,
@@ -39,6 +39,7 @@
       "narrow",
       "grand",
       "astral",
+      "speedBand",
       "minimal"
     ],
     "variantReach": {
@@ -46,6 +47,7 @@
       "narrow": 2.97,
       "grand": 3.57,
       "astral": 2.473,
+      "speedBand": 2.59,
       "minimal": 2.215
     },
     "closest": {

@@ -1,16 +1,16 @@
 {
   "id": "reward.bouncing-coin-sparks",
-  "author": "build2-44",
+  "author": "astra-build-3470",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/reward/bouncing-coin-sparks.ts": "26add2a34d21b7c0d0aee0b894d2e045793e5e989b4ee86ee31375e06704e56c",
+    "effects/reward/bouncing-coin-sparks.ts": "9d932c2dca9a3a7350ccd252fbe9bab5ec981f8dc3e0e61ef4d0cab06641f4ca",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "22d295a4e00b639358a1109c0cd6b25d1594074927456f0ea81275697cd075f2",
-  "at": "2026-12-16T23:16:47.988Z",
+  "at": "2026-12-18T05:22:56.253Z",
   "history": []
 }

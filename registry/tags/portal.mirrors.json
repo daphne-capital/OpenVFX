@@ -2,7 +2,7 @@
   "v": 1,
   "id": "portal.mirrors",
   "src": {
-    "effects/portal/mirrors.ts": "1d0b0c479153533699c9da120e36f038bbfb79393c086473654b4dbec984eba1"
+    "effects/portal/mirrors.ts": "a83adc3b0c9f9fb3a40f814f0a6f8d04f7e034224d9490eea112534a1f0d23cb"
   },
   "kind": "rings",
   "kind2": "reflect",
@@ -170,6 +170,17 @@
         "c": [
           "dark bead silver rings",
           "obsidian splash"
+        ]
+      },
+      "puddleReflection": {
+        "e": [
+          "raindrop breaking puddle reflection",
+          "rain rippling reflected streetlight",
+          "water drop distorts reflection"
+        ],
+        "c": [
+          "wet pavement",
+          "streetlight in rain"
         ]
       }
     },

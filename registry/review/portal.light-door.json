@@ -1,16 +1,16 @@
 {
   "id": "portal.light-door",
-  "author": "fix-53",
+  "author": "astra-build-3461",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/portal/light-door.ts": "d82d97e141d88cd589bb579bc5d0aae6fd375828f07940c0e78b22e0eb5800a0",
+    "effects/portal/light-door.ts": "fd6ec6a5fbb6cb3e46497be44b8cc84d9805a907ea554fbb494f69f1c91078bd",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/light-door.ts": "5ee96d43a869c6fa7c06b37803fdf99dde4e9755c4221e099a5649a4fb37e6db"
   },
   "sheet": "1ab090112767d78a4e919bc71dc66d36770a77aa8564aa40346a02acdfb098af",
-  "at": "2026-12-16T16:16:12.293Z",
+  "at": "2026-12-18T05:19:46.943Z",
   "history": []
 }

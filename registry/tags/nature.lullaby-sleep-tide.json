@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.lullaby-sleep-tide",
   "src": {
-    "effects/nature/lullaby-sleep-tide.ts": "24346a7ef2dbd74e99a400826f8a5ef2673b1351608131d8f2115a5c2ebd7e23"
+    "effects/nature/lullaby-sleep-tide.ts": "64a3eb00036983d94f9344faf3803e9a763b3a27079f84e54a3c64d92e03a0a4"
   },
   "kind": "wave",
   "kind2": "motes",
@@ -137,6 +137,17 @@
         "c": [
           "low dust haze",
           "dust motes floating sideways"
+        ]
+      },
+      "silverSeedBreeze": {
+        "e": [
+          "silver seeds blowing across grass",
+          "windblown silver seeds",
+          "seeds drifting over grass"
+        ],
+        "c": [
+          "meadow breeze",
+          "swaying grass"
         ]
       }
     },

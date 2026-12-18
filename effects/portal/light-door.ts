@@ -233,6 +233,12 @@ export default defineEffect({
       colors: ['#9b6bff', '#3b1e8c', '#7ef9ff'], shapes: { mote: 'diamond' },
       params: { drift: 1.6, pulse: 2, motes: 26 },
     },
+    speedBand: {
+      about: 'A cyan gate snaps open and sends a straight band of blue light racing along the ground.',
+      colors: ['#55fffa', '#169fff', '#e3ffff'], speed: 1.8,
+      params: { width: 0.58, height: 1.55, spillLength: 1.82, spillFan: 1, frameWidth: 1.1, motes: 0, pulse: 0.5 },
+      parts: { interior: { off: true } },
+    },
     minimal: {
       about: 'A stark geometric rectangle of light with no floor spill or drifting motes, for clean abstract level exits.',
       params: { frameWidth: 1.4, pulse: 0.4 },

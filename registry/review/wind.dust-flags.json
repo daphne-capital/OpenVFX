@@ -1,0 +1,15 @@
+{
+  "id": "wind.dust-flags",
+  "author": "astra-build-3410",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/wind/dust-flags.ts": "7311516536e2baf3365e68cffb507560f58554f163d0993c84f8f538eceaaa1d",
+    "shapes/dust-standard.ts": "47d051f135669321b7ffa605e10b0ce9cff8d614742b11d27bb2fecc85c860f9"
+  },
+  "sheet": "d9fb393d0796fbf9036ce3dfc843d3081a7c06547089c897930c269139d8cc31",
+  "at": "2026-12-18T05:04:20.687Z",
+  "history": []
+}

@@ -27,6 +27,8 @@ export default defineEffect({
   id: 'poison.squishy',
   title: 'Jelly wobble',
   category: 'poison',
+  kind: 'jolt',
+  objects: ['dish', 'base', 'middle', 'top'],
   use: 'A spoon taps a dish of jelly: a ring runs across its top and the layers sway one after another, the top furthest, the base last, until it settles. Play it on the dessert or a soft body when it is poked.',
   find: {
     en: ['jelly wobble', 'jelly', 'jiggle', 'gelatin', 'soft body', 'slime wobble', 'squishy', 'dessert', 'pudding', 'wobbly', 'poke'],
@@ -66,6 +68,15 @@ export default defineEffect({
     mini: {
       about: 'A small, quick jelly cup, for a crowd of them.',
       params: { size: 0.65, droplets: 3, firmness: 6 }, speed: 1.25,
+    },
+    gelatinRim: {
+      about: 'A translucent aqua ripple traces the rim of a single wobbling layer of gelatin.',
+      colors: ['#0a4159', '#157f91', '#369ca7', '#bdfff6'], glow: 0.35,
+      params: { size: 1.4, overshoot: 1.6, settleTime: 0.9, firmness: 3.2, ringSpeed: 0.5, droplets: 0 },
+      parts: {
+        base: { off: true }, middle: { off: true }, dish: { off: true },
+        tap: { off: true }, drops: { off: true }, ring: { size: 0.54 },
+      },
     },
     bare: {
       about: 'Only the three layers and the ring: no dish, flash or droplets, to sit on the game\'s own plate.',

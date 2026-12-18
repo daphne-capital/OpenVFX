@@ -1,0 +1,15 @@
+{
+  "id": "celebration.smoke-veiled-fireworks",
+  "author": "astra-build-3405",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/celebration/smoke-veiled-fireworks.ts": "b24867d42c9655c53b0f50a0bf753fcbdbec65640094f2c918010a39872c128d",
+    "shapes/firework-veil.ts": "30c2b2603b253358d10e041b1246b1c89d336b3d30d43a8357c77c5e3aafc832"
+  },
+  "sheet": "55a0ff71a9f4fa9e7bd093c71fb8af26c9cfef7eb81c8b92628b7399058bcdef",
+  "at": "2026-12-18T05:04:48.285Z",
+  "history": []
+}

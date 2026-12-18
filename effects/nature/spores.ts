@@ -331,6 +331,15 @@ export default defineEffect({
       colors: ['#7c5cff', '#2b1b78', '#5ef2d6'],
       params: { count: 64, height: 2.6, spread: 2.0, podSize: 1.55, puff: 12, fall: 0.7 },
     },
+    footstepPuff: {
+      about: 'A footstep kicks up a low puff of glowing mint spores that spread and settle quickly.',
+      colors: ['#16df93', '#085e79', '#a0ef43'],
+      scale: 0.88,
+      speed: 3.4,
+      glow: 1.25,
+      params: { count: 32, height: 0.95, spread: 2.2, sway: 0.35, sporeSize: 1.28, fall: 0.6, podSize: 0, puff: 14 },
+      parts: { puff: { size: 0.84 }, spores: { size: 1.15 } },
+    },
     blueBurst: {
       about: 'Glowing blue particles burst upward in a wide fan and quickly fade.',
       colors: ['#1275ff', '#2749ff', '#56caff'],

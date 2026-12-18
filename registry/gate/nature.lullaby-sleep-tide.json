@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/lullaby-sleep-tide.ts": "24346a7ef2dbd74e99a400826f8a5ef2673b1351608131d8f2115a5c2ebd7e23",
+    "effects/nature/lullaby-sleep-tide.ts": "64a3eb00036983d94f9344faf3803e9a763b3a27079f84e54a3c64d92e03a0a4",
     "shapes/nature-lullaby-sleep-tide.ts": "e36bacbe6344fd772c6d858b01dc0d043e009cd2d5e62c1b200fc2f8c613ad76"
   },
   "core": "6c72e12c8",
@@ -40,6 +40,7 @@
       "emeraldMeadow",
       "hushShallow",
       "dimGrainDrift",
+      "silverSeedBreeze",
       "stormLull"
     ],
     "variantReach": {
@@ -48,6 +49,7 @@
       "emeraldMeadow": 2.728,
       "hushShallow": 1.55,
       "dimGrainDrift": 2.31,
+      "silverSeedBreeze": 2.762,
       "stormLull": 2.604
     },
     "closest": {

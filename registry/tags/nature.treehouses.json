@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.treehouses",
   "src": {
-    "effects/nature/treehouses.ts": "f28ed34668bf1bd29d0f63d8ef31d89cecaafd4ab622c252ae0abb67b4a6a40b"
+    "effects/nature/treehouses.ts": "7a5795564bbc45267aad86d809bb0055313d740b499babc788b3579efdba4c99"
   },
   "kind": "cord",
   "kind2": null,
@@ -133,6 +133,18 @@
           "frozen winter climb ladder",
           "clean dustless ice rungs",
           "snowy blue hanging ladder"
+        ]
+      },
+      "sandDrop": {
+        "e": [
+          "rope uncoiling dropping to sand",
+          "rope hits sand",
+          "hemp rope unspooling",
+          "rope ends kick up dust"
+        ],
+        "c": [
+          "rope drop",
+          "sand puff"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.straightening-shoot",
   "src": {
-    "effects/nature/straightening-shoot.ts": "f053f4ef6178d50651fba843fba3f71777c384ae3176119e0ceea72174e6df84"
+    "effects/nature/straightening-shoot.ts": "6b5f2b3bfb299dd5ed089a1bd62279510c9edbf5c5c84a45803c1905a5599458"
   },
   "kind": "growth",
   "kind2": null,
@@ -107,6 +107,18 @@
           "crimson stem revival",
           "fast red seedling",
           "bright flame sprout"
+        ]
+      },
+      "sunward": {
+        "e": [
+          "leaves unfurl toward sunlight",
+          "seedling reaches for the sun",
+          "sunlit leaves opening"
+        ],
+        "c": [
+          "golden leaf tips",
+          "sunward growth",
+          "plant reaching for light"
         ]
       }
     },
