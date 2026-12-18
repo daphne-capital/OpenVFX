@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "water.parting-seagrass",
+  "src": {
+    "effects/water/parting-seagrass.ts": "d5fdb640879db6f1579559aef84655ee657d73a53868f41bb35c2663a8e17755"
+  },
+  "kind": "strips",
+  "kind2": "bubbles",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T10:42:14.019Z",
+  "passes": 1,
+  "note": "Flexible blades part and drift together again around rising bubbles.",
+  "flags": []
+}

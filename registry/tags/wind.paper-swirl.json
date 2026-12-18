@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "wind.paper-swirl",
+  "src": {
+    "effects/wind/paper-swirl.ts": "a48052b3ab6410207f0dc355a274c33e5f0e25c352de6d3187f47b4126e6f0ac"
+  },
+  "kind": "vortex",
+  "kind2": null,
+  "objects": [
+    "pages",
+    "slips"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": [
+      "weather"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T10:42:14.301Z",
+  "passes": 1,
+  "note": "Broken gust arcs still circle the open centre without documents.",
+  "flags": [
+    "moving-matter:pages",
+    "moving-matter:slips"
+  ]
+}
