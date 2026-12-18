@@ -111,12 +111,17 @@
       "quiet": {
         "e": [
           "empty corridor lights",
-          "minimal hallway lamp"
+          "minimal hallway lamp",
+          "corridor lights brightening ahead",
+          "hallway lights switching on sequentially",
+          "doorway lights down the hall"
         ],
         "c": [
           "no dust bare hallway",
           "unattended opening doors",
-          "quiet ambient corridor"
+          "quiet ambient corridor",
+          "motion activated corridor lighting",
+          "lights guiding the way"
         ]
       },
       "corridorTrail": {

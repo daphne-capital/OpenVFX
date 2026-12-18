@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.anglerfish-lure-bob",
   "src": {
-    "effects/water/anglerfish-lure-bob.ts": "5ea6df3c7aa880618d8ef73cd6a034d1bd36550c90e98189f4741a5868d51bb5"
+    "effects/water/anglerfish-lure-bob.ts": "5e0700d8835a2bfa7c52af35fe3aaf522c9a6b5a0ef0a613339bc0d70a349faa"
   },
   "kind": "glow",
   "kind2": null,
@@ -120,6 +120,17 @@
           "wide pulsing ocean orb",
           "large drifting light sphere",
           "free floating deep glow"
+        ]
+      },
+      "spriteFlutter": {
+        "e": [
+          "tiny sprite fluttering bulb",
+          "fluttering fairy light",
+          "bobbing glow sprite"
+        ],
+        "c": [
+          "tiny floating light",
+          "fairy wisp"
         ]
       }
     },

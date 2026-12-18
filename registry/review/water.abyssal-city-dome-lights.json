@@ -1,15 +1,15 @@
 {
   "id": "water.abyssal-city-dome-lights",
-  "author": "build-d-97",
+  "author": "astra-build-4513",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/water/abyssal-city-dome-lights.ts": "883fda4907476b5aac39e5404de573d5b6920805112cbc58fde12c75d11433d8",
+    "effects/water/abyssal-city-dome-lights.ts": "30516c0ed804b917a14c51532cefd517f8591516ee7cdefb2bb1eb62306feb9f",
     "shapes/water-abyssal-city-dome-lights.ts": "b284eb483b5af958d34f4df4089e0175c3c4fded01bae02f5c4d2c5cfb8914f2"
   },
-  "sheet": "dcc67dd3d5c737bf6b7fc5cbffeb7407d807186b895f3575bd515b78e6b827f7",
-  "at": "2026-12-17T05:22:57.050Z",
+  "sheet": "d4163772085780e88e2f8f87bace9acffd28a2698b0190815c3c4950fd1641f6",
+  "at": "2026-12-18T12:32:27.132Z",
   "history": []
 }

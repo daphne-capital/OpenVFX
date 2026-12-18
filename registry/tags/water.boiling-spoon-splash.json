@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.boiling-spoon-splash",
   "src": {
-    "effects/water/boiling-spoon-splash.ts": "39c053374b8b4f2fcee0699c18bde8c4be2763325f8412105ef889f5c91c3cb6"
+    "effects/water/boiling-spoon-splash.ts": "5c6a61a76ba28bb3c9b8903d649c241ba8572d696638e3e9092266d4ce7098d3"
   },
   "kind": "liquid",
   "kind2": "spray",
@@ -124,6 +124,18 @@
           "crisp cool water droplets",
           "sharp spoon water flick",
           "chilled liquid spray"
+        ]
+      },
+      "soupSpray": {
+        "e": [
+          "simmering soup bursting fine spray",
+          "tomato soup spatter",
+          "bubbling broth droplets",
+          "ladle spraying hot soup"
+        ],
+        "c": [
+          "cooking soup",
+          "simmering broth"
         ]
       }
     },

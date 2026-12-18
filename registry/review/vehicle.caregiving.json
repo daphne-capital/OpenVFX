@@ -1,6 +1,6 @@
 {
   "id": "vehicle.caregiving",
-  "author": "astra-build-4474",
+  "author": "astra-build-4527",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
@@ -12,6 +12,6 @@
     "shapes/vehicle-caregiving.ts": "85ab9b01dbc4c9ee3601e588a16db8b48a118b1029d05e1d6b49d9a39d77666d"
   },
   "sheet": "c2f92136eeb16edd635b78d7bd266dff2e7c1cebc9c917b992dc5f03bb20c7a9",
-  "at": "2026-12-18T12:16:38.981Z",
+  "at": "2026-12-18T12:39:00.235Z",
   "history": []
 }

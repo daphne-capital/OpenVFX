@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/bath-salt-fizz-soak.ts": "2729e640b4c60c20f617fd0e8e15f01d2a5ccbdef81647e726957bb7ab97fb3b",
+    "effects/water/bath-salt-fizz-soak.ts": "5457c3f7614de7f5f7772ca5a66a89c1faf6fda52a69f04959f128e01fb680ce",
     "shapes/water-bath-salt-fizz-soak.ts": "abd746b5631ef636a495abd6fa957b2b7dd524604dc32d1fb5e9e28f67daf6fe"
   },
-  "core": "6c72e12c",
+  "core": "f8ffcfc44",
   "warned": [],
   "numbers": {
     "particles": 50,
@@ -40,6 +40,7 @@
       "seaSaltPlunge",
       "roseMineral",
       "stillPinch",
+      "sinkingLint",
       "glowingFlakes"
     ],
     "variantReach": {
@@ -47,6 +48,7 @@
       "seaSaltPlunge": 2.262,
       "roseMineral": 1.233,
       "stillPinch": 1.36,
+      "sinkingLint": 1.615,
       "glowingFlakes": 1.573
     },
     "closest": {

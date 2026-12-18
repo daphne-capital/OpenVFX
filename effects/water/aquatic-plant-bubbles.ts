@@ -641,6 +641,22 @@ export default defineEffect({
       params: { fronds: 6, bladeWidth: 0.2, bubbleRate: 10, bubbleSize: 1.4, wobble: 1.65 },
       parts: { seabed: { off: true } },
     },
+    bubbleFan: {
+      about: 'A fan of turquoise underwater bubbles spreads as it rises and clears when stopped.',
+      colors: ['#39cfe8', '#187bb9', '#9ef6ff', '#f5ffff'],
+      speed: 1.35,
+      density: 1.55,
+      glow: 0.65,
+      params: { fronds: 3, height: 1.1, bladeWidth: 0.11, sway: 0.2, bubbleRate: 30, bubbleSize: 1.45, riseReach: 2.35, wobble: 1.8 },
+      parts: {
+        seabed: { off: true },
+        plant: { off: true },
+        pearls: { off: true },
+        pops: { off: true },
+        bubbles: { size: 0.64 },
+        fizz: { stretch: [0.5, 1], offset: [0, -0.4], size: 1.65 },
+      },
+    },
     seaweedWake: {
       about: 'Swaying brown seaweed fronds streaming horizontally through a frothy trail of churning wake bubbles.',
       colors: ['#7d5228', '#361f0d', '#d8f4f8', '#ffffff'],

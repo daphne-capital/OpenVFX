@@ -396,6 +396,20 @@ export default defineEffect({
       params: { grainCount: 8, sinkSpeed: 0.7, driftSway: 0.5, grainSize: 0.75, fizzRate: 0 },
       parts: { surfaceRipple: { off: true } },
     },
+    sinkingLint: {
+      about: 'Small tufts of gray lint sway and sink through cloudy wash water.',
+      colors: ['#a2b9b8', '#607e84', '#c5d4ce', '#e4e8dc'],
+      glow: 0,
+      speed: 0.72,
+      volume: 0,
+      params: { grainCount: 26, sinkSpeed: 1.15, driftSway: 0.85, grainSize: 0.95, pourWidth: 1.9, trailWidth: 1.55, fizzRate: 0 },
+      parts: {
+        surfaceRipple: { off: true },
+        saltTrails: { colors: ['#566a69', '#45595c', '#586865', '#677774'], size: 1.35 },
+        saltGrains: { colors: ['#b3b2aa', '#737773', '#8b8982', '#dbd8ca'] },
+        cloudWisps: { colors: ['#d1d8cf', '#b3c2b9', '#9eaeab', '#eff2e3'], size: 0.95 },
+      },
+    },
     glowingFlakes: {
       about: 'Luminous golden flakes drifting and sinking slowly through deep blue water with a warm glow.',
       colors: ['#2294c8', '#0d3c68', '#ffd24d', '#fff8d4'],

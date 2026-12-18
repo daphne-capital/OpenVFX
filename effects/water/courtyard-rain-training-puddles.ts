@@ -291,6 +291,8 @@ export default defineEffect({
   id: 'water.courtyard-rain-training-puddles',
   title: 'Courtyard Rain Training Puddles',
   category: 'water',
+  kind: 'drops',
+  objects: ['puddleStone', 'studentForm'],
   use: 'A student bends into a slow rhythmic forward stretch over rain-soaked courtyard flagstones while each exhale sends a thin cloud of steam drifting sideways into the falling drizzle; hold during training, meditation or rain-soaked recovery.',
   find: {
     en: [
@@ -319,6 +321,19 @@ export default defineEffect({
     splashDrops: { default: 12, min: 0, max: 26, about: 'Rate of tiny raindrop splashes hopping off the wet puddle per second; 0 for none.' },
   },
   variants: {
+    coldMorningBreath: {
+      about: 'A pale puff of breath curls upward in two fine wisps and fades into the cold morning air.',
+      colors: ['#7196b5', '#4a6984', '#c6dfef', '#f3f9fc'],
+      speed: 0.77,
+      scale: 1.5,
+      glow: 0.54,
+      params: { breathDensity: 1.38, steamRise: 0.86, figureScale: 0.68, stretchDepth: 0.4, splashDrops: 0 },
+      parts: {
+        steamCloud: { size: 1.65 },
+        puddleStone: { off: true }, studentForm: { off: true },
+        drizzle: { off: true }, puddleSplashes: { off: true },
+      },
+    },
     mistyDawn: {
       about: 'Pale blue-silver dawn drizzle with thick rising breath steam and bright wet stone reflections.',
       colors: ['#7ec8ff', '#2a4a6e', '#d6f5ff', '#f2fbff'],

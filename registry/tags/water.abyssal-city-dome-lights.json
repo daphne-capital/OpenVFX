@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.abyssal-city-dome-lights",
   "src": {
-    "effects/water/abyssal-city-dome-lights.ts": "883fda4907476b5aac39e5404de573d5b6920805112cbc58fde12c75d11433d8"
+    "effects/water/abyssal-city-dome-lights.ts": "30516c0ed804b917a14c51532cefd517f8591516ee7cdefb2bb1eb62306feb9f"
   },
   "kind": "rim",
   "kind2": null,
@@ -143,6 +143,18 @@
           "emerald glasshouse dome glow",
           "warm conservatory dome lamps",
           "lit botanical biodome"
+        ]
+      },
+      "glassEdgeHalo": {
+        "e": [
+          "glass edge halo widening bubbles",
+          "glowing glass rim",
+          "expanding bubbles underwater",
+          "turquoise dome halo"
+        ],
+        "c": [
+          "rising bubbles",
+          "underwater glass"
         ]
       }
     },

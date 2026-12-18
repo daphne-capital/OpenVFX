@@ -181,6 +181,8 @@ export default defineEffect({
   id: 'vehicle.tyre-warmer-blankets',
   title: 'Tyre Warmer Blankets',
   category: 'vehicle',
+  kind: 'glow',
+  objects: ['blanket', 'heaterLead'],
   source: 'tyre-warmer-blankets/tyre-warmer-orange-glow-pulse',
   use: 'A heated quilted pit-lane warmer blanket wrapped around a racing slick tyre glows in slow thermal pulses until removed; place centred on the wheel.',
   find: {
@@ -254,6 +256,14 @@ export default defineEffect({
       colors: ['#8ce82e', '#266b18', '#fff066', '#f7ffeb'],
       params: { tyreRadius: 0.75, quiltPanels: 8, pulseCycles: 2, heatMotes: 8 },
       parts: { heatSteam: { off: true } },
+    },
+    orangeHeatRing: {
+      about: 'A glowing orange ring sends out a soft heat wave with each pulse as tiny embers rise.',
+      colors: ['#ff680a', '#ed4b04', '#ff8418', '#ffbe40'],
+      speed: 1.4,
+      glow: 1.15,
+      params: { glowIntensity: 1.35, weaveContrast: 0.3, heatWave: 0.8, steamRate: 0, heatMotes: 6 },
+      parts: { heaterLead: { off: true } },
     },
   },
   build(fx) {
