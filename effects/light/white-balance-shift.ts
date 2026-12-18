@@ -488,6 +488,14 @@ export default defineEffect({
       },
       parts: { lampWash: { off: true }, filament: { size: 0.55 }, wallRibbons: { off: true } },
     },
+    shrinkingWarmPool: {
+      about: 'A round pool of golden light holds steady, then shrinks and fades when stopped.',
+      colors: ['#ffb64d', '#cd611f', '#934218', '#ffb85c'],
+      speed: 0.64,
+      scale: 1.5,
+      params: { hearthGlow: 1.85, lampHeight: 0.7, dimDepth: 0, shiftSpeed: 0, motes: 0 },
+      parts: { lampWash: { off: true }, tablePool: { off: true }, wallRibbons: { off: true } },
+    },
     candleToMoon: {
       about: 'A twilight transition balance: wide pale lavender-gold wash spreading lazily from a high lamp with dense floating motes.',
       colors: ['#c9a6ff', '#5362b8', '#ffe3a3'],

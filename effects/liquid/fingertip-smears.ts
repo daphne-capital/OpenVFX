@@ -443,6 +443,21 @@ export default defineEffect({
         sheen: { size: 1.04, colors: ['#ddf7ff', '#b8e8f5', '#ffffff'] },
       },
     },
+    hardWaterMarks: {
+      about: 'Chalky water spots fade from glass, leaving scattered flecks of mineral residue.',
+      colors: ['#e5e3d6', '#fffdf0', '#899898'],
+      speed: 0.48,
+      glow: 0,
+      opacity: 0.72,
+      params: { fingers: 2, spacing: 0.70, fingerWidth: 0.46, arch: 0.70, sinkDistance: 0.95, waver: 0.32, drips: 0, sheen: 12 },
+      parts: {
+        light: { off: true },
+        fingertips: { off: true },
+        prints: { size: 2.1 },
+        smears: { off: true },
+        sheen: { size: 0.62 },
+      },
+    },
     compactSmudge: {
       about: 'Three short, tight teal-emerald fingertip smudges with minimal sink and subtle wet glints.',
       colors: ['#26d9a8', '#0d544c', '#c2ffec'],

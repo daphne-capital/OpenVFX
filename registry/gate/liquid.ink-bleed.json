@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/liquid/ink-bleed.ts": "84a7b23c416e6a358f5d0959bd4ddca4692c1764d394a130df23b4020f9a6d72",
+    "effects/liquid/ink-bleed.ts": "84989e37ad4f4adb64e2f69a780987e9e0a580a62409609ee3c975e016de70ec",
     "shapes/liquid-ink-bleed.ts": "b77eecb36dbac2d4a53f1fe1754c17f49e95bec7e6438619a6e55305de8e3fcd"
   },
   "core": "6c72e12c8",
@@ -45,6 +45,7 @@
       "sinkingInkSpecks",
       "whiteGlueDrying",
       "terracottaSoak",
+      "greaseHalo",
       "dryingInkSheen"
     ],
     "variantReach": {
@@ -57,6 +58,7 @@
       "sinkingInkSpecks": 1.377,
       "whiteGlueDrying": 2.25,
       "terracottaSoak": 2.25,
+      "greaseHalo": 2.138,
       "dryingInkSheen": 2.355
     },
     "closest": {

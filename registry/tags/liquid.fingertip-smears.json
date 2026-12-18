@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.fingertip-smears",
   "src": {
-    "effects/liquid/fingertip-smears.ts": "0e194ebd2bb846f44b724c9469d931c5521ec6281ca32fb9e3e8d1950fc6f4eb"
+    "effects/liquid/fingertip-smears.ts": "424d90f8948e802244a5923c68393bd931e7214a3671ee3199ce7d42f9c43871"
   },
   "kind": "drops",
   "kind2": "trail",
@@ -140,6 +140,17 @@
         "c": [
           "clammy fingers",
           "perspiration on fingers"
+        ]
+      },
+      "hardWaterMarks": {
+        "e": [
+          "chalky water marks on glass",
+          "hard water spots",
+          "dried mineral rings"
+        ],
+        "c": [
+          "limescale on window",
+          "cloudy glass stains"
         ]
       }
     },

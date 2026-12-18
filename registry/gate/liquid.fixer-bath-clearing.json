@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/liquid/fixer-bath-clearing.ts": "b395d99abb893ff2d2f2592705daff6ef78be2d6e068714fb0827355eabfbb6b",
+    "effects/liquid/fixer-bath-clearing.ts": "4f67301760e082bdc063bc6a88fbbf6530537edab566c9682777d68a71a3e5fa",
     "shapes/liquid-fixer-bath-clearing.ts": "bdcdca21e902e762f0e066f05eb5b293d3ba2c8a03e05be7b65902560badc39e"
   },
   "core": "6c72e12c8",
@@ -41,6 +41,7 @@
       "opalPlate",
       "amberBath",
       "muddyWater",
+      "brownToBlue",
       "stillGlass"
     ],
     "variantReach": {
@@ -49,6 +50,7 @@
       "opalPlate": 1.667,
       "amberBath": 2.185,
       "muddyWater": 1.667,
+      "brownToBlue": 1.667,
       "stillGlass": 1.667
     },
     "closest": {

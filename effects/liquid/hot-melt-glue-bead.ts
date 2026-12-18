@@ -417,6 +417,23 @@ export default defineEffect({
         glueDrips: { size: 1.05 },
       },
     },
+    slowMeltingWax: {
+      about: 'A creamy beeswax bead slowly swells and sheds smaller drops of molten wax.',
+      colors: ['#f7d48c', '#b47132', '#e4a347', '#fff5d9'],
+      speed: 0.35,
+      glow: 0,
+      scale: 1.45,
+      params: { barrelLength: 0.95, beadSize: 0.68, stickClarity: 0.2, meltGlow: 0.35, dripRate: 3, heatWisps: 0 },
+      parts: {
+        glueStick: { off: true },
+        heatGlow: { off: true },
+        glueThreads: { off: true },
+        heatShimmer: { off: true },
+        light: { off: true },
+        meltBead: { size: 0.74 },
+        glueDrips: { size: 1.18 },
+      },
+    },
     slidingBeads: {
       about: 'A glossy blue bead swells as smaller drops slide slowly down from its lower edge.',
       colors: ['#42bde2', '#155985', '#84e3fa', '#efffff'],

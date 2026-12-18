@@ -1,17 +1,17 @@
 {
   "id": "liquid.potting-resin-pour",
-  "author": "build-d-177",
+  "author": "astra-build-3140",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/liquid/potting-resin-pour.ts": "96a884aa23d96a43170ff08676ba967677269275049e4dbe86d4ad0f05b58d35",
+    "effects/liquid/potting-resin-pour.ts": "ca1651535369965aeb18563ab17edefabeac2b335151207240ce2758639e7ac0",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/liquid-potting-resin-pour.ts": "6c247e2b8ec4fdd41a293b3ecf5570df382f433f6faa58bc9fe3b7b78d085c77",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "071eb9ed593aaac6f3b9c87fb2139369a452c91410d6bc8bda72d50700c87f59",
-  "at": "2026-12-17T06:30:56.818Z",
+  "at": "2026-12-18T02:22:09.403Z",
   "history": []
 }

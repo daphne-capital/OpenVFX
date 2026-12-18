@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.potting-resin-pour",
   "src": {
-    "effects/liquid/potting-resin-pour.ts": "96a884aa23d96a43170ff08676ba967677269275049e4dbe86d4ad0f05b58d35"
+    "effects/liquid/potting-resin-pour.ts": "ca1651535369965aeb18563ab17edefabeac2b335151207240ce2758639e7ac0"
   },
   "kind": "liquid",
   "kind2": "vortex",
@@ -172,6 +172,17 @@
           "matte grey putty swirl blend",
           "clay putty pigment stirring",
           "terracotta streaks mixing paste"
+        ]
+      },
+      "creamPaintSpiral": {
+        "e": [
+          "swirling cream paint spiral",
+          "ivory paint swirl",
+          "terracotta paint spiral"
+        ],
+        "c": [
+          "two tone paint mixing",
+          "marbled paint pool"
         ]
       }
     },

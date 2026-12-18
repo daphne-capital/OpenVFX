@@ -244,6 +244,8 @@ export default defineEffect({
   id: 'liquid.mud-crack-drying-body',
   title: 'Mud Crack Drying Body',
   category: 'liquid',
+  kind: 'creep',
+  objects: ['cuppedHands'],
   use: 'Wet ochre mud glistens across cupped hands lifted toward the sun, then dulls, tightens inward and fractures into a matte dusty crust. Place over the caster or raised hands.',
   find: {
     en: [
@@ -336,6 +338,17 @@ export default defineEffect({
       colors: ['#8c7a3e', '#3b3522', '#d2f078'],
       speed: 0.84,
       params: { sheenGloss: 1.65, tighteningSpeed: 0.62, handSpread: 1.55, palmSize: 1.28, dripCount: 26, dustCount: 6 },
+    },
+    amberGloss: {
+      about: 'A wet amber coating drips from cupped palms and loses its bright gloss as it dries.',
+      colors: ['#ffbf00', '#b65304', '#ffe798'],
+      speed: 0.78,
+      glow: 0.12,
+      params: {
+        sheenGloss: 1.12, tighteningSpeed: 0.52, crackDensity: 0.5, handSpread: 1.04, palmSize: 1.2,
+        dripCount: 12, flakeCount: 0, dustCount: 0,
+      },
+      parts: { sunGlaze: { off: true }, tightenLines: { off: true }, earthLight: { off: true }, wetDrips: { size: 1.4 } },
     },
     kilnBakedTile: {
       about: 'Quick kiln-hardened terracotta: close cupped palms, matte clay finish and warm rising dust with no wet drips.',

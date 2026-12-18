@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.ink",
   "src": {
-    "effects/liquid/ink.ts": "3701c9eff176510893efbf5590dc7777c902bfa966504046702d39d28ddca8e1"
+    "effects/liquid/ink.ts": "bf7e83e1a368ba0bdeb315207a8190482d8ec2f4f201e0acbe576ab0d6995676"
   },
   "kind": "rings",
   "kind2": "vapour",
@@ -141,6 +141,18 @@
         "c": [
           "soft ink streak",
           "wet brush mark"
+        ]
+      },
+      "waterRings": {
+        "e": [
+          "spreading water rings",
+          "concentric pond ripples",
+          "expanding water ripples",
+          "raindrop ripple rings"
+        ],
+        "c": [
+          "rain on still water",
+          "drop in a puddle"
         ]
       }
     },

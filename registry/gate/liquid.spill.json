@@ -4,14 +4,13 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/liquid/spill.ts": "5274d252c1dbd67a8008018a22eaee423f88ead8417e4d64ef0bcf46cf4e0f63",
+    "effects/liquid/spill.ts": "0579654d82cbec281bd3a1ca3cb9153b903967478574901ce8303158aa367845",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
     "shapes/spill.ts": "f272b096bd217a095552b72e8429d7746a0e77820b0c089ef3a12ce4598a1a8b"
   },
-  "core": "a2781fb3",
+  "core": "6c72e12c8",
   "warned": [
-    "no-kind",
     "has-event"
   ],
   "numbers": {
@@ -45,6 +44,7 @@
       "oil",
       "potion",
       "slime",
+      "dryingTide",
       "small"
     ],
     "variantReach": {
@@ -52,6 +52,7 @@
       "oil": 2.275,
       "potion": 2.65,
       "slime": 2.275,
+      "dryingTide": 3.1,
       "small": 1.445
     },
     "closest": {

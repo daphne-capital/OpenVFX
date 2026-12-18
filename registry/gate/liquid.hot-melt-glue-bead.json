@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/liquid/hot-melt-glue-bead.ts": "69c3600fb85cb593d54287903e99ae8d7419731728551f2883f26dd82e3ff6c4",
+    "effects/liquid/hot-melt-glue-bead.ts": "f639b84d6a10d975d93f851d0763cc8537b525134625fca946610f71dce22935",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/liquid-hot-melt-glue-bead.ts": "d60119f05292893996626a1bfda82cfc630ba072fd3ee9756996ce3d5d9a754c",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
@@ -43,6 +43,7 @@
       "overheated",
       "precisionTip",
       "steadyGlassyDrops",
+      "slowMeltingWax",
       "slidingBeads"
     ],
     "variantReach": {
@@ -51,6 +52,7 @@
       "overheated": 2.075,
       "precisionTip": 1.345,
       "steadyGlassyDrops": 1.995,
+      "slowMeltingWax": 2.013,
       "slidingBeads": 1.955
     },
     "closest": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.hot-melt-glue-bead",
   "src": {
-    "effects/liquid/hot-melt-glue-bead.ts": "69c3600fb85cb593d54287903e99ae8d7419731728551f2883f26dd82e3ff6c4"
+    "effects/liquid/hot-melt-glue-bead.ts": "f639b84d6a10d975d93f851d0763cc8537b525134625fca946610f71dce22935"
   },
   "kind": "liquid",
   "kind2": "drops",
@@ -140,6 +140,16 @@
         "c": [
           "steady blue drips",
           "glossy water beads"
+        ]
+      },
+      "slowMeltingWax": {
+        "e": [
+          "slow melting wax beads",
+          "dripping beeswax",
+          "molten wax drops"
+        ],
+        "c": [
+          "candle wax slowly dripping"
         ]
       }
     },

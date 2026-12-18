@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.white-balance-shift",
   "src": {
-    "effects/light/white-balance-shift.ts": "368f7f435a72c29f47e820f3396727b2aff71e75a9e8aa716bb74b530d1bc024"
+    "effects/light/white-balance-shift.ts": "be229a6c2147ea892c637e9747b363781de02116521e467000d3e134c76cad30"
   },
   "kind": "wash",
   "kind2": "lightcast",
@@ -139,6 +139,16 @@
         "c": [
           "rippling amber floor light",
           "soft oval under lamp"
+        ]
+      },
+      "shrinkingWarmPool": {
+        "e": [
+          "shrinking warm light pool",
+          "contracting pool of golden light"
+        ],
+        "c": [
+          "amber glow fading away",
+          "round lamplight shrinking on stop"
         ]
       }
     },

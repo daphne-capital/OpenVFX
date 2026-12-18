@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.fixer-bath-clearing",
   "src": {
-    "effects/liquid/fixer-bath-clearing.ts": "b395d99abb893ff2d2f2592705daff6ef78be2d6e068714fb0827355eabfbb6b"
+    "effects/liquid/fixer-bath-clearing.ts": "4f67301760e082bdc063bc6a88fbbf6530537edab566c9682777d68a71a3e5fa"
   },
   "kind": "creep",
   "kind2": null,
@@ -145,6 +145,17 @@
         "c": [
           "brown sediment sinking",
           "cloudy water clearing"
+        ]
+      },
+      "brownToBlue": {
+        "e": [
+          "brown water clearing to blue",
+          "muddy water turning blue",
+          "silt revealing blue water"
+        ],
+        "c": [
+          "water purification",
+          "dirty pond cleanup"
         ]
       }
     },

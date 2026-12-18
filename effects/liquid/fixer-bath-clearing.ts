@@ -283,6 +283,20 @@ export default defineEffect({
         light: { off: true },
       },
     },
+    brownToBlue: {
+      about: 'A rippling wave sweeps brown silt aside to reveal clear blue water.',
+      colors: ['#b3743e', '#754221', '#e4b881'],
+      speed: 0.48,
+      glow: 0.12,
+      params: { edgeStart: 120, thinRate: 0.81, milkDensity: 1.6, waveDetail: 1.2, sheenStrength: 0.55, rimWidth: 0.6, bubbles: 8 },
+      parts: {
+        traySheet: { colors: ['#51baff', '#1475ed', '#a7ebff'] },
+        bubbles: { colors: ['#c1efff', '#68bcff'] },
+        drainRipples: { off: true },
+        glassGlint: { colors: ['#a7e5ff', '#4cbaff', '#176cda'] },
+        light: { off: true },
+      },
+    },
     stillGlass: {
       about: 'A minimalist crystal-clear rinse draining down from the top with thin emulsion and no trailing drain ribbons.',
       colors: ['#7ce8ff', '#1b5f7a', '#e3fbff'],

@@ -80,6 +80,11 @@ export default defineEffect({
       params: { dropSize: 1.7, spread: 1.8, bloomSpeed: 0.82, rings: 1, wobble: 0.46, feather: 0.78, threads: 0, splash: 0, water: 1, halo: 0 },
       parts: { water: { size: 0.8 }, ring: { size: 0.87 } },
     },
+    waterRings: {
+      about: 'A raindrop sends four circular ripples spreading across still water.',
+      colors: ['#91e7fa', '#299bc7', '#1978ac', '#efffff'], glow: 0,
+      params: { dropSize: 0.5, spread: 3.2, bloomSpeed: 0.69, rings: 4, wobble: 0.07, feather: 0, threads: 0, splash: 4, water: 0, halo: 0 },
+    },
   },
   build(fx) {
     const P = fx.p;

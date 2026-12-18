@@ -1,0 +1,15 @@
+{
+  "id": "trail.curved-wet-spots",
+  "author": "astra-build-3107",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/trail/curved-wet-spots.ts": "8be8fcecbf45dbb027919914613118bd7ed5e23d23c3aa6b03be85d998bb7d59",
+    "shapes/wet-spot.ts": "5742317e4ff6f75b1601d524b619a19387f3c1386282f0664a5c1194f0309e11"
+  },
+  "sheet": "cd90ab815d3f33ca9ab149a4236e4699f0a2779d65797aee70e1ff2dfa01313f",
+  "at": "2026-12-18T02:27:06.873Z",
+  "history": []
+}

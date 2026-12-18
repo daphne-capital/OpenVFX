@@ -379,6 +379,20 @@ export default defineEffect({
         ripples: { size: 0.92, colors: ['#75e6ee', '#3198bc', '#c0fff7', '#ffffff'] },
       },
     },
+    greenWaterClears: {
+      about: 'A cloudy green patch of pond water clears as fine flecks sink beneath soft ripples.',
+      colors: ['#68b77b', '#378366', '#8abe85', '#e1ffeb'],
+      speed: 0.62,
+      glow: 0.18,
+      shake: 0,
+      params: { slurryThickness: 0.86, pourRate: 0.5, cloudSpread: 2.65, swirlTurns: 0.45, foamCount: 0, splashDrops: 0, flocCount: 32 },
+      parts: {
+        pourStream: { off: true },
+        light: { off: true },
+        ripples: { size: 0.88, colors: ['#75bfa3', '#397a73', '#a6dfc8', '#e0fff1'] },
+        floc: { size: 1.05, colors: ['#87c779', '#d3e99a', '#b2da8d', '#edf9cd'] },
+      },
+    },
   },
   build(fx) {
     pour(fx, false);

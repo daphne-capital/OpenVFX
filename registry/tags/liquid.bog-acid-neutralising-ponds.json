@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.bog-acid-neutralising-ponds",
   "src": {
-    "effects/liquid/bog-acid-neutralising-ponds.ts": "0a34aa765e1f297d73298ad1b906209e4fbe6e2e1707e23407ad64da03e5c1c1"
+    "effects/liquid/bog-acid-neutralising-ponds.ts": "96aac7718bedfc0c314856602998d65260159333488297fad1042dbb389b2f77"
   },
   "kind": "liquid",
   "kind2": null,
@@ -137,6 +137,17 @@
         "c": [
           "liquid pouring into a pool",
           "creamy white foam"
+        ]
+      },
+      "greenWaterClears": {
+        "e": [
+          "cloudy green water settles clear",
+          "murky green water clears",
+          "green pond sediment settling"
+        ],
+        "c": [
+          "pond water clearing",
+          "silt settling beneath ripples"
         ]
       }
     },

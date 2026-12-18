@@ -427,6 +427,17 @@ export default defineEffect({
       },
       parts: { spheres: { off: true }, satellites: { size: 1.9 }, aura: { off: true }, pulses: { off: true } },
     },
+    gelButton: {
+      about: 'A glossy red gel button bounces in place, squashing and springing back on each beat.',
+      colors: ['#ff6252', '#550323', '#f81723', '#fff8ed'],
+      glow: 0.16,
+      intensity: 1.35,
+      params: {
+        count: 3, radius: 0.86, spread: 0.65, bobHeight: 0.34, bobRate: 3,
+        pulseDepth: 0.45, pulseRate: 3, wobble: 0.62, droplets: 0,
+      },
+      parts: { spheres: { off: true }, satellites: { size: 2 }, aura: { off: true }, pulses: { off: true } },
+    },
     calm: {
       about: 'Three large, slow-breathing jelly spheres without pulse rings, for a quiet floating ambience.',
       params: { count: 3, radius: 0.78, bobHeight: 0.18, bobRate: 1, pulseRate: 1, wobble: 0.32, droplets: 2 },

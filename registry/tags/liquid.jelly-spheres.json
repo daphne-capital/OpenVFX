@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.jelly-spheres",
   "src": {
-    "effects/liquid/jelly-spheres.ts": "95a991271362680d3308b60f9547672f446ab9de58b6ba14afd6739b97d18c97"
+    "effects/liquid/jelly-spheres.ts": "723a66ac8ea012dd58dffd92d5205b88017dcc087839a7fd8c535496c1c03f12"
   },
   "kind": "bubbles",
   "kind2": null,
@@ -140,6 +140,17 @@
         "c": [
           "wobbling blue orb",
           "mint green halo"
+        ]
+      },
+      "gelButton": {
+        "e": [
+          "gel button bouncing",
+          "springy jelly button",
+          "bouncy red button"
+        ],
+        "c": [
+          "glossy menu button",
+          "squishy ui button"
         ]
       }
     },

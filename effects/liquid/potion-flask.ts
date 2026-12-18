@@ -228,6 +228,8 @@ export default defineEffect({
   id: 'liquid.potion-flask',
   title: 'Potion shatter',
   category: 'liquid',
+  kind: 'liquid',
+  objects: [],
   use: 'A thrown potion bottle shatters on the floor, splashing coloured liquid into a bubbling puddle that releases a low hanging cloud of vapour. Play it where the flask breaks.',
   find: {
     en: ['potion shatter', 'potion flask', 'splash potion', 'bottle break', 'alchemist flask', 'vial shatter', 'liquid splash', 'elixir'],
@@ -280,6 +282,18 @@ export default defineEffect({
       colors: ['#b84dff', '#4b1799', '#ffe066'],
       params: { radius: 1.95, vapour: 28, vapourHeight: 1.5, glass: 24, droplets: 26, bubbles: 18, splashSpeed: 1.28 },
       shake: 1.8,
+    },
+    steamingYardPuddle: {
+      about: 'Pale steam rises from a broad rain puddle as silver light catches the ripples.',
+      colors: ['#81b5cb', '#355669', '#fff5ce'],
+      speed: 0.48,
+      shake: 0,
+      glow: 0.46,
+      params: { radius: 1.48, puddleTime: 1.52, vapour: 14, vapourHeight: 1.38, glass: 0, droplets: 0, bubbles: 0 },
+      parts: {
+        flash: { off: true }, splash: { off: true }, light: { off: true },
+        vapour: { size: 1.14, colors: ['#a1b6c1', '#809eae', '#e9f4ff'] },
+      },
     },
   },
   build(fx) {
