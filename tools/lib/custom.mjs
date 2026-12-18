@@ -8,6 +8,7 @@ import { resolveLook, resolveParams } from '../../core/player.ts';
 import { THEMES } from '../../themes/index.ts';
 import { PUSH, TAKES, WIDE_LEVEL, forcesWide } from './wide.mjs';
 
+import { meshWeight, meshBoxes } from './mesh.mjs';
 const MARK = 20;
 const VERT = 12;
 
@@ -35,6 +36,7 @@ function drawn(frame) {
   for (let i = 0; i < frame.vertCount; i += 1) sum += frame.verts[i * VERT + 11];
   for (const item of frame.items) {
     if (item.kind === 'shape') sum += item.screen ? item.t[3] : Math.hypot(...item.u) * Math.hypot(...item.v) * 4 * item.t[3];
+    else if (item.kind === 'mesh') sum += meshWeight(item);
     else if (item.kind === 'text') sum += Math.hypot(...item.u) * Math.hypot(...item.v) * 4 * item.rgba[3];
   }
   return Number.isFinite(sum) ? sum : Infinity;
@@ -55,7 +57,8 @@ export function colours(frame) {
     if (item.kind === 'shape') {
       const w = item.screen ? item.t[3] : Math.hypot(...item.u) * Math.hypot(...item.v) * 4 * item.t[3];
       out.push([w, [item.c[0], item.c[1], item.c[2]], [item.c[4], item.c[5], item.c[6]], [item.c[8], item.c[9], item.c[10]]]);
-    } else if (item.kind === 'text') out.push([Math.hypot(...item.u) * Math.hypot(...item.v) * 4 * item.rgba[3], item.rgba.slice(0, 3)]);
+    } else if (item.kind === 'mesh') out.push([meshWeight(item), ...item.colors]);
+    else if (item.kind === 'text') out.push([Math.hypot(...item.u) * Math.hypot(...item.v) * 4 * item.rgba[3], item.rgba.slice(0, 3)]);
   }
   return out;
 }
@@ -75,6 +78,10 @@ function along(frame, c, axes) {
     axes[1] = Math.max(axes[1], Math.abs(v[i * VERT + 1] - c[1]));
   }
   for (const item of frame.items) {
+    if (item.kind === 'mesh' && item.alpha > 0.004) for (const b of meshBoxes(item)) {
+      axes[0] = Math.max(axes[0], Math.abs(b.x - c[0]) + b.w);
+      axes[1] = Math.max(axes[1], Math.abs(b.y - c[1]) + b.h);
+    }
     const alpha = item.kind === 'shape' ? (item.screen ? 0 : item.t[3]) : item.kind === 'text' ? item.rgba[3] : 0;
     if (alpha <= 0.004) continue;
     axes[0] = Math.max(axes[0], Math.abs(item.pos[0] - c[0]) + Math.abs(item.u[0]) + Math.abs(item.v[0]));
@@ -110,7 +117,7 @@ export function declared(def, looks, add, numbers) {
   if (unnamed.length > 0) problems.push(`${unnamed.length} drawn layer(s) have no name: ${[...new Set(unnamed)].slice(0, 6).join(', ')}`);
   if (malformed.size > 0) problems.push(`not a part name (a camelCase word of 2 to 24 letters and digits): ${[...malformed].slice(0, 4).map((n) => JSON.stringify(n)).join(', ')}`);
   if (most >= 3 && names.length < 2) problems.push(`${most} drawn layers share ${names.length === 1 ? `the one name "${names[0]}"` : 'no name'}: name each main part on its own`);
-  add('parts-named', problems.length === 0, problems.length === 0 ? `parts: ${names.join(', ') || 'none drawn'}` : `${problems.join('; ')}. Give every fx.sprites, fx.ribbon, fx.trail, fx.shape, fx.post, fx.text, fx.light and fx.sim a name, so a game can recolour, resize, fade or switch off that part`);
+  add('parts-named', problems.length === 0, problems.length === 0 ? `parts: ${names.join(', ') || 'none drawn'}` : `${problems.join('; ')}. Give every fx.sprites, fx.ribbon, fx.trail, fx.mesh, fx.shape, fx.post, fx.text, fx.light and fx.sim a name, so a game can recolour, resize, fade or switch off that part`);
 
   const count = Object.keys(def.params).length;
   const screen = describeEffect(def, looks[0].theme).kinds.every((k) => k === 'post');
@@ -449,6 +456,7 @@ function places(frame) {
   const v = frame.verts;
   for (let i = 0; i < frame.vertCount; i += 1) out.push([v[i * VERT], v[i * VERT + 1]]);
   for (const item of frame.items) if ((item.kind === 'shape' && !item.screen) || item.kind === 'text') out.push([item.pos[0], item.pos[1]]);
+  for (const item of frame.items) if (item.kind === 'mesh') for (const b of meshBoxes(item)) out.push([b.x, b.y]);
   for (const l of frame.lights) out.push([l.x, l.y]);
   return out;
 }
@@ -559,7 +567,7 @@ export function blendKept(def, h, names, add) {
       for (let i = 0; i < f.markCount; i += 1) if (!near(f.marks[i * MARK + 16], want)) off.marks += 1;
       if (mode === 'add' || mode === 'normal') {
         for (let i = 0; i < f.vertCount; i += 1) if (!near(f.verts[i * VERT + 3], want)) off.verts += 1;
-        for (const item of f.items) if (item.kind === 'shape' && !item.screen && !near(item.add, want)) off.shapes += 1;
+        for (const item of f.items) if ((item.kind === 'mesh' || (item.kind === 'shape' && !item.screen)) && !near(item.add, want)) off.shapes += 1;
       } else for (const item of f.items) if (item.blend !== mode) off.items += 1;
     }
     return off;

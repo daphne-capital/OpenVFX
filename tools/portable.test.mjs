@@ -97,7 +97,7 @@ describe('the shared shaders of core/glsl.ts', { skip }, () => {
   });
 
   test('every vertex program, and every fragment program with each blend, converts to valid WGSL', () => {
-    assert.equal(shared.length, 13);
+    assert.equal(shared.length, 17);
     assert.deepEqual(shared.filter((p) => !p.ok).map((p) => `${p.name}: ${p.problem.message}`), []);
     for (const p of shared) assert.match(p.wgsl, p.stage === 'vertex' ? /@vertex\s+fn main\(/ : /@fragment\s+fn main\(/, p.name);
   });
@@ -109,7 +109,7 @@ describe('the shared shaders of core/glsl.ts', { skip }, () => {
     assert.deepEqual(vertex.fieldVertex, vertex.marksVertex, 'fields share the marks fragment shader');
     assert.ok(vertex.marksVertex.size >= 5 && vertex.ribbonVertex.size >= 4 && vertex.quadVertex.size >= 2, 'the vertex outputs were not read from the WGSL');
     for (const p of shared.filter((x) => x.stage === 'fragment')) {
-      const from = p.name.startsWith('marks') ? 'marksVertex' : p.name.startsWith('ribbon') ? 'ribbonVertex' : 'quadVertex';
+      const from = p.name.startsWith('mesh') ? 'meshVertex' : p.name.startsWith('marks') ? 'marksVertex' : p.name.startsWith('ribbon') ? 'ribbonVertex' : 'quadVertex';
       const read = reads(p.wgsl);
       assert.ok(read.length >= 1, `${p.name}: no varyings read from the WGSL`);
       for (const v of read) assert.ok(vertex[from].has(v), `${p.name} reads "${v}", which ${from} does not write (it writes ${[...vertex[from]].join(', ')})`);

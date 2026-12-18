@@ -68,7 +68,8 @@ export interface TextItem extends Standing, Styled {
 }
 /** A draw-sized packet, independent of particle count. See field.ts for the uniform layout. */
 export interface FieldItem extends Standing, Styled { kind: 'field'; count: number; data: Float32Array }
-export type DrawItem = MarksItem | RibbonItem | ShapeItem | TextItem | FieldItem;
+export type { MeshItem } from './mesh.ts';
+export type DrawItem = import('./mesh.ts').MeshItem | MarksItem | RibbonItem | ShapeItem | TextItem | FieldItem;
 export interface LightItem { x: number; y: number; z: number; r: number; g: number; b: number; intensity: number; radius: number }
 
 /** Per-play motion preference for hosts that need it. Keep the shared and baked light records plain. */

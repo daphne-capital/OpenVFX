@@ -20,6 +20,7 @@ import { TOGETHER_LEVEL, togetherWays } from './wide.mjs';
 import { comboHolds, varyHolds } from './takes.mjs';
 import { variantChecks } from './variants.mjs';
 
+import { meshBoxes } from './mesh.mjs';
 const MARK = 20;
 const VERT = 12;
 export const STEP = 1 / 60;
@@ -140,6 +141,9 @@ export function digest(frame) {
       h.update(Buffer.from(Float32Array.from([...item.pos, ...item.u, ...item.v, ...item.t]).buffer));
       h.update(f32(item.p, item.p.length));
       h.update(f32(item.c, item.c.length));
+    } else if (item.kind === 'mesh') {
+      h.update(`mesh:${item.geometry}:${item.colors}:${item.alpha}:${item.add}:${item.rim}:${item.erode}:${item.age}:${item.seed}`);
+      h.update(f32(item.instances, item.instances.length));
     } else if (item.kind === 'text') {
       h.update(`t:${item.text}:${item.family}:${item.weight}:${item.outline}`);
       h.update(Buffer.from(Float32Array.from([...item.pos, ...item.u, ...item.v, ...item.rgba]).buffer));
@@ -212,6 +216,14 @@ export function measure(frame, center = [0, 0]) {
         out.shapes += Math.hypot(...item.u) * Math.hypot(...item.v) * 4 * item.t[3];
         quadReach(item.pos, item.u, item.v, item.t[3]);
       }
+    } else if (item.kind === 'mesh') {
+      out.verts += item.vertices;
+      const a = item.instances;
+      if (![item.alpha, item.add, item.rim, item.erode, ...item.colors.flat()].every(Number.isFinite) || !a.every(Number.isFinite)) out.bad++;
+      for (const box of meshBoxes(item)) {
+        out.shapes += box.energy;
+        out.reach = Math.max(out.reach, Math.abs(box.x - cx) + box.w, Math.abs(box.y - cy) + box.h);
+      }
     } else if (item.kind === 'text') {
       if ([...item.pos, ...item.u, ...item.v, ...item.rgba].some((n) => !Number.isFinite(n))) out.bad += 1;
       out.text = Math.max(out.text, item.rgba[3]);
@@ -256,6 +268,7 @@ function points(frame) {
     if (e > 0) list.push([m[o], m[o + 1], e]);
   }
   for (const item of frame.items) {
+    if (item.kind === 'mesh') for (const b of meshBoxes(item)) list.push([b.x, b.y, b.energy]);
     if (item.kind !== 'shape' || item.screen) continue;
     const e = Math.hypot(...item.u) * Math.hypot(...item.v) * 4 * item.t[3];
     if (e > 0) list.push([item.pos[0], item.pos[1], e]);
@@ -449,7 +462,7 @@ export function behave(def) {
         else if (p.reach > maxLimit && (base.reach <= limit || p.reach > base.reach * 1.05)) wide.push(`at ${name} ${value} it draws ${p.reach.toFixed(2)} units out`);
         const over = [];
         if (p.marks > BUDGET.marks) over.push(`${p.marks} particles`);
-        if (p.verts > BUDGET.verts) over.push(`${p.verts} ribbon vertices`);
+        if (p.verts > BUDGET.verts) over.push(`${p.verts} ribbon/mesh vertices`);
         if (p.items > BUDGET.items) over.push(`${p.items} draw items`);
         if (over.length > 0) cost.params.push(`at ${name} ${value}: ${over.join(', ')}`);
       }
@@ -804,15 +817,15 @@ export function behave(def) {
     numbers.cpuMs = Number(pct(runs, 0.5).toFixed(3));
     const over = [];
     if (numbers.peakMarks > BUDGET.marks) over.push(`${numbers.peakMarks} particles (budget ${BUDGET.marks})`);
-    if (numbers.peakVerts > BUDGET.verts) over.push(`${numbers.peakVerts} ribbon vertices (budget ${BUDGET.verts})`);
+    if (numbers.peakVerts > BUDGET.verts) over.push(`${numbers.peakVerts} ribbon/mesh vertices (budget ${BUDGET.verts})`);
     if (numbers.peakItems > BUDGET.items) over.push(`${numbers.peakItems} draw items (budget ${BUDGET.items})`);
     const hot = cost.hot;
     if (hot.marks > BUDGET.marksAtMax) over.push(`${hot.marks} particles at intensity 3 (limit ${BUDGET.marksAtMax}, twice the budget)`);
-    if (hot.verts > BUDGET.verts * 2) over.push(`${hot.verts} ribbon vertices at intensity 3 (limit ${BUDGET.verts * 2}, twice the budget)`);
+    if (hot.verts > BUDGET.verts * 2) over.push(`${hot.verts} ribbon/mesh vertices at intensity 3 (limit ${BUDGET.verts * 2}, twice the budget)`);
     if (hot.items > BUDGET.items * 2) over.push(`${hot.items} draw items at intensity 3 (limit ${BUDGET.items * 2}, twice the budget)`);
-    for (const p of cost.params) over.push(`${p} (budget ${BUDGET.marks} particles, ${BUDGET.verts} ribbon vertices, ${BUDGET.items} draw items)`);
+    for (const p of cost.params) over.push(`${p} (budget ${BUDGET.marks} particles, ${BUDGET.verts} ribbon/mesh vertices, ${BUDGET.items} draw items)`);
     if (numbers.cpuMs > BUDGET.cpuMs) over.push(`${numbers.cpuMs} ms to build one frame (budget ${BUDGET.cpuMs} ms)`);
-    add('within-budget', over.length === 0, over.length === 0 ? `${numbers.peakMarks} particles, ${numbers.peakVerts} ribbon vertices, ${numbers.peakItems} draw items at most (at intensity 3: ${hot.marks}, ${hot.verts}, ${hot.items}; every parameter's ends within budget); ${numbers.cpuMs} ms to build a frame` : over.join('; '));
+    add('within-budget', over.length === 0, over.length === 0 ? `${numbers.peakMarks} particles, ${numbers.peakVerts} ribbon/mesh vertices, ${numbers.peakItems} draw items at most (at intensity 3: ${hot.marks}, ${hot.verts}, ${hot.items}; every parameter's ends within budget); ${numbers.cpuMs} ms to build a frame` : over.join('; '));
   }
 
   return { checks, numbers };

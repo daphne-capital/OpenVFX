@@ -142,6 +142,9 @@ function nearDigest(frame) {
     if (item.kind === 'shape' && (item.screen || Math.abs(item.pos[0]) < SPLIT)) {
       hash.update(`s:${item.def.name}:${item.screen}:${item.add}:${item.aspect}`);
       hash.update(Buffer.from(Float32Array.from([...item.pos, ...item.u, ...item.v, ...item.t, ...item.p, ...item.c]).buffer));
+    } else if (item.kind === 'mesh' && Math.abs(item.instances[3]) < SPLIT) {
+      hash.update(`mesh:${item.geometry}:${item.colors}:${item.add}:${item.alpha}:${item.erode}:${item.rim}:${item.age}:${item.seed}`);
+      hash.update(Buffer.from(item.instances.buffer));
     } else if (item.kind === 'text' && Math.abs(item.pos[0]) < SPLIT) {
       hash.update(`t:${item.text}:${item.family}:${item.weight}:${item.outline}`);
       hash.update(Buffer.from(Float32Array.from([...item.pos, ...item.u, ...item.v, ...item.rgba]).buffer));

@@ -231,6 +231,8 @@ export function fieldVertex(target: Target, depth = false): string {
   return marksVertex(target, depth, true);
 }
 
+export const meshShader = { header, COMMON_FS, emit };
+
 export function marksVertex(target: Target, depth = false, field = false): string {
   return `${header(target, 'vs', depth)}
 ${field ? FIELD_INPUT : 'in vec4 a0; in vec4 a1; in vec4 a2; in vec4 a3; in vec4 a4;'}
@@ -541,7 +543,7 @@ export type ProgramBlend = 'multiply' | 'screen';
  * can need comes from programsOf in core/describe.ts; a renderer builds them before the first play with its warm().
  */
 export interface ProgramUse {
-  kind: 'marks' | 'field' | 'ribbon' | 'text' | 'shape';
+  kind: 'marks' | 'field' | 'ribbon' | 'text' | 'shape' | 'mesh';
   /** The shape, for kind 'shape'. With `warp` set it is drawn only by a renderer that is handed the game's picture. */
   shape?: ShapeDef;
   blend?: ProgramBlend;

@@ -21,6 +21,7 @@ import { pathToFileURL } from 'node:url';
 import {
   fieldVertex, marksFragment, marksVertex, quadVertex, ribbonFragment, ribbonVertex, shapeFragment, textFragment, warpFragment, withDefine,
 } from '../../core/glsl.ts';
+import { meshFragment, meshVertex } from '../../core/glsl-mesh.ts';
 import { ROOT } from './effects.mjs';
 
 /**
@@ -272,11 +273,12 @@ async function convertNow(source, stage) {
 export function sharedPrograms() {
   const out = [
     { name: 'fieldVertex', stage: 'vertex', source: fieldVertex('gl2') },
+    { name: 'meshVertex', stage: 'vertex', source: meshVertex('gl2') },
     { name: 'marksVertex', stage: 'vertex', source: marksVertex('gl2') },
     { name: 'ribbonVertex', stage: 'vertex', source: ribbonVertex('gl2') },
     { name: 'quadVertex', stage: 'vertex', source: quadVertex('gl2') },
   ];
-  for (const [name, make] of [['marksFragment', marksFragment], ['ribbonFragment', ribbonFragment], ['textFragment', textFragment]]) {
+  for (const [name, make] of [['meshFragment', meshFragment], ['marksFragment', marksFragment], ['ribbonFragment', ribbonFragment], ['textFragment', textFragment]]) {
     for (const blend of BLENDS) out.push({ name: blend ? `${name} ${blend}` : name, stage: 'fragment', source: withDefine(make('gl2'), blend) });
   }
   return out;

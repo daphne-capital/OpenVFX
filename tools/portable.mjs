@@ -48,7 +48,7 @@ function writeWgsl(dir, shared, files) {
 async function browserCheck(shared, programs) {
   const vertex = Object.fromEntries(shared.filter((p) => p.ok && p.stage === 'vertex').map((p) => [p.name, p.wgsl]));
   const jobs = [
-    ...shared.filter((p) => p.ok && p.stage === 'fragment').map((p) => ({ name: p.name, wgsl: p.wgsl, vertex: p.name.startsWith('marks') ? 'marksVertex' : p.name.startsWith('ribbon') ? 'ribbonVertex' : 'quadVertex' })),
+    ...shared.filter((p) => p.ok && p.stage === 'fragment').map((p) => ({ name: p.name, wgsl: p.wgsl, vertex: p.name.startsWith('mesh') ? 'meshVertex' : p.name.startsWith('marks') ? 'marksVertex' : p.name.startsWith('ribbon') ? 'ribbonVertex' : 'quadVertex' })),
     ...programs.map((p) => ({ name: p.name, wgsl: p.wgsl, vertex: 'quadVertex' })),
   ];
   const { chromium } = await import('playwright-core');

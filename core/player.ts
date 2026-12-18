@@ -904,6 +904,7 @@ class System {
         for (let i = items; i < f.items.length; i += 1) {
           const item = f.items[i];
           if (!item) continue;
+          if (item.kind === 'mesh') { item.firstLight = lights; item.lightCount = f.lights.length - lights; }
           if (inst.art) item.art = inst.art;
           if (inst.clip) item.clip = inst.clip;
           else if (item.clip) delete item.clip;

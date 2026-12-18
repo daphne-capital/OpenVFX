@@ -77,7 +77,7 @@ export async function loadEngine(root = ROOT) {
   const behave = await import(url('tools/lib/behave.mjs'));
   const { Builder } = await import(url('core/layers.ts'));
   const { THEMES } = await import(url('themes/index.ts'));
-  for (const kind of ['sprites', 'ribbon', 'trail', 'text', 'light', 'sim']) {
+  for (const kind of ['sprites', 'ribbon', 'trail', 'text', 'light', 'sim', 'mesh']) {
     const orig = Builder.prototype[kind];
     Builder.prototype[kind] = function (spec) { rec?.push({ kind, spec, def: null, stack: rec.stacks ? new Error().stack : null }); return orig.call(this, spec); };
   }
@@ -240,7 +240,7 @@ function facts(r) {
 // The author's comment for a part, read from the source text.
 const clean = (t) => t.replace(/^\s*(\/\/+|\/\*+|\*+\/?|\*)\s?/gm, '').replace(/-{2,}/g, '').replace(/\s+/g, ' ').trim();
 const trim120 = (t) => (t.length > 120 ? `${t.slice(0, 117).trimEnd()}...` : t);
-const CALL = /\b(fx|f|b)\.(shape|sprites|ribbon|trail|post|text|light|sim)\s*\(|\bdefineEffect\s*\(/;
+const CALL = /\b(fx|f|b)\.(shape|sprites|ribbon|trail|post|text|light|sim|mesh)\s*\(|\bdefineEffect\s*\(/;
 function commentAbove(lines, i) {
   const got = [];
   let j = i - 1;

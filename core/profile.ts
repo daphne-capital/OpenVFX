@@ -94,7 +94,7 @@ export function profileFallback(def: EffectDef, st: Style, uses: readonly LayerU
     const name = use.name;
     const part = name === undefined ? undefined : st.parts[name];
     if (part?.opacity === 0 || part?.size === 0) continue;
-    if ((use.kind === 'sprites' || use.kind === 'field' || use.kind === 'sim') && (!density || part?.density === 0)) continue;
+    if ((use.kind === 'sprites' || use.kind === 'field' || use.kind === 'sim' || use.kind === 'mesh') && (!density || part?.density === 0)) continue;
     if (!part?.off || name === undefined) return;
     if (!Object.hasOwn(st.profileHidden, name)) continue;
     if (def.roles?.[name] === 'cue') cue = true;

@@ -148,6 +148,21 @@ export function transformFrame(frame: Frame, m: Affine): Frame {
         dir(item.u);
         dir(item.v);
       }
+    } else if (item.kind === 'mesh') {
+      const t = item.instances;
+      for (let j = 0; j < t.length; j += 12) {
+        const px = t[j + 3]!, py = t[j + 7]!;
+        t[j + 3] = a * px + c * py + e;
+        t[j + 7] = b * px + d * py + f;
+        t[j + 11] = t[j + 11]! * k;
+        for (let i = j; i < j + 12; i += 4) {
+          const x = t[i]!, y = t[i + 1]!;
+          t[i] = a * x + c * y;
+          t[i + 1] = b * x + d * y;
+          t[i + 2] = t[i + 2]! * k;
+        }
+      }
+      if (item.fallback) { point(item.fallback.pos); dir(item.fallback.u); dir(item.fallback.v); }
     } else if (item.kind === 'text') {
       point(item.pos);
       dir(item.u);
