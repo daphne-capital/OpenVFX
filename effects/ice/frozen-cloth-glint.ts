@@ -5,7 +5,7 @@ const duration = 1.15;
 
 function hem(calm: number): Parameters<typeof defineEffect>[0]['build'] {
   return function build(fx) {
-  const { span, folds, depth, sag, crystals, frost, needle, star, sweep } = fx.p;
+  const { span, folds, depth, sag, crystals, frost, needle, star, sweep } = fx.p as Record<'span' | 'folds' | 'depth' | 'sag' | 'crystals' | 'frost' | 'needle' | 'star' | 'sweep', number>;
   const scale = span * Math.sqrt(fx.intensity);
   const reveal = (u: number) => Math.min(1, 0.35 + u * 4, Math.max(0, (0.97 - u) * 4.8));
   const travel = (u: number) => {

@@ -86,6 +86,6 @@ export default defineEffect({
       sizeOver: u => smooth(u / 0.22) * (1 - smooth((u - 0.34) / 0.6)),
       color: ['core', 'accent', 'primary'], glow: 0.55 });
     fx.sound('whoosh', { volume: 0.26 });
-    fx.sound('chime', { at: freeze * 2.1, volume: 0.34 });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: freeze * 2.1, volume: 0.34 });
   },
 });

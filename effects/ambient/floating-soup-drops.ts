@@ -49,7 +49,7 @@ export default defineEffect({
       p: { ripple: u => 0.115 * Math.sin(period * u * 2 + start) },
     });
     for (let i = 0; i < n; i++) {
-      const [sx, sy, fraction] = beads[i];
+      const [sx, sy, fraction] = beads[i] as [number, number, number];
       const phase = start + i * 2.38;
       const angle = (u: number) => period * u + phase;
       const x = (u: number) => sx * spread + 0.58 * bob * Math.cos(angle(u));
@@ -73,6 +73,6 @@ export default defineEffect({
         color: 'primary', color2: 'secondary', color3: 'core', glow: 0,
       });
     }
-    fx.sound('chime');
+    fx.sound('chime' as Parameters<typeof fx.sound>[0]);
   },
 });

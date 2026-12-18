@@ -34,7 +34,7 @@ function stack(calm: boolean) {
       const lean = fx.rand.range(-0.018, 0.018);
       const dip = fx.rand.range(0.035, 0.095);
       fx.shape(foldedLinen, {
-        name: 'cloth', color: hues[i], color2: i % 2 ? 'secondary' : 'primary', color3: 'core', glow: 0,
+        name: 'cloth', color: hues[i]!, color2: i % 2 ? 'secondary' : 'primary', color3: 'core', glow: 0,
         pos: u => [size(u) * (offset + drift(u, level)), size(u) * (bottom + (i + 0.52) * pitch(u))],
         size: [u => size(u) * span * (1 + 0.075 * Math.abs(wave(u, level))), u => size(u) * pitch(u) * 0.86],
         rot: u => lean - 0.25 * sway * level * wave(u, 0.52 + 0.48 * level),

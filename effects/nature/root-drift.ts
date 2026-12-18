@@ -38,7 +38,7 @@ export default defineEffect({
     const k = Math.sqrt(fx.intensity);
     const close = { size: (u: number) => 1 - smooth(u / 0.84), alpha: (u: number) => 1 - smooth((u - 0.62) / 0.22) };
     // Each row is a root's shoulder, two bends, tip and relative girth.
-    const wood = [
+    const wood: [number, number, number, number, number, number, number, number, number][] = [
       [1.58, 1.75, 1.38, 0.76, 1.67, -0.31, 1.94, -0.62, 1.55],
       [1.51, 1.45, 0.93, 0.15, 0.51, 1.03, -0.84, 0.35, 1.03],
       [0.58, 0.58, 0.08, 0.67, 0.07, 1.11, -0.57, 1.13, 0.34],
@@ -69,8 +69,8 @@ export default defineEffect({
       const phase = (i * 0.618034 + 0.13) % 1;
       const lane = i % 3;
       const tilt = Math.sin(i * 4.3 + 1) * 0.78;
-      const x = [0.73, 0.32, 0.57][lane] - 0.19 * (i % 5);
-      const y = ([-0.12, 0.52, -0.68][lane] + tilt * 0.11 + (lane === 2 ? 0.18 * x : 0)) * spread;
+      const x = [0.73, 0.32, 0.57][lane]! - 0.19 * (i % 5);
+      const y = ([-0.12, 0.52, -0.68][lane]! + tilt * 0.11 + (lane === 2 ? 0.18 * x : 0)) * spread;
       const blade = size * (1.06 + 0.23 * Math.sin(i * 3.8)) * k;
       const age = (u: number) => (u + phase) % 1;
       const envelope = (u: number) => smooth(age(u) / 0.09) * smooth((1 - age(u)) / 0.14);

@@ -49,7 +49,7 @@ export default defineEffect({
     // The exposed wood stays put when the rope springs away from the second bite.
     for (let i = 0; i < 4; i++) {
       const x = -0.072 - i * 0.074;
-      const length = gouge * [0.93, 1.2, 1.07, 0.67][i];
+      const length = gouge * [0.93, 1.2, 1.07, 0.67][i]!;
       const nick = i * 2.4;
       fx.ribbon({
         name: 'scuff', dur: 1, color: i % 2 ? 'primary' : 'core', glow: 0,
@@ -63,7 +63,7 @@ export default defineEffect({
       name: 'rope', dur: 1, size, color: 'accent', color2: 'primary', color3: 'core', glow: 0,
       p: { gauge, bend, slip: u => slip * pull(u), grip },
     });
-    for (const [at, weight] of [[0.16, 1], [0.46, 0.74]]) {
+    for (const [at, weight] of [[0.16, 1], [0.46, 0.74]] as [number, number][]) {
       fx.sprites({
         name: 'chips', at, emit: 0.12, sprite: 'shard', count: count * weight * fx.intensity,
         life: [0.27, 0.51], dir: -0.18, spread: 1.65, speed: [speed * 0.45, speed], drag: 1.6,

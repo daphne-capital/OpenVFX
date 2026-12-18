@@ -34,7 +34,7 @@ export default defineEffect({
   },
   build(fx) {
     const { span, radius, bend, turns, count, length, sway } = fx.p;
-    const motion = fx.reduced ? 0.1 : 1;
+    const motion = (fx as typeof fx & { reduced?: boolean }).reduced ? 0.1 : 1;
     const p = {
       radius, bend, turns, count: count * Math.sqrt(fx.intensity), length,
       sway: sway * motion, phase: (u: number) => 2 * Math.PI * u,

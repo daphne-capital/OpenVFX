@@ -6,7 +6,7 @@ const duration = 1.25;
 
 function flight(calm: boolean) {
   return function build(fx: Fx) {
-    const { reach, arch, size, trail, width, count, seal, glide } = fx.p;
+    const { reach, arch, size, trail, width, count, seal, glide } = fx.p as Record<'reach' | 'arch' | 'size' | 'trail' | 'width' | 'count' | 'seal' | 'glide', number>;
     const k = Math.sqrt(fx.intensity);
     const span = reach * (calm ? 0.24 : 1);
     const bow = arch * (calm ? 0.16 : 1);

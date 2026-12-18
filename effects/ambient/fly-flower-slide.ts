@@ -37,7 +37,7 @@ export default defineEffect({
   build(fx) {
     const { height, bend, flowerSize, hairs, length, flySize, span, slide, pollen } = fx.p;
     const dur = 1.8;
-    const calm = fx.reduced;
+    const calm = (fx as typeof fx & { reduced?: boolean }).reduced;
     const k = Math.sqrt(fx.intensity);
     const phase = 0.72;
     const open = (u: number) => smooth(u / 0.14) * smooth((0.915 - u) / 0.145);

@@ -7,7 +7,7 @@ const smooth = (v: number) => ease.smooth(Math.min(1, Math.max(0, v)));
 
 function flight(calm: boolean) {
   return function build(fx: Fx) {
-    const { reach, arch, size, span, width, persistence, count, bank } = fx.p;
+    const { reach, arch, size, span, width, persistence, count, bank } = fx.p as Record<'reach' | 'arch' | 'size' | 'span' | 'width' | 'persistence' | 'count' | 'bank', number>;
     const k = Math.sqrt(fx.intensity);
     const phase = fx.rand.range(-0.34, 0.34);
     const height = arch * fx.rand.range(0.96, 1.04);

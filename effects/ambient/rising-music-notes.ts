@@ -22,7 +22,7 @@ function phrase(calm: boolean) {
     const side = fx.rand.range(-1, 1) < 0 ? -1 : 1;
     for (let i = 0; i < n; i++) {
       const pair = i % 3 === 0;
-      const lane = [0, -1, 1, -0.28, 0.87, -0.88][i % 6] * side;
+      const lane = [0, -1, 1, -0.28, 0.87, -0.88][i % 6]! * side;
       const at = phrasing * i / (n - 1);
       const phase = fx.rand.range(0, 2 * Math.PI);
       const radius = size * scale * (pair ? 1.09 : fx.rand.range(0.8, 1.02));
