@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import * as THREE from 'three';
+import { transformFrame } from '../hosts/overlay.ts';
 import { createThreeRenderer } from '../render/three/renderer.ts';
 import { ring } from '../shapes/basic.ts';
 import { neon } from '../themes/neon.ts';
@@ -105,4 +106,14 @@ test('a shared mesh program warms per blend and Three draws one depth-tested ins
     assert.equal(mesh.geometry.instanceCount, 72);
     assert.equal(mesh.material.depthTest, true);
   } finally { renderer.dispose(); }
+});
+
+test('overlay maps basis vectors as directions and maps both origins as points', () => {
+  const { player } = play({ geometry: 'column', count: 1, fallback: { shape: ring, spec: { size: 1, color: 'primary' } } });
+  const f = transformFrame(player.frame(), { a: 0, b: 2, c: -2, d: 0, e: 4, f: 7 });
+  const item = f.items[0];
+  assert.ok(item?.kind === 'mesh');
+  assert.deepEqual([item.instances[3], item.instances[7]], [4, 7]);
+  assert.deepEqual(item.fallback?.pos.slice(0, 2), [4, 7]);
+  assert.ok(Math.abs(item.instances[1]! - 0.6) < 1e-6);
 });

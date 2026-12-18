@@ -38,6 +38,9 @@ export function frameDigest(frame, h = createHash('sha1')) {
       h.update(Buffer.from(Float32Array.from([...item.pos, ...item.u, ...item.v, ...item.t]).buffer));
       h.update(f32(item.p, item.p.length));
       h.update(f32(item.c, item.c.length));
+    } else if (item.kind === 'mesh') {
+      h.update(`mesh:${item.geometry}:${item.colors}:${item.alpha}:${item.add}:${item.rim}:${item.erode}:${item.age}:${item.seed}:${item.firstLight}:${item.lightCount}`);
+      h.update(f32(item.instances, item.instances.length));
     } else if (item.kind === 'text') {
       h.update(`t:${item.text}:${item.family}:${item.weight}:${item.outline}`);
       h.update(Buffer.from(Float32Array.from([...item.pos, ...item.u, ...item.v, ...item.rgba]).buffer));
