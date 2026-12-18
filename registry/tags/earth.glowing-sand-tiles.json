@@ -131,5 +131,8 @@
     "by": "look:gpt-6.3-astra",
     "at": "2026-12-17T16:41:13.577Z",
     "src": "4e3bbcbc3fc46c60bd260f38d8a53a3697e598e7984a40c265f9c862e0801a4a"
-  }
+  },
+  "learned": [
+    "mosaic tiles snapping together"
+  ]
 }
