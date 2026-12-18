@@ -9,8 +9,8 @@ import { asSheet, canvasCell, SHEET_FLOATS, sheetUniforms } from './sheet-unifor
 import type { Picture } from './types.ts';
 
 const effect = defineEffect({
-  id: 'aura.flipbook', title: 'Sheet', category: 'aura', use: 'Exercise sheet marks.',
-  find: { en: ['sheet'], zh: ['序列'] }, events: [], timing: 'once', duration: 2, extent: 4,
+  id: 'aura.flipbook', title: 'Sheet', category: 'aura', use: 'Draw a cloud of animated marks from a single atlas.',
+  find: { en: ['sheet', 'cloud', 'frames'], zh: ['序列', '烟云'] }, events: ['hit.light'], timing: 'once', duration: 2, extent: 4,
   params: {}, build(fx) {
     fx.sprites({ name: 'cloud', sprite: 'puff', count: 8, life: 2, size: 1, rot: 0, alphaOver: 1, color: 'primary' });
   },
