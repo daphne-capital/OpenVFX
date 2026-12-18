@@ -213,6 +213,12 @@ export default defineEffect({
       parts: { haze: { size: 2 }, puffs: { size: 1.65 } },
       params: { width: 2.8, wisps: 7, rise: 1.1, curl: 1.3, thickness: 0.9, puffs: 3, haze: 2.2, droplets: 0 },
     },
+    poolMistBands: {
+      about: 'Pale aqua bands of mist drift just above a pool in a slow loop.',
+      colors: ['#b6edec', '#399ab3', '#eafffb'], speed: 0.5, glow: 0.35, density: 2,
+      parts: { wisps: { off: true }, haze: { size: 1.45 }, glow: { off: true }, light: { off: true } },
+      params: { width: 2.6, wisps: 1, rise: 2.8, thickness: 1, puffs: 0, haze: 2.2, droplets: 0 },
+    },
     cooling: {
       about: 'A freshly quenched blade cooling off: crisp cool-blue straight wisps with sparkling condensation droplets.',
       colors: ['#6ec3ff', '#2f72c4', '#3be0e8'],

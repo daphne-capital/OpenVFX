@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/smoke/airfield-fog-burnoff.ts": "983b5685ace485fcb4b510e129159fbd5eeead00ee222c73d68e9d73c4c22d17",
+    "effects/smoke/airfield-fog-burnoff.ts": "6969b96f58b45e7a73ed7487377a1b9d633adf3135ebdd4c32562ded12da36ff",
     "shapes/smoke-airfield-fog-burnoff.ts": "67a48b89ade361014e14c88a3928e52945804a11d6a5688a74b25cffc6488df4"
   },
   "core": "f2966018d",
@@ -42,6 +42,7 @@
       "silentApron",
       "hillsideMist",
       "grassMist",
+      "treetopFog",
       "riverMist"
     ],
     "variantReach": {
@@ -52,6 +53,7 @@
       "silentApron": 2.726,
       "hillsideMist": 2.371,
       "grassMist": 2.333,
+      "treetopFog": 2.572,
       "riverMist": 2.943
     },
     "closest": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.iron-sponge-steam-hiss",
   "src": {
-    "effects/smoke/iron-sponge-steam-hiss.ts": "fc9866e69cdaf06e4c26c2d557ed24785e569373dd703fdef886f430db155983"
+    "effects/smoke/iron-sponge-steam-hiss.ts": "59f2fbed4d105a8077513318bbf9a2c00e87db51ef4fc75f0e6370e4d539fd3e"
   },
   "kind": "vapour",
   "kind2": null,
@@ -140,6 +140,17 @@
         "c": [
           "water drop on hot pan",
           "tiny steam puff"
+        ]
+      },
+      "wetSandWave": {
+        "e": [
+          "wet sand steam wave burst",
+          "damp sand spray",
+          "steaming sand kickup"
+        ],
+        "c": [
+          "desert track launch spray",
+          "wet sand tire spray"
         ]
       }
     },

@@ -1,16 +1,16 @@
 {
   "id": "tech.boot-self-test-sequence",
-  "author": "neon",
+  "author": "astra-build-3901",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/tech/boot-self-test-sequence.ts": "5f70253560b371e68f415aba26533bda672c25fe5224848c66730e00a111cf7c",
+    "effects/tech/boot-self-test-sequence.ts": "b947963e6d37c157b50d0f656d7cecd24edbb198caa1310295bf987ac7cd30e2",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/tech-boot-self-test-sequence.ts": "bca15619c87bcd5386710638454b5061f16bc83e3589f1e99d7eb9bf8c7e9194"
   },
   "sheet": "8c00feb22f9c72d186077b3974909a9936e54757037c0a384f4526e566ec436a",
-  "at": "2026-12-15T14:43:05.230Z",
+  "at": "2026-12-18T08:37:13.162Z",
   "history": []
 }

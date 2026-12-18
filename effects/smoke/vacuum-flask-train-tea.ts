@@ -376,6 +376,22 @@ export default defineEffect({
       params: { puffVolume: 0.7, carriageSway: 0.05, curlAmount: 0.45, riseHeight: 1.15, windowGlints: 12 },
       parts: { rim: { off: true } },
     },
+    stoveWisps: {
+      about: 'Two pale wisps of steam curl above a warm stove and fade into the morning light.',
+      colors: ['#87969d', '#778b99', '#ffe5bd'],
+      speed: 0.42,
+      glow: 0.46,
+      scale: 1.28,
+      params: {
+        puffVolume: 1.3, riseHeight: 0.91, carriageSway: 0.12,
+        mouthWidth: 0.54, curlAmount: 0.31, windowGlints: 0,
+      },
+      parts: {
+        rim: { off: true }, twistArc: { off: true }, collar: { off: true },
+        windowGlint: { off: true }, light: { off: true },
+        plume: { off: true },
+      },
+    },
     stoneDrift: {
       about: 'Cool grey wisps curl to the right and thin out as they drift past a stone edge.',
       colors: ['#beced3', '#738996', '#e0e9e8'],

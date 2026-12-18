@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.vacuum-flask-train-tea",
   "src": {
-    "effects/smoke/vacuum-flask-train-tea.ts": "2a803eb2c8958ae56c4ce3152dd0549be1e7b19d502c2d5340a4a9c0383a72aa"
+    "effects/smoke/vacuum-flask-train-tea.ts": "d21ed3976a9daa99b9e30a391ccf45acd99acd5e10d0b47eeb96656e55aab3af"
   },
   "kind": "vapour",
   "kind2": null,
@@ -130,6 +130,18 @@
         "c": [
           "cool grey vapour",
           "rocky ledge mist"
+        ]
+      },
+      "stoveWisps": {
+        "e": [
+          "morning stove vapour wisps",
+          "stovetop kettle steam",
+          "curling kitchen steam",
+          "thin wisps of vapor"
+        ],
+        "c": [
+          "breakfast kettle",
+          "simmering pot"
         ]
       }
     },

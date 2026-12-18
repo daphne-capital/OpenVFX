@@ -1,15 +1,15 @@
 {
   "id": "tech.biopunk",
-  "author": "sonnet-190",
+  "author": "astra-build-3900",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/tech/biopunk.ts": "c8946087688bc482e8ad1419bdbf002422c5576bfcb6f0bed6e18b2d011b5194",
+    "effects/tech/biopunk.ts": "5c946d9c7eea4784e57af17caa02ee1ee05cf85cc7a7f97dc325b73068106034",
     "shapes/tech-vent-wall.ts": "413270047c917a8b081fe2c14d28149fe39d6f5bd4bafb97485da1fd21d46440"
   },
-  "sheet": "bf6f2a074a3ef8f320699a98343613b65983970e7c5dc3d5d7154d9c9c412eb4",
-  "at": "2026-12-15T19:56:39.139Z",
+  "sheet": "3379dc7f7ba9cfcb825c2e6cbab6fc94a16f54466118763e5421de8c50c8cef0",
+  "at": "2026-12-18T08:37:28.864Z",
   "history": []
 }

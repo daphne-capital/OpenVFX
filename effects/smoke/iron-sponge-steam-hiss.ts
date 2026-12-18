@@ -369,6 +369,22 @@ export default defineEffect({
         sizzleDrops: { colors: ['#19bdff', '#0875c9'], size: 1.65 },
       },
     },
+    wetSandWave: {
+      about: 'A low wave of pale steam bursts across wet sand, kicking up tan clouds and cool droplets.',
+      colors: ['#d2e4e5', '#749ba6', '#a0dce5', '#fff9ea'],
+      speed: 1.22,
+      glow: 0.32,
+      params: { spongeSize: 1.35, spongeDamp: 1.35, plumeSpread: 2.4, riseHeight: 0.95, steamPuffCount: 36, sizzleDrops: 24, hissTime: 0.7 },
+      parts: {
+        sponge: { off: true },
+        light: { off: true },
+        fluxWisps: { off: true },
+        kissRing: { off: true },
+        steamDome: { size: 1.24 },
+        steamPuffs: { colors: ['#d6ac77', '#886344'], size: 0.79 },
+        sizzleDrops: { colors: ['#a0ebfa', '#48899e'], size: 0.9 },
+      },
+    },
     quickWipe: {
       about: 'A brisk hot-iron tip wipe: compact, snappy ember-orange kiss with tight bench mist and fast dissipation.',
       colors: ['#ff7847', '#7a2518', '#ffe184', '#fff9eb'],

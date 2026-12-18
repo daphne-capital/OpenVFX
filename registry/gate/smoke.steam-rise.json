@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/smoke/steam-rise.ts": "5a81f8507f03cd5eaba0828cda522173b1c63a009794a1e4b0d841aac65729d1",
+    "effects/smoke/steam-rise.ts": "eedc0a0f45cead7e2b37a0d48aa8929882a8d1c3cba8e2f0669f4ccd94d7ab98",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "core": "f2966018d",
@@ -40,6 +40,7 @@
       "teacup",
       "hotSpring",
       "lakeMist",
+      "poolMistBands",
       "cooling",
       "toxic",
       "bathhouse",
@@ -51,6 +52,7 @@
       "teacup": 1.326,
       "hotSpring": 2.152,
       "lakeMist": 2.296,
+      "poolMistBands": 1.225,
       "cooling": 1.292,
       "toxic": 1.36,
       "bathhouse": 1.72,

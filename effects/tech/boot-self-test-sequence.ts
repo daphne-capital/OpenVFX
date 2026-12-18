@@ -252,6 +252,8 @@ export default defineEffect({
   id: 'tech.boot-self-test-sequence',
   title: 'Boot Self Test Sequence',
   category: 'tech',
+  kind: 'lamprow',
+  objects: ['bank'],
   use: 'A row of brass-capped capacitors fills with climbing rings of pale light that snap shut in a short white flash and leave a thin cap afterglow. Play it centred on the capacitor bank.',
   find: {
     en: ['boot sequence', 'self test', 'capacitor bank', 'charge ring', 'power up', 'relay wake', 'startup', 'machine boot', 'capacitor charge'],
@@ -299,6 +301,17 @@ export default defineEffect({
       scale: 0.72,
       params: { cells: 3, bankWidth: 2.4, cellHeight: 1.5, chargeLevel: 0.8 },
       speed: 1.2,
+    },
+    marchingFlash: {
+      about: 'A row of six dim lights brightens as gold flashes march from left to right.',
+      colors: ['#693211', '#b8440a', '#bc5a12'],
+      params: { cells: 6, bankWidth: 4.6, cellHeight: 1.2, ringWidth: 0.06, chargeLevel: 0.85, afterglow: 0.4 },
+      parts: {
+        bank: { off: true }, busTrace: { off: true }, capFlash: { colors: ['#ffe274', '#b8440a', '#ff961e'] },
+        sparks: { off: true }, ionMotes: { off: true },
+      },
+      speed: 0.8,
+      shake: 0,
     },
   },
   build(fx) {

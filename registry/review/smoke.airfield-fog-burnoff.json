@@ -1,15 +1,15 @@
 {
   "id": "smoke.airfield-fog-burnoff",
-  "author": "astra-build-3827",
+  "author": "astra-build-3911",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/smoke/airfield-fog-burnoff.ts": "983b5685ace485fcb4b510e129159fbd5eeead00ee222c73d68e9d73c4c22d17",
+    "effects/smoke/airfield-fog-burnoff.ts": "6969b96f58b45e7a73ed7487377a1b9d633adf3135ebdd4c32562ded12da36ff",
     "shapes/smoke-airfield-fog-burnoff.ts": "67a48b89ade361014e14c88a3928e52945804a11d6a5688a74b25cffc6488df4"
   },
   "sheet": "89f3d4cad0dc83be4fbda901aca0638f38745d2ee12efc5c7af029c87945b5c0",
-  "at": "2026-12-18T08:11:24.993Z",
+  "at": "2026-12-18T08:46:13.439Z",
   "history": []
 }

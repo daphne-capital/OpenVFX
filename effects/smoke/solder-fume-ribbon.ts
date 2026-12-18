@@ -333,6 +333,23 @@ export default defineEffect({
         puffs: { size: 1.85 },
       },
     },
+    paleParticleStream: {
+      about: 'A stream of pale pearly particles rises between twisting silver threads and drifts apart.',
+      colors: ['#bdd9ec', '#7899b8', '#fff3dc'],
+      speed: 0.72,
+      glow: 0.76,
+      density: 2,
+      scale: 1.4,
+      params: { ironSize: 0.75, fumeHeight: 1.94, fumeCurl: 0.56, fumeWidth: 0.23, puffCount: 24, emberCount: 9 },
+      parts: {
+        iron: { off: true },
+        tipGlow: { off: true },
+        light: { off: true },
+        fumes: { size: 0.54 },
+        puffs: { size: 0.86 },
+        embers: { size: 0.42, colors: ['#c2d8e8'] },
+      },
+    },
     rosinPlume: {
       about: 'A bold magenta-and-rose curling rosin plume with wide serpentine ribbons, dense drifting puffs and the thermal halo switched off.',
       colors: ['#c026d3', '#3b0764', '#f43f5e'],

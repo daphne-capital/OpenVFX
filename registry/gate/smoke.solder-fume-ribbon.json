@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/smoke/solder-fume-ribbon.ts": "c44c964145a81941c816a6c62815d23fda1542bc5e4917c07ae7b1d940070953",
+    "effects/smoke/solder-fume-ribbon.ts": "ec3d337548c36961d2e9ed24cf5ea2efda33b2a312e2b79a39b682a09b132a30",
     "shapes/smoke-solder-fume-ribbon.ts": "c916a2d1b0583a63cb69dad186711a4d5fce96429d60fee9597d2a658d8436cf"
   },
   "core": "f2966018d",
@@ -40,6 +40,7 @@
       "coolTin",
       "acidFlux",
       "twistingBlackSmoke",
+      "paleParticleStream",
       "rosinPlume"
     ],
     "variantReach": {
@@ -47,6 +48,7 @@
       "coolTin": 2.372,
       "acidFlux": 2.12,
       "twistingBlackSmoke": 1.91,
+      "paleParticleStream": 1.893,
       "rosinPlume": 2.12
     },
     "closest": {

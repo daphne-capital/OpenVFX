@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.spice-powder-swirl",
   "src": {
-    "effects/smoke/spice-powder-swirl.ts": "2e5cd0aa066a63e8f96d0c51841df364309861e8284eda854c3c61ac26d423a8"
+    "effects/smoke/spice-powder-swirl.ts": "f411023d6bd980e8c39974350ab2110d60082d0bca4dc2962d179b8b420f9090"
   },
   "kind": "vortex",
   "kind2": "grains",
@@ -101,6 +101,17 @@
         "c": [
           "dust above wheat kernels",
           "chaff drifting upward"
+        ]
+      },
+      "sedimentTrail": {
+        "e": [
+          "swirling brown sediment trail",
+          "spiraling silt plume",
+          "muddy sediment wake"
+        ],
+        "c": [
+          "stirred up riverbed",
+          "silt in water"
         ]
       }
     },

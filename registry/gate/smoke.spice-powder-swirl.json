@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/smoke/spice-powder-swirl.ts": "2e5cd0aa066a63e8f96d0c51841df364309861e8284eda854c3c61ac26d423a8"
+    "effects/smoke/spice-powder-swirl.ts": "f411023d6bd980e8c39974350ab2110d60082d0bca4dc2962d179b8b420f9090"
   },
   "core": "f2966018d",
   "warned": [],
@@ -32,6 +32,7 @@
       "paprika",
       "cinnamon",
       "grainDust",
+      "sedimentTrail",
       "greenSmoke"
     ],
     "variantReach": {
@@ -39,6 +40,7 @@
       "paprika": 2.395,
       "cinnamon": 1.733,
       "grainDust": 1.944,
+      "sedimentTrail": 1.889,
       "greenSmoke": 1.547
     },
     "closest": {

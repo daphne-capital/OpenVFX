@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.build",
   "src": {
-    "effects/tech/build.ts": "cacd48614057caa1055afef65e173d57f1e2b908907147ad45e3e81a1a995ca2"
+    "effects/tech/build.ts": "690ddf73f1d53b00bdc597740580cb97835c7505ef45d96869348577c009134e"
   },
   "kind": "growth",
   "kind2": null,
@@ -133,6 +133,17 @@
         "c": [
           "rapid cover spawn",
           "ribless fast print"
+        ]
+      },
+      "bridgePiers": {
+        "e": [
+          "piers building bridge flash",
+          "bridge construction flash",
+          "bridge supports rising"
+        ],
+        "c": [
+          "bridge deck locking into place",
+          "bridge pier assembly"
         ]
       }
     },

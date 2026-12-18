@@ -142,6 +142,13 @@ export default defineEffect({
       params: { columnHeight: 2.95, radius: 0.72, spin: 1.15, count: 208, grainSize: 0.058, turbulence: 0.63, pour: 0.48 },
       speed: 0.68,
     },
+    sedimentTrail: {
+      about: 'A trail of brown silt spirals upward as heavier grains drift out of the curl.',
+      colors: ['#876242', '#906d4d', '#533a29'],
+      parts: { dust: { size: 1.7 }, grains: { size: 0.52 }, flakes: { size: 0.82 } },
+      params: { columnHeight: 3.1, radius: 0.72, spin: 1.65, count: 206, grainSize: 0.071, turbulence: 0.28, pour: 0.82 },
+      speed: 0.62,
+    },
     greenSmoke: {
       about: 'A soft spiral of green smoke rises and thins into wisps.',
       colors: ['#57df75', '#32bf69', '#bdff98'],

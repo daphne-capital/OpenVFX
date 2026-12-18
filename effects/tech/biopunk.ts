@@ -65,6 +65,8 @@ export default defineEffect({
   id: 'tech.biopunk',
   title: 'Breathing clay wall',
   category: 'tech',
+  kind: 'deform',
+  objects: ['clay'],
   use: 'A living wall inside a hive or mound: pale clay swells and sinks as hundreds of small vents breathe out and cool light runs down its corridors with each breath. Play it centred on the wall and stop it when the place dies or is left.',
   find: {
     en: ['biopunk', 'living wall', 'breathing wall', 'termite mound', 'hive wall', 'organic tech', 'clay wall', 'vents breathing', 'living technology'],
@@ -108,6 +110,11 @@ export default defineEffect({
     sleeper: {
       about: 'One slow, shallow breath with two quiet lanes of light and little air, for a hive at rest.',
       params: { breaths: 1, airPulse: 0.3, lanes: 2, puffs: 3, shaftTail: 0.8 }, volume: 0.5,
+    },
+    ventLightLeak: {
+      about: 'Amber light pulses through wide vents in a dark panel, brightening and fading in unison.',
+      colors: ['#141c2b', '#1a1116', '#ff7216', '#ffcd54'], glow: 1.6,
+      params: { vents: 6, ventSize: 0.28, breaths: 1, airPulse: 0, clayTone: 0.9, roughness: 0, wave: 0, lanes: 0, puffs: 0 },
     },
     hive: {
       about: 'A tall wall of tiny close vents with many fast lanes running across it, for a crowded nest.',

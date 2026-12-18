@@ -345,6 +345,19 @@ export default defineEffect({
       parts: { mistDroplets: { off: true }, lightMotes: { off: true } },
       volume: 0.6,
     },
+    vanishingMist: {
+      about: 'A pale cloud rises and fades away with a scattering of tiny water droplets.',
+      colors: ['#d8ecf4', '#94b6ce', '#7bbddf', '#faffff'],
+      parts: {
+        coatPocket: { off: true },
+        capNozzle: { off: true },
+        hallwayLight: { size: 0.36 },
+        lightMotes: { size: 1.55 },
+      },
+      params: { plumeSize: 1.24, fadeTime: 1.08, zipSpeed: 1.75, lightBeam: 0.4, puffCount: 6, glintCount: 14 },
+      glow: 0.22,
+      volume: 0,
+    },
     paleHush: {
       about: 'A soft shaft of pale light slowly dims to nothing.',
       colors: ['#fff0cd', '#c9c4b9', '#e7dac0', '#fff6df'],

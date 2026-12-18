@@ -312,6 +312,7 @@ export default defineEffect({
   id: 'tech.call-stack-tower',
   title: 'Call Stack Tower',
   category: 'tech',
+  objects: ['basePedestal', 'glassPanes'],
   source: 'call-stack-tower/call-stack-tower-glass-panes',
   use: 'A stack of active calls or nested processes is running: translucent glass panes rise from a dark base with lit top edges and unwind when stopped. Place at the emitter base.',
   find: {
@@ -419,6 +420,19 @@ export default defineEffect({
       parts: { spineBeams: { off: true }, stackSparks: { off: true } },
       shake: 0,
       volume: 0.4,
+    },
+    plateCharge: {
+      about: 'Golden sparks gather in the gaps between three pulsing blue capacitor plates.',
+      colors: ['#194f96', '#0c2147', '#ffce39', '#d8bc68'],
+      params: {
+        frameCount: 3, frameSpacing: 0.48, paneWidth: 1.42, frameOpacity: 0.62,
+        edgeHairline: 0.88, pulseSpeed: 1, spineGlow: 0, dataSparks: 28,
+      },
+      parts: { basePedestal: { off: true }, activeRim: { off: true }, stackSparks: { size: 1.2 } },
+      scale: 1.45,
+      intensity: 1.9,
+      speed: 0.65,
+      glow: 1.4,
     },
   },
   build(fx) {

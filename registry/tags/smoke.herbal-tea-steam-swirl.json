@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.herbal-tea-steam-swirl",
   "src": {
-    "effects/smoke/herbal-tea-steam-swirl.ts": "c40d46d72a177b83fa4fb3d85a0c5c550726468f0a394f1007feec2b4c149ac7"
+    "effects/smoke/herbal-tea-steam-swirl.ts": "a6251483002c8bd5f037d70b22eef8ef33aa39922a0a25550df97a8cd6058a65"
   },
   "kind": "vapour",
   "kind2": null,
@@ -129,6 +129,17 @@
         "c": [
           "winter air",
           "cold draft"
+        ]
+      },
+      "growingSteamCore": {
+        "e": [
+          "growing steam swirl core",
+          "swelling vapor vortex",
+          "rising steam spiral"
+        ],
+        "c": [
+          "steam devil",
+          "cold breeze vortex"
         ]
       }
     },

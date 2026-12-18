@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.drift-bands",
   "src": {
-    "effects/smoke/drift-bands.ts": "2217f48728c99cdd4a350462dc8854a784952fff355a6554b44378db8601a588"
+    "effects/smoke/drift-bands.ts": "4662802588982e710edc617f01a8138205d8d34122be66c9e3cfd869d9c7619c"
   },
   "kind": "fog",
   "kind2": null,
@@ -178,6 +178,17 @@
         ],
         "c": [
           "muddy streaks under frozen water"
+        ]
+      },
+      "hoodMist": {
+        "e": [
+          "drifting soft fog around hood",
+          "hooded figure mist",
+          "fog framing a face"
+        ],
+        "c": [
+          "mist around a cloak",
+          "silver mist drifting past"
         ]
       }
     },

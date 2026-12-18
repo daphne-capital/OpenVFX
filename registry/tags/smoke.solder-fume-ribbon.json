@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.solder-fume-ribbon",
   "src": {
-    "effects/smoke/solder-fume-ribbon.ts": "c44c964145a81941c816a6c62815d23fda1542bc5e4917c07ae7b1d940070953"
+    "effects/smoke/solder-fume-ribbon.ts": "ec3d337548c36961d2e9ed24cf5ea2efda33b2a312e2b79a39b682a09b132a30"
   },
   "kind": "vapour",
   "kind2": "glow",
@@ -130,6 +130,17 @@
         "c": [
           "smoldering wick",
           "extinguished flame"
+        ]
+      },
+      "paleParticleStream": {
+        "e": [
+          "rising twisting pale particle stream",
+          "spiraling silver particles",
+          "pale motes drifting upward"
+        ],
+        "c": [
+          "floating dust",
+          "twisting particle trail"
         ]
       }
     },

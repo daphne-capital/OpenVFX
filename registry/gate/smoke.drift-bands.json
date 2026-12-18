@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/smoke/drift-bands.ts": "2217f48728c99cdd4a350462dc8854a784952fff355a6554b44378db8601a588",
+    "effects/smoke/drift-bands.ts": "4662802588982e710edc617f01a8138205d8d34122be66c9e3cfd869d9c7619c",
     "shapes/smoke-drift-bands.ts": "14d7d56d9b09fdff6515067c344424806a1b8375aa3e647588c52d332ce9a458"
   },
   "core": "f2966018d",
@@ -40,6 +40,7 @@
       "snowFog",
       "grillSmoke",
       "underIceSilt",
+      "hoodMist",
       "powderHaze"
     ],
     "variantReach": {
@@ -51,6 +52,7 @@
       "snowFog": 4.3,
       "grillSmoke": 2.569,
       "underIceSilt": 5.06,
+      "hoodMist": 3.2,
       "powderHaze": 3.2
     },
     "closest": {

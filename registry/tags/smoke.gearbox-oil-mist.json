@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.gearbox-oil-mist",
   "src": {
-    "effects/smoke/gearbox-oil-mist.ts": "4825abf3209956f069e56aab6e67bc2d177d8438b3636e63fb83b44cf4baf3ef"
+    "effects/smoke/gearbox-oil-mist.ts": "c93b3d0748416b31c40176daa28d6cfa6abd0177a208b5dfad6f2b8fb073bf01"
   },
   "kind": "vapour",
   "kind2": null,
@@ -163,6 +163,17 @@
         "c": [
           "plant stem mist",
           "mint green wisps"
+        ]
+      },
+      "wallBreath": {
+        "e": [
+          "white vapor breathing from wall",
+          "wall seam steam",
+          "pulsing white vapour"
+        ],
+        "c": [
+          "wall vent mist",
+          "steam from wall crack"
         ]
       }
     },

@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/smoke/vacuum-flask-train-tea.ts": "2a803eb2c8958ae56c4ce3152dd0549be1e7b19d502c2d5340a4a9c0383a72aa",
+    "effects/smoke/vacuum-flask-train-tea.ts": "d21ed3976a9daa99b9e30a391ccf45acd99acd5e10d0b47eeb96656e55aab3af",
     "shapes/smoke-vacuum-flask-train-tea.ts": "5f139d2014148191291f77b99aee00e1e08fe93a1afd5157ef1a8c1407815c7d"
   },
   "core": "f2966018d",
@@ -41,6 +41,7 @@
       "nightExpress",
       "boilingHiss",
       "mintInfusion",
+      "stoveWisps",
       "stoneDrift"
     ],
     "variantReach": {
@@ -48,6 +49,7 @@
       "nightExpress": 1.785,
       "boilingHiss": 2.623,
       "mintInfusion": 1.657,
+      "stoveWisps": 1.492,
       "stoneDrift": 1.104
     },
     "closest": {

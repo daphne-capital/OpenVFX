@@ -348,6 +348,21 @@ export default defineEffect({
       params: { height: 1.38, width: 0.76, rise: 1.35, swirl: 0.5 },
       parts: { embers: { off: true } },
     },
+    mugSteam: {
+      about: 'Pale curls of steam rise from the rim of a mug, briefly forming a tiny figure before drifting apart.',
+      colors: ['#fff5de', '#a3b3bf', '#e2ebec'],
+      scale: 0.56,
+      speed: 0.84,
+      glow: 0.08,
+      params: { height: 1.32, width: 0.76, smoke: 32, rim: 0.06, swirl: 0.67, rise: 1.36 },
+      parts: {
+        embers: { off: true },
+        backlight: { off: true },
+        silhouette: { colors: ['#fff6e6', '#8fa4b1', '#eef3f4'], opacity: 0.56 },
+        smoke: { colors: ['#fff8e8', '#8da2b0', '#dfe9ed'], opacity: 0.32, size: 1.85 },
+        wisps: { colors: ['#fff7e2', '#93aab7', '#deedf1'], opacity: 0.38, size: 2.1 },
+      },
+    },
     mistTwist: {
       about: 'Two coils of silver smoke twist upward and dissolve into pale mist.',
       colors: ['#b4c6d1', '#687e90', '#e1edf1'],

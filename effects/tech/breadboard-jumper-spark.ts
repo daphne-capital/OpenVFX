@@ -272,6 +272,8 @@ export default defineEffect({
   id: 'tech.breadboard-jumper-spark',
   title: 'Breadboard Jumper Spark',
   category: 'tech',
+  kind: 'sweep',
+  objects: ['boardGrid', 'jumperWire'],
   use: 'A soft light sweeps along one tie-bar row of a solderless breadboard, lighting each spring-clip hole up to the centre gap while a jumper wire sparks at its socket, then dims back when stopped.',
   find: {
     en: ['breadboard', 'jumper wire', 'tie bar', 'circuit spark', 'spring clip', 'electronics bench', 'row sweep', 'prototyping board'],
@@ -314,6 +316,14 @@ export default defineEffect({
       colors: ['#38f27c', '#244d40', '#54c8ff', '#e8fff0'],
       params: { rowWidth: 2.2, rowCount: 3, holeGlow: 1.5, sparks: 0 },
       parts: { contactSparks: { off: true } },
+    },
+    faintHolePulse: {
+      about: 'A faint amber pulse travels along five holes in a bare row and fades at the gap.',
+      colors: ['#cc9144', '#634c38', '#a87846', '#e2c492'],
+      speed: 0.8,
+      glow: 0.32,
+      params: { rowWidth: 3.5, boardHeight: 1.1, rowCount: 3, sweepSpeed: 0.65, holeGlow: 0.48, sparks: 0, benchDust: 0 },
+      parts: { jumperWire: { off: true }, light: { off: true } },
     },
     hotBus: {
       about: 'An overloaded red-rail jumper test: wide board with a tall crimson jumper arch and intense pulsing sockets.',

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.silhouette",
   "src": {
-    "effects/smoke/silhouette.ts": "409c611429884793af3bbbf86fdfea4458e5f63b6c54b2c6e098a1c5fbba8059"
+    "effects/smoke/silhouette.ts": "d055eb21fb7af5da5478360258dea497f6475ad4a315506f9dbd240d593148b2"
   },
   "kind": "vapour",
   "kind2": null,
@@ -137,6 +137,17 @@
         "c": [
           "rising wisps of mist",
           "smoke spiral"
+        ]
+      },
+      "mugSteam": {
+        "e": [
+          "rising mug vapor figure",
+          "coffee steam forming a figure",
+          "teacup steam silhouette"
+        ],
+        "c": [
+          "ghost in coffee steam",
+          "figure rising from tea"
         ]
       }
     },

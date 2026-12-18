@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.biopunk",
   "src": {
-    "effects/tech/biopunk.ts": "c8946087688bc482e8ad1419bdbf002422c5576bfcb6f0bed6e18b2d011b5194"
+    "effects/tech/biopunk.ts": "5c946d9c7eea4784e57af17caa02ee1ee05cf85cc7a7f97dc325b73068106034"
   },
   "kind": "deform",
   "kind2": "vapour",
@@ -132,6 +132,17 @@
           "swarming active colony panel",
           "rapid multi lane pulse",
           "hyperactive insect mound"
+        ]
+      },
+      "ventLightLeak": {
+        "e": [
+          "pulsing vent light leak",
+          "amber glow through vents",
+          "breathing vent lights"
+        ],
+        "c": [
+          "backlit ventilation panel",
+          "glowing grille"
         ]
       }
     },

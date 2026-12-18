@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.airfield-fog-burnoff",
   "src": {
-    "effects/smoke/airfield-fog-burnoff.ts": "983b5685ace485fcb4b510e129159fbd5eeead00ee222c73d68e9d73c4c22d17"
+    "effects/smoke/airfield-fog-burnoff.ts": "6969b96f58b45e7a73ed7487377a1b9d633adf3135ebdd4c32562ded12da36ff"
   },
   "kind": "fog",
   "kind2": "peel",
@@ -166,6 +166,17 @@
         "c": [
           "low ground fog",
           "wisps over wet grass"
+        ]
+      },
+      "treetopFog": {
+        "e": [
+          "fog rolling across treetops",
+          "mist over forest canopy",
+          "treeline fog bank"
+        ],
+        "c": [
+          "woodland mist",
+          "forest haze"
         ]
       }
     },

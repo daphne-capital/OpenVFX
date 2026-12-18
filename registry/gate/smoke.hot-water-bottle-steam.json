@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/smoke/hot-water-bottle-steam.ts": "3f1097f17d0c306d2c1e8b2627556bf98d8c14baf43fe78536702933556ea557",
+    "effects/smoke/hot-water-bottle-steam.ts": "a69c58df0ba565c823e17a98ab321dcaf31179664b3ea2738890763240818df1",
     "shapes/smoke-hot-water-bottle-steam.ts": "2b25984e9c61f34647be2f81cce6ef6b7d3f67b6947e544bc4d688a017bf59e7"
   },
   "core": "f2966018d",
@@ -40,6 +40,7 @@
       "herbalSteam",
       "quickTopUp",
       "emberHearth",
+      "napeFlush",
       "steamBlanket"
     ],
     "variantReach": {
@@ -47,6 +48,7 @@
       "herbalSteam": 2.215,
       "quickTopUp": 1.509,
       "emberHearth": 3.208,
+      "napeFlush": 2.752,
       "steamBlanket": 1.336
     },
     "closest": {

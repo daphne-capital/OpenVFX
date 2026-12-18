@@ -411,6 +411,22 @@ export default defineEffect({
         mistWisps: { size: 4.6 },
       },
     },
+    treetopFog: {
+      about: 'A translucent bank of silver-green fog rolls left to right in rising wisps for layering over treetops.',
+      colors: ['#b0d2cc', '#769c96', '#dbeae0'],
+      speed: 0.5,
+      intensity: 1.6,
+      glow: 0,
+      opacity: 0.32,
+      params: { slabWidth: 2.57, slabDepth: 0.62, driftSpeed: 1.12, wispCount: 42, dewCount: 0 },
+      parts: {
+        tarmacSlab: { off: true },
+        apronLamps: { off: true },
+        mistBlanket: { off: true },
+        peelCurl: { off: true },
+        mistWisps: { size: 6.5 },
+      },
+    },
     riverMist: {
       about: 'A low pale morning mist bank rolling slowly off a wide river channel with rising vapor wisps and glistening water sparkles.',
       colors: ['#e6f7fa', '#4d9eb0', '#b8f0f8'],

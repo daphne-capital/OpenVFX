@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.call-stack-tower",
   "src": {
-    "effects/tech/call-stack-tower.ts": "39685df3e4ee005fe4f5cd33e6b12023293376d4d5f587e532708931d94d1c83"
+    "effects/tech/call-stack-tower.ts": "34f7334f1e936722a7ccf248eeea932dc1d9a49b8f0a4c872d2fe12e188ab70e"
   },
   "kind": "other",
   "kind2": null,
@@ -132,6 +132,17 @@
         "c": [
           "soft floating layers",
           "quiet holo column"
+        ]
+      },
+      "plateCharge": {
+        "e": [
+          "glowing charges between plates",
+          "capacitor charge buildup",
+          "sparks gathering between plates"
+        ],
+        "c": [
+          "charging capacitor",
+          "parallel plates"
         ]
       }
     },

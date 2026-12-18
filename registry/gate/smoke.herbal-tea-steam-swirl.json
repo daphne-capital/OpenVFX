@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/smoke/herbal-tea-steam-swirl.ts": "c40d46d72a177b83fa4fb3d85a0c5c550726468f0a394f1007feec2b4c149ac7",
+    "effects/smoke/herbal-tea-steam-swirl.ts": "a6251483002c8bd5f037d70b22eef8ef33aa39922a0a25550df97a8cd6058a65",
     "shapes/smoke-herbal-tea-steam-swirl.ts": "87f87de5c9001889cfdafcc2a2f4699a9bc004e828d421c43ab1bcf0df47e504"
   },
   "core": "f2966018d",
@@ -40,6 +40,7 @@
       "hibiscusSteep",
       "quietStudy",
       "mintBreeze",
+      "growingSteamCore",
       "coldBreeze"
     ],
     "variantReach": {
@@ -47,6 +48,7 @@
       "hibiscusSteep": 1.819,
       "quietStudy": 1.341,
       "mintBreeze": 1.715,
+      "growingSteamCore": 1.085,
       "coldBreeze": 1.56
     },
     "closest": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.boot-self-test-sequence",
   "src": {
-    "effects/tech/boot-self-test-sequence.ts": "5f70253560b371e68f415aba26533bda672c25fe5224848c66730e00a111cf7c"
+    "effects/tech/boot-self-test-sequence.ts": "b947963e6d37c157b50d0f656d7cecd24edbb198caa1310295bf987ac7cd30e2"
   },
   "kind": "lamprow",
   "kind2": "rings",
@@ -121,6 +121,17 @@
           "compact pale startup cells",
           "tiny backup power test",
           "fast three tube wake"
+        ]
+      },
+      "marchingFlash": {
+        "e": [
+          "marching flash sequence",
+          "left to right flashes",
+          "chasing amber lights"
+        ],
+        "c": [
+          "sequential indicator lights",
+          "running lights"
         ]
       }
     },

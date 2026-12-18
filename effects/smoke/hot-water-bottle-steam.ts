@@ -350,6 +350,19 @@ export default defineEffect({
       params: { bottleSize: 1.25, glowTint: 1, lampReach: 1.55, steamDensity: 1.5, motes: 16 },
       parts: { kettle: { off: true } },
     },
+    napeFlush: {
+      about: 'A warm pink glow spreads across the nape with a soft haze of rising heat.',
+      colors: ['#ff5685', '#e12e63', '#ff729c', '#ffdfd8'],
+      speed: 0.8,
+      glow: 0.8,
+      stretch: [1.08, 0.56],
+      params: { bottleSize: 0.65, lampReach: 1.65, glowTint: 1, steamRise: 0.5, steamDensity: 0.85, motes: 0 },
+      parts: {
+        kettle: { off: true }, bottle: { off: true }, pour: { off: true },
+        lampGlow: { size: 1.8 },
+        steam: { colors: ['#8e344c', '#672341', '#a4475f'], size: 1.9 },
+      },
+    },
     steamBlanket: {
       about: 'A low blanket of peach steam glows softly as it curls upward.',
       colors: ['#f49869', '#b75843', '#ffd294', '#fff6de'],

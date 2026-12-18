@@ -338,6 +338,22 @@ export default defineEffect({
       },
       parts: { clayFlue: { off: true }, hearthMouth: { off: true }, hearthLight: { off: true } },
     },
+    canopyFog: {
+      about: 'A thin veil of cool mist rises slowly through the treetops and fades into the air.',
+      colors: ['#628b83', '#486777', '#849f9b', '#c3d8d4'],
+      speed: 0.4,
+      glow: 0,
+      scale: 1.45,
+      params: {
+        threadCount: 2, riseSpeed: 1, threadThinness: 1.5, plumeHeight: 0.78, windDrift: 0.23,
+        puffRate: 10, emberRate: 0,
+      },
+      parts: {
+        clayFlue: { off: true }, hearthMouth: { off: true }, hearthLight: { off: true },
+        smokeThreads: { size: 0.56, colors: ['#426561', '#537472', '#486966', '#72918e'] },
+        smokePuffs: { size: 3.4 },
+      },
+    },
     quietEmber: {
       about: 'Compact, sleepy late-evening chimney releasing two thin slow threads with no drifting puffs or sparks.',
       scale: 0.8,

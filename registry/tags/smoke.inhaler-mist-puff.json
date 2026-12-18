@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.inhaler-mist-puff",
   "src": {
-    "effects/smoke/inhaler-mist-puff.ts": "113fc352b7e65a228920bab6686ed818c78aa6ef36d7a4efbf477e45b058254c"
+    "effects/smoke/inhaler-mist-puff.ts": "6438a479eec40ada3ae5735bf8f9263b14b97709031c39fc303b8ae10356883a"
   },
   "kind": "vapour",
   "kind2": null,
@@ -133,6 +133,18 @@
         "c": [
           "quiet glow",
           "faint window beam"
+        ]
+      },
+      "vanishingMist": {
+        "e": [
+          "vanishing pale cloud droplets",
+          "fading cloud of water droplets",
+          "pale mist dissipating",
+          "evaporating spray puff"
+        ],
+        "c": [
+          "cool mist",
+          "fine water spray"
         ]
       }
     },

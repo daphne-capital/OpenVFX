@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/smoke/silhouette.ts": "409c611429884793af3bbbf86fdfea4458e5f63b6c54b2c6e098a1c5fbba8059",
+    "effects/smoke/silhouette.ts": "d055eb21fb7af5da5478360258dea497f6475ad4a315506f9dbd240d593148b2",
     "shapes/smoke-silhouette.ts": "e396fd636a0d1f02b108ad7ffcdebd643b5192f7e66352d06b9df64299a49964"
   },
   "core": "f2966018d",
@@ -39,6 +39,7 @@
       "spectral",
       "shadow",
       "pillar",
+      "mugSteam",
       "mistTwist"
     ],
     "variantReach": {
@@ -46,6 +47,7 @@
       "spectral": 2.357,
       "shadow": 2.469,
       "pillar": 2.911,
+      "mugSteam": 1.524,
       "mistTwist": 1.797
     },
     "closest": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.hot-water-bottle-steam",
   "src": {
-    "effects/smoke/hot-water-bottle-steam.ts": "3f1097f17d0c306d2c1e8b2627556bf98d8c14baf43fe78536702933556ea557"
+    "effects/smoke/hot-water-bottle-steam.ts": "a69c58df0ba565c823e17a98ab321dcaf31179664b3ea2738890763240818df1"
   },
   "kind": "vapour",
   "kind2": null,
@@ -130,6 +130,18 @@
           "warm mist",
           "glowing fog",
           "low rolling steam"
+        ]
+      },
+      "napeFlush": {
+        "e": [
+          "warm pink glow on neck",
+          "blushing nape",
+          "rosy flush above collar",
+          "pink neck blush"
+        ],
+        "c": [
+          "embarrassed blush",
+          "warm skin glow"
         ]
       }
     },
