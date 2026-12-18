@@ -138,5 +138,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:32.752Z",
     "src": "8408c583923719e62b6dae857891798c5bc1828976d335aa7aa1b5160e8692f2"
-  }
+  },
+  "learned": [
+    "darkening empty rating sockets"
+  ]
 }

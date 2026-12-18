@@ -134,5 +134,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:29.600Z",
     "src": "2dd6468667a747fef060747cfde392e3dadb71455ad7bc3b4c9231e65c8a0b46"
-  }
+  },
+  "learned": [
+    "wall mosaic tiles lighting sequentially"
+  ]
 }

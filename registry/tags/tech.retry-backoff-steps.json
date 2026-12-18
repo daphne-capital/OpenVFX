@@ -147,5 +147,8 @@
     "by": "look:gemini-3.1-pro",
     "at": "2026-12-16T21:38:31.579Z",
     "src": "c91b57ef3bf6835c81ff5893482f82dd313109b98b18dbdf990d508fdee79c4c"
-  }
+  },
+  "learned": [
+    "descending graph with fading tail"
+  ]
 }
