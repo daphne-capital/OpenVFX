@@ -6,7 +6,7 @@ import { defineShape } from '../core/define.ts';
 export const lowHealthVignette = defineShape({
   name: 'low-health-vignette',
   about:
-    'A pulsing low-health screen-edge vignette: c0 main danger colour (bad), c1 companion shade. ' +
+    'A pulsing low-health screen-edge vignette: c0 main danger colour (bad), c1 companion shade, c2 inner highlight. ' +
     'Keeps the screen centre clear; draw with body, rim or veins to separate parts.',
   params: {
     /** How far inward from the edges the vignette reaches, 0.2..0.85. Higher narrows the clear centre. */
@@ -87,8 +87,9 @@ vec4 shape(vec2 uv) {
   float edgeMix = mix(edge, mix(edge, edgeStepped, 0.65), flatMode);
 
   // ---- Pass 1: Main peripheral vignette body in vivid c0 (bad), deepening smoothly toward the far corners.
-  float cornerShade = smoothstep(inner + feather * 0.35, 1.38, d);
-  vec3 bodyRgb = mix(c0, mix(c0 * 0.52, c1, 0.25), cornerShade * 0.68);
+  float cornerShade = smoothstep(0.42, 1.0, edgeMix);
+  vec3 bodyRgb = mix(c0, c1, cornerShade * 0.72);
+  bodyRgb = mix(bodyRgb, c2, (1.0 - cornerShade) * 0.65) * (1.0 - 0.22 * cornerShade);
   float bodyA = p_body * edgeMix * (0.44 + 0.32 * sev + 0.18 * beat * (0.4 + 0.6 * sev));
 
   // ---- Pass 2: Inward-surging heartbeat pressure wave in rich vivid c0 (never a pale cream ring).

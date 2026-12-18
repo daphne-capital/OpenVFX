@@ -273,6 +273,8 @@ export default defineEffect({
   id: 'projectile.arrow',
   title: 'Arrow',
   category: 'projectile',
+  kind: 'trail',
+  objects: ['arrow'],
   use: 'An arrow or crossbow bolt flies on a curved arc from origin to target with a faint air trail, release flecks and a small arrival puff, sending "hit" when it lands. Play it at the shooter with a target.',
   find: {
     en: ['arrow', 'crossbow bolt', 'bow shot', 'archery', 'curved arrow', 'dart', 'projectile arrow', 'ranged shot'],
@@ -300,7 +302,7 @@ export default defineEffect({
     crossbow: {
       about: 'A heavy crossbow bolt: fast, flat trajectory in steel tones with minimal fletching and a brisk air trail.',
       colors: ['#b8c7d9', '#4a5a70', '#eef6ff'],
-      params: { flight: 0.24, arc: 0.15, length: 0.9, fletching: 0.25, trail: 0.09, flecks: 0 },
+      params: { flight: 0.24, arc: 0.15, length: 1.35, fletching: 0.25, trail: 0.14, flecks: 0, impactPuff: 9 },
     },
     longbow: {
       about: 'A high-arching war-bow shot: tall parabolic lob, long wooden shaft, broad feathers and a longer air slipstream.',
@@ -320,8 +322,8 @@ export default defineEffect({
     ghost: {
       about: 'A spectral phantom arrow: pale violet shaft gliding smoothly on a gentle arc with no release puff or flecks.',
       colors: ['#a38cff', '#442b99', '#e5dbff'],
-      opacity: 0.85,
-      params: { arc: 0.5, trail: 0.3, fletching: 0.6 },
+      opacity: 0.9,
+      params: { arc: 0.5, length: 1.62, trail: 0.3, fletching: 1.2 },
       parts: { release: { off: true } },
     },
   },

@@ -41,8 +41,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // Tiny per-shot lateral offset in preview mode only (when a target is given, stay pinned to muzzle & target).
   const shotOffset = fx.target ? 0 : (fx.rand.next() - 0.5) * 0.12;
 
-  // Flat themes scale thin streaks by `chunk` so the line stays bold and readable in toon and pixel.
-  const wBase = fx.p.width * k * (flat ? chunk : 1);
+  // Keep a soft, pixel-stepped wake wide enough to span adjacent art pixels.
+  const wBase = fx.p.width * k * chunk;
   const minHair = pixel ? 0.095 : flat ? 0.065 : 0.038;
   const hairW = Math.max(minHair, wBase * fx.p.hairline);
 
@@ -71,17 +71,17 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const arrivalU = clamp01(flight / hairDur);
   const hairHead = (u: number): number => clamp01(u / Math.max(0.05, arrivalU));
   const hairTail = (u: number): number => {
-    const startWipe = arrivalU * 0.52;
+    const startWipe = arrivalU * 0.84;
     if (u <= startWipe) return 0;
     return ease.inOut(clamp01((u - startWipe) / Math.max(0.05, 0.92 - startWipe)));
   };
-  const hairWidth = (u: number): number => hairW * keys([0, 0.92], [arrivalU, 1], [0.76, 0.65], [0.92, 0])(u);
+  const hairWidth = keys([0, 0.92 * hairW], [arrivalU, hairW], [lerp(arrivalU, 0.92, 0.62), 0.88 * hairW], [0.92, 0]);
   fx.ribbon({
     name: 'hairline', dur: hairDur, path: vaporPath, head: hairHead, tail: hairTail,
     width: hairWidth,
     taper: (q) => (pixel ? (q > 0.12 ? 1 : q / 0.12) : (q ** 0.5) * nose(q, 0.85)),
     color: ['secondary', 'primary', 'primary'],
-    alpha: flat ? 1 : keys([0, 0.68], [arrivalU, 0.62], [0.74, 0.36], [0.94, 0]),
+    alpha: flat || pixel ? 1 : keys([0, 0.68], [arrivalU, 0.62], [lerp(arrivalU, 0.94, 0.6), 0.36], [0.94, 0]),
     glow: calm ? 0.35 : 0.68, segments: 24,
   });
 
@@ -93,7 +93,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     head: (u) => clamp01(wakeLead(u)),
     tail: (u) => clamp01(wakeLead(u) - streakFrac * 1.35),
     width: (u) => wBase * (soft ? 2.5 : 1.7) * keys([0, 0.9], [0.5, 1], [0.88, 0.25], [1, 0])(u),
-    taper: (q) => (q ** 0.9) * nose(q, 0.72),
+    taper: (q) => (q ** 0.55) * nose(q, 0.72),
     color: ['secondary', 'primary', 'primary'],
     alpha: flat ? 0.95 : keys([0, 0.44], [0.72, 0.38], [1, 0]),
     glow: calm ? 0.4 : 0.85, segments: 20,
@@ -136,6 +136,8 @@ export default defineEffect({
   id: 'projectile.tracer',
   title: 'Bullet tracer',
   category: 'projectile',
+  kind: 'trail',
+  objects: [],
   use: 'The visible streak of a fast bullet crossing from muzzle to target. Pass target for exact aim, or rotate along +x; pair with separate muzzle flash and impact effects.',
   find: {
     en: ['bullet tracer', 'tracer', 'gunshot line', 'bullet streak', 'bullet trail', 'rifle shot', 'sniper trail', 'fast bullet', 'hitscan'],
@@ -153,7 +155,7 @@ export default defineEffect({
     length: { default: 1.5, min: 0.6, max: 2.8, about: 'Length of the bright moving bullet streak, in units.' },
     width: { default: 0.22, min: 0.08, max: 0.36, about: 'Thickness of the bright tracer streak at its head, in units.' },
     reach: { default: 3.2, min: 1.6, max: 7.6, about: 'Distance crossed along +x in units when the game gives no target.' },
-    hairline: { default: 0.42, min: 0.15, max: 0.8, about: 'Thickness of the fainter lingering hairline behind the bullet, as a share of the main width.' },
+    hairline: { default: 0.58, min: 0.15, max: 0.8, about: 'Thickness of the fainter lingering hairline behind the bullet, as a share of the main width.' },
     fade: { default: 0.11, min: 0.04, max: 0.15, about: 'Seconds the fainter hairline stays behind the bullet while wiping out from the start end.' },
     drift: { default: 0.08, min: 0, max: 0.28, about: 'Subtle sideways curl of the lingering vapor hairline after the bullet passes; 0 stays ruler-straight.' },
   },
@@ -165,9 +167,8 @@ export default defineEffect({
       pitch: 0.72, volume: 1.2,
     },
     smg: {
-      about: 'A snappy submachine-gun tracer: short, ultra-fast, needle-thin streak with almost no lingering wake.',
-      params: { speed: 1.55, length: 0.85, width: 0.1, hairline: 0.22, fade: 0.05, drift: 0.02 },
-      parts: { wake: { off: true } },
+      about: 'A snappy submachine-gun tracer: short, fast streak with a narrow, straight vapor wake.',
+      params: { speed: 1.4, length: 1.15, width: 0.2, hairline: 0.56, fade: 0.09, drift: 0.02 },
       pitch: 1.35, volume: 0.75,
     },
     plasma: {

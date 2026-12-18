@@ -6,10 +6,10 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/screen/damage-vignette.ts": "774513d7a090d7255b8c6805ca575e5d3aadc056979a354fea7ad776dd95630e",
-    "shapes/vignette.ts": "3a0f6a7c33b3bf543485b3919a592a838592395de79b8bada2ed2af138f831ef"
+    "effects/screen/damage-vignette.ts": "a266c2cc723ffa47c89229eefdc2b03e4e7220cd438fbf881ec501f956b64225",
+    "shapes/vignette.ts": "a871c05e78ba5efad588f5bdfa5b58d9d6d47282664a9222c65886d2c8526599"
   },
-  "sheet": "f7c6ff327004c83d79a598aaa3e1bbbb9741e553bb7c463887045124064c2cc3",
-  "at": "2026-12-14T09:23:45.847Z",
+  "sheet": "041f5afa80c5293b8ffcbe59fd6814b184572a1a2e454241abd302b17dda6dd3",
+  "at": "2026-12-18T12:36:02.354Z",
   "history": []
 }

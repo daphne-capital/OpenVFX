@@ -63,10 +63,10 @@ export const speedStreaks = defineShape({
 
     // Progress along the streak's brief outward rush (each lasts a few frames, then rests so no spot strobes >2 Hz).
     float rawProg = cyc > 0.5 ? fract(U * cyc + hPhase) : fract(hPhase) * 0.5;
-    float duty = 0.55;
+    float duty = 0.72;
     float prog = clamp(rawProg / duty, 0.0, 1.0);
     float inDuty = cyc > 0.5 ? step(rawProg, duty) : 1.0;
-    float maxReach = length(vec2(ASPECT, 1.0)) + 0.35;
+    float maxReach = length(vec2(ASPECT, 1.0));
     float startR = p_clear * (0.86 + 0.36 * hStart);
     float len = max(0.08, p_length * (0.55 + 0.75 * hLen));
     float headR = mix(startR + len * 0.25, maxReach + len, prog);
@@ -132,7 +132,8 @@ export const speedStreaks = defineShape({
   }
 
   float a = clamp(streak * clearMask, 0.0, 1.0);
-  vec3 rgb = mix(c0, c1, clamp(0.22 + 0.78 * coreHit, 0.0, 1.0));
+  vec3 shaft = mix(c0, c2, (1.0 - lay) * 0.52);
+  vec3 rgb = mix(shaft, c1, coreHit);
   // Crisp anime ink rim on geometric needle edge in toon themes so bright streaks read sharply on light scenes too.
   if (toon > 0.5) {
     float inkD = edgeDist * max(1.0, 0.14 / max(edgeW, 1e-4));
