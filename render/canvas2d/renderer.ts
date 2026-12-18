@@ -1,7 +1,8 @@
 // Canvas 2D fallback for games where the bridge cannot acquire WebGL2. The player still owns timing,
 // placement and styling. This renderer reads the same Frame as the shader renderers.
-import { PICTURE_MARK, reducedLights } from '../../core/frame.ts';
-import type { ClipArea, DrawItem, Frame, LightItem, ShapeItem } from '../../core/frame.ts';
+import { fieldMarks } from './field.ts';
+import { Frame, PICTURE_MARK, reducedLights } from '../../core/frame.ts';
+import type { ClipArea, DrawItem, LightItem, ShapeItem } from '../../core/frame.ts';
 import { MARK_FLOATS, pictureSize, RIBBON_FLOATS } from '../../core/glsl.ts';
 import { MARK_SHAPES } from '../../core/types.ts';
 import type { Picture, VfxOptions } from '../../core/types.ts';
@@ -319,11 +320,19 @@ function canvasRenderer(canvas: HTMLCanvasElement, bloom: boolean) {
     else ctx.globalAlpha = unit(alpha);
   }
 
+  let subset: Frame | undefined;
   function drawItem(ctx: Ctx, frame: Frame, item: DrawItem): number {
     if (bloom) coverage = 1;
     const ink = bloom ? 'transparent' : colour(item.art?.ink ?? frame.ink);
     const blend = (add: number) => item.blend ?? (add >= 0.5 ? 'lighter' : 'source-over');
     switch (item.kind) {
+      case 'field': {
+        subset ??= new Frame();
+        fieldMarks(item, subset);
+        subset.style = frame.style;
+        subset.ink = frame.ink;
+        return drawItem(ctx, subset, { ...item, kind: 'marks', first: 0, count: subset.markCount });
+      }
       case 'marks': {
         let calls = 0;
         const m = frame.marks;
