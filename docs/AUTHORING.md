@@ -124,6 +124,14 @@ causes, and the fix for each:
 
 A cast (`as`) and `!` change nothing at run time. Never use `any` or a suppression comment to quiet an error.
 
+### The seed must reach the drawing
+
+A game plays one effect many times, and two plays must not be the same picture. The gate plays your effect with
+twelve seeds and compares the frames at one instant (the `seeds` check): all twelve must differ. So take something
+it draws from `fx.rand`: a start angle, a spacing, a size, a phase, the place of a spark. A small amount is enough,
+and it applies to interface effects too (a tick drawn by a slightly different hand each time). The same seed must
+still give the same frames, which `fx.rand` does by itself.
+
 ## Timing modes
 
 | Mode | Meaning | Examples |
@@ -736,7 +744,7 @@ fails when the record is missing or out of date: reviewers and CI use that.
 
 | Group | Checks |
 | --- | --- |
-| Source | `source-rules`, `definition`, `types` (its own files type-check: see [Type errors](#type-errors)) |
+| Source | `source-rules`, `definition`, `types` (its own files type-check: see [Type errors](#type-errors)), `seeds` (twelve seeds draw twelve different frames: see [The seed must reach the drawing](#the-seed-must-reach-the-drawing)) |
 | Behaviour | `builds-everywhere` (every theme and element, normal and reduced), `deterministic`, `seek-equals-step`, `in-bounds`, `uses-extent`, `param-reach`, `extent-max-used`, `no-pop-at-end`, `ends-empty`, `hold-ends`, `loop-seamless`, `loop-steps`, `loop-sound-stops`, `params-live`, `seed-varies` |
 | Completeness | `has-sound`, `events-known`, `has-event`, `has-params`, `needs-declared`, `warp-fallback` |
 | Customisable | `parts-named`, `params-enough`, `param-works`, `style-kept`, `tone-kept`, `forces-kept`, `play-equals-game`, `variants-enough`, `variant-valid`, `variant-works`, `restyle-live`, `blend-kept`, `parts-placed`, `pictures-kept`, `clip-kept`, `floor-kept`, `variants-stack`, `vary-holds`, `combo-holds`, `parts-at-ends`, `colours-all-seen`, `recolour-everywhere` (see [Every effect is fully customisable](#every-effect-is-fully-customisable)) |

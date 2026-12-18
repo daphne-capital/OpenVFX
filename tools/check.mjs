@@ -33,6 +33,7 @@ import { discsOf, keywordChecks, readKinds } from './lib/kinds.mjs';
 import { GATE_DIR, GATE_VERSION, gatePath, readRecord, readSignatures, readTags, recordProblem, sourceHashes } from './lib/records.mjs';
 import { scanEffect } from './lib/scan.mjs';
 import { shapePortable } from './lib/portable.mjs';
+import { SEEDS, seedCount } from './lib/seeds.mjs';
 import { typeProblems } from './lib/typecheck.mjs';
 import { parseArgs } from './render.mjs';
 
@@ -63,6 +64,13 @@ async function checkOffline(id) {
   add(typed === null
     ? { id: 'types', ok: true, level: 'note', detail: 'not type-checked: no tsconfig.json or TypeScript compiler here' }
     : { id: 'types', ok: typed.length === 0, level: typed.length === 0 ? 'pass' : 'fail', detail: typed.length === 0 ? `${result.files.join(', ')} type-check` : `${typed.length} type error(s): ${typed.slice(0, 8).join(' | ')}${typed.length > 8 ? ` | and ${typed.length - 8} more` : ''}. docs/AUTHORING.md, "Type errors", gives the fix for each usual cause` });
+  // Whether its seed reaches what it draws: a game plays one effect many times, and they must not be one picture.
+  try {
+    const seeds = seedCount(def);
+    add({ id: 'seeds', ok: seeds === SEEDS, level: seeds === SEEDS ? 'pass' : 'fail', detail: seeds === SEEDS ? `${SEEDS} seeds draw ${SEEDS} different frames` : `${SEEDS} seeds draw only ${seeds} different frame(s) at any one instant: take something it draws from fx.rand (a start angle, a spacing, a size, a phase), so that two plays are not the same picture` });
+  } catch (error) {
+    add({ id: 'seeds', ok: false, level: 'fail', detail: `it could not be played with a seed: ${error instanceof Error ? error.message : String(error)}` });
+  }
   // Whether its shapes can be written as WGSL for a WebGPU renderer. A 'note': reported, and it fails nothing yet.
   add(await shapePortable(scan.shapes));
   try {
