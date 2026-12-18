@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.moss-drizzle-catchers",
   "src": {
-    "effects/nature/moss-drizzle-catchers.ts": "b3bf1dfadab7d6c5215e6c7bbd86336753c5de9b2dd759c15aa1ce4969f1a937"
+    "effects/nature/moss-drizzle-catchers.ts": "952b10077767960f9df0cdda0d72e541e50171e50a48fe18b561b8766803f3f7"
   },
   "kind": "drops",
   "kind2": "fog",
@@ -116,6 +116,16 @@
           "tiny calm rain droplets",
           "sparse light mist sprinkle",
           "quiet small damp tuft"
+        ]
+      },
+      "glossyRainThreads": {
+        "e": [
+          "glossy rain threads on moss",
+          "silver drizzle on moss",
+          "fine rain streaks over moss"
+        ],
+        "c": [
+          "glittering forest rain"
         ]
       }
     },

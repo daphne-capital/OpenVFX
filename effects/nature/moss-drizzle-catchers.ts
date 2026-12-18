@@ -260,6 +260,8 @@ export default defineEffect({
   id: 'nature.moss-drizzle-catchers',
   title: 'Moss Drizzle Catchers',
   category: 'nature',
+  kind: 'drops',
+  objects: ['mossCushion', 'bogPool'],
   use: 'A rounded cushion of sphagnum moss sits on a wet bog hollow drinking in fine drizzle, swelling its scalloped tufts and crowning every leaf edge with beads of water. Stop when the rain clears.',
   find: {
     en: [
@@ -354,6 +356,19 @@ export default defineEffect({
       speed: 1.2,
       params: { beadSize: 1.75, drinkRate: 2, drizzleRate: 36, beadGlints: 26, mistAmount: 0 },
       parts: { bogMist: { off: true } },
+    },
+    glossyRainThreads: {
+      about: 'Fine silver rain threads glisten as they fall onto a cushion of deep green moss.',
+      colors: ['#62b744', '#164934', '#c9f9ed'],
+      params: { drizzleRate: 42, beadSize: 0.58, beadGlints: 6, mistAmount: 0, tuftCount: 8, swellAmount: 0.65 },
+      parts: {
+        drizzleDrops: {
+          colors: ['#83d5eb', '#b8f4ff', '#f3ffff'],
+          size: 1.7,
+          stretch: [0.37, 1.52],
+          offset: [0, -0.12],
+        },
+      },
     },
     quietSprinkle: {
       about: 'A small compact cushion sipping a gentle sprinkle: subtle swell, tiny beads and calm sparse rain with no glints.',

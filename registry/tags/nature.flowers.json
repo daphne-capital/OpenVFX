@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.flowers",
   "src": {
-    "effects/nature/flowers.ts": "037761c38adec1c5c85f9d842e269baab18c1a25ddd90ca070c013283ca94da5"
+    "effects/nature/flowers.ts": "ce79909fd029abaab85542bea7facc7e6e2fbaa0775f8109378bcff424f35625"
   },
   "kind": "growth",
   "kind2": null,
@@ -153,6 +153,17 @@
         "c": [
           "robotic blossom",
           "spinning cyan iris"
+        ]
+      },
+      "waterLily": {
+        "e": [
+          "flower bud opening on water",
+          "water lily blooming",
+          "pink pond flower"
+        ],
+        "c": [
+          "floating blossom",
+          "pond ripple"
         ]
       }
     },

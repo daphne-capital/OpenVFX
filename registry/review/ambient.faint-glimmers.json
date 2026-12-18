@@ -1,0 +1,15 @@
+{
+  "id": "ambient.faint-glimmers",
+  "author": "astra-build-3327",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/faint-glimmers.ts": "631f0495e910841b3e051964126ee1ac4423423756dcf76725cbd1b7b89c1469",
+    "shapes/faint-glimmer.ts": "e0ab02d75c79caecd048014e6526f7acd742fb14f4a4f85a5b2daa039567baf9"
+  },
+  "sheet": "27ae88144cbd4e5d9772e5fbbe55859fbd81b9e3eadc48e32206e43f289f2b20",
+  "at": "2026-12-18T04:30:22.274Z",
+  "history": []
+}

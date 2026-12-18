@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.petal-bloom-to-bird",
   "src": {
-    "effects/nature/petal-bloom-to-bird.ts": "2d3271ac8abe274f2a0e00dc99ea2578aa6f762f204cc8860a32ba8f6a68da50"
+    "effects/nature/petal-bloom-to-bird.ts": "9a3f8a1bd30ff0caabe9ba956d2f1dd562615b0265ab0053cfaf41db19f9aa3d"
   },
   "kind": "peel",
   "kind2": "spray",
@@ -130,6 +130,17 @@
         ],
         "c": [
           "blue swallow rising"
+        ]
+      },
+      "greenToViolet": {
+        "e": [
+          "feathers shifting green to violet",
+          "green to purple feather fan",
+          "color changing quills"
+        ],
+        "c": [
+          "emerald plumage",
+          "violet feathers"
         ]
       }
     },

@@ -77,6 +77,17 @@ export default defineEffect({
         heart: { size: 1.65 },
       },
     },
+    waterLily: {
+      about: 'A pink water lily unfolds above green leaves in a widening pool of blue light.',
+      colors: ['#00b9ef', '#00568c', '#83efff'],
+      params: { flowerSize: 1.05, petalCount: 8, sepalCount: 5, spiral: 0.7854, petalWidth: 0.39, innerSize: 0.94, spin: 0.26, sepalHold: 0.15, bloomTime: 2.8, breathe: 0.3, pollen: 0 },
+      parts: {
+        petals: { colors: ['#ffa9cd', '#ca367e', '#fff6f2'] },
+        sepals: { colors: ['#258b70', '#0e5b51', '#79da99'], size: 1.48 },
+        aura: { size: 1.52 },
+        heart: { colors: ['#ffbf37', '#f08a2b', '#ffe876'], size: 1.1 },
+      },
+    },
     bareBloom: {
       about: 'Only the petals: no sepals, no heart, no glow, no pollen.',
       parts: { sepals: { off: true }, heart: { off: true }, aura: { off: true }, pollen: { off: true } },

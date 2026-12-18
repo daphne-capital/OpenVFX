@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.reed-trails",
   "src": {
-    "effects/nature/reed-trails.ts": "0ac5085bc706fb3683def7687dbe9ff5987b545cf52bbd427a06c3dc988cfdde"
+    "effects/nature/reed-trails.ts": "9836198a13f80b26e63e8f5e97c2a3ea4669e562b2f1f3a433160f5a73d775ab"
   },
   "kind": "strips",
   "kind2": "trail",
@@ -95,6 +95,16 @@
         "c": [
           "broad grass streaks",
           "violent marsh gust"
+        ]
+      },
+      "nightWind": {
+        "e": [
+          "night wind bending glowing leaves",
+          "luminous leaves in a breeze",
+          "swaying mint green foliage"
+        ],
+        "c": [
+          "moonlit grass in wind"
         ]
       }
     },

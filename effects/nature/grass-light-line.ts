@@ -108,6 +108,25 @@ export default defineEffect({
         border: { size: 2.4, colors: ['#133732', '#214836', '#163f35'] },
       },
     },
+    streetLights: {
+      about: 'A distant row of amber streetlights switches on along the road at dusk.',
+      params: { span: 7.2, width: 0.23, drawTime: 0.27 }, speed: 0.6, glow: 1.65, intensity: 1.7,
+      parts: {
+        grass: { off: true }, glint: { off: true },
+        border: { size: 1.55, colors: [
+          { at: 0.06, color: '#010102' }, { at: 0.125, color: '#ff9129' }, { at: 0.19, color: '#010102' },
+          { at: 0.31, color: '#010102' }, { at: 0.375, color: '#ff9129' }, { at: 0.44, color: '#010102' },
+          { at: 0.56, color: '#010102' }, { at: 0.625, color: '#ff9129' }, { at: 0.69, color: '#010102' },
+          { at: 0.81, color: '#010102' }, { at: 0.875, color: '#ff9129' }, { at: 0.94, color: '#010102' },
+        ] },
+        stripe: { colors: [
+          { at: 0.06, color: '#010102' }, { at: 0.125, color: '#fff5bc' }, { at: 0.19, color: '#010102' },
+          { at: 0.31, color: '#010102' }, { at: 0.375, color: '#fff5bc' }, { at: 0.44, color: '#010102' },
+          { at: 0.56, color: '#010102' }, { at: 0.625, color: '#fff5bc' }, { at: 0.69, color: '#010102' },
+          { at: 0.81, color: '#010102' }, { at: 0.875, color: '#fff5bc' }, { at: 0.94, color: '#010102' },
+        ] },
+      },
+    },
     blueLights: {
       about: 'A row of blue lights comes on from left to right.',
       params: { width: 0.23, span: 6.4 }, glow: 1.6,

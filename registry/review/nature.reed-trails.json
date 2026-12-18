@@ -1,14 +1,14 @@
 {
   "id": "nature.reed-trails",
-  "author": "astra-build-1266",
+  "author": "astra-build-3386",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/nature/reed-trails.ts": "0ac5085bc706fb3683def7687dbe9ff5987b545cf52bbd427a06c3dc988cfdde"
+    "effects/nature/reed-trails.ts": "9836198a13f80b26e63e8f5e97c2a3ea4669e562b2f1f3a433160f5a73d775ab"
   },
   "sheet": "21dac20ac4de2b993fbfe805963e16e55dbe9745bc63727d51a5e969a99b5657",
-  "at": "2026-12-17T11:28:06.787Z",
+  "at": "2026-12-18T04:47:11.781Z",
   "history": []
 }

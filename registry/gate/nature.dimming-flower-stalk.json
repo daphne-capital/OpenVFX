@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/dimming-flower-stalk.ts": "f5993742f5b58fa8665a666f1abb2fe70fa9d4baa7ac2301b85fb272d75153de",
+    "effects/nature/dimming-flower-stalk.ts": "954d643b821b3075a6ec4977fd6a5e668d33745b9fcaef7632a3be72244ed62a",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/dimming-flower.ts": "0e6c62dca4aad5a9ee016bf6dbc385e30718b421892625a11c9796d1ae67b53d",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
@@ -43,6 +43,7 @@
       "emberBell",
       "tinyBud",
       "hangingBloom",
+      "descendingSap",
       "amberFade"
     ],
     "variantReach": {
@@ -51,6 +52,7 @@
       "emberBell": 3.119,
       "tinyBud": 1.752,
       "hangingBloom": 2.891,
+      "descendingSap": 1.961,
       "amberFade": 2.517
     },
     "closest": {

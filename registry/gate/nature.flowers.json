@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/flowers.ts": "037761c38adec1c5c85f9d842e269baab18c1a25ddd90ca070c013283ca94da5",
+    "effects/nature/flowers.ts": "ce79909fd029abaab85542bea7facc7e6e2fbaa0775f8109378bcff424f35625",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/nature-bloom.ts": "60ba6155f629cd228f622f045a4b0834d5c0fa98107014900fa330f3c7668758"
   },
@@ -39,6 +39,7 @@
       "nightbloom",
       "violetSky",
       "clockworkBloom",
+      "waterLily",
       "bareBloom"
     ],
     "variantReach": {
@@ -48,6 +49,7 @@
       "nightbloom": 1.778,
       "violetSky": 2.239,
       "clockworkBloom": 1.778,
+      "waterLily": 1.773,
       "bareBloom": 1.444
     },
     "closest": {

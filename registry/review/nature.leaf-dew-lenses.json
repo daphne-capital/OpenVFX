@@ -1,15 +1,15 @@
 {
   "id": "nature.leaf-dew-lenses",
-  "author": "astra-build-1078",
+  "author": "astra-build-3354",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/nature/leaf-dew-lenses.ts": "74093bd01bf63e22d5f932c53da6f750cd085190d47ee20733037e7fcf0c35e7",
+    "effects/nature/leaf-dew-lenses.ts": "6765ed600b7d11fa94af0f261663449b8fc60519a431596d232a20fdfdf2e592",
     "shapes/nature-leaf-dew-lenses.ts": "01ac42226eb87fce464369cf4521bdf815ef2594ac5099550f5d0426db5ff85b"
   },
   "sheet": "a761ed4c4f652c315262a91516ba6028241653d36d917f6b75e5d1872a2d0cb9",
-  "at": "2026-12-17T05:24:03.539Z",
+  "at": "2026-12-18T04:29:25.747Z",
   "history": []
 }

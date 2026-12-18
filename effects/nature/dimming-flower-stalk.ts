@@ -396,6 +396,18 @@ export default defineEffect({
       parts: { leaves: { off: true }, petals: { size: 2 } },
       params: { height: 2.32, bend: 2.5, thickness: 0.12, blossomSize: 0.82, petals: 6, haloSize: 1.08, dimSpan: 0.43, shed: 24, spores: 0 },
     },
+    descendingSap: {
+      about: 'Against a dark background, a lime glow recedes down the center of a leafy stalk toward its base.',
+      colors: ['#094a3b', '#06312e', '#10624c', '#ecff83'],
+      glow: 1.1,
+      parts: {
+        stalk: { size: 1.85 },
+        halo: { size: 0.6, colors: ['#53bd78', '#166d49', '#79db62', '#ecff83'] },
+        blossom: { off: true },
+        leaves: { colors: ['#177459', '#08473b', '#319764', '#45a875'] },
+      },
+      params: { height: 2.8, thickness: 0.29, bend: 0.9, blossomSize: 0.5, haloSize: 0.62, dimSpan: 0.68, shed: 0, spores: 0 },
+    },
     amberFade: {
       about: 'A standalone amber glow cooling smoothly into deep red ember with faint fading motes.',
       colors: ['#ff2814', '#850a0a', '#e82a10', '#ffc400'],

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.grass-light-line",
   "src": {
-    "effects/nature/grass-light-line.ts": "a908abfa9642e8f7961b1f48be81a82a3cf3b01f9be041cfd5dd59200934c714"
+    "effects/nature/grass-light-line.ts": "300cdc498280780c79bd3449504385dd153d7b62742b66c093531bec7b94aa95"
   },
   "kind": "trace",
   "kind2": null,
@@ -140,6 +140,17 @@
         "c": [
           "cloud shadow on turf",
           "lawn darkens left to right"
+        ]
+      },
+      "streetLights": {
+        "e": [
+          "line of glowing street lights",
+          "distant amber streetlights",
+          "row of street lamps"
+        ],
+        "c": [
+          "roadside lights at dusk",
+          "distant city lights"
         ]
       }
     },
