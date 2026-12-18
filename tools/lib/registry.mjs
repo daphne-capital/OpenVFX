@@ -11,7 +11,7 @@ import { shipped } from './simbake-presets.mjs';
 import { readRoles } from './role-record.mjs';
 import { prebuiltBase } from './prebuilt.mjs';
 import { qualityOf, readTags } from './records.mjs';
-import { readPhrases } from './i18n.mjs';
+import { phraseLanguages, readPhrases } from './i18n.mjs';
 import { searchFit } from './search-fit.mjs';
 import { stripComments } from './scan.mjs';
 import { BUILD_URL, variantPair } from '../vfx.mjs';
@@ -568,7 +568,9 @@ export async function buildRegistry({ js = false } = {}) {
     aliases: data.aliases.table,
     effects: data.effects.map((e) => compact(e.record)),
   };
-  outputs.set('registry/index.json', json(index));
+  // Pretty-printing thousands of translated phrase arrays can exceed the fetch tool's 16 MiB JSON limit.
+  const translated = index.effects.some((row) => phraseLanguages.some((lang) => row.find[lang]?.length));
+  outputs.set('registry/index.json', translated ? `${JSON.stringify(index)}\n` : json(index));
   outputs.set('registry/runtime.json', runtimeText);
   for (const { record } of data.effects) outputs.set(`registry/effects/${record.id}.json`, json({ format: FORMAT, ...record }));
   outputs.set('registry/coverage.json', json(coverageOf(data)));
