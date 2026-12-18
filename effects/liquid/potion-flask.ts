@@ -283,6 +283,18 @@ export default defineEffect({
       params: { radius: 1.95, vapour: 28, vapourHeight: 1.5, glass: 24, droplets: 26, bubbles: 18, splashSpeed: 1.28 },
       shake: 1.8,
     },
+    colouredVapour: {
+      about: 'Violet vapour with pink wisps rises from a rippling pool of blue water.',
+      colors: ['#239ecb', '#104780', '#94edff'],
+      speed: 0.55,
+      shake: 0,
+      glow: 0.5,
+      params: { radius: 1.36, puddleTime: 1.52, vapour: 31, vapourHeight: 1.75, glass: 0, droplets: 0, bubbles: 4 },
+      parts: {
+        flash: { off: true }, splash: { off: true }, light: { off: true },
+        vapour: { size: 1.16, colors: ['#b046ff', '#7826ce', '#ff5a91'] },
+      },
+    },
     steamingYardPuddle: {
       about: 'Pale steam rises from a broad rain puddle as silver light catches the ripples.',
       colors: ['#81b5cb', '#355669', '#fff5ce'],

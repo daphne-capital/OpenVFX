@@ -16,13 +16,13 @@
       "light"
     ],
     "c": [
-      "nature"
+      "ambient"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:04.499Z",
-  "passes": 1,
-  "note": "Split: spoon is cutlery; its shadow lengthens under fading sunlight.",
+  "at": "2026-12-18T02:56:20.369Z",
+  "passes": 2,
+  "note": "Split: spoon is cutlery; its shadow stretches as sunlight fades.",
   "flags": [
     "split-shape:spoon:shadow-dusk-spoon#spoonProfile"
   ],

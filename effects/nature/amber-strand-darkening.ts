@@ -183,6 +183,18 @@ export default defineEffect({
       colors: ['#b5df45', '#2a5634', '#e8ff9c'],
       params: { radius: 1.38, thickness: 0.115, bend: 0.09, branches: 0.45, darkness: 0.68, creepTime: 1.5, grain: 11.5, flecks: 8 },
     },
+    rootGlow: {
+      about: 'A faint green glow slowly fades along branching roots beneath the soil.',
+      colors: ['#387758', '#30231d', '#75af81'],
+      speed: 0.6,
+      glow: 1.15,
+      parts: {
+        creep: { off: true },
+        soil: { colors: ['#73543b', '#30231d', '#987850'] },
+        glints: { colors: ['#78c68e', '#598d61', '#ade6a3'] },
+      },
+      params: { thickness: 0.055, bend: 0.19, branches: 1, darkness: 0.35, creepTime: 1.55, flecks: 0 },
+    },
     bare: {
       about: 'The darkening amber strand alone without its soil bed, ready to overlay on game terrain.',
       colors: ['#ffbe33', '#5a2b10', '#fff0a8'],

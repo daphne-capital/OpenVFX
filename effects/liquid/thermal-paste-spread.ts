@@ -251,6 +251,8 @@ export default defineEffect({
   id: 'liquid.thermal-paste-spread',
   title: 'Thermal Paste Spread',
   category: 'liquid',
+  kind: 'liquid',
+  objects: ['chip', 'nozzle'],
   use: 'A thin plastic syringe tip squeezes a viscous bead of thermal paste onto the centre of a small square processor chip; the bead rounds up with a soft dome shine and settles flat under its own weight. Place it at the chip centre.',
   find: {
     en: [
@@ -334,6 +336,19 @@ export default defineEffect({
       colors: ['#e08b4f', '#7a351c', '#ffd38a'],
       speed: 0.78,
       params: { beadSize: 0.82, dripSpeed: 0.62, viscosity: 0.92, spreadRatio: 1.25, droplets: 6 },
+    },
+    greyPasteStreak: {
+      about: 'A short streak of thick grey paste draws together and settles into a flat dab.',
+      colors: ['#999b9d', '#696b6e', '#c2c4c5'],
+      glow: 0,
+      speed: 0.82,
+      scale: 2.4,
+      intensity: 0.55,
+      params: { beadSize: 0.3, dripSpeed: 0.5, spreadRatio: 1.55, sheen: 0.36, viscosity: 0.82, droplets: 0 },
+      parts: {
+        chip: { off: true }, nozzle: { off: true }, spreadRing: { off: true }, light: { off: true },
+        bead: { size: 0.72 }, dripThread: { size: 1.25 },
+      },
     },
     bareBead: {
       about: 'Just the viscous paste bead dropping and settling cleanly in place, with the chip plate and settling ripple hidden.',

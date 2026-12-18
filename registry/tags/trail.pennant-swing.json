@@ -5,7 +5,7 @@
     "effects/trail/pennant-swing.ts": "0522828a3df3341b5fc2f8844d9bd571f19d4cd13c30c4ca48f03084de1e35aa"
   },
   "kind": "trail",
-  "kind2": "strips",
+  "kind2": "orbit",
   "objects": [
     "staff",
     "pennant"
@@ -21,9 +21,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:52.373Z",
-  "passes": 1,
-  "note": "Luminous filaments and sparks sweep around a circular wake.",
+  "at": "2026-12-18T03:27:31.320Z",
+  "passes": 2,
+  "note": "A circular wake with fine luminous filaments and sparks remains.",
   "flags": [
     "moving-matter:staff",
     "moving-matter:pennant"

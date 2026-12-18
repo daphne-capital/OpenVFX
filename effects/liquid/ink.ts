@@ -80,10 +80,22 @@ export default defineEffect({
       params: { dropSize: 1.7, spread: 1.8, bloomSpeed: 0.82, rings: 1, wobble: 0.46, feather: 0.78, threads: 0, splash: 0, water: 1, halo: 0 },
       parts: { water: { size: 0.8 }, ring: { size: 0.87 } },
     },
+    brownStream: {
+      about: 'A drop of brown dye trails into a long curl that thins as it drifts away.',
+      colors: ['#87441f', '#693614', '#c18348', '#f0c392'], glow: 0, scale: 1.55,
+      params: { dropSize: 1.7, spread: 3.6, bloomSpeed: 0.6, threads: 1, splash: 0, water: 0, halo: 0 },
+      parts: { drop: { size: 0.68 }, ring: { off: true }, threads: { size: 1.5 } },
+    },
     waterRings: {
       about: 'A raindrop sends four circular ripples spreading across still water.',
       colors: ['#91e7fa', '#299bc7', '#1978ac', '#efffff'], glow: 0,
       params: { dropSize: 0.5, spread: 3.2, bloomSpeed: 0.69, rings: 4, wobble: 0.07, feather: 0, threads: 0, splash: 4, water: 0, halo: 0 },
+    },
+    latchRing: {
+      about: 'A single dark ring spreads from the latch and thins as it fades.',
+      colors: ['#383344', '#0a0811', '#857b93', '#b7adbf'], glow: 0, scale: 0.85,
+      params: { dropSize: 0.7, spread: 3.1, bloomSpeed: 0.68, rings: 1, wobble: 0, feather: 0, threads: 0, splash: 0, water: 0, halo: 0 },
+      parts: { drop: { off: true }, ring: { off: false } },
     },
   },
   build(fx) {

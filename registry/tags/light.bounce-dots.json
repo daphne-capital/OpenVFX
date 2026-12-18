@@ -12,8 +12,8 @@
   "bare": "y",
   "cats": {
     "y": [
-      "light",
       "jump",
+      "light",
       "spawn"
     ],
     "c": [
@@ -21,9 +21,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:06.026Z",
-  "passes": 1,
-  "note": "Fans of glowing dots scatter over landing rings and a shadow.",
+  "at": "2026-12-18T02:56:20.511Z",
+  "passes": 2,
+  "note": "Glowing dots fan out above expanding landing ripples and shadow.",
   "flags": [
     "moving-matter:character"
   ],

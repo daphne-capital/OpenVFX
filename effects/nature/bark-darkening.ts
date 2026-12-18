@@ -186,6 +186,15 @@ export default defineEffect({
       parts: { trunk: { off: true } },
       params: { width: 0.74, edgeNoise: 0.22, patchiness: 0.82, flakes: 18 },
     },
+    scratchGrey: {
+      about: 'Grey streaks follow narrow scratches in warm wood and spread across the grain.',
+      colors: ['#bf9978', '#b6b9bc', '#484b50'],
+      params: { width: 0.8, ridges: 10.5, darkness: 0.85, creepTime: 1.68, edgeNoise: 0.32, patchiness: 0.34, flakes: 0 },
+      parts: {
+        stain: { colors: ['#d8dbde', '#b8bcc0', '#cdd1d4'], brightness: 1.16 },
+        fissures: { colors: ['#292c30', '#484d52', '#7e8388'] },
+      },
+    },
     beamShine: {
       about: 'Slender timber beam with a warm glossy shine along the wood grain as dark soot creeps over the surface.',
       colors: ['#c99357', '#2b1c12', '#6e472b'],

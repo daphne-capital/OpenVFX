@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/amber-strand-darkening.ts": "49fb9db2aa34d8f267fca8b577273164f854de238fb86bb6cd22ab16257ecad5",
+    "effects/nature/amber-strand-darkening.ts": "333643c93cc1a8c821a96e05ab6c166afeabc395b3f18c5e152f489064352ee8",
     "shapes/amber-strand-darkening.ts": "48ff9fc04ae724994fd3c8eead12ccdda84a3818fbdf57ec81a5bd9ba79e88b1"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 7,
@@ -37,12 +37,14 @@
       "blight",
       "char",
       "moss",
+      "rootGlow",
       "bare"
     ],
     "variantReach": {
       "blight": 1.796,
       "char": 1.796,
       "moss": 1.475,
+      "rootGlow": 1.796,
       "bare": 1.796
     },
     "closest": {

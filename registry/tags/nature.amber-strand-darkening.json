@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.amber-strand-darkening",
   "src": {
-    "effects/nature/amber-strand-darkening.ts": "49fb9db2aa34d8f267fca8b577273164f854de238fb86bb6cd22ab16257ecad5"
+    "effects/nature/amber-strand-darkening.ts": "333643c93cc1a8c821a96e05ab6c166afeabc395b3f18c5e152f489064352ee8"
   },
   "kind": "creep",
   "kind2": null,
@@ -127,6 +127,17 @@
         ],
         "l": [
           "terrain decal decay"
+        ]
+      },
+      "rootGlow": {
+        "e": [
+          "faint glow along underground roots",
+          "dim green root glow",
+          "glowing roots in soil"
+        ],
+        "c": [
+          "light fading along rootlets",
+          "luminous veins in earth"
         ]
       }
     },

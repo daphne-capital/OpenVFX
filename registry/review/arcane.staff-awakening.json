@@ -1,0 +1,15 @@
+{
+  "id": "arcane.staff-awakening",
+  "author": "astra-build-3216",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/arcane/staff-awakening.ts": "19ef276a9941b84f9fbf03bd832896c46cf66d888e960c2134ee0dbed4260698",
+    "shapes/waking-staff.ts": "1fa8f43d1edf070406e80dd18064c646d03c17e2c4731af58d053d37ebe06abe"
+  },
+  "sheet": "a34e078f89444f583b1854e5f06019c5e81dc103c5baede68dd6f47415a72485",
+  "at": "2026-12-18T03:11:22.920Z",
+  "history": []
+}

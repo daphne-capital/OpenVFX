@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/beetles.ts": "8a3bd9b2f9cbfc40c746d960cb1b124cd3ea72fa44a9fb65dd5d48a7ef7f3087",
+    "effects/nature/beetles.ts": "bdb62e0504d1415f76b63366132dcfbab84db0a9e35e8029803bb2d53f3e3c00",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/nature-beetles.ts": "64fde3888bfa3eed49b51ea9b4def3e761cb76a7cc5e8f3c3705bfaa1a020740"
   },
-  "core": "a2781fb3",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 30,
@@ -40,13 +40,15 @@
       "scarab",
       "ember",
       "clickBeetle",
-      "quietShell"
+      "quietShell",
+      "twilightRim"
     ],
     "variantReach": {
       "scarab": 2.053,
       "ember": 2.053,
       "clickBeetle": 1.729,
-      "quietShell": 2.417
+      "quietShell": 2.417,
+      "twilightRim": 1.852
     },
     "closest": {
       "id": "ui.clipboard-paste-flutter",

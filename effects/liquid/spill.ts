@@ -343,6 +343,14 @@ export default defineEffect({
       speed: 0.85,
       params: { lobes: 8, fingers: 0.74, spread: 1.75, hold: 1.05, pour: 1.45 },
     },
+    darkSeep: {
+      about: 'Dark liquid seeps across a stone floor and settles into an uneven pool with a faint silver sheen.',
+      colors: ['#373840', '#19191f', '#6b7180'],
+      glow: 0,
+      speed: 0.78,
+      params: { size: 1.65, spread: 1.8, hold: 1.05, lobes: 5, fingers: 0.43, pour: 0, sheen: 0.42, droplets: 0 },
+      parts: { light: { off: true }, sheen: { brightness: 0.68 } },
+    },
     dryingTide: {
       about: 'A shallow blue-green tide puddle settles and dries with a pale salt rim around its uneven edge.',
       colors: ['#579493', '#285965', '#fff5d9'],

@@ -1,0 +1,14 @@
+{
+  "id": "trail.dimming-energy",
+  "author": "astra-build-3180",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/trail/dimming-energy.ts": "41e94cf059b4bb88194bffbbbda6bc716e8a8a831e1a083a27756e5c37129487"
+  },
+  "sheet": "fa3b53b3d1d9c7b973a691cf9bd6746c78f8157ddb59dc11095df524f0fa245f",
+  "at": "2026-12-18T02:52:02.892Z",
+  "history": []
+}

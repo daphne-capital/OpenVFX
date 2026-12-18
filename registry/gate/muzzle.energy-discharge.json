@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/muzzle/energy-discharge.ts": "b4ab751b5ad154d121bf259a266cf6f2c0e1282b2759c6bd187de0faac167ee0",
+    "effects/muzzle/energy-discharge.ts": "cadb63ec03a283eab58afba13898d76e9c932d07d5800df4dd263f1cac66ed32",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/energy-muzzle.ts": "44f96a6669fea9d8b4bda8cbbb0c43d475fdac55e30f0bdef3c37d350e9ea745"
   },
-  "core": "a2781fb3",
+  "core": "6c72e12c8",
   "warned": [
     "no-kind"
   ],
@@ -43,6 +43,7 @@
       "plasma",
       "railgun",
       "ion",
+      "shrinkingLaserDot",
       "overheat"
     ],
     "variantReach": {
@@ -50,6 +51,7 @@
       "plasma": 1.816,
       "railgun": 3.825,
       "ion": 1.066,
+      "shrinkingLaserDot": 1.831,
       "overheat": 3.588
     },
     "closest": {

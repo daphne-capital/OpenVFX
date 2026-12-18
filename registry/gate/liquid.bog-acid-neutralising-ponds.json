@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/liquid/bog-acid-neutralising-ponds.ts": "96aac7718bedfc0c314856602998d65260159333488297fad1042dbb389b2f77",
+    "effects/liquid/bog-acid-neutralising-ponds.ts": "544c4742fa38d1540120677f85a1ac6d947067336c773832deda9a9c7c5ad6c9",
     "shapes/liquid-bog-acid-neutralising-ponds.ts": "7356b7c7682439ff11204dd98e0f7ddb659c3cf1de74ad5bede9d778d2adb318"
   },
   "core": "6c72e12c8",
@@ -42,7 +42,9 @@
       "trickleDose",
       "foamCrown",
       "clearStream",
-      "greenWaterClears"
+      "greenWaterClears",
+      "clearIntoDark",
+      "liquidMetalBasin"
     ],
     "variantReach": {
       "ochreLime": 3.016,
@@ -51,7 +53,9 @@
       "trickleDose": 1.267,
       "foamCrown": 1.833,
       "clearStream": 2.828,
-      "greenWaterClears": 2.705
+      "greenWaterClears": 2.705,
+      "clearIntoDark": 2.66,
+      "liquidMetalBasin": 2.006
     },
     "closest": {
       "id": "earth.marble-block-chisel-reveal",

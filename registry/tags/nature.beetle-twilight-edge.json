@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.beetle-twilight-edge",
   "src": {
-    "effects/nature/beetle-twilight-edge.ts": "e032af8cf1b60d9550956dffce86d4b60c8a750463122fc70cfe7f09f244d312"
+    "effects/nature/beetle-twilight-edge.ts": "b62c22c0133c2ae73516e2f438822e8ee14adec1c3b69516fdf889fcf9fa41c8"
   },
   "kind": "rim",
   "kind2": null,
@@ -125,6 +125,17 @@
           "hushed purple bug outline",
           "slim rose carapace highlight",
           "quiet twilight insect contour"
+        ]
+      },
+      "capEdgeShimmer": {
+        "e": [
+          "light shimmer along cap edge",
+          "cap brim glint",
+          "golden hat rim highlight"
+        ],
+        "c": [
+          "curved edge gleam",
+          "visor reflection"
         ]
       }
     },

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.rainbow-wire-shadow",
+  "src": {
+    "effects/light/rainbow-wire-shadow.ts": "6d7432bcc642dd65dc465904727f60f6b720eb2d5483a23d0089f042823bf89c"
+  },
+  "kind": "shadow",
+  "kind2": "lightcast",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "shadow"
+    ],
+    "c": [
+      "weather"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:56:20.101Z",
+  "passes": 1,
+  "note": "Only the wire's shadow crosses the opening spectrum and fringe.",
+  "flags": []
+}

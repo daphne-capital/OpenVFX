@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "smoke.timber-pool",
+  "src": {
+    "effects/smoke/timber-pool.ts": "301b2e836b3dcaa5bcbc2ce4e8b2c4821a7ce7c9cafdeba8a82118ab8fcc5a51"
+  },
+  "kind": "fog",
+  "kind2": "vapour",
+  "objects": [
+    "boards"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": [
+      "fire"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:56:20.138Z",
+  "passes": 1,
+  "note": "Low soot banks spread in eddies and shed wisps.",
+  "flags": []
+}

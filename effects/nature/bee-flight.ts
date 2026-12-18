@@ -296,7 +296,7 @@ export default defineEffect({
   title: 'Bee flight trail',
   category: 'nature',
   kind: 'trail',
-  objects: ['beeBody', 'beeWings'],
+  objects: ['beeWings', 'beeBody'],
   use: 'A stylized bee flying along a looping path with a fading curved trail and drifting pollen: play it over a meadow, flower or character, or set objects: false to attach the fading trail to your own bee sprite.',
   find: {
     en: [
@@ -353,6 +353,15 @@ export default defineEffect({
       about: 'A luminous cyan-and-violet sprite bee with huge gossamer wings, a long silk ribbon and starry pollen.',
       colors: ['#5cf2ff', '#6c3bff', '#ffe0ff'],
       params: { beeSize: 0.94, wingSpan: 1.44, trailLength: 0.86, trailWidth: 0.28, dashes: 0, pollen: 40 },
+    },
+    pathGlint: {
+      about: 'A white glint sweeps along a figure eight, leaving a fading blue streak and scattered sparks.',
+      colors: ['#299dff', '#4832b9', '#96faff', '#ffffff'],
+      speed: 0.8,
+      scale: 1.25,
+      glow: 1.45,
+      params: { beeSize: 0.6, flightSpan: 1.62, flightHeight: 0.9, trailLength: 0.9, trailWidth: 0.4, dashes: 0, pollen: 24, bob: 0 },
+      parts: { beeBody: { off: true }, beeWings: { off: true }, pollen: { size: 0.68 } },
     },
   },
   build(fx) {

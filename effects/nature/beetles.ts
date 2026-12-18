@@ -322,7 +322,7 @@ export default defineEffect({
   title: 'Beetle Wing Covers',
   category: 'nature',
   kind: 'peel',
-  objects: [],
+  objects: ['slit', 'covers'],
   use: 'Hard beetle wing covers part along a central seam as the abdomen presses down, lifting pale edges to reveal the dark slit and folded inner wings.',
   find: {
     en: [
@@ -419,6 +419,17 @@ export default defineEffect({
       colors: ['#6bbf8a', '#2e5c4a', '#d4f5b8', '#f5ffeb'],
       speed: 0.78,
       params: { openSpeed: 0.6, liftAngle: 0.45, shellSize: 1.35, glints: 0, grit: 0 },
+    },
+    twilightRim: {
+      about: 'Blue twilight catches the edges of a dark indigo beetle shell as its wing covers ease apart.',
+      colors: ['#372962', '#161d43', '#69baff', '#e3cbff'],
+      speed: 0.8,
+      glow: 0.55,
+      params: {
+        shellSize: 1.5, shellWidth: 0.53, seamGap: 0.12, openSpeed: 0.65,
+        liftAngle: 1.25, wingReveal: 0.15, glints: 0, grit: 0,
+      },
+      parts: { pressure: { off: true } },
     },
   },
   source: 'beetles/seam-parting-gap',

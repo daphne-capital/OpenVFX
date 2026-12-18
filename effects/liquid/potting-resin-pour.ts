@@ -341,6 +341,15 @@ export default defineEffect({
       params: { cupRadius: 1.45, stirSpeed: 0.68, swirlBands: 2, streakFade: 0.72, tintDepth: 0.85, gloss: 0.3, stickLength: 0.88, bubbles: 0 },
       parts: { cup: { off: true }, glaze: { off: true } },
     },
+    layeredPaintWash: {
+      about: 'Translucent rose and blue paint washes curl over one another and blend into lavender.',
+      colors: ['#73b4df', '#ac84cb', '#ef82ae', '#dab5dd'],
+      speed: 0.68,
+      glow: 0,
+      intensity: 0.52,
+      params: { cupRadius: 1.75, stirSpeed: 0.62, swirlBands: 2, streakFade: 1.13, tintDepth: 0.56, gloss: 0.3, bubbles: 0 },
+      parts: { cup: { off: true }, stick: { off: true }, streaks: { size: 2.5 }, glaze: { off: true }, light: { off: true } },
+    },
   },
   build(fx) {
     make(fx, false);

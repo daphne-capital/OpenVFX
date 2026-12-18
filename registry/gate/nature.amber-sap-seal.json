@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/amber-sap-seal.ts": "dd0646dc4f8e1885c9d70c9ba8ce3840b75f9ff0a03ba8c4b6bc88a575db80a4",
+    "effects/nature/amber-sap-seal.ts": "da1e8f602e8964b55726ac35067541be15fe3b0aea0436e0e29562c9ed6f9955",
     "shapes/amber-sap-seal.ts": "ab5d044e0cd46cd869f834fd8a7bc9b516846ff14a65927d1a3c0da8d931cdff"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -32,11 +32,13 @@
     "variants": [
       "honey",
       "frost",
+      "paleBead",
       "graft"
     ],
     "variantReach": {
       "honey": 1.734,
       "frost": 1.734,
+      "paleBead": 1.734,
       "graft": 1.309
     },
     "closest": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.bird-swoop-sparkles",
   "src": {
-    "effects/nature/bird-swoop-sparkles.ts": "803e5bab77e69475cce835bda6cf0c99bbd9f76f7f6ba275a1c2b9040ee918a7"
+    "effects/nature/bird-swoop-sparkles.ts": "9d18ac01ed95b6ba9a8532e18ff657e24c026886cfd1b56351f8627971a571bc"
   },
   "kind": "trail",
   "kind2": "glints",
@@ -20,13 +20,11 @@
       "celebration"
     ]
   },
-  "by": "text:text-gemini-2.5-flash",
+  "by": "migrate:astra-build-3223",
   "at": "2026-12-17T01:30:06.702Z",
   "passes": 2,
   "note": "wake ribbon, star glimmers and dust motes remain",
-  "flags": [
-    "moving-matter:bird"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -85,6 +83,17 @@
         "c": [
           "wide magical dust cloud",
           "soft violet flight"
+        ]
+      },
+      "reddeningStarTrail": {
+        "e": [
+          "star trail turning red",
+          "gold to red star trail",
+          "red stardust arc"
+        ],
+        "c": [
+          "sparkling curved wake",
+          "four point star streak"
         ]
       }
     },

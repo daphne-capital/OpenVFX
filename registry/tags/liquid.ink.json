@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.ink",
   "src": {
-    "effects/liquid/ink.ts": "bf7e83e1a368ba0bdeb315207a8190482d8ec2f4f201e0acbe576ab0d6995676"
+    "effects/liquid/ink.ts": "65e84cfbc0d59dbe9ffc6e469fb3effb40979389235c5fa35e0db2cdfd39a22f"
   },
   "kind": "rings",
   "kind2": "vapour",
@@ -153,6 +153,27 @@
         "c": [
           "rain on still water",
           "drop in a puddle"
+        ]
+      },
+      "brownStream": {
+        "e": [
+          "brown dye curling in stream",
+          "brown ink drifting downstream",
+          "brown dye filament"
+        ],
+        "c": [
+          "sepia ink curl",
+          "dye trail in current"
+        ]
+      },
+      "latchRing": {
+        "e": [
+          "spreading dark ring from latch",
+          "expanding black ring",
+          "dark ripple from lock"
+        ],
+        "c": [
+          "shadow spreading from door latch"
         ]
       }
     },

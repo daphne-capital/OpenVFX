@@ -22,5 +22,88 @@
   "at": "2026-12-18T02:36:36.592Z",
   "passes": 1,
   "note": "Pulsing laser spot, bright rim and scattered light remain intact.",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "laser pointer dot",
+        "aiming reticle spot",
+        "bright sight point",
+        "glowing target dot",
+        "pinpoint laser on wall",
+        "pulsing light target"
+      ],
+      "c": [
+        "round laser mark",
+        "focused beam endpoint",
+        "colored aiming light",
+        "small luminous bullseye",
+        "laser speckle halo",
+        "spotlight pinpoint",
+        "target marker glow",
+        "steady aim indicator",
+        "bright dot on surface",
+        "soft laser bloom"
+      ],
+      "l": [
+        "sniper aim",
+        "robot pointer",
+        "security laser",
+        "targeting interface",
+        "destination marker",
+        "precision tool"
+      ]
+    },
+    "zh": {
+      "e": [
+        "激光瞄准点",
+        "明亮激光光斑"
+      ],
+      "c": [
+        "红色瞄准点",
+        "绿色指示光"
+      ]
+    },
+    "variants": {
+      "white": {
+        "e": [
+          "cool white laser point"
+        ],
+        "c": [
+          "fine edged white dot",
+          "steady pale aim"
+        ]
+      },
+      "redSight": {
+        "e": [
+          "tight red sight dot"
+        ],
+        "c": [
+          "precise red pointer",
+          "low spill targeting spot"
+        ]
+      },
+      "greenPointer": {
+        "e": [
+          "grainy green pointer reflection"
+        ],
+        "c": [
+          "broad green laser glow",
+          "green spot on rough surface"
+        ]
+      },
+      "beacon": {
+        "e": [
+          "large pulsing beacon spot"
+        ],
+        "c": [
+          "slow destination marker",
+          "expanding signal dot"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T02:56:21.898Z",
+    "src": "54e90d7e13bb2defc8b9a04cffa3d27026d62c0ffccbe859f1b8ec3b65e98407"
+  }
 }

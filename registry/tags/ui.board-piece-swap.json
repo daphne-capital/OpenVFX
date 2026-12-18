@@ -5,7 +5,7 @@
     "effects/ui/board-piece-swap.ts": "f68f121eeb23643899e1725698cf84e6bb4b8b69387c1b13b913b683524fdb2e"
   },
   "kind": "trail",
-  "kind2": null,
+  "kind2": "orbit",
   "objects": [
     "leftTile",
     "rightTile",
@@ -18,14 +18,12 @@
       "ui",
       "trail"
     ],
-    "c": [
-      "transition"
-    ]
+    "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:51.338Z",
-  "passes": 1,
-  "note": "Opposing arcs trace the exchange and sparks mark each landing.",
+  "at": "2026-12-18T03:27:32.345Z",
+  "passes": 2,
+  "note": "Opposing exchange arcs and little spark ticks remain.",
   "fixes": [
     "bare y -> c: little-left"
   ],

@@ -21,9 +21,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:07.689Z",
-  "passes": 1,
-  "note": "Engine glow leads curved twin contrails, a bright filament and drifting dust.",
+  "at": "2026-12-18T02:56:20.967Z",
+  "passes": 2,
+  "note": "Twin wing trails flank a luminous wake with drifting dust.",
   "flags": [
     "moving-matter:ship"
   ],

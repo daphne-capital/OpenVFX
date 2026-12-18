@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.hot-melt-glue-bead",
   "src": {
-    "effects/liquid/hot-melt-glue-bead.ts": "f639b84d6a10d975d93f851d0763cc8537b525134625fca946610f71dce22935"
+    "effects/liquid/hot-melt-glue-bead.ts": "768067fc72329af5beaed752e3da7ac08df1efd9a6f26cc74c9d55e00890b4af"
   },
   "kind": "liquid",
   "kind2": "drops",
@@ -150,6 +150,17 @@
         ],
         "c": [
           "candle wax slowly dripping"
+        ]
+      },
+      "amberBarkSwelling": {
+        "e": [
+          "amber drop swelling on bark",
+          "tree sap bead",
+          "swelling resin drop"
+        ],
+        "c": [
+          "pine sap on bark",
+          "glossy amber droplet"
         ]
       }
     },

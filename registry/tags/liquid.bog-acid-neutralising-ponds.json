@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.bog-acid-neutralising-ponds",
   "src": {
-    "effects/liquid/bog-acid-neutralising-ponds.ts": "96aac7718bedfc0c314856602998d65260159333488297fad1042dbb389b2f77"
+    "effects/liquid/bog-acid-neutralising-ponds.ts": "544c4742fa38d1540120677f85a1ac6d947067336c773832deda9a9c7c5ad6c9"
   },
   "kind": "liquid",
   "kind2": null,
@@ -148,6 +148,28 @@
         "c": [
           "pond water clearing",
           "silt settling beneath ripples"
+        ]
+      },
+      "liquidMetalBasin": {
+        "e": [
+          "liquid metal pooling in basin",
+          "quicksilver pool",
+          "liquid silver spreading"
+        ],
+        "c": [
+          "mercury puddle",
+          "rippling metal surface"
+        ]
+      },
+      "clearIntoDark": {
+        "e": [
+          "clear water mixing into dark",
+          "clear stream entering dark water",
+          "water swirling into dark pool"
+        ],
+        "c": [
+          "fresh water inflow",
+          "pale blue eddies"
         ]
       }
     },

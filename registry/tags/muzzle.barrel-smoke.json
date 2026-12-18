@@ -114,12 +114,15 @@
       "plasma": {
         "e": [
           "plasma barrel vent",
-          "energy weapon vapour"
+          "energy weapon vapour",
+          "curling shimmering plasma ribbon",
+          "curling plasma ribbon"
         ],
         "c": [
           "cyan violet smoke",
           "hot emitter curl",
-          "sci fi vent"
+          "sci fi vent",
+          "shimmering energy ribbon"
         ]
       },
       "windy": {

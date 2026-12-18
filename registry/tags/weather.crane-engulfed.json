@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "weather.crane-engulfed",
+  "src": {
+    "effects/weather/crane-engulfed.ts": "164b0d88233a3608005b06ab3da00b2f0ff422188702fdbe1bd1dac5a95d7011"
+  },
+  "kind": "fog",
+  "kind2": null,
+  "objects": [
+    "crane"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather",
+      "wind"
+    ],
+    "c": [
+      "smoke"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:56:19.902Z",
+  "passes": 1,
+  "note": "A dark squall bank advances with streaks of wind.",
+  "flags": []
+}
