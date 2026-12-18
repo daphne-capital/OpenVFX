@@ -4,13 +4,14 @@ For a colour sprite sheet give a `Picture` a `grid: { columns: 8, rows: 8 }`. Ce
 
 ## Cinematic particles
 
-Install `--theme cinematic` by name. The theme works without assets and does not join the `THEMES` list. Its `sheets` field maps `puff` to the puff bake and `flare` to the looping flame bake. To opt in to both, from a checkout with a current registry:
+The checkout includes ready-to-use **matter sheets** in `sheets/`. Unlike [recordings of a whole effect](SPRITE-SHEETS.md), these are data textures for individual particles. They keep the game's palette, lighting and live particle motion. Nothing is requested or installed by default.
+
+`cinematic` is opt-in and does not join `THEMES`. Its `sheets` field maps `puff` to `puff` and `flare` to `flame`. From a checkout with a current registry, preview the pair, install just those two in a game, or independently re-bake and compare the entire set without overwriting it:
 
 ```sh
-node tools/simbake.mjs puff
-node tools/simbake.mjs flame
-node tools/vfx.mjs add explosion.blast --theme cinematic --sheet .work/simbake/puff.json --sheet .work/simbake/flame.json --to ../game
-node tools/render.mjs explosion.blast --theme cinematic --hdr 1 --sheets .work/simbake
+node tools/render.mjs explosion.blast --theme cinematic --hdr 1 --sheets sheets
+node tools/vfx.mjs add explosion.blast --theme cinematic --sheet puff --sheet flame --to ../game
+node tools/simbake.mjs --verify
 ```
 
 Serve the installed `vfx/sheets/` folder unchanged. Load once, not per frame:
@@ -28,9 +29,34 @@ host.vfx.play('explosion.blast', { shapes, colors: ['#67efbd', '#173484', '#b0c7
 
 For every play, put `styles: { '*': { shapes } }` on the host instead. That style also applies to plays in other themes; a play can replace a picture with a mark, e.g. `shapes: { puff: 'smoke' }`. Missing or invalid assets leave their marks intact. Omit the loader entirely for no requests. The preview command is stricter: `--sheets` requires all named files and enables point lights; omit it to compare the plain marks. `hdr: 0` overrides cinematic’s canvas default of 1.
 
+## Shipped matter sheets
+
+| Name | Motion | Frames | Playback | PNG + JSON (bytes) |
+| --- | --- | ---: | --- | ---: |
+| `puff` | Light smoke spreading sideways | 36 | burst | 233,464 |
+| `rolling-smoke` | Dense, rolling smoke cloud | 20 | burst | 214,393 |
+| `plume` | Billowing smoke column | 24 | loop | 344,944 |
+| `fireball` | Hot blast cooling to smoke | 20 | burst | 235,616 |
+| `flame` | Rising flame tongues | 24 | loop | 338,756 |
+| `ember` | Compact flickering flare | 32 | loop | 190,253 |
+| `dust` | Low, fast dust burst | 32 | burst | 181,656 |
+| `steam` | Drifting steam ribbon | 24 | loop | 258,755 |
+| `energy` | Twisting hot wisp | 24 | loop | 157,077 |
+| `wisp` | Thin smoke trail that disperses | 36 | burst | 221,628 |
+| `crown` | Splash curtain breaking into drops | 36 | burst | 234,840 |
+| `droplets` | Ballistic water spray | 36 | burst | 132,020 |
+| `dust-ring` | Ground-hugging dust front | 32 | burst | 247,152 |
+| `shock` | Expanding pressure wave | 32 | burst | 175,852 |
+
+The 14 pairs total 3,166,406 bytes. Each uses 128 × 128 cells, a compromise between minification at 64 px and interpolation at 256 px. Dense volumes use fewer frames to stay below 400,000 bytes per pair. The whole-set cap is 6,000,000 bytes. The PNG is straight RGBA8: coverage, temperature, overhead light and a second copy of coverage for alpha. Water uses the temperature ramp for highlights; supply a water palette. Bursts have transparent endpoints. The volume loops blend a simulated continuation into the start and exclude the repeated endpoint.
+
+The published registry lists the optional pairs and their hashes in `index.json` under `sheets`; both languages use `files/sheets/` at the registry root. They are not in the prebuilt scripts. To request just one mapping, install that name and pass e.g. `{ ...cinematic, sheets: { puff: 'rolling-smoke' } }` to `loadThemeSheets`. To keep a blast hot when its fire and smoke both use `puff`, install `fireball` and use the part override below: a cool puff sheet on every particle darkens the blast.
+
 ## Bake and install
 
-From a checkout, bake one of `fireball`, `plume`, `puff`, `flame`, `wisp`. The default `.work/simbake/` is ignored by Git. No sheets ship by default.
+`node tools/simbake.mjs --ship --preview` replaces the shipped pairs and writes a dark/light contact strip for each to `.preview/sheets/`. Use `--verify --preview` instead for pictures without replacing the originals. Both commands run one headless software bake at a time. For byte comparisons use the same Node, Chromium and SwiftShader versions; changing the floating-point renderer or PNG compressor can change bytes.
+
+For a custom bake, choose any name in the table. The default `.work/simbake/` is ignored by Git.
 
 ```sh
 node tools/simbake.mjs fireball
