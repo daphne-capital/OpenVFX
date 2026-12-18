@@ -126,6 +126,11 @@ export async function publish(out, { js = false } = {}) {
     writeAtomic(join(target, 'files', source), readFileSync(join(ROOT, source)));
     count += 1;
   }
+  // Optional non-code pairs stay outside the JS mirror and prebuilt bundles.
+  for (const { path } of built.index.sheets) {
+    writeAtomic(join(target, 'files', path), readFileSync(join(ROOT, path)));
+    count += 1;
+  }
   writeAtomic(join(target, 'vfx.mjs'), readFileSync(join(ROOT, 'tools', 'vfx.mjs')));
   count += 1;
   // The keyword index (k/v1/) from the records just written, the judged links and any compiled candidates.
