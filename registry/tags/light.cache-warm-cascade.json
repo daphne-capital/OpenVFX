@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.cache-warm-cascade",
   "src": {
-    "effects/light/cache-warm-cascade.ts": "449b417e326bfca39d016b447ecc6135f2987148f397f2d031d6667d4f9c71e2"
+    "effects/light/cache-warm-cascade.ts": "7bfe46c5cfa6db2a631d69cf9ea8202df50c3a72d7a412d8b940236a0fa6365e"
   },
   "kind": "lamprow",
   "kind2": null,
@@ -171,6 +171,17 @@
         "c": [
           "blue white scan line",
           "upward sweep across steel panels"
+        ]
+      },
+      "warmWallPulse": {
+        "e": [
+          "warm light pulses on wall",
+          "amber wall pulse",
+          "light climbs tiled wall"
+        ],
+        "c": [
+          "rising golden glow",
+          "wall illumination"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.dojo-mirror-wall-reflections",
   "src": {
-    "effects/light/dojo-mirror-wall-reflections.ts": "db30e103d765754341b22834a7cbbc967ec2a8d2a41a5b6c918ec22c6388bc02"
+    "effects/light/dojo-mirror-wall-reflections.ts": "45c2b6993a4dd7f845f0b418d15e2c3fc5f3d08cf699a2ec02fc80c6d23f34db"
   },
   "kind": "reflect",
   "kind2": null,
@@ -187,6 +187,17 @@
         "c": [
           "moving glass reflection",
           "violet wall glow"
+        ]
+      },
+      "eveningWallTint": {
+        "e": [
+          "warm evening tint across wall",
+          "sunset wash on wall",
+          "amber wall light"
+        ],
+        "c": [
+          "golden hour interior",
+          "dusk on glass panels"
         ]
       }
     },

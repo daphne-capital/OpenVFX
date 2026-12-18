@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/cache-warm-cascade.ts": "449b417e326bfca39d016b447ecc6135f2987148f397f2d031d6667d4f9c71e2",
+    "effects/light/cache-warm-cascade.ts": "7bfe46c5cfa6db2a631d69cf9ea8202df50c3a72d7a412d8b940236a0fa6365e",
     "shapes/light-cache-warm-cascade.ts": "69c9e1574e26583596bb2c407af5886777fb75dfc85d3dd161ddb51f4f6e1742"
   },
   "core": "6c72e12c8",
@@ -43,6 +43,7 @@
       "peachHorizon",
       "mosaicWall",
       "scoreboardFlash",
+      "warmWallPulse",
       "steelWallScan"
     ],
     "variantReach": {
@@ -54,6 +55,7 @@
       "peachHorizon": 2.442,
       "mosaicWall": 2.442,
       "scoreboardFlash": 2.5,
+      "warmWallPulse": 1.86,
       "steelWallScan": 1.86
     },
     "closest": {

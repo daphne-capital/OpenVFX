@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/halation-red-glow.ts": "22bd7153685ecbb82d591852f82692dbc285249142651e7d5e477be6d78de1da",
+    "effects/light/halation-red-glow.ts": "06a48984fce421bf4e259fa9029c918cec2ecb38966026ba5332efb94bebc198",
     "shapes/light-halation-red-glow.ts": "866cbb722c700247e0302305abcca4b08ba88f96e291e850bd7b46eb01f945a3"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 19,
@@ -39,7 +39,8 @@
       "sodiumVapor",
       "nakedFilament",
       "amberDial",
-      "warmGoldHalo"
+      "warmGoldHalo",
+      "paperGlow"
     ],
     "variantReach": {
       "cinestillCoral": 1.995,
@@ -48,7 +49,8 @@
       "sodiumVapor": 2.1,
       "nakedFilament": 1.627,
       "amberDial": 1.109,
-      "warmGoldHalo": 1.837
+      "warmGoldHalo": 1.837,
+      "paperGlow": 1.575
     },
     "closest": {
       "id": "earth.jewelry",

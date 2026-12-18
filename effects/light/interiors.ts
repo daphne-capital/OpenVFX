@@ -93,6 +93,13 @@ export default defineEffect({
       params: { sillHeight: 0.35, walkSpeed: 0.74, edgeSoftness: 0.38, size: 1.12, bars: 0.25, lean: 0.9, dimming: 0.9, dust: 0 },
       parts: { dust: { off: true }, sun: { off: true } },
     },
+    warmWindowFade: {
+      about: 'Four panes of amber sunlight fade as they climb the wall.',
+      colors: ['#ffae4c', '#d55b22', '#ff8538', '#ffe5ab'],
+      speed: 0.75,
+      params: { sillHeight: 0.55, walkSpeed: 0.6, edgeSoftness: 0.45, size: 1.32, bars: 0.14, lean: 0.18, dimming: 1, dust: 0 },
+      parts: { halo: { brightness: 0.45 }, dust: { off: true }, sun: { off: true } },
+    },
   },
   build(fx) {
     const { sillHeight: sill, walkSpeed, edgeSoftness: edge, size, bars, lean, dimming } = fx.p;

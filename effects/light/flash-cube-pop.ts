@@ -381,6 +381,15 @@ export default defineEffect({
       about: 'A compact toy pocket-camera cube: nimble small scale, tight pop ring and no flying sparks.',
       params: { cubeSize: 0.9, bloomReach: 0.65, sparkCount: 0, dustCount: 8 },
     },
+    steelPivot: {
+      about: 'A steel swivel joint flashes before and after a quarter turn.',
+      colors: ['#74869a', '#202c39', '#d6e5ee', '#f5fcff'],
+      params: { turnSpeed: 0.95, faceTint: 0.05, shadowDepth: 0.9, cubeSize: 1.7, rimHold: 0.2, bloomReach: 0.55, sparkCount: 5, dustCount: 0 },
+      parts: {
+        mount: { colors: ['#b5c4cf', '#48586a', '#e8f4ff', '#ffffff'] },
+        popBloom: { off: true },
+      },
+    },
     slowRatchet: {
       about: 'A deliberate slow-motion mechanical ratchet turn with an oversized cube and abundant backlit room dust.',
       speed: 0.75,

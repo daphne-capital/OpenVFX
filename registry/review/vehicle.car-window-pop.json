@@ -1,0 +1,15 @@
+{
+  "id": "vehicle.car-window-pop",
+  "author": "astra-build-2757",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/vehicle/car-window-pop.ts": "415673b04475c61ca4b300ae0a9f35ea39eb041d67073eaad432f422c324d73d",
+    "shapes/side-window.ts": "6269185f5cf19a083095ca145c5f69223e4590e246839cd52c0b538fcd49a796"
+  },
+  "sheet": "5a10d78bbeeb8ab425a5ec9aa037e35ff2fa4d2ee5dc42e2177871cc421f622e",
+  "at": "2026-12-18T00:21:56.619Z",
+  "history": []
+}

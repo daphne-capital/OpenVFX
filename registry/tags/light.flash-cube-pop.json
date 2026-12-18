@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.flash-cube-pop",
   "src": {
-    "effects/light/flash-cube-pop.ts": "8fc756ca57f27a5371b958427bcf7b9d1f95706dbe09f3fac23001ac6f58a420"
+    "effects/light/flash-cube-pop.ts": "7a5dc9b5b37a07bf2ab5e3df3654eb6461da0d265f9752ef06130f70a80a50c6"
   },
   "kind": "glow",
   "kind2": null,
@@ -142,6 +142,17 @@
         "c": [
           "exposure timer indicator",
           "red countdown lamp"
+        ]
+      },
+      "steelPivot": {
+        "e": [
+          "metal joint rotating light flash",
+          "steel swivel joint flash",
+          "rotating metal pivot"
+        ],
+        "c": [
+          "mechanical quarter turn",
+          "ratchet lock flash"
         ]
       }
     },

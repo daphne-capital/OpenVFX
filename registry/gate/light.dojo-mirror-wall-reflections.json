@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/dojo-mirror-wall-reflections.ts": "db30e103d765754341b22834a7cbbc967ec2a8d2a41a5b6c918ec22c6388bc02",
+    "effects/light/dojo-mirror-wall-reflections.ts": "45c2b6993a4dd7f845f0b418d15e2c3fc5f3d08cf699a2ec02fc80c6d23f34db",
     "shapes/light-dojo-mirror-wall-reflections.ts": "725a12b81dfe8d569ac49ea2e862b6c3cce3724dd80aaeb38efcbc5ac3fa370d"
   },
   "core": "6c72e12c8",
@@ -44,6 +44,7 @@
       "rainyLampGlow",
       "dimGlassReflection",
       "driftingWallLight",
+      "eveningWallTint",
       "crystalFlash"
     ],
     "variantReach": {
@@ -55,6 +56,7 @@
       "rainyLampGlow": 2.08,
       "dimGlassReflection": 1.872,
       "driftingWallLight": 2.288,
+      "eveningWallTint": 2.704,
       "crystalFlash": 2.288
     },
     "closest": {

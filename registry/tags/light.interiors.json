@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.interiors",
   "src": {
-    "effects/light/interiors.ts": "0f828cb560d9a709c0cf6f526b64b4973278e1b9394543da9858d555648f3fbe"
+    "effects/light/interiors.ts": "e34a3ea4cdd6a4964526b1bb3a288a1daa781a92bd8e1e64dc57f9d1228d3cb2"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -178,6 +178,17 @@
         "c": [
           "orange motion smear",
           "warm light trail"
+        ]
+      },
+      "warmWindowFade": {
+        "e": [
+          "warm window light fading",
+          "amber window glow dimming",
+          "fading sunlight through panes"
+        ],
+        "c": [
+          "evening light on wall",
+          "last sunlight in room"
         ]
       }
     },

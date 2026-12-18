@@ -1,0 +1,15 @@
+{
+  "id": "light.candlelit-pleats",
+  "author": "astra-build-2738",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/candlelit-pleats.ts": "e41aa230998a69fb254b8bf75845ea0a374d5c2e74f433df087e9f689e905c4e",
+    "shapes/candlelit-pleats.ts": "f50103554a32d51f85bf4e071cae6c06fc936765326c239baea137c223fd6720"
+  },
+  "sheet": "6c5e6d7227758349950128ccca87b2395bc33e24baddb6a4fb04ad410894f52b",
+  "at": "2026-12-18T00:17:11.910Z",
+  "history": []
+}

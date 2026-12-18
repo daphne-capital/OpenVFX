@@ -376,6 +376,20 @@ export default defineEffect({
       },
       parts: { tallowFlames: { off: true }, cascadeWave: { off: true }, horizonGlints: { off: true } },
     },
+    warmWallPulse: {
+      about: 'A pulse of honey-colored light rises up a tiled wall and fades.',
+      colors: ['#eb883d', '#522b21', '#a4552e', '#ffe3a5'],
+      speed: 1.2,
+      glow: 1.8,
+      params: {
+        shelfRows: 6, tilesPerRow: 4, rowGap: 1.2, wallWidth: 3.2,
+        frontGlowSpeed: 0.91, tileWarmth: 1.3, motes: 0, sparks: 0,
+      },
+      parts: {
+        tallowFlames: { off: true }, horizonGlints: { off: true },
+        cascadeWave: { colors: ['#ffad44', '#ffebbb'], size: 2.6 },
+      },
+    },
     steelWallScan: {
       about: 'A blue-white band of light climbs a wall of steel panels.',
       colors: ['#93a6b8', '#495969', '#546b81', '#f6ffff'],

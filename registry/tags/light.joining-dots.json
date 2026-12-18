@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.joining-dots",
   "src": {
-    "effects/light/joining-dots.ts": "42544635e9cc5976a1328e85fd80646ea6658d3cd7b47c51149557d4290e8bde"
+    "effects/light/joining-dots.ts": "64ebddaab9154bfa9ff6c112266dc627d038629523c4626070282dc47255fe7e"
   },
   "kind": "trace",
   "kind2": null,
@@ -117,6 +117,16 @@
         "c": [
           "sewn line of glowing dots",
           "paper craft glowing dots"
+        ]
+      },
+      "beadRewind": {
+        "e": [
+          "scattered beads rewinding",
+          "beads returning to string",
+          "beads threading themselves"
+        ],
+        "c": [
+          "necklace coming back together"
         ]
       }
     },

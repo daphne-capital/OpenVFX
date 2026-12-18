@@ -227,6 +227,8 @@ export default defineEffect({
   id: 'light.frustum-culling-fade',
   title: 'Frustum culling fade',
   category: 'light',
+  kind: 'lamprow',
+  objects: ['lanterns', 'cord'],
   use: 'A hanging row of paper lanterns dims and softens across a left frame-edge fade band as the camera slides. Play for viewport culling feedback, window-edge lighting or atmospheric border fades; drive pan live with handle.set("slide", n).',
   find: {
     en: ['frustum culling', 'edge fade', 'paper lanterns', 'frame border', 'viewport fade', 'window glow', 'camera slide', 'lantern row'],
@@ -265,6 +267,17 @@ export default defineEffect({
       about: 'A broad dreamy violet-mint frustum veil swallowing wide-sliding lanterns across a soft mist band.',
       colors: ['#5ef2c8', '#5b3cc4', '#ff7ae5'],
       params: { fadeWidth: 2.2, edgeSoftness: 2, cameraSlide: 1.3, lanternGlow: 1.45 },
+    },
+    morningFog: {
+      about: 'Warm paper lanterns hang from a sagging cord and soften into pale blue morning fog.',
+      colors: ['#ffcd97', '#91afbe', '#fff2db'],
+      speed: 0.45,
+      params: { edgeSoftness: 2.2, fadeWidth: 2.4, lanternGlow: 1.25, cameraSlide: 0.32, rowSpan: 1.65, motes: 0 },
+      parts: {
+        frameEdge: { off: true },
+        lanternGlow: { size: 1.08, colors: ['#a1c8da', '#7896ac', '#dcecf1'] },
+        cord: { colors: ['#6d8998', '#718995', '#8ba1ae'] },
+      },
     },
     minimalEdge: {
       about: 'Three quiet lanterns sliding calmly past a clean edge with no drifting motes.',

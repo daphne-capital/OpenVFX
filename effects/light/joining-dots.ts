@@ -100,6 +100,12 @@ export default defineEffect({
       colors: ['#ff4785', '#24d8ff', '#ffe042', '#b4ff66'], glow: 1.3,
       params: { count: 12, length: 4.8, radius: 0.19, spread: 1.9, width: 0.08, joinTime: 0.17, halo: 4.8 },
     },
+    beadRewind: {
+      about: 'Scattered turquoise and coral beads rewind onto a fine thread from left to right.',
+      colors: ['#12bdb5', '#243060', '#fb584d', '#c3b4a8'], glow: 0.18,
+      params: { count: 8, length: 3.8, radius: 0.21, spread: 1.9, width: 0.075, joinTime: 0.47, halo: 2.2 },
+      parts: { radiance: { off: true } },
+    },
     stitchDots: {
       about: 'A neat row of warm glowing stitch dots linked by a fine luminous thread.',
       colors: ['#d97706', '#f59e0b', '#fb7185', '#fff7ed'], glow: 0.85,

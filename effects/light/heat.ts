@@ -111,6 +111,8 @@ export default defineEffect({
   id: 'light.heat',
   title: 'Wax well',
   category: 'light',
+  kind: 'glow',
+  objects: ['wall', 'pool'],
   use: 'A candle burns low in a well of its own wax: a small flame sunk below the rim, light pulsing through the thin wall, a bright crescent circling the pool. Play it on a candle, a lantern or a shrine, and stop it when the flame is snuffed.',
   find: {
     en: ['candle', 'wax well', 'burning candle', 'candle flame', 'melted wax', 'wax pool', 'shrine candle', 'low flame', 'candlelight'],
@@ -157,6 +159,16 @@ export default defineEffect({
     lantern: {
       about: 'A wide, thick-rimmed holder with a big steady flame and a broad warm halo, for a lamp that lights a room.',
       params: { radius: 1.4, wallThickness: 1.6, flameSize: 1.15, wickDepth: 0.5, flicker: 0.4, pulses: 1, halo: 1.8 }, pitch: 0.85,
+    },
+    amberTin: {
+      about: 'A golden swirl turns through melted amber wax in a thin silver tin.',
+      colors: ['#9e4105', '#c0cbd5', '#d87b0a', '#ffc958'], speed: 0.72, glow: 0.15,
+      params: { radius: 1.15, poolWidth: 0.95, wallThickness: 0.65, waxOpacity: 1, pulses: 0, laps: 1, halo: 0, embers: 0 },
+      parts: {
+        wall: { colors: ['#a6b5c3', '#c0cbd5', '#ecf4ff', '#ffffff'] },
+        crescent: { size: 0.78, colors: ['#d17912', '#f4a830', '#ffb22b', '#ffe797'] },
+        flame: { off: true }, light: { off: true },
+      },
     },
   },
   build(fx) {

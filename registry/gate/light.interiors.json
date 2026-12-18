@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/interiors.ts": "0f828cb560d9a709c0cf6f526b64b4973278e1b9394543da9858d555648f3fbe",
+    "effects/light/interiors.ts": "e34a3ea4cdd6a4964526b1bb3a288a1daa781a92bd8e1e64dc57f9d1228d3cb2",
     "shapes/light-interiors.ts": "8990f8aafdb1563c47dd25efd94f483a5e71a48abc837b04a6b9de2e63ed3c2c"
   },
   "core": "6c72e12c8",
@@ -38,7 +38,8 @@
       "morningCreep",
       "gateSunbeam",
       "warmSlide",
-      "floorShadow"
+      "floorShadow",
+      "warmWindowFade"
     ],
     "variantReach": {
       "dawn": 3.933,
@@ -48,7 +49,8 @@
       "morningCreep": 4.566,
       "gateSunbeam": 4.814,
       "warmSlide": 4.42,
-      "floorShadow": 5.212
+      "floorShadow": 5.212,
+      "warmWindowFade": 3.802
     },
     "closest": {
       "id": "trail.bubbles",

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.victory-platform",
+  "search": {
+    "variants": {
+      "platform": {
+        "e": [
+          "platform",
+          "round landing platform"
+        ],
+        "c": [
+          "low circular stage"
+        ]
+      }
+    }
+  }
+}

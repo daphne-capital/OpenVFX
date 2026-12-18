@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/flash-cube-pop.ts": "8fc756ca57f27a5371b958427bcf7b9d1f95706dbe09f3fac23001ac6f58a420",
+    "effects/light/flash-cube-pop.ts": "7a5dc9b5b37a07bf2ab5e3df3654eb6461da0d265f9752ef06130f70a80a50c6",
     "shapes/light-flash-cube-pop.ts": "1fb110edc841797d000159756828a8c4b7ee6ad6f10a82d8f0c74830adbab149"
   },
   "core": "6c72e12c8",
@@ -41,6 +41,7 @@
       "darkroomSafe",
       "darkroomTimer",
       "pocketMini",
+      "steelPivot",
       "slowRatchet"
     ],
     "variantReach": {
@@ -49,6 +50,7 @@
       "darkroomSafe": 1.96,
       "darkroomTimer": 1.232,
       "pocketMini": 1.153,
+      "steelPivot": 1.822,
       "slowRatchet": 2.45
     },
     "closest": {

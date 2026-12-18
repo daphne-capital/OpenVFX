@@ -316,6 +316,19 @@ export default defineEffect({
         mirrorPanels: { brightness: 1.65, saturation: 1.5 },
       },
     },
+    eveningWallTint: {
+      about: 'Soft peach and amber evening light spreads across a panelled wall.',
+      colors: ['#ff832f', '#cf4920', '#ffb658'],
+      speed: 0.42,
+      glow: 0.65,
+      params: { wallWidth: 2.6, lampCount: 3, panelTilt: 0.18, glassHaze: 0.35, dustRate: 0 },
+      parts: {
+        paperLamps: { off: true },
+        reflectedLamps: { off: true },
+        floorSheen: { off: true },
+        mirrorPanels: { brightness: 1.15 },
+      },
+    },
     crystalFlash: {
       about: 'A diagonal flash sweeps across violet crystal panels dotted with icy glints.',
       colors: ['#9745ff', '#341094', '#16faff'],

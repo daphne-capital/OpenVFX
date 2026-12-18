@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.heat",
   "src": {
-    "effects/light/heat.ts": "35702453ab31946d6a6811e01541e970b26bf860812ab86706a530e8613177be"
+    "effects/light/heat.ts": "b2a740e16de9a4e16e6b575ae13f2fc485ac233fbd7405d9d1e9745e3ad5f92a"
   },
   "kind": "glow",
   "kind2": "flame",
@@ -132,6 +132,17 @@
           "thick rimmed large candle",
           "bright indoor lamp flame",
           "generous warm light pool"
+        ]
+      },
+      "amberTin": {
+        "e": [
+          "amber wax swirling in tin",
+          "swirling melted wax",
+          "liquid wax in metal tin"
+        ],
+        "c": [
+          "golden wax pool",
+          "wax melt warmer"
         ]
       }
     },

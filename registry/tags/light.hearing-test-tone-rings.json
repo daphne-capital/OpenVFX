@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.hearing-test-tone-rings",
   "src": {
-    "effects/light/hearing-test-tone-rings.ts": "fe42cd93cfa9d922e35f7b474d4075b1675165bd5c296e020faa704e3a03a7b8"
+    "effects/light/hearing-test-tone-rings.ts": "5009ba6e08deaf1c5db3fa114d3322bffbbdc71e4392dc5c507f8cde4ad8c19d"
   },
   "kind": "rings",
   "kind2": "lamprow",
@@ -119,6 +119,17 @@
           "tall monumental acoustic climb",
           "expansive concert hall ripples",
           "broad dramatic chime staircase"
+        ]
+      },
+      "glassRipple": {
+        "e": [
+          "light ring spreading across glass",
+          "expanding ring on glass",
+          "glass surface light ripple"
+        ],
+        "c": [
+          "blue halo on glass plates",
+          "silver light spreading outward"
         ]
       }
     },
