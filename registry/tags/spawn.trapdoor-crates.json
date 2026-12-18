@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "spawn.trapdoor-crates",
+  "src": {
+    "effects/spawn/trapdoor-crates.ts": "42e5f7071a42fbcc88be8fe947e5572d2e45bdd0b1a05ad8f57d26e75798dbda"
+  },
+  "kind": "debris",
+  "kind2": "spray",
+  "objects": [
+    "hatch"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "spawn"
+    ],
+    "c": [
+      "reward",
+      "destruction"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:17.756Z",
+  "passes": 1,
+  "note": "Tumbling crates fan out alongside jets and flying splinters.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

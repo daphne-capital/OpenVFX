@@ -2,27 +2,28 @@
   "v": 1,
   "id": "nature.leaf-dew-lenses",
   "src": {
-    "effects/nature/leaf-dew-lenses.ts": "6765ed600b7d11fa94af0f261663449b8fc60519a431596d232a20fdfdf2e592"
+    "effects/nature/leaf-dew-lenses.ts": "760318e9a0f7f3f18cc2683975a263a09b2f50d3711b49b4d180a11aead01066"
   },
-  "kind": "shimmer",
-  "kind2": "glints",
+  "kind": "drops",
+  "kind2": "shimmer",
   "objects": [
     "leaf"
   ],
   "bare": "y",
   "cats": {
     "y": [
+      "water",
       "nature",
-      "water"
+      "light"
     ],
     "c": [
-      "light"
+      "pickup"
     ]
   },
-  "by": "text:text-gemini-2.5-flash-lite",
-  "at": "2026-12-17T05:56:16.173Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:11.359Z",
   "passes": 1,
-  "note": "dew lenses and star glints remain",
+  "note": "Swelling dew lenses catch individual star glints.",
   "flags": [],
   "search": {
     "en": {

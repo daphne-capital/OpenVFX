@@ -2,10 +2,10 @@
   "v": 1,
   "id": "fire.frostfire-trunk",
   "src": {
-    "effects/fire/frostfire-trunk.ts": "4a9fa1a9440bfaaaac6e3e63489c691c63e3c902029507cb38a930d6dce04f33"
+    "effects/fire/frostfire-trunk.ts": "013d46c9da04a5009ce4d876b3e6b2a9f3222a284859ef4c8dce2f7b198df653"
   },
   "kind": "flame",
-  "kind2": null,
+  "kind2": "creep",
   "objects": [
     "trunk"
   ],
@@ -21,9 +21,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:09.298Z",
+  "at": "2026-12-18T09:34:13.537Z",
   "passes": 1,
-  "note": "Flickering cold flames climb and fork, shedding sparks.",
+  "note": "Forking tongues of cold fire climb with flying embers.",
   "flags": [],
   "search": {
     "en": {

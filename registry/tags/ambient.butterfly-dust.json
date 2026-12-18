@@ -2,27 +2,28 @@
   "v": 1,
   "id": "ambient.butterfly-dust",
   "src": {
-    "effects/ambient/butterfly-dust.ts": "82bf282f590a018f6773f761680cb45d9b445c1ac5222650d83d3210735f997c"
+    "effects/ambient/butterfly-dust.ts": "9fcf041508830f3dbaf3d8311ac235c9c0e32bbd6aa469b1bff1695a6a3b8c8d"
   },
   "kind": "motes",
-  "kind2": "figure",
+  "kind2": "glints",
   "objects": [
     "butterfly"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "nature"
+      "nature",
+      "light"
     ],
     "c": [
       "arcane",
-      "light"
+      "trail"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T06:28:11.403Z",
-  "passes": 2,
-  "note": "Two fans of powder, scales and glints fall without the insect.",
+  "at": "2026-12-18T09:34:16.622Z",
+  "passes": 1,
+  "note": "Two fans of amber powder and sparkling scales drift down.",
   "flags": [
     "moving-matter:butterfly"
   ],

@@ -2,13 +2,12 @@
   "v": 1,
   "id": "nature.moss-swarm",
   "src": {
-    "effects/nature/moss-swarm.ts": "40ebf6a460e7caccecf9a0b9518791e8e97f566c6c468899afea47bb963c3e90"
+    "effects/nature/moss-swarm.ts": "3097ee1844448ec8232163bd0d5d482f025f15d64dc35c4a3060a1ef2b8abe21"
   },
   "kind": "flock",
   "kind2": "strips",
   "objects": [
-    "bough",
-    "moss"
+    "bough"
   ],
   "bare": "y",
   "cats": {
@@ -16,16 +15,14 @@
       "nature"
     ],
     "c": [
-      "ambient"
+      "wind"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T03:27:32.533Z",
-  "passes": 2,
-  "note": "The darting gnat swarm remains without the branch and moss.",
-  "flags": [
-    "moving-matter:moss"
-  ],
+  "at": "2026-12-18T09:34:12.118Z",
+  "passes": 1,
+  "note": "Gnats dart among bending and shaking strands of moss.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

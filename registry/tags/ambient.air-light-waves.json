@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.air-light-waves",
   "src": {
-    "effects/ambient/air-light-waves.ts": "dd38d92dde363f0abc7f1c82d7e1a0a499bb3b15ad865c6b783023633b119af4"
+    "effects/ambient/air-light-waves.ts": "71913c828681d5682775b6798976aee5ab4d63f049340728e844b5ca43cf1590"
   },
   "kind": "shimmer",
   "kind2": null,
@@ -16,13 +16,13 @@
       "light"
     ],
     "c": [
-      "ambient"
+      "weather"
     ]
   },
-  "by": "text:gemini-4-hydrogen-low",
-  "at": "2026-12-17T12:02:12.468Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:16.812Z",
   "passes": 1,
-  "note": "air lens, reflections and light crests remain",
+  "note": "Refracting air ripples carry bright crests and reflected streaks.",
   "flags": [],
   "search": {
     "en": {

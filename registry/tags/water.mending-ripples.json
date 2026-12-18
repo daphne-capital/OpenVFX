@@ -2,25 +2,25 @@
   "v": 1,
   "id": "water.mending-ripples",
   "src": {
-    "effects/water/mending-ripples.ts": "70d1c6ae17e5f1cbfa6391d9c8335b6e5ea69d0266964cc7a8b48b226d4d2154"
+    "effects/water/mending-ripples.ts": "f92e995676c5d1f909299690c0134c065d928948a6313d8423dd595b6aa5876e"
   },
-  "kind": "rings",
-  "kind2": "pathpulse",
+  "kind": "pathpulse",
+  "kind2": "rings",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "water",
-      "heal"
+      "heal",
+      "water"
     ],
     "c": [
-      "liquid"
+      "buff"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:09.914Z",
+  "at": "2026-12-18T09:34:06.484Z",
   "passes": 1,
-  "note": "A moving bead closes the cut as ripple crests subside.",
+  "note": "A moving bead seals a scratch and leaves settling ripples.",
   "flags": [],
   "search": {
     "en": {

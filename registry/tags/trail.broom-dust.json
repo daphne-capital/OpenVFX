@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.broom-dust",
   "src": {
-    "effects/trail/broom-dust.ts": "42724e7b1b2acf269274abbda7bb6c02845421aa9addd2fb749a5bed63cf8713"
+    "effects/trail/broom-dust.ts": "e00262bcd985c761937056196c2afa24cc83461e199cb6dc3f351908bc0dbf0d"
   },
   "kind": "vapour",
   "kind2": "motes",
@@ -21,9 +21,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T03:27:32.793Z",
-  "passes": 2,
-  "note": "A low powder wake drifts with scattered grit.",
+  "at": "2026-12-18T09:34:08.781Z",
+  "passes": 1,
+  "note": "Low powder clouds and loose grit drift behind the sweep.",
   "flags": [
     "moving-matter:broom"
   ],

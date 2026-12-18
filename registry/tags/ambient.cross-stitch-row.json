@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.cross-stitch-row",
   "src": {
-    "effects/ambient/cross-stitch-row.ts": "d89dc14304b589daa93ff2d0b7735039c0c49aa8646871204bc662896a3a2f1a"
+    "effects/ambient/cross-stitch-row.ts": "3825325d636cc787030b3962f742f465a0fddfabec47a7c86d80bf20aade6092"
   },
   "kind": "trace",
   "kind2": null,
@@ -13,13 +13,14 @@
       "ui"
     ],
     "c": [
-      "signature"
+      "signature",
+      "text"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T05:31:58.718Z",
+  "at": "2026-12-18T09:34:17.436Z",
   "passes": 1,
-  "note": "Thread crosses appear stitch by stitch through paired eyelets.",
+  "note": "Thread crosses form sequentially between paired stitch holes.",
   "flags": [],
   "search": {
     "en": {

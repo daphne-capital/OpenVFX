@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.boat-rocking-rising-water",
   "src": {
-    "effects/water/boat-rocking-rising-water.ts": "cf98a282f58af6ce67656b223b3db5b29ac6e074a7e6ddd7a8c638653fccf8dc"
+    "effects/water/boat-rocking-rising-water.ts": "27b3658b8e2ab6d8f0864e3738b7c6de256345740b4fa7024bd519bd3d035b91"
   },
   "kind": "liquid",
   "kind2": "jolt",
@@ -13,17 +13,16 @@
   "cats": {
     "y": [
       "water",
-      "liquid"
+      "vehicle"
     ],
     "c": [
-      "vehicle",
-      "ambient"
+      "weather"
     ]
   },
-  "by": "text:text-gemini-2.5-flash",
-  "at": "2026-12-17T00:44:37.395Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:06.722Z",
   "passes": 1,
-  "note": "rising water swell, waterline and ripples remain",
+  "note": "The rising tide still carries a rippling waterline.",
   "flags": [],
   "search": {
     "en": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.woven-stripes",
   "src": {
-    "effects/light/woven-stripes.ts": "b789c2a49dcdfd291f5cf45f57b814e92c1e38fd7e9b41d133a6277938bfb3ce"
+    "effects/light/woven-stripes.ts": "26a535aca7a78bafd7483b1043d897ea929e0f10071c3a3ee4614850aee74912"
   },
   "kind": "growth",
   "kind2": "trace",
@@ -16,13 +16,13 @@
       "light"
     ],
     "c": [
-      "spawn"
+      "ui"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:50.252Z",
+  "at": "2026-12-18T09:34:01.236Z",
   "passes": 1,
-  "note": "Split: shuttle is the tool; interlaced threads build the striped swatch.",
+  "note": "Split: shuttle is a tool; warp and stripes form the weave.",
   "flags": [],
   "search": {
     "en": {

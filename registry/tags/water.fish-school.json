@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.fish-school",
   "src": {
-    "effects/water/fish-school.ts": "f3b361fe2e6d8bb80ae879a31fa2d3d09a1012fa89f0f37a63a895c9873e241c"
+    "effects/water/fish-school.ts": "02127bc1cfbfe239a61218c71238d1d45a62f1346a707d0a890510c40ae49da0"
   },
   "kind": "flock",
   "kind2": null,
@@ -16,9 +16,9 @@
     "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:53.068Z",
+  "at": "2026-12-18T09:34:06.844Z",
   "passes": 1,
-  "note": "All three ranks form the banking, shimmering shoal itself.",
+  "note": "The fish form the flock itself, banking and flashing together.",
   "flags": [],
   "search": {
     "en": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "lightning.floor-flash",
   "src": {
-    "effects/lightning/floor-flash.ts": "e6211bd934fe2c85ce6197f77593c101708856296c6ee4d4cf132c8dd9fb6b19"
+    "effects/lightning/floor-flash.ts": "e164244ee9f16c46f680eff40cf54309492f4bdbaaa2b487f498427b3f4b1baa"
   },
   "kind": "branch",
   "kind2": "reflect",
@@ -20,9 +20,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:52.302Z",
+  "at": "2026-12-18T09:34:02.084Z",
   "passes": 1,
-  "note": "Forked lightning flashes with a ground reflection.",
+  "note": "Flash, branching bolt and reflected streaks remain without tiles.",
   "flags": [],
   "search": {
     "en": {

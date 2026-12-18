@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "cosmic.meteor-breakup",
+  "src": {
+    "effects/cosmic/meteor-breakup.ts": "1cf96a598d48729eea54c239ee816067e7ac0ff907d999b6c0bb8c5abfa8e1ca"
+  },
+  "kind": "debris",
+  "kind2": "trail",
+  "objects": [
+    "meteor"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "cosmic",
+      "projectile",
+      "destruction"
+    ],
+    "c": [
+      "fire",
+      "explosion"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:10.244Z",
+  "passes": 1,
+  "note": "Split: intact meteor is the source; fragments fan into fiery trails.",
+  "flags": [
+    "split-shape:meteor:bolide-crust#bolideCrust",
+    "moving-matter:meteor"
+  ]
+}

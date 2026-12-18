@@ -2,10 +2,10 @@
   "v": 1,
   "id": "light.shard-panel-ricochet",
   "src": {
-    "effects/light/shard-panel-ricochet.ts": "b21d70eeadfe93c7ef207fa727924bcad4ac68cc777e595c3abb7b6eba88e73d"
+    "effects/light/shard-panel-ricochet.ts": "34b999a813d778931c4571558898876b6a40138ffcac603a493bd8e92bfa8795"
   },
   "kind": "trail",
-  "kind2": "glints",
+  "kind2": "spray",
   "objects": [
     "panels"
   ],
@@ -14,16 +14,17 @@
     "y": [
       "projectile",
       "trail",
-      "light"
+      "impact"
     ],
     "c": [
-      "impact"
+      "light",
+      "beam"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:36:36.661Z",
-  "passes": 2,
-  "note": "Ricocheting splinter leaves a zigzag wake with flashes and chips.",
+  "at": "2026-12-18T09:34:18.534Z",
+  "passes": 1,
+  "note": "A crystal traces a zigzag wake with flashes and chips.",
   "flags": [
     "moving-matter:panels"
   ],

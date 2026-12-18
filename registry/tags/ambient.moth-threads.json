@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.moth-threads",
   "src": {
-    "effects/ambient/moth-threads.ts": "c8e1ee5d2035ba7e2f37258f52752cbcfe0635e6b2b1305991b5e4b9bb367be1"
+    "effects/ambient/moth-threads.ts": "18537a8970631b747442314e4fec26cf5939d572fc65290d6503ece78ae08147"
   },
   "kind": "trail",
   "kind2": "flock",
@@ -12,8 +12,8 @@
   "bare": "y",
   "cats": {
     "y": [
-      "nature",
       "trail",
+      "nature",
       "light"
     ],
     "c": [
@@ -21,9 +21,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:36:37.239Z",
-  "passes": 2,
-  "note": "Split: moths are creatures; falling petals and rising silk trails remain.",
+  "at": "2026-12-18T09:34:16.304Z",
+  "passes": 1,
+  "note": "Split: moths are winged figures; petals tumble from rising silk trails.",
   "flags": [
     "split-shape:moths:silk-moth#silkMoth",
     "moving-matter:moths"

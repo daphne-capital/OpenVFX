@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.swinging-spoon-arc",
   "src": {
-    "effects/light/swinging-spoon-arc.ts": "eef1ed761cb5ca8f6a75501dd57a01b5192ab6d6b4f2086ed98a3987f05875d6"
+    "effects/light/swinging-spoon-arc.ts": "02b46a005511189b8072208af5f1182b117c79a81c51b43b4449feea7c3a4bfb"
   },
   "kind": "trail",
   "kind2": "glints",
@@ -20,9 +20,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:36:36.909Z",
-  "passes": 2,
-  "note": "Outgoing and returning arcs retain their bright filaments and glints.",
+  "at": "2026-12-18T09:34:18.038Z",
+  "passes": 1,
+  "note": "Overlapping arcing streaks and sparkling flecks trace the return swing.",
   "flags": [
     "moving-matter:pendulum"
   ],

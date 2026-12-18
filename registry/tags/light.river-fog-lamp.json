@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.river-fog-lamp",
   "src": {
-    "effects/light/river-fog-lamp.ts": "8dd5434cc634a8d78a240e89be3fbccffce3e363d3b15b09b37166e4127095f5"
+    "effects/light/river-fog-lamp.ts": "b538cc1d10bc6b4abd7323487c2ffccd4ea1c3b026aac3fbf53e698174667ba2"
   },
   "kind": "lightcast",
   "kind2": "fog",
@@ -12,19 +12,19 @@
   "bare": "y",
   "cats": {
     "y": [
-      "light",
       "beam",
-      "water"
+      "water",
+      "light"
     ],
     "c": [
-      "weather",
-      "vehicle"
+      "vehicle",
+      "weather"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:06.004Z",
+  "at": "2026-12-18T09:34:18.669Z",
   "passes": 1,
-  "note": "A sweeping beam parts river mist above glinting ripples.",
+  "note": "A sweeping beam parts mist above rippling water.",
   "flags": [],
   "search": {
     "en": {

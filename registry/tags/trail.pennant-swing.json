@@ -5,7 +5,7 @@
     "effects/trail/pennant-swing.ts": "e06cd28ee84fb7ae07dfdb5f5cdf4132f33bb58cb87d65e495fce8345c07681f"
   },
   "kind": "trail",
-  "kind2": "strips",
+  "kind2": "orbit",
   "objects": [
     "staff",
     "pennant"
@@ -21,9 +21,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T09:07:38.551Z",
-  "passes": 1,
-  "note": "Circular filaments and sparks follow the swinging tip path.",
+  "at": "2026-12-18T09:34:19.026Z",
+  "passes": 2,
+  "note": "A circular wake sweeps outward with fine filaments and sparks.",
   "flags": [
     "moving-matter:staff",
     "moving-matter:pennant"

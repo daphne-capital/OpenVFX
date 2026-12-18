@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.woodworm-trails",
   "src": {
-    "effects/nature/woodworm-trails.ts": "4c7ebb5c6d2458b3cf32c1e64db60e035ccf3a07b07d5af8978e858a915f582f"
+    "effects/nature/woodworm-trails.ts": "a2264407a5755933f24017092b9261bc10552dd16bc3a96c96e7f168458ab85f"
   },
   "kind": "trace",
   "kind2": "figure",
@@ -21,9 +21,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:47.014Z",
+  "at": "2026-12-18T09:34:12.532Z",
   "passes": 1,
-  "note": "Winding tunnel lines advance without timber or grubs.",
+  "note": "Winding tunnel marks advance without timber or grubs.",
   "flags": [],
   "search": {
     "en": {

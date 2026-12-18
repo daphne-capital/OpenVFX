@@ -2,7 +2,7 @@
   "v": 1,
   "id": "screen.breathing-dark-scope-border",
   "src": {
-    "effects/screen/breathing-dark-scope-border.ts": "929f80a165647d37380f87ffc0665b74857cbf0bdc1765457f4cedaec198fc5d"
+    "effects/screen/breathing-dark-scope-border.ts": "1de85ab17903d932972ca348444d56c35b27d34006a0a15a20249057eb755c81"
   },
   "kind": "hud",
   "kind2": "wash",
@@ -18,9 +18,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:52.973Z",
+  "at": "2026-12-18T09:34:13.235Z",
   "passes": 1,
-  "note": "A dark circular vignette breathes around the bezel and reticle.",
+  "note": "The vignette breathes around a graduated bezel and aiming reticle.",
   "flags": [],
   "search": {
     "en": {

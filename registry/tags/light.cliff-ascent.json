@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.cliff-ascent",
   "src": {
-    "effects/light/cliff-ascent.ts": "dcc9ea8c32605b643b75d3f55ab3d82c19620e0162712c1d06e0000d7255138d"
+    "effects/light/cliff-ascent.ts": "1df1a4a383903995cafb9c3c72d433903eb99b93cff2a7203de45e1975ca5f19"
   },
   "kind": "sweep",
   "kind2": null,
@@ -12,17 +12,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "light",
-      "earth"
+      "light"
     ],
     "c": [
+      "earth",
       "ui"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:47.766Z",
+  "at": "2026-12-18T09:34:02.218Z",
   "passes": 1,
-  "note": "Split: cliff is scenery; luminous bands and crests climb upward.",
+  "note": "Split: cliff is scenery; climbing bands and bright crests remain.",
   "flags": [],
   "search": {
     "en": {

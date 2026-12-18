@@ -2,10 +2,10 @@
   "v": 1,
   "id": "ambient.grass-herd",
   "src": {
-    "effects/ambient/grass-herd.ts": "ff5d1dd82b60a5750d4ea74ddb3178c7f0d5baf13bda2452ad65e9105bf0f722"
+    "effects/ambient/grass-herd.ts": "c1e423fabd0f78bab45ecef227cfcbf70f65d74d3813562a869f87a47c7ecefc"
   },
   "kind": "figure",
-  "kind2": "strips",
+  "kind2": null,
   "objects": [
     "sun",
     "reeds",
@@ -22,9 +22,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:09.731Z",
+  "at": "2026-12-18T09:34:16.267Z",
   "passes": 1,
-  "note": "Only drifting seeds remain; no silhouettes disappear into grass.",
+  "note": "Only drifting seeds remain without the giraffes or meadow.",
   "fixes": [
     "bare n -> c: little-left"
   ],

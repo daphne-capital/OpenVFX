@@ -2,10 +2,10 @@
   "v": 1,
   "id": "smoke.reflected-trails",
   "src": {
-    "effects/smoke/reflected-trails.ts": "000b5a7a1857f3c4972edc849a0423c362205f96214f1aa2bbb6f96946bdb277"
+    "effects/smoke/reflected-trails.ts": "526c4c4baec33085a6daeaac2dfac387dc4267b4933ab0c6fec1341a285e619a"
   },
-  "kind": "vapour",
-  "kind2": "reflect",
+  "kind": "reflect",
+  "kind2": "vapour",
   "objects": [],
   "bare": "y",
   "cats": {
@@ -18,9 +18,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:06.187Z",
+  "at": "2026-12-18T09:34:09.474Z",
   "passes": 1,
-  "note": "Curling smoke mirrors below skimming waterline highlights.",
+  "note": "Curling smoke mirrors below rippling waterline highlights.",
   "flags": [],
   "search": {
     "en": {

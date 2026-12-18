@@ -2,10 +2,10 @@
   "v": 1,
   "id": "reward.bronze-wreath-etching",
   "src": {
-    "effects/reward/bronze-wreath-etching.ts": "66a05deb3c432cac49264b3d500ce0f888f8266c12c5e9d7b3a285c64d66a49b"
+    "effects/reward/bronze-wreath-etching.ts": "56215e263913373c2f88d11ab51fd61feafaf31724c3d7dfb4d3804c6f190109"
   },
   "kind": "trace",
-  "kind2": null,
+  "kind2": "pathpulse",
   "objects": [],
   "bare": "y",
   "cats": {
@@ -14,14 +14,13 @@
       "celebration"
     ],
     "c": [
-      "ui",
-      "light"
+      "ui"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T07:55:30.001Z",
+  "at": "2026-12-18T09:34:12.757Z",
   "passes": 1,
-  "note": "The stems and leaves are engraved strokes, not a separate prop.",
+  "note": "Glowing tips etch stems and leaves into a laurel wreath.",
   "flags": [],
   "search": {
     "en": {

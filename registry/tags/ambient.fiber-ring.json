@@ -1,6 +1,32 @@
 {
   "v": 1,
   "id": "ambient.fiber-ring",
+  "src": {
+    "effects/ambient/fiber-ring.ts": "d31dd0d3623857103c42734845a04ab17152f7faf9a091061feb0458afeef360"
+  },
+  "kind": "cord",
+  "kind2": null,
+  "objects": [
+    "leftHand",
+    "rightHand"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:08.226Z",
+  "passes": 1,
+  "note": "Twisted cord coils into a loop and binds its ends.",
+  "flags": [
+    "moving-matter:leftHand",
+    "moving-matter:rightHand"
+  ],
   "search": {
     "en": {
       "e": [

@@ -2,10 +2,10 @@
   "v": 1,
   "id": "ambient.stalled-crowd-wave",
   "src": {
-    "effects/ambient/stalled-crowd-wave.ts": "7dd93f74542f442e4d147888edc4bcc6b5b0b65bfa1b9e43fcb70351631c8e71"
+    "effects/ambient/stalled-crowd-wave.ts": "6e7016c905c72e07a8c8d2db4e95dd81e351a6b90586e22f60b7167c2292dcb9"
   },
   "kind": "wave",
-  "kind2": "flock",
+  "kind2": null,
   "objects": [
     "backRow",
     "frontRow"
@@ -15,14 +15,12 @@
     "y": [
       "celebration"
     ],
-    "c": [
-      "light"
-    ]
+    "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:04.402Z",
+  "at": "2026-12-18T09:34:04.707Z",
   "passes": 1,
-  "note": "Split: rows depict spectators; cheers may preserve the travelling highlights.",
+  "note": "Split: rows depict spectators; unclear whether cheers alone convey stalled wave.",
   "flags": [],
   "search": {
     "en": {

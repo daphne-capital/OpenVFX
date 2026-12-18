@@ -2,28 +2,30 @@
   "v": 1,
   "id": "ambient.ancient-rome",
   "src": {
-    "effects/ambient/ancient-rome.ts": "b1f3b3bd94515fea0c48ca4e6ba6dff4b5ab47acd3a14b4351e0dc736f35a95c"
+    "effects/ambient/ancient-rome.ts": "99fa6f21495951c27a46717e2da2bca34b5a4c4989e96acc3d32c8e15deab99c"
   },
   "kind": "shadow",
-  "kind2": null,
+  "kind2": "reflect",
   "objects": [
-    "arches"
+    "arches",
+    "sun"
   ],
-  "bare": "c",
+  "bare": "y",
   "cats": {
     "y": [
-      "ambient"
+      "shadow",
+      "water",
+      "light"
     ],
     "c": []
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:17.259Z",
   "passes": 1,
-  "note": "shadow bands come only from the arches; glints and dust remain",
-  "fixes": [
-    "bare n -> c: plenty-left"
+  "note": "Split: arches are scenery; channel water carries sliding shadows and glints.",
+  "flags": [
+    "basic-shape:sun"
   ],
-  "flags": [],
   "search": {
     "en": {
       "e": [

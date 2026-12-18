@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.card-slide",
   "src": {
-    "effects/ambient/card-slide.ts": "7105a653f7f5e346705c4ecf5570423131793c5f59d8216f3509e639c636dbc9"
+    "effects/ambient/card-slide.ts": "a3ea7cd70b4ad1ffa36b61411b385d09c6d946de5ddf48c0eb559e51bd3fb4a2"
   },
   "kind": "trail",
   "kind2": null,
@@ -16,13 +16,14 @@
       "trail"
     ],
     "c": [
-      "ui"
+      "ui",
+      "dash"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:07.797Z",
+  "at": "2026-12-18T09:34:17.298Z",
   "passes": 1,
-  "note": "A lateral motion blur streak shortens as the slide stops.",
+  "note": "A horizontal motion blur streak shortens as it stops.",
   "flags": [],
   "search": {
     "en": {

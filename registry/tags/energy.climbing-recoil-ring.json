@@ -2,7 +2,7 @@
   "v": 1,
   "id": "energy.climbing-recoil-ring",
   "src": {
-    "effects/energy/climbing-recoil-ring.ts": "7f3a1764bc4231f636363ff56485c86fd98e137ebf4c5068dec0121c7a78fcd5"
+    "effects/energy/climbing-recoil-ring.ts": "ec7813179a47ac26a70e5bddb661b612ce9c770fd53374de82877e1627945735"
   },
   "kind": "rings",
   "kind2": null,
@@ -11,17 +11,17 @@
   "cats": {
     "y": [
       "energy",
-      "charge",
       "light"
     ],
     "c": [
+      "charge",
       "muzzle"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:09.451Z",
+  "at": "2026-12-18T09:34:13.813Z",
   "passes": 1,
-  "note": "A bright hoop contracts upward, trailing a delayed lower lip.",
+  "note": "A bright hoop kicks upward and contracts above its delayed wake.",
   "flags": [],
   "search": {
     "en": {

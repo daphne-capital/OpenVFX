@@ -2,13 +2,12 @@
   "v": 1,
   "id": "arcane.wall-runes",
   "src": {
-    "effects/arcane/wall-runes.ts": "dd2085495c7e3ffa65565f24907a709f284982d0f9b32181b3cc1809947ea6b9"
+    "effects/arcane/wall-runes.ts": "ef88b0c3519e9bd2baf14990129a9317932ea5bbff9013dfcab1779e2f868681"
   },
   "kind": "glyph",
   "kind2": "lamprow",
   "objects": [
-    "wall",
-    "inlays"
+    "wall"
   ],
   "bare": "y",
   "cats": {
@@ -17,13 +16,14 @@
       "light"
     ],
     "c": [
-      "text"
+      "text",
+      "ui"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:03.888Z",
+  "at": "2026-12-18T09:34:04.801Z",
   "passes": 1,
-  "note": "The row of runes still lights up in sequence.",
+  "note": "Runes and their guides illuminate in sequence.",
   "flags": [],
   "search": {
     "en": {

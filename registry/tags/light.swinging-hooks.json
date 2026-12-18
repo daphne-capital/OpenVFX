@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.swinging-hooks",
   "src": {
-    "effects/light/swinging-hooks.ts": "54137e82c99a34779be7827da9ad86a4b10279995ff0a11d1fbb605022df7744"
+    "effects/light/swinging-hooks.ts": "0d44ebc72a48c06a8331d61059d74ec7253cd7c31148187919d9ff364386ab1e"
   },
   "kind": "glints",
   "kind2": "jolt",
@@ -20,9 +20,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:49.970Z",
+  "at": "2026-12-18T09:34:18.411Z",
   "passes": 1,
-  "note": "Split: chains and hooks are hardware; swinging flashes remain.",
+  "note": "Split: chains and hooks are hardware; timed swing flashes remain.",
   "flags": [],
   "search": {
     "en": {

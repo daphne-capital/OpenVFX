@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.eclipse-projection",
   "src": {
-    "effects/ambient/eclipse-projection.ts": "c9d7ca4e47142dde92e8772385f640baa7eef3effc02b79b75726fff5d64c39c"
+    "effects/ambient/eclipse-projection.ts": "99928ba61e19631912d132945c6de99b6a14370c727ebb9b74025b37bc6ef8a3"
   },
   "kind": "lightcast",
   "kind2": "shadow",
@@ -12,16 +12,16 @@
     "y": [
       "light",
       "shadow",
-      "nature"
+      "cosmic"
     ],
     "c": [
-      "cosmic"
+      "nature"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:06.640Z",
+  "at": "2026-12-18T09:34:16.960Z",
   "passes": 1,
-  "note": "Projected crescents, penumbra and dappled sunlight remain on the ground.",
+  "note": "Projected crescents and soft penumbrae dapple the ground.",
   "flags": [],
   "search": {
     "en": {

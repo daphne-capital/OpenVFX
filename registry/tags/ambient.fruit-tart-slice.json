@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.fruit-tart-slice",
+  "src": {
+    "effects/ambient/fruit-tart-slice.ts": "42792e796560d1c373bef0e8dd2beb05f10bf6ea0d0b6cf8f3edc6a1aa556d9e"
+  },
+  "kind": "trace",
+  "kind2": "spray",
+  "objects": [
+    "tart",
+    "knife"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "slash"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:15.755Z",
+  "passes": 1,
+  "note": "A bright cutting stroke scatters pastry crumbs.",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": []
+}

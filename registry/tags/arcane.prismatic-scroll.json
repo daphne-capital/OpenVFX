@@ -2,27 +2,32 @@
   "v": 1,
   "id": "arcane.prismatic-scroll",
   "src": {
-    "effects/arcane/prismatic-scroll.ts": "5e457877efa5ed7c41fb0fbc147aba1aef60c8b6a3769facc78eef2d3edafcb5"
+    "effects/arcane/prismatic-scroll.ts": "ef09d49e3d117cdbbb1940dff49728672a43ed233d26fc57d0a6a81a0f61571a"
   },
   "kind": "peel",
   "kind2": "wash",
   "objects": [
+    "parchment",
     "rollers"
   ],
-  "bare": "y",
+  "bare": "c",
   "cats": {
     "y": [
       "arcane",
-      "ui"
+      "reward"
     ],
     "c": [
-      "reward"
+      "ui",
+      "text"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:50.974Z",
+  "at": "2026-12-18T09:34:03.963Z",
   "passes": 1,
-  "note": "Color-shifting parchment unfurls to reveal an inscription under circling lights.",
+  "note": "Inscription and circling lights remain but no sheet unfurls.",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
   "flags": [],
   "search": {
     "en": {

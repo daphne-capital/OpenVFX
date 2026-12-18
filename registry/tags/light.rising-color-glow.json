@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.rising-color-glow",
   "src": {
-    "effects/light/rising-color-glow.ts": "b5476c266076d72472bbcf894341502b4556710b61e968644d0e6292a4bf9704"
+    "effects/light/rising-color-glow.ts": "29d7ea189805a33d276f281c979d90185aa5a81a4d1a63ec52c02fbd5c86443d"
   },
   "kind": "glow",
   "kind2": "motes",
@@ -20,9 +20,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:05.690Z",
+  "at": "2026-12-18T09:34:18.595Z",
   "passes": 1,
-  "note": "Soft overlapping pools of light rise with fine dust.",
+  "note": "Soft colored pools rise at different rates with luminous dust.",
   "flags": [],
   "search": {
     "en": {

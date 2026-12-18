@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.metal-fog",
   "src": {
-    "effects/ambient/metal-fog.ts": "27e64afb45148514e6f6518b20744f63cd23322131270c62344008b444c45ff4"
+    "effects/ambient/metal-fog.ts": "05a34180dcd9897d63e5e547f05694234ddf111ffa01852f5ad139f89a062cd9"
   },
   "kind": "vapour",
   "kind2": "fog",
@@ -12,16 +12,18 @@
   "bare": "y",
   "cats": {
     "y": [
-      "smoke"
+      "smoke",
+      "ice"
     ],
     "c": [
-      "ice"
+      "water",
+      "tech"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:47.057Z",
+  "at": "2026-12-18T09:34:16.457Z",
   "passes": 1,
-  "note": "Pale condensation puffs and suspended filings lift together.",
+  "note": "Pale condensation lifts in soft puffs with scattered metal filings.",
   "flags": [],
   "search": {
     "en": {

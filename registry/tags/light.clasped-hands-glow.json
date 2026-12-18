@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.clasped-hands-glow",
   "src": {
-    "effects/light/clasped-hands-glow.ts": "1832e9c3230b9fa003b3bbc42b5c665a6cecfb100ac5801b65c22ddff3c48c07"
+    "effects/light/clasped-hands-glow.ts": "58ded528ced153139e2ceb2af0fd9cfb666a3947ccdd98358cbbee9b27f5ccbd"
   },
   "kind": "glow",
   "kind2": null,
@@ -21,9 +21,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:51.606Z",
+  "at": "2026-12-18T09:34:03.237Z",
   "passes": 1,
-  "note": "A bright centre pulses with a halo and rays.",
+  "note": "A pale heart of light pulses with rays and halo.",
   "flags": [],
   "search": {
     "en": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.alien-worlds",
   "src": {
-    "effects/ambient/alien-worlds.ts": "7ba8756d39f297534e41e9506be779eab7cd4b3b6264ad98f695f94c683f181c"
+    "effects/ambient/alien-worlds.ts": "c560bd797c9f1ae2510b9b93073e8fcd44e90e207aa7b54935ea358fe7cb1432"
   },
   "kind": "drops",
   "kind2": "fog",
@@ -12,16 +12,18 @@
   "bare": "y",
   "cats": {
     "y": [
-      "weather"
+      "weather",
+      "liquid",
+      "cosmic"
     ],
     "c": [
-      "ambient"
+      "light"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:16.900Z",
   "passes": 1,
-  "note": "falling drizzle and orange haze remain without the dunes",
+  "note": "Slanted drizzle falls through orange haze and shafts of light.",
   "flags": [],
   "search": {
     "en": {

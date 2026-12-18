@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "light.flying-gold-streak-flecks",
+  "src": {
+    "effects/light/flying-gold-streak-flecks.ts": "7acb4bab3402c55d22fe7b48052ec10d3bbb2171bec71e9f1ba3cfd07399dd52"
+  },
+  "kind": "spray",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "reward",
+      "pickup",
+      "trail"
+    ],
+    "c": [
+      "celebration",
+      "light"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:17.853Z",
+  "passes": 1,
+  "note": "Gold flecks shoot sideways with glints and pointed wakes.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

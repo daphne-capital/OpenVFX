@@ -2,27 +2,26 @@
   "v": 1,
   "id": "ambient.mist-fissure",
   "src": {
-    "effects/ambient/mist-fissure.ts": "0e62e0b12dd23f103f9a380d1b817c2acf2bf4652a7ae78d5458578247b911ff"
+    "effects/ambient/mist-fissure.ts": "b66d804498a424b8270a35c4e97cd6bdff4aacdb064e06344cecb1d6968e0fb7"
   },
   "kind": "vapour",
-  "kind2": "branch",
+  "kind2": "pathpulse",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "ambient",
       "smoke",
-      "earth"
+      "earth",
+      "light"
     ],
     "c": [
-      "arcane",
-      "light"
+      "arcane"
     ]
   },
-  "by": "text:gemini-2.5-flash",
-  "at": "2026-12-17T05:35:34.523Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:16.116Z",
   "passes": 1,
-  "note": "no objects; glowing crack, mist spiral and wisps",
+  "note": "Mist spirals above a bright pulse traveling along the fracture.",
   "flags": [],
   "search": {
     "en": {

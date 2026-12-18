@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.rising-rings",
   "src": {
-    "effects/smoke/rising-rings.ts": "7157fc3e04ed928be6120ff275422ba2f81225d47ad46b713037b2a708592618"
+    "effects/smoke/rising-rings.ts": "792050c5f2c7aacfa9c831dce26623f5e24b5f144859d5263c2df03c03d39851"
   },
   "kind": "rings",
   "kind2": "vapour",
@@ -17,9 +17,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:08.620Z",
+  "at": "2026-12-18T09:34:08.826Z",
   "passes": 1,
-  "note": "Smoke hoops rise, widen and shed curling veils of vapour.",
+  "note": "Smoke hoops ascend, widening and shedding curls of vapor.",
   "flags": [],
   "search": {
     "en": {

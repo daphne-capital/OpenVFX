@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.fog-web-threads",
   "src": {
-    "effects/ambient/fog-web-threads.ts": "a2ff9225122f010af62ee127b866e0f23eeb3f98c7f52a7fe00027717d71bca6"
+    "effects/ambient/fog-web-threads.ts": "c89a76c997c65c21adbcaab19645588b6e7b5e7170255e66ee7a11d8a8df4182"
   },
   "kind": "fog",
   "kind2": null,
@@ -20,9 +20,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:49.581Z",
+  "at": "2026-12-18T09:34:15.723Z",
   "passes": 1,
-  "note": "Mist banks part and thin around glistening dew and wisps.",
+  "note": "Fog banks part and thin around drifting wisps and dew glints.",
   "flags": [],
   "search": {
     "en": {

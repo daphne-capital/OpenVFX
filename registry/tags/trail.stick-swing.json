@@ -5,7 +5,7 @@
     "effects/trail/stick-swing.ts": "ff7450d90a88a649f213ed32aa199cce1ee32830ee55526ac3aeccf2d80df6ab"
   },
   "kind": "trail",
-  "kind2": "jolt",
+  "kind2": null,
   "objects": [
     "shaft",
     "grip",
@@ -22,9 +22,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T09:07:38.996Z",
-  "passes": 1,
-  "note": "A dashed arc sweeps downward behind the absent stick.",
+  "at": "2026-12-18T09:34:19.224Z",
+  "passes": 2,
+  "note": "A dashed arc traces the downward swing.",
   "flags": [
     "moving-matter:shaft",
     "moving-matter:grip",

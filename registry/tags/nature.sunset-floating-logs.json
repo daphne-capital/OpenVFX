@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.sunset-floating-logs",
   "src": {
-    "effects/nature/sunset-floating-logs.ts": "76cb339a20d0d92b9329b5aed517b6125cb5646b5b571f70f9eabb65edf4ad0f"
+    "effects/nature/sunset-floating-logs.ts": "1646989d2c234ca313743334f54b8e3eb710059c40ddfc4a2e6857f2db4d7679"
   },
   "kind": "reflect",
   "kind2": "rim",
@@ -13,17 +13,15 @@
   "cats": {
     "y": [
       "water",
-      "nature",
-      "light"
+      "light",
+      "nature"
     ],
-    "c": [
-      "ambient"
-    ]
+    "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T06:28:14.472Z",
+  "at": "2026-12-18T09:34:11.756Z",
   "passes": 1,
-  "note": "Split: only timber is solid; rim light, ripples and reflections remain.",
+  "note": "Split: timber is scenery; passes 1 and 2 add rimlight, ripples.",
   "flags": [],
   "search": {
     "en": {

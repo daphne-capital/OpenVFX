@@ -2,27 +2,27 @@
   "v": 1,
   "id": "light.warm-fur-rim",
   "src": {
-    "effects/light/warm-fur-rim.ts": "af65cbe06bc699d30830fe2639390027c09c01ebe1dd72b086c3f39256ed5618"
+    "effects/light/warm-fur-rim.ts": "4e8ed5029a3eee34ed13f14fc1ca0c857e265ae3f58a64eacbc39e6f6e5e8e39"
   },
   "kind": "rim",
-  "kind2": "shadow",
+  "kind2": null,
   "objects": [
     "coat"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "light",
-      "shadow"
+      "light"
     ],
     "c": [
-      "aura"
+      "nature",
+      "shadow"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:05.773Z",
+  "at": "2026-12-18T09:34:00.609Z",
   "passes": 1,
-  "note": "Split: coat draws the cat; rim and cast shadow remain.",
+  "note": "Split: coat depicts cat; rim and cast shadow are lighting.",
   "flags": [],
   "search": {
     "en": {

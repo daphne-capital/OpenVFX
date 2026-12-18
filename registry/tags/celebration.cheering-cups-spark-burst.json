@@ -2,7 +2,7 @@
   "v": 1,
   "id": "celebration.cheering-cups-spark-burst",
   "src": {
-    "effects/celebration/cheering-cups-spark-burst.ts": "3f911412abf89d0b0e4e96e62f49a02f9c396ccbdb323ac85a0b3034d2f22b28"
+    "effects/celebration/cheering-cups-spark-burst.ts": "188b24bfd3c930469a2948ab9adacb477d83f406bca524ede9442c90412c47fa"
   },
   "kind": "spray",
   "kind2": "glints",
@@ -17,14 +17,13 @@
       "impact"
     ],
     "c": [
-      "reward",
-      "light"
+      "reward"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:36:37.026Z",
-  "passes": 2,
-  "note": "A contact starburst showers sparks and twinkles without either cup.",
+  "at": "2026-12-18T09:34:14.499Z",
+  "passes": 1,
+  "note": "A sharp contact flash showers sparks and twinkles.",
   "flags": [
     "moving-matter:leftCup",
     "moving-matter:rightCup"

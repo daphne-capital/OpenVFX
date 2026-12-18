@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "earth.powder-hairline",
+  "src": {
+    "effects/earth/powder-hairline.ts": "0a129adf2511578c42282e68763d08df7b3f2445526c9c646fd90bd8c1c1f09e"
+  },
+  "kind": "branch",
+  "kind2": "grains",
+  "objects": [
+    "powder"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth",
+      "destruction"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:07.996Z",
+  "passes": 1,
+  "note": "A branching fissure advances between raised banks, scattering loose grains.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

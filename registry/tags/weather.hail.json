@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.hail",
   "src": {
-    "effects/weather/hail.ts": "012919c628d550249ac80793e6d6238b6428c56435c0c0841266ec7767349cbb"
+    "effects/weather/hail.ts": "f32b6258f9aa19ac442802af255df9cdafc48ae3a2d5655b25767504e0acc481"
   },
   "kind": "drops",
   "kind2": "spray",
@@ -10,14 +10,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "weather"
+      "weather",
+      "ice"
     ],
-    "c": []
+    "c": [
+      "impact"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:05.284Z",
   "passes": 1,
-  "note": "hailstones, bounce chips and mist remain; no object",
+  "note": "Falling hailstones bounce, scattering chips and shattered ice mist.",
   "flags": [],
   "search": {
     "en": {

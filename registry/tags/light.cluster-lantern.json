@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.cluster-lantern",
   "src": {
-    "effects/light/cluster-lantern.ts": "8fa3aa14d7bd977df37b8dc60e40d8f7c23ed101691c60c362ebfefd2bc01e93"
+    "effects/light/cluster-lantern.ts": "3ac99200b90c32b1d05d836ac6edb6b65465ed2d171667d5c952b50933db946a"
   },
   "kind": "glow",
   "kind2": null,
@@ -16,14 +16,14 @@
       "light"
     ],
     "c": [
-      "aura",
-      "arcane"
+      "arcane",
+      "earth"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:03.867Z",
+  "at": "2026-12-18T09:34:03.128Z",
   "passes": 1,
-  "note": "A luminous heart pulses inside a soft halo.",
+  "note": "A warm pulsating core and halo remain without crystal or cage.",
   "flags": [],
   "search": {
     "en": {

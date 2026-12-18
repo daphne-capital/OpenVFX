@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.dry-gate-leaves",
   "src": {
-    "effects/nature/dry-gate-leaves.ts": "87e29efe1859b21c8a9c7a257da9b66d88feb95bf52024f76fb0f870d687058f"
+    "effects/nature/dry-gate-leaves.ts": "f4887a58fb2ef9cd4891097a1c8dced1a3e4d52af166248b8049fc17599b1cf4"
   },
   "kind": "strips",
   "kind2": null,
@@ -15,14 +15,12 @@
       "nature",
       "wind"
     ],
-    "c": [
-      "weather"
-    ]
+    "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T05:31:57.137Z",
+  "at": "2026-12-18T09:34:11.402Z",
   "passes": 1,
-  "note": "Curled leaves ruffle in clusters along the former rail position.",
+  "note": "Curled leaves ruffle in two overlapping groups.",
   "flags": [],
   "search": {
     "en": {

@@ -1,6 +1,26 @@
 {
   "v": 1,
   "id": "transition.golden-field-strip",
+  "src": {
+    "effects/transition/golden-field-strip.ts": "a9b550af1bd1e8e9aab0083cea2fc410e89d520210d51331936e235cc05c9e1c"
+  },
+  "kind": "transition",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "transition",
+      "screen",
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:08.185Z",
+  "passes": 1,
+  "note": "Wheat-patterned bands cover and uncover the screen in staggered rows.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

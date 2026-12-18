@@ -2,7 +2,7 @@
   "v": 1,
   "id": "arcane.mirror-letter",
   "src": {
-    "effects/arcane/mirror-letter.ts": "81209a9c20a3818754dd72d31acaf6f9dc8fc595152b8e1bf92e95230c50d6b2"
+    "effects/arcane/mirror-letter.ts": "62f138d2cb76851b19c26d3cc7e5c537ce4c38a0d138dc9653719a7292b86a35"
   },
   "kind": "glyph",
   "kind2": "echo",
@@ -18,9 +18,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:08.136Z",
+  "at": "2026-12-18T09:34:04.465Z",
   "passes": 1,
-  "note": "Ghost copies converge into a sharp reversed letter.",
+  "note": "Offset ghost letters align into one sharp reversed letter.",
   "flags": [],
   "search": {
     "en": {

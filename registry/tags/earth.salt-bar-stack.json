@@ -2,25 +2,26 @@
   "v": 1,
   "id": "earth.salt-bar-stack",
   "src": {
-    "effects/earth/salt-bar-stack.ts": "73e42febca939bbbce7e28320707de94e10acdc850ec0b846440f1778675f03c"
+    "effects/earth/salt-bar-stack.ts": "559d71811a76ace5680b034897e811e2e7dbb787892a85517ad96a9ec3af89a3"
   },
   "kind": "debris",
-  "kind2": null,
+  "kind2": "vapour",
   "objects": [
-    "sandRamp",
-    "saltBars"
+    "sandRamp"
   ],
-  "bare": "n",
+  "bare": "y",
   "cats": {
     "y": [
       "earth"
     ],
-    "c": []
+    "c": [
+      "impact"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:14.607Z",
   "passes": 1,
-  "note": "the bars and ramp are the whole effect",
+  "note": "Sliding bars settle in sequence with dust and a glint.",
   "flags": [],
   "search": {
     "en": {

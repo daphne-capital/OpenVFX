@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "tech.vent-grid-pulse",
+  "src": {
+    "effects/tech/vent-grid-pulse.ts": "47ba58ecd5acce6a423aa5a8994827cb07f92a2df759ce30e57b943d95ac7ed3"
+  },
+  "kind": "wave",
+  "kind2": "lamprow",
+  "objects": [
+    "frame",
+    "slots"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech",
+      "light",
+      "status"
+    ],
+    "c": [
+      "energy"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:07.525Z",
+  "passes": 1,
+  "note": "Split: layer 2 carries the pulse across the physical grille.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

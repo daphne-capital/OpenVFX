@@ -2,7 +2,7 @@
   "v": 1,
   "id": "fire.arcing-embers",
   "src": {
-    "effects/fire/arcing-embers.ts": "16145dfcb721eb4f2ee002d5309111c3441f6c0c2db85305ccf5ff48832b100c"
+    "effects/fire/arcing-embers.ts": "774393e2740f9e21282a9b0176ce8b2561997b34236a3cac68c9fe64274088ee"
   },
   "kind": "spray",
   "kind2": null,
@@ -13,13 +13,14 @@
       "fire"
     ],
     "c": [
-      "impact"
+      "impact",
+      "explosion"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:04.747Z",
+  "at": "2026-12-18T09:34:13.891Z",
   "passes": 1,
-  "note": "Hot chips, cinders and sparks arc outward and cool in flight.",
+  "note": "Hot chips and fine cinders arc outward, cooling as they fall.",
   "flags": [],
   "search": {
     "en": {

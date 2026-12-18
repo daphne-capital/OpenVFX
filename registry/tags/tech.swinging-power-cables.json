@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.swinging-power-cables",
   "src": {
-    "effects/tech/swinging-power-cables.ts": "7e8a3f8b9409b7d4385f705090e941320e61143f13ab6ecc7210009d0ec785ff"
+    "effects/tech/swinging-power-cables.ts": "621c31d6eb6e640fc506e145c214cf9668433f86b2ad1fd17e2cb5d5fca22144"
   },
   "kind": "cord",
   "kind2": "pathpulse",
@@ -13,16 +13,15 @@
   "cats": {
     "y": [
       "tech",
-      "energy"
-    ],
-    "c": [
+      "energy",
       "lightning"
-    ]
+    ],
+    "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:56:21.077Z",
-  "passes": 2,
-  "note": "Pulses travel along swinging insulated cables as sparks scatter.",
+  "at": "2026-12-18T09:34:09.556Z",
+  "passes": 1,
+  "note": "Swaying insulated cords still carry bright current pulses and shed sparks.",
   "flags": [
     "moving-matter:plugs"
   ],

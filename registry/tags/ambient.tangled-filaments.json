@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.tangled-filaments",
   "src": {
-    "effects/ambient/tangled-filaments.ts": "e81e182228f641c31b71f5df55a305c31e94a276a922a1174950dc4607478a4d"
+    "effects/ambient/tangled-filaments.ts": "eff58c44632b53eeeebd1f1402ecae1b3d22a0144c458f0b2eb64acadc1aaf32"
   },
   "kind": "cord",
   "kind2": null,
@@ -13,13 +13,13 @@
       "wind"
     ],
     "c": [
-      "trail"
+      "nature"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:49.901Z",
+  "at": "2026-12-18T09:34:04.246Z",
   "passes": 1,
-  "note": "Fine twisted threads loosen and fall together through the air.",
+  "note": "Entangled loops, twists and fine wisps drift downward together.",
   "flags": [],
   "search": {
     "en": {

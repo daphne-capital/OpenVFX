@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "impact.gi-sleeve-snap",
+  "src": {
+    "effects/impact/gi-sleeve-snap.ts": "e8d19873b85ad54f2c757b9f0b7682d2fec6cc8ac56ba8c3337cad1308ff9e65"
+  },
+  "kind": "trail",
+  "kind2": "spray",
+  "objects": [
+    "sleeve"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact",
+      "trail"
+    ],
+    "c": [
+      "wind"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:10.952Z",
+  "passes": 1,
+  "note": "Pressure trails separate into sharp snap rays and loose fibers.",
+  "flags": [
+    "moving-matter:sleeve"
+  ]
+}

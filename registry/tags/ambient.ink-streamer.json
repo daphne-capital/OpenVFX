@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.ink-streamer",
   "src": {
-    "effects/ambient/ink-streamer.ts": "0bc47fbabd5f5a69e63923815bb5ac5676ad9d668157697b2861cdcadf71f1df"
+    "effects/ambient/ink-streamer.ts": "2ca7bdd1e5d0397242ac8c343cf9d15f071ef231128a2e33424c948e9d5e3c9b"
   },
   "kind": "creep",
   "kind2": "strips",
@@ -17,13 +17,14 @@
       "wind"
     ],
     "c": [
-      "signature"
+      "impact",
+      "celebration"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:07.225Z",
+  "at": "2026-12-18T09:34:16.384Z",
   "passes": 1,
-  "note": "Split: streamer and hem are fabric; waving ink lines bleed outward.",
+  "note": "Split: fabric and hem are props; waving ink strokes bleed outward.",
   "flags": [],
   "search": {
     "en": {

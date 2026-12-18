@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.twin-steam",
   "src": {
-    "effects/smoke/twin-steam.ts": "680d04d1747ab9684739d9669a15321be0be90a512924924f88f62d8fb4791be"
+    "effects/smoke/twin-steam.ts": "d024378e8dfce8f78d5c18eba4163763f0d8bd2b0c666376e5382a338731ed15"
   },
   "kind": "vapour",
   "kind2": null,
@@ -10,16 +10,15 @@
   "bare": "y",
   "cats": {
     "y": [
-      "smoke"
-    ],
-    "c": [
+      "smoke",
       "water"
-    ]
+    ],
+    "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:51.393Z",
+  "at": "2026-12-18T09:34:09.606Z",
   "passes": 1,
-  "note": "Two curling steam plumes lean together and mingle overhead.",
+  "note": "Two rising steam columns lean together and mingle overhead.",
   "flags": [],
   "search": {
     "en": {

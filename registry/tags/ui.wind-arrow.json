@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "ui.wind-arrow",
+  "src": {
+    "effects/ui/wind-arrow.ts": "0340201a02b81c458f581edeb4c6ab77fc9daa09fee2e900e69bd6acaf9fffbb"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "wind"
+    ],
+    "c": [
+      "weather"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:19.415Z",
+  "passes": 1,
+  "note": "Growing pointer lights scale marks beside curling gust lines.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

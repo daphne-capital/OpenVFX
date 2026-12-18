@@ -2,13 +2,12 @@
   "v": 1,
   "id": "light.conveyor-underglow",
   "src": {
-    "effects/light/conveyor-underglow.ts": "801ac23a455002fd23ecee813c56ecb91333fe15851fe42f3f9af4d24f487d79"
+    "effects/light/conveyor-underglow.ts": "d5aa563fc0d70219ba06c06a994fe11ebd67d1db6ba3fcdeb4aac0386540d8eb"
   },
   "kind": "glow",
   "kind2": "lamprow",
   "objects": [
-    "belt",
-    "lamps"
+    "belt"
   ],
   "bare": "y",
   "cats": {
@@ -19,9 +18,9 @@
     "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T06:28:12.364Z",
+  "at": "2026-12-18T09:34:02.954Z",
   "passes": 1,
-  "note": "Split: belt and fixtures are hardware; flickering light spill remains.",
+  "note": "Split: belt is machinery; flickering lamp banks and light spill remain.",
   "flags": [],
   "search": {
     "en": {

@@ -2,24 +2,25 @@
   "v": 1,
   "id": "liquid.oil-sheen-track-rainbow",
   "src": {
-    "effects/liquid/oil-sheen-track-rainbow.ts": "5fcc0a7ac459ab5e8cbed41c724bea4f92ec1aca342cfdc637d2d3f24e68c8a9"
+    "effects/liquid/oil-sheen-track-rainbow.ts": "b6e922acaf436685a9d6ea8fef52586e86f558595d4662d96dbe6dc9e6310217"
   },
   "kind": "creep",
-  "kind2": null,
-  "objects": [
-    "cracks"
-  ],
+  "kind2": "reflect",
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
       "liquid"
     ],
-    "c": []
+    "c": [
+      "vehicle",
+      "light"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:01.520Z",
   "passes": 1,
-  "note": "oil rainbow slick remains without the cracks",
+  "note": "Oil veins and iridescent slick spread with drips and ripples.",
   "flags": [],
   "search": {
     "en": {

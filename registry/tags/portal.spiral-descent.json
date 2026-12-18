@@ -2,13 +2,12 @@
   "v": 1,
   "id": "portal.spiral-descent",
   "src": {
-    "effects/portal/spiral-descent.ts": "f6553bb7c1e02073f8786e05874bc4f13970c36d3682378f451a4bb8fe554fb0"
+    "effects/portal/spiral-descent.ts": "d7d3df488e33cc6544a90466ab2842ccad46a4562bacfc909b98d7b287ac368c"
   },
-  "kind": "vortex",
-  "kind2": "lamprow",
+  "kind": "lamprow",
+  "kind2": "vortex",
   "objects": [
-    "shaft",
-    "helix"
+    "shaft"
   ],
   "bare": "y",
   "cats": {
@@ -22,9 +21,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T05:31:58.083Z",
+  "at": "2026-12-18T09:34:13.061Z",
   "passes": 1,
-  "note": "Split: shaft wall and rail are scenery; spiralling lights remain.",
+  "note": "Split: shaft is scenery; illuminated helix and descending lights remain.",
   "flags": [],
   "search": {
     "en": {

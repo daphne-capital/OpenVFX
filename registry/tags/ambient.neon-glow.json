@@ -2,11 +2,13 @@
   "v": 1,
   "id": "ambient.neon-glow",
   "src": {
-    "effects/ambient/neon-glow.ts": "f592ff4a3000e42d2cc01e62bc62210f8447dfca03e5ed06bc880db08adc4879"
+    "effects/ambient/neon-glow.ts": "cab0059d6b4db7385144d451051f3dc5a411d12fa9667280bcc0a17c32d30332"
   },
   "kind": "rim",
   "kind2": "glow",
-  "objects": [],
+  "objects": [
+    "tube"
+  ],
   "bare": "y",
   "cats": {
     "y": [
@@ -18,9 +20,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:08.661Z",
+  "at": "2026-12-18T09:34:16.158Z",
   "passes": 1,
-  "note": "Spill, tube and filament form one breathing neon outline.",
+  "note": "Split: tube is housing; luminous filament and surrounding spill remain.",
   "flags": [],
   "search": {
     "en": {

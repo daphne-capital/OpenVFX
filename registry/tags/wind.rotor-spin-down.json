@@ -2,10 +2,10 @@
   "v": 1,
   "id": "wind.rotor-spin-down",
   "src": {
-    "effects/wind/rotor-spin-down.ts": "76dbfd157fc14f50d6de15573d67e44ba8d136b2ef115db95f46e33b118a4859"
+    "effects/wind/rotor-spin-down.ts": "8547893df2456bf79553ba202b285e37e5ed4807068537416286ad526ab01698"
   },
   "kind": "orbit",
-  "kind2": "trail",
+  "kind2": null,
   "objects": [
     "blades",
     "bearing"
@@ -17,14 +17,13 @@
       "tech"
     ],
     "c": [
-      "vehicle",
-      "trail"
+      "vehicle"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T03:27:32.265Z",
-  "passes": 2,
-  "note": "Decelerating circular slipstream ribbons and dust remain.",
+  "at": "2026-12-18T09:34:05.619Z",
+  "passes": 1,
+  "note": "Curving slipstream strokes slow around the axle amid drifting dust.",
   "fixes": [
     "bare y -> c: little-left"
   ],

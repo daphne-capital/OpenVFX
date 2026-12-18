@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.mist-fountain",
   "src": {
-    "effects/ambient/mist-fountain.ts": "228ac37c2bd70e8ee78e6953aa540903d0765a913a5d04ccb3a71d2e2c6bbe90"
+    "effects/ambient/mist-fountain.ts": "e5caf657e7f9a723dfc1d99c2f0db081610df7cfab13d04cfb088da5ebd6791d"
   },
   "kind": "vapour",
   "kind2": "fog",
@@ -10,17 +10,18 @@
   "bare": "y",
   "cats": {
     "y": [
+      "water",
       "smoke",
-      "water"
+      "light"
     ],
     "c": [
       "nature"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:06.411Z",
+  "at": "2026-12-18T09:34:15.689Z",
   "passes": 1,
-  "note": "A rhythmic mist plume carries motes over low fog.",
+  "note": "Mist fans pulse above low fog as luminous motes rise.",
   "flags": [],
   "search": {
     "en": {

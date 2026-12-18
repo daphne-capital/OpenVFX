@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.contrail-frame",
   "src": {
-    "effects/trail/contrail-frame.ts": "e55aebd13c452f6c0ac60b3371b5a317dd6d13233e6a16032373c291809165f4"
+    "effects/trail/contrail-frame.ts": "b899ba854a76f72c0b98fb205d7cb049f711f16b6aef542f08b044dca50a47a4"
   },
   "kind": "trail",
   "kind2": null,
@@ -13,17 +13,17 @@
   "cats": {
     "y": [
       "trail",
-      "vehicle",
-      "smoke"
+      "vehicle"
     ],
     "c": [
-      "celebration"
+      "celebration",
+      "smoke"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:56:21.106Z",
-  "passes": 2,
-  "note": "Paired vapour trails and wing lines frame a clear opening.",
+  "at": "2026-12-18T09:34:09.203Z",
+  "passes": 1,
+  "note": "Twin vapor trails and wing streaks frame a clear center.",
   "flags": [
     "moving-matter:aircraft"
   ],

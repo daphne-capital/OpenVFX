@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.clay-gouge",
   "src": {
-    "effects/earth/clay-gouge.ts": "bc8ee3f486d42fa958aa9e9baff0c814878eaa9003d990374bddaf0a53d1035e"
+    "effects/earth/clay-gouge.ts": "20f27d37f17dc905f09c6e400283f42ec03eba2e3cce4df258f6e55f8b17f519"
   },
   "kind": "trace",
   "kind2": "peel",
@@ -16,14 +16,13 @@
       "earth"
     ],
     "c": [
-      "slash",
-      "trail"
+      "slash"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:52.153Z",
+  "at": "2026-12-18T09:34:15.323Z",
   "passes": 1,
-  "note": "A curved groove forms between raised ridges as a shaving curls.",
+  "note": "A curved groove develops raised edges and a curling shaving.",
   "flags": [],
   "search": {
     "en": {

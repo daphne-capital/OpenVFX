@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.leaf-fuzz",
   "src": {
-    "effects/nature/leaf-fuzz.ts": "a8266410dd7a7d405747391365de240070acae997242801fbc6e19b3a785c26a"
+    "effects/nature/leaf-fuzz.ts": "89eff918834a2ba031b4b5c5eb94377d86d5d573a27db8c408729912d23e5af2"
   },
   "kind": "creep",
   "kind2": null,
@@ -20,9 +20,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:49.151Z",
+  "at": "2026-12-18T09:34:11.954Z",
   "passes": 1,
-  "note": "Split: leaf supports the spreading down and fine hairs.",
+  "note": "Split: layer 0 supports the spreading down and fine hairs.",
   "flags": [],
   "search": {
     "en": {

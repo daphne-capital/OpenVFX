@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.fish-food-splash-rings",
   "src": {
-    "effects/water/fish-food-splash-rings.ts": "c93edaab09bf023ecfc8b7ef9ca6e58964a660de44a48dd528e54738e3a061dd"
+    "effects/water/fish-food-splash-rings.ts": "250c58783ffc2c6c1a749bd1e35ea9663c9cdf44717e948b467e99ed0a2c8f61"
   },
   "kind": "rings",
   "kind2": "spray",
@@ -16,13 +16,13 @@
       "impact"
     ],
     "c": [
-      "nature"
+      "liquid"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T06:28:13.657Z",
+  "at": "2026-12-18T09:34:07.327Z",
   "passes": 1,
-  "note": "Staggered ripple rings, weaker echoes and splashed droplets remain.",
+  "note": "Small staggered splash rings expand with echoes and falling spray.",
   "flags": [],
   "search": {
     "en": {

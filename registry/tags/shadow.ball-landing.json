@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.ball-landing",
   "src": {
-    "effects/shadow/ball-landing.ts": "9bee20711135514e52a0ae36d1a145a4a6f395abe6df786b547a249369e663c9"
+    "effects/shadow/ball-landing.ts": "bead3999f43a851e889387f05af18d3672ce2c443ac83c5c6ab2cc07c8262e78"
   },
   "kind": "shadow",
   "kind2": null,
@@ -12,17 +12,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "shadow"
+      "shadow",
+      "impact"
     ],
     "c": [
-      "jump",
-      "impact"
+      "jump"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:46.730Z",
+  "at": "2026-12-18T09:34:13.307Z",
   "passes": 1,
-  "note": "Penumbra tightens into a contact shadow at touchdown.",
+  "note": "Penumbra and contact shadow sharpen together at touchdown.",
   "flags": [],
   "search": {
     "en": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.reef-sunrise",
   "src": {
-    "effects/light/reef-sunrise.ts": "1c28bb4755d4203279c2543250c7c9d1f486ca155c789b06bfa9e13ef7d3d415"
+    "effects/light/reef-sunrise.ts": "5912b3dca020cc06f476a5f0c6b76a26680a445ca98c40ee385d41bc1519596b"
   },
   "kind": "lightcast",
   "kind2": "sky",
@@ -21,9 +21,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:04.266Z",
+  "at": "2026-12-18T09:34:18.251Z",
   "passes": 1,
-  "note": "Split: only the grove draws coral; dawn shafts and ripples remain.",
+  "note": "Split: grove draws coral; dawn shafts and rippling sunlight remain.",
   "flags": [],
   "search": {
     "en": {

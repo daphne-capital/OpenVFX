@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "smoke.dusk-puffs",
+  "src": {
+    "effects/smoke/dusk-puffs.ts": "753b00e16145b1b2bc3a73b16c792bb00961fb195e1b1f98ae7d0b7cb653a183"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [
+    "sunset"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke",
+      "light"
+    ],
+    "c": [
+      "wind"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:10.579Z",
+  "passes": 1,
+  "note": "Evenly spaced smoke billows drift upward with backlit edges and wisps.",
+  "flags": []
+}

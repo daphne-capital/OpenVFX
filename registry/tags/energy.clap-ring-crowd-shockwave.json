@@ -2,24 +2,28 @@
   "v": 1,
   "id": "energy.clap-ring-crowd-shockwave",
   "src": {
-    "effects/energy/clap-ring-crowd-shockwave.ts": "4e36b0d1352a814c467350b212091831a43e8fbdf1bf3be1fee19edd8ffd5969"
+    "effects/energy/clap-ring-crowd-shockwave.ts": "3cc5254a38d7b1c1ed45f17915b443dbcd00abba3ae1eeb731a1144c1f083893"
   },
   "kind": "rings",
   "kind2": "spray",
-  "objects": [],
+  "objects": [
+    "benchAfterglow"
+  ],
   "bare": "y",
   "cats": {
     "y": [
-      "impact"
+      "impact",
+      "energy",
+      "celebration"
     ],
     "c": [
-      "energy"
+      "light"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:14.154Z",
   "passes": 1,
-  "note": "shockwave ring, afterglow and sparks remain",
+  "note": "Palm flash, shockwave, echo arc, sparks and confetti survive bench removal.",
   "flags": [],
   "search": {
     "en": {

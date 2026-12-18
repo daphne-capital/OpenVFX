@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.wingtip-trails",
   "src": {
-    "effects/light/wingtip-trails.ts": "2c0b1a686234a0a5ffb2691480bf88d2326dcff38b2d9c64bfbb51b197606832"
+    "effects/light/wingtip-trails.ts": "0c0b6c162f2d116a2b4ac4e3a226eb0d45cd72d2421e0134f0709e41dca1e357"
   },
   "kind": "trail",
   "kind2": "figure",
@@ -15,17 +15,16 @@
   "cats": {
     "y": [
       "trail",
-      "light",
-      "nature"
+      "light"
     ],
     "c": [
-      "wind"
+      "nature"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T06:28:13.578Z",
-  "passes": 2,
-  "note": "Paired luminous trails, bright tips and surrounding aura trace the flight.",
+  "at": "2026-12-18T09:34:01.832Z",
+  "passes": 1,
+  "note": "Paired pale ribbons, luminous tips and afterglow trace flight.",
   "flags": [
     "moving-matter:wings",
     "moving-matter:tail",

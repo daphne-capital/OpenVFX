@@ -2,7 +2,7 @@
   "v": 1,
   "id": "celebration.smoke-veiled-fireworks",
   "src": {
-    "effects/celebration/smoke-veiled-fireworks.ts": "b24867d42c9655c53b0f50a0bf753fcbdbec65640094f2c918010a39872c128d"
+    "effects/celebration/smoke-veiled-fireworks.ts": "af26962e8c6bd347827f868b71e7920d8c6cd78c9f71a5feba708b494e6c96e9"
   },
   "kind": "spray",
   "kind2": "fog",
@@ -11,17 +11,17 @@
   "cats": {
     "y": [
       "celebration",
-      "smoke",
-      "explosion"
+      "explosion",
+      "smoke"
     ],
     "c": [
       "fire"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T06:28:10.900Z",
+  "at": "2026-12-18T09:34:15.284Z",
   "passes": 1,
-  "note": "Firework streaks and cinders fall behind the smoke bank.",
+  "note": "Falling firework spokes and cinders disappear behind rolling smoke.",
   "flags": [],
   "search": {
     "en": {

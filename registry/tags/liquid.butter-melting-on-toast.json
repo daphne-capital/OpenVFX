@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "liquid.butter-melting-on-toast",
+  "src": {
+    "effects/liquid/butter-melting-on-toast.ts": "cf64c98681bdf72c4a1b30a6f7a84183eac7918b19d9c0548a12f23938b2158a"
+  },
+  "kind": "liquid",
+  "kind2": "deform",
+  "objects": [
+    "bread"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:10.413Z",
+  "passes": 1,
+  "note": "The butter softens and spreads into a glossy pool.",
+  "flags": []
+}

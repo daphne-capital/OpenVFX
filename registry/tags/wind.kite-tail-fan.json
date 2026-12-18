@@ -2,7 +2,7 @@
   "v": 1,
   "id": "wind.kite-tail-fan",
   "src": {
-    "effects/wind/kite-tail-fan.ts": "e3741665607c83b40069d8d22b64955fa64f5811afbf2cb88328faa1528defef"
+    "effects/wind/kite-tail-fan.ts": "3af0197e0c6531bf9edb5b8f5e244386e8f53227be40ab4ada1ed10fe0f29e4c"
   },
   "kind": "strips",
   "kind2": null,
@@ -20,9 +20,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:56:21.009Z",
-  "passes": 2,
-  "note": "Knotted streamers ripple and spread into a colorful fan.",
+  "at": "2026-12-18T09:34:05.343Z",
+  "passes": 1,
+  "note": "Knotted streamers still flutter and spread into a fan.",
   "flags": [
     "moving-matter:kite"
   ],

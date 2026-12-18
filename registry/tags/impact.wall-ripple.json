@@ -2,7 +2,7 @@
   "v": 1,
   "id": "impact.wall-ripple",
   "src": {
-    "effects/impact/wall-ripple.ts": "e83da6716c304358cdd37d920ab0a71aead71774849e9d3b3b9c0d354100ea15"
+    "effects/impact/wall-ripple.ts": "e9a5af7c7789772ba6b77c62ef74d39d5a72ae570e2271ddc521b7e2e7db5899"
   },
   "kind": "deform",
   "kind2": "rings",
@@ -12,17 +12,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "impact",
-      "earth"
+      "impact"
     ],
     "c": [
+      "earth",
       "energy"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:51.073Z",
+  "at": "2026-12-18T09:34:02.827Z",
   "passes": 1,
-  "note": "Split: masonry is scenery; moving troughs and crests describe the ripple.",
+  "note": "Split: wall is masonry; moving troughs and crests convey buckling.",
   "flags": [],
   "search": {
     "en": {

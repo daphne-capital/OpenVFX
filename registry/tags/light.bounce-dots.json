@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.bounce-dots",
   "src": {
-    "effects/light/bounce-dots.ts": "fe77b626975878021af0f6ad735913c909ba2a0257549a88f31e6305c45cc7ad"
+    "effects/light/bounce-dots.ts": "758bda98c4a7c5c5317ca80c717fe0c0f4d55ebea54800be8a0bc43f9f2e8b6e"
   },
   "kind": "spray",
   "kind2": "rings",
@@ -21,9 +21,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:56:20.511Z",
-  "passes": 2,
-  "note": "Glowing dots fan out above expanding landing ripples and shadow.",
+  "at": "2026-12-18T09:34:02.310Z",
+  "passes": 1,
+  "note": "Landing ripples and fans of glowing dots mark both bounces.",
   "flags": [
     "moving-matter:character"
   ],

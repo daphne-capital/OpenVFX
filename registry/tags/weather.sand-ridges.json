@@ -2,26 +2,28 @@
   "v": 1,
   "id": "weather.sand-ridges",
   "src": {
-    "effects/weather/sand-ridges.ts": "02337b40ae276678d67d685d9ab7e57a0ca6f7d1162cd757fb4b633588766223"
+    "effects/weather/sand-ridges.ts": "97705163effb17b9600e3a65f7c722ac844b6706cab61e38c3633cfe1a13b9ca"
   },
   "kind": "grains",
   "kind2": null,
-  "objects": [],
+  "objects": [
+    "shadows",
+    "slopes",
+    "crests"
+  ],
   "bare": "y",
   "cats": {
     "y": [
-      "weather",
-      "wind"
-    ],
-    "c": [
       "earth",
-      "ambient"
-    ]
+      "wind",
+      "weather"
+    ],
+    "c": []
   },
-  "by": "text:gemini-3-flash",
-  "at": "2026-12-17T00:18:30.356Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:05.737Z",
   "passes": 1,
-  "note": "no objects; sand ridges, streamers, and blowing grains",
+  "note": "Sand grains and curling streamers drift across three emission lines.",
   "flags": [],
   "search": {
     "en": {

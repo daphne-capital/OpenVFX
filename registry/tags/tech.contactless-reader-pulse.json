@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.contactless-reader-pulse",
   "src": {
-    "effects/tech/contactless-reader-pulse.ts": "3b81bcff671f5120085aeb8ad1eac699c5348e9899435515c551a627c10150b3"
+    "effects/tech/contactless-reader-pulse.ts": "78dcfab6b796af880c7460b4010f3a38d06c88f2c2c661c09482067b04b7db6c"
   },
   "kind": "rings",
   "kind2": "glyph",
@@ -14,16 +14,15 @@
   "cats": {
     "y": [
       "tech",
-      "ui"
-    ],
-    "c": [
+      "ui",
       "status"
-    ]
+    ],
+    "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:06.997Z",
+  "at": "2026-12-18T09:34:09.690Z",
   "passes": 1,
-  "note": "Expanding signal arcs trigger a drawn confirmation check.",
+  "note": "Expanding signal arcs trigger a drawn confirmation checkmark.",
   "flags": [],
   "search": {
     "en": {

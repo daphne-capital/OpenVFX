@@ -2,26 +2,26 @@
   "v": 1,
   "id": "lightning.line-spike",
   "src": {
-    "effects/lightning/line-spike.ts": "5a613eb48f9eeff0ce3eb211ff2897e453101a25764afabdbf9551d87b89bb2e"
+    "effects/lightning/line-spike.ts": "f2e93856e11097d78b98d4fe3ebdc4283e89835653771f48d046457c1f760703"
   },
   "kind": "branch",
-  "kind2": "jolt",
+  "kind2": "deform",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
       "lightning",
-      "energy",
-      "tech"
+      "energy"
     ],
     "c": [
+      "tech",
       "ui"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:09.395Z",
+  "at": "2026-12-18T09:34:01.781Z",
   "passes": 1,
-  "note": "A live filament kicks into a peak with forks and sparks.",
+  "note": "Electric line peaks sharply with forks and flying sparks.",
   "flags": [],
   "search": {
     "en": {

@@ -2,10 +2,10 @@
   "v": 1,
   "id": "water.boulder-rapids",
   "src": {
-    "effects/water/boulder-rapids.ts": "55d2b91b8f2a9699bb1d7b893dfbfffcc33afdbda544e0b10e9bd45df55eb3b4"
+    "effects/water/boulder-rapids.ts": "2dd4361e38cd3539f31a85d0711fc40332710cf3a5c750e71ae7fad1f132aa0f"
   },
-  "kind": "reflect",
-  "kind2": "liquid",
+  "kind": "liquid",
+  "kind2": "bubbles",
   "objects": [
     "boulders"
   ],
@@ -13,16 +13,16 @@
   "cats": {
     "y": [
       "water",
-      "nature"
+      "liquid"
     ],
     "c": [
-      "liquid"
+      "nature"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T06:28:13.507Z",
+  "at": "2026-12-18T09:34:06.235Z",
   "passes": 1,
-  "note": "Forking current, foaming channels and spindrift continue without rocks.",
+  "note": "Forking current carries whitewater and scattered spindrift downstream.",
   "flags": [],
   "search": {
     "en": {

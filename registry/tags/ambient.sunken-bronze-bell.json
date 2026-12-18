@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.sunken-bronze-bell",
   "src": {
-    "effects/ambient/sunken-bronze-bell.ts": "4d09fa3e2351a79ee954da11ff5d78475a08268e471d683091c9e5a10386afbd"
+    "effects/ambient/sunken-bronze-bell.ts": "36b2a61921b53b7f61384848c7d19bb3497ebaf1980a4789469b24dbf9f29f71"
   },
   "kind": "rings",
   "kind2": "bubbles",
@@ -19,9 +19,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:51.310Z",
+  "at": "2026-12-18T09:34:04.008Z",
   "passes": 1,
-  "note": "Pressure rings spread through rising bubbles and falling grit.",
+  "note": "Pressure ripples expand as bubbles rise and loose grit falls.",
   "flags": [],
   "search": {
     "en": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "vehicle.cockpit-heat-shimmer",
   "src": {
-    "effects/vehicle/cockpit-heat-shimmer.ts": "74655ad38f104e128f4cbb3dd5c04e540b9f2e86da7c7e51032c9f31167d2040"
+    "effects/vehicle/cockpit-heat-shimmer.ts": "c3a11436a321c57c3ecbe92e79d020fc7a27790d3d35aec327ab6108da147b65"
   },
   "kind": "hud",
   "kind2": "shimmer",
@@ -19,9 +19,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:47.726Z",
+  "at": "2026-12-18T09:34:07.080Z",
   "passes": 1,
-  "note": "Heat waves distort flight symbols, scales and indicator lights.",
+  "note": "Heat waves distort instrument scales, horizon markings and warning indicators.",
   "flags": [],
   "search": {
     "en": {

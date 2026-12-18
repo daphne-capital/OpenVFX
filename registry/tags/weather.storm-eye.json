@@ -2,10 +2,10 @@
   "v": 1,
   "id": "weather.storm-eye",
   "src": {
-    "effects/weather/storm-eye.ts": "c1d6da47a5275e5780fa9a5ee922ba98ca1dc9e2270f6d747e7f8342bcb22bd9"
+    "effects/weather/storm-eye.ts": "0c2ace5e3c434d09a66989fd32c8a3d30352d335a986b5ca675b27a7cb9ff157"
   },
   "kind": "vortex",
-  "kind2": null,
+  "kind2": "fog",
   "objects": [],
   "bare": "y",
   "cats": {
@@ -14,13 +14,13 @@
       "wind"
     ],
     "c": [
-      "smoke"
+      "aura"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:53.358Z",
+  "at": "2026-12-18T09:34:05.191Z",
   "passes": 1,
-  "note": "Cloud arms and wind streaks spiral around a clear eye.",
+  "note": "Cloud banks and fast squalls spiral around a clear eye.",
   "flags": [],
   "search": {
     "en": {

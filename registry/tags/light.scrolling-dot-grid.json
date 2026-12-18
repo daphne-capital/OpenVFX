@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.scrolling-dot-grid",
   "src": {
-    "effects/light/scrolling-dot-grid.ts": "fc431845e0c7b4afc67d7842d51cf2c20a2ec9b0025fff69f178b4ae8daeba83"
+    "effects/light/scrolling-dot-grid.ts": "b15be20e573bee257856e7120ea4bed8839b36ebaf27a2656a51a54bf7c617e7"
   },
   "kind": "lamprow",
   "kind2": "wave",
@@ -11,17 +11,17 @@
   "cats": {
     "y": [
       "light",
-      "tech",
-      "ui"
+      "ui",
+      "tech"
     ],
     "c": [
       "screen"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:09.518Z",
+  "at": "2026-12-18T09:34:18.079Z",
   "passes": 1,
-  "note": "Rows of pulsing dots scroll with bright centres and soft halos.",
+  "note": "Rows of glowing dots scroll and pulse in waves.",
   "flags": [],
   "search": {
     "en": {

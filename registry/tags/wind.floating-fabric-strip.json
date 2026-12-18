@@ -1,6 +1,26 @@
 {
   "v": 1,
   "id": "wind.floating-fabric-strip",
+  "src": {
+    "effects/wind/floating-fabric-strip.ts": "eb600e5c75c681ffdc93cbe92e71fb0ea232ec3f2d4e0dc3af30cb19c42c9a61"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": [
+      "celebration"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:17.925Z",
+  "passes": 1,
+  "note": "The hemmed, fringed strip itself twists and flutters end over end.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

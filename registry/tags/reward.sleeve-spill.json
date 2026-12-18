@@ -2,27 +2,27 @@
   "v": 1,
   "id": "reward.sleeve-spill",
   "src": {
-    "effects/reward/sleeve-spill.ts": "335408493e2f235e5e371f978a69e899e69546912fe60392022486ef849e2e19"
+    "effects/reward/sleeve-spill.ts": "6e9d0c3c892e63de023a251cd6a9dcd5f2a7b2d3e17105399d35966a0792832c"
   },
   "kind": "debris",
-  "kind2": "glints",
+  "kind2": null,
   "objects": [
     "sleeve"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "reward"
+      "reward",
+      "pickup"
     ],
     "c": [
-      "pickup",
       "celebration"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T06:28:14.540Z",
-  "passes": 2,
-  "note": "Tumbling coin sprites and glints continue pouring from the wrist position.",
+  "at": "2026-12-18T09:34:12.914Z",
+  "passes": 1,
+  "note": "Spinning coins and glints tumble from the wrist point.",
   "flags": [
     "moving-matter:sleeve"
   ],

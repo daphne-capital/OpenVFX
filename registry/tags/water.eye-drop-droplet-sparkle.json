@@ -2,24 +2,28 @@
   "v": 1,
   "id": "water.eye-drop-droplet-sparkle",
   "src": {
-    "effects/water/eye-drop-droplet-sparkle.ts": "9513469669299f23b7f61c652b66ee18a75073e3aed485f96c6f69516b7f73b7"
+    "effects/water/eye-drop-droplet-sparkle.ts": "6f5c0388ee7e5248022a986b8fac3f800064766480cddb4f18158f4ef2edfdd2"
   },
   "kind": "drops",
-  "kind2": "glints",
+  "kind2": "shimmer",
   "objects": [
     "thimbleRim"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "water"
+      "water",
+      "liquid",
+      "heal"
     ],
-    "c": []
+    "c": [
+      "light"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:06.438Z",
   "passes": 1,
-  "note": "drop, lens, sparkles and ripple remain",
+  "note": "A refracting bead trails sparkles and ends in a ripple.",
   "flags": [],
   "search": {
     "en": {

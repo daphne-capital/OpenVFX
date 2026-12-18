@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.sliding-stripes",
   "src": {
-    "effects/light/sliding-stripes.ts": "4b5065f3bc7f1b9cc1b8003a9bec71fad774c2c00d3a5f579f4fa52b7a6b15b7"
+    "effects/light/sliding-stripes.ts": "f92b32d95fe526283bade088d88bca3c8f23dd56ae349516bd44f1dd84c52e3e"
   },
   "kind": "lightcast",
   "kind2": "shadow",
@@ -16,9 +16,9 @@
     "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:50.747Z",
+  "at": "2026-12-18T09:34:18.008Z",
   "passes": 1,
-  "note": "Slatted light, afterglow and dark stripes slide across the surface.",
+  "note": "Slatted bands of light and shade slide together with soft afterglow.",
   "flags": [],
   "search": {
     "en": {

@@ -2,26 +2,30 @@
   "v": 1,
   "id": "ambient.static-hair",
   "src": {
-    "effects/ambient/static-hair.ts": "7d2987ea462ec8a2f5ddb1baaa530717b4ef4ea123688c7abb869c1352bf1b63"
+    "effects/ambient/static-hair.ts": "b6b9f6657325e484a1651c6b13dad4aada6101c4db22fdada6c27716c3d0d182"
   },
   "kind": "strips",
   "kind2": "branch",
-  "objects": [],
+  "objects": [
+    "roots"
+  ],
   "bare": "y",
   "cats": {
     "y": [
-      "charge",
-      "lightning"
+      "lightning",
+      "charge"
     ],
     "c": [
       "energy"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:04.228Z",
+  "at": "2026-12-18T09:34:04.289Z",
   "passes": 1,
-  "note": "Flexible strands rise, crackle with arcs and settle amid flecks.",
-  "flags": [],
+  "note": "Flyaway strands lift, crackle with arcs and settle above existing hair.",
+  "flags": [
+    "moving-matter:roots"
+  ],
   "search": {
     "en": {
       "e": [

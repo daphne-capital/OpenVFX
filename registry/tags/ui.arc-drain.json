@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ui.arc-drain",
+  "src": {
+    "effects/ui/arc-drain.ts": "e29ff6eaa58db732aa84ba0b584861009c99667a3a8f12e6c9b24760110ed7e5"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "charge",
+      "status"
+    ],
+    "c": [
+      "shield"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:19.261Z",
+  "passes": 1,
+  "note": "The marked gauge drains backward with a bright needle and sparks.",
+  "flags": []
+}

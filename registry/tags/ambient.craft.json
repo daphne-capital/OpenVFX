@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.craft",
   "src": {
-    "effects/ambient/craft.ts": "1c563b8fcd0258d49a5cd13c57f6f46ab2f8106858dd2adda04f1b9c81579e3f"
+    "effects/ambient/craft.ts": "e4c1c9451546e0d06bc32c4838301887cc397dffb890d7b1f415c2512464af7a"
   },
   "kind": "trace",
   "kind2": null,
@@ -12,18 +12,20 @@
   "bare": "y",
   "cats": {
     "y": [
-      "ui",
-      "trail"
+      "signature"
     ],
     "c": [
-      "ambient"
+      "ui",
+      "text"
     ]
   },
-  "by": "migrate:build-d-352",
-  "at": "2026-12-16T21:36:09.906Z",
-  "passes": 2,
-  "note": "ink line, shade, sheen, drops and paper grain remain",
-  "flags": [],
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:16.660Z",
+  "passes": 1,
+  "note": "Variable width ink outlines a pear with shading and splatter.",
+  "flags": [
+    "basic-shape:nib"
+  ],
   "search": {
     "en": {
       "e": [

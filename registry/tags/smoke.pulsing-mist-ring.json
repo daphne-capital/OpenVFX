@@ -2,10 +2,10 @@
   "v": 1,
   "id": "smoke.pulsing-mist-ring",
   "src": {
-    "effects/smoke/pulsing-mist-ring.ts": "9c9570dc5d1ea93613e9a90ea808ace6f97f65e730f9d5faae362c6093bb1df8"
+    "effects/smoke/pulsing-mist-ring.ts": "95c9defaa737931484cfac6ce95a1da1d4c27dafdb83d7e7fa28da14467a376d"
   },
-  "kind": "fog",
-  "kind2": "rings",
+  "kind": "rings",
+  "kind2": "fog",
   "objects": [],
   "bare": "y",
   "cats": {
@@ -14,13 +14,14 @@
       "aura"
     ],
     "c": [
-      "portal"
+      "portal",
+      "status"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:06.453Z",
+  "at": "2026-12-18T09:34:09.013Z",
   "passes": 1,
-  "note": "Pale wisps peel away from a breathing circular seam.",
+  "note": "Bright circular seam breathes as mist wisps peel away.",
   "flags": [],
   "search": {
     "en": {

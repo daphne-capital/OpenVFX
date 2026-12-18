@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.window-tremor",
   "src": {
-    "effects/light/window-tremor.ts": "9d3d74f87ad36602733416e7511847b202c7fcbe8d2652eb1322263741344ce2"
+    "effects/light/window-tremor.ts": "047ba0afe1e8cb834f9266435e185d07e650f2d9f596854bf9a887f2832bf636"
   },
   "kind": "jolt",
   "kind2": "rings",
@@ -12,8 +12,7 @@
   "bare": "y",
   "cats": {
     "y": [
-      "light",
-      "aura"
+      "light"
     ],
     "c": [
       "impact",
@@ -21,9 +20,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:51.999Z",
+  "at": "2026-12-18T09:34:00.787Z",
   "passes": 1,
-  "note": "A tilted halo trembles above a sequence of small ringing flashes.",
+  "note": "Quivering luminous hoop and scattered knock ripples remain.",
   "flags": [],
   "search": {
     "en": {

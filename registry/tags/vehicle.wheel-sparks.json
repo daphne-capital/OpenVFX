@@ -2,7 +2,7 @@
   "v": 1,
   "id": "vehicle.wheel-sparks",
   "src": {
-    "effects/vehicle/wheel-sparks.ts": "d8ea0784fdf64ebec0c340cf52022bc748cd064dcaf947d6388dc4e187d295fe"
+    "effects/vehicle/wheel-sparks.ts": "49b48b27e169f7b1c8128b1cde610b1ac8dd150852a60d4f417fc9c8711b1f6e"
   },
   "kind": "spray",
   "kind2": null,
@@ -21,9 +21,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:56:20.846Z",
-  "passes": 2,
-  "note": "Hot sparks and grit fan outward from a contact flash.",
+  "at": "2026-12-18T09:34:07.040Z",
+  "passes": 1,
+  "note": "Hot sparks and grit bounce away from a contact flash.",
   "flags": [
     "moving-matter:cobbles",
     "moving-matter:wheel"

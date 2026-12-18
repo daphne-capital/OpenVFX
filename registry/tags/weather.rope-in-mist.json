@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "weather.rope-in-mist",
+  "src": {
+    "effects/weather/rope-in-mist.ts": "c208c3c7950f08847c5903b30db1b4efca67d51672752c84db833728315cb63c"
+  },
+  "kind": "fog",
+  "kind2": null,
+  "objects": [
+    "rope"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": [
+      "smoke"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:19.164Z",
+  "passes": 1,
+  "note": "A drifting fog bank advances with layers of haze and wisps.",
+  "flags": []
+}

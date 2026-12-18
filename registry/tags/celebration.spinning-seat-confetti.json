@@ -2,7 +2,7 @@
   "v": 1,
   "id": "celebration.spinning-seat-confetti",
   "src": {
-    "effects/celebration/spinning-seat-confetti.ts": "9f471617dc55307d4bf7ca47b0ca5a678a22c9ed92fafc1e40e23863117e19aa"
+    "effects/celebration/spinning-seat-confetti.ts": "6dfecc7cb4d91629ab9782e9236674dacc4e37e2cd167ada7e3604ff62407f4b"
   },
   "kind": "spray",
   "kind2": null,
@@ -15,12 +15,14 @@
       "celebration",
       "reward"
     ],
-    "c": []
+    "c": [
+      "pickup"
+    ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:09.185Z",
+  "at": "2026-12-18T09:34:15.088Z",
   "passes": 1,
-  "note": "Curved speed lines accompany a rotating shower of paper and foil.",
+  "note": "Curved speed lines and a spinning shower of paper remain.",
   "flags": [],
   "search": {
     "en": {
