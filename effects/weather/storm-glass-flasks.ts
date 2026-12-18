@@ -358,6 +358,19 @@ export default defineEffect({
         fronds: { size: 0.9, brightness: 1.15 },
       },
     },
+    honeyCrystalHalo: {
+      about: 'A pale halo expands around tiny branching crystals in a flask of golden honey.',
+      colors: ['#ffbc32', '#9d4008', '#fff4b5', '#fffff4'],
+      speed: 0.78,
+      params: { flaskScale: 1.4, liquidLevel: 0.85, frondCount: 3, growthRate: 1.35, branchSpread: 0.76, crystalGlow: 0.7, specks: 10, glints: 24 },
+      parts: {
+        flask: { colors: ['#ffac13', '#a74304', '#e37b03', '#ffeda7'] },
+        veins: { off: true },
+        fronds: { colors: ['#fffad6', '#d29b49', '#d4faff', '#ffffff'], size: 0.68, brightness: 1.25 },
+        chill: { colors: ['#fff2bf', '#ffb437', '#b7f3ff', '#ffffff'], size: 0.39, speed: 0.72, brightness: 1.6 },
+        glints: { size: 1.04, speed: 0.68 },
+      },
+    },
     trappedEmbers: {
       about: 'Fiery orange-gold embers drifting and rising inside a dark smoked-glass jar with warm inner glow and no frost fronds.',
       colors: ['#ff5e14', '#b8250a', '#ffaa2b', '#fff5cc'],

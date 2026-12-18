@@ -1,14 +1,14 @@
 {
   "id": "weather.ash-gust",
-  "author": "astra-build-4805",
+  "author": "astra-build-4898",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/weather/ash-gust.ts": "c166537b1c84b002fcb58f569462402e31155a12894291e9bce5caf777d9b140"
+    "effects/weather/ash-gust.ts": "ebcfe67e49f8b97a6f206578e0481d188e677e39f69be42f69036442fa3cd343"
   },
   "sheet": "cc8850af627da1e65a19152d16fa1ce34d9cea10ca1626d0c273dd1af7277234",
-  "at": "2026-12-18T14:29:21.768Z",
+  "at": "2026-12-18T14:57:02.063Z",
   "history": []
 }

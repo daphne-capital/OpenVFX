@@ -1,15 +1,15 @@
 {
   "id": "weather.cloud-sweeping-brooms",
-  "author": "astra-build-4821",
+  "author": "astra-build-4900",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/weather/cloud-sweeping-brooms.ts": "531776b25ed1731c3834c21166fa4813d7c93a81ad5f713c8af5639f92a61dc6",
+    "effects/weather/cloud-sweeping-brooms.ts": "10b3b77fd1a8880967dc7db0af01804f6e7cec6f96f1c38b2283b81f0c304c1a",
     "shapes/weather-cloud-sweeping-brooms.ts": "5df65179474b88ac9ca7cfc69df8e8f9fbbf432da340c20cb81b4eae2e5f0387"
   },
   "sheet": "e4c2d519efc23a14a4e4ef1ef51a335f524edd88194169188f80779dfe2a1b5d",
-  "at": "2026-12-18T14:35:09.390Z",
+  "at": "2026-12-18T14:57:01.993Z",
   "history": []
 }

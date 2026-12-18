@@ -253,6 +253,18 @@ export default defineEffect({
       density: 2,
       params: { spin: 1, arms: 7, foam: 0, chop: 1.25, debris: 36, spray: 0 },
     },
+    sandyCurrent: {
+      about: 'A shallow turquoise current sweeps golden sand grains into a tight spiral.',
+      colors: ['#238b97', '#134963', '#8ad6dc'],
+      parts: {
+        debris: { colors: ['#ffcb73', '#da903b', '#ffe6a8'], size: 1.05 },
+        foam: { colors: ['#b67938', '#d6a55e', '#f6ce86'] },
+      },
+      speed: 0.8,
+      density: 3,
+      glow: 0.12,
+      params: { radius: 1.25, arms: 3, twist: 6, eye: 0.15, foam: 0.5, chop: 0.65, debris: 36, spray: 0 },
+    },
     calm: {
       about: 'A quiet sinkhole drain: smooth deep indigo current with fine streaks and no choppy outer wave rim.',
       colors: ['#2b6cb0', '#0c1f3f', '#a3d5ff'],

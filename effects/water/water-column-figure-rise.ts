@@ -460,6 +460,19 @@ export default defineEffect({
         shingleBed: { colors: ['#41a6ae', '#225a76', '#5cbecb'], size: 1.2 },
       },
     },
+    beachHoles: {
+      about: 'A turquoise tide creeps over small dark hollows in wet sand as ripples spread from each one.',
+      colors: ['#108fb0', '#114459', '#baf9f1'],
+      glow: 0.35,
+      speed: 0.78,
+      params: { steps: 4, stride: 2.45, printDepth: 1.35, wetSheen: 0.25, fadeSpeed: 0.5, spray: 0, foam: 22 },
+      parts: {
+        columnRise: { off: true },
+        shingleBed: { colors: ['#269eaf', '#c38a54', '#b4f6ff'], size: 1.16 },
+        wetFootprints: { colors: ['#14252b', '#14242b', '#14252b'], size: 0.45 },
+        waterRipples: { colors: ['#25b6c8', '#0b789b', '#b5f9fa'], size: 1.25 },
+      },
+    },
     quietEbb: {
       about: 'A subtle two-step ghost imprint on a calm flat tideline: shallow prints, low mist and no splash droplets.',
       params: { steps: 2, stride: 1.4, printDepth: 0.6, columnHeight: 0.75, spray: 0, foam: 10 },

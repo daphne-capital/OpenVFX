@@ -62,6 +62,13 @@ export default defineEffect({
       about: 'A quick thin scan line of light that crosses the tower in a moment.',
       params: { pace: 1.8, bandWidth: 1, glints: 0.6, flecks: 4 },
     },
+    solarTint: {
+      about: 'A band of sunlight tints the pale glass panes smoky blue as it crosses the window grid.',
+      colors: ['#355376', '#b5e4f1', '#ffe3a1', '#183655'],
+      speed: 0.75,
+      params: { floors: 6, cols: 4, height: 1.8, span: 1.4, bandWidth: 2.8, tilt: 1.4, pace: 0.75, flare: 1, sheen: 0.7, glints: 0.22, flecks: 3 },
+      parts: { sun: { size: 1.4 }, glow: { off: true }, light: { off: true } },
+    },
     lightsOut: {
       about: 'Office windows light up amber and fade to black floor by floor from the roof down.',
       colors: ['#ffab40', '#030713', '#263758', '#ffda84'],

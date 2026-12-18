@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.transonic-vapour-cone",
   "src": {
-    "effects/water/transonic-vapour-cone.ts": "f7e11d7f44c051d7126e61e03c855a676109e1e70bad9f852dec4bd25c29e4e3"
+    "effects/water/transonic-vapour-cone.ts": "decb1f49bba02885175c6b6ff595312ed7a7bd4d9ed7877fa91e7ace7445da01"
   },
   "kind": "reflect",
   "kind2": null,
@@ -170,6 +170,17 @@
         "c": [
           "wet stone pavement",
           "shimmering puddle"
+        ]
+      },
+      "shiftingSkyPuddle": {
+        "e": [
+          "shifting sky reflection puddle",
+          "clouds reflected in puddle",
+          "rippling blue sky reflection"
+        ],
+        "c": [
+          "rain puddle shimmer",
+          "shallow water mirror"
         ]
       }
     },

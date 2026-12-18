@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.rally-river-ford-splash",
   "src": {
-    "effects/water/rally-river-ford-splash.ts": "13df99b34cb03efd52fb3388d76049f4ac45963fa161f7fa6fdff45e8028a1ce"
+    "effects/water/rally-river-ford-splash.ts": "9fcefdcc898c157f76748e37ee8ca8599745e76ce3a30e55e608f1c95c5ee9bc"
   },
   "kind": "spray",
   "kind2": "rings",
@@ -139,6 +139,18 @@
         "c": [
           "tire splashing through mud",
           "dirty water spray"
+        ]
+      },
+      "settlingSpray": {
+        "e": [
+          "river spray settling into calm",
+          "splash fading into ripples",
+          "river water settling",
+          "spray falls back"
+        ],
+        "c": [
+          "calm after splash",
+          "fading river ripples"
         ]
       }
     },

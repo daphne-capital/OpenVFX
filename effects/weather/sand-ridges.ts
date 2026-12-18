@@ -85,7 +85,7 @@ export default defineEffect({
   extent: 4,
   extentMax: 5,
   kind: 'grains',
-  objects: [],
+  objects: ['shadows', 'slopes', 'crests'],
   params: {
     height: { default: 1, min: 0.5, max: 1.45, about: 'How high the crests rise above the dunes.' },
     shade: { default: 1, min: 0.55, max: 1.45, about: 'Depth of the shadow below each crest.' },
@@ -101,6 +101,12 @@ export default defineEffect({
     sunset: { about: 'Low evening light throws long shadows below steep dune faces.', hue: -28, params: { shade: 1.42, height: 1.4, curl: 0.65 } },
     snowdrift: { about: 'Cold wind blows powdery snow and white spindrift plumes off frosty ridges.', colors: ['#eef6ff', '#8ea8c7', '#ffffff'], params: { height: 0.85, shade: 0.9, drift: 1.24, grains: 66, grainSize: 0.08, length: 1.5, curl: 0.85 } },
     snowShadow: { about: 'Deep blue shadows carve steep wind-sculpted snow drifts under light spindrift.', colors: ['#f2f7ff', '#4b6f9e', '#ffffff'], parts: { shadows: { colors: '#395a88' } }, params: { height: 1.38, shade: 1.42, drift: 0.68, grains: 24, grainSize: 0.055, length: 0.78, curl: 0.58 } },
+    wetSand: {
+      about: 'Low ridges of wet sand shift slowly as a silvery sheen ripples along their crests.',
+      colors: ['#987453', '#443d38', '#cbdcde'], speed: 0.72,
+      parts: { streamers: { off: true }, sand: { off: true }, crests: { size: 0.86 }, slopes: { size: 1.16 } },
+      params: { height: 0.55, shade: 0.72, drift: 0.52 },
+    },
   },
   build(fx) { dunes(fx, false); },
   reduced(fx) { dunes(fx, true); },

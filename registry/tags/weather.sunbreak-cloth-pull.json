@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.sunbreak-cloth-pull",
   "src": {
-    "effects/weather/sunbreak-cloth-pull.ts": "45aea46636a8c5fa0080894d4caccaf58aaec7e6b4fe66d2735968581c305ff0"
+    "effects/weather/sunbreak-cloth-pull.ts": "098a6c5c9501b7a60b36a07fed72cdff71a4dd3937008c82eda46d8f7706afb2"
   },
   "kind": "fog",
   "kind2": "lightcast",
@@ -137,6 +137,17 @@
           "smoke parting revealing sunbeams",
           "morning beams through ash haze",
           "warm sunrays through dispersing smoke"
+        ]
+      },
+      "sheetFlicker": {
+        "e": [
+          "sunbeams flickering through sheets",
+          "sunlight through linen",
+          "flickering rays through fabric"
+        ],
+        "c": [
+          "sunlit sheets",
+          "fluttering cloth"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.salt-leaching-flush-channels",
   "src": {
-    "effects/water/salt-leaching-flush-channels.ts": "126be9845bf2a90bd4cdcce9d5a83560ede6e13aa8a4ec33c5637cdc2d3877c0"
+    "effects/water/salt-leaching-flush-channels.ts": "72b54281505325b1dcd00cca78cb96ab74657b7ddcb67abe78e20dca06d7258f"
   },
   "kind": "creep",
   "kind2": null,
@@ -150,6 +150,17 @@
         "c": [
           "white salt deposits",
           "cracked mineral border"
+        ]
+      },
+      "creepingMineralCrust": {
+        "e": [
+          "creeping pale mineral crust",
+          "spreading chalky deposit",
+          "salt crust growing"
+        ],
+        "c": [
+          "mineral buildup",
+          "efflorescence"
         ]
       }
     },

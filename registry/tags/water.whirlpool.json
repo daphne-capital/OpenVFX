@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.whirlpool",
   "src": {
-    "effects/water/whirlpool.ts": "7a141d34b0fcd50971ccd2a63b1d3ffc1854fcca6d3574e584e534fb0ce5d27e"
+    "effects/water/whirlpool.ts": "02fb4ecc18767a7740104d66fa9ee4fa47583414f8fc3a64ffbad131f4ee4461"
   },
   "kind": "vortex",
   "kind2": null,
@@ -139,6 +139,18 @@
         "c": [
           "foam circle",
           "water ring"
+        ]
+      },
+      "sandyCurrent": {
+        "e": [
+          "water current swirling sand",
+          "sandy water vortex",
+          "eddy carrying sand grains",
+          "swirling sediment in water"
+        ],
+        "c": [
+          "sand in water",
+          "sandy current"
         ]
       }
     },

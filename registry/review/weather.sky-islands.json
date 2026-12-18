@@ -1,16 +1,16 @@
 {
   "id": "weather.sky-islands",
-  "author": "build-d-208",
+  "author": "astra-build-4864",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/weather/sky-islands.ts": "cce6726f76263abcfabb1c562eaf4f8c835ce15d1671833adb630712ccbe0426",
+    "effects/weather/sky-islands.ts": "cd6cbb3da85944db9e635a488257fc7f6a41b3061f027217aea1a69bda2a392c",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/weather-sheet.ts": "d7eb671209e7cccb8d0847a92261b4f60275829c1104599566618c74cd4bc51a"
   },
-  "sheet": "60dc7d3563eeb69727fd74f8681256e9d6d7a42bd46f0cb7b691d227b6d2d0bf",
-  "at": "2026-12-17T06:52:34.162Z",
+  "sheet": "692ace9e33f87458d89d070c948cb578bbc6397fe733ca39c4d68f5604d4dbae",
+  "at": "2026-12-18T14:46:50.518Z",
   "history": []
 }

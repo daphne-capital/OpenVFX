@@ -311,6 +311,18 @@ export default defineEffect({
       speed: 0.78,
       params: { bowHeight: 0.68, entrySpeed: 0.62, lipThickness: 0.75, drops: 10, foam: 0 },
     },
+    settlingSpray: {
+      about: 'A burst of river spray falls back into two widening ripples that fade to still water.',
+      colors: ['#46bcbf', '#338b9d', '#baf1e8'],
+      speed: 0.68,
+      volume: 0.35,
+      glow: 0.3,
+      params: { bowHeight: 0.55, entrySpeed: 0.52, wingSpan: 1.3, drops: 32, foam: 24, rippleRadius: 1.7 },
+      parts: {
+        bowLip: { off: true }, sprayWings: { off: true }, light: { off: true },
+        drops: { size: 1.48 }, foam: { size: 1.35 },
+      },
+    },
     roosterPlume: {
       about: 'A dramatic alpine-blue spray plume: towering curled crest, sweeping high spray wings and no ground ripples.',
       colors: ['#45a3ff', '#1b3d8f', '#9be7ff'],

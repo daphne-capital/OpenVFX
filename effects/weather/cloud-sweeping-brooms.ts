@@ -319,6 +319,23 @@ export default defineEffect({
         strawStrands: { size: 0.64 },
       },
     },
+    debrisSweep: {
+      about: 'A low sweeping arc kicks up grit and sends loose chips skittering aside.',
+      colors: ['#c99057', '#95613c', '#ffe3a2'],
+      glow: 0,
+      scale: 1.85,
+      speed: 1.3,
+      density: 1.45,
+      params: { sweepArc: 0.64, bristleSpread: 1.65, mistRate: 32, strawRate: 29 },
+      parts: {
+        skyClear: { off: true },
+        cloudBank: { off: true },
+        brooms: { off: true },
+        light: { off: true },
+        mistPuffs: { size: 0.94 },
+        strawStrands: { size: 0.61 },
+      },
+    },
     moonlightMist: {
       about: 'Nocturnal indigo-and-silver sweepers combing glowing lavender fog banks under a bright clearing sky.',
       colors: ['#d0bfff', '#5f3dc4', '#66d9e8'],

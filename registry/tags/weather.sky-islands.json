@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.sky-islands",
   "src": {
-    "effects/weather/sky-islands.ts": "cce6726f76263abcfabb1c562eaf4f8c835ce15d1671833adb630712ccbe0426"
+    "effects/weather/sky-islands.ts": "cd6cbb3da85944db9e635a488257fc7f6a41b3061f027217aea1a69bda2a392c"
   },
   "kind": "liquid",
   "kind2": "fog",
@@ -142,6 +142,17 @@
           "cloud bank spilling over drop",
           "slow mist waterfall over edge",
           "drifting fog waterfall off ledge"
+        ]
+      },
+      "muddySurge": {
+        "e": [
+          "rushing muddy water with spray",
+          "brown floodwater torrent",
+          "muddy waterfall"
+        ],
+        "c": [
+          "silt laden river spray",
+          "churning brown rapids"
         ]
       }
     },

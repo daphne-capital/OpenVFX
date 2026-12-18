@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.weather-magic",
   "src": {
-    "effects/weather/weather-magic.ts": "4cc6fd91d78b5823aac46107c8e3b4b3d10b31f853be2d66d6b52a731f3ccc49"
+    "effects/weather/weather-magic.ts": "15a81c3231359cb331b6582ee1b8e27126d917aba3c9c9c1c5b6b0f419916294"
   },
   "kind": "drops",
   "kind2": "rings",
@@ -20,13 +20,11 @@
       "arcane"
     ]
   },
-  "by": "text:claude-haiku-5-5",
+  "by": "migrate:astra-build-4931",
   "at": "2026-12-16T04:13:47.454Z",
   "passes": 2,
   "note": "water level, rings and rain remain; no bowl",
-  "flags": [
-    "moving-matter:bowl"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -131,6 +129,17 @@
           "miniature ritual water dish",
           "delicate few drops basin",
           "compact shrine rain cup"
+        ]
+      },
+      "shelfMist": {
+        "e": [
+          "pale mist rising from shelf",
+          "fog rising from ledge",
+          "shelf edge wisps"
+        ],
+        "c": [
+          "pale rising fog",
+          "thin white vapor"
         ]
       }
     },

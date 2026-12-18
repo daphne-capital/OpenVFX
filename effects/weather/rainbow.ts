@@ -405,6 +405,8 @@ export default defineEffect({
   id: 'weather.rainbow',
   title: 'Rainbow',
   category: 'weather',
+  kind: 'sky',
+  objects: [],
   use: 'A rainbow appears in the sky after rain: play it at the horizon midpoint beneath the arch and stop it to let it fade away.',
   find: {
     en: ['rainbow', 'double rainbow', 'sunbow', 'after rain', 'prism arc', 'sky arc', 'weather', 'spectrum'],
@@ -470,6 +472,12 @@ export default defineEffect({
       about: 'A warm golden-hour rainbow in coral, amber and rose low over misty ground.',
       colors: ['#ff5a52', '#ffae34', '#ff70c8'],
       params: { span: 0.96, mist: 1.4, sparkles: 12 },
+    },
+    sunsetBands: {
+      about: 'Broad bands of plum, coral and apricot shed flecks of light and fade away when stopped.',
+      colors: ['#be56ab', '#ff5549', '#ffbf4d'], glow: 0.55, speed: 0.8,
+      params: { radius: 5.6, span: 0.45, width: 1.6, strength: 1.18, doubleArc: 0, shimmer: 0, mist: 0, sparkles: 22 },
+      parts: { sparkles: { size: 1.45 } },
     },
     mini: {
       about: 'A compact rainbow over a fountain or garden, about half the size with slender bands.',

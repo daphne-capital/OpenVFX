@@ -185,6 +185,18 @@ export default defineEffect({
         cinders: { sprite: 'square', size: 2 },
       },
     },
+    looseHay: {
+      about: 'A low gust scatters loose golden hay across the ground and into the air.',
+      colors: ['#d9a137', '#98702b', '#ffe592', '#fff1c3'],
+      speed: 0.82, glow: 0, wind: 1.8, gravity: 0.74,
+      params: { reach: 1.72, curl: 0.61, lift: 6.1, ash: 1.74, thickness: 0.62 },
+      parts: {
+        soot: { off: true },
+        items: { off: true },
+        gust: { opacity: 0.32, size: 0.52 },
+        cinders: { sprite: 'square', size: 1.8, stretch: [1.24, 0.46] },
+      },
+    },
   },
   build(fx) { gust(fx, false); },
   reduced(fx) { gust(fx, true); },

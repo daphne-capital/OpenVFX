@@ -1,16 +1,16 @@
 {
   "id": "weather.monsoon",
-  "author": "build-d-199",
+  "author": "astra-build-4911",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/weather/monsoon.ts": "e0106b4c56dddbf6a58060d0dd5a1a1aac53a8e657b8b9802c7b435c94638a47",
+    "effects/weather/monsoon.ts": "8eab4aae3cc8213bde6f1e672d8a64096f83068779d9314c837fec1435ac95f9",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/weather-wetfield.ts": "d63ebb3090d2bc3f3373ed2b11a7c6e9331117eb398edaca12166426ea9e7799"
   },
-  "sheet": "4cb22b73c29b6e0cd6caf2e0756c98a5b3c303c9d28fc8f2dea92d6ed271fd93",
-  "at": "2026-12-17T06:44:23.493Z",
+  "sheet": "202ea796ff1fcc1db70c9d0ff000f8ccb2e2e0c8c7c64ad8975e9542666ccac6",
+  "at": "2026-12-18T15:01:32.081Z",
   "history": []
 }

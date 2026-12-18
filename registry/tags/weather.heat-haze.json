@@ -133,12 +133,17 @@
         "e": [
           "faint air shimmer in cave",
           "cool cave air shimmer",
-          "cavern thermal air haze"
+          "cavern thermal air haze",
+          "faint air ripple over grass",
+          "subtle shimmer above a meadow",
+          "air rippling over grassland"
         ],
         "c": [
           "underground tunnel air distortion",
           "dim slate cave air waves",
-          "slow faint cavern shimmer"
+          "slow faint cavern shimmer",
+          "meadow air shimmer",
+          "grassland haze"
         ]
       },
       "brakeHeat": {

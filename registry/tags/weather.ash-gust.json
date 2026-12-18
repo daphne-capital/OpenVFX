@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.ash-gust",
   "src": {
-    "effects/weather/ash-gust.ts": "c166537b1c84b002fcb58f569462402e31155a12894291e9bce5caf777d9b140"
+    "effects/weather/ash-gust.ts": "ebcfe67e49f8b97a6f206578e0481d188e677e39f69be42f69036442fa3cd343"
   },
   "kind": "vapour",
   "kind2": "debris",
@@ -132,6 +132,18 @@
         "c": [
           "foil scraps in the air",
           "confetti updraft"
+        ]
+      },
+      "looseHay": {
+        "e": [
+          "loose hay scattering in wind",
+          "windblown straw",
+          "gust lifting dry hay",
+          "scattered straw in breeze"
+        ],
+        "c": [
+          "blowing chaff",
+          "wind scattering dry grass"
         ]
       }
     },

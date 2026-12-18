@@ -43,6 +43,17 @@ export default defineEffect({
       about: 'A roaring torrent: a wide, fast sheet with thick spray and a heavy mist.',
       params: { width: 2.4, flow: 5, spray: 2.2, drops: 2, mist: 1.5, cloud: 1.4 }, speed: 1.2,
     },
+    muddySurge: {
+      about: 'A broad rush of muddy brown water throws up pale tan spray and flecks of foam.',
+      colors: ['#80502e', '#52341f', '#c49764', '#eac491'],
+      params: { width: 3, height: 5.4, flow: 6, spray: 3, drops: 2.6, mist: 0.5, cloud: 1.1 },
+      parts: {
+        ledge: { off: true },
+        spray: { size: 1.18, colors: ['#d7b583', '#a67a4d', '#efd5aa', '#fff1d4'] },
+        drops: { size: 1.3 },
+      },
+      density: 1.45, speed: 1.3, glow: 0.22,
+    },
     trickle: {
       about: 'A thin trickle: a narrow, slow thread of water with a little spray and light mist.',
       params: { width: 0.6, flow: 1, spray: 0.4, drops: 0.6, mist: 0.5, cloud: 0.7 },

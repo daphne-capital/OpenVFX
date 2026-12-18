@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/rally-river-ford-splash.ts": "13df99b34cb03efd52fb3388d76049f4ac45963fa161f7fa6fdff45e8028a1ce",
+    "effects/water/rally-river-ford-splash.ts": "9fcefdcc898c157f76748e37ee8ca8599745e76ce3a30e55e608f1c95c5ee9bc",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
     "shapes/water-rally-river-ford-splash.ts": "1c9f58bbe3f536cb76feb0aadcfbfcafb8c7c808c713f0d0ea887af170ce7169"
@@ -42,6 +42,7 @@
       "muddyRally",
       "muddyFan",
       "gentleRoll",
+      "settlingSpray",
       "roosterPlume",
       "wingtipWake"
     ],
@@ -50,6 +51,7 @@
       "muddyRally": 3.392,
       "muddyFan": 2.631,
       "gentleRoll": 2.52,
+      "settlingSpray": 2.706,
       "roosterPlume": 3.174,
       "wingtipWake": 2.806
     },

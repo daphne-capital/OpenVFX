@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.water-column-figure-rise",
   "src": {
-    "effects/water/water-column-figure-rise.ts": "ee66c8666c86cfe65ea1936c7d15154ee12fe99ca16382d151f713a3046d090e"
+    "effects/water/water-column-figure-rise.ts": "6a02fca0c52c0b5fcf64d7246dbb956f1b9db9cb9dd75f7dafad54050670d4fb"
   },
   "kind": "creep",
   "kind2": "spray",
@@ -129,6 +129,17 @@
         "c": [
           "receding tide",
           "footsteps in shallow water"
+        ]
+      },
+      "beachHoles": {
+        "e": [
+          "rising water over beach holes",
+          "tide flooding sand holes",
+          "surf covering beach hollows"
+        ],
+        "c": [
+          "incoming tide",
+          "wet sand ripples"
         ]
       }
     },

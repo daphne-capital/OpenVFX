@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/weather/cloud-sweeping-brooms.ts": "531776b25ed1731c3834c21166fa4813d7c93a81ad5f713c8af5639f92a61dc6",
+    "effects/weather/cloud-sweeping-brooms.ts": "10b3b77fd1a8880967dc7db0af01804f6e7cec6f96f1c38b2283b81f0c304c1a",
     "shapes/weather-cloud-sweeping-brooms.ts": "5df65179474b88ac9ca7cfc69df8e8f9fbbf432da340c20cb81b4eae2e5f0387"
   },
   "core": "e7e13f670",
@@ -41,6 +41,7 @@
       "quietEaves",
       "barleyHarvest",
       "frayedStraw",
+      "debrisSweep",
       "moonlightMist"
     ],
     "variantReach": {
@@ -49,6 +50,7 @@
       "quietEaves": 1.62,
       "barleyHarvest": 2.083,
       "frayedStraw": 2.266,
+      "debrisSweep": 1.604,
       "moonlightMist": 2.277
     },
     "closest": {

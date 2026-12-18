@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/weather/storm-glass-flasks.ts": "7e0b2ca5a971f1ab29e12eb02ac53c392bc7b347640e3e34e6bdd718378d758c",
+    "effects/weather/storm-glass-flasks.ts": "1398aacadcda7e276c2836bb3848d58002ad5c03846217c6170b9d28ee46170a",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/weather-storm-glass-flasks.ts": "2c41263307e4c24e93b6ed7588dc4baac262d75d9ba0d7003f827cb7a625c2db"
   },
-  "core": "6c72e12c",
+  "core": "e7e13f670",
   "warned": [],
   "numbers": {
     "particles": 34,
@@ -43,6 +43,7 @@
       "glacialSquall",
       "pocketVial",
       "capsuleFrost",
+      "honeyCrystalHalo",
       "trappedEmbers"
     ],
     "variantReach": {
@@ -51,6 +52,7 @@
       "glacialSquall": 2.587,
       "pocketVial": 1.253,
       "capsuleFrost": 2.288,
+      "honeyCrystalHalo": 2.227,
       "trappedEmbers": 2.195
     },
     "closest": {

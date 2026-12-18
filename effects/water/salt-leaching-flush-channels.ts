@@ -391,6 +391,27 @@ export default defineEffect({
         leachSpray: { colors: ['#eef6ff', '#8aa8d4', '#ffffff'], stretch: [1.0, 0.55], opacity: 0.85 },
       },
     },
+    creepingMineralCrust: {
+      about: 'A pale mineral crust creeps across the ground in finely cracked chalky plates.',
+      colors: ['#e5e4df', '#f8f8f6', '#ffffff'],
+      speed: 0.52,
+      glow: 0,
+      params: {
+        wetEdgeSpeed: 0.73,
+        crustGloss: 0.15,
+        edgeDarkening: 0.1,
+        channelCount: 5,
+        crackScale: 7.6,
+        frontWave: 0.82,
+        leachSpray: 0,
+      },
+      parts: {
+        saltCrust: { colors: ['#393634', '#fffdf5', '#edeae1'] },
+        wetFront: { off: true },
+        flushChannels: { off: true },
+        surfaceSheen: { size: 0.48, opacity: 0.34 },
+      },
+    },
   },
   source: 'salt-leaching-flush-channels/saltbed-wetting-front',
   build(fx) {

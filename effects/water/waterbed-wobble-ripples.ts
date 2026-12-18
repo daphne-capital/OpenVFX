@@ -263,6 +263,20 @@ export default defineEffect({
         lampGlow: { off: true }, glintBeads: { size: 0.48 },
       },
     },
+    greenWaterSheen: {
+      about: 'Mint highlights flicker across close ripples on a broad patch of emerald water.',
+      colors: ['#04643b', '#034832', '#38ec79', '#d5ffde'],
+      speed: 1.32,
+      glow: 0.24,
+      params: {
+        bedWidth: 2.42, bedDepth: 1.18, ringSpacing: 0.27, settleTime: 0.92,
+        dipDepth: 0.45, bounceStrength: 0.3, wobbleSpeed: 0.76, sheenGlints: 34,
+      },
+      parts: {
+        bedFrame: { off: true }, crescentDip: { off: true }, bounceCrests: { off: true },
+        lampGlow: { off: true }, glintBeads: { size: 0.58 },
+      },
+    },
     retroLamp: {
       about: 'Vivid sunset-magenta bedside lamp reflections over brisk, tightly packed rings and extra glint specks.',
       colors: ['#ec4899', '#4c1d95', '#06b6d4'],

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.cloud-sweeping-brooms",
   "src": {
-    "effects/weather/cloud-sweeping-brooms.ts": "531776b25ed1731c3834c21166fa4813d7c93a81ad5f713c8af5639f92a61dc6"
+    "effects/weather/cloud-sweeping-brooms.ts": "10b3b77fd1a8880967dc7db0af01804f6e7cec6f96f1c38b2283b81f0c304c1a"
   },
   "kind": "fog",
   "kind2": null,
@@ -139,6 +139,17 @@
         "c": [
           "split straw tips",
           "loose straw splinters"
+        ]
+      },
+      "debrisSweep": {
+        "e": [
+          "sweeping arcs pushing debris aside",
+          "sweep loose grit away",
+          "dust and chips scattering"
+        ],
+        "c": [
+          "debris sweep",
+          "sweeping arc"
         ]
       }
     },

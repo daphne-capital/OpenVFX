@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.rainbow",
   "src": {
-    "effects/weather/rainbow.ts": "315b5b3389d43b29775f64e223a1f0c8dfa51a1a52eacb57bea5ab8e4ee663e0"
+    "effects/weather/rainbow.ts": "0ed179792f86d9661f3938088dc5c5c6e665029bf27d772a4fbef7197dc023a4"
   },
   "kind": "sky",
   "kind2": null,
@@ -131,6 +131,17 @@
           "slender miniature arc",
           "tiny spray prism arch",
           "petite yard rainbow"
+        ]
+      },
+      "sunsetBands": {
+        "e": [
+          "dissolving sunset color bands",
+          "fading sunset stripes",
+          "coral and amber sky bands"
+        ],
+        "c": [
+          "dusk sky arc",
+          "fading golden hour rainbow"
         ]
       }
     },

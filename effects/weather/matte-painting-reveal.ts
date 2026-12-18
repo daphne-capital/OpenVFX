@@ -349,6 +349,22 @@ export default defineEffect({
       speed: 0.8,
       params: { plateWidth: 2.1, seamSoftness: 1.65, revealSweep: 1.65, seamGlow: 1.2, cloudWisps: 18, glints: 24 },
     },
+    amberMistLift: {
+      about: 'A soft bank of amber mist lifts away from a thin golden line and fades into the air.',
+      colors: ['#f68b0c', '#a53c06', '#ffae32', '#ffbf54'],
+      speed: 0.82,
+      glow: 0.42,
+      params: {
+        plateWidth: 2.1, ridgeHeight: 0.4, seamSoftness: 1.5, seamGlow: 0.55,
+        cloudDensity: 0.4, revealSweep: 1.7, cloudWisps: 24, glints: 0,
+      },
+      parts: {
+        glassPlate: { off: true },
+        cloudBank: { stretch: [1, 0.36] },
+        cloudWisps: { size: 2.2, stretch: [1.5, 0.65], colors: ['#b95c0a', '#884308', '#e28920'] },
+        ridgeSeam: { stretch: [1, 0.36] },
+      },
+    },
     fadingSeam: {
       about: 'A flat glowing amber seam line tracing across without landscape or clouds, then fading smoothly out.',
       colors: ['#e04810', '#381208', '#ff6a1a', '#ffd866'],

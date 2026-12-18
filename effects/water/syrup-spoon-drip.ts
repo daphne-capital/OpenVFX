@@ -416,6 +416,19 @@ export default defineEffect({
         dripSpray: { off: true },
       },
     },
+    curvedWaterDrips: {
+      about: 'A blue bead wobbles and breaks into smaller water drops that fan out and curve downward.',
+      colors: ['#086ac5', '#123c80', '#24b6ef', '#b4f2ff'],
+      scale: 1.65,
+      glow: 0.15,
+      params: { beadSize: 0.9, dripInterval: 1.1, wobble: 2, glossStrength: 1.15, threadStretch: 0.65, fallDistance: 0.95, sprayDrops: 11 },
+      parts: {
+        spoon: { off: true },
+        dropGlint: { off: true },
+        fallingDrop: { off: true },
+        dripSpray: { size: 1.35 },
+      },
+    },
     bareDrop: {
       about: 'Just the swelling translucent syrup bead and falling drop without the measuring spoon, for hanging drips on any ledge.',
       colors: ['#56d4ff', '#2b5f9e', '#dff8ff'],

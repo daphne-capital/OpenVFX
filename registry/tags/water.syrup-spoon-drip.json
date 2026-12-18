@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.syrup-spoon-drip",
   "src": {
-    "effects/water/syrup-spoon-drip.ts": "5cecb565d398c1f0f14e67dd0bec900b5cf4f4723f206477dee95fe8b7cbba37"
+    "effects/water/syrup-spoon-drip.ts": "ba9008dd4f125315aac8c77c47225a3367eea778052869ae3633d8465660b61e"
   },
   "kind": "drops",
   "kind2": "spray",
@@ -131,6 +131,17 @@
         "c": [
           "sticky liquid snapback",
           "elastic caramel strand"
+        ]
+      },
+      "curvedWaterDrips": {
+        "e": [
+          "curved water drips falling",
+          "water drops curving downward",
+          "falling droplets fanning out"
+        ],
+        "c": [
+          "blue water droplets",
+          "dripping water"
         ]
       }
     },

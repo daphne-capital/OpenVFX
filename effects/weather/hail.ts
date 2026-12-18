@@ -604,6 +604,13 @@ export default defineEffect({
       params: { stoneSize: 1.2, bounce: 0.75, chips: 5 },
       pitch: 1.25,
     },
+    amberSleet: {
+      about: 'Fine sleet catches amber light as it falls, with cool blue glints in the shadows.',
+      colors: ['#ed941c', '#5786ab', '#ffd082'],
+      params: { density: 2.8, stoneSize: 0.67, bounce: 0.15, height: 7.6, fallSpeed: 0.86, chips: 0, mist: 0 },
+      parts: { impacts: { off: true } },
+      glow: 0.85,
+    },
     duskSparkles: {
       about: 'Glittering icy blue and warm sunset-amber sparkles drifting down at dusk with soft twilight haze.',
       colors: ['#6ed4ff', '#8e5ce0', '#ff9b5e'],

@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/weather/sunbreak-cloth-pull.ts": "45aea46636a8c5fa0080894d4caccaf58aaec7e6b4fe66d2735968581c305ff0",
+    "effects/weather/sunbreak-cloth-pull.ts": "098a6c5c9501b7a60b36a07fed72cdff71a4dd3937008c82eda46d8f7706afb2",
     "shapes/weather-sunbreak-cloth-pull.ts": "3d682348017e88d4b1191a49cf5c6f1b4ddc966387457451c886188c85ab628c"
   },
-  "core": "6c72e12c",
+  "core": "e7e13f670",
   "warned": [],
   "numbers": {
     "particles": 28,
@@ -42,6 +42,7 @@
       "winterBreak",
       "quickRift",
       "pureVeil",
+      "sheetFlicker",
       "clearingSmoke"
     ],
     "variantReach": {
@@ -50,6 +51,7 @@
       "winterBreak": 1.956,
       "quickRift": 1.547,
       "pureVeil": 1.996,
+      "sheetFlicker": 2.842,
       "clearingSmoke": 2.755
     },
     "closest": {

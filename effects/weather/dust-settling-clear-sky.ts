@@ -423,6 +423,19 @@ export default defineEffect({
         dustVeil: { offset: [0, -0.04], stretch: [0.97, 1.35] },
       },
     },
+    paleLightDome: {
+      about: 'A dome of pale pearly light fades into a low bank of blue haze.',
+      colors: ['#fff6da', '#779ab9', '#d9efff'],
+      speed: 0.62,
+      glow: 0.48,
+      params: { skySpan: 1.25, hazeDensity: 1.32, goldShift: 0.68, drainRate: 1.1, glints: 0 },
+      parts: {
+        sunDisc: { off: true },
+        sunShafts: { off: true },
+        settlingDust: { off: true },
+        dustVeil: { size: 1.34 },
+      },
+    },
     brightSkyPatches: {
       about: 'Bright sunlit sky patches glow softly in thin blue air before fading cleanly out.',
       colors: ['#fff6d6', '#56b4ff', '#bae6fd'],

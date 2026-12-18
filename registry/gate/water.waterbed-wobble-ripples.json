@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/waterbed-wobble-ripples.ts": "abb0195dce1f04850fbbe5e66f68b2f2d69def336e966fb36515516ae9d16ad8",
+    "effects/water/waterbed-wobble-ripples.ts": "c87b74ed90202aa9f856172c96561fdda4615d9e0d39d7d0f5d15492e53c9118",
     "shapes/water-waterbed-wobble-ripples.ts": "001bd970553e7eaee40208cb821abdd7a1f18d3dfb6eab00b5dde74141237b50"
   },
   "core": "e7e13f670",
@@ -40,6 +40,7 @@
       "heavyBounce",
       "gentleNap",
       "glossyWax",
+      "greenWaterSheen",
       "retroLamp"
     ],
     "variantReach": {
@@ -47,6 +48,7 @@
       "heavyBounce": 2.3,
       "gentleNap": 1.45,
       "glossyWax": 2.22,
+      "greenWaterSheen": 2.42,
       "retroLamp": 1.85
     },
     "closest": {

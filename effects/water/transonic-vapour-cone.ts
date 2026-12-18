@@ -317,6 +317,20 @@ export default defineEffect({
         shallowRipples: { colors: ['#efffff', '#9ed6e4', '#a2dedb'], blend: 'add' },
       },
     },
+    shiftingSkyPuddle: {
+      about: 'A patch of blue sky and warm white cloud reflections shifts across a shallow puddle as ripples pass.',
+      colors: ['#357fc8', '#192f51', '#ffdbb6', '#fff9ee'],
+      stretch: [1.16, 0.85],
+      speed: 0.8,
+      glow: 0.4,
+      params: { sheetRadius: 1.35, sheenStrength: 0.94, rippleCount: 2, waveSpeed: 1, crustDetail: 0.3, vapourMotes: 0 },
+      parts: {
+        courseLine: { off: true },
+        saltRim: { off: true },
+        vapourMotes: { off: true },
+        shallowRipples: { colors: ['#fff4e2', '#c2e2ff', '#ffdbb6'], blend: 'add' },
+      },
+    },
     redSkyCircle: {
       about: 'A glowing crimson sky ring reflected across dark calm water with scarlet ripples and no course line or vapour.',
       colors: ['#ff3030', '#3a060b', '#ff5238', '#ff9e8a'],

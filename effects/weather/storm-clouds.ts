@@ -311,6 +311,16 @@ export default defineEffect({
       colors: ['#7c9cc2', '#4c617a', '#b8d0eb'],
       params: { darkness: 0.2, flicker: 0, sag: 0.4, virga: 0, underlight: 0.8, wisps: 6 },
     },
+    paleShimmer: {
+      about: 'A pearly shimmer moves through pale blue storm clouds as their scalloped edges drift overhead.',
+      colors: ['#ddf2ff', '#becde3', '#fff4ff'],
+      params: { coverage: 0.92, darkness: 0.18, flicker: 1.8, sag: 1.15, wisps: 0, underlight: 1.2, virga: 0 },
+      speed: 0.85,
+      parts: {
+        sheetFlash: { colors: ['#dbedff', '#c6dcf2', '#eff7ff'], brightness: 0.9, size: 0.95 },
+        tendrils: { off: true },
+      },
+    },
     supercell: {
       about: 'A towering supercell thunderhead: wide, brooding canopy sagging low with frequent internal lightning and heavy torn wisps.',
       colors: ['#5a9bff', '#263b7a', '#9ee6ff'],
