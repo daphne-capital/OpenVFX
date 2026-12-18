@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "preset": "droplets",
+  "seed": 1,
+  "grid": {
+    "columns": 6,
+    "rows": 6,
+    "order": "row-major, top left"
+  },
+  "cell": 128,
+  "frames": 36,
+  "fps": 18,
+  "loop": false,
+  "seam": "none",
+  "channels": {
+    "r": "density (coverage)",
+    "g": "temperature",
+    "b": "overhead transmittance at visible matter",
+    "a": "density (copy of R)"
+  },
+  "premultiplied": false,
+  "encoding": "linear UNORM8; no sRGB conversion",
+  "solver": {
+    "model": "splash",
+    "jets": 58,
+    "gravity": 1.3,
+    "spread": 0.48,
+    "steps": 36,
+    "overlap": 0,
+    "noiseSeed": 1
+  }
+}
