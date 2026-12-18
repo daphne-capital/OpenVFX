@@ -2,7 +2,7 @@
   "v": 1,
   "id": "wind.plains",
   "src": {
-    "effects/wind/plains.ts": "9f0054b765ccd495e0ead6b14bdc26d0cbd17bcbf21aafd7a9a032b60e0f02d3"
+    "effects/wind/plains.ts": "0706e719545c418b30f244d4b5c7397af74cc3e6233765adb50f81b6641e5456"
   },
   "kind": "wave",
   "kind2": "sweep",
@@ -189,6 +189,17 @@
           "wind dies down",
           "prairie after the breeze",
           "quiet grassland"
+        ]
+      },
+      "slowLift": {
+        "e": [
+          "flattened grass blades lifting slowly",
+          "pressed grass rising upright",
+          "bent grass slowly straightening"
+        ],
+        "c": [
+          "grass recovering after a gust",
+          "trampled grass springing back"
         ]
       }
     },

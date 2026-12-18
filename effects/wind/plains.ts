@@ -138,6 +138,11 @@ export default defineEffect({
       colors: ['#89ce60', '#438756', '#d7da87', '#b3de79'], speed: 0.52,
       params: { spacing: 14, width: 7.6, bladeLength: 1.35, stemDensity: 5.6, bandWidth: 0.85, flatten: 0.68, sway: 0, chaff: 0, sheen: 0 },
     },
+    slowLift: {
+      about: 'Flattened grass blades slowly lift back upright in a wave across a small patch of turf.',
+      colors: ['#9ade55', '#509b48', '#d4ed86', '#b1df67'], speed: 0.28, scale: 1.35,
+      params: { spacing: 6.5, width: 5, bladeLength: 2, stemDensity: 5.2, bandWidth: 2.4, flatten: 1.2, sway: 0, chaff: 0, sheen: 0 },
+    },
     autumn: {
       about: 'Russet and amber autumn prairie, thick tall stems and a bright pale gust.',
       colors: ['#c4642a', '#8f3a1a', '#ffd27a', '#ffe9b8'], params: { bladeLength: 1.6, stemDensity: 5 },
