@@ -77,7 +77,7 @@ export default defineEffect({
   duration: 1,
   extent: 2.65,
   extentMax: 3.65,
-  kind: 'sweep',
+  kind: 'pathpulse',
   objects: [],
   params: {
     span: { default: 4.6, min: 3.2, max: 6.3, about: 'Distance between the two ends of the arc.' },
@@ -92,6 +92,12 @@ export default defineEffect({
     skip: { about: 'Short jade flashes skim a shallow arc for a quick sidestep.', colors: ['#16bb79', '#15528b', '#71e835'], speed: 1.3, params: { rise: 0.92, count: 9, length: 0.51, width: 0.28, offset: 0.26 } },
     vault: { about: 'Broad gold bars climb a high arch to mark a powerful leap.', colors: ['#ffaf24', '#d45020', '#fff584'], params: { rise: 2.55, count: 4, width: 0.27, length: 0.69, offset: 0.31 } },
     countdown: { about: 'A slow violet sequence gathers speed without a connecting line for a timed cue.', colors: ['#a785ff', '#6327c9', '#ff93ed'], speed: 0.7, params: { pace: 0.5, span: 3.5, count: 6 }, parts: { track: { off: true } } },
+    jumpCharge: {
+      about: 'A blue arch fills with bright cyan pulses as a jump charges, then clears at takeoff.',
+      colors: ['#24dafa', '#3761ef', '#98fff2'], speed: 0.6, glow: 1.3,
+      params: { pace: 0.5, span: 3.8, rise: 2.1, count: 7, length: 0.69, width: 0.31 },
+      parts: { track: { size: 2.8 }, tips: { size: 1.1 }, dashes: { off: true }, echoes: { off: true } },
+    },
   },
   build(fx) { chase(fx, false); },
   reduced(fx) { chase(fx, true); },

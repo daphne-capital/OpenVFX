@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "id": "shadow.swaying-wall-spikes",
+  "search": {
+    "variants": {
+      "leaves": {
+        "e": [
+          "swaying leaf shadows on wall",
+          "moving foliage shadows"
+        ],
+        "c": [
+          "sunlight through leaves"
+        ]
+      },
+      "flowers": {
+        "e": [
+          "swaying flower shadow wall",
+          "nodding flower shadows"
+        ],
+        "c": [
+          "garden silhouettes"
+        ]
+      },
+      "jagged": {
+        "e": [
+          "swaying jagged wall shadow",
+          "moving sawtooth shadows"
+        ],
+        "c": [
+          "serrated silhouette"
+        ]
+      }
+    }
+  }
+}

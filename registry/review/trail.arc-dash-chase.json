@@ -1,14 +1,14 @@
 {
   "id": "trail.arc-dash-chase",
-  "author": "astra-build-1818",
+  "author": "astra-build-5271",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/trail/arc-dash-chase.ts": "4bb784704a0f2107e2f296adcfb33b6c825e2ba234f041085b9cef3744e39438"
+    "effects/trail/arc-dash-chase.ts": "acff2840c5c18e1b5fea9056a64d58306c7e5234c0d90957de02cc14283aa54a"
   },
   "sheet": "f92d20966de385203109624f4345deef5d1aa4ed6f546efb230cf27ebf9e7e51",
-  "at": "2026-12-18T07:41:02.789Z",
+  "at": "2026-12-18T22:32:33.325Z",
   "history": []
 }

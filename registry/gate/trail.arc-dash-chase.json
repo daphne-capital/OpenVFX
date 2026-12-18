@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/trail/arc-dash-chase.ts": "4bb784704a0f2107e2f296adcfb33b6c825e2ba234f041085b9cef3744e39438"
+    "effects/trail/arc-dash-chase.ts": "acff2840c5c18e1b5fea9056a64d58306c7e5234c0d90957de02cc14283aa54a"
   },
-  "core": "f2966018d",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -30,12 +30,14 @@
     "variants": [
       "skip",
       "vault",
-      "countdown"
+      "countdown",
+      "jumpCharge"
     ],
     "variantReach": {
       "skip": 2.56,
       "vault": 2.645,
-      "countdown": 1.98
+      "countdown": 1.98,
+      "jumpCharge": 2.005
     },
     "closest": {
       "id": "water.oil-droplet-arc",
