@@ -145,7 +145,8 @@ void main(){
   result=alpha<.5/255. ? vec4(0.) : vec4(alpha,accum.yz/max(.0001,accum.x),alpha);
 }`;
 
-function simulate({ solver: s, cell }: Plan) {
+// Optional consumer of the unprojected dye atlas. Ordinary sheet bakes keep the same lighting and ray passes.
+export function simulate({ solver: s, cell }: Plan, capture?: (gl: WebGL2RenderingContext, dye: WebGLTexture, tick: number) => Uint8Array) {
   const gl = document.createElement('canvas').getContext('webgl2', { antialias: false });
   if (!gl?.getExtension('EXT_color_buffer_float')) throw new Error('WebGL2 floating-point targets unavailable; try --software');
   gl.disable(gl.DITHER);
@@ -215,6 +216,7 @@ function simulate({ solver: s, cell }: Plan) {
     for (let i = 0; i < s.pressureIterations; i++) relax(pressures[1 - i % 2]!, [pressures[i % 2]!, curlDiv]);
     subtract(velocity, [confined, pressures[s.pressureIterations % 2]!]);
     if (tick < s.warmup) continue;
+    if (capture) { samples.push(capture(gl, matter, tick)); continue; }
     light(lit, [matter]); march(pixels, [lit]);
     const data = new Uint8Array(cell * cell * 4);
     gl.readPixels(0, 0, cell, cell, gl.RGBA, gl.UNSIGNED_BYTE, data);

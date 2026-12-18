@@ -33,12 +33,25 @@ export const march = `${rays}
 layout(location=0) out vec4 result;
 uniform mat4 boxToWorld, worldToBox;
 uniform vec4 paint[3], lights[8], clockSeed, recipe;
-uniform highp sampler3D grain;
+uniform highp sampler3D grain, baked;
+uniform vec4 sampleFrames;
+float voxel(vec3 p, float i) {
+  vec3 tile = vec3(mod(i,4.),mod(floor(i/4.),4.),floor(i/16.));
+  vec3 uv = clamp(p*.5+.5, .5/vec3(32,32,24), 1.-.5/vec3(32,32,24));
+  return textureLod(baked, (tile+uv)/vec3(4.,4.,sampleFrames.w), 0.).r;
+}
 float noiseAt(vec3 p) { return textureLod(grain, p/32., 0.).r; }
 float densityAt(vec3 p) {
   vec3 q = p * 2.8 + vec3(clockSeed.z * 71., -clockSeed.x * recipe.z, clockSeed.z * 89.);
   float n = noiseAt(q) * .64 + noiseAt(q * 2.3) * .26 + noiseAt(q * 5.2) * .1;
   float edge = 1. - max(abs(p.x),max(abs(p.y),abs(p.z)));
+  if(sampleFrames.w>0.) {
+    float angle = clockSeed.z * 6.283185;
+    float c=cos(angle), s=sin(angle);
+    p.xz = mat2(c,s,-s,c)*p.xz;
+    float mass = mix(voxel(p,sampleFrames.x),voxel(p,sampleFrames.y),sampleFrames.z);
+    return mass * smoothstep(0.,.12,edge) * max(0.,1.+recipe.y*(n-.5)) * 3.5;
+  }
   float body = .42 - dot(p,p) + (n - .5) * recipe.y * 1.02;
   return smoothstep(0.,.15,edge) * smoothstep(-.08,.32,body) * (.48 + n);
 }

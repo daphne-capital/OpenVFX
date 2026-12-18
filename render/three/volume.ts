@@ -1,6 +1,7 @@
 import type * as T from 'three';
 import type { Frame, VolumeItem } from '../../core/frame.ts';
 import type { ThreeLib, ThreeRendererOptions } from './renderer.ts';
+import { volumeCache } from './volume-cache.ts';
 import { vertex, march, composite } from './volume-shader.ts';
 
 export type VolumeLib = Pick<typeof T, 'WebGLRenderTarget' | 'Data3DTexture' | 'RedFormat' | 'RepeatWrapping' | 'Scene'>;
@@ -9,6 +10,7 @@ export type VolumeLib = Pick<typeof T, 'WebGLRenderTarget' | 'Data3DTexture' | '
 export function volumePass(lib: ThreeLib, group: T.Group, options: ThreeRendererOptions, gain: number) {
   if (!lib.WebGLRenderTarget || !lib.Data3DTexture || !lib.Scene || !lib.RedFormat || !lib.RepeatWrapping) return null;
   const three = lib as ThreeLib & VolumeLib;
+  const sequences = typeof options.volumes === 'object' ? volumeCache(three, options.volumes) : null;
   const bytes = new Uint8Array(32 ** 3);
   let seed = 197;
   for (let i = 0; i < bytes.length; i++) bytes[i] = (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) >>> 24;
@@ -28,6 +30,7 @@ export function volumePass(lib: ThreeLib, group: T.Group, options: ThreeRenderer
   const common = { bounds: { value: bounds }, boxToClip: { value: clip }, clipToBox: { value: toBox }, sceneZ: { value: depth || null } };
   const lights = new Float32Array(32), recipe = new three.Vector4();
   const uniforms = { ...common, boxToWorld: { value: box }, worldToBox: { value: inverse },
+    baked: { value: grain }, sampleFrames: { value: new three.Vector4() },
     grain: { value: grain }, paint: { value: new Float32Array(12) }, lights: { value: lights },
     recipe: { value: recipe }, clockSeed: { value: new three.Vector4() } };
   const pass = new three.ShaderMaterial({ glslVersion: three.GLSL3, uniforms, defines, vertexShader: vertex,
@@ -59,6 +62,17 @@ export function volumePass(lib: ThreeLib, group: T.Group, options: ThreeRenderer
     bounds.set(Math.max(0, x0 - 2 / target.width), Math.max(0, y0 - 2 / target.height),
       Math.min(1, x1 + 2 / target.width), Math.min(1, y1 + 2 / target.height));
     const s = item.fallback;
+    const sequence = item.sequence && sequences?.get(item.sequence);
+    const sample = uniforms.sampleFrames.value;
+    if (sequence) {
+      const cursor = s.t[1] * (sequence.loop ? sequence.frames : sequence.frames - 1);
+      const i = Math.floor(cursor);
+      sample.set(i, (i + 1) % sequence.frames, cursor - i, Math.ceil(sequence.frames / 16));
+      uniforms.baked.value = sequence.texture;
+    } else {
+      sample.set(0, 0, 0, 0);
+      uniforms.baked.value = grain;
+    }
     uniforms.paint.value.set(s.c);
     uniforms.clockSeed.value.fromArray(s.t);
     recipe.set(item.density, item.turbulence, item.flow, s.add);
@@ -103,6 +117,7 @@ export function volumePass(lib: ThreeLib, group: T.Group, options: ThreeRenderer
       used = 0;
     },
     draw(frame: Frame, item: VolumeItem) {
+      if (item.sequence && !sequences?.get(item.sequence)) return null;
       const s = slots[used] ??= slot();
       used++;
       s.item = item; s.frame = frame;
@@ -110,6 +125,7 @@ export function volumePass(lib: ThreeLib, group: T.Group, options: ThreeRenderer
     },
     dispose() {
       for (const s of slots) group.remove(s.mesh);
+      sequences?.dispose();
       target.dispose(); grain.dispose(); geo.dispose(); pass.dispose(); display.dispose();
     },
   };

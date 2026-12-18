@@ -36,7 +36,7 @@ export type ThreeLib = Pick<typeof T,
 
 export interface ThreeRendererOptions {
   /** Enable half-resolution ray marching. Off by default. Direct players also request frame(..., false, { volumes: true }). */
-  volumes?: boolean;
+  volumes?: boolean | import('./volume-cache.ts').VolumeOptions;
   /** renderOrder of the first draw item; item i of a frame gets base + i, which keeps the painter's order. Default 0. */
   renderOrder?: number;
   /** Test effects against the scene's depth, so scene objects in front hide them. Default true. Screen overlays never test. */
