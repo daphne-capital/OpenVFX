@@ -21,5 +21,81 @@
   "at": "2026-12-18T10:21:08.181Z",
   "passes": 1,
   "note": "Paper bands wind tight and tuck in; no captive drawn.",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "paper winding into cylinder",
+        "paper spiral tightening",
+        "parcel wraps itself",
+        "paper ribbon coils upward",
+        "striped paper binding",
+        "paper tape winding tight"
+      ],
+      "c": [
+        "wrapping paper animation",
+        "ribbon around target",
+        "spiral parcel wrap",
+        "coil of paper",
+        "layered packing tape",
+        "bands closing in",
+        "two tone wrapping",
+        "paper restraint",
+        "coiling strip",
+        "bind a captive"
+      ],
+      "l": [
+        "gift packing",
+        "immobilize enemy",
+        "sealing magic",
+        "crafting station",
+        "capture spell",
+        "package delivery"
+      ]
+    },
+    "zh": {
+      "e": [
+        "纸带向上缠绕",
+        "纸条层层收紧",
+        "纸带捆绑"
+      ],
+      "c": [
+        "包裹打包",
+        "螺旋缠绕",
+        "束缚术"
+      ]
+    },
+    "variants": {
+      "kraft": {
+        "e": [
+          "three brown paper turns"
+        ],
+        "c": [
+          "squat kraft parcel",
+          "wide packing strips"
+        ]
+      },
+      "talisman": {
+        "e": [
+          "red ivory ward binding"
+        ],
+        "c": [
+          "quick paper charm seal",
+          "narrow talisman bands"
+        ]
+      },
+      "tissue": {
+        "e": [
+          "slow pastel tissue wrap"
+        ],
+        "c": [
+          "loose gift tissue",
+          "soft overlapping layers"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T11:05:41.327Z",
+    "src": "1a0f3774eb7a53b60fe6eeb4bda04d201cde0c6eee5a20d59bf51cfbb1cf3408"
+  }
 }

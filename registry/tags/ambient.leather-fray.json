@@ -24,5 +24,80 @@
   "note": "Loose threads coil upward and split into twisting fibres.",
   "flags": [
     "moving-matter:leather"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "leather stitches coming undone",
+        "threads curling from seam",
+        "leather strap fraying",
+        "stitch ends spring loose",
+        "leather edge unraveling",
+        "thread loops pulling free"
+      ],
+      "c": [
+        "popped stitches",
+        "unraveling seam",
+        "loose thread ends",
+        "curled fibers",
+        "stitching pulling apart",
+        "fraying belt",
+        "seam coming unstitched",
+        "strands curling upward",
+        "damaged leather trim",
+        "unpicked stitches"
+      ],
+      "l": [
+        "equipment wear",
+        "armor durability loss",
+        "leatherworking",
+        "worn gear",
+        "tailoring minigame"
+      ]
+    },
+    "zh": {
+      "e": [
+        "皮革缝线松脱",
+        "皮带线头卷起",
+        "皮革开线"
+      ],
+      "c": [
+        "线头翘起",
+        "缝线散开",
+        "装备磨损"
+      ]
+    },
+    "variants": {
+      "saddle": {
+        "e": [
+          "ivory saddle cord unraveling"
+        ],
+        "c": [
+          "thick thread slowly uncurls",
+          "brown saddle wear"
+        ]
+      },
+      "splitSeam": {
+        "e": [
+          "cuff stitches burst together"
+        ],
+        "c": [
+          "torn sleeve seam",
+          "fine threads spring apart"
+        ]
+      },
+      "shortEnds": {
+        "e": [
+          "short curled seam ends"
+        ],
+        "c": [
+          "trimmed thread stubs",
+          "tight little thread loops"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T11:05:41.327Z",
+    "src": "002b4b157c81f1cf97a31d97969d1977338d8bcf15fbc5873ca8266bb1299f08"
+  }
 }

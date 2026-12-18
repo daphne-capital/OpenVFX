@@ -1,0 +1,80 @@
+{
+  "v": 1,
+  "id": "heal.cloth-wrap-pins",
+  "search": {
+    "en": {
+      "e": [
+        "safety pins on bandage",
+        "pinning a wound dressing",
+        "two pins snap shut",
+        "bandage clips fastening",
+        "safety pins latch sequentially",
+        "pin down loose gauze"
+      ],
+      "c": [
+        "bandage fastener",
+        "cloth held with pins",
+        "dressing closure",
+        "medical wrap animation",
+        "safety pin glint",
+        "pinning loose fabric",
+        "clasp snapping shut",
+        "bandaging a limb",
+        "first aid wrap",
+        "fasten a cloth strip"
+      ],
+      "l": [
+        "wound treatment",
+        "healing item used",
+        "stop bleeding",
+        "medical kit",
+        "survival crafting",
+        "patch up injury"
+      ]
+    },
+    "zh": {
+      "e": [
+        "别针固定绷带",
+        "安全别针依次扣合",
+        "纱布别针扣紧"
+      ],
+      "c": [
+        "包扎伤口",
+        "绷带固定夹",
+        "急救处理"
+      ]
+    },
+    "variants": {
+      "firstAid": {
+        "e": [
+          "single pin cream bandage"
+        ],
+        "c": [
+          "red edged dressing",
+          "wide first aid pin"
+        ]
+      },
+      "fieldKit": {
+        "e": [
+          "three pin field dressing"
+        ],
+        "c": [
+          "olive combat bandage",
+          "heavy duty clasps"
+        ]
+      },
+      "silk": {
+        "e": [
+          "gold pins on violet sash"
+        ],
+        "c": [
+          "slow silk fastening",
+          "purple wrap golden glints"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T11:05:41.327Z",
+    "src": "39432310bcd03050736782c87a14b3eb2c7109e0a4bc6db2ab3abe79fea7c5b4"
+  }
+}
