@@ -8,6 +8,10 @@ import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const DEFAULT_SOURCE = 'https://openvfx.ai/registry/';
+/** A match whose p is below this does not fit the words (the threshold in keywords/required.json). */
+export const WEAK_P = 0.5;
+/** What to do when no effect fits: build it with OpenVFX and contribute it (docs/BUILD-AN-EFFECT.md). */
+export const BUILD_URL = 'https://openvfx.ai/prompts/build-an-effect.md';
 const FORMAT = 1;
 const LOCK = 'vfx.lock.json';
 const INDEX_TS = 'effects/index.ts';
@@ -1240,8 +1244,24 @@ export async function findMatches(src, index, query, limit = 5, revision = undef
   return { matches, indexed: store !== null, revision: store?.manifest.revision };
 }
 
+/**
+ * Whether the matches for some words are weak: none at all, or none with p at or above WEAK_P. `best` is the
+ * highest p among them (undefined when there are none).
+ */
+export function weakness(matches) {
+  if (matches.length === 0) return { weak: true, best: undefined };
+  const best = Math.max(...matches.map((m) => Number(m.p) || 0));
+  return { weak: best < WEAK_P, best };
+}
+
+/** The line find prints after weak matches: build the effect and contribute it. */
+export function buildHint(best) {
+  const shown = best === undefined ? '' : Number(best.toFixed(2)) < WEAK_P ? best.toFixed(2) : best.toFixed(3);
+  return `No strong match (${best === undefined ? 'nothing found' : `best p ${shown} is below ${WEAK_P}`}): build it with OpenVFX and contribute it. See ${BUILD_URL} or docs/BUILD-AN-EFFECT.md.`;
+}
+
 /** A whole page that plays a match: the runtime, that effect's script, a canvas and the play call. */
-export function pageCode(match, index, query, revision = undefined) {
+export function pageCode(match, index, query, revision = undefined, hint = undefined) {
   const base = `${String(index.registry ?? DEFAULT_SOURCE).replace(/\/?$/, '/')}dist/v${String(index.version ?? '0').split('.')[0]}/`;
   const scripts = match.steps.map((s) => {
     const [category, name] = s.effect.split('.');
@@ -1259,6 +1279,7 @@ export function pageCode(match, index, query, revision = undefined) {
       'const fx = host.vfx, x = 320, y = 180;',
     ]),
     `// The answer to ${JSON.stringify(String(query))}${revision ? ` (keyword index revision ${revision})` : ''}, inline: this line needs no index at run time.`,
+    ...(hint ? [`// ${hint}`] : []),
     playCode(match),
     `// Or by words, loading the effect when asked${revision ? ', pinned to the same answers' : ''}: OpenVFX.play(host.vfx, ${JSON.stringify(String(query))}, { x, y }${where.length ? `, { ${where.join(', ')} }` : ''});`,
     '</script>',
@@ -1756,16 +1777,20 @@ export async function main(argv, out = console.log) {
       const index = await loadIndex(src);
       const query = args.join(' ');
       const { matches, indexed, revision } = await findMatches(src, index, query, Number(flags.limit ?? 5), flags.revision, profile);
+      // A weak answer says so: below WEAK_P the effect does not fit, so build one and contribute it (BUILD_URL).
+      const { weak, best } = weakness(matches);
+      const hint = weak ? buildHint(best) : undefined;
       if (matches.length === 0) {
-        emit({ query, matches }, `Nothing matches "${query}". Try a plainer word, such as hit, pickup, rain or explosion.`);
+        emit({ query, matches, weak, build: BUILD_URL }, `Nothing matches "${query}". Try a plainer word, such as hit, pickup, rain or explosion.\n${hint}`);
         return 0;
       }
       const lines = matches.map((m, i) => `${String(i + 1).padStart(2)}. ${m.steps.map((s) => s.effect).join(' + ')}  ${m.title}  p ${m.p.toFixed(2)} q ${m.q.toFixed(2)}  (${m.why})${m.steps.some((s) => Object.keys(s.options).length) ? `  ${JSON.stringify(m.steps.length > 1 ? m.steps.map((s) => s.options) : m.options)}` : ''}`);
       if (!indexed) lines.push('(searched index.json: this registry has no keyword index, so no links)');
       else lines.push(`(keyword index revision ${revision}; pin it with --revision ${revision})`);
-      const code = flags.code ? pageCode(matches[0], index, query, revision) : undefined;
+      if (hint) lines.push(hint);
+      const code = flags.code ? pageCode(matches[0], index, query, revision, hint) : undefined;
       if (code) lines.push('', code);
-      emit({ query, revision, matches, ...(code ? { code } : {}) }, lines.join('\n'));
+      emit({ query, revision, matches, weak, ...(weak ? { build: BUILD_URL } : {}), ...(code ? { code } : {}) }, lines.join('\n'));
       return 0;
     }
     case 'info': {

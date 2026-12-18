@@ -219,10 +219,15 @@ keep a number only when it reads well. Never edit an effect to suit one style.
 
 ## 7. If the effect you need is not there
 
-Search again with other words; search also finds part, parameter and variant names. If it truly is missing, use
-the closest effect restyled (a variant, its parameters, colours, `scale`, `intensity`, parts switched off), and
-tell the user which effect was missing. Do not hand-write a replacement inside the
-game, and do not edit the files under `vfx/`.
+Search again with other words; search also finds part, parameter and variant names. Then try the closest effect
+restyled (a variant, its parameters, colours, `scale`, `intensity`, parts switched off).
+
+If it truly is missing (the best `p` is below 0.5, or nothing restyled shows what was asked for), do not force a
+poor match on the game. Tell the user which effect is missing and offer to build it with OpenVFX:
+[docs/BUILD-AN-EFFECT.md](../../../docs/BUILD-AN-EFFECT.md) (also https://openvfx.ai/prompts/build-an-effect.md)
+gives the steps. The new effect is written to the library's rules in a fork, passes the gate, is added to the game
+with `fx.add(effect)`, and goes back to the library as a pull request. Do not hand-write an effect inside the game
+outside those rules, and do not edit the files already under `vfx/`.
 
 ## 8. Check it
 
