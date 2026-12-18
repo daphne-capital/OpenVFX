@@ -12,6 +12,12 @@ each play, follows a moving target and draws whole-screen layers. A sheet does n
 
 ## Baking
 
+To keep particles, ribbons, text, lights and events as editable data, use [portable effects](PORTABLE.md):
+`node tools/bake.mjs impact.hit-spark --portable`. To bake only one layer, use `--layer 0` (zero-based draw
+index, including disabled layers and lights but not motion or cues). The output name ends in `.layer-0` before
+the file suffix. Layer sheets use the portable clock and include light samples. A screen pass fills the entire
+cell; map it over the viewport, not around the pivot. Whole-effect sheets keep the rules below.
+
 ```
 node tools/bake.mjs lightning.strike portal.swirl
 node tools/bake.mjs --all --theme toon

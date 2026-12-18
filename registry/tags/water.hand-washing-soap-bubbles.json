@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.hand-washing-soap-bubbles",
   "src": {
-    "effects/water/hand-washing-soap-bubbles.ts": "4ce721e8ff6a20766c1a425f29f152420a20df1cbd21231c1b847b8bddd1afb1"
+    "effects/water/hand-washing-soap-bubbles.ts": "451c731d42b78957054812520cdc2a0c60f660ac559c6fd79c157bab119ad136"
   },
   "kind": "bubbles",
   "kind2": "vapour",
@@ -132,6 +132,16 @@
           "warm sunbeam vapor plumes",
           "golden backlit hot spring steam",
           "shimmering gold steam tendrils"
+        ]
+      },
+      "greenMorningSteam": {
+        "e": [
+          "green tinted morning steam",
+          "mint green steam wisps",
+          "sunlit green vapor"
+        ],
+        "c": [
+          "steam in morning light"
         ]
       }
     },

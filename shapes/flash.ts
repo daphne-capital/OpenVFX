@@ -5,11 +5,11 @@ import { defineShape } from '../core/define.ts';
 export const flashWash = defineShape({
   name: 'flash-wash',
   about:
-    'A full-screen flash wash blending c0 and c1 by p_mix, with a subtle radial sheen and per-play directional shimmer.',
+    'A full-screen flash wash blending core, primary and secondary by p_mix, with a subtle radial sheen and per-play directional shimmer.',
   params: {
-    /** Blend from c0 (0) to c1 (1). */
+    /** Blend from c0 (0) through c1 (1) to c2 (2). */
     mix: 0,
-    /** Gentle outer-edge tinting toward c1 so even a core flash keeps chromatic warmth and reads on light backdrops. */
+    /** Gentle outer-edge tinting toward c2 so even a core flash keeps chromatic warmth and reads on light backdrops. */
     tint: 0.2,
     /** Per-play angle offset, 0..1. */
     seed: 0,
@@ -19,8 +19,12 @@ export const flashWash = defineShape({
   float r = length(q) / max(length(vec2(ASPECT, 1.0)), 1.0);
   float ang = atan(q.y, q.x);
   float shimmer = 0.08 * sin(ang * 2.0 + p_seed * 6.2831853) * r;
-  float t = clamp(max(p_mix, p_tint * (0.4 + 0.6 * r)) + shimmer, 0.0, 1.0);
-  vec3 col = mix(c0, c1, t);
+  float t = clamp(p_mix + p_tint * smoothstep(0.0, 0.72, r) + shimmer, 0.0, 1.0);
+  // Some light-backdrop palettes darken the core. Keep a luminous centre without dropping its colour.
+  float invert = smoothstep(0.0, 0.25, length(c1) - length(c0));
+  t = mix(t, max(t, 0.85 - 0.8 * r), invert);
+  float outer = smoothstep(0.38, 0.92, r) * p_tint;
+  vec3 col = mix(mix(c0, c1, t), c2, mix(outer, 1.0, max(0.0, p_mix - 1.0)));
   float a = clamp(1.0 - 0.08 * r * r + shimmer * 0.45, 0.0, 1.0);
   return vec4(col, a);
 }`,
@@ -72,7 +76,7 @@ export const flashBloom = defineShape({
   vec2 rq = rot2(p_seed * 6.2831853) * (q / max(p_radius, 0.1));
   float flare = exp(-rq.y * rq.y * 22.0 - rq.x * rq.x * 2.2) * 0.34;
   float a = clamp(core + flare * clamp(1.0 - r * 0.85, 0.0, 1.0), 0.0, 1.0);
-  vec3 col = mix(c1, c0, smoothstep(0.12, 0.82, core));
+  vec3 col = mix(c1, max(c0, c1), smoothstep(0.12, 0.82, core));
   return vec4(col, a);
 }`,
 });

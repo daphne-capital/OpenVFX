@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.bamboo-boat-spray",
   "src": {
-    "effects/water/bamboo-boat-spray.ts": "7e6617c05b0a5bcb65a977bcd4a773d3d0d22b23295fa227b05a9ccf59991c3a"
+    "effects/water/bamboo-boat-spray.ts": "20dc5d19d09d2107da9fe732287debccbbee4437e941d4a53844f942789b213a"
   },
   "kind": "spray",
   "kind2": null,
@@ -128,6 +128,29 @@
           "waterwheel paddle splash spray",
           "wide sunlit water spray arcs",
           "turning wheel water spray"
+        ]
+      },
+      "softSprayFan": {
+        "e": [
+          "soft water spray fan opens",
+          "gentle fan of water",
+          "fine spray fans out"
+        ],
+        "c": [
+          "misty fountain spray",
+          "pale blue droplets"
+        ]
+      },
+      "windblownSpindrift": {
+        "e": [
+          "windblown white spray over water",
+          "sea spindrift",
+          "whitecap spray",
+          "windblown sea spray"
+        ],
+        "c": [
+          "foam blowing off waves",
+          "sea mist over open water"
         ]
       }
     },

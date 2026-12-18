@@ -354,6 +354,8 @@ export default defineEffect({
   id: 'water.crater-lake-filling-basin',
   title: 'Crater lake filling basin',
   category: 'water',
+  kind: 'liquid',
+  objects: ['basin'],
   source: 'crater-lake-filling-basin/virel-glass-sheet-creep',
   use: 'A mirror-smooth sheet of water creeps up the stepped inner walls of a bowl-shaped crater, catching sky sheen and meniscus light until stopped. Place it on the ground over the basin.',
   find: {
@@ -449,6 +451,20 @@ export default defineEffect({
       colors: ['#ff7aa2', '#4c2659', '#ffd180'],
       params: { radius: 2.2, sheenStrength: 1.6, beads: 0 },
       parts: { beads: { off: true } },
+    },
+    tidalShimmer: {
+      about: 'A small turquoise tide pool rises in steady pulses as silver glints sweep across the surface.',
+      colors: ['#159eae', '#133e52', '#a2ffea'],
+      params: {
+        radius: 1.25,
+        terraces: 2,
+        waterLevel: 0.74,
+        riseSpeed: 2,
+        sheenStrength: 1.2,
+        glints: 21,
+        rippleRate: 1.2,
+        beads: 0,
+      },
     },
     shallowSeeps: {
       about: 'An early-stage filling crater with low water, broad exposed stepped terraces and brisk inflow ripples.',

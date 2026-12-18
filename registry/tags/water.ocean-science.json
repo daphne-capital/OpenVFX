@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.ocean-science",
   "src": {
-    "effects/water/ocean-science.ts": "6a99d89561f1f3b2f5bc0ef6dabe4622461243acf2ca84e1122db8ba4ce1d527"
+    "effects/water/ocean-science.ts": "97a6bf6b24e3cc922fdc63e5ace6685e2797583cf3a6e7625b9f614274bbfedd"
   },
   "kind": "trail",
   "kind2": null,
@@ -139,6 +139,18 @@
         ],
         "l": [
           "jet stream sea flow"
+        ]
+      },
+      "oceanSwell": {
+        "e": [
+          "ocean",
+          "rolling ocean surface",
+          "blue sea swell",
+          "layered ocean waves"
+        ],
+        "c": [
+          "sea surface",
+          "rolling waves"
         ]
       }
     },

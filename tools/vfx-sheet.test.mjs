@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { main } from './vfx.mjs';
@@ -29,4 +29,32 @@ test('add checks a local pair before writing, locks both files and verifies bina
   assert.equal(await verify(), 0);
   writeFileSync(join(root, 'vfx/sheets/fireball.png'), 'changed');
   assert.notEqual(await verify(), 0);
+});
+
+test('named sheets check both hashes before writing and copy only the requested pair', async t => {
+  const root = mkdtempSync(join(tmpdir(), 'vfx-named-sheet-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const assets = join(root, 'files', 'sheets');
+  mkdirSync(assets, { recursive: true });
+  const runtime = JSON.stringify({ sets: { core: { files: [] } } });
+  writeFileSync(join(root, 'runtime.json'), runtime);
+  const sheets = [];
+  for (const preset of ['rolling-smoke', 'flame']) for (const ext of ['json', 'png']) {
+    const file = `${preset}.${ext}`;
+    const bytes = Buffer.from(ext === 'json' ? JSON.stringify({ preset }) : [137, 80, 78, 71, 0, 255]);
+    sheets.push({ path: `sheets/${file}`, bytes: bytes.length, sha256: hash(bytes) });
+    // No flame files on disk: installing the other preset must never read these.
+    if (preset !== 'flame') writeFileSync(join(assets, file), bytes);
+  }
+  writeFileSync(join(root, 'index.json'), JSON.stringify({ name: 'openvfx', format: 1, runtime: { sha256: hash(runtime) }, effects: [], sheets }));
+  const add = name => main(['add', '--sheet', name, '--from', root, '--to', root], () => {});
+  const png = join(assets, 'rolling-smoke.png'), clean = readFileSync(png);
+  writeFileSync(png, 'broken');
+  await assert.rejects(add('rolling-smoke'), /Checksum mismatch/);
+  assert.equal(existsSync(join(root, 'vfx')), false);
+  await assert.rejects(add('unknown'), /No shipped sheet/);
+  writeFileSync(png, clean);
+  assert.equal(await add('rolling-smoke'), 0);
+  assert.deepEqual(readdirSync(join(root, 'vfx', 'sheets')).sort(), ['rolling-smoke.json', 'rolling-smoke.png']);
+  assert.equal(await main(['verify', '--to', root], () => {}), 0);
 });

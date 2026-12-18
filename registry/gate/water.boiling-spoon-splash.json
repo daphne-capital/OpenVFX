@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/boiling-spoon-splash.ts": "39c053374b8b4f2fcee0699c18bde8c4be2763325f8412105ef889f5c91c3cb6",
+    "effects/water/boiling-spoon-splash.ts": "5c6a61a76ba28bb3c9b8903d649c241ba8572d696638e3e9092266d4ce7098d3",
     "shapes/water-boiling-spoon-splash.ts": "c2fbf6604bd7d5fd2b1e266426bb48f78b32dc3577d78f36bfc6dc3f3c2b5b12"
   },
-  "core": "6c72e12c",
+  "core": "f8ffcfc44",
   "warned": [],
   "numbers": {
     "particles": 63,
@@ -38,12 +38,14 @@
     "variants": [
       "rollingBoil",
       "simmerBroth",
+      "soupSpray",
       "alchemistBrew",
       "coldSplash"
     ],
     "variantReach": {
       "rollingBoil": 3.366,
       "simmerBroth": 2.288,
+      "soupSpray": 2.728,
       "alchemistBrew": 2.76,
       "coldSplash": 2.95
     },

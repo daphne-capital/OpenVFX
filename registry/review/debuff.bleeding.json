@@ -6,10 +6,10 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/debuff/bleeding.ts": "983865ad5ff486799df3aede56611de6c477f6c5a6689cac8defa17488a403f5",
+    "effects/debuff/bleeding.ts": "c1315df24239ef32db8c3a54e87ca6ca99bae6ec61d4b3b11c18f649058546ca",
     "shapes/bleed.ts": "0e2de0f24cea6d487cc443d2b73eb215b9f79736f2fa79f218bb0c054d244143"
   },
-  "sheet": "5c2ff0acfdeb392830f999851b840e0db75e8e11d51a82ec586a6285b8baab50",
-  "at": "2026-12-14T14:37:46.783Z",
+  "sheet": "bbaefc8f4c7c60e38a64ead4eb279cdcb09d8ed0e526f985e3a08ceaff92a0f2",
+  "at": "2026-12-18T12:35:54.319Z",
   "history": []
 }

@@ -235,6 +235,8 @@ export default defineEffect({
   id: 'water.ink-cake-wash',
   title: 'Ink Cake Wash',
   category: 'water',
+  kind: 'vapour',
+  objects: ['clayDish', 'inkCake'],
   source: 'ink-cake-wash/ink-cake-dish-cloud-spread',
   use: 'A dark carved block of ink cake rests in a shallow clay dish of clear water as slow curling ink clouds lift from its edges, spread across the basin and fade to a soft tint. Play on a desk, ritual basin or alchemy table.',
   find: {
@@ -284,6 +286,20 @@ export default defineEffect({
       about: 'Wide celadon-rimmed basin with a large carved ink cake and sweeping luminous jade curls.',
       colors: ['#49d4a6', '#164d42', '#9ef0d2'],
       params: { dishRadius: 2.0, cakeSize: 0.72, cloudSpread: 1.45, curlTwist: 1.6 },
+    },
+    paleDrift: {
+      about: 'Pale milky clouds drift through blue water and slowly thin into wisps.',
+      colors: ['#e4faff', '#9fcfe5', '#327d9e'],
+      speed: 0.58,
+      glow: 0.24,
+      params: { cloudSpread: 0.72, cakeSize: 0.32, curlTwist: 1.32, washOpacity: 0.76, wispCount: 23, glintCount: 7 },
+      parts: {
+        inkCake: { off: true },
+        inkCurls: { off: true },
+        clayDish: { off: true },
+        inkWash: { colors: ['#9ddfec', '#3984b0', '#c2f3ff'] },
+        inkWisps: { size: 2.6 },
+      },
     },
   },
   build(fx) {

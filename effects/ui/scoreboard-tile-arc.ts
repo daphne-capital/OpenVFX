@@ -86,7 +86,7 @@ export default defineEffect({
   extent: 3.25,
   extentMax: 4.2,
   center: [0, 0.66],
-  kind: 'hud',
+  kind: 'trail',
   objects: ['scoreboards'],
   params: {
     gap: { default: 4, min: 3, max: 5.6, about: 'Distance between the two counter centres.' },
@@ -101,6 +101,12 @@ export default defineEffect({
     steal: { about: 'A low, quick transfer for a stolen point.', params: { height: 0.78, airtime: 0.46, trailWidth: 0.16 }, hue: 135 },
     jackpot: { about: 'A large high lob showers the winning panel with sparks.', params: { height: 2.4, tileSize: 0.75, sparks: 22 }, hue: -95 },
     overlay: { about: 'A broad streak carries a tile between counters already drawn by the game.', parts: { scoreboards: { off: true } }, params: { trailWidth: 0.42 } },
+    palmPass: {
+      about: 'A glowing arc passes between hands drawn by the game and scatters sparks at the receiving palm.',
+      parts: { scoreboards: { off: true }, tile: { off: true }, pulse: { off: true } },
+      params: { gap: 4.5, height: 1.85, trailWidth: 0.5, airtime: 0.72, panelSize: 0.48, sparks: 8 },
+      scale: 1.32, intensity: 1.6, glow: 1.8, hue: 25,
+    },
   },
   build(fx) { transfer(fx, false); },
   reduced(fx) { transfer(fx, true); },

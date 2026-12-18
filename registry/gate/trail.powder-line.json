@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/trail/powder-line.ts": "d32bfbb326665fda1146c910ddf4bd5f96a4e965d3f921d1d958fa8826e55409",
+    "effects/trail/powder-line.ts": "4651a2e5320610f1e9a1c9112e503e4545bdbbd9f3a40ada45da9ed048860f37",
     "shapes/powder-line.ts": "7aa16a4f1e149400e030cc887e40b32d2df3207dbab1e87bb25d125adecbf482"
   },
   "core": "f8ffcfc44",
@@ -40,6 +40,8 @@
       "windblownSoot",
       "huskScatter",
       "metalShower",
+      "inkSmear",
+      "settlingDust",
       "fineLine"
     ],
     "variantReach": {
@@ -49,6 +51,8 @@
       "windblownSoot": 2.304,
       "huskScatter": 2.053,
       "metalShower": 1.639,
+      "inkSmear": 3.735,
+      "settlingDust": 2.116,
       "fineLine": 2.368
     },
     "closest": {

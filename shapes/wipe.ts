@@ -53,7 +53,7 @@ vec4 shape(vec2 uv) {
   float isFlat = max(step(0.5, p_flat), hard);
   // Smooth opaque directional gradient across the cover so multi-colour recolours show both primary and secondary
   // seamlessly without any mid-screen seam (alpha stays 1.0 everywhere inside the cover, zero flat-theme ghosts).
-  float toneMix = 0.34 * along;
+  float toneMix = smoothstep(0.0, 1.0, along);
   vec3 themeC = mix(c0, c2, clamp(p_tint * (0.75 + 0.5 * along), 0.0, 1.0));
   vec3 recolC = mix(c1, c2, toneMix);
   vec3 colour = p_recol > 0.5 ? recolC : themeC;

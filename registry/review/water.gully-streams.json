@@ -1,15 +1,15 @@
 {
   "id": "water.gully-streams",
-  "author": "build3-22",
+  "author": "astra-build-4564",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/water/gully-streams.ts": "6ef77b68717da5546d8d26e3abd6413881c0796a19242b61954e818346f20d0b",
+    "effects/water/gully-streams.ts": "548fd630e9c14b2d960bfb3344ebb7f4cf79005950bb4381da14a5c0c7da387e",
     "shapes/water-gully-streams.ts": "a12d67fc1a931f9b61287aca5a083943f6b642da2db29a5741dab4fe8478dcfa"
   },
-  "sheet": "28249d403b00dbf7e97a8a2be067a403b4b35c2047107c9387d004013d306521",
-  "at": "2026-12-17T00:18:01.365Z",
+  "sheet": "40ce410bd6025653b84e303c33e668df7fb0f4d1cdf34cd7b9ac5e736c075d8a",
+  "at": "2026-12-18T13:03:40.065Z",
   "history": []
 }

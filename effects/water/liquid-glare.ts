@@ -49,7 +49,7 @@ export default defineEffect({
   release: 0.45,
   extent: 1.7,
   extentMax: 2.6,
-  kind: 'glow',
+  kind: 'reflect',
   objects: [],
   params: {
     radius: { default: 1.7, min: 0.9, max: 2.6, about: 'Set the radius of the pool.' },
@@ -61,6 +61,12 @@ export default defineEffect({
     travel: { default: 0.34, min: 0.05, max: 0.53, about: 'Set the distance swept by the reflection each cycle.' },
   },
   variants: {
+    rippleSpecks: {
+      about: 'Small points of reflected light ripple across a water surface.',
+      colors: ['#174266', '#061c3c', '#e0fbff', '#ffffff'],
+      params: { radius: 1.24, depth: 0.74, ripples: 11, chop: 1.2, width: 0.32, tilt: 0.03, travel: 0.12 },
+      parts: { glare: { off: true } },
+    },
     milkTilt: {
       about: 'Rock a broad white gradient across a smooth surface for a bowl of milk.',
       colors: ['#e2e9f7', '#8295ae', '#ffffff', '#ffffff'],

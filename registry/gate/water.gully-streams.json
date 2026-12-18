@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/gully-streams.ts": "6ef77b68717da5546d8d26e3abd6413881c0796a19242b61954e818346f20d0b",
+    "effects/water/gully-streams.ts": "548fd630e9c14b2d960bfb3344ebb7f4cf79005950bb4381da14a5c0c7da387e",
     "shapes/water-gully-streams.ts": "a12d67fc1a931f9b61287aca5a083943f6b642da2db29a5741dab4fe8478dcfa"
   },
-  "core": "6c72e12c",
+  "core": "f8ffcfc44",
   "warned": [],
   "numbers": {
     "particles": 15,
@@ -35,13 +35,15 @@
       "flashFlood",
       "muddyRunoff",
       "springRills",
-      "lavaFissures"
+      "lavaFissures",
+      "braidedFoam"
     ],
     "variantReach": {
       "flashFlood": 1.914,
       "muddyRunoff": 1.925,
       "springRills": 1.638,
-      "lavaFissures": 1.912
+      "lavaFissures": 1.912,
+      "braidedFoam": 1.8
     },
     "closest": {
       "id": "ambient.campfire-in-ruins",

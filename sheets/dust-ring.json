@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "preset": "dust-ring",
+  "seed": 1,
+  "grid": {
+    "columns": 6,
+    "rows": 6,
+    "order": "row-major, top left"
+  },
+  "cell": 128,
+  "frames": 32,
+  "fps": 16,
+  "loop": false,
+  "seam": "none",
+  "channels": {
+    "r": "density (coverage)",
+    "g": "temperature",
+    "b": "overhead transmittance at visible matter",
+    "a": "density (copy of R)"
+  },
+  "premultiplied": false,
+  "encoding": "linear UNORM8; no sRGB conversion",
+  "solver": {
+    "model": "front",
+    "jets": 100,
+    "drag": 2.5,
+    "spread": 0.38,
+    "steps": 32,
+    "overlap": 0,
+    "noiseSeed": 1
+  }
+}

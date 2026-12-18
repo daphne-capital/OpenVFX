@@ -126,8 +126,8 @@ vec4 shape(vec2 uv) {
   float deepCorner = smoothstep(0.42, 0.94, max(q.x, q.y)) * (1.0 - smoothstep(0.45, 0.86, f));
   float ridge = mix(smoothstep(0.46, 0.88, f), step(0.64, f), hard);
   if (EDGE < 0.1 && hard < 0.5) ridge = smoothstep(0.48, 0.60, f);
-  vec3 body = mix(c0, c2, deepCorner * 0.85);
-  vec3 rgb = mix(body, c1, 0.22 + 0.54 * ridge);
+  vec3 body = mix(c0, c2, deepCorner * 0.58);
+  vec3 rgb = mix(body, c1, 0.16 + 0.42 * ridge);
   float a = cov * mix(0.80, 0.92, 1.0 - EDGE) * smoothstep(0.0, 0.08, p_grow);
   return vec4(rgb, a);
 }`,

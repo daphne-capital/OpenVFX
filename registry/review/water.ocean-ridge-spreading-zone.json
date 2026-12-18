@@ -1,15 +1,15 @@
 {
   "id": "water.ocean-ridge-spreading-zone",
-  "author": "neon",
+  "author": "astra-build-4600",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/water/ocean-ridge-spreading-zone.ts": "b692748f1e523cd84f4e974f4b142cd743dc83c7e33955144e494a6e767ea806",
+    "effects/water/ocean-ridge-spreading-zone.ts": "679edf2b2353e070645169d8b459d81b6274d69ba7fc6cad9fe4f1b98785debc",
     "shapes/water-ocean-ridge-spreading-zone.ts": "6bc8bff094dd9728e0a5212dd59d744971bcbff5c072bbea410f20e69eac7577"
   },
-  "sheet": "83e64cdf77e645657d8677ae9d9ce2c711d08fe8151e8b62906c4512e2db85b5",
-  "at": "2026-12-15T13:51:11.366Z",
+  "sheet": "80589e97b577d9e0b9072831020cedc00d4491f093d0cab831e6c3b3161ce067",
+  "at": "2026-12-18T13:16:01.846Z",
   "history": []
 }

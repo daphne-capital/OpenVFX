@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/dark-lake-reflections.ts": "9ded2a87d05583a0d2fa59d590b233793f7ec6ce58abf296e052c5dd190c6c43",
+    "effects/water/dark-lake-reflections.ts": "74225c2bc1f18dc832d9a69fb3d9e957d79a1dbd7c93648eef2b08446327d6cc",
     "shapes/water-dark-lake-reflections.ts": "77015c67f84b8d2a6a492de52135be567c50fe0293c1e3a817ee12ac91075c02"
   },
-  "core": "6c72e12c",
+  "core": "f8ffcfc44",
   "warned": [],
   "numbers": {
     "particles": 13,
@@ -41,6 +41,7 @@
       "moonlitGloom",
       "crimsonDusk",
       "faintRipples",
+      "moonlitSwell",
       "brokenMoonlight"
     ],
     "variantReach": {
@@ -50,6 +51,7 @@
       "moonlitGloom": 3.3,
       "crimsonDusk": 1.925,
       "faintRipples": 3.52,
+      "moonlitSwell": 3.025,
       "brokenMoonlight": 2.035
     },
     "closest": {

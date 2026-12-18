@@ -33,7 +33,7 @@ export const HELP = `OpenVFX: ready-made game effects, copied into your game as 
                                                         --size, --backdrop, --ambient, --quality and --theme
                                                         can refine the profile; flags override JSON
   node vfx.mjs info <id> [--json]                       parameters, events, timing and a snippet
-  node vfx.mjs add <id>... [--to <dir>] [--host canvas] [--theme neon] [--events] [--elements] [--js] [--force] [--sheet <preset.json>]
+  node vfx.mjs add <id>... [--to <dir>] [--host canvas] [--theme neon] [--events] [--elements] [--js] [--force] [--sheet <name|preset.json>]
                                                         copy effects and the runtime they need into <dir>/vfx/
   node vfx.mjs list [--to <dir>] [--json]               what is installed
   node vfx.mjs verify [--to <dir>]                      re-check every file against vfx/vfx.lock.json
@@ -60,6 +60,8 @@ const SET = /^[a-z0-9]+(:[a-z0-9-]+)?$/;
 const HEX = /^[0-9a-f]{64}$/;
 const SAFE_PATH = /^[A-Za-z0-9_][A-Za-z0-9._-]*(\/[A-Za-z0-9_][A-Za-z0-9._-]*)*$/;
 const SAFE_EXT = /\.(ts|js|mjs|json|glsl|wgsl)$/;
+// Keep the standalone installer's binary exception limited to known simulation pairs.
+const SHEET_NAMES = new Set(['puff', 'rolling-smoke', 'plume', 'fireball', 'flame', 'ember', 'dust', 'steam', 'energy', 'wisp', 'crown', 'droplets', 'dust-ring', 'shock']);
 const DEVICE = /^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i;
 
 /**
@@ -67,19 +69,24 @@ const DEVICE = /^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i;
  * backslashes, no device names. The files this tool generates itself can never come from a registry.
  */
 export function checkPath(p, { generated = false } = {}) {
-  if (generated && typeof p === 'string' && /^sheets\/(fireball|plume|puff|flame|wisp)\.png$/.test(p)) return p;
-  const ok = typeof p === 'string' && p.length > 0 && p.length <= 200 && SAFE_PATH.test(p) && SAFE_EXT.test(p)
+  const sheet = generated && typeof p === 'string' && SHEET_NAMES.has(/^sheets\/([a-z][a-z0-9-]*)\.png$/.exec(p)?.[1]);
+  const ok = typeof p === 'string' && p.length > 0 && p.length <= 200 && SAFE_PATH.test(p) && (SAFE_EXT.test(p) || sheet)
     && !p.split('/').some((s) => s === '.' || s === '..' || DEVICE.test(s));
   if (!ok) throw new Fail(`Refused an unsafe path from the registry: ${JSON.stringify(p)}`);
   if (!generated && (p === LOCK || p === INDEX_TS || p === INDEX_JS)) throw new Fail(`Refused: the registry may not supply ${p}`);
   return p;
 }
 
-function checkFileEntry(f) {
+function checkedBytes(f) {
   if (!f || typeof f !== 'object' || !HEX.test(f.sha256) || !Number.isInteger(f.bytes) || f.bytes < 0 || f.bytes > MAX_FILE) {
     throw new Fail(`Refused a malformed file entry in the registry: ${JSON.stringify(f)?.slice(0, 120)}`);
   }
-  return { path: checkPath(f.path), sha256: f.sha256, bytes: f.bytes };
+  return { sha256: f.sha256, bytes: f.bytes };
+}
+
+function checkFileEntry(f) {
+  const info = checkedBytes(f);
+  return { path: checkPath(f.path), ...info };
 }
 
 /** Same rule as tools/lib/registry.mjs contentHash: one hash over every path, checksum and size. */
@@ -439,6 +446,9 @@ const COLOR_WORDS = {
   silver: "#c0c0c0",
   teal: "#00b3b3",
   magenta: "#ff00ff",
+  brown: "#99552b",
+  grey: "#888888",
+  gray: "#888888",
   golden: "#ffd700",
   lime: "#bfff00",
   amber: "#ffbf00",
@@ -458,6 +468,57 @@ const ELEMENT_ALIASES = {
   toxic: "poison",
   magical: "arcane"
 };
+const MATERIALS = {
+  fire: { element: "fire", tint: "#ff881a" },
+  smoke: { element: "shadow", tint: "#999999" },
+  sparks: { element: "lightning", tint: "#ffcc55" },
+  electricity: { element: "lightning", tint: "#aa99ff" },
+  ice: { element: "ice", tint: "#99eeff" },
+  water: { element: "water", tint: "#3399ff" },
+  steam: { element: "water", tint: "#dceeff" },
+  dust: { element: "earth", tint: "#ca9966" },
+  poison: { element: "poison", tint: "#99dd22" },
+  holy: { element: "holy", tint: "#ffdd77" },
+  shadow: { element: "shadow", tint: "#7755aa" },
+  blood: { element: "blood", tint: "#cc1122" }
+};
+function materialId(word) {
+  const id = ELEMENT_ALIASES[word] ?? word;
+  return id === "lightning" ? "electricity" : Object.hasOwn(MATERIALS, id) ? id : void 0;
+}
+function materialOf(all) {
+  for (const word of all) {
+    const id = materialId(word);
+    if (id) return id;
+  }
+  return void 0;
+}
+const MANNER = {
+  tiny: { scale: 0.35 },
+  small: { scale: 0.65 },
+  big: { scale: 1.5 },
+  huge: { scale: 2 },
+  giant: { scale: 2.5 },
+  slow: { speed: 0.5 },
+  fast: { speed: 1.6 },
+  quick: { speed: 2 },
+  lingering: { speed: 0.4 },
+  faint: { intensity: 0.45, opacity: 0.5 },
+  soft: { intensity: 0.7, edge: 0.8 },
+  intense: { intensity: 1.6 },
+  violent: { intensity: 2 },
+  sparse: { density: 0.4 },
+  dense: { density: 1.8 },
+  wide: { stretch: [1, 1.6] },
+  narrow: { stretch: [1, 0.55] },
+  upward: { rotation: -Math.PI / 2 },
+  downward: { rotation: Math.PI / 2 },
+  leftward: { rotation: Math.PI },
+  rightward: { rotation: 0 },
+  clockwise: { spin: 2 },
+  counterclockwise: { spin: -2 }
+};
+const manner = (w) => Object.hasOwn(MANNER, w);
 const STOP_WORDS = /* @__PURE__ */ new Set(["a", "an", "the", "and", "of", "for", "with", "on", "vfx", "effects", "effect"]);
 const CJK = "[\\u3400-\\u9fff\\uf900-\\ufaff]";
 const CJK_RUN = new RegExp(`${CJK}+`, "g");
@@ -476,7 +537,7 @@ const phraseOf = (text) => String(text ?? "").toLowerCase().trim().replace(/\s+/
 const PRIORS = { own: 0.8, kind: 0.2, none: 0.05 };
 const variantsOf = (row) => (Array.isArray(row.variants) ? row.variants : []).map((v) => typeof v === "string" ? { name: v, about: "" } : { name: String(v?.name ?? ""), about: String(v?.about ?? "") });
 const paramNames = (row) => Array.isArray(row.params) ? [...row.params] : Object.keys(row.params ?? {});
-const unit = (x, fallback) => typeof x === "number" && Number.isFinite(x) ? Math.min(1, Math.max(0, x)) : fallback;
+const unit = (x, fallback2) => typeof x === "number" && Number.isFinite(x) ? Math.min(1, Math.max(0, x)) : fallback2;
 function put(keys, key, weight) {
   if (key && (keys.get(key) ?? 0) < weight) keys.set(key, weight);
 }
@@ -499,6 +560,10 @@ function effectKeys(row) {
   put(keys, `=${phraseOf(row.id)}`, 100);
   for (const alias of row.aliases ?? []) put(keys, `=${phraseOf(alias)}`, row.aliasVariants?.[alias] ? PRESET_ID : 100);
   for (const p of [row.title, ...row.find?.en ?? [], ...row.find?.zh ?? []]) put(keys, `=${phraseOf(p)}`, 20);
+  const short = words(row.id.split(".").at(-1)).join(" ");
+  for (const first of [row.find?.en?.[0], row.find?.zh?.[0]]) {
+    if (first) put(keys, `=${phraseOf(first)}`, phraseOf(first) === short ? 22 : 21);
+  }
   for (const p of row.find?.zh ?? []) putZh(keys, phraseOf(p));
   return keys;
 }
@@ -630,7 +695,16 @@ function buildIndex(rows, input = {}) {
   for (const k of input.kinds ?? []) {
     const lead = ordOf(k.lead);
     if (lead === void 0) dropped.push({ id: `kind:${k.id}`, e: k.lead });
-    else kinds.push({ id: k.id, words: [...new Set([...words(k.id), ...k.words.flatMap(words)].filter((w) => !STOP_WORDS.has(w)).map(stem))], lead });
+    else {
+      const vocabulary = [...words(k.id), ...k.words.flatMap(words)];
+      const modes = k.modes?.map((mode) => words(mode).map(stem).join(" ")).filter(Boolean).sort((a, b) => b.length - a.length);
+      kinds.push({
+        id: k.id,
+        words: [...new Set(vocabulary.filter((w) => !STOP_WORDS.has(w)).map(stem))],
+        lead,
+        ...modes?.length ? { modes } : {}
+      });
+    }
   }
   if (kinds.length === 0) {
     const lead = /* @__PURE__ */ new Map();
@@ -705,11 +779,13 @@ function plan(query, themes = []) {
   const themeSet = new Set(themes);
   const isStyle = (w) => STOP_WORDS.has(w) || Object.hasOwn(COLOR_WORDS, w) || themeSet.has(THEME_ALIASES[w] ?? w);
   const latin = [...new Set(all)];
-  const subject = latin.filter((w) => !isStyle(w));
+  const hasSubject = latin.some((w) => !isStyle(w) && !manner(w));
+  const search = (w) => !isStyle(w) && !(hasSubject && manner(w));
+  const subject = latin.filter(search);
   const cjk = [...new Set(phrase.match(CJK_RUN) ?? [])];
   const terms = subject.length > 0 || cjk.length > 0 ? [...subject, ...cjk] : latin;
   const tokens = terms.map((token) => ({ token, alts: altsOf(token) }));
-  const kept = all.filter((w) => !isStyle(w) || STOP_WORDS.has(w));
+  const kept = all.filter((w) => search(w) || STOP_WORDS.has(w));
   const core = cjk.length === 0 && kept.length > 0 && kept.length < all.length ? kept.join(" ") : void 0;
   return { phrase, all, tokens, ...core ? { core } : {} };
 }
@@ -742,6 +818,7 @@ function keysOf(p) {
 }
 const NEAR_LINK = 0.5;
 const ownFit = (score2, tokens) => Math.min(1, score2 / (10 * Math.max(1, tokens)));
+const specificity = (weight) => weight >= 22 ? 4 : weight === 21 ? 2.5 : weight ? 1.5 : 1;
 function score(p, lookup, effects = Infinity, priors = PRIORS) {
   const matched = /* @__PURE__ */ new Map();
   const total = /* @__PURE__ */ new Map();
@@ -783,14 +860,15 @@ function score(p, lookup, effects = Infinity, priors = PRIORS) {
     }
   }
   const exact = [...lookup.get(`=${p.phrase}`) ?? [], ...p.core ? lookup.get(`=${p.core}`) ?? [] : []];
-  const whole = /* @__PURE__ */ new Set();
+  const whole = /* @__PURE__ */ new Map();
   for (let i = 0; i + 1 < exact.length; i += 2) {
     const ord = exact[i];
     const w = note(ord, exact[i + 1]);
     if (ord < effects && w === PRESET_ID && p.phrase.includes(".")) {
-      return [{ ord, matched: p.tokens.length, score: w, pq: priors.own * (prior.get(ord) ?? 1), share: 1, exact: true }];
+      const pq = priors.own * (prior.get(ord) ?? 1);
+      return [{ ord, matched: p.tokens.length, score: w, pq, order: pq * specificity(w), share: 1, exact: true, preserved: true }];
     }
-    whole.add(ord);
+    whole.set(ord, Math.max(w, whole.get(ord) ?? 0));
     matched.set(ord, p.tokens.length);
     total.set(ord, Math.max(total.get(ord) ?? 0, 10 * p.tokens.length) + w);
   }
@@ -799,21 +877,49 @@ function score(p, lookup, effects = Infinity, priors = PRIORS) {
     const sc = total.get(ord) ?? 0;
     const q = prior.get(ord) ?? 1;
     const share = whole.has(ord) ? 1 : NEAR_LINK * Math.min(1, m / Math.max(1, size.get(ord) ?? 1)) * ownFit(sc, p.tokens.length);
-    out.push({ ord, matched: m, score: sc, pq: ord < effects ? priors.own * ownFit(sc, p.tokens.length) ** 2 * q : q * share, share, exact: whole.has(ord) });
+    const pq = ord < effects ? priors.own * ownFit(sc, p.tokens.length) ** 2 * q : q * share;
+    const order = pq * specificity(whole.get(ord) ?? 0);
+    out.push({ ord, matched: m, score: sc, pq, order, share, exact: whole.has(ord) });
   }
-  return out.sort((x, y) => y.pq - x.pq || y.matched - x.matched || Number(y.exact) - Number(x.exact) || y.score - x.score || x.ord - y.ord);
+  return out.sort((x, y) => y.order - x.order || y.matched - x.matched || Number(y.exact) - Number(x.exact) || y.score - x.score || x.ord - y.ord);
 }
+const KIND_WORDS = {
+  tornado: "vortex",
+  twister: "vortex",
+  whirlpool: "vortex",
+  whirlwind: "vortex",
+  cyclone: "vortex",
+  spark: "spray",
+  burst: "spray",
+  halo: "glow",
+  ribbon: "trail",
+  ember: "motes"
+};
+const shapeWords = (p) => p.tokens.map((t) => t.token).filter((w) => !materialId(w) || w === "sparks");
+const namesKind = (w, kind) => w === stem(kind.id) || KIND_WORDS[w] === kind.id;
 function nearestKind(p, kinds) {
-  const stems = [...new Set([...p.tokens.map((t) => t.token), ...p.all].filter((w) => !HAS_CJK.test(w)).map(stem))];
+  const said = ` ${p.all.map(stem).join(" ")} `;
+  const subject = shapeWords(p);
+  const stems = (subject.length ? subject : p.tokens.map((t) => t.token)).map(stem);
   let best = null;
+  let high = -1;
   for (const kind of kinds) {
-    const overlap = stems.filter((s) => kind.words.some((w) => w === s || s.length >= 3 && w.startsWith(s) || w.length >= 3 && s.startsWith(w))).length;
-    if (!best || overlap > best.overlap) best = { kind, overlap };
+    const mode = kind.modes?.find((m) => said.includes(` ${m} `));
+    const named = stems.some((w) => namesKind(w, kind));
+    const hits = stems.filter((w) => kind.words.includes(w) || namesKind(w, kind)).length;
+    const overlap = Math.max(hits, mode ? mode.split(" ").length : 0);
+    const value = overlap + (named ? 2 : 0) + (mode ? 2 : 0);
+    if (value > high) {
+      best = { kind, overlap, ...mode ? { mode } : {} };
+      high = value;
+    }
   }
   return best;
 }
 function styleFromWords(all, effect, themes = [], elements = []) {
   const style = {};
+  for (const w of all) if (manner(w)) Object.assign(style, MANNER[w]);
+  if (Array.isArray(style.stretch)) style.stretch = [...style.stretch];
   const palette = [...new Set(all.map((w) => COLOR_WORDS[w]).filter((c) => typeof c === "string"))].slice(0, 4);
   if (palette.length > 0) style.colors = palette;
   const theme = all.map((w) => THEME_ALIASES[w] ?? w).find((w) => themes.includes(w));
@@ -825,7 +931,7 @@ function styleFromWords(all, effect, themes = [], elements = []) {
   if (variant) style.variant = variant;
   return style;
 }
-function matchOf(s, p, effects, link, themes, elements) {
+function matchOf(s, p, priors, effects, link, themes, elements) {
   const steps = effects.map((e, i) => {
     const variant = !link && e.aliasVariants && Object.hasOwn(e.aliasVariants, p.phrase) ? e.aliasVariants[p.phrase] : void 0;
     return { effect: e.id, options: variant ? { variant } : { ...link?.o[i] ?? {}, ...styleFromWords(p.all, e, themes, elements) } };
@@ -839,7 +945,7 @@ function matchOf(s, p, effects, link, themes, elements) {
     title: link ? link.title : first.title,
     matched: s.matched,
     score: s.score,
-    p: link ? link.p * s.share : q > 0 ? s.pq / q : 0,
+    p: link ? link.p * s.share : priors.own * ownFit(s.score, p.tokens.length) ** 2,
     q,
     level: link ? link.level : "own",
     why: link ? `${link.level === "judged" ? "judged link" : "compiled"} ${link.id}` : "own keyword",
@@ -851,9 +957,32 @@ function matchOf(s, p, effects, link, themes, elements) {
     target: effects.some((e) => e.target)
   };
 }
+function fallback(p, kinds, best) {
+  if (best && best.p >= 0.7) return null;
+  const near = nearestKind(p, kinds);
+  if (!best) return near;
+  if (!near?.overlap) return null;
+  const subject = shapeWords(p).map(stem);
+  if (!subject.length) return null;
+  if (best.p < 0.2 && near.overlap * 2 >= subject.length) return near;
+  const mode = near.mode?.split(" ").filter((w) => !materialId(w) && !STOP_WORDS.has(w)).join(" ");
+  const named = subject.length === 1 && namesKind(subject[0], near.kind);
+  return materialOf(p.all) && (named || mode === subject.join(" ")) ? near : null;
+}
 function kindMatch(p, near, lead, priors, themes, elements) {
   const options = styleFromWords(p.all, lead, themes, elements);
+  const material = materialOf(p.all);
+  if (near.overlap && material) {
+    const hint = MATERIALS[material];
+    if (!options.element && lead.elemental && elements.includes(hint.element)) options.element = hint.element;
+    if (!options.colors && (!options.element || ["smoke", "steam", "dust", "sparks"].includes(material))) options.colors = [hint.tint];
+  }
   const pk = near.overlap > 0 ? priors.kind : priors.none;
+  const why = near.overlap ? [
+    `composed kind ${near.kind.id}`,
+    near.mode && `mode ${near.mode}`,
+    material && `material ${material}`
+  ].filter(Boolean).join(" ") : `nearest kind ${near.kind.id} (no word matched)`;
   return {
     kind: "kind",
     id: near.kind.id,
@@ -864,7 +993,7 @@ function kindMatch(p, near, lead, priors, themes, elements) {
     p: pk,
     q: lead.q,
     level: "kind",
-    why: `nearest kind ${near.kind.id}${near.overlap > 0 ? "" : " (no word matched)"}`,
+    why,
     options,
     steps: [{ effect: lead.id, options }],
     timing: lead.timing,
@@ -937,8 +1066,9 @@ function answers(o, fit) {
   const out = [];
   const seen = /* @__PURE__ */ new Set();
   const values = [];
-  const add = (match, pq) => {
+  const add = (match, order) => {
     const m = withProfile(match, o);
+    if (m.kind === "kind" && m.matched) m.why += ` ${JSON.stringify(m.options)}`;
     const key = answerOf(m);
     if (seen.has(key)) return;
     seen.add(key);
@@ -946,7 +1076,7 @@ function answers(o, fit) {
       if (out.length < limit) out.push(m);
       return;
     }
-    const value = pq * fitFactor(m, fit, o.profile);
+    const value = order * fitFactor(m, fit, o.profile);
     let i = out.length;
     while (i > 0 && value > values[i - 1]) i--;
     if (i >= limit) return;
@@ -957,7 +1087,7 @@ function answers(o, fit) {
       values.pop();
     }
   };
-  const full = (next) => !(out.length < limit) && next.pq <= (values.at(-1) ?? Infinity);
+  const full = (next) => !(out.length < limit) && next.order <= (values.at(-1) ?? Infinity);
   return { out, add, full };
 }
 function rank(rows, query, o = {}) {
@@ -968,15 +1098,17 @@ function rank(rows, query, o = {}) {
   const themes = o.themes ?? [];
   const elements = o.elements ?? [];
   const top = p.tokens.length > 0 ? score(p, use, n, index.priors) : [];
-  if (top.length === 0) {
-    const near = nearestKind(p, index.kinds);
-    return near ? [withProfile(kindMatch(p, near, index.effects[near.kind.lead], index.priors, themes, elements), o)] : [];
-  }
   const { out, full, add } = answers(o, index.fit);
+  const matchAt = (s) => {
+    const link = s.ord >= n ? index.links[s.ord - n] : void 0;
+    return matchOf(s, p, index.priors, (link ? link.e : [s.ord]).map((ord) => index.effects[ord]), link, themes, elements);
+  };
+  const first = top[0] && matchAt(top[0]);
+  const near = top[0]?.preserved ? null : fallback(p, index.kinds, first);
+  if (near) add(kindMatch(p, near, index.effects[near.kind.lead], index.priors, themes, elements), top[0]?.order ?? 0);
   for (const s of top) {
     if (full(s)) break;
-    const link = s.ord >= n ? index.links[s.ord - n] : void 0;
-    add(matchOf(s, p, (link ? link.e : [s.ord]).map((ord) => index.effects[ord]), link, themes, elements), s.pq);
+    add(s === top[0] ? first : matchAt(s), s.order);
   }
   return out;
 }
@@ -1040,7 +1172,7 @@ function splitIndex(index, o) {
     elements: [...o.elements],
     cap: LINK_CAP,
     priors: index.priors,
-    kinds: index.kinds.map((k) => [k.id, k.lead, k.words]),
+    kinds: index.kinds.map((k) => k.modes ? [k.id, k.lead, k.words, k.modes] : [k.id, k.lead, k.words]),
     aliases: index.aliases,
     files,
     tables
@@ -1101,27 +1233,34 @@ async function findIndexed(query, store, o = {}) {
     for (const bucket of buckets) for (const key of keys) if (bucket && Object.hasOwn(bucket, key)) merged.set(key, bucket[key]);
     top = score(p, { get: (k) => merged.get(k) }, m.effects, m.priors);
   }
-  if (top.length === 0) {
-    const near = nearestKind(p, (m.kinds ?? []).map(([id, lead, w]) => ({ id, lead, words: w })));
-    return near ? [withProfile(kindMatch(p, near, await effectAt(near.kind.lead), m.priors, m.themes, m.elements), o)] : [];
-  }
   const matchAt = async (s) => {
-    if (s.ord < m.effects) return matchOf(s, p, [await effectAt(s.ord)], void 0, m.themes, m.elements);
+    if (s.ord < m.effects) return matchOf(s, p, m.priors, [await effectAt(s.ord)], void 0, m.themes, m.elements);
     const n = s.ord - m.effects;
     const link = fromLinkRow((await page("l", pageOf(n, m.page)))[n % m.page]);
-    return matchOf(s, p, await Promise.all(link.e.map(effectAt)), link, m.themes, m.elements);
+    return matchOf(s, p, m.priors, await Promise.all(link.e.map(effectAt)), link, m.themes, m.elements);
   };
   const limit = o.limit ?? 10;
   const { out, add, full } = answers(o, o.profile ? await readFit(store) : void 0);
+  const compose = async (first) => {
+    const kinds = (m.kinds ?? []).map(([id, lead, w, modes]) => ({ id, lead, words: w, modes }));
+    const near = top[0]?.preserved ? null : fallback(p, kinds, first);
+    if (near) add(kindMatch(p, near, await effectAt(near.kind.lead), m.priors, m.themes, m.elements), top[0]?.order ?? 0);
+  };
+  if (!top.length) await compose();
   for (let i = 0; i < top.length && !full(top[i]); ) {
     const batch = top.slice(i, i + Math.max(1, limit - out.length) + 2);
-    i += batch.length;
     const matches = await Promise.all(batch.map(matchAt));
-    matches.forEach((match, j) => add(match, batch[j].pq));
+    if (i === 0) await compose(matches[0]);
+    i += batch.length;
+    matches.forEach((match, j) => add(match, batch[j].order));
   }
   return out;
 }
 const liveId = (id, aliases) => aliases && Object.hasOwn(aliases, id) ? aliases[id] : id;
+function targetOffset(rotation) {
+  const angle = typeof rotation === "number" ? rotation : 0;
+  return [Math.round(120 * Math.cos(angle)), Math.round(120 * Math.sin(angle))];
+}
 function playOptions(match, extra = {}, themes = [], elements = []) {
   const o = { ...match.options };
   if (typeof o.theme === "string") {
@@ -1136,7 +1275,10 @@ function playOptions(match, extra = {}, themes = [], elements = []) {
   }
   const x = typeof extra.x === "number" ? extra.x : 0;
   const y = typeof extra.y === "number" ? extra.y : 0;
-  if (match.target && extra.target === void 0) o.target = [x + 120, y];
+  if (match.target && extra.target === void 0) {
+    const [dx, dy] = targetOffset(extra.rotation ?? o.rotation);
+    o.target = [x + dx, y + dy];
+  }
   if (match.needs.includes("text") && extra.text === void 0) o.text = "+10";
   return { ...o, ...extra };
 }
@@ -1147,7 +1289,11 @@ host.start();
 const ${fx} = host.vfx;
 ` : "";
   const place = ["x", "y"];
-  if (match.target) place.push("target: [x + 120, y]");
+  if (match.target) {
+    const [dx, dy] = targetOffset(match.options.rotation);
+    const shift = (d) => d ? ` ${d > 0 ? "+" : "-"} ${Math.abs(d)}` : "";
+    place.push(`target: [x${shift(dx)}, y${shift(dy)}]`);
+  }
   if (match.needs.includes("text")) place.push("text: '+10'");
   if (match.steps && match.steps.length > 1) {
     const steps = match.steps.map((s) => `{ ${[`effect: '${s.effect}'`, ...optionCode(s.options)].join(", ")} }`);
@@ -1215,7 +1361,7 @@ export function search(index, query, limit = 10) {
   return rank(index.effects, query, { limit, themes: index.themes ?? [] }).filter((m) => m.kind === 'effect').map((m) => byId.get(m.id)).filter(Boolean);
 }
 
-export { rank, findIndexed, buildIndex, splitIndex, playCode };
+export { rank, findIndexed, buildIndex, splitIndex, playCode, EFFECT_CAP };
 
 /**
  * The registry's split keyword index (k/v1/), or null when it has none. Its numbers are checked before use. With a
@@ -1435,11 +1581,22 @@ async function install({ ids, to, from, hosts, themes, events, elements, force, 
   };
   for (const n of setNames) for (const f of sets[n].files) want(f, n);
   for (const path of sheets) {
-    const match = /(?:^|[\\/])(fireball|plume|puff|flame|wisp)\.json$/.exec(path);
-    if (!match) throw new Fail('--sheet needs a local simbake preset.json (fireball, plume, puff, flame or wisp)', 2);
-    const name = match[1];
+    const named = /^[a-z][a-z0-9-]*$/.test(path);
+    const match = /(?:^|[\\/])([a-z][a-z0-9-]*)\.json$/.exec(path);
+    if (!named && !SHEET_NAMES.has(match?.[1])) throw new Fail('--sheet needs a shipped name or a local simbake preset.json', 2);
+    const name = named ? path : match[1];
+    if (!SHEET_NAMES.has(name)) throw new Fail(`No shipped sheet ${name} in ${src.label}`, 2);
     for (const ext of ['json', 'png']) {
       const file = name + '.' + ext;
+      const rel = checkPath('sheets/' + file, { generated: true });
+      if (named) {
+        const entry = index.sheets?.find(f => f.path === rel);
+        if (!entry) throw new Fail(`No shipped sheet ${name} in ${src.label}`, 2);
+        // Optional data is published once beside the TypeScript sources, even for --js.
+        const asset = src.mirrorOf ?? (!isJs ? src : src.url ? urlSource(new URL('../', src.url).href) : dirSource(dirname(src.metaRoot)));
+        want({ path: rel, ...checkedBytes(entry), asset }, 'simbake');
+        continue;
+      }
       const local = join(dirname(path), file);
       if (!existsSync(local) || !statSync(local).isFile()) throw new Fail('Missing sheet file: ' + local);
       const bytes = readFileSync(local);
@@ -1506,10 +1663,10 @@ async function install({ ids, to, from, hosts, themes, events, elements, force, 
   }
 
   // Fetch and check everything before writing anything.
-  if (src.fresh) for (const f of plan.values()) if (!f.local) src.fresh(f.path);
+  if (src.fresh) for (const f of plan.values()) if (!f.local && !f.asset) src.fresh(f.path);
   const data = new Map();
   for (const f of toFetch) {
-    const bytes = f.local ? readFileSync(f.local) : await src.file(f.path);
+    const bytes = f.local ? readFileSync(f.local) : await (f.asset ?? src).file(f.path);
     const source = f.source ?? f;
     if (bytes.length !== source.bytes || sha256(bytes) !== source.sha256) {
       throw new Fail(`Checksum mismatch for ${f.path} from ${src.label}: nothing was written. ${staleHint(src)}`);

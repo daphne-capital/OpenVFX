@@ -83,7 +83,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     ? keys([0, 0.34], [0.28, 1.05], [0.76, 1.28], [1, 0.14])
     : keys([0, 0.3], [0.32, 1.05], [1, 1.82]);
   const smokeAlpha = flat ? 1 : 0.8;
-  const smokeColors: readonly Role[] = ['core', 'primary', 'secondary'];
+  const smokeColors: readonly Role[] = ['primary', 'accent', 'secondary', 'primary'];
   const heatColors: readonly Role[] = ['core', 'accent', 'primary'];
 
   for (const wy of wheels) {
@@ -160,6 +160,8 @@ export default defineEffect({
   id: 'vehicle.drift-smoke',
   title: 'Drift smoke',
   category: 'vehicle',
+  kind: 'vapour',
+  objects: [],
   use: 'Thick tyre smoke billows from both rear wheels with curved ground skid marks and flicking rubber while a car drifts or brakes hard; place at the rear axle facing the car direction and stop when traction returns.',
   find: {
     en: ['drift smoke', 'tyre smoke', 'tire smoke', 'skid marks', 'burnout', 'powerslide', 'car drift', 'braking smoke', 'rubber marks'],

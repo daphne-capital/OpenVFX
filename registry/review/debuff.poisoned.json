@@ -6,10 +6,10 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/debuff/poisoned.ts": "ce41f9ccf10c8c7a6627893a876bd631b6e7ccc24015902a10c1a00d24d6aba9",
-    "shapes/poison.ts": "f21855ea8ed38823267f448439222f901d87335d1f7d3a00ebfc683f688b9f38"
+    "effects/debuff/poisoned.ts": "212210f019aa5b62e2e6c2876d0d70835d046ac256a0a4b9586fa8080ad93db1",
+    "shapes/poison.ts": "4d99d311d1844f09432338ebf79929a7d5f10ea71dde78427eaea83a936c472a"
   },
-  "sheet": "74ae100f9bd6f06abde8ad00175cd28065b55dc400d060f906514705f316e325",
-  "at": "2026-12-14T06:39:34.344Z",
+  "sheet": "c1b1ac0405fd0364c18fca623f41256d952dec270066de2e21849fd0d2a3bf14",
+  "at": "2026-12-18T12:40:17.593Z",
   "history": []
 }

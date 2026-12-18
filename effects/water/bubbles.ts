@@ -404,6 +404,20 @@ export default defineEffect({
       params: { rate: 6, height: 4.4, spread: 0.75, wobble: 1.3 },
       parts: { surface: { off: true } },
     },
+    statueGlints: {
+      about: 'Pale turquoise sparkles wink across the crown of a submerged statue as fine flecks drift up its sides.',
+      colors: ['#00c9ba', '#146499', '#50daff'],
+      speed: 0.78,
+      glow: 1.8,
+      density: 1.8,
+      params: { rate: 29, height: 2.8, spread: 1.25, wobble: 0.55, speed: 0.8 },
+      parts: {
+        vent: { off: true },
+        bubbles: { off: true },
+        fizz: { size: 2.25, offset: [0, 0.65], brightness: 1.2 },
+        surface: { size: 4, offset: [0, -0.14], brightness: 1.2 },
+      },
+    },
     sparkleMist: {
       about: 'A wide, slow-drifting underwater veil of tiny sparkling aqua-white bubbles and shimmering micro-bubble mist.',
       colors: ['#5cf0ff', '#1b8cc4', '#e8ffff'],

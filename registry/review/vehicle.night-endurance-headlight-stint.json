@@ -1,15 +1,15 @@
 {
   "id": "vehicle.night-endurance-headlight-stint",
-  "author": "neon",
+  "author": "astra-build-4488",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/vehicle/night-endurance-headlight-stint.ts": "7b644815d4f69f4fbf2d16e28388d20cb79c8226d7ddc36fb501117442cfb7a5",
+    "effects/vehicle/night-endurance-headlight-stint.ts": "30858989088ab84424d646a166796d24c7ad61c94e860e28017a1c10d141b16f",
     "shapes/vehicle-night-endurance-headlight-stint.ts": "68bdb28a0c3b332d7df9661f83b5d6b240cccc977d3e2f622f6f2b4afe797bff"
   },
-  "sheet": "bcae1282d54520c2aeb36deb1ec889cb0309b71f72fa569133ea73a6349d66ed",
-  "at": "2026-12-15T06:50:39.240Z",
+  "sheet": "b31dea313c53fd4f1f93523c68054f3397ece430848c3fde97987a5ca6ad4630",
+  "at": "2026-12-18T12:20:14.695Z",
   "history": []
 }

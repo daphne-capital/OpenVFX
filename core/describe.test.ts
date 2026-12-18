@@ -49,6 +49,8 @@ function playThrough(def: EffectDef, reduced: boolean, said: EffectSummary): Pla
     let flash = false;
     for (const item of f.items) {
       if (item.kind === 'text') kinds.add('text');
+      // Mesh particles and particle fields are their own items in the frame, whatever a renderer falls back to.
+      if (item.kind === 'mesh' || item.kind === 'field') kinds.add(item.kind);
       if (item.kind === 'shape') kinds.add(item.screen ? 'post' : 'shape');
       if (item.kind === 'shape' && item.screen && item.def.warp !== true && def.timing !== 'transition' && !calmShapes.has(item.def.name)) flash = true;
     }

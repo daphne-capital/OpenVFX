@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ui.swipe-lock-panels",
   "src": {
-    "effects/ui/swipe-lock-panels.ts": "c395ae30d7132701a799dce6b6ff452f7e7495b3b4a334c91c98794cff9445bc"
+    "effects/ui/swipe-lock-panels.ts": "776a542bdd8d256313ea541b56c85a88d4e3d6bb093bdf35a2245baee11f540e"
   },
   "kind": "other",
   "kind2": null,
@@ -119,6 +119,17 @@
           "brisk tiny panel unlock",
           "light ui slot unseal",
           "snappy spark mini doors"
+        ]
+      },
+      "redLatchBlink": {
+        "e": [
+          "red mechanical lock blink",
+          "red latch flash",
+          "blinking red lock panels"
+        ],
+        "c": [
+          "mechanical latch",
+          "lock indicator flash"
         ]
       }
     },

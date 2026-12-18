@@ -106,6 +106,12 @@ export default defineEffect({
       params: { rise: 0, slide: 0, height: 1, spacing: 0.68, weight: 0.2, cadence: 0.19, vanish: 0.32 },
       parts: { crossbar: { off: true }, flecks: { off: true } },
     },
+    chalkFive: {
+      about: 'Four white chalk strokes appear in place before a fifth crosses them diagonally.',
+      colors: ['#f8f8f8', '#929292', '#dcdcdc'], glow: 0,
+      params: { rise: 0, slide: 0, height: 1.55, spacing: 0.52, weight: 0.19, cadence: 0.14, vanish: 0.28 },
+      parts: { flecks: { off: true } },
+    },
   },
   build(fx) { writeRow(fx, false); },
   reduced(fx) { writeRow(fx, true); },

@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/hand-washing-soap-bubbles.ts": "4ce721e8ff6a20766c1a425f29f152420a20df1cbd21231c1b847b8bddd1afb1",
+    "effects/water/hand-washing-soap-bubbles.ts": "451c731d42b78957054812520cdc2a0c60f660ac559c6fd79c157bab119ad136",
     "shapes/water-hand-washing-soap-bubbles.ts": "fcfb99a8b11905c6108154ca1fd63b1d32d3344e5dbb4b1b904b912ceac461d5"
   },
-  "core": "6c72e12c",
+  "core": "f8ffcfc44",
   "warned": [],
   "numbers": {
     "particles": 20,
@@ -40,14 +40,16 @@
       "coolRinse",
       "hotBath",
       "quietGlaze",
-      "goldenRimSteam"
+      "goldenRimSteam",
+      "greenMorningSteam"
     ],
     "variantReach": {
       "dawnMist": 2.334,
       "coolRinse": 2.155,
       "hotBath": 2.718,
       "quietGlaze": 2.302,
-      "goldenRimSteam": 1.891
+      "goldenRimSteam": 1.891,
+      "greenMorningSteam": 1.717
     },
     "closest": {
       "id": "liquid.glass-wave",

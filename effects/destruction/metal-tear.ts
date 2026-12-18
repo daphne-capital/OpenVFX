@@ -74,7 +74,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // 1. The dark jagged opening ripped through the metal sheet.
   fx.shape(metalSplit, {
     name: 'split', dur: bodyDur, size: [quadW, quadH],
-    color: 'secondary', color2: 'dark', color3: 'primary',
+    color: 'secondary', color2: 'ink', color3: 'primary',
     alpha: bodyAlpha, glow: 0, p: baseParams,
   });
 
@@ -82,7 +82,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const sheenCurve = keys([0, 1], [0.35, 0.98], [0.75, 0.68], [1, 0.35]);
   fx.shape(metalPeel, {
     name: 'peel', dur: bodyDur, size: [quadW, quadH],
-    color: 'primary', color2: 'secondary', color3: 'core',
+    color: 'primary', color2: 'secondary', color3: 'accent',
     alpha: bodyAlpha, glow: flat ? 0 : 0.7,
     p: { ...baseParams, sheen: sheenCurve },
   });
@@ -289,6 +289,7 @@ export default defineEffect({
   id: 'destruction.metal-tear',
   title: 'Metal tear',
   category: 'destruction',
+  kind: 'peel', objects: [],
   use: 'Sheet metal, a ship hull or a steel door is ripped open. Place it on the seam where the metal tears along y.',
   find: {
     en: ['metal tear', 'rip metal', 'hull breach', 'sheet metal', 'steel door', 'torn metal', 'peeled metal', 'rivets', 'shred metal'],

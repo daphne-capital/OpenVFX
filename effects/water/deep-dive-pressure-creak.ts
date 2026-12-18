@@ -275,6 +275,8 @@ export default defineEffect({
   id: 'water.deep-dive-pressure-creak',
   title: 'Deep Dive Pressure Creak',
   category: 'water',
+  kind: 'deform',
+  objects: ['rivetLine'],
   use: 'A submerged steel hull plate groans under crushing deep-sea pressure, sending displacement ripples rolling outward from its flexing rivet line.',
   find: {
     en: ['pressure creak', 'hull groan', 'deep dive', 'submarine hull', 'rivet stress', 'pressure ripple', 'deep sea pressure', 'hull flex'],
@@ -352,6 +354,13 @@ export default defineEffect({
       about: 'Pure displacement ripples rolling from the flexing rivet seam with no stress contours or loose debris.',
       params: { creakStrength: 1.25, rippleReach: 2.2, rippleWidth: 1.2, bubbles: 0, flakes: 0 },
       parts: { plateStress: { off: true } },
+    },
+    quietSwell: {
+      about: 'A broad blue-green swell rolls slowly through rising bubbles and fades to still water on release.',
+      colors: ['#1499c9', '#165790', '#37d9c5', '#92e2f0'],
+      params: { creakStrength: 0.4, rippleReach: 2.05, rippleWidth: 1.7, plateWidth: 1.65, bubbles: 8, flakes: 0 },
+      parts: { plateStress: { off: true }, rivetLine: { off: true } },
+      speed: 0.32, glow: 0.45, volume: 0.2, shake: 0,
     },
   },
   build(fx) {

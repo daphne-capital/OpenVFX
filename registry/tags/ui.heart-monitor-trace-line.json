@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ui.heart-monitor-trace-line",
   "src": {
-    "effects/ui/heart-monitor-trace-line.ts": "b4070a21a3e385925f9340052226bc1b44c8b01cf98700b714fac3e6b9603fd4"
+    "effects/ui/heart-monitor-trace-line.ts": "2b5b4f6cdfd4ecf1d8a9cc56cffcf46b6eace75912b1f830a312af7333e319d7"
   },
   "kind": "hud",
   "kind2": "trace",
@@ -127,6 +127,17 @@
         "c": [
           "left to right sweep",
           "vertical playhead"
+        ]
+      },
+      "wobbleFlash": {
+        "e": [
+          "wobbling monitor trace flash",
+          "flashing ecg sweep",
+          "bouncing heart monitor light"
+        ],
+        "c": [
+          "cyan pulse waveform",
+          "oscilloscope glint"
         ]
       }
     },

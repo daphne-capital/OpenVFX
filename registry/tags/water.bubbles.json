@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.bubbles",
   "src": {
-    "effects/water/bubbles.ts": "5aa658219606f73dcfcacad0d04410aa25604a99884a0b1a03895eb1a132aded"
+    "effects/water/bubbles.ts": "c777f4e69312f74112afe950c4b829ed39e2b87f9446b07dfecb4be66237075f"
   },
   "kind": "bubbles",
   "kind2": null,
@@ -143,6 +143,17 @@
           "reef cavitation bubble haze",
           "drifting sparkling water fizz",
           "luminous submerged bubble cloud"
+        ]
+      },
+      "statueGlints": {
+        "e": [
+          "underwater sparkles on statue",
+          "submerged statue glints",
+          "sunken sculpture shimmer"
+        ],
+        "c": [
+          "sparkles over a sunken idol",
+          "turquoise glints under water"
         ]
       }
     },

@@ -363,6 +363,7 @@ export default defineEffect({
   id: 'ui.swipe-lock-panels',
   title: 'Swipe lock panel split',
   category: 'ui',
+  objects: ['track', 'panels', 'stopLocks'],
   use: 'A pair of brass-edged lock panels on a grooved track part horizontally on a swipe, shedding dust before latching at the far stops. Play it centred on the lock seam.',
   find: {
     en: ['swipe lock', 'panel split', 'unlock panels', 'sliding doors', 'brass lock', 'vault unlock', 'ui unlock', 'groove track', 'shutter split'],
@@ -409,6 +410,16 @@ export default defineEffect({
       scale: 0.68,
       params: { panelWeight: 0.5, splitDistance: 0.8, grooveDust: 10, lockSparks: 24 },
       speed: 1.2,
+    },
+    redLatchBlink: {
+      about: 'A compact mechanical lock blinks red at the seam and again as the two catches snap into place.',
+      colors: ['#b40916', '#25303e', '#ff1a0c'],
+      params: {
+        splitDistance: 0.55, panelWidth: 1.05, panelHeight: 1.7, panelWeight: 0.7,
+        trimWidth: 0.13, seamGlow: 1.75, grooveDust: 0, lockSparks: 16,
+      },
+      parts: { swipe: { off: true }, stopLocks: { size: 1.35 } },
+      speed: 1.85,
     },
   },
   build(fx) {

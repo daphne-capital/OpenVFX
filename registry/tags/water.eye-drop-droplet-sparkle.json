@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.eye-drop-droplet-sparkle",
   "src": {
-    "effects/water/eye-drop-droplet-sparkle.ts": "6f5c0388ee7e5248022a986b8fac3f800064766480cddb4f18158f4ef2edfdd2"
+    "effects/water/eye-drop-droplet-sparkle.ts": "dfbabcd2dbe40141d6be9a92d483dd98b15da8b0c79f05d3031884b037f14bad"
   },
   "kind": "drops",
   "kind2": "shimmer",
@@ -207,6 +207,17 @@
           "diamond aqua droplet sparkle",
           "prismatic crystal water bead",
           "sparkling quartz water droplet"
+        ]
+      },
+      "tinyDrips": {
+        "e": [
+          "tiny water beads dripping off",
+          "droplets falling from wet edge",
+          "trail of tiny drips"
+        ],
+        "c": [
+          "water dripping off a rim",
+          "small falling water beads"
         ]
       }
     },

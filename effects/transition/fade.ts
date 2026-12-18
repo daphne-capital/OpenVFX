@@ -86,6 +86,8 @@ export default defineEffect({
   id: 'transition.fade',
   title: 'Fade',
   category: 'transition',
+  kind: 'transition',
+  objects: [],
   use: 'Change scenes or end a run with the plainest transition: the screen fades smoothly to dark, signals "covered" to swap scenes, and fades back in.',
   find: {
     en: ['fade', 'fade to black', 'screen fade', 'scene transition', 'scene change', 'crossfade', 'blackout', 'fade out', 'fade in'],
@@ -109,9 +111,9 @@ export default defineEffect({
       speed: 1.8, params: { hold: 0.1, curve: 2.5, wash: 0.12 },
     },
     whiteout: {
-      about: 'A luminous fade to pure white, for dreams, memories or gentle scene reveals.',
-      colors: ['#ffffff', '#eef4ff', '#fff7e0'],
-      params: { outTime: 0.35, hold: 0.25, inTime: 0.55, curve: 1.8 },
+      about: 'A cool blue haze that fades to pure white, for dreams, memories or gentle scene reveals.',
+      colors: ['#729ae5', '#ffffff', '#90afff'],
+      params: { outTime: 0.35, hold: 0.25, inTime: 0.55, curve: 1.8, wash: 0.5 },
     },
     defeat: {
       about: 'A slow, heavy fade through deep crimson that lingers in darkness, for player death or game over.',

@@ -214,6 +214,8 @@ export default defineEffect({
   id: 'vehicle.racing-line-rubber-groove',
   title: 'Racing Line Rubber Groove',
   category: 'vehicle',
+  kind: 'sweep',
+  objects: ['tarmac'],
   source: 'racing-line-rubber-groove/racing-line-groove-sun-sheen',
   use: 'A dark glossy rubber racing-line groove curves across matte pale tarmac while low sunlight slides over its polished skin; place on a corner apex or straight and stop when the camera leaves.',
   find: {
@@ -284,6 +286,21 @@ export default defineEffect({
       about: 'Early practice session on clean straight pale asphalt with a thin subtle rubber band and no marbles.',
       colors: ['#4b5563', '#a0aab5', '#38bdf8'],
       params: { rubberDepth: 0.4, grooveGloss: 0.65, curveBend: 0.05, marbles: 0, glints: 6 },
+    },
+    sunlitGlints: {
+      about: 'A narrow band of golden sunlight sweeps back and forth through a line of white glints on water.',
+      colors: ['#258597', '#54c7c7', '#ffbf4d'],
+      speed: 0.8,
+      density: 1.65,
+      params: { trackScale: 1.22, curveBend: 0.13, rubberDepth: 0.45, grooveGloss: 1.6, sunAngle: 0.62, marbles: 0, glints: 26 },
+      parts: { tarmac: { off: true }, sheen: { size: 0.85 }, glints: { size: 1.65, colors: ['#fff6d6', '#ffe1a1', '#ffbf4d'] } },
+    },
+    curveGuides: {
+      about: 'Two bright guide strokes tilt together as they sweep along a tight bend.',
+      colors: ['#143d56', '#102139', '#35ffca'],
+      speed: 0.82,
+      params: { curveBend: 0.7, trackScale: 1.18, sunAngle: 1, grooveGloss: 1.6, rubberDepth: 1.15, marbles: 0, glints: 0 },
+      parts: { tarmac: { off: true }, groove: { colors: ['#163953', '#28546b', '#317088'] }, sheen: { size: 2.5 }, light: { off: true } },
     },
     chicaneSwoop: {
       about: 'Tight heavily rubbered right-hand chicane kicking loose rubber marbles off the shoulder with no glints.',

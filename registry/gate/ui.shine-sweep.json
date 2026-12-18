@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ui/shine-sweep.ts": "8627c4baafd54e8879d7a3d1967429109424b071c4b99e99a37ac08debed7d4b",
+    "effects/ui/shine-sweep.ts": "cfbdb484761a8e613fc3540377435291bec145984bf957feb704cb46581b6093",
     "shapes/shine-sweep.ts": "bc334f977421e2ab1594b7400a49af609194edf3762ba38f2424609fc9aecfd2"
   },
-  "core": "6c72e12c",
+  "core": "f8ffcfc44",
   "warned": [],
   "numbers": {
     "particles": 5,
@@ -35,6 +35,7 @@
       "gold",
       "card",
       "holographic",
+      "holoCard",
       "button",
       "badge",
       "foilRub"
@@ -43,6 +44,7 @@
       "gold": 1.31,
       "card": 1.19,
       "holographic": 1.31,
+      "holoCard": 1.25,
       "button": 1.548,
       "badge": 0.714,
       "foilRub": 1.786

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "vehicle.racing-line-rubber-groove",
   "src": {
-    "effects/vehicle/racing-line-rubber-groove.ts": "1e8604da6c1d9848182fab57750411bcfdb56ab1581d4830b5b41c16091b864c"
+    "effects/vehicle/racing-line-rubber-groove.ts": "f91e0656b5d5939699985caba344e4ee82e1a6d3b0b7f9c971ab0ff7335cfe19"
   },
   "kind": "sweep",
   "kind2": "glints",
@@ -132,6 +132,28 @@
           "technical chicane curve",
           "worn shoulder tire debris",
           "tight circuit corner"
+        ]
+      },
+      "sunlitGlints": {
+        "e": [
+          "moving line of sunlit glints",
+          "sunlight shimmering on water",
+          "sweeping golden reflection"
+        ],
+        "c": [
+          "water glints",
+          "sunlit shimmer"
+        ]
+      },
+      "curveGuides": {
+        "e": [
+          "tilting guide marks on curve",
+          "paired racing line markers",
+          "sweeping bend guides"
+        ],
+        "c": [
+          "curved track guidance",
+          "cornering aid"
         ]
       }
     },

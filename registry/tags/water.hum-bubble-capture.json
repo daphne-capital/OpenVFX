@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.hum-bubble-capture",
   "src": {
-    "effects/water/hum-bubble-capture.ts": "5611df1277a9fffdb7ea75b0e7e57336d49fe8da1b209cb817cee9cdbbdfa037"
+    "effects/water/hum-bubble-capture.ts": "cdab1c6adf478d79aff72beb3f4647a67ab8751450663914e8f7e27b5151a4af"
   },
   "kind": "bubbles",
   "kind2": null,
@@ -20,13 +20,11 @@
       "arcane"
     ]
   },
-  "by": "text:gemini-3-flash",
+  "by": "migrate:look:gpt-6.3-astra",
   "at": "2026-12-16T21:36:49.980Z",
   "passes": 2,
   "note": "breath flow, iridescent bubble, hum rings and drops remain",
-  "flags": [
-    "moving-matter:reedWand"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -125,6 +123,17 @@
           "viscous water orb",
           "buoyant sea foam bubble",
           "dense aqua trap sphere"
+        ]
+      },
+      "bubbleChorus": {
+        "e": [
+          "bubble cluster inflating sequentially",
+          "bubbles growing one by one",
+          "staggered bubble inflation"
+        ],
+        "c": [
+          "rising soap bubble cluster",
+          "floating aqua bubbles"
         ]
       }
     },

@@ -6,7 +6,7 @@ import { defineShape } from '../core/define.ts';
  * A four-edge damage vignette that can draw its four parts independently (`mode`: 0 dark edge shadow, 1 colour tint,
  * 2 jagged corner cracks/veins, 3 crisp outer impact rim) so a game can restyle or switch off each part by name.
  * Never fills the centre and never flashes the whole screen. Smoothly feathered in soft themes and cleanly stepped
- * into graphic bands in flat/pixel themes. Uses c0 and c1 only, so any recolour reaches every part.
+ * into graphic bands in flat/pixel themes. The tint also uses c2 to feather the inner edge.
  */
 export const damageVignette = defineShape({
   name: 'damage-vignette',
@@ -51,7 +51,7 @@ export const damageVignette = defineShape({
   float vigStep = floor(vigSmooth * 3.5 + 0.12) / 3.5;
   float vig = mix(vigStep, vigSmooth, soft);
 
-  // Mode 0: dark outer shadow tinted toward c1 (bad) so recolours shift it and light backgrounds gain depth.
+  // Mode 0: dark outer shadow tinted toward c1 so recolours shift it and light backgrounds gain depth.
   if (p_mode < 0.5) {
     float shad = pow(vigSmooth, 1.3) * smoothstep(0.46, 0.98, radial);
     shad = mix(floor(shad * 3.0 + 0.15) / 3.0, shad, soft);
@@ -62,7 +62,8 @@ export const damageVignette = defineShape({
   // Mode 1: vivid damage tint along all four edges, deepest crimson in the corners.
   if (p_mode < 1.5) {
     float deep = smoothstep(0.32, 0.95, vigSmooth);
-    vec3 col = mix(c0, c1, deep * 0.35);
+    vec3 col = mix(c0, c1, 0.68 * deep);
+    col = mix(col, c2, 0.42 * (1.0 - deep));
     return vec4(col, vig);
   }
 

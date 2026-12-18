@@ -365,6 +365,8 @@ export default defineEffect({
   id: 'vehicle.dune-buggy-sand-jumps',
   title: 'Dune Buggy Sand Jumps',
   category: 'vehicle',
+  kind: 'grains',
+  objects: ['crestLip'],
   use: 'A dune buggy bites a pale dune crest lip and launches skyward, peeling a curling fan of sand grains and sun-lit dust plumes. Place it at the crest lip pointing along the jump.',
   find: {
     en: ['dune buggy jump', 'sand jump', 'crest launch', 'rooster tail', 'sand spray', 'desert jump', 'off-road dust', 'dune lip'],
@@ -455,6 +457,23 @@ export default defineEffect({
       colors: ['#7aa8ff', '#2b3e82', '#d8f0ff'],
       speed: 0.74,
       params: { launchHeight: 2.2, lipSpill: 1.35, sunGlints: 20, sheetWidth: 0.36 },
+    },
+    whiteGrainArc: {
+      about: 'A narrow sprinkle of white grains arcs forward and falls in scattered flecks.',
+      colors: ['#ffffff', '#9aa8bb', '#f5f8ff'],
+      speed: 0.85,
+      shake: 0,
+      glow: 0.4,
+      scale: 1.3,
+      params: { launchHeight: 1.28, curlReach: 1.8, lipSpill: 0.78, fanSpread: 0.62, sandDensity: 1.55, sunGlints: 0 },
+      parts: {
+        crestLip: { off: true },
+        sandSheet: { off: true },
+        sandGrains: { size: 0.8 },
+        dustPlumes: { off: true },
+        sunGlints: { off: true },
+        sunLight: { off: true },
+      },
     },
   },
   build(fx) {

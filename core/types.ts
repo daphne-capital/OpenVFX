@@ -1,6 +1,7 @@
 // The OpenVFX effect contract. Every effect file, theme, renderer and host is written against these types.
 // Rule of the whole library: what is drawn is a pure function of (effect, options, seed, age).
 import type { Blend, Clip, ColorStop, Combo, Floor, Picture, SoundAsset, SoundSwap, Vary } from './options.ts';
+import type { Material } from './materials.ts';
 import type { PartRole, Profile } from './context.ts';
 // The richer options (a game's own pictures and audio, colour stops, blend, floor, clip, chain steps) live in options.ts.
 export type { Blend, Clip, ColorStop, Combo, Floor, Picture, SoundAsset, SoundSwap, Step, Vary } from './options.ts';
@@ -221,6 +222,8 @@ export interface FieldSpec extends Omit<SpritesSpec, 'each' | 'world' | 'wobble'
 }
 
 export interface SpritesSpec extends LayerTiming {
+  /** The colour order of this layer. Set automatically by materialPaint or materialShape. */
+  material?: Material;
   sprite: Sprite;
   /** Particles per burst. Use `count` or `rate`. */
   count?: number;
@@ -272,6 +275,8 @@ export interface SpritesSpec extends LayerTiming {
 }
 
 export interface RibbonSpec extends LayerTiming {
+  /** The colour order of this layer. Set automatically by materialPaint or materialShape. */
+  material?: Material;
   /** Point at s (0 tail .. 1 head) for layer time u. Effect units. */
   path: (s: number, u: number) => Vec2;
   head?: Curve;
@@ -288,6 +293,8 @@ export interface RibbonSpec extends LayerTiming {
 }
 
 export interface TrailSpec extends LayerTiming {
+  /** The colour order of this layer. Set automatically by materialPaint or materialShape. */
+  material?: Material;
   /** Seconds of travel the trail keeps. */
   length: number;
   width: Curve;
@@ -324,6 +331,8 @@ export interface ShapeDef {
 }
 
 export interface ShapeSpec extends LayerTiming {
+  /** The colour order of this layer. Set automatically by materialPaint or materialShape. */
+  material?: Material;
   pos?: Vec2 | ((u: number) => Vec2);
   /** Half-size in units over u, or [halfWidth, halfHeight]. */
   size: Curve | readonly [Curve, Curve];

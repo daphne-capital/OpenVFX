@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.ocean-ridge-spreading-zone",
   "src": {
-    "effects/water/ocean-ridge-spreading-zone.ts": "b692748f1e523cd84f4e974f4b142cd743dc83c7e33955144e494a6e767ea806"
+    "effects/water/ocean-ridge-spreading-zone.ts": "679edf2b2353e070645169d8b459d81b6274d69ba7fc6cad9fe4f1b98785debc"
   },
   "kind": "rim",
   "kind2": "bubbles",
@@ -140,6 +140,17 @@
         ],
         "l": [
           "giant tectonic canyon"
+        ]
+      },
+      "ridgeFirelight": {
+        "e": [
+          "orange firelight spreading along ridge",
+          "ridge lighting up",
+          "spreading ember glow"
+        ],
+        "c": [
+          "glowing ridgeline",
+          "fire spreading across rocks"
         ]
       }
     },

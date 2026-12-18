@@ -180,7 +180,8 @@ export async function readInputs(root = ROOT, registry = join(root, 'registry'))
   for (const f of jsonFiles(join(root, 'kinds'))) {
     const k = readJson(join(root, 'kinds', f));
     if (isObject(k) && typeof k.id === 'string' && typeof k.lead === 'string') {
-      kinds.push({ id: k.id, title: k.title, lead: k.lead, words: [k.title, ...(Array.isArray(k.words) ? k.words : [])].filter((w) => typeof w === 'string') });
+      kinds.push({ id: k.id, title: k.title, lead: k.lead, modes: Array.isArray(k.modes) ? k.modes.filter((m) => typeof m === 'string') : [],
+        words: [k.title, ...(Array.isArray(k.words) ? k.words : [])].filter((w) => typeof w === 'string') });
     }
   }
   const ctx = { domain, head, kinds };

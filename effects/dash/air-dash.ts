@@ -62,7 +62,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     dur: 0.2,
     pos: calm ? [echoX, 0] : (u) => [echoX * (0.65 + 0.4 * ease.outCubic(u)), 0],
     size: [echoW, echoH],
-    color: 'primary',
+    color: 'secondary',
     color2: 'core',
     color3: 'accent',
     glow: 0.85,
@@ -116,7 +116,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       tail,
       width: keys([0, w * 0.9], [0.24, w], [0.64, w * 0.78], [0.96, 0]),
       taper,
-      color: i === 0 ? ['secondary', 'primary', 'core'] : ['secondary', 'accent', 'core'],
+      color: i === 0 ? ['primary', 'secondary', 'core'] : ['secondary', 'accent', 'core'],
       alpha: streakAlpha,
       glow: 0.85,
       segments: 22,
@@ -179,6 +179,7 @@ export default defineEffect({
   id: 'dash.air-dash',
   title: 'Air dash',
   category: 'dash',
+  kind: 'trail', objects: [],
   use: 'A character dashes in mid-air. Place at the launch point and orient along the dash direction (+x); an upright shock collar snaps across the path while ghostly streaks and air motes trail ahead.',
   find: {
     en: ['air dash', 'mid-air dash', 'aerial dash', 'dash', 'shock collar', 'air ring', 'speed streaks', 'dodge', 'evade'],
@@ -200,7 +201,7 @@ export default defineEffect({
     streaks: { default: 3, min: 2, max: 5, about: 'Number of ghostly streaks trailing along the dash path; rounded to a whole number.' },
     streakWidth: { default: 0.18, min: 0.08, max: 0.34, about: 'Peak width of the main centre streak in units; flanking streaks scale in proportion.' },
     motes: { default: 10, min: 2, max: 28, about: 'Air motes scattering out from the upright shock collar.' },
-    sparks: { default: 8, min: 0, max: 24, about: 'Sharp wind flecks flicked forward off the ring along the dash.' },
+    sparks: { default: 8, min: 0, max: 24, about: 'Sharp wind flecks flicked forward off the ring along the dash; 0 for none.' },
   },
   variants: {
     sonic: {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.first-rain-barren-ground",
   "src": {
-    "effects/water/first-rain-barren-ground.ts": "77d3b8a42426fc536bc1c4fce7f5e524099712acfb9f5146929daecf529f4015"
+    "effects/water/first-rain-barren-ground.ts": "8911c6f493a3510bab1ab1f8b33394994dea666e4f6f81927574e71a2ae423d1"
   },
   "kind": "vapour",
   "kind2": "spray",
@@ -119,6 +119,18 @@
           "gentle rain pat",
           "small sand splash",
           "quick settling mist"
+        ]
+      },
+      "soilGust": {
+        "e": [
+          "gust lifts soil clouds",
+          "wind kicks up dust",
+          "windblown dirt cloud",
+          "loose earth blowing sideways"
+        ],
+        "c": [
+          "dust cloud",
+          "blowing soil"
         ]
       }
     },

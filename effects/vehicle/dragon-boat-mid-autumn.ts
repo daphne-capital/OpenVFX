@@ -107,6 +107,8 @@ export default defineEffect({
   id: 'vehicle.dragon-boat-mid-autumn',
   title: 'Drum beat ripples',
   category: 'vehicle',
+  kind: 'rings',
+  objects: ['boats', 'drum'],
   use: 'A dragon boat race on a river: loop it where the drummer sits at the bow of a boat, and the rings of the beat spread across the water.',
   find: {
     en: ['drum ripples', 'dragon boat', 'drum beat', 'water ripples', 'boat wake', 'river ripples', 'rowing beat', 'race drum'],
@@ -153,6 +155,12 @@ export default defineEffect({
     glass: {
       about: 'Calm glass-still water: one clean round ring at a time and no wake bending it.',
       params: { bend: 0, ragged: 0, crests: 1, beats: 1, glitter: 3, spray: 0 }, parts: { wake: { off: true } },
+    },
+    waterPulse: {
+      about: 'Turquoise rings of light pulse outward across the water, leaving glints between the crests.',
+      colors: ['#38f4ff', '#429fff', '#6dffdd', '#edffff'], glow: 1.6,
+      params: { beats: 3, reach: 5.6, ringWidth: 0.3, crests: 2, fade: 0.58, bend: 0, ragged: 0.78, thump: 1.6, spray: 0, glitter: 16 },
+      parts: { boats: { off: true }, wake: { off: true }, drum: { off: true }, glitter: { size: 1.9 } },
     },
   },
   build(fx) {

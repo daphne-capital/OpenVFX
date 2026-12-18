@@ -60,6 +60,19 @@ export default defineEffect({
         streaks: { rotation: -0.42, size: 0.85, brightness: 0.9 },
       },
     },
+    heavyCape: {
+      about: 'A heavy crimson cape billows in the wind, its gold border rising and falling in slow folds.',
+      colors: ['#be2242', '#560d27', '#cf7a36', '#ffcf75'],
+      speed: 0.46,
+      glow: 0.15,
+      params: { flap: 0.34, flapRate: 3, windSpeed: 10, hemLength: 1.7, gust: 0.55, cloth: 0.8, streaks: 9 },
+      parts: {
+        sleeves: { off: true },
+        jacket: { rotation: 0.52, offset: [0.51, 0.52], size: 1.85 },
+        hem: { rotation: 0.52, offset: [0.47, 0.62], size: 1.05 },
+        streaks: { brightness: 0.65, size: 0.8 },
+      },
+    },
     clothStrips: {
       about: 'Loose linen cloth strips and ribbons streaming and fluttering apart in a steady wind.',
       colors: ['#e2d2b7', '#8c7658', '#f5e8d0', '#fffaf0'],

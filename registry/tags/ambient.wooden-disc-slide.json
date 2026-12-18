@@ -1,0 +1,78 @@
+{
+  "v": 1,
+  "id": "ambient.wooden-disc-slide",
+  "search": {
+    "en": {
+      "e": [
+        "wood grain puck gliding",
+        "wooden counter sliding right",
+        "puck with amber streaks",
+        "spinning wooden token skid",
+        "wooden disk speed trail",
+        "shuffleboard puck golden trail"
+      ],
+      "c": [
+        "wood chip gliding",
+        "board game piece slide",
+        "round counter flick",
+        "puck slowing down",
+        "tapered yellow wake",
+        "table puck launch",
+        "wooden checker moving",
+        "spinning tabletop disc",
+        "carrom piece glide",
+        "puck speed lines"
+      ],
+      "l": [
+        "tabletop flick game",
+        "shuffleboard shot",
+        "board game turn",
+        "dexterity puzzle",
+        "sliding token",
+        "friction marks"
+      ]
+    },
+    "zh": {
+      "e": [
+        "木圆片滑行拖光",
+        "木棋子向右滑动"
+      ],
+      "c": [
+        "桌面弹棋",
+        "金色滑痕"
+      ]
+    },
+    "variants": {
+      "mahogany": {
+        "e": [
+          "thick mahogany puck coasting"
+        ],
+        "c": [
+          "slow redwood disc",
+          "short heavy skid"
+        ]
+      },
+      "flick": {
+        "e": [
+          "fast spinning maple counter"
+        ],
+        "c": [
+          "long bright scratch trails",
+          "tiny puck flick"
+        ]
+      },
+      "frost": {
+        "e": [
+          "icy blue puck broad streak"
+        ],
+        "c": [
+          "frictionless counter glide",
+          "frosty disc slide"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T13:19:36.916Z",
+    "src": "856106d2289d99786a50da3bdcc27af0697913342fb27132d943c61da4cd5278"
+  }
+}

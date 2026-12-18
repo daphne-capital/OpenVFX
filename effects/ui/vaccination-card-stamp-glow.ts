@@ -441,6 +441,13 @@ export default defineEffect({
       params: { grainDepth: 1.25, waveWidth: 1.45, waveSpeed: 2, stampGlow: 1.9, fiberGlints: 18 },
       parts: { boxGrid: { off: true } },
     },
+    glowingInkCircle: {
+      about: 'A glint travels around a glowing blue ink circle stamped on unlined kraft paper.',
+      colors: ['#ab8967', '#705037', '#114aff'],
+      glow: 1.15,
+      params: { grainDepth: 0.65, stampGlow: 1.75, fiberGlints: 0 },
+      parts: { boxGrid: { off: true }, rakingWave: { off: true } },
+    },
     goldStampInlay: {
       about: 'A glowing gold stamp inlay set into a dark slate plaque with warm metallic sheen and fine gold glints.',
       colors: ['#26232b', '#7a5c1e', '#ffd24d'],

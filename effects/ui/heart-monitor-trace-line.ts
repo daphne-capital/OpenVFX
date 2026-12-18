@@ -342,6 +342,17 @@ export default defineEffect({
       parts: { windowMotes: { off: true } },
       volume: 0.65,
     },
+    wobbleFlash: {
+      about: 'A white flash rides a cyan monitor trace up and down over four quick pulses.',
+      colors: ['#1df5dc', '#07213b', '#55cfff', '#f6ffff'],
+      params: {
+        sweepSpeed: 2, beatCount: 4, waveHeight: 1.7, traceWidth: 0.94,
+        cardWidth: 3.7, gridFade: 1.7, windowWarmth: 0.3, moteRate: 0,
+      },
+      glow: 1.15,
+      parts: { windowLight: { off: true }, sweepBead: { size: 1.9 } },
+      volume: 0,
+    },
     graphSweep: {
       about: 'A bright vertical cursor sweeps from left to right across a wide graph grid.',
       colors: ['#20445b', '#112034', '#ffdb52', '#0e1b27'],

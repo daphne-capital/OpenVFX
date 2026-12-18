@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ui.lightbulb-idea-ping",
   "src": {
-    "effects/ui/lightbulb-idea-ping.ts": "1fbbfa76b8ebb07cbc2af1a3c4184e8657cd68e998ec8573d5de99abc3f50c62"
+    "effects/ui/lightbulb-idea-ping.ts": "ab9f0d04b66b5e7f0704aa585212ec53a9ee1d9620d31ddf689cfcf2e9af506b"
   },
   "kind": "jolt",
   "kind2": "rings",
@@ -130,6 +130,18 @@
         "c": [
           "status indicator",
           "soft light"
+        ]
+      },
+      "alertRipple": {
+        "e": [
+          "bright flash rippling on alert",
+          "warning pulse",
+          "red alert rings",
+          "flashing notification ripple"
+        ],
+        "c": [
+          "danger signal",
+          "alarm ping"
         ]
       }
     },

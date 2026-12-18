@@ -203,6 +203,12 @@ export default defineEffect({
       about: 'A prismatic foil gleam: frequent cyan, violet and rose sweeps with a bold companion stripe.',
       colors: ['#38f2ff', '#9c4dff', '#ff47b6'], params: { period: 1.2, sweepTime: 0.48, echo: 0.95, sparkles: 12 },
     },
+    holoCard: {
+      about: 'A mint and pink foil sheen crosses a violet trading card as stars sparkle along opposite edges.',
+      colors: ['#47ffda', '#864bff', '#ff4fae'],
+      parts: { sparkles: { size: 3 } },
+      params: { width: 1.5, height: 2.1, period: 2, sweepTime: 0.72, angle: 0.32, bandWidth: 0.36, echo: 1, sparkles: 10 },
+    },
     button: {
       about: 'A crisp UI button ready shine: single clean azure-white band across a wide bar with no echo or sparkles.',
       colors: ['#3fb5ff', '#144ec4', '#d8f4ff'], params: { width: 2.6, height: 0.75, bandWidth: 0.24, echo: 0, sparkles: 0 },

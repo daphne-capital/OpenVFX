@@ -48,18 +48,19 @@ function make(fx: Fx<Params>, calm: boolean): void {
       name: 'shadow',
       dur: totalDur,
       color: 'ink',
-      color2: 'bad',
+      color2: 'secondary',
       alpha: (u) => Math.min(0.88, strength * darkness * 0.92) * env(u),
       p: { ...baseParams, mode: 0 },
     });
   }
 
-  // 2. Main four-edge damage tint in the `bad` role, deepening toward `ink` in the corners; stays pure red on light backdrops.
+  // 2. Main four-edge damage tint in the `bad` role, with a lighter inner feather and deeper corners.
   fx.post(damageVignette, {
     name: 'tint',
     dur: totalDur,
     color: 'bad',
-    color2: 'ink',
+    color2: 'secondary',
+    color3: 'core',
     alpha: (u) => Math.min(0.92, strength * 0.88) * env(u),
     p: { ...baseParams, mode: 1 },
   });
@@ -69,7 +70,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     fx.post(damageVignette, {
       name: 'veins',
       dur: totalDur,
-      color: 'bad',
+      color: 'secondary',
       color2: 'ink',
       alpha: (u) => Math.min(0.95, strength * 0.88) * env(u),
       p: { ...baseParams, mode: 2 },
@@ -100,6 +101,8 @@ export default defineEffect({
   id: 'screen.damage-vignette',
   title: 'Damage vignette',
   category: 'screen',
+  kind: 'wash',
+  objects: [],
   use: 'The player takes a hit: play it on the screen when hurt to pulse darkened, cracked red edges without obscuring the centre.',
   find: {
     en: ['damage vignette', 'player hurt', 'hurt flash', 'screen damage', 'blood vignette', 'red edges', 'hit screen', 'damage border'],
@@ -126,7 +129,7 @@ export default defineEffect({
     },
     graze: {
       about: 'A light scratch: a thin, brief red border with no dark shadow or corner veins.',
-      params: { strength: 0.48, thickness: 0.26, veins: 0, darkness: 0, decay: 0.24 },
+      params: { strength: 0.62, thickness: 0.32, veins: 0, darkness: 0, decay: 0.46 },
       parts: { shadow: { off: true }, veins: { off: true } },
       shake: 0.4,
       volume: 0.6,
@@ -145,7 +148,7 @@ export default defineEffect({
     shielded: {
       about: 'A blue shield absorb: crisp electric screen border and light corner ripple with minimal darkening.',
       colors: ['#3da9ff', '#1b47b8', '#e0f4ff'],
-      params: { strength: 0.66, thickness: 0.4, corners: 0.28, veins: 0.35, darkness: 0.08, decay: 0.3 },
+      params: { strength: 0.66, thickness: 0.4, corners: 0.28, veins: 0.35, darkness: 0.08, decay: 0.46 },
       shake: 0.5,
     },
   },

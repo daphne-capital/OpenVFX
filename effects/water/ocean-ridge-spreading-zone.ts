@@ -350,6 +350,8 @@ export default defineEffect({
   id: 'water.ocean-ridge-spreading-zone',
   title: 'Ocean ridge spreading zone',
   category: 'water',
+  kind: 'rim',
+  objects: ['trench'],
   use: 'An active seafloor rift where two plates pull apart: a thin pulsing glowing seam opens between stepped basalt ledges while cold abyssal water haze and bubbles drift overhead.',
   find: {
     en: [
@@ -462,6 +464,18 @@ export default defineEffect({
       params: { length: 2.5, spread: 1.65, ridgeSteps: 5, seamBrightness: 1.8, glowPulse: 2.0, bubbles: 22 },
       shake: 1.8,
       pitch: 0.75,
+    },
+    ridgeFirelight: {
+      about: 'Orange firelight spreads from the middle of a dark ridge and flickers beneath rising sparks.',
+      colors: ['#ff790a', '#351718', '#ea3e08'],
+      params: {
+        length: 2.15, spread: 0.55, ridgeSteps: 2, seamBrightness: 1.2, glowPulse: 1.45,
+        waterHaze: 0.22, currentSpeed: 2, bubbles: 0, sparks: 12,
+      },
+      parts: { currents: { off: true } },
+      speed: 0.6,
+      volume: 0,
+      shake: 0,
     },
   },
   build(fx) {

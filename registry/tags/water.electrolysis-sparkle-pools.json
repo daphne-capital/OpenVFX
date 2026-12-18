@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.electrolysis-sparkle-pools",
   "src": {
-    "effects/water/electrolysis-sparkle-pools.ts": "21b425e565ec2911aba636911b1778d34d1518286f4d54d33ac38c82f3acffab"
+    "effects/water/electrolysis-sparkle-pools.ts": "c0693d8c82989b0544b630a77c79f6bd028d8f651d4c5a5ee7c8f1f0bf22247d"
   },
   "kind": "reflect",
   "kind2": null,
@@ -130,6 +130,17 @@
           "mini research basin",
           "four band ripples",
           "corner node tank"
+        ]
+      },
+      "bandedSheen": {
+        "e": [
+          "water sheen breaking into bands",
+          "broken bands of reflected light",
+          "rippling silver water highlights"
+        ],
+        "c": [
+          "banded water reflection",
+          "light strips on water"
         ]
       }
     },

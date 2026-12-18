@@ -260,6 +260,8 @@ export default defineEffect({
   id: 'ui.save-slot-card-stack',
   title: 'Save slot card stack',
   category: 'ui',
+  kind: 'peel',
+  objects: ['stackCards', 'frontCard'],
   use: 'A save menu opens or confirms: stacked save-slot ledger cards slide out of a squared pile and unroll into a shallow arc fan from the front card outward.',
   find: {
     en: [
@@ -358,6 +360,18 @@ export default defineEffect({
       colors: ['#ff3864', '#3b154d', '#ffb830'],
       params: { fanAngle: 0.9, spreadSpeed: 1.7, cardScale: 1.15, dust: 22 },
       pitch: 0.75,
+    },
+    paperRuffle: {
+      about: 'A stack of cream ledger sheets ruffles out like a hand of cards and folds back in.',
+      colors: ['#fff9e8', '#e3d8bf', '#ae9978'],
+      params: {
+        cardCount: 6, cardScale: 1.36, cardGap: 0.25, fanAngle: 0.52,
+        arcLift: 0.24, spreadSpeed: 0.5, glints: 0, dust: 5,
+      },
+      parts: { frontCard: { size: 0.93 }, halo: { off: true }, arcSweep: { off: true }, light: { off: true } },
+      speed: 1.55,
+      glow: 0,
+      volume: 0.35,
     },
     compact: {
       about: 'Small, neat low-arc save card spread scaled down for a compact corner HUD drawer.',
