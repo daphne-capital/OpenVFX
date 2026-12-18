@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.cache-warm-cascade",
   "src": {
-    "effects/light/cache-warm-cascade.ts": "b9467b7c189a5665a2de1db993d100dd06f90764ea1db750fe7a77d483840df5"
+    "effects/light/cache-warm-cascade.ts": "d643483c8173f926eaaae83c2d2bf54294ea0857bea42dd9437f1ed3badb1b9a"
   },
   "kind": "lamprow",
   "kind2": null,
@@ -149,6 +149,17 @@
         "c": [
           "amber lamp rows",
           "arcade score display"
+        ]
+      },
+      "mosaicWall": {
+        "e": [
+          "wall mosaic tiles lighting sequentially",
+          "tile rows lighting in sequence",
+          "turquoise mosaic wall"
+        ],
+        "c": [
+          "glowing tile grid",
+          "stepped light panel"
         ]
       }
     },

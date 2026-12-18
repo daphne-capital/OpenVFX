@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/cel-animation-backlight.ts": "a6193e71a11d8a16b213c3b1629e0e9a0e64ba190188e71ac22aa14b48eb42e0",
+    "effects/light/cel-animation-backlight.ts": "f14a1ec99f7a77e27d70215ef0eb74808e822495d1c280b3c3100e055ded0094",
     "shapes/light-cel-animation-backlight.ts": "f980c4e549eb34dbda1d639a99de347b6162343c1ef1815adc4b1b13e22f0ac0"
   },
   "core": "6c72e12c8",
@@ -42,6 +42,7 @@
       "colorKeyGel",
       "nightDesk",
       "glassPulse",
+      "gemTableFade",
       "compactPeg"
     ],
     "variantReach": {
@@ -50,6 +51,7 @@
       "colorKeyGel": 2.388,
       "nightDesk": 2.28,
       "glassPulse": 2.064,
+      "gemTableFade": 2.319,
       "compactPeg": 1.612
     },
     "closest": {

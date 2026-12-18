@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.dojo-mirror-wall-reflections",
   "src": {
-    "effects/light/dojo-mirror-wall-reflections.ts": "7c48333cdc1d6b126730fcc9514455f9a8680fe44d13ba5da33767a2b88682ad"
+    "effects/light/dojo-mirror-wall-reflections.ts": "dc14bba2c8d257a8d0a9e64a32f559c47a472c1c0ce50dd0aef7431c7f725061"
   },
   "kind": "reflect",
   "kind2": null,
@@ -165,6 +165,17 @@
           "muted floating pane reflection",
           "slow misted mirror gleam",
           "soft shadow reflection glass"
+        ]
+      },
+      "crystalFlash": {
+        "e": [
+          "flashing crystal wall reflections",
+          "violet crystal wall glints",
+          "crystal panel light sweep"
+        ],
+        "c": [
+          "sparkling purple glass",
+          "diagonal mirror glint"
         ]
       }
     },

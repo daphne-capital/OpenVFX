@@ -1,0 +1,15 @@
+{
+  "id": "light.bronze-stair-lamps",
+  "author": "astra-build-2663",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/bronze-stair-lamps.ts": "e76f574c4f7f69b158025394ca39cc2c4d1b750da0a7603d40666c531cbfb549",
+    "shapes/bronze-stair-lamps.ts": "f67b1bf1fa6528a86fc422e81bac3e9dadeb2a3310ff86afc29c5d04665dc901"
+  },
+  "sheet": "54c27594ee047d7254dda1c07175d0ab0cf34b6ceb814384551d99d7416cf90d",
+  "at": "2026-12-17T23:56:52.269Z",
+  "history": []
+}

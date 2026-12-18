@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/city-street-lamps.ts": "d18bfab215d983e9ea5ae47261eda7c1e025564c349cba763e3783260e1355d1",
+    "effects/light/city-street-lamps.ts": "eb4e1bacd6e33cf35d9b284d18c05f0abcd87ee9c0527997e614832cc2eded90",
     "shapes/light-city-street-lamps.ts": "8b04c4a070f6af9795dec5a3b3b00ad24f54b9c056b7926f30a2670d26a7a637"
   },
   "core": "6c72e12c8",
@@ -41,6 +41,7 @@
       "alleyPair",
       "neonRain",
       "factoryBay",
+      "sequentialPulse",
       "overheadPulse"
     ],
     "variantReach": {
@@ -50,6 +51,7 @@
       "alleyPair": 1.623,
       "neonRain": 3.714,
       "factoryBay": 3.527,
+      "sequentialPulse": 3.146,
       "overheadPulse": 3.199
     },
     "closest": {

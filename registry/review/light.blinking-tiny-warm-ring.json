@@ -1,17 +1,17 @@
 {
   "id": "light.blinking-tiny-warm-ring",
-  "author": "astra-build-2607",
+  "author": "astra-build-2691",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/blinking-tiny-warm-ring.ts": "d5e7caaf826ea330422ab318d3c357422bdcfff8bba3684c4e165b9487358a61",
+    "effects/light/blinking-tiny-warm-ring.ts": "ec6eecc1fd1e430ff6f6e3811d2193414dd8a638ca0e04eeb694dc7c763009c7",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/blinking-tiny-warm-ring.ts": "0a8a863462d0e1657ed56215e9de8fffa949dfe24dcb29d59aee74e8577cf08b",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "b19165222895ddb49c93585a6cf376e0e814ea2d853bad24b64217faa1644fda",
-  "at": "2026-12-17T23:37:36.396Z",
+  "at": "2026-12-17T23:58:35.632Z",
   "history": []
 }

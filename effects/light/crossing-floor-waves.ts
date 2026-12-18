@@ -86,7 +86,7 @@ export default defineEffect({
   extent: 3.5,
   extentMax: 4.8,
   elemental: true,
-  kind: 'sweep',
+  kind: 'trail',
   objects: ['grass'],
   params: {
     reach: { default: 3.2, min: 2.5, max: 4.3, about: 'Half the distance lit along the floor.' },
@@ -109,6 +109,12 @@ export default defineEffect({
       about: 'Wide blue swells roll slowly over the floor of a flooded hall.',
       colors: ['#33afff', '#424adc', '#73f7ff'], params: { waves: 1.2, speed: 1, depth: 1.32, width: 0.35 },
       parts: { glints: { off: true }, grass: { off: true } },
+    },
+    timberGlow: {
+      about: 'A faint amber wave drifts along the grain of floor timbers.',
+      colors: ['#b7844e', '#734120', '#edbd81'], intensity: 0.64, glow: 0.7,
+      params: { reach: 3.45, depth: 0.55, waves: 1.2, speed: 1, width: 0.34, grass: 0 },
+      parts: { trough: { off: true }, filament: { off: true }, wake: { off: true }, glints: { off: true } },
     },
     rush: {
       about: 'A tight red and amber braid races along a boost lane.',

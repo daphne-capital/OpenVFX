@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/dojo-mirror-wall-reflections.ts": "7c48333cdc1d6b126730fcc9514455f9a8680fe44d13ba5da33767a2b88682ad",
+    "effects/light/dojo-mirror-wall-reflections.ts": "dc14bba2c8d257a8d0a9e64a32f559c47a472c1c0ce50dd0aef7431c7f725061",
     "shapes/light-dojo-mirror-wall-reflections.ts": "725a12b81dfe8d569ac49ea2e862b6c3cce3724dd80aaeb38efcbc5ac3fa370d"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 19,
@@ -42,7 +42,8 @@
       "stillMeditation",
       "frostedGlass",
       "rainyLampGlow",
-      "dimGlassReflection"
+      "dimGlassReflection",
+      "crystalFlash"
     ],
     "variantReach": {
       "amberDusk": 2.288,
@@ -51,11 +52,12 @@
       "stillMeditation": 1.664,
       "frostedGlass": 2.288,
       "rainyLampGlow": 2.08,
-      "dimGlassReflection": 1.872
+      "dimGlassReflection": 1.872,
+      "crystalFlash": 2.288
     },
     "closest": {
-      "id": "ambient.pirates",
-      "similarity": 0.784
+      "id": "ambient.doorway-puddle",
+      "similarity": 0.807
     }
   },
   "signature": "v2:AAAAAAAAAAAUKCgoKCgoFCyHpKelpJAsLK/a4eDaxSwsnrO3tqmaLBhoa3V0amkYCExQVlVOTwgAAAAAAAAAAAAAAAAAAAAAFCgoKCgoKBQshaKko6SQLCyv2OHg18UsLJ+uvLWlmSwYaGt1dGppGAhMUFZVTk8IAAAAAAAAAAAAAAAAAAAAABQoKCgoKCgULISho6Khjiwsr9ff39rDLCykqra2rZcsGGhrdXRqaRgITFBWVU5PCAAAAAAAAAAAAAAAAAAAAAAUKCgoKCgoFCyHo6Wko48sLK7Z49/awywsnbG7tKqWLBhoa3V0amkYCExQVlVOTwgAAAAAAAAAAAAAAAAAAAAAFCgoKCgoKBQshqOnpaOQLCyu2uHh2MQsLJ6xtrmmmSwYaGt1dGppGAhMUFZVTk8IAAAAAAAAAAAAAAAAAAAAABQoKCgoKCgULISho6Khjywsr9fg3dnFLCylrbiyrJssGGhrdXRqaRgITFBWVU5PCAAAAAAAAAAAAAAAAAAAAAAUKCgoKCgoFCyEoqSioo8sLK7X4uDZwSwsnqq6t6qSLBhoa3V0amkYCExQVlVOTwgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAob4WGhYV5KCyo0dfX0LwsK4uZnJyOhyoIU1ZfXlVVCAhDRk1LRUYIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgbGBgYEwAAGyUcKiEcAAAoNxs0IB0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFDAcHJxYAABMNCyUaDQAADgspGQsMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAwAAAwAABAQGBgQGAAAKDwsNCxAAAA0LDQwQEgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwLBwgGBgAACA0TDgsNAAALEgwMDw4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAwADAAAHBiQcBwYAAAgmHQ4QCQAAHBoMDAwOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQQGBgQLAAAJDw8PFRkAAAwMDg0qDwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQFBwcJCgAACw4RDAoGAAAQDQ0NCgcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsuMDAwLygLAB0hIyMhHwALKS8yMDApCwYaGBoaGBsGAA8REhIQEAAAAAAAAAAAAA=="

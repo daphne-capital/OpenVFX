@@ -361,6 +361,20 @@ export default defineEffect({
       glow: 1.2,
       params: { sheetCount: 2, layerGap: 0.12, sheetSkew: 0, glassTilt: 0.52, climbSpeed: 2, glowStrength: 0.88, dust: 0 },
     },
+    gemTableFade: {
+      about: 'Emerald light glints off tiny shards above a glass tabletop and fades when stopped.',
+      colors: ['#016456', '#291867', '#82fff3'],
+      speed: 0.62,
+      scale: 1.3,
+      glow: 0.95,
+      params: { sheetCount: 2, layerGap: 0.12, sheetWidth: 1.2, sheetSkew: 0, glassTilt: 0.32, glowStrength: 0.84, dust: 22 },
+      parts: {
+        acetateStack: { off: true },
+        edgeLeaks: { off: true },
+        beamDust: { off: true },
+        celSpecks: { size: 7, colors: ['#dcffff', '#7133ff', '#18ffd5'] },
+      },
+    },
     compactPeg: {
       about: 'Small two-sheet key-frame check over a narrow tabletop lightbox with no studio dust.',
       params: { sheetWidth: 0.95, sheetCount: 2, layerGap: 0.2, dust: 0 },

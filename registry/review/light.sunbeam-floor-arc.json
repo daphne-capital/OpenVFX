@@ -1,0 +1,15 @@
+{
+  "id": "light.sunbeam-floor-arc",
+  "author": "astra-build-2631",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/sunbeam-floor-arc.ts": "4316cec8b602cf51dd81c9be58b034593c60c22db1e6caaf89ef5710864db9a3",
+    "shapes/sunbeam-floor-arc.ts": "c1d0ee8889b69c5dbf2a83d5c105a9858d09ece8a7ea29b77cfd2a5946f4f03f"
+  },
+  "sheet": "3b95ffe6da9cf214654c0b146a279de6bb05d758bf27cbd83c19fcdc590a5def",
+  "at": "2026-12-17T23:49:44.632Z",
+  "history": []
+}

@@ -356,6 +356,16 @@ export default defineEffect({
       params: { shelfRows: 3, tilesPerRow: 7, rowGap: 0.52, wallWidth: 4.2, frontGlowSpeed: 1.24, motes: 0, sparks: 0 },
       parts: { cascadeWave: { off: true } },
     },
+    mosaicWall: {
+      about: 'Turquoise mosaic tiles light up one row at a time from the bottom of a stepped wall.',
+      colors: ['#55ffdf', '#0b1832', '#174979'],
+      speed: 0.76,
+      params: {
+        shelfRows: 4, tilesPerRow: 7, rowGap: 0.84, wallWidth: 4.2,
+        frontGlowSpeed: 0.85, tileWarmth: 1.5, motes: 0, sparks: 0,
+      },
+      parts: { tallowFlames: { off: true }, cascadeWave: { off: true }, horizonGlints: { off: true } },
+    },
     scoreboardFlash: {
       about: 'Rows of amber scoreboard lamps flash upward to a red strip at the top.',
       colors: ['#ffbd23', '#0a1528', '#ff431a', '#fffad6'],

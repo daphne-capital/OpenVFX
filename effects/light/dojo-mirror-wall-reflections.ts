@@ -303,6 +303,20 @@ export default defineEffect({
         glassHaze: { brightness: 0.65, saturation: 0.5 },
       },
     },
+    crystalFlash: {
+      about: 'A diagonal flash sweeps across violet crystal panels dotted with icy glints.',
+      colors: ['#9745ff', '#341094', '#16faff'],
+      speed: 2.5,
+      glow: 1.35,
+      params: { lampCount: 6, glassHaze: 0, panelTilt: 1, dustRate: 26 },
+      parts: {
+        paperLamps: { off: true },
+        reflectedLamps: { off: true },
+        floorSheen: { off: true },
+        mirrorPanels: { brightness: 1.8, saturation: 1.8 },
+        dustMotes: { stretch: [0.85, 1.2], size: 1.3, offset: [0, -0.08], brightness: 1.25, colors: ['#e0ffff', '#13faff', '#dd63ff'] },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

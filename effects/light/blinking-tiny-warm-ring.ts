@@ -366,6 +366,18 @@ export default defineEffect({
     },
   },
   variants: {
+    orangeDots: {
+      about: 'Eight orange dots blink together in a circle around an empty center.',
+      colors: ['#ff6b00', '#8a3200', '#351000', '#ff7200'],
+      params: { radius: 0.46, thickness: 0.13, blinkRate: 2, duty: 0.4, restGlow: 0.06, glints: 8, embers: 0 },
+      parts: {
+        halo: { off: true },
+        echo: { off: true },
+        ring: { colors: ['#391d13', '#200f08', '#361707', '#502309'] },
+      },
+      glow: 0.2,
+      volume: 0,
+    },
     cellFade: {
       about: 'A tiny green cell light fades between slow pulses.',
       colors: ['#51ff9d', '#00745a', '#14cc86', '#effff8'],

@@ -474,6 +474,19 @@ export default defineEffect({
         wakeRipples: { offset: [0, 1.62], stretch: [1.1, 1.68], colors: ['#ffc450', '#ff712e', '#fff8c4'] },
       },
     },
+    whiteWake: {
+      about: 'Two white crests spread into a V behind a boat as ripples roll across the water.',
+      colors: ['#f2fcff', '#6ba6bf', '#ffffff'],
+      glow: 0.12,
+      params: { hornGlow: 0.85, swayRate: 2, swayArc: 0.08, wakeSpread: 1.22, paneSlide: 0.38, emberRate: 0 },
+      parts: {
+        lantern: { off: true },
+        lanternAura: { offset: [0, -0.15], stretch: [1.32, 0.35], colors: ['#4d9cb8', '#196383', '#bbecfa'] },
+        embers: { off: true },
+        wakeGlow: { offset: [0, 0.99], stretch: [0.68, 0.64], colors: ['#82b5ca', '#245a75', '#f2fcff'] },
+        wakeRipples: { offset: [0, 3.15], stretch: [1.05, 3], size: 2.2, colors: ['#ffffff', '#b9e4f3', '#edfaff'] },
+      },
+    },
     hangingLamp: {
       about: 'A standalone warm wrought-iron hanging lamp gently swinging and settling in place with no barge wake below.',
       colors: ['#ffcf75', '#5e3d24', '#fff2c4'],

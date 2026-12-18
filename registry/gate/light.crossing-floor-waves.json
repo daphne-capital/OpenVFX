@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/crossing-floor-waves.ts": "1fe13869eda5d0e8abe27d133fde732f662f7d86d264c20a25faaa041aca74fa"
+    "effects/light/crossing-floor-waves.ts": "59d548bcfa4a0d92c1fc8a839c8d6454216cea694c0b71a0ec33104dfcd4939e"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -32,11 +32,13 @@
     "variants": [
       "meadow",
       "tide",
+      "timberGlow",
       "rush"
     ],
     "variantReach": {
       "meadow": 3.329,
       "tide": 3.2,
+      "timberGlow": 3.45,
       "rush": 4.2
     },
     "closest": {

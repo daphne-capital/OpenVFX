@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.barge-lantern-wake",
   "src": {
-    "effects/light/barge-lantern-wake.ts": "979f080b4251b0d392866733a62f5a4a5249f93becd59d7114643baa4d05ce57"
+    "effects/light/barge-lantern-wake.ts": "7fb66edbe743c9aac365fc045a5506ce7948b14ea760de83eefe2506e8fef3cf"
   },
   "kind": "glow",
   "kind2": "rings",
@@ -185,6 +185,17 @@
         "c": [
           "golden light on ripples",
           "wavering lamplight on water"
+        ]
+      },
+      "whiteWake": {
+        "e": [
+          "white wake trailing on water",
+          "white boat wake",
+          "trailing white ripples"
+        ],
+        "c": [
+          "wake behind a boat",
+          "spreading stern waves"
         ]
       }
     },

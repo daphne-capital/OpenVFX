@@ -1,0 +1,15 @@
+{
+  "id": "light.shard-panel-ricochet",
+  "author": "astra-build-2656",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/shard-panel-ricochet.ts": "b21d70eeadfe93c7ef207fa727924bcad4ac68cc777e595c3abb7b6eba88e73d",
+    "shapes/shard-panel-ricochet.ts": "aea5148ee4ca8a473eb98bb4e017cc57b4d53843f31151bdd82aba7eb0e14b66"
+  },
+  "sheet": "292ee255bd1a0abc31b85400466a97a7e98b09373cbab58a88a1492d927ce11a",
+  "at": "2026-12-17T23:55:07.493Z",
+  "history": []
+}

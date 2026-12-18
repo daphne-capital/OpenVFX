@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.dance",
   "src": {
-    "effects/light/dance.ts": "23bf766e859a8ff859bd6cbb1cc80f209602204f0c703f1ac74696fad5c1f199"
+    "effects/light/dance.ts": "b06437ecedb60448b89d2e72ff43faf7d931fc4bb6c81959748f58971274969f"
   },
   "kind": "trail",
   "kind2": null,
@@ -133,6 +133,16 @@
           "compact gentle turn",
           "petite dance trail",
           "subtle small spin glow"
+        ]
+      },
+      "concentricTrails": {
+        "e": [
+          "rotating concentric light trails",
+          "spinning nested light arcs"
+        ],
+        "c": [
+          "glowing circular streaks",
+          "orbiting tapered ribbons"
         ]
       }
     },
