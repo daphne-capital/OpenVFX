@@ -8,7 +8,7 @@ function smooth(n: number) {
 
 function leaf(calm: boolean): Parameters<typeof defineEffect>[0]['build'] {
   return function build(fx) {
-    const { radius, breadth, curl, tilt, turnTime, strokeSize, count } = fx.p;
+    const { radius, breadth, curl, tilt, turnTime, strokeSize, count } = fx.p as Record<'radius' | 'breadth' | 'curl' | 'tilt' | 'turnTime' | 'strokeSize' | 'count', number>;
     const reach = radius * Math.sqrt(fx.intensity);
     const turn = (u: number) => smooth((u - turnTime + 0.23) / 0.46);
     const size = (u: number) => reach * ease.outCubic(Math.min(1, u / 0.21)) * smooth((0.97 - u) / 0.21);
@@ -31,7 +31,7 @@ function leaf(calm: boolean): Parameters<typeof defineEffect>[0]['build'] {
       size: [0.09, 0.17], sizeOver: u => Math.sin(Math.PI * u),
       color: ['accent', 'core', 'primary'], glow: 0.72,
     });
-    fx.sound('chime', { at: 0.13 });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: 0.13 });
   };
 }
 

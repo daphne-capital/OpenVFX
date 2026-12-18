@@ -84,6 +84,6 @@ export default defineEffect({
           color: ['accent', 'core', 'accent'], glow: 0.78 });
       }
     }
-    fx.sound('chime', { at: etchTime });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: etchTime });
   },
 });

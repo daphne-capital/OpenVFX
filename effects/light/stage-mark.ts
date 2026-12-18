@@ -69,6 +69,6 @@ export default defineEffect({
       name: 'paint', space: 'ground', size: mark, color: 'accent', color2: 'core', color3: 'accent', glow: 0,
       p: { depth, skew, wear, breadth },
     });
-    fx.sound('click');
+    fx.sound('click' as Parameters<typeof fx.sound>[0]);
   },
 });

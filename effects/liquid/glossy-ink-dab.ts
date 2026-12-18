@@ -66,6 +66,6 @@ export default defineEffect({
         p: { grain: 0.24, skew: 0.94, tint: fx.recoloured('beads') ? 1 : 0 },
       });
     }
-    fx.sound('splash', { volume: 0.28, pitch: 1.45 });
+    fx.sound('splash' as Parameters<typeof fx.sound>[0], { volume: 0.28, pitch: 1.45 });
   },
 });

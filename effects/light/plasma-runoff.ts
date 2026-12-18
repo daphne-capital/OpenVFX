@@ -3,7 +3,7 @@ import { plasmaBasin, plasmaFoam, plasmaSheet, spillway } from '../../shapes/pla
 
 function cascade(calm: boolean): Parameters<typeof defineEffect>[0]['build'] {
   return function build(fx) {
-    const { width, height, thickness, bend, reach, pool, spray, pace } = fx.p;
+    const { width, height, thickness, bend, reach, pool, spray, pace } = fx.p as Record<'width' | 'height' | 'thickness' | 'bend' | 'reach' | 'pool' | 'spray' | 'pace', number>;
     const size = Math.max(height + 0.56, width * pool + 0.5, width + 0.92);
     const span = width / size;
     const rise = height / size;
@@ -26,7 +26,7 @@ function cascade(calm: boolean): Parameters<typeof defineEffect>[0]['build'] {
       name: 'spatter', size, color: 'primary', color2: 'accent', glow: 0.82,
       p: { span, height: rise, phase, spray: spray / size * (calm ? 0.5 : 1) }, close,
     });
-    fx.sound('hum', { loop: true });
+    fx.sound('hum' as Parameters<typeof fx.sound>[0], { loop: true });
   };
 }
 

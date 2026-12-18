@@ -6,7 +6,7 @@ const signs = [
   [-0.51, 0.27, 0, 0.69, 0.51, 0.27, 0, -0.12, 0, 0.69, 0, -0.68],
   [-0.48, -0.52, 0, 0.72, 0.48, -0.52, -0.48, -0.05, 0.48, -0.05, 0, -0.7],
   [-0.45, 0.52, 0, 0.12, 0.45, 0.52, 0, 0.12, 0, -0.66, 0.48, -0.24],
-];
+] as const;
 
 function clamp(x: number) { return Math.max(0, Math.min(1, x)); }
 function smooth(x: number) { const t = clamp(x); return t*t*(3-2*t); }
@@ -49,12 +49,12 @@ export default defineEffect({
     const end = 2.52;
     const vanish = (t: number) => 1 - smooth((t - 2.04) / (end - 2.04));
     const tip = (index: number, phase: number): [number, number] => {
-      const v = signs[index];
+      const v = signs[index]!;
       const s = clamp(phase) * 5;
       const j = Math.min(4, Math.floor(s));
       const a = j * 2;
-      return [(index - 1) * spacing + size * (v[a] + (v[a+2] - v[a]) * (s-j)),
-        height * (v[a+1] + (v[a+3] - v[a+1]) * (s-j))];
+      return [(index - 1) * spacing + size * (v[a]! + (v[a+2]! - v[a]!) * (s-j)),
+        height * (v[a+1]! + (v[a+3]! - v[a+1]!) * (s-j))];
     };
     const contact = (t: number) => {
       const phase = (t-start)/step;
@@ -70,7 +70,7 @@ export default defineEffect({
     });
     for (let i = 0; i < signs.length; i++) {
       const at = start + step*i;
-      const v = signs[i];
+      const v = signs[i]!;
       const dur = end-at;
       const shrink = (u: number) => vanish(at+u*dur);
       for (const bevel of [1, 0]) {

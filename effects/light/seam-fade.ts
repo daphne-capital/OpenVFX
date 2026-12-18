@@ -53,7 +53,7 @@ export default defineEffect({
     const shoulder = width * bloom * (flat ? 0.72 : 0.55);
     const depth = bevel * Math.min(spacing, Math.max(0.12, (spacing - shoulder) * 1.4));
     const y = (i: number, x: number, u: number) => k * (
-      spacing * ((rows - 1) / 2 - i) + (i % 2 ? -1 : 1) * depth * slope(x, keys[i]) * settle(u, hold * 0.42, hold + 0.35)
+      spacing * ((rows - 1) / 2 - i) + (i % 2 ? -1 : 1) * depth * slope(x, keys[i]!) * settle(u, hold * 0.42, hold + 0.35)
     );
     for (let i = 0; i < rows; i++) {
       const inset = Math.abs(i - (rows - 1) / 2) * 0.115;

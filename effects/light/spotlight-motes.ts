@@ -42,7 +42,7 @@ export default defineEffect({
     const bands = ['secondary', 'primary', 'accent'] as const;
     for (const zone of flat ? [0, 1, 2] : [-1]) {
       fx.shape(moteShaft, {
-        name: 'beam', size: span, color: zone < 0 ? 'primary' : bands[zone],
+        name: 'beam', size: span, color: zone < 0 ? 'primary' : bands[zone]!,
         color2: zone < 0 ? 'secondary' : 'primary', color3: 'accent',
         p: { radius, lean, haze, zone }, glow: 0.36, close,
       });
@@ -74,6 +74,6 @@ export default defineEffect({
         },
       });
     }
-    fx.sound('chime', { volume: 0.12 });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], { volume: 0.12 });
   },
 });

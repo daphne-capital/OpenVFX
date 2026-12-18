@@ -19,10 +19,10 @@ const jaw: Point[] = [[-0.10, -0.34], [0.04, -0.56], [0.32, -0.76]];
 
 function curve(points: Point[], t: number, w: number, h: number): Point {
   const i = Math.min(Math.floor(t), points.length - 2);
-  const a = points[Math.max(0, i - 1)], b = points[i];
-  const c = points[i + 1], d = points[Math.min(points.length - 1, i + 2)];
+  const a = points[Math.max(0, i - 1)]!, b = points[i]!;
+  const c = points[i + 1]!, d = points[Math.min(points.length - 1, i + 2)]!;
   const f = t - i;
-  function axis(j: number) {
+  function axis(j: 0 | 1) {
     const m = (c[j] - a[j]) / 2, n = (d[j] - b[j]) / 2;
     const delta = c[j] - b[j];
     return b[j] + f * (m + f * (3 * delta - 2 * m - n + f * (m + n - 2 * delta)));
@@ -72,7 +72,7 @@ export default defineEffect({
     const spans = [0, 13, 27];
     const release = (u: number) => smooth((0.95 - u) / 0.13);
     for (let i = 1; i < spans.length; i++) {
-      const start = spans[i - 1], length = spans[i] - start;
+      const start = spans[i - 1]!, length = spans[i]! - start;
       const path = (s: number) => curve(profile, start + s * length, w, h);
       const tail = (u: number) => Math.min(1, Math.max(0, (front(u) * 27 - start) / length));
       const taper = (s: number) => 1 - 0.29 * smooth((start + s * length - 11) / 3) * smooth((25 - start - s * length) / 2);
@@ -99,6 +99,6 @@ export default defineEffect({
         path: s => curve(profile, point + s * length, w, h), taper: s => Math.sin(Math.PI * s),
         width: u => h * width * 1.6 * envelope(u) * smooth((point + 1 - front(u) * 27) / 3) });
     }
-    fx.sound('chime', { at: 0.04 });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: 0.04 });
   },
 });

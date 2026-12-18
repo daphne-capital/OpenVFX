@@ -40,7 +40,7 @@ const makeGrowth = (calm: boolean) => function build(fx: Fx<Control>) {
     const left = side < 0;
     const foot = (u: number) => left ? swell(u) : emerge(u, 0.94, 0.14);
     for (let i = 0; i < 4; i++) {
-      const dx = side * [-0.95, 0.97, -0.52, 0.56][i] * reach;
+      const dx = side * [-0.95, 0.97, -0.52, 0.56][i]! * reach;
       const join = i < 2 ? 0.108 : 0.064;
       const jitter = fx.rand.next() * 0.12;
       const toe = (s: number, u: number): Vec2 => {

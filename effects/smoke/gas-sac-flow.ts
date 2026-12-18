@@ -54,11 +54,11 @@ export default defineEffect({
   build(fx) {
     const { span, radius, neck, bend, swell, curls, rush } = fx.p;
     for (const layer of layers(span, radius, neck, bend, swell, curls, rush, fx.intensity, false)) fx.shape(gasSac, layer);
-    fx.sound('hum', { loop: true });
+    fx.sound('hum' as Parameters<typeof fx.sound>[0], { loop: true });
   },
   reduced(fx) {
     const { span, radius, neck, bend, swell, curls, rush } = fx.p;
     for (const layer of layers(span, radius, neck, bend, swell, curls, rush, fx.intensity, true)) fx.shape(gasSac, layer);
-    fx.sound('hum', { loop: true });
+    fx.sound('hum' as Parameters<typeof fx.sound>[0], { loop: true });
   },
 });

@@ -44,7 +44,7 @@ export default defineEffect({
 
 function bubbles(motion: number): Parameters<typeof defineEffect>[0]['build'] {
   return function build(fx) {
-    const { radius, foot, thickness, fringe, shine, count, bubbleSize, swirl, inflate } = fx.p;
+    const { radius, foot, thickness, fringe, shine, count, bubbleSize, swirl, inflate } = fx.p as Record<'radius' | 'foot' | 'thickness' | 'fringe' | 'shine' | 'count' | 'bubbleSize' | 'swirl' | 'inflate', number>;
     const k = Math.sqrt(fx.intensity);
     const R = radius * k;
     const flat = fx.look.solid > 0 ? 1 : 0;
@@ -103,7 +103,7 @@ function bubbles(motion: number): Parameters<typeof defineEffect>[0]['build'] {
       });
       const [x,y] = pos(1);
       fx.sprites({
-        name: 'beads', at: burst-0.07, from: { shape: 'ring', x, y, r: b*0.65 },
+        name: 'beads', at: burst-0.07, from: { shape: 'ring', r: b*0.65 },
         sprite: 'mote', count: 6*fx.intensity, speed: [0.6*k,1.9*k], drag: 4, gravity: 3.5,
         life: [0.17,0.36], size: [0.05*k,0.093*k], sizeOver: fall(0.22),
         color: ['core','accent','primary'], glow: 0.47,
@@ -111,11 +111,11 @@ function bubbles(motion: number): Parameters<typeof defineEffect>[0]['build'] {
     }
     fx.sprites({
       name: 'splash', at: 1.81, emit: 0.12, sprite: 'spark', count: 22*fx.intensity,
-      from: { shape: 'disc', r: R*0.81, y: R*0.43 }, speed: [0.6*k,2.3*k], drag: 3.8, gravity: 4,
+      from: { shape: 'disc', r: R*0.81 }, speed: [0.6*k,2.3*k], drag: 3.8, gravity: 4,
       life: [0.2,0.42], size: [0.04*k,0.083*k], aspect: [1.1,2.6], sizeOver: fall(0.2),
       color: ['core','primary','secondary'], glow: 0.45,
     });
-    fx.sound('chime', { at: 0.08 });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: 0.08 });
     fx.sound('pop', { at: 1.78 });
   };
 }

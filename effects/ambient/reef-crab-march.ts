@@ -8,7 +8,7 @@ function ridge(x: number, bend: number) {
 }
 
 function build(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], quiet = false) {
-  const { count, span, bend, shell, claw, steps, coral, shine } = fx.p;
+  const { count, span, bend, shell, claw, steps, coral, shine } = fx.p as Record<'count' | 'span' | 'bend' | 'shell' | 'claw' | 'steps' | 'coral' | 'shine', number>;
   const columns = Math.round(count);
   const width = span * Math.sqrt(fx.intensity);
   const start = fx.rand.range(0, 1);
@@ -63,7 +63,7 @@ function build(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], q
     name: 'lanterns', size: width * 1.1, color: 'accent', color2: 'core', color3: 'primary', glow: 0.94,
     p: { ...walk, lamps: 1 }, close: { alpha: close.alpha, p: { shell: close.size } },
   });
-  fx.sound('bubble', { loop: true, volume: 0.12 });
+  fx.sound('bubble' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.12 });
 }
 
 export default defineEffect({

@@ -34,7 +34,7 @@ export default defineEffect({
   },
   build(fx) {
     const { radius, height, flight, count, spread, glitter, kick } = fx.p;
-    const stacks = [[0, 5, 0.07], [-spread, 3, -0.03], [spread, 2, -0.12]];
+    const stacks: [number, number, number][] = [[0, 5, 0.07], [-spread, 3, -0.03], [spread, 2, -0.12]];
     const volume = Math.sqrt(fx.intensity);
     const shower = 0.78;
     for (const [x, layers, floor] of stacks) {

@@ -43,11 +43,11 @@ export default defineEffect({
     const close = { size: (u: number) => Math.max(0, 1 - u * 1.32) ** 2 };
     const sun = (u: number) => Math.sin(u * Math.PI * 2);
     // Back to front after choosing the main stones and any smaller outliers.
-    const stones = [
+    const stones = ([
       [-0.24, 0.24, 0.96, 0.65, -0.12], [0.84, -0.08, 0.68, 0.76, 0.29],
       [-0.62, -0.52, 0.62, 0.62, 0.19], [-1.15, 0.13, 0.4, 0.71, -0.38],
       [0.4, -0.72, 0.43, 0.66, -0.15],
-    ].slice(0, Math.round(count)).sort((a, b) => b[1] - a[1]);
+    ] as [number, number, number, number, number][]).slice(0, Math.round(count)).sort((a, b) => b[1] - a[1]);
     for (const [x, y, r, h] of stones) {
       fx.shape(pebbleShade, {
         name: 'shadows', pos: [x * spread, y * spread], size: r * radius * strength * 1.7,
@@ -72,6 +72,6 @@ export default defineEffect({
         p: { height: profile, tilt, radius: glint, peak, sun },
       });
     }
-    fx.sound('chime', { volume: 0.12 });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], { volume: 0.12 });
   },
 });

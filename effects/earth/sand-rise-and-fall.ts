@@ -35,8 +35,8 @@ export default defineEffect({
     // Two offset slip faces and a sliver of sunlit crest roll into the landing.
     for (let i = 0; i < 3; i++) {
       const side = i === 1 ? 1 : -1;
-      const span = radius * size * [1, 0.81, 0.61][i];
-      const thickness = ridge * size * [1, 0.72, 0.3][i];
+      const span = radius * size * [1, 0.81, 0.61][i]!;
+      const thickness = ridge * size * [1, 0.72, 0.3][i]!;
       fx.ribbon({
         name: 'folds', at: 0.045 * i, dur: 2.1 - 0.06 * i,
         color: i === 0 ? 'secondary' : i === 1 ? 'primary' : 'accent',
@@ -52,14 +52,14 @@ export default defineEffect({
     }
     // Equal launch and return levels: v = 4h/t and g = 2v/t.
     for (let i = 0; i < 3; i++) {
-      const time = flight * [0.72, 1, 0.85][i];
-      const lift = height * size * [0.58, 1, 0.76][i];
+      const time = flight * [0.72, 1, 0.85][i]!;
+      const lift = height * size * [0.58, 1, 0.76][i]!;
       const speed = 4 * lift / time;
-      const width = grain * size * (flat ? 0.69 : 1.28) * [0.85, 1, 0.76][i];
+      const width = grain * size * (flat ? 0.69 : 1.28) * [0.85, 1, 0.76][i]!;
       const fan = Math.min(0.32, Math.atan(spread * size / (speed * time)));
       fx.sprites({
         name: i === 1 ? 'grains' : 'sift', at: 0.08 + i * 0.15, emit: 0.39,
-        count: Math.round(count * fx.intensity * [0.32, 0.41, 0.27][i]),
+        count: Math.round(count * fx.intensity * [0.32, 0.41, 0.27][i]!),
         sprite: 'mote', from: { shape: 'disc', r: 0.14 * radius * size },
         dir: Math.PI / 2 + (i - 1) * fan * 0.43, spread: fan,
         speed: [0.94 * speed, speed], gravity: 2 * speed / time, life: [0.88 * time, 0.97 * time],

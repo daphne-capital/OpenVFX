@@ -13,8 +13,8 @@ function layout(count: number, gap: number, spacing: number, radius: number, int
   const half = pitch * (n - 1) / 2;
   return Array.from({ length: 3 }, (_, row) => ({
     y: (1 - row) * gap * scale,
-    color: (['accent', 'primary', 'secondary'] as const)[row],
-    shade: (['secondary', 'secondary', 'primary'] as const)[row],
+    color: (['accent', 'primary', 'secondary'] as const)[row]!,
+    shade: (['secondary', 'secondary', 'primary'] as const)[row]!,
     size: radius * scale * (0.62 + 0.22 * row),
     half: half + pitch * 0.53,
     places: Array.from({ length: n }, (_, i) => i * pitch - half),
@@ -67,7 +67,7 @@ export default defineEffect({
     }
     const stones = rows.flatMap((row, r) => row.places.map((x, i) => {
       const sign = (i + shift) % 2 ? -1 : 1;
-      const startY = rows[(r + (sign > 0 ? 1 : 2)) % 3].y * 0.74 + k * fx.rand.range(-0.1, 0.1);
+      const startY = rows[(r + (sign > 0 ? 1 : 2)) % 3]!.y * 0.74 + k * fx.rand.range(-0.1, 0.1);
       const startX = x * 0.88 + k * fx.rand.range(-0.08, 0.08);
       // Adjacent pebbles in one row sweep in parallel, not into each other.
       const bow = (r === 1 ? -1 : 1) * (shift ? -1 : 1) * bend * k * (r === 2 ? 0.65 : 1);

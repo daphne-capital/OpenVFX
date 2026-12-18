@@ -80,7 +80,7 @@ export default defineEffect({
         taper: s => Math.sin(Math.PI * s) * (0.42 + 1.15 * s),
       });
     }
-    fx.sound('chime', { volume: 0.22 });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], { volume: 0.22 });
   },
   reduced(fx) {
     const { radius, thickness, bloom } = fx.p;
@@ -99,6 +99,6 @@ export default defineEffect({
       name: 'filament', size, close, color: 'core', color2: 'core', glow: 0.82,
       p: { radius: 1 / box, width: thickness * (fx.look.solid > 0 ? 0.93 : 0.4) / box },
     });
-    fx.sound('chime', { volume: 0.22 });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], { volume: 0.22 });
   },
 });

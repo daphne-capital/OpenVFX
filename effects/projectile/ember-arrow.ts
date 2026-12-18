@@ -2,7 +2,7 @@ import { defineEffect, keys } from '../../core/index.ts';
 
 // The anchor is the hot ferrule. The point projects ahead of it; the nock trails behind.
 const flight = (calm: boolean): Parameters<typeof defineEffect>[0]['build'] => function build(fx) {
-  const { length, barb, plume, rate, speed, spread, grain, lift } = fx.p;
+  const { length, barb, plume, rate, speed, spread, grain, lift } = fx.p as Record<'length' | 'barb' | 'plume' | 'rate' | 'speed' | 'spread' | 'grain' | 'lift', number>;
   const flat = fx.look.solid > 0;
   const fleck = grain * (flat ? 0.74 : 1.16);
   const pulse = (u: number) => 1 + (calm ? 0.025 : 0.12) * Math.sin(u * Math.PI * 4);

@@ -53,6 +53,6 @@ export default defineEffect({
       name: 'pipe', size, close, color: 'accent', color2: 'secondary', color3: 'core', glow: 0,
       p: { bore, silver, glint: u => 1.1 * swing(u) - 0.14 },
     });
-    fx.sound('hum', { loop: true, volume: 0.12 });
+    fx.sound('hum' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.12 });
   },
 });

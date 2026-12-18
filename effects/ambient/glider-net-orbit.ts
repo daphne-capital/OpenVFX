@@ -6,7 +6,7 @@ import { reefSpur, sailplane } from '../../shapes/glider-net-orbit.ts';
 type Point = [number, number];
 
 function build(fx: Fx, calm = false) {
-  const { radius, span, depth, wake, netSize, mesh, cord, drift, surge } = fx.p;
+  const { radius, span, depth, wake, netSize, mesh, cord, drift, surge } = fx.p as Record<'radius' | 'span' | 'depth' | 'wake' | 'netSize' | 'mesh' | 'cord' | 'drift' | 'surge', number>;
   const k = Math.sqrt(fx.intensity);
   const start = fx.rand.range(0.24, 1.16);
   const tide = fx.rand.angle();

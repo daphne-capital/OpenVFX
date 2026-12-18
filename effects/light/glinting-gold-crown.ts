@@ -55,6 +55,6 @@ export default defineEffect({
       gravity: -0.65, size: [0.068*fleck, 0.142*fleck], sizeOver: u => Math.sin(Math.PI*u),
       color: ['gold', 'core', 'gold'], glow: 0.8,
     });
-    fx.sound('chime', { at: 0.14 });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: 0.14 });
   },
 });

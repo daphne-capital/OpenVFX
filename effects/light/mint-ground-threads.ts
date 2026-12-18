@@ -77,6 +77,6 @@ export default defineEffect({
       from: { shape: 'disc', r: Math.min(spread, reach * 0.55) * k }, sprite: 'mote',
       speed: [0.12 * k, 0.53 * k], life: [0.32, 0.59], size: [w * 0.72, w * 1.42],
       sizeOver: u => Math.sin(Math.PI * u), color: ['core', 'accent', 'secondary'], glow: 0.78 });
-    fx.sound('chime', { at: 0.09 });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: 0.09 });
   },
 });

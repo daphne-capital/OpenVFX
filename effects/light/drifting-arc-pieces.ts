@@ -3,7 +3,7 @@ import { defineEffect, ease, fade } from '../../core/index.ts';
 // Each piece turns around the middle of its own bow, not around the play origin.
 function drift(calm: boolean): Parameters<typeof defineEffect>[0]['build'] {
   return function build(fx) {
-    const { count, radius, span, thickness, spread, travel, turn, flecks } = fx.p;
+    const { count, radius, span, thickness, spread, travel, turn, flecks } = fx.p as Record<'count' | 'radius' | 'span' | 'thickness' | 'spread' | 'travel' | 'turn' | 'flecks', number>;
     const k = Math.sqrt(fx.intensity);
     const flat = fx.look.solid > 0;
     const motion = calm ? 0.18 : 1;
@@ -47,7 +47,7 @@ function drift(calm: boolean): Parameters<typeof defineEffect>[0]['build'] {
       from: { shape: 'disc', r: spread * k }, life: [0.65, 1.42], speed: [0.12 * motion, 0.62 * motion],
       drag: 0.65, gravity: -0.24 * motion, size: [0.035, 0.071], sizeOver: fade(0.22, 0.48),
       color: ['accent', 'core', 'primary'], glow: 0.8 });
-    fx.sound('chime');
+    fx.sound('chime' as Parameters<typeof fx.sound>[0]);
   };
 }
 

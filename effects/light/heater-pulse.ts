@@ -91,6 +91,6 @@ export default defineEffect({
       gravity: -1.8 * r, size: [0.035 * r, 0.07 * r], sizeOver: u => heat(u, 0.2),
       color: ['core', 'accent', 'primary'], glow: 0.8,
     });
-    fx.sound('hum');
+    fx.sound('hum' as Parameters<typeof fx.sound>[0]);
   },
 });
