@@ -390,7 +390,9 @@ export function aliasTable(defs) {
   return { table, problems };
 }
 
-const themeIds = (sets) => Object.keys(sets).filter((n) => n.startsWith('theme:')).map((n) => n.slice(6));
+// A standalone theme is installable by name, but only the public list participates in search and fit.
+const themeIds = (sets, themes) => Object.keys(sets).filter((n) => n.startsWith('theme:')).map((n) => n.slice(6))
+  .filter((id) => themes.some((theme) => theme.id === id));
 
 /** Everything the registry is made from, read once. */
 export async function collect() {
@@ -406,7 +408,7 @@ export async function collect() {
   const kinds = readKinds();
   const kindIds = new Set(kinds.keys());
   const fitWarnings = [];
-  const themes = themeIds(sets);
+  const themes = themeIds(sets, THEMES);
   const effects = [];
   for (const file of effectFiles()) {
     const original = (await load(file)).default;
@@ -541,7 +543,7 @@ export async function buildRegistry({ js = false } = {}) {
   const all = [...sources].sort().map(fileInfo);
   const revision = contentHash(all).slice(0, 16);
   const hosts = Object.keys(runtime).filter((n) => n.startsWith('host:')).map((n) => n.slice(5));
-  const themes = themeIds(runtime);
+  const themes = themeIds(runtime, data.THEMES);
   const index = {
     format: FORMAT, name: 'openvfx', version: pkg.version, revision,
     site: SITE, registry: BASE, instructions: `${SITE}llms.txt`, repository: REPO,

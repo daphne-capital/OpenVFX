@@ -103,6 +103,7 @@ export function defaultOut(effect, o) {
   if (o.style !== undefined) parts.push(`style-${styleTag(o.style)}`);
   if (o.overlay) parts.push('overlay');
   if (o.hdr) parts.push(`hdr${o.hdr}`);
+  if (o.sheets) parts.push('sheets');
   if (o.text !== undefined) parts.push(`text-${styleTag(o.text)}`);
   if (o.from !== undefined) parts.push(`${o.from}s-${o.to}s`);
   if (o.takes !== undefined) parts.push(`takes${o.takes}`, `amount${o.amount}`, `at${o.at}s`);
@@ -124,7 +125,7 @@ export function labelOf(v, extra = '') {
     v.effect, `theme=${made('theme') ?? named ?? v.theme ?? 'neon'}`, element ? `element=${element}` : '', `bg=${v.bg ?? 'dark'}`,
     v.reduced ? 'reduced-motion' : '', `seed=${v.seed ?? 1}`, v.intensity && v.intensity !== 1 ? `intensity=${v.intensity}` : '',
     v.rotation ? `rotation=${v.rotation}` : '', v.squash && v.squash !== 1 ? `side-view(squash ${v.squash})` : '',
-    v.scene ? 'scene-image' : '', v.hdr ? `hdr=${v.hdr}` : '', params, v.extent !== undefined ? `extent=${v.extent}` : '', v.text !== undefined ? `text=${JSON.stringify(v.text)}` : '',
+    v.scene ? 'scene-image' : '', v.hdr ? `hdr=${v.hdr}` : '', v.sheets ? 'sheets' : '', params, v.extent !== undefined ? `extent=${v.extent}` : '', v.text !== undefined ? `text=${JSON.stringify(v.text)}` : '',
     style !== undefined && Object.keys(style).length > 0 ? `style=${JSON.stringify(style)}` : '', extra,
   ].filter(Boolean).join('  ');
 }
@@ -301,7 +302,7 @@ async function lookCopy([url, edge, quality]) {
   return c.toDataURL('image/jpeg', quality);
 }
 
-export async function renderSheet(variants, { frames = 12, cell = 192, software = false, out, times, grid }) {
+export async function renderSheet(variants, { frames = 12, cell = 192, software = false, out, times, grid, sheets }) {
   // Loaded here, not at the top: many tools import parseArgs from this file and never draw.
   const { bundle } = await import('./lib/bundle.mjs');
   const { openPage } = await import('./lib/browser.mjs');
@@ -309,6 +310,10 @@ export async function renderSheet(variants, { frames = 12, cell = 192, software 
   const script = await bundle('tools/stage/stage.ts', { only });
   const { page, problems, warnings, close } = await openPage({ script, software });
   try {
+    if (sheets) {
+      const { previewSheets } = await import('./lib/preview-sheets.mjs');
+      await previewSheets(page, sheets.directory, sheets.theme);
+    }
     const url = grid
       ? await page.evaluate(gridSheet, [variants, grid.time, cell, grid.title, variants.map((v) => v.label ?? labelOf(v)), grid.columns])
       : times
@@ -390,13 +395,14 @@ if (import.meta.filename === process.argv[1]) {
         return `<an id from ${file.slice(3)}>`;
       }
     };
-    const themeIds = await ids('../themes/index.ts', 'THEMES');
+    const themeIds = await ids('./stage/themes.ts', 'previewThemes');
     const elementIds = await ids('../elements/index.ts', 'ELEMENTS');
     stop([
       'Usage: node tools/render.mjs <effect id> [options]',
       '  --matrix                     every theme, three elements, light backgrounds, a second seed, reduced motion',
       '  --elements a,b|all           with --matrix: the element rows (default the first three in elements/index.ts)',
       `  --theme ${themeIds}`,
+      '  --sheets dir                 load the selected theme’s baked particles from this directory, with point lights',
       `  --element ${elementIds}`,
       '  --mix a~b@t                  a style between two themes (mixThemes): --mix neon~toon@0.5, t from 0 (a) to 1 (b)',
       '  --theme-seed n               generated style number n (themeFrom(n, THEMES)), as a game makes it',
@@ -406,7 +412,7 @@ if (import.meta.filename === process.argv[1]) {
       '  --reduced                    the reduced-motion version',
       '  --scene                      over a test picture handed over as the scene image, so warps run',
       '  --hdr n                      through the canvas host\'s light path at strength n, 0 to 2 (1 is the look it was tuned',
-    '                               for): light gathered in a half-float buffer, bloomed and rolled off. Default 0: off',
+    '                               for): light gathered in a half-float buffer, bloomed and rolled off. Default: theme.hdr or 0',
     '  --overlay                    a multiply or screen blend as on a see-through canvas over the page (the overlay',
       '                               host), where it is approximate; default: exact, as an engine draws it',
       '  --param name=value           one declared parameter (a number in its range, min or max); repeatable',
@@ -434,6 +440,7 @@ if (import.meta.filename === process.argv[1]) {
   const { default: def } = await import(`../${fileOfEffect(effect)}`);
   const { describeEffect } = await import('../core/index.ts');
   const { THEMES } = await import('../themes/index.ts');
+  const { previewThemes } = await import('./stage/themes.ts');
   const { ELEMENTS } = await import('../elements/index.ts');
   const { span } = await import('./lib/behave.mjs');
   const summary = describeEffect(def, THEMES[0]);
@@ -450,7 +457,7 @@ if (import.meta.filename === process.argv[1]) {
     if (value !== undefined && !allowed.includes(value)) stop(`--${name} must be one of ${allowed.join(', ')}, got "${value}".`);
     return value;
   };
-  const theme = oneOf('theme', 'neon', THEMES.map((t) => t.id));
+  const theme = oneOf('theme', 'neon', previewThemes.map((t) => t.id));
   const element = oneOf('element', undefined, ELEMENTS.map((e) => e.id));
   // A style or element made as a game makes one (core/mix.ts). The stage takes a theme by id, so a made one rides in
   // the play's style as the object itself, as a game passes it: theme for one play, and element beside it.
@@ -464,10 +471,10 @@ if (import.meta.filename === process.argv[1]) {
   let madeTheme;
   if (args.mix !== undefined) {
     const m = /^([\w-]+)~([\w-]+)(?:@([\d.]+))?$/.exec(String(args.mix));
-    const a = m && THEMES.find((t) => t.id === m[1]);
-    const b = m && THEMES.find((t) => t.id === m[2]);
+    const a = m && previewThemes.find((t) => t.id === m[1]);
+    const b = m && previewThemes.find((t) => t.id === m[2]);
     const t = m?.[3] === undefined ? 0.5 : Number(m[3]);
-    if (!a || !b || !(t >= 0 && t <= 1)) stop(`--mix needs two theme ids and a point between them from 0 to 1, as neon~toon@0.5 (themes: ${THEMES.map((x) => x.id).join(', ')}), got "${args.mix}".`);
+    if (!a || !b || !(t >= 0 && t <= 1)) stop(`--mix needs two theme ids and a point between them from 0 to 1, as neon~toon@0.5 (themes: ${previewThemes.map((x) => x.id).join(', ')}), got "${args.mix}".`);
     madeTheme = mixing.mixThemes(a, b, t);
   }
   const themeSeed = num('theme-seed', undefined, () => true, 'a number');
@@ -491,7 +498,7 @@ if (import.meta.filename === process.argv[1]) {
   const rotation = num('rotation', 0, () => true, 'a number of radians');
   const squash = num('squash', 1, (n) => n > 0, 'a number above 0');
   const extent = num('extent', undefined, (n) => n > 0, 'a half-size in units above 0');
-  const hdr = num('hdr', 0, (n) => n >= 0 && n <= 2, 'a number from 0 to 2');
+  if (args.sheets === true || (args.sheets && args.matrix)) stop('--sheets needs a directory and a single theme, not a matrix.');
   if (args.param === true) stop('--param needs name=value, for example --param radius=max.');
   if (args.text === true) stop('--text needs the text, for example --text 1234567.');
   const text = args.text === undefined ? undefined : String(args.text);
@@ -523,7 +530,11 @@ if (import.meta.filename === process.argv[1]) {
   }
   const asked = style;
   if (madeTheme || madeElement) style = { ...(style ?? {}), ...(madeTheme ? { theme: madeTheme } : {}), ...(madeElement ? { element: madeElement } : {}) };
-  const names = { themeName: madeTheme?.id, elementName: madeElement?.id, style: asked };
+  const selected = typeof style?.theme === 'object' ? style.theme : previewThemes.find(t => t.id === (style?.theme ?? theme));
+  const hdr = num('hdr', args.matrix ? 0 : selected?.hdr ?? 0, (n) => n >= 0 && n <= 2, 'a number from 0 to 2');
+  if (args.sheets && !selected?.sheets) stop('--sheets needs a theme that names sheets, such as --theme cinematic.');
+  const sheets = args.sheets && { directory: args.sheets, theme: selected };
+  const names = { themeName: madeTheme?.id, elementName: madeElement?.id, style: asked, sheets };
 
   const takes = num('takes', undefined, (n) => Number.isInteger(n) && n >= 1 && n <= 64, 'a whole number of takes from 1 to 64');
   if (takes !== undefined) {
@@ -574,7 +585,7 @@ if (import.meta.filename === process.argv[1]) {
     // By default a burst is caught early in its run, near its fullest, and a loop once it is running.
     const at = num('at', Number(Math.min(played.total, cyclic ? played.stopAt : played.start + (played.total - played.start) * 0.3).toFixed(3)), (n) => n >= 0, 'a number of seconds, 0 or more');
     const reach = extent ?? def.extentMax ?? def.extent;
-    const base = { effect, params, intensity, rotation, squash, extent: reach, theme, element, bg, seed, reduced: args.reduced === true, ...(text !== undefined ? { text } : {}), ...(args.overlay === true ? { overlay: true } : {}), ...(hdr > 0 ? { hdr } : {}) };
+    const base = { effect, params, intensity, rotation, squash, extent: reach, theme, element, bg, seed, reduced: args.reduced === true, ...(text !== undefined ? { text } : {}), ...(args.overlay === true ? { overlay: true } : {}), ...(hdr || args.hdr !== undefined ? { hdr } : {}), ...(sheets ? { sheets: true } : {}) };
     const list = Array.from({ length: takes }, (_, i) => ({
       ...base, style: { ...(style ?? {}), vary: { seed: i + 1, amount } }, label: `take ${i + 1}`,
     }));
@@ -583,14 +594,14 @@ if (import.meta.filename === process.argv[1]) {
       theme, element, bg, seed, reduced: args.reduced === true, scene: false, intensity, rotation, squash, params, extent,
       style, takes, amount, at, frames: defaultFrames, cell, defaultFrames, defaultCell, text, overlay: args.overlay === true, hdr, ...names,
     });
-    const file = await renderSheet(list, { cell, software: args.software === true, out, grid: { time: at, columns: Math.min(takes, 6), title } });
+    const file = await renderSheet(list, { cell, software: args.software === true, out, sheets, grid: { time: at, columns: Math.min(takes, 6), title } });
     if (Object.keys(params).length > 0) console.log(`Given by name, ${Object.keys(params).join(', ')} stay${Object.keys(params).length > 1 ? '' : 's'} the same in every take.`);
     console.log(file);
     console.log(lookOf(file));
     process.exit(0);
   }
 
-  const one = { effect, params, intensity, rotation, squash, ...(extent !== undefined ? { extent } : {}), ...(style !== undefined ? { style } : {}), ...(text !== undefined ? { text } : {}), ...(args.overlay === true ? { overlay: true } : {}), ...(hdr > 0 ? { hdr } : {}) };
+  const one = { effect, params, intensity, rotation, squash, ...(extent !== undefined ? { extent } : {}), ...(style !== undefined ? { style } : {}), ...(text !== undefined ? { text } : {}), ...(args.overlay === true ? { overlay: true } : {}), ...(hdr || args.hdr !== undefined ? { hdr } : {}), ...(sheets ? { sheets: true } : {}) };
   let variants = args.matrix
     ? matrix(effect, meta, THEMES, elementRows).map((row) => ({ ...one, ...row }))
     : [{ ...one, theme, element, bg, seed, reduced: args.reduced === true, scene: args.scene === true }];
@@ -605,7 +616,7 @@ if (import.meta.filename === process.argv[1]) {
     intensity, rotation, squash, params, extent, style, from, to, frames, cell, defaultFrames, defaultCell, text, overlay: args.overlay === true, hdr, ...names,
     elementRows: args.elements !== undefined ? String(args.elements).replace(/,/g, '+') : undefined,
   });
-  const file = await renderSheet(variants, { frames, cell, software: args.software === true, out, times });
+  const file = await renderSheet(variants, { frames, cell, software: args.software === true, out, times, sheets });
   if (times) console.log(`Frame times (s): ${times.map((t) => t.toFixed(3)).join(' ')}`);
   console.log(file);
   console.log(lookOf(file));

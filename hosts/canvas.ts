@@ -40,6 +40,8 @@ import { inView, luma } from './lib/backdrop-probe.ts';
 import { textureProbe } from './lib/backdrop-texture.ts';
 import { warmAdded } from './lib/warm.ts';
 
+export { loadThemeSheets } from './lib/theme-sheets.ts';
+
 export interface CanvasHost {
   /** The player: play, cue, sequence, compose and the rest, in the canvas's CSS pixels. */
   vfx: ReturnType<typeof createVfx>;
@@ -94,7 +96,7 @@ export type CanvasHostOptions = Omit<VfxOptions, 'yDown' | 'sceneImage'> & {
    */
   background?: Color | (() => TexImageSource | null);
   /**
-   * The light path: how hard light burns, 0 (the default: off, every frame drawn exactly as without it) to 2; 1 is
+   * The light path: how hard light burns, 0 (off) to 2. Defaults to theme.hdr or 0; 1 is
    * the look it was tuned for. Light is then gathered in a linear half-float buffer, so a bolt, a flash or a spark
    * gets a white-hot middle, coloured flanks and a halo, over a `background` and on a see-through canvas alike. Every
    * colour still comes from the effect's own colour roles, so `colors`, `hue` and the rest work as before, and
@@ -123,7 +125,8 @@ export function mountCanvas(canvas: HTMLCanvasElement | OffscreenCanvas, options
     (added) => renderer.warm(warmList({ ...options, effects: added, sceneImage: options.scene !== undefined }, options.warm)));
   const warmed = renderer.warm(warmList({ ...options, sceneImage: options.scene !== undefined }, options.warm));
   // The light path's own programs are built now too, not in the first frame that asks for it.
-  if (options.hdr !== undefined && options.hdr > 0 && options.warm !== false) renderer.prepareHdr();
+  const hdr = options.hdr ?? options.theme.hdr ?? 0;
+  if (hdr > 0 && options.warm !== false) renderer.prepareHdr();
   const back = options.background;
   const fillColor = back === undefined || typeof back === 'function' ? null : backgroundColor(back);
   const backTexture = typeof back === 'function' ? createSceneTexture(gl) : null;
@@ -153,7 +156,7 @@ export function mountCanvas(canvas: HTMLCanvasElement | OffscreenCanvas, options
   });
   const host: CanvasHost = {
     vfx, renderer, gl, canvas, warmed,
-    hdr: options.hdr !== undefined && options.hdr > 0 ? options.hdr : 0,
+    hdr: hdr > 0 ? hdr : 0,
     resize(w, h, pixelRatio) {
       const el = 'clientWidth' in canvas ? canvas : null;
       cssW = Math.max(1, w ?? el?.clientWidth ?? canvas.width);

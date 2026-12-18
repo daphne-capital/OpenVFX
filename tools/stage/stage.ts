@@ -2,12 +2,13 @@
 // measures what was drawn (coverage, white share, brightness swings, a small signature, render time).
 import { EFFECTS } from '../../effects/index.ts';
 import { ELEMENTS } from '../../elements/index.ts';
-import { mountCanvas } from '../../hosts/canvas.ts';
+import { loadThemeSheets, mountCanvas } from '../../hosts/canvas.ts';
 import type { CanvasHost } from '../../hosts/canvas.ts';
 import { MARK_FLOATS } from '../../core/glsl.ts';
 import { createSceneTexture, ortho2d } from '../../render/gl2/renderer.ts';
 import { THEMES } from '../../themes/index.ts';
-import type { EffectDef, Handle, PlayOptions, Styling } from '../../core/types.ts';
+import { previewThemes } from './themes.ts';
+import type { EffectDef, Handle, PlayOptions, Styling, Theme } from '../../core/types.ts';
 import { flashGrid, flashSeries, measureFlashes, measureFrame } from './flash.ts';
 import type { FlashResult } from './flash.ts';
 
@@ -44,8 +45,18 @@ export interface Variant {
    * no background to draw, so it is always the overlay case.
    */
   overlay?: boolean;
-  /** Draw it through the canvas host's light path at this strength (CanvasHostOptions.hdr). Left out or 0: the usual picture. */
+  /** Draw it through the canvas host's light path at this strength (CanvasHostOptions.hdr). 0 overrides a theme default. */
   hdr?: number;
+  /** Use the matter pictures loaded by loadSheets() for this preview. */
+  sheets?: boolean;
+}
+
+let loadedSheets: Styling['shapes'];
+async function loadSheets(theme: Theme, directory: string): Promise<string[]> {
+  loadedSheets = await loadThemeSheets(theme, directory, (name, error) => {
+    throw new Error(`Cannot load sheet ${name}: ${error}`);
+  });
+  return Object.keys(loadedSheets);
 }
 
 /** A style as the player takes it: a theme or element named by id becomes that one (an unknown id is an error, not a silent default). */
@@ -53,8 +64,8 @@ function styleOf(style: Variant['style']): Styling & Pick<PlayOptions, 'element'
   if (!style) return {};
   const out = { ...style } as Record<string, unknown>;
   if (typeof style.theme === 'string') {
-    out.theme = THEMES.find((t) => t.id === style.theme);
-    if (!out.theme) throw new Error(`style.theme: no theme "${style.theme}" (there are: ${THEMES.map((t) => t.id).join(', ')})`);
+    out.theme = previewThemes.find((t) => t.id === style.theme);
+    if (!out.theme) throw new Error(`style.theme: no theme "${style.theme}" (there are: ${previewThemes.map((t) => t.id).join(', ')})`);
   }
   if (typeof style.element === 'string') {
     out.element = ELEMENTS.find((e) => e.id === style.element);
@@ -154,7 +165,7 @@ const SCREEN = { width: 256, height: 144, units: 24 };
 export function session(v: Variant, cell: number, screen = false, room = 1.08, exact = false): Session {
   const def = byId.get(v.effect);
   if (!def) throw new Error(`Unknown effect "${v.effect}"`);
-  const theme = THEMES.find((t) => t.id === (v.theme ?? 'neon')) ?? THEMES[0];
+  const theme = previewThemes.find((t) => t.id === (v.theme ?? 'neon')) ?? THEMES[0];
   if (!theme) throw new Error('No themes');
   const element = ELEMENTS.find((e) => e.id === v.element) ?? null;
   const canvas = document.createElement('canvas');
@@ -178,7 +189,8 @@ export function session(v: Variant, cell: number, screen = false, room = 1.08, e
     reducedMotion: v.reduced === true, pixelRatio: 1, flashSafe: false, backdrop: v.bg === 'light' ? 'light' : 'dark',
     ...(scene ? { scene } : {}),
     ...(inBuffer ? { background: scene ?? bgColor } : {}),
-    ...(v.hdr !== undefined && v.hdr > 0 ? { hdr: v.hdr } : {}),
+    hdr: v.hdr,
+    ...(v.sheets ? { lights: true, styles: { '*': { shapes: loadedSheets } } } : {}),
   });
   host.resize(width, height, 1);
   const center = def.center ?? [0, 0];
@@ -359,7 +371,7 @@ function measure(v: Variant, cell = 128, fps = 60, screen = false): Measured {
 function stacked(v: Variant, plays = 5, gap = 0.2, fps = 60): FlashResult {
   const def = byId.get(v.effect);
   if (!def) throw new Error(`Unknown effect "${v.effect}"`);
-  const theme = THEMES.find((th) => th.id === (v.theme ?? 'neon')) ?? THEMES[0];
+  const theme = previewThemes.find((th) => th.id === (v.theme ?? 'neon')) ?? THEMES[0];
   if (!theme) throw new Error('No themes');
   const w = SCREEN.width;
   const h = SCREEN.height;
@@ -752,6 +764,7 @@ const api = {
   themes: () => THEMES.map((t) => t.id),
   elements: () => ELEMENTS.map((e) => e.id),
   sheet,
+  loadSheets,
   measure,
   timing,
   warps,

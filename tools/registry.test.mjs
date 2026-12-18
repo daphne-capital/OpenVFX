@@ -36,6 +36,11 @@ before(async () => {
 });
 
 describe('generated files', () => {
+  test('cinematic installs by name without changing the closed search and benchmark theme sets', () => {
+    assert.ok(built.runtime['theme:cinematic'].files.some(f => f.path === 'themes/cinematic.ts'));
+    assert.ok(built.runtime['host:canvas'].files.some(f => f.path === 'hosts/lib/theme-sheets.ts'));
+    assert.deepEqual(built.index.themes, ['neon', 'pixel', 'toon']);
+  });
   test('are byte-identical on a second build', async () => {
     const again = await buildRegistry();
     assert.deepEqual([...again.outputs.keys()], [...built.outputs.keys()]);
