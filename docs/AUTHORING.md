@@ -313,6 +313,48 @@ fx.shape(billow, { name: 'smoke', at: 0.15, size: u => R * (0.8 + 0.6 * u), dur:
 Build an effect from matter first (the body), then add sprites, ribbons and lights as accents. One matter shape with
 the right timing reads better than six flat rings.
 
+### Materials keep their order of colours
+
+A material says **how a layer uses its palette**, not which hues to use. An element supplies a palette, lift,
+jitter and other styling to a whole play. Shared names use the element id: `lightning` for electricity, `ice`
+for frost, `earth` for dust, `poison` for acid and `holy` for radiant light. A fire layer can still be played
+with the water element. Neither is a part's purpose (`physical`, `light`, `cue`, `ornament`) or an impact surface.
+
+```ts
+// Import materialShape and materialPaint from core/index.ts and flame from shapes/matter.ts.
+fx.shape(flame, { name: 'flames', size: 1, ...materialShape('fire') });
+fx.sprites({ name: 'sparks', sprite: 'spark', count: 24, speed: [1, 3], life: 0.6, size: 0.06,
+  color: materialPaint('embers') });
+```
+
+`materialPaint(id)` gives a role ramp over a sprite or field particle's life, or from tail to head along a
+ribbon or trail. Use `materialPaint(id, 'head')` to start the law at the head. Pass the returned array directly:
+copying just its entries drops the declaration. To use fewer stops or hold one longer, declare `material: 'fire'`
+on the layer and give your own ordered `color` array. `materialShape(id)` gives the three slots for a matter
+shape (highlight, body, shade); check that a custom shader uses those slots in that order. With a game palette,
+`accent` shares the highlight with `core` so the fourth colour still has a place.
+
+The [material table](../core/materials.ts) sets lightness in the resolved palette, after part styling, without
+sorting or replacing its hues. On light backgrounds, **invert** puts the strongest contrast at the source and
+the quietest at the cooling end, except where an ink outline already sets the source off. **Keep** leaves the
+dark end dark. Smoke and mist mute saturation, as do opposing trim colours on fire and sparks, unless the game
+supplies the palette. Exact role overrides and explicit colour stops take precedence over the law.
+
+| Material | Axis | Roles in order | On light | Why |
+| --- | --- | --- | --- | --- |
+| `fire` | Heat | core → accent → primary → secondary → dark | Invert | The pale heart cools to char. |
+| `smoke` | Thinning | dark → secondary → primary → accent → core | Keep | Dense soot disperses and catches more light. |
+| `embers` | Heat | core → accent → primary → secondary → dark | Invert | Sparks lose white heat quickly and linger on secondary. |
+| `lightning` | Charge | core → accent → primary → secondary → ink | Invert | The channel outshines the corona. |
+| `ice` | Thickness | core → accent → primary → secondary → dark | Keep | A glint gives way to a shaded fracture. |
+| `water` | Depth | core → primary → accent → secondary → dark | Keep | Surface light falls off with depth. |
+| `steam` | Thinning | secondary → primary → accent → core → light | Keep | Vapour disperses into bright mist. |
+| `earth` | Density | core → primary → accent → secondary → dark | Keep | Lit dust settles into heavier grit. |
+| `poison` | Concentration | core → accent → primary → secondary → dark | Keep | Bright foam breaks over deep residue. |
+| `holy` | Radiance | core → accent → primary → secondary → dark | Invert | Light falls off through the halo. |
+| `shadow` | Transmission | ink → secondary → primary → accent → core | Keep | The umbra softens into a fringe. |
+| `blood` | Drying | core → primary → accent → secondary → dark | Keep | A wet glint fades to a stain. |
+
 ### Lens shapes
 
 [`shapes/lens.ts`](../shapes/lens.ts) bends, blurs or re-exposes the picture behind an effect. Five are warps, drawn with
@@ -518,7 +560,9 @@ The sheet's own parameters and intensity win over the same keys in `--style`: se
 `--intensity`. A recolour must change most of what you see. With any part off, the rest must still read. At each
 end of each parameter, the effect must still be the same idea and look different from the default.
 
-**What the gate checks.** `parts-named`: every drawn layer has a name. `params-enough`: at least six parameters,
+**What the gate checks.** `material-order` (warning): only on layers that declare a [material](#materials-keep-their-order-of-colours),
+checks the order of roles and their resolved lightness in the standard and cinematic themes, on dark and light,
+including reduced motion. It cannot tell where a custom shader puts each colour. `parts-named`: every drawn layer has a name. `params-enough`: at least six parameters,
 four for a whole-screen effect. `param-works`: each parameter visibly changes the effect. `style-kept`: a recolour
 changes most of what is drawn, each part can be switched off, and opacity, scale and speed hold. `tone-kept`: `hue`
 and `saturation` move its coloured light. `forces-kept`: `gravity: 0` changes an effect whose particles fall.

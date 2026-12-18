@@ -1,5 +1,5 @@
-import { bump, defineEffect, ease, fade, fall, keys, ramp } from '../../core/index.ts';
-import type { Fx, Role } from '../../core/index.ts';
+import { bump, defineEffect, ease, fade, fall, keys, materialPaint, ramp } from '../../core/index.ts';
+import type { Fx } from '../../core/index.ts';
 import { burst } from '../../shapes/basic.ts';
 
 type Params = 'count' | 'reach' | 'spread' | 'arc' | 'streak' | 'wakes' | 'gravity' | 'embers';
@@ -65,10 +65,6 @@ function make(fx: Fx<Params>, calm: boolean): void {
       const dur = calm ? 0.38 : fx.rand.range(0.3, 0.38);
       const cosA = Math.cos(fanAng);
       const sinA = Math.sin(fanAng);
-      const palette: readonly Role[] = i % 2 === 0
-        ? ['primary', 'secondary', 'core']
-        : ['accent', 'secondary', 'core'];
-
       fx.ribbon({
         name: 'wakes',
         at: delay,
@@ -83,7 +79,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         tail: ramp(0.04, 1, ease.inCubic),
         width: (u) => baseWidth * keys([0, 0.35], [0.18, 1], [0.72, 0.5], [1, 0])(u),
         taper: (s) => 0.2 + 0.8 * Math.sin(s * Math.PI * 0.85),
-        color: palette,
+        color: materialPaint('embers', 'head'),
         alpha: soft ? keys([0, 0.9], [0.55, 0.94], [1, 0]) : 1,
         glow: soft ? 0.95 : 0.35,
         segments: 14,
@@ -113,7 +109,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     rot: 'velocity',
     sizeOver: sparkSizeOver,
     alphaOver: sparkAlphaOver,
-    color: ['core', 'primary', 'secondary'],
+    color: materialPaint('embers'),
     glow: soft ? 1 : 0.4,
   });
 
@@ -141,7 +137,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     rot: 'velocity',
     sizeOver: sparkSizeOver,
     alphaOver: sparkAlphaOver,
-    color: ['core', 'secondary', 'accent'],
+    color: materialPaint('embers'),
     glow: soft ? 1 : 0.35,
   });
 
@@ -165,7 +161,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     spin: calm ? [-0.6, 0.6] : [-2.4, 2.4],
     sizeOver: soft ? bump(0.32) : keys([0, 0.25], [0.28, 1], [0.7, 0.6], [1, 0]),
     alphaOver: soft ? fade(0.08, 0.42) : 1,
-    color: ['core', 'accent', 'accent'],
+    color: materialPaint('embers'),
     glow: soft ? 0.98 : 0.35,
   });
 
@@ -188,7 +184,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       size: soft ? [0.068, 0.115] : [0.06 * flatScale, 0.096 * flatScale],
       sizeOver: soft ? bump(0.24) : keys([0, 0.45], [0.24, 1], [0.72, 0.55], [1, 0]),
       alphaOver: soft ? fade(0.08, 0.4) : 1,
-      color: ['secondary', 'accent', 'primary'],
+      color: materialPaint('embers'),
       glow: soft ? 0.92 : 0.3,
     });
   }

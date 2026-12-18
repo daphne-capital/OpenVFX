@@ -41,6 +41,7 @@ export interface EffectSummary {
 }
 
 export interface DescribeOptions {
+  backdrop?: Look['backdrop'];
   element?: Element | null;
   reduced?: boolean;
   intensity?: number;
@@ -54,7 +55,7 @@ export function describeEffect(def: EffectDef, theme: Theme, o: DescribeOptions 
   const params = resolveParams(def, o.params);
   const reduced = o.reduced === true;
   const b = new Builder({
-    def, look: resolveLook(theme, def.elemental ? (o.element ?? null) : null), params, intensity: resolveIntensity(o.intensity),
+    def, look: resolveLook(theme, def.elemental ? (o.element ?? null) : null, o.backdrop), params, intensity: resolveIntensity(o.intensity),
     text: o.text ?? '', seed: typeof o.seed === 'number' && Number.isFinite(o.seed) ? o.seed : 1, density: 1, reduced,
     inputs: new Map(), aim: { target: null },
   });

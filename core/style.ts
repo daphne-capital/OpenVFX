@@ -621,6 +621,12 @@ function toned(rgb: Readonly<Record<Role, Rgb>>, hue: number, saturation: number
   return out;
 }
 
+/** Material shading must not undo an exact role or turn a dimmed layer back on. Keep this information
+ * with the resolved palette, without adding anything to a game's Look or changing ordinary paints. */
+interface PaletteStyle { exact: ReadonlySet<Role>; brightness: number }
+const paletteStyles = new WeakMap<Look['rgb'], PaletteStyle>();
+export const paletteStyle = (look: Look): PaletteStyle | undefined => paletteStyles.get(look.rgb);
+
 /**
  * The colours and the colour over life after a list of recolours (outermost first) and a tone. A whole recolour
  * that is not a list of stops takes the place of an earlier ramp; one that only names roles leaves it. `paper`: pale
@@ -630,9 +636,19 @@ function painted(base: Look, list: readonly Colors[], hue: number, saturation: n
   let rgb: Record<Role, Rgb> = base.rgb;
   let ramp: Ramp | undefined = base.ramp;
   const drawn = drawnOf(base);
+  const inherited = paletteStyle(base);
+  let exact = inherited?.exact;
+  let gain = inherited?.brightness ?? 1;
   for (const c of list) {
     const before = rgb;
     rgb = recolour(rgb, c, paper, slots, drawn);
+    if (typeof c === 'object' && !Array.isArray(c)) {
+      const keys = Object.keys(c) as Role[];
+      exact = new Set([...(exact ?? []), ...keys.filter(key => rgb[key] !== before[key])]);
+    } else if (rgb.primary !== before.primary) {
+      gain = 1;
+      if (exact) exact = new Set([...exact].filter(key => rgb[key] === before[key]));
+    }
     const r = rampOf(c);
     if (r) ramp = paper ? rampOnLight(r, drawn) : r;
     else if ((typeof c !== 'object' || Array.isArray(c)) && rgb.primary !== before.primary) ramp = undefined;
@@ -640,6 +656,9 @@ function painted(base: Look, list: readonly Colors[], hue: number, saturation: n
   if (hue !== 0 || saturation !== 1 || brightness !== 1) {
     rgb = toned(rgb, hue, saturation, brightness);
     if (ramp) ramp = ramp.map((s) => ({ at: s.at, rgb: tone(s.rgb, hue, saturation, brightness) }));
+  }
+  if (rgb !== base.rgb && (exact?.size || gain * brightness !== 1)) {
+    paletteStyles.set(rgb, { exact: exact ?? new Set<Role>(), brightness: gain * brightness });
   }
   return { rgb, ramp };
 }

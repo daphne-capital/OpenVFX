@@ -2,6 +2,9 @@
 // named part, an effect declares enough parameters, and the options every effect takes (Styling in core/types.ts:
 // colours, parts, opacity, scale, speed) are not defeated by the effect file. Measured on frame data in Node; the
 // recolour of the drawn picture itself is measured in the browser (tools/stage/stage.ts recolour, check recolour-seen).
+import { invertMaterial, MATERIALS } from '../../core/materials.ts';
+import { lchOf } from '../../core/style.ts';
+import { cinematic } from '../../themes/cinematic.ts';
 import { describeEffect, PICTURE_MARK } from '../../core/index.ts';
 import { Builder } from '../../core/layers.ts';
 import { resolveLook, resolveParams } from '../../core/player.ts';
@@ -99,11 +102,39 @@ function along(frame, c, axes) {
 
 export const apart = (a, b) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]), Math.abs(a[2] - b[2]));
 
+/** The order is semantic, not a test for orange. Check the roles the layer actually supplied, not the
+ * names of its parts. Matter shaders take highlight first even for laws whose axis starts dense. */
+export function materialOrder(def, looks, add) {
+  const problems = new Set();
+  const names = new Set();
+  const cases = [...looks, ...looks.filter(l => l.theme === looks[0].theme).map(l => ({ ...l, theme: cinematic }))];
+  for (const { theme, element } of cases) for (const backdrop of ['dark', 'light']) for (const reduced of [false, true]) {
+    const { layers } = describeEffect(def, theme, { element, backdrop, reduced });
+    for (const { material, materialRoles: roles, materialColors: colors, kind, name } of layers) {
+      if (!material) continue;
+      const law = MATERIALS[material];
+      names.add(`${name} (${material})`);
+      const reverse = kind === 'shape' && law.bright === 'end';
+      const order = reverse ? [...law.order].reverse() : law.order;
+      const index = roles.map(role => order.indexOf(role));
+      const look = resolveLook(theme, element, backdrop);
+      const pale = (reverse || law.bright === 'start') !== invertMaterial(look, material);
+      const missingCore = kind === 'shape' && law.bright === 'start' && roles.length > 1 && roles[0] !== order[0];
+      const wrong = missingCore || !roles.length || index.some((rank, i) => rank < 0 || (i > 0 && (rank < index[i - 1] ||
+        (lchOf(colors[i])[0] - lchOf(colors[i - 1])[0]) * (pale ? 1 : -1) > 0.001)));
+      if (wrong) problems.add(`${name} (${material}) in ${theme.id}${element ? '+' + element.id : ''} on ${backdrop}: ${roles.join(' > ') || 'not role paint'}; expected ${order.join(' > ')}`);
+    }
+  }
+  if (names.size) add('material-order', !problems.size, problems.size ? [...problems].slice(0, 3).join('; ')
+    : `material colours in order on dark and light: ${[...names].join(', ')}`, 'warn');
+}
+
 /**
  * parts-named and params-enough: what the definition and its builds declare. Returns the part names, and for each the
  * first look it is drawn in, so style-kept can switch it off where it exists.
  */
 export function declared(def, looks, add, numbers) {
+  let materials = false;
   const unnamed = [];
   const malformed = new Set();
   const where = new Map();
@@ -113,12 +144,14 @@ export function declared(def, looks, add, numbers) {
       const summary = describeEffect(def, look.theme, { element: look.element, reduced });
       most = Math.max(most, summary.layers.length);
       summary.layers.forEach((layer, i) => {
+        if (layer.material) materials = true;
         if (typeof layer.name !== 'string') unnamed.push(`${layer.kind} #${i + 1}${reduced ? ' (reduced)' : ''} in ${look.name}`);
         else if (!PART_NAME.test(layer.name)) malformed.add(layer.name);
         else if (!where.has(layer.name)) where.set(layer.name, { theme: look.theme, element: look.element, reduced });
       });
     }
   }
+  if (materials) materialOrder(def, looks, add);
   const names = [...where.keys()].sort();
   numbers.parts = names;
   const problems = [];

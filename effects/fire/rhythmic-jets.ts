@@ -1,4 +1,4 @@
-import { defineEffect, keys, TAU } from '../../core/index.ts';
+import { defineEffect, keys, materialPaint, materialShape, TAU } from '../../core/index.ts';
 import type { Fx } from '../../core/index.ts';
 import { disc } from '../../shapes/basic.ts';
 import { pressureJet } from '../../shapes/rhythmic-jets.ts';
@@ -33,12 +33,12 @@ function burners(calm: boolean) {
       fx.shape(disc, {
         name: 'footlights', space: 'ground', pos: [x, 0],
         size: [u => radius * (0.80 + 0.48 * beat(u)), u => radius * (0.19 + 0.17 * beat(u))],
-        color: 'secondary', color2: 'accent', glow: 0.65,
+        color: 'secondary', color2: 'primary', glow: 0.65,
         p: { radius: 0.66, hole: -0.1, bloom: 0.32 }, close: { size: close },
       });
       fx.shape(pressureJet, {
         name: 'jets', pos: [x, 0.47 * h], size: [u => radius * (0.63 + 0.72 * beat(u)), 0.55 * h],
-        color: 'accent', color2: 'primary', color3: 'secondary', glow: 0.64,
+        ...materialShape('fire'), glow: 0.64,
         p: { fuel, phase, waves: calm ? 1 : 5, curl: curl * (calm ? 0.26 : 1) },
         close: { p: { fuel: close }, alpha: keys([0, 1], [0.26, 1], [0.38, 0]) },
       });
@@ -47,7 +47,7 @@ function burners(calm: boolean) {
         from: { shape: 'point', at: [x, 0.07] }, dir: Math.PI / 2, spread: 0.54,
         speed: [0.5 * h, (calm ? 0.85 : 1.45) * h], gravity: -2.4, drag: 0.7,
         size: [0.032 * k, 0.068 * k], aspect: [1.25, 2.5], sizeOver: keys([0, 0.6], [0.22, 1], [1, 0]),
-        color: ['accent', 'primary', 'secondary'], glow: 0.85, close: { size: keys([0, 1], [0.34, 0]) },
+        color: materialPaint('embers'), glow: 0.85, close: { size: keys([0, 1], [0.34, 0]) },
       });
     }
     fx.sound('whoosh', { volume: 0.68, pitch: 0.86 });
