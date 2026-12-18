@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/footstep/frost-tracks.ts": "bd566f2dd5bd0cf65dc81fbfbd854d304d72a1ba96cf1576df297ba6a4f2125a",
+    "effects/footstep/frost-tracks.ts": "959bb630cd528910db421ee40b13770a331252c7999c3eebc42c2393104eb2e2",
     "shapes/frost-tracks.ts": "4a0d684cdbf8b6f6556d52350d814c71d6168c895db2368b8ec534902b601410"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

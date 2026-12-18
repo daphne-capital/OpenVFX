@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/ice-lenses.ts": "9e4fa582d4e4fce9ed13549771c50bb0bb546162f067d949596c66d8a279d305",
+    "effects/ambient/ice-lenses.ts": "f98708148200922d2449f8ef46642e695ef2448596421f589323077ca5709519",
     "shapes/ice-lenses.ts": "e9f2bc580ce60a98fdb3f5d2e2dbda2605aed806215ab61fb17cbd7566a07a68"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/screen/cool-to-warm-halo.ts": "39afd42b07d37deb4f0049dc32bd1d081277bc7cd4a8b710aa8ae01b4e26c46a",
+    "effects/screen/cool-to-warm-halo.ts": "e6244b0865d07764d0271f45c9c6464c0ccdfd16311dfc1d7cdae8c34fbfe8a9",
     "shapes/cool-to-warm-halo.ts": "5506b6a59054c05e485223640a2163d90c055e7c65433fee9f8e5ff18a01a198"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

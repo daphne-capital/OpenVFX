@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/underwater-core.ts": "cc19ae754c1df921c27e638a33cb5fbae6ce61fa6a993de2e394f63e4c283a43",
+    "effects/light/underwater-core.ts": "7f34f80efcf71b567ea961bd32b894e2e0ddd98d1e9c0c04de247167f519651b",
     "shapes/underwater-core.ts": "963e030e00d6d8606ead74851fb73903eaefb895d21b6302e529d2fba5146b55"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "has-event"
   ],

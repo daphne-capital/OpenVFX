@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/wind/fan-dust-swirl.ts": "03d936f5d88e335781bb099b20e93534ce82d8cd194e9f6cf3b5c6c5d9825088",
+    "effects/wind/fan-dust-swirl.ts": "b4b59f10b807325f108866b528e22ae34e98ac74cbc6b3620d820e9c2b658468",
     "shapes/dust-fan.ts": "e4c8c5acf6ceb165787ac36e743249ef854e3516d71ec93c4fb5b5e682663c19"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "events-fit"
   ],

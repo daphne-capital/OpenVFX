@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/swinging-glass-bead.ts": "dedee7778d75808ef375a113cf2e5277af10f51f01e535fb8c15726c94069e26",
+    "effects/light/swinging-glass-bead.ts": "d42c0ce9e2c6774784c84445e5f60a9883272743e2f165619c45b16413c40605",
     "shapes/swinging-glass-bead.ts": "ef7d16660e1f91816efccc7a33ef21044ed43d71792f1cc2ee7c8dc3415235f0"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "events-fit"
   ],

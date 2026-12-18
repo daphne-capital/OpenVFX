@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/wind/footprint-dust.ts": "a857f438c52652549f7d622273c3c54c4271601d4a167d7720f3b92315e6f2b0",
+    "effects/wind/footprint-dust.ts": "d9cef750a366a8d5d1e8bb3eaf6c17f784472daca9f1d5e0ace45b104e76d2c0",
     "shapes/wind-scoured-sole.ts": "ca753a682f7aabb0e0ad421af1906c700d71608a77e008fd8a2b8e6f9648d7b7"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 83,

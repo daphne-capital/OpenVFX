@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/tech/fastener-dust-puff.ts": "a2c6b8e452747c706347cb3ca45cd7c7117705efbb83de727fff360e52e259c0",
+    "effects/tech/fastener-dust-puff.ts": "1609731bf89de1c63527bf8987381a574a2fdf035c8dda1d84defa693d16a53a",
     "shapes/fastener-seat.ts": "cdaa6d022dc41ac70c758f0dc035d3da3fd7fc73d9001991d0d1e3161bf249c0"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 38,

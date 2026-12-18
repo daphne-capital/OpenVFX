@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/gate-board-flash.ts": "901fc354fed2fb3a005ff747aaa426f0a038d8bb312f91fed82cadaaf67ba0fb",
+    "effects/light/gate-board-flash.ts": "265da74c6113d3401699758a64e274b47b3fd8dca7742419183a1f5a2e121ad1",
     "shapes/gate-board.ts": "40298c3f3082269367694d1f0687b86eb894967a20ece7ebb49bbaa3d35a2780"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

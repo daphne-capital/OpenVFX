@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/destruction/glass-fracture-line.ts": "1bdbb18d7004e86a8066e48a5f2fdd13480cd1124782323e75885e32d640cc46",
+    "effects/destruction/glass-fracture-line.ts": "93f3a55563a09f62fbb39612942b4840fe49457c81c0b0490696ccf1d3ea50ef",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

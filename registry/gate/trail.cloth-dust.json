@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/trail/cloth-dust.ts": "ca70a9604337c4b4b84ed58f729852af076ede1f94e94a965c1e02e97612a95d",
+    "effects/trail/cloth-dust.ts": "00c0889e420ca2b2738ba22da32be611a41b4f23770677f3bfbb20318f62c3dc",
     "shapes/wind-cloth.ts": "b6738de629b754b3e2e5a3970dc4bdde8d68da77143b4a2eade9680d83c2e61e"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 85,

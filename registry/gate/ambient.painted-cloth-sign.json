@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/painted-cloth-sign.ts": "e81bb78d1d5cb89cc014246361d2c8aa7d57823d0acff895a54113e76f85140d",
+    "effects/ambient/painted-cloth-sign.ts": "6b12b9b4cc4043a7c96c31b07813a39adcca01604898de6fd1f736f87b2d7cdd",
     "shapes/painted-cloth-sign.ts": "e2ca82faed84ab599732cb913e192d548e954fff161bf4ac757e65ac75bf26f2"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

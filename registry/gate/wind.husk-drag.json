@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/wind/husk-drag.ts": "1b58cb7a8955ba3072fb9d5f8d6f0342c40436742289357352590f5631f68dd3",
+    "effects/wind/husk-drag.ts": "784073b5875ef78c20cd90233d3be3277c4eb879aefffefb3dc63d4aebc4320b",
     "shapes/split-husk.ts": "65af45e76aa0448f578381e965c6428b8e541263c714ebd1a347497dec0a9f95"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 10,

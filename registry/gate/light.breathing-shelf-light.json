@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/breathing-shelf-light.ts": "005c3bea7b063a538657849d8501444d0de511d2be1912d25b5341dbe82f1b43",
+    "effects/light/breathing-shelf-light.ts": "406f79ce85a95dc04bcfc02a4ebb7bf6c77e929261565d0393f00b4658687b97",
     "shapes/breathing-shelf-light.ts": "2660de7901b59c3ff02770b9007a371aa25eb230acb69bb00119b5c27d703538"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "has-event"
   ],

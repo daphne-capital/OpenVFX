@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/shadow/swaying-paper-stack.ts": "d0e25848400c3e8bd80a85cd296d949704b12bab016a9b5a226d21027af8c43e",
+    "effects/shadow/swaying-paper-stack.ts": "de1eb95cd5dd324a3ab2eea761eb2790a50a13cc26bd8c1964e9823586b6e7cf",
     "shapes/swaying-paper-stack.ts": "57304fb0b252595324af37fa20623780fc36398ad355da5be9ad99f4a6156947"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "events-fit"
   ],

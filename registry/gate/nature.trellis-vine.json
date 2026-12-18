@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/trellis-vine.ts": "7011e505e9fc30ced6da1d593f8e6b00aeaf23a67929f7538f4a1bf87d9746a8"
+    "effects/nature/trellis-vine.ts": "6792597afef3b416b5fe27f12843e20e411af57a42cf73e0389be9be67991072"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

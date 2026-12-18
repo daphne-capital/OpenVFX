@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/chain-reaction-dust-puffs.ts": "45788e4fa7f338c16dfcf1dbe33837e2cbf5ea8fca198dbc0ea3e578ff8c1d0c"
+    "effects/earth/chain-reaction-dust-puffs.ts": "367b9851b6a0c0b5ac81e2ea17c4cf93c874e416c002829917b606778ea5e2e5"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 75,

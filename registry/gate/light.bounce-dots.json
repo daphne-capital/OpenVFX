@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/bounce-dots.ts": "fe77b626975878021af0f6ad735913c909ba2a0257549a88f31e6305c45cc7ad",
+    "effects/light/bounce-dots.ts": "758bda98c4a7c5c5317ca80c717fe0c0f4d55ebea54800be8a0bc43f9f2e8b6e",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/bounce-bud.ts": "c1b73ab79cbd03d34603933f683060e00a51d6e14e6a283b18b4e7cbf7ec9dc6"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 16,

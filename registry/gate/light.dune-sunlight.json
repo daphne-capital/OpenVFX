@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/dune-sunlight.ts": "fcd7265052dac66720d339fad0805e55a0a93c5de63ba4170724caa546a5d496",
+    "effects/light/dune-sunlight.ts": "568681ea5050216c5ba3fbfa4c3edeb6d8fe08c533cee32aa57c688338be313f",
     "shapes/dune-sunlight.ts": "3e937112a6cf13cb9d5a08d48ac654a583a3af6f81945f3ed08684831be641d1"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

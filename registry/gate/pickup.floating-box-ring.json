@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/pickup/floating-box-ring.ts": "2b7f505d70da76c66033570b116cea7faac0af4dc6a5863ada93d568986c3b3d",
+    "effects/pickup/floating-box-ring.ts": "d89b69a190f817472cfd4228c43faf5105b1ec0ed491b11e4039f32e3174943c",
     "shapes/floating-box-ring.ts": "7c5048060eb82b056f05db4e49efc170092ecf5b3e6d0f96878cac710c6f6de1"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "events-fit"
   ],

@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/sequential-brush-lines.ts": "c051644b223ba4ab0b92b7293ebecaef0b56634a67ce01aa0701743b3e1d927c",
+    "effects/ambient/sequential-brush-lines.ts": "75e89a4ba3771ef84b3a214e517bee2168550abe03a518279ef764858c321bd0",
     "shapes/brush-pass.ts": "e8d931eea21ea0c7a95150a52024f4be4895846b89d8256531c20846ad05ad13"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

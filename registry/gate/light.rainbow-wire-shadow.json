@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/rainbow-wire-shadow.ts": "6d7432bcc642dd65dc465904727f60f6b720eb2d5483a23d0089f042823bf89c",
+    "effects/light/rainbow-wire-shadow.ts": "3ac74a873678f4aa49549a825d50bca8064c516ef6367164d6c0e89422d710cd",
     "shapes/wire-sunbow.ts": "6527d613aef0a314105fc53404359c3c10508bffc38488b22d12b09921336e51"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

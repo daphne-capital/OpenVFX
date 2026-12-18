@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/wind/twisting-cloth-ribbons.ts": "3f9d26f98b5f679d913c1164eb07f468d9503514da789d81bad11dd863b587f2"
+    "effects/wind/twisting-cloth-ribbons.ts": "879d19381d13c8e5cd8f376b341ea84415d0e706886b0053663749ab2079be5b"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 14,

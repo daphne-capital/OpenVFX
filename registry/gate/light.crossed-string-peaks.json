@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/crossed-string-peaks.ts": "8ca34e9322cecebc8ffc9175a4229ecb46d341f55c6b7c3e72d5e31c6e85c16e"
+    "effects/light/crossed-string-peaks.ts": "97dab77353b6b85c7904ee0546cc2f0c4b4a53a9ebf5441d6a7182e08b670b06"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

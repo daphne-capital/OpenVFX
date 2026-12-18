@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/fish-school.ts": "f3b361fe2e6d8bb80ae879a31fa2d3d09a1012fa89f0f37a63a895c9873e241c",
+    "effects/water/fish-school.ts": "02127bc1cfbfe239a61218c71238d1d45a62f1346a707d0a890510c40ae49da0",
     "shapes/shoal-rank.ts": "bbede943257ca1dbbc07e42b2c1cf85a1b2219c9ce6ac94ac08971e36ff73851"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "has-event"
   ],

@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/trail/lantern-procession.ts": "229a8aeb7b581495c2e7558aa93f13e03c73e6c9bef7a2a29ca197954bb0b786",
+    "effects/trail/lantern-procession.ts": "7b3e833a5dfe078955c6c7f1658a828382c1e5c1068a20ffafb9f30a483fed00",
     "shapes/trail-lantern-procession.ts": "ed3171ab6882f75adefae72da6505d5616f6c73ef9b09aab55e9e90c24a76197"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "events-fit"
   ],

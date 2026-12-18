@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/gold-jar-highlights.ts": "847a6c150242cd842c01e46406545327f4501eb32a268ad4f4546ebc0e6b2fcd",
+    "effects/light/gold-jar-highlights.ts": "989fe8feec4b85b25aed762f9ab4804cc6f1ac1bc3ff4c87fac6593f35cc90c8",
     "shapes/gold-jar-highlights.ts": "de100fc1a072c738519c0e8f9903fc4dd5c49578ed6f87354b0616633075e1f3"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "events-fit"
   ],

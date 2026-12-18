@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/moving-azure-point.ts": "12f946a8a8311580e58b6b0379c1bbe61aef0eb341cec38846827cfba922a5f7",
+    "effects/light/moving-azure-point.ts": "06a12c044cc407009deaba4c0157de6947364669743518a41e512fe3a5246288",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/moving-azure-point.ts": "f047d9b3f15f922ae94d6fae88dd9388b16ee9b9c6136d41c4d5216053fdcbcd"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

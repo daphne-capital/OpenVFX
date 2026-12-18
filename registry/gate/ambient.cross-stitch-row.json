@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/cross-stitch-row.ts": "d89dc14304b589daa93ff2d0b7735039c0c49aa8646871204bc662896a3a2f1a",
+    "effects/ambient/cross-stitch-row.ts": "3825325d636cc787030b3962f742f465a0fddfabec47a7c86d80bf20aade6092",
     "shapes/cross-stitch.ts": "626b2cfed4bb4710999c3af5c6f0a895d956fb7b465ad8960b01c67b8a046fd0"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

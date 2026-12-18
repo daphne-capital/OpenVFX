@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/tech/gear-ring-chase.ts": "a8b7461c39b6280dd0eb3c4434e6c00085836bc44a4d193b20f8f7b0f6bdd4ed",
+    "effects/tech/gear-ring-chase.ts": "94e9d3f76e688357a7960c36bee7977a184666882f804263a9665b9c71a23731",
     "shapes/gear-ring-chase.ts": "62f83a16272ce42f9dcb78ea954b7d2d5313703bd390121c6741d889355635e2"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

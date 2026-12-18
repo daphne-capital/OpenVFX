@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/shadow/sundial.ts": "7f6a2dfcfed07fb552ea28d837070f7137dc098bdf872d9f58148f694160b6ea",
+    "effects/shadow/sundial.ts": "b03a55f39a4560a01d06c00c1271193c6f52546b93d7fae8be0c6c2d488b4a05",
     "shapes/sundial.ts": "078bcac582d0c93a4fcd425b46f235ab4073ba4efff124adde56e8562e0dfc39"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "has-event"
   ],

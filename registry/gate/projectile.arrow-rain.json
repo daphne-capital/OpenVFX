@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/projectile/arrow-rain.ts": "a76f7f9fda1e396d8661ff9c2c58c0f381cc5f54e528f09de1bd96f845784fd6"
+    "effects/projectile/arrow-rain.ts": "9ff9956380fe3e8537ccde9c73194a42c875fb98dc3020773500f967cabd7d32"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

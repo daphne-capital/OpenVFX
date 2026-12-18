@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/vehicle/wheel-sparks.ts": "d8ea0784fdf64ebec0c340cf52022bc748cd064dcaf947d6388dc4e187d295fe",
+    "effects/vehicle/wheel-sparks.ts": "49b48b27e169f7b1c8128b1cde610b1ac8dd150852a60d4f417fc9c8711b1f6e",
     "shapes/wheel-sparks.ts": "08e29addb2d1b00301154a2b5315b7db2589ccaee3c1da0328e51dfd903153cc"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 152,

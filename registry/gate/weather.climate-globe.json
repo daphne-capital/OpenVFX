@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/weather/climate-globe.ts": "7190c1708540353f4e41bc5fba230ecc299b9e3ae36edcd7eb932e247f412ba6",
+    "effects/weather/climate-globe.ts": "f78d4e571cb271d54cd4067c199731011e659eb38d9c2c2554d06b5df26ecd56",
     "shapes/climate-globe.ts": "c67b0c3a0fd582b45a0260daa9412bb28436e2b6f363611b4c74261126c2f999"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 15,

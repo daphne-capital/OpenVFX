@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/smoke/reflected-trails.ts": "000b5a7a1857f3c4972edc849a0423c362205f96214f1aa2bbb6f96946bdb277",
+    "effects/smoke/reflected-trails.ts": "526c4c4baec33085a6daeaac2dfac387dc4267b4933ab0c6fec1341a285e619a",
     "shapes/smoke-mirror.ts": "b9759997962c9c102a66fbd27747420106b736cdab7ec0008819ce8858d2fe7c"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

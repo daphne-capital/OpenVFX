@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/falling-rope-beads.ts": "2808c5d69e43bc3c06e9439d72070a0efe0eedc6e4f48640f9b89a9e4443aab8",
+    "effects/ambient/falling-rope-beads.ts": "14b765b1705533b330a47a89f0e078bb45a0201f9825a79f5aa5fc336dc86c57",
     "shapes/falling-rope-beads.ts": "cb060d7f7078fcfd61044bc87b651404bda1eae66c280727e675b5820d015353"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 23,

@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/autumn-leaf-return.ts": "8dba309577b9e17ddcc458a622f94055e57fa62a33d63ac82ed99d5b4fae4a04"
+    "effects/nature/autumn-leaf-return.ts": "5cbbd5319ff47b7b1346b889bf74ee595d30335a41a00dbe67a53b4e4c8cc5ff"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

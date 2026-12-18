@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/lightning/line-spike.ts": "5a613eb48f9eeff0ce3eb211ff2897e453101a25764afabdbf9551d87b89bb2e"
+    "effects/lightning/line-spike.ts": "f2e93856e11097d78b98d4fe3ebdc4283e89835653771f48d046457c1f760703"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 16,

@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/hair-pulse.ts": "32d64fa047cd5610622d88799fee64dcb3d098a9b1ec60df908b781908a827ee"
+    "effects/light/hair-pulse.ts": "d69f3979d6e92852a5a55d5f3cae748cd73bbb17d9249ff5e1bed9631f5f48dc"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "has-event"
   ],

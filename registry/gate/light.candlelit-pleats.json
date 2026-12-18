@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/candlelit-pleats.ts": "e41aa230998a69fb254b8bf75845ea0a374d5c2e74f433df087e9f689e905c4e",
+    "effects/light/candlelit-pleats.ts": "c36891a326d5a61e8aa77c57b22ab15c666c9f8ae4f890ba8144ff58de20d5fc",
     "shapes/candlelit-pleats.ts": "f50103554a32d51f85bf4e071cae6c06fc936765326c239baea137c223fd6720"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

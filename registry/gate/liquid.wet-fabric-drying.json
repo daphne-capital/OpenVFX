@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/liquid/wet-fabric-drying.ts": "2de022af14325d6471c8e388e48c01955d4f480068b971939b3a6506410255d8",
+    "effects/liquid/wet-fabric-drying.ts": "35f9271d1c4288ada94fc6acf2c43525b18eb645221b8e0a187fa07d4b12cc50",
     "shapes/wet-fabric.ts": "a661c85f01e541681ae3016db7ec11292b01afbba1e80e42720acf0d1104b3c8"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/craft.ts": "1c563b8fcd0258d49a5cd13c57f6f46ab2f8106858dd2adda04f1b9c81579e3f",
+    "effects/ambient/craft.ts": "e4c1c9451546e0d06bc32c4838301887cc397dffb890d7b1f415c2512464af7a",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "disc-hole-zero"
   ],

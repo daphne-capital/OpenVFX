@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/faint-glimmers.ts": "631f0495e910841b3e051964126ee1ac4423423756dcf76725cbd1b7b89c1469",
+    "effects/ambient/faint-glimmers.ts": "4085c7d1389b53f751d20d94ae53d3bf1f7dd735dcdf3869256586833f72abd4",
     "shapes/faint-glimmer.ts": "e0ab02d75c79caecd048014e6526f7acd742fb14f4a4f85a5b2daa039567baf9"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

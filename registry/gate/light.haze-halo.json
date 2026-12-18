@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/haze-halo.ts": "d3fd34dfafd389085a5032d0bdb55dc4ddc60d9fab5cb6fe7265623bc18fec22",
+    "effects/light/haze-halo.ts": "e5725e4337b14a64b2a4de9aa7ebd9e4d66a0853965d04095509b98d5db20628",
     "shapes/haze-halo.ts": "9535118ad62ecdd6424b7722e2ecdfa4462fc951ecb4c9f111c71d2a3d295336"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "events-fit"
   ],

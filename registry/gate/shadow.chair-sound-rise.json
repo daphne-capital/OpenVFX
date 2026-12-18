@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/shadow/chair-sound-rise.ts": "5da350c07672301d2e9163b7d22830de787f51a7dd7131b6cacc8c9c3918ef69",
+    "effects/shadow/chair-sound-rise.ts": "aa220e5d04e539f8d3bc448a509a2e61ebd8d7465c4343c944cac9db989b2b50",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/chair-cast.ts": "93730b2c003829dc2f315844e0d11e03cf90fa25f9778059aeb9a2e4e9c6cc94"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

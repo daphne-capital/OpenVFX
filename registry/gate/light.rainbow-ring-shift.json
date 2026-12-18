@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/rainbow-ring-shift.ts": "9750cf4910854450c61d353613ce4e0602e6baa78ce81d7cecbae21806c9ffce",
+    "effects/light/rainbow-ring-shift.ts": "1ea68fd182dff96fd561cd4ddd121b9d3bff2341b52e36b8c9bda7991cdffce5",
     "shapes/rainbow-band.ts": "7fd11293808862baf5fba1559cf0b2d7eced0bb1aa5a1b7125092e0e7590ee38"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "events-fit"
   ],

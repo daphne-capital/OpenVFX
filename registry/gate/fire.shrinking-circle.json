@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/fire/shrinking-circle.ts": "53f3d8ad068cc73dc5bdd7e377c94a793e21f868a8142075d252ddfe8cf479e9",
+    "effects/fire/shrinking-circle.ts": "833bd8daf97f0d5c3d8b4b0f35884859ceb930f157f3a5262de61e4c7ba279f8",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/flame-collar.ts": "3f957524c4ef40d569d27d89f39f756affd5be2e3794e635b6cd7f0ec1d8d8bd"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

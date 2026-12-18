@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/sinking-straw.ts": "6f4f4264fcda39e16ed870ecb07b76b78b75693d790a0efd3e97b63f1a396a7b",
+    "effects/earth/sinking-straw.ts": "baf5a9926c3c45fd996c8847b2a01a91f8e4fd471053f5073441f8610cdf1be2",
     "shapes/straw-sheaf.ts": "adc4853695eaaf39482c3c4b46eede28576f73255b0bf917e86ddff8e4b3fa96"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 27,

@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/morning-fade.ts": "5410b8677032eff007a896c7ee7cdd9478bda6538597c45e2f5ebe76eac3a223",
+    "effects/light/morning-fade.ts": "5d3f7281a1cb7a0f14bf7ef9d8fd3bfbe21467b793e77e6c64f0d90b0d0eda62",
     "shapes/morning-fade.ts": "ae0596b76dc7b15a657fc142ac16cc513f5a94ffb4c2ecd816f0f761e607c099"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "events-fit"
   ],

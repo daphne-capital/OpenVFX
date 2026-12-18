@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/freezing-bubbles.ts": "cdd9b2e07bd4853f2b019e24a3b9c731c920bc9d416ea89882c3065e8fbf5e47",
+    "effects/ice/freezing-bubbles.ts": "d1ce0b6965069377b9f252281a14b6c2c0868cfc0bad2d78ddb9bd268e148fd8",
     "shapes/freezing-bubbles.ts": "ea7616071ac5753abf81df5e5723d98495e4a1fa75e77cbbbcdffbb9518c81cd"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

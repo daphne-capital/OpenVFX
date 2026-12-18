@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/cabinet-outline-pulse.ts": "50519cf8c9472243c10855b87f8f4feee30ecba82ff5378e4043ff47a62e1220",
+    "effects/light/cabinet-outline-pulse.ts": "0c9496245130b96dd234b1c8105ff60cf148f5019a548d393cf62e0991be0cdd",
     "shapes/cabinet-outline-pulse.ts": "4b539df1bc8c5e1c43eaa95346f76ddef5ae5c6d60d42cccc24f93ebd4040914"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

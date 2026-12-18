@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/anemone-touch.ts": "ea2fb1ccb9e02bc302899ab8edb3b495224ed365edc996f0ede08cca47a627ce",
+    "effects/ambient/anemone-touch.ts": "ba80cb6ae3214b69dd0dcaa813bc24e1d8bfc9630d4c4f6668c79343396a6f45",
     "shapes/anemone-touch.ts": "df36df50563f513ba7c50155974e16b35c9183870327b845c3d6f0d304509b82"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

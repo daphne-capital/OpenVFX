@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/smoke/bubbling-tar.ts": "aef63f5b205dafaf372e545cb055f84b99ea58ff650bf69af754de253fd2b046",
+    "effects/smoke/bubbling-tar.ts": "2b67594857b9ebdd8c08c3d44658de48ae4190615d45a325be50dd4b17291c3d",
     "shapes/smoke-bubbling-tar.ts": "32f9c3bd0929a66b9b4e6391e4cd902486a8dfcf16c73de997fb14d147c66afd"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

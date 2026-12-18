@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ui/ribbon-banner-unroll.ts": "191fbca2a08a8f3ed0c50446870a3c84df1cc22b1739143f2c14c57cad484316",
+    "effects/ui/ribbon-banner-unroll.ts": "bb601439df665f222ac380b06e9c03cafe1ac83aba9b5149c9f87fb56202a511",
     "shapes/ribbon-banner-unroll.ts": "c87102033790dd0ec6f6a868cd6bac0d7655704e63189a0e174a7374a7bd5781"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

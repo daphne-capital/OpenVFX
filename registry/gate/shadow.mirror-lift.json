@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/shadow/mirror-lift.ts": "416c1576507ce8e9b887bbf5b5346dc648999f796621f875ed23a7030c24f415",
+    "effects/shadow/mirror-lift.ts": "21d0be0c586ab219b0460ea7cf1933c5e53fa55bcb957744ba272c02d1b3442f",
     "shapes/mirror-lift.ts": "65f1d3d502b7e0b1ef598c3ee0aff1e65749359620c5ca7c39393f7007841f82"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

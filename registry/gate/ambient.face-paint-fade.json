@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/face-paint-fade.ts": "ab91c3d9b619fa9e7f5867dcf1bd47f3e26f6caf06d8a9e61f295ab1d50f7269",
+    "effects/ambient/face-paint-fade.ts": "43c2d741407bfdf1ae509334dc7a624f0c0b962d10c7765fce92b07efd14f55b",
     "shapes/face-paint.ts": "86befff8324f959c9429531d63ec0c911798f21752cc1b33fb17648b980edb74"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

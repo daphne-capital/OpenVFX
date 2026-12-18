@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/fire/campfire-rewind.ts": "7c3dc3f85dac8e428008af3443acbc1351afda86693df7b5fb94a51256e85e61",
+    "effects/fire/campfire-rewind.ts": "696c97729f99c59eda27d7094c62d40a82a6d8a9619ca2985946af5dfffb84a8",
     "shapes/campfire-rewind.ts": "70a0756af1f34ab03fbe7f9aab69c350f0dca1f93bc15392155557e42400ccc5"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

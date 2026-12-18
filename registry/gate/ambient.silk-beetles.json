@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/silk-beetles.ts": "6ed7231ffa074bece5965b9620355e05732d48b61cdce8a8ddecd712bed98916",
+    "effects/ambient/silk-beetles.ts": "7339207195dc77b0f3c00e81bfd9051edc25e5d82b953cd78b003f4890e1a2ad",
     "shapes/silk-beetles.ts": "7fd9f04b5b61dff3877563a0d675e20f9333429ea4798768fb1d958d96b63b40"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

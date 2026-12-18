@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/rain-blurred-paper-lamp.ts": "99b7ec6e835aec9748312af0a37cba302e2f72a3a578557e29507c30a33f7b04",
+    "effects/light/rain-blurred-paper-lamp.ts": "1110402ef611f53bd5423c9f09c09c61136667bcda9f7792196918736a808a45",
     "shapes/rain-blurred-paper-lamp.ts": "0f31b9fe36b2ce283e3308fa605fe23747a263d07bb6f4746423c24d5e389cc1"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

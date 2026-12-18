@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/train-wake-birds.ts": "e760e3fcdf18d285751aa8eca0c86da5154b56ce98728c3ff88d49b30ab93fd9"
+    "effects/nature/train-wake-birds.ts": "84e4f996797797dc29e602be8073e796bc0c5e592fca6daa78c3540cae5ec9a1"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "has-event"
   ],

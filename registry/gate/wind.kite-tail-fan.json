@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/wind/kite-tail-fan.ts": "e3741665607c83b40069d8d22b64955fa64f5811afbf2cb88328faa1528defef"
+    "effects/wind/kite-tail-fan.ts": "3af0197e0c6531bf9edb5b8f5e244386e8f53227be40ab4ada1ed10fe0f29e4c"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

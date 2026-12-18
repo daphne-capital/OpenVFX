@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/cliff-ascent.ts": "dcc9ea8c32605b643b75d3f55ab3d82c19620e0162712c1d06e0000d7255138d",
+    "effects/light/cliff-ascent.ts": "1df1a4a383903995cafb9c3c72d433903eb99b93cff2a7203de45e1975ca5f19",
     "shapes/cliff-ascent.ts": "5a270a280e3ba68d71eca6de55382d5d1f887da884ab2ae220437de12d733099"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

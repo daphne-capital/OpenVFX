@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/rope-cinch.ts": "e20e4f35d06a3496bd00756a6538b5be3fd00f888cd693d3c7a66958f59df25b",
+    "effects/ambient/rope-cinch.ts": "d65a5d66ea5416cb1ceb36098a46c6c7b5c4c8e7aa02326e5f14f8efa3b9ce8f",
     "shapes/rope-cinch.ts": "a00cf50dbbffe4aaafea161a1aa7ab945fd6aeba11ff291d51bdba1b76e32b06"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

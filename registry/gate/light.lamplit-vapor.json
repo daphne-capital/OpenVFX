@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/lamplit-vapor.ts": "a534afc781793a47006f68a9bdf9b06ba0b6395cca363443e4c55b24bb7c4ef7",
+    "effects/light/lamplit-vapor.ts": "4632c9bf91923a8fc624e6ad073bb85e8a1482a57ad5325cc10dd88bbdf253cd",
     "shapes/lamplit-vapor.ts": "10f0a446297ee54523be295e6a873936585546bcaa125f5ace0288b27a3b50f9"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "has-event"
   ],

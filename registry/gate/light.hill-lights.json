@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/hill-lights.ts": "6b8b29586969965f067d03bc362b350c241ebfd5aa6b2e85a1585493187106fd",
+    "effects/light/hill-lights.ts": "8f131dbe28c3257720e7aa04cb1cbb9a1e26bceabbd4a95b28d3c8e9e291d9b8",
     "shapes/light-hill-lights.ts": "513c20d62a42b116fd25dacde888a68fc15e13f1789694d00c7ea3e971f0f9ac"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

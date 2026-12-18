@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/impact/chain-clink.ts": "8a224dac935256ad33d97c0f6e2c86533960e3067059f07167b82df10b85b873",
+    "effects/impact/chain-clink.ts": "097f28c406551b101e2beb9d73e67eb17f9c17a84f3cc9d30f20d25ed71822ff",
     "shapes/chain-clink.ts": "a0c419392f7e2d962b3a004bb22107425ca0c7ff11864a3c7d18778190bbbae6"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 1,

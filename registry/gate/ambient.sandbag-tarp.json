@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/sandbag-tarp.ts": "18085dd6faadf61686270cfeaf47eeaf490363350801394b19e29d00b19edc75",
+    "effects/ambient/sandbag-tarp.ts": "ed69314950a1f746390906394a166a35085fa20abb0f7a1d853435debbd51a25",
     "shapes/sandbag-tarp.ts": "a9353238ccb28f242895757f516b31176bdb137d79ed73402a6f381cd528ec89"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "has-event"
   ],

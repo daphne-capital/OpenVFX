@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/reviving-stream.ts": "a6c5cc20bf6ac07ab26f7dd58a5a9baae84c1e145048a1107cff1260460ebb1a"
+    "effects/water/reviving-stream.ts": "0853eee1f3998f4d75028f20d586dfd3cfd55228c01401f483ca36b9baededdc"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 13,

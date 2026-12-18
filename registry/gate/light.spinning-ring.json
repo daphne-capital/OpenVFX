@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/spinning-ring.ts": "dfcc1657e79d8732eb6b4647a889f0678ae0e5d15b9849107da16d49f842a99a",
+    "effects/light/spinning-ring.ts": "57c902b88a0a8eb358bfea8105412a2375927df453b7d04d0e6cb76fe8a90ed7",
     "shapes/spinning-filament.ts": "165d590f308af20d7c3aae88d38fdc99dd0904437f0e3f18d160a3a66c9bbea3"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 3,

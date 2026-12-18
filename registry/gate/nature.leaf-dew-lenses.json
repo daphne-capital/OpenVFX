@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/leaf-dew-lenses.ts": "6765ed600b7d11fa94af0f261663449b8fc60519a431596d232a20fdfdf2e592",
+    "effects/nature/leaf-dew-lenses.ts": "760318e9a0f7f3f18cc2683975a263a09b2f50d3711b49b4d180a11aead01066",
     "shapes/nature-leaf-dew-lenses.ts": "01ac42226eb87fce464369cf4521bdf815ef2594ac5099550f5d0426db5ff85b"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

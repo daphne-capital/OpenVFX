@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/trail/stick-swing.ts": "c2b6e916376d6c9c68e4dacf2c8837ccefc617b66ba4f98218df79577aff97ed"
+    "effects/trail/stick-swing.ts": "ff7450d90a88a649f213ed32aa199cce1ee32830ee55526ac3aeccf2d80df6ab"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

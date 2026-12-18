@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/chromatic-fringe.ts": "14c4ad5396b226838fc5305884348e1658b62c18db93b2a7cff137a2e6415c5e",
+    "effects/ice/chromatic-fringe.ts": "e7cce0bdba491119f8b9cf172d24dad558845b4c73dff0a8a0664458c6d30191",
     "shapes/ice-exposure.ts": "ba49f1fc09de3e9403327d78f40130c2ca269b03f89b028f18c051b23da092ef"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

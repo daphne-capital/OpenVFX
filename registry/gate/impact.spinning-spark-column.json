@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/impact/spinning-spark-column.ts": "cf6c112b5416bbf9a249d2f9186d3bbe65f087187760f0390b0d06033c15c250"
+    "effects/impact/spinning-spark-column.ts": "6bba4de5b31c01317435df15ee368a5c480e0d5165f1c1f8c3d30e9a732b753f"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 157,

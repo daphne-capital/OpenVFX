@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/shadow/chain-climb.ts": "d12b26975fb5ffccee2b8a8ac90a8198c733af6a06fd0c0488fd9bb746701354",
+    "effects/shadow/chain-climb.ts": "070166a599c463c116ee7248a6671c81811e074d40670570aa534dc9bdf4f0df",
     "shapes/shadow-chain.ts": "725bb60b0f514019723cf0b7915643c8710d98d397ef2d9f69a4fd5b8b76c532"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

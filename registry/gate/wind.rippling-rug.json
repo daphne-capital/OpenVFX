@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/wind/rippling-rug.ts": "a9a76de93fb75b43c6d5bd120f25fe6bb9a794ed127d2b7a2885c7fdcc68b36f",
+    "effects/wind/rippling-rug.ts": "fbc2d2fed8918020812465fcae12766cf9bffd7a91dadea5ed301a4c66317cab",
     "shapes/rippling-rug.ts": "059edb73cbcd1ff65375587719a5a43b2c4791bb7ac9e7abc9bdb3c342603389"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

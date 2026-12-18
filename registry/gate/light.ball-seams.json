@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/ball-seams.ts": "0c1675c1e9ff56918c2fc96c4c51f17064764fb6f36d031a4876ee3a18ebb1a8",
+    "effects/light/ball-seams.ts": "cf299d99d30356dd229ed316415a7a58bd6274c6fc31f222b82acb245cb5d100",
     "shapes/ball-seams.ts": "dc8c6f1cb741e3f2143836b2bf8b9ccb987b461e3fad1ae60efd63acf0444ed7"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

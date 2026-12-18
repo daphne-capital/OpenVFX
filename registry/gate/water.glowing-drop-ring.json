@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/glowing-drop-ring.ts": "76072cc5f93964c4c7670755b00daa8f3eeacc19b7bcdad76a5d43ca087098e6"
+    "effects/water/glowing-drop-ring.ts": "22752f248491a3fa8e805b3d5f8a83f6f2b79aa8182fbbd915bfb07ff046f061"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 64,

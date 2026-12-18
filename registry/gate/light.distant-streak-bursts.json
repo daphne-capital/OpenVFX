@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/distant-streak-bursts.ts": "d457342c7d2f27eec7f5aff80d7552b1a7c85cc6421935a252f9d4058a6ae892"
+    "effects/light/distant-streak-bursts.ts": "91cbea166a58883153c509327ed0c5b01485dfcf04a45cd61c7507a38d0566be"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

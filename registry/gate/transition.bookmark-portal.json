@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/transition/bookmark-portal.ts": "b9419d78b591cf074b66850ae243a0c2c03ec029f55c99ecd5ef0eddd02b57d5",
+    "effects/transition/bookmark-portal.ts": "d289a68dbd6d906ddead6e069372addaa357a55454c2dfa58ce56c87230a6905",
     "shapes/bookmark-portal.ts": "fd6a679227217db06a0013b7cda2ae58f116353bc5d90dbd792d826a6b7aa8a3"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "flash-stacked"
   ],

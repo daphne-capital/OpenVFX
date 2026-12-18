@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/trail/dimming-energy.ts": "41e94cf059b4bb88194bffbbbda6bc716e8a8a831e1a083a27756e5c37129487"
+    "effects/trail/dimming-energy.ts": "e8bddeb4ed2ac2fd154b4a2ac2ffc5fabbf1417158e3eac053334e3ad32497a7"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "events-fit"
   ],

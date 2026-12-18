@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/shadow/stone-step-ascent.ts": "feb81929ebe3213c19613afd8eb255065239a70d2f6694e204840585b2519939",
+    "effects/shadow/stone-step-ascent.ts": "9a20135de3cd2cbf1bcf51375fe2da10c86246123af811a4edd3c08f31261af1",
     "shapes/stone-step-ascent.ts": "627b7c8e9be3773ce94cece2513d63d361370be502cc2f746855670aacf863c0"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

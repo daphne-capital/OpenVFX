@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/bubble-rack-focus.ts": "edfeba770dc59405be0ba405bc4f20a11dda65bbe5c7d3c98afe55271498feee",
+    "effects/light/bubble-rack-focus.ts": "5dd60ce1ee58df8264ee4afbd1612c7ad93d98f6e135e0bc20159999df57fa5d",
     "shapes/bubble-focus.ts": "1691e65e81fae1ddb4d269e53f40f844c80b3937fd3ff5e5937de815d5d7de58"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

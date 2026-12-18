@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/fading-warm-band.ts": "b8eb6e7d5736c89a2a804006ff27e8ea8205857977a51cbd7531216134bad04d"
+    "effects/light/fading-warm-band.ts": "4f7369f606d242fe4ba85e417cdae08625f2bea94ceeebefb78bfaabd8f49f0b"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

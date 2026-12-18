@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/fire/burning-film-strip.ts": "79c0909ebf823d5992e69d627f946fb58dd62bc97c931a97b00da41745abc530",
+    "effects/fire/burning-film-strip.ts": "238949bb1fc8166a0ce47e2b20a45f99a9b07ec469d98eb72410cc7959d33cf5",
     "shapes/fire-burning-film-strip.ts": "734f0b4f4762a896a4560632f585374e66989523c280560c653c261068e7e83a"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 30,

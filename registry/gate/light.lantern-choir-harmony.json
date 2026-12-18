@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/lantern-choir-harmony.ts": "924d4287b404824494eeb5a1714226faf8fc75ead4f35dc983529fe2930a1bc9",
+    "effects/light/lantern-choir-harmony.ts": "8ea89c9b4225713c37f3565ac734ebe311440508e7f2939a9cfb738b6a6a7d89",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/light-lantern-choir-harmony.ts": "e8b356537ddd3f74b516c2ec747279dc237c9e5405d95256900a2b3f55bf9c82",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "6c72e12c",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 24,

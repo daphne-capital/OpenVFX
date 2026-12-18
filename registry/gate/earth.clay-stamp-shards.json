@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/clay-stamp-shards.ts": "9eef47656bd30de995c933f993bb2de5f33ec9a299d675691a870ae4ba378486",
+    "effects/earth/clay-stamp-shards.ts": "e9acbd5a64df4fcec04c1005f4b070512e38bec67db5953fa06326fc00edcf4c",
     "shapes/clay-stamp-shard.ts": "384ab3ad545c63a89adf797fcb6b36055883413f1f856bcad681461d60fe11e3"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 35,

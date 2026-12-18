@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/pickup/canvas-sack-fill.ts": "00f9c0c238ea83232b4281572f4bcde2406434b8d1a8a7710a3f4a94e81e0a50",
+    "effects/pickup/canvas-sack-fill.ts": "ecab9401c856cc2b08d24730f5cd2c9db7b45600194014c4b12eb2ab39ab14e6",
     "shapes/canvas-sack.ts": "269bed2db4828d8096c3c334624bdbd39f8459647db3fcee3fee8b4b60896b41"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 20,

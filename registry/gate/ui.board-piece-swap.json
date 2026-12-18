@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ui/board-piece-swap.ts": "f68f121eeb23643899e1725698cf84e6bb4b8b69387c1b13b913b683524fdb2e",
+    "effects/ui/board-piece-swap.ts": "b153ee717766f49f5d2364c70b470f7147fdc2452021f25c70f1c371b79b0110",
     "shapes/board-piece-swap.ts": "03e65fc1422eabd071dd812b0444b144742f5cb5f72159d737155c4a103a53c0"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 10,

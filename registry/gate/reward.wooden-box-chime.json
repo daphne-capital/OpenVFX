@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/reward/wooden-box-chime.ts": "a16331dc34f80f38595480b8c0dffebe545c6e4e31b73e1382b20aef3f747122",
+    "effects/reward/wooden-box-chime.ts": "3630f5a151035edb8d9f4f92f1662db0cd06d5c74030a903565de3f8e2a291b4",
     "shapes/wooden-box-chime.ts": "3107088dd6bb4543aeb8422c0dd2c22c7da9407bbf6dc2fcffcb94a558ad32a2"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

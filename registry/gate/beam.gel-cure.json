@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/beam/gel-cure.ts": "5fd2dec136e53d1677c364311a6b9a7b08b1e1395ff25fd54ced3956e1822986",
+    "effects/beam/gel-cure.ts": "0036e9217134026cce9c7c0b6f9d25f41aed969661d8213e05ceceda9cead52b",
     "shapes/curing-slice.ts": "d0cfb5e5babcade909252fd44c006406e3f56ad55c1625d10b61cef6b86227f7"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

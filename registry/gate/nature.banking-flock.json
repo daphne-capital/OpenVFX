@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/banking-flock.ts": "897a410b2c4dc03ee0ca91de342f410682f8ca18b9ad3bee8a00e91fd4603fa2",
+    "effects/nature/banking-flock.ts": "4b6546880edbbe81aafb8ca036fa353c3eae3689e4d56edd615e4f2752484b16",
     "shapes/banking-bird.ts": "ba7a053dcfaab82bb4b16e9333b077d26d567fe98d09bd637ae82064f990e161"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

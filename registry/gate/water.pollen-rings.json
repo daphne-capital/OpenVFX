@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/pollen-rings.ts": "0a0be346cf2cbca0dd3115291575cf181aabdfcb7b7c0576e8e31d821c190c2a",
+    "effects/water/pollen-rings.ts": "23277eef743de6e9e819c8d2ce17b7aed4424cb9cc6d4ddcefb7b9c6612df75b",
     "shapes/pollen-raft.ts": "aef15a65f7138344562689f406b78aa218f9aba0b9825a68e25ed93a92379cfd"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 30,

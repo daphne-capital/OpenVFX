@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/cluster-lantern.ts": "8fa3aa14d7bd977df37b8dc60e40d8f7c23ed101691c60c362ebfefd2bc01e93",
+    "effects/light/cluster-lantern.ts": "3ac99200b90c32b1d05d836ac6edb6b65465ed2d171667d5c952b50933db946a",
     "shapes/cluster-lantern.ts": "e436d5e906f8529016f29f6d4c395e0c7060ee4d8f6b8eefc3b7cb42801b4524"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

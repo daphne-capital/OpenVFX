@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/corridor-blackout.ts": "f45d6a391cefd809f86d24b1b7989f0e0307ce66760a6325f3800c96a07b0ebb",
+    "effects/light/corridor-blackout.ts": "72ddaeef2e6e2e6b92a81a6244f6701eb6eb25ecb8f9d7ef41dbe5b36b5b9bad",
     "shapes/corridor-blackout.ts": "7c954f702cef3004ea03a24689afe94d03fd2e123b8f51714c416c9c4bc04ee9"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/text/rising-lines.ts": "a203475c9191ceaf3d48ed25ee78a8cf99e059b21b8cca4584b16ca4d28a9484"
+    "effects/text/rising-lines.ts": "0a740f9befac768703a6f39bdc2791fe7ebd051f845bb445afa3eea219cc87a2"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

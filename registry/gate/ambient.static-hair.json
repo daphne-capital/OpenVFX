@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/static-hair.ts": "7d2987ea462ec8a2f5ddb1baaa530717b4ef4ea123688c7abb869c1352bf1b63"
+    "effects/ambient/static-hair.ts": "b6b9f6657325e484a1651c6b13dad4aada6101c4db22fdada6c27716c3d0d182"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 11,

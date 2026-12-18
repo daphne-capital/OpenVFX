@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/underwater-sunbeam.ts": "559c98e524091ca9039df5467b341d8d45d62668bc52c5180327521a339a2f9f",
+    "effects/light/underwater-sunbeam.ts": "3736b239445244f9c77978953bb3a7457b0a4a3cb1ba78cfb08204ff31c6f361",
     "shapes/underwater-sunbeam.ts": "86ccacc24c3c66322bcc3bc4b835f9dad035b5b7c836d1bc9642241de5eb16e6"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "has-event"
   ],

@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/handrail-gleam.ts": "71e65a85615b74dc2844e743a828507ceca1a40b70d4abfa4b5d61a64b153162"
+    "effects/light/handrail-gleam.ts": "f32073079f8be3124f1340d320423fb4ded0fc2d9469211e30a11cc7ce9130fa"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

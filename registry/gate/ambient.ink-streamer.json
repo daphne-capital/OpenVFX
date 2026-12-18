@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/ink-streamer.ts": "0bc47fbabd5f5a69e63923815bb5ac5676ad9d668157697b2861cdcadf71f1df",
+    "effects/ambient/ink-streamer.ts": "2ca7bdd1e5d0397242ac8c343cf9d15f071ef231128a2e33424c948e9d5e3c9b",
     "shapes/ink-streamer.ts": "640de3b52505371acb915bfa516c5a080dc2dcb91ee0a1fbcd07c362defca286"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

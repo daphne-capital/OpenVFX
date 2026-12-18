@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/clay-gouge.ts": "bc8ee3f486d42fa958aa9e9baff0c814878eaa9003d990374bddaf0a53d1035e",
+    "effects/earth/clay-gouge.ts": "20f27d37f17dc905f09c6e400283f42ec03eba2e3cce4df258f6e55f8b17f519",
     "shapes/clay-gouge.ts": "658e03567057ac74fb762c7314d65d986d626643cc0f5c4bbb303420dd00a552"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

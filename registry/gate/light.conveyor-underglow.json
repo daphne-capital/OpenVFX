@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/conveyor-underglow.ts": "801ac23a455002fd23ecee813c56ecb91333fe15851fe42f3f9af4d24f487d79",
+    "effects/light/conveyor-underglow.ts": "d5aa563fc0d70219ba06c06a994fe11ebd67d1db6ba3fcdeb4aac0386540d8eb",
     "shapes/conveyor-underglow.ts": "92d0a300282310d7d9eaa07d968efe761d4a399e3d28ef3451f66d25f710907c"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

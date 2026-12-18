@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/wasteland.ts": "1bf55189bd7d5425999fde79ee71756a5a067a11debfdb45cdeca937c6a7ad36",
+    "effects/ambient/wasteland.ts": "d4240da88410e2bf117375fd4c0b06e4bc59a2454b16a066a3447c04930ab2f3",
     "shapes/ambient-wasteland.ts": "f8ddc7451c90518ceaa4b3d0bad033b7b19d54951e65d74df719c444c5bc8d14",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "6c72e12c",
+  "core": "f2966018d",
   "warned": [
     "disc-hole-zero"
   ],

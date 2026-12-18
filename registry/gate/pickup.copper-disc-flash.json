@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/pickup/copper-disc-flash.ts": "bde5931bfc1867cdc8b284f3d8e96816839b72bb3fa19076bbcb037396d6cf1e",
+    "effects/pickup/copper-disc-flash.ts": "acf816d29a31f7a437a906c8f99445baddf84fb2456c650055778aaea88133c1",
     "shapes/copper-disc-flash.ts": "714494fd3f41a12613abd49f6a5563817cf30655358b65c9ae2fc6343e6f81a6"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

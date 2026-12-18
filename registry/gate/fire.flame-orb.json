@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/fire/flame-orb.ts": "faee3a8fa7e48fc301373f4ea74a2ba1fcbf196665d4ad3a3f3f2d7c42176847",
+    "effects/fire/flame-orb.ts": "955971ed5011e8beaebc33f18257358fac5d6d0b18676a3def6027a5f69d7262",
     "shapes/flame-orb.ts": "3d9ec07cd5f53b0882042246231accc09d5b192bfdf09a48d065588c9a4c0b26"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "events-fit"
   ],

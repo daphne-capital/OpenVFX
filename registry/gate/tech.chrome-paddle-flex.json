@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/tech/chrome-paddle-flex.ts": "e86a2bec3baaf6ca77d1b936b3bbba6949955205d04f5b53a4dc6b63fc83a06f",
+    "effects/tech/chrome-paddle-flex.ts": "1d442cd706a9a610d1aa56fecd09af3a6d1722c56d5fa2ffb3ce2abb4e2a5257",
     "shapes/chrome-paddle-flex.ts": "c8a2e6ba8d35c82a57e518dd8050311252599c16facf6df4c2ba67649b37a884"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

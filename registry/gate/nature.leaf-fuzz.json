@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/leaf-fuzz.ts": "a8266410dd7a7d405747391365de240070acae997242801fbc6e19b3a785c26a",
+    "effects/nature/leaf-fuzz.ts": "89eff918834a2ba031b4b5c5eb94377d86d5d573a27db8c408729912d23e5af2",
     "shapes/leaf-fuzz.ts": "7a530d3c0ce917c7a9950c871ef510391dc3b6698dd0f8f8a3776519c2203d0b"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

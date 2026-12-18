@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/portal/heat-shimmer-doorway.ts": "b8f454ac86f161018fada56363651247e7de59f4ff594e82869af98f95bd28f0",
+    "effects/portal/heat-shimmer-doorway.ts": "9014210cb54e0372c35a08d089f54c15865d01567ccbdc1a19f97ec6ced281df",
     "shapes/heat-shimmer-doorway.ts": "0e1930d3914069d9c2364ed0fa0f9969a96c471218363373d004d039fae09775"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

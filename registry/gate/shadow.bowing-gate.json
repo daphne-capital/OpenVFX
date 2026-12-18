@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/shadow/bowing-gate.ts": "8f7eaaeb48ae40910d8a36463bfccf431a491a2b57187883ad7099724cae2e18",
+    "effects/shadow/bowing-gate.ts": "91af0e66d1cdf9155805cdfbf71da286baf32a19e00c9283a072c56d57ef9c0b",
     "shapes/bowing-gate.ts": "b21cb2cf46cfd93e3d6d16ed0c45f038b817d49951820f1c06687de2c37908c2"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

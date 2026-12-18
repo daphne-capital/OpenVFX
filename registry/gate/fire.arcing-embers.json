@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/fire/arcing-embers.ts": "16145dfcb721eb4f2ee002d5309111c3441f6c0c2db85305ccf5ff48832b100c"
+    "effects/fire/arcing-embers.ts": "774393e2740f9e21282a9b0176ce8b2561997b34236a3cac68c9fe64274088ee"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 86,

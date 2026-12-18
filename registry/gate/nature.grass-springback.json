@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/grass-springback.ts": "79830d2298de33b27ed2337ed71838692612890c5e759d8ea04e3f62ded40ef4",
+    "effects/nature/grass-springback.ts": "caa3f78caa93e90184097bdb0aed6a77abfe6d2e506a303b634b5a469242f37f",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 8,

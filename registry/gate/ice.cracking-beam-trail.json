@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/cracking-beam-trail.ts": "c237eccb950441bb256c42500b7413dadc1ae039d6d62da2ad7dae1b89692bd9"
+    "effects/ice/cracking-beam-trail.ts": "fe5cfd46e68548a680fdf40643b059a0148a606529767a5d870beaf094e46702"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 10,

@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/surface-sweep.ts": "dd97e9c1133759b4b41cd6737afd7aa957b639c2de4698e8547eafc5abe233f8",
+    "effects/light/surface-sweep.ts": "9ef5ceb3234e69b984267d86449c1c6530637a9cffe3b640b4652f11e7a778c3",
     "shapes/surface-sweep.ts": "a96219af5696209053194be476e612c3bd30cc660a4d41364b2a12d0889decb4"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/leaf-fog-reveal.ts": "2e354def2af341f3e29ddf767858ab9bb231d65ee1707aa6ff88ef4829ac4d99",
+    "effects/nature/leaf-fog-reveal.ts": "339396cdc38ec10c39aac09d3bdd2589a8c7dcbcfeb2e5db207fcb1a20d05e00",
     "shapes/leaf-fog-reveal.ts": "4fd22df764354cfaa485147a11085f168a2655a537c4cd73f158d0280e914cf7"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 18,

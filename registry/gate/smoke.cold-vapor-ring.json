@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/smoke/cold-vapor-ring.ts": "e8f4d25d0bbbef6b3b6a3b515841ccf894fb8ca8f7c155182ecf6fe4c66b987c",
+    "effects/smoke/cold-vapor-ring.ts": "8569667559400f5f9531a562dff5b019a9e7ea02d076d38eeb5439e18d23d8b1",
     "shapes/cold-vapor-bank.ts": "a65028bec094cecc5a603a7671d88819b96d6fbe9caff9f0e2f182de7e11907b"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 36,

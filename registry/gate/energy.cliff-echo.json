@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/energy/cliff-echo.ts": "a41c7ccf72276f728f5b74bc592a8244a7897cfabc2b970d56feef5e601cf4b7"
+    "effects/energy/cliff-echo.ts": "782e56dff452b346728eea2a8ad6bcdc931c392f36c6a809db553d9e73d8bdf5"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 12,

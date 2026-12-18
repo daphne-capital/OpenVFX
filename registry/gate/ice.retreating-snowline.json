@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/retreating-snowline.ts": "465b94564525d88ced51011d99e2362ce1eb7f9def426ceec51cd034133b43f8",
+    "effects/ice/retreating-snowline.ts": "750dd5afec6966fc82b88a9d229d663ff7cb2429cc4f0f43ffcbd048bce3270e",
     "shapes/snow-slope.ts": "7083718254872cb8a3985d18b60e22d6b490a4fb0640e8446b3d701e96c48a6b"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

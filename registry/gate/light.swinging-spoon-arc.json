@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/swinging-spoon-arc.ts": "eef1ed761cb5ca8f6a75501dd57a01b5192ab6d6b4f2086ed98a3987f05875d6",
+    "effects/light/swinging-spoon-arc.ts": "02b46a005511189b8072208af5f1182b117c79a81c51b43b4449feea7c3a4bfb",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/swinging-spoon-arc.ts": "f78d80d88fae668206a3486b88f2e18b9dd019180f9c8efa7bb88dc860c24f36"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/sunken-bronze-bell.ts": "4d09fa3e2351a79ee954da11ff5d78475a08268e471d683091c9e5a10386afbd",
+    "effects/ambient/sunken-bronze-bell.ts": "36b2a61921b53b7f61384848c7d19bb3497ebaf1980a4789469b24dbf9f29f71",
     "shapes/sunken-bronze-bell.ts": "658b57d570cf3ab355ce2d970eb05bd82d0ac62844380422967d835d5bdf76e1"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 24,

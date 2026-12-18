@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/sand-ribbons.ts": "304d515dc97ab5b511398fc4041480e836811d65a5f77f251b682841d6415c85",
+    "effects/water/sand-ribbons.ts": "4b428290b8015c74474f66dc3219c9cac6b000a3fa906dd2fa83632cf808b2f1",
     "shapes/silt-spiral.ts": "5c0489c18364d793385a64edf36dee188015729ef41a32907f36d5f8f38442cd"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 53,

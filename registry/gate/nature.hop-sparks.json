@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/hop-sparks.ts": "02af9d30c9af71a98e7a9cff95e50406d8c5fa4ccd21dd1149c454cf763ccd10",
+    "effects/nature/hop-sparks.ts": "5c7a669c528a635d3b84605cbb51c4c3a5834388a71be5cd7ffb34f5d5420d22",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/hop-sparks.ts": "6fc5f7656ed9e54b4ed262a90f1bea8d1d0bdeb5ab5d7ce47baaeed4ebe4dd61"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 28,

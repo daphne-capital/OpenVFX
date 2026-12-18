@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/wind/hedge-ripple.ts": "bdd3216496e6aff8708045cde0899e4a5ea67afd4ee37ac7681ce75719bd0cf4",
+    "effects/wind/hedge-ripple.ts": "12110c68e3ad85b747a20db1f11d2cede3113d9e91573e89d15638abeb1020d2",
     "shapes/hedge-sprigs.ts": "2ced04cfa712e978d2ba2bb9120d62ffcda5415049d876cfbcb3d0b1f67a8bbf"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 9,

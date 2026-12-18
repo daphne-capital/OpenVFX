@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/pulsing-heartwood.ts": "2e491170f53564cb24406c084298a042854e53e29c05187b3abfbb1a051802a7",
+    "effects/light/pulsing-heartwood.ts": "ee96989330044f5e02c5a820f6b1e7f5554f7e58a9e771188e49120eccb8588c",
     "shapes/heartwood.ts": "08de74f9498ef20ab892042a94ede434bc86d6d7917647e092456ca7cbed2e58"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "has-event"
   ],

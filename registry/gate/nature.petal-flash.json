@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/petal-flash.ts": "9cc5396ec5cf72634b8bc44b6349c7f15c052406e4c4a8028a778e206d83b533",
+    "effects/nature/petal-flash.ts": "7615fe801b0edb3fbb31581fc1bd523c4cee84de9bd61f716d831db9eb8fd9ed",
     "shapes/petal-flash.ts": "ceecf55e83c17ae1f0a371de6b63248354d9b19b00b3927391309fed9c05710c"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 16,

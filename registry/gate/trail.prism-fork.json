@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/trail/prism-fork.ts": "3a90cb135d1dd5dd4cddd53ffadd8ff6cf4609115bdd7c718dbbbefd6c8f7059"
+    "effects/trail/prism-fork.ts": "aa5a2563f5a8ca6edf4ead7fbad2736cecb03ddd0fe80058a9ffc0e57f31467c"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 9,

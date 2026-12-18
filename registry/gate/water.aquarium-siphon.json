@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/aquarium-siphon.ts": "42c9986f42dff0ea75c78ff2b7c3f7e673f1df95f4ba8328d540f7db44dd194b",
+    "effects/water/aquarium-siphon.ts": "fe88712d8ba4a35bfca8a0d42bc08b2540bf8fe386fa35c4305faa8bac78a28c",
     "shapes/aquarium-siphon.ts": "2a628aba2f21a5e9550b83e47d50ad5ef1c760df61ec40e9695ce664c7788e2f"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "events-fit"
   ],

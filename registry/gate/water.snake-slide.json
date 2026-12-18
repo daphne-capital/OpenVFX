@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/snake-slide.ts": "069fcc2afa84dfa30e85cfd4baae14e0ed4ee5daa2721683f0549d0a7b03fc00",
+    "effects/water/snake-slide.ts": "1fe8b37ef08b5dcb1b772753cd3a90cc4b71fd08eae4fd641283e243ccf1f74b",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/diving-snake.ts": "8293e36bea5b2aa122abb9fd7eff4ea76973aca4121243a8e2a9dfcc9858e8dd"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 12,

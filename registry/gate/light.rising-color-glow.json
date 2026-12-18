@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/rising-color-glow.ts": "b5476c266076d72472bbcf894341502b4556710b61e968644d0e6292a4bf9704"
+    "effects/light/rising-color-glow.ts": "29d7ea189805a33d276f281c979d90185aa5a81a4d1a63ec52c02fbd5c86443d"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 20,

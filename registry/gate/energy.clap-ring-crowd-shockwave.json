@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/energy/clap-ring-crowd-shockwave.ts": "4e36b0d1352a814c467350b212091831a43e8fbdf1bf3be1fee19edd8ffd5969",
+    "effects/energy/clap-ring-crowd-shockwave.ts": "3cc5254a38d7b1c1ed45f17915b443dbcd00abba3ae1eeb731a1144c1f083893",
     "shapes/energy-clap-ring-crowd-shockwave.ts": "1d0c7946affa29da4f29472533896aa8782138b0ecdd5f81c96e3908be5fb203"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 40,
@@ -53,7 +53,7 @@
       "stageSnap": 2.02
     },
     "closest": {
-      "id": "energy.sparring-mat-footfall-rings",
+      "id": "smoke.cold-vapor-ring",
       "similarity": 0.844
     }
   },

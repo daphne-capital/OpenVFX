@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/trail/contrail-frame.ts": "e55aebd13c452f6c0ac60b3371b5a317dd6d13233e6a16032373c291809165f4"
+    "effects/trail/contrail-frame.ts": "b899ba854a76f72c0b98fb205d7cb049f711f16b6aef542f08b044dca50a47a4"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

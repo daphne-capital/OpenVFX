@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/warm-palm-glow.ts": "2f521551f01afc1c4f8001f5f935170a0002332b33b853b551d46a6336763cd3",
+    "effects/light/warm-palm-glow.ts": "7662b81494e607dd1b3b5e5b0f44d9d9886bf4b7326dd5fb897d113ece89dcb9",
     "shapes/warm-palm-glow.ts": "d50d5455c8bfceb1872c53d653dcc84e96de6f7059054d32fdfc97b94e5a6429"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

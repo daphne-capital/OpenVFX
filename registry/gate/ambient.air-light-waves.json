@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/air-light-waves.ts": "dd38d92dde363f0abc7f1c82d7e1a0a499bb3b15ad865c6b783023633b119af4",
+    "effects/ambient/air-light-waves.ts": "71913c828681d5682775b6798976aee5ab4d63f049340728e844b5ca43cf1590",
     "shapes/air-light-waves.ts": "19f175a16c1c51854e67a820c6baca739c8b9e98748f032266a83ecebbdcb484"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "has-event"
   ],

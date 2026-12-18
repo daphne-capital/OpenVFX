@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/hedge-fireflies.ts": "50d6b10cacbb6810ba581c43c0a423a4f68973fa0dbe24eaf4ad42cb24de81ba",
+    "effects/ambient/hedge-fireflies.ts": "bea9d625c5aee7d6b9a895253d94e0334481147d7776b35086849cd519f6f724",
     "shapes/hedge-fireflies.ts": "fde644462118a5bff326c1410b713aa5730d6d28d740ded38f691932d81892cb"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

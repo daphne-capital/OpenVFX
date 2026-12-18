@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/tech/spinning-drum.ts": "02b7bfe3386845358af7cd4531c1c7d3818fb3725323dc9d83e7fd6f3284a75e",
+    "effects/tech/spinning-drum.ts": "b987ef8e4fada0a4443b5a2cbb8251f88447f27847ef3dd02a581f49c8bed47c",
     "shapes/spinning-drum.ts": "cf0ec3d5cfbfbb46c05c53ec9d16421c433ce763626cc354d71f9252e70cb0d7"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 6,

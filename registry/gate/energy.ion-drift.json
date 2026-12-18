@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/energy/ion-drift.ts": "4cc26daed7a7fd4d0ee5ed7320fe768d934ede1d23661974fb217b6ac6b271e2"
+    "effects/energy/ion-drift.ts": "5e16bf120eea953020bf0f0811e75c3f0f3768096e3559b2151109f0ecf364d1"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

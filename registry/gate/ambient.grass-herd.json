@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/grass-herd.ts": "ff5d1dd82b60a5750d4ea74ddb3178c7f0d5baf13bda2452ad65e9105bf0f722",
+    "effects/ambient/grass-herd.ts": "c1e423fabd0f78bab45ecef227cfcbf70f65d74d3813562a869f87a47c7ecefc",
     "shapes/grass-herd.ts": "7fc6171d0d457cbd4419268944ba33037c53d370fc6ee3b4d1681d682ce7fc4f"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 7,

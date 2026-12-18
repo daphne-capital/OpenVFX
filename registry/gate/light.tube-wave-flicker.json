@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/tube-wave-flicker.ts": "df52f86636f4e11b19f09efe36b8b1e33e44f9a6e7f6dba80a0e1a0d2ed53ec8",
+    "effects/light/tube-wave-flicker.ts": "877f7a9364b7a3111ec80eadeee1d9c23523d569c5088c7843fb4468054bfa26",
     "shapes/tube-wave-flicker.ts": "220c6638d2c6ce628278951d2f78c00cf66bdf7549139d165f1e5c0e4a721970"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

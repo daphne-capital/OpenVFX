@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/fabric-static.ts": "b9ec0810e38e99bb257f2c33e940111f06991952081b38c85402171556046999",
+    "effects/ambient/fabric-static.ts": "6343aacb5ee331e9438ab8d344fe966da91bbb4ada52b672523ebc06602cdcf6",
     "shapes/fabric-static.ts": "4d263630af5c8fd2fd4223a87dd7099b5e9154a74726dbb965644d84db58045d"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 30,

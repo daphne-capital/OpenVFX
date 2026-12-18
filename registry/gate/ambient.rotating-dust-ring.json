@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/rotating-dust-ring.ts": "0da9e31a36960446d3f62fd95da4a44473813218956f19f77fb29e8278041ea9",
+    "effects/ambient/rotating-dust-ring.ts": "f7f1f88be7021e8521b440b766421fc734605b84f54dd4f7f6942dd6f4947baf",
     "shapes/dust-orbit.ts": "07716c2a4c3c1ba274e5626422a0c9d44c49f1413ca743f2899c386df0a70e4c"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "has-event"
   ],

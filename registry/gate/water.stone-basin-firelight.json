@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/stone-basin-firelight.ts": "da101141cbeeceb7802c537a76c635301053af515d864ea0c21397115db211f6",
+    "effects/water/stone-basin-firelight.ts": "ab039117265f570335cb3ca1a79c87d62c03fbececfe57c56e73a63709428976",
     "shapes/stone-basin-firelight.ts": "6b2d1ec213f8ed2d51a6a9f4952c02e0a519bbfd6761f2ca51277f9201aa16e6"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

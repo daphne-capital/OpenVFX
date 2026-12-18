@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/shadow/stretching-arc.ts": "cd1718d74f16560ea15d3531ae0d6011d590cdd9a3067d726eda412f7c093f96",
+    "effects/shadow/stretching-arc.ts": "54a0f0abf0dc698a1c6726884bc6ccd139bd24e831faaf485067c84a86642140",
     "shapes/stretching-arc.ts": "e5487ff104667235de67e67c1eb15041710c522bd868466305bc14a4740c604a"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

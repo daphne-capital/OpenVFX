@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/shard-panel-ricochet.ts": "b21d70eeadfe93c7ef207fa727924bcad4ac68cc777e595c3abb7b6eba88e73d",
+    "effects/light/shard-panel-ricochet.ts": "34b999a813d778931c4571558898876b6a40138ffcac603a493bd8e92bfa8795",
     "shapes/shard-panel-ricochet.ts": "aea5148ee4ca8a473eb98bb4e017cc57b4d53843f31151bdd82aba7eb0e14b66"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 7,

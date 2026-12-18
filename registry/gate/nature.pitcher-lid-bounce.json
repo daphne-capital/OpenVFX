@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/pitcher-lid-bounce.ts": "bcf9738b771f6fde369db5fe44718efa3cac62268147de627d5d6f7e3b09f0d1",
+    "effects/nature/pitcher-lid-bounce.ts": "94de0a41dde2399f1937e9555c7526e7efc8cbca6d8669f50546d4b7805911f9",
     "shapes/pitcher-lid-bounce.ts": "6af666b8a19b06d1cfab13230b3101aeaaf1c6503eb20e8e19c7868769b12007"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 10,

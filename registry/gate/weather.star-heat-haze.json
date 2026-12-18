@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/weather/star-heat-haze.ts": "9870c7162cafeb049ae07ea59e2cd24fc190891d6c11015ca522dea25088809e",
+    "effects/weather/star-heat-haze.ts": "befca3df289326f7b655604ddf28311cbb618111e913bc597075b1b8313f081a",
     "shapes/star-heat-haze.ts": "2d3863d2d4739876dba168ab3c2b306224d0fe1ecc8b745cf36ef6bc0fd190cc"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

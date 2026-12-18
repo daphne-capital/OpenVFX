@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/reef-sunrise.ts": "1c28bb4755d4203279c2543250c7c9d1f486ca155c789b06bfa9e13ef7d3d415",
+    "effects/light/reef-sunrise.ts": "5912b3dca020cc06f476a5f0c6b76a26680a445ca98c40ee385d41bc1519596b",
     "shapes/reef-sunrise.ts": "62613e26626a3018bd60a09ec7178be5872aa2770c50ab6e2285b4b7ef77251f"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,

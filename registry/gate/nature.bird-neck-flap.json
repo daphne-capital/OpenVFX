@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/bird-neck-flap.ts": "163e1edc8589d442ea7ac05dce58b24f7d43f75c9802d737195344b6bcc47717",
+    "effects/nature/bird-neck-flap.ts": "82c590060aa75ffbb7f100f6e0a6a88b53928fd32e38b1c889d6e15a39264f51",
     "shapes/bird-neck-flap.ts": "4fb56832c7d4b11aaa5a1c24e8069fdb2f5298c708eea1b345361dca47d29fbe"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "events-fit"
   ],
