@@ -369,7 +369,7 @@ describe('shader warm-up (docs/WARM-UP.md)', () => {
   });
 
   test('three: warm and play just the warp or just its fallback, never both', async () => {
-    const wave = probe('screen.wave', (fx) => fx.post(ripple, {
+    const wave = probe('aura.wave', (fx) => fx.post(ripple, {
       name: 'bend', anchored: true, fallback: { shape: ring, spec: { size: 1, color: 'primary' } },
     }));
     const texture = new THREE.Texture();
