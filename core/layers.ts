@@ -1,5 +1,6 @@
 // Turns the layer specs an effect declares into small draw functions. Everything here is a pure function of the
 // run's age and seed, which is what makes effects seekable, testable and bakeable.
+import { sheetOf, sheetTime } from './flipbook.ts';
 import { ParticleSlots, spriteSchedule } from './budget.ts';
 import { at, clamp01, fall, lerp, pick, TAU } from './curve.ts';
 import type { Place, ShapeItem, TextItem } from './frame.ts';
@@ -211,7 +212,8 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
   // One of the game's own pictures in place of the mark, when it gave one (Styling.shapes, PartStyle.sprite). It turns
   // the way the mark it replaces turns.
   const pic = pictureOf(spec.sprite, look);
-  const picMark = pic ? pictureMark(pic) : null;
+  const sheet = sheetOf(pic, look);
+  const picMark = pic ? pictureMark(pic, sheet) : null;
   const shapeName = markShape(spec.sprite, look);
   const shape = picMark ? picMark.shape : (SPRITE_SHAPES.get(shapeName) ?? 0);
   const isGlow = !pic && shapeName === 'glow';
@@ -267,7 +269,7 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
       const frame = run.frame;
       const upright = pic?.upright === true ? uprightRot(pl, run.view) : null;
       const texBefore = frame.tex;
-      if (pic) frame.tex = pic;
+      if (pic) frame.tex = sheet ?? pic;
       const finite = period !== Infinity;
       const until = frame.markCount + particles.limit;
       for (let rank = 0; rank < particles.candidates && frame.markCount < until; rank++) {
@@ -419,7 +421,7 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
         }
         // A picture keeps its own proportions: the stretch of the mark it stands in for is not laid on it.
         frame.mark(pl, p.x, p.y, p.z, sized, pic ? picAspect : p.aspect, upright ?? p.rot, shape, p.rgb[0], p.rgb[1], p.rgb[2],
-          alpha * endO, soft, param, p.glow, outline, pr[2], u, wx, wy, wz);
+          alpha * endO, sheet ? sheetTime(sheet, age, u, pr[2]) : soft, param, p.glow, outline, pr[2], u, wx, wy, wz);
       }
       if (pic) frame.tex = texBefore;
     },
@@ -592,7 +594,8 @@ function shapeLayer(shape: ShapeDef, spec: ShapeSpec, def: EffectDef, look: Look
   // The game's own mark or picture in place of this part (PartStyle.sprite): drawn where the shape is, as large as
   // the shape's box and turned the same way, in the shape's first colour. A picture keeps its own proportions.
   const pic = typeof look.mark === 'object' ? look.mark : null;
-  const stand = pic ? pictureMark(pic) : typeof look.mark === 'string' ? { shape: SPRITE_SHAPES.get(look.mark) ?? 0, param: 0.35, aspect: 1 } : null;
+  const sheet = sheetOf(pic, look);
+  const stand = pic ? pictureMark(pic, sheet) : typeof look.mark === 'string' ? { shape: SPRITE_SHAPES.get(look.mark) ?? 0, param: 0.35, aspect: 1 } : null;
   const soft = look.mark === 'glow';
   const standAdd = pic ? addOf(look, 0) : add;
   const particles = stand ? new ParticleSlots(1, clock.at + m.delay, clock.stop) : undefined;
@@ -619,10 +622,10 @@ function shapeLayer(shape: ShapeDef, spec: ShapeSpec, def: EffectDef, look: Look
         const c0 = look.rgb[spec.color ?? 'primary'];
         const frame = run.frame;
         const texBefore = frame.tex;
-        if (pic) frame.tex = pic;
+        if (pic) frame.tex = sheet ?? pic;
         frame.mark(pl, pos[0], pos[1], 0, pic ? Math.min(h, w / stand.aspect) : h, pic ? stand.aspect : w / h,
           pic?.upright === true ? uprightRot(pl, run.view) : at(spec.rot, u, 0), stand.shape, c0[0], c0[1], c0[2], a * END.o,
-          soft ? 1 : look.edge, stand.param, standAdd, !pic && !soft && look.outline > 0 && standAdd < 0.5 ? look.outline : 0, 0.5, u);
+          sheet ? sheetTime(sheet, u * clock.dur, u, hash01(run.seed, index)) : soft ? 1 : look.edge, stand.param, standAdd, !pic && !soft && look.outline > 0 && standAdd < 0.5 ? look.outline : 0, 0.5, u);
         if (pic) frame.tex = texBefore;
         return;
       }
@@ -890,7 +893,7 @@ export class Builder implements Fx {
     this.uses.push({ kind: 'sim', name: spec.name, at: spec.at ?? 0, when: 'start' });
     this.paints = null;
     const part = this.part(spec.name);
-    this.layers.push(part ? dressed(simLayer(spec, part.look, this.layers.length, this.density * part.mods.density, this.grains(part.mods)), part.look) : OFF);
+    this.layers.push(part ? dressed(simLayer(spec, part.look, this.layers.length, this.density * part.mods.density, this.grains(part.mods), this.duration), part.look) : OFF);
   }
 
   feel(spec: FeelSpec): void {
