@@ -148,6 +148,7 @@
     "src": "ad5b503f19e7c10a23f9fbc0fcb2c0024873a06723e94653fe27dd0997598a7e"
   },
   "learned": [
-    "receding mirrored frame copies"
+    "receding mirrored frame copies",
+    "tunnel lights smear vanishing point"
   ]
 }

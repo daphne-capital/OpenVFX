@@ -136,5 +136,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:32.861Z",
     "src": "5af0ce178d8ff921f6417f0d8aaebbcee065c1a1a40f57eb04ffa0a5fb5fb6cc"
-  }
+  },
+  "learned": [
+    "flickering light band on floor"
+  ]
 }

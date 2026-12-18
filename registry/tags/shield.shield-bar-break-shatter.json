@@ -132,5 +132,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:30.051Z",
     "src": "bb7070deaa39a00dbf770658549575e7bdeafc982463a54a4189c2f5a31dc120"
-  }
+  },
+  "learned": [
+    "splitting gauge into blocks"
+  ]
 }

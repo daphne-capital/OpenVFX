@@ -167,5 +167,8 @@
     "by": "look:gemini-4-neon-high",
     "at": "2026-12-16T21:38:30.351Z",
     "src": "ae9253a9fd327d9def4388d81acd4d1b0d897b7c44e2304c519e6d3775b3f2fb"
-  }
+  },
+  "learned": [
+    "crates sliding down ramp"
+  ]
 }

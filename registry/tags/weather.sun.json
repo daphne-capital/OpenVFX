@@ -133,6 +133,7 @@
     "src": "622392a518aa22f4b50aee3d38202ee95340e22c578877c9a80575f5d972ece2"
   },
   "learned": [
-    "time of day"
+    "time of day",
+    "sun"
   ]
 }

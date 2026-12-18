@@ -110,5 +110,8 @@
     "by": "look:gpt-6.3-astra",
     "at": "2026-12-18T03:57:12.691Z",
     "src": "229a8aeb7b581495c2e7558aa93f13e03c73e6c9bef7a2a29ca197954bb0b786"
-  }
+  },
+  "learned": [
+    "trailing row bending at turns"
+  ]
 }

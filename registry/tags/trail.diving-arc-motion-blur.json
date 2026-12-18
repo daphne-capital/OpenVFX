@@ -86,5 +86,8 @@
     "by": "look:gpt-6",
     "at": "2026-12-17T05:19:26.618Z",
     "src": "7b30d65656b282b49f6c14a21b7845f5357370fc6e2f8d021ce29a812271023b"
-  }
+  },
+  "learned": [
+    "wagging motion blur stop"
+  ]
 }

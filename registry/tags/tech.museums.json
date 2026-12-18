@@ -180,6 +180,7 @@
     "src": "92c410ae80d96c4dba7b7475c4a9ce58c8e5d0a1c372afdfb3f9b26f5c8c2cfe"
   },
   "learned": [
-    "moving highlight along pane edge"
+    "moving highlight along pane edge",
+    "window corner light spots"
   ]
 }

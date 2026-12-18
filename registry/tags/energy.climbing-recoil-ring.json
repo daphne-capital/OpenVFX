@@ -103,6 +103,7 @@
     "src": "7f3a1764bc4231f636363ff56485c86fd98e137ebf4c5068dec0121c7a78fcd5"
   },
   "learned": [
-    "light ring shrinking and fading"
+    "light ring shrinking and fading",
+    "shrinking light ring on curtain"
   ]
 }

@@ -144,5 +144,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:31.930Z",
     "src": "7e1becc081b255242234c3dffac18407f29c7614d754dc8a5bef1d0d5c4accb8"
-  }
+  },
+  "learned": [
+    "wave traveling through mesh"
+  ]
 }
