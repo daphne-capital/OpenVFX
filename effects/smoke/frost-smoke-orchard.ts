@@ -360,6 +360,23 @@ export default defineEffect({
         smokePlume: { colors: ['#968d84', '#615e60'], size: 1.8 },
       },
     },
+    dawnPulse: {
+      about: 'A peach dawn glow pulses through a rising plume of icy blue mist.',
+      colors: ['#bcefff', '#6cb8ee', '#ff8d71', '#ffe4ab'],
+      speed: 1.12,
+      glow: 1.2,
+      params: {
+        plumeHeight: 1.95, windLean: 0.32, smokePuffs: 42, glowWarmth: 1.75,
+        kindleSpeed: 1.4, frostRadius: 1.25, potSize: 0.4, emberCount: 12,
+      },
+      parts: {
+        frostGround: { off: true },
+        smudgePot: { off: true },
+        kindlingEmbers: { colors: ['#bdeaff', '#e6fbff'], size: 0.65 },
+        smokeRibbon: { size: 1.7 },
+        smokePlume: { colors: ['#ff956d', '#ffce9c'], size: 2 },
+      },
+    },
     blossomNight: {
       about: 'Slow dreamlike spring orchard glow with rose-gold warmth, large kettle pot and petals.',
       speed: 0.78,

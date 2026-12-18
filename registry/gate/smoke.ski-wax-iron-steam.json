@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/smoke/ski-wax-iron-steam.ts": "ee1363ad7028dc2d846e2d7a34d2452ebb4790ec7ef2939fb52dc3d045e566d2",
+    "effects/smoke/ski-wax-iron-steam.ts": "fe7b634f876f0476e2f7902c1b4da8361d2683325ba29bb1eb67f0c31889627f",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/smoke-ski-wax-iron-steam.ts": "9f94efbc320880508e3cbd565468b20eff672bc7572566673075b6936cf36b40"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 34,
@@ -43,6 +43,7 @@
       "warmBenchHalo",
       "snuffedWick",
       "goldenPlume",
+      "warmBenchSheen",
       "coldBlueIronFog"
     ],
     "variantReach": {
@@ -54,6 +55,7 @@
       "warmBenchHalo": 2.761,
       "snuffedWick": 1.875,
       "goldenPlume": 2.113,
+      "warmBenchSheen": 2.892,
       "coldBlueIronFog": 2.099
     },
     "closest": {

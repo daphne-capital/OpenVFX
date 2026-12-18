@@ -108,6 +108,25 @@ export default defineEffect({
       colors: ['#ffd27d', '#7c4c2b', '#fff0b3'],
       params: { humPitch: 1, cloakWidth: 1.28, domeHeight: 1.24, rippleCount: 6, rimWeight: 1.5 },
     },
+    bellAirShimmer: {
+      about: 'A soft ring of pale gold shimmers outward from a ringing bell and fades into the air.',
+      colors: ['#efcd90', '#997451', '#ffe9bb'],
+      speed: 0.8,
+      intensity: 0.75,
+      glow: 0.48,
+      params: {
+        humPitch: 4, cloakWidth: 0.97, domeHeight: 1.05, rippleCount: 2,
+        tremor: 0.55, rimWeight: 0.72, dust: 0, chimes: 7,
+      },
+      parts: {
+        groundRim: { off: true },
+        string: { off: true },
+        dome: { size: 0.35 },
+        ripples: { size: 1.8, colors: ['#ffdda0', '#eed9bf', '#fff2cd'] },
+        chimes: { size: 0.56, colors: ['#ebc98d', '#c1b79b', '#fff3cf'] },
+        light: { off: true },
+      },
+    },
     crystalHarmonic: {
       about: 'High-pitched crystalline overtone shell with fine rapid interference ripples and bright chimes.',
       colors: ['#7cf0ff', '#4b3bb8', '#f2a6ff'],

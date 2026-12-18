@@ -429,6 +429,8 @@ export default defineEffect({
   id: 'summon.hydra-head-regrow',
   title: 'Hydra Head Regrow',
   category: 'summon',
+  kind: 'growth',
+  objects: ['loam', 'reeds'],
   source: 'hydra-head-regrow/lerna-marsh-glow-loam',
   use: 'Dark wet fen loam glows from below with pulsing roots, spreading a slow ring of light that brightens standing reeds while luminous hydra regrowth buds rise and breathe until stopped. Play it on the ground beneath the target.',
   find: {
@@ -524,6 +526,22 @@ export default defineEffect({
       speed: 1.35,
       params: { poolRadius: 0.9, budCount: 1, reedCount: 4, mudShine: 1.3, loamGlow: 1.2 },
       parts: { sparks: { off: true } },
+    },
+    reedMist: {
+      about: 'Mint light from swaying reeds scatters through a low haze drifting up from shallow water.',
+      colors: ['#69dfb8', '#245c68', '#c9ffae'],
+      speed: 0.58,
+      glow: 1.05,
+      density: 1.85,
+      params: { reedCount: 12, poolRadius: 1.26, shootHeight: 2.4, sway: 0.32, loamGlow: 0.55, motes: 40 },
+      parts: {
+        buds: { off: true },
+        sparks: { off: true },
+        loam: { off: true },
+        ripples: { colors: ['#245359', '#488c7f'] },
+        reeds: { size: 1.5 },
+        motes: { size: 7.5, colors: ['#122928', '#10252b', '#162f2c'] },
+      },
     },
     bareShoots: {
       about: 'Crimson-coral hydra buds rising directly from the glowing root pool with the surrounding reeds switched off.',

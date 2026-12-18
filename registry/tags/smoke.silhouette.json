@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.silhouette",
   "src": {
-    "effects/smoke/silhouette.ts": "4623af82330254bd04ee3c7ef6b212e635064b44fc2e83a4c1ccb0c701ca2289"
+    "effects/smoke/silhouette.ts": "409c611429884793af3bbbf86fdfea4458e5f63b6c54b2c6e098a1c5fbba8059"
   },
   "kind": "vapour",
   "kind2": null,
@@ -126,6 +126,17 @@
         ],
         "l": [
           "divine spirit manifestation"
+        ]
+      },
+      "mistTwist": {
+        "e": [
+          "twisted smoke dissolving into mist",
+          "spiraling smoke fades into fog",
+          "coiling silver smoke"
+        ],
+        "c": [
+          "rising wisps of mist",
+          "smoke spiral"
         ]
       }
     },

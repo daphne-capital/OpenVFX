@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/smoke/iron-sponge-steam-hiss.ts": "200bab302e75c541ad400217ba7b222ca4e1c1f4dbd7902920b4861cfcd39195",
+    "effects/smoke/iron-sponge-steam-hiss.ts": "fc9866e69cdaf06e4c26c2d557ed24785e569373dd703fdef886f430db155983",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/smoke-iron-sponge-steam-hiss.ts": "70d359c4b23b539d431c0c13ae1d9cbceb682fe9ed8ab62a2b1ed52a02ad8ee6",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 35,
@@ -43,6 +43,7 @@
       "quenchBlast",
       "rosinFume",
       "waterSparkHiss",
+      "beadSizzle",
       "quickWipe"
     ],
     "variantReach": {
@@ -50,6 +51,7 @@
       "quenchBlast": 2.751,
       "rosinFume": 1.639,
       "waterSparkHiss": 2.308,
+      "beadSizzle": 1.338,
       "quickWipe": 1.685
     },
     "closest": {

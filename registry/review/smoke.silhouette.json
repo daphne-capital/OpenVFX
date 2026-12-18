@@ -1,15 +1,15 @@
 {
   "id": "smoke.silhouette",
-  "author": "build3-9",
+  "author": "astra-build-3861",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/smoke/silhouette.ts": "4623af82330254bd04ee3c7ef6b212e635064b44fc2e83a4c1ccb0c701ca2289",
+    "effects/smoke/silhouette.ts": "409c611429884793af3bbbf86fdfea4458e5f63b6c54b2c6e098a1c5fbba8059",
     "shapes/smoke-silhouette.ts": "e396fd636a0d1f02b108ad7ffcdebd643b5192f7e66352d06b9df64299a49964"
   },
-  "sheet": "e86fa4692df597d96ac3fe4e836146a90a2f94ab1c99a2cfd2e4d55f110db57c",
-  "at": "2026-12-16T23:57:54.602Z",
+  "sheet": "12c7c9c38156c391bdc13a74f9e62cf926a131dcd5298bb229c9083198df05e9",
+  "at": "2026-12-18T08:25:26.370Z",
   "history": []
 }

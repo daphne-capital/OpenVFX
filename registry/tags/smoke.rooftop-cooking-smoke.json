@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.rooftop-cooking-smoke",
   "src": {
-    "effects/smoke/rooftop-cooking-smoke.ts": "cf51299444d2208877e8b7bf58861cd771494b73d60f7745884fda0e7b0d7253"
+    "effects/smoke/rooftop-cooking-smoke.ts": "4c45c47cc4a903bb1b6139e6c06e0d15e0b569ed2219db1d13de5accc8d6db81"
   },
   "kind": "vapour",
   "kind2": null,
@@ -119,6 +119,17 @@
           "two slow thin wisps",
           "calm night roof flue",
           "gentle low embers"
+        ]
+      },
+      "incenseWisps": {
+        "e": [
+          "fading thin incense smoke wisps",
+          "curling incense smoke",
+          "incense smoke tendrils"
+        ],
+        "c": [
+          "rising smoke wisps",
+          "thin smoke trails"
         ]
       }
     },

@@ -1,14 +1,14 @@
 {
   "id": "smoke.spice-powder-swirl",
-  "author": "astra-build-1362",
+  "author": "astra-build-3847",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/smoke/spice-powder-swirl.ts": "4f7df678c1bdbf8a452683e3d2b698cc064e19368b9373181f3d00d6cdc227d1"
+    "effects/smoke/spice-powder-swirl.ts": "2e5cd0aa066a63e8f96d0c51841df364309861e8284eda854c3c61ac26d423a8"
   },
   "sheet": "a88b176a59895364e685bc46bb6dc1cd4253ac929d54b63282e421463dfe91a6",
-  "at": "2026-12-17T15:00:23.285Z",
+  "at": "2026-12-18T08:17:57.975Z",
   "history": []
 }

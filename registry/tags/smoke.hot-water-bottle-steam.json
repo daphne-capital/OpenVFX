@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.hot-water-bottle-steam",
   "src": {
-    "effects/smoke/hot-water-bottle-steam.ts": "c6f13fc1ba367ea7a6f7fc70d193a846c7aeabe23c600e6693b2ce30ffe645d4"
+    "effects/smoke/hot-water-bottle-steam.ts": "3f1097f17d0c306d2c1e8b2627556bf98d8c14baf43fe78536702933556ea557"
   },
   "kind": "vapour",
   "kind2": null,
@@ -118,6 +118,18 @@
           "big radiant amber bottle",
           "fireside warm glow",
           "wide cozy heat aura"
+        ]
+      },
+      "steamBlanket": {
+        "e": [
+          "warm glowing steam blanket",
+          "low golden steam cloud",
+          "soft peach vapor layer"
+        ],
+        "c": [
+          "warm mist",
+          "glowing fog",
+          "low rolling steam"
         ]
       }
     },

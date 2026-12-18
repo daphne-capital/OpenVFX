@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.steam-rise",
   "src": {
-    "effects/smoke/steam-rise.ts": "8984d5c115ce8e148f24bafeaf6debb7149a7d423413d04c878e9809d512690a"
+    "effects/smoke/steam-rise.ts": "5a81f8507f03cd5eaba0828cda522173b1c63a009794a1e4b0d841aac65729d1"
   },
   "kind": "vapour",
   "kind2": null,
@@ -163,6 +163,19 @@
           "dawn mist over grass",
           "early morning ground fog",
           "pale mist lifting off ground"
+        ]
+      },
+      "exhaustionMist": {
+        "e": [
+          "warm exhaustion mist",
+          "tired breath vapor",
+          "panting after a run",
+          "warm breath puffs"
+        ],
+        "c": [
+          "out of breath",
+          "stamina depleted",
+          "heavy breathing"
         ]
       }
     },

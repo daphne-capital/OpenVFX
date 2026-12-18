@@ -234,6 +234,8 @@ export default defineEffect({
   id: 'smoke.solder-fume-ribbon',
   title: 'Solder Fume Ribbon',
   category: 'smoke',
+  kind: 'vapour',
+  objects: ['iron'],
   use: 'A soldering iron tip warms from dull metal to incandescent glow on its stand, sending up curling solder fume ribbons, buoyant smoke puffs and popping flux flecks before cooling back down.',
   find: {
     en: ['solder fume', 'soldering iron', 'smoke ribbon', 'rosin smoke', 'curling smoke', 'hot iron tip', 'flux wisp', 'workbench'],
@@ -316,6 +318,20 @@ export default defineEffect({
       colors: ['#16a34a', '#1e293b', '#f59e0b'],
       speed: 1.22,
       params: { heatSpeed: 1.9, fumeWidth: 0.44, fumeCurl: 0.92, puffCount: 20, emberCount: 20 },
+    },
+    twistingBlackSmoke: {
+      about: 'A narrow streak of black smoke twists upward and unravels into wisps of charcoal grey.',
+      colors: ['#08090b', '#55575b', '#292c31'],
+      glow: 0,
+      speed: 0.84,
+      params: { ironSize: 0.75, fumeHeight: 2.5, fumeCurl: 0.48, fumeWidth: 0.34, puffCount: 18, emberCount: 0 },
+      parts: {
+        iron: { off: true },
+        tipGlow: { off: true },
+        light: { off: true },
+        fumes: { colors: ['#303237'] },
+        puffs: { size: 1.85 },
+      },
     },
     rosinPlume: {
       about: 'A bold magenta-and-rose curling rosin plume with wide serpentine ribbons, dense drifting puffs and the thermal halo switched off.',

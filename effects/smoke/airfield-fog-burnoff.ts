@@ -395,6 +395,22 @@ export default defineEffect({
         mistWisps: { size: 5 },
       },
     },
+    grassMist: {
+      about: 'A thin veil of pale green mist lifts slowly from the grass in soft wisps.',
+      colors: ['#b9d9bf', '#8da88b', '#dce8ca'],
+      speed: 0.4,
+      intensity: 1.3,
+      glow: 0,
+      opacity: 0.36,
+      params: { slabWidth: 2.32, slabDepth: 0.58, driftSpeed: 1.38, wispCount: 42, dewCount: 0 },
+      parts: {
+        tarmacSlab: { off: true },
+        apronLamps: { off: true },
+        mistBlanket: { off: true },
+        peelCurl: { off: true },
+        mistWisps: { size: 4.6 },
+      },
+    },
     riverMist: {
       about: 'A low pale morning mist bank rolling slowly off a wide river channel with rising vapor wisps and glistening water sparkles.',
       colors: ['#e6f7fa', '#4d9eb0', '#b8f0f8'],

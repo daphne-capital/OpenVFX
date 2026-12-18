@@ -341,6 +341,8 @@ export default defineEffect({
   id: 'summon.cockatrice-hatch-spark',
   title: 'Cockatrice Hatch Spark',
   category: 'summon',
+  kind: 'shimmer',
+  objects: ['heap', 'egg'],
   source: 'cockatrice-hatch-spark/cockatrice-dunghill-heat-shimmer',
   use: 'A mythic creature egg broods in a warm nest mound, sending up heat shimmer, curling steam and hatching sparks until stopped to crack open.',
   find: {
@@ -395,6 +397,16 @@ export default defineEffect({
       params: { heapWidth: 0.7, sparkLift: 0.75, steamRate: 6, sparkRate: 8, hatchBurst: 10 },
       speed: 1.25,
       volume: 0.7,
+    },
+    greenHeartbeat: {
+      about: 'An emerald egg gives a small double twitch as green light pulses through its shell like a heartbeat.',
+      colors: ['#079641', '#01271c', '#68ff79'],
+      speed: 2.2,
+      glow: 1.1,
+      params: { heatHaze: 0, steamRate: 0, sparkRate: 0, hatchBurst: 0, heapWidth: 1.6, heapGlow: 1.25, crackCount: 3, rocking: 0.8 },
+      parts: { heap: { off: true }, sparks: { off: true } },
+      volume: 0,
+      shake: 0,
     },
     colossus: {
       about: 'A giant smouldering brood mound with violent egg rocking, seven blazing cracks and soaring sparks.',

@@ -461,6 +461,18 @@ export default defineEffect({
         hemRipple: { size: 0.65 },
       },
     },
+    darkFabricWake: {
+      about: 'A narrow wake of charcoal silk ripples along the ground and fades when stopped.',
+      colors: ['#50546a', '#1e2030', '#858ba7'],
+      speed: 0.55,
+      glow: 0,
+      params: { width: 4.8, depth: 1.3, waveCount: 2.45, waveHeight: 1.65, waveSpeed: 2, sheen: 0.4, threads: 0 },
+      parts: {
+        floorShadow: { off: true },
+        hemRipple: { off: true },
+        waveCrests: { off: true },
+      },
+    },
     twoToneStreamer: {
       about: 'Ripples travel along a narrow blue silk streamer edged in gold.',
       colors: ['#176bec', '#153eae', '#ffcd32'],

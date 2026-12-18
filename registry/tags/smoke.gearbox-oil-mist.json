@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.gearbox-oil-mist",
   "src": {
-    "effects/smoke/gearbox-oil-mist.ts": "e6a646840415f43ce1820e8aa4d40d6b6cae14ceb3dd1badbab63c052304ac53"
+    "effects/smoke/gearbox-oil-mist.ts": "4825abf3209956f069e56aab6e67bc2d177d8438b3636e63fb83b44cf4baf3ef"
   },
   "kind": "vapour",
   "kind2": null,
@@ -152,6 +152,17 @@
         "c": [
           "smoke seeping through folds",
           "pale mist rising from cracks"
+        ]
+      },
+      "stemMist": {
+        "e": [
+          "long mist wisps twisting stems",
+          "mist curling around stems",
+          "long twisting vapor wisps"
+        ],
+        "c": [
+          "plant stem mist",
+          "mint green wisps"
         ]
       }
     },

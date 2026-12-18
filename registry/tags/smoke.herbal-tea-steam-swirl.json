@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.herbal-tea-steam-swirl",
   "src": {
-    "effects/smoke/herbal-tea-steam-swirl.ts": "399cae4c0422f0b8b3776c5991e9f190eae953ec92abf1ee78e06d9f212a79d0"
+    "effects/smoke/herbal-tea-steam-swirl.ts": "c40d46d72a177b83fa4fb3d85a0c5c550726468f0a394f1007feec2b4c149ac7"
   },
   "kind": "vapour",
   "kind2": null,
@@ -117,6 +117,18 @@
           "wide breezy green wisps",
           "bright glossy ceramic cup",
           "cool refreshing vapour"
+        ]
+      },
+      "coldBreeze": {
+        "e": [
+          "steam rising in cold breeze",
+          "windblown steam",
+          "vapor drifting sideways",
+          "steam in chilly air"
+        ],
+        "c": [
+          "winter air",
+          "cold draft"
         ]
       }
     },

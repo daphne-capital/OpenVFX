@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.iron-sponge-steam-hiss",
   "src": {
-    "effects/smoke/iron-sponge-steam-hiss.ts": "200bab302e75c541ad400217ba7b222ca4e1c1f4dbd7902920b4861cfcd39195"
+    "effects/smoke/iron-sponge-steam-hiss.ts": "fc9866e69cdaf06e4c26c2d557ed24785e569373dd703fdef886f430db155983"
   },
   "kind": "vapour",
   "kind2": null,
@@ -129,6 +129,17 @@
         "c": [
           "embers hitting water",
           "sparks over a ripple"
+        ]
+      },
+      "beadSizzle": {
+        "e": [
+          "water bead sizzle to steam",
+          "droplet evaporates on contact",
+          "sizzling water drop"
+        ],
+        "c": [
+          "water drop on hot pan",
+          "tiny steam puff"
         ]
       }
     },

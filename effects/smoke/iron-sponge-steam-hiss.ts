@@ -355,6 +355,20 @@ export default defineEffect({
         sizzleDrops: { colors: ['#ffad32', '#ff3808'], size: 1.35 },
       },
     },
+    beadSizzle: {
+      about: 'A blue water bead sizzles on contact, kicking up a tiny droplet as pale steam rises.',
+      colors: ['#17acff', '#186998', '#3dcfff', '#e3fcff'],
+      glow: 0.56,
+      params: { spongeSize: 0.5, spongeDamp: 0.35, plumeSpread: 0.6, riseHeight: 1.9, steamPuffCount: 9, sizzleDrops: 1, hissTime: 0.62 },
+      parts: {
+        sponge: { off: true },
+        fluxWisps: { off: true },
+        steamDome: { colors: ['#c6dfeb', '#86b5c9'], size: 0.76 },
+        kissRing: { size: 0.91 },
+        steamPuffs: { colors: ['#d9f4ff', '#91aebf'], size: 1.22 },
+        sizzleDrops: { colors: ['#19bdff', '#0875c9'], size: 1.65 },
+      },
+    },
     quickWipe: {
       about: 'A brisk hot-iron tip wipe: compact, snappy ember-orange kiss with tight bench mist and fast dissipation.',
       colors: ['#ff7847', '#7a2518', '#ffe184', '#fff9eb'],

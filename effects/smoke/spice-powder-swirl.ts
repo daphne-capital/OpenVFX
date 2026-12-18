@@ -135,6 +135,13 @@ export default defineEffect({
       params: { columnHeight: 2.1, count: 103, spin: 1.2, pour: 0.52 },
       speed: 0.8,
     },
+    grainDust: {
+      about: 'Fine pale dust rises above heavier grains of wheat as they settle.',
+      colors: ['#d6b37c', '#dfcaa4', '#b57c36'],
+      parts: { grains: { size: 0.55 }, flakes: { size: 1.65 }, dust: { size: 1.13 } },
+      params: { columnHeight: 2.95, radius: 0.72, spin: 1.15, count: 208, grainSize: 0.058, turbulence: 0.63, pour: 0.48 },
+      speed: 0.68,
+    },
     greenSmoke: {
       about: 'A soft spiral of green smoke rises and thins into wisps.',
       colors: ['#57df75', '#32bf69', '#bdff98'],

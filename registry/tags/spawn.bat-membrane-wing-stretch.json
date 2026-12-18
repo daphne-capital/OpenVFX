@@ -2,7 +2,7 @@
   "v": 1,
   "id": "spawn.bat-membrane-wing-stretch",
   "src": {
-    "effects/spawn/bat-membrane-wing-stretch.ts": "b988db679823618c50741cdd2f047a2290e58baaee327ddffd4ecf0ea63004be"
+    "effects/spawn/bat-membrane-wing-stretch.ts": "f4bf801e05719897cd31157659c04f152ddf4b4aba33e5703fb890278cf61c65"
   },
   "kind": "peel",
   "kind2": null,
@@ -118,6 +118,17 @@
         "c": [
           "ghostly teal wings",
           "delicate glowing tracery"
+        ]
+      },
+      "obsidianTips": {
+        "e": [
+          "glossy dark wing tips lit",
+          "silver tipped bat wings",
+          "glint on black wingtips"
+        ],
+        "c": [
+          "dark wings unfurl",
+          "moonlit wing tips"
         ]
       }
     },

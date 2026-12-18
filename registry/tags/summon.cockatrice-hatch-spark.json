@@ -2,7 +2,7 @@
   "v": 1,
   "id": "summon.cockatrice-hatch-spark",
   "src": {
-    "effects/summon/cockatrice-hatch-spark.ts": "1b09fa014ba063db2844e227bd6ee67585ab7fc9fb4161e92aa19c81c5116719"
+    "effects/summon/cockatrice-hatch-spark.ts": "a26e316bba039bb651fb0f53d2cc37f73f706bd507887320cc26e960328534c8"
   },
   "kind": "shimmer",
   "kind2": "vapour",
@@ -134,6 +134,18 @@
         "c": [
           "massive blazing cracks",
           "titan egg hatch"
+        ]
+      },
+      "greenHeartbeat": {
+        "e": [
+          "green glowing egg heartbeat",
+          "pulsing emerald egg",
+          "egg with a heartbeat",
+          "glowing green eggshell"
+        ],
+        "c": [
+          "rhythmic green pulse",
+          "heartbeat glow"
         ]
       }
     },

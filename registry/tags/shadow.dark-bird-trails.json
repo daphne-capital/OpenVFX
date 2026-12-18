@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.dark-bird-trails",
   "src": {
-    "effects/shadow/dark-bird-trails.ts": "3f9844e3e875fb8472551940053b0adadfc80042fa487fba626482b3f2e28f40"
+    "effects/shadow/dark-bird-trails.ts": "a58427428f714dfd51c4cb36df284eafbaf19f18619bd433c01e9e0f40e6995b"
   },
   "kind": "trail",
   "kind2": "flock",
@@ -172,6 +172,17 @@
         "c": [
           "winter flock flyby",
           "snow flurry behind birds"
+        ]
+      },
+      "stackedWingbeats": {
+        "e": [
+          "flickering stacked bird wingbeats",
+          "stacked fluttering birds",
+          "rapid staggered wingbeats"
+        ],
+        "c": [
+          "birds flapping in formation",
+          "flickering wings"
         ]
       }
     },

@@ -341,6 +341,18 @@ export default defineEffect({
       parts: { streamers: { off: true }, mainBands: { off: true }, backBands: { size: 0.55, colors: ['#777a7c'] }, wisps: { size: 1.85 } },
       params: { bands: 3, thickness: 1.3, density: 0.68, drift: 1, wave: 1.85, span: 6.2, height: 2.9, wisps: 21 },
     },
+    underIceSilt: {
+      about: 'Brown bands of silt drift slowly beneath pale blue streaks of ice.',
+      colors: ['#90562e', '#719ba7', '#bce1e7'],
+      speed: 0.34,
+      glow: 0,
+      parts: {
+        backBands: { size: 1.1 },
+        mainBands: { colors: ['#90562e'] },
+        streamers: { colors: ['#c3e7ed'] },
+      },
+      params: { bands: 3, thickness: 1.25, density: 1.35, drift: 1, wave: 0.38, span: 9.2, height: 3.6, wisps: 0 },
+    },
     powderHaze: {
       about: 'Soft floating chalk-white powder haze billowing gently in place with dense drifting dust puffs.',
       colors: ['#f8f8f6', '#d2d4d8', '#ffffff'],

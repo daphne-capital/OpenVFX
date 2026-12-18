@@ -504,6 +504,18 @@ export default defineEffect({
         steam: { size: 1.22, stretch: [0.86, 1.55], colors: ['#d2be92', '#a8723a', '#fff5dc'], glow: 0.46 },
       },
     },
+    warmBenchSheen: {
+      about: 'A pendant lamp casts a soft honey-gold sheen across a wooden workbench.',
+      colors: ['#ffc46a', '#71391e', '#ffe6a8'],
+      speed: 0.55,
+      volume: 0,
+      params: { lampWarmth: 1.2, benchLength: 1.5, shadowDepth: 0.78, steamRate: 0, waxDrops: 0, hazeMotes: 0 },
+      parts: {
+        iron: { off: true },
+        lamp: { off: false, stretch: [1.12, 1.48], glow: 0.65 },
+        bench: { off: false, glow: 1.25, stretch: [1.18, 1.1], colors: ['#ffba50', '#713919', '#ffda88'] },
+      },
+    },
     coldBlueIronFog: {
       about: 'Dense cold blue fog billowing around a pulsing frost-lit iron under a surging blue lamp glow, with no wax drips.',
       colors: ['#0080ff', '#0b2447', '#7ad8ff'],

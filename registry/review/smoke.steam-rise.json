@@ -1,15 +1,15 @@
 {
   "id": "smoke.steam-rise",
-  "author": "build-d-800",
+  "author": "astra-build-3853",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/smoke/steam-rise.ts": "8984d5c115ce8e148f24bafeaf6debb7149a7d423413d04c878e9809d512690a",
+    "effects/smoke/steam-rise.ts": "5a81f8507f03cd5eaba0828cda522173b1c63a009794a1e4b0d841aac65729d1",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "sheet": "ec1a57767c6be12f52ded7bc715b836ef01f2e819e9a8accd17b2a52e0d7d637",
-  "at": "2026-12-17T11:39:59.915Z",
+  "sheet": "ff91cd4e0cadb4e53e8f4eadc1614459ae6a4fe3945d44e2ab453372abda064e",
+  "at": "2026-12-18T08:21:11.161Z",
   "history": []
 }

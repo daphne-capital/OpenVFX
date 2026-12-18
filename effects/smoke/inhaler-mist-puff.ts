@@ -256,6 +256,8 @@ export default defineEffect({
   id: 'smoke.inhaler-mist-puff',
   title: 'Inhaler Mist Puff',
   category: 'smoke',
+  kind: 'vapour',
+  objects: ['coatPocket', 'capNozzle'],
   source: 'inhaler-mist-puff/puff-cap-click-pocket',
   use: 'A coat pocket unzips and a small plastic cap clicks back, releasing a soft puff of pale mist that catches the hallway light and thins out.',
   find: {
@@ -342,6 +344,17 @@ export default defineEffect({
       params: { plumeSize: 0.72, pocketWidth: 0.92, puffCount: 0, glintCount: 0, lightBeam: 0.65 },
       parts: { mistDroplets: { off: true }, lightMotes: { off: true } },
       volume: 0.6,
+    },
+    paleHush: {
+      about: 'A soft shaft of pale light slowly dims to nothing.',
+      colors: ['#fff0cd', '#c9c4b9', '#e7dac0', '#fff6df'],
+      parts: { coatPocket: { off: true }, capNozzle: { off: true }, mistPlume: { off: true } },
+      params: { puffCount: 0, glintCount: 0, lightBeam: 1.24, fadeTime: 1.12, zipSpeed: 1.75, plumeSize: 0.65 },
+      scale: 1.55,
+      speed: 0.72,
+      intensity: 0.72,
+      glow: 0.85,
+      volume: 0,
     },
   },
   build(fx) {

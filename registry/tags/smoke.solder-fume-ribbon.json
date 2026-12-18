@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.solder-fume-ribbon",
   "src": {
-    "effects/smoke/solder-fume-ribbon.ts": "b3c336cc32d52781f7cfb2254672731181643961cac555ab839f4b2315b5d03f"
+    "effects/smoke/solder-fume-ribbon.ts": "c44c964145a81941c816a6c62815d23fda1542bc5e4917c07ae7b1d940070953"
   },
   "kind": "vapour",
   "kind2": "glow",
@@ -118,6 +118,18 @@
           "wide neon pink smoke",
           "dense stylized ribbon",
           "bold vivid solder trail"
+        ]
+      },
+      "twistingBlackSmoke": {
+        "e": [
+          "twisting black smoke streak",
+          "curling black smoke",
+          "dark smoke wisp",
+          "rising soot ribbon"
+        ],
+        "c": [
+          "smoldering wick",
+          "extinguished flame"
         ]
       }
     },

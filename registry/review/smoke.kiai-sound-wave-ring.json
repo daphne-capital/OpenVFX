@@ -1,6 +1,6 @@
 {
   "id": "smoke.kiai-sound-wave-ring",
-  "author": "build-d-192",
+  "author": "astra-build-3816",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
@@ -9,7 +9,7 @@
     "effects/smoke/kiai-sound-wave-ring.ts": "f7f9af9a38a10e600fc6f529c09aa23e3922ec0d6d9cce744f1059b749f682ac",
     "shapes/smoke-kiai-sound-wave-ring.ts": "77e6446b64e0338728e051967d9496fdfb792dffe34e30e8831a498e2502f92f"
   },
-  "sheet": "dd049d255d5924d0f5cf545a208850e24750008db1f70250985d65d67a146065",
-  "at": "2026-12-17T06:38:43.504Z",
+  "sheet": "660080a604144711571a091df5864025886805e0eacd853652793848a92c50b8",
+  "at": "2026-12-18T07:57:20.345Z",
   "history": []
 }

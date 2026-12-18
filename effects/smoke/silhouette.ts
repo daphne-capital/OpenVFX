@@ -348,6 +348,20 @@ export default defineEffect({
       params: { height: 1.38, width: 0.76, rise: 1.35, swirl: 0.5 },
       parts: { embers: { off: true } },
     },
+    mistTwist: {
+      about: 'Two coils of silver smoke twist upward and dissolve into pale mist.',
+      colors: ['#b4c6d1', '#687e90', '#e1edf1'],
+      speed: 0.82,
+      glow: 0.15,
+      params: { height: 1.28, width: 0.83, swirl: 1.46, smoke: 42, rise: 1.16 },
+      parts: {
+        silhouette: { off: true },
+        backlight: { off: true },
+        embers: { off: true },
+        smoke: { opacity: 0.39, size: 2.15 },
+        wisps: { opacity: 0.57, size: 1.9 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

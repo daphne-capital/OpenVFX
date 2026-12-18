@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.airfield-fog-burnoff",
   "src": {
-    "effects/smoke/airfield-fog-burnoff.ts": "bb50d7708eaafd66f6cd10c3fc5a468b12ceffcfa9a83f87454cdcb56e7b2a91"
+    "effects/smoke/airfield-fog-burnoff.ts": "983b5685ace485fcb4b510e129159fbd5eeead00ee222c73d68e9d73c4c22d17"
   },
   "kind": "fog",
   "kind2": "peel",
@@ -155,6 +155,17 @@
         "c": [
           "sunlit valley fog",
           "misty ridge at sunrise"
+        ]
+      },
+      "grassMist": {
+        "e": [
+          "low grass mist lifting slowly",
+          "mist rising from grass",
+          "morning meadow fog"
+        ],
+        "c": [
+          "low ground fog",
+          "wisps over wet grass"
         ]
       }
     },

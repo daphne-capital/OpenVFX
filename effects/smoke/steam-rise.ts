@@ -234,6 +234,12 @@ export default defineEffect({
       parts: { wisps: { off: true }, haze: { size: 2.3 }, puffs: { size: 2.0 }, glow: { size: 1.35 } },
       params: { width: 2.8, wisps: 1, rise: 0.9, curl: 1.4, thickness: 1.5, puffs: 14, haze: 2.2, droplets: 0 },
     },
+    exhaustionMist: {
+      about: 'Short puffs of warm peach mist curl upward like a tired runner’s breath.',
+      colors: ['#ffbc90', '#d88067', '#ffe5c4'], speed: 1.18, glow: 0.25,
+      parts: { puffs: { size: 1.85 }, wisps: { off: true }, light: { off: true } },
+      params: { width: 0.4, wisps: 1, rise: 1.35, curl: 1.3, thickness: 1.3, puffs: 7, haze: 0, droplets: 0 },
+    },
     morningMist: {
       about: 'Pale morning mist rising slowly in soft wisps and low haze off wide open fields.',
       colors: ['#e6f0ec', '#a2bab5', '#fff4d6'], speed: 0.42, glow: 0.5,

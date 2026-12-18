@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.hum-fog-parting",
   "src": {
-    "effects/smoke/hum-fog-parting.ts": "1d172e7481e5127ebd7e50f772a306f87889b2ab154ebf798c9deaba6f49a471"
+    "effects/smoke/hum-fog-parting.ts": "78b5a168c395e23c099821dc4c5efb05157a47436654abe288e1d2591ce0a089"
   },
   "kind": "fog",
   "kind2": null,
@@ -145,6 +145,17 @@
         ],
         "c": [
           "peach and lavender haze"
+        ]
+      },
+      "summitCloud": {
+        "e": [
+          "rolling cloud over mountain peak",
+          "clouds spilling over ridge",
+          "mist rolling across summit"
+        ],
+        "c": [
+          "mountain cloud",
+          "alpine mist"
         ]
       }
     },

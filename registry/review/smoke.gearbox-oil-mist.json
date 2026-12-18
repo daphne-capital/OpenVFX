@@ -1,16 +1,16 @@
 {
   "id": "smoke.gearbox-oil-mist",
-  "author": "astra-build-3803",
+  "author": "astra-build-3834",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/smoke/gearbox-oil-mist.ts": "e6a646840415f43ce1820e8aa4d40d6b6cae14ceb3dd1badbab63c052304ac53",
+    "effects/smoke/gearbox-oil-mist.ts": "4825abf3209956f069e56aab6e67bc2d177d8438b3636e63fb83b44cf4baf3ef",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/smoke-gearbox-oil-mist.ts": "fc51edb9d8d7936c1025ead98d4f4ed952575f583841f810afc36bbbaa2a1a63"
   },
   "sheet": "19d01cd2d4098559ede84a6dd19d8b210415cecbe2ba80f522cb7935be129acf",
-  "at": "2026-12-18T07:53:45.488Z",
+  "at": "2026-12-18T08:11:15.896Z",
   "history": []
 }

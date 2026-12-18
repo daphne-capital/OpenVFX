@@ -283,6 +283,8 @@ export default defineEffect({
   id: 'smoke.vacuum-flask-train-tea',
   title: 'Vacuum Flask Train Tea',
   category: 'smoke',
+  kind: 'vapour',
+  objects: ['rim'],
   use: 'A steel cap twists off a warm vacuum flask on a swaying train tray and a curling puff of sunlit tea vapour rolls over the rim and thins into the carriage air. Place it at the flask mouth.',
   find: {
     en: [
@@ -373,6 +375,22 @@ export default defineEffect({
       colors: ['#8ef2c8', '#34997a', '#d4ff8a'],
       params: { puffVolume: 0.7, carriageSway: 0.05, curlAmount: 0.45, riseHeight: 1.15, windowGlints: 12 },
       parts: { rim: { off: true } },
+    },
+    stoneDrift: {
+      about: 'Cool grey wisps curl to the right and thin out as they drift past a stone edge.',
+      colors: ['#beced3', '#738996', '#e0e9e8'],
+      speed: 0.48,
+      glow: 0.12,
+      params: {
+        puffVolume: 0.82, capTwistSpeed: 0.55, riseHeight: 0.78, carriageSway: 0.9,
+        mouthWidth: 0.52, curlAmount: 0.56, windowGlints: 0,
+      },
+      parts: {
+        rim: { off: true }, twistArc: { off: true }, collar: { off: true },
+        windowGlint: { off: true }, light: { off: true },
+        plume: { size: 1.6, colors: ['#a5b9be', '#718792', '#cfdbdd'] },
+        curls: { colors: ['#94aeb9', '#667d87', '#bfccd0'] },
+      },
     },
   },
   build(fx) {

@@ -232,6 +232,8 @@ export default defineEffect({
   id: 'smoke.rooftop-cooking-smoke',
   title: 'Rooftop Cooking Smoke',
   category: 'smoke',
+  kind: 'vapour',
+  objects: ['clayFlue', 'hearthMouth'],
   use: 'Slender braided threads of evening cooking smoke climb out of a terracotta clay flue past a rooftop parapet, thinning into the air as the hearth catches. Place it on a rooftop chimney or stove vent.',
   find: {
     en: [
@@ -323,6 +325,18 @@ export default defineEffect({
       about: 'Brisk rooftop crosswind bending thick smoky plumes sideways with lively sparks off a roaring clay flue.',
       colors: ['#ff884d', '#5c3c4c', '#ffe066', '#ffffff'],
       params: { threadCount: 5, threadThinness: 0.55, windDrift: 0.92, riseSpeed: 4, emberRate: 22, puffRate: 20 },
+    },
+    incenseWisps: {
+      about: 'Fine wisps of incense smoke curl around one another and fade as they drift upward.',
+      colors: ['#96a9bd', '#708597', '#bdcad5', '#8196ae'],
+      scale: 1.18,
+      speed: 0.8,
+      glow: 0.3,
+      params: {
+        threadCount: 3, riseSpeed: 1, threadThinness: 1.7, plumeHeight: 1.12, windDrift: 0.35,
+        puffRate: 0, emberRate: 0,
+      },
+      parts: { clayFlue: { off: true }, hearthMouth: { off: true }, hearthLight: { off: true } },
     },
     quietEmber: {
       about: 'Compact, sleepy late-evening chimney releasing two thin slow threads with no drifting puffs or sparks.',
