@@ -2,28 +2,24 @@
   "v": 1,
   "id": "nature.grass-springback",
   "src": {
-    "effects/nature/grass-springback.ts": "79830d2298de33b27ed2337ed71838692612890c5e759d8ea04e3f62ded40ef4"
+    "effects/nature/grass-springback.ts": "caa3f78caa93e90184097bdb0aed6a77abfe6d2e506a303b634b5a469242f37f"
   },
   "kind": "strips",
   "kind2": "spray",
-  "objects": [
-    "stems",
-    "blades"
-  ],
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
       "nature",
-      "footstep"
-    ],
-    "c": [
+      "footstep",
       "water"
-    ]
+    ],
+    "c": []
   },
-  "by": "migrate:look:gpt-6.3-astra",
-  "at": "2026-12-17T12:50:45.291Z",
-  "passes": 2,
-  "note": "dew beads and spray remain",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:12.037Z",
+  "passes": 1,
+  "note": "Flexible blades rebound and flick beads of dew from their tips.",
   "flags": [],
   "search": {
     "en": {

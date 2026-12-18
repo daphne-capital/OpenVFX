@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.rising-tube",
   "src": {
-    "effects/water/rising-tube.ts": "669980250b393c4c39b1ee17314bcdc62163e5c7be8c9feda0cc70061189dd7f"
+    "effects/water/rising-tube.ts": "d2750b90410a55373cd4fab154148f2a2665738254ce12838006465549e9a296"
   },
   "kind": "liquid",
   "kind2": "bubbles",
@@ -16,13 +16,14 @@
       "liquid"
     ],
     "c": [
-      "tech"
+      "ui",
+      "charge"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:48.007Z",
+  "at": "2026-12-18T09:07:40.775Z",
   "passes": 1,
-  "note": "Split: pass 3 draws glass; bubbling water and meniscus rise independently.",
+  "note": "Split: glass is housing; rising water, bubbles and meniscus remain.",
   "flags": [],
   "search": {
     "en": {

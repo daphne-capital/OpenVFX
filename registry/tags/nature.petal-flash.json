@@ -2,10 +2,10 @@
   "v": 1,
   "id": "nature.petal-flash",
   "src": {
-    "effects/nature/petal-flash.ts": "9cc5396ec5cf72634b8bc44b6349c7f15c052406e4c4a8028a778e206d83b533"
+    "effects/nature/petal-flash.ts": "7615fe801b0edb3fbb31581fc1bd523c4cee84de9bd61f716d831db9eb8fd9ed"
   },
   "kind": "peel",
-  "kind2": "spray",
+  "kind2": "growth",
   "objects": [],
   "bare": "y",
   "cats": {
@@ -14,13 +14,14 @@
       "pickup"
     ],
     "c": [
-      "spawn"
+      "heal",
+      "arcane"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:47.354Z",
+  "at": "2026-12-18T09:34:11.626Z",
   "passes": 1,
-  "note": "Petal fans spring open around a growing heart, releasing pollen.",
+  "note": "Two petal fans spring open around a scattering pollen centre.",
   "flags": [],
   "search": {
     "en": {

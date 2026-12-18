@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "water.submerged-log",
+  "src": {
+    "effects/water/submerged-log.ts": "996a9cd1ad10d10e99707bcc5d1c6c6b725ac606c31f42a6fa1cfb14a181b6c1"
+  },
+  "kind": "reflect",
+  "kind2": null,
+  "objects": [
+    "log"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:07:40.365Z",
+  "passes": 1,
+  "note": "Split: log is timber; shallow water and moving wavelets remain.",
+  "flags": []
+}

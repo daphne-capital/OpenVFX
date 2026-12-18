@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.luggage-afterimages",
   "src": {
-    "effects/trail/luggage-afterimages.ts": "c69b2893286b4b729820cc5358234ebaa56580c8a845a1a79e1b093ed714ca73"
+    "effects/trail/luggage-afterimages.ts": "432a0236ca17b0389a66222ad8f3664f88dce6c94e74c08f2a093c97ee103878"
   },
   "kind": "echo",
   "kind2": "trail",
@@ -19,7 +19,7 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:56:20.871Z",
+  "at": "2026-12-18T09:34:10.534Z",
   "passes": 2,
   "note": "Split: suitcase is solid; ghost copies and speed lines remain.",
   "flags": [

@@ -1,0 +1,15 @@
+{
+  "id": "celebration.parallel-firework-trails",
+  "author": "astra-build-4047",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/celebration/parallel-firework-trails.ts": "1f565bfd2701e6d967da3a15e7c5d115646494006cb7881980d42559a7807986",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "6d5e59fb60e1daf235ae93bcdde6fa5a96833c91e9a7c0bd70a3eafe290b1c5c",
+  "at": "2026-12-18T09:50:40.200Z",
+  "history": []
+}

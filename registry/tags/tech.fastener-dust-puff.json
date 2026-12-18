@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.fastener-dust-puff",
   "src": {
-    "effects/tech/fastener-dust-puff.ts": "a2c6b8e452747c706347cb3ca45cd7c7117705efbb83de727fff360e52e259c0"
+    "effects/tech/fastener-dust-puff.ts": "1609731bf89de1c63527bf8987381a574a2fdf035c8dda1d84defa693d16a53a"
   },
   "kind": "vapour",
   "kind2": "spray",
@@ -13,18 +13,18 @@
   "bare": "y",
   "cats": {
     "y": [
-      "smoke",
-      "tech"
+      "tech",
+      "impact"
     ],
     "c": [
-      "impact",
-      "earth"
+      "earth",
+      "smoke"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:07.861Z",
+  "at": "2026-12-18T09:34:09.389Z",
   "passes": 1,
-  "note": "Powder jets scatter grit and leave a fading haze.",
+  "note": "Powder jets throw grit outward and leave a fading haze.",
   "flags": [],
   "search": {
     "en": {

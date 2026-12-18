@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.lantern-procession",
   "src": {
-    "effects/trail/lantern-procession.ts": "229a8aeb7b581495c2e7558aa93f13e03c73e6c9bef7a2a29ca197954bb0b786"
+    "effects/trail/lantern-procession.ts": "7b3e833a5dfe078955c6c7f1658a828382c1e5c1068a20ffafb9f30a483fed00"
   },
   "kind": "trail",
   "kind2": "flock",
@@ -16,14 +16,12 @@
       "light",
       "celebration"
     ],
-    "c": [
-      "holy"
-    ]
+    "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T06:28:13.372Z",
+  "at": "2026-12-18T09:34:09.981Z",
   "passes": 2,
-  "note": "Moving pools of radiance follow a winding ribbon wake.",
+  "note": "Moving pools of radiance follow the winding luminous wake.",
   "flags": [
     "moving-matter:lanterns"
   ],

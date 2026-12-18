@@ -2,10 +2,10 @@
   "v": 1,
   "id": "light.fading-warm-band",
   "src": {
-    "effects/light/fading-warm-band.ts": "b8eb6e7d5736c89a2a804006ff27e8ea8205857977a51cbd7531216134bad04d"
+    "effects/light/fading-warm-band.ts": "4f7369f606d242fe4ba85e417cdae08625f2bea94ceeebefb78bfaabd8f49f0b"
   },
-  "kind": "sweep",
-  "kind2": null,
+  "kind": "lightcast",
+  "kind2": "glow",
   "objects": [],
   "bare": "y",
   "cats": {
@@ -18,9 +18,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:03.994Z",
+  "at": "2026-12-18T09:50:26.426Z",
   "passes": 1,
-  "note": "A narrow luminous band shifts and fades into slivers.",
+  "note": "A narrow amber strip and its scattered slivers fade together.",
   "flags": [],
   "search": {
     "en": {

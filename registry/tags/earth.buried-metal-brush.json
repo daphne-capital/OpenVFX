@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.buried-metal-brush",
   "src": {
-    "effects/earth/buried-metal-brush.ts": "b937a7ad9cf4fd56a91003c1ecbbe54b9a8a7bde65800253652fce7f7f3e0e58"
+    "effects/earth/buried-metal-brush.ts": "3855e3248f26f04e50d28106ee54787ccaf5bef68ad19362c17cd9a1d4365ccf"
   },
   "kind": "creep",
   "kind2": "spray",
@@ -21,9 +21,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:51.778Z",
+  "at": "2026-12-18T09:34:14.427Z",
   "passes": 1,
-  "note": "Soil recedes in two strokes, flinging grit from each contact line.",
+  "note": "Soil recedes in two strokes with short fans of grit.",
   "flags": [],
   "search": {
     "en": {

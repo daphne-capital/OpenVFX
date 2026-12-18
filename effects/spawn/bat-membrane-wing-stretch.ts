@@ -298,6 +298,8 @@ export default defineEffect({
   id: 'spawn.bat-membrane-wing-stretch',
   title: 'Bat Membrane Wing Stretch',
   category: 'spawn',
+  kind: 'peel',
+  objects: ['membrane', 'spars'],
   source: 'bat-membrane-wing-stretch/shapeshifter-cloak-unfurl-at-dusk',
   use: 'A shapeshifter transforms or spawns as a dark cloak unfurls from both shoulders into sweeping backlit bat wings; play at the character torso.',
   find: {
@@ -395,6 +397,16 @@ export default defineEffect({
       colors: ['#6be8ff', '#234a78', '#c4f5ff', '#ffffff'],
       params: { foldCount: 6, scallopDepth: 0.28, backlight: 1.55, archHeight: 1.3, motes: 30 },
       speed: 0.82,
+    },
+    obsidianTips: {
+      about: 'Glossy blue-black wings unfurl as a silver glint runs along the ribs to the tips.',
+      colors: ['#50658a', '#0d1121', '#385880', '#f6ffff'],
+      params: {
+        wingSpan: 2, unfurlSpeed: 0.84, foldCount: 4, scallopDepth: 0.23,
+        backlight: 1.48, gustStrength: 0.4, motes: 0,
+      },
+      parts: { arcs: { off: true }, gustRing: { off: true }, wisps: { off: true } },
+      glow: 0.7,
     },
   },
   build(fx) {

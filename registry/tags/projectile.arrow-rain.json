@@ -2,7 +2,7 @@
   "v": 1,
   "id": "projectile.arrow-rain",
   "src": {
-    "effects/projectile/arrow-rain.ts": "a76f7f9fda1e396d8661ff9c2c58c0f381cc5f54e528f09de1bd96f845784fd6"
+    "effects/projectile/arrow-rain.ts": "9ff9956380fe3e8537ccde9c73194a42c875fb98dc3020773500f967cabd7d32"
   },
   "kind": "trail",
   "kind2": "spray",
@@ -21,9 +21,9 @@
     "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:56:20.777Z",
+  "at": "2026-12-18T10:08:05.680Z",
   "passes": 2,
-  "note": "Staggered silver wakes descend and scatter splinters on impact.",
+  "note": "Staggered silver streaks descend and throw splinters at impact.",
   "flags": [
     "moving-matter:shafts",
     "moving-matter:vanes",

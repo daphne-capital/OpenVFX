@@ -271,6 +271,8 @@ export default defineEffect({
   id: 'tech.lens-grinding-pitch-laps',
   title: 'Lens Grinding Pitch Laps',
   category: 'tech',
+  kind: 'creep',
+  objects: ['pitchLap'],
   use: 'A turning grooved pitch lap on an iron spindle slowly softens under a warm workshop lamp from dull matte to a glossy sheen.',
   find: {
     en: [
@@ -374,6 +376,25 @@ export default defineEffect({
       colors: ['#c68cff', '#482878', '#78f0d8', '#f5ecff'],
       params: { lapRadius: 0.85, grooveDensity: 9, sheenGain: 1.4, wispCount: 8 },
       parts: { rimGlints: { off: true } },
+    },
+    rainbowStone: {
+      about: 'A dark stone disc turns as polishing brings out a rainbow sheen across its face.',
+      colors: ['#4342e9', '#1c1129', '#ff3480', '#44ffba'],
+      params: {
+        warmGlow: 0.3,
+        softenRate: 1.18,
+        sheenGain: 1.8,
+        lapRadius: 1.45,
+        spinSpeed: 0.72,
+        grooveDensity: 3,
+        wispCount: 0,
+        rimGlints: 6,
+      },
+      parts: {
+        lampBeam: { off: true },
+        sheenSweep: { colors: ['#ff248c', '#ffb526', '#38ff9e', '#ffca32'] },
+      },
+      speed: 0.8,
     },
   },
   build(fx) {

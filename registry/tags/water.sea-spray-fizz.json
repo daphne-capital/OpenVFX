@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.sea-spray-fizz",
   "src": {
-    "effects/water/sea-spray-fizz.ts": "0ef516bec5ff670f309ceadddcddce48ca9fc8577014f86a437537cd83282a57"
+    "effects/water/sea-spray-fizz.ts": "eaf0f82f78743e6da1b5cbd895314ab450d0dbe77013957374ec601d62ed44d8"
   },
   "kind": "spray",
   "kind2": "bubbles",
@@ -14,13 +14,14 @@
       "liquid"
     ],
     "c": [
-      "impact"
+      "impact",
+      "wind"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:49.467Z",
+  "at": "2026-12-18T09:07:40.037Z",
   "passes": 1,
-  "note": "White spray fans above foam and low skipping fizz.",
+  "note": "Spray sheets break into airborne droplets and low fizzing foam.",
   "flags": [],
   "search": {
     "en": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.lamplit-vapor",
   "src": {
-    "effects/light/lamplit-vapor.ts": "a534afc781793a47006f68a9bdf9b06ba0b6395cca363443e4c55b24bb7c4ef7"
+    "effects/light/lamplit-vapor.ts": "4632c9bf91923a8fc624e6ad073bb85e8a1482a57ad5325cc10dd88bbdf253cd"
   },
   "kind": "vapour",
   "kind2": "lightcast",
@@ -12,8 +12,8 @@
   "bare": "y",
   "cats": {
     "y": [
-      "light",
       "smoke",
+      "light",
       "beam"
     ],
     "c": [
@@ -21,9 +21,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:08.578Z",
+  "at": "2026-12-18T09:50:27.351Z",
   "passes": 1,
-  "note": "Steam plumes and mist curl upward through a light shaft.",
+  "note": "Steam rises in curling wisps and mist through a light shaft.",
   "flags": [],
   "search": {
     "en": {

@@ -1,15 +1,15 @@
 {
   "id": "tech.call-stack-tower",
-  "author": "neon",
+  "author": "astra-build-3906",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/tech/call-stack-tower.ts": "39685df3e4ee005fe4f5cd33e6b12023293376d4d5f587e532708931d94d1c83",
+    "effects/tech/call-stack-tower.ts": "34f7334f1e936722a7ccf248eeea932dc1d9a49b8f0a4c872d2fe12e188ab70e",
     "shapes/tech-call-stack-tower.ts": "508c1a48f77c5e2962f8c794b1c56517c56a929f5d3106352aece94c89c8de74"
   },
-  "sheet": "fc34d05bff79cab3fc16c36531ebca47a96f456fb74ef45c4024fed4db88195b",
-  "at": "2026-12-15T14:43:22.721Z",
+  "sheet": "98245b93e4461009d097732581c68d6f3b8a51f3a563880e595224d5d3862cf8",
+  "at": "2026-12-18T08:39:49.037Z",
   "history": []
 }

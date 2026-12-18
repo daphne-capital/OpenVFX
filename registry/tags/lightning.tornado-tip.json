@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "lightning.tornado-tip",
+  "src": {
+    "effects/lightning/tornado-tip.ts": "b4cc7ef51432feadb768d5c8877224a58de28e6d72f99f249c9e9963ca8cdec8"
+  },
+  "kind": "branch",
+  "kind2": "vortex",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "lightning",
+      "wind",
+      "weather"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:01.408Z",
+  "passes": 1,
+  "note": "Forked lightning strikes spinning funnel amid wisps and sparks.",
+  "flags": []
+}

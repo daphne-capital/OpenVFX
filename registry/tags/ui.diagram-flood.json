@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ui.diagram-flood",
   "src": {
-    "effects/ui/diagram-flood.ts": "0557a700e64813049858d08c915b7da7a30fdbddfd3f6b13d8ee771ce9de2c78"
+    "effects/ui/diagram-flood.ts": "73cc2b4e6d8e5636b1d8466db6ad64549a2dd710c91dbae693471bc7e3974175"
   },
   "kind": "hud",
   "kind2": "liquid",
@@ -11,18 +11,17 @@
   "cats": {
     "y": [
       "ui",
-      "water",
-      "status"
+      "water"
     ],
     "c": [
-      "tech",
+      "status",
       "liquid"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T06:28:14.623Z",
+  "at": "2026-12-18T09:07:39.148Z",
   "passes": 1,
-  "note": "The schematic and gauge show connected compartments filling with water.",
+  "note": "The schematic, spreading water and gauge form one damage display.",
   "flags": [],
   "search": {
     "en": {

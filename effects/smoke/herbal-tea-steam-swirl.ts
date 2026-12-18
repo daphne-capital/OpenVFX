@@ -258,6 +258,8 @@ export default defineEffect({
   id: 'smoke.herbal-tea-steam-swirl',
   title: 'Herbal Tea Steam Swirl',
   category: 'smoke',
+  kind: 'vapour',
+  objects: ['mug'],
   use: 'Thin ribbons of warm steam rise from a glazed ceramic mug of lemon balm tea, curling tighter as they climb through a shaft of window light.',
   find: {
     en: ['tea steam', 'herbal tea', 'mug steam', 'lemon balm', 'steam swirl', 'rising steam', 'coffee cup', 'cosy', 'spiral vapour', 'warm cup'],
@@ -306,6 +308,33 @@ export default defineEffect({
       colors: ['#7ad9c0', '#2b6e66', '#d4ff88', '#f5fffe'],
       params: { spiralSpread: 0.64, glazeGlint: 1.75, curlTightness: 2.2, ribbonWidth: 1.25 },
       wind: 1.2,
+    },
+    growingSteamCore: {
+      about: 'A pale core of steam swells as blue-white ribbons spiral upward around it.',
+      colors: ['#adcede', '#668ba6', '#88b4ca', '#f2fcff'],
+      params: { curlTightness: 1.18, steamHeight: 1.22, ribbonWidth: 1.55, spiralSpread: 0.4, mugSize: 0.72, wispRate: 20, moteRate: 0 },
+      parts: {
+        mug: { off: true }, windowLight: { off: true }, glints: { off: true },
+        steamWisps: { size: 2.65 },
+      },
+      density: 1.65,
+      scale: 1.55,
+      speed: 0.85,
+      glow: 0.16,
+    },
+    coldBreeze: {
+      about: 'Pale blue-white steam rises in soft wisps and drifts sideways in a cold breeze.',
+      colors: ['#bbd5e6', '#7797b5', '#94b8d6', '#f2fbff'],
+      params: { curlTightness: 0.85, steamHeight: 2.25, ribbonWidth: 1.5, mugSize: 0.7, wispRate: 20, moteRate: 0 },
+      parts: {
+        mug: { off: true }, windowLight: { off: true }, glints: { off: true },
+        steamRibbons: { off: true }, steamWisps: { size: 1.75 },
+      },
+      wind: 2.4,
+      density: 1.9,
+      scale: 1.45,
+      speed: 0.82,
+      glow: 0.15,
     },
   },
   build(fx) {

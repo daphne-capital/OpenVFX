@@ -482,6 +482,26 @@ export default defineEffect({
         mistWisps: { size: 1.18, offset: [0, -0.05], colors: ['#ffaed3', '#c5abff'] },
       },
     },
+    summitCloud: {
+      about: 'A cool white cloud rolls over a slate mountain peak and spills down both shoulders.',
+      colors: ['#56748b', '#213747', '#afcadb', '#f2f9ff'],
+      speed: 0.58,
+      glow: 0.22,
+      params: {
+        humPitch: 1, gustStrength: 0.42, ridgeScale: 1.54, ribbonWidth: 1.7,
+        shiverDepth: 1.3, mistDensity: 32, dewMotes: 0,
+      },
+      parts: {
+        humWaves: { off: true },
+        stoneRidge: { stretch: [1, 1.28] },
+        windRibbons: {
+          stretch: [0.88, 0.42], brightness: 0.78, saturation: 0.12,
+          colors: ['#849fb6', '#dae9f1', '#f4fbff', '#b6cedd'],
+        },
+        fogBanks: { stretch: [0.92, 0.38], offset: [0, 0.12], colors: ['#91acbf', '#eaf5fb', '#627d95'] },
+        mistWisps: { size: 3.8, offset: [0, 0.12], colors: ['#f3faff', '#a4bed2'] },
+      },
+    },
     distortionWave: {
       about: 'Expanding distortion wave ripples pulsing through billowing harbour fog with shimmering mist bands and no stone ridge.',
       colors: ['#7cc8eb', '#2e475c', '#bae8fa', '#f0fbff'],

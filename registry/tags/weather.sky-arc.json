@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.sky-arc",
   "src": {
-    "effects/weather/sky-arc.ts": "c1be9465bee74d8adf1de395af024bd5fedfe5199f41ef59ff5b72fb7b6ecf87"
+    "effects/weather/sky-arc.ts": "9c1b60bcda3f0d208f93ae5e7b52b26c94f5a9a1fcbd8e379d9827542a2209d8"
   },
   "kind": "sky",
   "kind2": "wash",
@@ -10,18 +10,18 @@
   "bare": "y",
   "cats": {
     "y": [
+      "light",
       "weather",
-      "screen",
-      "light"
+      "screen"
     ],
     "c": [
       "transition"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:10.087Z",
+  "at": "2026-12-18T09:34:05.886Z",
   "passes": 1,
-  "note": "A radiant arc rises as the sky brightens and stars fade.",
+  "note": "Dawn arc and rays rise as the sky brightens.",
   "flags": [],
   "search": {
     "en": {

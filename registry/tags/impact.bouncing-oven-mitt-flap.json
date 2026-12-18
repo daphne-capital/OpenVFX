@@ -2,10 +2,10 @@
   "v": 1,
   "id": "impact.bouncing-oven-mitt-flap",
   "src": {
-    "effects/impact/bouncing-oven-mitt-flap.ts": "2a2286e72cc2a54f61da051af58a8e63475606e8e16b3982d94e6b9186ace6eb"
+    "effects/impact/bouncing-oven-mitt-flap.ts": "a6362ec4a98532250387ccf0a3daaf005de52af10f78a2798d08454ff34ddb2f"
   },
   "kind": "jolt",
-  "kind2": "deform",
+  "kind2": null,
   "objects": [
     "mitt",
     "binding"
@@ -13,17 +13,17 @@
   "bare": "n",
   "cats": {
     "y": [
-      "impact"
+      "impact",
+      "jump"
     ],
     "c": [
-      "reward",
-      "jump"
+      "reward"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:05.980Z",
+  "at": "2026-12-18T10:08:08.662Z",
   "passes": 1,
-  "note": "Split: mitt and binding carry the bounce; only shadow and taps remain.",
+  "note": "Split: mitt and trim bounce; only shadow and tap marks remain.",
   "flags": [],
   "search": {
     "en": {

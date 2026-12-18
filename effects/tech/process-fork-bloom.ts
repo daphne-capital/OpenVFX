@@ -277,6 +277,8 @@ export default defineEffect({
   id: 'tech.process-fork-bloom',
   title: 'Process fork bloom',
   category: 'tech',
+  kind: 'branch',
+  objects: ['panelSlot'],
   use: 'A running process or subsystem boots and forks: a hairline filament flickers on inside a notched dark panel slot, ratcheting notch by notch with a trailing afterglow and blooming fork nodes.',
   find: {
     en: [
@@ -378,6 +380,28 @@ export default defineEffect({
       params: { afterglowLength: 1.8, notches: 10, filamentWidth: 1.15 },
       parts: { panelSlot: { off: true }, sparks: { off: true }, spores: { off: true } },
       volume: 0.7,
+    },
+    glassTraces: {
+      about: 'Thin turquoise circuit traces light up in sequence beneath a blue glass panel.',
+      colors: ['#18e5be', '#4279a1', '#bcecff'],
+      params: {
+        igniteSpeed: 1.3,
+        filamentWidth: 0.45,
+        afterglowLength: 2,
+        slotLength: 1.88,
+        notches: 9,
+        forkSpread: 0.35,
+        sparks: 0,
+        spores: 0,
+      },
+      parts: {
+        blooms: { off: true },
+        afterglow: { off: true },
+        panelSlot: { size: 1.4 },
+        filament: { size: 0.88 },
+      },
+      glow: 0.24,
+      speed: 0.75,
     },
   },
   build(fx) {

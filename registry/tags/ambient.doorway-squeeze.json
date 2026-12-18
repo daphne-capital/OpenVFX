@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.doorway-squeeze",
   "src": {
-    "effects/ambient/doorway-squeeze.ts": "3ab451b1dfa2b7bf9b892521fa9650afd635f0bb94830abbcd2029e70d38af39"
+    "effects/ambient/doorway-squeeze.ts": "3ae15f70bd6b0dbd80c74a2e66b903aec609904e4d9b6c56fafa30366aa87b18"
   },
   "kind": "figure",
   "kind2": null,
@@ -13,16 +13,16 @@
   "bare": "n",
   "cats": {
     "y": [
-      "impact"
+      "footstep"
     ],
     "c": [
-      "footstep"
+      "impact"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:53.264Z",
+  "at": "2026-12-18T09:34:16.521Z",
   "passes": 1,
-  "note": "Only stress rays remain; no figure squeezes through a gap.",
+  "note": "Only pressure marks remain without the squeezing traveller.",
   "flags": [],
   "search": {
     "en": {

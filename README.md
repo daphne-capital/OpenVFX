@@ -33,6 +33,11 @@ node tools/vfx.mjs verify --to ../my-game       # every installed file still mat
 sha256). The files are TypeScript that import each other with `.ts` paths, so bundle the game with a
 TypeScript-aware bundler such as esbuild.
 
+**When nothing fits.** `node tools/vfx.mjs find "<words>"` ranks the effects for any words, and every match carries
+`p`, the chance that it fits them. When the best `p` is below 0.5, or nothing is found, `find` says so: do not
+force that effect on the game. Build the effect with OpenVFX, use it in the game, and contribute it back as a pull
+request. [docs/BUILD-AN-EFFECT.md](docs/BUILD-AN-EFFECT.md) says how, with a prompt to give a coding agent.
+
 A game with no build step, such as one HTML file, needs no bundler: `add --js` installs the same files as plain
 JavaScript modules, and a registry published with its prebuilt files serves the library to plain script tags.
 [docs/PLAIN-JS.md](docs/PLAIN-JS.md) has both, and [examples/no-build/](examples/no-build/) is a game written that

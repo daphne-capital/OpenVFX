@@ -301,6 +301,8 @@ export default defineEffect({
   id: 'smoke.hot-water-bottle-steam',
   title: 'Hot Water Bottle Steam',
   category: 'smoke',
+  kind: 'vapour',
+  objects: ['bottle', 'kettle'],
   source: 'hot-water-bottle-steam/kettle-pour-into-rubber-bottle',
   use: 'A kettle pours hot water into a ribbed rubber bottle as warm haze curls from the neck and lamp light glows through the rubber; ideal for cosy rest stops, camp heals, or winter warmth buffs.',
   find: {
@@ -347,6 +349,31 @@ export default defineEffect({
       glow: 1.3,
       params: { bottleSize: 1.25, glowTint: 1, lampReach: 1.55, steamDensity: 1.5, motes: 16 },
       parts: { kettle: { off: true } },
+    },
+    napeFlush: {
+      about: 'A warm pink glow spreads across the nape with a soft haze of rising heat.',
+      colors: ['#ff5685', '#e12e63', '#ff729c', '#ffdfd8'],
+      speed: 0.8,
+      glow: 0.8,
+      stretch: [1.08, 0.56],
+      params: { bottleSize: 0.65, lampReach: 1.65, glowTint: 1, steamRise: 0.5, steamDensity: 0.85, motes: 0 },
+      parts: {
+        kettle: { off: true }, bottle: { off: true }, pour: { off: true },
+        lampGlow: { size: 1.8 },
+        steam: { colors: ['#8e344c', '#672341', '#a4475f'], size: 1.9 },
+      },
+    },
+    steamBlanket: {
+      about: 'A low blanket of peach steam glows softly as it curls upward.',
+      colors: ['#f49869', '#b75843', '#ffd294', '#fff6de'],
+      speed: 0.68,
+      glow: 0.85,
+      stretch: [2.3, 0.76],
+      params: { steamRise: 0.55, steamDensity: 1.3, bottleSize: 1.25, pourRate: 0.7, motes: 0 },
+      parts: {
+        kettle: { off: true }, bottle: { off: true }, pour: { off: true }, lampGlow: { off: true },
+        steam: { size: 2.8 },
+      },
     },
   },
   build(fx) {

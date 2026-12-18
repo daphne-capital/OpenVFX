@@ -1,15 +1,15 @@
 {
   "id": "tech.neuroscience",
-  "author": "sonnet-179",
+  "author": "astra-build-4107",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/tech/neuroscience.ts": "3730642776139b4fdcfa606f43672a64c7c4e01a5f30560f49707749a9f92c67",
+    "effects/tech/neuroscience.ts": "f05360fc2790f732c5beb3cf1394cef39d631845dc79305b6f84869b235d7344",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "sheet": "651b8a995f52c10364b10093b2662ef151e5abc044ed905b01e779f156b21d08",
-  "at": "2026-12-15T19:36:51.421Z",
+  "sheet": "9efc72f4ac138c025372c554cb65993f9e7fc44e0d37ee66876dccff62753772",
+  "at": "2026-12-18T10:00:39.608Z",
   "history": []
 }

@@ -2,10 +2,10 @@
   "v": 1,
   "id": "ambient.crumb-draft",
   "src": {
-    "effects/ambient/crumb-draft.ts": "cd9dfbccdb120ae89fd9ad919d04c481dc76409000d8ee8ab98ad4f71dab5049"
+    "effects/ambient/crumb-draft.ts": "1f11928c71f8fd6a0e3ca38c7dea8e55d017729ae4ac93c81d766c3a50c3f3cc"
   },
-  "kind": "motes",
-  "kind2": "grains",
+  "kind": "grains",
+  "kind2": "motes",
   "objects": [],
   "bare": "y",
   "cats": {
@@ -13,13 +13,13 @@
       "wind"
     ],
     "c": [
-      "ambient"
+      "earth"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:56:20.380Z",
+  "at": "2026-12-18T09:34:16.555Z",
   "passes": 1,
-  "note": "Dust lifts first, followed by drifting crumbs and tumbling flakes.",
+  "note": "Fine dust lifts first, followed by spinning crumbs and flakes.",
   "flags": [],
   "search": {
     "en": {

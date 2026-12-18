@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.swinging-red-lights",
   "src": {
-    "effects/light/swinging-red-lights.ts": "df209a99d925f6271e787b03911c5ae650d3141759f9af960241396f92a8dc3c"
+    "effects/light/swinging-red-lights.ts": "9efcef1765e9a63e2c001c0a2a80a8f3a128a1ddcb219d8bd8662b494546afd3"
   },
   "kind": "lightcast",
   "kind2": "lamprow",
@@ -18,13 +18,13 @@
       "tech"
     ],
     "c": [
-      "shadow"
+      "status"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:49.988Z",
+  "at": "2026-12-18T09:34:18.347Z",
   "passes": 1,
-  "note": "Staggered beams flicker and sweep light pools across the floor.",
+  "note": "Red beams swing over flickering pools in a staggered row.",
   "flags": [],
   "search": {
     "en": {

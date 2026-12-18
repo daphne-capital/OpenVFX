@@ -2,10 +2,10 @@
   "v": 1,
   "id": "reward.golden-crown",
   "src": {
-    "effects/reward/golden-crown.ts": "b632093b089b2cee742296516e90ffae9a77ea486f9198b72be051c959a31457"
+    "effects/reward/golden-crown.ts": "6743e84317ff3be094456bb445dd34cf5612b226e871c4f15eaf9a1923863679"
   },
-  "kind": "glints",
-  "kind2": "motes",
+  "kind": "spray",
+  "kind2": "glints",
   "objects": [
     "crown"
   ],
@@ -13,17 +13,16 @@
   "cats": {
     "y": [
       "reward",
-      "celebration",
-      "light"
+      "celebration"
     ],
     "c": [
-      "ui"
+      "pickup"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:52.770Z",
+  "at": "2026-12-18T09:34:13.161Z",
   "passes": 1,
-  "note": "Tiny golden sparks rise among bright glints.",
+  "note": "Tiny sparks and bright glints rise above the winner.",
   "flags": [],
   "search": {
     "en": {

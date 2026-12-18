@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "projectile.orbit-volley",
+  "src": {
+    "effects/projectile/orbit-volley.ts": "ae0d4893e271a93ff73cb511e0afde006649b3f2df85d8380d651bac415da447"
+  },
+  "kind": "orbit",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "projectile",
+      "trail"
+    ],
+    "c": [
+      "arcane",
+      "energy"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T10:08:05.846Z",
+  "passes": 1,
+  "note": "A ring of dots launches forward with stretching tails.",
+  "flags": []
+}

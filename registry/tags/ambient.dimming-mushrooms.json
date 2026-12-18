@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.dimming-mushrooms",
   "src": {
-    "effects/ambient/dimming-mushrooms.ts": "2c2a4b3abf76bee49d0f0626e313c416245ad86614346c0375bbd6f066c11b2c"
+    "effects/ambient/dimming-mushrooms.ts": "863ef488d40e98a7f036a1ad5850b8a9cfdfcf814127b8647354c21eda675431"
   },
   "kind": "glow",
   "kind2": "motes",
@@ -13,17 +13,18 @@
   "cats": {
     "y": [
       "nature",
-      "light"
+      "light",
+      "aura"
     ],
     "c": [
-      "aura",
-      "debuff"
+      "debuff",
+      "poison"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:51.462Z",
+  "at": "2026-12-18T09:34:17.402Z",
   "passes": 1,
-  "note": "Three halos dim as spores drift away.",
+  "note": "Three soft halos dim as luminous spores drift away.",
   "flags": [],
   "search": {
     "en": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.stone-basin-firelight",
   "src": {
-    "effects/water/stone-basin-firelight.ts": "da101141cbeeceb7802c537a76c635301053af515d864ea0c21397115db211f6"
+    "effects/water/stone-basin-firelight.ts": "ab039117265f570335cb3ca1a79c87d62c03fbececfe57c56e73a63709428976"
   },
   "kind": "reflect",
   "kind2": "flame",
@@ -21,9 +21,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T06:28:13.715Z",
+  "at": "2026-12-18T09:07:40.642Z",
   "passes": 1,
-  "note": "A small flame still casts a wobbling reflection across water.",
+  "note": "A small flame flickers over its wavering reflection in water.",
   "flags": [],
   "search": {
     "en": {

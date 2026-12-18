@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.sweeping-stage-grid",
   "src": {
-    "effects/light/sweeping-stage-grid.ts": "831a6e604ba052ec2d5d343799494f852b0335bbb9bd7e39482f50338f0790b2"
+    "effects/light/sweeping-stage-grid.ts": "a3b0bbe0271191d0711754cfc7be29300e7af2c9c5620e3f58d41627b1d0f48d"
   },
   "kind": "lightcast",
   "kind2": "sweep",
@@ -14,17 +14,17 @@
   "cats": {
     "y": [
       "light",
-      "beam"
+      "beam",
+      "celebration"
     ],
     "c": [
-      "celebration",
       "tech"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:04.683Z",
+  "at": "2026-12-18T09:34:18.936Z",
   "passes": 1,
-  "note": "Split: floor and fixture are props; shafts and projected grid remain.",
+  "note": "Split: stage and lamp are props; rotating grid projection remains.",
   "flags": [],
   "search": {
     "en": {

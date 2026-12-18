@@ -287,6 +287,8 @@ export default defineEffect({
   id: 'tech.focal-plane-curtain-sweep',
   title: 'Focal Plane Curtain Sweep',
   category: 'tech',
+  kind: 'sweep',
+  objects: ['curtain', 'frame'],
   source: 'focal-plane-curtain-sweep/silk-curtain-tension-ripple',
   use: 'A taut silk focal-plane shutter blind sweeps a bright light slit across a framed aperture, sending silk tension ripples to the edge where they die in a soft fold of light. Play it on a camera, scan, or optical lock.',
   find: {

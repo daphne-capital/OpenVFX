@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.drift-bands",
   "src": {
-    "effects/smoke/drift-bands.ts": "20c9b275837b1dec3e92efdc5508157f796f6c070eae8680979707cfe923b15a"
+    "effects/smoke/drift-bands.ts": "0e2911d6306d1192a4cebd435496968838f18636878cd74ffda53f039c9b2ec8"
   },
   "kind": "fog",
   "kind2": null,
@@ -168,6 +168,38 @@
         "c": [
           "backyard cookout",
           "smoky barbecue grill"
+        ]
+      },
+      "underIceSilt": {
+        "e": [
+          "brown bands under ice",
+          "silt drifting beneath ice",
+          "drifting brown sediment bands"
+        ],
+        "c": [
+          "muddy streaks under frozen water"
+        ]
+      },
+      "hoodMist": {
+        "e": [
+          "drifting soft fog around hood",
+          "hooded figure mist",
+          "fog framing a face"
+        ],
+        "c": [
+          "mist around a cloak",
+          "silver mist drifting past"
+        ]
+      },
+      "meadowDust": {
+        "e": [
+          "sideways drifting meadow dust haze",
+          "windblown grassland dust",
+          "low field dust veil"
+        ],
+        "c": [
+          "meadow breeze",
+          "dry grassland"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "aura.skater-balance",
   "src": {
-    "effects/aura/skater-balance.ts": "b638fe1d764c028e1352b101b2818a9d6625b6ec800eec6055543fddb8ee128a"
+    "effects/aura/skater-balance.ts": "c576ce4639285bb9431c69b9917e0180e9edc2cd7f9b7f8f0dd5695e61f3957d"
   },
   "kind": "jolt",
   "kind2": "orbit",
@@ -17,13 +17,13 @@
     ],
     "c": [
       "ice",
-      "trail"
+      "status"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:50.611Z",
+  "at": "2026-12-18T09:34:03.907Z",
   "passes": 1,
-  "note": "A tilted light ring wobbles and steadies above a crescent mark.",
+  "note": "Tilting luminous hoop steadies above a skate mark as glint circles.",
   "flags": [],
   "search": {
     "en": {

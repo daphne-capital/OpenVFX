@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.airfield-fog-burnoff",
   "src": {
-    "effects/smoke/airfield-fog-burnoff.ts": "bb50d7708eaafd66f6cd10c3fc5a468b12ceffcfa9a83f87454cdcb56e7b2a91"
+    "effects/smoke/airfield-fog-burnoff.ts": "060e42152b97c5f3912b524b1b553341f3d3ceb0d1f7bd05c4601db11eead47b"
   },
   "kind": "fog",
   "kind2": "peel",
@@ -150,11 +150,60 @@
           "morning mist lifting off hills",
           "hillside fog lifting",
           "dawn mist over hills",
-          "rising mountain mist"
+          "rising mountain mist",
+          "clearing morning mist trail",
+          "mist lifting along a path",
+          "fading dawn fog trail"
         ],
         "c": [
           "sunlit valley fog",
-          "misty ridge at sunrise"
+          "misty ridge at sunrise",
+          "mist clearing behind a cyclist",
+          "morning haze lifting from trail"
+        ]
+      },
+      "grassMist": {
+        "e": [
+          "low grass mist lifting slowly",
+          "mist rising from grass",
+          "morning meadow fog"
+        ],
+        "c": [
+          "low ground fog",
+          "wisps over wet grass"
+        ]
+      },
+      "treetopFog": {
+        "e": [
+          "fog rolling across treetops",
+          "mist over forest canopy",
+          "treeline fog bank"
+        ],
+        "c": [
+          "woodland mist",
+          "forest haze"
+        ]
+      },
+      "groundSpray": {
+        "e": [
+          "ground spray fog",
+          "low water spray",
+          "ground hugging spray mist"
+        ],
+        "c": [
+          "fine droplets",
+          "wet ground mist"
+        ]
+      },
+      "shadePull": {
+        "e": [
+          "smoke pulled into shade",
+          "smoke pulled back into shadow",
+          "retreating grey smoke"
+        ],
+        "c": [
+          "shadow retreat",
+          "smoky vanish"
         ]
       }
     },

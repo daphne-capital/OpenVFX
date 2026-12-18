@@ -2,30 +2,29 @@
   "v": 1,
   "id": "earth.cloth-off-stone",
   "src": {
-    "effects/earth/cloth-off-stone.ts": "391643968751660c7e28c5af6f3e22900e5a195e7b8028bb97e647921842a577"
+    "effects/earth/cloth-off-stone.ts": "5aca9c001005686d7857307a59633e5c07347ee4839c853a562873c429576839"
   },
   "kind": "peel",
-  "kind2": "grains",
+  "kind2": "vapour",
   "objects": [
     "stone",
     "cloth",
     "clothHem"
   ],
-  "bare": "y",
+  "bare": "n",
   "cats": {
     "y": [
       "earth",
       "smoke"
     ],
     "c": [
-      "ambient",
       "spawn"
     ]
   },
-  "by": "text:text-gemini-2.5-flash",
-  "at": "2026-12-17T01:30:06.498Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:15.002Z",
   "passes": 1,
-  "note": "dust veil, stone dust puffs, grit and rim light remain",
+  "note": "Dust curtains and grit fall, but no cloth peels away.",
   "flags": [],
   "search": {
     "en": {

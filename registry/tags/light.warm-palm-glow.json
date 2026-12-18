@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.warm-palm-glow",
   "src": {
-    "effects/light/warm-palm-glow.ts": "2f521551f01afc1c4f8001f5f935170a0002332b33b853b551d46a6336763cd3"
+    "effects/light/warm-palm-glow.ts": "7662b81494e607dd1b3b5e5b0f44d9d9886bf4b7326dd5fb897d113ece89dcb9"
   },
   "kind": "glow",
   "kind2": null,
@@ -12,18 +12,18 @@
   "bare": "y",
   "cats": {
     "y": [
-      "light",
-      "charge"
+      "light"
     ],
     "c": [
       "holy",
-      "heal"
+      "heal",
+      "charge"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:03.841Z",
+  "at": "2026-12-18T09:34:01.077Z",
   "passes": 1,
-  "note": "Warm radiance spreads with a sweeping glint.",
+  "note": "Warm radiance swells and glints without the palm.",
   "flags": [],
   "search": {
     "en": {

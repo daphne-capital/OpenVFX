@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.prism-fork",
   "src": {
-    "effects/trail/prism-fork.ts": "3a90cb135d1dd5dd4cddd53ffadd8ff6cf4609115bdd7c718dbbbefd6c8f7059"
+    "effects/trail/prism-fork.ts": "aa5a2563f5a8ca6edf4ead7fbad2736cecb03ddd0fe80058a9ffc0e57f31467c"
   },
   "kind": "trail",
   "kind2": "branch",
@@ -19,9 +19,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:04.360Z",
+  "at": "2026-12-18T09:07:39.192Z",
   "passes": 1,
-  "note": "A shared wake splits into coloured ribbons with bright travelling tips.",
+  "note": "Coloured streaks split into a fan with bright tips and flecks.",
   "flags": [],
   "search": {
     "en": {

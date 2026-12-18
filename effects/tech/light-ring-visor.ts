@@ -438,6 +438,15 @@ export default defineEffect({
       parts: { visor: { off: true } },
       volume: 0.65,
     },
+    mottledFlicker: {
+      about: 'Uneven patches of turquoise and amber light flicker around the center of a dark visor.',
+      colors: ['#23a6ac', '#10243b', '#ffae48', '#a2ffe3'],
+      speed: 2.4,
+      density: 1.45,
+      glow: 0.55,
+      params: { visorWidth: 0.88, ringRadius: 0.30, pulse: 2, glints: 26, spin: 0, scanSweep: 0 },
+      parts: { lightRing: { off: true }, hudArcs: { off: true }, scanSweep: { off: true }, glints: { size: 2.85 } },
+    },
     compactStandby: {
       about: 'Small calm single-ring standby visor with no moving scan beam, no orbital arcs and no rising glints.',
       params: { visorWidth: 0.72, rings: 1, ringRadius: 0.34, ringWidth: 0.75, spin: 0, scanSweep: 0, pulse: 0.3, glints: 0 },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.unravelling-bridge",
   "src": {
-    "effects/destruction/unravelling-bridge.ts": "80996c0b0a44e6e4f38473b4283cae22f11efd355ea63aac44ee99a4794fbf61"
+    "effects/destruction/unravelling-bridge.ts": "e1b64aabdf8f23171acb5cc7dcf5db0cf1653ce4884023c2f1c35672d0d6bf98"
   },
   "kind": "cord",
   "kind2": null,
@@ -18,14 +18,13 @@
       "destruction"
     ],
     "c": [
-      "impact",
-      "energy"
+      "impact"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:36:37.178Z",
+  "at": "2026-12-18T10:08:07.471Z",
   "passes": 2,
-  "note": "Loose binding strands snap and recoil with flying splinters.",
+  "note": "Sagging strands snap, recoil toward both ends and scatter splinters.",
   "flags": [
     "moving-matter:posts",
     "moving-matter:hangers",

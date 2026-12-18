@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/smoke/steam-rise.ts": "8984d5c115ce8e148f24bafeaf6debb7149a7d423413d04c878e9809d512690a",
+    "effects/smoke/steam-rise.ts": "eedc0a0f45cead7e2b37a0d48aa8929882a8d1c3cba8e2f0669f4ccd94d7ab98",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "has-event"
   ],
@@ -40,20 +40,24 @@
       "teacup",
       "hotSpring",
       "lakeMist",
+      "poolMistBands",
       "cooling",
       "toxic",
       "bathhouse",
       "streetMist",
+      "exhaustionMist",
       "morningMist"
     ],
     "variantReach": {
       "teacup": 1.326,
       "hotSpring": 2.152,
       "lakeMist": 2.296,
+      "poolMistBands": 1.225,
       "cooling": 1.292,
       "toxic": 1.36,
       "bathhouse": 1.72,
       "streetMist": 3.1,
+      "exhaustionMist": 1.309,
       "morningMist": 2.296
     },
     "closest": {

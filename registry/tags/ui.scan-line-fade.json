@@ -2,16 +2,16 @@
   "v": 1,
   "id": "ui.scan-line-fade",
   "src": {
-    "effects/ui/scan-line-fade.ts": "dea06cce2efa94ca2bc941014993c33afc852762240476ff94b1c022a8974d74"
+    "effects/ui/scan-line-fade.ts": "2cda76bba9f1e55fcfe4c60da4b707e187d4ae2584b4cc0d5a2515510e2c6fa4"
   },
   "kind": "sweep",
-  "kind2": "wave",
+  "kind2": "hud",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "tech",
       "ui",
+      "tech",
       "screen"
     ],
     "c": [
@@ -19,9 +19,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:05.610Z",
+  "at": "2026-12-18T09:34:07.241Z",
   "passes": 1,
-  "note": "The scanning highlight leaves rows fading in sequence behind it.",
+  "note": "A bright scanner passes over rows that fade in sequence.",
   "flags": [],
   "search": {
     "en": {

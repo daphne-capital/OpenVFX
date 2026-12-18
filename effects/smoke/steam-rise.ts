@@ -213,6 +213,12 @@ export default defineEffect({
       parts: { haze: { size: 2 }, puffs: { size: 1.65 } },
       params: { width: 2.8, wisps: 7, rise: 1.1, curl: 1.3, thickness: 0.9, puffs: 3, haze: 2.2, droplets: 0 },
     },
+    poolMistBands: {
+      about: 'Pale aqua bands of mist drift just above a pool in a slow loop.',
+      colors: ['#b6edec', '#399ab3', '#eafffb'], speed: 0.5, glow: 0.35, density: 2,
+      parts: { wisps: { off: true }, haze: { size: 1.45 }, glow: { off: true }, light: { off: true } },
+      params: { width: 2.6, wisps: 1, rise: 2.8, thickness: 1, puffs: 0, haze: 2.2, droplets: 0 },
+    },
     cooling: {
       about: 'A freshly quenched blade cooling off: crisp cool-blue straight wisps with sparkling condensation droplets.',
       colors: ['#6ec3ff', '#2f72c4', '#3be0e8'],
@@ -233,6 +239,12 @@ export default defineEffect({
       colors: ['#ff9c4f', '#d46226', '#ffd4a8'], speed: 0.45, glow: 0.9,
       parts: { wisps: { off: true }, haze: { size: 2.3 }, puffs: { size: 2.0 }, glow: { size: 1.35 } },
       params: { width: 2.8, wisps: 1, rise: 0.9, curl: 1.4, thickness: 1.5, puffs: 14, haze: 2.2, droplets: 0 },
+    },
+    exhaustionMist: {
+      about: 'Short puffs of warm peach mist curl upward like a tired runner’s breath.',
+      colors: ['#ffbc90', '#d88067', '#ffe5c4'], speed: 1.18, glow: 0.25,
+      parts: { puffs: { size: 1.85 }, wisps: { off: true }, light: { off: true } },
+      params: { width: 0.4, wisps: 1, rise: 1.35, curl: 1.3, thickness: 1.3, puffs: 7, haze: 0, droplets: 0 },
     },
     morningMist: {
       about: 'Pale morning mist rising slowly in soft wisps and low haze off wide open fields.',

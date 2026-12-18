@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "trail.folded-glider",
+  "src": {
+    "effects/trail/folded-glider.ts": "c34886df6affba247d680c0272993a5a028571e621e58af6d575ec95a0d57828"
+  },
+  "kind": "trail",
+  "kind2": "glints",
+  "objects": [
+    "glider"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail",
+      "light"
+    ],
+    "c": [
+      "projectile"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T10:08:05.570Z",
+  "passes": 1,
+  "note": "A tapering silver wake curves past sequential glints.",
+  "flags": [
+    "moving-matter:glider"
+  ],
   "search": {
     "en": {
       "e": [

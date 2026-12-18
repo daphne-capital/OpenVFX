@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.potentiometer-ring-sweep",
   "src": {
-    "effects/tech/potentiometer-ring-sweep.ts": "0c561d139256bd4fee53bdbdc7bd6cd6077a4f6d241b7687da3f1f844fc935c2"
+    "effects/tech/potentiometer-ring-sweep.ts": "c59f1b569940cfa4411e7be3905d530ebd5380df441025870f4737d3b044a6b3"
   },
   "kind": "trail",
   "kind2": null,
@@ -145,6 +145,18 @@
           "hud speedometer arc glow",
           "graduated arc charge bar",
           "curved glowing meter sweep"
+        ]
+      },
+      "heatGaugeNeedle": {
+        "e": [
+          "glowing heat gauge needle",
+          "temperature gauge pointer",
+          "hot engine dial",
+          "orange thermometer needle"
+        ],
+        "c": [
+          "engine overheating",
+          "dashboard temperature warning"
         ]
       }
     },

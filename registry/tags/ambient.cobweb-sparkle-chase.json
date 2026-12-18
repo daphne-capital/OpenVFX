@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.cobweb-sparkle-chase",
   "src": {
-    "effects/ambient/cobweb-sparkle-chase.ts": "e7c7364354ebc95f7befb154c07d4f572ecc0dfa44e2b4acf64612ccad273a93"
+    "effects/ambient/cobweb-sparkle-chase.ts": "2d4a446f4a868ed3dca6e41aea6218767bfac28171446f44ca6854433ba117a8"
   },
   "kind": "pathpulse",
   "kind2": "glints",
@@ -14,17 +14,18 @@
   "cats": {
     "y": [
       "light",
-      "nature"
+      "nature",
+      "arcane"
     ],
     "c": [
-      "arcane",
+      "poison",
       "trail"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:08.495Z",
+  "at": "2026-12-18T09:34:17.072Z",
   "passes": 1,
-  "note": "Racing star glints and luminous tails follow the silk paths.",
+  "note": "Bright stars with short tails race along invisible silk paths.",
   "flags": [],
   "search": {
     "en": {

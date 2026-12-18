@@ -2,10 +2,10 @@
   "v": 1,
   "id": "water.transonic-vapour-cone",
   "src": {
-    "effects/water/transonic-vapour-cone.ts": "bf519fbebf151bb4496ccf132e72640cf8f347d1055d538983ad6552ea33d7bb"
+    "effects/water/transonic-vapour-cone.ts": "6c9b3bbab776d4b6b66830d89c34cab34f83a0b77f5117ff421eb904eebbb832"
   },
   "kind": "reflect",
-  "kind2": "vapour",
+  "kind2": null,
   "objects": [
     "saltRim",
     "courseLine"
@@ -13,14 +13,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "water"
+      "water",
+      "liquid"
     ],
-    "c": []
+    "c": [
+      "light"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:05.407Z",
   "passes": 1,
-  "note": "shallow ripples and vapour remain",
+  "note": "Sunlit shallow ripples cross mirror water as vapour motes rise.",
   "flags": [],
   "search": {
     "en": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.light-ring-visor",
   "src": {
-    "effects/tech/light-ring-visor.ts": "be68d1a602d649def576bdc00502c05ab81c8d6b67773bb9661414647d51795d"
+    "effects/tech/light-ring-visor.ts": "dda719ed3f6b56161c7deeb565331f6f0df94e5b692a93aea163969cc7fbb95e"
   },
   "kind": "hud",
   "kind2": "sweep",
@@ -100,6 +100,18 @@
         "c": [
           "quiet compact helmet display",
           "static optical ring visor"
+        ]
+      },
+      "mottledFlicker": {
+        "e": [
+          "mottled flickering visor light",
+          "flickering helmet visor",
+          "patchy visor glow",
+          "speckled visor lights"
+        ],
+        "c": [
+          "flickering helmet light",
+          "mottled glow"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.fireside-splash",
   "src": {
-    "effects/water/fireside-splash.ts": "6a59a8938b9475d57b6b7c2c2ac9707fdff443d804ffa75adcc27c190660ea5c"
+    "effects/water/fireside-splash.ts": "36a7a79a6d05a51240c9c7d81f2c047176dc15d82745c9a5ca94dd32fe0bf16c"
   },
   "kind": "spray",
   "kind2": "flame",
@@ -11,17 +11,16 @@
   "cats": {
     "y": [
       "water",
-      "fire",
-      "liquid"
+      "fire"
     ],
     "c": [
-      "impact"
+      "liquid"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:04.930Z",
+  "at": "2026-12-18T09:34:07.373Z",
   "passes": 1,
-  "note": "Curling crests shed droplets beside bending flames and spreading ripples.",
+  "note": "Curling water sheets fling droplets beside bending flames.",
   "flags": [],
   "search": {
     "en": {

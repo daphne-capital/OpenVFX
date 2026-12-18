@@ -13,6 +13,8 @@ export default defineEffect({
   id: 'tech.alien-tech',
   title: 'Humming obelisk',
   category: 'tech',
+  kind: 'sweep',
+  objects: ['obelisk'],
   use: 'A strange standing stone or alien monolith that hums: pale bands of light climb its faces in notches and a ring near its top flickers. Place it at the foot of the stone and stop it when the artifact goes quiet.',
   find: {
     en: ['obelisk', 'monolith', 'alien artifact', 'alien tech', 'standing stone', 'humming relic', 'ancient pylon', 'power pillar', 'beacon', 'idle artifact'],
@@ -55,6 +57,12 @@ export default defineEffect({
     pylon: {
       about: 'A tall red-lit pylon, broad and heavy with bands climbing slowly in one lift.',
       colors: ['#ff4a3a', '#5a0f14', '#ffd0a8'], params: { height: 1.7, girth: 1.3, bands: 5, lift: 1, notches: 2, motes: 14 },
+    },
+    giantStandingStone: {
+      about: 'A giant grey standing stone has a broad foot, a pointed crown and faint seams across its faces.',
+      colors: ['#aaa8a1', '#d4cfc2', '#494842'], glow: 0, volume: 0, speed: 0.35,
+      params: { height: 1.62, girth: 1.5, bands: 3, notches: 1, flicker: 0, lineWidth: 0.5, motes: 0 },
+      parts: { halo: { off: true }, pulse: { off: true }, motes: { off: true } },
     },
     dormant: {
       about: 'A silent stone, nothing but its faint edge: no glow, no ground rings, no specks.',

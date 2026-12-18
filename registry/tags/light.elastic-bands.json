@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.elastic-bands",
   "src": {
-    "effects/light/elastic-bands.ts": "cbc2a4eec303bc1e17c6e2136bf19e76802a1e464ec2d3b153c908afe28deaf7"
+    "effects/light/elastic-bands.ts": "5a8f5738df00d2ab5b06ab81cb281aa69e6e97f07716539d9b4384643ea7ace7"
   },
   "kind": "cord",
   "kind2": "spray",
@@ -10,18 +10,18 @@
   "bare": "y",
   "cats": {
     "y": [
-      "light",
       "charge",
-      "energy"
+      "energy",
+      "light"
     ],
     "c": [
       "projectile"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:04.638Z",
+  "at": "2026-12-18T09:50:26.507Z",
   "passes": 1,
-  "note": "Luminous bands stretch, pinch and shed flecks as tension releases.",
+  "note": "Glowing bands stretch, pinch and shed bright flecks on release.",
   "flags": [],
   "search": {
     "en": {

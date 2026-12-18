@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.seed-mesh-bounce",
   "src": {
-    "effects/nature/seed-mesh-bounce.ts": "144046604947ce1a5204c8385804801867d9157f28222badb78c5ee0407a71bd"
+    "effects/nature/seed-mesh-bounce.ts": "e0b3fa48d7dc83f7d2f18d6b3d964bcfe245ce8e53cd9a08a45ca556cf14c468"
   },
   "kind": "grains",
   "kind2": null,
@@ -20,9 +20,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:56:20.276Z",
+  "at": "2026-12-18T10:08:05.733Z",
   "passes": 2,
-  "note": "Loose seeds rain down, bounce and settle.",
+  "note": "Loose seeds pour down, bounce and settle.",
   "flags": [
     "moving-matter:mesh",
     "moving-matter:rim"

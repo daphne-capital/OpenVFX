@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.sequential-brush-lines",
   "src": {
-    "effects/ambient/sequential-brush-lines.ts": "c051644b223ba4ab0b92b7293ebecaef0b56634a67ce01aa0701743b3e1d927c"
+    "effects/ambient/sequential-brush-lines.ts": "75e89a4ba3771ef84b3a214e517bee2168550abe03a518279ef764858c321bd0"
   },
   "kind": "trace",
   "kind2": null,
@@ -10,17 +10,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "ui"
+      "signature"
     ],
     "c": [
       "text",
-      "signature"
+      "ui"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:46.874Z",
+  "at": "2026-12-18T09:50:24.550Z",
   "passes": 1,
-  "note": "Dry ink strokes draw one after another.",
+  "note": "Textured brush marks draw one by one with varying pressure.",
   "flags": [],
   "search": {
     "en": {

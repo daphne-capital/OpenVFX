@@ -82,6 +82,12 @@ export default defineEffect({
       colors: '#ffffff', objects: false, parts: { rings: { off: true }, flash: { speed: 0.61 } },
       params: { flashSize: 1.56 },
     },
+    distantAmber: {
+      about: 'A distant amber signal flashes with a warm halo that fades to a point.',
+      objects: false, glow: 1.3,
+      parts: { rings: { off: true }, flash: { speed: 0.6, colors: '#ff9f12' } },
+      params: { flashSize: 1.35 },
+    },
     distress: {
       about: 'Three wide amber rings announce a distress transmission.',
       colors: ['#ff8938', '#921538', '#ffe967'], params: { count: 3, width: 0.2, radius: 2.35 },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.wet-fabric-creases",
   "src": {
-    "effects/liquid/wet-fabric-creases.ts": "03db5c3fea22827b39cfee9af022e5bcfdef9d05d42740a21da3f4b8400e1075"
+    "effects/liquid/wet-fabric-creases.ts": "374633fe73dd745a29773862fb645403598017b36f04f5b89712a21d45d77844"
   },
   "kind": "deform",
   "kind2": null,
@@ -15,14 +15,12 @@
       "liquid",
       "water"
     ],
-    "c": [
-      "wind"
-    ]
+    "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:56:20.731Z",
+  "at": "2026-12-18T09:34:01.939Z",
   "passes": 1,
-  "note": "Split: pass zero draws cloth; travelling creases and beads remain.",
+  "note": "Split: cloth is substrate; traveling wrinkles and water beads remain.",
   "flags": [],
   "search": {
     "en": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.iron-sponge-steam-hiss",
   "src": {
-    "effects/smoke/iron-sponge-steam-hiss.ts": "200bab302e75c541ad400217ba7b222ca4e1c1f4dbd7902920b4861cfcd39195"
+    "effects/smoke/iron-sponge-steam-hiss.ts": "48421f23e5a122dd8ca040ad44d8f59fac07b7739aab6838450d1bc5b02fabd4"
   },
   "kind": "vapour",
   "kind2": null,
@@ -124,11 +124,49 @@
         "e": [
           "hot sparks hissing on water",
           "sparks sizzling on water",
-          "steam and orange sparks"
+          "steam and orange sparks",
+          "steam hiss and sparks",
+          "hissing steam with sparks",
+          "sparks through steam puff"
         ],
         "c": [
           "embers hitting water",
-          "sparks over a ripple"
+          "sparks over a ripple",
+          "hot metal quench",
+          "sizzling water contact"
+        ]
+      },
+      "beadSizzle": {
+        "e": [
+          "water bead sizzle to steam",
+          "droplet evaporates on contact",
+          "sizzling water drop"
+        ],
+        "c": [
+          "water drop on hot pan",
+          "tiny steam puff"
+        ]
+      },
+      "wetSandWave": {
+        "e": [
+          "wet sand steam wave burst",
+          "damp sand spray",
+          "steaming sand kickup"
+        ],
+        "c": [
+          "desert track launch spray",
+          "wet sand tire spray"
+        ]
+      },
+      "coolingFilings": {
+        "e": [
+          "dimming filings after steam quench",
+          "cooling iron filings",
+          "metal sparks fading in steam"
+        ],
+        "c": [
+          "quenched metal shavings",
+          "hot filings losing their glow"
         ]
       }
     },

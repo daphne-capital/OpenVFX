@@ -1,0 +1,16 @@
+{
+  "id": "fire.crackling-logs",
+  "author": "astra-build-3869",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/fire/crackling-logs.ts": "d749023faf4f650cac1317d806addea17518a52c511a62522eb49807fdbcb4ef",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/crackling-logs.ts": "1857d82a9b4aaed2d07895ec44c9eb028434825a79f587ea5dc45466915c1d8d"
+  },
+  "sheet": "4c5b38177aedce7fb21d19f33e4a5a3c54e5a5306cf863e5fc25a771a6cedcbf",
+  "at": "2026-12-18T08:35:11.086Z",
+  "history": []
+}

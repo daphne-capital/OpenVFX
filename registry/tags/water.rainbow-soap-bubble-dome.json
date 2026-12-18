@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.rainbow-soap-bubble-dome",
   "src": {
-    "effects/water/rainbow-soap-bubble-dome.ts": "8c3e129e9f334d4513eebb1a8703dac42385717d98515c270230ebda0f35f22d"
+    "effects/water/rainbow-soap-bubble-dome.ts": "b9953a073f6d9e18dbef2b3d6ac16893fa7b1b2ab12584afbae188a78aa7ad2b"
   },
   "kind": "bubbles",
   "kind2": "spray",
@@ -13,12 +13,14 @@
       "water",
       "liquid"
     ],
-    "c": []
+    "c": [
+      "shield"
+    ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T07:55:30.226Z",
+  "at": "2026-12-18T09:07:40.175Z",
   "passes": 1,
-  "note": "Iridescent film inflates and tears, scattering beads above the waterline.",
+  "note": "Iridescent film inflates and tears into smaller bubbles and spray.",
   "flags": [],
   "search": {
     "en": {

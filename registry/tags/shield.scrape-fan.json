@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shield.scrape-fan",
   "src": {
-    "effects/shield/scrape-fan.ts": "7822f7bb0e8f4aa06bbc3bddeabade418d34e63ec0b3dab9279f2cfc2af310f1"
+    "effects/shield/scrape-fan.ts": "ea75dcb11c84e5fe268b715c8785cd92c11e3d32e00828223172c17bd239005b"
   },
   "kind": "rings",
   "kind2": "spray",
@@ -14,14 +14,14 @@
       "impact"
     ],
     "c": [
-      "slash",
-      "water"
+      "water",
+      "slash"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:49.872Z",
+  "at": "2026-12-18T09:50:28.660Z",
   "passes": 1,
-  "note": "Shield outline, spreading ripple crests, scrape and sparks form the block.",
+  "note": "Ripples fan across the shield from a sparking scrape.",
   "flags": [],
   "search": {
     "en": {

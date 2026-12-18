@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.pipe-embers",
   "src": {
-    "effects/smoke/pipe-embers.ts": "45f2e77b2946e76ec352d02faa65ba10fb9cc3dbba2b5e5ab43731ed5710b9a1"
+    "effects/smoke/pipe-embers.ts": "dc22b2656749fffc08bc732dd3849410da1e90c0444ad94412b4d45a2101f8ee"
   },
   "kind": "vapour",
   "kind2": "motes",
@@ -13,14 +13,12 @@
       "smoke",
       "fire"
     ],
-    "c": [
-      "ambient"
-    ]
+    "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:56:21.151Z",
+  "at": "2026-12-18T09:34:09.263Z",
   "passes": 1,
-  "note": "Smoke filaments curl upward with embers from a glowing coal.",
+  "note": "Curling smoke threads and drifting embers rise from smoldering coal.",
   "flags": [],
   "search": {
     "en": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.rope-cinch",
   "src": {
-    "effects/ambient/rope-cinch.ts": "e20e4f35d06a3496bd00756a6538b5be3fd00f888cd693d3c7a66958f59df25b"
+    "effects/ambient/rope-cinch.ts": "d65a5d66ea5416cb1ceb36098a46c6c7b5c4c8e7aa02326e5f14f8efa3b9ce8f"
   },
   "kind": "cord",
   "kind2": null,
@@ -12,16 +12,16 @@
   "bare": "y",
   "cats": {
     "y": [
-      "debuff"
+      "status"
     ],
     "c": [
-      "status"
+      "debuff"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:47.745Z",
+  "at": "2026-12-18T09:50:24.041Z",
   "passes": 1,
-  "note": "Rope coils tighten as the tails pull taut.",
+  "note": "Coils tighten and the loose rope ends pull taut.",
   "flags": [],
   "search": {
     "en": {

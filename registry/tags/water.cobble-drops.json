@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.cobble-drops",
   "src": {
-    "effects/water/cobble-drops.ts": "a31d31413275dbeadc31a69922bd58498387861dd16ff6b23812222141a8ca9d"
+    "effects/water/cobble-drops.ts": "2da714ac9b01dde084fc1762585e2342b3feca98228adff1bc9e27e5456ae37b"
   },
   "kind": "drops",
   "kind2": "creep",
@@ -20,9 +20,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:48.282Z",
+  "at": "2026-12-18T09:34:06.285Z",
   "passes": 1,
-  "note": "Rain beads and splash crowns leave spreading dark wet spots.",
+  "note": "Small splash crowns leave beads and spreading wet spots.",
   "flags": [],
   "search": {
     "en": {

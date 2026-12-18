@@ -381,6 +381,19 @@ export default defineEffect({
         feathers: { size: 0.86 },
       },
     },
+    stackedWingbeats: {
+      about: 'Three birds fly in a tight stack as pale wing edges flicker against dark plumage.',
+      colors: ['#61dcff', '#30206a', '#fffac8'],
+      speed: 1.24,
+      scale: 1.35,
+      params: { birds: 3, flightSpan: 2.8, arcHeight: 0.15, birdSize: 0.91, flapRate: 6, trailWidth: 0.18, feathers: 0 },
+      parts: {
+        birds: { colors: ['#61dcff', '#30206a', '#fffac8'] },
+        airTrails: { off: true },
+        vortexLines: { off: true },
+        trailWisps: { colors: ['#6da9ed', '#6965bc', '#91edff'], size: 0.85 },
+      },
+    },
     phantomFlock: {
       about: 'A slow, eerie spectral flock of large birds trailing wide pale-edged vapour ribbons.',
       colors: ['#38e8c8', '#144c59', '#b2fff0'],

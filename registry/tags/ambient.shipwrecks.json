@@ -2,27 +2,30 @@
   "v": 1,
   "id": "ambient.shipwrecks",
   "src": {
-    "effects/ambient/shipwrecks.ts": "3c816f51b7124228e1787a9416872b0b97f7d77661decefce79e719203c23b74"
+    "effects/ambient/shipwrecks.ts": "a23b94e1efbac63c52852ce61b9d011c075898f4b8f244efa3f58d9c838b1268"
   },
-  "kind": "debris",
-  "kind2": "grains",
+  "kind": "vapour",
+  "kind2": "rings",
   "objects": [
     "hull",
     "bed"
   ],
-  "bare": "n",
+  "bare": "y",
   "cats": {
     "y": [
-      "water"
+      "water",
+      "earth",
+      "impact"
     ],
     "c": [
-      "ambient"
+      "destruction",
+      "vehicle"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:50:24.376Z",
   "passes": 1,
-  "note": "the hull is the effect; silt ring is secondary",
+  "note": "A spreading silt ring raises cloudy sediment and escaping bubbles.",
   "flags": [],
   "search": {
     "en": {

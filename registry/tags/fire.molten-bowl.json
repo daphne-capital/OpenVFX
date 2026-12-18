@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "fire.molten-bowl",
+  "src": {
+    "effects/fire/molten-bowl.ts": "d93e3b73077d555a0606f631dfec91c3421a69d26ea996b98e072cc7808d7c24"
+  },
+  "kind": "branch",
+  "kind2": "spray",
+  "objects": [
+    "bowl"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire",
+      "destruction"
+    ],
+    "c": [
+      "earth"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:10.623Z",
+  "passes": 1,
+  "note": "Hot fractures spread and sparks rise along the rim.",
+  "flags": []
+}

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ui.board-piece-swap",
   "src": {
-    "effects/ui/board-piece-swap.ts": "f68f121eeb23643899e1725698cf84e6bb4b8b69387c1b13b913b683524fdb2e"
+    "effects/ui/board-piece-swap.ts": "b153ee717766f49f5d2364c70b470f7147fdc2452021f25c70f1c371b79b0110"
   },
   "kind": "trail",
   "kind2": "orbit",
@@ -18,12 +18,14 @@
       "ui",
       "trail"
     ],
-    "c": []
+    "c": [
+      "transition"
+    ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T03:27:32.345Z",
+  "at": "2026-12-18T09:34:19.338Z",
   "passes": 2,
-  "note": "Opposing exchange arcs and little spark ticks remain.",
+  "note": "Two opposed arcs trace the exchange with small landing sparks.",
   "fixes": [
     "bare y -> c: little-left"
   ],

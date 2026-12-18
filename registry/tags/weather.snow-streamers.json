@@ -2,10 +2,10 @@
   "v": 1,
   "id": "weather.snow-streamers",
   "src": {
-    "effects/weather/snow-streamers.ts": "f33d168718940d077b12c30cb1659ce4ab4fc6db1f4c837cbecb621b8ea134fd"
+    "effects/weather/snow-streamers.ts": "29c1003560cf5364154907ce58fc87191ff17951e0921683718949b4c270ad3a"
   },
   "kind": "grains",
-  "kind2": "trail",
+  "kind2": "spray",
   "objects": [
     "fence"
   ],
@@ -16,14 +16,12 @@
       "wind",
       "ice"
     ],
-    "c": [
-      "trail"
-    ]
+    "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:08.888Z",
+  "at": "2026-12-18T09:34:05.239Z",
   "passes": 1,
-  "note": "Windblown snow curls upward in streaks and scatters into flakes.",
+  "note": "Windblown powder streams bank upward and scatter into flakes.",
   "flags": [],
   "search": {
     "en": {

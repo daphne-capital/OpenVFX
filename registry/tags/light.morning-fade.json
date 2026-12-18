@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.morning-fade",
   "src": {
-    "effects/light/morning-fade.ts": "5410b8677032eff007a896c7ee7cdd9478bda6538597c45e2f5ebe76eac3a223"
+    "effects/light/morning-fade.ts": "5d3f7281a1cb7a0f14bf7ef9d8fd3bfbe21467b793e77e6c64f0d90b0d0eda62"
   },
   "kind": "wash",
   "kind2": "lightcast",
@@ -11,17 +11,17 @@
   "cats": {
     "y": [
       "light",
-      "screen"
+      "screen",
+      "beam"
     ],
     "c": [
-      "transition",
       "weather"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:03.814Z",
+  "at": "2026-12-18T09:50:27.157Z",
   "passes": 1,
-  "note": "A warm fullscreen wash builds with rays, haze and bloom.",
+  "note": "Warm haze, rays and bloom fade in across the screen.",
   "flags": [],
   "search": {
     "en": {

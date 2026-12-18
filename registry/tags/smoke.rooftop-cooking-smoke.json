@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.rooftop-cooking-smoke",
   "src": {
-    "effects/smoke/rooftop-cooking-smoke.ts": "cf51299444d2208877e8b7bf58861cd771494b73d60f7745884fda0e7b0d7253"
+    "effects/smoke/rooftop-cooking-smoke.ts": "70ff5187c63213fef4bbff24944cdeee2f2e0ab2bba6d864db9ab317979a6f32"
   },
   "kind": "vapour",
   "kind2": null,
@@ -119,6 +119,63 @@
           "two slow thin wisps",
           "calm night roof flue",
           "gentle low embers"
+        ]
+      },
+      "incenseWisps": {
+        "e": [
+          "fading thin incense smoke wisps",
+          "curling incense smoke",
+          "incense smoke tendrils"
+        ],
+        "c": [
+          "rising smoke wisps",
+          "thin smoke trails"
+        ]
+      },
+      "canopyFog": {
+        "e": [
+          "rising thin canopy fog",
+          "mist rising through treetops",
+          "wispy forest canopy mist"
+        ],
+        "c": [
+          "rainforest fog lifting",
+          "rising woodland haze"
+        ]
+      },
+      "eveningMist": {
+        "e": [
+          "thin evening mist rising",
+          "wisps of twilight fog",
+          "blue mist at dusk"
+        ],
+        "c": [
+          "cool haze drifting upward",
+          "soft violet mist"
+        ]
+      },
+      "burntMetal": {
+        "e": [
+          "thin smoke from burnt metal",
+          "scorched steel smoke",
+          "smoke from cooling metal",
+          "wisp from hot iron"
+        ],
+        "c": [
+          "thin blue-gray smoke",
+          "heated metal"
+        ]
+      },
+      "steamThread": {
+        "e": [
+          "thin steam thread vanishing",
+          "single wisp of steam",
+          "fading steam tendril",
+          "fine rising vapor"
+        ],
+        "c": [
+          "hot tea steam",
+          "steaming coffee cup"
         ]
       }
     },

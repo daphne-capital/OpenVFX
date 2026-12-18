@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.lantern-warmup",
   "src": {
-    "effects/light/lantern-warmup.ts": "62042a476d3575025903c955dfa117e82e836c1933ff9c93649cafeaead6ba4b"
+    "effects/light/lantern-warmup.ts": "1b3ad46d3d9c3a38bee1e38cbb29d28f35165bcfbbbb69f14428e8c794e50f1e"
   },
   "kind": "glow",
   "kind2": "flame",
@@ -21,9 +21,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:51.838Z",
+  "at": "2026-12-18T09:50:27.072Z",
   "passes": 1,
-  "note": "The wick flame grows and a warm halo spreads outward.",
+  "note": "A flickering flame grows as golden light spreads outward.",
   "flags": [],
   "search": {
     "en": {

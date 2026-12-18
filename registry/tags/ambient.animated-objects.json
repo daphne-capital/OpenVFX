@@ -2,10 +2,10 @@
   "v": 1,
   "id": "ambient.animated-objects",
   "src": {
-    "effects/ambient/animated-objects.ts": "64d9bc9e88104426cf9bbd7e525e56ee465acb00bd362595fc4263040ba746ec"
+    "effects/ambient/animated-objects.ts": "02205c0eb2af6c962948f82c978199d1ef9a5abfc3c90d8c2026755efad7802b"
   },
   "kind": "jolt",
-  "kind2": null,
+  "kind2": "vapour",
   "objects": [
     "teapot",
     "lid"
@@ -13,14 +13,17 @@
   "bare": "n",
   "cats": {
     "y": [
-      "ambient"
+      "jump",
+      "smoke"
     ],
-    "c": []
+    "c": [
+      "arcane"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:17.186Z",
   "passes": 1,
-  "note": "only shadow, taps and steam remain; the teapot is the effect",
+  "note": "Only a moving shadow, landing rings and steam puffs remain.",
   "flags": [],
   "search": {
     "en": {

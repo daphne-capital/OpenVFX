@@ -504,6 +504,31 @@ export default defineEffect({
         steam: { size: 1.22, stretch: [0.86, 1.55], colors: ['#d2be92', '#a8723a', '#fff5dc'], glow: 0.46 },
       },
     },
+    warmBenchSheen: {
+      about: 'A pendant lamp casts a soft honey-gold sheen across a wooden workbench.',
+      colors: ['#ffc46a', '#71391e', '#ffe6a8'],
+      speed: 0.55,
+      volume: 0,
+      params: { lampWarmth: 1.2, benchLength: 1.5, shadowDepth: 0.78, steamRate: 0, waxDrops: 0, hazeMotes: 0 },
+      parts: {
+        iron: { off: true },
+        lamp: { off: false, stretch: [1.12, 1.48], glow: 0.65 },
+        bench: { off: false, glow: 1.25, stretch: [1.18, 1.1], colors: ['#ffba50', '#713919', '#ffda88'] },
+      },
+    },
+    flickeringWaxDrips: {
+      about: 'Golden wax beads flicker as they drip over the edge of a wooden table.',
+      colors: ['#e99342', '#572919', '#ffdf82'],
+      speed: 1.35,
+      volume: 0,
+      params: { lampWarmth: 1.08, benchLength: 1.42, shadowDepth: 0.95, ironGlide: 0.78, steamRate: 0, waxDrops: 14, hazeMotes: 0 },
+      parts: {
+        lamp: { off: true },
+        iron: { off: true },
+        bench: { glow: 0.78, stretch: [1.18, 1.12], colors: ['#f3a35c', '#88462c', '#c16832'] },
+        waxDrops: { size: 1.48, stretch: [1.05, 1.18], glow: 1.25 },
+      },
+    },
     coldBlueIronFog: {
       about: 'Dense cold blue fog billowing around a pulsing frost-lit iron under a surging blue lamp glow, with no wax drips.',
       colors: ['#0080ff', '#0b2447', '#7ad8ff'],

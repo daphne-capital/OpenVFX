@@ -2,25 +2,28 @@
   "v": 1,
   "id": "wind.urban-fantasy",
   "src": {
-    "effects/wind/urban-fantasy.ts": "d7090b6d038334a9381dbcf05eb89f6941531143d118ddd3dc0ef3542e56c11d"
+    "effects/wind/urban-fantasy.ts": "aab470eaeb1266d81355994bb78485fcf0f1b5983eb43ebc08595a19c8658652"
   },
   "kind": "lamprow",
-  "kind2": null,
+  "kind2": "wave",
   "objects": [
-    "stalls",
-    "lamps"
+    "lamps",
+    "stalls"
   ],
-  "bare": "n",
+  "bare": "c",
   "cats": {
     "y": [
+      "light",
       "wind"
     ],
-    "c": []
+    "c": [
+      "weather"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:05.043Z",
   "passes": 1,
-  "note": "rain and gust remain; no stalls or lamps to flare",
+  "note": "Gust, rain, scraps, light and reflections remain; lamp sequence unclear.",
   "flags": [],
   "search": {
     "en": {

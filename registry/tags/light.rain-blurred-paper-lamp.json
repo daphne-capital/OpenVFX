@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.rain-blurred-paper-lamp",
   "src": {
-    "effects/light/rain-blurred-paper-lamp.ts": "99b7ec6e835aec9748312af0a37cba302e2f72a3a578557e29507c30a33f7b04"
+    "effects/light/rain-blurred-paper-lamp.ts": "1110402ef611f53bd5423c9f09c09c61136667bcda9f7792196918736a808a45"
   },
   "kind": "drops",
   "kind2": "glow",
@@ -19,9 +19,9 @@
     "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:06.556Z",
+  "at": "2026-12-18T09:50:27.247Z",
   "passes": 1,
-  "note": "Rain streaks and beads cross a diffuse bloom.",
+  "note": "Rain streaks and droplets remain against a diffuse glow.",
   "flags": [],
   "search": {
     "en": {

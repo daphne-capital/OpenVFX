@@ -2,10 +2,10 @@
   "v": 1,
   "id": "ambient.wasteland",
   "src": {
-    "effects/ambient/wasteland.ts": "1bf55189bd7d5425999fde79ee71756a5a067a11debfdb45cdeca937c6a7ad36"
+    "effects/ambient/wasteland.ts": "d4240da88410e2bf117375fd4c0b06e4bc59a2454b16a066a3447c04930ab2f3"
   },
   "kind": "fog",
-  "kind2": "motes",
+  "kind2": "grains",
   "objects": [
     "tower",
     "window"
@@ -14,18 +14,20 @@
   "cats": {
     "y": [
       "weather",
-      "wind"
+      "wind",
+      "earth"
     ],
     "c": [
-      "smoke",
-      "ambient"
+      "smoke"
     ]
   },
-  "by": "migrate:build3-126",
-  "at": "2026-12-16T21:36:35.770Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T10:08:04.407Z",
   "passes": 2,
-  "note": "dust veil, haze, stinging grit",
-  "flags": [],
+  "note": "A rolling dust veil, streaking grit and diffuse light remain.",
+  "flags": [
+    "basic-shape:window"
+  ],
   "search": {
     "en": {
       "e": [

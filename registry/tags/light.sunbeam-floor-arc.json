@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.sunbeam-floor-arc",
   "src": {
-    "effects/light/sunbeam-floor-arc.ts": "4316cec8b602cf51dd81c9be58b034593c60c22db1e6caaf89ef5710864db9a3"
+    "effects/light/sunbeam-floor-arc.ts": "3b263c54c36bf28bd1f0a062e29f15db6c20814a810f110360367422cb4db4a2"
   },
   "kind": "lightcast",
   "kind2": "sweep",
@@ -18,9 +18,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:50.270Z",
+  "at": "2026-12-18T09:34:18.215Z",
   "passes": 1,
-  "note": "A leaning shaft and sunlit patch sweep across an arc.",
+  "note": "A leaning sunbeam moves its bright footprint along an arc.",
   "flags": [],
   "search": {
     "en": {

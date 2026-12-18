@@ -2,7 +2,7 @@
   "v": 1,
   "id": "spawn.cicada-husk-shed",
   "src": {
-    "effects/spawn/cicada-husk-shed.ts": "98128189329ebad1eab48c1015a089bbf248b40db92161f94f8b401cd86b909c"
+    "effects/spawn/cicada-husk-shed.ts": "fdee55b8a18c78dfd3909c05d38fbc076106997ac6bf2cab00723c6ab2c374ff"
   },
   "kind": "peel",
   "kind2": "grains",
@@ -128,6 +128,17 @@
         "c": [
           "molten rising flakes",
           "intense fire seam"
+        ]
+      },
+      "gildedWings": {
+        "e": [
+          "golden winged bug shedding sparkles",
+          "sparkling gold cicada",
+          "winged insect scattering glitter"
+        ],
+        "c": [
+          "golden wings",
+          "glittering pollen"
         ]
       }
     },

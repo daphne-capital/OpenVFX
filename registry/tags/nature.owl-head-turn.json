@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.owl-head-turn",
   "src": {
-    "effects/nature/owl-head-turn.ts": "b33ed7da577a41c09c1e7c3141bfcee2f974422a9361061e8b171e4eba2211a9"
+    "effects/nature/owl-head-turn.ts": "4fecba4123dfca9bbf3f41a8e55646e0466f644579985415f593e52da1c894ec"
   },
   "kind": "figure",
   "kind2": null,
@@ -19,9 +19,9 @@
     "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:09.029Z",
+  "at": "2026-12-18T09:34:11.842Z",
   "passes": 1,
-  "note": "Removing the owls and nighttime scenery leaves no head turn.",
+  "note": "All layers depict the perched owls and their night setting.",
   "flags": [],
   "search": {
     "en": {

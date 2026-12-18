@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.parting-foam",
   "src": {
-    "effects/liquid/parting-foam.ts": "3874742046fcb6730a668c9efee685e4af77380183f8ca558b46aa0eb6728d17"
+    "effects/liquid/parting-foam.ts": "ab5b21117f96f9aa1684d5109782ddeabfa053b24f597522efb827192b328a3a"
   },
   "kind": "bubbles",
   "kind2": null,
@@ -18,9 +18,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T04:48:12.044Z",
+  "at": "2026-12-18T09:34:02.137Z",
   "passes": 1,
-  "note": "Foam separates over liquid and bubbles burst in the opening.",
+  "note": "Froth banks part around bubbles bursting through exposed liquid.",
   "flags": [],
   "search": {
     "en": {

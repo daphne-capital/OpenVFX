@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.rising-rings",
   "src": {
-    "effects/liquid/rising-rings.ts": "7696ad720ca6465f39c84ce1c3a7d95660df0945366eba8aafffe6fa36c4c026"
+    "effects/liquid/rising-rings.ts": "0b49207e6855dd13ea3e5d5fe2d8c94399f55646eaf7b2f1c374ee1381154e2c"
   },
   "kind": "rings",
   "kind2": "liquid",
@@ -13,17 +13,17 @@
   "cats": {
     "y": [
       "liquid",
-      "water",
-      "arcane"
+      "water"
     ],
     "c": [
-      "charge"
+      "arcane",
+      "aura"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:08.257Z",
+  "at": "2026-12-18T09:34:01.177Z",
   "passes": 1,
-  "note": "Luminous water hoops lift from a filling, rippling pool.",
+  "note": "Luminous hoops rise from a filling, rippling pool.",
   "flags": [],
   "search": {
     "en": {

@@ -2,29 +2,25 @@
   "v": 1,
   "id": "ambient.painted-cloth-sign",
   "src": {
-    "effects/ambient/painted-cloth-sign.ts": "e81bb78d1d5cb89cc014246361d2c8aa7d57823d0acff895a54113e76f85140d"
+    "effects/ambient/painted-cloth-sign.ts": "6b12b9b4cc4043a7c96c31b07813a39adcca01604898de6fd1f736f87b2d7cdd"
   },
   "kind": "strips",
   "kind2": null,
   "objects": [
-    "rail",
-    "canvas",
-    "paint"
+    "rail"
   ],
-  "bare": "n",
+  "bare": "y",
   "cats": {
     "y": [
-      "wind"
-    ],
-    "c": [
-      "ambient",
+      "wind",
       "light"
-    ]
+    ],
+    "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T06:28:11.820Z",
+  "at": "2026-12-18T09:50:23.818Z",
   "passes": 1,
-  "note": "Rail, cloth and painted motif comprise the entire sign.",
+  "note": "Split: layer zero supports the rippling canvas and flickering paint.",
   "flags": [],
   "search": {
     "en": {

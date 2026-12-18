@@ -1,6 +1,26 @@
 {
   "v": 1,
   "id": "water.pond-pollen-streaks",
+  "src": {
+    "effects/water/pond-pollen-streaks.ts": "e6f833c0f4630e8b7eaa2de42ad425b6a77d12e782eae83016e0028af0a5fa14"
+  },
+  "kind": "grains",
+  "kind2": "reflect",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "nature",
+      "wind"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:17.890Z",
+  "passes": 1,
+  "note": "Pollen gathers in drifting bands with flecks and rippling wakes.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

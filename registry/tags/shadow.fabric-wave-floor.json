@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.fabric-wave-floor",
   "src": {
-    "effects/shadow/fabric-wave-floor.ts": "2cb48fd7a54fe9f1282aed9c219b9730b3e4e9df659ee227cda2e2e4a507cbcc"
+    "effects/shadow/fabric-wave-floor.ts": "794aa96d46474b9f92637319f1857cfd44049fcc89ff749b0cdf9ebea0eff6cf"
   },
   "kind": "deform",
   "kind2": null,
@@ -199,6 +199,17 @@
         "c": [
           "waving cloth strip",
           "gold edged sash"
+        ]
+      },
+      "darkFabricWake": {
+        "e": [
+          "dark fabric wake fading",
+          "fading black cloth trail",
+          "rippling charcoal silk wake"
+        ],
+        "c": [
+          "shadowy ribbon trailing behind",
+          "vanishing velvet ripples"
         ]
       }
     },

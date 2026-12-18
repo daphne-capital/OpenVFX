@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.drifting-figures",
   "src": {
-    "effects/ice/drifting-figures.ts": "33b325ed3926e7345cc1b72e9083b98eee3d8602070f977a6a7c4d159121f12d"
+    "effects/ice/drifting-figures.ts": "b95f50610d0b50597a466c4aee13a90b5d11fc89e553bc477ec32c10f3386c6e"
   },
   "kind": "flock",
   "kind2": "fog",
@@ -23,9 +23,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:36:37.063Z",
-  "passes": 2,
-  "note": "Winter mist still drifts, but no procession or mirrored figures remain.",
+  "at": "2026-12-18T10:08:08.375Z",
+  "passes": 1,
+  "note": "Only drifting mist remains; the spectral procession is gone.",
   "flags": [
     "moving-matter:reflections",
     "moving-matter:figures"

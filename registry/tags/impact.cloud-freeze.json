@@ -2,26 +2,26 @@
   "v": 1,
   "id": "impact.cloud-freeze",
   "src": {
-    "effects/impact/cloud-freeze.ts": "c1914b19e900e32d68bf3b531133854f292f3077ad2c6aa9ed1b5be04387c480"
+    "effects/impact/cloud-freeze.ts": "3123eb063a7bc68967c1b18cf1bf253b1fc1a9ee222fd98fa472a1bb8ecc848d"
   },
   "kind": "vapour",
-  "kind2": "spray",
+  "kind2": "debris",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
       "impact",
-      "ice"
+      "ice",
+      "smoke"
     ],
     "c": [
-      "explosion",
       "destruction"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:47.548Z",
+  "at": "2026-12-18T10:08:08.509Z",
   "passes": 1,
-  "note": "Billows freeze around the strike and scatter icy splinters.",
+  "note": "Billowing clouds freeze around a flash and shatter into splinters.",
   "flags": [],
   "search": {
     "en": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.root-heaved-slab",
   "src": {
-    "effects/earth/root-heaved-slab.ts": "370aa0524fd53fdce31651eb11fe691e016c48f1d81a3b860999522a0903a307"
+    "effects/earth/root-heaved-slab.ts": "0bd47c4764c7d29bedae1165f0b875f75bae38356d517967923b149059f188f0"
   },
   "kind": "growth",
   "kind2": "debris",
@@ -12,18 +12,16 @@
   "bare": "y",
   "cats": {
     "y": [
-      "earth",
       "nature",
+      "earth",
       "destruction"
     ],
-    "c": [
-      "impact"
-    ]
+    "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:51.519Z",
+  "at": "2026-12-18T09:34:15.126Z",
   "passes": 1,
-  "note": "A thickening root sends out forks and scatters chips.",
+  "note": "A thick root forks and pushes upward through scattered chips.",
   "flags": [],
   "search": {
     "en": {

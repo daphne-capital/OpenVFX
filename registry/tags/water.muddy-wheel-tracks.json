@@ -2,26 +2,26 @@
   "v": 1,
   "id": "water.muddy-wheel-tracks",
   "src": {
-    "effects/water/muddy-wheel-tracks.ts": "23785a2ca76cc338264eec5e78d3a75c987e0368e29100ceb16ab5719e995345"
+    "effects/water/muddy-wheel-tracks.ts": "e9fab82e7ee6c7097c1214de542e5a72fabe331cb245f575038c7edc54693991"
   },
   "kind": "trace",
-  "kind2": "reflect",
+  "kind2": "rings",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "vehicle",
+      "trail",
       "water",
-      "trail"
+      "vehicle"
     ],
     "c": [
       "earth"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:09.119Z",
+  "at": "2026-12-18T09:07:40.084Z",
   "passes": 1,
-  "note": "Twin chevron tread marks cross shallow water with spreading ripples.",
+  "note": "Twin wet tread marks and ripples remain; no wheels are drawn.",
   "flags": [],
   "search": {
     "en": {

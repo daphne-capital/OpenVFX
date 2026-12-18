@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ice.dome-cracks",
+  "src": {
+    "effects/ice/dome-cracks.ts": "348b94e1c0bd6f09a2c4f7e112bfe715a03b58d143391efe2692b3bb5a8a19c2"
+  },
+  "kind": "branch",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "shield",
+      "impact"
+    ],
+    "c": [
+      "destruction"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:13.574Z",
+  "passes": 1,
+  "note": "The ice shield itself fractures into branching lines and sheds chips.",
+  "flags": []
+}

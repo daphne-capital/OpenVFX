@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.stone-step-ascent",
   "src": {
-    "effects/shadow/stone-step-ascent.ts": "feb81929ebe3213c19613afd8eb255065239a70d2f6694e204840585b2519939"
+    "effects/shadow/stone-step-ascent.ts": "9a20135de3cd2cbf1bcf51375fe2da10c86246123af811a4edd3c08f31261af1"
   },
   "kind": "figure",
   "kind2": null,
@@ -14,17 +14,17 @@
   "bare": "n",
   "cats": {
     "y": [
-      "shadow",
-      "footstep"
+      "shadow"
     ],
     "c": [
-      "nature"
+      "footstep",
+      "light"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:04.203Z",
+  "at": "2026-12-18T09:50:28.937Z",
   "passes": 1,
-  "note": "The walkers and stairway backdrop comprise the entire ascent.",
+  "note": "Only walkers and stairway scenery are drawn; no separate cast shadows.",
   "flags": [],
   "search": {
     "en": {

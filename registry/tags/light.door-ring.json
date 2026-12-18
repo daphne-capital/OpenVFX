@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.door-ring",
   "src": {
-    "effects/light/door-ring.ts": "63b2be045d969a813b9eebf3a679718910e49c8bd52754a512d054d48c76c839"
+    "effects/light/door-ring.ts": "68926dec00f67b0562269ea48262b0a516efa3da07efdf1c021b8a3707d3409c"
   },
   "kind": "rings",
   "kind2": "glints",
@@ -15,14 +15,14 @@
       "light"
     ],
     "c": [
-      "arcane",
+      "portal",
       "reward"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:09.660Z",
+  "at": "2026-12-18T09:50:25.862Z",
   "passes": 1,
-  "note": "Radiance and glints accompany the expanding silver ring.",
+  "note": "A silver ring expands with rotating glints and soft radiance.",
   "flags": [],
   "search": {
     "en": {

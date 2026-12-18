@@ -543,6 +543,8 @@ export default defineEffect({
   title: 'Cicada Husk Shed',
   source: 'cicada-husk-shed/thornwake-root-climb',
   category: 'spawn',
+  kind: 'peel',
+  objects: ['husk', 'rootRing'],
   use: 'A creature or shapeshifter emerges from an old form: place at their feet while the husk splits and lifts flakes, soil spills, and dusk pollen until the transformation completes on stop.',
   find: {
     en: [
@@ -624,6 +626,16 @@ export default defineEffect({
       about: 'A warm evening moult bathed in amber light, dense golden pollen and a wide glowing seam.',
       colors: ['#f5b841', '#8f4a1c', '#ffe27a'],
       params: { seamSplit: 1.45, pollen: 30, duskGlow: 1.5, swirl: 1.8 },
+    },
+    gildedWings: {
+      about: 'A golden cicada sheds tiny sparks between its outspread wings.',
+      colors: ['#ffbc20', '#994907', '#ffe363'],
+      params: {
+        climbHeight: 1.45, huskWidth: 1.4, seamSplit: 1.05, soilSpill: 0,
+        flakes: 0, pollen: 36, duskGlow: 0.82, swirl: 0.75,
+      },
+      parts: { rootRing: { off: true }, seam: { size: 1.2 }, pollen: { size: 1.25 } },
+      glow: 0.48,
     },
     paleGhost: {
       about: 'An eerie moonlit shell shedding silver flakes in quiet stillness, with no falling soil.',

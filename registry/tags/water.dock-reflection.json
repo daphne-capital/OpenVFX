@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.dock-reflection",
   "src": {
-    "effects/water/dock-reflection.ts": "04a2492a1919b1dffa8abe934836748fa5e6a2c3d2c341f78628e2116fd38575"
+    "effects/water/dock-reflection.ts": "0ddb19e23ecf98b0caa4fa79fd97612b61dbcc2c289fd743d75cf5330de049de"
   },
   "kind": "reflect",
   "kind2": null,
@@ -14,16 +14,16 @@
   "cats": {
     "y": [
       "water",
-      "nature"
+      "light"
     ],
     "c": [
-      "light"
+      "nature"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:48.301Z",
+  "at": "2026-12-18T09:34:06.799Z",
   "passes": 1,
-  "note": "Split: sun and dock are scenery; crests bend the mirrored pilings.",
+  "note": "Split: sun and pier are scenery; water, reflection and crests remain.",
   "flags": [],
   "search": {
     "en": {

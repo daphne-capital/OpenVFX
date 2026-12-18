@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/smoke/silhouette.ts": "4623af82330254bd04ee3c7ef6b212e635064b44fc2e83a4c1ccb0c701ca2289",
+    "effects/smoke/silhouette.ts": "551cdbb369b081061a823923ecb797a4e3f0129ae8695deb193c7ecb20dacc4f",
     "shapes/smoke-silhouette.ts": "e396fd636a0d1f02b108ad7ffcdebd643b5192f7e66352d06b9df64299a49964"
   },
-  "core": "6c72e12c",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 28,
@@ -38,13 +38,19 @@
       "emberWraith",
       "spectral",
       "shadow",
-      "pillar"
+      "pillar",
+      "mugSteam",
+      "mistTwist",
+      "blueGroundMist"
     ],
     "variantReach": {
       "emberWraith": 2.44,
       "spectral": 2.357,
       "shadow": 2.469,
-      "pillar": 2.911
+      "pillar": 2.911,
+      "mugSteam": 1.524,
+      "mistTwist": 1.797,
+      "blueGroundMist": 2.362
     },
     "closest": {
       "id": "ice.crystal-bloom",

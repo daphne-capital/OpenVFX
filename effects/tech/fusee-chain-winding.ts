@@ -369,6 +369,8 @@ export default defineEffect({
   id: 'tech.fusee-chain-winding',
   title: 'Fusee Chain Winding',
   category: 'tech',
+  kind: 'orbit',
+  objects: ['arborShaft', 'fuseeCone'],
   source: 'fusee-chain-winding/fusee-cone-taper-sweep',
   use: 'A tall grooved brass fusee cone turns steadily on its arbor while a narrowing band of lamplight climbs its flank and winds a taut chain. Play it on a clockwork mechanism, dynamo or charging device and stop it when winding locks.',
   find: {
@@ -464,6 +466,13 @@ export default defineEffect({
       colors: ['#e07b4f', '#6b2e1f', '#ffbe86', '#fff0e0'],
       params: { taperAngle: 0.55, bandWidth: 1.4, rimGlint: 1.25, grooveCount: 7 },
       parts: { baseRing: { off: true } },
+    },
+    candyCord: {
+      about: 'A glossy raspberry candy cord winds around a turning drum in soft pink and cream coils.',
+      colors: ['#ffcfcb', '#db0b40', '#ff4770', '#fff8e2'],
+      params: { taperAngle: 0.35, grooveCount: 7, turnRate: 1, bandWidth: 0.6, rimGlint: 0.18, chainLength: 1.12, sparkRate: 0 },
+      parts: { baseRing: { off: true }, chainLead: { size: 2 } },
+      glow: 0.15,
     },
   },
   build(fx) {

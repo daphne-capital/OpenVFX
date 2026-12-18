@@ -333,6 +333,7 @@ export default defineEffect({
   id: 'tech.map-pantograph-copier',
   title: 'Map Pantograph Copier',
   category: 'tech',
+  objects: ['arms', 'joints'],
   use: 'An active drafting or map-copying mechanism: four brass pantograph bars unfold, swing rightward catching window light with sequential joint glints and a running sheen line, then fold away when stopped.',
   find: {
     en: [
@@ -432,6 +433,21 @@ export default defineEffect({
       params: { armLength: 1.4, swingSpan: 1.45, glintSize: 1.6, sheenStrength: 1.6, flecks: 18 },
       speed: 1.35,
       pitch: 1.15,
+    },
+    steelFrameTrace: {
+      about: 'A blue-white line of light runs along the bars of a hinged steel frame.',
+      colors: ['#52667d', '#162438', '#8197aa'],
+      glow: 0.5,
+      parts: {
+        windowLight: { off: true },
+        sheen: { colors: ['#ecffff', '#4dbbff', '#86eaff'] },
+        joints: { colors: ['#64788c', '#172433', '#8295a8'] },
+      },
+      params: {
+        armLength: 1.3, barWidth: 1.32, swingSpan: 0.35, jointPlay: 0.45,
+        sheenStrength: 1.65, glintSize: 0.55, traceWidth: 0, flecks: 0,
+      },
+      speed: 0.85,
     },
   },
   build(fx) {

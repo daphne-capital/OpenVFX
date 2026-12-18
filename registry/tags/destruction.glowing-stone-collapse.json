@@ -2,10 +2,10 @@
   "v": 1,
   "id": "destruction.glowing-stone-collapse",
   "src": {
-    "effects/destruction/glowing-stone-collapse.ts": "f64b5b36e0137ddd450e9c736ae231fdab8dd95c78446236a0b3608e81a71570"
+    "effects/destruction/glowing-stone-collapse.ts": "84cf20b7e46aa92f6f5b585f247288d7ce90b44fd85f93552355ba096670f5e1"
   },
   "kind": "debris",
-  "kind2": null,
+  "kind2": "branch",
   "objects": [
     "stone"
   ],
@@ -16,13 +16,14 @@
       "earth"
     ],
     "c": [
+      "fire",
       "explosion"
     ]
   },
-  "by": "text:gemini-3-flash",
-  "at": "2026-12-17T04:47:19.420Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:15.216Z",
   "passes": 1,
-  "note": "split: stone is the boulder; cracks, rubble, sparks and grit remain",
+  "note": "Split: cracks are luminous seams; rubble, sparks and grit remain.",
   "flags": [],
   "search": {
     "en": {

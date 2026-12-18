@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "trail.jumping-signal",
+  "src": {
+    "effects/trail/jumping-signal.ts": "7a65ec07e8ba97b05cedcad2b46bcd3dd157e80311ea35197c20b886d90b68fa"
+  },
+  "kind": "trail",
+  "kind2": "pathpulse",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail",
+      "tech"
+    ],
+    "c": [
+      "energy",
+      "jump"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:07:38.500Z",
+  "passes": 1,
+  "note": "A hopping signal leaves bright arcs, echoes and relay flashes.",
+  "flags": []
+}

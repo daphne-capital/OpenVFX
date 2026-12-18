@@ -1,0 +1,14 @@
+{
+  "id": "ui.arc-drain",
+  "author": "astra-build-3865",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ui/arc-drain.ts": "e29ff6eaa58db732aa84ba0b584861009c99667a3a8f12e6c9b24760110ed7e5"
+  },
+  "sheet": "80ae2c71cbda6cbe63c39fb2e880d76fc91ce434ad69497ae605b25aa9bf0f51",
+  "at": "2026-12-18T08:37:06.051Z",
+  "history": []
+}

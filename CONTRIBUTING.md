@@ -2,11 +2,12 @@
 
 This page explains how contributions are authored, checked, reviewed, and merged.
 
-## Three kinds of contribution
+## Four kinds of contribution
 
 | Kind | How it gets in | Read |
 | --- | --- | --- |
 | A new effect | Through the work queue and the author skill: claim one item, write one file, pass the gate, request a review. | `.agents/skills/openvfx-author/SKILL.md`, then [docs/AUTHORING.md](docs/AUTHORING.md) |
+| A new effect from outside the team | Fork the repository, build the effect, pass the gate, open a pull request. Usually an effect a game needed and the library did not have. | [docs/BUILD-AN-EFFECT.md](docs/BUILD-AN-EFFECT.md), then [docs/AUTHORING.md](docs/AUTHORING.md) |
 | A review | Judge an effect someone else wrote with the critic skill, and record the verdict with `tools/review.mjs`. | `.agents/skills/openvfx-critic/SKILL.md` |
 | Library maintenance | Proceed independently. Only breaking the shared core contract or weakening a required core check needs a proposal and maintainer approval. | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 
@@ -37,6 +38,24 @@ Look at the contact sheet and fix the worst thing at least three times before yo
 requested, commit on the `effect/<id>` branch: your effect file, your new shape file if any, the gate and review
 records and the queue item. Nothing else: no other contributor's files, no generated file. Commit again after each later
 change that passes the gate.
+
+### A new effect from outside the team
+
+You do not need the work queue. When a game asks for an effect and the best match is weak (its `p` is below 0.5,
+or nothing is found), build the effect in a fork and send it as a pull request.
+[docs/BUILD-AN-EFFECT.md](docs/BUILD-AN-EFFECT.md) has the whole procedure as a prompt for a coding agent.
+
+```sh
+node tools/new.mjs <id>                    # an effect file that already renders
+node tools/render.mjs <id> --matrix        # prints the path of a contact sheet: open it and look
+node tools/check.mjs <id>                  # the gate: it must pass
+```
+
+Look at the contact sheet and fix what looks wrong at least three times before you run the gate. Commit only the
+effect file, and a new shape file if you made one, on a branch `effect/<id>` in your fork. Open a pull request to
+this repository titled "New effect: <id>". In it, give the words asked for, the closest existing effect, what the
+new effect does with its parameters and variants, the contact sheet, and the output of the gate. A maintainer runs
+the gate again, and a reviewer who did not write the effect judges it with the critic skill.
 
 ### A review
 

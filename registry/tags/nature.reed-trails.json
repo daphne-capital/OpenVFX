@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.reed-trails",
   "src": {
-    "effects/nature/reed-trails.ts": "9836198a13f80b26e63e8f5e97c2a3ea4669e562b2f1f3a433160f5a73d775ab"
+    "effects/nature/reed-trails.ts": "3cdd341bb7a05a6e84708db23a89fea3b4c1b7cd51850bea359b185163e560d8"
   },
   "kind": "strips",
   "kind2": "trail",
@@ -11,17 +11,15 @@
   "cats": {
     "y": [
       "nature",
-      "wind",
-      "trail"
+      "trail",
+      "wind"
     ],
-    "c": [
-      "light"
-    ]
+    "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:56:20.391Z",
+  "at": "2026-12-18T10:08:06.211Z",
   "passes": 2,
-  "note": "Flexible reeds bend in a gust, leaving pale tip trails.",
+  "note": "Flexible reeds bend in a gust, leaving pale wakes.",
   "flags": [],
   "search": {
     "en": {

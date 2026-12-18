@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.bowing-gate",
   "src": {
-    "effects/shadow/bowing-gate.ts": "8f7eaaeb48ae40910d8a36463bfccf431a491a2b57187883ad7099724cae2e18"
+    "effects/shadow/bowing-gate.ts": "91af0e66d1cdf9155805cdfbf71da286baf32a19e00c9283a072c56d57ef9c0b"
   },
   "kind": "shadow",
   "kind2": "deform",
@@ -20,9 +20,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:05.925Z",
+  "at": "2026-12-18T09:34:12.987Z",
   "passes": 1,
-  "note": "Split: timber and braces form the gate; its stretching shadow remains.",
+  "note": "Split: boards and braces form the gate; stretching shadow remains.",
   "flags": [],
   "search": {
     "en": {

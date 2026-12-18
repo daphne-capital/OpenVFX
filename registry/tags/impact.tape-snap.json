@@ -2,7 +2,7 @@
   "v": 1,
   "id": "impact.tape-snap",
   "src": {
-    "effects/impact/tape-snap.ts": "5765ce4095076a2ae2821cd08c8557fd90620284e39a8337fa27b84dab452667"
+    "effects/impact/tape-snap.ts": "af5a0ad88a8fa79b127145dd14299c12d85be82abae8147e08a9b4d60bb3a5c2"
   },
   "kind": "cord",
   "kind2": "trail",
@@ -13,17 +13,17 @@
   "cats": {
     "y": [
       "impact",
-      "trail"
+      "trail",
+      "destruction"
     ],
     "c": [
-      "celebration",
-      "destruction"
+      "celebration"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:36:37.125Z",
+  "at": "2026-12-18T10:08:07.665Z",
   "passes": 2,
-  "note": "Striped tape snaps apart with luminous trails, flash and torn fibres.",
+  "note": "Striped tape snaps and recoils with bright trails and fibres.",
   "flags": [
     "moving-matter:frame"
   ],

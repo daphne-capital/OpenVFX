@@ -2,10 +2,10 @@
   "v": 1,
   "id": "ui.six-dot-outline",
   "src": {
-    "effects/ui/six-dot-outline.ts": "65057347b386a797759411bca19bfbfead1002fb31e2db10f331ec3d3eec5ae7"
+    "effects/ui/six-dot-outline.ts": "e8bea1dbef38073b0bc3300830c225cee09ddfba801b24982c2aa59da18a7e91"
   },
   "kind": "hud",
-  "kind2": "orbit",
+  "kind2": "rim",
   "objects": [],
   "bare": "y",
   "cats": {
@@ -17,9 +17,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T05:31:58.130Z",
+  "at": "2026-12-18T09:34:06.539Z",
   "passes": 1,
-  "note": "A dotted focus ring pulses and turns around the target.",
+  "note": "Six gleaming dots mark the perimeter of a focused control.",
   "flags": [],
   "search": {
     "en": {

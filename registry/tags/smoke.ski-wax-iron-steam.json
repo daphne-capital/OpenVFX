@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.ski-wax-iron-steam",
   "src": {
-    "effects/smoke/ski-wax-iron-steam.ts": "ee1363ad7028dc2d846e2d7a34d2452ebb4790ec7ef2939fb52dc3d045e566d2"
+    "effects/smoke/ski-wax-iron-steam.ts": "9b09d2e80abe5f8edf4ae6289d32b187cf2dc107c836ff1b6f7d24402e6a1a09"
   },
   "kind": "vapour",
   "kind2": null,
@@ -182,6 +182,28 @@
         "c": [
           "lamp lit vapour",
           "golden mist in lamplight"
+        ]
+      },
+      "warmBenchSheen": {
+        "e": [
+          "warm lamp sheen on bench",
+          "golden workbench reflection",
+          "pendant light on wood"
+        ],
+        "c": [
+          "warm workshop lighting",
+          "wooden bench glow"
+        ]
+      },
+      "flickeringWaxDrips": {
+        "e": [
+          "flickering wax drips on table",
+          "molten wax dripping off table",
+          "glowing wax droplets"
+        ],
+        "c": [
+          "wax dripping over edge",
+          "warm golden drips"
         ]
       }
     },

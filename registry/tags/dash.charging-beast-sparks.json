@@ -2,10 +2,10 @@
   "v": 1,
   "id": "dash.charging-beast-sparks",
   "src": {
-    "effects/dash/charging-beast-sparks.ts": "2e5dccabeb1a2e53af7e9b2561d8d4a58a4c033a1266671f028f067cd0b807e6"
+    "effects/dash/charging-beast-sparks.ts": "0c430e6445dd7877f6cf24b5c3200c43cc7e88dce2d76ffbde87d8914b4f0e43"
   },
-  "kind": "trail",
-  "kind2": "spray",
+  "kind": "spray",
+  "kind2": "trail",
   "objects": [
     "bull"
   ],
@@ -17,14 +17,14 @@
       "footstep"
     ],
     "c": [
-      "charge",
-      "fire"
+      "fire",
+      "charge"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:36:36.857Z",
+  "at": "2026-12-18T10:08:04.080Z",
   "passes": 2,
-  "note": "Slipstream and repeated backward spark jets follow the charge.",
+  "note": "Successive spark jets kick backward beneath a rushing slipstream.",
   "flags": [
     "moving-matter:bull"
   ],

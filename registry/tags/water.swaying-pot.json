@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.swaying-pot",
   "src": {
-    "effects/water/swaying-pot.ts": "887329ac1e61ea3b3269f043b4704dbc4ce25d8b90d6ee7ccddcc5b91465ae58"
+    "effects/water/swaying-pot.ts": "7dbcecbce6de46b76055e92a25dd3b33e4d5eec077c1fddeb37632a9a48bf982"
   },
   "kind": "reflect",
   "kind2": "rings",
@@ -20,9 +20,9 @@
     "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:08.024Z",
+  "at": "2026-12-18T09:07:40.482Z",
   "passes": 1,
-  "note": "Rocking water surface and ripples remain without pottery or its shadow.",
+  "note": "Rocking water and surface ripples remain without the pottery or shadow.",
   "flags": [],
   "search": {
     "en": {

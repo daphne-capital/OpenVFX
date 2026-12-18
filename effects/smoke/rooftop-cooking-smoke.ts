@@ -232,6 +232,8 @@ export default defineEffect({
   id: 'smoke.rooftop-cooking-smoke',
   title: 'Rooftop Cooking Smoke',
   category: 'smoke',
+  kind: 'vapour',
+  objects: ['clayFlue', 'hearthMouth'],
   use: 'Slender braided threads of evening cooking smoke climb out of a terracotta clay flue past a rooftop parapet, thinning into the air as the hearth catches. Place it on a rooftop chimney or stove vent.',
   find: {
     en: [
@@ -323,6 +325,80 @@ export default defineEffect({
       about: 'Brisk rooftop crosswind bending thick smoky plumes sideways with lively sparks off a roaring clay flue.',
       colors: ['#ff884d', '#5c3c4c', '#ffe066', '#ffffff'],
       params: { threadCount: 5, threadThinness: 0.55, windDrift: 0.92, riseSpeed: 4, emberRate: 22, puffRate: 20 },
+    },
+    incenseWisps: {
+      about: 'Fine wisps of incense smoke curl around one another and fade as they drift upward.',
+      colors: ['#96a9bd', '#708597', '#bdcad5', '#8196ae'],
+      scale: 1.18,
+      speed: 0.8,
+      glow: 0.3,
+      params: {
+        threadCount: 3, riseSpeed: 1, threadThinness: 1.7, plumeHeight: 1.12, windDrift: 0.35,
+        puffRate: 0, emberRate: 0,
+      },
+      parts: { clayFlue: { off: true }, hearthMouth: { off: true }, hearthLight: { off: true } },
+    },
+    canopyFog: {
+      about: 'A thin veil of cool mist rises slowly through the treetops and fades into the air.',
+      colors: ['#628b83', '#486777', '#849f9b', '#c3d8d4'],
+      speed: 0.4,
+      glow: 0,
+      scale: 1.45,
+      params: {
+        threadCount: 2, riseSpeed: 1, threadThinness: 1.5, plumeHeight: 0.78, windDrift: 0.23,
+        puffRate: 10, emberRate: 0,
+      },
+      parts: {
+        clayFlue: { off: true }, hearthMouth: { off: true }, hearthLight: { off: true },
+        smokeThreads: { size: 0.56, colors: ['#426561', '#537472', '#486966', '#72918e'] },
+        smokePuffs: { size: 3.4 },
+      },
+    },
+    eveningMist: {
+      about: 'A thin veil of blue-violet mist rises slowly and drifts sideways in the evening air.',
+      colors: ['#35405b', '#594f68', '#56637c', '#b5b3ca'],
+      speed: 0.38,
+      glow: 0,
+      scale: 1.3,
+      params: {
+        threadCount: 1, riseSpeed: 1, threadThinness: 1.65, plumeHeight: 0.72, windDrift: 0.35,
+        puffRate: 16, emberRate: 0,
+      },
+      parts: {
+        clayFlue: { off: true }, hearthMouth: { off: true }, hearthLight: { off: true },
+        smokeThreads: { size: 0.65, colors: ['#323f56', '#43425c', '#45506a', '#534e68'] },
+        smokePuffs: { size: 2.9 },
+      },
+    },
+    burntMetal: {
+      about: 'A thin thread of blue-gray smoke curls up from scorched metal as it cools.',
+      colors: ['#96a6b6', '#656d75', '#626873', '#b0becb'],
+      scale: 1.42,
+      glow: 0,
+      speed: 0.86,
+      params: {
+        threadCount: 1, riseSpeed: 2, threadThinness: 1.8, plumeHeight: 0.96, windDrift: 0.23,
+        puffRate: 7, emberRate: 0,
+      },
+      parts: {
+        clayFlue: { off: true }, hearthMouth: { off: true }, hearthLight: { off: true },
+        smokeThreads: { size: 0.9 }, smokePuffs: { size: 1.04 },
+      },
+    },
+    steamThread: {
+      about: 'A single thin thread of pale steam curls upward and vanishes into the air.',
+      colors: ['#9fbcca', '#849eae', '#e0f2f7', '#8098ac'],
+      scale: 1.6,
+      speed: 0.68,
+      glow: 0.45,
+      params: {
+        threadCount: 1, riseSpeed: 2, threadThinness: 1.85, plumeHeight: 0.82, windDrift: 0.14,
+        puffRate: 8, emberRate: 0,
+      },
+      parts: {
+        clayFlue: { off: true }, hearthMouth: { off: true }, hearthLight: { off: true },
+        smokePuffs: { size: 0.82 },
+      },
     },
     quietEmber: {
       about: 'Compact, sleepy late-evening chimney releasing two thin slow threads with no drifting puffs or sparks.',

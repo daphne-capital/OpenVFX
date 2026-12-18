@@ -2,24 +2,106 @@
   "v": 1,
   "id": "light.glowing-ring",
   "src": {
-    "effects/light/glowing-ring.ts": "1121b8fb2dec55e30f8a311453cf05fccb4dcd822bf52d9673a926eed63765cb"
+    "effects/light/glowing-ring.ts": "015bac1b51e418dc18e648fb5a72603c8cbec99c62331ad09e9ad81eaab0f1fe"
   },
   "kind": "rim",
-  "kind2": "pathpulse",
+  "kind2": "glow",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
       "light",
-      "ui"
+      "ui",
+      "aura"
     ],
     "c": [
-      "aura"
+      "status",
+      "portal"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T07:55:29.907Z",
+  "at": "2026-12-18T09:50:25.733Z",
   "passes": 1,
-  "note": "The hollow luminous outline, bloom and travelling reflections remain.",
-  "flags": []
+  "note": "Reflections sweep around a pulsing luminous outline with a hollow centre.",
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "glowing selection circle",
+        "pulsing light hoop",
+        "halo with orbiting glints",
+        "neon selection ring",
+        "circle with rotating highlights",
+        "bright unfilled circle",
+        "soft luminous ring border"
+      ],
+      "c": [
+        "circular target highlight",
+        "persistent selection outline",
+        "light sweeping around rim",
+        "shimmering round frame",
+        "open center glow",
+        "breathing halo",
+        "round focus indicator",
+        "glints chasing each other",
+        "circle shrinking away",
+        "unit selection marker",
+        "highlight around an object"
+      ],
+      "l": [
+        "hover feedback",
+        "active item",
+        "target acquired",
+        "menu focus",
+        "magic aura"
+      ]
+    },
+    "zh": {
+      "e": [
+        "发光选中圆环",
+        "亮点沿光圈旋转",
+        "空心呼吸光环"
+      ],
+      "c": [
+        "目标高亮圈",
+        "圆形发光边框",
+        "焦点提示"
+      ]
+    },
+    "variants": {
+      "ember": {
+        "e": [
+          "thick copper ring single glint"
+        ],
+        "c": [
+          "hot orange hoop",
+          "long fiery reflection",
+          "ember rim light"
+        ]
+      },
+      "quiet": {
+        "e": [
+          "thin stationary mint circle"
+        ],
+        "c": [
+          "subtle green selection line",
+          "still pastel ring",
+          "quiet focus outline"
+        ]
+      },
+      "ultraviolet": {
+        "e": [
+          "violet ring five pink glints"
+        ],
+        "c": [
+          "wide purple halo",
+          "fast magenta reflections",
+          "ultraviolet selection glow"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T08:34:15.600Z",
+    "src": "015bac1b51e418dc18e648fb5a72603c8cbec99c62331ad09e9ad81eaab0f1fe"
+  }
 }

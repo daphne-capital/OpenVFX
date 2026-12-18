@@ -2,11 +2,12 @@
   "v": 1,
   "id": "nature.valley-nightfall",
   "src": {
-    "effects/nature/valley-nightfall.ts": "aeb148573b3ba5255f77ae76886b1b846827ccb2a29b3441f35ccb6f018585b9"
+    "effects/nature/valley-nightfall.ts": "f63ee3634ebbb205bd73a951fba5e285aed1ecaa8977c581cc41d06a16edb673"
   },
   "kind": "shadow",
-  "kind2": "sky",
+  "kind2": null,
   "objects": [
+    "sunset",
     "ridges",
     "river"
   ],
@@ -17,13 +18,13 @@
       "nature"
     ],
     "c": [
-      "light"
+      "weather"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:56:19.694Z",
+  "at": "2026-12-18T09:34:12.569Z",
   "passes": 1,
-  "note": "Split: ridges and river are scenery; sunset and climbing shade remain.",
+  "note": "Split: pass three draws climbing shade; other passes draw landscape.",
   "flags": [],
   "search": {
     "en": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.blinking-shelf-cabinet-glow",
   "src": {
-    "effects/light/blinking-shelf-cabinet-glow.ts": "6d2a04acab5f7f49b2308d8166173c9ab3d79119f6eb04844df5ef025c28ee6b"
+    "effects/light/blinking-shelf-cabinet-glow.ts": "74092beda042d62521286b1146727d9d4ebab78ab0282c743c4b9a0c915b1274"
   },
   "kind": "lamprow",
   "kind2": null,
@@ -20,9 +20,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:07.272Z",
+  "at": "2026-12-18T09:34:02.262Z",
   "passes": 1,
-  "note": "Staggered light strips blink with matching reflections.",
+  "note": "Staggered blinking strips and reflected light remain without the cabinet.",
   "flags": [],
   "search": {
     "en": {

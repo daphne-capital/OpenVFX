@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.bucket-rings",
   "src": {
-    "effects/water/bucket-rings.ts": "7de791346c995d85f7451c470ba13ebab3f57ee273147838d9752b97b1367133"
+    "effects/water/bucket-rings.ts": "38c5084f4d6ee25e303b7a8e3d23a9feeead766750fef9d19757443bb9406c62"
   },
   "kind": "rings",
   "kind2": null,
@@ -12,16 +12,15 @@
   "bare": "y",
   "cats": {
     "y": [
-      "water"
-    ],
-    "c": [
+      "water",
       "liquid"
-    ]
+    ],
+    "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:47.865Z",
+  "at": "2026-12-18T09:34:07.197Z",
   "passes": 1,
-  "note": "Concentric fronts slow and glint across a small water surface.",
+  "note": "Concentric ripples slow across a small glinting water surface.",
   "flags": [],
   "search": {
     "en": {

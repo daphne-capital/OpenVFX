@@ -2,10 +2,10 @@
   "v": 1,
   "id": "destruction.celestial-doors-shatter",
   "src": {
-    "effects/destruction/celestial-doors-shatter.ts": "925533b8378b96883da1f3efdae19ed3493afed6529bcd35d46859f88a3a9e1d"
+    "effects/destruction/celestial-doors-shatter.ts": "60e3296e4dd0ddbab04b5cd0187ebabc6042b9a189b9f69d4c3364a41fdab1d0"
   },
-  "kind": "debris",
-  "kind2": "spray",
+  "kind": "spray",
+  "kind2": "debris",
   "objects": [
     "doors",
     "seal"
@@ -14,18 +14,18 @@
   "cats": {
     "y": [
       "destruction",
-      "cosmic",
+      "holy",
       "explosion"
     ],
     "c": [
-      "holy",
-      "arcane"
+      "portal",
+      "cosmic"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:52.098Z",
+  "at": "2026-12-18T09:34:15.477Z",
   "passes": 1,
-  "note": "Bright shards spin outward among scattered star flares.",
+  "note": "Bright shards and starlight burst from the centre.",
   "flags": [],
   "search": {
     "en": {

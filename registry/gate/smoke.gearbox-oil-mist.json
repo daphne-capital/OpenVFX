@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/smoke/gearbox-oil-mist.ts": "e6a646840415f43ce1820e8aa4d40d6b6cae14ceb3dd1badbab63c052304ac53",
+    "effects/smoke/gearbox-oil-mist.ts": "c93b3d0748416b31c40176daa28d6cfa6abd0177a208b5dfad6f2b8fb073bf01",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/smoke-gearbox-oil-mist.ts": "fc51edb9d8d7936c1025ead98d4f4ed952575f583841f810afc36bbbaa2a1a63"
   },
@@ -43,6 +43,8 @@
       "cleanVent",
       "paleDustHaze",
       "creaseWisps",
+      "stemMist",
+      "wallBreath",
       "greenLightVent"
     ],
     "variantReach": {
@@ -52,6 +54,8 @@
       "cleanVent": 2.147,
       "paleDustHaze": 1.874,
       "creaseWisps": 1.749,
+      "stemMist": 2.244,
+      "wallBreath": 1.855,
       "greenLightVent": 2.326
     },
     "closest": {

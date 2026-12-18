@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "liquid.brine-press",
+  "src": {
+    "effects/liquid/brine-press.ts": "5ba24a2ffdb44115c1428d4c83bb97db15ab1bfc7e38251281d2761e66564ae3"
+  },
+  "kind": "liquid",
+  "kind2": "spray",
+  "objects": [
+    "rollers"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid"
+    ],
+    "c": [
+      "water",
+      "poison"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:50:25.456Z",
+  "passes": 1,
+  "note": "A dark liquid fan feeds a spreading pool with stray droplets.",
+  "flags": []
+}

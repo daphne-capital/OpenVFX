@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.hair-pulse",
   "src": {
-    "effects/light/hair-pulse.ts": "32d64fa047cd5610622d88799fee64dcb3d098a9b1ec60df908b781908a827ee"
+    "effects/light/hair-pulse.ts": "d69f3979d6e92852a5a55d5f3cae748cd73bbb17d9249ff5e1bed9631f5f48dc"
   },
   "kind": "pathpulse",
   "kind2": "sweep",
@@ -12,17 +12,18 @@
   "bare": "y",
   "cats": {
     "y": [
-      "light"
+      "light",
+      "energy"
     ],
     "c": [
-      "energy",
-      "buff"
+      "buff",
+      "trail"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:06.700Z",
+  "at": "2026-12-18T09:50:26.295Z",
   "passes": 1,
-  "note": "Bright crests and trailing bands follow parallel curling paths.",
+  "note": "Twin bands travel along curved paths with bright crests and wakes.",
   "flags": [],
   "search": {
     "en": {

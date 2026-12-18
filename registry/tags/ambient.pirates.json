@@ -2,27 +2,27 @@
   "v": 1,
   "id": "ambient.pirates",
   "src": {
-    "effects/ambient/pirates.ts": "b1f043a480123e696ee1216ba5fcdb7677158ca3dcaa28d42fcb4568a8852d1b"
+    "effects/ambient/pirates.ts": "882d16779b778d605e449a4a38a7caacf6f965d3c7b6c100fb0d50570810f5d4"
   },
-  "kind": "creep",
-  "kind2": null,
+  "kind": "trace",
+  "kind2": "glyph",
   "objects": [
-    "sheet",
-    "lamp"
+    "sheet"
   ],
-  "bare": "n",
+  "bare": "y",
   "cats": {
     "y": [
+      "ui",
       "light"
     ],
     "c": [
-      "ambient"
+      "reward"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:50:23.650Z",
   "passes": 1,
-  "note": "the routes darken on the parchment; without it they float",
+  "note": "Routes and crosses emerge in warm lamplight with rising wisps.",
   "flags": [],
   "search": {
     "en": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "cosmic.planet-horizon",
   "src": {
-    "effects/cosmic/planet-horizon.ts": "bdfbafc1d0a68e6de8dcc61ebeb502dd3b7474d7e11c2911b079290cfe23ff5f"
+    "effects/cosmic/planet-horizon.ts": "aabfc7265472502ece73cb2168049aad4b72d2d23d97f90eded09e366e800151"
   },
   "kind": "sky",
   "kind2": "rim",
@@ -15,12 +15,14 @@
       "cosmic",
       "light"
     ],
-    "c": []
+    "c": [
+      "weather"
+    ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:49.566Z",
+  "at": "2026-12-18T09:34:15.363Z",
   "passes": 1,
-  "note": "Split: planetary terrain is scenery; atmospheric arc and sunrise remain.",
+  "note": "Split: planet is scenery; atmospheric arc and sunrise remain.",
   "flags": [],
   "search": {
     "en": {

@@ -2,10 +2,10 @@
   "v": 1,
   "id": "light.hill-lights",
   "src": {
-    "effects/light/hill-lights.ts": "6b8b29586969965f067d03bc362b350c241ebfd5aa6b2e85a1585493187106fd"
+    "effects/light/hill-lights.ts": "8f131dbe28c3257720e7aa04cb1cbb9a1e26bceabbd4a95b28d3c8e9e291d9b8"
   },
   "kind": "lamprow",
-  "kind2": null,
+  "kind2": "glints",
   "objects": [
     "hill"
   ],
@@ -19,9 +19,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:09.352Z",
+  "at": "2026-12-18T09:50:26.695Z",
   "passes": 1,
-  "note": "Light points, spill and glints ignite along a rising path.",
+  "note": "Warm points ignite in sequence with spill and twinkling highlights.",
   "flags": [],
   "search": {
     "en": {

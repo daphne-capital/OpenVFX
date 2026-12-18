@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.crossing-flicker",
   "src": {
-    "effects/trail/crossing-flicker.ts": "95c9816566f4965d9506b26fcf747325eb86e6f16a1e3b4ec80444689ca1ecae"
+    "effects/trail/crossing-flicker.ts": "df2c972d45a80e12c86d2d0d87a5563c307f61ce4cc20c6790ac6b6221205a89"
   },
   "kind": "trail",
   "kind2": null,
@@ -11,18 +11,17 @@
   "cats": {
     "y": [
       "trail",
-      "light",
-      "energy"
+      "energy",
+      "light"
     ],
     "c": [
-      "arcane",
-      "fire"
+      "arcane"
     ]
   },
-  "by": "text:gemini-2.5-flash",
-  "at": "2026-12-17T05:35:34.291Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:09.342Z",
   "passes": 1,
-  "note": "no objects; glowing trails, orbs and sparks",
+  "note": "Glowing heads weave flickering ribbons through a sparking central flare.",
   "flags": [],
   "search": {
     "en": {

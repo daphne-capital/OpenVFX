@@ -17,6 +17,7 @@ export default defineEffect({
   id: 'tech.cassette-futurism',
   title: 'Tube monitor warm-up',
   category: 'tech',
+  objects: ['case', 'glass'],
   use: 'A heavy glass monitor wakes up: a grey line swells into a raster and the first line of text stands out; play it on a terminal, a console or a ship computer.',
   find: {
     en: ['crt', 'monitor', 'terminal', 'warm up', 'power on', 'boot', 'retro computer', 'cassette futurism', 'phosphor', 'scanlines', 'tube', 'console'],
@@ -58,6 +59,12 @@ export default defineEffect({
     blazing: {
       about: 'An overdriven tube: white-hot phosphor, heavy halo and a storm of snow, for a surge or a hacked console.',
       colors: ['#7dff9a', '#1a5c3a', '#2bd4a0', '#f2fff4'], params: { glow: 1.6, static: 40, scan: 1, lines: 18 },
+    },
+    tvPowerOff: {
+      about: 'A blue-white TV raster collapses to a bright horizontal line and then a single fading dot.',
+      colors: ['#8dcaff', '#101824', '#586a7b', '#faffff'],
+      params: { warm: 0.5, glow: 1.45, lines: 32, scan: 0.5, size: 1.12 },
+      parts: { text: { off: true }, snow: { off: true } },
     },
   },
   build(fx) {

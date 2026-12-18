@@ -2,15 +2,16 @@
   "v": 1,
   "id": "vehicle.car-window-pop",
   "src": {
-    "effects/vehicle/car-window-pop.ts": "415673b04475c61ca4b300ae0a9f35ea39eb041d67073eaad432f422c324d73d"
+    "effects/vehicle/car-window-pop.ts": "582b0ee9396355d56e2bc903df272ec3b25fcf7a11171cd68d881ef8578baae3"
   },
   "kind": "debris",
   "kind2": "spray",
   "objects": [
     "door",
-    "seal"
+    "seal",
+    "pane"
   ],
-  "bare": "y",
+  "bare": "c",
   "cats": {
     "y": [
       "vehicle",
@@ -20,9 +21,12 @@
     "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:06.142Z",
+  "at": "2026-12-18T09:34:06.326Z",
   "passes": 1,
-  "note": "Split: door and seal stay mounted; ejected pane becomes tumbling debris.",
+  "note": "Two sprays of glass chips remain after removing the window assembly.",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
   "flags": [],
   "search": {
     "en": {

@@ -2,26 +2,26 @@
   "v": 1,
   "id": "beam.gel-cure",
   "src": {
-    "effects/beam/gel-cure.ts": "5fd2dec136e53d1677c364311a6b9a7b08b1e1395ff25fd54ced3956e1822986"
+    "effects/beam/gel-cure.ts": "0036e9217134026cce9c7c0b6f9d25f41aed969661d8213e05ceceda9cead52b"
   },
   "kind": "sweep",
-  "kind2": "lightcast",
+  "kind2": "creep",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
       "beam",
-      "tech"
+      "tech",
+      "liquid"
     ],
     "c": [
-      "light",
-      "energy"
+      "light"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:07.071Z",
+  "at": "2026-12-18T09:34:04.878Z",
   "passes": 1,
-  "note": "A scanning ray hardens gel behind a sparkling contact seam.",
+  "note": "Scanning beam hardens gel behind a sparkling moving seam.",
   "flags": [],
   "search": {
     "en": {

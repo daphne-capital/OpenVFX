@@ -221,6 +221,8 @@ export default defineEffect<CowlParams>({
   id: 'tech.radial-engine-cowl-blur',
   title: 'Radial Engine Cowl Blur',
   category: 'tech',
+  kind: 'sweep',
+  objects: ['cylinders', 'cowl', 'spinner'],
   use: 'A polished aircraft radial-engine cowl catches a low sun and smears a bright band around its rim in lockstep with the turning crank and nose spinner.',
   find: {
     en: ['radial engine', 'cowl ring', 'propeller blur', 'aircraft nose', 'cowl sheen', 'piston engine', 'crank spin', 'vintage plane'],
@@ -302,6 +304,18 @@ export default defineEffect<CowlParams>({
       colors: ['#c9d6cc', '#3d5247', '#f0cf7a', '#f7fff7'],
       params: { spinRate: 1, sheenWidth: 0.45, cylinders: 5, propBlur: 0.35, exhaustSparks: 0, rimGlints: 6 },
       speed: 0.75,
+    },
+    spinningBall: {
+      about: 'Two tapered white and cyan streaks trace a motion blur ring around a spinning ball, leaving the middle clear for the ball sprite.',
+      colors: ['#f4ffff', '#3188da', '#009ae8', '#a9f6ff'],
+      params: { spinRate: 4, sheenWidth: 1.85, cowlRadius: 1.25, exhaustSparks: 0 },
+      parts: {
+        sheenArc: { size: 2.5 },
+        cylinders: { off: true },
+        cowl: { off: true },
+        spinner: { off: true },
+        glints: { off: true },
+      },
     },
     nightRaid: {
       about: 'Cool indigo moonlight glinting off a wide eleven-cylinder cowl with sharp rim flares and ember-like exhaust sparks.',

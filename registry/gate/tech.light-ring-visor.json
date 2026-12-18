@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/tech/light-ring-visor.ts": "be68d1a602d649def576bdc00502c05ab81c8d6b67773bb9661414647d51795d",
+    "effects/tech/light-ring-visor.ts": "dda719ed3f6b56161c7deeb565331f6f0df94e5b692a93aea163969cc7fbb95e",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/tech-light-ring-visor.ts": "9423711137affd5312c48f4a017acbe6a9682095ef2b4c3aeab0f741d6b0439c"
   },
-  "core": "6c72e12c",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 10,
@@ -42,6 +42,7 @@
       "tacticalAlert",
       "emeraldRecon",
       "hudOnly",
+      "mottledFlicker",
       "compactStandby"
     ],
     "variantReach": {
@@ -49,6 +50,7 @@
       "tacticalAlert": 1.476,
       "emeraldRecon": 1.89,
       "hudOnly": 1.476,
+      "mottledFlicker": 1.299,
       "compactStandby": 1.063
     },
     "closest": {

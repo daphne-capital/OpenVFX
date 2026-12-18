@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.cassette-futurism",
   "src": {
-    "effects/tech/cassette-futurism.ts": "806188f0037794d35db826bb357e2822feda5136fd90f842f0c41805e21281e1"
+    "effects/tech/cassette-futurism.ts": "135304a7b958082f13687c2a0cdd9ac3713539fd6c88f1a79b68402590bc78c4"
   },
   "kind": "other",
   "kind2": "glow",
@@ -132,6 +132,18 @@
         "c": [
           "bright overloaded screen",
           "intense phosphor halo"
+        ]
+      },
+      "tvPowerOff": {
+        "e": [
+          "crt tv power off",
+          "tube television shutdown",
+          "screen collapses to dot",
+          "tv switch off"
+        ],
+        "c": [
+          "horizontal line collapse",
+          "phosphor afterglow"
         ]
       }
     },

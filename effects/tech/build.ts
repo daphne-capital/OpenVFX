@@ -321,6 +321,8 @@ export default defineEffect({
   id: 'tech.build',
   title: 'Construction',
   category: 'tech',
+  kind: 'growth',
+  objects: ['frame'],
   use: 'A turret, wall or building is fabricated in place: place it at the base on the floor as the object appears.',
   find: {
     en: ['construction', 'build', '3d print', 'fabricate', 'turret deploy', 'building place', 'wireframe build', 'construct'],
@@ -366,6 +368,14 @@ export default defineEffect({
       colors: ['#a84dff', '#3b0d7a', '#f0d6ff'],
       params: { depth: 0.52, lineWidth: 1.4, ribs: 2, dust: 0, sparks: 32 },
       parts: { dust: { off: true }, plane: { colors: '#ff3b9a' } },
+    },
+    bridgePiers: {
+      about: 'Steel-blue uprights rise in pairs and a gold flash marks the bridge deck locking into place.',
+      colors: ['#80b6d4', '#355071', '#ffba47'],
+      glow: 0.28,
+      intensity: 0.8,
+      params: { boxSize: 1.8, boxHeight: 1.06, buildTime: 0.84, depth: 0.46, lineWidth: 1.65, ribs: 0, sparks: 14, dust: 10 },
+      parts: { footprint: { off: true }, plane: { size: 1.25, colors: '#ffac38' }, flash: { colors: '#ffcf60' } },
     },
     quick: {
       about: 'A rapid tactical drop-in: fast playback, open wireframe with no scan ribs and a crisp burst of settling dust.',

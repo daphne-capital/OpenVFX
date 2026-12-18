@@ -2,26 +2,25 @@
   "v": 1,
   "id": "destruction.glass-fracture-line",
   "src": {
-    "effects/destruction/glass-fracture-line.ts": "1bdbb18d7004e86a8066e48a5f2fdd13480cd1124782323e75885e32d640cc46"
+    "effects/destruction/glass-fracture-line.ts": "93f3a55563a09f62fbb39612942b4840fe49457c81c0b0490696ccf1d3ea50ef"
   },
   "kind": "branch",
-  "kind2": null,
+  "kind2": "trace",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "destruction",
-      "impact"
+      "destruction"
     ],
     "c": [
       "ice",
-      "light"
+      "impact"
     ]
   },
-  "by": "text:gemini-2.5-flash",
-  "at": "2026-12-17T00:33:17.033Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:15.397Z",
   "passes": 1,
-  "note": "fracture splits, facets, bevel, edge and glints",
+  "note": "A bright forked fracture races across the surface with glints.",
   "flags": [],
   "search": {
     "en": {

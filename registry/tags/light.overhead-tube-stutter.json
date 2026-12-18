@@ -2,10 +2,10 @@
   "v": 1,
   "id": "light.overhead-tube-stutter",
   "src": {
-    "effects/light/overhead-tube-stutter.ts": "109539581780d37b1598ce35b0a1de3f80814b06af609b0b69f74fac0e438777"
+    "effects/light/overhead-tube-stutter.ts": "c5bf745da43d040e9c46a786aaeaba4503feacc905c814d5c50ffb70644d558f"
   },
   "kind": "lightcast",
-  "kind2": "lamprow",
+  "kind2": "glow",
   "objects": [
     "fixture",
     "tubes",
@@ -14,15 +14,16 @@
   "bare": "y",
   "cats": {
     "y": [
-      "light",
-      "tech"
+      "light"
     ],
-    "c": []
+    "c": [
+      "tech"
+    ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:47.489Z",
+  "at": "2026-12-18T09:50:26.657Z",
   "passes": 1,
-  "note": "Downward spill and bloom flicker through uneven outages.",
+  "note": "Downlight and bloom stutter through repeated power dropouts.",
   "flags": [],
   "search": {
     "en": {

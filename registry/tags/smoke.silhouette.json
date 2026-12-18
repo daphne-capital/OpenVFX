@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.silhouette",
   "src": {
-    "effects/smoke/silhouette.ts": "4623af82330254bd04ee3c7ef6b212e635064b44fc2e83a4c1ccb0c701ca2289"
+    "effects/smoke/silhouette.ts": "551cdbb369b081061a823923ecb797a4e3f0129ae8695deb193c7ecb20dacc4f"
   },
   "kind": "vapour",
   "kind2": null,
@@ -126,6 +126,39 @@
         ],
         "l": [
           "divine spirit manifestation"
+        ]
+      },
+      "mistTwist": {
+        "e": [
+          "twisted smoke dissolving into mist",
+          "spiraling smoke fades into fog",
+          "coiling silver smoke"
+        ],
+        "c": [
+          "rising wisps of mist",
+          "smoke spiral"
+        ]
+      },
+      "mugSteam": {
+        "e": [
+          "rising mug vapor figure",
+          "coffee steam forming a figure",
+          "teacup steam silhouette"
+        ],
+        "c": [
+          "ghost in coffee steam",
+          "figure rising from tea"
+        ]
+      },
+      "blueGroundMist": {
+        "e": [
+          "blue lit swirling ground mist",
+          "blue fog curling underfoot",
+          "low swirling blue haze"
+        ],
+        "c": [
+          "ground fog",
+          "blue mist"
         ]
       }
     },

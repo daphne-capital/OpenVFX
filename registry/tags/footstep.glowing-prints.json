@@ -2,22 +2,26 @@
   "v": 1,
   "id": "footstep.glowing-prints",
   "src": {
-    "effects/footstep/glowing-prints.ts": "06aede10f285add16b49c0de019ce185e6f2d483d0b2751b905132e9cb9262fa"
+    "effects/footstep/glowing-prints.ts": "96fceb3427fc898cc0a50c928cac6e47d757ab92ed1fe933790a7759173766f5"
   },
   "kind": "glow",
-  "kind2": "motes",
+  "kind2": "rings",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "footstep"
+      "footstep",
+      "arcane",
+      "light"
     ],
-    "c": []
+    "c": [
+      "trail"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:13.374Z",
   "passes": 1,
-  "note": "glowing print and rising motes remain; nothing to switch off",
+  "note": "A cooling footprint releases a ground ripple, sparks and motes.",
   "flags": [],
   "search": {
     "en": {

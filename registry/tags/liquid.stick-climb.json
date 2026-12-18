@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "liquid.stick-climb",
+  "src": {
+    "effects/liquid/stick-climb.ts": "0d7fad8249f8cea2ce0f567084c29194fdd686a0f254ed752d0fc1a1a98185a0"
+  },
+  "kind": "creep",
+  "kind2": "liquid",
+  "objects": [
+    "stick"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid"
+    ],
+    "c": [
+      "water",
+      "poison"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:50:27.826Z",
+  "passes": 1,
+  "note": "A glossy sleeve of fluid climbs upward from a pool.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

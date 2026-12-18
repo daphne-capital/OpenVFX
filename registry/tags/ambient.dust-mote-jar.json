@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.dust-mote-jar",
   "src": {
-    "effects/ambient/dust-mote-jar.ts": "30499790053abb25d3f593558eccb0bcdf996db29f858fb4bde1a1acacf71a4b"
+    "effects/ambient/dust-mote-jar.ts": "ea69d44ab33a534c7d9634015786686f9a8529342bf1efdd6b58ff646ebe64dc"
   },
   "kind": "vortex",
   "kind2": "motes",
@@ -22,9 +22,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:49.800Z",
+  "at": "2026-12-18T09:34:17.038Z",
   "passes": 1,
-  "note": "Fine dust circles in a compact vortex without the jar.",
+  "note": "Fine dust motes circle in a compact spiral.",
   "flags": [],
   "search": {
     "en": {

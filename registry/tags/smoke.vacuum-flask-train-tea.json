@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.vacuum-flask-train-tea",
   "src": {
-    "effects/smoke/vacuum-flask-train-tea.ts": "c11f9557ddc1a3a9e23b3541d65f132b738c2838ae09fa3dc286ab24797df2d4"
+    "effects/smoke/vacuum-flask-train-tea.ts": "d21ed3976a9daa99b9e30a391ccf45acd99acd5e10d0b47eeb96656e55aab3af"
   },
   "kind": "vapour",
   "kind2": null,
@@ -119,6 +119,29 @@
         "c": [
           "light herbal aroma",
           "calm green infusion"
+        ]
+      },
+      "stoneDrift": {
+        "e": [
+          "curling vapor drifting past stone",
+          "mist curling over rocks",
+          "wisps drifting right"
+        ],
+        "c": [
+          "cool grey vapour",
+          "rocky ledge mist"
+        ]
+      },
+      "stoveWisps": {
+        "e": [
+          "morning stove vapour wisps",
+          "stovetop kettle steam",
+          "curling kitchen steam",
+          "thin wisps of vapor"
+        ],
+        "c": [
+          "breakfast kettle",
+          "simmering pot"
         ]
       }
     },

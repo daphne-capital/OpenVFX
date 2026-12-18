@@ -2,7 +2,7 @@
   "v": 1,
   "id": "energy.cliff-echo",
   "src": {
-    "effects/energy/cliff-echo.ts": "a41c7ccf72276f728f5b74bc592a8244a7897cfabc2b970d56feef5e601cf4b7"
+    "effects/energy/cliff-echo.ts": "782e56dff452b346728eea2a8ad6bcdc931c392f36c6a809db553d9e73d8bdf5"
   },
   "kind": "rings",
   "kind2": null,
@@ -12,17 +12,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "energy"
+      "energy",
+      "impact"
     ],
     "c": [
-      "earth",
-      "impact"
+      "earth"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T05:31:59.403Z",
+  "at": "2026-12-18T09:34:13.655Z",
   "passes": 1,
-  "note": "Incoming sound arcs rebound at a pressure seam and scatter grit.",
+  "note": "Incoming pressure arcs rebound in fading waves with scattered grit.",
   "flags": [],
   "search": {
     "en": {

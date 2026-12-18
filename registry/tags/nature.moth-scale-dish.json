@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "nature.moth-scale-dish",
+  "src": {
+    "effects/nature/moth-scale-dish.ts": "63b0657e252c267250ce5e5347e5d41ed56f59143c1d339189829559b7556bd4"
+  },
+  "kind": "motes",
+  "kind2": "deform",
+  "objects": [
+    "dish"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "liquid"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:11.069Z",
+  "passes": 1,
+  "note": "Loose scales and small flecks curl, drift and turn.",
+  "flags": []
+}

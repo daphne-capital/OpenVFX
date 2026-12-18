@@ -2,10 +2,10 @@
   "v": 1,
   "id": "light.amber-leather-sweep",
   "src": {
-    "effects/light/amber-leather-sweep.ts": "b46a78a8caec8ad36c16a09233a36bb8977feeb96ecdf5762ff55e557bbf2c08"
+    "effects/light/amber-leather-sweep.ts": "5f1aca9f7052bf9e70ce74283b6a07e236d58ffd4a539af5710a71b31da21768"
   },
   "kind": "sweep",
-  "kind2": null,
+  "kind2": "glints",
   "objects": [
     "leather",
     "stitches"
@@ -21,9 +21,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:04.108Z",
+  "at": "2026-12-18T09:34:03.452Z",
   "passes": 1,
-  "note": "Split: leather and stitching are material; band and glint sweep across.",
+  "note": "Split: leather and stitching form item; amber band and glint remain.",
   "flags": [],
   "search": {
     "en": {

@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "liquid.bubbly-current",
+  "src": {
+    "effects/liquid/bubbly-current.ts": "c90d7888f1ddbc8c8e0f4ec5b276b52b6739147d042b7ebef0744c8a9f3d4984"
+  },
+  "kind": "liquid",
+  "kind2": "bubbles",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid",
+      "water"
+    ],
+    "c": [
+      "poison"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:17.521Z",
+  "passes": 1,
+  "note": "Bubbles ride a winding stream beneath moving reflections.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

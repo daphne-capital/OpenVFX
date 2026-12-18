@@ -2,7 +2,7 @@
   "v": 1,
   "id": "fire.campfire-rewind",
   "src": {
-    "effects/fire/campfire-rewind.ts": "7c3dc3f85dac8e428008af3443acbc1351afda86693df7b5fb94a51256e85e61"
+    "effects/fire/campfire-rewind.ts": "696c97729f99c59eda27d7094c62d40a82a6d8a9619ca2985946af5dfffb84a8"
   },
   "kind": "flame",
   "kind2": "trail",
@@ -19,9 +19,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:08.595Z",
+  "at": "2026-12-18T09:34:13.925Z",
   "passes": 1,
-  "note": "Cinders arc back into the shrinking flames and glowing heart.",
+  "note": "Cinder trails converge on a shrinking flame and its bright heart.",
   "flags": [],
   "search": {
     "en": {

@@ -2,26 +2,27 @@
   "v": 1,
   "id": "earth.dust-streamer",
   "src": {
-    "effects/earth/dust-streamer.ts": "3bbcb50a3aa5d9726822f271233c0caf9f9dc6c75c9f2d51fa14eeda0c7ea86c"
+    "effects/earth/dust-streamer.ts": "799f2a0aca2d5bcd29a4d6e0de250900997580f469f2f90df799a83068d4e1b1"
   },
   "kind": "trail",
-  "kind2": null,
+  "kind2": "vapour",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
+      "trail",
       "earth",
-      "trail"
+      "dash"
     ],
     "c": [
       "smoke",
-      "dash"
+      "wind"
     ]
   },
-  "by": "text:gemini-4-hydrogen-low",
-  "at": "2026-12-17T12:02:10.327Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:15.179Z",
   "passes": 1,
-  "note": "no objects; dust streamer, powder and grains remain",
+  "note": "A curling dust ribbon breaks into wisps and settling grains.",
   "flags": [],
   "search": {
     "en": {

@@ -2,26 +2,26 @@
   "v": 1,
   "id": "light.laser-dot",
   "src": {
-    "effects/light/laser-dot.ts": "54e90d7e13bb2defc8b9a04cffa3d27026d62c0ffccbe859f1b8ec3b65e98407"
+    "effects/light/laser-dot.ts": "34840549f08e552d0507c27e5f6f26b1a52aab7515906bbfe630d77f27b217f7"
   },
   "kind": "glow",
-  "kind2": null,
+  "kind2": "hud",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "light"
+      "light",
+      "ui",
+      "tech"
     ],
     "c": [
-      "beam",
-      "tech",
-      "ui"
+      "beam"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:36:36.592Z",
+  "at": "2026-12-18T09:50:27.550Z",
   "passes": 1,
-  "note": "Pulsing laser spot, bright rim and scattered light remain intact.",
+  "note": "A crisp aiming spot pulses inside a rim of scattered light.",
   "flags": [],
   "search": {
     "en": {

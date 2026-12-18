@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.lantern-choir-harmony",
   "src": {
-    "effects/light/lantern-choir-harmony.ts": "924d4287b404824494eeb5a1714226faf8fc75ead4f35dc983529fe2930a1bc9"
+    "effects/light/lantern-choir-harmony.ts": "8ea89c9b4225713c37f3565ac734ebe311440508e7f2939a9cfb738b6a6a7d89"
   },
   "kind": "glow",
   "kind2": "rings",
@@ -11,17 +11,20 @@
     "leadLantern",
     "answerLantern"
   ],
-  "bare": "n",
+  "bare": "y",
   "cats": {
     "y": [
-      "light"
+      "light",
+      "celebration"
     ],
-    "c": []
+    "c": [
+      "arcane"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:50:27.506Z",
   "passes": 1,
-  "note": "chime rings and motes remain; the glow was the lanterns",
+  "note": "Alternating lights, linked chime rings, rising motes and sparks remain.",
   "flags": [],
   "search": {
     "en": {

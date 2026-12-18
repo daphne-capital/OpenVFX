@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.fog-cloak-unbind",
   "src": {
-    "effects/smoke/fog-cloak-unbind.ts": "214cfe950fa7907ebf10dacd18a01449b43e2f55cc527280d407d5dc19f9fbff"
+    "effects/smoke/fog-cloak-unbind.ts": "f849d574e1913db21d3bdf092ccc876ea9eccdd43aaa9d43698481bae8cb213a"
   },
   "kind": "vapour",
   "kind2": "peel",
@@ -140,6 +140,17 @@
         "c": [
           "shadow tendrils",
           "rising grey fog"
+        ]
+      },
+      "smokeRelease": {
+        "e": [
+          "wispy smoke curling after release",
+          "curling smoke wisps",
+          "thin grey smoke rising"
+        ],
+        "c": [
+          "lingering smoke after release",
+          "vapour drifting away"
         ]
       }
     },

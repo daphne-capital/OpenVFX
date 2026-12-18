@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.chalkboard-line",
   "src": {
-    "effects/ambient/chalkboard-line.ts": "e2dfacf8fde56f07e46a99dcced6b75a2ffd9a8ce3f165fc79d1c1b3f63d9140"
+    "effects/ambient/chalkboard-line.ts": "16f4178d0cee2041e2b235e9a6a9e09591228ca283f269273af63a81e05ce476"
   },
   "kind": "trace",
   "kind2": null,
@@ -21,9 +21,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:53.307Z",
+  "at": "2026-12-18T09:34:16.713Z",
   "passes": 1,
-  "note": "A powdery chalk underline draws from left to right.",
+  "note": "A powdery underline draws from left to right.",
   "flags": [],
   "search": {
     "en": {

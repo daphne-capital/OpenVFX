@@ -451,6 +451,8 @@ export default defineEffect({
   id: 'tech.battery-post-crust-fizz',
   title: 'Battery Post Crust Fizz',
   category: 'tech',
+  kind: 'creep',
+  objects: ['post'],
   source: 'battery-post-crust-fizz/chalky-post-crust-bloom',
   use: 'Corrosive chalky crust blooms around a metal battery terminal post and fizzes with rising micro-bubbles and reactive foam until stopped and cleared. Place on a corroded terminal, battery or acid-damaged machine.',
   find: {
@@ -550,6 +552,18 @@ export default defineEffect({
       colors: ['#6cf2ff', '#2c68ff', '#fff480'],
       params: { postSize: 0.62, bloomSpread: 0.85, fizzRate: 48, bubbleRise: 1.5, foamAmount: 30, flakeBurst: 24 },
       speed: 1.25,
+    },
+    whiteFoamRing: {
+      about: 'A ring of white foam bubbles gently around a dark metal post.',
+      colors: ['#e4f2f7', '#283c49', '#ffffff'],
+      params: {
+        postSize: 0.72, bloomSpread: 1.12, crustThickness: 0.85, fingers: 12,
+        foamAmount: 32, bubbleRise: 0.5, fizzRate: 8, flakeBurst: 0,
+      },
+      parts: { crust: { size: 0.87 }, foam: { size: 1.85 }, light: { off: true } },
+      density: 1.75,
+      glow: 0.22,
+      speed: 0.82,
     },
   },
   build(fx) {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.giallo",
   "src": {
-    "effects/tech/giallo.ts": "c1529f17c1695deaf43f0c7c12f884fd16bef868618bb86c953fb9e5e819b873"
+    "effects/tech/giallo.ts": "cc059d37a5a49d81247bb542a1142356f91d1f504a70f57c6c24998afadcab3d"
   },
   "kind": "lightcast",
   "kind2": "sweep",
@@ -128,6 +128,17 @@
         "c": [
           "rapid flashing corridor",
           "alternating color sweeps"
+        ]
+      },
+      "hullReflection": {
+        "e": [
+          "sliding colored reflection on hull",
+          "turquoise hull reflection",
+          "light sweeping over metal panels"
+        ],
+        "c": [
+          "ship hull sheen",
+          "sliding metallic glint"
         ]
       }
     },

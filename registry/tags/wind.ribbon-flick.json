@@ -2,7 +2,7 @@
   "v": 1,
   "id": "wind.ribbon-flick",
   "src": {
-    "effects/wind/ribbon-flick.ts": "754c99c1facb3da4bdcc9e249d898916c566ce028b7582e704e6a751a07cbf45"
+    "effects/wind/ribbon-flick.ts": "531b93ff138e3d75db293cb3452e44b5fb8be21d49e8bb06ccdd4f80978cfa00"
   },
   "kind": "strips",
   "kind2": null,
@@ -10,17 +10,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "wind"
+      "wind",
+      "trail"
     ],
     "c": [
-      "trail",
       "dash"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:05.444Z",
+  "at": "2026-12-18T09:34:04.950Z",
   "passes": 1,
-  "note": "A curling gust snaps the luminous ribbon upward before it recoils.",
+  "note": "A luminous strip snaps back after a curling gust.",
   "flags": [],
   "search": {
     "en": {

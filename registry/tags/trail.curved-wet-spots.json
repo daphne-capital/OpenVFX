@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.curved-wet-spots",
   "src": {
-    "effects/trail/curved-wet-spots.ts": "8be8fcecbf45dbb027919914613118bd7ed5e23d23c3aa6b03be85d998bb7d59"
+    "effects/trail/curved-wet-spots.ts": "532616a18dd81b069fa788148a5b28d3671d18b0fa425a57f81a6ffd892b1a63"
   },
   "kind": "drops",
   "kind2": "liquid",
@@ -19,9 +19,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:56:20.226Z",
+  "at": "2026-12-18T09:34:09.830Z",
   "passes": 1,
-  "note": "Rippling puddles and scattered beads mark a curved route.",
+  "note": "Rippling wet spots and scattered beads appear along a curve.",
   "flags": [],
   "search": {
     "en": {

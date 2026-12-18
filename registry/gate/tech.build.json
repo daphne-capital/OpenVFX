@@ -4,14 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/tech/build.ts": "cacd48614057caa1055afef65e173d57f1e2b908907147ad45e3e81a1a995ca2",
+    "effects/tech/build.ts": "690ddf73f1d53b00bdc597740580cb97835c7505ef45d96869348577c009134e",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/build-box.ts": "67478197af0ac536360921bbf1de0933229b5549f22f2926e56bc3de44daa9f8"
   },
-  "core": "a2781fb3",
-  "warned": [
-    "no-kind"
-  ],
+  "core": "f2966018d",
+  "warned": [],
   "numbers": {
     "particles": 18,
     "particlesAtMax": 51,
@@ -43,6 +41,7 @@
       "wall",
       "tower",
       "darkPrint",
+      "bridgePiers",
       "quick"
     ],
     "variantReach": {
@@ -50,6 +49,7 @@
       "wall": 1.824,
       "tower": 2.052,
       "darkPrint": 1.286,
+      "bridgePiers": 1.563,
       "quick": 1.278
     },
     "closest": {

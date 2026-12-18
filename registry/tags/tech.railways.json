@@ -142,11 +142,14 @@
           "rising pale breath clouds",
           "cold air breath puff",
           "pale frosty breath cloud",
-          "visible winter breath vapour"
+          "visible winter breath vapour",
+          "rising breath cloud indoors",
+          "visible breath in cold room"
         ],
         "c": [
           "exhaled mist rising",
-          "chilly morning breath puffs"
+          "chilly morning breath puffs",
+          "breath mist drifting upward"
         ]
       }
     },

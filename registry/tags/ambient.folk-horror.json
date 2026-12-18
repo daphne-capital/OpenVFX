@@ -2,26 +2,27 @@
   "v": 1,
   "id": "ambient.folk-horror",
   "src": {
-    "effects/ambient/folk-horror.ts": "faa6dca880c47411480730b5bc184ca1a4352cdbdd20ba63ebd4d89a809f012e"
+    "effects/ambient/folk-horror.ts": "531edcbfaa3676e189ee84318675c6990373aa3b089da9b1dea0b8144b8cf511"
   },
-  "kind": "strips",
-  "kind2": null,
+  "kind": "wave",
+  "kind2": "sweep",
   "objects": [
     "hedge"
   ],
   "bare": "y",
   "cats": {
     "y": [
+      "wind",
       "nature"
     ],
     "c": [
-      "ambient"
+      "weather"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:34:15.941Z",
   "passes": 1,
-  "note": "swaying bowing stalks and gleam remain",
+  "note": "Rows of stalks bow beneath a traveling gleam and airborne chaff.",
   "flags": [],
   "search": {
     "en": {

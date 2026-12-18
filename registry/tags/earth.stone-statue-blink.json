@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.stone-statue-blink",
   "src": {
-    "effects/earth/stone-statue-blink.ts": "3fba4b52788fbc05c57cdf8b3a83aa87822a196445af34d66fbc3c4b6e5ccb08"
+    "effects/earth/stone-statue-blink.ts": "8eab899207d10196a0101e6a576a53ac934ebe2338620525b36a9866151c71db"
   },
   "kind": "figure",
   "kind2": "shadow",
@@ -23,9 +23,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:04.340Z",
+  "at": "2026-12-18T09:34:13.964Z",
   "passes": 1,
-  "note": "Split: only the cast shadow survives; carved eyes perform the blink.",
+  "note": "Split: only cast shadow remains; eyes belong to the carved bust.",
   "flags": [],
   "search": {
     "en": {

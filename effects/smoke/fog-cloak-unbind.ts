@@ -286,6 +286,17 @@ export default defineEffect({
         vapourPuffs: { colors: ['#849099', '#626e7b', '#9aa4a9', '#b2b9bb'], size: 3.8, stretch: [1.68, 1], delay: 0.14 },
       },
     },
+    smokeRelease: {
+      about: 'Thin grey smoke curls outward after release and fades into rising wisps.',
+      colors: ['#89949c', '#66717c', '#a4afb5', '#c5cdd0'],
+      glow: 0, speed: 0.74,
+      params: { claspTension: 0.4, releaseSpeed: 1.22, cloakSpan: 0.9, wispCurl: 1.45, wispCount: 0, vapourPuffs: 17 },
+      parts: {
+        clasp: { off: true }, claspFlash: { off: true }, cloakDrape: { off: true },
+        wispRibbons: { colors: ['#606d75', '#464e55', '#778188', '#9ca7ad'], size: 0.85, stretch: [0.83, 1] },
+        vapourPuffs: { size: 1.85, stretch: [0.95, 1.65], speed: 0.85 },
+      },
+    },
     silkVeil: {
       about: 'Whisper-light clasp release: slender parted mantle and curling ribbons with no billowing mist puffs or stray motes.',
       params: { vapourPuffs: 0, wispCount: 0, wispCurl: 1.45, claspTension: 1.2 },

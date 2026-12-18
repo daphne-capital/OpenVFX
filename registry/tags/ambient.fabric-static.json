@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.fabric-static",
   "src": {
-    "effects/ambient/fabric-static.ts": "b9ec0810e38e99bb257f2c33e940111f06991952081b38c85402171556046999"
+    "effects/ambient/fabric-static.ts": "6343aacb5ee331e9438ab8d344fe966da91bbb4ada52b672523ebc06602cdcf6"
   },
   "kind": "branch",
   "kind2": "glints",
@@ -20,9 +20,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:51.247Z",
+  "at": "2026-12-18T09:34:16.586Z",
   "passes": 1,
-  "note": "Short electric arcs snap between bright contacts and throw off flecks.",
+  "note": "Small electric arcs snap between flares and shed flecks.",
   "fixes": [
     "bare y -> c: little-left"
   ],

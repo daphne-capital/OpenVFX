@@ -1,15 +1,15 @@
 {
   "id": "tech.lens-grinding-pitch-laps",
-  "author": "neon",
+  "author": "astra-build-4084",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/tech/lens-grinding-pitch-laps.ts": "67c72d73b7d8172dbf0558f229782d87b62593d4755ae627847b2af65a7ae830",
+    "effects/tech/lens-grinding-pitch-laps.ts": "c529eab1d3878055bfb3225e0b93b9958cdff494720809c5510cc457f03abba0",
     "shapes/tech-lens-grinding-pitch-laps.ts": "4d5a18fcb104ba2e5730f201bf66f83004fd07a8738833085726f7976957a861"
   },
-  "sheet": "a0600768a33ae57209aa5e6be70f451ca634bed7c936869cd8026c35c59eeb28",
-  "at": "2026-12-15T18:41:27.577Z",
+  "sheet": "82ea5d6ab6671c7b472f9b499ad15c511a31bc6b2d46cbb8d938609aaa42e88d",
+  "at": "2026-12-18T09:53:19.757Z",
   "history": []
 }

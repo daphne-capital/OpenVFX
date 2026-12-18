@@ -12,7 +12,7 @@ import { prebuiltBase } from './prebuilt.mjs';
 import { qualityOf, readTags } from './records.mjs';
 import { searchFit } from './search-fit.mjs';
 import { stripComments } from './scan.mjs';
-import { variantPair } from '../vfx.mjs';
+import { BUILD_URL, variantPair } from '../vfx.mjs';
 
 export const FORMAT = 1;
 export const SITE = 'https://openvfx.ai/';
@@ -565,7 +565,7 @@ export async function buildRegistry({ js = false } = {}) {
   // The short page's example words and the effect they find among the effects (the keyword index may add links).
   const words = 'coin pickup';
   const answer = (await load('core/find.ts')).rank(index.effects, words, { themes: index.themes, prefix: false })[0]?.effect ?? data.effects[0].record.id;
-  outputs.set('registry/llms.txt', llmsText(data, index, runtime, { js, words, answer }));
+  outputs.set('registry/llms.txt', llmsText(data, index, runtime, { js, words, answer, threshold: matchThreshold() }));
   outputs.set('registry/llms-full.txt', llmsFullText(data, index, runtime, { js }));
   return { outputs, sources: [...sources].sort(), index, runtime, warnings: warningsOf(data) };
 }
@@ -580,6 +580,16 @@ function themeFileOf(data, theme) {
 }
 
 // ---------------------------------------------------------------- llms.txt
+
+/** The match probability below which a match does not fit: `threshold` in keywords/required.json, else 0.5. */
+function matchThreshold() {
+  try {
+    const t = JSON.parse(readFileSync(join(ROOT, 'keywords', 'required.json'), 'utf8')).threshold;
+    return typeof t === 'number' && t > 0 && t < 1 ? t : 0.5;
+  } catch {
+    return 0.5;
+  }
+}
 
 /** Value name to the file that defines it, for writing import lines into examples. */
 function exportTable(runtime) {
@@ -1281,7 +1291,7 @@ function kindsSection(data) {
  * few working lines for each way to get there; everything else is one line each, and the full reference
  * (every effect, host, option and event) is llms-full.txt. Every code block in it is run by a test.
  */
-export function llmsText(data, index, runtime, { js = false, words = 'coin pickup', answer = 'pickup.coin' } = {}) {
+export function llmsText(data, index, runtime, { js = false, words = 'coin pickup', answer = 'pickup.coin', threshold = 0.5 } = {}) {
   const dist = prebuiltBase(index.registry, index.version);
   const L = [];
   L.push('# OpenVFX', '');
@@ -1339,6 +1349,9 @@ export function llmsText(data, index, runtime, { js = false, words = 'coin picku
 
   L.push('**What comes back.** Each match has `effect` (the id to play), `options`, `steps` (two effects for a pair, played together), `why` (how it was found: own keyword, judged link, compiled, nearest kind), `p` and `q`. `p` is the chance the effect fits your words: about 0.8 when your words are the effect\'s own name, the calibrated share of a judge\'s grades upheld for a judged link, lower for a candidate made by code, 0.2 or less for the nearest kind\'s lead. `q` is the chance a strict review approves the effect (1 approved, about 0.58 not yet reviewed). Matches are ranked by `p * q`. There is always an answer: when no word matches, the lead effect of the nearest kind, with a low `p`; when `p` is low, try other words or `node vfx.mjs search <word>`.', '');
   L.push(`**Pinning.** The keyword index improves as links are judged, so the same words can give a better effect tomorrow. \`node vfx.mjs find\` prints the index revision; pass \`{ revision: '<r>' }\` as the last argument of \`OpenVFX.find\`, \`load\` or \`play\` (or \`--revision <r>\` to \`find\`) to get that revision's answers for good, or paste the line \`--code\` prints, which needs no index at all.`, '');
+
+  L.push('## When nothing fits', '');
+  L.push(`Every match carries \`p\`. When the best \`p\` is below ${threshold}, or nothing is found, the library has no effect for your words yet: do not force a poor match on the game. Build the effect with OpenVFX, use it in your game, and contribute it back as a pull request to ${REPO}, so the next game gets it too. Follow ${BUILD_URL} (the same steps are in ${REPO}/blob/main/docs/BUILD-AN-EFFECT.md). \`node vfx.mjs find\` prints a line saying so after weak matches, and \`--json\` gives \`weak: true\` and the address as \`build\`.`, '');
 
   L.push('## Change any effect', '');
   L.push(`Every effect takes the same options, as the second argument of \`play\` or \`cue\`: ${index.customise.options.map((o) => `\`${o}\``).join(', ')}. Colours go by role (\`colors: ['#ff3030', '#ffd700']\`), \`theme\` and \`element\` take the objects the library exports, \`variant\` a ready-made look, \`params\` the effect's own numbers and \`parts\` one named part (\`parts: { sparks: { off: true } }\`). \`objects: false\` leaves out the thing the effect happens to, to draw it over your own object. \`node vfx.mjs info <id>\` prints an effect's parameters, parts and variants with examples; the full reference gives every option with its range.`, '');

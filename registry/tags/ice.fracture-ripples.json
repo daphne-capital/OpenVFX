@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.fracture-ripples",
   "src": {
-    "effects/ice/fracture-ripples.ts": "5d71818014735756ae25f012ceab5b9d5c091ce7ff5a81e47da511cd854af7b1"
+    "effects/ice/fracture-ripples.ts": "afd366956cbfa6a5d693b10ae54eeefd72ac50bbcc5c45b2b15910527a939912"
   },
   "kind": "branch",
   "kind2": "rings",
@@ -15,14 +15,13 @@
       "water"
     ],
     "c": [
-      "footstep",
       "destruction"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:36:36.743Z",
+  "at": "2026-12-18T10:08:08.042Z",
   "passes": 1,
-  "note": "Branching cracks and outward ripples shear the reflected strips of light.",
+  "note": "Cracks fork outward as ripples shear the reflected light.",
   "flags": [],
   "search": {
     "en": {

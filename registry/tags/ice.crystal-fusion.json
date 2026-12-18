@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ice.crystal-fusion",
+  "src": {
+    "effects/ice/crystal-fusion.ts": "4f33251172723ce261a077df8ff306bc52ad8fe6a2408c132dd6c2ac3b9dab2b"
+  },
+  "kind": "growth",
+  "kind2": "branch",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": [
+      "arcane",
+      "charge"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:50:24.953Z",
+  "passes": 1,
+  "note": "Frost spines join into one branching crystal amid loose shards.",
+  "flags": []
+}

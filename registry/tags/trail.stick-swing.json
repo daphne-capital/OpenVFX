@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.stick-swing",
   "src": {
-    "effects/trail/stick-swing.ts": "c2b6e916376d6c9c68e4dacf2c8837ccefc617b66ba4f98218df79577aff97ed"
+    "effects/trail/stick-swing.ts": "ff7450d90a88a649f213ed32aa199cce1ee32830ee55526ac3aeccf2d80df6ab"
   },
   "kind": "trail",
   "kind2": null,
@@ -17,12 +17,14 @@
       "trail",
       "slash"
     ],
-    "c": []
+    "c": [
+      "impact"
+    ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:56:21.056Z",
+  "at": "2026-12-18T09:34:19.224Z",
   "passes": 2,
-  "note": "A broken arc of dashes follows the downward swing.",
+  "note": "A dashed arc traces the downward swing.",
   "flags": [
     "moving-matter:shaft",
     "moving-matter:grip",

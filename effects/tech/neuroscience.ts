@@ -14,6 +14,8 @@ export default defineEffect({
   id: 'tech.neuroscience',
   title: 'Nerve spike',
   category: 'tech',
+  kind: 'pathpulse',
+  objects: [],
   use: 'A nerve signal for science scenes, skill trees, hacking or magic wiring: play it with the cell body on the left and the fibre running right, and let it end by itself.',
   find: {
     en: ['nerve spike', 'neuron firing', 'action potential', 'axon signal', 'nerve impulse', 'brain signal', 'synapse', 'refractory period', 'neural pulse', 'signal along a wire'],
@@ -49,6 +51,16 @@ export default defineEffect({
     tangle: {
       about: 'A crowded cell: a big body with many branches and a fibre that winds about.',
       params: { somaSize: 1.0, dendrites: 12, curl: 1.5, beads: 12 },
+    },
+    tubePulse: {
+      about: 'A cyan pulse glides along a violet tube and fades at the far end.',
+      colors: ['#295ee0', '#382785', '#00c7f5', '#41fffc'],
+      params: { fiberWidth: 0.4, reach: 5.6, curl: 1.15, spikeSpeed: 0.72, spikeSize: 1, beads: 0, sparks: 0 },
+      parts: {
+        soma: { off: true }, refractory: { off: true },
+        fiber: { size: 1.6, colors: ['#6743d4', '#382584', '#8a60f4'] },
+        spike: { size: 0.85 },
+      },
     },
     dormant: {
       about: 'A weak, sleepy signal: a faint small spike on a plain straight fibre with no sparks or nodes.',
