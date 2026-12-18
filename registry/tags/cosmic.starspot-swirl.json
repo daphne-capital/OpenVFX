@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "cosmic.starspot-swirl",
+  "src": {
+    "effects/cosmic/starspot-swirl.ts": "4b01dbc69954c636d093906d3fda4df739d6389cbc89205b2289a2fc551a552b"
+  },
+  "kind": "sky",
+  "kind2": "vortex",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "cosmic"
+    ],
+    "c": [
+      "fire",
+      "energy"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.843Z",
+  "passes": 1,
+  "note": "Magnetic storms swirl across a luminous stellar disc inside its corona.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

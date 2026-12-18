@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "light.silver-cup-lip",
+  "src": {
+    "effects/light/silver-cup-lip.ts": "50044a36695bad7daffe171e77c406ae53ba93cc3779c35e96251b46b6270ef3"
+  },
+  "kind": "sweep",
+  "kind2": "rim",
+  "objects": [
+    "goblet"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "fire",
+      "reward"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:50.143Z",
+  "passes": 1,
+  "note": "Split: only layer zero draws metal; moving reflections and glint remain.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

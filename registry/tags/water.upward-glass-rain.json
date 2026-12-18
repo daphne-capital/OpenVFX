@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "water.upward-glass-rain",
+  "src": {
+    "effects/water/upward-glass-rain.ts": "e5d6e15ad5607860adada53d55a81f6ff19e4248bdb1a817fe2eb0584032cdfe"
+  },
+  "kind": "drops",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "weather"
+    ],
+    "c": [
+      "wind"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.834Z",
+  "passes": 1,
+  "note": "Drops climb past pinned dew, leaving wavering wet tracks.",
+  "flags": []
+}

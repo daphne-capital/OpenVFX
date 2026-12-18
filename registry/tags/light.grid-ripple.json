@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "light.grid-ripple",
+  "src": {
+    "effects/light/grid-ripple.ts": "5973dad267a3a9c59efbcc1ccb5ad743b026a5ba84daea13572278f8bb44f079"
+  },
+  "kind": "wave",
+  "kind2": "lamprow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "tech"
+    ],
+    "c": [
+      "energy",
+      "ui"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:49.760Z",
+  "passes": 1,
+  "note": "A radial wave lights successive squares of the animated grid.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

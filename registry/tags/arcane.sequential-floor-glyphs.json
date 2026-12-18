@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "arcane.sequential-floor-glyphs",
+  "src": {
+    "effects/arcane/sequential-floor-glyphs.ts": "2c7db65ae6c1e3c317841352881b1a9f527e57782e87f5c738932ecd83a6f7cf"
+  },
+  "kind": "glyph",
+  "kind2": "lamprow",
+  "objects": [
+    "settings"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane",
+      "light"
+    ],
+    "c": [
+      "footstep",
+      "trail"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:51.850Z",
+  "passes": 1,
+  "note": "Split: settings support the runes; sequential symbols and sparks remain.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "impact.spark-echo",
+  "src": {
+    "effects/impact/spark-echo.ts": "fcfa96088a149f827d2c7f7963c645816770847f548b61be6a3cc0d551ff9046"
+  },
+  "kind": "spray",
+  "kind2": "echo",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact",
+      "light"
+    ],
+    "c": [
+      "fire"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:51.912Z",
+  "passes": 1,
+  "note": "A delayed second spark shower retraces the first burst.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

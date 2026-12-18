@@ -2,10 +2,10 @@
   "v": 1,
   "id": "lightning.floor-flash",
   "src": {
-    "effects/lightning/floor-flash.ts": "e164244ee9f16c46f680eff40cf54309492f4bdbaaa2b487f498427b3f4b1baa"
+    "effects/lightning/floor-flash.ts": "b7228b513dd9477851e7c6a8ee510325d4982504d66568a6d9a2e0d91e468306"
   },
   "kind": "branch",
-  "kind2": "reflect",
+  "kind2": "lightcast",
   "objects": [
     "tiles"
   ],
@@ -16,13 +16,14 @@
       "light"
     ],
     "c": [
-      "weather"
+      "weather",
+      "impact"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T09:34:02.084Z",
+  "at": "2026-12-18T16:00:52.818Z",
   "passes": 1,
-  "note": "Flash, branching bolt and reflected streaks remain without tiles.",
+  "note": "A forked bolt lights a ground pool and mirrored streak.",
   "flags": [],
   "search": {
     "en": {

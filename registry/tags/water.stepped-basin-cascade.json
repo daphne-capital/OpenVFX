@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "water.stepped-basin-cascade",
+  "src": {
+    "effects/water/stepped-basin-cascade.ts": "41ec48ad22dae5d65d6eefe6368c4b4ec2ba88ed534998e8873cd5f8eb188d01"
+  },
+  "kind": "liquid",
+  "kind2": null,
+  "objects": [
+    "basins"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "liquid"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.169Z",
+  "passes": 1,
+  "note": "Water spills between four pools with foam and terminal spray.",
+  "flags": []
+}

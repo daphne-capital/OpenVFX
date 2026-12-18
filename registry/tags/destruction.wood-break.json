@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.wood-break",
   "src": {
-    "effects/destruction/wood-break.ts": "c5ca66cedb66dc526190043f4dd087979ec16510a5c0b901fa26eb59f0ca1db1"
+    "effects/destruction/wood-break.ts": "d2ca0852d8ee26f08c465c5dcc49cad1673ddf3fb64ae328d1ea56a37785cec0"
   },
   "kind": "debris",
   "kind2": "spray",
@@ -10,21 +10,18 @@
   "bare": "y",
   "cats": {
     "y": [
-      "destruction"
+      "destruction",
+      "impact"
     ],
-    "c": []
+    "c": [
+      "nature"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.559Z",
   "passes": 1,
-  "note": "splinters, chips and dust remain without the planks",
-  "fixes": [
-    "dropped planks: drawn by sim, effect matter"
-  ],
+  "note": "A grain split releases tumbling planks, splinters, sawdust and chips.",
   "flags": [],
-  "learned": [
-    "box break"
-  ],
   "search": {
     "en": {
       "e": [
@@ -139,5 +136,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:31.949Z",
     "src": "c5ca66cedb66dc526190043f4dd087979ec16510a5c0b901fa26eb59f0ca1db1"
-  }
+  },
+  "learned": [
+    "box break"
+  ]
 }

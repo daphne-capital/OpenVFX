@@ -2,22 +2,27 @@
   "v": 1,
   "id": "screen.frost-edges",
   "src": {
-    "effects/screen/frost-edges.ts": "34a5cbe6a2bfc1e57671f5a6aafda0696eaf37ce003656eef9412a221a57c246"
+    "effects/screen/frost-edges.ts": "b313fd43435697c1c976e9e2b8b2766c14c03e99247a28e0cb9fd6f63c6d5ebb"
   },
   "kind": "creep",
-  "kind2": null,
+  "kind2": "branch",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "screen"
+      "screen",
+      "ice",
+      "status"
     ],
-    "c": []
+    "c": [
+      "debuff",
+      "weather"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:52.224Z",
   "passes": 1,
-  "note": "no object parts; the frost creep is the whole effect",
+  "note": "Branching frost spreads inward, glints, then melts into sliding drips.",
   "flags": [],
   "search": {
     "en": {

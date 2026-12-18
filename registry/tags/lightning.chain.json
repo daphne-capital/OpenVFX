@@ -2,27 +2,27 @@
   "v": 1,
   "id": "lightning.chain",
   "src": {
-    "effects/lightning/chain.ts": "cef1faa9f59449e3eff41e0e4d3b4f43ed1d471c9c98783be91a0f623b05871a"
+    "effects/lightning/chain.ts": "272414e4517a3ed6ca31a7862691f5cf0ae47f4c8ff9798ff230e2df242ceff4"
   },
   "kind": "branch",
-  "kind2": "rings",
+  "kind2": "spray",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "lightning"
+      "lightning",
+      "energy",
+      "impact"
     ],
-    "c": []
+    "c": [
+      "arcane"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:52.804Z",
   "passes": 1,
-  "note": "all parts are bolt, ring and spark effect matter",
+  "note": "Forked bolts jump between points, scattering sparks at each contact.",
   "flags": [],
-  "learned": [
-    "chain lightning",
-    "electric chain"
-  ],
   "search": {
     "en": {
       "e": [
@@ -136,5 +136,9 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:29.717Z",
     "src": "27a03e0cc1d0b97a58cecce9c2dcdf411cc7044309ce66ecbaa5f3b4eae77cd0"
-  }
+  },
+  "learned": [
+    "chain lightning",
+    "electric chain"
+  ]
 }

@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ui.lock-sparkle-ring",
+  "src": {
+    "effects/ui/lock-sparkle-ring.ts": "1716759d6604d4313ecf81b2e29898890507b5ce0a73f9d0b8219b00efc0b3ac"
+  },
+  "kind": "rings",
+  "kind2": "glints",
+  "objects": [
+    "lock"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "reward",
+      "light"
+    ],
+    "c": [
+      "celebration"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:51.334Z",
+  "passes": 1,
+  "note": "Two star fronts meet around an expanding ring of dust.",
+  "flags": []
+}

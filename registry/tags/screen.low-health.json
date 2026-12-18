@@ -2,22 +2,26 @@
   "v": 1,
   "id": "screen.low-health",
   "src": {
-    "effects/screen/low-health.ts": "adf827d0706f4a366220feff7a109aca960c1635e4ad5480aea0f317193d158c"
+    "effects/screen/low-health.ts": "8073c94ee4234d0b7e10b1dc8eaea416e1d709215e622d7ffa7cfc0071c9a807"
   },
-  "kind": "rim",
-  "kind2": "wash",
+  "kind": "wash",
+  "kind2": "branch",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "screen"
+      "screen",
+      "status"
     ],
-    "c": []
+    "c": [
+      "debuff",
+      "death"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:52.001Z",
   "passes": 1,
-  "note": "pulsing red screen-edge vignette and veins remain",
+  "note": "A heartbeat pulses through tinted edges and branching corner veins.",
   "flags": [],
   "search": {
     "en": {

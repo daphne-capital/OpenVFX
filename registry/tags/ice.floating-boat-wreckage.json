@@ -5,11 +5,8 @@
     "effects/ice/floating-boat-wreckage.ts": "9926d049a4857d8879192ce4905c0fcc25e074c8a6e62693b516424d2b9b1ab1"
   },
   "kind": "debris",
-  "kind2": "rings",
-  "objects": [
-    "bow",
-    "helm"
-  ],
+  "kind2": "reflect",
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
@@ -22,13 +19,10 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T10:08:08.252Z",
-  "passes": 1,
-  "note": "Floating crystal floes rock and glint among spreading wakes.",
-  "flags": [
-    "moving-matter:bow",
-    "moving-matter:helm"
-  ],
+  "at": "2026-12-18T16:00:52.351Z",
+  "passes": 2,
+  "note": "Broken ship parts bob among drifting ice fragments and ripples.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

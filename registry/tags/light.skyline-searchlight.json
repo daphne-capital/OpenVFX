@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "light.skyline-searchlight",
+  "src": {
+    "effects/light/skyline-searchlight.ts": "1aa92c6177dd88f77e30b5aa5a16cac70d06b0fee364119162558f7b77fc5ab8"
+  },
+  "kind": "trace",
+  "kind2": "lightcast",
+  "objects": [
+    "projector"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "beam",
+      "light"
+    ],
+    "c": [
+      "ui",
+      "tech"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:51.608Z",
+  "passes": 1,
+  "note": "The beam draws luminous rooftop outlines and windows in sequence.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

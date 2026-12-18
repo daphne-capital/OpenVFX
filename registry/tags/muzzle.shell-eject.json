@@ -2,7 +2,7 @@
   "v": 1,
   "id": "muzzle.shell-eject",
   "src": {
-    "effects/muzzle/shell-eject.ts": "ab081a0eba95c25b66c9cc4410ca2f96883203cc3796ef9ce498895886e8faa1"
+    "effects/muzzle/shell-eject.ts": "0c1cbef962bf2d101df55685ae35707b7607cdee487ee68945df37c03fad1ce1"
   },
   "kind": "debris",
   "kind2": "vapour",
@@ -12,15 +12,15 @@
     "y": [
       "muzzle"
     ],
-    "c": []
+    "c": [
+      "smoke",
+      "impact"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:52.124Z",
   "passes": 1,
-  "note": "tumbling casings are the effect; smoke wisp remains",
-  "fixes": [
-    "dropped casings: drawn by sim, effect matter"
-  ],
+  "note": "Simulated brass tumbles and bounces, trailing smoke and kicking up dust.",
   "flags": [],
   "search": {
     "en": {

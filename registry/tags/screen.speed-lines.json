@@ -2,23 +2,26 @@
   "v": 1,
   "id": "screen.speed-lines",
   "src": {
-    "effects/screen/speed-lines.ts": "d218407f0229d5123c49628d2b4f6e884ad81116ef27ef257195747983951c2a"
+    "effects/screen/speed-lines.ts": "594dc4111adc557d01475c33e49c38d5cb71fc129ecd5418f3e41c7a65ec27c8"
   },
-  "kind": "other",
-  "kind2": null,
+  "kind": "trail",
+  "kind2": "wash",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "screen"
+      "screen",
+      "dash",
+      "trail"
     ],
-    "c": []
+    "c": [
+      "vehicle"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:52.208Z",
   "passes": 1,
-  "note": "edge streaks and tint remain; nothing is an object",
-  "kindWords": "radial edge streaks",
+  "note": "Fine and thick streaks rush past the tinted screen edges.",
   "flags": [],
   "search": {
     "en": {

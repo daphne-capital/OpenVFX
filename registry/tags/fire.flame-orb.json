@@ -2,7 +2,7 @@
   "v": 1,
   "id": "fire.flame-orb",
   "src": {
-    "effects/fire/flame-orb.ts": "955971ed5011e8beaebc33f18257358fac5d6d0b18676a3def6027a5f69d7262"
+    "effects/fire/flame-orb.ts": "36e24554730d5986fc9b91b53d24e82521babf508f3e5651227717e3be7bd870"
   },
   "kind": "flame",
   "kind2": "glow",
@@ -11,17 +11,17 @@
   "cats": {
     "y": [
       "fire",
-      "charge",
-      "arcane"
+      "arcane",
+      "charge"
     ],
     "c": [
       "projectile"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T09:34:14.112Z",
+  "at": "2026-12-18T16:00:52.658Z",
   "passes": 1,
-  "note": "Flames and embers rise from a hovering sphere of fire.",
+  "note": "Flames curl around a hovering hot core and shed embers.",
   "flags": [],
   "search": {
     "en": {

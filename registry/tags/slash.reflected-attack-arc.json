@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "slash.reflected-attack-arc",
+  "src": {
+    "effects/slash/reflected-attack-arc.ts": "7082f218484769480ee908592f5a4a5fd4684621fd0eb666a1ff6061b66456cc"
+  },
+  "kind": "trail",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "slash",
+      "impact",
+      "trail"
+    ],
+    "c": [
+      "shield"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.885Z",
+  "passes": 1,
+  "note": "A low cut rebounds from a flexing guard in a sparkling arc.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

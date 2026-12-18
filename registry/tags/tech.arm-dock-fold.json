@@ -1,6 +1,35 @@
 {
   "v": 1,
   "id": "tech.arm-dock-fold",
+  "src": {
+    "effects/tech/arm-dock-fold.ts": "c561dbeea0b02038f2efa91e63c508efb9d05b129a2015c2a72521f0952c95d2"
+  },
+  "kind": "figure",
+  "kind2": null,
+  "objects": [
+    "dock",
+    "lift",
+    "boom",
+    "forearm",
+    "gripper",
+    "bearings",
+    "latch"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:52.977Z",
+  "passes": 1,
+  "note": "Only contact sparks remain; no articulated folding motion survives.",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [

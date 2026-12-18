@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.orange-backlit-cloud",
   "src": {
-    "effects/smoke/orange-backlit-cloud.ts": "5eeaeb33aaf4f68209a5ef421d255a5b2e8435f4c44b4099993b4b6abe592fef"
+    "effects/smoke/orange-backlit-cloud.ts": "ee4ebe72cb55ffdf9fd2f1d504de436da299d32fd7ad8703b258da9e8a4aed02"
   },
   "kind": "vapour",
   "kind2": "rim",
@@ -11,17 +11,17 @@
   "cats": {
     "y": [
       "smoke",
-      "fire"
+      "fire",
+      "light"
     ],
     "c": [
-      "explosion",
-      "light"
+      "explosion"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T09:34:09.880Z",
+  "at": "2026-12-18T16:00:50.400Z",
   "passes": 1,
-  "note": "Backlit soot billows with an orange edge and rising embers.",
+  "note": "Rolling soot catches orange rim light above rising embers.",
   "flags": [],
   "search": {
     "en": {

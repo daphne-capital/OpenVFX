@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "tech.disc-scan",
+  "src": {
+    "effects/tech/disc-scan.ts": "86e83059d041735d2fb88d65cc3df02aa89b63860965ad2507a417445abe0c3f"
+  },
+  "kind": "sweep",
+  "kind2": "orbit",
+  "objects": [
+    "disc",
+    "tracks"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech",
+      "light"
+    ],
+    "c": [
+      "beam"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.051Z",
+  "passes": 1,
+  "note": "The scanning light bar and its reflected wake remain.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

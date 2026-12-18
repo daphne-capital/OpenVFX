@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "light.robot-startup",
+  "src": {
+    "effects/light/robot-startup.ts": "80c77ee3c334a189b193c06192bda2e7db88339a9a9d369918a133c9696670c1"
+  },
+  "kind": "trace",
+  "kind2": "lamprow",
+  "objects": [
+    "chassis"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech",
+      "light",
+      "charge"
+    ],
+    "c": [
+      "spawn"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:51.673Z",
+  "passes": 1,
+  "note": "Circuit traces light progressively from reactor to helmet and eyes.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

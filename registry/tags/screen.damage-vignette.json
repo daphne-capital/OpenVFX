@@ -2,7 +2,7 @@
   "v": 1,
   "id": "screen.damage-vignette",
   "src": {
-    "effects/screen/damage-vignette.ts": "774513d7a090d7255b8c6805ca575e5d3aadc056979a354fea7ad776dd95630e"
+    "effects/screen/damage-vignette.ts": "a266c2cc723ffa47c89229eefdc2b03e4e7220cd438fbf881ec501f956b64225"
   },
   "kind": "wash",
   "kind2": "rim",
@@ -10,14 +10,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "screen"
+      "screen",
+      "impact"
     ],
-    "c": []
+    "c": [
+      "status"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:52.049Z",
   "passes": 1,
-  "note": "edge darkening and veins remain; nothing to switch off",
+  "note": "Dark cracked edges flare with a brief pulse of colour.",
   "flags": [],
   "search": {
     "en": {

@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "ambient.wicker-haze",
+  "src": {
+    "effects/ambient/wicker-haze.ts": "19b22a128029409b838cb2be83f08379816e3da777ae3b9b2d6b532d93e9589c"
+  },
+  "kind": "glow",
+  "kind2": "motes",
+  "objects": [
+    "wicker"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "smoke"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:51.187Z",
+  "passes": 1,
+  "note": "A delayed halo follows the pulsing light beneath drifting dust.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

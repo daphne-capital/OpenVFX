@@ -15,12 +15,14 @@
       "nature",
       "wind"
     ],
-    "c": []
+    "c": [
+      "weather"
+    ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T10:08:05.513Z",
-  "passes": 1,
-  "note": "Veined leaves and loose chaff skitter in the breeze.",
+  "at": "2026-12-18T16:00:53.013Z",
+  "passes": 2,
+  "note": "Veined leaves flutter and drift with loose chaff.",
   "flags": [
     "moving-matter:roots"
   ],

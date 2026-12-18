@@ -2,7 +2,7 @@
   "v": 1,
   "id": "fire.crackling-logs",
   "src": {
-    "effects/fire/crackling-logs.ts": "d749023faf4f650cac1317d806addea17518a52c511a62522eb49807fdbcb4ef"
+    "effects/fire/crackling-logs.ts": "c6bac617fd4f692c1f2dc6cbdbbf4ef204b1108869332fa93f77c6a36234fd0a"
   },
   "kind": "flame",
   "kind2": "spray",
@@ -19,9 +19,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T09:34:10.492Z",
+  "at": "2026-12-18T16:00:52.702Z",
   "passes": 1,
-  "note": "Flickering flames spit showers of sparks among drifting cinders.",
+  "note": "Flames flicker amid rising cinders and intermittent showers of sparks.",
   "flags": [],
   "search": {
     "en": {

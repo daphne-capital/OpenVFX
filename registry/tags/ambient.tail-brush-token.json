@@ -1,6 +1,33 @@
 {
   "v": 1,
   "id": "ambient.tail-brush-token",
+  "src": {
+    "effects/ambient/tail-brush-token.ts": "43d2e5ea9031e8f1605102712683cd0f4b61c605de3edf42987bd2e5b25b9084"
+  },
+  "kind": "figure",
+  "kind2": "jolt",
+  "objects": [
+    "token",
+    "tail"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "impact",
+      "nature"
+    ],
+    "c": [
+      "pickup"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:50.582Z",
+  "passes": 1,
+  "note": "Contact flecks alone cannot show the tail brushing the token.",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [

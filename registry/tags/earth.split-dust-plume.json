@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "earth.split-dust-plume",
+  "src": {
+    "effects/earth/split-dust-plume.ts": "028011db9a4f055919adaa68fd9b2463ec506df1622a5151810ad043fc845fae"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth",
+      "smoke",
+      "impact"
+    ],
+    "c": [
+      "footstep"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.147Z",
+  "passes": 1,
+  "note": "A rising column forks into rolling dust clouds above scattered grains.",
+  "flags": []
+}

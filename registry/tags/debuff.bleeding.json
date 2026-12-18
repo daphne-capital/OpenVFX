@@ -2,28 +2,27 @@
   "v": 1,
   "id": "debuff.bleeding",
   "src": {
-    "effects/debuff/bleeding.ts": "983865ad5ff486799df3aede56611de6c477f6c5a6689cac8defa17488a403f5"
+    "effects/debuff/bleeding.ts": "c1315df24239ef32db8c3a54e87ca6ca99bae6ec61d4b3b11c18f649058546ca"
   },
-  "kind": "drops",
-  "kind2": "spray",
+  "kind": "spray",
+  "kind2": "drops",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "liquid"
+      "debuff",
+      "liquid",
+      "status"
     ],
     "c": [
-      "debuff"
+      "impact"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.534Z",
   "passes": 1,
-  "note": "spurts, drips and splats need no object",
+  "note": "Rhythmic spurts and separate drips land in fading floor splats.",
   "flags": [],
-  "learned": [
-    "gore"
-  ],
   "search": {
     "en": {
       "e": [
@@ -139,5 +138,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:32.916Z",
     "src": "983865ad5ff486799df3aede56611de6c477f6c5a6689cac8defa17488a403f5"
-  }
+  },
+  "learned": [
+    "gore"
+  ]
 }

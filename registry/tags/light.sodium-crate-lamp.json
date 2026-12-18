@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "light.sodium-crate-lamp",
+  "src": {
+    "effects/light/sodium-crate-lamp.ts": "9f53dee90e60daf89d72174e362187b3c3f92777a0ecab8c6cb158d3a21f06b4"
+  },
+  "kind": "lightcast",
+  "kind2": "glow",
+  "objects": [
+    "crates",
+    "shade",
+    "tube"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "beam"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:51.458Z",
+  "passes": 1,
+  "note": "Split: tube is lamp hardware; shaft, pool and dust remain.",
+  "flags": [
+    "split-shape:tube:sodium-crate-lamp#dockLight"
+  ],
   "search": {
     "en": {
       "e": [

@@ -1,6 +1,37 @@
 {
   "v": 1,
   "id": "projectile.sliding-spinning-discs",
+  "src": {
+    "effects/projectile/sliding-spinning-discs.ts": "46885d6f92ff9baeb7c14e69f0c466d9c4c22fcbb18cfe7c16bf80f6bcfaed4a"
+  },
+  "kind": "debris",
+  "kind2": "trail",
+  "objects": [
+    "edge",
+    "face",
+    "stripes",
+    "hub"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "projectile",
+      "trail"
+    ],
+    "c": [
+      "dash"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:49.390Z",
+  "passes": 1,
+  "note": "Paired skid marks remain but no spinning pucks glide forward.",
+  "flags": [
+    "moving-matter:edge",
+    "moving-matter:face",
+    "moving-matter:stripes",
+    "moving-matter:hub"
+  ],
   "search": {
     "en": {
       "e": [

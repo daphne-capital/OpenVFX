@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "light.projected-drawing-fade",
+  "src": {
+    "effects/light/projected-drawing-fade.ts": "948ab3503c95cf8e5997579133cdbd68c97b7eab20c1d97fa7fe8afe2004febf"
+  },
+  "kind": "lightcast",
+  "kind2": "glyph",
+  "objects": [
+    "lens"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "beam",
+      "tech"
+    ],
+    "c": [
+      "ui"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:52.866Z",
+  "passes": 1,
+  "note": "Projected sketch, dashed folds, rays and dust fade together.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

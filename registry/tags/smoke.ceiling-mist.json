@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "smoke.ceiling-mist",
+  "src": {
+    "effects/smoke/ceiling-mist.ts": "9aecfdcd43a8c71ebbe875b9f74dfc030fff2ebb1d8e456e96ddaf48c0da5f9f"
+  },
+  "kind": "fog",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": [
+      "weather"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.333Z",
+  "passes": 1,
+  "note": "A warm overhead haze bank curls into drifting wisps.",
+  "flags": []
+}

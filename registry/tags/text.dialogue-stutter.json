@@ -1,6 +1,25 @@
 {
   "v": 1,
   "id": "text.dialogue-stutter",
+  "src": {
+    "effects/text/dialogue-stutter.ts": "66872483cd52efcc9d944dbc160cefb7e48b21e48c8d70f8fa1b9f51913e4b7b"
+  },
+  "kind": "jolt",
+  "kind2": "hud",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "text",
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:50.129Z",
+  "passes": 1,
+  "note": "Speech bubble, skipping letters and agitation marks stay together.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

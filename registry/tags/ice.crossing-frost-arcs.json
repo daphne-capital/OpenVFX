@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "ice.crossing-frost-arcs",
+  "src": {
+    "effects/ice/crossing-frost-arcs.ts": "28adc188c6cbfb021acaac39d2652e986e8ff943c3de1fca0eb080f96db3528b"
+  },
+  "kind": "trail",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "slash",
+      "impact"
+    ],
+    "c": [
+      "arcane"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:50.992Z",
+  "passes": 1,
+  "note": "Crossing serrated ice arcs open a crystal and scatter chips.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

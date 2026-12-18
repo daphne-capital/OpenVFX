@@ -2,7 +2,7 @@
   "v": 1,
   "id": "footstep.dust",
   "src": {
-    "effects/footstep/dust.ts": "12db6dbbe3a51b17e0dbbc26e82940d8c1b41ffa021cd2499d75afce05d9c8a4"
+    "effects/footstep/dust.ts": "e92a4de3dc2ba50547cd39ea5cb7fd5338e91a3470c4dec94ae00bf55d6288c9"
   },
   "kind": "vapour",
   "kind2": "spray",
@@ -10,14 +10,18 @@
   "bare": "y",
   "cats": {
     "y": [
-      "footstep"
+      "footstep",
+      "earth"
     ],
-    "c": []
+    "c": [
+      "smoke",
+      "dash"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.432Z",
   "passes": 1,
-  "note": "dust puff and specks remain",
+  "note": "A heel scuff kicks back curling dust, specks and wisps.",
   "flags": [],
   "search": {
     "en": {

@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "trail.split-spin-smear",
+  "src": {
+    "effects/trail/split-spin-smear.ts": "2c32afffbc396daa7798d8bc30307da0a471c0c15fbe98c8dcb6a3f7bc239d2e"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail",
+      "slash"
+    ],
+    "c": [
+      "wind"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:49.872Z",
+  "passes": 1,
+  "note": "A spinning smear tears into separate sweeping crescent trails.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

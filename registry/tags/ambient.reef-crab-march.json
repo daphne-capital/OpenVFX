@@ -15,16 +15,15 @@
   "cats": {
     "y": [
       "nature",
-      "water"
-    ],
-    "c": [
+      "water",
       "light"
-    ]
+    ],
+    "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T10:21:07.453Z",
-  "passes": 1,
-  "note": "Split: lanterns appear to be moving crab highlights, not bodies.",
+  "at": "2026-12-18T16:00:52.495Z",
+  "passes": 2,
+  "note": "Split: crabs are figures; only marching bioluminescent points remain.",
   "flags": [
     "moving-matter:coral"
   ],

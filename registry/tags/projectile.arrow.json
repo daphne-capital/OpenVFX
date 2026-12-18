@@ -2,10 +2,10 @@
   "v": 1,
   "id": "projectile.arrow",
   "src": {
-    "effects/projectile/arrow.ts": "bbeaeea07cf1f0741cf6d68dae864ae73aea30b7f551f5a71c0f04c5f16bebe7"
+    "effects/projectile/arrow.ts": "498fa85c9992c93e3b64ea8b149e01b9e47d9daf2497b21dbe289bc1afd6b897"
   },
   "kind": "trail",
-  "kind2": "spray",
+  "kind2": null,
   "objects": [
     "arrow"
   ],
@@ -19,10 +19,10 @@
       "impact"
     ]
   },
-  "by": "text:gemini-2.5-flash",
-  "at": "2026-12-16T21:36:29.184Z",
-  "passes": 2,
-  "note": "release puff, air trail, arrival puff",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:51.988Z",
+  "passes": 1,
+  "note": "Release flecks and an impact puff bracket the curved slipstream.",
   "flags": [
     "moving-matter:arrow"
   ],

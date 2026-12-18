@@ -2,22 +2,26 @@
   "v": 1,
   "id": "text.game-over",
   "src": {
-    "effects/text/game-over.ts": "ee57d03003cb48acf4d4cb856de89f91ee52632c3c625f7ead9d1b5f23dd719e"
+    "effects/text/game-over.ts": "57e18d7100d276656212fab1b0a79945425ece5c73e4a4465700456ed8351ffa"
   },
-  "kind": "debris",
+  "kind": "glyph",
   "kind2": "wash",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "text"
+      "text",
+      "death",
+      "ui"
     ],
-    "c": []
+    "c": [
+      "screen"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:50.644Z",
   "passes": 1,
-  "note": "falling letters, dim and sag remain",
+  "note": "Letters bounce over a dimmed backdrop, throwing dust and shards.",
   "flags": [],
   "search": {
     "en": {

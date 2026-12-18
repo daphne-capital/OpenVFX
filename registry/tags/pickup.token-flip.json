@@ -1,6 +1,32 @@
 {
   "v": 1,
   "id": "pickup.token-flip",
+  "src": {
+    "effects/pickup/token-flip.ts": "47f5bda4114da22804745ac16231b7f8bb5758a71435d7a5dd6a9a6d690ff83a"
+  },
+  "kind": "trail",
+  "kind2": "glints",
+  "objects": [
+    "tokens"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "reward",
+      "pickup",
+      "trail"
+    ],
+    "c": [
+      "celebration"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:50.101Z",
+  "passes": 1,
+  "note": "Twin light streaks fan out and end in glints.",
+  "flags": [
+    "moving-matter:tokens"
+  ],
   "search": {
     "en": {
       "e": [

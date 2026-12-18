@@ -1,6 +1,34 @@
 {
   "v": 1,
   "id": "earth.gargoyle-wing-shift",
+  "src": {
+    "effects/earth/gargoyle-wing-shift.ts": "6e7eae152b5261081f51c306cc9b2db856a8f14ddb56e686ce5b1f9b901b11b1"
+  },
+  "kind": "figure",
+  "kind2": null,
+  "objects": [
+    "wings",
+    "ledge",
+    "guardian"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": [
+      "summon",
+      "spawn"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.488Z",
+  "passes": 1,
+  "note": "Only loose stone chips remain; the wing motion is gone.",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [

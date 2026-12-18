@@ -2,22 +2,25 @@
   "v": 1,
   "id": "transition.wipe",
   "src": {
-    "effects/transition/wipe.ts": "e89f15c8b52866456e32db3d0f00ceb2029609bfe9ec1dac409d3f9e76d35f5f"
+    "effects/transition/wipe.ts": "65915f93ef9b94f62721b11568b7a2267989a8c69945932e00d7fa057bed7ac7"
   },
   "kind": "transition",
-  "kind2": null,
+  "kind2": "sweep",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "transition"
+      "transition",
+      "screen"
     ],
-    "c": []
+    "c": [
+      "light"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:50.687Z",
   "passes": 1,
-  "note": "cover, leading band and edge remain",
+  "note": "A bright leading band sweeps the cover across the screen.",
   "flags": [],
   "search": {
     "en": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "projectile.tracer",
   "src": {
-    "effects/projectile/tracer.ts": "c923c7ecc22fda39e715c4b1d7e87c4268f5f5678b8c1999cfc891e7ed630e28"
+    "effects/projectile/tracer.ts": "e894ecefd3d644cdb24357dcecf02a5d412f4e23bd107393bda7ab461fa9428f"
   },
   "kind": "trail",
   "kind2": null,
@@ -10,14 +10,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "projectile"
+      "projectile",
+      "trail"
     ],
-    "c": []
+    "c": [
+      "beam"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:52.009Z",
   "passes": 1,
-  "note": "streak and head need no object; all effect",
+  "note": "A hot streak races ahead of a fading hairline wake.",
   "flags": [],
   "search": {
     "en": {

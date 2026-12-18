@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "impact.hand-catch-spark-ring",
+  "src": {
+    "effects/impact/hand-catch-spark-ring.ts": "528c337979a8736aa3a32a432c9de7dfb1620ab4d7731069ec33d61696f51de2"
+  },
+  "kind": "rings",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact",
+      "light"
+    ],
+    "c": [
+      "pickup"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:51.555Z",
+  "passes": 1,
+  "note": "Opposing crescents pinch inward amid radial glints and flying sparks.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

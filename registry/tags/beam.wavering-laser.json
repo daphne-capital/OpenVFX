@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "beam.wavering-laser",
+  "src": {
+    "effects/beam/wavering-laser.ts": "809adf1ff6d4f0265c015a12410460f9ea04f782e3c5332959db99577b33d2bf"
+  },
+  "kind": "lightcast",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "beam",
+      "energy",
+      "light"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.079Z",
+  "passes": 1,
+  "note": "A bending laser retains its filament, split fringes and bright foci.",
+  "flags": []
+}

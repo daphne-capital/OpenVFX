@@ -1,6 +1,26 @@
 {
   "v": 1,
   "id": "screen.grey-tv-static-clearing",
+  "src": {
+    "effects/screen/grey-tv-static-clearing.ts": "c8082204d6ee4cf2a0ac5ca23941307bb200e126caa56afd600588062107b845"
+  },
+  "kind": "transition",
+  "kind2": "sweep",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen",
+      "transition",
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.032Z",
+  "passes": 1,
+  "note": "A clear band opens through fullscreen static and scanlines.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

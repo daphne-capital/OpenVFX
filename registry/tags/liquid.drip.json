@@ -2,24 +2,25 @@
   "v": 1,
   "id": "liquid.drip",
   "src": {
-    "effects/liquid/drip.ts": "ed1b78405c599865948eec20473e25c25e0b025c79d8a845c7b11c6ef18bbd77"
+    "effects/liquid/drip.ts": "2a060e01f8da9023640ec1b717109d60c82b3d98375f0c2e1d2ead3714258db3"
   },
   "kind": "drops",
-  "kind2": null,
-  "objects": [
-    "pendant"
-  ],
+  "kind2": "rings",
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "liquid"
+      "liquid",
+      "water"
     ],
-    "c": []
+    "c": [
+      "poison"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:52.198Z",
   "passes": 1,
-  "note": "drops, splash crowns and ripples remain without the pendant",
+  "note": "Drops stretch, detach and land with crown splashes and ripples.",
   "flags": [],
   "search": {
     "en": {

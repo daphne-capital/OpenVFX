@@ -2,7 +2,7 @@
   "v": 1,
   "id": "dash.dodge-roll",
   "src": {
-    "effects/dash/dodge-roll.ts": "236e5b00af31dd4352d286bffc85c17485baf8ef72556cec1af35a4afb505ba2"
+    "effects/dash/dodge-roll.ts": "61aab82e29c018aa96913bb4a6939be51174313f10b6f316ce31356426d1c6fe"
   },
   "kind": "trail",
   "kind2": "vapour",
@@ -10,14 +10,18 @@
   "bare": "y",
   "cats": {
     "y": [
-      "dash"
+      "dash",
+      "trail"
     ],
-    "c": []
+    "c": [
+      "earth",
+      "footstep"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.347Z",
   "passes": 1,
-  "note": "scuff, dust and curl remain; no body is drawn",
+  "note": "Looping ribbons, dust puffs and bouncing pebbles mark the roll.",
   "flags": [],
   "search": {
     "en": {

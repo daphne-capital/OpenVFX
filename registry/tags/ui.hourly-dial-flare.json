@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ui.hourly-dial-flare",
+  "src": {
+    "effects/ui/hourly-dial-flare.ts": "d4f0c179869bb28db8668cfc053d84166beee73232a002b757bdaebb862cf244"
+  },
+  "kind": "hud",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "light"
+    ],
+    "c": [
+      "status"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.747Z",
+  "passes": 1,
+  "note": "Clock hands advance as each struck index flares and echoes outward.",
+  "flags": []
+}

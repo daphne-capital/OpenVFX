@@ -2,22 +2,25 @@
   "v": 1,
   "id": "liquid.slime-splat",
   "src": {
-    "effects/liquid/slime-splat.ts": "52f3798491489e3480fa2d17d56e4999dc4ef656caf4f7258886e817e1929672"
+    "effects/liquid/slime-splat.ts": "f7544a5b0d25f602d4de9230c47bdf8cecf76ea955dc24a6772a6f7b71b7c08c"
   },
-  "kind": "liquid",
-  "kind2": null,
+  "kind": "deform",
+  "kind2": "spray",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "liquid"
+      "liquid",
+      "impact"
     ],
-    "c": []
+    "c": [
+      "poison"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:51.958Z",
   "passes": 1,
-  "note": "goo splat, strings and bubble remain; nothing is an object",
+  "note": "Goo flattens, rebounds, throws sticky strings and blows a bubble.",
   "flags": [],
   "search": {
     "en": {

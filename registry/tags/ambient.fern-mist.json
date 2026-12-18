@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.fern-mist",
+  "src": {
+    "effects/ambient/fern-mist.ts": "19f5a4b25ba51e72cbbf1550525e8d2eaf7337b15e73e039f3456a83cb71bcac"
+  },
+  "kind": "fog",
+  "kind2": "motes",
+  "objects": [
+    "ferns"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "weather"
+    ],
+    "c": [
+      "smoke"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.157Z",
+  "passes": 1,
+  "note": "Warm haze lifts in wisps around drifting pollen.",
+  "flags": []
+}

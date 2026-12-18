@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "destruction.tether-rift",
+  "src": {
+    "effects/destruction/tether-rift.ts": "fa4e7839a7fbe900f7be7d1b8c7ae674dc7f201cde292696447041bd85ca02ee"
+  },
+  "kind": "branch",
+  "kind2": "cord",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "destruction",
+      "earth"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:50.474Z",
+  "passes": 1,
+  "note": "The tightening cable pulls a forked fissure open, scattering chips.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

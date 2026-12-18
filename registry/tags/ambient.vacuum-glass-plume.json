@@ -1,6 +1,32 @@
 {
   "v": 1,
   "id": "ambient.vacuum-glass-plume",
+  "src": {
+    "effects/ambient/vacuum-glass-plume.ts": "8819017d1dcd9f209d9eb8d8f71c96cb6033df7c426ee14520295e83466d8c60"
+  },
+  "kind": "jolt",
+  "kind2": "strips",
+  "objects": [
+    "seal",
+    "feather",
+    "quill",
+    "glass"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "nature",
+      "tech"
+    ],
+    "c": [
+      "wind"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:52.423Z",
+  "passes": 1,
+  "note": "All motion belongs to the feather and its glass enclosure.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

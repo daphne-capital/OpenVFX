@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "wind.weathervane-turn",
+  "src": {
+    "effects/wind/weathervane-turn.ts": "1eb91d8c9e495c3d92d6b562e455e11cf6fb4593197b5e6b0da3c98953c8be2b"
+  },
+  "kind": "jolt",
+  "kind2": "trail",
+  "objects": [
+    "compass",
+    "mast",
+    "shaft",
+    "point",
+    "tail"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "wind",
+      "weather"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.240Z",
+  "passes": 1,
+  "note": "Gust streaks and central discs remain without the swivelling arrow.",
+  "flags": []
+}

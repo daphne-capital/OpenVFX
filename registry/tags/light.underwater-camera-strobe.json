@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.underwater-camera-strobe",
+  "src": {
+    "effects/light/underwater-camera-strobe.ts": "1d61872d71c6c02db9cdfb725a40f92fb484f614d1bb5124ae34a839b9e7ac1a"
+  },
+  "kind": "lightcast",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "water"
+    ],
+    "c": [
+      "beam"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:50.931Z",
+  "passes": 1,
+  "note": "Two flashes illuminate suspended silt and bubbles without a camera body.",
+  "flags": []
+}

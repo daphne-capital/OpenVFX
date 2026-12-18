@@ -4,32 +4,29 @@
   "src": {
     "effects/ice/drifting-figures.ts": "b95f50610d0b50597a466c4aee13a90b5d11fc89e553bc477ec32c10f3386c6e"
   },
-  "kind": "flock",
-  "kind2": "fog",
+  "kind": "fog",
+  "kind2": "flock",
   "objects": [
     "ice",
     "reflections",
     "figures"
   ],
-  "bare": "n",
+  "bare": "y",
   "cats": {
     "y": [
       "ice",
-      "arcane"
+      "smoke"
     ],
     "c": [
-      "death",
-      "summon"
+      "arcane",
+      "shadow"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T10:08:08.375Z",
-  "passes": 1,
-  "note": "Only drifting mist remains; the spectral procession is gone.",
-  "flags": [
-    "moving-matter:reflections",
-    "moving-matter:figures"
-  ],
+  "at": "2026-12-18T16:00:52.333Z",
+  "passes": 2,
+  "note": "Low drifting mist remains without the ice shelf and mirrored figures.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

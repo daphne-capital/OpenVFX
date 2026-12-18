@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "light.prism-rod-wave",
+  "src": {
+    "effects/light/prism-rod-wave.ts": "f6ab1d3b02e21b12757bb6cc8eea06a48919946206959cf63fa27f50a431d3e3"
+  },
+  "kind": "wave",
+  "kind2": "glints",
+  "objects": [
+    "rods"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "arcane"
+    ],
+    "c": [
+      "energy"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:52.400Z",
+  "passes": 1,
+  "note": "Split: rods are physical; spectrum and glints travel across them.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

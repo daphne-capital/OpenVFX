@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "impact.carpet-fibers",
+  "src": {
+    "effects/impact/carpet-fibers.ts": "3cd24bfa0f508bc5f0d757a5d838642d3fce5d56600e09b2e0e419f77faf47ea"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [
+    "pile"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact",
+      "footstep"
+    ],
+    "c": [
+      "destruction"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:49.274Z",
+  "passes": 1,
+  "note": "Cut threads splay and lint scatters without the sewn rug loops.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

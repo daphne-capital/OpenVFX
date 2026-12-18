@@ -2,22 +2,26 @@
   "v": 1,
   "id": "lightning.ball",
   "src": {
-    "effects/lightning/ball.ts": "c57ff4b0f104e23d95c921e5aa956a523d1738c5dfd63a6d879c023f4e8440be"
+    "effects/lightning/ball.ts": "39d1aa89a9999befd4fa6f918fa2ad44ddcc61ce72e7f0008ca86ead07c79e4f"
   },
   "kind": "branch",
-  "kind2": "glow",
+  "kind2": "orbit",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "lightning"
+      "lightning",
+      "projectile",
+      "energy"
     ],
-    "c": []
+    "c": [
+      "charge"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:52.677Z",
   "passes": 1,
-  "note": "arcing tendrils and sparks remain; no object",
+  "note": "Arcs crawl over a plasma sphere surrounded by orbiting sparks.",
   "flags": [],
   "search": {
     "en": {

@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "smoke.ember-face",
+  "src": {
+    "effects/smoke/ember-face.ts": "48fd7e0aa3910134ff453363464907c66e2ef42a8d423d5e879d2fd66d97dc01"
+  },
+  "kind": "vapour",
+  "kind2": "vortex",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke",
+      "death",
+      "fire"
+    ],
+    "c": [
+      "arcane"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:50.549Z",
+  "passes": 1,
+  "note": "Smoke forms an ephemeral grin that erodes into swirling embers.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

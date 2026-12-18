@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "impact.plate-tower-wobble",
+  "src": {
+    "effects/impact/plate-tower-wobble.ts": "ce885421469e8c4bbaf111775385c26678f7adf05dc3f3ff45d333bdb1014e3b"
+  },
+  "kind": "jolt",
+  "kind2": null,
+  "objects": [
+    "plates"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "ui"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:52.724Z",
+  "passes": 1,
+  "note": "Paired rattle marks and glints convey wobble around host dishes.",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": []
+}

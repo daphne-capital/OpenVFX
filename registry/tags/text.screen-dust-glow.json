@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "text.screen-dust-glow",
+  "src": {
+    "effects/text/screen-dust-glow.ts": "a500f713e37fc605cf3eb00182c34a8f01cf2711d8ab153460ce1015c4efbd0c"
+  },
+  "kind": "glyph",
+  "kind2": "sweep",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "text",
+      "light",
+      "screen"
+    ],
+    "c": [
+      "ui"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.676Z",
+  "passes": 1,
+  "note": "Reflected letter light sweeps across dust and picks out bright facets.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

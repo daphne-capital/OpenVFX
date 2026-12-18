@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.light-ribbon",
   "src": {
-    "effects/trail/light-ribbon.ts": "d64131539353a77ba2f5ab3414b9f1d0771aefbe9467ba6136ac23a2d7ef8232"
+    "effects/trail/light-ribbon.ts": "1acbbc59f0780b12b6d3b6d5329fed9633f64fbcb6b96c9cf7bff2f856f7d102"
   },
   "kind": "trail",
   "kind2": null,
@@ -10,14 +10,18 @@
   "bare": "y",
   "cats": {
     "y": [
-      "trail"
+      "trail",
+      "light"
     ],
-    "c": []
+    "c": [
+      "dash",
+      "projectile"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:50.737Z",
   "passes": 1,
-  "note": "glowing ribbon is all effect matter",
+  "note": "A bright head trails a tapered luminous ribbon and loose wisps.",
   "flags": [],
   "search": {
     "en": {

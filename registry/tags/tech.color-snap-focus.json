@@ -1,6 +1,32 @@
 {
   "v": 1,
   "id": "tech.color-snap-focus",
+  "src": {
+    "effects/tech/color-snap-focus.ts": "0de5a994ef3db85b93baa55903af4a417dc1f3595bb50070f77038c67d8aa563"
+  },
+  "kind": "echo",
+  "kind2": "shimmer",
+  "objects": [
+    "leftPrint",
+    "rightPrint",
+    "picture"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen",
+      "tech"
+    ],
+    "c": [
+      "ui",
+      "transition"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:51.166Z",
+  "passes": 1,
+  "note": "Scene color channels snap into alignment inside focus corners without prints.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

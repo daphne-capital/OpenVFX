@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "light.winking-starlight-row",
+  "src": {
+    "effects/light/winking-starlight-row.ts": "97b8bf673d719bb535a2a291dcf5b71ce2838afea9750c75db404a287d5e9633"
+  },
+  "kind": "glints",
+  "kind2": "lamprow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "cosmic",
+      "reward"
+    ],
+    "c": [
+      "ui",
+      "celebration"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:52.630Z",
+  "passes": 1,
+  "note": "Fixed stars wink in sequence with tapered rays and glints.",
+  "flags": []
+}

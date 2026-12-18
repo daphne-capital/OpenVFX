@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "light.amber-leg-flicker",
+  "src": {
+    "effects/light/amber-leg-flicker.ts": "688c0d1baf492d683d87affc1324d70614a8759191e9bd3e4b76886bd3d0dc2c"
+  },
+  "kind": "rim",
+  "kind2": "pathpulse",
+  "objects": [
+    "leg"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "status"
+    ],
+    "c": [
+      "impact",
+      "debuff"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.894Z",
+  "passes": 1,
+  "note": "A hot band travels down the flickering outline, scattering sparks.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "buff.tightening-weapon-band",
+  "src": {
+    "effects/buff/tightening-weapon-band.ts": "563b44810b5ba680f167960d13419827dc8a486750d9ebc2d591d7e364f51b7d"
+  },
+  "kind": "rings",
+  "kind2": "orbit",
+  "objects": [
+    "weapon"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "buff",
+      "arcane"
+    ],
+    "c": [
+      "charge",
+      "energy"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:50.211Z",
+  "passes": 1,
+  "note": "Orbiting glints sink into a tightening luminous band that sparks.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

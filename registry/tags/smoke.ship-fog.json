@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.ship-fog",
   "src": {
-    "effects/smoke/ship-fog.ts": "15972c3b9075fd56aab735b7cf5f3d15b9fd157f7812b09952aeb9e4c7ad5486"
+    "effects/smoke/ship-fog.ts": "9a5a86f85caf5ea33823514793e8b91bc779a830f234df51b5ba4563985d0029"
   },
   "kind": "fog",
   "kind2": null,
@@ -13,17 +13,17 @@
   "cats": {
     "y": [
       "smoke",
-      "water"
+      "water",
+      "vehicle"
     ],
     "c": [
-      "ambient",
-      "vehicle"
+      "weather"
     ]
   },
-  "by": "text:text-gemini-4-hydrogen-low",
-  "at": "2026-12-17T12:02:16.374Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:50.329Z",
   "passes": 1,
-  "note": "seaFog, beacon, wake and mist remain without the ship",
+  "note": "Banks of mist part around a beacon glow and moving wake.",
   "flags": [],
   "search": {
     "en": {

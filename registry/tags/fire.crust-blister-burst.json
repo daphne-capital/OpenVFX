@@ -2,7 +2,7 @@
   "v": 1,
   "id": "fire.crust-blister-burst",
   "src": {
-    "effects/fire/crust-blister-burst.ts": "114b7546472112e378414853de9130b6b6db71d426b9b44f8d3197153d2c6891"
+    "effects/fire/crust-blister-burst.ts": "6eb66d88913fc5e230520780086ec4626f916a75638604a72a5223d5e4b36841"
   },
   "kind": "deform",
   "kind2": "spray",
@@ -15,13 +15,14 @@
       "earth"
     ],
     "c": [
-      "destruction"
+      "destruction",
+      "smoke"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:56:20.456Z",
+  "at": "2026-12-18T16:00:52.769Z",
   "passes": 1,
-  "note": "Molten crust swells and splits, ejecting fragments and glowing spatter.",
+  "note": "A swollen crust bursts into flame, smoke, flakes and spatter.",
   "flags": [],
   "search": {
     "en": {

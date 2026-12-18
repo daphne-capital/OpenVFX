@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "shield.triangle-spines",
+  "src": {
+    "effects/shield/triangle-spines.ts": "8883ac46d032e5e2628721220a193b236987d872ae59f9326fdb6a46a75d8f4f"
+  },
+  "kind": "growth",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shield"
+    ],
+    "c": [
+      "buff",
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:50.252Z",
+  "passes": 1,
+  "note": "Three spines grow from the triangular shield as sparks scatter.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

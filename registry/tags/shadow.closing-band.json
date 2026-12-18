@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "shadow.closing-band",
+  "src": {
+    "effects/shadow/closing-band.ts": "f25b430943f1d5acd4265b6ba997e33060376bcd9da0afc1d0d95524a86f5978"
+  },
+  "kind": "shadow",
+  "kind2": "rim",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "slash"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:51.654Z",
+  "passes": 1,
+  "note": "A dark slit widens and snaps shut between glinting edges.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

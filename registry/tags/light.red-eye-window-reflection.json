@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "light.red-eye-window-reflection",
+  "src": {
+    "effects/light/red-eye-window-reflection.ts": "9c8b886962f51e0340e82265b4d3b595ce60ece1db703e72a1cb7759f966fa4a"
+  },
+  "kind": "glow",
+  "kind2": "sweep",
+  "objects": [
+    "window"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "shadow"
+    ],
+    "c": [
+      "arcane"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.870Z",
+  "passes": 1,
+  "note": "Reflected eyes glance sideways and blink away beneath shifting glare.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

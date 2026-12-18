@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "aura.sparking-dust-outline",
+  "src": {
+    "effects/aura/sparking-dust-outline.ts": "8b0b15a517bc28184a322a53d2c66c3348d3f4a6a302182d251f0faa3e1f0769"
+  },
+  "kind": "rim",
+  "kind2": "pathpulse",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "aura",
+      "charge",
+      "light"
+    ],
+    "c": [
+      "buff"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:51.487Z",
+  "passes": 1,
+  "note": "Light beads climb the sparkling outline as dust scatters.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

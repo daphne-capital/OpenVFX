@@ -2,26 +2,27 @@
   "v": 1,
   "id": "destruction.debris-rain",
   "src": {
-    "effects/destruction/debris-rain.ts": "a9aa0cc4bd9466e198210c39ba3d540563508d9f4791f34031a2676d314c41c5"
+    "effects/destruction/debris-rain.ts": "9bedd266a137c9fb30143ab745503ddd9bd7ae9da789bf7e6a8efe06afa1f203"
   },
   "kind": "debris",
-  "kind2": null,
+  "kind2": "vapour",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "destruction"
+      "destruction",
+      "earth"
     ],
-    "c": []
+    "c": [
+      "impact",
+      "smoke"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.620Z",
   "passes": 1,
-  "note": "falling debris and dust; no object parts",
+  "note": "Chunks and splinters fall through grit and haze, raising dust puffs.",
   "flags": [],
-  "learned": [
-    "flying debris"
-  ],
   "search": {
     "en": {
       "e": [
@@ -127,5 +128,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:29.698Z",
     "src": "a9aa0cc4bd9466e198210c39ba3d540563508d9f4791f34031a2676d314c41c5"
-  }
+  },
+  "learned": [
+    "flying debris"
+  ]
 }

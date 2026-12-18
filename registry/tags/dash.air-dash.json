@@ -2,22 +2,26 @@
   "v": 1,
   "id": "dash.air-dash",
   "src": {
-    "effects/dash/air-dash.ts": "e9e3555caa124891b089a3af4e871415c160c988ae7602e52ad2f7bedc5e5d6e"
+    "effects/dash/air-dash.ts": "c040690bf69ea0243d8247e8cf8b70d7224d4cffb60cc5fdb570357eaf879533"
   },
-  "kind": "trail",
-  "kind2": "rings",
+  "kind": "rings",
+  "kind2": "trail",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "dash"
+      "dash",
+      "wind",
+      "trail"
     ],
-    "c": []
+    "c": [
+      "jump"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.449Z",
   "passes": 1,
-  "note": "shock collar, streaks and motes remain; no object",
+  "note": "Twin shock collars expand across forward streaks and flying motes.",
   "flags": [],
   "search": {
     "en": {

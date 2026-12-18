@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.pied-flock",
+  "src": {
+    "effects/ambient/pied-flock.ts": "159a47b27b3ae09db7f2c29d791b64d8e7f78f195643a8c8794518adcc4f75a2"
+  },
+  "kind": "flock",
+  "kind2": "shadow",
+  "objects": [
+    "sky"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "shadow"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:52.740Z",
+  "passes": 1,
+  "note": "The banking flock flashes white wing panels without the cloud backdrop.",
+  "flags": []
+}

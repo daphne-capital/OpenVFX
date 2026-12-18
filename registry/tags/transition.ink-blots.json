@@ -2,22 +2,25 @@
   "v": 1,
   "id": "transition.ink-blots",
   "src": {
-    "effects/transition/ink-blots.ts": "c8cb78c81a99dc7963b023e419788551c6f123953a4adecec18d5639e844c02a"
+    "effects/transition/ink-blots.ts": "ec33d060d3b6a16ec4cfde4ab6ae8fdf35d8d1fac4742045f287ab4623fff29d"
   },
   "kind": "transition",
-  "kind2": null,
+  "kind2": "creep",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "transition"
+      "transition",
+      "screen"
     ],
-    "c": []
+    "c": [
+      "liquid"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:49.492Z",
   "passes": 1,
-  "note": "ink blots and bleed remain",
+  "note": "Spreading ink, ragged bleed and splatter cover then uncover the frame.",
   "flags": [],
   "search": {
     "en": {

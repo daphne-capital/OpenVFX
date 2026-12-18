@@ -2,23 +2,25 @@
   "v": 1,
   "id": "fire.ignite",
   "src": {
-    "effects/fire/ignite.ts": "33f603d6f4eda2b8cfa6b71fe3213c2d6f3a003fb86038b937d1f63c255a04a3"
+    "effects/fire/ignite.ts": "a29e10adbf86e7e66a5dcddaee7d397a0695beb8230e3ef439d324bdacb7faad"
   },
-  "kind": "other",
-  "kind2": null,
+  "kind": "flame",
+  "kind2": "rings",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
       "fire"
     ],
-    "c": []
+    "c": [
+      "debuff",
+      "aura"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:52.788Z",
   "passes": 1,
-  "note": "no objects; the flame burst is the effect",
-  "kindWords": "flame burst",
+  "note": "Flames wrap upward with a hot ring, embers and curling wisps.",
   "flags": [],
   "search": {
     "en": {

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "light.mirror-orbs",
+  "src": {
+    "effects/light/mirror-orbs.ts": "c26188bab0a170f1066ab44e8701f3ee6ffca386d6a89c0d6462eb513534335b"
+  },
+  "kind": "orbit",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "trail"
+    ],
+    "c": [
+      "aura",
+      "arcane"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:51.239Z",
+  "passes": 1,
+  "note": "Twin luminous orbs trace mirrored curves with trailing threads and flecks.",
+  "flags": []
+}

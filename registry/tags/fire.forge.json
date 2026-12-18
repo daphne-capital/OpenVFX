@@ -2,10 +2,10 @@
   "v": 1,
   "id": "fire.forge",
   "src": {
-    "effects/fire/forge.ts": "688afbfd1cb3735cacba098e17771f2370631ee344ea0baed661478d101630ab"
+    "effects/fire/forge.ts": "72f10744041ca464a9e212233ed28063812dcff110b8778a9ee6bed7d4bb282f"
   },
   "kind": "spray",
-  "kind2": null,
+  "kind2": "glow",
   "objects": [
     "hammer",
     "bar"
@@ -17,14 +17,16 @@
       "impact"
     ],
     "c": [
-      "energy"
+      "light"
     ]
   },
-  "by": "migrate:look:gpt-6.3-astra",
-  "at": "2026-12-16T21:36:16.540Z",
-  "passes": 2,
-  "note": "heat pool, strike flash, fan of sparks, embers and light remain",
-  "flags": [],
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:52.667Z",
+  "passes": 1,
+  "note": "Repeated flashes throw fans of sparks above a pulsing heat glow.",
+  "flags": [
+    "moving-matter:hammer"
+  ],
   "search": {
     "en": {
       "e": [

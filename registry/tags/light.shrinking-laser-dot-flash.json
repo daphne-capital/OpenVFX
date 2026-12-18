@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "light.shrinking-laser-dot-flash",
+  "src": {
+    "effects/light/shrinking-laser-dot-flash.ts": "362694825539ece054ada0db72e9e65c98066b1c66a807e3065cf71c0ac4a8b3"
+  },
+  "kind": "glow",
+  "kind2": "glints",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "tech"
+    ],
+    "c": [
+      "beam",
+      "ui"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:51.803Z",
+  "passes": 1,
+  "note": "A sharp glint and halo tighten to a fading pinpoint.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

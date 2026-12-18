@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.snow",
   "src": {
-    "effects/weather/snow.ts": "c5055e41c4b61a591cb618205de3b2b085e515b47bbe74ed4f38b3baf265f40c"
+    "effects/weather/snow.ts": "b28651711dda7ebbe7fe9024f0506d4e1d4c11a86be2b7d30d6009452179728a"
   },
   "kind": "motes",
   "kind2": null,
@@ -10,19 +10,18 @@
   "bare": "y",
   "cats": {
     "y": [
-      "weather"
+      "weather",
+      "ice"
     ],
-    "c": []
+    "c": [
+      "nature"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:49.650Z",
   "passes": 1,
-  "note": "snowfall remains; no object drawn",
+  "note": "Layered flakes sway, fall and fade near the floor.",
   "flags": [],
-  "learned": [
-    "snow",
-    "layered snow falling past window"
-  ],
   "search": {
     "en": {
       "e": [
@@ -135,5 +134,9 @@
     "by": "look:gemini-3.1-pro",
     "at": "2026-12-16T21:38:31.220Z",
     "src": "c5055e41c4b61a591cb618205de3b2b085e515b47bbe74ed4f38b3baf265f40c"
-  }
+  },
+  "learned": [
+    "snow",
+    "layered snow falling past window"
+  ]
 }

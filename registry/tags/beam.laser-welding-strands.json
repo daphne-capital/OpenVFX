@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "beam.laser-welding-strands",
+  "src": {
+    "effects/beam/laser-welding-strands.ts": "19b5f09a6fd07f58b557b5944455d57386407cc5b29926f50035be8faac9fa05"
+  },
+  "kind": "pathpulse",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "beam",
+      "tech",
+      "energy"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.967Z",
+  "passes": 1,
+  "note": "Converging lasers drive a sparking molten pool up the cooling seam.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

@@ -2,26 +2,26 @@
   "v": 1,
   "id": "earth.quake",
   "src": {
-    "effects/earth/quake.ts": "d273e5bf6895becbed46194e0b9af4bb1c7607519abd87dc0527edf8c0c26c5a"
+    "effects/earth/quake.ts": "3c3429986ebfd40ed5206f253cfa6c024dda312d6f1310b408928a1ce9b00be5"
   },
-  "kind": "jolt",
-  "kind2": "branch",
+  "kind": "branch",
+  "kind2": "rings",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "earth"
+      "earth",
+      "destruction",
+      "impact"
     ],
-    "c": []
+    "c": [
+      "nature"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.381Z",
   "passes": 1,
-  "note": "tremor, cracks and dust remain without the slabs",
-  "fixes": [
-    "dropped slabs: drawn by sprites, effect matter",
-    "dropped pebbles: drawn by sim, effect matter"
-  ],
+  "note": "Pulsing fissures radiate seismic ripples amid hopping rubble and dust.",
   "flags": [],
   "search": {
     "en": {

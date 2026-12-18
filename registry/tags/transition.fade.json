@@ -2,7 +2,7 @@
   "v": 1,
   "id": "transition.fade",
   "src": {
-    "effects/transition/fade.ts": "b93edeb938c7401e2532618e464db79bc3be0a51fd5b9882e1ab5966ea00439f"
+    "effects/transition/fade.ts": "40396d2733a4a843981393469f6903d86450c5887ab7f78fe210ea07c2c28a37"
   },
   "kind": "transition",
   "kind2": "wash",
@@ -10,14 +10,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "transition"
+      "transition",
+      "screen"
     ],
-    "c": []
+    "c": [
+      "death"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:50.614Z",
   "passes": 1,
-  "note": "fade and cover need no object; all effect",
+  "note": "A full-screen wash deepens to opaque cover and fades back.",
   "flags": [],
   "search": {
     "en": {

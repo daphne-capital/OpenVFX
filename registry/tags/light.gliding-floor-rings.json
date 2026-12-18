@@ -1,6 +1,26 @@
 {
   "v": 1,
   "id": "light.gliding-floor-rings",
+  "src": {
+    "effects/light/gliding-floor-rings.ts": "06e0eaf4fbe2d719836247b276356278006a884b09909e2c4c734f2ba3debba2"
+  },
+  "kind": "lightcast",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "celebration"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:51.512Z",
+  "passes": 1,
+  "note": "Projected circles and crescent highlights glide across the ground.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

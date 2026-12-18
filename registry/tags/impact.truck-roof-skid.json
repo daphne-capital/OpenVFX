@@ -1,6 +1,33 @@
 {
   "v": 1,
   "id": "impact.truck-roof-skid",
+  "src": {
+    "effects/impact/truck-roof-skid.ts": "7cbea9a55eaa2611e1dc4cb7e57750a932f56285dee91894e1528d86ccc6c21a"
+  },
+  "kind": "spray",
+  "kind2": "vapour",
+  "objects": [
+    "truck"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact",
+      "vehicle",
+      "earth"
+    ],
+    "c": [
+      "destruction",
+      "smoke"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:51.069Z",
+  "passes": 1,
+  "note": "Sliding scrape, backward dust plume and forward gravel fan remain.",
+  "flags": [
+    "moving-matter:truck"
+  ],
   "search": {
     "en": {
       "e": [

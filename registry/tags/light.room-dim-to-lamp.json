@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "light.room-dim-to-lamp",
+  "src": {
+    "effects/light/room-dim-to-lamp.ts": "968b8520a096b170e00a05e093f010803353e1fb08bf36c773dc1c1e386d3290"
+  },
+  "kind": "lamprow",
+  "kind2": "glow",
+  "objects": [
+    "room",
+    "lamp"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "transition"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:51.811Z",
+  "passes": 1,
+  "note": "Overhead lights dim in sequence, leaving a single light pool.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "destruction.stellar-rupture",
+  "src": {
+    "effects/destruction/stellar-rupture.ts": "07289202a54c950afa13c237c325ba3fca098bfcaa82f3af8d9cc947b33b0080"
+  },
+  "kind": "sky",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "cosmic",
+      "destruction",
+      "explosion"
+    ],
+    "c": [
+      "energy"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.501Z",
+  "passes": 1,
+  "note": "The stellar disc splits along a flashing fault, ejecting plasma jets.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

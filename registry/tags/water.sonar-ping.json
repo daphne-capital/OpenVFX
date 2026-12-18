@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "water.sonar-ping",
+  "src": {
+    "effects/water/sonar-ping.ts": "cfa3dde01218040bd575e4b7a46511adb5f59628bb393901c83a01d74f85ea40"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "tech"
+    ],
+    "c": [
+      "energy"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:50.838Z",
+  "passes": 1,
+  "note": "Expanding wavefront, echoes, central signal and bubbles remain intact.",
+  "flags": []
+}

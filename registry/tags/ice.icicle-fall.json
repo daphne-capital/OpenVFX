@@ -2,22 +2,27 @@
   "v": 1,
   "id": "ice.icicle-fall",
   "src": {
-    "effects/ice/icicle-fall.ts": "9c219e8b1d711bb72cdafe019267d8fbb201766119b8ca107b570f5bfc894695"
+    "effects/ice/icicle-fall.ts": "c7b279fe669869cba0ba587931c7c44bfb574079bb0e82c4cd804c9005351137"
   },
   "kind": "debris",
-  "kind2": null,
+  "kind2": "spray",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "ice"
+      "ice",
+      "projectile",
+      "impact"
     ],
-    "c": []
+    "c": [
+      "weather",
+      "arcane"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.604Z",
   "passes": 1,
-  "note": "falling icicles, frost and splinters remain; no object parts",
+  "note": "Falling ice spears shatter over frost marks into splinters and mist.",
   "flags": [],
   "search": {
     "en": {

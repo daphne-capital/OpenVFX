@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "screen.glyph-eclipse",
+  "src": {
+    "effects/screen/glyph-eclipse.ts": "b7c7e0a43d3eff577750c47539286dd1da3b4b810a761bbd3ca8dea3eaae6f91"
+  },
+  "kind": "glyph",
+  "kind2": "wash",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen",
+      "arcane",
+      "debuff"
+    ],
+    "c": [
+      "shadow"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.325Z",
+  "passes": 1,
+  "note": "Runes twist around a central seal as the view darkens.",
+  "flags": []
+}

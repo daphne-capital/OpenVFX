@@ -2,31 +2,29 @@
   "v": 1,
   "id": "explosion.time-bomb",
   "src": {
-    "effects/explosion/time-bomb.ts": "d917e399e520bb1899b9f063d5618ec0bcc174a9b195e2218f81b360e97e30c9"
+    "effects/explosion/time-bomb.ts": "a1d471a635a5bb46d61d2673cc8b01c88fddc5474ad8c4ed4554e9472b0861e2"
   },
-  "kind": "other",
-  "kind2": "rings",
+  "kind": "rings",
+  "kind2": "vapour",
   "objects": [
-    "casing",
-    "beacon",
-    "fuse"
+    "casing"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "explosion"
+      "explosion",
+      "fire",
+      "charge"
     ],
-    "c": []
+    "c": [
+      "destruction"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:52.532Z",
   "passes": 1,
-  "note": "blast, shockwave and rings remain without the bomb body",
-  "kindWords": "radial blast",
+  "note": "Warning pulses and fuse sparks precede a smoky fireball and shockwave.",
   "flags": [],
-  "learned": [
-    "time bomb"
-  ],
   "search": {
     "en": {
       "e": [
@@ -139,5 +137,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:40.107Z",
     "src": "d917e399e520bb1899b9f063d5618ec0bcc174a9b195e2218f81b360e97e30c9"
-  }
+  },
+  "learned": [
+    "time bomb"
+  ]
 }

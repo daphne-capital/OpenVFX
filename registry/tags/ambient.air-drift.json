@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "ambient.air-drift",
+  "src": {
+    "effects/ambient/air-drift.ts": "41de43b20b0a5d4d7c8524ca5adf95148097358d8b732b814ef552ac2d4f83d4"
+  },
+  "kind": "shimmer",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind",
+      "screen"
+    ],
+    "c": [
+      "weather"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:50.233Z",
+  "passes": 1,
+  "note": "A drifting pocket of refraction bends the view in wavering folds.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

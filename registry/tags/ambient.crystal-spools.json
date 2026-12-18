@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "ambient.crystal-spools",
+  "src": {
+    "effects/ambient/crystal-spools.ts": "4d6b8dd6e7c73f0dfde4b9d128d7e751a01a35a0b233203e65306286b415c821"
+  },
+  "kind": "glints",
+  "kind2": "orbit",
+  "objects": [
+    "spools",
+    "crystals"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "arcane",
+      "reward"
+    ],
+    "c": [
+      "pickup"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:49.850Z",
+  "passes": 1,
+  "note": "Separate star reflections twinkle around both former spool positions.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

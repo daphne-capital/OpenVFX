@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "light.disc-shimmer",
+  "src": {
+    "effects/light/disc-shimmer.ts": "8c5171476ad218c9db96bc1b4751958b84c4eb07f3051eaed3ee63c614fe408d"
+  },
+  "kind": "glow",
+  "kind2": "reflect",
+  "objects": [
+    "disc"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "energy",
+      "vehicle"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:52.324Z",
+  "passes": 1,
+  "note": "Pulsing underlight casts a pale fringe and broken reflections.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "light.repeating-string-arcs",
+  "src": {
+    "effects/light/repeating-string-arcs.ts": "e147f87440365db2374c069124cdcd935375d552ad1b61929222083ad6c5e08c"
+  },
+  "kind": "cord",
+  "kind2": "pathpulse",
+  "objects": [
+    "pins"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "arcane"
+    ],
+    "c": [
+      "energy"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.782Z",
+  "passes": 1,
+  "note": "Pulses travel along bowed luminous strings in plucked succession.",
+  "flags": [
+    "moving-matter:pins"
+  ],
   "search": {
     "en": {
       "e": [

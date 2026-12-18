@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "ice.sparkling-ice-rim",
+  "src": {
+    "effects/ice/sparkling-ice-rim.ts": "d8366a279e4c56d0d385a2194ab36bc29693f96e231e1158a427a9d61cbfa94e"
+  },
+  "kind": "rim",
+  "kind2": "glints",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "light"
+    ],
+    "c": [
+      "aura"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:51.327Z",
+  "passes": 1,
+  "note": "Faceted frost catches light and sheds flakes and powder.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

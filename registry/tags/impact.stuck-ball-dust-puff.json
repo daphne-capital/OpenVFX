@@ -1,6 +1,32 @@
 {
   "v": 1,
   "id": "impact.stuck-ball-dust-puff",
+  "src": {
+    "effects/impact/stuck-ball-dust-puff.ts": "e6754d3f832c8d506a1f38e52129f6705df079efcf87a87295d598d687fe2323"
+  },
+  "kind": "vapour",
+  "kind2": "spray",
+  "objects": [
+    "ball",
+    "rut"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact",
+      "earth"
+    ],
+    "c": [
+      "smoke"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.512Z",
+  "passes": 1,
+  "note": "Paired dust banks and loose grit kick out from ground contact.",
+  "flags": [
+    "moving-matter:ball"
+  ],
   "search": {
     "en": {
       "e": [

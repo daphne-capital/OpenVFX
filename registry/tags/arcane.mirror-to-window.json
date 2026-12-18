@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "arcane.mirror-to-window",
+  "src": {
+    "effects/arcane/mirror-to-window.ts": "93de040163ffd469c911ee0ef0f0e3166872db4f7dd65ddff72854767ff06081"
+  },
+  "kind": "creep",
+  "kind2": "spray",
+  "objects": [
+    "window",
+    "frame"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane",
+      "transition"
+    ],
+    "c": [
+      "portal"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:51.819Z",
+  "passes": 1,
+  "note": "The reflective film dissolves in expanding rings of silver flakes.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

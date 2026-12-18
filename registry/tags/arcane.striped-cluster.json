@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "arcane.striped-cluster",
+  "src": {
+    "effects/arcane/striped-cluster.ts": "a5c9e578995fe740415aac579c756783fc3cfb90bf34f2fbb7b999779a317ca0"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane",
+      "charge"
+    ],
+    "c": [
+      "energy"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.772Z",
+  "passes": 1,
+  "note": "Banded spheres swell together and snap inward amid sparks.",
+  "kindWords": "contracting orb cluster",
+  "flags": [],
   "search": {
     "en": {
       "e": [

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "water.sunlit-dew",
+  "src": {
+    "effects/water/sunlit-dew.ts": "cc8eb343c80e945bdb5e25ca2e5eaf3dfe131245bf44aec9029df8f857afdc55"
+  },
+  "kind": "glints",
+  "kind2": "drops",
+  "objects": [
+    "leaf"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "light",
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:51.318Z",
+  "passes": 1,
+  "note": "Dew beads catch successive flashes of sunlight over other foliage.",
+  "flags": []
+}

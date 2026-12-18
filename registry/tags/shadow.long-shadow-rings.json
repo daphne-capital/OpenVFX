@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "shadow.long-shadow-rings",
+  "src": {
+    "effects/shadow/long-shadow-rings.ts": "f48c6614b7ca43f5519500e343a9ef3e9c44a8fb7ac056507705716af78141ff"
+  },
+  "kind": "shadow",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "water"
+    ],
+    "c": [
+      "death",
+      "teleport"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:49.435Z",
+  "passes": 1,
+  "note": "The receding shadow dissolves into ripple troughs and crests.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

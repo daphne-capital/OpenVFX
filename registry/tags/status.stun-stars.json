@@ -2,7 +2,7 @@
   "v": 1,
   "id": "status.stun-stars",
   "src": {
-    "effects/status/stun-stars.ts": "8b257e3d8c075227a1cc0832cf6115c5cdc02f3f54aeabc1046ee0d0a819ad01"
+    "effects/status/stun-stars.ts": "7d43ea90c6ace41286064f6796be51beb4d62d1e8de23303bdaaf03ebbebf487"
   },
   "kind": "orbit",
   "kind2": "glints",
@@ -10,14 +10,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "status"
+      "status",
+      "debuff"
     ],
-    "c": []
+    "c": [
+      "impact"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:52.057Z",
   "passes": 1,
-  "note": "orbiting stars and twinkles remain; nothing is an object",
+  "note": "Twinkling stars circle a tilted ring and scatter on release.",
   "flags": [],
   "search": {
     "en": {

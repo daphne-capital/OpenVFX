@@ -1,6 +1,37 @@
 {
   "v": 1,
   "id": "ambient.round-fan-slide",
+  "src": {
+    "effects/ambient/round-fan-slide.ts": "97d91631d73353d5540f4ee34805dee46c9c86b5c0e55391df68a9b7103460af"
+  },
+  "kind": "debris",
+  "kind2": "trail",
+  "objects": [
+    "leftFans",
+    "rightFans",
+    "topFan"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "trail"
+    ],
+    "c": [
+      "celebration"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:49.353Z",
+  "passes": 1,
+  "note": "Three skid lines remain, but no sliding stack spreads apart.",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": [
+    "moving-matter:leftFans",
+    "moving-matter:rightFans",
+    "moving-matter:topFan"
+  ],
   "search": {
     "en": {
       "e": [

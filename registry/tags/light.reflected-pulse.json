@@ -1,6 +1,26 @@
 {
   "v": 1,
   "id": "light.reflected-pulse",
+  "src": {
+    "effects/light/reflected-pulse.ts": "66158d49b6ae0b981cd8a61a594e346d51278668bbe678726c10bc211602382e"
+  },
+  "kind": "reflect",
+  "kind2": "shadow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "shadow",
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.822Z",
+  "passes": 1,
+  "note": "Long shadows interrupt a mirrored pulse and broken horizontal highlights.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

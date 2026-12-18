@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "water.swinging-pot-sparkle",
+  "src": {
+    "effects/water/swinging-pot-sparkle.ts": "8c7c474e59b6b165d3cf90eb94bc560d97ec7f85e2a1cc2f9f09e7f833cd3b26"
+  },
+  "kind": "reflect",
+  "kind2": "glints",
+  "objects": [
+    "cords",
+    "pots"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "light",
+      "liquid"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:50.534Z",
+  "passes": 1,
+  "note": "Glints sweep across two sloshing water surfaces as droplets escape.",
+  "flags": []
+}

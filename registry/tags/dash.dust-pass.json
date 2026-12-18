@@ -1,6 +1,34 @@
 {
   "v": 1,
   "id": "dash.dust-pass",
+  "src": {
+    "effects/dash/dust-pass.ts": "88694bca4057ad7397982bf2c2394b90c6082710a2a726261d3d0c2cc862a90f"
+  },
+  "kind": "vapour",
+  "kind2": "spray",
+  "objects": [
+    "disc",
+    "diamond"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "dash",
+      "trail"
+    ],
+    "c": [
+      "earth",
+      "smoke"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:51.103Z",
+  "passes": 1,
+  "note": "Opposing dust wakes and scattered grit still mark the near miss.",
+  "flags": [
+    "moving-matter:disc",
+    "moving-matter:diamond"
+  ],
   "search": {
     "en": {
       "e": [

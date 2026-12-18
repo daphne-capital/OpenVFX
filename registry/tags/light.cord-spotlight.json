@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.cord-spotlight",
+  "src": {
+    "effects/light/cord-spotlight.ts": "58e5f84e0859b5c28ef019c54150852f9202b189bb08f4060feea6822e9b05fe"
+  },
+  "kind": "sweep",
+  "kind2": "lightcast",
+  "objects": [
+    "cords"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "beam"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:53.257Z",
+  "passes": 1,
+  "note": "The spotlight shaft, moving pool and reflected highlights remain.",
+  "flags": []
+}

@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "smoke.wind-bent-column",
+  "src": {
+    "effects/smoke/wind-bent-column.ts": "a879bd23f9168f432fd9389fb713f6c61dbcfa2223ab8d8ae6700fedeb9f72bf"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke",
+      "wind"
+    ],
+    "c": [
+      "weather"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:00:51.477Z",
+  "passes": 1,
+  "note": "Rolling smoke rises and curls into a windblown bank.",
+  "flags": [],
   "search": {
     "en": {
       "e": [
