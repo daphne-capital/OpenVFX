@@ -98,7 +98,7 @@ const fx = createVfx({
 fx.play('explosion.blast', { x, y, colors: ['#ff2d95', '#7a00ff', '#fff36b'], saturation: 0.6 });   // a combination, toned down
 fx.play('impact.hit-spark', { x, y, parts: { burst: { colors: '#ffffff' }, embers: { off: true } }, params: { sparks: 22 } });   // one part white, another off, its own parameter
 fx.play('heal.aura', { x, y, variant: 'holy' });   // its ready-made "holy" look
-fx.play('explosion.blast', { x, y, variant: ['huge', 'plasma'] });   // "plasma" laid over "huge"
+fx.play('explosion.blast', { x, y, variant: ['plasma', 'huge'] });   // "huge" laid over "plasma"
 fx.play('explosion.blast', { x, y, vary: 7 });   // take 7: each of its parameters moved inside its range, the same way every time
 // Restyle anything: a ready-made variant, in another art style for this play only, then a second effect where it ended.
 fx.play('explosion.blast', { x, y, variant: 'toxic', theme: toon, onEnd: () => fx.play('pickup.coin', { x, y }) });

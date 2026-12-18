@@ -195,7 +195,7 @@ fx.play('explosion.blast', { x, y, sounds: { explosion: { url: 'sfx/boom.ogg' } 
 fx.play('explosion.blast', { x, y, shake: 0.5, hitstop: 0 });   // half the shake, no freeze
 // Ready-made, by part, by parameter
 fx.play('heal.aura', { x, y, variant: 'holy' });   // its ready-made "holy" look
-fx.play('explosion.blast', { x, y, variant: ['huge', 'plasma'] });   // "plasma" laid over "huge"
+fx.play('explosion.blast', { x, y, variant: ['plasma', 'huge'] });   // "huge" laid over "plasma"
 fx.play('impact.hit-spark', { x, y, parts: { burst: { colors: '#ffffff' }, embers: { off: true } }, params: { sparks: 22 } });   // one part white, another off, its own parameter
 fx.play('impact.hit-spark', { x, y, parts: { burst: { hue: 120, speed: 2 }, embers: { delay: 0.1, offset: [0.5, 0], blend: 'add' } } });   // one part toned and faster, another later, moved and added as light
 fx.play('explosion.blast', { x, y, vary: 7 });   // take 7: each of its parameters moved inside its range, the same way every time
