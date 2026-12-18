@@ -329,6 +329,8 @@ export default defineEffect({
   id: 'tech.circuit-board-etch-bath',
   title: 'Circuit Board Etch Bath',
   category: 'tech',
+  kind: 'liquid',
+  objects: ['etchTray'],
   use: 'A shallow lab tray rocks on its rails, sloshing liquid etchant across a circuit board while a bright sheen sweeps over the copper traces. Play it on a workbench or fabrication station.',
   find: {
     en: ['circuit board etch', 'etch bath', 'pcb tray', 'copper traces', 'rocking tray', 'ferric chloride', 'acid bath', 'electronics lab'],
@@ -419,6 +421,18 @@ export default defineEffect({
       scale: 0.78,
       params: { trayWidth: 1.35, tiltAngle: 0.24, sloshHeight: 1.55 },
       parts: { bathFumes: { off: true } },
+    },
+    silverSparkles: {
+      about: 'White sparks shimmer across the silver traces and solder pads of a gently tilting circuit board.',
+      colors: ['#8793a4', '#485365', '#bfcddd', '#ffffff'],
+      params: { trayWidth: 2.15, tiltAngle: 0.04, sloshHeight: 0.35, amberDepth: 0.22, traceDensity: 6, bubbles: 22, flecks: 18 },
+      parts: {
+        bathFumes: { off: true },
+        sloshSheen: { off: true },
+        copperGlint: { off: true },
+        etchBubbles: { size: 1.35, colors: ['#b9cbde', '#dbeaff', '#f1f8ff', '#ffffff'] },
+        copperFlecks: { size: 1.12, colors: ['#ffffff', '#e3efff', '#ffffff', '#ffffff'] },
+      },
     },
   },
   build(fx) {

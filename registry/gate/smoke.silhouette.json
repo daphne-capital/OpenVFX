@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/smoke/silhouette.ts": "d055eb21fb7af5da5478360258dea497f6475ad4a315506f9dbd240d593148b2",
+    "effects/smoke/silhouette.ts": "551cdbb369b081061a823923ecb797a4e3f0129ae8695deb193c7ecb20dacc4f",
     "shapes/smoke-silhouette.ts": "e396fd636a0d1f02b108ad7ffcdebd643b5192f7e66352d06b9df64299a49964"
   },
   "core": "f2966018d",
@@ -40,7 +40,8 @@
       "shadow",
       "pillar",
       "mugSteam",
-      "mistTwist"
+      "mistTwist",
+      "blueGroundMist"
     ],
     "variantReach": {
       "emberWraith": 2.44,
@@ -48,7 +49,8 @@
       "shadow": 2.469,
       "pillar": 2.911,
       "mugSteam": 1.524,
-      "mistTwist": 1.797
+      "mistTwist": 1.797,
+      "blueGroundMist": 2.362
     },
     "closest": {
       "id": "ice.crystal-bloom",

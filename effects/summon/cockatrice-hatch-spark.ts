@@ -408,6 +408,20 @@ export default defineEffect({
       volume: 0,
       shake: 0,
     },
+    wispySteam: {
+      about: 'Thin wisps of pale steam curl upward through a gentle heat shimmer.',
+      colors: ['#bfd0d9', '#91a5ae', '#f6e9d6'],
+      speed: 0.72,
+      glow: 0.16,
+      params: { heapWidth: 0.74, steamRate: 9, sparkLift: 1.18, heatHaze: 0.85, crackCount: 2, heapGlow: 0.4, rocking: 0 },
+      parts: {
+        steam: { size: 1.1 }, shimmer: { size: 1.24 }, cracks: { size: 0.55 },
+        heap: { off: true }, egg: { off: true },
+        sparks: { off: true }, light: { off: true },
+      },
+      volume: 0,
+      shake: 0,
+    },
     colossus: {
       about: 'A giant smouldering brood mound with violent egg rocking, seven blazing cracks and soaring sparks.',
       params: { heapWidth: 1.7, crackCount: 7, rocking: 1.8, sparkRate: 24, sparkLift: 1.45, heapGlow: 1.6 },

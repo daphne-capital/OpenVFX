@@ -2,7 +2,7 @@
   "v": 1,
   "id": "summon.cockatrice-hatch-spark",
   "src": {
-    "effects/summon/cockatrice-hatch-spark.ts": "a26e316bba039bb651fb0f53d2cc37f73f706bd507887320cc26e960328534c8"
+    "effects/summon/cockatrice-hatch-spark.ts": "b2e6b727e81602416fac37f49129541e4c78fa16c0de8d0babc349b12d74da60"
   },
   "kind": "shimmer",
   "kind2": "vapour",
@@ -146,6 +146,17 @@
         "c": [
           "rhythmic green pulse",
           "heartbeat glow"
+        ]
+      },
+      "wispySteam": {
+        "e": [
+          "wispy steam heat shimmer",
+          "rising steam wisps",
+          "curling vapor heat haze"
+        ],
+        "c": [
+          "steam from hot food",
+          "venting steam"
         ]
       }
     },

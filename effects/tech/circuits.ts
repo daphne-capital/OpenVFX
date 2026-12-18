@@ -21,6 +21,8 @@ export default defineEffect({
   id: 'tech.circuits',
   title: 'Copper rush',
   category: 'tech',
+  kind: 'pathpulse',
+  objects: ['board'],
   use: 'Charge races along a circuit trace and bunches up behind a narrow neck: a powered machine, a hacking or wiring puzzle, a console coming alive. Place it at the middle of the board; the beads run left to right.',
   find: {
     en: ['circuit', 'circuit board', 'copper trace', 'electric current', 'data flow', 'pcb', 'charge beads', 'machine power', 'wiring'],
@@ -62,6 +64,12 @@ export default defineEffect({
     redline: {
       about: 'A short, hot circuit: red-orange charge on a bare trace with no board under it.',
       colors: ['#ff5a2a', '#7a1010', '#ffd04a', '#fff0c0'], params: { length: 1.8, pulseSpeed: 1.6 }, parts: { board: { off: true } },
+    },
+    roofWirePulse: {
+      about: 'A tight blue pulse follows the bend in a long roof wire and runs to the terminal.',
+      colors: ['#305da6', '#214682', '#073cff', '#489aff'],
+      params: { length: 3.3, traceWidth: 0.12, beads: 4, beadSpacing: 0.18, pulseSpeed: 0.7, surge: 0, neck: 0.8, sparks: 0 },
+      parts: { board: { off: true }, pool: { off: true }, beads: { size: 1.7 } },
     },
   },
   build(fx) {

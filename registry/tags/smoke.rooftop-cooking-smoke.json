@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.rooftop-cooking-smoke",
   "src": {
-    "effects/smoke/rooftop-cooking-smoke.ts": "f29e3f3a66b9c42a420ba2b84253634535f21703d67d017dd01dd2344de71229"
+    "effects/smoke/rooftop-cooking-smoke.ts": "08041f3e256b829a9216ed880a8f55ee679d0aef9af896973fe6d5ff5fa27b33"
   },
   "kind": "vapour",
   "kind2": null,
@@ -141,6 +141,17 @@
         "c": [
           "rainforest fog lifting",
           "rising woodland haze"
+        ]
+      },
+      "eveningMist": {
+        "e": [
+          "thin evening mist rising",
+          "wisps of twilight fog",
+          "blue mist at dusk"
+        ],
+        "c": [
+          "cool haze drifting upward",
+          "soft violet mist"
         ]
       }
     },

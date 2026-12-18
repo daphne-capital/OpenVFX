@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.board-dust-air-blast",
   "src": {
-    "effects/tech/board-dust-air-blast.ts": "6f337cec052631b80709a64357cbee4e941f5d1de03f8cbc44f45c401bd1979e"
+    "effects/tech/board-dust-air-blast.ts": "97fec4898cc951c264e2220e1ee0dec3e84c76ec47e84ea9c2694d4ee87830aa"
   },
   "kind": "spray",
   "kind2": "vapour",
@@ -155,6 +155,17 @@
         "c": [
           "burst of wind",
           "brief mist puff"
+        ]
+      },
+      "sequentialDustRipple": {
+        "e": [
+          "sequential air dust ripple",
+          "successive air pressure rings",
+          "ripples through drifting dust"
+        ],
+        "c": [
+          "dusty gust",
+          "pulsing air waves"
         ]
       }
     },

@@ -1,6 +1,6 @@
 {
   "id": "smoke.airfield-fog-burnoff",
-  "author": "astra-build-3911",
+  "author": "astra-build-3977",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
@@ -10,6 +10,6 @@
     "shapes/smoke-airfield-fog-burnoff.ts": "67a48b89ade361014e14c88a3928e52945804a11d6a5688a74b25cffc6488df4"
   },
   "sheet": "89f3d4cad0dc83be4fbda901aca0638f38745d2ee12efc5c7af029c87945b5c0",
-  "at": "2026-12-18T08:46:13.439Z",
+  "at": "2026-12-18T09:19:07.581Z",
   "history": []
 }

@@ -150,11 +150,16 @@
           "morning mist lifting off hills",
           "hillside fog lifting",
           "dawn mist over hills",
-          "rising mountain mist"
+          "rising mountain mist",
+          "clearing morning mist trail",
+          "mist lifting along a path",
+          "fading dawn fog trail"
         ],
         "c": [
           "sunlit valley fog",
-          "misty ridge at sunrise"
+          "misty ridge at sunrise",
+          "mist clearing behind a cyclist",
+          "morning haze lifting from trail"
         ]
       },
       "grassMist": {

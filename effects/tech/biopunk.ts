@@ -116,6 +116,11 @@ export default defineEffect({
       colors: ['#141c2b', '#1a1116', '#ff7216', '#ffcd54'], glow: 1.6,
       params: { vents: 6, ventSize: 0.28, breaths: 1, airPulse: 0, clayTone: 0.9, roughness: 0, wave: 0, lanes: 0, puffs: 0 },
     },
+    chimeWall: {
+      about: 'For a repeating chime, gold lights flash together across a blue wall once a second as bright streaks sweep upward.',
+      colors: ['#263685', '#121639', '#ffbc48', '#fff8c6'], glow: 1.6, volume: 0,
+      params: { vents: 9, ventSize: 0.28, breaths: 3, airPulse: 0, clayTone: 0.65, roughness: 0, wave: 0, lanes: 9, shaftTail: 1, puffs: 0 },
+    },
     hive: {
       about: 'A tall wall of tiny close vents with many fast lanes running across it, for a crowded nest.',
       params: { vents: 26, ventSize: 0.14, lanes: 9, laneAngle: 20, breaths: 4, wallWidth: 3.6 },

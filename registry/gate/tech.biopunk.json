@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/tech/biopunk.ts": "5c946d9c7eea4784e57af17caa02ee1ee05cf85cc7a7f97dc325b73068106034",
+    "effects/tech/biopunk.ts": "8310f9bba6f4cef9e5e7d95a62fef8fee90130c8fdfaa21e7d566543a46361ec",
     "shapes/tech-vent-wall.ts": "413270047c917a8b081fe2c14d28149fe39d6f5bd4bafb97485da1fd21d46440"
   },
   "core": "f2966018d",
@@ -36,6 +36,7 @@
       "swamp",
       "sleeper",
       "ventLightLeak",
+      "chimeWall",
       "hive"
     ],
     "variantReach": {
@@ -44,6 +45,7 @@
       "swamp": 3,
       "sleeper": 3,
       "ventLightLeak": 3,
+      "chimeWall": 3,
       "hive": 3.6
     },
     "closest": {

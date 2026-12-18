@@ -1,0 +1,14 @@
+{
+  "id": "ambient.ash-spiral",
+  "author": "astra-build-3998",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/ash-spiral.ts": "22bf24680c6297a326bd2fd1f942bc631cf86f73f5fa66a175b1a129c9f3e04c"
+  },
+  "sheet": "89d8a9fae6e9eadaff817a9dc41fdc35f33c64dd6fc7f31e32b69f2f68102a48",
+  "at": "2026-12-18T09:29:21.790Z",
+  "history": []
+}

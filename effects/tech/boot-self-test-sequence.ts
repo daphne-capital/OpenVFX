@@ -302,6 +302,17 @@ export default defineEffect({
       params: { cells: 3, bankWidth: 2.4, cellHeight: 1.5, chargeLevel: 0.8 },
       speed: 1.2,
     },
+    flickeringCells: {
+      about: 'Six cyan cells flicker with pink flashes that travel from left to right.',
+      colors: ['#078aaf', '#32106c', '#492aae'],
+      params: { cells: 6, bankWidth: 4.8, cellHeight: 1.2, humPitch: 2, ringWidth: 0.08, chargeLevel: 0.82, afterglow: 0.32 },
+      parts: {
+        bank: { off: true }, busTrace: { off: true }, capFlash: { colors: ['#ff2685', '#711664', '#ff9054'] },
+        sparks: { off: true }, ionMotes: { off: true },
+      },
+      speed: 0.72,
+      shake: 0,
+    },
     marchingFlash: {
       about: 'A row of six dim lights brightens as gold flashes march from left to right.',
       colors: ['#693211', '#b8440a', '#bc5a12'],

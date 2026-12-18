@@ -358,6 +358,14 @@ export default defineEffect({
       glow: 0.22,
       volume: 0,
     },
+    blueSmokeCough: {
+      about: 'A small cough of blue smoke billows upward and quickly fades away.',
+      colors: ['#367fec', '#224893', '#568dd4', '#8ec4ff'],
+      parts: { coatPocket: { off: true }, capNozzle: { off: true }, hallwayLight: { size: 0.46 } },
+      params: { plumeSize: 0.76, fadeTime: 0.82, zipSpeed: 1.75, lightBeam: 0.5, puffCount: 0, glintCount: 0 },
+      glow: 0.08,
+      volume: 0,
+    },
     paleHush: {
       about: 'A soft shaft of pale light slowly dims to nothing.',
       colors: ['#fff0cd', '#c9c4b9', '#e7dac0', '#fff6df'],

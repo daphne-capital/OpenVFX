@@ -124,11 +124,16 @@
         "e": [
           "hot sparks hissing on water",
           "sparks sizzling on water",
-          "steam and orange sparks"
+          "steam and orange sparks",
+          "steam hiss and sparks",
+          "hissing steam with sparks",
+          "sparks through steam puff"
         ],
         "c": [
           "embers hitting water",
-          "sparks over a ripple"
+          "sparks over a ripple",
+          "hot metal quench",
+          "sizzling water contact"
         ]
       },
       "beadSizzle": {

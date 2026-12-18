@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.silhouette",
   "src": {
-    "effects/smoke/silhouette.ts": "d055eb21fb7af5da5478360258dea497f6475ad4a315506f9dbd240d593148b2"
+    "effects/smoke/silhouette.ts": "551cdbb369b081061a823923ecb797a4e3f0129ae8695deb193c7ecb20dacc4f"
   },
   "kind": "vapour",
   "kind2": null,
@@ -148,6 +148,17 @@
         "c": [
           "ghost in coffee steam",
           "figure rising from tea"
+        ]
+      },
+      "blueGroundMist": {
+        "e": [
+          "blue lit swirling ground mist",
+          "blue fog curling underfoot",
+          "low swirling blue haze"
+        ],
+        "c": [
+          "ground fog",
+          "blue mist"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.boot-self-test-sequence",
   "src": {
-    "effects/tech/boot-self-test-sequence.ts": "b947963e6d37c157b50d0f656d7cecd24edbb198caa1310295bf987ac7cd30e2"
+    "effects/tech/boot-self-test-sequence.ts": "edfa25ed22c437cb5ddff52cc9f98a81a59481d2865a78115c311d69435e46f7"
   },
   "kind": "lamprow",
   "kind2": "rings",
@@ -132,6 +132,18 @@
         "c": [
           "sequential indicator lights",
           "running lights"
+        ]
+      },
+      "flickeringCells": {
+        "e": [
+          "flickering colored cells in sequence",
+          "sequential flashing cells",
+          "cyan cells flashing pink",
+          "left to right flicker"
+        ],
+        "c": [
+          "indicator light chase",
+          "blinking status row"
         ]
       }
     },

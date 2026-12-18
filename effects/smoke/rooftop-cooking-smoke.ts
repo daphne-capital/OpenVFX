@@ -354,6 +354,22 @@ export default defineEffect({
         smokePuffs: { size: 3.4 },
       },
     },
+    eveningMist: {
+      about: 'A thin veil of blue-violet mist rises slowly and drifts sideways in the evening air.',
+      colors: ['#35405b', '#594f68', '#56637c', '#b5b3ca'],
+      speed: 0.38,
+      glow: 0,
+      scale: 1.3,
+      params: {
+        threadCount: 1, riseSpeed: 1, threadThinness: 1.65, plumeHeight: 0.72, windDrift: 0.35,
+        puffRate: 16, emberRate: 0,
+      },
+      parts: {
+        clayFlue: { off: true }, hearthMouth: { off: true }, hearthLight: { off: true },
+        smokeThreads: { size: 0.65, colors: ['#323f56', '#43425c', '#45506a', '#534e68'] },
+        smokePuffs: { size: 2.9 },
+      },
+    },
     quietEmber: {
       about: 'Compact, sleepy late-evening chimney releasing two thin slow threads with no drifting puffs or sparks.',
       scale: 0.8,

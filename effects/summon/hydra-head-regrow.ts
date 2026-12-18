@@ -543,6 +543,20 @@ export default defineEffect({
         motes: { size: 7.5, colors: ['#122928', '#10252b', '#162f2c'] },
       },
     },
+    breathingRoots: {
+      about: 'A bed of glowing green roots brightens and dims slowly beneath the soil.',
+      colors: ['#1d7759', '#092b22', '#85e699'],
+      speed: 0.5,
+      glow: 0.62,
+      params: { poolRadius: 1.85, loamGlow: 0.88, mudShine: 0.15, motes: 9 },
+      parts: {
+        reeds: { off: true },
+        buds: { off: true },
+        ripples: { colors: ['#16523c', '#2b8861'] },
+        motes: { colors: ['#7bdba1', '#45ad7b', '#207759'] },
+        sparks: { off: true },
+      },
+    },
     bareShoots: {
       about: 'Crimson-coral hydra buds rising directly from the glowing root pool with the surrounding reeds switched off.',
       colors: ['#ff5e78', '#701836', '#ffd06b'],

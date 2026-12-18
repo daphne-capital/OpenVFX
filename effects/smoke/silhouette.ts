@@ -377,6 +377,20 @@ export default defineEffect({
         wisps: { opacity: 0.57, size: 1.9 },
       },
     },
+    blueGroundMist: {
+      about: 'Blue light shines through a low bank of mist as wisps curl across the ground.',
+      colors: ['#338cff', '#173d87', '#86d8ff'],
+      speed: 0.68,
+      glow: 0.52,
+      params: { height: 0.8, width: 1.32, rise: 0.55, swirl: 1.5, smoke: 52, backlight: 0.66 },
+      parts: {
+        silhouette: { off: true },
+        embers: { off: true },
+        backlight: { colors: ['#1e71ed', '#103681', '#5abaff'], opacity: 0.41, size: 0.83 },
+        smoke: { colors: ['#488ee1', '#193f87', '#93d5ff'], opacity: 0.34, size: 1.18 },
+        wisps: { colors: ['#4faaff', '#2f69cb', '#a0ddff'], opacity: 0.31, size: 2.25 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

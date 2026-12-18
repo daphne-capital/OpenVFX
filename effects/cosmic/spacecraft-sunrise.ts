@@ -1,0 +1,95 @@
+import { defineEffect, TAU } from '../../core/index.ts';
+import type { Fx } from '../../core/index.ts';
+import { glow } from '../../shapes/basic.ts';
+import { bandedWorld, orbitalProbe, solarCross } from '../../shapes/spacecraft-sunrise.ts';
+
+function smooth(t: number) {
+  const v = Math.max(0, Math.min(1, t));
+  return v * v * (3 - 2 * v);
+}
+
+function flight(calm: boolean) {
+  return function build(fx: Fx) {
+    const { radius, tilt, depth, craft, planet, cells, flare, crossing, travel, wake } = fx.p as Record<
+      'radius' | 'tilt' | 'depth' | 'craft' | 'planet' | 'cells' | 'flare' | 'crossing' | 'travel' | 'wake', number>;
+    const k = Math.sqrt(fx.intensity);
+    const dur = fx.duration;
+    const phase = fx.rand.angle();
+    const bank = (fx.rand.next() - 0.5) * 0.36;
+    const c = Math.cos(tilt), s = Math.sin(tilt);
+    const life = (u: number) => smooth(u / 0.125) * smooth((0.96 - u) / 0.21);
+    const pass = (u: number) => smooth((u - 0.04) / 0.12) * smooth((0.91 - u) / 0.17);
+    const sun = (u: number) => smooth((u - crossing + 0.2) / 0.22);
+    const peak = (u: number) => Math.exp(-(((u - crossing) / (calm ? 0.15 : 0.087)) ** 2));
+    const angle = (u: number) => (u - crossing) * (calm ? 0.65 : travel) + 0.16;
+    function orbit(a: number): [number, number] {
+      const x = radius * k * Math.cos(a), y = radius * k * depth * Math.sin(a);
+      return [c * x - s * y, s * x + c * y];
+    }
+    const pos = (u: number) => orbit(angle(u));
+    const roll = (u: number) => tilt + bank + 0.36 * Math.sin(angle(u) - 0.45);
+    const span = (u: number) => craft * k * pass(u) * (1 - 0.15 * Math.sin(angle(u)));
+    const flat = fx.look.solid > 0;
+    const trackWidth = (u: number) => (flat ? 0.082 : 0.07) * k * life(u);
+    fx.ribbon({ name: 'orbit', dur, segments: 88, path: t => orbit(TAU * t),
+      width: trackWidth, alpha: life, taper: () => 1, color: ['accent', 'secondary', 'primary', 'accent'], glow: 0.22 });
+    fx.shape(bandedWorld, { name: 'planet', dur, size: u => planet * k * life(u), rot: tilt - 0.49,
+      color: 'secondary', color2: 'primary', color3: 'accent', p: { drift: u => phase + (calm ? 0 : 1.75 * u) } });
+    fx.ribbon({ name: 'wake', dur, alpha: pass, segments: 44,
+      path: (t, u) => orbit(angle(u) - wake * (1 - t) * (calm ? 0.46 : 1)),
+      width: u => k * pass(u) * (0.115 + 0.065 * sun(u)), taper: t => t * (2 - t),
+      color: ['secondary', 'accent', 'core'], glow: 0.68 });
+    if (!flat) {
+      fx.shape(glow, { name: 'sunlight', dur, pos, size: u => k * pass(u) * flare * (0.43 + peak(u)),
+        color: 'primary', alpha: u => 0.62 * sun(u) + 0.27 * peak(u), glow: 0.85 });
+    }
+    fx.shape(orbitalProbe, { name: 'spacecraft', dur, pos, size: u => 1.23 * span(u), rot: roll,
+      color: 'secondary', color2: 'primary', color3: 'core',
+      p: { sun, cells: Math.round(cells), sweep: u => 2.5 * smooth((u - crossing + 0.16) / 0.29) - 1.25 } });
+    // The glint walks across the glass, then rests briefly on the outer frame.
+    function reflection(u: number): [number, number] {
+      const [x, y] = pos(u);
+      const dx = span(u) * (1.5 * smooth((u - crossing + 0.16) / 0.29) - 0.75);
+      return [x + dx * Math.cos(roll(u)), y + dx * Math.sin(roll(u))];
+    }
+    fx.shape(solarCross, { name: 'sunlight', dur, pos: reflection, rot: u => 0.17 + 0.09 * sun(u),
+      size: u => k * flare * pass(u) * (0.12 * sun(u) + (calm ? 0.38 : 0.89) * peak(u)),
+      color: 'core', color2: 'accent', glow: 0.84, p: { waist: flat ? 0.24 : 0.17 } });
+    fx.sound('hit', { at: crossing * dur, volume: 0.13, pitch: 1.8 });
+  };
+}
+
+export default defineEffect({
+  id: 'cosmic.spacecraft-sunrise',
+  title: 'Orbiting spacecraft brightens',
+  category: 'cosmic',
+  use: 'Place at the centre of a star map orbit when a satellite emerges from shadow and catches the sun.',
+  find: {
+    en: ['orbiting spacecraft brightens', 'satellite glint', 'solar panel reflection', 'orbiter leaving eclipse', 'spaceship in sunlight'],
+    zh: ['环绕行星的航天器变亮', '卫星闪光', '太阳能板反光', '飞船飞出阴影', '卫星轨道'],
+  },
+  events: ['spawn'], timing: 'once', duration: 2.8,
+  extent: 3.1, extentMax: 4.15, kind: 'orbit', objects: ['planet', 'spacecraft'],
+  params: {
+    radius: { default: 1.94, min: 1.62, max: 2.4, about: 'Semi-major axis of the orbital path.' },
+    tilt: { default: 0.33, min: -0.65, max: 0.83, about: 'Angle of the entire orbit in radians.' },
+    depth: { default: 0.58, min: 0.42, max: 0.92, about: 'Ratio of the short axis to the long axis.' },
+    craft: { default: 0.85, min: 0.58, max: 1.1, about: 'Half span of the spacecraft with deployed panels.' },
+    planet: { default: 0.79, min: 0.48, max: 0.98, about: 'Radius of the banded world at the focus of the pass.' },
+    cells: { default: 3, min: 2, max: 6, about: 'Number of photovoltaic columns across each wing.' },
+    flare: { default: 0.95, min: 0.55, max: 1.22, about: 'Reach of the sunlight reflected from the arrays.' },
+    crossing: { default: 0.52, min: 0.37, max: 0.66, about: 'Fraction of the pass at which the spacecraft catches the sun.' },
+    travel: { default: 5.8, min: 3.8, max: 7.3, about: 'Angle in radians travelled during the pass.' },
+    wake: { default: 1.75, min: 0.78, max: 3.1, about: 'Length of the bright trailing arc in radians.' },
+  },
+  variants: {
+    dawn: { about: 'A slow gold sunrise over a near-circular violet orbit.', colors: ['#ffbc52', '#654294', '#fd6948', '#fff4cc'],
+      speed: 0.76, params: { depth: 0.88, tilt: -0.5, flare: 1.2, crossing: 0.61 } },
+    scoutingProbe: { about: 'A tiny cyan scout cuts a long arc on a fast low pass.', speed: 1.36,
+      colors: ['#3edaff', '#254abc', '#73ffba', '#eeffff'], params: { craft: 0.62, travel: 7.1, wake: 2.95, depth: 0.46, tilt: -0.28 } },
+    deepSpace: { about: 'A wide silver array glints in open space without a planet or orbit guide.',
+      parts: { planet: { off: true }, orbit: { off: true } }, params: { craft: 1.09, radius: 1.65, tilt: 0.78, cells: 5 },
+      colors: ['#adc4ff', '#6651ae', '#ff7dcd', '#ffffff'] },
+  },
+  build: flight(false), reduced: flight(true),
+});

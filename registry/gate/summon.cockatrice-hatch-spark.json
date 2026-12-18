@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/summon/cockatrice-hatch-spark.ts": "a26e316bba039bb651fb0f53d2cc37f73f706bd507887320cc26e960328534c8",
+    "effects/summon/cockatrice-hatch-spark.ts": "b2e6b727e81602416fac37f49129541e4c78fa16c0de8d0babc349b12d74da60",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
     "shapes/summon-cockatrice-hatch-spark.ts": "7cf8956f07c03f3737396cc652d2672022369b2cf6b9a80740289dca2684288f",
@@ -47,6 +47,7 @@
       "quiet",
       "mini",
       "greenHeartbeat",
+      "wispySteam",
       "colossus"
     ],
     "variantReach": {
@@ -55,6 +56,7 @@
       "quiet": 2.224,
       "mini": 1.686,
       "greenHeartbeat": 1.85,
+      "wispySteam": 1.308,
       "colossus": 3.646
     },
     "closest": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.drift-bands",
   "src": {
-    "effects/smoke/drift-bands.ts": "4662802588982e710edc617f01a8138205d8d34122be66c9e3cfd869d9c7619c"
+    "effects/smoke/drift-bands.ts": "0e2911d6306d1192a4cebd435496968838f18636878cd74ffda53f039c9b2ec8"
   },
   "kind": "fog",
   "kind2": null,
@@ -189,6 +189,17 @@
         "c": [
           "mist around a cloak",
           "silver mist drifting past"
+        ]
+      },
+      "meadowDust": {
+        "e": [
+          "sideways drifting meadow dust haze",
+          "windblown grassland dust",
+          "low field dust veil"
+        ],
+        "c": [
+          "meadow breeze",
+          "dry grassland"
         ]
       }
     },

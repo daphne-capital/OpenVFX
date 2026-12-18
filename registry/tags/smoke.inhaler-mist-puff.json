@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.inhaler-mist-puff",
   "src": {
-    "effects/smoke/inhaler-mist-puff.ts": "6438a479eec40ada3ae5735bf8f9263b14b97709031c39fc303b8ae10356883a"
+    "effects/smoke/inhaler-mist-puff.ts": "a53047bcfd5a60f86bb2168d0e366c2de389238c3c50ef7dcbb08aaf9bfb87f2"
   },
   "kind": "vapour",
   "kind2": null,
@@ -145,6 +145,17 @@
         "c": [
           "cool mist",
           "fine water spray"
+        ]
+      },
+      "blueSmokeCough": {
+        "e": [
+          "small blue smoke cough fading",
+          "tiny blue smoke puff",
+          "blue smoke dissipating"
+        ],
+        "c": [
+          "brief smoke exhale",
+          "fading blue cloud"
         ]
       }
     },

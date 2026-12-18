@@ -2,7 +2,7 @@
   "v": 1,
   "id": "summon.hydra-head-regrow",
   "src": {
-    "effects/summon/hydra-head-regrow.ts": "cb2bf7211abce483f378e93f449a0d8abb2e611a4612d7670b855772bd434074"
+    "effects/summon/hydra-head-regrow.ts": "85c131a524d92b8721ba83ff3921017208597e67aeafafb3c703417535015f58"
   },
   "kind": "growth",
   "kind2": "glow",
@@ -132,6 +132,17 @@
         "c": [
           "marsh haze",
           "reed bed"
+        ]
+      },
+      "breathingRoots": {
+        "e": [
+          "glowing roots breathing softly",
+          "slow pulsing green roots",
+          "soft root glow"
+        ],
+        "c": [
+          "forest floor magic",
+          "living soil"
         ]
       }
     },

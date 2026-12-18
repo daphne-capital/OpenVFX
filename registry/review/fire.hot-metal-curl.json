@@ -1,0 +1,14 @@
+{
+  "id": "fire.hot-metal-curl",
+  "author": "astra-build-3962",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/fire/hot-metal-curl.ts": "90230b109f20e52fcf960c8c2ef4384d28b6d5aab436e8be4e6b26be889084ca"
+  },
+  "sheet": "648d0fbe23a65bae79c4640ac8fc73ab80244da896d067490f17ab225c890b86",
+  "at": "2026-12-18T09:18:04.868Z",
+  "history": []
+}

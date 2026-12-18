@@ -361,6 +361,14 @@ export default defineEffect({
       parts: { streamers: { off: true }, mainBands: { size: 0.94, colors: ['#8499a5'] } },
       params: { bands: 2, thickness: 1.16, density: 0.46, drift: 1, wave: 1.42, span: 6.4, height: 5.6, wisps: 0 },
     },
+    meadowDust: {
+      about: 'A low veil of straw-colored dust drifts sideways across the meadow in a light breeze.',
+      colors: ['#d2b678', '#888955', '#f4dc9a'],
+      speed: 0.55,
+      glow: 0,
+      parts: { streamers: { off: true }, mainBands: { off: true }, backBands: { colors: ['#c5a967'] }, wisps: { size: 0.44 } },
+      params: { bands: 5, thickness: 1.72, density: 0.5, drift: 1, wave: 1.32, span: 9.8, height: 2.8, wisps: 24 },
+    },
     powderHaze: {
       about: 'Soft floating chalk-white powder haze billowing gently in place with dense drifting dust puffs.',
       colors: ['#f8f8f6', '#d2d4d8', '#ffffff'],
