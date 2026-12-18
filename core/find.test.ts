@@ -175,6 +175,67 @@ describe('core/find', () => {
     assert.equal(cat?.level, 'kind', 'without kinds each category is one');
   });
 
+  test('a weak material hit yields a styled kind lead, with the literal alternative retained', async () => {
+    const data = [
+      { id: 'space.well', title: 'Gravity well', elemental: true },
+      { id: 'fire.pillar', title: 'Fire pillar', elemental: true },
+      { id: 'air.burst', title: 'Air burst', elemental: true },
+    ];
+    const input = { kinds: [
+      { id: 'spray', words: ['particles'], lead: 'air.burst', modes: ['spark-fan'] },
+      { id: 'vortex', words: ['swirl'], lead: 'space.well', modes: ['eddy-pair'] },
+    ] };
+    const elements = ['fire', 'lightning', 'water'];
+    const o = { themes, elements, input, prefix: false };
+    const files = splitIndex(buildIndex(data, input), { registry: 'shapes', themes, elements });
+    const store = { manifest: JSON.parse(files.get('manifest.json')!), get: async (path: string) => JSON.parse(files.get(path)!) };
+    const query = 'blue fire tornado';
+    const matches = rank(data, query, o);
+    const first = matches[0]!;
+    assert.equal(first.effect, 'space.well');
+    assert.equal(first.p, PRIORS.kind);
+    assert.match(first.why, /composed kind vortex.*material fire.*colors.*element/);
+    assert.deepEqual(first.options, { colors: ['#0080ff'], element: 'fire' });
+    assert.equal(matches[1]?.effect, 'fire.pillar');
+    assert.match(playCode(first), /OpenVFX\.ELEMENTS\.find.*'fire'/);
+    for (const q of [query, 'tiny slow green sparks', 'pixel steam eddy pair', 'electric spark fan']) {
+      assert.deepEqual(await findIndexed(q, store), rank(data, q, o), q);
+    }
+    const sparks = rank(data, 'tiny slow green sparks', o)[0]!;
+    assert.equal(sparks.id, 'spray');
+    assert.equal(sparks.options.scale, 0.35);
+    assert.equal(sparks.options.speed, 0.5);
+    assert.deepEqual(sparks.options.colors, ['#22dd55']);
+    const eddy = rank(data, 'pixel steam eddy pair', o)[0]!;
+    assert.match(eddy.why, /mode eddy pair.*material steam/);
+    assert.equal(eddy.options.element, 'water');
+    assert.equal(eddy.options.theme, 'pixel');
+    assert.equal(eddy.options.variant, undefined, 'a kind mode is not a made-up variant');
+    assert.equal(rank(data, 'fire pillar', o)[0]?.kind, 'effect');
+  });
+
+  test('manner styles a direct result; a lone modifier is still searchable', () => {
+    const data = [{ id: 'flight.bolt', title: 'Bolt', target: true }, { id: 'time.slow', title: 'Slow' }];
+    const m = rank(data, 'tiny slow dense violent narrow leftward bolt')[0]!;
+    assert.equal(m.id, 'flight.bolt');
+    assert.deepEqual(m.options, { scale: 0.35, speed: 0.5, density: 1.8, intensity: 2, stretch: [1, 0.55], rotation: Math.PI });
+    assert.deepEqual(playOptions(m, { x: 12, y: 4 }).target, [-108, 4]);
+    assert.deepEqual(playOptions(m, { target: [5, 7] }).target, [5, 7]);
+    assert.match(playCode(m), /target: \[x - 120, y\]/);
+    assert.equal(rank(data, 'slow')[0]?.effect, 'time.slow');
+  });
+
+  test('weak fallback needs subject evidence and respects non-elemental leads and explicit colours', () => {
+    const data = [{ id: 'air.haze', title: 'Haze' }, { id: 'scene.lantern', title: 'Lantern', use: 'glow' }];
+    const input = { kinds: [{ id: 'glow', words: ['glow'], lead: 'air.haze' }] };
+    const o = { input, elements: ['poison'], prefix: false };
+    assert.equal(rank(data, 'glow', o)[0]?.effect, 'air.haze');
+    assert.equal(rank(data, 'glow through cathedral windows', o)[0]?.effect, 'scene.lantern');
+    const [lead] = rank(data, 'red poison glow', o);
+    assert.deepEqual(lead?.options, { colors: ['#ff3030'] });
+    assert.equal(rank(data, 'red poison glow', { ...o, limit: 0 }).length, 0);
+  });
+
   test('other languages rank as their English words do', () => {
     assert.equal(ids('moneda')[0], 'pickup.coin');
     assert.equal(rank(rows, 'bola de fuego', opts)[0]?.effect, rank(rows, 'fireball', opts)[0]?.effect);

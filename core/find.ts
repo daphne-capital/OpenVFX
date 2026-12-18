@@ -17,7 +17,7 @@
 // a title, a find phrase or a link keyword counts as matching every word at 10, and adds 100 for an id or alias, 20
 // for the others (with two extra levels for primary keywords). Chinese runs match find.zh phrases: the same phrase 10, one inside the other 8, a shared pair of
 // characters 3. Colour and art-style words are styling, not subject: "red explosion" searches "explosion". When
-// nothing matches, the answer is the lead effect of the nearest kind, at a low p: a query never comes back empty.
+// the best literal hit is weak, the nearest kind's lead can answer instead at a low p. The same styling applies.
 //
 // tools/vfx.mjs carries a copy of this ranking (it is downloaded alone and imports nothing); tools/find.test.mjs
 // checks that both rank a fixture identically. Change both together.
@@ -59,6 +59,7 @@ export const COLOR_WORDS: Readonly<Record<string, string>> = {
   red: '#ff3030', orange: '#ff8800', yellow: '#ffff00', gold: '#ffd700', green: '#22dd55',
   cyan: '#00ffff', blue: '#0080ff', violet: '#8800ff', purple: '#9800ff', pink: '#ff66c4',
   white: '#ffffff', black: '#000000', silver: '#c0c0c0', teal: '#00b3b3', magenta: '#ff00ff',
+  brown: '#99552b', grey: '#888888', gray: '#888888',
   golden: '#ffd700', lime: '#bfff00', amber: '#ffbf00', turquoise: '#40e0d0', aqua: '#00ffff',
 };
 /** Words that ask for an art style by another name. */
@@ -68,6 +69,39 @@ export const ELEMENT_ALIASES: Readonly<Record<string, string>> = {
   electric: 'lightning', electrical: 'lightning', electricity: 'lightning', fiery: 'fire', flaming: 'fire',
   icy: 'ice', frost: 'ice', frozen: 'ice', toxic: 'poison', magical: 'arcane',
 };
+// Material vocabulary is intentionally separate from the installed element ids. For now use the closest
+// available element, or a tint on a non-elemental lead. Never send an unrecognised material option to play.
+const MATERIALS: Readonly<Record<string, { element: string; tint: string }>> = {
+  fire: { element: 'fire', tint: '#ff881a' }, smoke: { element: 'shadow', tint: '#999999' },
+  sparks: { element: 'lightning', tint: '#ffcc55' }, electricity: { element: 'lightning', tint: '#aa99ff' },
+  ice: { element: 'ice', tint: '#99eeff' }, water: { element: 'water', tint: '#3399ff' },
+  steam: { element: 'water', tint: '#dceeff' }, dust: { element: 'earth', tint: '#ca9966' },
+  poison: { element: 'poison', tint: '#99dd22' }, holy: { element: 'holy', tint: '#ffdd77' },
+  shadow: { element: 'shadow', tint: '#7755aa' }, blood: { element: 'blood', tint: '#cc1122' },
+};
+function materialId(word: string): string | undefined {
+  const id = ELEMENT_ALIASES[word] ?? word;
+  return id === 'lightning' ? 'electricity' : Object.hasOwn(MATERIALS, id) ? id : undefined;
+}
+function materialOf(all: readonly string[]): string | undefined {
+  for (const word of all) {
+    const id = materialId(word);
+    if (id) return id;
+  }
+  return undefined;
+}
+
+// Multipliers are play options, not effect parameters. Direction assumes a screen with y increasing down.
+const MANNER: Readonly<Record<string, PlainStyle>> = {
+  tiny: { scale: 0.35 }, small: { scale: 0.65 }, big: { scale: 1.5 }, huge: { scale: 2 }, giant: { scale: 2.5 },
+  slow: { speed: 0.5 }, fast: { speed: 1.6 }, quick: { speed: 2 }, lingering: { speed: 0.4 },
+  faint: { intensity: 0.45, opacity: 0.5 }, soft: { intensity: 0.7, edge: 0.8 }, intense: { intensity: 1.6 }, violent: { intensity: 2 },
+  sparse: { density: 0.4 }, dense: { density: 1.8 }, wide: { stretch: [1, 1.6] }, narrow: { stretch: [1, 0.55] },
+  upward: { rotation: -Math.PI / 2 }, downward: { rotation: Math.PI / 2 }, leftward: { rotation: Math.PI }, rightward: { rotation: 0 },
+  clockwise: { spin: 2 }, counterclockwise: { spin: -2 },
+};
+const manner = (w: string): boolean => Object.hasOwn(MANNER, w);
+
 /** Words that never name what is searched for. */
 export const STOP_WORDS: ReadonlySet<string> = new Set(['a', 'an', 'the', 'and', 'of', 'for', 'with', 'on', 'vfx', 'effects', 'effect']);
 
@@ -156,7 +190,7 @@ export interface LinkRow {
 }
 
 /** A kind of effect (glow, burst, beam...): the words that name it and its lead effect, the last-resort answer. */
-export interface KindRow { id: string; words: readonly string[]; lead: string }
+export interface KindRow { id: string; words: readonly string[]; lead: string; modes?: readonly string[] }
 
 /** The probability given to what is not a judged or compiled link: an effect's own words, and the nearest kind. */
 export interface Priors {
@@ -257,7 +291,7 @@ export interface EffectEntry {
 /** What a ranked match needs of a link: one row of a link page. `e` holds its effects' numbers (one, or a pair). */
 export interface LinkEntry { id: string; e: number[]; o: PlainStyle[]; title: string; p: number; level: 'judged' | 'compiled' }
 /** A kind as the index keeps it: its words as stems and its lead effect's number. */
-export interface KindEntry { id: string; words: string[]; lead: number }
+export interface KindEntry { id: string; words: string[]; lead: number; modes?: string[] }
 
 /** At most this many links are kept under one key: the most probable, then the shortest-titled. */
 export const LINK_CAP = 256;
@@ -386,7 +420,12 @@ export function buildIndex(rows: readonly FindRow[], input: IndexInput = {}): Fi
   for (const k of input.kinds ?? []) {
     const lead = ordOf(k.lead);
     if (lead === undefined) dropped.push({ id: `kind:${k.id}`, e: k.lead });
-    else kinds.push({ id: k.id, words: [...new Set([...words(k.id), ...k.words.flatMap(words)].filter((w) => !STOP_WORDS.has(w)).map(stem))], lead });
+    else {
+      const vocabulary = [...words(k.id), ...k.words.flatMap(words)];
+      const modes = k.modes?.map((mode) => words(mode).map(stem).join(' ')).filter(Boolean).sort((a, b) => b.length - a.length);
+      kinds.push({ id: k.id, words: [...new Set(vocabulary.filter((w) => !STOP_WORDS.has(w)).map(stem))], lead,
+        ...(modes?.length ? { modes } : {}) });
+    }
   }
   if (kinds.length === 0) {
     // No kinds: each category is one, led by its best effect (highest quality, then lowest number).
@@ -491,11 +530,13 @@ export function plan(query: string, themes: readonly string[] = []): Plan {
   const themeSet = new Set(themes);
   const isStyle = (w: string): boolean => STOP_WORDS.has(w) || Object.hasOwn(COLOR_WORDS, w) || themeSet.has(THEME_ALIASES[w] ?? w);
   const latin = [...new Set(all)];
-  const subject = latin.filter((w) => !isStyle(w));
+  const hasSubject = latin.some((w) => !isStyle(w) && !manner(w));
+  const search = (w: string) => !isStyle(w) && !(hasSubject && manner(w));
+  const subject = latin.filter(search);
   const cjk = [...new Set(phrase.match(CJK_RUN) ?? [])];
   const terms = subject.length > 0 || cjk.length > 0 ? [...subject, ...cjk] : latin;
   const tokens = terms.map((token) => ({ token, alts: altsOf(token) }));
-  const kept = all.filter((w) => !isStyle(w) || STOP_WORDS.has(w));
+  const kept = all.filter((w) => search(w) || STOP_WORDS.has(w));
   const core = cjk.length === 0 && kept.length > 0 && kept.length < all.length ? kept.join(' ') : undefined;
   return { phrase, all, tokens, ...(core ? { core } : {}) };
 }
@@ -623,13 +664,28 @@ export function score(p: Plan, lookup: Lookup, effects = Infinity, priors: Prior
   return out.sort((x, y) => y.order - x.order || y.matched - x.matched || Number(y.exact) - Number(x.exact) || y.score - x.score || x.ord - y.ord);
 }
 
-/** The kind a query is nearest to: the most query words among its words, then the first. Null without kinds. */
-export function nearestKind(p: Plan, kinds: readonly KindEntry[]): { kind: KindEntry; overlap: number } | null {
-  const stems = [...new Set([...p.tokens.map((t) => t.token), ...p.all].filter((w) => !HAS_CJK.test(w)).map(stem))];
-  let best: { kind: KindEntry; overlap: number } | null = null;
+// Prefer a complete mode over incidental words ("spark fan" rather than a spark on a wire). A mode
+// describes the shape, not necessarily a variant on the lead. Only styleFromWords can select a variant.
+const KIND_WORDS: Readonly<Record<string, string>> = {
+  tornado: 'vortex', twister: 'vortex', whirlpool: 'vortex', whirlwind: 'vortex', cyclone: 'vortex',
+  spark: 'spray', burst: 'spray', halo: 'glow', ribbon: 'trail', ember: 'motes',
+};
+type Near = { kind: KindEntry; overlap: number; mode?: string };
+const shapeWords = (p: Plan) => p.tokens.map((t) => t.token).filter((w) => !materialId(w) || w === 'sparks');
+const namesKind = (w: string, kind: KindEntry) => w === stem(kind.id) || KIND_WORDS[w] === kind.id;
+export function nearestKind(p: Plan, kinds: readonly KindEntry[]): Near | null {
+  const said = ` ${p.all.map(stem).join(' ')} `;
+  const subject = shapeWords(p);
+  const stems = (subject.length ? subject : p.tokens.map((t) => t.token)).map(stem);
+  let best: Near | null = null;
+  let high = -1;
   for (const kind of kinds) {
-    const overlap = stems.filter((s) => kind.words.some((w) => w === s || (s.length >= 3 && w.startsWith(s)) || (w.length >= 3 && s.startsWith(w)))).length;
-    if (!best || overlap > best.overlap) best = { kind, overlap };
+    const mode = kind.modes?.find((m) => said.includes(` ${m} `));
+    const named = stems.some((w) => namesKind(w, kind));
+    const hits = stems.filter((w) => kind.words.includes(w) || namesKind(w, kind)).length;
+    const overlap = Math.max(hits, mode ? mode.split(' ').length : 0);
+    const value = overlap + (named ? 2 : 0) + (mode ? 2 : 0);
+    if (value > high) { best = { kind, overlap, ...(mode ? { mode } : {}) }; high = value; }
   }
   return best;
 }
@@ -638,10 +694,12 @@ export function nearestKind(p: Plan, kinds: readonly KindEntry[]): { kind: KindE
 
 /**
  * The play options a query's words ask for on one effect: colours ('red', 'gold'), an art style ('pixel', 'cartoon'),
- * an element when the effect takes one ('icy', 'poison') and one of its variants named in full ('emerald plasma').
+ * size, motion, strength, density, an element when the effect takes one ('icy', 'poison') and one of its variants named in full ('emerald plasma').
  */
 export function styleFromWords(all: readonly string[], effect: Pick<EffectEntry, 'elemental' | 'variants'>, themes: readonly string[] = [], elements: readonly string[] = []): PlainStyle {
   const style: PlainStyle = {};
+  for (const w of all) if (manner(w)) Object.assign(style, MANNER[w]);
+  if (Array.isArray(style.stretch)) style.stretch = [...style.stretch];
   const palette = [...new Set(all.map((w) => COLOR_WORDS[w]).filter((c): c is string => typeof c === 'string'))].slice(0, 4);
   if (palette.length > 0) style.colors = palette;
   const theme = all.map((w) => THEME_ALIASES[w] ?? w).find((w) => themes.includes(w));
@@ -699,12 +757,37 @@ function matchOf(s: Scored, p: Plan, priors: Priors, effects: EffectEntry[], lin
   };
 }
 
-function kindMatch(p: Plan, near: { kind: KindEntry; overlap: number }, lead: EffectEntry, priors: Priors, themes: readonly string[], elements: readonly string[]): Match {
+// With no close literal answer, compose a recognised shape. Require a real subject match: a colour,
+// material or manner alone must not turn a longer, unrelated request into a kind hit.
+function fallback(p: Plan, kinds: readonly KindEntry[], best?: Match): Near | null {
+  if (best && best.p >= 0.7) return null;
+  const near = nearestKind(p, kinds);
+  if (!best) return near;
+  if (!near?.overlap) return null;
+  const subject = shapeWords(p).map(stem);
+  if (!subject.length) return null;
+  if (best.p < 0.2 && near.overlap * 2 >= subject.length) return near;
+  // For an explicit material + shape, partial hits on the material alone are common. Only compose
+  // above the ordinary weak-match cutoff when the complete shape is a kind name or mode.
+  const mode = near.mode?.split(' ').filter((w) => !materialId(w) && !STOP_WORDS.has(w)).join(' ');
+  const named = subject.length === 1 && namesKind(subject[0]!, near.kind);
+  return materialOf(p.all) && (named || mode === subject.join(' ')) ? near : null;
+}
+
+function kindMatch(p: Plan, near: Near, lead: EffectEntry, priors: Priors, themes: readonly string[], elements: readonly string[]): Match {
   const options = styleFromWords(p.all, lead, themes, elements);
+  const material = materialOf(p.all);
+  if (near.overlap && material) {
+    const hint = MATERIALS[material]!;
+    if (!options.element && lead.elemental && elements.includes(hint.element)) options.element = hint.element;
+    if (!options.colors && (!options.element || ['smoke', 'steam', 'dust', 'sparks'].includes(material))) options.colors = [hint.tint];
+  }
   const pk = near.overlap > 0 ? priors.kind : priors.none;
+  const why = near.overlap ? [`composed kind ${near.kind.id}`, near.mode && `mode ${near.mode}`,
+    material && `material ${material}`].filter(Boolean).join(' ') : `nearest kind ${near.kind.id} (no word matched)`;
   return {
     kind: 'kind', id: near.kind.id, effect: lead.id, title: lead.title, matched: near.overlap, score: 0, p: pk, q: lead.q, level: 'kind',
-    why: `nearest kind ${near.kind.id}${near.overlap > 0 ? '' : ' (no word matched)'}`, options, steps: [{ effect: lead.id, options }],
+    why, options, steps: [{ effect: lead.id, options }],
     timing: lead.timing, duration: lead.duration, needs: lead.needs, target: lead.target,
   };
 }
@@ -799,6 +882,7 @@ function answers(o: FindOptions, fit?: FitTable) {
   const values: number[] = [];
   const add = (match: Match, order: number): void => {
     const m = withProfile(match, o);
+    if (m.kind === 'kind' && m.matched) m.why += ` ${JSON.stringify(m.options)}`;
     const key = answerOf(m);
     if (seen.has(key)) return;
     seen.add(key);
@@ -830,15 +914,17 @@ export function rank(rows: readonly FindRow[], query: string, o: RankOptions = {
   const themes = o.themes ?? [];
   const elements = o.elements ?? [];
   const top = p.tokens.length > 0 ? score(p, use, n, index.priors) : [];
-  if (top.length === 0) {
-    const near = nearestKind(p, index.kinds);
-    return near ? [withProfile(kindMatch(p, near, index.effects[near.kind.lead] as EffectEntry, index.priors, themes, elements), o)] : [];
-  }
   const { out, full, add } = answers(o, index.fit);
+  const matchAt = (s: Scored): Match => {
+    const link = s.ord >= n ? index.links[s.ord - n] : undefined;
+    return matchOf(s, p, index.priors, (link ? link.e : [s.ord]).map((ord) => index.effects[ord] as EffectEntry), link, themes, elements);
+  };
+  const first = top[0] && matchAt(top[0]);
+  const near = fallback(p, index.kinds, first);
+  if (near) add(kindMatch(p, near, index.effects[near.kind.lead]!, index.priors, themes, elements), top[0]?.order ?? 0);
   for (const s of top) {
     if (full(s)) break;
-    const link = s.ord >= n ? index.links[s.ord - n] : undefined;
-    add(matchOf(s, p, index.priors, (link ? link.e : [s.ord]).map((ord) => index.effects[ord] as EffectEntry), link, themes, elements), s.order);
+    add(s === top[0] ? first! : matchAt(s), s.order);
   }
   return out;
 }
@@ -868,8 +954,8 @@ export interface FindManifest {
   elements: string[];
   cap: number;
   priors: Priors;
-  /** The kinds for the last resort: [id, lead effect number, word stems]. */
-  kinds: [string, number, string[]][];
+  /** [id, lead effect number, word stems, optional mode phrases]. Older indexes omit the last field. */
+  kinds: [string, number, string[], string[]?][];
   /** Earlier ids by the live id. */
   aliases: Record<string, string>;
   /**
@@ -950,7 +1036,8 @@ export function splitIndex(index: FindIndex, o: { registry: string; themes: read
   }
   const body = {
     effects: index.effects.length, links: index.links.length, buckets, page, themes: [...o.themes], elements: [...o.elements], cap: LINK_CAP,
-    priors: index.priors, kinds: index.kinds.map((k): [string, number, string[]] => [k.id, k.lead, k.words]), aliases: index.aliases, files, tables,
+    priors: index.priors, kinds: index.kinds.map((k): FindManifest['kinds'][number] =>
+      k.modes ? [k.id, k.lead, k.words, k.modes] : [k.id, k.lead, k.words]), aliases: index.aliases, files, tables,
   };
   // Pin grades with the answers, without adding a field or a group to the v1 manifest. An ungraded index
   // keeps its original revision and files byte for byte. Only profiled readers ask for the optional file.
@@ -1018,10 +1105,6 @@ export async function findIndexed(query: string, store: FindStore, o: FindOption
     for (const bucket of buckets) for (const key of keys) if (bucket && Object.hasOwn(bucket, key)) merged.set(key, bucket[key] as number[]);
     top = score(p, { get: (k) => merged.get(k) }, m.effects, m.priors);
   }
-  if (top.length === 0) {
-    const near = nearestKind(p, (m.kinds ?? []).map(([id, lead, w]) => ({ id, lead, words: w })));
-    return near ? [withProfile(kindMatch(p, near, await effectAt(near.kind.lead), m.priors, m.themes, m.elements), o)] : [];
-  }
   const matchAt = async (s: Scored): Promise<Match> => {
     if (s.ord < m.effects) return matchOf(s, p, m.priors, [await effectAt(s.ord)], undefined, m.themes, m.elements);
     const n = s.ord - m.effects;
@@ -1031,10 +1114,17 @@ export async function findIndexed(query: string, store: FindStore, o: FindOption
   // As rank(): each answer once. Fetch the pages of a few more candidates at a time until the list is full.
   const limit = o.limit ?? 10;
   const { out, add, full } = answers(o, o.profile ? await readFit(store) : undefined);
+  const compose = async (first?: Match) => {
+    const kinds = (m.kinds ?? []).map(([id, lead, w, modes]) => ({ id, lead, words: w, modes }));
+    const near = fallback(p, kinds, first);
+    if (near) add(kindMatch(p, near, await effectAt(near.kind.lead), m.priors, m.themes, m.elements), top[0]?.order ?? 0);
+  };
+  if (!top.length) await compose();
   for (let i = 0; i < top.length && !full(top[i]!);) {
     const batch = top.slice(i, i + Math.max(1, limit - out.length) + 2);
-    i += batch.length;
     const matches = await Promise.all(batch.map(matchAt));
+    if (i === 0) await compose(matches[0]);
+    i += batch.length;
     matches.forEach((match, j) => add(match, batch[j]!.order));
   }
   return out;
@@ -1044,6 +1134,11 @@ export async function findIndexed(query: string, store: FindStore, o: FindOption
 export const liveId = (id: string, aliases: Readonly<Record<string, string>> | undefined): string => (aliases && Object.hasOwn(aliases, id) ? (aliases[id] as string) : id);
 
 // ---------------------------------------------------------------- playing a match
+
+function targetOffset(rotation: unknown): [number, number] {
+  const angle = typeof rotation === 'number' ? rotation : 0;
+  return [Math.round(120 * Math.cos(angle)), Math.round(120 * Math.sin(angle))];
+}
 
 /**
  * The options to play one effect of a match with at a place: its plain options with the theme and element ids turned
@@ -1065,7 +1160,10 @@ export function playOptions<T extends { id: string }, E extends { id: string }>(
   }
   const x = typeof extra.x === 'number' ? extra.x : 0;
   const y = typeof extra.y === 'number' ? extra.y : 0;
-  if (match.target && extra.target === undefined) o.target = [x + 120, y];
+  if (match.target && extra.target === undefined) {
+    const [dx, dy] = targetOffset(extra.rotation ?? o.rotation);
+    o.target = [x + dx, y + dy];
+  }
   if (match.needs.includes('text') && extra.text === undefined) o.text = '+10';
   return { ...o, ...extra };
 }
@@ -1082,7 +1180,11 @@ const optionCode = (options: PlainStyle): string[] => Object.entries(options).ma
 export function playCode(match: Pick<Match, 'effect' | 'options' | 'needs' | 'target' | 'profile'> & { steps?: MatchStep[] }, fx = 'fx', profile = match.profile): string {
   const setup = profile ? `const host = OpenVFX.mountCanvas(canvas, { theme: OpenVFX.neon, effects: OpenVFX.EFFECTS, profile: ${JSON.stringify(profile).replaceAll('<', '\\u003c')} });\nhost.start();\nconst ${fx} = host.vfx;\n` : '';
   const place = ['x', 'y'];
-  if (match.target) place.push('target: [x + 120, y]');
+  if (match.target) {
+    const [dx, dy] = targetOffset(match.options.rotation);
+    const shift = (d: number) => d ? ` ${d > 0 ? '+' : '-'} ${Math.abs(d)}` : '';
+    place.push(`target: [x${shift(dx)}, y${shift(dy)}]`);
+  }
   if (match.needs.includes('text')) place.push("text: '+10'");
   if (match.steps && match.steps.length > 1) {
     const steps = match.steps.map((s) => `{ ${[`effect: '${s.effect}'`, ...optionCode(s.options)].join(', ')} }`);

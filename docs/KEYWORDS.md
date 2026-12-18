@@ -23,6 +23,43 @@ and why it was chosen. `OpenVFX.load(id)` loads one effect by id. To see the ans
 `node vfx.mjs find "red explosion" --code`: it prints the page with that effect's own script tag and one plain
 `fx.play(...)` line, which also works from a page opened from disk. Details: [PLAIN-JS.md](PLAIN-JS.md).
 
+## From words to play options
+
+Search keeps the full phrase for exact matches. With a subject present it also searches without colours, art
+styles and manner words, so `tiny slow green sparks` can find a spark effect and set `scale: 0.35`, `speed: 0.5`
+and `colors: ["#22dd55"]`. A modifier on its own is still searchable. Options from the query override the same
+options on a link. A named variant must actually exist on the selected effect.
+
+| Words | Play options |
+| --- | --- |
+| tiny, small, big, huge, giant | `scale` 0.35, 0.65, 1.5, 2, 2.5 |
+| slow, fast, quick, lingering | `speed` 0.5, 1.6, 2, 0.4 |
+| faint, soft, intense, violent | `intensity` 0.45, 0.7, 1.6, 2; faint also lowers `opacity`, soft increases `edge` |
+| sparse, dense | `density` 0.4, 1.8 |
+| wide, narrow | `stretch` across the forward axis by 1.6 or 0.55 |
+| upward, downward, leftward, rightward | `rotation` and a matching example target for effects that fly |
+| clockwise, counterclockwise | `spin` 2 or −2 radians per second |
+
+Direction assumes screen coordinates with positive y down. A target you supply takes precedence. The effect
+still determines what the options can change: for example, `density` affects particles, not solid geometry.
+
+When the first literal answer has `p` below 0.20, search can offer the nearest kind's lead ahead of it if at least
+half the subject words point to that kind. For a named material plus an explicit kind, alias or complete mode,
+it does so below 0.70: a partial match on the material alone may miss the requested shape. For example,
+`blue fire tornado` can use the `vortex` lead with the `fire` element and a blue palette. A mode such as `spark fan`
+helps identify the kind; it is not sent as a variant unless the lead declares it. The split index stores mode
+phrases as an optional fourth entry on each kind. Indexes without it still load.
+
+A composed result has `level: 'kind'`. Its `why` names the kind, any matched mode and material, and the actual
+options. It uses the kind prior (`p` 0.20 by default), **not** the probability of the literal answer it displaced.
+Distinct literal alternatives remain available. Without any hits or kind evidence the first lead has the lower
+no-match prior (0.05). This is separate from compiled `kind+words` links, which keep their own calibration.
+
+Fire, ice, water, poison, holy, shadow and blood use their corresponding elements when supported; electricity
+uses lightning. On a composed lead, smoke, sparks, steam and dust approximate the material with shadow,
+lightning, water and earth respectively and a tint. Non-elemental leads can only take a tint, and an explicit
+colour wins. A kind lead approximates the requested look, not necessarily every detail of the object or motion.
+
 ## Search for a game
 
 Pass a `profile` to prefer effects that work in your game. Keep it for the host as well as the search:
