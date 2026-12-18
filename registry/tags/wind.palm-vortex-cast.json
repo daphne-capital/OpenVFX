@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "wind.palm-vortex-cast",
+  "src": {
+    "effects/wind/palm-vortex-cast.ts": "d70e7f64a7c43eb1988b96e378673065ed64d4ba532a44530b060bdadd18f4c9"
+  },
+  "kind": "vortex",
+  "kind2": "trail",
+  "objects": [
+    "hand"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind",
+      "projectile"
+    ],
+    "c": [
+      "trail",
+      "arcane"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T17:03:35.001Z",
+  "passes": 1,
+  "note": "A spinning air ring flies forward trailing wispy streamers.",
+  "flags": [
+    "moving-matter:hand"
+  ]
+}

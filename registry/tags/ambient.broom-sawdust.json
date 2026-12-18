@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.broom-sawdust",
+  "src": {
+    "effects/ambient/broom-sawdust.ts": "a9b261d4c7a939949fe51fcfc3972b6fe4717bacbe68ea1dfcb4a84e1a12cbf0"
+  },
+  "kind": "grains",
+  "kind2": "spray",
+  "objects": [
+    "broom"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": [
+      "wind",
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T17:03:34.823Z",
+  "passes": 1,
+  "note": "Sawdust and curled shavings gather in ridges as chips scatter.",
+  "flags": [
+    "moving-matter:broom"
+  ]
+}
