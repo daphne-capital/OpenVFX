@@ -13,18 +13,18 @@
   "bare": "y",
   "cats": {
     "y": [
-      "impact",
       "vehicle",
-      "smoke"
+      "impact"
     ],
     "c": [
+      "smoke",
       "earth"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T16:00:50.089Z",
-  "passes": 1,
-  "note": "Dust vents upward and sideways with a burst of grit.",
+  "at": "2026-12-18T16:33:20.415Z",
+  "passes": 2,
+  "note": "Low dust clouds, rising plume and grit mark the collision.",
   "flags": [
     "moving-matter:rail",
     "moving-matter:wagons"

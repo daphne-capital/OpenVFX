@@ -13,17 +13,16 @@
   "cats": {
     "y": [
       "nature",
-      "earth",
-      "debuff"
+      "earth"
     ],
     "c": [
-      "arcane"
+      "debuff"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T16:00:50.344Z",
-  "passes": 1,
-  "note": "Roots branch, dig in and scatter cinders without the ash bank.",
+  "at": "2026-12-18T16:33:20.116Z",
+  "passes": 2,
+  "note": "Forked roots still grow and grip as cinders scatter.",
   "flags": [
     "moving-matter:ash"
   ]

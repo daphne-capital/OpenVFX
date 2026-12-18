@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.steam-rise",
   "src": {
-    "effects/smoke/steam-rise.ts": "eedc0a0f45cead7e2b37a0d48aa8929882a8d1c3cba8e2f0669f4ccd94d7ab98"
+    "effects/smoke/steam-rise.ts": "f9f56c938c39303805018966855b4072c6c868b78771ff057bc1874886d33d17"
   },
   "kind": "vapour",
   "kind2": null,
@@ -12,12 +12,15 @@
     "y": [
       "smoke"
     ],
-    "c": []
+    "c": [
+      "water",
+      "nature"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T16:33:20.557Z",
   "passes": 1,
-  "note": "rising steam; nothing to remove",
+  "note": "Steam wisps, buoyant puffs, surface haze and condensation rise independently.",
   "flags": [],
   "search": {
     "en": {

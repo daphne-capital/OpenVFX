@@ -12,17 +12,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "nature"
+      "nature",
+      "trail"
     ],
     "c": [
-      "pickup",
-      "wind"
+      "pickup"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T16:00:51.249Z",
-  "passes": 1,
-  "note": "Tapered turning arcs, landing shadow and drifting pollen remain.",
+  "at": "2026-12-18T16:33:20.233Z",
+  "passes": 2,
+  "note": "Turning air streaks, landing shadow and drifting pollen remain.",
   "flags": [
     "moving-matter:sprig"
   ],

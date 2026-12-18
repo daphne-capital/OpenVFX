@@ -21,9 +21,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T16:00:52.667Z",
-  "passes": 1,
-  "note": "Repeated flashes throw fans of sparks above a pulsing heat glow.",
+  "at": "2026-12-18T16:33:20.245Z",
+  "passes": 2,
+  "note": "Repeated strike flashes throw sparks and embers above a heat glow.",
   "flags": [
     "moving-matter:hammer"
   ],

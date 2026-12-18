@@ -13,8 +13,8 @@
   "bare": "y",
   "cats": {
     "y": [
-      "ice",
       "water",
+      "ice",
       "light"
     ],
     "c": [
@@ -22,9 +22,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T16:00:50.011Z",
-  "passes": 1,
-  "note": "Successive meltwater drops trigger ripples, light bursts and spray.",
+  "at": "2026-12-18T16:33:20.203Z",
+  "passes": 2,
+  "note": "Three falling drops trigger luminous ripples and fine spray.",
   "flags": [
     "moving-matter:bowl",
     "moving-matter:icicles"
