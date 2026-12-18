@@ -18,7 +18,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const px = fx.look.theme.pixel;
   const chunk = fx.look.chunk;
   const flat = fx.look.solid > 0;
-  const baseWidth = 0.01 * fx.p.thickness * (flat ? Math.min(chunk, 1.45) : 1);
+  const baseWidth = 0.013 * fx.p.thickness * (flat ? Math.min(chunk, 1.45) : 1);
 
   // Live reactive speed input (`handle.set('speed', n)`), defaulting to the `speed` parameter.
   const liveSpeed = (): number => Math.max(0.15, Math.min(3, fx.input('speed', fx.p.speed) * Math.sqrt(fx.intensity)));
@@ -57,7 +57,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // 3. Main speed streaks rushing outward from the centre (or sideways) around the clear middle.
   fx.post(speedStreaks, {
-    name: 'streaks', anchored: true, color: 'primary', color2: 'core',
+    name: 'streaks', anchored: true, color: 'primary', color2: 'core', color3: 'accent',
     alpha: flat ? 0.96 : 0.88,
     p: {
       density: Math.round(density),
@@ -82,6 +82,8 @@ export default defineEffect({
   id: 'screen.speed-lines',
   title: 'Speed lines',
   category: 'screen',
+  kind: 'sweep',
+  objects: [],
   use: 'Show great speed across the whole view: thin motion streaks rush past the screen edges while the middle stays clear, scaling live with a "speed" input.',
   find: {
     en: ['speed lines', 'motion lines', 'anime speed', 'dash screen', 'sprint overlay', 'turbo lines', 'rush lines', 'fast motion'],
@@ -124,8 +126,7 @@ export default defineEffect({
     },
     subtle: {
       about: 'A light running breeze: sparse, slender streaks hugging only the far corners with a wide clear centre.',
-      params: { density: 20, speed: 0.55, clearRadius: 0.82, thickness: 0.65, edgeTint: 0.12 },
-      parts: { fineStreaks: { off: true } },
+      params: { density: 34, speed: 0.8, clearRadius: 0.7, thickness: 0.92, edgeTint: 0.26 },
       volume: 0.45,
     },
     crimsonRush: {
