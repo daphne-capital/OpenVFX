@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "text.breath-distance",
+  "src": {
+    "effects/text/breath-distance.ts": "214acc9f39fa0882e8f7e905b2e284d85d7a1f501f846c23cdffecb8fef19bf8"
+  },
+  "kind": "hud",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "text",
+      "ui"
+    ],
+    "c": [
+      "smoke",
+      "ice"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T04:48:11.745Z",
+  "passes": 1,
+  "note": "Distance digits drift inside a puff of breath with fine droplets.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

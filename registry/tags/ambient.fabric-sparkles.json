@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.fabric-sparkles",
+  "src": {
+    "effects/ambient/fabric-sparkles.ts": "0a9799e669a2400ebf6e0a13080ea18dc1dbffb1a8a150af06dfc35afcae23b1"
+  },
+  "kind": "glints",
+  "kind2": "strips",
+  "objects": [
+    "silk",
+    "hem"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "arcane",
+      "wind"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T04:48:12.779Z",
+  "passes": 1,
+  "note": "Split: silk and hem form the scarf; drifting sparkle points remain.",
+  "flags": []
+}

@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "text.double-error-flash",
+  "src": {
+    "effects/text/double-error-flash.ts": "790fa173344bde2d8ec5fc4f40e7a1e230aa241095f7313ae44394bee3bd6819"
+  },
+  "kind": "hud",
+  "kind2": "glyph",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "text",
+      "ui"
+    ],
+    "c": [
+      "status"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T04:48:12.676Z",
+  "passes": 1,
+  "note": "Warning text and its striped graphic brackets flash twice.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

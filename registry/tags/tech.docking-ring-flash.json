@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "tech.docking-ring-flash",
+  "src": {
+    "effects/tech/docking-ring-flash.ts": "481d5bdaad1a2218f02eb0ecf933a9b15e0ac050d47f5d0a6709975d47a89e39"
+  },
+  "kind": "lamprow",
+  "kind2": "rings",
+  "objects": [
+    "clamps"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech",
+      "light"
+    ],
+    "c": [
+      "vehicle",
+      "status"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T04:48:12.100Z",
+  "passes": 1,
+  "note": "Circular signal lights and expanding confirmation pulse remain without latch hardware.",
+  "flags": [],
   "search": {
     "en": {
       "e": [
