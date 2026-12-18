@@ -21,11 +21,9 @@ import { TOGETHER_LEVEL, togetherWays } from './wide.mjs';
 import { comboHolds, varyHolds } from './takes.mjs';
 import { variantChecks } from './variants.mjs';
 
-import { Frame } from '../../core/frame.ts';
-import { CANVAS_FIELD_LIMIT, fieldMarks } from '../../render/canvas2d/field.ts';
+import { fieldPoints } from './field.mjs';
 import { meshBoxes } from './mesh.mjs';
 
-const FIELD_SCRATCH = new Frame();
 const MARK = 20;
 const VERT = 12;
 export const STEP = 1 / 60;
@@ -205,8 +203,11 @@ export function measure(frame, center = [0, 0]) {
       Math.abs(pos[1] - cy) + spread * (Math.abs(u[1]) + Math.abs(v[1])),
     );
   };
+  // A field's particles, as [x, y, area x alpha]: counted in the total below, so within() must count them too.
+  const fieldPts = [];
   const within = (extent) => {
     let inside = 0;
+    for (const [x, y, e] of fieldPts) if (Math.max(Math.abs(x - cx), Math.abs(y - cy)) <= extent) inside += e;
     for (let i = 0; i < frame.markCount; i += 1) {
       const o = i * MARK;
       const area = Math.hypot(m[o + 4], m[o + 5], m[o + 6]) * Math.hypot(m[o + 8], m[o + 9], m[o + 10]) * 4 * m[o + 15];
@@ -255,17 +256,14 @@ export function measure(frame, center = [0, 0]) {
     } else if (item.kind === 'field') {
       // The first particles of the stream (the Canvas fallback's own reference) stand for all of them.
       if (!item.data.every(Number.isFinite)) out.bad += 1;
-      fieldMarks(item, FIELD_SCRATCH);
-      const fm = FIELD_SCRATCH.marks;
-      const share = item.count / Math.max(1, Math.min(CANVAS_FIELD_LIMIT, item.count));
-      out.field += Math.round(FIELD_SCRATCH.markCount * share);
-      for (let i = 0; i < FIELD_SCRATCH.markCount; i += 1) {
-        const o = i * MARK;
-        const a = fm[o + 15];
-        if (!Number.isFinite(a) || !Number.isFinite(fm[o]) || !Number.isFinite(fm[o + 1])) { out.bad += 1; continue; }
-        out.energy += Math.hypot(fm[o + 4], fm[o + 5], fm[o + 6]) * Math.hypot(fm[o + 8], fm[o + 9], fm[o + 10]) * 4 * a * share;
-        if (a > 0.004) out.reach = Math.max(out.reach, Math.abs(fm[o] - cx), Math.abs(fm[o + 1] - cy));
-        out.alphaMax = Math.max(out.alphaMax, a);
+      const field = fieldPoints(item);
+      out.field += field.count;
+      out.bad += field.bad;
+      for (const p of field.points) {
+        out.energy += p.energy;
+        fieldPts.push([p.x, p.y, p.energy]);
+        if (p.alpha > 0.004) out.reach = Math.max(out.reach, Math.abs(p.x - cx), Math.abs(p.y - cy));
+        out.alphaMax = Math.max(out.alphaMax, p.alpha);
       }
     } else if (item.kind === 'text') {
       if ([...item.pos, ...item.u, ...item.v, ...item.rgba].some((n) => !Number.isFinite(n))) out.bad += 1;
@@ -312,6 +310,7 @@ function points(frame) {
   }
   for (const item of frame.items) {
     if (item.kind === 'mesh') for (const b of meshBoxes(item)) list.push([b.x, b.y, b.energy]);
+    if (item.kind === 'field') for (const p of fieldPoints(item).points) if (p.energy > 0) list.push([p.x, p.y, p.energy]);
     if (item.kind !== 'shape' || item.screen) continue;
     const e = Math.hypot(...item.u) * Math.hypot(...item.v) * 4 * item.t[3];
     if (e > 0) list.push([item.pos[0], item.pos[1], e]);

@@ -2,6 +2,7 @@
 // its range, with nothing in its description to say so, leaves a game a value at which the effect is quietly missing
 // what its name and its preview promise (a spark trail whose marks never land). Measured on frame data in Node, part
 // by part: each drawn layer is wrapped while the effect builds, so what it draws is counted under its part's name.
+import { fieldWeight } from './field.mjs';
 import { meshWeight } from './mesh.mjs';
 const MARK = 20;
 const VERT = 12;
@@ -19,13 +20,14 @@ function drawnSince(f, marks, verts, items, lights) {
     const item = f.items[i];
     if (item.kind === 'shape') sum += item.screen ? item.t[3] : Math.hypot(...item.u) * Math.hypot(...item.v) * 4 * item.t[3];
     else if (item.kind === 'mesh') sum += meshWeight(item);
+    else if (item.kind === 'field') sum += fieldWeight(item);
     else if (item.kind === 'text') sum += Math.hypot(...item.u) * Math.hypot(...item.v) * 4 * item.rgba[3];
   }
   for (let i = lights; i < f.lights.length; i += 1) sum += f.lights[i].intensity;
   return Number.isFinite(sum) ? sum : 0;
 }
 
-const LAYER_CALLS = new Set(['sprites', 'ribbon', 'trail', 'mesh', 'shape', 'post', 'text', 'light', 'sim']);
+const LAYER_CALLS = new Set(['sprites', 'field', 'ribbon', 'trail', 'mesh', 'shape', 'post', 'text', 'light', 'sim']);
 
 /**
  * The effect with every drawn layer wrapped: what each draws is added to `seen` under its part's name. The builder
