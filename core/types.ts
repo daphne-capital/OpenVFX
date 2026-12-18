@@ -214,12 +214,29 @@ export interface Particle {
   glow: number;
 }
 
+/** Volume in local units. A cone starts at its tip and widens along the launch axis. */
+export type FieldOrigin3 = (
+  | { shape: 'sphere'; r: number }
+  | { shape: 'cone'; r: number; h: number }
+  | { shape: 'box'; w: number; h: number; d: number }
+) & { at?: Vec3 };
+
 /** Instanced, seekable particles. As sprites, but no per-particle callbacks or motion history.
  * Life curves and colour ramps are sampled at 17 evenly spaced ages. Use rate for a continuous stream. */
 export interface FieldSpec extends Omit<SpritesSpec, 'each' | 'world' | 'wobble' | 'color' | 'velocityStretch' | 'sheet'> {
   color: Role | readonly Role[];
   /** Curl velocity in effect units/s, eddy scale in effect units, scroll in radians/s. */
-  flow?: { strength: number; scale?: number; scroll?: number };
+  flow?: { strength: number; scale?: number; scroll?: number; z?: number };
+  /** Replaces from. A sphere without dir or tilt launches radially, even at r=0. */
+  from3d?: FieldOrigin3;
+  /** Radians out of the xy plane; dir is the azimuth. */
+  tilt?: number;
+  /** Acceleration along local z; dragZ defaults to drag. */
+  gravityZ?: number;
+  dragZ?: number;
+  /** Sample a loaded trajectory over life; the analytic launch is the fallback. */
+  path?: import('./field-paths.ts').FieldPathName;
+  pathScale?: number;
   /** In seamless mode, fill a stream from the previous period. Set false for a baked intro. */
   prewarm?: boolean;
 }
@@ -934,6 +951,8 @@ export interface Binding extends Styling, Pick<PlayOptions, 'surface' | 'surface
 export interface StandardEvent extends SignalEvent { time: number; age: number }
 
 export interface VfxOptions {
+  /** Preloaded particle trajectories keyed by name. Only plays naming a set use it. */
+  fieldPaths?: import('./field-paths.ts').FieldPaths;
   /** Opt in to start, peak, impact, end and normalized authored cues. Leaves on.signal and onSignal unchanged. */
   onStandard?(event: StandardEvent): void;
   /** Game-wide defaults for the camera, look, detail, backdrop and ambient light. Explicit settings win. */

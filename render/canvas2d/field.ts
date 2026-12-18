@@ -59,7 +59,30 @@ export function fieldMarks(item: FieldItem, frame: Frame): void {
       x0 += a * v[10]!; y0 += a * v[11]!;
     }
     const theta = v[20]! + bearing * v[22]! + (rand(5) - 0.5) * v[21]!;
-    const speed = range(18, 6), vx = speed * Math.cos(theta), vy = speed * Math.sin(theta);
+    const speed = range(18, 6);
+    let vx = speed * Math.cos(theta), vy = speed * Math.sin(theta), z = v[26]! * (rand(12) - 0.5), vz = 0;
+    if (v[90]) {
+      const tilt = v[84]!, ct = Math.cos(tilt), st = Math.sin(tilt);
+      z += v[82]!; vx *= ct; vy *= ct; vz = speed * st;
+      if (shape === 6) {
+        const h = 2 * a - 1, r = Math.sqrt(Math.max(0, 1 - h * h)), radius = v[10]! * Math.cbrt(b);
+        x0 += radius * r * Math.cos(bearing); y0 += radius * r * Math.sin(bearing); z += radius * h;
+        if (v[22] && !v[89]) { vx = speed * r * Math.cos(theta); vy = speed * r * Math.sin(theta); vz = speed * h; }
+      } else if (shape === 7) {
+        const angle = v[22] ? Math.PI / 2 : v[20]!, c = Math.cos(angle), s = Math.sin(angle);
+        const r = v[10]! * Math.sqrt(a), along = v[11]! * ct - st * Math.sin(bearing) * r;
+        const rx = c * along - s * Math.cos(bearing) * r, ry = s * along + c * Math.cos(bearing) * r;
+        const rz = st * v[11]! + ct * Math.sin(bearing) * r, q = Math.cbrt(b), length = Math.hypot(rx, ry, rz);
+        x0 += q * rx; y0 += q * ry; z += q * rz;
+        vx = speed * (length ? rx / length : c * ct); vy = speed * (length ? ry / length : s * ct);
+        vz = speed * (length ? rz / length : st);
+      } else if (shape === 8) {
+        x0 += (a - 0.5) * v[10]!; y0 += (b - 0.5) * v[11]!; z += (rand(14) - 0.5) * v[83]!;
+      }
+      const dragZ = v[86]!, dampZ = dragZ * age > 0.001, decayZ = dampZ ? Math.exp(-dragZ * age) : 1;
+      const dz = dampZ ? (1 - decayZ) / dragZ : age, gz = dampZ ? (age - dz) / dragZ : age * age / 2;
+      z += vz * dz + v[85]! * gz; vz = vz * decayZ + v[85]! * dz;
+    }
     const lift = v[22] ? bearing : theta;
     const ax = v[24]! + v[15]! * Math.cos(lift), ay = v[25]! + v[15]! * Math.sin(lift);
     const damp = drag * age > 0.001;
@@ -81,6 +104,28 @@ export function fieldMarks(item: FieldItem, frame: Frame): void {
       }
     }
     let x = x0 + dx + driftX, y = y0 + dy + driftY;
+    if (item.path) {
+      const { samples, particles, takes, bytes } = item.path;
+      const root = (v[4]! | (v[5]! << 16)) >>> 0, row = (root % takes) * particles + i % particles;
+      const phi = 2 * Math.PI * random(root, 17) + Math.floor(i / particles) * 2.39996323;
+      const c = Math.cos(phi), s = Math.sin(phi), sign = root & 256 ? -1 : 1;
+      const offset = (rand(15) - 0.5) * 0.16, f = (u + u * (1 - u) * offset) * (samples - 1);
+      const col = Math.min(Math.floor(f), samples - 2), ix = (row * samples + col) * 4;
+      const read = (j: number, k: number) => (bytes[j + k]! + ((bytes[j + 3]! >> (2 * k)) & 3) * 256 - 512) / 192;
+      const point = (k: number) => lerp(read(ix, k), read(ix + 4, k), f - col) * v[88]!;
+      const tangent = (k: number) => (read(ix + 4, k) - read(ix, k)) * (samples - 1) / life * (1 + (1 - 2 * u) * offset) * v[88]!;
+      const bias = v[75]! + (1 - v[79]!) * 4;
+      x = x0 + c * sign * point(0) - s * point(2) + v[71]! * g + driftX;
+      y = y0 + point(1) + bias * g + driftY;
+      z = v[82]! + s * sign * point(0) + c * point(2) + v[26]! * (rand(12) - 0.5);
+      sx = c * sign * tangent(0) - s * tangent(2) + v[71]! * d; sy = tangent(1) + bias * d;
+      vz = s * sign * tangent(0) + c * tangent(2);
+    }
+    if (v[87]) {
+      const t = (phase + cycle * period + age * 0.5) * v[30]!;
+      const lift = v[87] * Math.cos((0.9 * x - 1.2 * y) * v[29]! + t);
+      z += age * lift; vz += lift;
+    }
     const orbit = range(32, 7);
     if (orbit) {
       const c = Math.cos(orbit * age), s = Math.sin(orbit * age);
@@ -97,8 +142,15 @@ export function fieldMarks(item: FieldItem, frame: Frame): void {
       const weight = fade ** v[50]!;
       radius *= Math.sqrt(weight); alpha /= weight;
     }
-    const rot = v[7] ? v[55]! : v[54] === 1 ? Math.atan2(sy, sx) : v[54] === 2 ? Math.atan2(y, x) : range(40, 10) + age * range(42, 11);
-    frame.mark(p, x, y, v[26]! * (rand(12) - 0.5), radius, range(38, 9), rot, v[44]!,
+    let radial = Math.atan2(y, x);
+    if (v[90] && v[54]) {
+      const a = v[54] === 1 ? sx : x, b = v[54] === 1 ? sy : y, c = v[54] === 1 ? vz : z;
+      const dx = p.bxx * a + p.byx * b + p.bnx * c, dy = p.bxy * a + p.byy * b + p.bny * c, dz = p.bxz * a + p.byz * b + p.bnz * c;
+      sx = dx * p.fxx + dy * p.fxy + dz * p.fxz; sy = dx * p.fyx + dy * p.fyy + dz * p.fyz;
+      radial = Math.atan2(sy, sx);
+    }
+    const rot = v[7] ? v[55]! : v[54] === 1 ? Math.atan2(sy, sx) : v[54] === 2 ? radial : range(40, 10) + age * range(42, 11);
+    frame.mark(p, x, y, z, radius, range(38, 9), rot, v[44]!,
       sample(0), sample(1), sample(2), alpha, v[45]!, v[46]!, v[49]!, v[47]!, rand(13), u);
   }
 }

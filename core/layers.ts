@@ -8,7 +8,7 @@ import { Frame, reducedLights } from './frame.ts';
 import { addOf, bounced, dressed, FLAT, flatFade, flatLevel, flatShape, FLIGHT, markShape, modsOf, NO_MODS, pictureMark, pictureOf, placed, SPRITE_SHAPES, uprightRot } from './part.ts';
 import type { Mods } from './part.ts';
 import { hash, hash01, noise1, Rng } from './rng.ts';
-import { fieldPacket } from './field.ts';
+import { fieldPacket, spatialField } from './field.ts';
 import type { FieldSpec } from './types.ts';
 import { materialLook } from './materials.ts';
 import type { Material } from './materials.ts';
@@ -29,6 +29,7 @@ export type { Mods } from './part.ts';
 
 /** The live state of one playing effect, as its layers see it. */
 export interface Run {
+  readonly fieldPaths?: import('./field-paths.ts').FieldPaths;
   def: EffectDef;
   look: Look;
   seed: number;
@@ -74,6 +75,8 @@ export interface Layer {
 }
 /** One declared layer, as the registry and the gate see it. */
 export interface LayerUse {
+  from3d?: FieldSpec['from3d'];
+  path?: FieldSpec['path'];
   sheet?: ShapeSpec['sheet'];
   /** Opt-in colour law and the actual painted roles, in axis order, for description and the gate. */
   material?: Material;
@@ -272,6 +275,7 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
   const solid = isGlow ? 0 : look.solid;
   const level = flatLevel(solid > 0 ? baseAlpha : 1, false);
   if (field) particles.instanced = true;
+  const spatial = field && spatialField(field);
   const packet = field && fieldPacket(field, { index, look, top, vertical, ax, ay, drag, paint, alphaOver,
     period, emit, turns, shape, soft, param, add, outline, solid, level, rotMode, picAspect: pic ? picAspect : 0,
     floor: clock.ground ? null : look.floor });
@@ -291,11 +295,14 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
       const endA = END.a;
       const endS = END.s;
       const endO = END.o;
-      const pl = placed(run, clock.ground, spec.flat === true, m);
+      // A floor-based 3D view keeps the cloud fixed as the camera orbits. In a screen
+      // view the normal is the depth axis, as for ordinary sprites.
+      const world = spatial && !clock.ground && run.view.groundN[1] === 1 && run.view.groundY[2] === -1;
+      const pl = placed(run, world || clock.ground, spec.flat === true, m);
       const frame = run.frame;
       const upright = pic?.upright === true ? uprightRot(pl, run.view) : null;
       if (packet) {
-        packet(run, pl, particles, lt, stopLt, endA * (clock.loop ? run.rise : 1), endS, endO, upright, pic);
+        packet(run, pl, particles, lt, stopLt, endA * (clock.loop ? run.rise : 1), endS, endO, upright, pic, world);
         return;
       }
       const stretching = amount > 0 && cap > 1 && Number.isFinite(cap) && !run.reduced && !pic;
@@ -908,6 +915,8 @@ export class Builder implements Fx {
 
   field(spec: FieldSpec): void {
     const use: LayerUse = { kind: 'field', name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start', ground: spec.space === 'ground' };
+    if (spec.from3d) use.from3d = spec.from3d;
+    if (spec.path) use.path = spec.path;
     if ((spec.rate ?? spec.count) === 0) use.empty = true;
     this.uses.push(use);
     const part = this.paintedPart(spec);
