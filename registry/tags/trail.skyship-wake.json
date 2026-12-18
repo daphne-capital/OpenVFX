@@ -2,10 +2,10 @@
   "v": 1,
   "id": "trail.skyship-wake",
   "src": {
-    "effects/trail/skyship-wake.ts": "c7b90846d40b651ff4aeb04e12b27bf3cea6c17bd15478a80832793fa24c9815"
+    "effects/trail/skyship-wake.ts": "984d56ca84e7da3d5589263c10c4b44b08f205513989d7c417caccffc41126cd"
   },
   "kind": "trail",
-  "kind2": "motes",
+  "kind2": null,
   "objects": [
     "ship"
   ],
@@ -13,17 +13,16 @@
   "cats": {
     "y": [
       "trail",
-      "vehicle",
-      "light"
+      "vehicle"
     ],
     "c": [
-      "dash"
+      "light"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:56:20.967Z",
-  "passes": 2,
-  "note": "Twin wing trails flank a luminous wake with drifting dust.",
+  "at": "2026-12-18T09:07:39.598Z",
+  "passes": 1,
+  "note": "Twin wing streaks, engine glow and dust trace the banking path.",
   "flags": [
     "moving-matter:ship"
   ],

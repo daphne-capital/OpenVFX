@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ui.marching-light-ring",
   "src": {
-    "effects/ui/marching-light-ring.ts": "405dbbb35f7917953ecab648cabc12474cb0383645869330f3f12e0fb31347bc"
+    "effects/ui/marching-light-ring.ts": "37e8265f78ebcd518393f3bf160b25eeefea2995f0b48babf75cb007f6b926bb"
   },
   "kind": "lamprow",
   "kind2": "hud",
@@ -19,9 +19,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:08.707Z",
+  "at": "2026-12-18T09:07:39.287Z",
   "passes": 1,
-  "note": "Sockets form the marker track beneath chasing luminous dashes.",
+  "note": "Lit segments chase each other around a circular selection marker.",
   "flags": [],
   "search": {
     "en": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.rising-vortex",
   "src": {
-    "effects/water/rising-vortex.ts": "a19d96a5d7cf55043010f7da0d2b137c7d24015d15cb2d4ce3860c605d6cde9f"
+    "effects/water/rising-vortex.ts": "7759509887e34253f27471dc52459a69d75b887500b6f4540fc314a5f0d92aab"
   },
   "kind": "vortex",
   "kind2": "spray",
@@ -11,17 +11,17 @@
   "cats": {
     "y": [
       "water",
-      "weather"
+      "liquid"
     ],
     "c": [
-      "liquid",
+      "weather",
       "wind"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:49.542Z",
+  "at": "2026-12-18T09:07:40.406Z",
   "passes": 1,
-  "note": "Foaming currents spiral upward into a wide crown shedding spray.",
+  "note": "Foaming currents spiral upward and throw spray from their crown.",
   "flags": [],
   "search": {
     "en": {

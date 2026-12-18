@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.rain-cistern-ripple",
   "src": {
-    "effects/water/rain-cistern-ripple.ts": "514d7066666d13bc5a35d958fe5657889f759f26fb75aff0b66dd9e04c51ff24"
+    "effects/water/rain-cistern-ripple.ts": "3bf7b748f23725543738c0cde89e53a9ffbccc4b33122831eb21172f5144e760"
   },
   "kind": "drops",
   "kind2": "rings",
@@ -12,14 +12,18 @@
   "bare": "y",
   "cats": {
     "y": [
-      "water"
+      "water",
+      "weather"
     ],
-    "c": []
+    "c": [
+      "liquid",
+      "impact"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:07:40.277Z",
   "passes": 1,
-  "note": "drop, beads and wet ring remain without the jar",
+  "note": "A raindrop splits into running beads above a spreading wet ring.",
   "flags": [],
   "search": {
     "en": {

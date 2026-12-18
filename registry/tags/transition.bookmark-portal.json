@@ -2,10 +2,10 @@
   "v": 1,
   "id": "transition.bookmark-portal",
   "src": {
-    "effects/transition/bookmark-portal.ts": "b9419d78b591cf074b66850ae243a0c2c03ec029f55c99ecd5ef0eddd02b57d5"
+    "effects/transition/bookmark-portal.ts": "d289a68dbd6d906ddead6e069372addaa357a55454c2dfa58ce56c87230a6905"
   },
   "kind": "transition",
-  "kind2": null,
+  "kind2": "peel",
   "objects": [],
   "bare": "y",
   "cats": {
@@ -18,9 +18,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:05.759Z",
+  "at": "2026-12-18T09:07:39.551Z",
   "passes": 1,
-  "note": "The bookmark and unfolding pleats form the screen wipe itself.",
+  "note": "The bookmark and gilded folds form the unfolding screen wipe.",
   "flags": [],
   "search": {
     "en": {

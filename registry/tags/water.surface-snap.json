@@ -2,23 +2,25 @@
   "v": 1,
   "id": "water.surface-snap",
   "src": {
-    "effects/water/surface-snap.ts": "2b1c11a295a5865362a6275f2a13f4b14edefd0bab2b15450899f3dd074499ee"
+    "effects/water/surface-snap.ts": "9f7d45bbe8f7be423761d2070c9f369e6444de8bb81fe7d0752a1e01f957ea43"
   },
   "kind": "deform",
-  "kind2": "rings",
+  "kind2": "drops",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "water",
-      "liquid"
+      "liquid",
+      "water"
     ],
-    "c": []
+    "c": [
+      "impact"
+    ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:48.162Z",
+  "at": "2026-12-18T09:07:40.444Z",
   "passes": 1,
-  "note": "A liquid neck stretches, breaks and recoils into ripples and spray.",
+  "note": "A stretched liquid neck releases a bead and recoils into ripples.",
   "flags": [],
   "search": {
     "en": {

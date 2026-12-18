@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.fire-ice-poison",
   "src": {
-    "effects/trail/fire-ice-poison.ts": "83f063e3b8e16b14d1836c3fd23f03416a77cfa16659a452b2d73120a3ad7f75"
+    "effects/trail/fire-ice-poison.ts": "54cc12ef4116748f841bc849e61b6d4be08e3b78f28f917ada0a6c667461e846"
   },
   "kind": "trail",
   "kind2": null,
@@ -20,9 +20,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:05.112Z",
+  "at": "2026-12-18T09:07:39.498Z",
   "passes": 1,
-  "note": "Flame, frost and venom bands alternate along a sparking wake.",
+  "note": "Alternating flame, frost and venom bands form a continuous wake.",
   "flags": [],
   "search": {
     "en": {

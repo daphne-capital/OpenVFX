@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.neon-puddle",
   "src": {
-    "effects/water/neon-puddle.ts": "d66217460f30c097c80915081fbe9f15144f622a1146fa6b7f411d4a3d17f0aa"
+    "effects/water/neon-puddle.ts": "ba330ad52f00b969ec4467a7b08f9fddb64e8918f790e3a1474270315bdee195"
   },
   "kind": "reflect",
   "kind2": "glyph",
@@ -19,9 +19,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:08.310Z",
+  "at": "2026-12-18T09:07:40.729Z",
   "passes": 1,
-  "note": "Puddle ripples bend reflected neon letters; no physical sign is drawn.",
+  "note": "Only reflected neon lettering and rippling water are drawn.",
   "flags": [],
   "search": {
     "en": {
