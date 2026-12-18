@@ -10,6 +10,8 @@ import type { Mods } from './part.ts';
 import { hash, hash01, noise1, Rng } from './rng.ts';
 import { fieldPacket } from './field.ts';
 import type { FieldSpec } from './types.ts';
+import { materialLook } from './materials.ts';
+import type { Material } from './materials.ts';
 import { meshBatch } from './mesh.ts';
 import type { MeshSpec } from './mesh.ts';
 import { simLayer } from './sim.ts';
@@ -72,6 +74,10 @@ export interface Layer {
 }
 /** One declared layer, as the registry and the gate see it. */
 export interface LayerUse {
+  /** Opt-in colour law and the actual painted roles, in axis order, for description and the gate. */
+  material?: Material;
+  materialRoles?: readonly Role[];
+  materialColors?: readonly Rgb[];
   kind: 'sprites' | 'field' | 'ribbon' | 'trail' | 'shape' | 'post' | 'text' | 'light' | 'sim' | 'mesh';
   geometry?: MeshSpec['geometry'];
   /** The part this layer belongs to (LayerTiming.name), when it has one. */
@@ -868,6 +874,28 @@ export class Builder implements Fx {
     return { look: partLook(this.look, p, slotsOf(own), this.look.backdrop === 'light' && this.def.timing !== 'transition'), mods: modsOf(p) };
   }
 
+  /** Called just after recording a paint or matter layer. The game's own part colours have priority. */
+  private paintedPart(spec: SpritesSpec | FieldSpec | RibbonSpec | TrailSpec | ShapeSpec) {
+    const paint = spec.color;
+    const ramp = Array.isArray(paint) ? paint as readonly Role[] & { material?: Material; start?: string } : undefined;
+    const material = spec.material ?? ramp?.material;
+    const highlight = !!material && paint === 'core' && 'color2' in spec && spec.color2 === 'primary' && spec.color3 === 'secondary';
+    const part = 'color2' in spec || 'color3' in spec
+      ? this.part(spec.name, paint, spec.color2, spec.color3, highlight ? 'accent' : undefined) : this.part(spec.name, paint);
+    if (!material) return part;
+    const use = this.uses[this.uses.length - 1]!;
+    use.material = material;
+    const roles = ramp ? [...ramp] : typeof paint === 'string' ? [paint] : [];
+    if ('color2' in spec && spec.color2) roles.push(spec.color2);
+    if ('color3' in spec && spec.color3) roles.push(spec.color3);
+    use.materialRoles = ramp?.start === 'head' ? roles.reverse() : roles;
+    if (part) {
+      part.look = materialLook(part.look, material, highlight);
+      use.materialColors = roles.map(role => part.look.rgb[role]);
+    }
+    return part;
+  }
+
   get target(): Vec2 | null { return this.aim.target; }
   input(name: string, fallback: number): number { return this.inputs.get(name) ?? fallback; }
   recoloured(part?: string, own = false): boolean {
@@ -878,24 +906,24 @@ export class Builder implements Fx {
     const use: LayerUse = { kind: 'field', name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start', ground: spec.space === 'ground' };
     if ((spec.rate ?? spec.count) === 0) use.empty = true;
     this.uses.push(use);
-    const part = this.part(spec.name, spec.color);
+    const part = this.paintedPart(spec);
     this.layers.push(part ? dressed(spritesLayer(spec, this.def, part.look, this.layers.length, this.density * part.mods.density, this.grains(part.mods), this.top, spec), part.look) : OFF);
   }
   sprites(spec: SpritesSpec): void {
     const use: LayerUse = { kind: 'sprites', name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start', ground: spec.space === 'ground' };
     if ((spec.rate ?? spec.count) === 0) use.empty = true;
     this.uses.push(use);
-    const part = this.part(spec.name, spec.color);
+    const part = this.paintedPart(spec);
     this.layers.push(part ? dressed(spritesLayer(spec, this.def, part.look, this.layers.length, this.density * part.mods.density, this.grains(part.mods), this.top), part.look) : OFF);
   }
   ribbon(spec: RibbonSpec): void {
     this.uses.push({ kind: 'ribbon', name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start', ground: spec.space === 'ground' });
-    const part = this.part(spec.name, spec.color);
+    const part = this.paintedPart(spec);
     this.layers.push(part ? dressed(ribbonLayer(spec, this.def, part.look, part.mods), part.look) : OFF);
   }
   trail(spec: TrailSpec): void {
     this.uses.push({ kind: 'trail', name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start', ground: spec.space === 'ground' });
-    const part = this.part(spec.name, spec.color);
+    const part = this.paintedPart(spec);
     this.layers.push(part ? dressed(trailLayer(spec, this.def, part.look, part.mods), part.look) : OFF);
   }
   shape(def: ShapeDef, spec: ShapeSpec): void {
@@ -903,7 +931,7 @@ export class Builder implements Fx {
     if (def.flash) throw new Error(`Flash "${def.name}" must use fx.post so the flash limiter can count it`);
     if (def.warp) throw new Error(`shape "${def.name}" is a warp: draw it with fx.post(shape, { anchored: true, fallback }), not fx.shape`);
     this.uses.push({ kind: 'shape', name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start', ground: spec.space === 'ground', shape: def.name, ...(spec.p ? { p: spec.p } : {}) });
-    const part = this.part(spec.name, spec.color, spec.color2, spec.color3);
+    const part = this.paintedPart(spec);
     // A picture stands in for a part once, where its first shape is: the part's other shapes are left out.
     const again = part !== null && typeof part.look.mark === 'object' && spec.name !== undefined && this.pictured.has(spec.name);
     if (part && typeof part.look.mark === 'object' && spec.name !== undefined) this.pictured.add(spec.name);
