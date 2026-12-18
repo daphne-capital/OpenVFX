@@ -2,6 +2,7 @@
 // nodes they are built from. Kept apart from the synthesiser so each file stays short. Nothing here touches window,
 // document or AudioContext until a recipe is built.
 import { hash01 } from '../../core/rng.ts';
+import type { Expression } from './mix.ts';
 import type { SoundName } from '../../core/types.ts';
 
 // ---------------------------------------------------------------- envelope and sweep shapes (time s in seconds)
@@ -63,7 +64,8 @@ interface KitSetup {
   mark: number;
   out: AudioNode;
   noise: AudioBuffer;
-  seed: number;
+  motion: Expression;
+  detail: boolean;
   curves: Map<number, Float32Array<ArrayBuffer>>;
 }
 
@@ -79,7 +81,8 @@ export class Kit {
   readonly nodes: AudioNode[] = [];
   readonly sources: AudioScheduledSourceNode[] = [];
   private readonly noiseBuf: AudioBuffer;
-  private readonly seed: number;
+  readonly motion: Expression;
+  readonly detail: boolean;
   private readonly curves: Map<number, Float32Array<ArrayBuffer>>;
   private noiseCount = 0;
   private readonly noiseTrim: number;
@@ -93,7 +96,8 @@ export class Kit {
     this.mark = o.mark;
     this.out = o.out;
     this.noiseBuf = o.noise;
-    this.seed = o.seed;
+    this.motion = o.motion;
+    this.detail = o.detail;
     this.curves = o.curves;
     this.noiseTrim = Math.min(1, 1 / Math.sqrt(o.pitch));
   }
@@ -160,7 +164,7 @@ export class Kit {
     const src = this.ctx.createBufferSource();
     src.buffer = this.noiseBuf;
     src.loop = true;
-    const offset = hash01(this.seed, this.noiseCount) * this.noiseBuf.duration;
+    const offset = hash01(this.motion.seed, this.noiseCount) * this.noiseBuf.duration;
     this.noiseCount += 1;
     return this.run(src, offset);
   }
@@ -205,7 +209,7 @@ export class Kit {
   filter(type: BiquadFilterType, f: number | Fn, q = 0.707): BiquadFilterNode {
     const b = this.keep(this.ctx.createBiquadFilter());
     b.type = type;
-    this.set(b.frequency, f, this.p);
+    this.set(b.frequency, f, this.p * this.motion.filter);
     b.Q.value = q;
     return b;
   }
@@ -261,7 +265,7 @@ export interface Recipe {
 export const RECIPES: Record<SoundName, Recipe> = {
   // A punch landing: a dropping thump, a knock and a band of noise for the slap.
   hit: {
-    len: 0.18, level: 0.58, every: 0.3,
+    len: 0.18, level: 0.43, every: 0.3,
     build(k) {
       k.chain(k.osc('triangle', (s) => glide(s, 0.06, 240, 62, 1.5)), k.amp((s) => strike(s, 0.008, 0.18, 6)));
       k.chain(k.osc('sine', (s) => glide(s, 0.05, 520, 140, 2)), k.amp((s) => 0.5 * strike(s, 0.008, 0.08, 5)));
@@ -271,7 +275,7 @@ export const RECIPES: Record<SoundName, Recipe> = {
 
   // A big blow: sub drop, body and a low crunch.
   heavy: {
-    len: 0.5, level: 0.52, every: 0.7,
+    len: 0.5, level: 0.5, every: 0.7,
     build(k) {
       k.chain(k.osc('sine', (s) => glide(s, 0.25, 150, 38, 1.5)), k.amp((s) => strike(s, 0.008, 0.5, 4)));
       k.chain(k.osc('triangle', (s) => glide(s, 0.12, 330, 80, 1.5)), k.amp((s) => 0.45 * strike(s, 0.008, 0.25, 6)));
@@ -281,7 +285,7 @@ export const RECIPES: Record<SoundName, Recipe> = {
 
   // A boom that falls to a rumble, with debris crackling in it.
   explosion: {
-    len: 1.7, level: 0.56, every: 2.6,
+    len: 1.7, level: 0.5, every: 2.6,
     build(k) {
       k.chain(k.osc('sine', (s) => glide(s, 0.6, 110, 30, 1.5)), k.amp((s) => 0.9 * strike(s, 0.01, 1.2, 4)));
       k.chain(k.noise(), k.filter('lowpass', (s) => glide(s, 1.2, 2600, 150, 2), 0.8), k.filter('lowpass', (s) => glide(s, 1.2, 3200, 400, 2), 0.5), k.amp((s) => strike(s, 0.008, 1.7, 3.6)));
@@ -291,7 +295,7 @@ export const RECIPES: Record<SoundName, Recipe> = {
 
   // An electric discharge: a buzzing square, a falling arc and bright crackle. Held, it is a live wire.
   zap: {
-    len: 0.3, level: 0.86, hold: 0.06,
+    len: 0.3, level: 0.69, hold: 0.06,
     build(k) {
       const buzz = k.osc('square', (s) => glide(s, 0.3, 140, 90));
       k.chain(buzz, k.filter('highpass', 1500, 0.7), k.trem(60, 0.4), k.amp((s) => 0.6 * strike(s, 0.008, 0.3, 3)));
@@ -303,7 +307,7 @@ export const RECIPES: Record<SoundName, Recipe> = {
 
   // A crack, then a long low rumble that rolls.
   thunder: {
-    len: 1.8, level: 0.98, every: 3.4,
+    len: 1.8, level: 1.04, every: 3.4,
     build(k) {
       k.chain(k.noise(), k.filter('bandpass', 1600, 0.7), k.filter('lowpass', 2800, 0.7), k.amp((s) => 0.35 * strike(s, 0.008, 0.3, 7)));
       k.chain(k.crackle(300), k.filter('bandpass', 1100, 1), k.filter('lowpass', 2200, 0.7), k.amp((s) => 0.4 * strike(s, 0.008, 0.6, 5)));
@@ -315,7 +319,7 @@ export const RECIPES: Record<SoundName, Recipe> = {
 
   // Air rushing past: band-passed noise that swells and sweeps up then down. Held, it is wind.
   whoosh: {
-    len: 0.45, level: 1.33, hold: 0.18,
+    len: 0.45, level: 1.04, hold: 0.18,
     build(k) {
       const bp = k.filter('bandpass', (s) => 380 + 1500 * swell(s, 0.18, 0.18, 0.45), 1.4);
       k.wobble(bp.detune, 0.5, 250);
@@ -326,7 +330,7 @@ export const RECIPES: Record<SoundName, Recipe> = {
 
   // A blade: a fast, high, falling swish with a faint metallic ring.
   slash: {
-    len: 0.24, level: 1.17, every: 0.4,
+    len: 0.24, level: 0.83, every: 0.4,
     build(k) {
       k.chain(k.noise(), k.filter('bandpass', (s) => glide(s, 0.16, 7500, 2000, 1.2), 2.2), k.amp((s) => strike(s, 0.012, 0.24, 5)));
       k.chain(k.noise(), k.filter('highpass', 6000, 0.7), k.amp((s) => 0.35 * strike(s, 0.008, 0.1, 5)));
@@ -337,7 +341,7 @@ export const RECIPES: Record<SoundName, Recipe> = {
 
   // A shot leaving: a falling square "pew" with a puff of air.
   shoot: {
-    len: 0.2, level: 0.75, every: 0.22,
+    len: 0.2, level: 0.63, every: 0.22,
     build(k) {
       k.chain(k.osc('square', (s) => glide(s, 0.18, 1400, 170, 1.4)), k.filter('lowpass', 5000, 0.7), k.amp((s) => 0.5 * strike(s, 0.008, 0.2, 3.5)));
       k.chain(k.osc('sine', (s) => glide(s, 0.18, 2800, 340, 1.4)), k.amp((s) => 0.35 * strike(s, 0.008, 0.18, 4)));
@@ -347,7 +351,7 @@ export const RECIPES: Record<SoundName, Recipe> = {
 
   // A coin: two bright square notes, B5 then E6.
   coin: {
-    len: 0.4, level: 0.57, every: 0.55,
+    len: 0.4, level: 0.32, every: 0.55,
     build(k) {
       const note = (s: number): number => (s < 0.075 ? 987.77 : 1318.51);
       const env = (s: number): number =>
@@ -359,7 +363,7 @@ export const RECIPES: Record<SoundName, Recipe> = {
 
   // Glitter: quick bell pings climbing a pentatonic scale.
   sparkle: {
-    len: 0.7, level: 0.96, every: 0.9,
+    len: 0.7, level: 0.69, every: 0.9,
     build(k) {
       const notes = [1567.98, 1760, 1975.53, 2349.32, 2637.02, 3135.96];
       const step = 0.075;
@@ -379,7 +383,7 @@ export const RECIPES: Record<SoundName, Recipe> = {
 
   // Healing: a soft major chord that builds upward note by note and glows. Held, it is a regeneration aura.
   heal: {
-    len: 1.0, level: 0.58, hold: 0.55,
+    len: 1.0, level: 0.46, hold: 0.55,
     build(k) {
       const chord = [523.25, 659.25, 783.99, 1046.5];
       chord.forEach((f, i) => {
@@ -394,7 +398,7 @@ export const RECIPES: Record<SoundName, Recipe> = {
 
   // A force field going up: detuned saws through a resonant sweep, with a shimmering top. Held, it hums.
   shield: {
-    len: 0.6, level: 1.1, hold: 0.2,
+    len: 0.6, level: 0.9, hold: 0.2,
     build(k) {
       const bp = k.filter('bandpass', (s) => 500 + 1500 * swell(s, 0.12, 0.12, 0.6), 4);
       k.osc('sawtooth', 196).connect(bp);
@@ -409,7 +413,7 @@ export const RECIPES: Record<SoundName, Recipe> = {
   // A rift: a low drone through a swirling filter over a sub, with two bands of air swirling against each other.
   // Held, it stays open. (No detuned pairs: their slow beating would pump the level of the held loop.)
   portal: {
-    len: 1.1, level: 0.73, hold: 0.45,
+    len: 1.1, level: 0.61, hold: 0.45,
     build(k) {
       const env = (s: number): number => swell(s, 0.35, 0.6, 1.1);
       const drone = k.osc('sawtooth', 110);
@@ -428,7 +432,7 @@ export const RECIPES: Record<SoundName, Recipe> = {
 
   // Rain: a hiss with drops ticking through it. Held, it keeps raining.
   rain: {
-    len: 0.9, level: 1.84, hold: 0.3,
+    len: 0.9, level: 1.59, hold: 0.3,
     build(k) {
       const env = (s: number): number => swell(s, 0.15, 0.6, 0.9);
       k.chain(k.noise(), k.filter('highpass', 1800, 0.6), k.filter('lowpass', 8000, 0.6), k.amp((s) => 0.18 * env(s)));
@@ -439,7 +443,7 @@ export const RECIPES: Record<SoundName, Recipe> = {
 
   // Power rising: a saw gliding up with an opening filter and a noise riser.
   rise: {
-    len: 0.85, level: 0.86, every: 1.1,
+    len: 0.85, level: 0.68, every: 1.1,
     build(k) {
       const o = k.osc('sawtooth', (s) => glide(s, 0.8, 180, 1150, 0.8));
       k.wobble(o.detune, 7, 12);
@@ -451,7 +455,7 @@ export const RECIPES: Record<SoundName, Recipe> = {
 
   // A bubble popping: a quick upward blip and a tiny click.
   pop: {
-    len: 0.1, level: 0.65, every: 0.3,
+    len: 0.1, level: 0.42, every: 0.3,
     build(k) {
       k.chain(k.osc('sine', (s) => glide(s, 0.03, 380, 1250)), k.amp((s) => strike(s, 0.008, 0.1, 5)));
       k.chain(k.noise(), k.filter('bandpass', 3500, 1.2), k.amp((s) => 0.4 * strike(s, 0.008, 0.04, 4)));
@@ -460,7 +464,7 @@ export const RECIPES: Record<SoundName, Recipe> = {
 
   // Energy building: a buzzing tone climbing, a filter opening and a tremolo speeding up. Held, it waits charged.
   charge: {
-    len: 0.95, level: 0.86, hold: 0.8,
+    len: 0.95, level: 0.7, hold: 0.8,
     build(k) {
       const f = (s: number): number => glide(s, 0.8, 110, 560);
       const lp = k.filter('lowpass', (s) => glide(s, 0.8, 300, 3200), 5);
@@ -474,7 +478,7 @@ export const RECIPES: Record<SoundName, Recipe> = {
 
   // A wide resonant sweep for wipes and transitions.
   sweep: {
-    len: 0.6, level: 1.33, every: 0.8,
+    len: 0.6, level: 1.15, every: 0.8,
     build(k) {
       const env = (s: number): number => swell(s, 0.25, 0.32, 0.6);
       k.chain(k.noise(), k.filter('bandpass', (s) => glide(s, 0.55, 220, 4200), 5), k.amp(env));
