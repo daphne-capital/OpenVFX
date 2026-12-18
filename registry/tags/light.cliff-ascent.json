@@ -1,0 +1,85 @@
+{
+  "v": 1,
+  "id": "light.cliff-ascent",
+  "search": {
+    "en": {
+      "e": [
+        "light stripes moving up cliff",
+        "rock climbing route glow",
+        "rising highlights on stone wall",
+        "cliff face scan bands",
+        "illuminated climbing path",
+        "vertical sweep over rock ridges",
+        "climb here cliff marker"
+      ],
+      "c": [
+        "highlight handholds on rock",
+        "rock wall traversal hint",
+        "light crawling up stone",
+        "luminous cliff ridges",
+        "wall climb indicator",
+        "ascending light stripes",
+        "mountain ledge reveal",
+        "striped rock formation",
+        "scan a cliff face",
+        "pulsing rock highlights",
+        "faceted stone glint"
+      ],
+      "l": [
+        "parkour navigation",
+        "platformer route hint",
+        "mountain exploration",
+        "traversal tutorial",
+        "environment scan",
+        "canyon wall"
+      ]
+    },
+    "zh": {
+      "e": [
+        "光带沿岩壁上升",
+        "攀爬路线发光提示",
+        "悬崖向上扫光"
+      ],
+      "c": [
+        "可攀爬岩壁",
+        "山崖扫描线",
+        "岩石棱面反光"
+      ]
+    },
+    "variants": {
+      "sunrise": {
+        "e": [
+          "amber dawn sweeping up cliff",
+          "two broad golden light bands"
+        ],
+        "c": [
+          "slow sunlit rock reveal",
+          "first light on mountains"
+        ]
+      },
+      "survey": {
+        "e": [
+          "fast cyan wall scan",
+          "thin blue cliff scanlines"
+        ],
+        "c": [
+          "terrain scanner overlay",
+          "rapid surface sweep"
+        ]
+      },
+      "geode": {
+        "e": [
+          "pink glints on violet crag",
+          "faceted purple geode wall"
+        ],
+        "c": [
+          "crystal cliff shimmer",
+          "deeply ridged gemstone"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T01:44:22.266Z",
+    "src": "dcc9ea8c32605b643b75d3f55ab3d82c19620e0162712c1d06e0000d7255138d"
+  }
+}
