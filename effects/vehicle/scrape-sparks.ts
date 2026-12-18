@@ -457,6 +457,8 @@ export default defineEffect({
   id: 'vehicle.scrape-sparks',
   title: 'Scrape sparks',
   category: 'vehicle',
+  kind: 'spray',
+  objects: [],
   use: 'Metal grinding along a surface: a car scraping a barrier, a blade dragged on stone, or a hull sliding on the floor. Place at the contact point with +x along the direction of motion and stop it when contact ends.',
   find: {
     en: ['scrape sparks', 'metal scrape', 'grinding sparks', 'car scrape', 'wall grind', 'barrier sparks', 'friction sparks', 'blade drag', 'hull scrape', 'rail grind'],
@@ -504,6 +506,13 @@ export default defineEffect({
       colors: ['#ff38c8', '#7a1cff', '#5ef2ff'],
       params: { density: 1.5, spread: 0.9, gouge: 2.2, bounce: 0.8, flyers: 14 },
       glow: 1.4,
+    },
+    rockGlint: {
+      about: 'Pale mineral flecks glint along a fresh grey scrape in rock.',
+      colors: ['#85939a', '#454950', '#d2dce0'],
+      glow: 0.14,
+      params: { density: 1.05, spread: 0.2, gouge: 2.85, gougeWidth: 1.35, speed: 0.55, flyers: 0, sparkSize: 0.94 },
+      parts: { sparks: { off: true }, contact: { off: true }, embers: { colors: ['#fffbe1', '#c9d7df', '#fff3c0'] } },
     },
     bareSparks: {
       about: 'Pure contact sparks with no surface gouge: useful on surfaces that should not show a scorch mark.',

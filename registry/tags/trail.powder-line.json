@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.powder-line",
   "src": {
-    "effects/trail/powder-line.ts": "200a651ab7d75761ccca9455e13b9f9f4515b7bed93c7c8be35edf2d367fc991"
+    "effects/trail/powder-line.ts": "4651a2e5320610f1e9a1c9112e503e4545bdbbd9f3a40ada45da9ed048860f37"
   },
   "kind": "grains",
   "kind2": "trail",
@@ -165,6 +165,17 @@
         "c": [
           "smeared brush stroke",
           "dragged ink"
+        ]
+      },
+      "settlingDust": {
+        "e": [
+          "fine grey dust settling",
+          "gray dust settling",
+          "fine falling dust"
+        ],
+        "c": [
+          "settling powder",
+          "low dust haze"
         ]
       }
     },

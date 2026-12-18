@@ -276,6 +276,8 @@ export default defineEffect({
   id: 'water.anglerfish-lure-bob',
   title: 'Anglerfish Lure Bob',
   category: 'water',
+  kind: 'glow',
+  objects: ['rod', 'bulb'],
   source: 'anglerfish-lure-bob/bob-bulb-warm-halo',
   use: 'A pale glowing lure bulb hangs at the tip of a thin curved rod in dark water while a pulsing halo breathes outward and drifting water specks vanish; place it at the lure anchor and stop it when the light goes out.',
   find: {
@@ -341,6 +343,14 @@ export default defineEffect({
     tiny: {
       about: 'A small compact lure: petite bulb on a short rod with a tight halo and sparse specks.',
       params: { haloRadius: 0.8, bulbSize: 0.24, rodLength: 0.65, bobDepth: 0.08, specks: 8 },
+    },
+    spriteFlutter: {
+      about: 'A tiny mint-green bulb flutters up and down among a few drifting sparks.',
+      colors: ['#26cf96', '#144569', '#ca821c'],
+      scale: 0.92,
+      speed: 2.8,
+      params: { haloRadius: 1.15, bulbSize: 0.25, bulbWarmth: 0.6, pulseRate: 2, bobDepth: 0.4, specks: 7, driftSpeed: 0.48 },
+      parts: { rod: { off: true }, pulse: { off: true }, specks: { size: 0.85 } },
     },
     beacon: {
       about: 'A wide hypnotic floating beacon: large glowing orb with a broad slow-breathing halo and no rod.',

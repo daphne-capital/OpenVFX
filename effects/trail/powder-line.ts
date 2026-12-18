@@ -410,6 +410,19 @@ export default defineEffect({
         dust: { colors: ['#465572', '#232a41', '#73849c'], size: 1.7, stretch: [2.8, 0.68], offset: [0, -0.06], blend: 'normal' },
       },
     },
+    settlingDust: {
+      about: 'Fine grey dust settles in a soft veil close to the ground.',
+      colors: ['#a3a4a5', '#717274', '#d0d0ce'],
+      speed: 0.62,
+      intensity: 1.45,
+      params: { length: 3.45, width: 0.56, curve: 0.03, speed: 3.9, grains: 144, dust: 46, sparkle: 0, roughness: 0.24 },
+      parts: {
+        bed: { off: true },
+        ridge: { off: true },
+        grains: { size: 0.5, offset: [0, 0.09], blend: 'normal' },
+        dust: { size: 1.2, stretch: [1.65, 0.8], offset: [0, -0.16], blend: 'normal' },
+      },
+    },
     fineLine: {
       about: 'A crisp, straight, fine-grained powder line laid down swiftly with light dust.',
       colors: ['#c8c0d4', '#6d6580', '#f0e8ff'],

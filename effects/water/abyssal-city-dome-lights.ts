@@ -334,6 +334,14 @@ export default defineEffect({
       params: { radius: 0.7, ribs: 8, rimWidth: 0.85, bubbles: 6, glints: 4 },
       volume: 0.7,
     },
+    glassEdgeHalo: {
+      about: 'Pearl bubbles widen as they appear and rise through a turquoise halo along the edge of clear glass.',
+      colors: ['#69edff', '#2873ac', '#a0ffe3'],
+      speed: 0.55,
+      glow: 0.55,
+      params: { rimWidth: 0.9, haloPulse: 0.7, glassTint: 0.4, lampGlow: 0.2, bubbles: 14, glints: 0 },
+      parts: { domeFrame: { off: true }, pulseRing: { off: true }, bubbles: { size: 2.7 } },
+    },
     greenhouseDome: {
       about: 'Botanical glass greenhouse dome: emerald-tinted panes and warm brass ribs lit by glowing amber terrace lamps, a sweeping rim light and twinkling glints.',
       colors: ['#f2e6a2', '#229650', '#ffae2b'],
