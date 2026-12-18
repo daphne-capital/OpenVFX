@@ -2,7 +2,7 @@
   "v": 1,
   "id": "muzzle.energy-discharge",
   "src": {
-    "effects/muzzle/energy-discharge.ts": "b4ab751b5ad154d121bf259a266cf6f2c0e1282b2759c6bd187de0faac167ee0"
+    "effects/muzzle/energy-discharge.ts": "cadb63ec03a283eab58afba13898d76e9c932d07d5800df4dd263f1cac66ed32"
   },
   "kind": "other",
   "kind2": null,
@@ -128,6 +128,16 @@
           "huge radiant flare",
           "prolonged emitter glow",
           "three wide rings"
+        ]
+      },
+      "shrinkingLaserDot": {
+        "e": [
+          "shrinking laser dot flash",
+          "contracting red laser dot"
+        ],
+        "c": [
+          "laser sight blink",
+          "red pinpoint flash"
         ]
       }
     },

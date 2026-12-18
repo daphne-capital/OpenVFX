@@ -15,8 +15,8 @@ export default defineEffect({
   duration: 1.8,
   extent: 1.6,
   extentMax: 1.95,
-  kind: 'liquid',
-  objects: ['bark'],
+  kind: 'creep',
+  objects: ['bark', 'split'],
   params: {
     radius: { default: 1.55, min: 1.1, max: 1.9, about: 'Half the height of the patch before its edges fray.' },
     gap: { default: 0.105, min: 0.065, max: 0.15, about: 'Width of the open split and its resin filling.' },
@@ -34,6 +34,15 @@ export default defineEffect({
     frost: {
       about: 'A fine blue seal races through the crack in frozen wood.',
       colors: ['#67d6ff', '#314c98', '#dfffff'], params: { gap: 0.065, flow: 0.52, bend: 1.3 }, speed: 1.3,
+    },
+    paleBead: {
+      about: 'A pearly white bead slides down a narrow gap, leaving a smooth seal behind it.',
+      colors: ['#eeeeee', '#302e37', '#838590'],
+      parts: {
+        sap: { colors: ['#ffffff', '#aaaaaa', '#ffffff'] },
+        glints: { colors: ['#eeeeee', '#ffffff', '#ffffff'] },
+      },
+      params: { gap: 0.093, bend: 0.45, grain: 6, bead: 0.22, flow: 1.04, bubbles: 3 },
     },
     graft: {
       about: 'Green sap knits a young branch with a short straight split.',

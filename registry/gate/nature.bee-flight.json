@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/bee-flight.ts": "44bc8c7df3e52e07f6bd0eebe54f72c05500d9c96ebae45e87741d74c5480b53",
+    "effects/nature/bee-flight.ts": "c66bcfa41bdf0b15e4fbe02aec0819758e9ad43b2a684e330b61f3a3f44096d9",
     "shapes/bee-flight.ts": "82f3a6ca627ef8074389c90254ceb7defdccc64c08ea1b9c0bedc4eb36f73567"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 9,
@@ -39,13 +39,15 @@
       "honeybee",
       "bumble",
       "wasp",
-      "fairy"
+      "fairy",
+      "pathGlint"
     ],
     "variantReach": {
       "honeybee": 2.555,
       "bumble": 3.244,
       "wasp": 2.219,
-      "fairy": 2.77
+      "fairy": 2.77,
+      "pathGlint": 2.408
     },
     "closest": {
       "id": "weather.breeze-ribbon-wands",

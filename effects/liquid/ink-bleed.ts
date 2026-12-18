@@ -461,6 +461,19 @@ export default defineEffect({
         spatter: { off: true },
       },
     },
+    blueSparkInk: {
+      about: 'Electric blue sparks scatter from a quick impact before blurring into a deep blue ink bloom.',
+      colors: ['#1741ab', '#050e38', '#309cff', '#cafaff'],
+      params: { bleedRadius: 1.22, bleedSpeed: 1.54, feather: 0.9, veins: 0, soakHalo: 1.17, wetPool: 1.45, spatter: 24 },
+      parts: {
+        paper: { off: true },
+        wetCore: { off: true },
+        inkLight: { off: true },
+        spatter: { size: 1.45, speed: 0.82, colors: ['#168fff', '#064fff', '#60d5ff'] },
+        soakRim: { delay: 0.26, speed: 1.2 },
+        inkBlot: { delay: 0.31, speed: 1.2 },
+      },
+    },
   },
   build(fx) {
     buildInkBleed(fx, false);

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.amber-sap-seal",
   "src": {
-    "effects/nature/amber-sap-seal.ts": "dd0646dc4f8e1885c9d70c9ba8ce3840b75f9ff0a03ba8c4b6bc88a575db80a4"
+    "effects/nature/amber-sap-seal.ts": "da1e8f602e8964b55726ac35067541be15fe3b0aea0436e0e29562c9ed6f9955"
   },
   "kind": "creep",
   "kind2": null,
@@ -110,6 +110,17 @@
           "young wood heal",
           "verdant sap seal",
           "plant graft mend"
+        ]
+      },
+      "paleBead": {
+        "e": [
+          "pale bead filling gap",
+          "white bead sealing crack",
+          "pearly drop filling split"
+        ],
+        "c": [
+          "white sealant",
+          "gap repair"
         ]
       }
     },

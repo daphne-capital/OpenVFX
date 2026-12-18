@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.potion-flask",
   "src": {
-    "effects/liquid/potion-flask.ts": "6d2f4663e116e90cf5619340d2a2476eab2141ce55d2dcf7eb8a32dd34941d13"
+    "effects/liquid/potion-flask.ts": "25ff745271276869e5e3a9546545ef8eaae18c48cc22ca13ecd030bfff168552"
   },
   "kind": "liquid",
   "kind2": "vapour",
@@ -142,6 +142,17 @@
         "c": [
           "wet courtyard after rain",
           "sunlit water on pavement"
+        ]
+      },
+      "colouredVapour": {
+        "e": [
+          "coloured vapour rising from water",
+          "purple mist over water",
+          "colored vapor from water"
+        ],
+        "c": [
+          "steaming blue pool",
+          "pink and violet steam"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.ink",
   "src": {
-    "effects/liquid/ink.ts": "bf7e83e1a368ba0bdeb315207a8190482d8ec2f4f201e0acbe576ab0d6995676"
+    "effects/liquid/ink.ts": "95e21f686510a745989f4ea041a46ac9f795d83d8de445d476421f2166c9d982"
   },
   "kind": "rings",
   "kind2": "vapour",
@@ -153,6 +153,17 @@
         "c": [
           "rain on still water",
           "drop in a puddle"
+        ]
+      },
+      "brownStream": {
+        "e": [
+          "brown dye curling in stream",
+          "brown ink drifting downstream",
+          "brown dye filament"
+        ],
+        "c": [
+          "sepia ink curl",
+          "dye trail in current"
         ]
       }
     },

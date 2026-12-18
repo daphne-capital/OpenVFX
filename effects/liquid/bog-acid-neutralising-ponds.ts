@@ -393,6 +393,19 @@ export default defineEffect({
         floc: { size: 1.05, colors: ['#87c779', '#d3e99a', '#b2da8d', '#edf9cd'] },
       },
     },
+    liquidMetalBasin: {
+      about: 'Liquid metal spreads across the bottom of a basin in a silver pool with dark swirls and a rippling rim.',
+      colors: ['#d1d3d5', '#28292d', '#888b91', '#fafbff'],
+      speed: 0.72,
+      glow: 0.42,
+      shake: 0,
+      params: { slurryThickness: 1.45, pourRate: 0.55, cloudSpread: 1.9, swirlTurns: 0.65, foamCount: 0, splashDrops: 0, flocCount: 0 },
+      parts: {
+        pourStream: { off: true },
+        light: { off: true },
+        ripples: { size: 0.91, colors: ['#8498a5', '#41505a', '#51616f', '#e9f6ff'] },
+      },
+    },
   },
   build(fx) {
     pour(fx, false);

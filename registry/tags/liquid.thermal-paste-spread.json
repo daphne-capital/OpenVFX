@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.thermal-paste-spread",
   "src": {
-    "effects/liquid/thermal-paste-spread.ts": "1213405c97cd4592a0dd8c0fb06753e0cc3767f1042ed8e94c8edab5ff8ba047"
+    "effects/liquid/thermal-paste-spread.ts": "05df6550217fe93804e2dcfa087c96bd4bc67d4512b78f42a6a0ed0bd543c2cb"
   },
   "kind": "liquid",
   "kind2": null,
@@ -119,6 +119,17 @@
           "no chip plate",
           "isolated viscous dollop",
           "clean settling drop"
+        ]
+      },
+      "greyPasteStreak": {
+        "e": [
+          "grey paste streak settles",
+          "gray paste streak",
+          "thick paste settles flat"
+        ],
+        "c": [
+          "grey paste dab",
+          "viscous grey filament"
         ]
       }
     },

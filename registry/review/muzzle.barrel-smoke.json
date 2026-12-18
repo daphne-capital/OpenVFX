@@ -1,6 +1,6 @@
 {
   "id": "muzzle.barrel-smoke",
-  "author": "astra-build-3166",
+  "author": "astra-build-3209",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
@@ -10,6 +10,6 @@
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "8f917c35efa531945d191cb85e3255860d777288fb75c75eb32d0b96f06c30d1",
-  "at": "2026-12-18T02:35:39.408Z",
+  "at": "2026-12-18T02:53:48.406Z",
   "history": []
 }

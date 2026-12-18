@@ -205,6 +205,12 @@ export default defineEffect({
       params: { size: 0.72, ringCount: 2, ringTravel: 0.85, arcs: 3, motes: 8, reach: 1.2 },
       parts: { streak: { off: true } },
     },
+    shrinkingLaserDot: {
+      about: 'A red laser dot flashes in place and shrinks to a pinpoint.',
+      colors: ['#ff1735', '#b60018', '#ffefef'], shake: 0, zoom: 0, glow: 0.7, speed: 0.85,
+      params: { size: 2, ringCount: 0, arcs: 0, motes: 0, coolTime: 0.3 },
+      parts: { streak: { off: true }, light: { off: true }, flare: { size: 0.36 } },
+    },
     overheat: {
       about: 'An overcharged golden thermal lance: huge radiant flare and prolonged emitter cooling glow with three wide rings.',
       colors: ['#ffcc33', '#ff621a', '#fff8d6'], glow: 1.4,

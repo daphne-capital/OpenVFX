@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.mud-crack-drying-body",
   "src": {
-    "effects/liquid/mud-crack-drying-body.ts": "ba861c38ff2c806877ad42c05fffbf8472016c772e082f13486b783ae3787961"
+    "effects/liquid/mud-crack-drying-body.ts": "9e8ae45dcca6feeb8a5aa7de20b4f0c423eba7a6d37fd42bacef8ee7c92f7006"
   },
   "kind": "creep",
   "kind2": null,
@@ -132,6 +132,16 @@
         "c": [
           "glossy drips from palms",
           "amber crust forming"
+        ]
+      },
+      "skySheen": {
+        "e": [
+          "wet mud sheen reflecting sky",
+          "blue reflection on wet clay",
+          "glossy mud on cupped hands"
+        ],
+        "c": [
+          "mud dripping from palms"
         ]
       }
     },

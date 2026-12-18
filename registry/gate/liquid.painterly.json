@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/liquid/painterly.ts": "47f35db3a5f241df311a1b47f040a0d03946747e4c0a61a46905ee47972df2ec",
+    "effects/liquid/painterly.ts": "c11b20edfd0626ab9ac52cecebd790f567ef386011f88518f126054d7356bcd3",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/liquid-impasto.ts": "4cbb88d5234c269b8cd9cc48800371e221c7da7897681411e8a3ea33d6700e17"
   },
@@ -40,6 +40,7 @@
       "knife",
       "candle",
       "seatSheen",
+      "wetCopperSweep",
       "wavyReflection"
     ],
     "variantReach": {
@@ -48,6 +49,7 @@
       "knife": 3.126,
       "candle": 2.488,
       "seatSheen": 2.3,
+      "wetCopperSweep": 2.3,
       "wavyReflection": 2.3
     },
     "closest": {

@@ -350,6 +350,21 @@ export default defineEffect({
       },
       parts: { sunGlaze: { off: true }, tightenLines: { off: true }, earthLight: { off: true }, wetDrips: { size: 1.4 } },
     },
+    skySheen: {
+      about: 'Wet brown mud on cupped hands catches a pale blue sky reflection as it drips.',
+      colors: ['#815236', '#39271f', '#99d6ff'],
+      speed: 0.72,
+      glow: 0,
+      params: {
+        sheenGloss: 0.85, tighteningSpeed: 0.5, crackDensity: 0.5, handSpread: 1.15, palmSize: 1.4,
+        dripCount: 14, flakeCount: 0, dustCount: 0,
+      },
+      parts: {
+        cuppedHands: { colors: ['#815236', '#39271f', '#99d6ff'] },
+        wetDrips: { size: 1.5, colors: ['#825237', '#39271f', '#bde5ff'] },
+        sunGlaze: { off: true }, tightenLines: { off: true }, earthLight: { off: true },
+      },
+    },
     kilnBakedTile: {
       about: 'Quick kiln-hardened terracotta: close cupped palms, matte clay finish and warm rising dust with no wet drips.',
       colors: ['#d95836', '#5e231c', '#ffd6a5'],

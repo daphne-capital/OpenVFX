@@ -1,0 +1,15 @@
+{
+  "id": "ambient.silk-beetles",
+  "author": "astra-build-3150",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/silk-beetles.ts": "6ed7231ffa074bece5965b9620355e05732d48b61cdce8a8ddecd712bed98916",
+    "shapes/silk-beetles.ts": "7fd9f04b5b61dff3877563a0d675e20f9333429ea4798768fb1d958d96b63b40"
+  },
+  "sheet": "ce80a63defe27c77ebf3da972587688f0cf24f1551bef0c26e429648ac38790f",
+  "at": "2026-12-18T02:38:13.469Z",
+  "history": []
+}

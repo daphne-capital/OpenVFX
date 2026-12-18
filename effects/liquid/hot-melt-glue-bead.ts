@@ -383,6 +383,22 @@ export default defineEffect({
       colors: ['#ffae2b', '#b84b14', '#ffe47a', '#fff9e0'],
       params: { meltGlow: 1.45, beadSize: 0.58, stickClarity: 0.95, dripRate: 11 },
     },
+    amberBarkSwelling: {
+      about: 'A single glossy drop of amber sap swells slowly in place for use on tree bark.',
+      colors: ['#b8550e', '#663113', '#f89918', '#fff9db'],
+      speed: 0.3,
+      glow: 0,
+      scale: 1.2,
+      params: { barrelLength: 0.95, beadSize: 0.7, stickClarity: 1.1, meltGlow: 0.35, dripRate: 0, heatWisps: 0 },
+      parts: {
+        glueStick: { off: true },
+        heatGlow: { off: true },
+        glueThreads: { off: true },
+        glueDrips: { off: true },
+        heatShimmer: { off: true },
+        light: { off: true },
+      },
+    },
     pearlMilky: {
       about: 'Cool cloudy-white craft stick: pale frosty stick softening slowly into a broad milky bead with no heat wisps.',
       colors: ['#dce8f5', '#6882a6', '#9cd8ff', '#ffffff'],

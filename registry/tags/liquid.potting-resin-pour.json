@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.potting-resin-pour",
   "src": {
-    "effects/liquid/potting-resin-pour.ts": "ca1651535369965aeb18563ab17edefabeac2b335151207240ce2758639e7ac0"
+    "effects/liquid/potting-resin-pour.ts": "727425a092ff832096b15b166c38136ca1e97e0ff7b2c5e26817ee1e041fa084"
   },
   "kind": "liquid",
   "kind2": "vortex",
@@ -183,6 +183,17 @@
         "c": [
           "two tone paint mixing",
           "marbled paint pool"
+        ]
+      },
+      "layeredPaintWash": {
+        "e": [
+          "translucent paint layers blending",
+          "layered paint washes",
+          "rose and blue paint blending"
+        ],
+        "c": [
+          "watercolor pigments mixing",
+          "lavender paint swirl"
         ]
       }
     },

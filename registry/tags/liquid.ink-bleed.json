@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.ink-bleed",
   "src": {
-    "effects/liquid/ink-bleed.ts": "84989e37ad4f4adb64e2f69a780987e9e0a580a62409609ee3c975e016de70ec"
+    "effects/liquid/ink-bleed.ts": "af9b8cb0d4b7d269b43d9096eb7293753f6be5e8186fe99f46292c0723ce3dac"
   },
   "kind": "creep",
   "kind2": "branch",
@@ -206,6 +206,17 @@
         "c": [
           "translucent oil stain",
           "amber grease spreading"
+        ]
+      },
+      "blueSparkInk": {
+        "e": [
+          "blue sparks blurring into ink",
+          "blue sparks becoming ink",
+          "sparks dissolving into blue ink"
+        ],
+        "c": [
+          "electric blue ink bloom",
+          "blue spark burst"
         ]
       }
     },

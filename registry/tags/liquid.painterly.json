@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.painterly",
   "src": {
-    "effects/liquid/painterly.ts": "47f35db3a5f241df311a1b47f040a0d03946747e4c0a61a46905ee47972df2ec"
+    "effects/liquid/painterly.ts": "c11b20edfd0626ab9ac52cecebd790f567ef386011f88518f126054d7356bcd3"
   },
   "kind": "other",
   "kind2": null,
@@ -142,6 +142,17 @@
         "c": [
           "glint on wet paint",
           "light sweeping over paint"
+        ]
+      },
+      "wetCopperSweep": {
+        "e": [
+          "wet copper sheen sweeping",
+          "brushed copper light sweep",
+          "glossy copper reflection"
+        ],
+        "c": [
+          "moving metallic highlight",
+          "wet metal shine"
         ]
       }
     },

@@ -61,6 +61,13 @@ export default defineEffect({
       params: { ridgeCount: 6, ridgeHeight: 0.8, brushAngle: 0, strokeWave: 0, lightAngle: -0.35, lampReach: 1.15, gloss: 1.25 },
       parts: { flecks: { off: true }, lamp: { off: true }, glints: { off: true } },
     },
+    wetCopperSweep: {
+      about: 'A bright wet sheen sweeps across finely brushed copper.',
+      colors: ['#c76d49', '#9a482d', '#ffbf92', '#fff6e9'],
+      glow: 0.25,
+      params: { ridgeCount: 14, ridgeHeight: 0.3, brushAngle: -0.12, strokeWave: 0.08, lightAngle: -0.55, lampReach: 1.48, gloss: 1.5, troughShade: 0.2 },
+      parts: { flecks: { off: true }, lamp: { off: true } },
+    },
     wavyReflection: {
       about: 'A wavy reflection sweeps across the brush strokes of glossy red paint.',
       colors: ['#c51535', '#760d29', '#ffcfb8', '#fff6e9'],
