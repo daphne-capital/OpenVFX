@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.wicker-drip",
   "src": {
-    "effects/ambient/wicker-drip.ts": "b909876ebdc00899c9ad1c1d2aa68b32d1993f3dbd9a999c37d82e6160496f30"
+    "effects/ambient/wicker-drip.ts": "1ad89fe82ba02c8ff323eaef23790768f612771755aaa55b061736de4acd0eea"
   },
   "kind": "drops",
   "kind2": null,
@@ -96,6 +96,17 @@
         "c": [
           "row of tiny droplets",
           "heavy rain runoff"
+        ]
+      },
+      "siltFlap": {
+        "e": [
+          "silt dripping from closed flap",
+          "thick sediment drip",
+          "mud hanging from woven flap"
+        ],
+        "c": [
+          "muddy seepage",
+          "sludge drip"
         ]
       }
     },

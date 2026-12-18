@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "shadow.bench-hoist",
+  "search": {
+    "variants": {
+      "swingingChain": {
+        "e": [
+          "swinging chain shadow shortening",
+          "swaying hook shadow retracts"
+        ],
+        "c": [
+          "pendulum chain shadow",
+          "hoist swinging in light"
+        ]
+      },
+      "floorCrank": {
+        "e": [
+          "floor shadow shortening with crank",
+          "winch shadow on floorboards"
+        ],
+        "c": [
+          "hand crank floor shadow",
+          "receding shade on floor"
+        ]
+      }
+    }
+  }
+}

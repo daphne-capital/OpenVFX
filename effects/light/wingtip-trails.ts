@@ -111,6 +111,9 @@ export default defineEffect({
     sweep: { default: 1.34, min: 0.4, max: 1.95, about: 'Depth of the swoop during a crossing.' },
   },
   variants: {
+    crossingDives: { about: 'Two swallows dive past each other, crossing their icy wingtip trails.',
+      params: { birds: 2, spiral: 0.7, reach: 3.8, span: 0.94, sweep: 0.4, beats: 2, afterglow: 0.48, thickness: 0.14 },
+      colors: ['#79ddff', '#4861c9', '#e4fcff'] },
     spiralDive: { about: 'Three birds circle down together, tracing their descent in silver and blue.',
       params: { birds: 3, spiral: 1, span: 1.22, afterglow: 0.16, thickness: 0.105 }, colors: ['#78ccff', '#506ad3', '#cef9ff'] },
     sunsetPair: { about: 'Two swallows skim low together with long amber streamers.',

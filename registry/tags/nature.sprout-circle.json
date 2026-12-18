@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.sprout-circle",
   "src": {
-    "effects/nature/sprout-circle.ts": "819317e2119c5abb6882fafaeb3bd7b5e3496632a84b6a296a37b85232461f82"
+    "effects/nature/sprout-circle.ts": "7cb7fb8fdaf415558fb4fe156e8bfc6c2c263fc6a0effe32f2475e937a8856be"
   },
   "kind": "growth",
   "kind2": null,
@@ -96,6 +96,17 @@
         "c": [
           "harvest patch marker",
           "yellow garden edging"
+        ]
+      },
+      "crystalPipes": {
+        "e": [
+          "crystal tubes growing in circle",
+          "ring of rising crystal tubes",
+          "icy pipes growing in circle"
+        ],
+        "c": [
+          "frost ward",
+          "ring of crystal columns"
         ]
       }
     },

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "cosmic.moon-phase-arcs",
+  "search": {
+    "variants": {
+      "glowingDial": {
+        "e": [
+          "glowing moon phase dial",
+          "luminous lunar clock"
+        ],
+        "c": [
+          "moon phases around clock face"
+        ]
+      }
+    }
+  }
+}

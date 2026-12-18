@@ -1,14 +1,14 @@
 {
   "id": "light.wingtip-trails",
-  "author": "astra-build-3267",
+  "author": "astra-build-5351",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/wingtip-trails.ts": "0c0b6c162f2d116a2b4ac4e3a226eb0d45cd72d2421e0134f0709e41dca1e357"
+    "effects/light/wingtip-trails.ts": "33afb4d941e651d5285b8e831dfc0044a80405c19bfde5cfa60a7efe4cec60d8"
   },
   "sheet": "8e705a2127cc0fb0524f435289df74f6ea9582ebd85fbf2cd3c40f5dea3260dd",
-  "at": "2026-12-18T07:54:49.610Z",
+  "at": "2026-12-18T22:55:51.870Z",
   "history": []
 }

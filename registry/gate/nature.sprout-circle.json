@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/sprout-circle.ts": "819317e2119c5abb6882fafaeb3bd7b5e3496632a84b6a296a37b85232461f82"
+    "effects/nature/sprout-circle.ts": "7cb7fb8fdaf415558fb4fe156e8bfc6c2c263fc6a0effe32f2475e937a8856be"
   },
-  "core": "6c72e12c8",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -31,11 +31,13 @@
     "variants": [
       "spring",
       "saplings",
+      "crystalPipes",
       "marigold"
     ],
     "variantReach": {
       "spring": 2.836,
       "saplings": 3.027,
+      "crystalPipes": 2.624,
       "marigold": 3.112
     },
     "closest": {

@@ -95,7 +95,7 @@ export default defineEffect({
   },
   events: ['pickup.health'],
   timing: 'once', duration: 2.8, extent: 2.75, center: [0, 0.74], extentMax: 3.85,
-  kind: 'growth', objects: [], elemental: true,
+  kind: 'growth', objects: ['seedBeds'], elemental: true,
   params: {
     count: { default: 8, min: 5, max: 10, about: 'Number of seedlings around the circle, rounded to a whole plant.' },
     radius: { default: 2, min: 1.55, max: 2.55, about: 'Distance from the centre to the outermost stems in units.' },
@@ -114,6 +114,12 @@ export default defineEffect({
     saplings: {
       about: 'Five tall, broad-leaved saplings grow in succession around a woodland shrine.',
       colors: ['#26bf93', '#306978', '#a2f3ba'], params: { count: 5, height: 1.55, leafSize: 0.88, stagger: 0.24, thickness: 0.16 },
+    },
+    crystalPipes: {
+      about: 'A ring of icy crystal tubes rises in two waves to mark a frost ward.',
+      colors: ['#9affff', '#5324c9', '#70baff'], glow: 1.45,
+      params: { count: 9, radius: 2.15, depth: 0.66, height: 1.24, thickness: 0.21, stagger: 0.2, growth: 0.35 },
+      parts: { leaves: { off: true }, veins: { off: true }, seedBeds: { size: 0.55 }, stems: { size: 2.5 } },
     },
     marigold: {
       about: 'A wide border of short golden sprouts marks the edge of a harvest patch.',

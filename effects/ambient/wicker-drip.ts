@@ -38,6 +38,15 @@ export default defineEffect({
       colors: ['#aa591f', '#532b18', '#ffb536', '#fff2a2'],
       params: { count: 3, weave: 13, height: 0.7, dropSize: 0.2, fallSpeed: 3.6 },
     },
+    siltFlap: {
+      about: 'A heavy bead of brown silt hangs from a closed woven flap before dropping away.',
+      colors: ['#52605b', '#394442', '#90704c', '#a48865'], speed: 0.65,
+      params: { span: 1.12, height: 1.18, weave: 15, count: 1, dropSize: 0.205, formTime: 1.1, fallSpeed: 3.6 },
+      parts: {
+        dew: { off: true }, wicker: { colors: { accent: '#53625c' } },
+        beads: { colors: { secondary: '#57412e' } }, drops: { size: 1.45, colors: { accent: '#b48b5d' } },
+      },
+    },
     downpour: {
       about: 'A broad rain-soaked screen sheds a quick row of small blue drops.',
       colors: ['#738c9b', '#21364d', '#49bdff', '#dafbff'], speed: 1.25,

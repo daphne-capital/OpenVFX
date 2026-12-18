@@ -1,0 +1,63 @@
+import { defineEffect } from '../../core/index.ts';
+import { letter, wash, script, taper, wickLight } from '../../shapes/candlelit-page.ts';
+
+const period = 4;
+const tau = 2 * Math.PI;
+
+export default defineEffect({
+  id: 'light.candlelit-page',
+  title: 'Flickering candlelight on paper',
+  category: 'light',
+  use: 'Centre on a letter as it is read at night, then stop when the reader puts it down.',
+  find: {
+    en: ['flickering candlelight on paper', 'reading a letter by candlelight', 'wavering light on parchment', 'candle beside handwritten page'],
+    zh: ['纸上摇曳的烛光', '烛光下读信', '烛光照亮信纸', '羊皮纸上的烛光'],
+  },
+  events: ['fire.burn'],
+  timing: 'loop', duration: period, release: 0.52,
+  extent: 2.15, extentMax: 2.65,
+  kind: 'glow', objects: ['page', 'writing', 'candle'],
+  params: {
+    size: { default: 2.1, min: 1.45, max: 2.65, about: 'Half-size of the letter and candle composition.' },
+    tilt: { default: 0.13, min: -0.19, max: 0.24, about: 'Angle of the letter under the candle in radians.' },
+    fold: { default: 0.18, min: 0.1, max: 0.29, about: 'Depth of the turned upper corner.' },
+    rows: { default: 8, min: 4, max: 11, about: 'Number of handwritten lines including the signature.' },
+    girth: { default: 0.13, min: 0.085, max: 0.17, about: 'Radius of the wax pillar relative to the page.' },
+    height: { default: 0.42, min: 0.25, max: 0.55, about: 'Height of the tongue above the wick.' },
+    reach: { default: 1.05, min: 0.65, max: 1.48, about: 'How far the pool of light travels across the writing.' },
+    flicker: { default: 0.78, min: 0.23, max: 1, about: 'Strength of the uneven gusts that bend and dim the flame.' },
+    beats: { default: 5, min: 2, max: 8, about: 'Number of main flame pulses in four seconds.' },
+  },
+  variants: {
+    lastStub: { about: 'A broad stub with a low flame barely lights the margin of a long letter.', params: { height: 0.25, girth: 0.17, reach: 0.71, rows: 11, tilt: -0.14 } },
+    drafty: { about: 'A thin taper bends in a draught and throws a long pool of unsteady light.', params: { girth: 0.09, height: 0.53, beats: 8, flicker: 1, reach: 1.35 } },
+    invitation: { about: 'A pale rose invitation with a few lines of script glows in steady light.', colors: ['#e08d71', '#763857', '#ffc3aa', '#fff1d8'], params: { rows: 4, reach: 1.4, beats: 2, flicker: 0.25, fold: 0.27 } },
+  },
+  build(fx) {
+    const { size, tilt, fold, rows, girth, height, reach, flicker, beats } = fx.p as Record<
+      'size' | 'tilt' | 'fold' | 'rows' | 'girth' | 'height' | 'reach' | 'flicker' | 'beats', number>;
+    const phase = fx.rand.next() * tau;
+    const offset = fx.rand.next() * tau;
+    const n = fx.reduced ? 1 : Math.round(beats);
+    const gust = flicker * (fx.reduced ? 0.14 : 1);
+    // Whole harmonics keep the light and its source in phase through the loop seam.
+    const heat = (u: number) => 0.91 + gust * (0.24 * Math.sin(n * tau * u + phase)
+      + 0.14 * Math.sin((n + 3) * tau * u + offset) + 0.09 * Math.cos(2 * tau * u + phase));
+    const lean = (u: number) => gust * (0.105 * Math.sin((n - 1) * tau * u + offset)
+      + 0.065 * Math.sin((n + 2) * tau * u + phase));
+    const shared = {
+      size: size * Math.sqrt(fx.intensity), dur: period, glow: 0,
+      close: { size: (u: number) => Math.pow(Math.max(0, 1 - u * u * 1.55), 2) },
+    };
+    const page = { tilt, fold };
+    fx.shape(letter, { ...shared, name: 'page', color: 'secondary', color2: 'primary', color3: 'accent', p: page });
+    fx.shape(wash, { ...shared, name: 'candlelight', color: 'gold', color2: 'accent', color3: 'core',
+      p: { ...page, reach, heat, lean } });
+    fx.shape(script, { ...shared, name: 'writing', color: 'secondary', color2: 'primary',
+      p: { ...page, rows: Math.round(rows), weight: 0.024 - rows * 0.0007 } });
+    fx.shape(taper, { ...shared, name: 'candle', color: 'secondary', color2: 'primary', color3: 'core', p: { girth } });
+    fx.shape(wickLight, { ...shared, name: 'flame', color: 'gold', color2: 'accent', color3: 'core',
+      glow: 0.32, p: { height, heat, lean } });
+    fx.sound('whoosh', { volume: 0.12, pitch: 1.25 });
+  },
+});

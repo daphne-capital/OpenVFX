@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/wicker-drip.ts": "b909876ebdc00899c9ad1c1d2aa68b32d1993f3dbd9a999c37d82e6160496f30",
+    "effects/ambient/wicker-drip.ts": "1ad89fe82ba02c8ff323eaef23790768f612771755aaa55b061736de4acd0eea",
     "shapes/wicker-drip.ts": "97eb74d26bf1b53c5b66a479d84991f819635713e1445c7d9b05a85a2f57cd91"
   },
-  "core": "f2966018d",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 5,
@@ -32,11 +32,13 @@
     "variants": [
       "slowDark",
       "honeyCane",
+      "siltFlap",
       "downpour"
     ],
     "variantReach": {
       "slowDark": 1.38,
       "honeyCane": 1.65,
+      "siltFlap": 1.28,
       "downpour": 1.968
     },
     "closest": {

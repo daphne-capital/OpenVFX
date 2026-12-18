@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.glitter-bubble-arcs",
+  "search": {
+    "variants": {
+      "branchingGlitter": {
+        "e": [
+          "branching glitter around bubbles",
+          "forked bubble sparkles"
+        ],
+        "c": [
+          "twinkling foam"
+        ]
+      }
+    }
+  }
+}
