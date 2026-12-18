@@ -42,7 +42,7 @@ function upright(run: Run, v: Vec3, offset: boolean): Vec3 {
 
 export function volumeLayer(spec: VolumeSpec, flat: Layer): Layer {
   const box = new Float32Array(16);
-  return { draw(run) {
+  return { particles: flat.particles, draw(run) {
     const f = run.frame, index = f.items.length;
     flat.draw(run);
     const shape = f.items[index];
@@ -60,6 +60,7 @@ export function volumeLayer(spec: VolumeSpec, flat: Layer): Layer {
     }
     // Unsupported styling stays on the fully styled fallback, including clip masks.
     if (!f.volumeSlots || f.clip || f.blend) return;
+    if (f.art) shape.art = f.art; else delete shape.art;
     const depth = Math.hypot(...shape.u) * at(spec.thickness, u, 1);
     if (!(depth > 0)) return;
     box.set(floor ? upright(run, shape.u, false) : shape.u);

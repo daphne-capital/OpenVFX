@@ -6,6 +6,7 @@
 // the game's own WebGLRenderer build the programs the effects can need ahead of their first play, and update() then
 // gives each its first, empty draw inside the game's own render (docs/WARM-UP.md).
 import type * as T from 'three';
+import { volumePass, type VolumeLib } from './volume.ts';
 import { solidGeometry } from './mesh.ts';
 import { meshFragment, meshUniforms, meshVertex } from '../../core/glsl-mesh.ts';
 import type { MeshItem } from '../../core/frame.ts';
@@ -31,9 +32,11 @@ export type ThreeLib = Pick<typeof T,
   | 'ShaderMaterial' | 'Sphere' | 'Vector2' | 'Vector3' | 'Vector4'
   | 'GLSL3' | 'CustomBlending' | 'AddEquation' | 'OneFactor' | 'OneMinusSrcAlphaFactor' | 'DoubleSide'
   | 'LinearFilter' | 'DynamicDrawUsage' | 'SRGBColorSpace' | 'Texture' | 'Matrix4' | 'DstColorFactor' | 'ZeroFactor'
-  | 'OneMinusDstColorFactor'>;
+  | 'OneMinusDstColorFactor'> & Partial<VolumeLib>;
 
 export interface ThreeRendererOptions {
+  /** Enable half-resolution ray marching. Off by default. Direct players also request frame(..., false, { volumes: true }). */
+  volumes?: boolean;
   /** renderOrder of the first draw item; item i of a frame gets base + i, which keeps the painter's order. Default 0. */
   renderOrder?: number;
   /** Test effects against the scene's depth, so scene objects in front hide them. Default true. Screen overlays never test. */
@@ -223,6 +226,7 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
   const distance = options.softParticles?.distance ?? 0;
   const soft = Number.isFinite(distance) && distance > 0 ? options.softParticles : undefined;
   const gain = Number.isFinite(options.emissiveGain) ? Math.max(0, options.emissiveGain ?? 1) : 1;
+  let volumes: ReturnType<typeof volumePass> | undefined;
   const sceneColor = options.sceneColor;
   // Borrow the game's textures. three owns their GL handles and restores them with the game's render targets.
   const sceneDepth = { value: soft?.depth ?? null };
@@ -875,6 +879,7 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
 
   const update = (frame: Frame, camera: T.Camera, size?: RenderSize): void => {
     if (programs.disposed) return;
+    volumes?.reset();
     fixedSize = size ?? null;
     groundN.set(frame.ground[0], frame.ground[1], frame.ground[2]);
     for (const p of pools()) p.used = 0;
@@ -885,7 +890,8 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
       const obj = item.kind === 'marks' || item.kind === 'field' ? drawMarks(frame, item, camera)
         : item.kind === 'ribbon' ? drawRibbon(frame, item, camera)
         : item.kind === 'mesh' ? drawSolid(frame, item, camera)
-        : item.kind === 'volume' ? drawShape(frame, item.fallback, camera)
+        : item.kind === 'volume' ? (options.volumes ? (volumes ??= volumePass(THREE, group, options, gain))?.draw(frame, item) : null)
+          ?? drawShape(frame, item.fallback, camera)
         : item.kind === 'shape' ? drawShape(frame, item, camera)
         : drawText(frame, item, camera);
       if (!obj) return;
@@ -927,6 +933,7 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
         p.list.length = 0;
         p.used = 0;
       }
+      volumes?.dispose();
       sceneDepth.value = null;
       sceneImage.value = null;
       programs.dispose(materials);

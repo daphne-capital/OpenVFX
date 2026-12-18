@@ -152,12 +152,13 @@ export function viewFromCamera(camera: T.Camera, out?: ViewBuffer, ground: 'floo
 export function mountThree(THREE: ThreeLib, options: ThreeHostOptions): ThreeHost {
   const {
     scene, camera, size, ground, renderOrder, depthTest, depthBias, maxLights, lightScale, toneMapped,
-    softParticles, sceneColor, emissiveGain, webgl, warmTarget, warm, ...vfxOptions
+    volumes, softParticles, sceneColor, emissiveGain, webgl, warmTarget, warm, ...vfxOptions
   } = options;
   const renderer = createThreeRenderer(THREE, {
     renderOrder, depthTest, depthBias, maxLights, lightScale, toneMapped, lights: options.lights === true,
-    softParticles, sceneColor, emissiveGain,
+    volumes, softParticles, sceneColor, emissiveGain,
   });
+  const frameOptions = volumes ? { volumes: true } : undefined;
   const game = { ...vfxOptions, sceneImage: !!sceneColor };
   // Effects added later (vfx.add) are warmed as they are added, with the renderer handed over at mount if any.
   const vfx = warmAdded(createVfx({ unit: 1, ...game, yDown: false }),
@@ -181,7 +182,7 @@ export function mountThree(THREE: ThreeLib, options: ThreeHostOptions): ThreeHos
     },
     sync() {
       viewFromCamera(host.camera, view, ground, squash);
-      renderer.update(vfx.frame(view), host.camera, size?.());
+      renderer.update(vfx.frame(view, false, frameOptions), host.camera, size?.());
     },
     dispose() {
       vfx.clear();
