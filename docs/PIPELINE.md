@@ -69,6 +69,28 @@ expires and only if eligible for the unfinished job. Otherwise the queue offers 
 job matching the requested tiers and types. A new slot job requires `--slot`. Naming a job with `--job`
 preserves these filters and the exclusion of authors and fixers from their own reviews.
 
+## Reviewing near-duplicates
+
+`node tools/dedupe.mjs report [--kind k] [--min-score 0.60] [--json]` writes `.preview/dedupe/report.json`.
+The score is a review aid, not a probability: 48% gate shape and motion similarity, 12% same known kind,
+14% search words, 8% title words, 10% parameter names and 8% layer types and shapes. Overlaps use Dice
+similarity (twice the shared count divided by both counts together). The report gives a histogram and counts at
+the cutoff and four points either side. Every pair in a group clears the cutoff. The keeper ranks first by
+quality, then current approval, link count, earliest Git addition and id. Inspect a group with
+`node tools/dedupe.mjs sheet <keeper>`: the keeper is on the left of the `.look.jpg`.
+
+`node tools/dedupe.mjs merge <keeper> <member>` previews one merge. Use a clean branch and add `--yes` only
+after checking the pictures. The automatic plan is conservative: shared drawing code and compatible controls,
+changed defaults expressible by styling, and room to preserve all existing variant names. Separate builds need
+manual authoring. The tool checks variant behaviour, locked pages and rendered pictures before installing edits.
+For each preset and the default, each of eight frames in neon, toon and pixel must have mean absolute RGBA error
+at most 0.5 on the byte scale and at most 0.2% of pixels differing by more than 16 in any channel.
+
+`aliases` retains former ids; `aliasVariants` maps a former id to its default named look for play, search and
+page redirects. Variant phrases live in `search.variants` and `search.variantsZh`. Links keep their settings;
+only previously current hashes are refreshed. Run the printed gate and review request, then rebuild the registry,
+keywords and check the page lock before publishing. Neither a high score nor a successful merge is approval.
+
 ## Job types
 
 | Type | Unit | Tier | Slot | Output |

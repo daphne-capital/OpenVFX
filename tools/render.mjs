@@ -253,8 +253,10 @@ function gridSheet([variants, time, cell, title, labels, columns]) {
     ctx.fillStyle = '#262c3b';
     ctx.fillRect(x, y, cell, labelH);
     ctx.fillStyle = '#cfd6e4';
-    const shot = window.__stage.pixels({ ...v, overlay: v.overlay ?? false }, [time], cell);
-    ctx.fillText(shot.blendCase ? `${labels[i]} [${shot.blendCase}]` : labels[i], x + 4, y + labelH / 2);
+    const shot = window.__stage.pixels({ ...v, overlay: v.overlay ?? false }, [Array.isArray(time) ? time[i] : time], cell);
+    const label = shot.blendCase ? `${labels[i]} [${shot.blendCase}]` : labels[i];
+    if (Array.isArray(time)) ctx.fillText(label, x + 4, y + labelH / 2, cell - 8);
+    else ctx.fillText(label, x + 4, y + labelH / 2);
     const bg = BG[v.bg ?? 'dark'] ?? [0, 0, 0];
     const bin = atob(shot.frames[0].rgba);
     const img = ctx.createImageData(shot.width, shot.height);

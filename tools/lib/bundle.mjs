@@ -4,15 +4,28 @@ import { build } from 'esbuild';
 import { join } from 'node:path';
 import { ROOT, selectedEffectFiles, effectIndexSource, writeEffectIndex } from './effects.mjs';
 
-export async function bundle(entry, { minify = false, format = 'iife', globalName, only } = {}) {
+export async function bundle(entry, { minify = false, format = 'iife', globalName, only, sources, root = ROOT } = {}) {
   if (!only) writeEffectIndex();
   const plugins = only
     ? [{
         name: 'effect-subset',
         setup(b) {
           b.onResolve({ filter: /effects[\\/]index\.ts$/ }, () => ({ path: join(ROOT, 'effects', 'index.ts'), namespace: 'subset' }));
+          // A proposed edit can be compared in memory before touching either source file.
+          const files = selectedEffectFiles(only, root);
+          if (sources) {
+            const overrides = new Map(files.map((f) => [join(ROOT, f), sources.get(f)]));
+            b.onResolve({ filter: /^\.\//, namespace: 'subset' }, ({ path }) => {
+              const file = join(ROOT, 'effects', path);
+              return overrides.has(file) ? { path: file } : undefined;
+            });
+            b.onLoad({ filter: /\.ts$/, namespace: 'file' }, ({ path }) => {
+              const contents = overrides.get(path);
+              return contents === undefined ? undefined : { contents, loader: 'ts' };
+            });
+          }
           b.onLoad({ filter: /.*/, namespace: 'subset' }, () => ({
-            contents: effectIndexSource(selectedEffectFiles(only), { root: ROOT }),
+            contents: effectIndexSource(files, { root }),
             resolveDir: join(ROOT, 'effects'),
             loader: 'ts',
           }));
