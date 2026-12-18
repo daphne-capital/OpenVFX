@@ -313,6 +313,8 @@ export default defineEffect({
   id: 'water.rain-wringing-towels',
   title: 'Rain Wringing Towels',
   category: 'water',
+  kind: 'drops',
+  objects: ['clothesline', 'towelSheet'],
   use: 'A giant cloud-towel hangs on a clothesline between two ridges, bowing low under a darkening load of rainwater while wet sheen spreads across the cloth and heavy drops stream into a rippling valley puddle.',
   find: {
     en: ['cloud towel', 'rain towel', 'clothesline', 'wringing rain', 'sagging cloud', 'wet cloth', 'rain puddle', 'drip', 'monsoon'],
@@ -355,6 +357,21 @@ export default defineEffect({
       colors: ['#8ce0c8', '#234a4d', '#d2fff0', '#f7fffe'],
       params: { towelSpan: 2.7, drops: 0, mist: 32 },
       parts: { rainDrops: { off: true } },
+    },
+    paleSkyLine: {
+      about: 'A dry blue linen sheet sways gently on a dark clothesline in pale daylight.',
+      colors: ['#b2d4e0', '#435f80', '#edf9ff', '#fffdf5'],
+      speed: 0.7,
+      glow: 0,
+      params: { towelSpan: 1.7, sagDepth: 0.12, waterWeight: 0.15, sheenLevel: 0.15, sway: 0.26, drops: 0, mist: 0 },
+      parts: {
+        clothesline: { colors: ['#55463d', '#937962'], size: 1.6 },
+        valleyPool: { off: true },
+        wetSheen: { off: true },
+        rainDrops: { off: true },
+        dampMist: { off: true },
+        light: { off: true },
+      },
     },
     frostSheet: {
       about: 'A compact winter sleet-towel gleaming with icy cyan-white sheen and brisk heavy drops over a small puddle with no mist.',

@@ -232,6 +232,8 @@ export default defineEffect({
   id: 'water.rally-river-ford-splash',
   title: 'Rally River Ford Splash',
   category: 'water',
+  kind: 'spray',
+  objects: [],
   source: 'rally-river-ford-splash/shallow-approach-bow-lift',
   use: 'A vehicle noses into shallow water along +x, folding a clean curling bow-wave lip upward while shedding drops that arc and fall back into expanding river ripples; play at the water entry point.',
   find: {
@@ -304,6 +306,13 @@ export default defineEffect({
       colors: ['#45a3ff', '#1b3d8f', '#9be7ff'],
       params: { bowHeight: 1.75, crestCurl: 1.6, wingSpan: 1.55, drops: 36 },
       parts: { ripples: { off: true } },
+    },
+    wingtipWake: {
+      about: 'A skimming wingtip trails two low streaks of foamy water that break into fine spray.',
+      colors: ['#229ac8', '#125d94', '#a2e9fc'],
+      glow: 0.6,
+      params: { bowHeight: 0.55, entrySpeed: 1.65, lipThickness: 1.2, wingSpan: 1.16, drops: 40, foam: 38 },
+      parts: { bowLip: { off: true }, ripples: { off: true }, foam: { size: 1.25 } },
     },
   },
   build(fx) {

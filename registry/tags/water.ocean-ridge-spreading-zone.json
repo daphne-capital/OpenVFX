@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.ocean-ridge-spreading-zone",
   "src": {
-    "effects/water/ocean-ridge-spreading-zone.ts": "0bd04eebc2660cb4cf99ace9883594f7dea7a04bbbb166545ca2450a668f0870"
+    "effects/water/ocean-ridge-spreading-zone.ts": "d6e800f17e0ef9d60886ba7210c26b6be68f29cc05bd16b00952ac8e9e3ec040"
   },
   "kind": "rim",
   "kind2": "bubbles",
@@ -162,6 +162,17 @@
         "c": [
           "glowing sea surface split",
           "rippling blue fracture"
+        ]
+      },
+      "mudRidges": {
+        "e": [
+          "mud ridges under water",
+          "submerged mud ridges",
+          "underwater mud ridges"
+        ],
+        "c": [
+          "underwater silt banks",
+          "muddy seabed furrows"
         ]
       }
     },

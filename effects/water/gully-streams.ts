@@ -438,6 +438,19 @@ export default defineEffect({
       colors: ['#b68952', '#5b3e1e', '#e8cda2'],
       params: { meander: 0.46, bankWidth: 0.38, flowSpeed: 1, foam: 0.45, spread: 1.1 },
     },
+    muddyBankLeak: {
+      about: 'Muddy water seeps through an earthen bank and trickles down in two thin rivulets.',
+      colors: ['#b47c43', '#89522e', '#d19b5e'],
+      glow: 0,
+      speed: 0.6,
+      params: { reach: 1.48, spread: 1, branches: 2, streamWidth: 0.22, bankWidth: 0.42, meander: 0.45, flowSpeed: 1, foam: 0.25 },
+      parts: {
+        gullies: { colors: ['#855438', '#513327', '#71452c'], size: 1.85 },
+        current: { colors: ['#f4d9ae', '#cda876', '#ffe9c4'], size: 1.15 },
+        foam: { colors: ['#efd7ae', '#ba8548', '#d6b384'], size: 0.62 },
+        spray: { off: true },
+      },
+    },
     muddyTributary: {
       about: 'A muddy tributary joins a blue-green stream and carries streaks of silt into the channels below.',
       colors: ['#a36535', '#2499ad', '#d0a266'],

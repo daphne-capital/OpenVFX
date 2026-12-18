@@ -358,6 +358,18 @@ export default defineEffect({
         lakeMist: { off: true },
       },
     },
+    blueGlass: {
+      about: 'Fine ripples bend blurred reflections across a smooth sheet of blue glass.',
+      colors: ['#62baff', '#2464c9', '#a5e2ff', '#e4f9ff'],
+      speed: 0.6,
+      glow: 0.48,
+      params: { lakeWidth: 2.7, lakeHeight: 2, blur: 1, darkness: 0.25, waveAmp: 0.4, waveFreq: 3, glitter: 0.49, mist: 0 },
+      parts: {
+        shoreBank: { off: true },
+        lakeMist: { off: true },
+        dimGlints: { off: true },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

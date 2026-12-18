@@ -470,6 +470,20 @@ export default defineEffect({
       about: 'An early-stage filling crater with low water, broad exposed stepped terraces and brisk inflow ripples.',
       params: { waterLevel: 0.42, terraces: 5, riseSpeed: 3, rippleRate: 1.8, glints: 6 },
     },
+    dustInfill: {
+      about: 'Fine ochre dust slowly fills the crater and settles along its stepped inner slope.',
+      colors: ['#c49a69', '#583d31', '#deb984'],
+      speed: 0.18,
+      glow: 0,
+      params: { riseSpeed: 1, terraces: 5, waterLevel: 0.68, sheenStrength: 0.25, rippleRate: 0, beads: 32, glints: 26 },
+      density: 2.5,
+      parts: {
+        water: { colors: { primary: '#c49a69', core: '#c49a69', accent: '#c49a69' } },
+        meniscus: { off: true },
+        glints: { size: 0.46, colors: { core: '#80512e', accent: '#efc28c' } },
+        beads: { size: 0.52, colors: { core: '#e3ba83', accent: '#a87947', primary: '#845a39' } },
+      },
+    },
     wobblingDisc: {
       about: 'A blue disc of water fills from the centre and wobbles as ripples spread to its edge.',
       colors: ['#168ee0', '#175799', '#81ebff'],

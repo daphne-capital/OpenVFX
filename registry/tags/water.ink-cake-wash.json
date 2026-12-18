@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.ink-cake-wash",
   "src": {
-    "effects/water/ink-cake-wash.ts": "4f84104ee6512864f87c106ef2f69730956bee64a08a3b61dbaa6ad9957589b0"
+    "effects/water/ink-cake-wash.ts": "335a24c2fb110ca6a39a9a89a7033d1616bf22e2dbec5edabd85cb21ccbd38f0"
   },
   "kind": "vapour",
   "kind2": null,
@@ -163,6 +163,17 @@
         "c": [
           "sunlight on shallow water",
           "shimmering pool"
+        ]
+      },
+      "swirlingSilt": {
+        "e": [
+          "swirling silt in bowl",
+          "sediment swirling in water",
+          "muddy water in bowl"
+        ],
+        "c": [
+          "stirred river sediment",
+          "settling silt"
         ]
       }
     },

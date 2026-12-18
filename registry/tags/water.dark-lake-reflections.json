@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.dark-lake-reflections",
   "src": {
-    "effects/water/dark-lake-reflections.ts": "121f5ac412630ab1abedcc6ab0135b769ab97a0fc6441573a237f94ed7d8eb52"
+    "effects/water/dark-lake-reflections.ts": "497974907a4602d439d804e578d50ee833f96cb68f94cfecf8ca2fb578da6919"
   },
   "kind": "reflect",
   "kind2": null,
@@ -180,6 +180,17 @@
           "starry lake",
           "twinkling water reflections",
           "starlit pond"
+        ]
+      },
+      "blueGlass": {
+        "e": [
+          "blurred blue glass reflection ripples",
+          "rippling blue glass",
+          "soft blue mirror reflections"
+        ],
+        "c": [
+          "glassy water shimmer",
+          "diffuse blue highlights"
         ]
       }
     },

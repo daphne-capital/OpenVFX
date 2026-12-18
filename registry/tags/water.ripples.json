@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.ripples",
   "src": {
-    "effects/water/ripples.ts": "ba58911d9a5ea759fba8ad15b3679afd8a5a8659c3914914188a641540e6d1d6"
+    "effects/water/ripples.ts": "1be61311754f8fb038b99fd7d9bd0b3e1e95090d9727e6427fd282b5b34f068e"
   },
   "kind": "rings",
   "kind2": null,
@@ -125,6 +125,17 @@
           "peaceful minimal lake circles",
           "subtle tranquil pond waves",
           "soft wide idle rings"
+        ]
+      },
+      "stretchedPlastic": {
+        "e": [
+          "ripples across stretched plastic",
+          "taut plastic film ripples",
+          "waves on plastic wrap"
+        ],
+        "c": [
+          "vibrating membrane",
+          "rippling cling film"
         ]
       }
     },

@@ -314,6 +314,21 @@ export default defineEffect({
         waterGlints: { colors: ['#ffe698', '#ffab1c', '#fff9ba'], size: 1.8 },
       },
     },
+    swirlingSilt: {
+      about: 'Fine brown silt spirals through the water in a shallow clay bowl and settles into a cloudy wash.',
+      colors: ['#bf874b', '#65432c', '#9ebeb2'],
+      speed: 0.72,
+      glow: 0.08,
+      density: 1.55,
+      params: { dishRadius: 1.82, waterClarity: 0.67, cloudSpread: 1.22, cakeSize: 0.32, curlTwist: 1.96, washOpacity: 0.73, wispCount: 33, glintCount: 24 },
+      parts: {
+        inkCake: { off: true },
+        clayDish: { colors: ['#83ada9', '#577f79', '#b67950'] },
+        inkCurls: { colors: ['#b27b40', '#714329', '#d4ac75'], size: 1.36 },
+        inkWisps: { colors: ['#9a6937', '#59402c', '#c69c61'], size: 0.72 },
+        waterGlints: { colors: ['#a76b32', '#452b14', '#edc287'], size: 0.83 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

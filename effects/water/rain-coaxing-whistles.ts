@@ -333,6 +333,21 @@ export default defineEffect({
         glazeDust: { size: 0.55 },
       },
     },
+    risingClayDust: {
+      about: 'A soft puff of red clay dust rises and disperses into pale terracotta wisps.',
+      colors: ['#bb603d', '#e9ac78', '#91442f'],
+      scale: 1.85,
+      speed: 0.88,
+      glow: 0,
+      params: { jarScale: 0.82, mistPuffs: 22, dustCount: 20, drizzleCount: 0, throatWidth: 1.65 },
+      parts: {
+        whistleJar: { off: true },
+        noteRibbon: { off: true },
+        noteHalo: { off: true },
+        rimMist: { size: 1.55 },
+        glazeDust: { size: 0.32 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

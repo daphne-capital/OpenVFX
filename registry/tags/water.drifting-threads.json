@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.drifting-threads",
   "src": {
-    "effects/water/drifting-threads.ts": "09041d89e87e91baf41c76498c436d61130fedd76cbc4f1bd9138df5166df345"
+    "effects/water/drifting-threads.ts": "80e26b5ef8f72374a70e11faefc9a61b1a3b43dc33221db38c163201e8b25eef"
   },
   "kind": "trail",
   "kind2": null,
@@ -139,6 +139,17 @@
         "c": [
           "underwater glow",
           "sea sparkle"
+        ]
+      },
+      "greenVeil": {
+        "e": [
+          "green veil drifting in water",
+          "underwater green gauze",
+          "floating emerald veil"
+        ],
+        "c": [
+          "translucent green fabric underwater",
+          "green silk in current"
         ]
       }
     },

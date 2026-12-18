@@ -322,6 +322,26 @@ export default defineEffect({
       params: { crustGloss: 0.22, edgeDarkening: 1.0, crackScale: 2.6, frontWave: 0.65, leachSpray: 10 },
       parts: { surfaceSheen: { opacity: 0.45 } },
     },
+    waterRampSheen: {
+      about: 'A band of silver glints sweeps across a water ramp on a thin turquoise film.',
+      colors: ['#16b4de', '#105289', '#c3ffff'],
+      speed: 0.9,
+      params: {
+        wetEdgeSpeed: 0.82,
+        crustGloss: 1.25,
+        edgeDarkening: 0.18,
+        fieldReach: 2.2,
+        channelCount: 1,
+        frontWave: 0.1,
+        leachSpray: 0,
+      },
+      parts: {
+        saltCrust: { off: true },
+        flushChannels: { off: true },
+        wetFront: { stretch: [1.14, 0.7] },
+        surfaceSheen: { colors: ['#f4ffff', '#88dfff', '#bafaff'], stretch: [1, 0.7] },
+      },
+    },
     moonlitCartTrail: {
       about: 'Twin wheel ruts cutting across a pale moonlit cracked salt flat with kicked-up salt dust and faint crystal glints.',
       colors: ['#9ec0ec', '#1b2944', '#e8f2ff'],

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.rally-river-ford-splash",
   "src": {
-    "effects/water/rally-river-ford-splash.ts": "e6da71319e1ea912147566014bb3c3769718e913441d035c2960afad088ed2e1"
+    "effects/water/rally-river-ford-splash.ts": "efd7a62c915ae7cb7f9e3902e471a958d0b52b232613ba6a83bf207dea3bb2b8"
   },
   "kind": "spray",
   "kind2": "rings",
@@ -114,6 +114,19 @@
           "dramatic tall water tail",
           "soaring crisp blue crest",
           "massive airborne jet plume"
+        ]
+      },
+      "wingtipWake": {
+        "e": [
+          "water spray wake from wings",
+          "wingtip spray",
+          "wing skimming water",
+          "wingtip water trail"
+        ],
+        "c": [
+          "wingtip wake",
+          "low flying water spray",
+          "wing splash"
         ]
       }
     },

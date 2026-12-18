@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.salt-leaching-flush-channels",
   "src": {
-    "effects/water/salt-leaching-flush-channels.ts": "aa4aa4720818f641bd0abfcbcc89f495349fc38ed8d4ae85c9a16b53af03e820"
+    "effects/water/salt-leaching-flush-channels.ts": "0ff8038da1c904a70c59c0d9a24ae08d94d13ffc4e709f16c36aacdc2a143286"
   },
   "kind": "creep",
   "kind2": null,
@@ -128,6 +128,17 @@
           "caravan tracks across salt pan",
           "night wagon tracks cracked salt",
           "pale silvery wheel ruts dust"
+        ]
+      },
+      "waterRampSheen": {
+        "e": [
+          "moving sheen across water ramp",
+          "water ramp glint sweep",
+          "shimmering water slide"
+        ],
+        "c": [
+          "sweeping water reflection",
+          "glossy water film"
         ]
       }
     },

@@ -1,15 +1,15 @@
 {
   "id": "water.aquatic-plant-bubbles",
-  "author": "astra-build-4629",
+  "author": "astra-build-4689",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/water/aquatic-plant-bubbles.ts": "66c4fb1cae96cf378ba82e4e680716193d84d305d0f952d73b8e16fc4c422386",
+    "effects/water/aquatic-plant-bubbles.ts": "d030093b57cb023d1ff420179349f3df5937817549f39b4982c0939b505101bc",
     "shapes/aquatic-plant-bubbles.ts": "a39af027765f9e0d65ee8a88148d391af8ea4515e2c94cf0fba3771082c7e36d"
   },
   "sheet": "de22cd0c543c5b1b407c0e68140c0bd922165ba8884e41ea4dcefc9c26c3f88a",
-  "at": "2026-12-18T13:31:10.358Z",
+  "at": "2026-12-18T13:53:13.084Z",
   "history": []
 }

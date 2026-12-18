@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/crater-lake-filling-basin.ts": "9c30165a0d60a4c73c93b69aea6e9f5e498163cf69c1c2a00d9dc8436ba377bb",
+    "effects/water/crater-lake-filling-basin.ts": "fbc5869f39c11d44c2e2caafd6d0ebf5f5eabc2767417226b8a2d4e325d398e8",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
     "shapes/water-crater-lake-filling-basin.ts": "87172c21a4c2f2c14a62e6e4510797ce292e688b5a0100986a2f8b3181d8a76b"
   },
-  "core": "36b9d10d9",
+  "core": "e7e13f670",
   "warned": [],
   "numbers": {
     "particles": 17,
@@ -44,6 +44,7 @@
       "sunsetBlush",
       "tidalShimmer",
       "shallowSeeps",
+      "dustInfill",
       "wobblingDisc"
     ],
     "variantReach": {
@@ -53,6 +54,7 @@
       "sunsetBlush": 2.631,
       "tidalShimmer": 1.495,
       "shallowSeeps": 1.973,
+      "dustInfill": 1.973,
       "wobblingDisc": 1.973
     },
     "closest": {

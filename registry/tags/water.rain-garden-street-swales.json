@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.rain-garden-street-swales",
   "src": {
-    "effects/water/rain-garden-street-swales.ts": "50809c6d08bca96c194f7c442c4555fad65dccbe5cafed98650165f8089732ec"
+    "effects/water/rain-garden-street-swales.ts": "e8c28d210c33d91986b74d42396542f665ffcf14b07f6ec40d1564dad49f8b2e"
   },
   "kind": "liquid",
   "kind2": null,
@@ -100,12 +100,17 @@
       "gutterRunoff": {
         "e": [
           "bare stone streetlight puddle",
-          "warm urban glossy gutter dip"
+          "warm urban glossy gutter dip",
+          "rainwater gutter lamplight ribbon",
+          "streetlight reflected in gutter water",
+          "golden runoff over curb"
         ],
         "c": [
           "no plants city curb pool",
           "shallow street lamp drainage",
-          "plain concrete night runoff"
+          "plain concrete night runoff",
+          "wet street at night",
+          "lamplit curbside puddle"
         ]
       },
       "toxicDrain": {

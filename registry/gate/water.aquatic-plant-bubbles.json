@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/aquatic-plant-bubbles.ts": "66c4fb1cae96cf378ba82e4e680716193d84d305d0f952d73b8e16fc4c422386",
+    "effects/water/aquatic-plant-bubbles.ts": "d030093b57cb023d1ff420179349f3df5937817549f39b4982c0939b505101bc",
     "shapes/aquatic-plant-bubbles.ts": "a39af027765f9e0d65ee8a88148d391af8ea4515e2c94cf0fba3771082c7e36d"
   },
-  "core": "36b9d10d9",
+  "core": "e7e13f670",
   "warned": [],
   "numbers": {
     "particles": 121,
@@ -44,6 +44,7 @@
       "coralReef",
       "bubbleFan",
       "silverStream",
+      "sparklingWine",
       "streamChimes",
       "seaweedWake"
     ],
@@ -54,6 +55,7 @@
       "coralReef": 1.907,
       "bubbleFan": 2.321,
       "silverStream": 1.69,
+      "sparklingWine": 1.638,
       "streamChimes": 2.225,
       "seaweedWake": 2.285
     },
