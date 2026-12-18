@@ -1,4 +1,4 @@
-import { defineEffect, keys, TAU } from '../../core/index.ts';
+import { defineEffect, keys, materialPaint, materialShape, TAU } from '../../core/index.ts';
 import { burst } from '../../shapes/basic.ts';
 import { resinFlame, splitLog } from '../../shapes/crackling-logs.ts';
 
@@ -53,7 +53,7 @@ export default defineEffect({
       const half = height * tall * k * 0.61;
       fx.shape(resinFlame, {
         name: 'flames', pos: [offset * reach, foot * 0.64 + 0.9 * half], size: [width * k, half],
-        color: tall === 1 ? 'primary' : 'secondary', color2: 'accent', color3: 'core', glow: 0.36,
+        ...materialShape('fire'), color2: tall === 1 ? 'accent' : 'primary', glow: 0.36,
         p: { phase: phase + offset * 8, lean }, close: { p: { height: keys([0, 1], [0.55, 0]) }, size: keys([0, 1], [0.55, 1], [0.59, 0]) },
       });
     }
@@ -63,11 +63,11 @@ export default defineEffect({
       p: { side: -1, heat: u => 0.56 + 0.4 * Math.sin(phase + 5 * TAU * u) },
     });
     fx.sprites({
-      name: 'cinders', sprite: 'mote', rate: embers * fx.intensity, life: [0.65, 1],
+      name: 'cinders', sprite: 'mote', sheet: 'ember', rate: embers * fx.intensity, life: [0.65, 1],
       from: { shape: 'box', w: reach, h: foot, at: [0, foot * 1.6] },
       dir: Math.PI / 2, spread: 0.82, speed: [0.95 * k, 1.68 * k], gravity: -1.45 * k,
-      wobble: { amp: 0.1 * k, freq: 1.4 }, size: [0.042 * k, 0.083 * k],
-      sizeOver: keys([0, 0.45], [0.27, 1], [0.7, 0.7], [1, 0]), color: ['core', 'accent', 'primary'], glow: 0.8, close,
+      wobble: { amp: 0.1 * k, freq: 1.4 }, size: [0.055 * k, 0.105 * k],
+      sizeOver: keys([0, 0.45], [0.27, 1], [0.7, 0.87], [1, 0]), color: materialPaint('embers'), glow: 0.8, close,
     });
     // A splinter on one side snaps twice in quick succession before the other side catches.
     for (const [at, offset, power] of [[0.09, -0.43, 1], [0.34, -0.32, 0.58], [0.94, 0.51, 0.9], [1.39, 0.07, 0.72]] as const) {
@@ -84,7 +84,7 @@ export default defineEffect({
         from: { shape: 'point', at: [x, y] }, dir: Math.PI / 2 - offset * 0.7, spread,
         life: [0.3, 0.55], speed: [0.54 * v, v], drag: 1.85, gravity: 4.8 * k,
         size: [0.056 * fleck, 0.1 * fleck], aspect: [1.1, 1.9], velocityStretch: { amount: 0.29, max: 2.65 },
-        sizeOver: keys([0, 0.5], [0.12, 1], [0.6, 0.73], [1, 0]), color: ['core', 'accent', 'primary', 'secondary'], glow: 0.86, close,
+        sizeOver: keys([0, 0.5], [0.12, 1], [0.6, 0.73], [1, 0]), color: materialPaint('embers'), glow: 0.86, close,
       });
       fx.sound('hit', { at, pitch: 1.65 + 0.22 * fx.rand.next(), volume: 0.19 * power });
     }

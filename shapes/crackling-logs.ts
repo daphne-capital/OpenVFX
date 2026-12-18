@@ -42,8 +42,8 @@ export const resinFlame = defineShape({
   float w = 0.8 * (1.0 - h) * (0.91 + 0.12 * sin(13.0 * h - 6.0 * t));
   float d = max(abs(x) - w, 0.16 * x * x - h);
   float heart = abs(x + 0.09 * sin(10.0 * h - 5.0 * t)) + 0.82 * h;
-  vec3 col = mix(c0, c1, fillw(heart - 0.54, 0.43));
-  col = mix(col, c2, fillw(heart - 0.27, 0.24));
+  vec3 col = mix(c2, c1, fillw(heart - 0.54, 0.43));
+  col = mix(col, c0, fillw(heart - 0.27, 0.24));
   return vec4(inked(col, d), fill(d));
 }`,
 });
