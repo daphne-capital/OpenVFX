@@ -49,7 +49,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // each flashing bright along its bevel with metallic clink sparks and lock glints.
   fx.shape(armourShell, {
     name: 'plates', loop: false, dur: OPEN, size: quadOpen,
-    color: 'primary', color2: 'core', color3: 'secondary', glow: flat ? 0.25 : 0.72,
+    color: 'primary', color2: 'accent', color3: 'secondary', glow: flat ? 0.25 : 0.72,
     p: {
       count,
       shell: R / quadOpen,
@@ -100,7 +100,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   fx.shape(armourShell, {
     name: 'plates', at: OPEN, dur: PERIOD, size: quadStand,
-    color: 'primary', color2: 'core', color3: 'secondary', glow: flat ? 0.15 : 0.42,
+    color: 'primary', color2: 'accent', color3: 'secondary', glow: flat ? 0.15 : 0.42,
     p: {
       count,
       shell: R / quadStand,
@@ -184,7 +184,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       const t = u * dropDur;
       return [0.5 * fx.look.wind * t * t, -0.5 * dropG * fx.look.gravity * t * t];
     },
-    color: 'primary', color2: 'core', color3: 'secondary', glow: flat ? 0.2 : 0.48,
+    color: 'primary', color2: 'accent', color3: 'secondary', glow: flat ? 0.2 : 0.48,
     alpha: dropAlpha,
     p: {
       count,
@@ -244,6 +244,7 @@ export default defineEffect({
   id: 'buff.defense-up',
   title: 'Defense up',
   category: 'buff',
+  kind: 'rim', objects: [],
   use: 'A character has reinforced armour while a defence buff lasts: fitted hexagonal plates snap onto an invisible shell around the body, shimmer upward every two seconds, and unlock and drop away when stopped.',
   find: {
     en: ['defense up', 'armour buff', 'armor plates', 'iron skin', 'fortify', 'defence boost', 'plated shell', 'reinforce'],
@@ -265,7 +266,7 @@ export default defineEffect({
     seam: { default: 1, min: 0.4, max: 2.2, about: 'Visibility and thickness of the standing plate seams while the buff holds.' },
     shine: { default: 1, min: 0.2, max: 2.5, about: 'Strength and band width of the metallic shine that sweeps up across the plates every 2 s.' },
     snap: { default: 0.6, min: 0.2, max: 1.2, about: 'How far outward the plates begin before snapping onto the shell, as a share of radius.' },
-    sparks: { default: 14, min: 0, max: 32, about: 'Metallic clink sparks thrown off the seams on lock-in and unlock.' },
+    sparks: { default: 14, min: 0, max: 32, about: 'Metallic clink sparks thrown off the seams on lock-in and unlock; 0 for none.' },
   },
   variants: {
     ironclad: {

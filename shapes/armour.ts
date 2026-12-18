@@ -189,9 +189,11 @@ vec4 shape(vec2 uv) {
 
       // Outer plate seam / bevel border: vivid c0/c1 inside the edge so toon & pixel keep strong theme colour.
       float rimA = max(rimFill, rimGlow) * mix(clamp(p_seamAlpha + 0.5 * plateFlash, 0.0, 1.0), 1.0, S);
-      // Inner highlight edge on the seam makes the plate look bevelled even in flat toon/pixel themes.
-      float innerEdge = smoothstep(-bandHalf * 0.2, -bandHalf * 1.4, d);
-      vec3 rimC = mix(c0, c1, clamp(0.22 + 0.32 * innerEdge + 0.65 * plateFlash, 0.0, 1.0));
+      // Separate the inward shadow, side facets and outer lip even on a one-pixel seam.
+      float height = lp.y / ph;
+      vec3 bevel = mix(c2, c0, smoothstep(-0.55, -0.18, height));
+      bevel = mix(bevel, c1, smoothstep(0.28, 0.62, height));
+      vec3 rimC = mix(bevel, c1, 0.72 * plateFlash);
       col = armourOver(vec4(rimC, clamp(rimA, 0.0, 1.0)), col);
     }
 
