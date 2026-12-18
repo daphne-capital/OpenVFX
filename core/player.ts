@@ -545,7 +545,9 @@ class System {
     if (options.budget) {
       this.budget = new Budget(options.budget);
       this.frameData.markLimit = this.budget.particles;
+      if (this.budget.sheetLights < 4) this.frameData.sheetLightLimit = this.budget.sheetLights;
     }
+    if (options.lights && options.sheetLights) this.frameData.sheetLights = options.sheetLights;
     if (givenProfile !== undefined) warnProfile(givenProfile, options.profile, message => this.warn(message));
     if (options.profile?.ambient) this.frameData.ambient = options.profile.ambient;
     for (const def of options.effects) {

@@ -107,6 +107,7 @@ export class Budget {
   readonly effects: number;
   readonly particles: number;
   private readonly brightness: number;
+  readonly sheetLights: number;
   private readonly target: number;
   private average = 0;
   private streak = 0;
@@ -121,6 +122,7 @@ export class Budget {
     this.effects = Math.floor(limit(options.effects));
     this.particles = Math.floor(limit(options.particles));
     this.brightness = limit(options.brightness);
+    this.sheetLights = Math.min(4, Math.floor(limit(options.sheetLights)));
     this.target = limit(options.frameMs) || Infinity;
   }
 

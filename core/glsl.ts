@@ -238,6 +238,7 @@ export function marksVertex(target: Target, depth = false, field = false): strin
 ${field ? FIELD_INPUT : 'in vec4 a0; in vec4 a1; in vec4 a2; in vec4 a3; in vec4 a4;'}
 uniform vec4 uStyle; // x: art pixel size in device pixels (0 off), w: viewport height in device pixels
 out vec3 vSheetPos; flat out vec3 vSheetCenter;
+flat out vec3 vSheetU; flat out vec3 vSheetV;
 out vec2 vUV; flat out vec4 vColor; flat out vec4 vA; flat out vec4 vB; out vec3 vfxClipH;
 void main() {${CORNER}${field ? `
   vec4 a0, a1, a2, a3, a4;
@@ -263,6 +264,7 @@ void main() {${CORNER}${field ? `
   }
   vec3 world = a0.xyz + U * corner.x + V * corner.y;
   vSheetPos = world; vSheetCenter = a0.xyz;
+  vSheetU = U; vSheetV = V;
   gl_Position = VFX_VIEWPROJ * vec4(world, 1.0);
   vfxClipH = vec3(world.xy, 1.0);
   VFX_PULL(world, min(length(U), length(V)))

@@ -140,6 +140,9 @@ export class Frame {
   vertCount = 0;
   items: DrawItem[] = [];
   lights: LightItem[] = [];
+  /** Scene light references are not effect emissions; do not feed them back into the host's light pool. */
+  declare sheetLights?: readonly LightItem[];
+  declare sheetLightLimit?: number;
   /** Art pixel size, edge softness, outline width, and the ink colour, for the shaders' style uniforms. */
   style: [number, number, number, number] = [0, 1, 0, 0];
   ink: [number, number, number] = [0, 0, 0];

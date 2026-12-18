@@ -995,7 +995,11 @@ export interface VfxOptions {
     frameMs?: number;
     /** Sum of additive alpha and scene light intensity per frame, before projection. */
     brightness?: number;
+    /** Point lights sampled per six-way sheet, 0..4. Zero uses ordinary sheet shading. */
+    sheetLights?: number;
   };
+  /** Optional scene points in host coordinates, after effect lights. Read only by six-way sheets with lights on. */
+  sheetLights?: readonly import('./frame.ts').LightItem[];
   /** Set true to let effects light the scene, on a host that can show lights (three.js, OpenGames 3D, Canvas 2D with bridge lights on). Default false: effects' lights are skipped. */
   lights?: boolean;
   /**

@@ -18,7 +18,7 @@ import type { ProgramBlend, ProgramUse, WarmReport } from '../../core/glsl.ts';
 import { FIELD_FLOATS } from '../../core/field.ts';
 import { createWarmup } from './warm.ts';
 import type { WarmOn } from './warm.ts';
-import { SHEET_FLOATS, sheetUniforms } from '../../core/sheet-uniforms.ts';
+import { NO_PANEL, SHEET_FLOATS, sheetUniforms } from '../../core/sheet-uniforms.ts';
 import type { Picture } from '../../core/types.ts';
 
 export type { WarmOn } from './warm.ts';
@@ -436,7 +436,7 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
     const x = newExtras();
     const tex = { value: null };
     const texUv: V4 = { value: new THREE.Vector4() };
-    const uniforms = { uStyle: look.style, uInk: look.ink, uFloor: floor, uPull: pull, uTex: tex, uTexUv: texUv, uSheet: { value: new Float32Array(SHEET_FLOATS) }, ...clipSet(x) };
+    const uniforms = { uStyle: look.style, uInk: look.ink, uFloor: floor, uPull: pull, uTex: tex, uTexUv: texUv, uSixWay: { value: null }, uSheet: { value: new Float32Array(SHEET_FLOATS) }, ...clipSet(x) };
     const mat = field ? material(fieldVertex('three', deep), src.marksFs, { ...uniforms, uField: { value: g.data } }, depthTest)
       : material(src.marksVs, src.marksFs, uniforms, depthTest);
     return { mesh: mesh(g.geometry, mat, look, null), cap: 64, data: g.data, buffer: g.buffer, floor, pull, look, x, tex, texUv };
@@ -464,10 +464,18 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
     dress(s.mesh.material, s.x, item, camera);
     const picture = item.tex ? pictureTexture(item.tex) : null;
     s.tex.value = picture ? picture.texture : null;
+    const uniforms = s.mesh.material.uniforms;
+    uniforms.uSixWay!.value = null;
     if (item.tex && picture) {
       pictureUv(item.tex, picture.size, uvValues);
       s.texUv.value.fromArray(uvValues);
-      sheetUniforms(s.mesh.material.uniforms.uSheet!.value, item.tex, frame.lights);
+      const sheet = uniforms.uSheet!.value as Float32Array;
+      const panel = sheetUniforms(sheet, item.tex, frame.lights, frame);
+      if (panel) {
+        const six = pictureTexture(panel);
+        if (six) { uniforms.uSixWay!.value = six.texture; sheet[3] = 2; }
+        else sheetUniforms(sheet, item.tex, frame.lights, NO_PANEL);
+      }
     }
     if (item.kind === 'field') {
       s.data.set(item.data);
