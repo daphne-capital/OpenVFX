@@ -627,7 +627,7 @@ export const RECIPES: Record<SoundName, Recipe> = {
 
   // A hollow bass drum with a long low resonance and no scattering debris.
   boom: {
-    len: 0.86, level: 0.5, every: 1,
+    len: 0.86, level: 0.5, every: 1.6,
     build(k) {
       k.edge(760, 0.43);
       k.tail(88, 0.26, 0.086, 0.055);
