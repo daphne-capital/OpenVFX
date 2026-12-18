@@ -2,6 +2,46 @@
   "v": 1,
   "id": "light.lantern-warmup",
   "search": {
+    "en": {
+      "e": [
+        "lantern slowly lights up",
+        "oil lamp catching flame",
+        "lantern glow expanding",
+        "wick flares inside lantern",
+        "camp lantern turning on",
+        "kerosene lamp brightening"
+      ],
+      "c": [
+        "glowing glass lantern",
+        "golden lamp halo",
+        "lamp flame growing",
+        "flickering lantern rays",
+        "lighting a campsite lamp",
+        "checkpoint lantern activation",
+        "light a hanging lamp",
+        "old fashioned oil lamp",
+        "amber light bloom",
+        "lantern coming to life"
+      ],
+      "l": [
+        "cozy campsite",
+        "save point activated",
+        "safe haven",
+        "night exploration",
+        "cabin lighting",
+        "survival camp"
+      ]
+    },
+    "zh": {
+      "e": [
+        "提灯慢慢点亮",
+        "油灯光晕扩大"
+      ],
+      "c": [
+        "营地点灯",
+        "金色灯光"
+      ]
+    },
     "variants": {
       "goldCircle": {
         "e": [
@@ -11,7 +51,30 @@
         "c": [
           "round pool of lamplight"
         ]
+      },
+      "watchLight": {
+        "e": [
+          "blue watch lantern ignition",
+          "tall flickering blue lamp flame"
+        ],
+        "c": [
+          "night patrol light",
+          "quick cold flare"
+        ]
+      },
+      "banked": {
+        "e": [
+          "low red lantern flame",
+          "shelter lamp warms slowly"
+        ],
+        "c": [
+          "dim red wick",
+          "faint ember glow"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T00:53:29.286Z",
+    "src": "62042a476d3575025903c955dfa117e82e836c1933ff9c93649cafeaead6ba4b"
   }
 }

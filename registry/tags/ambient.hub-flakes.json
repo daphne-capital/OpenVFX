@@ -1,0 +1,81 @@
+{
+  "v": 1,
+  "id": "ambient.hub-flakes",
+  "search": {
+    "en": {
+      "e": [
+        "flakes circling a wheel hub",
+        "axle debris loop",
+        "rust chips in orbit",
+        "fragments spinning around bearing",
+        "wheel hub flaking apart",
+        "shavings swirling around spindle"
+      ],
+      "c": [
+        "ring of fluttering chips",
+        "loose metal flakes",
+        "rotating debris halo",
+        "flaking wheel rim",
+        "worn axle particles",
+        "shards circling a ring",
+        "spinning scrap fragments",
+        "tumbling flecks",
+        "rust shedding",
+        "whirling bark chips"
+      ],
+      "l": [
+        "machine wear",
+        "old wagon wheel",
+        "scrapyard ambience",
+        "mill machinery",
+        "mechanical decay",
+        "spinning particle loop"
+      ]
+    },
+    "zh": {
+      "e": [
+        "轮毂周围的锈屑",
+        "碎片绕轴旋转"
+      ],
+      "c": [
+        "环绕的金属屑",
+        "车轮掉渣"
+      ]
+    },
+    "variants": {
+      "brown": {
+        "e": [
+          "chestnut rust flakes around hub",
+          "curled brown axle chips"
+        ],
+        "c": [
+          "dark rust scales",
+          "tawny bark curls"
+        ]
+      },
+      "filings": {
+        "e": [
+          "silver filings circling bearing",
+          "tight metal shaving stream"
+        ],
+        "c": [
+          "fine steel flecks",
+          "dense metallic dust ring"
+        ]
+      },
+      "husks": {
+        "e": [
+          "straw husks orbiting spindle",
+          "slow wide chaff ring"
+        ],
+        "c": [
+          "sparse mill debris",
+          "broad floating hulls"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T00:53:29.286Z",
+    "src": "4292b0ac25b78c2ea40c60ecdde27332a895ab3dcd6e989ad6fe06bc77778e1d"
+  }
+}
