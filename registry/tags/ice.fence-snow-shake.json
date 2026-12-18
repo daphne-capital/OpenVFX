@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ice.fence-snow-shake",
+  "search": {
+    "variants": {
+      "wire": {
+        "e": [
+          "shaking snow off wire",
+          "snow falling from cable"
+        ],
+        "c": [
+          "vibrating wire sheds snow"
+        ]
+      }
+    }
+  }
+}
