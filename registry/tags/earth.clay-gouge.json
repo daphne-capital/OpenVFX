@@ -1,0 +1,81 @@
+{
+  "v": 1,
+  "id": "earth.clay-gouge",
+  "search": {
+    "en": {
+      "e": [
+        "tool carving clay tablet",
+        "crescent groove in clay",
+        "clay ribbon curling off tool",
+        "cut an arc into clay",
+        "scooping out soft clay",
+        "clay scraper leaves curved trench"
+      ],
+      "c": [
+        "pottery trimming stroke",
+        "curled ceramic shaving",
+        "clay slab indentation",
+        "carving a smile shape",
+        "curved sculpting cut",
+        "clay tool scraping",
+        "peeling up soft material",
+        "hollow in round tablet",
+        "potter carving decoration",
+        "crescent shaped recess"
+      ],
+      "l": [
+        "ceramics workshop",
+        "crafting minigame",
+        "sculpture making",
+        "wet clay shaping",
+        "artisan tool animation",
+        "pottery lesson"
+      ]
+    },
+    "zh": {
+      "e": [
+        "陶泥上刻出弧形凹槽",
+        "雕刻刀刮起泥卷"
+      ],
+      "c": [
+        "陶艺修坯",
+        "泥板雕刻"
+      ]
+    },
+    "variants": {
+      "terracotta": {
+        "e": [
+          "slow scoop through red clay",
+          "wide terracotta groove"
+        ],
+        "c": [
+          "warm earthenware carving",
+          "broad potting clay cut"
+        ]
+      },
+      "engraving": {
+        "e": [
+          "thin porcelain engraving stroke",
+          "shallow ceramic incision"
+        ],
+        "c": [
+          "fine decorative scoring",
+          "delicate etched curve"
+        ]
+      },
+      "deepScoop": {
+        "e": [
+          "deep thumb sized clay scoop",
+          "short gouge with crumbling edges"
+        ],
+        "c": [
+          "tightly curled shaving",
+          "deep clay divot"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T01:01:47.438Z",
+    "src": "bc8ee3f486d42fa958aa9e9baff0c814878eaa9003d990374bddaf0a53d1035e"
+  }
+}
