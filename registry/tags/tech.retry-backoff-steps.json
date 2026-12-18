@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.retry-backoff-steps",
   "src": {
-    "effects/tech/retry-backoff-steps.ts": "c91b57ef3bf6835c81ff5893482f82dd313109b98b18dbdf990d508fdee79c4c"
+    "effects/tech/retry-backoff-steps.ts": "b19594c5bf899157eaf4f6a4ff3aa45d26c3c4f18d1367402246ba16fae2ea19"
   },
   "kind": "lamprow",
   "kind2": "rings",
@@ -130,6 +130,17 @@
           "tiny crisp knock indicator",
           "small scale reconnect bar",
           "quick miniature timer"
+        ]
+      },
+      "gaugeTrace": {
+        "e": [
+          "descending gauge leaves fading trace",
+          "segmented meter draining",
+          "countdown dots with fading bars"
+        ],
+        "c": [
+          "depleting energy gauge",
+          "falling level indicator"
         ]
       }
     },

@@ -396,6 +396,8 @@ export default defineEffect({
   id: 'tech.resistor-band-reveal',
   title: 'Resistor Colour Band Reveal',
   category: 'tech',
+  kind: 'shadow',
+  objects: ['resistor', 'bands'],
   use: 'An axial ceramic resistor turns steadily under a workbench lamp as its painted colour bands light up in sequence and cast sliding banded shadows across the bench; stop when inspection finishes.',
   find: {
     en: [
@@ -493,6 +495,20 @@ export default defineEffect({
       speed: 0.8,
       params: { turnSpeed: 1, shadowLength: 0.6, dustRate: 0, leadGlints: 12 },
       parts: { lampPool: { off: true } },
+    },
+    gelBands: {
+      about: 'Five fluorescent gel bands appear together and brighten in sequence from one end to the other.',
+      colors: ['#198baf', '#18d2c8', '#2df594', '#bbffe2'],
+      speed: 0.65,
+      glow: 0.85,
+      params: { bandCount: 5, bandGlow: 1.05, resistorSize: 2.1, tilt: 0, dustRate: 0, leadGlints: 0 },
+      parts: {
+        bands: { size: 1.22 },
+        resistor: { off: true },
+        benchShadow: { off: true },
+        lampPool: { off: true },
+        scanArcs: { off: true },
+      },
     },
     neonSchematic: {
       about: 'A holographic synthwave component readout: vivid violet-cyan glowing bands with lively glints and tilted display.',

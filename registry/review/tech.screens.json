@@ -1,14 +1,14 @@
 {
   "id": "tech.screens",
-  "author": "sonnet-64",
+  "author": "astra-build-4163",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/tech/screens.ts": "6165f76f1fcbf01e01f7e0883f464a19d1df6c89e0961563f29072337a919776"
+    "effects/tech/screens.ts": "862a04ce6eb331fe9f17c3d071bf012a046156afe6f7c27c1660c092d64e4f4a"
   },
   "sheet": "f2a25fbee4dccb13c16c319f4cf48d90d4ff85a7d724bc83b3b7853739984e14",
-  "at": "2026-12-15T15:12:34.939Z",
+  "at": "2026-12-18T10:19:58.283Z",
   "history": []
 }

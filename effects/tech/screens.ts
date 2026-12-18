@@ -102,6 +102,8 @@ export default defineEffect({
   id: 'tech.screens',
   title: 'Notification badge drop',
   category: 'tech',
+  kind: 'debris',
+  objects: [],
   use: 'A red count badge drops onto a phone or a screen: a new message, a mail icon, a task counter. Play it on the screen, at the spot the badge should land.',
   find: {
     en: ['notification', 'badge', 'unread count', 'phone', 'message alert', 'red dot', 'app icon', 'bounce', 'new mail', 'inbox'],
@@ -148,6 +150,13 @@ export default defineEffect({
       about: 'A heavy badge that drops hard, squashes flat, does not bounce and slams a wide bold ring across the glass.',
       params: { drop: 5, bounces: 0, fall: 0.3, squash: 1.6, reach: 3.6, ringWidth: 1.8, glints: 20, badge: 1.3 },
       shake: 1.5,
+    },
+    goldMedallion: {
+      about: 'A gold medallion drops straight down, bounces twice and settles with a few bright glints.',
+      colors: ['#ffc43d', '#a45b0c', '#ffdc65', '#fff8cd'],
+      glow: 0.2,
+      params: { badge: 1.55, drop: 2.15, fall: 0.42, bounces: 2, drift: 0, squash: 0, halo: 0, glints: 8, reach: 1.4, ringWidth: 0.5 },
+      parts: { streak: { off: true } },
     },
   },
   build(fx) {

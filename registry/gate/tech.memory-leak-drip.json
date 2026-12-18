@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/tech/memory-leak-drip.ts": "3dd578411f0ec31041bad324b19275e4efb317bb354cfe184bdab9d19dabc648",
+    "effects/tech/memory-leak-drip.ts": "6e1b2d3923de520bc4df6cec943b1981a89bd18baa8c097959aa52a3bf471013",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/tech-memory-leak-drip.ts": "f53a6ea9efaaeffd8e8a5baf22c17663d88c6a7a2cdb208942f43d9712532c7c"
   },
@@ -44,6 +44,7 @@
       "microLeak",
       "heavyCistern",
       "darkLiquid",
+      "mistPool",
       "waterDrip"
     ],
     "variantReach": {
@@ -53,6 +54,7 @@
       "microLeak": 1.242,
       "heavyCistern": 2.437,
       "darkLiquid": 1.831,
+      "mistPool": 1.793,
       "waterDrip": 1.442
     },
     "closest": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.retro",
   "src": {
-    "effects/tech/retro.ts": "e89bc8f0e8bb7d90b68c482819a309783a1dbe644979897f6a913319c2fc2d8c"
+    "effects/tech/retro.ts": "dea10de80644cda50d084d641691ab96354a6c9d0007ad007dc3beae9ba2f6f6"
   },
   "kind": "rings",
   "kind2": "spray",
@@ -119,6 +119,17 @@
           "monochrome olive grid blast",
           "chunkless clean retro ring",
           "pocket console pixel pop"
+        ]
+      },
+      "errorGrid": {
+        "e": [
+          "red blinking error grid squares",
+          "flashing red warning tiles",
+          "pixel error alert"
+        ],
+        "c": [
+          "access denied",
+          "invalid placement"
         ]
       }
     },

@@ -426,6 +426,21 @@ export default defineEffect({
         drops: { size: 3 },
       },
     },
+    mistPool: {
+      about: 'A slow veil of glowing turquoise mist spills into a rippling pool.',
+      colors: { primary: '#168d91', secondary: '#20608a', accent: '#4887be', core: '#94e9e7' },
+      speed: 0.42,
+      density: 3,
+      intensity: 1.4,
+      glow: 1.08,
+      params: { pinholeCount: 4, dropRate: 4, tankScale: 0.95, beadGlow: 1.4, puddleSize: 1.3, splashRate: 0 },
+      parts: {
+        cistern: { off: true },
+        weeps: { off: true },
+        beads: { off: true },
+        drops: { size: 5, colors: { primary: '#104755', core: '#0b3040' } },
+      },
+    },
     waterDrip: {
       about: 'Pale blue water drops fall one by one into a small rippling puddle.',
       colors: { primary: '#459ad8', secondary: '#1f648a', accent: '#90dfff', core: '#d5f4ff' },

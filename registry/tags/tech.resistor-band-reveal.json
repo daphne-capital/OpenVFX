@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.resistor-band-reveal",
   "src": {
-    "effects/tech/resistor-band-reveal.ts": "92eebd37b782bb547a559be02ebecf999d1c32f3abbd17eb5c3013d562c80d5f"
+    "effects/tech/resistor-band-reveal.ts": "927dd7ed511b89c421af5e4436506721040ca956bfa583ea6367aae811a442dd"
   },
   "kind": "shadow",
   "kind2": "glow",
@@ -131,6 +131,17 @@
           "neon tilted schematic part",
           "vivid glowing wire component",
           "cyber holographic resistor"
+        ]
+      },
+      "gelBands": {
+        "e": [
+          "glowing gel bands appearing",
+          "fluorescent green gel bands",
+          "sequential glowing stripes"
+        ],
+        "c": [
+          "gel electrophoresis",
+          "fluorescent gel reveal"
         ]
       }
     },

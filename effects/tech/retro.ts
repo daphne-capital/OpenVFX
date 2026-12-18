@@ -87,6 +87,8 @@ export default defineEffect({
   id: 'tech.retro',
   title: 'Grid burst',
   category: 'tech',
+  kind: 'rings',
+  objects: [],
   use: 'A retro-styled blast: something explodes in a game with a pixel look. Play it on the spot where it blows up.',
   find: {
     en: ['grid burst', 'pixel explosion', 'retro explosion', 'pixel blast', '8-bit explosion', 'square chunks', 'blocky blast', 'pixel burst', 'arcade explosion'],
@@ -128,6 +130,12 @@ export default defineEffect({
       about: 'Four shades of old handheld green on a clean round grid with no chunks.',
       colors: ['#8bac0f', '#306230', '#9bbc0f', '#e0f8a0'], params: { ragged: 0, snaps: 2, chunks: 0, gap: 0.2 },
       parts: { flash: { off: true }, shockwave: { off: true } },
+    },
+    errorGrid: {
+      about: 'Red squares blink between bright scarlet and dark red on an error grid that clears from the top.',
+      colors: ['#ff1528', '#59000b', '#ff4336', '#ff9688'], speed: 0.72, shake: 0,
+      params: { radius: 1.32, cellSize: 0.53, ringWidth: 1, fadeTime: 0.65, chunks: 0, snaps: 8, ragged: 0, gap: 0.2 },
+      parts: { flash: { off: true }, shockwave: { off: true }, light: { off: true } },
     },
   },
   build(fx) {

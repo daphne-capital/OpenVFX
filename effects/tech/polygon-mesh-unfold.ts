@@ -232,6 +232,8 @@ export default defineEffect({
   id: 'tech.polygon-mesh-unfold',
   title: 'Polygon Mesh Unfolding',
   category: 'tech',
+  kind: 'peel',
+  objects: ['cuboidNet'],
   source: 'polygon-mesh-unfold/cuboid-cross-net-unfold',
   use: 'Play on a hologram table, CAD terminal or sci-fi construct reveal: a glass-tinted 3D cuboid hinges open along glowing wireframe seams into a flat cross net of six square panels, settles level, and refolds closed.',
   find: {
@@ -305,6 +307,14 @@ export default defineEffect({
       colors: ['#ffb638', '#8a3e1b', '#fff0a6'],
       speed: 0.8,
       params: { meshSize: 1.52, panelGap: 0.01, hingeSpeed: 0.65, dataMotes: 28, arcWidth: 0.13 },
+    },
+    dullAmberMesh: {
+      about: 'A dull amber glow traces the triangular seams of a slowly unfolding mesh.',
+      colors: ['#78481e', '#342117', '#dc9941'],
+      speed: 0.72,
+      intensity: 0.8,
+      params: { meshSize: 1.58, panelGap: 0.009, tiltAngle: 0.38, edgeGlow: 0.9, vertexSparks: 0, dataMotes: 0 },
+      parts: { tableGrid: { off: true }, hingeArcs: { off: true }, settlePulse: { off: true } },
     },
     emeraldWire: {
       about: 'Vivid wireframe matrix emerald: near-overhead schematic view, maximum edge glow, bold sweep arcs and rapid unfold.',

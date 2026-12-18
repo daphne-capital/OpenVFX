@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.lens-grinding-pitch-laps",
   "src": {
-    "effects/tech/lens-grinding-pitch-laps.ts": "c529eab1d3878055bfb3225e0b93b9958cdff494720809c5510cc457f03abba0"
+    "effects/tech/lens-grinding-pitch-laps.ts": "e3f12a665065b1546e21e9cfac3b8154a55e045b443e43bb1b4cce2d14fbb63e"
   },
   "kind": "creep",
   "kind2": "orbit",
@@ -131,6 +131,17 @@
         "c": [
           "polished obsidian",
           "gemstone polishing"
+        ]
+      },
+      "ironFlywheel": {
+        "e": [
+          "heavy iron wheel spinning fast",
+          "rapidly spinning flywheel",
+          "rotating iron wheel"
+        ],
+        "c": [
+          "metal disc spinning",
+          "industrial flywheel"
         ]
       }
     },

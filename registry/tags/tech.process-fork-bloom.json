@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.process-fork-bloom",
   "src": {
-    "effects/tech/process-fork-bloom.ts": "f54588938859d187d2ef87ab39967d320c0d75274d6bb0a1af6af7f3b1893905"
+    "effects/tech/process-fork-bloom.ts": "526dcbe022247e4fbd46242e62bfb2ed7d105dfed883ae1fc1c7f6b538ffd016"
   },
   "kind": "branch",
   "kind2": null,
@@ -142,6 +142,17 @@
         "c": [
           "circuit board lighting up",
           "backlit instrument panel"
+        ]
+      },
+      "parallelTraces": {
+        "e": [
+          "parallel glowing trace bars emerging",
+          "twin cyan signal bars",
+          "parallel light trails"
+        ],
+        "c": [
+          "signal splitting in two",
+          "circuit tracks lighting up"
         ]
       }
     },

@@ -1,0 +1,14 @@
+{
+  "id": "ambient.grid-folding-donut",
+  "author": "astra-build-4138",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/grid-folding-donut.ts": "656af4dddb43c294600bef1f9a65ca5603e4061ef4b25cd60f703d2b2c91e4a6"
+  },
+  "sheet": "df34c7a51d5f405d30af76e3e587a0d45b1c7892aee7a4cffe4265ee49caa651",
+  "at": "2026-12-18T10:18:24.516Z",
+  "history": []
+}

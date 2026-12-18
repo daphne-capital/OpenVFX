@@ -350,6 +350,12 @@ export default defineEffect({
       params: { blinkRate: 3, haloReach: 1.35, waveReach: 1.45, glintScale: 1.6, motes: 22 },
       glow: 1.2,
     },
+    fadingTowerPulse: {
+      about: 'A red beacon for a radio tower tip sends out two signal arcs that fade as they spread.',
+      colors: ['#ff3547', '#611c32', '#ff995e', '#fff2ce'],
+      parts: { radio: { off: true } },
+      params: { blinkRate: 1, duty: 0.22, lampSize: 0.13, haloReach: 0.85, waveReach: 1.22, glintScale: 0, motes: 0 },
+    },
     bareLed: {
       about: 'Standalone blinking indicator bulb with the radio housing hidden, ready to mount on a game sprite.',
       colors: ['#ff4757', '#6b2030', '#ffbe76', '#fff2f2'],

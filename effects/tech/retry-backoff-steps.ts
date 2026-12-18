@@ -347,6 +347,8 @@ export default defineEffect({
   id: 'tech.retry-backoff-steps',
   title: 'Retry Backoff Steps',
   category: 'tech',
+  kind: 'lamprow',
+  objects: ['steps'],
   use: 'A system or connection retries with widening waits: a firm round knock of light flares on the top landing of a stairwell, then steps down dimming rungs with timer pips.',
   source: 'retry-backoff-steps/heliograph-stairwell-first-knock',
   find: {
@@ -394,6 +396,14 @@ export default defineEffect({
       colors: ['#ffe066', '#9e5a16', '#ffffff'],
       params: { knockSize: 1.12, ringReach: 2.0, steps: 2, dust: 22 },
       parts: { pips: { off: true } },
+    },
+    gaugeTrace: {
+      about: 'A segmented gauge ticks down beside a fading trace of blue bars.',
+      colors: ['#419bff', '#174382', '#72ffe1'],
+      speed: 0.8,
+      glow: 0.55,
+      params: { steps: 6, rungGap: 0.47, stairWidth: 1.12, dimRate: 0.9, pips: 6, dust: 0 },
+      parts: { knock: { off: true }, ring: { off: true }, pips: { size: 1.22 } },
     },
     compact: {
       about: 'A tight UI-scale backoff indicator: narrow treads, a crisp miniature knock and quick, low-scatter sparks.',

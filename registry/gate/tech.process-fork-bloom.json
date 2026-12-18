@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/tech/process-fork-bloom.ts": "f54588938859d187d2ef87ab39967d320c0d75274d6bb0a1af6af7f3b1893905",
+    "effects/tech/process-fork-bloom.ts": "526dcbe022247e4fbd46242e62bfb2ed7d105dfed883ae1fc1c7f6b538ffd016",
     "shapes/tech-process-fork-bloom.ts": "86fc4229e0f429ad20097c57cd91ab004427ad5eb567e3b923d128a233110831"
   },
   "core": "f2966018d",
@@ -41,6 +41,7 @@
       "violetTrace",
       "microSlot",
       "bareSignal",
+      "parallelTraces",
       "glassTraces"
     ],
     "variantReach": {
@@ -49,6 +50,7 @@
       "violetTrace": 2.875,
       "microSlot": 1.386,
       "bareSignal": 2.185,
+      "parallelTraces": 3.059,
       "glassTraces": 3.027
     },
     "closest": {
