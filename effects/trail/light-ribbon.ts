@@ -195,6 +195,8 @@ export default defineEffect({
   id: 'trail.light-ribbon',
   title: 'Light trail',
   category: 'trail',
+  kind: 'trail',
+  objects: [],
   use: 'A smooth glowing ribbon that follows a fast-moving character, orb or vehicle. Attach it with follow or moveTo (and call handle.set("roam", 0) to disable its built-in glide) and stop it when the motion ends.',
   find: {
     en: ['light trail', 'light ribbon', 'glowing trail', 'ribbon trail', 'speed trail', 'orb trail', 'motion ribbon', 'streak'],
@@ -244,11 +246,11 @@ export default defineEffect({
       params: { length: 0.65, width: 0.6, waviness: 0.2, headSize: 1.5, wisps: 54 },
     },
     phantom: {
-      about: 'A dark violet shadow ribbon that multiplies over bright scenes, with no hot core or leading flare.',
-      colors: ['#7a2bff', '#260859', '#d2a6ff'],
-      blend: 'multiply',
+      about: 'A violet ribbon with a shadowy outer aura and no hot core or leading flare.',
+      colors: ['#7a2bff', '#512093', '#d2a6ff'],
+      blend: 'normal',
       params: { length: 0.6, width: 0.5, waviness: 0.16, wisps: 16 },
-      parts: { head: { off: true }, core: { off: true } },
+      parts: { aura: { blend: 'multiply' }, head: { off: true }, core: { off: true } },
     },
   },
   build(fx) {
