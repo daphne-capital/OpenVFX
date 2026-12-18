@@ -1,6 +1,26 @@
 {
   "v": 1,
   "id": "ambient.wool-yarn-fuzz",
+  "src": {
+    "effects/ambient/wool-yarn-fuzz.ts": "a1d82b959ea54a67fa133aa7ce0e7093ab299e1b04e40e357ea848148cecd8eb"
+  },
+  "kind": "cord",
+  "kind2": "strips",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T10:08:04.154Z",
+  "passes": 1,
+  "note": "Twisted yarn flexes with its short nap and longer flyaways.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

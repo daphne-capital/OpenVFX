@@ -13,16 +13,16 @@
   "bare": "y",
   "cats": {
     "y": [
-      "tech"
+      "ambient"
     ],
     "c": [
-      "trail"
+      "ui"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T09:34:04.754Z",
-  "passes": 1,
-  "note": "Twisted stitch lifts into a loop without fabric or blade.",
+  "at": "2026-12-18T10:08:04.691Z",
+  "passes": 2,
+  "note": "A twisted stitch rises into a loose loop.",
   "flags": [
     "moving-matter:fabric",
     "moving-matter:blade"

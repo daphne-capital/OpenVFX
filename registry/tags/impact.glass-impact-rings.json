@@ -2,7 +2,7 @@
   "v": 1,
   "id": "impact.glass-impact-rings",
   "src": {
-    "effects/impact/glass-impact-rings.ts": "cda4915d6aa5d27f675fdb437416b10f27227ed495e9711a8e0637e092464926"
+    "effects/impact/glass-impact-rings.ts": "f759571eb694fe1dc310e85ea7fcf2511ea1e1ffecf0aea12aeb5419ce6cc3c8"
   },
   "kind": "rings",
   "kind2": "branch",
@@ -11,16 +11,17 @@
   "cats": {
     "y": [
       "impact",
+      "light",
       "destruction"
     ],
     "c": [
-      "light"
+      "projectile"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:52.887Z",
+  "at": "2026-12-18T10:08:08.724Z",
   "passes": 1,
-  "note": "Bright ripples spread across branching cracks, a flash and flying chips.",
+  "note": "Bright rings spread over branching cracks, a flash and scattered chips.",
   "flags": [],
   "search": {
     "en": {

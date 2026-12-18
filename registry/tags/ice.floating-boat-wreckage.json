@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.floating-boat-wreckage",
   "src": {
-    "effects/ice/floating-boat-wreckage.ts": "8f70ec47fa613dcedce802621fb8cc1ecfc2b17d62d1d6af060b0d3a92b668c5"
+    "effects/ice/floating-boat-wreckage.ts": "9926d049a4857d8879192ce4905c0fcc25e074c8a6e62693b516424d2b9b1ab1"
   },
   "kind": "debris",
   "kind2": "rings",
@@ -22,9 +22,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:56:20.806Z",
-  "passes": 2,
-  "note": "Floating ice crystals tilt and bob amid expanding wakes.",
+  "at": "2026-12-18T10:08:08.252Z",
+  "passes": 1,
+  "note": "Floating crystal floes rock and glint among spreading wakes.",
   "flags": [
     "moving-matter:bow",
     "moving-matter:helm"

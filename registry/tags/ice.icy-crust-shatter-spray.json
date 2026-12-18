@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ice.icy-crust-shatter-spray",
+  "src": {
+    "effects/ice/icy-crust-shatter-spray.ts": "1a0a0270eac65aed757592a59b778a42011f830854ff2502b3d0cba0d617d76a"
+  },
+  "kind": "spray",
+  "kind2": "debris",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "impact",
+      "destruction"
+    ],
+    "c": [
+      "footstep"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T10:08:08.318Z",
+  "passes": 1,
+  "note": "Frozen crust fragments into plates, flying splinters and fine frost.",
+  "flags": []
+}

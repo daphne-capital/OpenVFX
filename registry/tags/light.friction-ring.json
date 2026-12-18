@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "light.friction-ring",
+  "src": {
+    "effects/light/friction-ring.ts": "1a021316661ad684cd991c11728ec767018672987fc1a270355537921789698c"
+  },
+  "kind": "rim",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "fire"
+    ],
+    "c": [
+      "vehicle",
+      "tech"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T10:08:06.946Z",
+  "passes": 1,
+  "note": "Scored circular heat patches slide, shed sparks and cool unevenly.",
+  "flags": []
+}

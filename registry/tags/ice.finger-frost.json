@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ice.finger-frost",
+  "src": {
+    "effects/ice/finger-frost.ts": "a09756cdb90d377088f590ad9b9d340dbd2fbd03a6608dd598d813fac484ff56"
+  },
+  "kind": "creep",
+  "kind2": "growth",
+  "objects": [
+    "hand"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "debuff"
+    ],
+    "c": [
+      "arcane",
+      "status"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T10:08:08.219Z",
+  "passes": 1,
+  "note": "Split: hand is anatomy; advancing rime, crystal claws and chips remain.",
+  "flags": []
+}

@@ -15,13 +15,14 @@
       "celebration"
     ],
     "c": [
-      "reward"
+      "reward",
+      "muzzle"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T09:34:14.673Z",
-  "passes": 1,
-  "note": "Paper and coiled streamers race back toward one point.",
+  "at": "2026-12-18T10:08:05.277Z",
+  "passes": 2,
+  "note": "Tumbling confetti and curled streamers retract into one point.",
   "flags": [
     "moving-matter:cannon"
   ],

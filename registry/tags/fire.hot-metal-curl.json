@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "fire.hot-metal-curl",
+  "src": {
+    "effects/fire/hot-metal-curl.ts": "90230b109f20e52fcf960c8c2ef4384d28b6d5aab436e8be4e6b26be889084ca"
+  },
+  "kind": "peel",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire",
+      "tech"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T10:08:07.518Z",
+  "passes": 1,
+  "note": "A glowing shaving coils tightly and throws machining sparks.",
+  "flags": []
+}

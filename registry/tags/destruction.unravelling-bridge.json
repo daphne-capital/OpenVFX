@@ -22,9 +22,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T09:34:14.880Z",
-  "passes": 1,
-  "note": "Loose strands snap and curl back, shedding splinters.",
+  "at": "2026-12-18T10:08:07.471Z",
+  "passes": 2,
+  "note": "Sagging strands snap, recoil toward both ends and scatter splinters.",
   "flags": [
     "moving-matter:posts",
     "moving-matter:hangers",

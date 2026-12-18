@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "ice.frozen-cloth-glint",
+  "src": {
+    "effects/ice/frozen-cloth-glint.ts": "14ad4ae745dad1c501243bb922c96bfaf80fc7fd7fac9394baafad67642073af"
+  },
+  "kind": "pathpulse",
+  "kind2": "creep",
+  "objects": [
+    "cloth"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "light"
+    ],
+    "c": [
+      "arcane"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T10:08:07.746Z",
+  "passes": 1,
+  "note": "Split: cloth is fabric; rime and a travelling glint remain.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

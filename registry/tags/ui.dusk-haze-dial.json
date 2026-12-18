@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ui.dusk-haze-dial",
+  "src": {
+    "effects/ui/dusk-haze-dial.ts": "8a7cc6ac9c2a60d30a99bbc84e7f3b57dc0e8c0ad6ec80c1fb6b3a7fb49eeae3"
+  },
+  "kind": "hud",
+  "kind2": "sky",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "light",
+      "weather"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T10:08:05.996Z",
+  "passes": 1,
+  "note": "Sunset, mist, scale and sweeping needle form the dial itself.",
+  "flags": []
+}

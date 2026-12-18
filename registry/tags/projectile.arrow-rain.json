@@ -21,9 +21,9 @@
     "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T09:34:12.605Z",
-  "passes": 1,
-  "note": "Staggered silver wakes end in sharp landing splinters.",
+  "at": "2026-12-18T10:08:05.680Z",
+  "passes": 2,
+  "note": "Staggered silver streaks descend and throw splinters at impact.",
   "flags": [
     "moving-matter:shafts",
     "moving-matter:vanes",

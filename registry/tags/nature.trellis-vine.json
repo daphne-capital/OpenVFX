@@ -16,13 +16,13 @@
       "nature"
     ],
     "c": [
-      "summon"
+      "spawn"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T09:34:11.526Z",
-  "passes": 1,
-  "note": "A winding vine sprouts leaves, veins and curling tendrils.",
+  "at": "2026-12-18T10:08:06.602Z",
+  "passes": 2,
+  "note": "A vine coils upward, extending tendrils and unfurling veined leaves.",
   "flags": [
     "moving-matter:lattice"
   ],

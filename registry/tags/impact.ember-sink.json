@@ -2,9 +2,9 @@
   "v": 1,
   "id": "impact.ember-sink",
   "src": {
-    "effects/impact/ember-sink.ts": "ee80b65cd899286a9f0bea43472c8b97900634d00980d3a894a44b5055d5e476"
+    "effects/impact/ember-sink.ts": "2d9b12bbd300e384b949d392a3827be218f34403ad87bb75eb334e8eda48420e"
   },
-  "kind": "liquid",
+  "kind": "deform",
   "kind2": "spray",
   "objects": [
     "plate"
@@ -13,17 +13,17 @@
   "cats": {
     "y": [
       "impact",
-      "fire",
-      "destruction"
+      "fire"
     ],
     "c": [
-      "liquid"
+      "destruction",
+      "tech"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:47.085Z",
+  "at": "2026-12-18T10:08:08.768Z",
   "passes": 1,
-  "note": "Sinking ember, cooling melt pool and thrown sparks remain.",
+  "note": "A sinking ember throws sparks and leaves a cooling molten pit.",
   "flags": [],
   "search": {
     "en": {

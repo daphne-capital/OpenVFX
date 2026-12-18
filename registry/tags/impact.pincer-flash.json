@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "impact.pincer-flash",
+  "src": {
+    "effects/impact/pincer-flash.ts": "8148cd75696b8a57bba3b3f76e05e09374a8f30830c77954f870b2071a5d8002"
+  },
+  "kind": "rim",
+  "kind2": "spray",
+  "objects": [
+    "pincers"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact",
+      "light"
+    ],
+    "c": [
+      "slash",
+      "nature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T10:08:06.899Z",
+  "passes": 1,
+  "note": "Two lit edges meet in a flash and scatter sparks.",
+  "flags": []
+}

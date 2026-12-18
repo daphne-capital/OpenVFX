@@ -2,10 +2,10 @@
   "v": 1,
   "id": "impact.bouncing-floor-ripple",
   "src": {
-    "effects/impact/bouncing-floor-ripple.ts": "f69386f4aa9f78f31941aec95f450be1ac5ed1a4cb4f4dbd9eea03cfa67376c1"
+    "effects/impact/bouncing-floor-ripple.ts": "71351e68bc8339de5adfdca71b910c9d612c08b585a4c8c7bd78ad99c8aada1a"
   },
   "kind": "rings",
-  "kind2": null,
+  "kind2": "jolt",
   "objects": [],
   "bare": "y",
   "cats": {
@@ -14,14 +14,14 @@
       "jump"
     ],
     "c": [
-      "energy",
-      "water"
+      "water",
+      "energy"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:05.942Z",
+  "at": "2026-12-18T10:08:08.185Z",
   "passes": 1,
-  "note": "A rebounding ring sends widening ripples and glints across the floor.",
+  "note": "A rebounding inner ring launches widening floor ripples at each contact.",
   "flags": [],
   "search": {
     "en": {

@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "ambient.rising-music-notes",
+  "src": {
+    "effects/ambient/rising-music-notes.ts": "33c911c86f08c60925cdfbfee79a3502141fb1cd6d986c5279ada56fbd564f00"
+  },
+  "kind": "glyph",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "text"
+    ],
+    "c": [
+      "celebration",
+      "buff"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T10:08:04.299Z",
+  "passes": 1,
+  "note": "Single and paired notes float upward with twinkling accents.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

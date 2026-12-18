@@ -4,31 +4,23 @@
   "src": {
     "effects/nature/reed-trails.ts": "3cdd341bb7a05a6e84708db23a89fea3b4c1b7cd51850bea359b185163e560d8"
   },
-  "kind": "trail",
-  "kind2": "strips",
-  "objects": [
-    "stalks",
-    "leaves",
-    "seedHeads"
-  ],
+  "kind": "strips",
+  "kind2": "trail",
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "trail",
       "nature",
+      "trail",
       "wind"
     ],
     "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T09:34:11.991Z",
-  "passes": 1,
-  "note": "Five pale wakes trace the bending motion and fade.",
-  "flags": [
-    "moving-matter:stalks",
-    "moving-matter:leaves",
-    "moving-matter:seedHeads"
-  ],
+  "at": "2026-12-18T10:08:06.211Z",
+  "passes": 2,
+  "note": "Flexible reeds bend in a gust, leaving pale wakes.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

@@ -6,9 +6,7 @@
   },
   "kind": "trail",
   "kind2": "vapour",
-  "objects": [
-    "leapers"
-  ],
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
@@ -16,15 +14,13 @@
       "trail"
     ],
     "c": [
-      "footstep",
-      "earth"
+      "earth",
+      "smoke"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T09:34:10.450Z",
-  "passes": 1,
-  "note": "Paired arcs connect matching bursts of launch and landing dust.",
-  "flags": [
-    "moving-matter:leapers"
-  ]
+  "at": "2026-12-18T10:08:07.243Z",
+  "passes": 2,
+  "note": "Paired light lozenges trace mirrored arcs between matched dust bursts.",
+  "flags": []
 }

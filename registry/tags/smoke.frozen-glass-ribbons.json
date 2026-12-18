@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "smoke.frozen-glass-ribbons",
+  "src": {
+    "effects/smoke/frozen-glass-ribbons.ts": "0d339000fa46b75653583871f156332e5c2c8c950b606635075d681ab6341115"
+  },
+  "kind": "strips",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke",
+      "ice"
+    ],
+    "c": [
+      "wind"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T10:08:05.466Z",
+  "passes": 1,
+  "note": "Curling vapour ribbons freeze, catch light and shed ice dust.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

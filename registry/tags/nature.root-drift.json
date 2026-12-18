@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "nature.root-drift",
+  "src": {
+    "effects/nature/root-drift.ts": "557d2132a5af1009e6b34831e417f7bf3944eaadbcd5f5a93a47f217535db3ca"
+  },
+  "kind": "motes",
+  "kind2": null,
+  "objects": [
+    "roots"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "wind"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T10:08:05.513Z",
+  "passes": 1,
+  "note": "Veined leaves and loose chaff skitter in the breeze.",
+  "flags": [
+    "moving-matter:roots"
+  ],
   "search": {
     "en": {
       "e": [

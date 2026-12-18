@@ -21,9 +21,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T09:34:16.304Z",
-  "passes": 1,
-  "note": "Split: moths are winged figures; petals tumble from rising silk trails.",
+  "at": "2026-12-18T10:08:04.250Z",
+  "passes": 2,
+  "note": "Split: moths are insects; petals tumble from rising silk trails.",
   "flags": [
     "split-shape:moths:silk-moth#silkMoth",
     "moving-matter:moths"

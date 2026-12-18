@@ -17,13 +17,14 @@
       "impact"
     ],
     "c": [
-      "reward"
+      "reward",
+      "light"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T09:34:14.499Z",
-  "passes": 1,
-  "note": "A sharp contact flash showers sparks and twinkles.",
+  "at": "2026-12-18T10:08:05.188Z",
+  "passes": 2,
+  "note": "A central flash scatters sparks and falling twinkles.",
   "flags": [
     "moving-matter:leftCup",
     "moving-matter:rightCup"

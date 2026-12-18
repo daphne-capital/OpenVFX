@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ice.dust-settling-cracks",
+  "src": {
+    "effects/ice/dust-settling-cracks.ts": "3dc929a6d8785d6f7691f95f45f017643a4a5725ffe3376f434ae52ee128874c"
+  },
+  "kind": "grains",
+  "kind2": "branch",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "earth"
+    ],
+    "c": [
+      "weather"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T10:08:08.405Z",
+  "passes": 1,
+  "note": "Falling ice powder gathers in bands along branching fissures.",
+  "flags": []
+}

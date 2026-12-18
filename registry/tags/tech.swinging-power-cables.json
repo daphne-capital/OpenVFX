@@ -13,15 +13,16 @@
   "cats": {
     "y": [
       "tech",
-      "energy",
-      "lightning"
+      "energy"
     ],
-    "c": []
+    "c": [
+      "lightning"
+    ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T09:34:09.556Z",
-  "passes": 1,
-  "note": "Swaying insulated cords still carry bright current pulses and shed sparks.",
+  "at": "2026-12-18T10:08:06.147Z",
+  "passes": 2,
+  "note": "Pulses run down swinging insulated wires and sparks scatter below.",
   "flags": [
     "moving-matter:plugs"
   ],

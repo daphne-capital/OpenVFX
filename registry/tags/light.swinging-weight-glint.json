@@ -20,9 +20,9 @@
     "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T09:34:18.699Z",
-  "passes": 1,
-  "note": "A swinging flare leaves a faint arc across soft wall light.",
+  "at": "2026-12-18T10:08:07.599Z",
+  "passes": 2,
+  "note": "A moving gleam flares across a softly lit pendulum arc.",
   "flags": [
     "basic-shape:mount",
     "basic-shape:weight"

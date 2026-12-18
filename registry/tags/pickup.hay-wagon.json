@@ -5,7 +5,7 @@
     "effects/pickup/hay-wagon.ts": "31ebcf44fbe536e38196c7450736659144cf5ad4c5a2764a431f4691f659ac93"
   },
   "kind": "debris",
-  "kind2": "spray",
+  "kind2": null,
   "objects": [
     "wagon"
   ],
@@ -13,17 +13,17 @@
   "cats": {
     "y": [
       "pickup",
-      "reward"
+      "nature"
     ],
     "c": [
-      "nature",
+      "reward",
       "vehicle"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T09:34:12.678Z",
-  "passes": 1,
-  "note": "Hay bundles stack in sequence, scattering straw as they land.",
+  "at": "2026-12-18T10:08:06.523Z",
+  "passes": 2,
+  "note": "Bundles arc into a stack and scatter bits of straw.",
   "flags": [
     "moving-matter:wagon"
   ],

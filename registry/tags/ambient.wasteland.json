@@ -22,9 +22,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T09:34:04.418Z",
-  "passes": 1,
-  "note": "Drifting dust clouds, streaking grit and diffuse light remain.",
+  "at": "2026-12-18T10:08:04.407Z",
+  "passes": 2,
+  "note": "A rolling dust veil, streaking grit and diffuse light remain.",
   "flags": [
     "basic-shape:window"
   ],
