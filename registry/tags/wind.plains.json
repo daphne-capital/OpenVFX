@@ -2,7 +2,7 @@
   "v": 1,
   "id": "wind.plains",
   "src": {
-    "effects/wind/plains.ts": "bb0d8ba1b37fed30089f177f635fe8a00079378924e435e80bf4bea339a69b8b"
+    "effects/wind/plains.ts": "60d2d959d6413566b221f7a88e36402d50d1a1175a18cc2fc056a6b0b1b17312"
   },
   "kind": "wave",
   "kind2": "sweep",
@@ -165,6 +165,17 @@
           "underwater meadow",
           "seaweed sway",
           "ocean current"
+        ]
+      },
+      "grassLightPulse": {
+        "e": [
+          "light pulse over grass",
+          "faint grass light pulse",
+          "soft glow sweeping through grass"
+        ],
+        "c": [
+          "shimmer across a meadow",
+          "wave of glowing grass"
         ]
       }
     },

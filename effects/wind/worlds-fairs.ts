@@ -64,6 +64,15 @@ export default defineEffect({
       parts: { dust: { off: true }, glints: { size: 1.4 } },
       speed: 0.85,
     },
+    seatSunbeam: {
+      about: 'A narrow band of warm sunlight drifts across a seat cushion with a few motes in the light.',
+      colors: { primary: '#fff2bc', secondary: '#9c6236', accent: '#ffcf72', core: '#fffef0' },
+      params: { ribSpacing: 0.4, sunAngle: -0.38, shadowWidth: 0.68, reach: 1, drift: 1, span: 0.5, glare: 1, dust: 6, glints: 0 },
+      parts: { shadows: { off: true }, glints: { off: true } },
+      scale: 0.85,
+      glow: 1.1,
+      speed: 0.6,
+    },
     sunGlare: {
       about: 'Bright golden-white sun glare drifting slowly across a surface, with sparkling glints and no dark shadow bars.',
       colors: { primary: '#fff2a6', secondary: '#e88d1a', accent: '#ffd252', core: '#ffffff' },

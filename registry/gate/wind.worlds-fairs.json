@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/wind/worlds-fairs.ts": "99f53ca3edcf781e504572414cd2292bc8f60543cde8f1f4718229cdf0b2d6d9",
+    "effects/wind/worlds-fairs.ts": "aa6836390308106b80027d75142bf8197d10a582262bc66558c17713f2041d22",
     "shapes/wind-vault.ts": "e8d44079d4ef65f0d33f37909e4ed864d50a0fb1a1d9a8b4596581bed5c90088"
   },
-  "core": "6c72e12c",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 28,
@@ -37,6 +37,7 @@
       "moonlit",
       "stilled",
       "wetRoof",
+      "seatSunbeam",
       "sunGlare"
     ],
     "variantReach": {
@@ -45,6 +46,7 @@
       "moonlit": 4.4,
       "stilled": 4.4,
       "wetRoof": 4.4,
+      "seatSunbeam": 3.74,
       "sunGlare": 4.4
     },
     "closest": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "wind.wingtip-vortex-ribbons",
   "src": {
-    "effects/wind/wingtip-vortex-ribbons.ts": "96e3ef302ab977a9a7a8c0db8b64b6c94981563110877e01a94eb12467a5563c"
+    "effects/wind/wingtip-vortex-ribbons.ts": "e44cbf3a268fb602320e0304dab119466a65c0475e7ff67d5d19a1d2cd98a332"
   },
   "kind": "vortex",
   "kind2": "vapour",
@@ -133,6 +133,17 @@
         ],
         "l": [
           "evening runway descent"
+        ]
+      },
+      "rackWake": {
+        "e": [
+          "airflow swirl behind rack",
+          "rack exhaust eddies",
+          "twin cooling air swirls"
+        ],
+        "c": [
+          "server rack cooling",
+          "ventilation wake"
         ]
       }
     },

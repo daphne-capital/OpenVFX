@@ -2,7 +2,7 @@
   "v": 1,
   "id": "wind.worlds-fairs",
   "src": {
-    "effects/wind/worlds-fairs.ts": "99f53ca3edcf781e504572414cd2292bc8f60543cde8f1f4718229cdf0b2d6d9"
+    "effects/wind/worlds-fairs.ts": "aa6836390308106b80027d75142bf8197d10a582262bc66558c17713f2041d22"
   },
   "kind": "shadow",
   "kind2": "lightcast",
@@ -148,6 +148,17 @@
           "shimmering sun glare slow drift",
           "bright warm sunlight reflection glare",
           "dazzling sunbeam glare with glints"
+        ]
+      },
+      "seatSunbeam": {
+        "e": [
+          "drifting bright sunbeam on seat",
+          "sunlight sliding across cushion",
+          "window light on chair"
+        ],
+        "c": [
+          "moving patch of sunshine",
+          "sunlit bench"
         ]
       }
     },

@@ -1,15 +1,15 @@
 {
   "id": "wind.plains",
-  "author": "astra-build-5036",
+  "author": "astra-build-5050",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/wind/plains.ts": "bb0d8ba1b37fed30089f177f635fe8a00079378924e435e80bf4bea339a69b8b",
+    "effects/wind/plains.ts": "60d2d959d6413566b221f7a88e36402d50d1a1175a18cc2fc056a6b0b1b17312",
     "shapes/wind-plains.ts": "4fc1a2495fa5c8ea15db4db85be899d282a807fe26082ede498225ae62b92075"
   },
   "sheet": "4da8d23a1378ba44ed920df14eb53abcb9e9db15d74a73b3d3757a7b049eada7",
-  "at": "2026-12-18T15:54:15.033Z",
+  "at": "2026-12-18T16:09:24.079Z",
   "history": []
 }

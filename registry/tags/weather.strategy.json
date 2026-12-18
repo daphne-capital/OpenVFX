@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.strategy",
   "src": {
-    "effects/weather/strategy.ts": "2ad24c8ba7d1212885b4e335d72f38e01bb8ab4cb3c4b4809118a1681880677a"
+    "effects/weather/strategy.ts": "71ba26535240dda06704dfac2d9b94744b28e6b9d98e51668d171e75b188f0af"
   },
   "kind": "fog",
   "kind2": null,
@@ -154,6 +154,17 @@
         "c": [
           "fading scout trail",
           "map exploration sparks"
+        ]
+      },
+      "greyRingTrail": {
+        "e": [
+          "fading grey ring trail",
+          "gray ring with fading specks",
+          "silver circle leaving a trail"
+        ],
+        "c": [
+          "grey ring",
+          "fading trail"
         ]
       }
     },

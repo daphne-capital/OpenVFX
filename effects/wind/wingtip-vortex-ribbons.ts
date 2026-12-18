@@ -253,6 +253,8 @@ export default defineEffect({
   id: 'wind.wingtip-vortex-ribbons',
   title: 'Wingtip Vortex Ribbons',
   category: 'wind',
+  kind: 'vortex',
+  objects: [],
   use: 'A matched pair of counter-rotating vapour spirals coils tightly outside each lifting wingtip as flaps extend; place on an aircraft takeoff, glider lift or aerial dash.',
   find: {
     en: ['wingtip vortex', 'vapour spiral', 'contrail swirl', 'aerodynamic curl', 'wing lift', 'twin spirals', 'airflow', 'aviation'],
@@ -340,6 +342,17 @@ export default defineEffect({
       colors: ['#c09eff', '#472894', '#5ef2ff', '#ffffff'],
       params: { wingSpan: 0.85, onsetSpeed: 1.9, curlTightness: 1.9, coreGlow: 1.85, shearCount: 38 },
       parts: { vapourMist: { off: true } },
+    },
+    rackWake: {
+      about: 'Pale blue airflow curls into two slow eddies behind the sides of a rack.',
+      colors: ['#78cfe5', '#256887', '#40aabe', '#daf8ff'],
+      speed: 0.68,
+      glow: 0.28,
+      params: { wingSpan: 0.65, spiralRadius: 0.88, ribbonWidth: 0.145, curlTightness: 0.4, onsetSpeed: 0.85 },
+      parts: {
+        wingArc: { off: true }, vortexCores: { off: true }, shearSparks: { off: true },
+        vapourMist: { off: true }, light: { off: true },
+      },
     },
     sunsetApproach: {
       about: 'Warm golden twilight wake: broad coral-amber spirals settling softly with dense mist and no shear streaks.',

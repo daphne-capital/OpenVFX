@@ -94,6 +94,12 @@ export default defineEffect({
       parts: { land: { off: true }, scout: { off: true }, rim: { off: true } },
       speed: 0.7,
     },
+    greyRingTrail: {
+      about: 'A silver-grey ring glides forward, leaving a trail of grey specks that fade behind it.',
+      colors: ['#797979', '#666666', '#656565'], glow: 0.1,
+      params: { radius: 0.64, softness: 0.42, darkness: 0.4, memory: 0.9, reach: 1.5, heading: 20, patch: 1.06, sprinkle: 8 },
+      parts: { land: { off: true }, scout: { off: true }, motes: { size: 2.5 } },
+    },
     fadingMapTrail: {
       about: 'A golden point crosses a midnight map, leaving a trail of pale sparks that fades over the contours.',
       colors: ['#ffb634', '#091431', '#52abc7'],

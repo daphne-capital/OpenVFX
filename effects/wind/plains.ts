@@ -159,6 +159,12 @@ export default defineEffect({
         chaff: { colors: ['#53cbeb', '#8feaff', '#d5ffff'], size: 1.9 },
       },
     },
+    grassLightPulse: {
+      about: 'A faint pulse of pale green light sweeps across nearly still grass.',
+      colors: ['#46a466', '#246949', '#7eb47a', '#dbffbd'], speed: 0.68,
+      params: { spacing: 13, bladeLength: 0.95, bandWidth: 2.35, stemDensity: 5.4, flatten: 0.5, sway: 0.08, chaff: 2, sheen: 1.55 },
+      parts: { sheen: { colors: ['#efffd7'], glow: 1.35 } },
+    },
     pollen: {
       about: 'Wind flipping green blades to their pale undersides while lifting a thick cloud of golden pollen.',
       colors: ['#48b848', '#2a7a38', '#ffe436', '#e8ffc4'],

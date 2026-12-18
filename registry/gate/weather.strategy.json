@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/weather/strategy.ts": "2ad24c8ba7d1212885b4e335d72f38e01bb8ab4cb3c4b4809118a1681880677a",
+    "effects/weather/strategy.ts": "71ba26535240dda06704dfac2d9b94744b28e6b9d98e51668d171e75b188f0af",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/weather-strategy.ts": "49de30dc74938fbafa3128db85d771b5dfafdba6160d30730fb4159b363f8e76"
   },
@@ -40,6 +40,7 @@
       "keen",
       "frostTrail",
       "shadowClearing",
+      "greyRingTrail",
       "fadingMapTrail"
     ],
     "variantReach": {
@@ -49,6 +50,7 @@
       "keen": 2.1,
       "frostTrail": 2.31,
       "shadowClearing": 2.625,
+      "greyRingTrail": 2.226,
       "fadingMapTrail": 2.667
     },
     "closest": {

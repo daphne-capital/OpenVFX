@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/wind/plains.ts": "bb0d8ba1b37fed30089f177f635fe8a00079378924e435e80bf4bea339a69b8b",
+    "effects/wind/plains.ts": "60d2d959d6413566b221f7a88e36402d50d1a1175a18cc2fc056a6b0b1b17312",
     "shapes/wind-plains.ts": "4fc1a2495fa5c8ea15db4db85be899d282a807fe26082ede498225ae62b92075"
   },
   "core": "3d8004f42",
@@ -39,6 +39,7 @@
       "meadow",
       "lavender",
       "seagrass",
+      "grassLightPulse",
       "pollen"
     ],
     "variantReach": {
@@ -49,6 +50,7 @@
       "meadow": 5,
       "lavender": 5,
       "seagrass": 5,
+      "grassLightPulse": 5,
       "pollen": 5.513
     },
     "closest": {
