@@ -205,6 +205,16 @@ const PLAIN: Theme = {
 };
 
 /** A usable theme: each field of the one given where it is valid, the fallback's where not. A valid theme comes back equal. */
+function copySheets(sheets: Theme['sheets']): Theme['sheets'] {
+  if (!sheets || typeof sheets !== 'object') return undefined;
+  const result: NonNullable<Theme['sheets']> = {};
+  for (const kind of KINDS) {
+    const name = sheets[kind];
+    if (typeof name === 'string' && /^[a-z][a-z0-9-]*$/.test(name)) result[kind] = name;
+  }
+  return result;
+}
+
 function themeOk(t: unknown): Theme {
   const x = (typeof t === 'object' && t !== null ? t : PLAIN) as Partial<Theme>;
   const text = (v: unknown, fallback: string): string => (typeof v === 'string' && v !== '' ? v : fallback);
@@ -225,6 +235,8 @@ function themeOk(t: unknown): Theme {
     for (const role of ROLES) { const c = hexText(x.onLight[role]); if (c) on[role] = c; }
     out.onLight = on;
   }
+  if (x.sheets) out.sheets = copySheets(x.sheets);
+  if (num(x.hdr)) out.hdr = clamp(x.hdr, 0, 2);
   if (x.solid !== undefined) out.solid = held(x.solid, 0, 1, 0);
   if (x.events && typeof x.events === 'object') out.events = x.events;
   return out;
@@ -274,6 +286,8 @@ export function mixThemes(a: Theme, b: Theme, t = 0.5): Theme {
     font: { ...near.font },
     styles: [...near.styles],
   };
+  if (near.sheets) out.sheets = near.sheets;
+  if (near.hdr !== undefined) out.hdr = near.hdr;
   if (near.events) out.events = near.events;
   return out;
 }
@@ -287,6 +301,8 @@ export interface ThemeChanges {
   hue?: number; saturation?: number; brightness?: number;
   edge?: number; outline?: number; glow?: number; fps?: number; pixel?: number; chunk?: number; solid?: number;
   sprites?: Partial<Theme['sprites']>;
+  /** Replace all sheet choices; {} clears them. */
+  sheets?: Theme['sheets']; hdr?: number;
   motion?: Partial<Theme['motion']>; sound?: Partial<Theme['sound']>; font?: Partial<Theme['font']>;
 }
 
@@ -385,7 +401,7 @@ export function makeTheme(base: Theme, changes: ThemeChanges): Theme {
   const word = nameOf(roles.primary);
   // The id names what was changed: the same changes, the same id.
   let h = 0;
-  for (const ch of JSON.stringify([c.colors, c.hue, c.saturation, c.brightness, c.edge, c.outline, c.glow, c.fps, c.pixel, c.chunk, c.solid, c.sprites, c.motion, c.sound, c.font]) ?? '') h = hash(h, ch.charCodeAt(0));
+  for (const ch of JSON.stringify([c.colors, c.hue, c.saturation, c.brightness, c.edge, c.outline, c.glow, c.fps, c.pixel, c.chunk, c.solid, c.sprites, c.motion, c.sound, c.font, ...(c.sheets !== undefined || c.hdr !== undefined ? [c.sheets, c.hdr] : [])]) ?? '') h = hash(h, ch.charCodeAt(0));
   const out: Theme = {
     id: typeof c.id === 'string' && c.id !== '' ? c.id : `${b.id}-${colourChange ? word : 'made'}-${(h & 0xffff).toString(16).padStart(4, '0')}`,
     title: typeof c.title === 'string' && c.title !== '' ? c.title : colourChange ? `${b.title} in ${word}` : `${b.title}, changed`,
@@ -399,6 +415,8 @@ export function makeTheme(base: Theme, changes: ThemeChanges): Theme {
     font: { family: fam, weight: held(c.font?.weight, 100, 900, b.font.weight), outline: held(c.font?.outline, 0, 1, b.font.outline) },
     styles: [...b.styles],
   };
+  if (c.sheets ?? b.sheets) out.sheets = copySheets(c.sheets ?? b.sheets);
+  if (num(c.hdr) || b.hdr !== undefined) out.hdr = held(c.hdr, 0, 2, b.hdr ?? 0);
   if (b.events) out.events = b.events;
   return out;
 }
@@ -584,6 +602,8 @@ export function themeFrom(seed: number, bases: readonly Theme[]): Theme {
     font: { ...fontNear.font, weight: own ? fam.weight : fontNear.font.weight, outline: t.outline > 0.05 ? Math.max(0.18, fontNear.font.outline) : fontNear.font.outline },
     styles: [...nearest.styles],
   };
+  if (t.sheets) out.sheets = t.sheets;
+  if (t.hdr !== undefined) out.hdr = t.hdr;
   if (nearest.events) out.events = nearest.events;
   return out;
 }

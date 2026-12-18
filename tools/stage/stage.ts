@@ -45,7 +45,7 @@ export interface Variant {
    * no background to draw, so it is always the overlay case.
    */
   overlay?: boolean;
-  /** Draw it through the canvas host's light path at this strength (CanvasHostOptions.hdr). Left out or 0: the usual picture. */
+  /** Draw it through the canvas host's light path at this strength (CanvasHostOptions.hdr). 0 overrides a theme default. */
   hdr?: number;
 }
 
@@ -179,7 +179,7 @@ export function session(v: Variant, cell: number, screen = false, room = 1.08, e
     reducedMotion: v.reduced === true, pixelRatio: 1, flashSafe: false, backdrop: v.bg === 'light' ? 'light' : 'dark',
     ...(scene ? { scene } : {}),
     ...(inBuffer ? { background: scene ?? bgColor } : {}),
-    ...(v.hdr !== undefined && v.hdr > 0 ? { hdr: v.hdr } : {}),
+    hdr: v.hdr,
   });
   host.resize(width, height, 1);
   const center = def.center ?? [0, 0];

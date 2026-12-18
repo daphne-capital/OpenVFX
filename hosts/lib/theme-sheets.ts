@@ -1,0 +1,31 @@
+import type { Picture, Theme, ThemedSprite } from '../../core/types.ts';
+
+/** Load installed matter sheets once, before play. Pass the result as Styling.shapes.
+ * Missing sheets leave the corresponding marks alone. Supply a reporter to diagnose bad assets. */
+export async function loadThemeSheets(theme: Theme, directory = './vfx/sheets', onError?: (name: string, error: unknown) => void): Promise<Partial<Record<ThemedSprite, Picture>>> {
+  const pictures: Partial<Record<ThemedSprite, Picture>> = {};
+  const sheets = theme.sheets;
+  if (!sheets) return pictures;
+  const kinds = Object.keys(sheets) as ThemedSprite[];
+  for (const name of new Set(kinds.map(kind => sheets[kind]))) {
+    if (!name) continue;
+    try {
+      if (!/^[a-z][a-z0-9-]*$/.test(name)) throw new Error('Expected a sheet name, not a path');
+      const base = `${directory.replace(/\/$/, '')}/${name}`;
+      const response = await fetch(`${base}.json`);
+      if (!response.ok) throw new Error(`Sheet ${name}: HTTP ${response.status}`);
+      const { preset, grid, frames, loop } = await response.json();
+      if (preset !== name || ![grid?.columns, grid?.rows, frames].every(n => Number.isSafeInteger(n) && n > 0)
+        || frames > grid.columns * grid.rows) throw new Error(`Invalid sheet metadata for ${name}`);
+      const image = new Image();
+      image.crossOrigin = 'anonymous';
+      image.src = `${base}.png`;
+      await image.decode();
+      const picture: Picture = { image, grid, frames, matter: true, fps: 'life', loop: loop === true, randomStart: loop === true };
+      for (const kind of kinds) if (sheets[kind] === name) pictures[kind] = picture;
+    } catch (error) {
+      onError?.(name, error);
+    }
+  }
+  return pictures;
+}

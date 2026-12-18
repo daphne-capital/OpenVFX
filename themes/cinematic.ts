@@ -6,7 +6,7 @@ export const cinematic: Theme = {
   title: 'Cinematic',
   about: 'Warm white cores, amber light and a cool rim. Soft smoke, fine sparks and weighted, continuous motion.',
   roles: {
-    core: '#fff9eb', primary: '#ffb35e', secondary: '#a34c30', accent: '#71c5ce', dark: '#26202a', light: '#ffe8c7',
+    core: '#fff9eb', primary: '#ffb35e', secondary: '#b05e3c', accent: '#71c5ce', dark: '#26202a', light: '#ffe8c7',
     good: '#77dcac', bad: '#ea5950', gold: '#efc46b', ink: '#100f16',
   },
   onLight: {
@@ -14,7 +14,8 @@ export const cinematic: Theme = {
     good: '#147753', bad: '#b43027', gold: '#a86b13',
   },
   sprites: { spark: 'streak', mote: 'glow', puff: 'smoke', shard: 'triangle', flare: 'glow' },
-  edge: 0.66, outline: 0, glow: 0.74, fps: 0, pixel: 0, chunk: 1.08, solid: 0,
+  sheets: { puff: 'puff', flare: 'flame' }, hdr: 1,
+  edge: 0.72, outline: 0, glow: 0.8, fps: 0, pixel: 0, chunk: 1.17, solid: 0,
   motion: { speed: 0.92, snap: 0.12 },
   sound: { pitch: 0.9, bright: 0.68 },
   font: { family: '"Segoe UI", "Microsoft YaHei", system-ui, sans-serif', weight: 700, outline: 0.08 },

@@ -575,7 +575,7 @@ if (import.meta.filename === process.argv[1]) {
     // By default a burst is caught early in its run, near its fullest, and a loop once it is running.
     const at = num('at', Number(Math.min(played.total, cyclic ? played.stopAt : played.start + (played.total - played.start) * 0.3).toFixed(3)), (n) => n >= 0, 'a number of seconds, 0 or more');
     const reach = extent ?? def.extentMax ?? def.extent;
-    const base = { effect, params, intensity, rotation, squash, extent: reach, theme, element, bg, seed, reduced: args.reduced === true, ...(text !== undefined ? { text } : {}), ...(args.overlay === true ? { overlay: true } : {}), ...(hdr > 0 ? { hdr } : {}) };
+    const base = { effect, params, intensity, rotation, squash, extent: reach, theme, element, bg, seed, reduced: args.reduced === true, ...(text !== undefined ? { text } : {}), ...(args.overlay === true ? { overlay: true } : {}), ...(args.hdr !== undefined ? { hdr } : {}) };
     const list = Array.from({ length: takes }, (_, i) => ({
       ...base, style: { ...(style ?? {}), vary: { seed: i + 1, amount } }, label: `take ${i + 1}`,
     }));
@@ -591,7 +591,7 @@ if (import.meta.filename === process.argv[1]) {
     process.exit(0);
   }
 
-  const one = { effect, params, intensity, rotation, squash, ...(extent !== undefined ? { extent } : {}), ...(style !== undefined ? { style } : {}), ...(text !== undefined ? { text } : {}), ...(args.overlay === true ? { overlay: true } : {}), ...(hdr > 0 ? { hdr } : {}) };
+  const one = { effect, params, intensity, rotation, squash, ...(extent !== undefined ? { extent } : {}), ...(style !== undefined ? { style } : {}), ...(text !== undefined ? { text } : {}), ...(args.overlay === true ? { overlay: true } : {}), ...(args.hdr !== undefined ? { hdr } : {}) };
   let variants = args.matrix
     ? matrix(effect, meta, THEMES, elementRows).map((row) => ({ ...one, ...row }))
     : [{ ...one, theme, element, bg, seed, reduced: args.reduced === true, scene: args.scene === true }];

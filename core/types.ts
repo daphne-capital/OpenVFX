@@ -51,6 +51,10 @@ export interface Theme {
   /** Roles that change when the game draws over a light background, where pale colours would vanish. */
   onLight?: Partial<Record<Role, string>>;
   sprites: Record<ThemedSprite, MarkShape>;
+  /** Optional simbake preset names. Marks above remain the fallback until supplied as Styling.shapes. */
+  sheets?: Partial<Record<ThemedSprite, string>>;
+  /** Canvas light path at mount when the host doesn't specify hdr (0 to 2). */
+  hdr?: number;
   /** Edge softness of marks and shapes: 0 is a hard cut, 1 is a soft glow. */
   edge: number;
   /** Ink outline width as a fraction of a mark's radius. 0 is none. */
