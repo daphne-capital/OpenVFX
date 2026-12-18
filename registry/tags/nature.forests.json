@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.forests",
   "src": {
-    "effects/nature/forests.ts": "0117720f95cb1616ef16309295acb42ae541da8c87de072f3e9754319b2493dd"
+    "effects/nature/forests.ts": "6a23a1495db9d2f3b0b21db533c237dc7850eec8c04b50441bf9966b3d0c3642"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -196,6 +196,18 @@
         "c": [
           "sunlight across wooden slats",
           "striped afternoon sunlight"
+        ]
+      },
+      "moonlitMoss": {
+        "e": [
+          "pale moonlight spot on moss",
+          "moonlit moss",
+          "dappled moonlight patch",
+          "moonlight on forest floor"
+        ],
+        "c": [
+          "woodland at night",
+          "mossy ground"
         ]
       }
     },

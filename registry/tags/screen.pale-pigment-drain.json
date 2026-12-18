@@ -2,7 +2,7 @@
   "v": 1,
   "id": "screen.pale-pigment-drain",
   "src": {
-    "effects/screen/pale-pigment-drain.ts": "4421301465b4c0ba19e5589facd1f05ed15842235366149f3c98a1019dc26f27"
+    "effects/screen/pale-pigment-drain.ts": "9efb187f0165337215a1429c413b8e80b95a0cf4d59ecd397032aed10e726af5"
   },
   "kind": "wash",
   "kind2": null,
@@ -108,6 +108,16 @@
           "storm cloud transition wipe",
           "dark grey downward wipe",
           "weather map sweep band"
+        ]
+      },
+      "hazeInversion": {
+        "e": [
+          "pale haze inverting to dark",
+          "light mist turns dark",
+          "silver fog to charcoal"
+        ],
+        "c": [
+          "darkening screen wash"
         ]
       }
     },

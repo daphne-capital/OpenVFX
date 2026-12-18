@@ -1,16 +1,16 @@
 {
   "id": "portal.mirrors",
-  "author": "astra-build-3455",
+  "author": "astra-build-3526",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/portal/mirrors.ts": "a83adc3b0c9f9fb3a40f814f0a6f8d04f7e034224d9490eea112534a1f0d23cb",
+    "effects/portal/mirrors.ts": "feab17e653f7e9241681f10dbe0de815db60c1aff3f319470caba630654b96d4",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/portal-mirrors.ts": "98f599c192701fbc0f7102d61c13b47b441dec8c916489e5d6604e1ae62502a8"
   },
-  "sheet": "47af4f0cccd0119a5a48d55a0e0fe3a182daf99e7d4ffeb39ad4f51770c28b0a",
-  "at": "2026-12-18T05:16:21.189Z",
+  "sheet": "d4e4750203bf37312aa78f526f33e4e9b3cc2acaaab8af4a78a38580c3d7f28b",
+  "at": "2026-12-18T05:47:08.914Z",
   "history": []
 }

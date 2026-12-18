@@ -2,7 +2,7 @@
   "v": 1,
   "id": "screen.defeat-screen-fade-out",
   "src": {
-    "effects/screen/defeat-screen-fade-out.ts": "14effff616d5a95afa276fc2b49d60eb081365986fc01c7f168877322d6e4fb5"
+    "effects/screen/defeat-screen-fade-out.ts": "8ae23cb84b66cc56512eadaff10f925ece43d4ae0afe8e3c85282bae0d91d84f"
   },
   "kind": "wash",
   "kind2": null,
@@ -127,6 +127,17 @@
         "c": [
           "brush ink curtain",
           "calligraphy defeat fade"
+        ]
+      },
+      "warmBoardGlow": {
+        "e": [
+          "warm glow over game board",
+          "golden board highlight",
+          "ambient playfield glow"
+        ],
+        "c": [
+          "soft amber light",
+          "warm screen glow"
         ]
       }
     },

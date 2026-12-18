@@ -394,6 +394,16 @@ export default defineEffect({
       hitstop: 0,
       volume: 0.65,
     },
+    paleWarmFade: {
+      about: 'A pale ivory flash fills the screen and fades through a soft peach glow.',
+      colors: ['#ff9952', '#fd854a', '#ffc585'],
+      parts: { wash: { colors: ['#fffdf7', '#ffefd9', '#ffdbb4'] } },
+      params: { strength: 0.9, hold: 0.08, recovery: 0.92, bleach: 0.22, glare: 0, afterimage: 0, rays: 4 },
+      shake: 0,
+      zoom: 0,
+      hitstop: 0,
+      volume: 0.45,
+    },
   },
   build(fx) {
     make(fx, false);

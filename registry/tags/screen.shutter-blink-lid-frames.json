@@ -2,7 +2,7 @@
   "v": 1,
   "id": "screen.shutter-blink-lid-frames",
   "src": {
-    "effects/screen/shutter-blink-lid-frames.ts": "e230e72554ef6645563f92c1e0a64ce9a4a96517b07c7790bd6d1675fecb9257"
+    "effects/screen/shutter-blink-lid-frames.ts": "3d4d5cb16f1e32254816e6575cfd25b8f8d81eff05c3072d600ffffe5857db37"
   },
   "kind": "other",
   "kind2": null,
@@ -130,6 +130,17 @@
           "minimal fine-line lens blink",
           "sleek quiet camera close",
           "subtle optical diaphragm"
+        ]
+      },
+      "lidSweep": {
+        "e": [
+          "light sweep on closing lid",
+          "shutter edge glints",
+          "closing iris light sweep"
+        ],
+        "c": [
+          "mechanical lid reflection",
+          "lens shutter sheen"
         ]
       }
     },

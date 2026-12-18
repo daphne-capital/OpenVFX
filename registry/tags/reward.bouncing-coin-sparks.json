@@ -2,7 +2,7 @@
   "v": 1,
   "id": "reward.bouncing-coin-sparks",
   "src": {
-    "effects/reward/bouncing-coin-sparks.ts": "9d932c2dca9a3a7350ccd252fbe9bab5ec981f8dc3e0e61ef4d0cab06641f4ca"
+    "effects/reward/bouncing-coin-sparks.ts": "01dc18c5e482faf28e1811752bec0e87a492a75009c162c2f6f2c268c063dab0"
   },
   "kind": "debris",
   "kind2": "spray",
@@ -143,6 +143,17 @@
         "c": [
           "sweets tumbling across ground",
           "scattered sugar drops"
+        ]
+      },
+      "neonFloorRipple": {
+        "e": [
+          "rippling neon floor sparks",
+          "neon ground ripple",
+          "cyan sparks skipping across floor"
+        ],
+        "c": [
+          "electric floor pulse",
+          "glowing ground sparks"
         ]
       }
     },

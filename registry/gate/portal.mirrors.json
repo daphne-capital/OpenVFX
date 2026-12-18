@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/portal/mirrors.ts": "a83adc3b0c9f9fb3a40f814f0a6f8d04f7e034224d9490eea112534a1f0d23cb",
+    "effects/portal/mirrors.ts": "feab17e653f7e9241681f10dbe0de815db60c1aff3f319470caba630654b96d4",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/portal-mirrors.ts": "98f599c192701fbc0f7102d61c13b47b441dec8c916489e5d6604e1ae62502a8"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "disc-hole-zero"
   ],
@@ -45,6 +45,7 @@
       "poolPortal",
       "obsidianDrop",
       "puddleReflection",
+      "fishNose",
       "gravelPuddle"
     ],
     "variantReach": {
@@ -56,6 +57,7 @@
       "poolPortal": 2.244,
       "obsidianDrop": 2.564,
       "puddleReflection": 2.441,
+      "fishNose": 2.656,
       "gravelPuddle": 2.004
     },
     "closest": {

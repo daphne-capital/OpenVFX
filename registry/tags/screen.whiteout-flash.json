@@ -2,7 +2,7 @@
   "v": 1,
   "id": "screen.whiteout-flash",
   "src": {
-    "effects/screen/whiteout-flash.ts": "a74cfda775b526c884afcd4219c255b51a044882bc557081ec13132c7bb21a91"
+    "effects/screen/whiteout-flash.ts": "88ba5d88692bb1000199db3e8e1190a1b04da69ebb86729e0dee80427f1eccfc"
   },
   "kind": "wash",
   "kind2": null,
@@ -130,6 +130,17 @@
           "calm memory fade white",
           "dreamy color drain haze",
           "smooth cinematic white wash"
+        ]
+      },
+      "paleWarmFade": {
+        "e": [
+          "pale screen flash fading warm",
+          "ivory flash peach afterglow",
+          "warm fading whiteout"
+        ],
+        "c": [
+          "soft warm screen flash",
+          "peach glow fade"
         ]
       }
     },

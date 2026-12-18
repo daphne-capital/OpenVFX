@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/portal/dolly-zoom-tunnel.ts": "6d0c4d5259edbd0a6349e462f73478e70c3f6daffdd898d1746b809fc53e05c4",
+    "effects/portal/dolly-zoom-tunnel.ts": "4446cf99d6aacddafe79dd587ea16932747afe159aba9479a2bce8dc075ead1e",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/portal-dolly-zoom-tunnel.ts": "91e51367728d9e9520f3bba8fd3fb7283c7b305f298898ca763faa79493332b3"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [
     "no-kind"
   ],
@@ -43,14 +43,16 @@
       "vertigoSnap",
       "obsidianCrypt",
       "infinityMirror",
-      "solarShutter"
+      "solarShutter",
+      "whiteRimSolarShutter"
     ],
     "variantReach": {
       "ivoryMarble": 2.139,
       "vertigoSnap": 2.139,
       "obsidianCrypt": 2.139,
       "infinityMirror": 2.967,
-      "solarShutter": 2.691
+      "solarShutter": 2.691,
+      "whiteRimSolarShutter": 2.829
     },
     "closest": {
       "id": "ui.calculator-lcd-digits",

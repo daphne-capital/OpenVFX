@@ -2,7 +2,7 @@
   "v": 1,
   "id": "screen.whip-pan-smear",
   "src": {
-    "effects/screen/whip-pan-smear.ts": "dbf8c71c7a809e4690e40c9c4bb2bb0bb183594a56c55e49e3ccd282df8189ee"
+    "effects/screen/whip-pan-smear.ts": "ee7937694d96768c5f3359a3eaa8355eafb9b186cd01c4e14d16f8b3e237105f"
   },
   "kind": "transition",
   "kind2": null,
@@ -115,6 +115,17 @@
           "fiery orange rolling shutter",
           "punchy retro movie pan",
           "diagonal heat streak cut"
+        ]
+      },
+      "monoStripWipe": {
+        "e": [
+          "monochrome horizontal strip screen wipe",
+          "grayscale stripe transition",
+          "horizontal band wipe"
+        ],
+        "c": [
+          "black and white stripes",
+          "sliding gray bars"
         ]
       }
     },

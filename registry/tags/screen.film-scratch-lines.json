@@ -2,7 +2,7 @@
   "v": 1,
   "id": "screen.film-scratch-lines",
   "src": {
-    "effects/screen/film-scratch-lines.ts": "999a023d0057c87e4c36a9882266e0f849d3944f5af9dc304c852e356058c9d6"
+    "effects/screen/film-scratch-lines.ts": "5d500a6a5b97013406f398c3c245fc45c3909d1510e361d709f1a43a4f643e2e"
   },
   "kind": "other",
   "kind2": "motes",
@@ -134,6 +134,17 @@
         "c": [
           "horror red footage",
           "stylized ruby overlay"
+        ]
+      },
+      "moonlitScratch": {
+        "e": [
+          "pale scratch catching moonlight",
+          "moonlit silver scratch",
+          "blue white scratch glint"
+        ],
+        "c": [
+          "single glinting hairline",
+          "moonlight on scratched glass"
         ]
       }
     },
