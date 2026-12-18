@@ -19,7 +19,7 @@ import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {
-  marksFragment, marksVertex, quadVertex, ribbonFragment, ribbonVertex, shapeFragment, textFragment, warpFragment, withDefine,
+  fieldVertex, marksFragment, marksVertex, quadVertex, ribbonFragment, ribbonVertex, shapeFragment, textFragment, warpFragment, withDefine,
 } from '../../core/glsl.ts';
 import { ROOT } from './effects.mjs';
 
@@ -271,6 +271,7 @@ async function convertNow(source, stage) {
 /** The shared programs of core/glsl.ts, for the gl2 target: every vertex program, and every fragment program per blend. */
 export function sharedPrograms() {
   const out = [
+    { name: 'fieldVertex', stage: 'vertex', source: fieldVertex('gl2') },
     { name: 'marksVertex', stage: 'vertex', source: marksVertex('gl2') },
     { name: 'ribbonVertex', stage: 'vertex', source: ribbonVertex('gl2') },
     { name: 'quadVertex', stage: 'vertex', source: quadVertex('gl2') },
