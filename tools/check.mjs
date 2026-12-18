@@ -33,6 +33,7 @@ import { discsOf, keywordChecks, readKinds } from './lib/kinds.mjs';
 import { GATE_DIR, GATE_VERSION, gatePath, readRecord, readSignatures, readTags, recordProblem, sourceHashes } from './lib/records.mjs';
 import { scanEffect } from './lib/scan.mjs';
 import { shapePortable } from './lib/portable.mjs';
+import { typeProblems } from './lib/typecheck.mjs';
 import { parseArgs } from './render.mjs';
 
 /** Source rules, then the definition. No browser; behaviour follows in behaveInWorker. */
@@ -56,6 +57,12 @@ async function checkOffline(id) {
     add({ id: 'definition', ok: false, level: 'fail', detail: error instanceof Error ? error.message : String(error) });
     return { result, def: null };
   }
+  // Its own files under the repository's TypeScript rules. An effect can run and still break the release type check
+  // (a helper that reads a parameter that may be undefined, an option the engine does not have).
+  const typed = await typeProblems(result.files);
+  add(typed === null
+    ? { id: 'types', ok: true, level: 'note', detail: 'not type-checked: no tsconfig.json or TypeScript compiler here' }
+    : { id: 'types', ok: typed.length === 0, level: typed.length === 0 ? 'pass' : 'fail', detail: typed.length === 0 ? `${result.files.join(', ')} type-check` : `${typed.length} type error(s): ${typed.slice(0, 8).join(' | ')}${typed.length > 8 ? ` | and ${typed.length - 8} more` : ''}. docs/AUTHORING.md, "Type errors", gives the fix for each usual cause` });
   // Whether its shapes can be written as WGSL for a WebGPU renderer. A 'note': reported, and it fails nothing yet.
   add(await shapePortable(scan.shapes));
   try {

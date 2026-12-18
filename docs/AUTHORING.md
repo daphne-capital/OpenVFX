@@ -107,6 +107,23 @@ the play: the sheet then follows the play as styled, and the second line says wh
 - Do not change anything under `core/`, `render/`, `hosts/` or `tools/`. If the contract cannot express what you
   need, say so in your report; do not work around it.
 
+### Type errors
+
+The gate type-checks your effect file and its own shape files under the repository's `tsconfig.json` (the `types`
+check). An effect can run and still fail it, and one such file fails the type check of the whole library. The usual
+causes, and the fix for each:
+
+| The error says | Cause | Fix |
+| --- | --- | --- |
+| `'x' is possibly 'undefined'` in a helper function | A helper that takes `fx` reads `fx.p.x`: outside `build` the parameter names are not known | `const { a, b } = fx.p as Record<'a' | 'b', number>;` at the top of the helper, or read `fx.p` in `build` and pass plain numbers |
+| `must have a '[Symbol.iterator]()' method`, or `possibly 'undefined'` after `list[i]` | An entry read by index may be missing | `const [x, y, r] = spots[i] as [number, number, number];` or `list[i]!` when the index is known to exist |
+| `'kind' does not exist in type 'Origin'` | A sprites `from` names its shape with `shape` | `from: { shape: 'point', at: [x, y] }` (also `disc`, `ring`, `arc`, `box`, `line`) |
+| `'gain'`, `'glow'`, `'alpha'`, `'scale'` ... `does not exist in type` | The engine has no such option there, so it was never read | Delete it, or use the option that exists: `volume` for a sound, `opacity` and `size` in a part's style |
+| `not assignable to parameter of type 'SoundName'` | Only the names in `SOUND_NAMES` (`core/types.ts`) make a sound | Pick the closest of those names |
+| `'mote'` (or another themed name) `is not assignable` in a part's style | A part's `sprite` takes a mark shape or a picture, not a themed sprite name | Name a mark shape (`MarkShape` in `core/types.ts`), or leave the part's `sprite` out |
+
+A cast (`as`) and `!` change nothing at run time. Never use `any` or a suppression comment to quiet an error.
+
 ## Timing modes
 
 | Mode | Meaning | Examples |
@@ -719,7 +736,7 @@ fails when the record is missing or out of date: reviewers and CI use that.
 
 | Group | Checks |
 | --- | --- |
-| Source | `source-rules`, `definition` |
+| Source | `source-rules`, `definition`, `types` (its own files type-check: see [Type errors](#type-errors)) |
 | Behaviour | `builds-everywhere` (every theme and element, normal and reduced), `deterministic`, `seek-equals-step`, `in-bounds`, `uses-extent`, `param-reach`, `extent-max-used`, `no-pop-at-end`, `ends-empty`, `hold-ends`, `loop-seamless`, `loop-steps`, `loop-sound-stops`, `params-live`, `seed-varies` |
 | Completeness | `has-sound`, `events-known`, `has-event`, `has-params`, `needs-declared`, `warp-fallback` |
 | Customisable | `parts-named`, `params-enough`, `param-works`, `style-kept`, `tone-kept`, `forces-kept`, `play-equals-game`, `variants-enough`, `variant-valid`, `variant-works`, `restyle-live`, `blend-kept`, `parts-placed`, `pictures-kept`, `clip-kept`, `floor-kept`, `variants-stack`, `vary-holds`, `combo-holds`, `parts-at-ends`, `colours-all-seen`, `recolour-everywhere` (see [Every effect is fully customisable](#every-effect-is-fully-customisable)) |
