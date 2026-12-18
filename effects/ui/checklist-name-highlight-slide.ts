@@ -25,6 +25,8 @@ function selectRow(fx: Builder, calm: boolean) {
   const back = (u: number) => -w + (calm ? 0 : 2 * w * leave(u));
   const mark = (u: number) => smooth((u - 0.025) / 0.12) * (1 - smooth((u - 0.65) / 0.11));
   const lock = calm ? 0.12 : slide;
+  // Each play is ticked by a slightly different hand: the seed moves the tail of the tick and the spacing of the tabs.
+  const flick = fx.rand.range(-0.09, 0.09);
 
   // The expanding plate remains anchored to the checkbox until it slides away.
   fx.ribbon({ alpha, taper: () => 1,
@@ -45,9 +47,10 @@ function selectRow(fx: Builder, calm: boolean) {
   // Short diagonal index marks follow the leading edge and park beside the name.
   const count = Math.round(tabs);
   for (let i = 0; i < count; i++) {
+    const lean = fx.rand.range(-0.05, 0.05);
     fx.ribbon({ alpha, taper: () => 1,
       name: 'tabs', dur, color: 'secondary', glow: 0,
-      path: (s, u) => [edge(u) - h * (0.53 + i * 0.36 - 0.26 * s), (s - 0.5) * h * 1.12],
+      path: (s, u) => [edge(u) - h * (0.53 + i * 0.36 + lean - 0.26 * s), (s - 0.5) * h * 1.12],
       width: u => h * weight * 0.75 * smooth((arrive(u) - 0.55) / 0.4) * mark(u),
     });
   }
@@ -64,7 +67,7 @@ function selectRow(fx: Builder, calm: boolean) {
     });
   }
   const progress = (u: number) => calm ? mark(u) : smooth((u - lock + 0.035) / 0.16);
-  const tick = [[-0.64, 0], [-0.13, -0.5], [1.3, 1.16]] as const;
+  const tick = [[-0.64, 0], [-0.13, -0.5], [1.3 + flick, 1.16 + flick * 0.6]] as const;
   for (const outline of [true, false]) for (let i = 0; i < 2; i++) {
     const a = tick[i]!, b = tick[i + 1]!;
     const drawn = (u: number) => Math.max(0, Math.min(1, i ? (progress(u) - 0.28) / 0.72 : progress(u) / 0.28));
