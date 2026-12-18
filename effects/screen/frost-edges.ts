@@ -28,13 +28,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const sweeps = calm ? 0 : Math.round(fx.p.speed);
   const px = fx.look.theme.pixel;
 
-  // Pick the theme's cold icy roles from its base palette without branching on theme id: neon's cyan and cool violet
-  // live on primary and secondary, while toon and pixel put icy blue on accent. Reading the base theme palette keeps
-  // the painted role set identical across un-recoloured and recoloured plays so multi-colour lists land cleanly on
-  // every painted slot (primary, secondary, core in cool-primary themes; accent, core in warm-primary themes).
+  // Keep the default ice cool even in warm palettes. Recoloured parts need an independent
+  // shadow role so the crystal body, spines and deep corners never share just two colours.
   const roles = fx.look.theme.roles;
   const cool: Role = hexCold(roles.primary) > hexCold(roles.accent) + 0.15 ? 'primary' : 'accent';
   const deep: Role = hexCold(roles.secondary) > 0.1 ? 'secondary' : cool;
+  const tintDeep: Role = fx.recoloured('tint') ? 'secondary' : deep;
+  const crystalDeep: Role = fx.recoloured('crystals') ? 'secondary' : deep;
   const defaultPale: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.accent) && chroma(fx.look.rgb.core) < 0.45 ? 'core' : 'light';
   const tintEdge: Role = fx.recoloured('tint') ? cool : 'light';
   const crystalSpine: Role = fx.recoloured('crystals') ? 'core' : defaultPale;
@@ -45,12 +45,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- 1. Cold edge tint wash around the four corners and borders, centre clear (part: 'tint')
   if (tintStrength > 0.005) {
     fx.post(frostTint, {
-      name: 'tint', loop: false, dur: GROW, color: deep, color2: tintEdge,
+      name: 'tint', loop: false, dur: GROW, color: tintDeep, color2: tintEdge,
       p: { coverage, grow: ramp(0, 1, ease.outCubic), strength: tintStrength, px },
       close: { p: { grow: keys([0, 1], [0.76, 0]) }, alpha: keys([0, 1], [0.78, 0]) },
     });
     fx.post(frostTint, {
-      name: 'tint', at: GROW, color: deep, color2: tintEdge,
+      name: 'tint', at: GROW, color: tintDeep, color2: tintEdge,
       p: { coverage, grow: 1, strength: tintStrength, px },
       close: { p: { grow: keys([0, 1], [0.76, 0]) }, alpha: keys([0, 1], [0.78, 0]) },
     });
@@ -59,19 +59,19 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- 2. Branching feathery ice crystals creeping inward over 1.5 s, holding, then melting back on stop (part: 'crystals')
   // Opening creep inward over 1.5 s.
   fx.post(frostCrystals, {
-    name: 'crystals', loop: false, dur: GROW, color: cool, color2: crystalSpine, color3: deep,
+    name: 'crystals', loop: false, dur: GROW, color: cool, color2: crystalSpine, color3: crystalDeep,
     p: { coverage, grow: ramp(0, 1, ease.outCubic), detail: feathers, melt: 0, px },
     close: { alpha: keys([0, 1], [0.22, 0]) },
   });
   // Standing frosted frame at full coverage; hands off seamlessly to the melt layer on stop.
   fx.post(frostCrystals, {
-    name: 'crystals', at: GROW, color: cool, color2: crystalSpine, color3: deep,
+    name: 'crystals', at: GROW, color: cool, color2: crystalSpine, color3: crystalDeep,
     p: { coverage, grow: 1, detail: feathers, melt: 0, px },
     close: { alpha: keys([0, 1], [0.16, 0]) },
   });
   // Melting retreat back into the four corners on stop, using the same PLAY-seeded crystal geometry.
   fx.post(frostCrystals, {
-    name: 'crystals', when: 'stop', dur: RELEASE, color: cool, color2: crystalSpine, color3: deep,
+    name: 'crystals', when: 'stop', dur: RELEASE, color: cool, color2: crystalSpine, color3: crystalDeep,
     alpha: keys([0, 0], [0.14, 1], [0.76, 0.85], [0.9, 0]),
     p: {
       coverage,
@@ -131,6 +131,8 @@ export default defineEffect({
   id: 'screen.frost-edges',
   title: 'Frozen screen',
   category: 'screen',
+  kind: 'creep',
+  objects: [],
   use: 'The player is freezing or chilled: feathery ice crystals creep in from the four screen corners over 1.5 s, glint while held and melt back with drips when stopped.',
   find: {
     en: ['frozen screen', 'frost edges', 'ice vignette', 'freezing overlay', 'cold screen', 'frost border', 'chilled', 'ice crystals'],
