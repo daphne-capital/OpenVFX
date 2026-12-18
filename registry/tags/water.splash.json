@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.splash",
   "src": {
-    "effects/water/splash.ts": "3617e41c6e44ebc08d93d3188204532f103bb0ecda87fe2e260fca2ef055b45e"
+    "effects/water/splash.ts": "88e263008b41a8e6c9dcfcf6843bbef6a3a791abbc45c75de60d3fb1677c68fa"
   },
   "kind": "spray",
   "kind2": "rings",
@@ -128,6 +128,17 @@
           "brown bog plop",
           "heavy dirt splatter",
           "thick earthy mud hit"
+        ]
+      },
+      "riverFlick": {
+        "e": [
+          "water droplets flicking into river",
+          "river spray landing rings",
+          "flick water into stream"
+        ],
+        "c": [
+          "small droplets hitting water",
+          "scattered river ripples"
         ]
       }
     },

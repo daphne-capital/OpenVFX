@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/weather/ash-gust.ts": "8979d7c14242beebb2bd92f9d326938fd46f8cf2d3ae0aea78742fcf7dbac7d9"
+    "effects/weather/ash-gust.ts": "c166537b1c84b002fcb58f569462402e31155a12894291e9bce5caf777d9b140"
   },
-  "core": "6c72e12c",
+  "core": "e7e13f670",
   "warned": [],
   "numbers": {
     "particles": 79,
@@ -34,13 +34,15 @@
       "kiln",
       "street",
       "eddy",
-      "leafCurl"
+      "leafCurl",
+      "foilBreeze"
     ],
     "variantReach": {
       "kiln": 2.195,
       "street": 2.03,
       "eddy": 2.01,
-      "leafCurl": 1.606
+      "leafCurl": 1.606,
+      "foilBreeze": 1.84
     },
     "closest": {
       "id": "wind.gust",

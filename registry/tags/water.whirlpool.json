@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.whirlpool",
   "src": {
-    "effects/water/whirlpool.ts": "3b84f2fb6dfca20ef070ef07c9c82c8323a06dd4571b4f951cf35258c7cff5bc"
+    "effects/water/whirlpool.ts": "7a141d34b0fcd50971ccd2a63b1d3ffc1854fcca6d3574e584e534fb0ce5d27e"
   },
   "kind": "vortex",
   "kind2": null,
@@ -128,6 +128,17 @@
           "fine gentle streaks",
           "no choppy wave rim",
           "calm dark current"
+        ]
+      },
+      "foamRing": {
+        "e": [
+          "water foam circle fading inward",
+          "shrinking sea foam ring",
+          "inward swirling froth"
+        ],
+        "c": [
+          "foam circle",
+          "water ring"
         ]
       }
     },

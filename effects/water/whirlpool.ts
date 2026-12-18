@@ -193,6 +193,8 @@ export default defineEffect({
   id: 'water.whirlpool',
   title: 'Whirlpool',
   category: 'water',
+  kind: 'vortex',
+  objects: ['basin'],
   use: 'A spinning water vortex pulls debris inward on a liquid surface; place on the water floor and stop when it subsides.',
   find: {
     en: ['whirlpool', 'maelstrom', 'water vortex', 'eddy', 'drain', 'swirling water', 'water hazard', 'ocean vortex'],
@@ -241,6 +243,15 @@ export default defineEffect({
       about: 'A molten magma vortex: glowing crimson-orange drain with tight incandescent streaks and sparks of molten spray.',
       colors: ['#ff5714', '#4d0a00', '#ffd23f'],
       params: { radius: 1.65, arms: 4, twist: 8.5, eye: 0.32, foam: 1.35, chop: 1.3, spray: 22 },
+    },
+    foamRing: {
+      about: 'A pale ring of sea foam sheds flecks toward the center and fades inward when stopped.',
+      colors: ['#b0edf3', '#73c7d8', '#edffff'],
+      parts: { basin: { off: true }, light: { off: true }, debris: { size: 0.72 } },
+      speed: 0.8,
+      glow: 0.25,
+      density: 2,
+      params: { spin: 1, arms: 7, foam: 0, chop: 1.25, debris: 36, spray: 0 },
     },
     calm: {
       about: 'A quiet sinkhole drain: smooth deep indigo current with fine streaks and no choppy outer wave rim.',

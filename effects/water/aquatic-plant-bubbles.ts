@@ -711,6 +711,20 @@ export default defineEffect({
         },
       },
     },
+    kelpShadows: {
+      about: 'Dark kelp silhouettes sway slowly in the underwater current.',
+      colors: ['#153e49', '#10323f', '#20505a', '#20505a'],
+      speed: 0.52,
+      glow: 0,
+      params: { fronds: 7, height: 2.7, bladeWidth: 0.25, sway: 1.35, bubbleRate: 5, bubbleSize: 0.6, riseReach: 0.9 },
+      parts: {
+        seabed: { off: true },
+        pearls: { off: true },
+        fizz: { off: true },
+        pops: { off: true },
+        light: { off: true },
+      },
+    },
     seaweedWake: {
       about: 'Swaying brown seaweed fronds streaming horizontally through a frothy trail of churning wake bubbles.',
       colors: ['#7d5228', '#361f0d', '#d8f4f8', '#ffffff'],

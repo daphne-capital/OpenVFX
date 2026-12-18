@@ -342,6 +342,27 @@ export default defineEffect({
         surfaceSheen: { colors: ['#f4ffff', '#88dfff', '#bafaff'], stretch: [1, 0.7] },
       },
     },
+    whiteSaltRim: {
+      about: 'A narrow brine channel runs between cracked rims of white salt.',
+      colors: ['#536767', '#263c40', '#ffffff'],
+      speed: 0.7,
+      glow: 0,
+      params: {
+        wetEdgeSpeed: 0.5,
+        crustGloss: 0.18,
+        edgeDarkening: 0.1,
+        crackScale: 8.5,
+        frontWave: 0.12,
+        channelCount: 1,
+        leachSpray: 0,
+      },
+      parts: {
+        saltCrust: { colors: ['#ffffff', '#cdc8b8', '#f7f5ed'], stretch: [1.12, 0.24] },
+        wetFront: { stretch: [1.04, 0.13] },
+        flushChannels: { colors: ['#234347', '#0f292d', '#305357'], stretch: [1.06, 0.21], size: 2.8 },
+        surfaceSheen: { stretch: [1, 0.18], size: 0.65 },
+      },
+    },
     moonlitCartTrail: {
       about: 'Twin wheel ruts cutting across a pale moonlit cracked salt flat with kicked-up salt dust and faint crystal glints.',
       colors: ['#9ec0ec', '#1b2944', '#e8f2ff'],

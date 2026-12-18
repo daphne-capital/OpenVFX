@@ -173,6 +173,18 @@ export default defineEffect({
         cinders: { sprite: 'diamond', size: 1.25, offset: [0.22, 0.08] },
       },
     },
+    foilBreeze: {
+      about: 'A light breeze lifts tumbling foil flakes that flash pink and turquoise.',
+      colors: ['#13faff', '#ffe247', '#ff2987', '#fffbe0'],
+      speed: 0.72, glow: 0.08, gravity: 0.42,
+      params: { reach: 1.76, curl: 0.81, lift: 4.55, ash: 1.17, thickness: 0.62 },
+      parts: {
+        soot: { off: true },
+        items: { off: true },
+        gust: { colors: ['#94dcf7', '#779ae5', '#aecdfa', '#ffffff'], size: 0.5 },
+        cinders: { sprite: 'square', size: 2 },
+      },
+    },
   },
   build(fx) { gust(fx, false); },
   reduced(fx) { gust(fx, true); },

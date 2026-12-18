@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/test-strip-colour-match.ts": "4e83a26ed975b96aea47750fbaab127c68221d6f2e812d09f1a8a473b438ddb7",
+    "effects/water/test-strip-colour-match.ts": "8434ea6142cbb9a183ffa3873b1f3d65c0467bec0f49b84a8c6a874059dac9e6",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
     "shapes/water-test-strip-colour-match.ts": "e06815ff4bda3ba1b397a412bf2f2fc704ae4413b8f32e2141848b837dea27db"
   },
-  "core": "6c72e12c",
+  "core": "e7e13f670",
   "warned": [],
   "numbers": {
     "particles": 21,
@@ -44,6 +44,7 @@
       "quickDip",
       "stillRing",
       "floatingColorRings",
+      "shiftingRipples",
       "spreadingColorDisc"
     ],
     "variantReach": {
@@ -53,6 +54,7 @@
       "quickDip": 1.038,
       "stillRing": 2.238,
       "floatingColorRings": 2.298,
+      "shiftingRipples": 2.48,
       "spreadingColorDisc": 2.98
     },
     "closest": {

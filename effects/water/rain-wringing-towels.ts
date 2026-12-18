@@ -373,6 +373,21 @@ export default defineEffect({
         light: { off: true },
       },
     },
+    fadingWetSheen: {
+      about: 'A silver sheen along the hem of damp indigo fabric fades as the cloth draws in on release.',
+      colors: ['#49648c', '#1c2948', '#96c9df', '#f3fcff'],
+      speed: 0.42,
+      glow: 0.55,
+      params: { towelSpan: 2.55, sagDepth: 0.28, waterWeight: 0.56, sheenLevel: 0.94, sway: 0.05, drops: 0, mist: 5 },
+      parts: {
+        clothesline: { off: true },
+        valleyPool: { off: true },
+        rainDrops: { off: true },
+        towelSheet: { colors: ['#455782', '#243151', '#627aa0'] },
+        wetSheen: { size: 1.65 },
+        dampMist: { colors: ['#547098', '#324666'], size: 0.55 },
+      },
+    },
     frostSheet: {
       about: 'A compact winter sleet-towel gleaming with icy cyan-white sheen and brisk heavy drops over a small puddle with no mist.',
       colors: ['#b5e8ff', '#2a466e', '#75d8ff', '#ffffff'],

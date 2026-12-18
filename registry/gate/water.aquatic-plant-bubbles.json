@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/aquatic-plant-bubbles.ts": "d030093b57cb023d1ff420179349f3df5937817549f39b4982c0939b505101bc",
+    "effects/water/aquatic-plant-bubbles.ts": "054fc3f8136f48074ca342e57609dbd84d8160a8f26d6c8fa6c9763958ae8c68",
     "shapes/aquatic-plant-bubbles.ts": "a39af027765f9e0d65ee8a88148d391af8ea4515e2c94cf0fba3771082c7e36d"
   },
   "core": "e7e13f670",
@@ -46,6 +46,7 @@
       "silverStream",
       "sparklingWine",
       "streamChimes",
+      "kelpShadows",
       "seaweedWake"
     ],
     "variantReach": {
@@ -57,6 +58,7 @@
       "silverStream": 1.69,
       "sparklingWine": 1.638,
       "streamChimes": 2.225,
+      "kelpShadows": 2.025,
       "seaweedWake": 2.285
     },
     "closest": {

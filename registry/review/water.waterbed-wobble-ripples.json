@@ -1,15 +1,15 @@
 {
   "id": "water.waterbed-wobble-ripples",
-  "author": "neon",
+  "author": "astra-build-4807",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/water/waterbed-wobble-ripples.ts": "fd9f95cd7b8abff1387aaf4273817cfd425776e9020efc45896dfe6ffe915b9d",
+    "effects/water/waterbed-wobble-ripples.ts": "abb0195dce1f04850fbbe5e66f68b2f2d69def336e966fb36515516ae9d16ad8",
     "shapes/water-waterbed-wobble-ripples.ts": "001bd970553e7eaee40208cb821abdd7a1f18d3dfb6eab00b5dde74141237b50"
   },
-  "sheet": "f492b9371d186c14469dca319edb4d0f1c0c388578a9d6dc2cd0bb40712530e1",
-  "at": "2026-12-15T15:08:44.377Z",
+  "sheet": "a33385ec71dbcced1fb7f3ba67bf5145abd0892f6b7ddd7211f81e5dbea8d9fd",
+  "at": "2026-12-18T14:30:43.857Z",
   "history": []
 }

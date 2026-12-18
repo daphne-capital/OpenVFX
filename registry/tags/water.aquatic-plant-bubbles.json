@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.aquatic-plant-bubbles",
   "src": {
-    "effects/water/aquatic-plant-bubbles.ts": "d030093b57cb023d1ff420179349f3df5937817549f39b4982c0939b505101bc"
+    "effects/water/aquatic-plant-bubbles.ts": "054fc3f8136f48074ca342e57609dbd84d8160a8f26d6c8fa6c9763958ae8c68"
   },
   "kind": "bubbles",
   "kind2": null,
@@ -183,6 +183,17 @@
         "c": [
           "wine effervescence",
           "champagne bubble trails"
+        ]
+      },
+      "kelpShadows": {
+        "e": [
+          "swaying underwater kelp shadows",
+          "seaweed silhouettes",
+          "dark swaying kelp"
+        ],
+        "c": [
+          "underwater plant shadows",
+          "kelp forest"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.water-jet",
   "src": {
-    "effects/water/water-jet.ts": "a00c2c71a97ce68bda83f86ddbfe08140c80e7a4022507769cedfa3d1383db56"
+    "effects/water/water-jet.ts": "3faefce1fe7ead8cc8eed84809dfee2fcdae98da2578d778db68289d0ecb2585"
   },
   "kind": "liquid",
   "kind2": "spray",
@@ -126,6 +126,17 @@
           "glowing orange liquid blast",
           "steep volcanic lava flow",
           "thick fiery sludge stream"
+        ]
+      },
+      "flameClash": {
+        "e": [
+          "water cannon hits flame spray",
+          "firehose against flames",
+          "water jet strikes fire"
+        ],
+        "c": [
+          "firefighting",
+          "water versus fire"
         ]
       }
     },

@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/rain-wringing-towels.ts": "e8633751e8f26e10a06d9d7ebc637fb96778243fc63ddbb026ec221660f8f98b",
+    "effects/water/rain-wringing-towels.ts": "196fe510e8910b3918aa12324f4e92e83e2ea7435787d7f4775ba96a66010e44",
     "shapes/water-rain-wringing-towels.ts": "090a7af3b14fafbeb023b93ddab1865fa6c40ea4e7313036f9535f9ca5762388"
   },
   "core": "e7e13f670",
@@ -41,6 +41,7 @@
       "sunlitLinen",
       "mistVeil",
       "paleSkyLine",
+      "fadingWetSheen",
       "frostSheet"
     ],
     "variantReach": {
@@ -48,6 +49,7 @@
       "sunlitLinen": 2.142,
       "mistVeil": 2.629,
       "paleSkyLine": 1.656,
+      "fadingWetSheen": 2.483,
       "frostSheet": 1.604
     },
     "closest": {

@@ -357,6 +357,8 @@ export default defineEffect({
   id: 'water.water-column-figure-rise',
   title: 'Water Column Figure Rise',
   category: 'water',
+  kind: 'creep',
+  objects: ['shingleBed', 'wetFootprints'],
   use: 'Unseen wet footprints press across northern shingle, gleam in low sun and lift a brief water-column spire before the tide drains them flat.',
   find: {
     en: [
@@ -445,6 +447,18 @@ export default defineEffect({
       about: 'A hurried five-step sprint across a wide stormy beach with heavy splash crowns and rushing emerald tide foam.',
       colors: ['#2ee6b8', '#103b3a', '#c9fff0'],
       params: { steps: 5, stride: 3.0, columnHeight: 1.9, spray: 52, foam: 38 },
+    },
+    drainingDimple: {
+      about: 'Two deep prints dimple the shallows, catch a pale rim of light and drain flat in turn.',
+      colors: ['#044461', '#021329', '#d5fcff'],
+      glow: 0.52,
+      params: { steps: 2, stride: 1.5, printDepth: 1.75, wetSheen: 0.8, fadeSpeed: 1.05, spray: 0, foam: 4 },
+      parts: {
+        columnRise: { off: true },
+        wetFootprints: { size: 1.55 },
+        waterRipples: { size: 1.45 },
+        shingleBed: { colors: ['#41a6ae', '#225a76', '#5cbecb'], size: 1.2 },
+      },
     },
     quietEbb: {
       about: 'A subtle two-step ghost imprint on a calm flat tideline: shallow prints, low mist and no splash droplets.',

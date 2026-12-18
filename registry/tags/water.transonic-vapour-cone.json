@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.transonic-vapour-cone",
   "src": {
-    "effects/water/transonic-vapour-cone.ts": "6c9b3bbab776d4b6b66830d89c34cab34f83a0b77f5117ff421eb904eebbb832"
+    "effects/water/transonic-vapour-cone.ts": "f7e11d7f44c051d7126e61e03c855a676109e1e70bad9f852dec4bd25c29e4e3"
   },
   "kind": "reflect",
   "kind2": null,
@@ -159,6 +159,17 @@
           "red storm ring on water",
           "crimson marsh water reflection",
           "glowing red pool reflection"
+        ]
+      },
+      "pavingStonePuddle": {
+        "e": [
+          "shallow puddle shimmering over stones",
+          "ripples over paving stones",
+          "rainwater on hexagonal pavers"
+        ],
+        "c": [
+          "wet stone pavement",
+          "shimmering puddle"
         ]
       }
     },

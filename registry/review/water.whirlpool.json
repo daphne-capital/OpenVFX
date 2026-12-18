@@ -1,15 +1,15 @@
 {
   "id": "water.whirlpool",
-  "author": "neon",
+  "author": "astra-build-4808",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/water/whirlpool.ts": "3b84f2fb6dfca20ef070ef07c9c82c8323a06dd4571b4f951cf35258c7cff5bc",
+    "effects/water/whirlpool.ts": "7a141d34b0fcd50971ccd2a63b1d3ffc1854fcca6d3574e584e534fb0ce5d27e",
     "shapes/whirlpool.ts": "9adf42fce5444d3f4b410af169564c715e4961a41550b56d678e7869b6b2b917"
   },
-  "sheet": "7ef59cb78cf9c522d0caffce68b0b3c46dec6be0762867305ef6c2fb4dde17a3",
-  "at": "2026-12-14T21:44:26.513Z",
+  "sheet": "3c90f2037dd2c564a8e9556691d67cfc9c591459ca1a12e55032ff25f0b0ad06",
+  "at": "2026-12-18T14:31:44.891Z",
   "history": []
 }

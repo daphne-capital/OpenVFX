@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/rain-coaxing-whistles.ts": "2037c4dc94a4359f1a2822ac5ed84af47df448e09163d0949f5bb617cdc8ab91",
+    "effects/water/rain-coaxing-whistles.ts": "fe80e04badfb30308c97c9d78ff845e2ae052beb943f48d67b6fe4fee0260e5f",
     "shapes/water-rain-coaxing-whistles.ts": "39e403c997b43a1661cad846cd901b554a88e5e3e5df354dd005fe3a315c2835"
   },
-  "core": "36b9d10d9",
+  "core": "e7e13f670",
   "warned": [],
   "numbers": {
     "particles": 36,
@@ -42,6 +42,7 @@
       "quietWheel",
       "fairgroundFlute",
       "risingAirRings",
+      "singingSilk",
       "risingClayDust"
     ],
     "variantReach": {
@@ -51,6 +52,7 @@
       "quietWheel": 2.037,
       "fairgroundFlute": 2.547,
       "risingAirRings": 2.025,
+      "singingSilk": 2.087,
       "risingClayDust": 1.124
     },
     "closest": {

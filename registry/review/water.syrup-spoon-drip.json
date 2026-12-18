@@ -1,17 +1,17 @@
 {
   "id": "water.syrup-spoon-drip",
-  "author": "neon",
+  "author": "astra-build-4731",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/water/syrup-spoon-drip.ts": "5c7a1c2cb574bd6ed242ff459941c58ad152950a0febecb542b3a89cf4c30fc1",
+    "effects/water/syrup-spoon-drip.ts": "5cecb565d398c1f0f14e67dd0bec900b5cf4f4723f206477dee95fe8b7cbba37",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
     "shapes/water-syrup-spoon-drip.ts": "18b0f0d84ef8b36f49cfd84ce4c3112929332b8654a4b62bbe20ddbdf944a9d1"
   },
   "sheet": "f21a64123b64d8824a104cd80bdf5cd1dfcc04896d92410b819692c0b821c24e",
-  "at": "2026-12-15T18:58:10.333Z",
+  "at": "2026-12-18T14:06:03.551Z",
   "history": []
 }

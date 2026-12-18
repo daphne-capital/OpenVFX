@@ -229,6 +229,14 @@ export default defineEffect({
       params: { area: 0.19, rate: 3, ringSize: 1.8, ringLife: 1.4, thickness: 1.24, echoes: 0.95, highlight: 2, glints: 0 },
       parts: { light: { off: true } },
     },
+    luminousCrossings: {
+      about: 'Wide turquoise rings brighten where their expanding crests overlap.',
+      colors: ['#23badb', '#3558ae', '#bcfff4'],
+      glow: 1.65,
+      speed: 0.85,
+      volume: 0,
+      params: { area: 1.02, rate: 4, ringSize: 1.7, ringLife: 1.8, thickness: 1.65, echoes: 0, highlight: 0.6, glints: 0 },
+    },
     stillPond: {
       about: 'Quiet, sparse, wide delicate rings on calm water with no surface glints.',
       speed: 0.75,

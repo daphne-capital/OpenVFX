@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.gully-streams",
   "src": {
-    "effects/water/gully-streams.ts": "01bdc4ecd4591b84be3374a497e6f68003196075740ce587885c18dd742f26ef"
+    "effects/water/gully-streams.ts": "b1354ccc81b75b97d33f19590a7d1ec6b0222ef917b2a99370e5a2d02637f7e6"
   },
   "kind": "liquid",
   "kind2": "branch",
@@ -129,6 +129,17 @@
         "c": [
           "leaking levee",
           "earthen dam seepage"
+        ]
+      },
+      "splitSlopeBeads": {
+        "e": [
+          "particles splitting down two slopes",
+          "beads fork downhill",
+          "particles divide around ridge"
+        ],
+        "c": [
+          "glowing beads",
+          "forked particle stream"
         ]
       }
     },

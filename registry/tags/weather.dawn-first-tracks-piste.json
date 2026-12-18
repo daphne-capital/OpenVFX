@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.dawn-first-tracks-piste",
   "src": {
-    "effects/weather/dawn-first-tracks-piste.ts": "e26f4fd516203aae77bff6bee0551a7731e79b9876221c1fc8f71ec6056acb97"
+    "effects/weather/dawn-first-tracks-piste.ts": "54eb41aaec2e6160dd9f58c31d35ec1a7c7b19ff8afa1f6ef474779b591c1bf3"
   },
   "kind": "sky",
   "kind2": "wash",
@@ -146,6 +146,17 @@
         ],
         "c": [
           "violet evening snow"
+        ]
+      },
+      "rockySunrise": {
+        "e": [
+          "orange sunrise on rocky slope",
+          "sunrise over jagged peaks",
+          "sunlit rock faces"
+        ],
+        "c": [
+          "mountain dawn",
+          "rocky ridge"
         ]
       }
     },

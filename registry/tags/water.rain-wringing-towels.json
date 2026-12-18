@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.rain-wringing-towels",
   "src": {
-    "effects/water/rain-wringing-towels.ts": "e8633751e8f26e10a06d9d7ebc637fb96778243fc63ddbb026ec221660f8f98b"
+    "effects/water/rain-wringing-towels.ts": "196fe510e8910b3918aa12324f4e92e83e2ea7435787d7f4775ba96a66010e44"
   },
   "kind": "drops",
   "kind2": null,
@@ -132,6 +132,17 @@
         "c": [
           "blue linen sheet",
           "clothes pegs"
+        ]
+      },
+      "fadingWetSheen": {
+        "e": [
+          "wet fabric sheen fading",
+          "damp cloth losing its shine",
+          "wet hem glint fading"
+        ],
+        "c": [
+          "damp indigo fabric",
+          "silver sheen on cloth"
         ]
       }
     },

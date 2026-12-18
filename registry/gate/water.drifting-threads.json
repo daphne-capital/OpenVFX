@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/drifting-threads.ts": "80e26b5ef8f72374a70e11faefc9a61b1a3b43dc33221db38c163201e8b25eef"
+    "effects/water/drifting-threads.ts": "4ed800ebae6f78bdc6e9c61f4aaa542df1c2d8ae784cc3485517fb9f8ee5f493"
   },
   "core": "e7e13f670",
   "warned": [],
@@ -36,6 +36,7 @@
       "thrashingWorms",
       "twistingFibers",
       "greenVeil",
+      "floatingCloth",
       "planktonGlow"
     ],
     "variantReach": {
@@ -47,6 +48,7 @@
       "thrashingWorms": 1.475,
       "twistingFibers": 2.771,
       "greenVeil": 2.758,
+      "floatingCloth": 2.459,
       "planktonGlow": 2.309
     },
     "closest": {

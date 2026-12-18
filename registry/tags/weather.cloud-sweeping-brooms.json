@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.cloud-sweeping-brooms",
   "src": {
-    "effects/weather/cloud-sweeping-brooms.ts": "f778aa576997729cda081ad18b81e04634df69cdce6b562f57d0c061e59d976d"
+    "effects/weather/cloud-sweeping-brooms.ts": "531776b25ed1731c3834c21166fa4813d7c93a81ad5f713c8af5639f92a61dc6"
   },
   "kind": "fog",
   "kind2": null,
@@ -128,6 +128,17 @@
           "indigo night sky clearing",
           "moonlit mist combing",
           "bright night reveal"
+        ]
+      },
+      "frayedStraw": {
+        "e": [
+          "frayed broom straw splitting pale",
+          "worn broom shedding straw",
+          "splayed pale broom bristles"
+        ],
+        "c": [
+          "split straw tips",
+          "loose straw splinters"
         ]
       }
     },

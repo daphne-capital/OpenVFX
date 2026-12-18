@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.rally-river-ford-splash",
   "src": {
-    "effects/water/rally-river-ford-splash.ts": "efd7a62c915ae7cb7f9e3902e471a958d0b52b232613ba6a83bf207dea3bb2b8"
+    "effects/water/rally-river-ford-splash.ts": "13df99b34cb03efd52fb3388d76049f4ac45963fa161f7fa6fdff45e8028a1ce"
   },
   "kind": "spray",
   "kind2": "rings",
@@ -127,6 +127,18 @@
           "wingtip wake",
           "low flying water spray",
           "wing splash"
+        ]
+      },
+      "muddyFan": {
+        "e": [
+          "muddy water splash fan",
+          "muddy puddle spray",
+          "brown water splatter",
+          "fan of muddy droplets"
+        ],
+        "c": [
+          "tire splashing through mud",
+          "dirty water spray"
         ]
       }
     },

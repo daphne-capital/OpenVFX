@@ -307,6 +307,16 @@ export default defineEffect({
         vapourMotes: { off: true },
       },
     },
+    pavingStonePuddle: {
+      about: 'Pale blue ripples shimmer across a shallow puddle over hexagonal paving stones.',
+      colors: ['#63848d', '#29282a', '#82cbd5', '#c5e4e8'],
+      params: { sheetRadius: 1.5, crustDetail: 1.8, rippleCount: 4, waveSpeed: 1, sheenStrength: 0.78, vapourMotes: 0 },
+      parts: {
+        courseLine: { off: true },
+        saltRim: { colors: ['#736c60', '#aaaba4', '#3b3835'] },
+        shallowRipples: { colors: ['#efffff', '#9ed6e4', '#a2dedb'], blend: 'add' },
+      },
+    },
     redSkyCircle: {
       about: 'A glowing crimson sky ring reflected across dark calm water with scarlet ripples and no course line or vapour.',
       colors: ['#ff3030', '#3a060b', '#ff5238', '#ff9e8a'],

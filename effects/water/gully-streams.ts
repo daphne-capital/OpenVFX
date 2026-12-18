@@ -464,6 +464,21 @@ export default defineEffect({
         spray: { off: true },
       },
     },
+    splitSlopeBeads: {
+      about: 'Bright beads fall in a single line and split down opposite sides of a ridge.',
+      colors: ['#ffc34f', '#604435', '#ffe9a4'],
+      glow: 0.28,
+      scale: 1.3,
+      speed: 1.35,
+      params: { reach: 1.35, spread: 1.2, branches: 2, streamWidth: 0.38, bankWidth: 0.22, meander: 0.08, flowSpeed: 1 },
+      parts: {
+        gullies: { colors: ['#865433', '#493742', '#735042'], size: 0.82 },
+        streams: { off: true },
+        current: { colors: ['#fff5b8', '#ffd657', '#ffa633'], size: 1.95 },
+        foam: { off: true },
+        spray: { off: true },
+      },
+    },
     springRills: {
       about: 'Delicate clear hillside rills: narrow sparkling trickles splitting through crisp shallow gullies.',
       colors: ['#7be7ff', '#287a9e', '#dffbff'],

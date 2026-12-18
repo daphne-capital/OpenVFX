@@ -223,13 +223,18 @@
         "e": [
           "shining water threads down tiles",
           "glistening rainwater threads down tiles",
-          "bright rain runnels down roof"
+          "bright rain runnels down roof",
+          "glowing drops dripping on tiles",
+          "luminous roof tile drips",
+          "shining droplets on tiles"
         ],
         "c": [
           "shimmering water streaks down tiles",
           "slanted rooftop rain water threads",
           "thin rain trickles on tiles",
-          "shining rain rivulets down roof"
+          "shining rain rivulets down roof",
+          "glowing water trails",
+          "dripping rain on roof tiles"
         ]
       }
     },

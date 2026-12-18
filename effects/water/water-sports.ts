@@ -14,6 +14,7 @@ export default defineEffect({
   id: 'water.water-sports',
   title: 'Surf barrel',
   category: 'water',
+  objects: ['rider', 'wave'],
   use: 'A rider is tucked inside a breaking wave: a glassy tube with sun through its thin lip. Play it behind the rider while the barrel lasts and stop it when the wave closes out.',
   find: {
     en: ['surf barrel', 'wave tunnel', 'tube ride', 'surfing', 'breaking wave', 'pipeline', 'curling wave', 'water tunnel', 'green room'],
@@ -65,6 +66,16 @@ export default defineEffect({
     slow: {
       about: 'Slow motion: the swell and the ripples drag and the wave takes its time to curl.',
       speed: 0.55, params: { breath: 2, flow: 1 },
+    },
+    mistySurf: {
+      about: 'A low blue-green swell rolls slowly under a veil of drifting sea mist.',
+      colors: ['#50b6be', '#25738b', '#d4f1f0', '#f2fbff'],
+      speed: 0.72,
+      params: { tubeWidth: 1.35, lipHeight: 1.08, wall: 0.48, sun: 0.78, spray: 5, mist: 12, flow: 1, breath: 0.55 },
+      parts: {
+        rider: { off: true }, rays: { off: true }, glints: { off: true },
+        mist: { size: 2.5, colors: ['#e3f8ff', '#bce6ed'] }, spray: { size: 0.65 },
+      },
     },
   },
   build(fx) {

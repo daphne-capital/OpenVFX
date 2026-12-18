@@ -245,6 +245,18 @@ export default defineEffect({
     },
   },
   variants: {
+    rockySunrise: {
+      about: 'An orange sun rises behind jagged peaks as light spills down the rocky slope.',
+      colors: ['#94543b', '#352738', '#ff8428'],
+      speed: 0.8,
+      glow: 0.55,
+      params: { peakCount: 3, ridgeHeight: 1.3, warmthShift: 0.5, blushSpread: 0.32, spindrift: 6, sparkles: 0 },
+      parts: {
+        tracks: { off: true },
+        sunCrest: { colors: ['#ff5510', '#ffa039', '#ff9b32'], size: 1.25, offset: [0, 0.06] },
+        spindrift: { colors: ['#b46b42', '#8e553c', '#d78a4d'], size: 0.65 },
+      },
+    },
     sunFlicker: {
       about: 'Golden sunlight flickers across an untracked snowy slope beneath a row of peaks.',
       colors: ['#c3e9ff', '#4272af', '#ffce59'],

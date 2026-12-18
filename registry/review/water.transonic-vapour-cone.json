@@ -1,15 +1,15 @@
 {
   "id": "water.transonic-vapour-cone",
-  "author": "build-d-149",
+  "author": "astra-build-4737",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/water/transonic-vapour-cone.ts": "6c9b3bbab776d4b6b66830d89c34cab34f83a0b77f5117ff421eb904eebbb832",
+    "effects/water/transonic-vapour-cone.ts": "f7e11d7f44c051d7126e61e03c855a676109e1e70bad9f852dec4bd25c29e4e3",
     "shapes/water-transonic-vapour-cone.ts": "7b74d9b5af18ce25b1d37ef5b393ade66bba943c430c366e8002c952aaa74a77"
   },
   "sheet": "cdb736f6281dadacc561832396790da617dbaef725d11a48812a7169f69117bf",
-  "at": "2026-12-18T08:00:38.394Z",
+  "at": "2026-12-18T14:08:40.811Z",
   "history": []
 }

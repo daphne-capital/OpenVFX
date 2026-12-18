@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/salt-leaching-flush-channels.ts": "0ff8038da1c904a70c59c0d9a24ae08d94d13ffc4e709f16c36aacdc2a143286",
+    "effects/water/salt-leaching-flush-channels.ts": "126be9845bf2a90bd4cdcce9d5a83560ede6e13aa8a4ec33c5637cdc2d3877c0",
     "shapes/water-salt-leaching-flush-channels.ts": "9182ec9fcf10f9e06963bb77e0533dc1f7473f6b172ed3534e3e52fc92a5314f"
   },
   "core": "e7e13f670",
@@ -40,6 +40,7 @@
       "brineMineral",
       "muddyRunoff",
       "waterRampSheen",
+      "whiteSaltRim",
       "moonlitCartTrail"
     ],
     "variantReach": {
@@ -48,6 +49,7 @@
       "brineMineral": 2.95,
       "muddyRunoff": 2.36,
       "waterRampSheen": 2.959,
+      "whiteSaltRim": 2.643,
       "moonlitCartTrail": 2.773
     },
     "closest": {

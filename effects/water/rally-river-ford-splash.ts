@@ -296,6 +296,16 @@ export default defineEffect({
       params: { bowHeight: 1.65, entrySpeed: 1.5, lipThickness: 1.55, drops: 42, foam: 28 },
       volume: 1.2,
     },
+    muddyFan: {
+      about: 'A low sheet of muddy water breaks into a wide fan of heavy brown droplets.',
+      colors: ['#945f3c', '#4b3023', '#c99a69'],
+      glow: 0,
+      params: {
+        bowHeight: 0.72, entrySpeed: 1.2, lipThickness: 1.3, crestCurl: 1.45,
+        wingSpan: 1.52, drops: 50, foam: 34, rippleRadius: 0.95,
+      },
+      parts: { light: { off: true }, drops: { size: 2.1 }, foam: { size: 1.65 } },
+    },
     gentleRoll: {
       about: 'A slow cautious river entry: low smooth water lip, quiet compact ripples, few drops and no foam mist.',
       speed: 0.78,

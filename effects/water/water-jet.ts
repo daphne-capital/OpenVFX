@@ -597,6 +597,8 @@ export default defineEffect({
   id: 'water.water-jet',
   title: 'Water jet',
   category: 'water',
+  kind: 'liquid',
+  objects: ['nozzle'],
   use: 'A pressurized stream of water from a hose, cannon or spell: place at the nozzle, aim live with handle.aim(), and call stop() to cut the flow off and watch the last length fall.',
   find: {
     en: ['water jet', 'hose', 'water cannon', 'hydro pump', 'water stream', 'spray', 'water hose', 'firehose', 'water beam'],
@@ -642,6 +644,17 @@ export default defineEffect({
       colors: ['#38e4ff', '#1646ff', '#ffffff'],
       params: { speed: 8.4, thickness: 0.48, gravity: 7.4, angle: 0.14, drops: 1.6, splash: 1.8 },
       speed: 1.25,
+    },
+    flameClash: {
+      about: 'A thick blue water cannon strikes a fan of orange flame spray and kicks up white mist.',
+      colors: ['#21bcff', '#1265db', '#c8faff'],
+      params: { speed: 6.8, thickness: 0.52, gravity: 8.8, angle: -0.06, drops: 0.32, splash: 2, ripples: 0, mist: 1.1 },
+      parts: {
+        splash: { colors: ['#f62a04', '#dd1d04', '#ff7805', '#fff197'], size: 1.85 },
+        mist: { colors: ['#b8edff', '#d9f5ff', '#ffffff'] },
+        light: { colors: ['#29baff', '#147bff', '#ff630a'] },
+      },
+      density: 1.6,
     },
     magma: {
       about: 'A heavy molten stream: thick, slow orange-red liquid arcing steeply down under heavy gravity.',

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.waterbed-wobble-ripples",
   "src": {
-    "effects/water/waterbed-wobble-ripples.ts": "fd9f95cd7b8abff1387aaf4273817cfd425776e9020efc45896dfe6ffe915b9d"
+    "effects/water/waterbed-wobble-ripples.ts": "abb0195dce1f04850fbbe5e66f68b2f2d69def336e966fb36515516ae9d16ad8"
   },
   "kind": "rings",
   "kind2": "deform",
@@ -115,6 +115,17 @@
           "tightly packed disco bed",
           "neon bedroom glinting ripples",
           "vibrant vintage lamp bed"
+        ]
+      },
+      "glossyWax": {
+        "e": [
+          "glossy surface ripples on wax",
+          "melted beeswax ripples",
+          "candle wax surface waves"
+        ],
+        "c": [
+          "golden wax sheen",
+          "molten wax rings"
         ]
       }
     },

@@ -1,15 +1,15 @@
 {
   "id": "water.salt-leaching-flush-channels",
-  "author": "astra-build-4717",
+  "author": "astra-build-4781",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/water/salt-leaching-flush-channels.ts": "0ff8038da1c904a70c59c0d9a24ae08d94d13ffc4e709f16c36aacdc2a143286",
+    "effects/water/salt-leaching-flush-channels.ts": "126be9845bf2a90bd4cdcce9d5a83560ede6e13aa8a4ec33c5637cdc2d3877c0",
     "shapes/water-salt-leaching-flush-channels.ts": "9182ec9fcf10f9e06963bb77e0533dc1f7473f6b172ed3534e3e52fc92a5314f"
   },
   "sheet": "113adc9597d5cb9fe114b532926638c5776899221c47924312a928c035bf490c",
-  "at": "2026-12-18T14:01:10.175Z",
+  "at": "2026-12-18T14:23:51.404Z",
   "history": []
 }
