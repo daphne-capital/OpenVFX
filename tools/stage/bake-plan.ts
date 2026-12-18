@@ -8,7 +8,16 @@
 //     exactly. That mode also draws particles "from before the start" so a loop is full at once; the wrapper hides
 //     those, so the intro starts empty like the live effect and flows into a loop that repeats exactly.
 import { maxOf } from '../../core/curve.ts';
+import type { Builder } from '../../core/layers.ts';
 import type { EffectDef, Fx, Particle, ShapeDef, SpritesSpec } from '../../core/types.ts';
+
+/** Only for isolated sheets and portable sampling. Indices include disabled layers but not motion. */
+export interface SheetCapture {
+  layer?: number;
+  built?: (builder: Builder) => void;
+  sprite?: (spec: SpritesSpec) => void;
+  particle?: (p: Particle) => void;
+}
 
 /**
  * What the wrapper needs to know at draw time: the run's age (as the player holds it) and when stop() was called.
@@ -78,7 +87,7 @@ function onPartClock(r: LayerRecord, mods: { delay: number; rate: number } | und
 }
 
 /** Wrap an Fx so the effect's own build runs unchanged, but recorded, with screen layers hidden and pre-start particles hidden. */
-function wrapFx(fx: Fx, def: EffectDef, clock: SheetClock, record: LayerRecord[]): Fx {
+function wrapFx(fx: Fx, def: EffectDef, clock: SheetClock, record: LayerRecord[], capture?: SheetCapture): Fx {
   const modsOf = (name: string | undefined): { delay: number; rate: number } | undefined => (name === undefined ? undefined : clock.parts?.[name]);
   const hidePrewarm = (spec: SpritesSpec): SpritesSpec => {
     const own = spec.each;
@@ -90,6 +99,7 @@ function wrapFx(fx: Fx, def: EffectDef, clock: SheetClock, record: LayerRecord[]
     // its own clock counts its layer's age as core/layers.ts does.
     const each = (p: Particle): void => {
       if (own) own(p);
+      capture?.particle?.(p);
       const lt = (clock.age - (stop ? clock.stopAge : 0) - start - (mods?.delay ?? 0)) * (mods?.rate ?? 1);
       if (p.age > lt + 1e-9) p.alpha = 0;
     };
@@ -115,6 +125,7 @@ function wrapFx(fx: Fx, def: EffectDef, clock: SheetClock, record: LayerRecord[]
       fx.field({ ...spec, prewarm: false });
     },
     sprites(spec) {
+      capture?.sprite?.(spec);
       record.push(onPartClock(spritesRecord(def, spec), modsOf(spec.name)));
       fx.sprites(hidePrewarm(spec));
     },
@@ -138,7 +149,7 @@ function wrapFx(fx: Fx, def: EffectDef, clock: SheetClock, record: LayerRecord[]
       timed('post', spec, { shape: shape.name, flash: spec.flash === true || shape.flash === true, warp: shape.warp === true, color: spec.color ?? 'primary' });
       // Kept as a layer (so later layers keep their index and random numbers) but drawn at alpha 0. A scene warp
       // still draws its declared fallback shape, which is an ordinary shape inside the effect's square.
-      fx.post(shape, { ...spec, alpha: 0 });
+      fx.post(shape, capture?.layer === undefined ? { ...spec, alpha: 0 } : spec);
     },
     text(spec) {
       timed('text', spec);
@@ -166,16 +177,31 @@ function wrapFx(fx: Fx, def: EffectDef, clock: SheetClock, record: LayerRecord[]
  * The effect as a sheet draws it. `record` is filled each time the wrapped effect is built (once per play), so clear
  * it before a play when you read it.
  */
-export function wrapForSheet(def: EffectDef, clock: SheetClock, record: LayerRecord[]): EffectDef {
+export function wrapForSheet(def: EffectDef, clock: SheetClock, record: LayerRecord[], capture?: SheetCapture): EffectDef {
+  function finish(fx: Fx): void {
+    if (!capture) return;
+    // The player always passes its Builder. Replace entries, not draw methods: disabled layers share one object.
+    const builder = fx as Builder;
+    if (capture.layer !== undefined) {
+      builder.layers.forEach((_, i) => {
+        if (i !== capture.layer) builder.layers[i] = { draw() {} };
+      });
+    }
+    capture.built?.(builder);
+  }
   const wrapped: EffectDef = {
     ...def,
     build(fx) {
-      def.build(wrapFx(fx, def, clock, record));
+      def.build(wrapFx(fx, def, clock, record, capture));
+      finish(fx);
     },
   };
   if (def.reduced) {
     const reduced = def.reduced;
-    wrapped.reduced = (fx) => reduced(wrapFx(fx, def, clock, record));
+    wrapped.reduced = (fx) => {
+      reduced(wrapFx(fx, def, clock, record, capture));
+      finish(fx);
+    };
   }
   return wrapped;
 }

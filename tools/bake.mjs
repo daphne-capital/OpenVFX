@@ -140,6 +140,14 @@ export function optionsFrom(args) {
   if (!(o.cell >= 16 && o.cell <= 4096) || !Number.isInteger(o.cell)) throw new Error('--cell is a whole number of pixels, 16 to 4096');
   if (!(o.padding >= 0) || !Number.isInteger(o.padding)) throw new Error('--padding is a whole number of pixels');
   if (o.fps !== null && !(o.fps > 0 && o.fps <= 120)) throw new Error('--fps is above 0 and at most 120');
+  if (args.layer !== undefined) {
+    if (!/^\d+$/.test(String(args.layer))) throw new Error('--layer needs a zero-based layer index');
+    o.layer = Number(args.layer);
+  }
+  if (args.portable === true) o.portable = true;
+  if (o.combo && (o.portable || o.layer !== undefined)) throw new Error('--portable and --layer take individual effects, not combos');
+  if (o.portable && o.layer !== undefined) throw new Error('Give --portable or --layer, not both');
+  if (o.portable || o.layer !== undefined) o.lights = true;
   return o;
 }
 
@@ -441,7 +449,14 @@ export function planSheet(def, o) {
     def, theme, element, notes, play, style, variants, st, options, record, names, cyclic, speed: st.speed, pictures, blend: st.blend ?? null,
     name: `${def.id}.${theme.id}${element ? `.${element.id}` : ''}${o.backdrop === 'light' ? '.light' : ''}${styleSuffix(style)}`,
   };
-  if (def.timing === 'transition' || screenOnly(record)) {
+  if (o.layer !== undefined) {
+    const layer = record.filter(r => r.kind !== 'motion')[o.layer];
+    if (!layer) throw new Error(`${def.id} has no layer ${o.layer}`);
+    base.name += `.layer-${o.layer}`;
+    base.screen = layer.kind === 'post' && !layer.warp;
+    notes.push(`Only layer ${o.layer} (${layer.kind}); ${base.screen ? 'map the complete cell across the screen' : 'place at the effect pivot'}. Events belong to the whole effect.`);
+  }
+  if (!o.portable && o.layer === undefined && (def.timing === 'transition' || screenOnly(record))) {
     return { ...base, bakeable: false, reason: def.timing === 'transition'
       ? 'a transition covers the whole screen (it is drawn in screen space, not around a point), so a square cell cannot hold it; play it with the library, or fade the game\'s own screen on its "covered" signal'
       : 'everything it draws is a whole-screen layer, which a cell cannot hold' };
@@ -828,6 +843,7 @@ export async function bakeOne(page, given, o) {
     effect: def.id, theme: plan.theme.id, element: plan.element?.id ?? null, backdrop: o.backdrop, seed: plan.play.seed,
     intensity: o.intensity, params: o.params, text: plan.play.text, size: plan.cell, originX: plan.pivot.x,
     originY: plan.pivot.y, unit: plan.unit, style: plan.style, gameUnit: o.unit, stopAt: plan.timeline.stopAt, seamless: plan.cyclic,
+    ...(o.layer !== undefined ? { layer: o.layer } : {}),
     ...(plan.members ? { combo: { name: plan.comboName, combo: plan.combo } } : {}),
     ...(Object.keys(plan.pictures).length > 0 ? { pictures: plan.pictures } : {}),
   };
@@ -842,7 +858,8 @@ export async function bakeOne(page, given, o) {
   const renderMs = performance.now() - started;
   // Nothing may be cut off: a drawing that reaches the cell's edge fails the bake, with the margin that fits it.
   const touching = cells.map((px, i) => (rimOf(px, plan.cell) > RIM ? i : -1)).filter((i) => i >= 0);
-  if (touching.length > 0) throw new Error(await clippedMessage(page, plan, job, samples, touching, o));
+  // Screen passes deliberately cover the viewport, including its outermost pixels.
+  if (!plan.screen && touching.length > 0) throw new Error(await clippedMessage(page, plan, job, samples, touching, o));
   // A loop whose frames repeat inside it: recorded and noted (loopRepeat).
   const repeat = plan.cyclic ? loopRepeat(plan, cells) : null;
   // A changing light needs its own frame even when the sprite pixels stay still.
@@ -964,7 +981,7 @@ export async function bakeOne(page, given, o) {
     sections,
     frames: sheetFrames,
     events,
-    omitted: omittedOf(plan, o.lights),
+    omitted: o.layer === undefined ? omittedOf(plan, o.lights) : [],
     notes: [
       ...plan.notes,
       ...(repeat ? [repeatNote(repeat)] : []),
