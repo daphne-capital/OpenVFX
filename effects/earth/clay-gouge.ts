@@ -15,7 +15,7 @@ export default defineEffect({
   duration: 1.65,
   extent: 1.7,
   extentMax: 2.05,
-  kind: 'sweep',
+  kind: 'trace',
   objects: ['clay', 'gouge'],
   params: {
     radius: { default: 1.65, min: 1.2, max: 2, about: 'Size of the clay pad and the carving made on it.' },
@@ -32,6 +32,13 @@ export default defineEffect({
     terracotta: { about: 'A broad slow scoop in warm red potting clay.', colors: ['#c66540', '#612f27', '#ffbc83', '#fff1cd'], params: { width: 0.2, strokeTime: 0.92, curl: 0.18 } },
     engraving: { about: 'A fine shallow incision for decorating porcelain.', colors: ['#b3d9dc', '#45667b', '#e2f5eb'], params: { bend: 0.6, width: 0.09, depth: 0.64, count: 4 }, speed: 1.2 },
     deepScoop: { about: 'A short deep thumb-sized hollow with a tight curl and crumbling edges.', params: { span: 0.35, bend: 1.18, width: 0.19, thickness: 0.18, count: 22, curl: 0.1 }, scale: 0.85 },
+    dirtFurrow: {
+      about: 'A thin furrow cuts across brown soil, then its loose edges fade as the groove closes.',
+      colors: ['#935c32', '#2f1c10', '#dda361'],
+      stretch: [1, 0.65],
+      params: { span: 0.54, bend: 0.58, width: 0.09, depth: 0.98, strokeTime: 0.85, count: 16 },
+      parts: { clay: { off: true }, gouge: { off: true }, shaving: { off: true }, hollow: { opacity: 0.74 } },
+    },
   },
   build(fx) {
     const { radius, span, bend, width, depth, strokeTime, curl, count, thickness } = fx.p;

@@ -1,15 +1,15 @@
 {
   "id": "earth.clay-gouge",
-  "author": "astra-build-2763",
+  "author": "astra-build-5392",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/earth/clay-gouge.ts": "20f27d37f17dc905f09c6e400283f42ec03eba2e3cce4df258f6e55f8b17f519",
+    "effects/earth/clay-gouge.ts": "361abdc31ef59fa7dae0ae6a70308d0eb83c0b60f42c0599c81b49708ca142bb",
     "shapes/clay-gouge.ts": "658e03567057ac74fb762c7314d65d986d626643cc0f5c4bbb303420dd00a552"
   },
   "sheet": "70b0d788eb49684b87f9055480a99b8c256fc3d4c5a886c942761c90da545c52",
-  "at": "2026-12-18T07:26:23.733Z",
+  "at": "2026-12-18T23:13:18.862Z",
   "history": []
 }

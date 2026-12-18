@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.clay-gouge",
   "src": {
-    "effects/earth/clay-gouge.ts": "20f27d37f17dc905f09c6e400283f42ec03eba2e3cce4df258f6e55f8b17f519"
+    "effects/earth/clay-gouge.ts": "361abdc31ef59fa7dae0ae6a70308d0eb83c0b60f42c0599c81b49708ca142bb"
   },
   "kind": "trace",
   "kind2": "peel",
@@ -94,6 +94,17 @@
         "c": [
           "tightly curled shaving",
           "deep clay divot"
+        ]
+      },
+      "dirtFurrow": {
+        "e": [
+          "drawn dirt groove fading",
+          "narrow furrow in soil",
+          "scratch across loose dirt"
+        ],
+        "c": [
+          "fading ground scratch",
+          "earth trench"
         ]
       }
     },

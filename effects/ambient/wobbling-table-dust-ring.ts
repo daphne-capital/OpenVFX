@@ -126,6 +126,10 @@ export default defineEffect({
       colors: ['#d69858', '#704133', '#ffdc99', '#fff5da'], params: { tilt: 0.36, beat: 0.22, radius: 2.05, puffs: 36, thickness: 0.2, grit: 28 } },
     floorOnly: { about: 'Low, pale rings spread around furniture already drawn in the scene.',
       parts: { table: { off: true } }, colors: ['#c2c9ca', '#786d72', '#f1e0c2'], params: { depth: 0.23, lift: 0.6, radius: 1.89 } },
+    floorboardLift: { about: 'A warm ring of dust rises from the floorboards and breaks into soft drifting puffs.',
+      parts: { table: { off: true }, grit: { off: true }, powder: { size: 1.65 }, dustRing: { opacity: 0.55 } },
+      colors: ['#bd936c', '#88664b', '#e6c69b', '#fff1d2'], gravity: 10,
+      params: { beat: 0.14, radius: 1.52, depth: 0.26, lift: 1.6, puffs: 36, thickness: 0.17 }, speed: 0.82 },
   },
   build: motion(false), reduced: motion(true),
 });

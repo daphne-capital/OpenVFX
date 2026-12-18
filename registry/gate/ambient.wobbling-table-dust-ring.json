@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/wobbling-table-dust-ring.ts": "0e16494841eb209b25f5d32564dcc80028f7c34227c79aa98149e9dbb6d21867",
+    "effects/ambient/wobbling-table-dust-ring.ts": "15e57848f0aa25522dce226a18e4ed9b09a5a03ac072b6f8a1f5ed8871b89520",
     "shapes/rocking-table.ts": "c833de680fcb8f49ad2326fb20fe6a78195ddecd386ff515f0c2fe2135fca329"
   },
-  "core": "e7e13f670",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 75,
@@ -33,12 +33,14 @@
     "variants": [
       "looseLeg",
       "attic",
-      "floorOnly"
+      "floorOnly",
+      "floorboardLift"
     ],
     "variantReach": {
       "looseLeg": 1.319,
       "attic": 2.18,
-      "floorOnly": 1.935
+      "floorOnly": 1.935,
+      "floorboardLift": 1.653
     },
     "closest": {
       "id": "ui.bird-arrival-tally-glow",

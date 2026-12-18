@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.wobbling-table-dust-ring",
   "src": {
-    "effects/ambient/wobbling-table-dust-ring.ts": "0e16494841eb209b25f5d32564dcc80028f7c34227c79aa98149e9dbb6d21867"
+    "effects/ambient/wobbling-table-dust-ring.ts": "15e57848f0aa25522dce226a18e4ed9b09a5a03ac072b6f8a1f5ed8871b89520"
   },
   "kind": "rings",
   "kind2": "jolt",
@@ -96,6 +96,17 @@
           "pale dust overlay",
           "low furniture dust ripple",
           "ground level powder circles"
+        ]
+      },
+      "floorboardLift": {
+        "e": [
+          "dust ring rising from floorboards",
+          "lifting floor dust",
+          "wooden floor dust ring"
+        ],
+        "c": [
+          "puffs rising in circle",
+          "dusty floor impact"
         ]
       }
     },
