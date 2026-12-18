@@ -124,6 +124,8 @@ export default defineEffect({
   id: 'light.glint',
   title: 'Glint',
   category: 'light',
+  kind: 'glints',
+  objects: [],
   use: 'A sudden glint of light on a blade, coin, lens or distant scope to draw the player\'s eye to one sharp point.',
   find: {
     en: ['glint', 'sparkle', 'twinkle', 'blade glint', 'scope glint', 'lens flare', 'star glint', 'metal shine', 'specular'],
@@ -171,7 +173,7 @@ export default defineEffect({
     subtle: {
       about: 'A small, quiet glint for distant points or subtle UI cues: compact four-point star with no cross rays or twinkles.',
       volume: 0.5,
-      params: { size: 0.6, rayCount: 4, sharpness: 0.65, crossRays: 0, haloSize: 0.42, twinkles: 0 },
+      params: { size: 0.8, rayCount: 4, sharpness: 0.4, crossRays: 0, haloSize: 0.42, twinkles: 0 },
       parts: { cross: { off: true }, twinkles: { off: true } },
     },
   },
