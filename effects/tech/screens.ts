@@ -151,6 +151,11 @@ export default defineEffect({
       params: { drop: 5, bounces: 0, fall: 0.3, squash: 1.6, reach: 3.6, ringWidth: 1.8, glints: 20, badge: 1.3 },
       shake: 1.5,
     },
+    redAlarmPulse: {
+      about: 'A red alarm badge drops straight down and sends two broad pulses of red light across the screen as it bounces once.',
+      colors: ['#ff2441', '#e0091b', '#ff231c', '#fff1e8'],
+      params: { drop: 3.4, fall: 0.38, badge: 1.15, bounces: 1, drift: 0, reach: 2.65, ringWidth: 2.2, halo: 1.8, squash: 0.55, glints: 4 },
+    },
     goldMedallion: {
       about: 'A gold medallion drops straight down, bounces twice and settles with a few bright glints.',
       colors: ['#ffc43d', '#a45b0c', '#ffdc65', '#fff8cd'],

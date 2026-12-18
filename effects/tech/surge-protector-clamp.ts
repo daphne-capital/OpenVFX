@@ -224,6 +224,8 @@ export default defineEffect({
   id: 'tech.surge-protector-clamp',
   title: 'Surge Protector Clamp',
   category: 'tech',
+  kind: 'lamprow',
+  objects: ['stripBody'],
   source: 'surge-protector-clamp/socket-row-idle-glow',
   use: 'A strip of wall sockets sits along a dim skirting board while tiny indicator pinpricks near each ground hole breathe slowly together. Place it along a wall, console edge or server rack and stop it to click the strip off.',
   find: {
@@ -316,6 +318,20 @@ export default defineEffect({
       about: 'A wide eight-socket rack power distribution strip glowing cool cyan with a steady rolling wave across every outlet.',
       colors: ['#3ec8ff', '#162d47', '#8cf6ff'],
       params: { socketCount: 8, stripLength: 2.85, waveLag: 0.65, breathRate: 2 },
+    },
+    indicatorWave: {
+      about: 'A cool blue wave of light travels across a row of indicators.',
+      colors: ['#257bff', '#132650', '#55eaff'],
+      params: {
+        socketCount: 8, stripLength: 2.6, stripHeight: 0.38, waveLag: 0.75,
+        breathRate: 2, breathDepth: 1, glowLevel: 1.5, dust: 0,
+      },
+      parts: {
+        wallHum: { colors: ['#193363', '#24539a', '#162750'] },
+        stripBody: { off: true },
+        clampTrace: { off: true },
+        stripLight: { off: true },
+      },
     },
     nightDesk: {
       about: 'Dim bedroom skirting strip: hushed low-glow warm amber pinpricks, shallow breath, and no clamp specks.',

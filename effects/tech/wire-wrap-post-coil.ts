@@ -321,6 +321,8 @@ export default defineEffect({
   id: 'tech.wire-wrap-post-coil',
   title: 'Wire-Wrap Post Coil',
   category: 'tech',
+  kind: 'cord',
+  objects: ['post', 'tool'],
   use: 'A bare copper wire tail snaps tight around a square terminal post as a wrap tool winds neat turns and a sharp glint runs down the edge; place it on the circuit post or node.',
   find: {
     en: ['wire wrap', 'copper coil', 'square post', 'electronics', 'circuit pin', 'terminal post', 'workbench', 'wire winding'],
@@ -359,6 +361,18 @@ export default defineEffect({
       colors: ['#ff6b6b', '#5c2b29', '#ffa94d', '#fff5f5'],
       params: { postSize: 1.35, turns: 4, wrapPitch: 0.32, wireWidth: 0.17, flecks: 28 },
       shake: 1.6,
+    },
+    ropeOnTimber: {
+      about: 'Thick hemp rope winds upward in four turns around a square wooden post.',
+      colors: ['#c7a77d', '#87613c', '#af8254', '#e1c69c'],
+      speed: 0.62,
+      glow: 0,
+      params: { turns: 4, wrapPitch: 0.23, wireTension: 1.48, postSize: 1.3, wireWidth: 0.19, glints: 0, flecks: 4 },
+      parts: {
+        post: { colors: ['#814522', '#4e2917', '#a86436', '#b67b4c'] },
+        tool: { off: true }, seatRing: { off: true }, light: { off: true },
+        flecks: { colors: ['#b88753', '#90623d'], size: 0.6 },
+      },
     },
     quickTest: {
       about: 'A brisk two-turn prototype tack wrap with fast edge glint and no loose copper flecks.',

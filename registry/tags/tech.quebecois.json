@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.quebecois",
   "src": {
-    "effects/tech/quebecois.ts": "0f3a5ec8dc66f3aa67a46a2ddba22aa841b25e7adc7f80d6f68e100bbbdeaea9"
+    "effects/tech/quebecois.ts": "d4c1f750cc01f12ef63957eddc9e269c117b39cf879f25fc986420af43b08480"
   },
   "kind": "drops",
   "kind2": null,
@@ -134,6 +134,17 @@
         "c": [
           "rainforest after rain",
           "dripping awning"
+        ]
+      },
+      "gleamingSap": {
+        "e": [
+          "slow sap drips gleaming",
+          "glossy amber sap drops",
+          "golden tree sap dripping"
+        ],
+        "c": [
+          "sticky resin drip",
+          "liquid amber"
         ]
       }
     },

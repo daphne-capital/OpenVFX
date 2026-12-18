@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.terminals",
   "src": {
-    "effects/tech/terminals.ts": "ee10d748325f0952c837be5dfac70f049b33543c7cdda186d1370e5f0acfbce9"
+    "effects/tech/terminals.ts": "bbab71db3d5c7ac5610da938c4df9bfbae5120151a35467a107bdccd9a811e58"
   },
   "kind": "glow",
   "kind2": null,
@@ -121,6 +121,17 @@
           "wide ruled baseline",
           "fast bright blink",
           "angled text bar"
+        ]
+      },
+      "targetSquare": {
+        "e": [
+          "green square blinking on target",
+          "blinking green square",
+          "flashing square target marker"
+        ],
+        "c": [
+          "target indicator",
+          "green block cursor"
         ]
       }
     },

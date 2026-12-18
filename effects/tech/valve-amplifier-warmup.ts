@@ -386,6 +386,8 @@ export default defineEffect({
   id: 'tech.valve-amplifier-warmup',
   title: 'Valve Amplifier Warm-Up',
   category: 'tech',
+  kind: 'glow',
+  objects: ['bezel', 'jewelLamp'],
   use: 'A jewelled front-panel pilot lamp waits low on standby inside its machined bezel, then lifts into a steady breathing warm-up glow with rising chassis heat and dust.',
   find: {
     en: ['valve amplifier', 'tube amp', 'pilot lamp', 'warm up', 'standby light', 'retro hi-fi', 'vacuum tube', 'amber glow'],
@@ -457,6 +459,14 @@ export default defineEffect({
       about: 'A compact studio-rack ice-blue standby lamp with a slim bezel, high steady floor and sparse dust.',
       colors: ['#54b8ff', '#1c4da8', '#b8f2ff'],
       params: { lampSize: 0.72, bezelWidth: 0.65, standbyDim: 0.8, lampTint: 0.2, dust: 4, heatShimmer: 0.4 },
+    },
+    spaceshipLights: {
+      about: 'A spaceship hull light warms from dim standby to a bright cyan pulse inside a blue steel rim.',
+      colors: ['#21d9ff', '#172e53', '#4483ef'],
+      speed: 0.62,
+      glow: 1.05,
+      params: { standbyDim: 0.15, lampTint: 0.22, lampSize: 1.28, spillRadius: 1.78, bezelWidth: 1.45, heatShimmer: 0, dust: 3 },
+      parts: { warmMotes: { size: 0.5 } },
     },
     consoleGlow: {
       about: 'An oversized golden-and-violet beacon casting a wide breathing halo with no brass bezel.',

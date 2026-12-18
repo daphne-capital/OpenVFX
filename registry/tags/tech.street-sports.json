@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.street-sports",
   "src": {
-    "effects/tech/street-sports.ts": "5df31a64aae51a909f29b1062d00d330ee4ff35977fa46d7577c6e508cdb3c90"
+    "effects/tech/street-sports.ts": "151fe2848f46fc45f30b7d688bbae0fcd3777e99f37d823a9624d91d7acd0054"
   },
   "kind": "spray",
   "kind2": null,
@@ -120,6 +120,17 @@
           "angled fast scrape",
           "low flying spark stream",
           "long hot rail descent"
+        ]
+      },
+      "trainWheel": {
+        "e": [
+          "train wheel rail sparks",
+          "train braking sparks",
+          "locomotive wheel sparks"
+        ],
+        "c": [
+          "steel wheel on track",
+          "rail friction"
         ]
       }
     },

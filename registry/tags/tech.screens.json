@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.screens",
   "src": {
-    "effects/tech/screens.ts": "862a04ce6eb331fe9f17c3d071bf012a046156afe6f7c27c1660c092d64e4f4a"
+    "effects/tech/screens.ts": "a8a0898250323ae5c42158b8b493388f1bfd318d7e2414dac98990bf8a10c01e"
   },
   "kind": "debris",
   "kind2": "rings",
@@ -131,6 +131,17 @@
         "c": [
           "reward medal landing",
           "bouncing loot token"
+        ]
+      },
+      "redAlarmPulse": {
+        "e": [
+          "red alarm screen pulse drop",
+          "red warning badge drop",
+          "double red alert pulse"
+        ],
+        "c": [
+          "screen warning",
+          "alarm rings"
         ]
       }
     },

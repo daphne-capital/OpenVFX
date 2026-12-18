@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.radio-indicator",
   "src": {
-    "effects/tech/radio-indicator.ts": "2d118004baf22a80fbe98852c5ed1952b43b54571aee362a4bde0b5835880959"
+    "effects/tech/radio-indicator.ts": "4bea6eda097b946d93234dcf848370a80873c04dc6d4d4d2130cef7c0350a359"
   },
   "kind": "glow",
   "kind2": "rings",
@@ -112,6 +112,18 @@
         "c": [
           "red beacon flash",
           "outward signal arcs"
+        ]
+      },
+      "twinArcFlash": {
+        "e": [
+          "two thin light arcs flashing",
+          "twin flashing arcs",
+          "pulsing blue light arcs",
+          "paired curved light streaks"
+        ],
+        "c": [
+          "signal pulse",
+          "flashing light"
         ]
       }
     },

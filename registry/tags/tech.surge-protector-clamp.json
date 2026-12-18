@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.surge-protector-clamp",
   "src": {
-    "effects/tech/surge-protector-clamp.ts": "9fa7e425b5d4fe7884e163f738c9b3f7520c2cdfe556195f2466f17ce894d00e"
+    "effects/tech/surge-protector-clamp.ts": "a1fc92b00de26dfd8a7798913c77e2cfb5e5fe8888da809487fe1c1bc8f9cce1"
   },
   "kind": "lamprow",
   "kind2": null,
@@ -127,6 +127,17 @@
           "compact double socket",
           "small wall faceplate",
           "twin outlet glow"
+        ]
+      },
+      "indicatorWave": {
+        "e": [
+          "light wave across indicator row",
+          "chasing blue status lights",
+          "led row sweep"
+        ],
+        "c": [
+          "sequential indicator lights",
+          "traveling light pulse"
         ]
       }
     },

@@ -168,6 +168,8 @@ export default defineEffect({
   id: 'teleport.warp-in',
   title: 'Warp in',
   category: 'teleport',
+  kind: 'glow',
+  objects: [],
   use: 'A character arrives from elsewhere: a sphere of light swells at body height while streaks pull in, signals "arrived" during its bright hold, then bursts into rings and motes. Place it at the character feet.',
   find: {
     en: ['warp in', 'teleport in', 'spawn', 'materialize', 'arrive', 'teleport arrival', 'warp sphere', 'summon'],
@@ -218,6 +220,15 @@ export default defineEffect({
       colors: ['#ff3b4e', '#8c0d28', '#ffd99a'],
       params: { size: 1.75, streaks: 36, reach: 3.1, motes: 40, ringWidth: 1.6, swirl: -1.5 },
       shake: 2, volume: 1.3,
+    },
+    whiteStreak: {
+      about: 'A single white streak cuts inward through a swelling pool of blue and violet light.',
+      colors: ['#2332e6', '#b017ff', '#458aff', '#1444bb'], density: 0.25, speed: 0.75, shake: 0,
+      params: { size: 1.75, reach: 1.45, streaks: 4, swirl: 0, peel: 0.45, motes: 0 },
+      parts: {
+        streaks: { colors: ['#ffffff'], size: 3.5 },
+        floorRing: { off: true }, burstRing: { off: true },
+      },
     },
   },
   build(fx) {

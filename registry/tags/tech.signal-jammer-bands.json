@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.signal-jammer-bands",
   "src": {
-    "effects/tech/signal-jammer-bands.ts": "6244f9d651dc8e6ca3539af20eac56a33b864b0b5ea49675a0dd898bacd93e63"
+    "effects/tech/signal-jammer-bands.ts": "6062be99d809655b3210ebdcb02af0fc3e05ca44771defd7d14bb3dc1119d2df"
   },
   "kind": "sweep",
   "kind2": null,
@@ -117,6 +117,17 @@
           "calm terminal idle",
           "mild signal drift",
           "clean snowless monitor"
+        ]
+      },
+      "dopplerScan": {
+        "e": [
+          "doppler red blue scan band",
+          "red blue doppler sweep",
+          "two color scanner bar"
+        ],
+        "c": [
+          "doppler monitor",
+          "red and blue scanline"
         ]
       }
     },

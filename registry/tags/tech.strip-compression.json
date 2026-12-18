@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.strip-compression",
   "src": {
-    "effects/tech/strip-compression.ts": "c28057e171c15c02118d1366f8707cbb9b29b4788c3ef470f13d67adc9e73be4"
+    "effects/tech/strip-compression.ts": "db5157b5bb0a9b8bb577d5deffcb50f326066911f688352b1b3e701033b6e73d"
   },
   "kind": "deform",
   "kind2": null,
@@ -94,6 +94,17 @@
           "flat silk ribbon shine",
           "glint sliding across smooth ribbon",
           "satin band quick shimmer"
+        ]
+      },
+      "fencePulse": {
+        "e": [
+          "red fence ribbon pulse",
+          "pulse along fence ribbon",
+          "red barrier tape sweep"
+        ],
+        "c": [
+          "red pulse along fence",
+          "warning light on ribbon"
         ]
       }
     },
