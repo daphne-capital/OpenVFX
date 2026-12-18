@@ -29,6 +29,9 @@ export const MARK_SHAPES: readonly MarkShape[] = ['disc', 'glow', 'ring', 'squar
 /** Themed sprite names: the theme picks the mark shape, so one effect reads correctly in every art style. */
 export type ThemedSprite = 'spark' | 'mote' | 'puff' | 'shard' | 'flare';
 export type Sprite = ThemedSprite | MarkShape;
+/** Optional matter pictures. Unlike themed sprites, these need no mark in every theme. */
+export const MATTER_SLOTS = ['fireball', 'flame', 'rolling-smoke', 'plume', 'ember', 'dust', 'dust-ring', 'shock', 'crown', 'droplets', 'steam', 'wisp', 'energy'] as const;
+export type SheetSlot = ThemedSprite | typeof MATTER_SLOTS[number];
 
 /** 'view' faces the camera; 'ground' lies on the floor (a squashed ellipse in 2D hosts). */
 export type Space = 'view' | 'ground';
@@ -57,7 +60,7 @@ export interface Theme {
   onLight?: Partial<Record<Role, string>>;
   sprites: Record<ThemedSprite, MarkShape>;
   /** Optional simbake preset names. Marks above remain the fallback until supplied as Styling.shapes. */
-  sheets?: Partial<Record<ThemedSprite, string>>;
+  sheets?: Partial<Record<SheetSlot, string>>;
   /** Canvas light path at mount when the host doesn't specify hdr (0 to 2). */
   hdr?: number;
   /** Edge softness of marks and shapes: 0 is a hard cut, 1 is a soft glow. */
@@ -131,7 +134,7 @@ export interface Look {
   /** A colour over life the game gave in place of the painted colours (Styling.colors as stops), sorted by `at`. */
   ramp?: readonly { at: number; rgb: Rgb }[];
   /** The game's own pictures for the theme's particle kinds (Styling.shapes). */
-  pictures?: Partial<Record<ThemedSprite, Picture>>;
+  pictures?: Partial<Record<SheetSlot, Picture>>;
   /** Every particle of this part is drawn as this mark or picture (PartStyle.sprite). */
   mark?: MarkShape | Picture;
   /** The floor falling particles bounce on (Styling.floor), resolved. */
@@ -213,7 +216,7 @@ export interface Particle {
 
 /** Instanced, seekable particles. As sprites, but no per-particle callbacks or motion history.
  * Life curves and colour ramps are sampled at 17 evenly spaced ages. Use rate for a continuous stream. */
-export interface FieldSpec extends Omit<SpritesSpec, 'each' | 'world' | 'wobble' | 'color' | 'velocityStretch'> {
+export interface FieldSpec extends Omit<SpritesSpec, 'each' | 'world' | 'wobble' | 'color' | 'velocityStretch' | 'sheet'> {
   color: Role | readonly Role[];
   /** Curl velocity in effect units/s, eddy scale in effect units, scroll in radians/s. */
   flow?: { strength: number; scale?: number; scroll?: number };
@@ -222,6 +225,8 @@ export interface FieldSpec extends Omit<SpritesSpec, 'each' | 'world' | 'wobble'
 }
 
 export interface SpritesSpec extends LayerTiming {
+  /** Draw this picture from Styling.shapes when available; the procedural layer is its fallback. */
+  sheet?: SheetSlot;
   /** The colour order of this layer. Set automatically by materialPaint or materialShape. */
   material?: Material;
   sprite: Sprite;
@@ -331,6 +336,8 @@ export interface ShapeDef {
 }
 
 export interface ShapeSpec extends LayerTiming {
+  /** Draw this picture from Styling.shapes when available; the procedural layer is its fallback. */
+  sheet?: SheetSlot;
   /** The colour order of this layer. Set automatically by materialPaint or materialShape. */
   material?: Material;
   pos?: Vec2 | ((u: number) => Vec2);
@@ -471,6 +478,8 @@ export type { MeshSpec } from './mesh.ts';
 export type { MeshKind } from './mesh-geometry.ts';
 /** What an effect file's `build` receives. K is the effect's own parameter names. */
 export interface Fx<K extends string = string> {
+  /** True in the calm build. Optional so hand-written builders stay compatible. */
+  readonly reduced?: boolean;
   /** Resolved parameters, by the names the effect declared. */
   readonly p: Readonly<Record<K, number>>;
   /** 0.25..3, from the play call. Scale counts and sizes by it where it reads well. */
@@ -756,7 +765,7 @@ export interface Styling {
    * Draw the theme's particle kinds as other marks, or as pictures of the game's own:
    * { spark: 'star', mote: 'diamond', shard: { image: petalImage } }.
    */
-  shapes?: Partial<Record<ThemedSprite, MarkShape | Picture>>;
+  shapes?: Partial<Record<ThemedSprite, MarkShape | Picture> & Record<typeof MATTER_SLOTS[number], Picture>>;
   /**
    * How the effect is laid over the game's picture: 'normal', 'add' (light), 'multiply' (darkens: shadow, ink and
    * void effects over a bright scene) or 'screen' (lightens without burning out). Default: the theme's own mix.

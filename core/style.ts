@@ -4,7 +4,7 @@
 // effect files do nothing.
 import { MARK_SHAPES, SOUND_NAMES } from './types.ts';
 import type {
-  Blend, Clip, Colors, Look, MarkShape, PartStyle, Picture, Rgb, Role, SoundName, SoundSwap, Styling, Theme, ThemedSprite,
+  Blend, Clip, Colors, Look, MarkShape, PartStyle, Picture, Rgb, Role, SoundName, SoundSwap, Styling, Theme, SheetSlot, ThemedSprite,
 } from './types.ts';
 
 /** One part's changes, merged. */
@@ -62,7 +62,7 @@ export interface Style {
   colors: readonly Colors[];
   shapes: Partial<Record<ThemedSprite, MarkShape>> | null;
   /** The game's own pictures for the theme's particle kinds (the entries of Styling.shapes that are pictures). */
-  pictures: Partial<Record<ThemedSprite, Picture>> | null;
+  pictures: Partial<Record<SheetSlot, Picture>> | null;
   lift: number | null;
   jitter: number | null;
   backdrop: NonNullable<Styling['backdrop']> | null;
@@ -146,7 +146,7 @@ export function mergeStyles(list: readonly (Styling | undefined)[]): Style {
   let clip: Clip | null = null;
   let colors: Colors[] | null = null;
   let shapes: Partial<Record<ThemedSprite, MarkShape>> | null = null;
-  let pictures: Partial<Record<ThemedSprite, Picture>> | null = null;
+  let pictures: Partial<Record<SheetSlot, Picture>> | null = null;
   let stretch: [number, number] | null = null;
   let sounds: Partial<Record<SoundName, SoundSwap>> | null = null;
   let parts: Record<string, Part> | null = null;
@@ -205,10 +205,10 @@ export function mergeStyles(list: readonly (Styling | undefined)[]): Style {
     if (isColors(s.colors)) (colors ??= []).push(s.colors);
     if (s.shapes && typeof s.shapes === 'object') {
       // A kind is drawn as a mark or as a picture: the nearest of either wins and clears the other.
-      for (const kind of Object.keys(s.shapes) as ThemedSprite[]) {
+      for (const kind of Object.keys(s.shapes) as SheetSlot[]) {
         const to: unknown = s.shapes[kind];
-        if (isPicture(to)) { (pictures ??= {})[kind] = to; if (shapes) delete shapes[kind]; }
-        else if (isMark(to)) { (shapes ??= {})[kind] = to; if (pictures) delete pictures[kind]; }
+        if (isPicture(to)) { (pictures ??= {})[kind] = to; if (shapes) delete shapes[kind as ThemedSprite]; }
+        else if (isMark(to)) { (shapes ??= {})[kind as ThemedSprite] = to; if (pictures) delete pictures[kind]; }
       }
     }
     if (s.params && typeof s.params === 'object') params = { ...(params ?? {}), ...s.params };

@@ -43,8 +43,8 @@ async function checkOffline(id) {
   const result = { id, file, files: [file], checks: [], numbers: {} };
   const add = (check) => result.checks.push(check);
   const scan = scanEffect(file);
-  result.files = [file, ...scan.shapes];
-  add({ id: 'source-rules', ok: scan.findings.length === 0, level: scan.findings.length === 0 ? 'pass' : 'fail', detail: scan.findings.length === 0 ? `no forbidden calls, colour values or imports in ${[file, ...scan.shapes].join(', ')}` : scan.findings.slice(0, 5).map((f) => `${f.file}:${f.line} ${f.message}`).join('; ') });
+  result.files = [file, ...scan.shapes, ...scan.blocks];
+  add({ id: 'source-rules', ok: scan.findings.length === 0, level: scan.findings.length === 0 ? 'pass' : 'fail', detail: scan.findings.length === 0 ? `no forbidden calls, colour values or imports in ${result.files.join(', ')}` : scan.findings.slice(0, 5).map((f) => `${f.file}:${f.line} ${f.message}`).join('; ') });
   let def;
   try {
     ({ default: def } = await import(pathToFileURL(join(ROOT, file)).href));

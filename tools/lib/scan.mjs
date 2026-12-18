@@ -207,7 +207,7 @@ function scanCode(file, raw, findings, allowed) {
     if (ts.isVariableStatement(statement) && (statement.declarationList.flags & (ts.NodeFlags.Const | ts.NodeFlags.Let)) !== ts.NodeFlags.Const) add('no-state', lineAt(statement));
   }
   for (const { spec, line } of imports) {
-    if (!allowed.some((re) => re.test(spec))) add('imports', line, `import of "${spec}": only core/ and shapes/ may be imported`);
+    if (!allowed.some((re) => re.test(spec))) add('imports', line, `import of "${spec}": only core/ and shapes/ (also blocks/ for effects and blocks) may be imported`);
   }
   return { sf, imports: imports.map((i) => i.spec), templates, exported, lineAt };
 }
@@ -274,11 +274,35 @@ function scanShapeFile(file, findings, seen) {
   }
 }
 
-/** Scan one effect file (path relative to the repository root) and every shape file it uses. */
+// A block is effect code, not a way to smuggle an unchecked shader or another effect into the graph.
+function scanBlock(file, findings, blocks, shapes) {
+  if (blocks.has(file)) return;
+  blocks.add(file);
+  const { sf, imports } = scanCode(file, readFileSync(join(ROOT, file), 'utf8'), findings,
+    [/^\.\.\/core\/[a-z]+\.ts$/, /^\.\.\/shapes\/[a-z0-9-]+\.ts$/, /^\.\/[a-z0-9-]+\.ts$/]);
+  if (ts.forEachChild(sf, definesShape)) findings.push({ rule: 'imports', file, line: 1, message: 'put shape definitions in shapes/' });
+  scanDependencies(file, imports, findings, blocks, shapes);
+}
+
+function definesShape(n) {
+  return (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === 'defineShape') || ts.forEachChild(n, definesShape);
+}
+
+function scanDependencies(file, imports, findings, blocks, shapes) {
+  for (const spec of imports) {
+    const path = posix.normalize(posix.join(posix.dirname(file), spec));
+    if (!/^(?:blocks|shapes)\/[a-z0-9-]+\.ts$/.test(path)) continue;
+    if (!existsSync(join(ROOT, path))) findings.push({ rule: 'imports', file, line: 1, message: `imported ${path.startsWith('blocks/') ? 'block' : 'shape'} file ${path} does not exist` });
+    else if (path.startsWith('blocks/')) scanBlock(path, findings, blocks, shapes);
+    else scanShapeFile(path, findings, shapes);
+  }
+}
+
+/** Scan one effect and all its blocks and shapes, keeping the shader-only list for portability checks. */
 export function scanEffect(file) {
   const findings = [];
   const raw = readFileSync(join(ROOT, file), 'utf8');
-  const { sf, imports, exported, lineAt } = scanCode(file, raw, findings, [/^\.\.\/\.\.\/core\/[a-z]+\.ts$/, /^\.\.\/\.\.\/shapes\/[a-z0-9-]+\.ts$/]);
+  const { sf, imports, exported, lineAt } = scanCode(file, raw, findings, [/^\.\.\/\.\.\/core\/[a-z]+\.ts$/, /^\.\.\/\.\.\/(?:shapes|blocks)\/[a-z0-9-]+\.ts$/]);
   if (!exported) findings.push({ rule: 'export', file, line: 1, message: 'the file must `export default defineEffect({...})`' });
   // The id is read from the exported definition itself, not from the first `id:` anywhere in the text.
   const arg = exported?.arguments[0];
@@ -288,14 +312,8 @@ export function scanEffect(file) {
   const expected = file.replace(/^effects\//, '').replace(/\.ts$/, '').replace('/', '.');
   if (exported && id !== expected) findings.push({ rule: 'id-path', file, line: idProp ? lineAt(idProp) : 1, message: `id "${id ?? '(none, or not a plain string)'}" must be "${expected}" to match the file path` });
   // A shape defined inside an effect file would never meet the shape rules.
-  const definesShape = (n) => (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === 'defineShape') || ts.forEachChild(n, definesShape);
   if (ts.forEachChild(sf, definesShape)) findings.push({ rule: 'imports', file, line: 1, message: 'a shape defined in the effect file: put it in its own file under shapes/, where the shape rules check it' });
-  const seen = new Set();
-  for (const spec of imports) {
-    if (!spec.startsWith('../../shapes/')) continue;
-    const path = posix.normalize(posix.join(posix.dirname(file), spec));
-    if (existsSync(join(ROOT, path))) scanShapeFile(path, findings, seen);
-    else findings.push({ rule: 'imports', file, line: 1, message: `imported shape file ${path} does not exist` });
-  }
-  return { findings, shapes: [...seen] };
+  const shapes = new Set(), blocks = new Set();
+  scanDependencies(file, imports, findings, blocks, shapes);
+  return { findings, shapes: [...shapes], blocks: [...blocks] };
 }

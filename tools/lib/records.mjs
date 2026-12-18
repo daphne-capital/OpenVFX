@@ -142,11 +142,12 @@ export function qualityOf(id, { defects = [], files = effectSources(id) } = {}) 
   });
 }
 
-/** The effect's own file and each shape file it imports: what a pass or a review was made on. */
+/** The effect's own file and every shape and block it imports: what a pass or a review was made on. */
 export function effectSources(id) {
   const file = fileOfEffect(id);
   if (!existsSync(join(ROOT, file))) return [];
-  return [file, ...scanEffect(file).shapes];
+  const scan = scanEffect(file);
+  return [file, ...scan.shapes, ...scan.blocks];
 }
 
 /** sha256 of each file, keyed by repository path, in a stable order. */

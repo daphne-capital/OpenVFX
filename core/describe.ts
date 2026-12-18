@@ -17,6 +17,8 @@ import type {
 } from './types.ts';
 
 export interface EffectSummary {
+  /** Optional shipped picture names in first-use order; absent for ordinary layers. */
+  sheetSlots?: NonNullable<LayerUse['sheet']>[];
   layers: LayerUse[];
   /** Layer kinds used, each once, in first-use order. */
   kinds: LayerUse['kind'][];
@@ -69,7 +71,10 @@ export function describeEffect(def: EffectDef, theme: Theme, o: DescribeOptions 
   const warps = layers.filter((u) => u.warp);
   const parts: string[] = [];
   for (const use of layers) if (use.name !== undefined && !parts.includes(use.name)) parts.push(use.name);
+  const sheetSlots = new Set<NonNullable<LayerUse['sheet']>>();
+  for (const layer of layers) if (layer.sheet) sheetSlots.add(layer.sheet);
   return {
+    ...(sheetSlots.size ? { sheetSlots: [...sheetSlots] } : {}),
     layers,
     kinds,
     parts,
