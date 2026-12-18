@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.museums",
   "src": {
-    "effects/tech/museums.ts": "08f6ab5359d6834bd1c9b465c677b292488d70ac492e003de7166ea03428f9ba"
+    "effects/tech/museums.ts": "2bacf9f258b3388656f67fdb93042edafe7104afce68d130d989296758242ab6"
   },
   "kind": "glints",
   "kind2": "sweep",
@@ -161,6 +161,17 @@
           "glowing carved window border",
           "window frame lighting up",
           "gilded wooden frame edge"
+        ]
+      },
+      "icyWindow": {
+        "e": [
+          "sparkling ice along window",
+          "icy window edge glints",
+          "frosted window sparkle"
+        ],
+        "c": [
+          "winter window frame",
+          "glittering glass rim"
         ]
       }
     },

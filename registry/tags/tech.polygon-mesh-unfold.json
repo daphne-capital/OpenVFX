@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.polygon-mesh-unfold",
   "src": {
-    "effects/tech/polygon-mesh-unfold.ts": "92e2cfd21d6cfe5c7416a2a5edd2f44c005a41b218d2ebaf05c6ef3b867e5df0"
+    "effects/tech/polygon-mesh-unfold.ts": "71cc6683b5838f9b11500ea6e0fa845e5b6777cd58cab88a0365210459d3b28c"
   },
   "kind": "peel",
   "kind2": null,
@@ -118,6 +118,17 @@
           "soft seam compact cube",
           "plain flat net study",
           "quiet minimalist geometric fold"
+        ]
+      },
+      "dullAmberMesh": {
+        "e": [
+          "dull amber glow in mesh",
+          "dim amber wireframe",
+          "soft golden polygon seams"
+        ],
+        "c": [
+          "muted amber hologram",
+          "glowing cube net"
         ]
       }
     },

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "light.hillside-rim",
+  "src": {
+    "effects/light/hillside-rim.ts": "50a2ca0c8d28ecb84e8cccc6c89811adcded5d4bf98fa89022e9e5f3c32e7ac3"
+  },
+  "kind": "rim",
+  "kind2": null,
+  "objects": [
+    "hills"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "nature"
+    ],
+    "c": [
+      "earth"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T10:21:08.293Z",
+  "passes": 1,
+  "note": "Split: only pass zero draws terrain; haze and contour light remain.",
+  "flags": []
+}

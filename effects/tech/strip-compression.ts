@@ -80,6 +80,17 @@ export default defineEffect({
       colors: ['#ffb526', '#a94817', '#ffef99'],
       params: { thickness: 0.7, depth: 0.48, span: 0.24, ribs: 21, travel: 0.45 },
     },
+    fencePulse: {
+      about: 'A bright red pulse travels right along a narrow ribbed fence ribbon.',
+      colors: ['#59313c', '#251723', '#ff0810', '#ff5542'],
+      glow: 1.45,
+      params: { length: 5.8, thickness: 0.65, depth: 0.34, span: 0.39, ribs: 7, travel: 0.69, flatten: 0 },
+      parts: {
+        strip: { stretch: [1, 0.78] },
+        ribs: { stretch: [1, 2], opacity: 0.62 },
+        pressure: { stretch: [1, 0.74], blend: 'add' },
+      },
+    },
     ribbonSheen: {
       about: 'A quick bright sheen sweeps cleanly along a flat satin ribbon.',
       colors: ['#c93b62', '#611630', '#f7b2c8', '#ffffff'],

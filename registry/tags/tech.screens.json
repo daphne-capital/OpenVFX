@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.screens",
   "src": {
-    "effects/tech/screens.ts": "6165f76f1fcbf01e01f7e0883f464a19d1df6c89e0961563f29072337a919776"
+    "effects/tech/screens.ts": "a8a0898250323ae5c42158b8b493388f1bfd318d7e2414dac98990bf8a10c01e"
   },
   "kind": "debris",
   "kind2": "rings",
@@ -120,6 +120,28 @@
           "no bounce hard drop",
           "bold wide shock ring",
           "weighty screen thud"
+        ]
+      },
+      "goldMedallion": {
+        "e": [
+          "dropping medallion bouncing",
+          "gold medal bounces twice",
+          "falling gold coin"
+        ],
+        "c": [
+          "reward medal landing",
+          "bouncing loot token"
+        ]
+      },
+      "redAlarmPulse": {
+        "e": [
+          "red alarm screen pulse drop",
+          "red warning badge drop",
+          "double red alert pulse"
+        ],
+        "c": [
+          "screen warning",
+          "alarm rings"
         ]
       }
     },

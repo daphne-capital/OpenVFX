@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/tech/lens-grinding-pitch-laps.ts": "c529eab1d3878055bfb3225e0b93b9958cdff494720809c5510cc457f03abba0",
+    "effects/tech/lens-grinding-pitch-laps.ts": "e3f12a665065b1546e21e9cfac3b8154a55e045b443e43bb1b4cce2d14fbb63e",
     "shapes/tech-lens-grinding-pitch-laps.ts": "4d5a18fcb104ba2e5730f201bf66f83004fd07a8738833085726f7976957a861"
   },
   "core": "f2966018d",
@@ -40,14 +40,16 @@
       "coldStart",
       "hotPolish",
       "fineOptical",
-      "rainbowStone"
+      "rainbowStone",
+      "ironFlywheel"
     ],
     "variantReach": {
       "amberLamp": 2.015,
       "coldStart": 1.733,
       "hotPolish": 2.311,
       "fineOptical": 1.306,
-      "rainbowStone": 1.859
+      "rainbowStone": 1.859,
+      "ironFlywheel": 2.115
     },
     "closest": {
       "id": "tech.aperture-blade-iris-open",

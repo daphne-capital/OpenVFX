@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.wire-wrap-post-coil",
   "src": {
-    "effects/tech/wire-wrap-post-coil.ts": "d837ec9cc7844c489c70edd07d0631fc48f4f163b3280f48c4fff397b3fd45cc"
+    "effects/tech/wire-wrap-post-coil.ts": "75cf519ab6e3b733576085e2738c22ebd2c987da9cacbd5b9079576a1f9590b1"
   },
   "kind": "cord",
   "kind2": null,
@@ -20,13 +20,11 @@
       "impact"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:astra-build-4204",
   "at": "2026-12-16T21:36:07.803Z",
   "passes": 2,
   "note": "coil, seat ring, glints and flecks remain",
-  "flags": [
-    "moving-matter:tool"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -121,6 +119,17 @@
           "brief test wire wind",
           "clean no fleck wrap",
           "rapid circuit tack"
+        ]
+      },
+      "ropeOnTimber": {
+        "e": [
+          "rope wrapping around wooden post",
+          "hemp rope around timber",
+          "wind rope around stake"
+        ],
+        "c": [
+          "wooden fence post",
+          "rope lashing"
         ]
       }
     },

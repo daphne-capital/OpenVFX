@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "light.painted-clay-cup-sheen",
+  "src": {
+    "effects/light/painted-clay-cup-sheen.ts": "2d1e86b44ccd294a035589fd54a5bddc05e2bf2fc3be85d262d3effe4a2a9ad9"
+  },
+  "kind": "sweep",
+  "kind2": "glints",
+  "objects": [
+    "cup",
+    "paint"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "pickup"
+    ],
+    "c": [
+      "reward"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T10:21:07.876Z",
+  "passes": 1,
+  "note": "Split: layers two and three draw travelling sheen and rim glint.",
+  "flags": [
+    "split-shape:cup:painted-clay-cup#clayCup",
+    "split-shape:paint:painted-clay-cup#clayCup"
+  ]
+}

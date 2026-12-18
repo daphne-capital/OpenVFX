@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "light.drifting-arc-pieces",
+  "src": {
+    "effects/light/drifting-arc-pieces.ts": "ad228ed535110d0528f1313ec93a588789b9055e26262e472770a6b743683cfc"
+  },
+  "kind": "debris",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "arcane"
+    ],
+    "c": [
+      "shield"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T10:21:07.646Z",
+  "passes": 1,
+  "note": "Curved fragments of light rotate apart with glints and dust.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

@@ -242,6 +242,12 @@ export default defineEffect({
         swallow: { colors: ['#bce4ff', '#ffffff'] },
       },
     },
+    mergingStripes: {
+      about: 'Three stripes race downwards as the left stripe cuts across to join the middle one in a wider band.',
+      colors: ['#ff833b', '#597aff', '#18d9e8', '#f4fcff'], glow: 0.18, volume: 0,
+      params: { laneCount: 3, raceSpeed: 1.3, fallTime: 1.28, beadSize: 0.1, trailWidth: 1.35, trailLength: 0.6, paneWidth: 1.35, paneHeight: 3.2, bend: 0 },
+      parts: { pane: { off: true }, mist: { off: true }, beads: { off: true }, lens: { off: true }, swallow: { off: true } },
+    },
   },
   build(fx) {
     make(fx, false);

@@ -396,6 +396,8 @@ export default defineEffect({
   id: 'tech.tape-measure-snap-back',
   title: 'Tape Measure Snap Back',
   category: 'tech',
+  kind: 'jolt',
+  objects: ['blade', 'case', 'spool'],
   source: 'tape-measure-snap-back/tape-measure-case-spin-reel',
   use: 'A yellow steel tape measure case sits on a workbench as its spool ticks slowly while the marked blade reels back in under a bench lamp, snapping home on stop.',
   find: {
@@ -469,6 +471,13 @@ export default defineEffect({
       about: 'Drafting-table cyan blueprint reel gliding cleanly in reverse with dense metric ticks and no sparks or dust.',
       colors: ['#26b5ff', '#0d2b4e', '#b8f2ff'],
       params: { tickDensity: 1.9, dragAmount: 0.05, sparks: 0, dust: 0, spinSpeed: -2 },
+    },
+    glowingUnspool: {
+      about: 'A glowing lime tape measure unspools a long blade with dark graduations as its mint-lit reel turns.',
+      colors: ['#bbff36', '#234461', '#48ffcd'],
+      speed: 0.35,
+      glow: 2.4,
+      params: { spinSpeed: -3, dragAmount: 0.12, bladeLength: 2.1, tickDensity: 1.1, lampGlow: 1.5, sparks: 4, dust: 7 },
     },
     brassTailor: {
       about: 'Antique brass workshop reel turning slowly in reverse under a warm golden bench lamp with subtle drag.',

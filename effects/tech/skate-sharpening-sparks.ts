@@ -290,6 +290,8 @@ export default defineEffect({
   id: 'tech.skate-sharpening-sparks',
   title: 'Skate Sharpening Sparks',
   category: 'tech',
+  kind: 'spray',
+  objects: ['wheel', 'guard'],
   source: 'skate-sharpening-sparks/rink-grinder-wheel-spin-up',
   use: 'An electric grinder wheel winds up from rest, blurring its stone face into a pale ring while its guard rim glows and throws sharpening sparks along +x.',
   find: {
@@ -339,6 +341,18 @@ export default defineEffect({
       colors: ['#e87a48', '#22595e', '#6bf0d5', '#f2fffd'],
       params: { sparkFan: 1.15, sparkCount: 46, wheelGlow: 1.25 },
       parts: { guard: { off: true } },
+    },
+    spinningSteel: {
+      about: 'Three bright streaks of light spin around the rim of a polished steel disc.',
+      colors: ['#92a1b2', '#192637', '#94c9ec', '#778697'],
+      params: { wheelSize: 1.46, spinUpTime: 0.29, wheelGlow: 0.45, gritDust: 0 },
+      parts: {
+        guard: { off: true },
+        contactSparks: { off: true },
+        sparkStreaks: { off: true },
+        shavings: { off: true },
+        spinStreaks: { size: 2.1, colors: ['#ffffff', '#8adeff'] },
+      },
     },
   },
   build(fx) {

@@ -16,6 +16,8 @@ export default defineEffect({
   id: 'tech.robot-battles',
   title: 'Grinding disc',
   category: 'tech',
+  kind: 'spray',
+  objects: ['disc'],
   use: 'A robot\'s spinning disc weapon grinds along the floor. Play it where the disc meets the floor, facing +x; stop it when the disc stops. Move the effect and the sparks stay behind as a wake.',
   find: {
     en: ['grinder', 'saw disc', 'spinning blade', 'sparks wake', 'robot fighter', 'arena combat', 'disc spinner', 'grinding sparks', 'circular saw'],
@@ -50,6 +52,15 @@ export default defineEffect({
     heavy: {
       about: 'A huge slow disc with a wide shower of heavy sparks and a long wake.',
       scale: 1.5, speed: 0.8, params: { radius: 0.8, spin: 3, teeth: 7, sparks: 120, fan: 1.2, wakeLength: 5 },
+    },
+    airTrail: {
+      about: 'A fast spinning silver disc leaves a faint streak of air along its trailing edge.',
+      colors: { primary: '#7798aa', secondary: '#94b5c9', accent: '#def5ff', core: '#f6fcff' },
+      glow: 0.28, params: { radius: 0.84, spin: 9, teeth: 14, wakeLength: 3.6, embers: 0 },
+      parts: {
+        sparks: { off: true }, flare: { off: true }, light: { off: true },
+        wake: { size: 0.32, colors: { secondary: '#384d60', accent: '#567387', primary: '#7798aa', core: '#9cbdcb' } },
+      },
     },
     dying: {
       about: 'A worn-out disc, a few weak sparks and no wake.',

@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "shadow.glass-pipe-on-brick",
+  "src": {
+    "effects/shadow/glass-pipe-on-brick.ts": "90986e91808df30dba31674c72e42925d029f4bd1a54c65203b586630435a097"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "bricks",
+    "pipe"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": [
+      "light",
+      "tech"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T10:42:14.197Z",
+  "passes": 1,
+  "note": "Hollow elbow shadow drifts across the receiving surface.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

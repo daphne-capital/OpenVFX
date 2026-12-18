@@ -73,6 +73,13 @@ export default defineEffect({
       about: 'A small cup at a close tap: a short fall into a little pail.',
       scale: 0.6, params: { pail: 0.8, height: 0.8, bead: 0.8, fill: 0.3 },
     },
+    gleamingSap: {
+      about: 'A golden bead of sap catches the light as it stretches to a point and falls slowly.',
+      colors: ['#e58a15', '#904212', '#b9600c', '#fffad5'],
+      speed: 0.56, glow: 0.65,
+      params: { rate: 2, height: 1.6, bead: 1.7, splash: 0, ripple: 0 },
+      parts: { spout: { off: true }, pail: { off: true } },
+    },
     canopyDrips: {
       about: 'A heavy blue raindrop stretches under a canopy edge and falls in slow motion into a small ripple.',
       colors: ['#268ebc', '#267d91', '#5ba995', '#bdf9ff'],

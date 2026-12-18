@@ -1,17 +1,17 @@
 {
   "id": "teleport.warp-in",
-  "author": "neon",
+  "author": "astra-build-4213",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/teleport/warp-in.ts": "410b5c0d074da636df3a501e0a780dbcfd02cb8f2d839e21fcb29e315a00d8c0",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "effects/teleport/warp-in.ts": "cd790b018f82074f353c48383cc4668b580d2056f3c3985e795f7b29ddc5661d",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
     "shapes/warp-sphere.ts": "e32a898cc310a2252bdeccc8e01c7b3abf93417af7a6ecab93f471ad3e2d5754"
   },
-  "sheet": "d993c4742ad086ab995c1b13cde2928af3c0b81439c8bc620a4cf4eb1fd9996f",
-  "at": "2026-12-14T13:55:20.229Z",
+  "sheet": "3c6edbe7df3c9997c9b7212b13c3c4ac4ae1e5649c9728d5639d81547648b00b",
+  "at": "2026-12-18T10:39:37.973Z",
   "history": []
 }

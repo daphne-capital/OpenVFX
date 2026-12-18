@@ -259,6 +259,8 @@ export default defineEffect({
   id: 'tech.signal-jammer-bands',
   title: 'Signal jammer bands',
   category: 'tech',
+  kind: 'sweep',
+  objects: ['monitorFrame'],
   use: 'A horizontal band of tinted interference noise rolls slowly down a stylised CRT monitor frame, pushing the signal display above it sideways before wrapping back to the top after a brief settled pause.',
   find: {
     en: ['signal jammer', 'rolling band', 'interference', 'crt static', 'monitor noise', 'scan sweep', 'ferrite roll', 'screen jam', 'broadcast glitch'],
@@ -301,6 +303,16 @@ export default defineEffect({
       colors: ['#ff3b4a', '#521520', '#ffbe4d', '#ffffff'],
       params: { sweepSpeed: 4, bandHeight: 1.55, bandTint: 1.6, pictureShift: 1.7, snowRate: 34 },
       speed: 1.2,
+    },
+    dopplerScan: {
+      about: 'A red Doppler scan band edged in electric blue sweeps down the display.',
+      colors: ['#133b76', '#050e22', '#123576', '#3885ff'],
+      params: { bandHeight: 1.4, bandTint: 1.15, pictureShift: 0.3, grainScale: 0.5, traceWidth: 1.85, snowRate: 0 },
+      parts: {
+        rollBand: { colors: ['#fc1506', '#ff1804', '#ff0800', '#ff3010'], size: 0.9 },
+        carrierTrace: { colors: ['#006aff', '#004fff', '#005bff', '#209aff'], size: 1.8 },
+      },
+      glow: 0.6,
     },
     quietMonitor: {
       about: 'A calm green-phosphor standby monitor with a thin gentle sweep, mild shift and no carrier ribbons or static snow.',

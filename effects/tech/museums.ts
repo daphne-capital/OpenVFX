@@ -190,6 +190,14 @@ export default defineEffect({
       params: { width: 1.5, ratio: 0.72, paneAngle: 14, thickness: 0.52, glints: 3, glintSize: 0.5, tail: 0.3, laps: 1, sheen: 0, twinkles: 0 },
       parts: { sheen: { off: true }, skylight: { off: true }, glints: { brightness: 0.72 } },
     },
+    icyWindow: {
+      about: 'White stars sparkle along the ice-blue edges of a frosted windowpane.',
+      colors: ['#70d5ff', '#387ac6', '#e2fbff', '#ffffff'],
+      speed: 0.45,
+      glow: 0.3,
+      params: { ratio: 0.78, paneAngle: 0, thickness: 1.8, glints: 8, glintSize: 1.48, tail: 0.06, sheen: 0, twinkles: 6 },
+      parts: { skylight: { off: true }, glints: { brightness: 0.92 } },
+    },
     carvedWindow: {
       about: 'Warm golden light tracing and lighting up the thick beveled edges of a carved window frame.',
       colors: ['#a65e26', '#42200d', '#ffcf66', '#fff1bf'],

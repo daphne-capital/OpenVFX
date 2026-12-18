@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.robot-battles",
   "src": {
-    "effects/tech/robot-battles.ts": "f097e40242e5481639f447be9207036ef29ee4a38866b355575218462acbe04c"
+    "effects/tech/robot-battles.ts": "d7c084b9963d87e6c23f4741fb3d26e79e2c3356e43357d00abb8f817745889e"
   },
   "kind": "spray",
   "kind2": "trail",
@@ -119,6 +119,17 @@
           "sparse faint friction sparks",
           "wakeless tired disc",
           "stalling broken blade"
+        ]
+      },
+      "airTrail": {
+        "e": [
+          "spinning disc faint air trail",
+          "rotating blade thin wind trail",
+          "spinning saw without sparks"
+        ],
+        "c": [
+          "silver disc",
+          "air wake"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.radio-indicator",
   "src": {
-    "effects/tech/radio-indicator.ts": "d2b60ce11d5f8b8cd63699f46a6b340388a567caa4f428768dfe09a27cb74488"
+    "effects/tech/radio-indicator.ts": "4bea6eda097b946d93234dcf848370a80873c04dc6d4d4d2130cef7c0350a359"
   },
   "kind": "glow",
   "kind2": "rings",
@@ -100,6 +100,30 @@
         "c": [
           "radio lamp overlay",
           "indicator without radio housing"
+        ]
+      },
+      "fadingTowerPulse": {
+        "e": [
+          "fading radio tower pulse",
+          "radio mast beacon",
+          "fading broadcast waves",
+          "pulsing antenna light"
+        ],
+        "c": [
+          "red beacon flash",
+          "outward signal arcs"
+        ]
+      },
+      "twinArcFlash": {
+        "e": [
+          "two thin light arcs flashing",
+          "twin flashing arcs",
+          "pulsing blue light arcs",
+          "paired curved light streaks"
+        ],
+        "c": [
+          "signal pulse",
+          "flashing light"
         ]
       }
     },

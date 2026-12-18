@@ -101,6 +101,8 @@ export default defineEffect({
   id: 'tech.street-sports',
   title: 'Rail spark fan',
   category: 'tech',
+  kind: 'spray',
+  objects: ['rail'],
   source: 'street-sports/rail-spark-fan',
   use: 'A skateboard or bike grinds a rail or ledge. Play it on the rail where the truck grinds; the board travels along +x, tipped by the rail angle.',
   find: {
@@ -136,6 +138,12 @@ export default defineEffect({
     ghost: {
       about: 'A cold violet trace with no scrape or embers, for a spirit board or an echo of a past run.',
       colors: ['#c8a8ff', '#6a3dff', '#ffffff'], opacity: 0.9, parts: { scrape: { off: true }, embers: { off: true } }, params: { drop: 5 },
+    },
+    trainWheel: {
+      about: 'A braking train wheel throws a low stream of hot orange sparks back along the rail.',
+      colors: ['#ffaa31', '#ff4d10', '#ff751c', '#ffdd91'], speed: 1.15,
+      parts: { glint: { size: 0.48 }, rail: { colors: ['#566879', '#8095a7', '#62788b', '#afc0cb'] } },
+      params: { length: 2.9, sparks: 66, spread: 0.58, throw: 9.1, lift: 0.24, drop: 9, sparkSize: 0.69, scrape: 0.19, embers: 16 },
     },
     downhill: {
       about: 'A fast run down a steep stair rail with a long, hot scrape and a low fan.',

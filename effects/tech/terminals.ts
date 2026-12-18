@@ -38,6 +38,8 @@ export default defineEffect({
   id: 'tech.terminals',
   title: 'Blinking caret',
   category: 'tech',
+  kind: 'glow',
+  objects: [],
   use: 'A text cursor in a terminal, editor or chat box: play it at the typing position and move it as the text grows. It blinks on a soft fade until stopped.',
   find: {
     en: ['blinking cursor', 'text caret', 'insertion bar', 'terminal cursor', 'typing cursor', 'input caret', 'command prompt', 'blink cadence', 'text field focus'],
@@ -78,6 +80,12 @@ export default defineEffect({
     hover: {
       about: 'A typist pausing: the bar hangs half translucent in a slow, shallow fade.',
       colors: ['#7ad7ff', '#2b6fd6', '#e8f8ff'], params: { blinks: 1, dip: 0.45, hold: 0.2, curve: 1.2, echo: 0 },
+    },
+    targetSquare: {
+      about: 'A bright green square blinks on and off at the target point.',
+      colors: ['#12dc3a', '#009b39', '#62ff86'], glow: 0.25,
+      params: { width: 0.4, height: 0.4, curve: 4, hold: 0.2 },
+      parts: { rule: { off: true }, echo: { off: true }, halo: { off: true } },
     },
     italic: {
       about: 'An editor\'s slanted caret over a wide ruled baseline, fast and bright.',

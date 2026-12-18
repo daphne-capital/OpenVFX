@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.windows",
   "src": {
-    "effects/tech/windows.ts": "009853f66d7ad624290aee6fe4aefe9f553cb06375b4e28d21b6be48a3411154"
+    "effects/tech/windows.ts": "f1f25a68964bc648aa9f660a27a75edc0f8d1ebf953f1b84289d27b1aedeb4ea"
   },
   "kind": "drops",
   "kind2": "trail",
@@ -152,6 +152,17 @@
           "rain seep on brass plate",
           "water streaks down gold metal",
           "condensation on bronze brass frame"
+        ]
+      },
+      "mergingStripes": {
+        "e": [
+          "merging running stripes",
+          "racing stripes joining together",
+          "converging vertical streaks"
+        ],
+        "c": [
+          "flowing light bands",
+          "parallel speed lines"
         ]
       }
     },

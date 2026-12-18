@@ -396,6 +396,23 @@ export default defineEffect({
       },
       speed: 0.8,
     },
+    ironFlywheel: {
+      about: 'A heavy iron flywheel spins rapidly on its hub with silver streaks along the rim.',
+      colors: ['#69727b', '#686f75', '#aeb9bf', '#f1f3f4'],
+      params: {
+        lapRadius: 1.65,
+        spinSpeed: 2.5,
+        grooveDensity: 3,
+        warmGlow: 0.25,
+        softenRate: 1.4,
+        sheenGain: 0.6,
+        wispCount: 0,
+        rimGlints: 0,
+      },
+      parts: { lampBeam: { off: true }, sheenSweep: { off: true } },
+      speed: 1.8,
+      glow: 0.15,
+    },
   },
   build(fx) {
     make(fx, false);

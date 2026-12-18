@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.memory-leak-drip",
   "src": {
-    "effects/tech/memory-leak-drip.ts": "3dd578411f0ec31041bad324b19275e4efb317bb354cfe184bdab9d19dabc648"
+    "effects/tech/memory-leak-drip.ts": "6e1b2d3923de520bc4df6cec943b1981a89bd18baa8c097959aa52a3bf471013"
   },
   "kind": "drops",
   "kind2": "rings",
@@ -154,6 +154,17 @@
         "c": [
           "inky puddle ripples",
           "oil leak"
+        ]
+      },
+      "mistPool": {
+        "e": [
+          "glowing mist leaking into pool",
+          "turquoise fog spilling into water",
+          "luminous vapor over ripples"
+        ],
+        "c": [
+          "mist cascade",
+          "glowing pool"
         ]
       }
     },

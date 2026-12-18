@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.soil-heating-cable-mats",
   "src": {
-    "effects/tech/soil-heating-cable-mats.ts": "8689f13e18f993dacf959b79671e548176a2ee87762349228740efd7593d1aae"
+    "effects/tech/soil-heating-cable-mats.ts": "08d450c52460fdda40aed84e6645df91fdd1510c41a96857bb054b4f0ac0ef63"
   },
   "kind": "trace",
   "kind2": null,
@@ -131,6 +131,17 @@
           "pure glowing traces",
           "no steam cable mat",
           "minimal drum spool"
+        ]
+      },
+      "blackFloorCable": {
+        "e": [
+          "black cable unspooling across floor",
+          "rolling out black rubber cable",
+          "spool laying floor cable"
+        ],
+        "c": [
+          "wire reel",
+          "power cord"
         ]
       }
     },

@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/tech/radio-indicator.ts": "d2b60ce11d5f8b8cd63699f46a6b340388a567caa4f428768dfe09a27cb74488",
+    "effects/tech/radio-indicator.ts": "4bea6eda097b946d93234dcf848370a80873c04dc6d4d4d2130cef7c0350a359",
     "shapes/radio-indicator.ts": "e6cb2c372b12f9f110d01e241e42236a8e9322d42af21743894f9b82268ff34d"
   },
-  "core": "6c72e12c",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 5,
@@ -38,6 +38,8 @@
       "distressBeacon",
       "tacticalGreen",
       "cyberCyan",
+      "fadingTowerPulse",
+      "twinArcFlash",
       "bareLed"
     ],
     "variantReach": {
@@ -45,6 +47,8 @@
       "distressBeacon": 1.807,
       "tacticalGreen": 1.75,
       "cyberCyan": 1.749,
+      "fadingTowerPulse": 1.484,
+      "twinArcFlash": 1.372,
       "bareLed": 1.519
     },
     "closest": {

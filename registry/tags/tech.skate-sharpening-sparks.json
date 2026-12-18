@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.skate-sharpening-sparks",
   "src": {
-    "effects/tech/skate-sharpening-sparks.ts": "7f9b65d0526e80922b07c7a9cf55b1f9c03a8a2bb498c0cbd48a99d03b4fe722"
+    "effects/tech/skate-sharpening-sparks.ts": "fdfe26c00ada389062c628084b6936104c7874f8eb38b18c856189b92f5abe22"
   },
   "kind": "spray",
   "kind2": "orbit",
@@ -118,6 +118,17 @@
           "copper teal open stone",
           "exposed spinning disc",
           "broad wild spark scatter"
+        ]
+      },
+      "spinningSteel": {
+        "e": [
+          "spinning light streaks on metal",
+          "rotating steel disc highlights",
+          "light trails around metal rim"
+        ],
+        "c": [
+          "metal wheel spin up",
+          "polished steel reflection"
         ]
       }
     },

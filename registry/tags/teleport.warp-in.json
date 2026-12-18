@@ -2,7 +2,7 @@
   "v": 1,
   "id": "teleport.warp-in",
   "src": {
-    "effects/teleport/warp-in.ts": "410b5c0d074da636df3a501e0a780dbcfd02cb8f2d839e21fcb29e315a00d8c0"
+    "effects/teleport/warp-in.ts": "cd790b018f82074f353c48383cc4668b580d2056f3c3985e795f7b29ddc5661d"
   },
   "kind": "glow",
   "kind2": "rings",
@@ -124,6 +124,17 @@
           "oversized intimidating spawn orb",
           "thick red entrance rings",
           "dramatic boss materialize"
+        ]
+      },
+      "whiteStreak": {
+        "e": [
+          "white streak in colored light",
+          "white streak in blue glow",
+          "white spark entering violet orb"
+        ],
+        "c": [
+          "inward light streak",
+          "blue violet glow"
         ]
       }
     },

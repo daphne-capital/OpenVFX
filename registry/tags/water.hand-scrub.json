@@ -19,9 +19,9 @@
     "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T09:50:25.092Z",
-  "passes": 1,
-  "note": "Two patches of moving lather shed bubbles and drips.",
+  "at": "2026-12-18T10:42:14.345Z",
+  "passes": 2,
+  "note": "Moving banks of lather swell, releasing bubbles and drips.",
   "flags": [
     "moving-matter:lowerHand",
     "moving-matter:upperHand"

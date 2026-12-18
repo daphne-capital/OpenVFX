@@ -5,7 +5,7 @@
     "effects/ambient/polynesian.ts": "929659e9f69163b37ef61e32942759c40bffd7b64065bca8790f1f2789888d4b"
   },
   "kind": "cord",
-  "kind2": "trace",
+  "kind2": null,
   "objects": [
     "hulls"
   ],
@@ -19,9 +19,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T09:50:24.327Z",
-  "passes": 1,
-  "note": "Split: hulls are boats; the luminous seam, lashing and knots remain.",
+  "at": "2026-12-18T10:21:07.515Z",
+  "passes": 2,
+  "note": "Split: seam is light; zigzag cord, knots and chips remain.",
   "flags": [
     "split-shape:hulls:ambient-hull#hull",
     "moving-matter:hulls"

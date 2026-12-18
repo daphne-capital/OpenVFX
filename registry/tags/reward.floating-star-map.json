@@ -2,10 +2,10 @@
   "v": 1,
   "id": "reward.floating-star-map",
   "src": {
-    "effects/reward/floating-star-map.ts": "d83409a01c51ac0d6b7892b72681ef5fcd9d9c58b06fd968b37c22d6977103a9"
+    "effects/reward/floating-star-map.ts": "820b77b6689de85d03c321d2d942491a37b8fdb5643f78e0061572bc7ac533f3"
   },
-  "kind": "orbit",
-  "kind2": "motes",
+  "kind": "spray",
+  "kind2": "orbit",
   "objects": [
     "map"
   ],
@@ -16,14 +16,14 @@
       "celebration"
     ],
     "c": [
-      "pickup",
-      "ui"
+      "ui",
+      "pickup"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T06:28:14.024Z",
+  "at": "2026-12-18T10:42:14.384Z",
   "passes": 1,
-  "note": "Spinning stars fly outward in pairs with a dust scatter.",
+  "note": "Paired stars spin outward amid drifting dust.",
   "flags": [
     "moving-matter:map"
   ],

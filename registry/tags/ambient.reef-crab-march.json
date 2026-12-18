@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.reef-crab-march",
   "src": {
-    "effects/ambient/reef-crab-march.ts": "724f6954c3cc371493e73e9b43a4f3fec0ceafae1aae2eaf87e2bb2d35fe76ed"
+    "effects/ambient/reef-crab-march.ts": "56c98e2ec4f3f857a3c61e1db37b6232ab050814e8ca2b46b8bd4498ee9a87bf"
   },
   "kind": "flock",
   "kind2": "figure",
@@ -22,9 +22,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T07:55:29.858Z",
+  "at": "2026-12-18T10:21:07.453Z",
   "passes": 1,
-  "note": "Split: crabs are figures; lantern highlights alone may suggest a procession.",
+  "note": "Split: lanterns appear to be moving crab highlights, not bodies.",
   "flags": [
     "moving-matter:coral"
   ],

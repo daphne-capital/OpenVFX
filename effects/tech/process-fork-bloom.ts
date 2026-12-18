@@ -381,6 +381,28 @@ export default defineEffect({
       parts: { panelSlot: { off: true }, sparks: { off: true }, spores: { off: true } },
       volume: 0.7,
     },
+    parallelTraces: {
+      about: 'Twin glowing cyan traces emerge from a single line and sweep to the right in parallel.',
+      colors: ['#49edff', '#112849', '#a6fff5'],
+      params: {
+        igniteSpeed: 0.7,
+        filamentWidth: 2,
+        afterglowLength: 0.25,
+        slotLength: 2.8,
+        forkSpread: 0.35,
+        sparks: 0,
+        spores: 0,
+      },
+      parts: {
+        panelSlot: { size: 0.95 },
+        filament: { off: true },
+        blooms: { off: true },
+        afterglow: { size: 2.5 },
+      },
+      glow: 2,
+      intensity: 1.5,
+      speed: 0.85,
+    },
     glassTraces: {
       about: 'Thin turquoise circuit traces light up in sequence beneath a blue glass panel.',
       colors: ['#18e5be', '#4279a1', '#bcecff'],

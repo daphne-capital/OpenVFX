@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.tape-measure-snap-back",
   "src": {
-    "effects/tech/tape-measure-snap-back.ts": "cc34ffffcc5f24d4cde5ffbef3f194d6507e2042e22e36dc9cf953382238278b"
+    "effects/tech/tape-measure-snap-back.ts": "77988caec6e16df0c3c59e3da4c5dfe74d3d5f771c699343e1488f14e8daa1ed"
   },
   "kind": "jolt",
   "kind2": "orbit",
@@ -138,6 +138,17 @@
           "golden workshop lamp",
           "slow reverse spool",
           "warm vintage metal"
+        ]
+      },
+      "glowingUnspool": {
+        "e": [
+          "glowing tape measure unspooling",
+          "neon measuring tape extending",
+          "luminous tape measure unwinding"
+        ],
+        "c": [
+          "glowing ruler",
+          "lime green measuring tape"
         ]
       }
     },

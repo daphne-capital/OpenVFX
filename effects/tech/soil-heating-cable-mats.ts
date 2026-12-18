@@ -227,6 +227,8 @@ export default defineEffect({
   id: 'tech.soil-heating-cable-mats',
   title: 'Soil Heating Cable Mats',
   category: 'tech',
+  kind: 'trace',
+  objects: ['regolithBed', 'loomDrum'],
   source: 'soil-heating-cable-mats/veyra-loom-roll-out',
   use: 'A crawler cable drum rolls across cold regolith soil, unspooling parallel heating cable lanes that light up in warm glowing lines behind it.',
   find: {
@@ -278,6 +280,17 @@ export default defineEffect({
       about: 'Pure glowing cable grid and rolling drum with steam wisps and contact sparks switched off.',
       params: { cableGap: 0.26, glowWidth: 1.45, drumScale: 1.25, steamRate: 0, sparkCount: 0 },
       parts: { steamWisps: { off: true }, weldSparks: { off: true } },
+    },
+    blackFloorCable: {
+      about: 'A steel spool rolls across the floor, paying out black rubber cable behind it.',
+      colors: ['#22272c', '#828b93', '#bec4ca'],
+      glow: 0,
+      params: { rollSpeed: 0.82, matWidth: 3.3, matDepth: 1, drumScale: 0.8, glowWidth: 1.8, steamRate: 0, sparkCount: 0 },
+      parts: {
+        regolithBed: { off: true },
+        leadCables: { colors: ['#282b30', '#202328', '#25292e', '#383d43'], stretch: [1, 0.1], size: 2.5 },
+        light: { off: true },
+      },
     },
   },
   build(fx) {
