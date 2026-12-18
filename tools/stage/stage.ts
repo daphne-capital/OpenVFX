@@ -7,6 +7,7 @@ import type { CanvasHost } from '../../hosts/canvas.ts';
 import { MARK_FLOATS } from '../../core/glsl.ts';
 import { createSceneTexture, ortho2d } from '../../render/gl2/renderer.ts';
 import { THEMES } from '../../themes/index.ts';
+import { previewThemes } from './themes.ts';
 import type { EffectDef, Handle, PlayOptions, Styling } from '../../core/types.ts';
 import { flashGrid, flashSeries, measureFlashes, measureFrame } from './flash.ts';
 import type { FlashResult } from './flash.ts';
@@ -53,8 +54,8 @@ function styleOf(style: Variant['style']): Styling & Pick<PlayOptions, 'element'
   if (!style) return {};
   const out = { ...style } as Record<string, unknown>;
   if (typeof style.theme === 'string') {
-    out.theme = THEMES.find((t) => t.id === style.theme);
-    if (!out.theme) throw new Error(`style.theme: no theme "${style.theme}" (there are: ${THEMES.map((t) => t.id).join(', ')})`);
+    out.theme = previewThemes.find((t) => t.id === style.theme);
+    if (!out.theme) throw new Error(`style.theme: no theme "${style.theme}" (there are: ${previewThemes.map((t) => t.id).join(', ')})`);
   }
   if (typeof style.element === 'string') {
     out.element = ELEMENTS.find((e) => e.id === style.element);
@@ -154,7 +155,7 @@ const SCREEN = { width: 256, height: 144, units: 24 };
 export function session(v: Variant, cell: number, screen = false, room = 1.08, exact = false): Session {
   const def = byId.get(v.effect);
   if (!def) throw new Error(`Unknown effect "${v.effect}"`);
-  const theme = THEMES.find((t) => t.id === (v.theme ?? 'neon')) ?? THEMES[0];
+  const theme = previewThemes.find((t) => t.id === (v.theme ?? 'neon')) ?? THEMES[0];
   if (!theme) throw new Error('No themes');
   const element = ELEMENTS.find((e) => e.id === v.element) ?? null;
   const canvas = document.createElement('canvas');
@@ -359,7 +360,7 @@ function measure(v: Variant, cell = 128, fps = 60, screen = false): Measured {
 function stacked(v: Variant, plays = 5, gap = 0.2, fps = 60): FlashResult {
   const def = byId.get(v.effect);
   if (!def) throw new Error(`Unknown effect "${v.effect}"`);
-  const theme = THEMES.find((th) => th.id === (v.theme ?? 'neon')) ?? THEMES[0];
+  const theme = previewThemes.find((th) => th.id === (v.theme ?? 'neon')) ?? THEMES[0];
   if (!theme) throw new Error('No themes');
   const w = SCREEN.width;
   const h = SCREEN.height;

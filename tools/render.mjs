@@ -390,7 +390,7 @@ if (import.meta.filename === process.argv[1]) {
         return `<an id from ${file.slice(3)}>`;
       }
     };
-    const themeIds = await ids('../themes/index.ts', 'THEMES');
+    const themeIds = await ids('./stage/themes.ts', 'previewThemes');
     const elementIds = await ids('../elements/index.ts', 'ELEMENTS');
     stop([
       'Usage: node tools/render.mjs <effect id> [options]',
@@ -434,6 +434,7 @@ if (import.meta.filename === process.argv[1]) {
   const { default: def } = await import(`../${fileOfEffect(effect)}`);
   const { describeEffect } = await import('../core/index.ts');
   const { THEMES } = await import('../themes/index.ts');
+  const { previewThemes } = await import('./stage/themes.ts');
   const { ELEMENTS } = await import('../elements/index.ts');
   const { span } = await import('./lib/behave.mjs');
   const summary = describeEffect(def, THEMES[0]);
@@ -450,7 +451,7 @@ if (import.meta.filename === process.argv[1]) {
     if (value !== undefined && !allowed.includes(value)) stop(`--${name} must be one of ${allowed.join(', ')}, got "${value}".`);
     return value;
   };
-  const theme = oneOf('theme', 'neon', THEMES.map((t) => t.id));
+  const theme = oneOf('theme', 'neon', previewThemes.map((t) => t.id));
   const element = oneOf('element', undefined, ELEMENTS.map((e) => e.id));
   // A style or element made as a game makes one (core/mix.ts). The stage takes a theme by id, so a made one rides in
   // the play's style as the object itself, as a game passes it: theme for one play, and element beside it.
@@ -464,10 +465,10 @@ if (import.meta.filename === process.argv[1]) {
   let madeTheme;
   if (args.mix !== undefined) {
     const m = /^([\w-]+)~([\w-]+)(?:@([\d.]+))?$/.exec(String(args.mix));
-    const a = m && THEMES.find((t) => t.id === m[1]);
-    const b = m && THEMES.find((t) => t.id === m[2]);
+    const a = m && previewThemes.find((t) => t.id === m[1]);
+    const b = m && previewThemes.find((t) => t.id === m[2]);
     const t = m?.[3] === undefined ? 0.5 : Number(m[3]);
-    if (!a || !b || !(t >= 0 && t <= 1)) stop(`--mix needs two theme ids and a point between them from 0 to 1, as neon~toon@0.5 (themes: ${THEMES.map((x) => x.id).join(', ')}), got "${args.mix}".`);
+    if (!a || !b || !(t >= 0 && t <= 1)) stop(`--mix needs two theme ids and a point between them from 0 to 1, as neon~toon@0.5 (themes: ${previewThemes.map((x) => x.id).join(', ')}), got "${args.mix}".`);
     madeTheme = mixing.mixThemes(a, b, t);
   }
   const themeSeed = num('theme-seed', undefined, () => true, 'a number');
