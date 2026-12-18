@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.cloud-cooling",
   "src": {
-    "effects/shadow/cloud-cooling.ts": "02ba6e52e673c312dd45a6ce94ea6356eff81774f4a7ad7450a91be9b81d98b7"
+    "effects/shadow/cloud-cooling.ts": "7f5b39a6ab4528cab23f7dafc7d1e081c855447014b89846aad8f1767384039d"
   },
   "kind": "shadow",
   "kind2": null,
@@ -89,6 +89,28 @@
         "c": [
           "volcanic ash shadow",
           "smoky shade crossing sunlight"
+        ]
+      },
+      "blueWedge": {
+        "e": [
+          "dark wedge cooling ground blue",
+          "wedge of blue shade",
+          "slanted shadow across sunlit ground"
+        ],
+        "c": [
+          "cloud shading the ground",
+          "cooling sunlight"
+        ]
+      },
+      "moonlitCloud": {
+        "e": [
+          "cloud shadow over moonlight",
+          "clouds dim the moonlight",
+          "shadow crossing moonlit ground"
+        ],
+        "c": [
+          "passing cloud at night",
+          "moonlight fading under clouds"
         ]
       }
     },

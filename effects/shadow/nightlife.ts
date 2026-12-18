@@ -108,6 +108,8 @@ export default defineEffect({
   id: 'shadow.nightlife',
   title: 'Kick drum tiles',
   category: 'shadow',
+  kind: 'lamprow',
+  objects: ['frames'],
   source: 'nightlife/kick-drum-tiles',
   use: 'A dance floor, a club or a rhythm stage that answers the music. Play it on the floor under the action and stop it when the music ends; set `gain` live to follow the volume.',
   find: {
@@ -156,6 +158,18 @@ export default defineEffect({
     mini: {
       about: 'A small dance stage: a compact floor of tiny panels for a bar corner or a booth.',
       params: { floorSize: 1.4, tileSize: 0.4, sparks: 4, spread: 10 }, scale: 0.7,
+    },
+    chalkGrid: {
+      about: 'Squares outlined in chalk white light up in a pale mint ripple across dark slate.',
+      colors: ['#fffef1', '#1a3531', '#abe1cd', '#ffffec'], glow: 0.04,
+      params: { tileSize: 0.96, gap: 0.04, spread: 6, resetDelay: 0.76, afterglow: 0.08, tail: 0.12, scatter: 0.65, snare: 0 },
+      parts: { sparks: { off: true }, flash: { off: true }, underlight: { off: true }, light: { off: true } },
+    },
+    blueGridShadows: {
+      about: 'Deep blue shadows ripple across a grid of slate blue squares from shifting starting points.',
+      colors: ['#224574', '#376299', '#071b45', '#061337'], glow: 0, speed: 0.65,
+      params: { tileSize: 0.54, gap: 0.08, spread: 8, resetDelay: 0.76, afterglow: 0.12, tail: 0.22, scatter: 0.85, snare: 0 },
+      parts: { sparks: { off: true }, flash: { off: true }, underlight: { off: true }, light: { off: true } },
     },
     bare: {
       about: 'Only the panels: no frames, no sparks, no flare, no underlight.',

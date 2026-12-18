@@ -1,0 +1,15 @@
+{
+  "id": "light.stage-mark",
+  "author": "astra-build-3614",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/stage-mark.ts": "7b2e49171991d5a4372b696cd5f352132e2220a92ad1d8ce78812cc0ac318c4f",
+    "shapes/stage-mark.ts": "58d90316d7fb88f2ce8d6066f6ee2cc6221a272e75e5b7cb03afc923d051ce0a"
+  },
+  "sheet": "a22e62943bcd05f24fdc80c046314ebe7e9f51f73db2db33f7e4446785e35de4",
+  "at": "2026-12-18T06:25:44.527Z",
+  "history": []
+}

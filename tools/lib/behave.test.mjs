@@ -101,6 +101,31 @@ describe('helpers', () => {
     assert.ok(shape && Math.hypot(...shape.u) >= 12, 'the fixture draws a quad of half-size 12');
     assert.ok(B.measure(frame).reach >= 12, `measured reach ${B.measure(frame).reach.toFixed(2)}`);
   });
+
+  test('measure: a field counts where its particles are, inside the frame as well as in the total', async () => {
+    const { colours } = await import('./custom.mjs');
+    const def = core.defineEffect({
+      id: 'impact.probe-field', title: 'Probe field', category: 'impact', use: 'A still field at a known place, for measuring the measure.',
+      find: { en: ['probe field', 'test dust', 'measure'], zh: ['探针', '测试'] },
+      events: [], timing: 'once', duration: 1, extent: 2, params: {},
+      build(fx) {
+        fx.field({ name: 'dust', count: 400, life: 1, from: { shape: 'point', at: [1, 0.5] }, speed: 0, size: 0.1, sprite: 'mote', color: 'core' });
+      },
+    });
+    const frame = B.seek(B.stage(def), def, 0.5);
+    assert.equal(frame.markCount, 0, 'a field is one frame item, not marks');
+    const at = B.measure(frame);
+    assert.equal(at.field, 400);
+    assert.ok(at.energy > 0);
+    assert.ok(Math.abs(at.reach - 1) < 1e-3, String(at.reach));
+    // Once the total counted the field and the in-frame sum did not, so every field read as wholly outside.
+    assert.equal(at.within(0.9), 0);
+    assert.ok(Math.abs(at.within(1.1) - at.energy) < 1e-6 * at.energy, `${at.within(1.1)} of ${at.energy}`);
+    assert.equal(at.bad, 0);
+    // The customisation checks see it too: one entry with the field's weight and colour.
+    const [entry] = colours(frame);
+    assert.ok(entry && entry[0] > 0 && entry[1].length === 3 && entry[1].every(Number.isFinite), JSON.stringify(entry));
+  });
 });
 
 describe('sourceProblem (the source-known check), against the real catalogue', () => {
@@ -116,6 +141,36 @@ describe('sourceProblem (the source-known check), against the real catalogue', (
     assert.match(sourceProblem('no-such-domain/an-idea'), /catalog\/domains\/no-such-domain\.json does not exist/);
     assert.match(sourceProblem('weapon-impacts/no-such-idea'), /no family in catalog\/domains\/weapon-impacts\.json holds an idea "no-such-idea"/);
     assert.match(sourceProblem('../other/x'), /is not '<domain>\/<idea id>'/);
+  });
+
+  test('a worktree whose sparse checkout leaves the catalogue out reads the committed file; a deleted file still fails', async () => {
+    const { sourceProblem } = await import('./behave.mjs');
+    const { execFileSync } = await import('node:child_process');
+    const { mkdirSync, mkdtempSync, rmSync, writeFileSync } = await import('node:fs');
+    const { tmpdir } = await import('node:os');
+    const { join } = await import('node:path');
+    const root = mkdtempSync(join(tmpdir(), 'openvfx-sparse-'));
+    const git = (...args) => execFileSync('git', args, { cwd: root, stdio: 'ignore', windowsHide: true });
+    try {
+      mkdirSync(join(root, 'catalog', 'domains'), { recursive: true });
+      const domain = JSON.stringify({ families: [{ ideas: [{ id: 'an-idea' }] }] });
+      writeFileSync(join(root, 'catalog', 'domains', 'kept.json'), domain);
+      writeFileSync(join(root, 'catalog', 'domains', 'gone.json'), domain);
+      writeFileSync(join(root, 'README.md'), 'x');
+      git('init', '-q');
+      git('add', '.');
+      git('-c', 'user.name=t', '-c', 'user.email=t@example.invalid', 'commit', '-q', '-m', 'catalogue');
+      assert.equal(sourceProblem('kept/an-idea', root), '');
+      rmSync(join(root, 'catalog', 'domains', 'gone.json'));
+      assert.match(sourceProblem('gone/an-idea', root), /catalog\/domains\/gone\.json does not exist/, 'a deleted file is not read back from git');
+      git('checkout', '-q', '--', 'catalog/domains/gone.json');
+      git('sparse-checkout', 'set', '--no-cone', '/*', '!/catalog/domains/*');
+      assert.equal(sourceProblem('kept/an-idea', root), '', 'left out by the sparse checkout, read from the index');
+      assert.match(sourceProblem('kept/no-such-idea', root), /no family in catalog\/domains\/kept\.json holds an idea/);
+      assert.match(sourceProblem('no-such-domain/an-idea', root), /catalog\/domains\/no-such-domain\.json does not exist/);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 });
 

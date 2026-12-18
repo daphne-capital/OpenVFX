@@ -178,6 +178,30 @@ export default defineEffect({
         rings: { stretch: [1.12, 0.68], blend: 'normal' },
       },
     },
+    goldenReflection: {
+      about: 'A golden reflection shimmers beneath a portal as bright oval rings open above it.',
+      colors: ['#ffb421', '#da750d', '#ffe06a', '#fff5bc'], glow: 0.98, speed: 0.8,
+      params: { dropSize: 1.15, height: 0.9, rings: 3, ringWidth: 1.4, reach: 1.55, settle: 1.5, lamp: 1.15, lampAngle: 270, waver: 0.55, spray: 14 },
+      parts: {
+        bead: { off: true },
+        reflection: { off: true },
+        lamp: { stretch: [1.75, 0.7], offset: [0, -0.65] },
+        rings: { stretch: [0.6, 0.89], offset: [0, 0.18], colors: ['#ffad09', '#df7605', '#ffcd32', '#fff4a2'] },
+        flash: { stretch: [0.7, 1.4], speed: 0.4, offset: [0, 0.18] },
+      },
+    },
+    reflectionBurst: {
+      about: 'A still reflection on water bursts into widening rings of silver and blue.',
+      colors: ['#459abc', '#a1d8e9', '#87e1ef', '#f0fcff'], glow: 0.38, volume: 0.55,
+      params: { dropSize: 1, height: 2, spray: 0, rings: 5, ringWidth: 0.8, reach: 1.85, settle: 1.25, lampAngle: 90, lamp: 1.55, waver: 1.9 },
+      parts: {
+        bead: { off: true },
+        reflection: { off: true },
+        lamp: { offset: [0, -1.34], stretch: [0.51, 1.32], speed: 2.75 },
+        flash: { size: 0.65 },
+        rings: { stretch: [1, 0.56] },
+      },
+    },
     gravelPuddle: {
       about: 'An overcast raindrop hitting a gravel puddle: muted wet-stone ripples, fine splash droplets and no mirror lamp.',
       colors: ['#95a4ad', '#6b655c', '#d4dce0'], glow: 0.2, volume: 0.7,

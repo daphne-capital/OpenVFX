@@ -1,0 +1,14 @@
+{
+  "id": "light.seam-fade",
+  "author": "astra-build-3649",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/seam-fade.ts": "e28a41cd26961f65b921b21779fd3894b65643469c786c419e9a9cd12814b32f"
+  },
+  "sheet": "fb5f8ec473bf98f5f4692952027efd27b9a336d7736bc484bb4d81f7dc723e91",
+  "at": "2026-12-18T06:48:44.673Z",
+  "history": []
+}

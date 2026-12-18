@@ -1586,6 +1586,7 @@ export function variantPair(record) {
   const list = (Array.isArray(record.variants) ? record.variants : []).filter((v) => v && typeof v.name === 'string');
   const keysOf = (style) => Object.entries(style && typeof style === 'object' ? style : {})
     .flatMap(([k, v]) => (['params', 'parts'].includes(k) && v && typeof v === 'object' ? Object.keys(v).map((n) => `${k}.${n}`) : [k]));
+  const hides = (style) => Object.values(style && typeof style.parts === 'object' && style.parts ? style.parts : {}).some((p) => p && p.off === true);
   let best = null;
   for (let i = 0; i < list.length; i += 1) {
     const a = keysOf(list[i].style);
@@ -1594,7 +1595,10 @@ export function variantPair(record) {
       const shared = b.filter((k) => a.includes(k)).length;
       // The second is laid over the first, so the first shows only in what the second leaves alone: the one that sets
       // more of its own goes first. A pair in which each sets only what the other does comes last.
-      const turned = b.length - shared > a.length - shared;
+      // A variant that switches a part off hides whatever the other one set for that part, so it goes first: laid
+      // over it, the other still shows its own colours and settings on what is left.
+      const hidesA = hides(list[i].style); const hidesB = hides(list[j].style);
+      const turned = hidesA !== hidesB ? hidesB : b.length - shared > a.length - shared;
       const covered = shared === a.length && shared === b.length ? 1 : 0;
       if (!best || covered < best.covered || (covered === best.covered && shared < best.shared)) best = { covered, shared, pair: turned ? [list[j].name, list[i].name] : [list[i].name, list[j].name] };
     }

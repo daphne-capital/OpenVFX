@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.nightlife",
   "src": {
-    "effects/shadow/nightlife.ts": "24fa7f7c8e9ce3028cab524d7e2e6db7292a1a39a632c3f6146c515643f6a08f"
+    "effects/shadow/nightlife.ts": "afdc64a123b36bd323653e05275b02bff1cbc31347a9a4c337f069220678af6d"
   },
   "kind": "lamprow",
   "kind2": null,
@@ -127,6 +127,28 @@
         "c": [
           "unlit border square grid",
           "simple flashing floor squares"
+        ]
+      },
+      "chalkGrid": {
+        "e": [
+          "chalk grid squares lighting up",
+          "chalkboard squares lighting up",
+          "mint ripple across slate tiles"
+        ],
+        "c": [
+          "chalk white grid",
+          "light up squares"
+        ]
+      },
+      "blueGridShadows": {
+        "e": [
+          "shifting blue grid shadows",
+          "navy shadow ripple",
+          "dark waves across blue tiles"
+        ],
+        "c": [
+          "moving square shadows",
+          "blue tile grid"
         ]
       }
     },

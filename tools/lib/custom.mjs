@@ -8,6 +8,7 @@ import { resolveLook, resolveParams } from '../../core/player.ts';
 import { THEMES } from '../../themes/index.ts';
 import { PUSH, TAKES, WIDE_LEVEL, forcesWide } from './wide.mjs';
 
+import { fieldColour, fieldPoints, fieldWeight } from './field.mjs';
 import { meshWeight, meshBoxes } from './mesh.mjs';
 const MARK = 20;
 const VERT = 12;
@@ -37,6 +38,7 @@ function drawn(frame) {
   for (const item of frame.items) {
     if (item.kind === 'shape') sum += item.screen ? item.t[3] : Math.hypot(...item.u) * Math.hypot(...item.v) * 4 * item.t[3];
     else if (item.kind === 'mesh') sum += meshWeight(item);
+    else if (item.kind === 'field') sum += fieldWeight(item);
     else if (item.kind === 'text') sum += Math.hypot(...item.u) * Math.hypot(...item.v) * 4 * item.rgba[3];
   }
   return Number.isFinite(sum) ? sum : Infinity;
@@ -58,6 +60,7 @@ export function colours(frame) {
       const w = item.screen ? item.t[3] : Math.hypot(...item.u) * Math.hypot(...item.v) * 4 * item.t[3];
       out.push([w, [item.c[0], item.c[1], item.c[2]], [item.c[4], item.c[5], item.c[6]], [item.c[8], item.c[9], item.c[10]]]);
     } else if (item.kind === 'mesh') out.push([meshWeight(item), ...item.colors]);
+    else if (item.kind === 'field') out.push(fieldColour(item));
     else if (item.kind === 'text') out.push([Math.hypot(...item.u) * Math.hypot(...item.v) * 4 * item.rgba[3], item.rgba.slice(0, 3)]);
   }
   return out;
@@ -81,6 +84,11 @@ function along(frame, c, axes) {
     if (item.kind === 'mesh' && item.alpha > 0.004) for (const b of meshBoxes(item)) {
       axes[0] = Math.max(axes[0], Math.abs(b.x - c[0]) + b.w);
       axes[1] = Math.max(axes[1], Math.abs(b.y - c[1]) + b.h);
+    }
+    if (item.kind === 'field') for (const p of fieldPoints(item).points) {
+      if (p.alpha <= 0.004) continue;
+      axes[0] = Math.max(axes[0], Math.abs(p.x - c[0]));
+      axes[1] = Math.max(axes[1], Math.abs(p.y - c[1]));
     }
     const alpha = item.kind === 'shape' ? (item.screen ? 0 : item.t[3]) : item.kind === 'text' ? item.rgba[3] : 0;
     if (alpha <= 0.004) continue;
@@ -457,6 +465,7 @@ function places(frame) {
   for (let i = 0; i < frame.vertCount; i += 1) out.push([v[i * VERT], v[i * VERT + 1]]);
   for (const item of frame.items) if ((item.kind === 'shape' && !item.screen) || item.kind === 'text') out.push([item.pos[0], item.pos[1]]);
   for (const item of frame.items) if (item.kind === 'mesh') for (const b of meshBoxes(item)) out.push([b.x, b.y]);
+  for (const item of frame.items) if (item.kind === 'field') for (const p of fieldPoints(item).points) out.push([p.x, p.y]);
   for (const l of frame.lights) out.push([l.x, l.y]);
   return out;
 }

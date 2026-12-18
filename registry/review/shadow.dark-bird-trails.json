@@ -1,15 +1,15 @@
 {
   "id": "shadow.dark-bird-trails",
-  "author": "build3-14",
+  "author": "astra-build-3709",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/shadow/dark-bird-trails.ts": "51c1c822b516ae431d5b5633a9809ffd83cb876bbbf88723cafbf9514e78fab6",
+    "effects/shadow/dark-bird-trails.ts": "bc50d947f0e2769853245bcbba79af921b40399aaee9e5a8265447b2e9e26ee1",
     "shapes/shadow-dark-bird-trails.ts": "977f11eb46e42dc7bbdc03fbd04452724ea084f271781883a6d89d68ddcfe4a8"
   },
-  "sheet": "bc30cd23ea60874087e2ea58c9ffa523a4a4b9395d34326fda7b4dc69fc76631",
-  "at": "2026-12-17T00:02:16.997Z",
+  "sheet": "1bdf3f0cf59019343ef5e16b22b4ecb1c1909636042c3db7cc9e9b4f5149d209",
+  "at": "2026-12-18T07:14:51.590Z",
   "history": []
 }

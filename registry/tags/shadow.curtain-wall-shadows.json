@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.curtain-wall-shadows",
   "src": {
-    "effects/shadow/curtain-wall-shadows.ts": "a0204046103823a0531af3828343633497d6dd29457b709073db435bec89b99a"
+    "effects/shadow/curtain-wall-shadows.ts": "a6ed445f7eddbcf430ed84921863e5c11101843a3a933e122d68a8af77b7db08"
   },
   "kind": "shadow",
   "kind2": "motes",
@@ -119,6 +119,37 @@
           "slow waving drape folds",
           "long sheer hanging curtain",
           "gentle breeze swaying drapes"
+        ]
+      },
+      "goldFlash": {
+        "e": [
+          "flashing gold curtain shadows",
+          "gold light through curtains",
+          "pulsing golden drape shadows"
+        ],
+        "c": [
+          "flickering window light"
+        ]
+      },
+      "overhangSlivers": {
+        "e": [
+          "wall overhang shadow slivers",
+          "thin ledge shadows",
+          "slivers of shade under eaves"
+        ],
+        "c": [
+          "overhang casting narrow shadows"
+        ]
+      },
+      "silverSheen": {
+        "e": [
+          "silver moonlight sheen on wall",
+          "moonlight through window panes",
+          "silvery wall light"
+        ],
+        "c": [
+          "moonlit window reflection",
+          "pale window glow"
         ]
       }
     },

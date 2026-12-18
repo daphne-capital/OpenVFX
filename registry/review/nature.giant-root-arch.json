@@ -1,0 +1,14 @@
+{
+  "id": "nature.giant-root-arch",
+  "author": "astra-build-3554",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/giant-root-arch.ts": "a5f45d46453ae40418091ca3aa8d45f5a6c4754fdadcf71e159c7001284534fb"
+  },
+  "sheet": "6903109034a72fb704e401706a46faf49478d78c20a3e0a421e42d8002f0b07e",
+  "at": "2026-12-18T06:06:03.110Z",
+  "history": []
+}

@@ -394,6 +394,23 @@ export default defineEffect({
       hitstop: 0,
       volume: 0.65,
     },
+    complementaryAfterimage: {
+      about: 'A brief orange glare leaves a cyan retinal afterimage that slowly fades from view.',
+      colors: ['#ff651f', '#008bd8', '#00dfff'],
+      parts: {
+        wash: { off: true },
+        bleach: { off: true },
+        rim: { colors: ['#006696', '#00a6cf', '#004e82'] },
+        glare: { colors: ['#ff5e15', '#ff7428', '#ff4a00'] },
+        afterimage: { colors: ['#00bfff', '#006eff', '#00e7ff'] },
+      },
+      params: { strength: 0.86, hold: 0.04, recovery: 0.92, bleach: 0.15, glare: 0.22, afterimage: 1.2, rays: 4 },
+      speed: 0.62,
+      shake: 0,
+      zoom: 0,
+      hitstop: 0,
+      volume: 0,
+    },
     paleWarmFade: {
       about: 'A pale ivory flash fills the screen and fades through a soft peach glow.',
       colors: ['#ff9952', '#fd854a', '#ffc585'],

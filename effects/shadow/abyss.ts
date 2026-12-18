@@ -69,6 +69,12 @@ export default defineEffect({
       params: { ventHeight: 1.8, plumeRise: 2, plumeWidth: 1.7, plumeOpacity: 0.48, flow: 0.75, jets: 0, flecks: 12 },
       parts: { plume: { size: 1.25 }, spire: { off: true }, vent: { off: true }, beam: { off: true }, lamp: { off: true } },
     },
+    seaDrift: {
+      about: 'A low plume of charcoal smoke rises and curls downwind over the sea.',
+      colors: ['#597889', '#121b29', '#425568', '#a2c1ca'], speed: 0.62, wind: 1.65, gravity: 0.35, glow: 0,
+      params: { ventHeight: 1.2, plumeRise: 2, plumeWidth: 1.55, plumeOpacity: 0.92, flow: 1.25, jets: 0, flecks: 0 },
+      parts: { spire: { off: true }, vent: { off: true }, beam: { off: true }, lamp: { off: true } },
+    },
     dark: {
       about: 'Lamp off: the beam and the sea snow are gone and only the black plume is left.',
       parts: { beam: { off: true }, flecks: { off: true } },

@@ -1,0 +1,15 @@
+{
+  "id": "arcane.turning-rune-leaf",
+  "author": "astra-build-3648",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/arcane/turning-rune-leaf.ts": "d8d6ea77e589eb71e48e09ab21dc5bde092fee2d9437c07e2e01b3d31f3d543f",
+    "shapes/turning-rune-leaf.ts": "131d9d6d695894f7d9dd13735238b283abcdfad7cea0cc0c2bb422abace4f137"
+  },
+  "sheet": "8383a9428793bb46340be7dc2bf37d3f2eceb7eb830dbe008577edd75da6171a",
+  "at": "2026-12-18T06:42:14.819Z",
+  "history": []
+}

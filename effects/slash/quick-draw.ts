@@ -124,6 +124,7 @@ export default defineEffect({
   id: 'slash.quick-draw',
   title: 'Quick-draw cut',
   category: 'slash',
+  objects: [],
   use: 'A lightning-fast draw cut whose hit lands late: a long straight line flashes across, time seems to pause, then the line splits open in a burst. Play it on the target, pointing along the cut.',
   find: {
     en: ['quick draw', 'iai cut', 'draw cut', 'delayed slash', 'instant cut', 'sword draw', 'flash cut', 'delayed hit'],
@@ -159,6 +160,12 @@ export default defineEffect({
     snap: {
       about: 'A snap cut: a short crisp line, a brief pause and a fast, tight split with no motes.',
       speed: 1.25, params: { length: 4.2, delay: 0.15, split: 0.52, cutWidth: 0.12, ring: 0.95, sparks: 40 }, parts: { motes: { off: true } },
+    },
+    blueGapFlash: {
+      about: 'A blue line flashes across, opens into a bright narrow gap and quickly pinches shut.',
+      colors: ['#145cff', '#1037db', '#239cff'], speed: 2.4, shake: 0,
+      params: { length: 5.2, delay: 0.15, cutWidth: 0.22, split: 0.88 },
+      parts: { light: { off: true }, ring: { off: true }, sparks: { off: true }, motes: { off: true } },
     },
     moonlit: {
       about: 'A pale moonlit draw, played a little slower, with many motes hanging in the pause and fewer sparks.',

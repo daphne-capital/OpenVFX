@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shield.guard-hex-block-shield",
   "src": {
-    "effects/shield/guard-hex-block-shield.ts": "1048511dbdca0beaba1964e39a2a923c98cad27476e0993c6bdbdae7f87deffc"
+    "effects/shield/guard-hex-block-shield.ts": "da4c5d45dfa552f2d926c0a83da708393457b5b0ee50c31117bbce8d121aa898"
   },
   "kind": "other",
   "kind2": "spray",
@@ -124,6 +124,17 @@
         "c": [
           "fiery counterattack hex flash",
           "fierce red ricochet block"
+        ]
+      },
+      "raisedGuardFlash": {
+        "e": [
+          "raised arms yellow flash",
+          "crossed forearm guard flash",
+          "yellow block spark"
+        ],
+        "c": [
+          "golden guard impact",
+          "arms up parry"
         ]
       }
     },

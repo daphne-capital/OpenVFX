@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.abyss",
   "src": {
-    "effects/shadow/abyss.ts": "88924ab5cf96b6741038439299ef4747d9c6b71711d0091dc01a8e51c9207261"
+    "effects/shadow/abyss.ts": "de39f4019d3b9f13d8dd74304ccedd456bc751cd775a46684f656bbbda052754"
   },
   "kind": "vapour",
   "kind2": "lightcast",
@@ -143,6 +143,17 @@
         "c": [
           "underwater haze",
           "ocean shadow"
+        ]
+      },
+      "seaDrift": {
+        "e": [
+          "dark plume drifting over sea",
+          "windblown smoke over water",
+          "offshore black smoke"
+        ],
+        "c": [
+          "smoke drifting offshore",
+          "low charcoal plume"
         ]
       }
     },

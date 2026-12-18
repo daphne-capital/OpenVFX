@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/shadow/sliding-shade.ts": "c9351ffdbcbf5b3de6e860249f9d899517dd09c589114c57eb343df1f66c3da3",
+    "effects/shadow/sliding-shade.ts": "ce058d1bba99ceb40240ad1eb4bd287527a4c92ac7588c44669fdf927dd97f69",
     "shapes/sliding-shade.ts": "2e62ae7ec743ee96852cc07f4d59ab608cee648f96ba098b015b976971bc77bb"
   },
-  "core": "6c72e12c",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -30,11 +30,15 @@
     "variants": [
       "noonBench",
       "planks",
+      "timberBridge",
+      "lensPass",
       "descendingBox"
     ],
     "variantReach": {
       "noonBench": 2.4,
       "planks": 2.4,
+      "timberBridge": 2.55,
+      "lensPass": 6.56,
       "descendingBox": 2.4
     },
     "closest": {

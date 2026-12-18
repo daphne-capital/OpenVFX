@@ -1,0 +1,102 @@
+{
+  "v": 1,
+  "id": "water.boulder-rapids",
+  "src": {
+    "effects/water/boulder-rapids.ts": "55d2b91b8f2a9699bb1d7b893dfbfffcc33afdbda544e0b10e9bd45df55eb3b4"
+  },
+  "kind": "reflect",
+  "kind2": "liquid",
+  "objects": [
+    "boulders"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "nature"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T06:28:13.507Z",
+  "passes": 1,
+  "note": "Forking current, foaming channels and spindrift continue without rocks.",
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "overhead rapids weaving between rocks",
+        "river current curling around stones",
+        "foam streaming past three boulders",
+        "split currents around exposed rocks",
+        "turbulent water between boulders",
+        "top down rocky rapids"
+      ],
+      "c": [
+        "rocky stream from above",
+        "foamy river channels",
+        "water breaking against stones",
+        "whitewater current",
+        "boulders in flowing water",
+        "river eddies around rocks",
+        "spray off river stones",
+        "swift rocky creek",
+        "water dividing around obstacles",
+        "churning mountain stream"
+      ],
+      "l": [
+        "river crossing",
+        "rafting hazard",
+        "wilderness creek",
+        "fast current",
+        "whitewater rafting",
+        "river terrain"
+      ]
+    },
+    "zh": {
+      "e": [
+        "俯视乱石间的急流",
+        "河水绕过巨石分流",
+        "礁石旁翻涌的白浪"
+      ],
+      "c": [
+        "山溪急流",
+        "河道水花"
+      ]
+    },
+    "variants": {
+      "freshet": {
+        "e": [
+          "spring flood covering boulders"
+        ],
+        "c": [
+          "wide foaming torrent",
+          "rocks nearly submerged"
+        ]
+      },
+      "shallows": {
+        "e": [
+          "narrow jade stream around stones"
+        ],
+        "c": [
+          "exposed rocks at low water",
+          "shallow green creek"
+        ]
+      },
+      "chute": {
+        "e": [
+          "short rocky chute throwing spray"
+        ],
+        "c": [
+          "tight boulder cluster",
+          "concentrated whitewater spray"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T07:32:01.473Z",
+    "src": "55d2b91b8f2a9699bb1d7b893dfbfffcc33afdbda544e0b10e9bd45df55eb3b4"
+  }
+}

@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/screen/whip-pan-smear.ts": "ee7937694d96768c5f3359a3eaa8355eafb9b186cd01c4e14d16f8b3e237105f",
+    "effects/screen/whip-pan-smear.ts": "0c85fef19b2285d2cf3e0fea70e4232b590b5209d8feb6162f6eaee8bcdf78df",
     "shapes/screen-whip-pan-smear.ts": "1cf8a30ea1e85da20f047d53ddeedae9e9f320220420fc374cdb54fbb17a85bd"
   },
   "core": "f2966018d",
@@ -39,6 +39,7 @@
       "neonCity",
       "fluidGlide",
       "monoStripWipe",
+      "shrinkingLight",
       "retroAction"
     ],
     "variantReach": {
@@ -46,6 +47,7 @@
       "neonCity": 3.248,
       "fluidGlide": 2.576,
       "monoStripWipe": 4.888,
+      "shrinkingLight": 2.606,
       "retroAction": 2.645
     },
     "closest": {

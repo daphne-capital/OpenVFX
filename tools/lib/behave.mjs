@@ -1,5 +1,6 @@
 // Behaviour checks that need no browser: the core turns an effect into plain frame data, so determinism, seeking,
 // bounds, endings, loop seams, reduced motion and cost are all measured here, in Node, in a few milliseconds.
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -20,11 +21,9 @@ import { TOGETHER_LEVEL, togetherWays } from './wide.mjs';
 import { comboHolds, varyHolds } from './takes.mjs';
 import { variantChecks } from './variants.mjs';
 
-import { Frame } from '../../core/frame.ts';
-import { CANVAS_FIELD_LIMIT, fieldMarks } from '../../render/canvas2d/field.ts';
+import { fieldPoints } from './field.mjs';
 import { meshBoxes } from './mesh.mjs';
 
-const FIELD_SCRATCH = new Frame();
 const MARK = 20;
 const VERT = 12;
 export const STEP = 1 / 60;
@@ -45,24 +44,42 @@ const EXTENT_MAX_USED = 0.6;
 /** Seeds tried for bounds and cost. A trick that shows on one seed in eight is still caught. */
 const SEEDS = [1, 2, 3, 4, 5, 6, 7, 8];
 
-const CATALOG = join(import.meta.dirname, '..', '..', 'catalog', 'domains');
+const REPO = join(import.meta.dirname, '..', '..');
 const KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/**
+ * The text of a tracked file that a sparse checkout left out of this worktree (git marks it skip-worktree), read
+ * from the index; null for a file that is in the worktree, untracked, deleted, or outside a git checkout.
+ */
+function leftOutText(root, rel) {
+  const git = (args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26, windowsHide: true });
+  try {
+    return /^[Ss] /.test(git(['ls-files', '-v', '--', rel])) ? git(['show', `:${rel}`]) : null;
+  } catch {
+    return null;
+  }
+}
 
 /**
  * Why an effect's `source` does not name a catalogue idea ('<domain>/<idea id>', core/types.ts), or '' when it does
  * or is absent. Reads only the one domain file named; the strict form keeps the name from reaching any other path.
+ * A worktree whose sparse checkout leaves the catalogue out reads the file from the index instead: it is the same
+ * committed catalogue, only not written to that folder. A file that is simply absent still fails.
  */
-export function sourceProblem(source) {
+export function sourceProblem(source, root = REPO) {
   if (source === undefined) return '';
   const parts = typeof source === 'string' ? source.split('/') : [];
   const [domain = '', idea = ''] = parts;
   if (parts.length !== 2 || !KEBAB.test(domain) || !KEBAB.test(idea)) return `source "${String(source)}" is not '<domain>/<idea id>'`;
   let data;
   try {
-    data = JSON.parse(readFileSync(join(CATALOG, `${domain}.json`), 'utf8'));
+    data = JSON.parse(readFileSync(join(root, 'catalog', 'domains', `${domain}.json`), 'utf8'));
   } catch (error) {
     const missing = error instanceof Error && 'code' in error && error.code === 'ENOENT';
-    return missing ? `catalog/domains/${domain}.json does not exist` : `catalog/domains/${domain}.json cannot be read: ${error instanceof Error ? error.message : String(error)}`;
+    const kept = missing ? leftOutText(root, `catalog/domains/${domain}.json`) : null;
+    if (kept !== null) {
+      try { data = JSON.parse(kept); } catch (bad) { return `catalog/domains/${domain}.json cannot be read: ${bad instanceof Error ? bad.message : String(bad)}`; }
+    } else return missing ? `catalog/domains/${domain}.json does not exist` : `catalog/domains/${domain}.json cannot be read: ${error instanceof Error ? error.message : String(error)}`;
   }
   const families = Array.isArray(data?.families) ? data.families : [];
   const found = families.some((fam) => Array.isArray(fam?.ideas) && fam.ideas.some((i) => i?.id === idea));
@@ -186,8 +203,11 @@ export function measure(frame, center = [0, 0]) {
       Math.abs(pos[1] - cy) + spread * (Math.abs(u[1]) + Math.abs(v[1])),
     );
   };
+  // A field's particles, as [x, y, area x alpha]: counted in the total below, so within() must count them too.
+  const fieldPts = [];
   const within = (extent) => {
     let inside = 0;
+    for (const [x, y, e] of fieldPts) if (Math.max(Math.abs(x - cx), Math.abs(y - cy)) <= extent) inside += e;
     for (let i = 0; i < frame.markCount; i += 1) {
       const o = i * MARK;
       const area = Math.hypot(m[o + 4], m[o + 5], m[o + 6]) * Math.hypot(m[o + 8], m[o + 9], m[o + 10]) * 4 * m[o + 15];
@@ -236,17 +256,14 @@ export function measure(frame, center = [0, 0]) {
     } else if (item.kind === 'field') {
       // The first particles of the stream (the Canvas fallback's own reference) stand for all of them.
       if (!item.data.every(Number.isFinite)) out.bad += 1;
-      fieldMarks(item, FIELD_SCRATCH);
-      const fm = FIELD_SCRATCH.marks;
-      const share = item.count / Math.max(1, Math.min(CANVAS_FIELD_LIMIT, item.count));
-      out.field += Math.round(FIELD_SCRATCH.markCount * share);
-      for (let i = 0; i < FIELD_SCRATCH.markCount; i += 1) {
-        const o = i * MARK;
-        const a = fm[o + 15];
-        if (!Number.isFinite(a) || !Number.isFinite(fm[o]) || !Number.isFinite(fm[o + 1])) { out.bad += 1; continue; }
-        out.energy += Math.hypot(fm[o + 4], fm[o + 5], fm[o + 6]) * Math.hypot(fm[o + 8], fm[o + 9], fm[o + 10]) * 4 * a * share;
-        if (a > 0.004) out.reach = Math.max(out.reach, Math.abs(fm[o] - cx), Math.abs(fm[o + 1] - cy));
-        out.alphaMax = Math.max(out.alphaMax, a);
+      const field = fieldPoints(item);
+      out.field += field.count;
+      out.bad += field.bad;
+      for (const p of field.points) {
+        out.energy += p.energy;
+        fieldPts.push([p.x, p.y, p.energy]);
+        if (p.alpha > 0.004) out.reach = Math.max(out.reach, Math.abs(p.x - cx), Math.abs(p.y - cy));
+        out.alphaMax = Math.max(out.alphaMax, p.alpha);
       }
     } else if (item.kind === 'text') {
       if ([...item.pos, ...item.u, ...item.v, ...item.rgba].some((n) => !Number.isFinite(n))) out.bad += 1;
@@ -293,6 +310,7 @@ function points(frame) {
   }
   for (const item of frame.items) {
     if (item.kind === 'mesh') for (const b of meshBoxes(item)) list.push([b.x, b.y, b.energy]);
+    if (item.kind === 'field') for (const p of fieldPoints(item).points) if (p.energy > 0) list.push([p.x, p.y, p.energy]);
     if (item.kind !== 'shape' || item.screen) continue;
     const e = Math.hypot(...item.u) * Math.hypot(...item.v) * 4 * item.t[3];
     if (e > 0) list.push([item.pos[0], item.pos[1], e]);

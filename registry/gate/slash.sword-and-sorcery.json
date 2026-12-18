@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/slash/sword-and-sorcery.ts": "f2e3eadf25bca50fa684627300f1702b316de14f81e56a754528a19581c5298f",
+    "effects/slash/sword-and-sorcery.ts": "69d460481463f488afb951ce8bf631fa1bdc3276823750b0a064cdccb39b5d48",
     "shapes/slash-panel.ts": "55a45aa5c6c498a1c6a44facb50693feb8efb8b72bbcf588644ddfd6a67c6ac1"
   },
-  "core": "dd695054",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -36,12 +36,14 @@
       "noir",
       "crimson",
       "quick",
+      "paintedStripes",
       "bare"
     ],
     "variantReach": {
       "noir": 2.507,
       "crimson": 2.246,
       "quick": 2.599,
+      "paintedStripes": 3.462,
       "bare": 2.494
     },
     "closest": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "slash.flurry",
   "src": {
-    "effects/slash/flurry.ts": "b518947b87af8be9d50d00a12db31d26ace1b307b6d6dbc65fb582f58a8560d7"
+    "effects/slash/flurry.ts": "02e48909e97a0bb1c3456c0156c9eb6364b4768829a244b3795d3ab891565c9a"
   },
   "kind": "other",
   "kind2": null,
@@ -116,6 +116,17 @@
           "lingering purple cuts",
           "ethereal shadow slashes",
           "silent spirit cut web"
+        ]
+      },
+      "harvest": {
+        "e": [
+          "blade slash scatters grain",
+          "sword scattering wheat kernels",
+          "harvest slash"
+        ],
+        "c": [
+          "grain scatter",
+          "cutting wheat"
         ]
       }
     },

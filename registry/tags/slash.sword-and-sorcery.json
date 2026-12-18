@@ -2,7 +2,7 @@
   "v": 1,
   "id": "slash.sword-and-sorcery",
   "src": {
-    "effects/slash/sword-and-sorcery.ts": "f2e3eadf25bca50fa684627300f1702b316de14f81e56a754528a19581c5298f"
+    "effects/slash/sword-and-sorcery.ts": "69d460481463f488afb951ce8bf631fa1bdc3276823750b0a064cdccb39b5d48"
   },
   "kind": "trace",
   "kind2": "wash",
@@ -115,6 +115,17 @@
           "pure graphic stroke",
           "simple cel shaded frame",
           "flat vector reveal"
+        ]
+      },
+      "paintedStripes": {
+        "e": [
+          "colorful painted stripes move",
+          "sliding paint stripes",
+          "staggered bands of color"
+        ],
+        "c": [
+          "moving stripes",
+          "painted bands"
         ]
       }
     },

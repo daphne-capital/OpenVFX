@@ -2,7 +2,7 @@
   "v": 1,
   "id": "screen.whip-pan-smear",
   "src": {
-    "effects/screen/whip-pan-smear.ts": "ee7937694d96768c5f3359a3eaa8355eafb9b186cd01c4e14d16f8b3e237105f"
+    "effects/screen/whip-pan-smear.ts": "0c85fef19b2285d2cf3e0fea70e4232b590b5209d8feb6162f6eaee8bcdf78df"
   },
   "kind": "transition",
   "kind2": null,
@@ -126,6 +126,17 @@
         "c": [
           "black and white stripes",
           "sliding gray bars"
+        ]
+      },
+      "shrinkingLight": {
+        "e": [
+          "horizontal light blur shrinking",
+          "shortening blue light streaks",
+          "shrinking horizontal glow"
+        ],
+        "c": [
+          "fading light trails",
+          "horizontal motion blur"
         ]
       }
     },
