@@ -1,15 +1,15 @@
 {
   "id": "light.siphonophore-chain-glow",
-  "author": "astra-build-2959",
+  "author": "astra-build-2983",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/siphonophore-chain-glow.ts": "7e56307435322a7114a4387e0af7c9bcef1aef315ad127f3186d87e24677adcd",
+    "effects/light/siphonophore-chain-glow.ts": "079e102012bc70066f7ab47426fd545b18224308e81316d2c14808f1b262d965",
     "shapes/light-siphonophore-chain-glow.ts": "7941eb416804b878ab482d2812e66f32460e74def48111c6814eef65a01f2750"
   },
   "sheet": "81cf75eb1b06542e1a55e16d4b3cb2d889e45111e6abbe2eecd921ea18f9c12d",
-  "at": "2026-12-18T01:18:17.596Z",
+  "at": "2026-12-18T01:24:12.297Z",
   "history": []
 }

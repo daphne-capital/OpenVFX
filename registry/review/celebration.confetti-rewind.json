@@ -1,0 +1,14 @@
+{
+  "id": "celebration.confetti-rewind",
+  "author": "astra-build-2956",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/celebration/confetti-rewind.ts": "4717a76b1757b2152eff958f39a0d257576e6def1a72d6b3f6879624e1386374"
+  },
+  "sheet": "afd1b29aba57c8a104ca8c79b0e510ce9f19b98ea1aaa91bd1663eb752b87b46",
+  "at": "2026-12-18T01:23:50.215Z",
+  "history": []
+}

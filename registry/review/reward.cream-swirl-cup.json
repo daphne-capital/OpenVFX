@@ -1,0 +1,15 @@
+{
+  "id": "reward.cream-swirl-cup",
+  "author": "astra-build-2948",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/reward/cream-swirl-cup.ts": "775e3c2bb2ad277049a8bb8ddbb796a034243da95747508b96e2148d3f674357",
+    "shapes/cream-swirl-cup.ts": "4fa1b0e5c9a03da6af60d7bf2d2fefae10e2ecae64ba193eb46936e186ba746e"
+  },
+  "sheet": "0cb316946bb93c5fe8b08f8697d069fd7dbebad20f49199b350767bacf0d1aa4",
+  "at": "2026-12-18T01:20:56.594Z",
+  "history": []
+}

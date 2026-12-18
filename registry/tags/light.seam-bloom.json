@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.seam-bloom",
   "src": {
-    "effects/light/seam-bloom.ts": "e625a14924b01737cd6f1aa1083398cae64fa718d3d560a564de68eab7b59d97"
+    "effects/light/seam-bloom.ts": "6be0f0fba57da1d67941173f94a31821ca9e61c4947675425db835d876f228f4"
   },
   "kind": "rim",
   "kind2": "branch",
@@ -140,6 +140,17 @@
         "c": [
           "soft golden specks",
           "glowing fractured stone"
+        ]
+      },
+      "crackedGlass": {
+        "e": [
+          "bright streaks from cracked glass",
+          "glowing glass fractures",
+          "light through shattered glass"
+        ],
+        "c": [
+          "cracked window",
+          "blue fracture lines"
         ]
       }
     },

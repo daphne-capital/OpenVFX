@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/wet-road-reflection.ts": "95127be4e6ba15cdbb60a00651117e2af4cdf9933b50e47f2469c61c064be268",
+    "effects/light/wet-road-reflection.ts": "818361551bcf59ec4f9ec55d077eecc4fc98b5aca0ae1b03d02c8d0e11a2976d",
     "shapes/wet-road-reflection.ts": "14071c099664489e87a454b3f97460081e50534a69d58d6a5da053ef82ef83de"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -33,6 +33,7 @@
       "brakeLights",
       "deckPuddle",
       "goldSheen",
+      "wetMudGlare",
       "lightStreak"
     ],
     "variantReach": {
@@ -41,6 +42,7 @@
       "brakeLights": 2.3,
       "deckPuddle": 2.35,
       "goldSheen": 2.699,
+      "wetMudGlare": 2.65,
       "lightStreak": 2.715
     },
     "closest": {

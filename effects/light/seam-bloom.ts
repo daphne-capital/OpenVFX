@@ -269,6 +269,14 @@ export default defineEffect({
         sparks: { size: 0.72 },
       },
     },
+    crackedGlass: {
+      about: 'Blue-white streaks race along cracks in glass and glint where the fractures meet.',
+      colors: ['#288ddb', '#285cae', '#9de7ff', '#ffffff'],
+      blend: 'normal',
+      speed: 1.55,
+      params: { radius: 2.35, density: 1.24, thickness: 0.67, bloom: 0.37, speed: 1.8, nodes: 0.8, sparks: 0, petals: 0 },
+      parts: { bloom: { colors: ['#21549c', '#2875ac', '#418dcc'] } },
+    },
     abyssal: {
       about: 'Deep indigo and ultraviolet light seeping slowly from bold seams using normal blend for bright scenes.',
       colors: ['#5a2dff', '#1f0b5e', '#d957ff'],

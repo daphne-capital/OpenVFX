@@ -379,6 +379,19 @@ export default defineEffect({
     },
   },
   variants: {
+    milkyCaveJelly: {
+      about: 'Milky white light seeps from a cave jelly’s broad bell down its swaying body as pale specks drift past.',
+      colors: ['#9dd5d6', '#407c98', '#fff6de'],
+      speed: 0.4,
+      glow: 0.84,
+      params: { stemLength: 1.25, runSpeed: 1.14, glowWidth: 1.75, segmentGap: 0.75, trailLength: 0.74, sway: 1.05, plankton: 16, sparks: 0 },
+      parts: {
+        floatCrown: { size: 1.85, stretch: [1.5, 0.82], colors: ['#85bfc4', '#f7efdb', '#bbdedd'] },
+        fuseHead: { off: true },
+        stemTrail: { off: true },
+        plankton: { size: 1.65, colors: ['#c8eee5', '#6096ab'] },
+      },
+    },
     submergedLantern: {
       about: 'A single sea-green lantern light sways and dims as flecks of plankton drift below it.',
       colors: ['#289b95', '#215e89', '#ffe392'],

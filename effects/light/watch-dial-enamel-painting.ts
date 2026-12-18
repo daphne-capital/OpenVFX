@@ -420,6 +420,24 @@ export default defineEffect({
       parts: { enamelField: { off: true }, dialMarks: { off: true } },
       speed: 0.82,
     },
+    dimmingClockFace: {
+      about: 'A mint clock face with dark hands dims to a soft green afterglow.',
+      colors: ['#8cf5c9', '#091e2d', '#2ab38a', '#d5ffed'],
+      params: {
+        lensSwell: 0.55,
+        dialSize: 1.2,
+        indexCount: 12,
+        lampWarmth: 0.85,
+        haloLinger: 0.18,
+        dustCount: 0,
+        glintCount: 0,
+      },
+      parts: { loupeRim: { off: true }, lampSheen: { off: true } },
+      speed: 0.55,
+      glow: 1.05,
+      volume: 0,
+      zoom: 0,
+    },
   },
   build(fx) {
     buildLoupe(fx, false);

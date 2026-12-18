@@ -175,6 +175,18 @@ export default defineEffect({
         flare: { size: 0.54, stretch: [1.06, 0.88], brightness: 1.12, saturation: 0.4 },
       },
     },
+    wetSandFlash: {
+      about: 'A quick white flash skims wet sand and lights up tiny grains along the waterline.',
+      colors: ['#fff2d8', '#ab8057', '#ffffff'],
+      params: { span: 2.15, angle: -0.03, band: 0.23, rows: 5, bead: 0.27, rays: 0.62, crossing: 0.4 },
+      speed: 1.75, glow: 0.85,
+      parts: {
+        metal: { off: true },
+        sheen: { stretch: [1.12, 0.3], brightness: 0.58, saturation: 0.36 },
+        droplets: { stretch: [1.12, 0.45], brightness: 1.08 },
+        flare: { stretch: [1.12, 0.29], saturation: 0.12 },
+      },
+    },
   },
   build: fx => shine(fx, false),
   reduced: fx => shine(fx, true),

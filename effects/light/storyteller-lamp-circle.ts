@@ -349,6 +349,20 @@ export default defineEffect({
       params: { circleRadius: 1.4, pauseDepth: 0.35, motes: 0, sparks: 0 },
       parts: { lampMotes: { off: true }, emberAsh: { off: true } },
     },
+    warmMistRing: {
+      about: 'A broken ring of golden light turns through drifting mist around an amber oil lamp.',
+      colors: ['#ffac47', '#854027', '#ffdb88', '#fff3bf'],
+      speed: 0.44,
+      glow: 1.15,
+      density: 1.85,
+      params: { circleRadius: 1.95, lampSize: 1.25, rimSoftness: 1.85, warmth: 1.2, pauseDepth: 0.4, motes: 32, sparks: 0 },
+      parts: {
+        listenerFaces: { off: true },
+        hearthPool: { off: true },
+        taleArcs: { colors: ['#ffae4d', '#ffe6a5'], size: 1.6 },
+        lampMotes: { colors: ['#655e56', '#434c59'], size: 14 },
+      },
+    },
     eveningMist: {
       about: 'A slow ring of blue-grey mist curls around a lone amber oil lamp at dusk.',
       colors: ['#ffb65c', '#6b4036', '#ffe1aa', '#fff5d8'],

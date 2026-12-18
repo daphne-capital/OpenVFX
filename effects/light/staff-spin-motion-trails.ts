@@ -445,6 +445,28 @@ export default defineEffect({
         oakStaff: { offset: [0, 0.32], size: 1.7 },
       },
     },
+    metalSheen: {
+      about: 'A soft band of silver light slides along a brushed steel bar.',
+      colors: ['#62707e', '#191f25', '#a7b6c3', '#c3ced9'],
+      speed: 0.65,
+      glow: 0.18,
+      params: {
+        staffLength: 1.2,
+        staffThick: 1.18,
+        grainContrast: 0.25,
+        sheenWidth: 1.85,
+        glintSpeed: 1.4,
+        wearFlare: 0.25,
+        dustRate: 0,
+      },
+      parts: {
+        hallLamp: { off: true },
+        spinTrails: { off: true },
+        hallDust: { off: true },
+        varnishGlint: { off: true },
+        oakStaff: { offset: [0, 0.32], size: 1.55 },
+      },
+    },
     softStaffTrail: {
       about: 'Calm weathered wooden staff wrapped in a slow, soft pulsing luminous trail and gentle motes.',
       colors: ['#ffe8a3', '#6b5539', '#a8f0c6', '#fffdf2'],

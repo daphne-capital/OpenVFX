@@ -21,6 +21,8 @@ export default defineEffect({
   id: 'light.welsh',
   title: 'Splitting slate',
   category: 'light',
+  kind: 'debris',
+  objects: ['block', 'sheet', 'chisel'],
   use: 'A stonemason splits a block of slate along its grain: a mining or crafting hit, a quarry cutscene, a rock that gives way. Play it on the middle of the block; it parts into a thin sheet and pale dust drifts through a shaft of light.',
   find: {
     en: ['splitting slate', 'slate', 'chisel', 'stone split', 'quarry', 'cleave', 'rock cracking', 'dust in a light beam', 'stonemason', 'mining'],
@@ -55,6 +57,17 @@ export default defineEffect({
       about: 'A seam of gold in the rock: warm stone cracking open in a late, golden shaft of light.',
       colors: { primary: '#ffb300', secondary: '#b7701a', accent: '#ffe27a', core: '#fff4c4' },
       params: { dust: 46, beam: 0.9, lightAngle: -0.45 },
+    },
+    soilCut: {
+      about: 'A cut cracks through dark topsoil above bands of clay, scattering crumbs and dust.',
+      colors: { primary: '#92512f', secondary: '#a45c35', accent: '#e29b55', core: '#edbb7a' },
+      glow: 0, scale: 1.2, params: { width: 3.2, sheet: 0.68, splitAngle: 0, parting: 0.44, dust: 60, chips: 28, beam: 1 },
+      parts: {
+        block: { colors: ['#974623', '#ad5c2e', '#d68f4a', '#ecb777'] },
+        sheet: { colors: ['#513321', '#4e2d1e', '#896043', '#ac724c'] },
+        chisel: { colors: ['#53545b', '#93938e', '#c2c1b3'] },
+        shaft: { off: true }, tap: { off: true },
+      },
     },
     quake: {
       about: 'A violent split: a steep angle, a wide scatter of chips and a cloud of dust, with no chisel.',

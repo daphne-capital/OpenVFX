@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.watch-dial-enamel-painting",
   "src": {
-    "effects/light/watch-dial-enamel-painting.ts": "720c071b77ea7d7fdd38077b0b60492b719bc0fa064938695e698179e1de6500"
+    "effects/light/watch-dial-enamel-painting.ts": "06170ab108218e57dee350a8e0052814f64cea5e0a360ce11629ee81bc808ad8"
   },
   "kind": "glow",
   "kind2": null,
@@ -130,6 +130,17 @@
         "c": [
           "inspect a small detail",
           "glass reflection sweep"
+        ]
+      },
+      "dimmingClockFace": {
+        "e": [
+          "dimming clock face glow",
+          "fading clock backlight",
+          "glowing clock dial fading"
+        ],
+        "c": [
+          "luminous watch face",
+          "mint green clock"
         ]
       }
     },

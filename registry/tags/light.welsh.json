@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.welsh",
   "src": {
-    "effects/light/welsh.ts": "e2b39ffcc313ac86b937c38f97f87553553499e0679435ce84f9f7a94cdffa5f"
+    "effects/light/welsh.ts": "1a2071db29b44e9323b4dfaaaecea9c08125033924f1ec3df9b2252f690c12b2"
   },
   "kind": "debris",
   "kind2": "lightcast",
@@ -22,14 +22,11 @@
       "destruction"
     ]
   },
-  "by": "text:gemini-3-flash",
+  "by": "migrate:text:gpt-6.3-astra",
   "at": "2026-12-16T21:36:52.261Z",
   "passes": 2,
   "note": "light shaft, crack, strike flash, chips and dust remain",
-  "flags": [
-    "moving-matter:sheet",
-    "moving-matter:chisel"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -126,6 +123,17 @@
           "steep slab break",
           "heavy chip scatter",
           "thick dust cloud"
+        ]
+      },
+      "soilCut": {
+        "e": [
+          "layered soil cracking on cut",
+          "topsoil splitting from clay",
+          "cut through packed earth"
+        ],
+        "c": [
+          "soil cross section",
+          "crumbling dirt layers"
         ]
       }
     },

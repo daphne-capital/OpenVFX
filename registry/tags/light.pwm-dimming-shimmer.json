@@ -138,13 +138,16 @@
         "e": [
           "gas bands pulsing warm light",
           "pulsing warm gas bands",
-          "warm glowing gas belts"
+          "warm glowing gas belts",
+          "pulsing horizontal light bands",
+          "pulsing horizontal glow stripes"
         ],
         "c": [
           "rolling amber storm bands",
           "horizontal warm light bands",
           "breathing ochre gas clouds",
-          "soft glowing planetary belts"
+          "soft glowing planetary belts",
+          "parallel bands of light"
         ]
       },
       "slowDimmingWave": {

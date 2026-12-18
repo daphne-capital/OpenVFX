@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/seam-bloom.ts": "e625a14924b01737cd6f1aa1083398cae64fa718d3d560a564de68eab7b59d97",
+    "effects/light/seam-bloom.ts": "6be0f0fba57da1d67941173f94a31821ca9e61c4947675425db835d876f228f4",
     "shapes/seam-bloom.ts": "85b8c68eacd4686242acf1e54994ca3fe5fc2887dac92b4f597efe576e64bcde"
   },
   "core": "6c72e12c8",
@@ -39,6 +39,7 @@
       "aurora",
       "ember",
       "seamDust",
+      "crackedGlass",
       "abyssal"
     ],
     "variantReach": {
@@ -47,6 +48,7 @@
       "aurora": 2.841,
       "ember": 2.273,
       "seamDust": 2.273,
+      "crackedGlass": 2.67,
       "abyssal": 2.614
     },
     "closest": {

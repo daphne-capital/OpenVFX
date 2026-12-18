@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.storyteller-lamp-circle",
   "src": {
-    "effects/light/storyteller-lamp-circle.ts": "7f0880337740ab7bfafe3904a7dac3949652c70773abd10517927bf34f054fc4"
+    "effects/light/storyteller-lamp-circle.ts": "7fb35318c99cf94a5db8566ad4753031e78a6a3314e30302e88b1207fcc0c5a5"
   },
   "kind": "glow",
   "kind2": null,
@@ -128,6 +128,17 @@
         "c": [
           "cool haze",
           "warm light in mist"
+        ]
+      },
+      "warmMistRing": {
+        "e": [
+          "warm lamp ring in mist",
+          "golden halo in fog",
+          "misty amber lamp circle"
+        ],
+        "c": [
+          "rotating golden arcs",
+          "drifting haze"
         ]
       }
     },

@@ -1,0 +1,15 @@
+{
+  "id": "celebration.spinning-seat-confetti",
+  "author": "astra-build-2953",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/celebration/spinning-seat-confetti.ts": "9f471617dc55307d4bf7ca47b0ca5a678a22c9ed92fafc1e40e23863117e19aa",
+    "shapes/swivel-seat.ts": "66939576df40513a9353170a8c28fac28ebde6873b05e844f0e8bcb0cdf8f659"
+  },
+  "sheet": "6529d9f1dd9323d7a32f0cdba790f5c1688cf2150ec372eab2a4d3b306a62020",
+  "at": "2026-12-18T01:22:06.041Z",
+  "history": []
+}

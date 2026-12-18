@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/siphonophore-chain-glow.ts": "7e56307435322a7114a4387e0af7c9bcef1aef315ad127f3186d87e24677adcd",
+    "effects/light/siphonophore-chain-glow.ts": "079e102012bc70066f7ab47426fd545b18224308e81316d2c14808f1b262d965",
     "shapes/light-siphonophore-chain-glow.ts": "7941eb416804b878ab482d2812e66f32460e74def48111c6814eef65a01f2750"
   },
   "core": "6c72e12c8",
@@ -35,6 +35,7 @@
       "stemTrail"
     ],
     "variants": [
+      "milkyCaveJelly",
       "submergedLantern",
       "hangingStrands",
       "lanternString",
@@ -46,6 +47,7 @@
       "emeraldLanterns"
     ],
     "variantReach": {
+      "milkyCaveJelly": 2.147,
       "submergedLantern": 2.485,
       "hangingStrands": 2.95,
       "lanternString": 2.655,

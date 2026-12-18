@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.wet-road-reflection",
   "src": {
-    "effects/light/wet-road-reflection.ts": "95127be4e6ba15cdbb60a00651117e2af4cdf9933b50e47f2469c61c064be268"
+    "effects/light/wet-road-reflection.ts": "818361551bcf59ec4f9ec55d077eecc4fc98b5aca0ae1b03d02c8d0e11a2976d"
   },
   "kind": "reflect",
   "kind2": null,
@@ -150,6 +150,18 @@
           "rain slick lane streaks",
           "night driving wet streaks",
           "shimmering roadway light lines"
+        ]
+      },
+      "wetMudGlare": {
+        "e": [
+          "shifting wet mud glare",
+          "muddy tire rut reflections",
+          "shimmering wet dirt",
+          "glints on muddy tracks"
+        ],
+        "c": [
+          "rain soaked trail",
+          "waterlogged wheel ruts"
         ]
       }
     },
