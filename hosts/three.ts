@@ -46,6 +46,7 @@ import { warmList } from '../core/describe.ts';
 import type { WarmOptions } from '../core/describe.ts';
 import { createVfx } from '../core/player.ts';
 import { warmAdded } from './lib/warm.ts';
+export { loadThemeSheets } from './lib/theme-sheets.ts';
 import type { Vec3, VfxOptions, View } from '../core/types.ts';
 import { createThreeRenderer } from '../render/three/renderer.ts';
 import type { RenderSize, ThreeLib, ThreeRenderer, ThreeRendererOptions, WarmReport } from '../render/three/renderer.ts';
