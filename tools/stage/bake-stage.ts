@@ -22,6 +22,7 @@ import type { SheetCombo, SheetStyle } from './bake-style.ts';
 const round = (n: number): number => Number(n.toFixed(6));
 
 export interface BakeJob {
+  layer?: number;
   effect: string;
   theme: string;
   element: string | null;
@@ -165,7 +166,7 @@ export function open(job: BakeJob): number {
   if (!def) throw new Error(`Effect "${job.effect}" is not in this bundle`);
   const clock: SheetClock = { age: 0, stopAge: Infinity };
   const record: LayerRecord[] = [];
-  const wrapped = wrapForSheet(def, clock, record);
+  const wrapped = wrapForSheet(def, clock, record, job.layer === undefined ? undefined : { layer: job.layer });
   // The style goes to play() as a game gives it (bake-style.ts playOptions): a smooth session draws at fps 0 whatever
   // art style it picks, pictures named by file are made, and a floor is brought from the game's units into this
   // canvas's.

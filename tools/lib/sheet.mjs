@@ -408,7 +408,7 @@ export function atlasJson({ image, width, height, cell, frames, pivot }) {
 
 const typeOf = (v) => (v === null ? 'null' : Array.isArray(v) ? 'array' : Number.isInteger(v) ? 'integer' : typeof v);
 
-/** Validate `value` against `schema`. Supports type, enum, const, properties, required, additionalProperties, items, minItems, maxItems, minimum, maximum, exclusiveMinimum, minLength, pattern, anyOf, $ref to #/$defs. */
+/** Validate `value` against `schema`. Supports type, enum, const, properties, required, additionalProperties, items, prefixItems, minItems, maxItems, minimum, maximum, exclusiveMinimum, minLength, pattern, anyOf, $ref to #/$defs. */
 export function validate(schema, value, root = schema, path = '$') {
   const errors = [];
   const s = schema.$ref ? root.$defs?.[schema.$ref.replace('#/$defs/', '')] : schema;
@@ -432,7 +432,11 @@ export function validate(schema, value, root = schema, path = '$') {
   if (Array.isArray(value)) {
     if (s.minItems !== undefined && value.length < s.minItems) errors.push(`${path}: fewer than ${s.minItems} items`);
     if (s.maxItems !== undefined && value.length > s.maxItems) errors.push(`${path}: more than ${s.maxItems} items`);
-    if (s.items) value.forEach((v, i) => errors.push(...validate(s.items, v, root, `${path}[${i}]`)));
+    if (s.items || s.prefixItems) value.forEach((v, i) => {
+      const item = s.prefixItems?.[i] ?? s.items;
+      if (item === false) errors.push(`${path}: unexpected item ${i}`);
+      else if (item) errors.push(...validate(item, v, root, `${path}[${i}]`));
+    });
   }
   if (typeOf(value) === 'object') {
     for (const key of s.required ?? []) if (!(key in value)) errors.push(`${path}: missing "${key}"`);

@@ -225,6 +225,7 @@ zlib. See [LICENSE](LICENSE).
 - [docs/AUTHORING.md](docs/AUTHORING.md): how to write an effect.
 - [docs/REGISTRY.md](docs/REGISTRY.md): the registry and the fetch tool.
 - [docs/SPRITE-SHEETS.md](docs/SPRITE-SHEETS.md): sprite sheets for other engines.
+- [docs/PORTABLE.md](docs/PORTABLE.md): sampled particle tracks, lights and cues, with sheets for unsupported layers.
 - [docs/VIDEO.md](docs/VIDEO.md): a timeline of effects as a video file.
 - [docs/TESTING.md](docs/TESTING.md): checking a game's effects in its own tests, with no browser.
 - [docs/WARM-UP.md](docs/WARM-UP.md): shader warm-up, so a first play does not stall.
