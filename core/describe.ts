@@ -269,7 +269,7 @@ function programsUnder(game: ProgramSource, def: EffectDef, seen: readonly (Styl
       if (reduced && def.reduced) def.reduced(b);
       else def.build(b);
       if (st.profileHidden) {
-        const fallback = profileFallback(def, st, b.uses, (game.density ?? 1) * st.density, reduced);
+        const fallback = profileFallback(def, st, b.uses, (game.density ?? 1) * st.density, reduced, game.sceneImage === true);
         if (fallback) {
           b = new Probe({ ...options, parts: fallback.parts }, game.sceneImage === true);
           if (reduced && def.reduced) def.reduced(b);

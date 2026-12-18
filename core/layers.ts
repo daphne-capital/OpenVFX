@@ -86,6 +86,8 @@ export interface LayerUse {
   flash?: boolean;
   warp?: boolean;
   fallback?: boolean;
+  /** An explicit 'none' declares a fallback policy but supplies no visible shape. */
+  fallbackShape?: boolean;
   /** A shape's or post's parameters as the effect gave them (ShapeSpec.p), for checks that read a shape's settings. */
   p?: ShapeSpec['p'];
 }
@@ -956,6 +958,7 @@ export class Builder implements Fx {
     this.uses.push({
       kind: 'post', name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start', shape: def.name, flash: spec.flash === true,
       warp: def.warp === true, fallback: spec.fallback !== undefined, ...(spec.p ? { p: spec.p } : {}),
+      ...(spec.fallback && spec.fallback !== 'none' ? { fallbackShape: true } : {}),
     });
     this.layers.push(part ? dressed(postLayer(def, spec, this.def, part.look, this.layers.length, part.mods), part.look) : OFF);
   }

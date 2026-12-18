@@ -10,6 +10,8 @@ import column from '../effects/smoke/column.ts';
 import warning from '../effects/ui/map-warning-ring.ts';
 import progress from '../effects/ui/progress-icon.ts';
 import { fire } from '../elements/index.ts';
+import { glow, ring } from '../shapes/basic.ts';
+import { ripple } from '../shapes/warp.ts';
 import { neon } from '../themes/neon.ts';
 import { programsOf } from './describe.ts';
 import type { Frame } from './frame.ts';
@@ -68,6 +70,19 @@ test('small, tiny and real keep gameplay cues, including effects made entirely o
   }
   assert.deepEqual(shapes(draw(impact, { profile: { hideCues: true } }).frame), []);
   assert.deepEqual(shapes(draw(impact, { profile: noCues }, { parts: { ring: { off: false } } }).frame), ['ring']);
+});
+
+test('hideCues keeps a ring when the warp has no drawable fallback', () => {
+  const wave = (withShape: boolean): EffectDef => ({
+    ...hit, roles: { signal: 'cue', wave: 'physical' },
+    build(fx) {
+      fx.shape(ring, { name: 'signal', size: 1, color: 'primary' });
+      fx.post(ripple, { name: 'wave', anchored: true, fallback: withShape ? { shape: glow, spec: { size: 1, color: 'primary' } } : 'none' });
+    },
+  });
+  assert.deepEqual(shapes(draw(wave(false), { profile: noCues }).frame), [ring.name]);
+  assert.deepEqual(shapes(draw(wave(false), { profile: noCues, sceneImage: true }).frame), [ripple.name]);
+  assert.deepEqual(shapes(draw(wave(true), { profile: noCues }).frame), [glow.name]);
 });
 
 test('profile switches cannot remove the last visible part, even when cues are explicitly hidden', () => {

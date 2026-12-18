@@ -85,12 +85,13 @@ export function profileStyle(game: VfxOptions, def: EffectDef, styles: readonly 
 
 /** Some parts in a role map may not exist in this build. If only hidden layers can draw, rebuild with the
  * cues restored, or the ornaments if there are no cues. Tied parts may be different phases of one signal. */
-export function profileFallback(def: EffectDef, st: Style, uses: readonly LayerUse[], density: number, reduced: boolean): Style | undefined {
+export function profileFallback(def: EffectDef, st: Style, uses: readonly LayerUse[], density: number, reduced: boolean, sceneImage: boolean): Style | undefined {
   if (!st.profileHidden || !st.parts) return;
   const restore: string[] = [];
   let cue = false;
   for (const use of uses) {
     if (use.kind === 'light' || use.empty || (use.flash && !st.flash) || (reduced && (use.flash || use.warp))) continue;
+    if (use.warp && !sceneImage && !use.fallbackShape) continue;
     const name = use.name;
     const part = name === undefined ? undefined : st.parts[name];
     if (part?.opacity === 0 || part?.size === 0) continue;

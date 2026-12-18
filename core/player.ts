@@ -188,7 +188,7 @@ class Inst implements Run, Handle {
     if (reduced && def.reduced) def.reduced(b);
     else def.build(b);
     if (st.profileHidden) {
-      const fallback = profileFallback(def, st, b.uses, this.grain * st.density, reduced);
+      const fallback = profileFallback(def, st, b.uses, this.grain * st.density, reduced, this.sceneImage);
       if (fallback) return this.assemble(fallback);
     }
     return {
