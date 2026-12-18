@@ -481,6 +481,12 @@ export function planSheet(def, o) {
     notes.push(`speed ${speed}: every time in this sheet is game time, the effect's own time divided by ${speed}${stepped ? `; ${artName}'s ${art.fps} drawings per second of the effect come ${round(fps, 4)} times a second` : ''}`);
   }
   const loop = cyclic ? planLoop(def, record, o.lights) : null;
+  // An effectively permanent one-shot layer (e.g. dur: 900) must not produce minutes of intro atlases.
+  if (loop && (o.portable || o.layer !== undefined) && loop.start > Math.max(10, 2 * def.duration)) {
+    loop.start = Math.max(def.attack ?? 0.2, 2 * def.duration);
+    loop.periodic = false;
+    loop.reasons.push('a long intro does not fit the portable take; sampled through two periods');
+  }
   if (cyclic && st.spin !== 0) notes.push(`style.spin ${st.spin} turns the effect ${round(Math.abs(st.spin) * def.duration / (2 * Math.PI), 3)} times a loop: the loop repeats exactly only when that is a whole number`);
   const period = def.duration / speed;
   const timeline = planFrames({ timing: def.timing, duration: period, release: (def.release ?? 0.3) / speed, loopStart: (loop?.start ?? 0) / speed, fps, stepped });
@@ -859,7 +865,11 @@ export async function bakeOne(page, given, o) {
   // Nothing may be cut off: a drawing that reaches the cell's edge fails the bake, with the margin that fits it.
   const touching = cells.map((px, i) => (rimOf(px, plan.cell) > RIM ? i : -1)).filter((i) => i >= 0);
   // Screen passes deliberately cover the viewport, including its outermost pixels.
-  if (!plan.screen && touching.length > 0) throw new Error(await clippedMessage(page, plan, job, samples, touching, o));
+  if (!plan.screen && touching.length > 0) {
+    const details = {};
+    const message = await clippedMessage(page, plan, job, samples, touching, o, details);
+    throw Object.assign(new Error(message), details);
+  }
   // A loop whose frames repeat inside it: recorded and noted (loopRepeat).
   const repeat = plan.cyclic ? loopRepeat(plan, cells) : null;
   // A changing light needs its own frame even when the sprite pixels stay still.
@@ -1098,7 +1108,7 @@ function rimOf(px, cell) {
  * wide around the same pivot (not only those touching the edge: a drawing can be wholly outside the cell in a frame),
  * and how far the drawing reaches from the cell's centre is measured.
  */
-async function clippedMessage(page, plan, job, samples, touching, o) {
+async function clippedMessage(page, plan, job, samples, touching, o, details) {
   const { def, cell } = plan;
   const size = Math.min(4096, cell * 3);
   const off = Math.floor((size - cell) / 2);
@@ -1122,6 +1132,7 @@ async function clippedMessage(page, plan, job, samples, touching, o) {
   // A larger margin keeps the cell and draws the effect smaller in it by (1 + margin) / (1 + new margin). Keep the
   // drawing 2 pixels inside the border rule, plus 2 for the pivot's rounding, and round up to a twentieth.
   const margin = round(Math.max(o.margin + 0.05, Math.ceil(((1 + o.margin) * reach / (cell / 2 - 4) - 1) * 20) / 20), 2);
+  details.margin = margin;
   // What can carry an effect past the square it declares.
   const causes = [];
   if (plan.members) {
@@ -1144,6 +1155,13 @@ async function clippedMessage(page, plan, job, samples, touching, o) {
 }
 
 /** Events with their sheet time and the frame on screen at that time. Fired values carry the theme's pitch and the intensity. */
+export function sheetTimelineEvents(plan, o) {
+  const { declared, fired, standard } = sheetEvents(plan, o);
+  const events = eventsOf(declared, fired, plan.timeline.frames);
+  addStandard(events, standard, plan.timeline.frames);
+  return events;
+}
+
 function eventsOf(declared, fired, frames) {
   return fired.map((e) => {
     const time = declaredTime(declared, e);
@@ -1257,12 +1275,15 @@ export function describeResult(r, o) {
   ].join('\n');
 }
 
-if (import.meta.filename === process.argv[1]) {
+if (import.meta.filename === process.argv[1]) main();
+
+async function main() {
   // parseArgs otherwise consumes the next effect id as a flag's value.
   const argv = process.argv.slice(2);
-  const SWITCHES = ['--lights', '--standard-events'];
+  const SWITCHES = ['--lights', '--standard-events', '--portable'];
   const args = parseArgs(argv.filter((a) => !SWITCHES.includes(a)));
   args.lights = argv.includes('--lights');
+  args.portable = argv.includes('--portable');
   if (argv.includes('--standard-events')) args['standard-events'] = true;
   let o;
   try {
@@ -1277,7 +1298,7 @@ if (import.meta.filename === process.argv[1]) {
     process.exit(2);
   }
   if (ids.length === 0 && !o.combo) {
-    console.error('Usage: node tools/bake.mjs <effect id>... | --all | --combo json | --combo-file path [--name n] [--theme neon] [--element fire] [--fps 30] [--cell 128] [--seed 1] [--intensity 1] [--params a=1,b=2] [--style json | --style-file path] [--variant name[,name]] [--picture kind=file.png] [--unit n] [--lights] [--out dir] [--software] [--standard-events]');
+    console.error('Usage: node tools/bake.mjs <effect id>... | --all | --combo json | --combo-file path [--name n] [--theme neon] [--element fire] [--fps 30] [--cell 128] [--seed 1] [--intensity 1] [--params a=1,b=2] [--style json | --style-file path] [--variant name[,name]] [--picture kind=file.png] [--unit n] [--portable | --layer index] [--lights] [--out dir] [--software] [--standard-events]');
     process.exit(2);
   }
   for (const id of ids) {
@@ -1285,6 +1306,11 @@ if (import.meta.filename === process.argv[1]) {
       console.error(`No file ${fileOfEffect(id)} for effect "${id}".`);
       process.exit(2);
     }
+  }
+  if (o.portable) {
+    const { exportMany } = await import('./lib/portable-effect.mjs');
+    await exportMany(ids, o);
+    process.exit(process.exitCode ?? 0);
   }
   const t0 = performance.now();
   const results = await bakeMany(ids, o);
