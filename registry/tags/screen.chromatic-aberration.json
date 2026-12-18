@@ -21,5 +21,8 @@
   "at": "2026-12-18T23:12:51.075Z",
   "passes": 1,
   "note": "Lens warp and split colour fringes affect the screen directly.",
-  "flags": []
+  "flags": [],
+  "learned": [
+    "colour split edge distortion"
+  ]
 }

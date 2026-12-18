@@ -149,6 +149,7 @@
   },
   "learned": [
     "receding mirrored frame copies",
-    "tunnel lights smear vanishing point"
+    "tunnel lights smear vanishing point",
+    "infinite mirror box reflection"
   ]
 }
