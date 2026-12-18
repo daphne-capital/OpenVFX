@@ -225,13 +225,22 @@ float vfxClip() {
 
 // ---------------------------------------------------------------- marks (instanced sprites)
 
-export function marksVertex(target: Target, depth = false): string {
+import { FIELD_INPUT } from './glsl-field.ts';
+
+export function fieldVertex(target: Target, depth = false): string {
+  return marksVertex(target, depth, true);
+}
+
+export function marksVertex(target: Target, depth = false, field = false): string {
   return `${header(target, 'vs', depth)}
-in vec4 a0; in vec4 a1; in vec4 a2; in vec4 a3; in vec4 a4;
+${field ? FIELD_INPUT : 'in vec4 a0; in vec4 a1; in vec4 a2; in vec4 a3; in vec4 a4;'}
 uniform vec4 uStyle; // x: art pixel size in device pixels (0 off), w: viewport height in device pixels
 out vec3 vSheetPos; flat out vec3 vSheetCenter;
 out vec2 vUV; flat out vec4 vColor; flat out vec4 vA; flat out vec4 vB; out vec3 vfxClipH;
-void main() {${CORNER}
+void main() {${CORNER}${field ? `
+  vec4 a0, a1, a2, a3, a4;
+  fieldMark(gl_InstanceID, a0, a1, a2, a3, a4);
+  if (a3.w <= 0.003) { gl_Position = vec4(2.0,2.0,2.0,1.0); return; }` : ''}
   vUV = corner;
   vColor = a3;
   vA = vec4(a0.w, a1.w, a2.w, a4.x);
@@ -532,7 +541,7 @@ export type ProgramBlend = 'multiply' | 'screen';
  * can need comes from programsOf in core/describe.ts; a renderer builds them before the first play with its warm().
  */
 export interface ProgramUse {
-  kind: 'marks' | 'ribbon' | 'text' | 'shape';
+  kind: 'marks' | 'field' | 'ribbon' | 'text' | 'shape';
   /** The shape, for kind 'shape'. With `warp` set it is drawn only by a renderer that is handed the game's picture. */
   shape?: ShapeDef;
   blend?: ProgramBlend;

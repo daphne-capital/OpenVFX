@@ -6,12 +6,13 @@
 // the game's own WebGLRenderer build the programs the effects can need ahead of their first play, and update() then
 // gives each its first, empty draw inside the game's own render (docs/WARM-UP.md).
 import type * as T from 'three';
-import type { Art, DrawItem, Frame, LightItem, MarksItem, RibbonItem, ShapeItem, TextItem } from '../../core/frame.ts';
+import type { Art, DrawItem, FieldItem, Frame, LightItem, MarksItem, RibbonItem, ShapeItem, TextItem } from '../../core/frame.ts';
 import {
-  MARK_FLOATS, RIBBON_FLOATS, blendDefine, clipUniforms, marksFragment, marksVertex, pictureSize, pictureUv, quadVertex,
+  MARK_FLOATS, RIBBON_FLOATS, blendDefine, clipUniforms, fieldVertex, marksFragment, marksVertex, pictureSize, pictureUv, quadVertex,
   ribbonFragment, ribbonVertex, screenToPlane, shapeFragment, shapeKey, textFragment, warpFragment,
 } from '../../core/glsl.ts';
 import type { ProgramBlend, ProgramUse, WarmReport } from '../../core/glsl.ts';
+import { FIELD_FLOATS } from '../../core/field.ts';
 import { createWarmup } from './warm.ts';
 import type { WarmOn } from './warm.ts';
 import { SHEET_FLOATS, sheetUniforms } from '../../core/sheet-uniforms.ts';
@@ -336,7 +337,7 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
   /** False while a picture the item needs (its marks' picture or its clip's mask) is still loading: it is not drawn. */
   const ready = (item: DrawItem): boolean =>
     (!item.clip?.mask || pictureTexture(item.clip.mask) !== null)
-    && (item.kind !== 'marks' || !item.tex || pictureTexture(item.tex) !== null);
+    && ((item.kind !== 'marks' && item.kind !== 'field') || !item.tex || pictureTexture(item.tex) !== null);
 
   /** The camera's view-projection, made when the first item with a clip area needs it in each update. */
   const viewProj = new THREE.Matrix4();
@@ -422,8 +423,10 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
     return { geometry, data, buffer };
   };
 
-  const marks = new Pool<Slot<T.InstancedBufferGeometry>>(() => {
-    const g = marksGeometry(64);
+  const markPool = (field: boolean) => new Pool<Slot<T.InstancedBufferGeometry>>(() => {
+    // gl_InstanceID indexes fields; no instance attributes or dynamic vertex buffers.
+    const g = field ? { geometry: new THREE.InstancedBufferGeometry(), data: new Float32Array(FIELD_FLOATS), buffer: null } : marksGeometry(64);
+    if (field) g.geometry.setAttribute('position', placeholder());
     const floor: V4 = { value: new THREE.Vector4() };
     const pull: V2 = { value: new THREE.Vector2() };
     const look = newLook();
@@ -431,12 +434,15 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
     const tex = { value: null };
     const texUv: V4 = { value: new THREE.Vector4() };
     const uniforms = { uStyle: look.style, uInk: look.ink, uFloor: floor, uPull: pull, uTex: tex, uTexUv: texUv, uSheet: { value: new Float32Array(SHEET_FLOATS) }, ...clipSet(x) };
-    const mat = material(src.marksVs, src.marksFs, uniforms, depthTest);
+    const mat = field ? material(fieldVertex('three', deep), src.marksFs, { ...uniforms, uField: { value: g.data } }, depthTest)
+      : material(src.marksVs, src.marksFs, uniforms, depthTest);
     return { mesh: mesh(g.geometry, mat, look, null), cap: 64, data: g.data, buffer: g.buffer, floor, pull, look, x, tex, texUv };
   });
 
+  const marks = markPool(false), fields = markPool(true);
+
   /** Set an item's depth uniforms: see PULL in core/glsl.ts. */
-  const stand = (floor: V4, pull: V2, item: MarksItem | ShapeItem | TextItem | null): void => {
+  const stand = (floor: V4, pull: V2, item: MarksItem | FieldItem | ShapeItem | TextItem | null): void => {
     if (!item) {
       floor.value.set(groundN.x, groundN.y, groundN.z, 0);
       pull.value.set(0, 0);
@@ -447,9 +453,9 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
     pull.value.set(on ? depthBias : 0, on && item.floor !== null && item.floor !== undefined ? 1 : 0);
   };
 
-  const drawMarks = (frame: Frame, item: MarksItem, camera: T.Camera): T.Object3D => {
-    const { first, count } = item;
-    const s = marks.next();
+  const drawMarks = (frame: Frame, item: MarksItem | FieldItem, camera: T.Camera): T.Object3D => {
+    const { count } = item;
+    const s = (item.kind === 'field' ? fields : marks).next();
     stand(s.floor, s.pull, item);
     paint(s.look, frame, item.art);
     dress(s.mesh.material, s.x, item, camera);
@@ -460,6 +466,12 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
       s.texUv.value.fromArray(uvValues);
       sheetUniforms(s.mesh.material.uniforms.uSheet!.value, item.tex, frame.lights);
     }
+    if (item.kind === 'field') {
+      s.data.set(item.data);
+      s.mesh.geometry.instanceCount = count;
+      return s.mesh;
+    }
+    const { first } = item;
     if (count > s.cap) {
       let cap = s.cap;
       while (cap < count) cap *= 2;
@@ -708,7 +720,7 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
 
   // ---------------------------------------------------------------- frame sync
 
-  const pools = (): Pool<QuadSlot | Slot<T.BufferGeometry>>[] => [marks, ribbons, textPool, ...shapes.values()];
+  const pools = (): Pool<QuadSlot | Slot<T.BufferGeometry>>[] => [marks, fields, ribbons, textPool, ...shapes.values()];
   let drawn = 0;
 
   // ---------------------------------------------------------------- warm-up
@@ -738,7 +750,7 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
   /** The mesh a program is warmed with: one of its pool, in its blend. Null for a warp without a picture. */
   const warmSlot = (use: ProgramUse): { slot: Slot<T.BufferGeometry> | QuadSlot; pool: Pool<Slot<T.BufferGeometry> | QuadSlot>; index: number } | null => {
     if (use.kind === 'shape' && (!use.shape || (use.shape.warp && !sceneColor))) return null;
-    const pool: Pool<Slot<T.BufferGeometry> | QuadSlot> = use.kind === 'marks' ? marks : use.kind === 'ribbon' ? ribbons
+    const pool: Pool<Slot<T.BufferGeometry> | QuadSlot> = use.kind === 'marks' ? marks : use.kind === 'field' ? fields : use.kind === 'ribbon' ? ribbons
       : use.kind === 'text' ? textPool : shapePool(use.shape as ShapeItem['def'], use.screen === true);
     // One mesh for each blend of a pool. A material keeps every program it has drawn with, so each of these keeps
     // its program alive for as long as the renderer lives, whatever blend a frame gives the mesh later.
@@ -808,7 +820,7 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
         s.buffer.needsUpdate = true;
       }
       s.tex.value = null;
-      if (g.use.kind === 'marks') (s.mesh.geometry as T.InstancedBufferGeometry).instanceCount = 1;
+      if (g.use.kind === 'marks' || g.use.kind === 'field') (s.mesh.geometry as T.InstancedBufferGeometry).instanceCount = 1;
       else s.mesh.geometry.setDrawRange(0, 3);
     } else {
       // A quad with no width and no height.
@@ -834,7 +846,7 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
     viewProjFor = null;
     frame.items.forEach((item, i) => {
       if (!ready(item)) return;
-      const obj = item.kind === 'marks' ? drawMarks(frame, item, camera)
+      const obj = item.kind === 'marks' || item.kind === 'field' ? drawMarks(frame, item, camera)
         : item.kind === 'ribbon' ? drawRibbon(frame, item, camera)
         : item.kind === 'shape' ? drawShape(frame, item, camera)
         : drawText(frame, item, camera);

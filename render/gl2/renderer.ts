@@ -5,7 +5,7 @@
 // draw() then gives each one its first, empty draw, which is where a driver finishes its own share (docs/WARM-UP.md).
 import type { Art, ClipArea, DrawItem, Frame, ShapeItem, TextItem } from '../../core/frame.ts';
 import {
-  MARK_FLOATS, RIBBON_FLOATS, blendDefine, clipUniforms, marksFragment, marksVertex, pictureSize, pictureUv, programKey, quadVertex,
+  MARK_FLOATS, RIBBON_FLOATS, blendDefine, clipUniforms, fieldVertex, marksFragment, marksVertex, pictureSize, pictureUv, programKey, quadVertex,
   ribbonFragment, ribbonVertex, screenToPlane, shapeFragment, textFragment, warpFragment, withDefine, LIGHT_FRAGMENTS, LIGHT_VERTEX,
 } from '../../core/glsl.ts';
 import type { ProgramUse, WarmReport } from '../../core/glsl.ts';
@@ -157,6 +157,7 @@ function recipe(use: ProgramUse): Recipe {
   const d = blendDefine(use.blend);
   if (use.kind === 'ribbon') return [ribbonVertex('gl2'), withDefine(ribbonFragment('gl2'), d), RIBBON_ATTRIBS];
   if (use.kind === 'text') return [quadVertex('gl2'), withDefine(textFragment('gl2'), d), NO_ATTRIBS];
+  if (use.kind === 'field') return [fieldVertex('gl2'), withDefine(marksFragment('gl2'), d), NO_ATTRIBS];
   return [marksVertex('gl2'), withDefine(marksFragment('gl2'), d), MARK_ATTRIBS];
 }
 
@@ -649,7 +650,10 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
     const blend = warp ? 0 : use.blend === 'multiply' ? 1 : use.blend === 'screen' ? 2 : 0;
     if (blend === 1) gl.blendFuncSeparate(gl.DST_COLOR, gl.ZERO, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     else if (blend === 2) gl.blendFuncSeparate(gl.ONE_MINUS_DST_COLOR, gl.ONE, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    if (use.kind === 'marks') {
+    if (use.kind === 'field') {
+      gl.bindVertexArray(quadVao);
+      gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, 1);
+    } else if (use.kind === 'marks') {
       gl.bindVertexArray(marksVao);
       gl.bindBuffer(gl.ARRAY_BUFFER, marksBuffer);
       // The buffer has to hold one mark for the draw to be allowed; an empty frame left it without.
@@ -975,8 +979,8 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
     for (const item of frame.items) {
       // A multiply or a screen blend works on the picture under it: it is no light, and it hides none.
       if (lightPass === 2 && blendOf(item) !== 0) continue;
-      if (item.kind === 'marks') {
-        const p = compile({ kind: 'marks', blend: item.blend });
+      if (item.kind === 'marks' || item.kind === 'field') {
+        const p = compile({ kind: item.kind, blend: item.blend });
         if (!p) continue;
         // Picture marks: their item's picture on unit 0. One still loading draws nothing until it has loaded.
         const picture = item.tex ? pictureTexture(item.tex) : null;
@@ -990,6 +994,14 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
           gl.uniform4fv(loc(p, 'uTexUv'), uvValues);
           sheetUniforms(sheet, item.tex, frame.lights);
           gl.uniform4fv(loc(p, 'uSheet[0]'), sheet);
+        }
+        if (item.kind === 'field') {
+          gl.uniform4fv(loc(p, 'uField[0]'), item.data);
+          gl.bindVertexArray(quadVao);
+          gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, item.count);
+          p.drawn = true;
+          calls += 1;
+          continue;
         }
         gl.bindVertexArray(marksVao);
         gl.bindBuffer(gl.ARRAY_BUFFER, marksBuffer);

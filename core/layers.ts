@@ -8,6 +8,8 @@ import { Frame, reducedLights } from './frame.ts';
 import { addOf, bounced, dressed, FLAT, flatFade, flatLevel, flatShape, FLIGHT, markShape, modsOf, NO_MODS, pictureMark, pictureOf, placed, SPRITE_SHAPES, uprightRot } from './part.ts';
 import type { Mods } from './part.ts';
 import { hash, hash01, noise1, Rng } from './rng.ts';
+import { fieldPacket } from './field.ts';
+import type { FieldSpec } from './types.ts';
 import { simLayer } from './sim.ts';
 import type { SimMem } from './sim.ts';
 import { partLook, rampAt, slotsOf, wholeRecolour } from './style.ts';
@@ -68,7 +70,7 @@ export interface Layer {
 }
 /** One declared layer, as the registry and the gate see it. */
 export interface LayerUse {
-  kind: 'sprites' | 'ribbon' | 'trail' | 'shape' | 'post' | 'text' | 'light' | 'sim';
+  kind: 'sprites' | 'field' | 'ribbon' | 'trail' | 'shape' | 'post' | 'text' | 'light' | 'sim';
   /** The part this layer belongs to (LayerTiming.name), when it has one. */
   name?: string;
   at: number;
@@ -209,7 +211,7 @@ const PARTICLE: Particle = {
 
 import { noiseSlope, pullSlope, stretchMark } from './velocity-stretch.ts';
 
-function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: number, density: number, m: Mods, top: boolean): Layer {
+function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: number, density: number, m: Mods, top: boolean, field?: FieldSpec): Layer {
   const stretch = spec.velocityStretch;
   const amount = typeof stretch === 'number' ? stretch : stretch?.amount ?? 0;
   const cap = typeof stretch === 'object' ? stretch.max ?? 5 : 5;
@@ -254,6 +256,10 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
   // Soft glows keep fading: they have no edge to ghost.
   const solid = isGlow ? 0 : look.solid;
   const level = flatLevel(solid > 0 ? baseAlpha : 1, false);
+  if (field) particles.instanced = true;
+  const packet = field && fieldPacket(field, { index, look, top, vertical, ax, ay, drag, paint, alphaOver,
+    period, emit, turns, shape, soft, param, add, outline, solid, level, rotMode, picAspect: pic ? picAspect : 0,
+    floor: clock.ground ? null : look.floor });
   const p = PARTICLE;
   const pr = p.r as [number, number, number, number];
 
@@ -273,6 +279,10 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
       const pl = placed(run, clock.ground, spec.flat === true, m);
       const frame = run.frame;
       const upright = pic?.upright === true ? uprightRot(pl, run.view) : null;
+      if (packet) {
+        packet(run, pl, particles, lt, stopLt, endA * (clock.loop ? run.rise : 1), endS, endO, upright, pic);
+        return;
+      }
       const stretching = amount > 0 && cap > 1 && Number.isFinite(cap) && !run.reduced && !pic;
       const texBefore = frame.tex;
       if (pic) frame.tex = sheet ?? pic;
@@ -856,6 +866,13 @@ export class Builder implements Fx {
     return (!own && this.look.recoloured === true) || (part !== undefined && wholeRecolour(this.parts?.[part]?.colors));
   }
 
+  field(spec: FieldSpec): void {
+    const use: LayerUse = { kind: 'field', name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start', ground: spec.space === 'ground' };
+    if ((spec.rate ?? spec.count) === 0) use.empty = true;
+    this.uses.push(use);
+    const part = this.part(spec.name, spec.color);
+    this.layers.push(part ? dressed(spritesLayer(spec, this.def, part.look, this.layers.length, this.density * part.mods.density, this.grains(part.mods), this.top, spec), part.look) : OFF);
+  }
   sprites(spec: SpritesSpec): void {
     const use: LayerUse = { kind: 'sprites', name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start', ground: spec.space === 'ground' };
     if ((spec.rate ?? spec.count) === 0) use.empty = true;
