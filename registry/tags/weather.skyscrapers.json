@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.skyscrapers",
   "src": {
-    "effects/weather/skyscrapers.ts": "153ab393d25e8730f048af5dbac173c046681cd67f0b3173d924accea75402df"
+    "effects/weather/skyscrapers.ts": "7250a9f47ce9e04bb582564dab3624b9468e27901d0a6f45b6eeb1208670c20d"
   },
   "kind": "sweep",
   "kind2": "glints",
@@ -179,6 +179,17 @@
         "c": [
           "diagonal flash across blue cells",
           "photovoltaic panel glare"
+        ]
+      },
+      "frostedSun": {
+        "e": [
+          "sunlight glinting across frosted panels",
+          "sun glints on frosted glass",
+          "light sweeping across frosted panes"
+        ],
+        "c": [
+          "sparkling glass panels",
+          "winter window reflections"
         ]
       }
     },

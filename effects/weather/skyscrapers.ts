@@ -83,6 +83,13 @@ export default defineEffect({
       params: { floors: 6, cols: 5, height: 1.5, span: 1, bandWidth: 5, tilt: 0, pace: 0.6, sheen: 0, glints: 0, flecks: 0 },
       parts: { sun: { off: true }, glow: { off: true }, light: { off: true } },
     },
+    frostedSun: {
+      about: 'Warm sunlight glints diagonally across a grid of frosted blue glass panels.',
+      colors: ['#ffb64d', '#9ec6d5', '#759bab', '#fffdeb'],
+      scale: 1.2,
+      params: { floors: 6, cols: 5, span: 1.4, height: 1.55, bandWidth: 1.45, pace: 0.8, tilt: 1.5, flare: 1.15, sheen: 0.38, glints: 1.6, flecks: 5 },
+      parts: { glints: { colors: ['#fff6cf', '#fffefa'] }, sun: { off: true }, glow: { off: true }, light: { off: true } },
+    },
     satellitePanel: {
       about: 'A sharp flash of sunlight sweeps diagonally across the blue cells of a satellite solar panel.',
       colors: ['#ffce72', '#102d78', '#6484ab', '#fffefa'],

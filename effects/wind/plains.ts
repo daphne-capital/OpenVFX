@@ -133,6 +133,11 @@ export default defineEffect({
       about: 'A light breeze: tall blades that nod gently, a single narrow band drifting slowly across.',
       params: { gusts: 1, spacing: 14, bandWidth: 0.7, flatten: 0.55, sway: 1.2, chaff: 3, bladeLength: 1.7 }, speed: 0.8,
     },
+    afterGust: {
+      about: 'A narrow ripple passes through the grass, leaving the blades upright and still.',
+      colors: ['#89ce60', '#438756', '#d7da87', '#b3de79'], speed: 0.52,
+      params: { spacing: 14, width: 7.6, bladeLength: 1.35, stemDensity: 5.6, bandWidth: 0.85, flatten: 0.68, sway: 0, chaff: 0, sheen: 0 },
+    },
     autumn: {
       about: 'Russet and amber autumn prairie, thick tall stems and a bright pale gust.',
       colors: ['#c4642a', '#8f3a1a', '#ffd27a', '#ffe9b8'], params: { bladeLength: 1.6, stemDensity: 5 },

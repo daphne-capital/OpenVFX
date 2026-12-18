@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/weather/skyscrapers.ts": "153ab393d25e8730f048af5dbac173c046681cd67f0b3173d924accea75402df",
+    "effects/weather/skyscrapers.ts": "7250a9f47ce9e04bb582564dab3624b9468e27901d0a6f45b6eeb1208670c20d",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/weather-glasstower.ts": "befabf3d261472ad758a80a65b399ae8cd4b92ed40e415271e9ff89dcbf7fa3a"
   },
@@ -45,6 +45,7 @@
       "solarTint",
       "harbourSweep",
       "lightsOut",
+      "frostedSun",
       "satellitePanel"
     ],
     "variantReach": {
@@ -56,6 +57,7 @@
       "solarTint": 2.773,
       "harbourSweep": 2.285,
       "lightsOut": 1.596,
+      "frostedSun": 2.273,
       "satellitePanel": 2.688
     },
     "closest": {

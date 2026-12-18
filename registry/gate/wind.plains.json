@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/wind/plains.ts": "60d2d959d6413566b221f7a88e36402d50d1a1175a18cc2fc056a6b0b1b17312",
+    "effects/wind/plains.ts": "9f0054b765ccd495e0ead6b14bdc26d0cbd17bcbf21aafd7a9a032b60e0f02d3",
     "shapes/wind-plains.ts": "4fc1a2495fa5c8ea15db4db85be899d282a807fe26082ede498225ae62b92075"
   },
   "core": "3d8004f42",
@@ -35,6 +35,7 @@
       "drought",
       "storm",
       "breeze",
+      "afterGust",
       "autumn",
       "meadow",
       "lavender",
@@ -46,6 +47,7 @@
       "drought": 5,
       "storm": 5.573,
       "breeze": 5,
+      "afterGust": 3.8,
       "autumn": 5,
       "meadow": 5,
       "lavender": 5,
