@@ -12,8 +12,8 @@
   "bare": "y",
   "cats": {
     "y": [
-      "trail",
       "nature",
+      "trail",
       "light"
     ],
     "c": [
@@ -21,9 +21,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:52.807Z",
-  "passes": 1,
-  "note": "Split: moths are figures; petals tumble off rising silk trails.",
+  "at": "2026-12-18T02:36:37.239Z",
+  "passes": 2,
+  "note": "Split: moths are creatures; falling petals and rising silk trails remain.",
   "flags": [
     "split-shape:moths:silk-moth#silkMoth",
     "moving-matter:moths"

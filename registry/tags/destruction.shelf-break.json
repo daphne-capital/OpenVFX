@@ -4,7 +4,7 @@
   "src": {
     "effects/destruction/shelf-break.ts": "46dad2d0d92edba81e0100f172aa1cfcf7c420cf1b2601b324cf49160b4ec3f4"
   },
-  "kind": "spray",
+  "kind": "debris",
   "kind2": "vapour",
   "objects": [
     "shelf"
@@ -13,16 +13,16 @@
   "cats": {
     "y": [
       "destruction",
-      "impact"
+      "smoke"
     ],
     "c": [
-      "smoke"
+      "impact"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:49.221Z",
-  "passes": 1,
-  "note": "Splinters and sawdust burst from a line through expanding dust clouds.",
+  "at": "2026-12-18T02:36:36.961Z",
+  "passes": 2,
+  "note": "Splinters tumble through a burst of sawdust and soft dust clouds.",
   "flags": [
     "moving-matter:shelf"
   ],
