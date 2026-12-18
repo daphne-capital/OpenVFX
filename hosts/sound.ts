@@ -1,5 +1,5 @@
 // The built-in sound synthesiser for hosts with no audio engine of their own (a plain web page, the gallery).
-// It makes all 18 OpenVFX sound names with the Web Audio API from oscillators, one shared seeded noise buffer,
+// It makes all OpenVFX sound names with the Web Audio API from oscillators, one shared seeded noise buffer,
 // filter and pitch sweeps and envelopes: no audio files of its own. It also plays the game's own audio where a style
 // swaps a sound for it (Styling.sounds: a file by URL, or an AudioBuffer).
 //

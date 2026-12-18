@@ -45,6 +45,7 @@ class Inst implements Run, Handle {
   readonly def: EffectDef;
   look!: Look;
   readonly seed: number;
+  readonly soundSeed?: number;
   intensity = 1;
   private liveStrength: Builder['strength'] | null = null;
   layers: Layer[] = [];
@@ -123,6 +124,8 @@ class Inst implements Run, Handle {
     this.id = id;
     this.def = def;
     this.seed = seed;
+    // Unseeded sounds retain their original variation by handle id.
+    if (Number.isFinite(o.seed)) this.soundSeed = seed;
     this.pieces = pieces;
     this.st = st;
     this.element = o.element == null || isElement(o.element) ? o.element : undefined;
@@ -765,8 +768,10 @@ class System {
           name: typeof swap === 'string' ? swap : (t.name as SoundName),
           pitch: Math.min(4, Math.max(0.25, (t.sound.pitch ?? 1) * theme.sound.pitch * (inst.look.element?.sound?.pitch ?? 1) * st.pitch)),
           volume: Math.min(1, (t.sound.volume ?? 1) * (0.6 + 0.4 * inst.intensity) * st.volume), bright: theme.sound.bright, loop: t.sound.loop === true,
+          scale: st.scale, intensity: inst.intensity,
           id: inst.id, x: inst.ox, y: inst.oy, z: inst.oz,
         };
+        if (inst.soundSeed !== undefined) event.seed = inst.soundSeed;
         if (typeof swap === 'function') {
           try {
             swap(event);

@@ -87,7 +87,7 @@ settings. Pan comes from the effect's place on screen.
 | `coin` | `coin` |
 | `sparkle` | `chime` |
 | `heal` | `powerup` |
-| `thunder`, `slash`, `shield`, `portal`, `rain`, `rise`, `pop`, `charge`, `sweep`, any loop | synthesiser |
+| All other names, and any loop | synthesiser |
 
 ## What is proven
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Measure the built-in synthesiser (hosts/sound.ts), since nobody can listen in CI.
-//   node tools/sound-check.mjs            renders all 18 sounds offline in headless Chrome, prints a table,
+//   node tools/sound-check.mjs            renders all sounds offline in headless Chrome, prints a table,
 //                                         writes .preview/sounds/<name>.wav, exits 1 if any check fails
 // Every sound is rendered at pitch 1, volume 1 twice: raw (master 1, limiter off) for the measurements and the
 // clip check, and as a host hears it (default master 0.5, limiter on) for the limiter check and the WAV.

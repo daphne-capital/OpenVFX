@@ -70,8 +70,8 @@ export interface AudioLike {
 }
 
 /**
- * OpenVFX sound name to engine preset, where the engine has a good match. Looping sounds and every other name
- * (thunder, slash, shield, portal, rain, rise, pop, charge, sweep) are made by the built-in synth instead.
+ * OpenVFX sound name to engine preset, where the engine has a good match. The built-in synth handles
+ * all loops and any names not listed here.
  */
 export const ENGINE_SOUNDS: Readonly<Partial<Record<SoundName, { preset: EnginePreset; pitch: number }>>> = {
   hit: { preset: 'hit', pitch: 1 },
