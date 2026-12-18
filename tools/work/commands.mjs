@@ -61,9 +61,18 @@ function activeClaim(S, type, id) {
 
 // ---------------------------------------------------------------------------------------------------------------- plan
 
-export async function plan(ctx, { types: only, limit, strict = false } = {}, lock) {
+export async function plan(ctx, { types: only, limit, strict = false, waitMs = 0 } = {}, lock) {
   const S = needState(ctx);
-  const release = lock === ROUND ? () => {} : takeLock(join(S.locks, 'plan.lock'), 60);
+  const path = join(S.locks, 'plan.lock');
+  let release = lock === ROUND ? () => {} : takeLock(path, 60);
+  if (!release && waitMs > 0) {
+    const deadline = Date.now() + waitMs;
+    console.log('Waiting for the running plan to finish...');
+    while (!release && Date.now() < deadline) {
+      await new Promise(resolve => setTimeout(resolve, Math.min(3000, deadline - Date.now())));
+      release = takeLock(path, 60);
+    }
+  }
   if (!release) { console.log('Another plan is running; nothing was changed.'); return 1; }
   try {
     const names = list(only);

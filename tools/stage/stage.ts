@@ -31,6 +31,8 @@ export interface Variant {
   scene?: boolean;
   /** Frame the picture for this reach in units instead of the effect's declared `extent` (to look past its edge). */
   extent?: number;
+  /** Keep comparison sheets framed on a common point, regardless of the effect's own centre. */
+  center?: EffectDef['center'];
   /**
    * What a game may change about any effect (Styling in core/types.ts): colours, scale, speed, opacity, parts...
    * Given as JSON by the tools, so `theme` may be a theme's id ('pixel') in place of the theme itself.
@@ -193,7 +195,7 @@ export function session(v: Variant, cell: number, screen = false, room = 1.08, e
     ...(v.sheets ? { lights: true, styles: { '*': { shapes: loadedSheets } } } : {}),
   });
   host.resize(width, height, 1);
-  const center = def.center ?? [0, 0];
+  const center = v.center ?? def.center ?? [0, 0];
   const handle: Handle = host.vfx.play(def, {
     x: width / 2 - center[0] * unit, y: height / 2 + center[1] * unit, seed: v.seed ?? 1, intensity: v.intensity ?? 1,
     ...styleOf(v.style), rotation: v.rotation ?? 0, text: v.text ?? '+25', params: { ...(v.style?.params ?? {}), ...(v.params ?? {}) },

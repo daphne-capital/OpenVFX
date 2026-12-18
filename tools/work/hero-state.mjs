@@ -47,7 +47,8 @@ export function stage(ctx, cup, source, id, gate = false) {
     }
     const run = spawnSync(process.execPath, ['tools/hero-stage.mjs'], {
       cwd: dir, encoding: 'utf8', windowsHide: true, env: { ...process.env, OPENVFX_WORK: ctx.work },
-      input: JSON.stringify({ effect: cup.effect, profile: cup.profile, gate, live: ctx.effects().map(e => e.id) }),
+      input: JSON.stringify({ effect: cup.effect, profile: cup.profile, gate, live: ctx.effects().map(e => e.id),
+        original: cup.profile && !cup.profile.center ? join(ctx.root, cup.file) : undefined }),
     });
     if (run.error) throw run.error;
     if (run.status !== 0) throw new Error(run.stderr.trim().split('\n').find(l => /^\w*Error:/.test(l)) ?? run.stderr.trim().slice(0, 800));

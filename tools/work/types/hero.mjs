@@ -34,7 +34,7 @@ export default {
       `Keep the id, use, public controls and imports relative to ${cup.file}. Use existing shapes only.`,
       'Keep source anonymous. Do not edit the library, request review, or commit.',
       'Render, open the .look.jpg and refine at least three times. Each preview also prepares OUTPUT from the draft:',
-      `node tools/hero.mjs preview ${job.id} --work "${ctx.work}"`,
+      `node tools/hero.mjs preview ${job.id} --agent ${readJson(ctx.paths.claim('hero', job.id))?.agent} --work "${ctx.work}"`,
       'Preview once more after any edit. The done command runs the full gate and makes the final sheet itself.',
     ].join('\n');
   },

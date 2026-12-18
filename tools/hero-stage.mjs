@@ -8,7 +8,7 @@ import { sourceHashes, GATE_VERSION } from './lib/records.mjs';
 import { span } from './lib/behave.mjs';
 import { renderSheet, timelineOf } from './render.mjs';
 
-const { effect, profile, gate, live } = JSON.parse(readFileSync(0, 'utf8'));
+const { effect, profile, original, gate, live } = JSON.parse(readFileSync(0, 'utf8'));
 const file = fileOfEffect(effect);
 const { findings } = scanEffect(file);
 if (findings.length) throw new Error(findings.slice(0, 4).map(f => `${f.line}: ${f.message}`).join('; '));
@@ -27,6 +27,8 @@ if (gate) {
 }
 const spec = profile ?? { times: timelineOf({ start: 0, ...span(def) }, 12), extent: def.extent,
   rows: [['neon', 'dark'], ['toon', 'mid'], ['pixel', 'dark'], ['toon', 'light'], ['neon', 'dark', true]] };
-const rows = spec.rows.map(([theme, bg, reduced = false]) => ({ effect, theme, bg, reduced, extent: spec.extent, seed: 1 }));
+// Older profiles recorded only the extent. Recover their centre from the original, never the draft.
+spec.center ??= (original ? (await import(pathToFileURL(original))).default : def).center ?? [0, 0];
+const rows = spec.rows.map(([theme, bg, reduced = false]) => ({ effect, theme, bg, reduced, extent: spec.extent, center: spec.center, seed: 1 }));
 await renderSheet(rows, { times: spec.times, cell: 192, out: join(ROOT, 'sheet.png') });
 console.log(JSON.stringify({ profile: spec, pass }));
