@@ -13,7 +13,8 @@ const directory = join(root, 'sheets');
 const names = Object.keys(shipped);
 
 test('shipped pairs match their plans, dimensions, channels and budgets', () => {
-  assert.deepEqual(readdirSync(directory).sort(), names.flatMap(n => [n + '.png', n + '.json', n + '.six.png']).sort());
+  // The folder holds the sheet pairs, their lighting companions and the volumes folder (tools/volume-bake.mjs).
+  assert.deepEqual(readdirSync(directory).sort(), [...names.flatMap(n => [n + '.png', n + '.json', n + '.six.png']), 'volumes'].sort());
   let total = 0;
   for (const name of names) {
     const json = readFileSync(join(directory, name + '.json'));
