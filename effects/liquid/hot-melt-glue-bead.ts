@@ -401,6 +401,22 @@ export default defineEffect({
       scale: 0.82,
       params: { barrelLength: 1.1, beadSize: 0.28, meltGlow: 0.65, dripRate: 4, threads: 0.55 },
     },
+    steadyGlassyDrops: {
+      about: 'Clear blue-white drops fall steadily from a small glassy bead.',
+      colors: ['#6dd4f2', '#2676aa', '#58bddd', '#f9ffff'],
+      glow: 0,
+      scale: 1.6,
+      params: { barrelLength: 0.95, beadSize: 0.24, stickClarity: 1.2, meltGlow: 0.35, dripRate: 4.5, heatWisps: 0 },
+      parts: {
+        glueStick: { off: true },
+        heatGlow: { off: true },
+        glueThreads: { off: true },
+        heatShimmer: { off: true },
+        light: { off: true },
+        meltBead: { size: 0.52 },
+        glueDrips: { size: 1.05 },
+      },
+    },
     slidingBeads: {
       about: 'A glossy blue bead swells as smaller drops slide slowly down from its lower edge.',
       colors: ['#42bde2', '#155985', '#84e3fa', '#efffff'],

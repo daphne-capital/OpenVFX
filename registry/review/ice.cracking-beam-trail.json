@@ -1,0 +1,14 @@
+{
+  "id": "ice.cracking-beam-trail",
+  "author": "astra-build-3022",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ice/cracking-beam-trail.ts": "c237eccb950441bb256c42500b7413dadc1ae039d6d62da2ad7dae1b89692bd9"
+  },
+  "sheet": "b8a03d9d575dfed7b2ceccc40cbb2a45c1d16e8d326467b6a7ebb6d7f3fcf73c",
+  "at": "2026-12-18T02:00:55.507Z",
+  "history": []
+}

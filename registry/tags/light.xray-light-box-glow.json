@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.xray-light-box-glow",
   "src": {
-    "effects/light/xray-light-box-glow.ts": "c5b97169d6c334349d020894edf1fb8e64ff502d6c2f03ccd7fe78c720117267"
+    "effects/light/xray-light-box-glow.ts": "8aa7c99e2ba658fdf4d7a1084de7322165b3c94bc1f6b23e430a00db7c40eb07"
   },
   "kind": "rim",
   "kind2": "glow",
@@ -140,6 +140,17 @@
         "c": [
           "golden pool of light",
           "glowing bottom seam"
+        ]
+      },
+      "concreteEdge": {
+        "e": [
+          "backlit concrete edge glow",
+          "concrete slab rim light",
+          "warm ledge backlight"
+        ],
+        "c": [
+          "architectural edge lighting",
+          "backlit wall cap"
         ]
       }
     },

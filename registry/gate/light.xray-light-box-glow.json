@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/xray-light-box-glow.ts": "c5b97169d6c334349d020894edf1fb8e64ff502d6c2f03ccd7fe78c720117267",
+    "effects/light/xray-light-box-glow.ts": "8aa7c99e2ba658fdf4d7a1084de7322165b3c94bc1f6b23e430a00db7c40eb07",
     "shapes/light-xray-light-box-glow.ts": "0b5355e0afbf55aca94c99a2d6b5fe64dff9ce59f51333ed70b4af72c7d8a61b"
   },
   "core": "6c72e12c8",
@@ -40,6 +40,7 @@
       "warmStudio",
       "darkroomSafe",
       "warmBoxSpill",
+      "concreteEdge",
       "portraitViewer",
       "widePanorama"
     ],
@@ -48,6 +49,7 @@
       "warmStudio": 2.148,
       "darkroomSafe": 1.702,
       "warmBoxSpill": 2.034,
+      "concreteEdge": 1.638,
       "portraitViewer": 1.625,
       "widePanorama": 2.443
     },

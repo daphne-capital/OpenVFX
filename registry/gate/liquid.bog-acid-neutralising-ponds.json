@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/liquid/bog-acid-neutralising-ponds.ts": "c5e42e50cb209566bed66e354aa42bb36352cc709289198bb7018bcfc3a5358f",
+    "effects/liquid/bog-acid-neutralising-ponds.ts": "0a34aa765e1f297d73298ad1b906209e4fbe6e2e1707e23407ad64da03e5c1c1",
     "shapes/liquid-bog-acid-neutralising-ponds.ts": "7356b7c7682439ff11204dd98e0f7ddb659c3cf1de74ad5bede9d778d2adb318"
   },
   "core": "6c72e12c8",
@@ -40,6 +40,7 @@
       "alkaliSurge",
       "acidQuench",
       "trickleDose",
+      "foamCrown",
       "clearStream"
     ],
     "variantReach": {
@@ -47,6 +48,7 @@
       "alkaliSurge": 3.596,
       "acidQuench": 2.61,
       "trickleDose": 1.267,
+      "foamCrown": 1.833,
       "clearStream": 2.828
     },
     "closest": {

@@ -383,6 +383,20 @@ export default defineEffect({
       },
       glow: 1.15,
     },
+    concreteEdge: {
+      about: 'Warm backlight grazes the top edge of a broad concrete-gray slab.',
+      colors: ['#ffe4bb', '#ffd39c', '#fff4de'],
+      params: {
+        panelWidth: 1.78, panelHeight: 1.15, wakeSpeed: 1.85,
+        sheetTint: 1, haloSpread: 1.6, moteCount: 0, glintCount: 0,
+      },
+      parts: {
+        frameHousing: { off: true },
+        opalSheet: { colors: ['#707273', '#52565b', '#928e86'], brightness: 0.73 },
+        edgeSeep: { off: true },
+        haloSpill: { offset: [0, 0.575], stretch: [0.68, 0.14], brightness: 0.8 },
+      },
+    },
     portraitViewer: {
       about: 'A tall portrait-format viewing box with a crisp bright centre and no floating dust.',
       colors: ['#b8fff0', '#3d5c6e', '#74a8ff'],

@@ -1,17 +1,17 @@
 {
   "id": "liquid.hot-melt-glue-bead",
-  "author": "astra-build-3045",
+  "author": "astra-build-3118",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/liquid/hot-melt-glue-bead.ts": "8f808ffff835800b7e623cf77a7c3d22f87a63c743547d9a20ac717f926267cb",
+    "effects/liquid/hot-melt-glue-bead.ts": "69c3600fb85cb593d54287903e99ae8d7419731728551f2883f26dd82e3ff6c4",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/liquid-hot-melt-glue-bead.ts": "d60119f05292893996626a1bfda82cfc630ba072fd3ee9756996ce3d5d9a754c",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "bf617d367b6e5f381f1cdf37687824ddcd9097c380d4ba87f5ca2579c7742658",
-  "at": "2026-12-18T01:51:12.144Z",
+  "at": "2026-12-18T02:14:10.950Z",
   "history": []
 }

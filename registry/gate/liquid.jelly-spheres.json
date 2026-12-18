@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/liquid/jelly-spheres.ts": "e006811cab8ebdf6f72f6a1a43187b869d4bedb1647378ff9e1923b6b3989090",
+    "effects/liquid/jelly-spheres.ts": "95a991271362680d3308b60f9547672f446ab9de58b6ba14afd6739b97d18c97",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/liquid-jelly-sphere.ts": "4743d527d27eb3f9d7f148eb021393968d926e0d5a17fa20464fb42397fd0387",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 24,
@@ -39,6 +39,7 @@
       "biolum",
       "berry",
       "mini",
+      "rimPulse",
       "calm"
     ],
     "variantReach": {
@@ -46,6 +47,7 @@
       "biolum": 2.541,
       "berry": 2.015,
       "mini": 1.483,
+      "rimPulse": 3.332,
       "calm": 2.282
     },
     "closest": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.white-balance-shift",
   "src": {
-    "effects/light/white-balance-shift.ts": "8c4bad149c7edfb07c4beb593e7e66fde35f83ab6b49f7710e2baa8a8e2212aa"
+    "effects/light/white-balance-shift.ts": "368f7f435a72c29f47e820f3396727b2aff71e75a9e8aa716bb74b530d1bc024"
   },
   "kind": "wash",
   "kind2": "lightcast",
@@ -129,6 +129,16 @@
         "c": [
           "orange flare then blue halo",
           "lamp glow turns cool"
+        ]
+      },
+      "waveringFloorPool": {
+        "e": [
+          "wobbling warm lamp floor pool",
+          "wavering pool of lamplight"
+        ],
+        "c": [
+          "rippling amber floor light",
+          "soft oval under lamp"
         ]
       }
     },

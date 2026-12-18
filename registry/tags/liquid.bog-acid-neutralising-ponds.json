@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.bog-acid-neutralising-ponds",
   "src": {
-    "effects/liquid/bog-acid-neutralising-ponds.ts": "c5e42e50cb209566bed66e354aa42bb36352cc709289198bb7018bcfc3a5358f"
+    "effects/liquid/bog-acid-neutralising-ponds.ts": "0a34aa765e1f297d73298ad1b906209e4fbe6e2e1707e23407ad64da03e5c1c1"
   },
   "kind": "liquid",
   "kind2": null,
@@ -126,6 +126,17 @@
         "c": [
           "stream purification",
           "water clearing"
+        ]
+      },
+      "foamCrown": {
+        "e": [
+          "pouring liquid foam crown",
+          "amber stream with froth",
+          "foamy ring around pour"
+        ],
+        "c": [
+          "liquid pouring into a pool",
+          "creamy white foam"
         ]
       }
     },

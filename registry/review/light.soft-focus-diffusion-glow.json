@@ -1,6 +1,6 @@
 {
   "id": "light.soft-focus-diffusion-glow",
-  "author": "astra-build-3054",
+  "author": "astra-build-3112",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
@@ -12,6 +12,6 @@
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "76da167217723742021eaf63fa5753ffdaaa58caac076cacbb31ba4e1b169ede",
-  "at": "2026-12-18T01:53:15.045Z",
+  "at": "2026-12-18T02:10:16.063Z",
   "history": []
 }

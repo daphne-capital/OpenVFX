@@ -68,6 +68,12 @@ export default defineEffect({
       about: 'Only the ring and its halo on a clear surface: no water, threads or splash, for a clean mark over any picture.',
       params: { water: 0, threads: 0, splash: 0, halo: 1 }, parts: { water: { off: true } },
     },
+    greySmear: {
+      about: 'Grey ink spreads in a broad curved smear that narrows as it fades.',
+      colors: ['#686868', '#969696', '#505050', '#bdbdbd'], glow: 0, scale: 1.5,
+      params: { dropSize: 1.8, spread: 3.6, bloomSpeed: 0.6, threads: 1, splash: 0, water: 0, halo: 0 },
+      parts: { drop: { off: true }, ring: { off: true }, threads: { size: 4 } },
+    },
     leatherDye: {
       about: 'Dark brown dye spreads across leather, leaving a soft stain with a ragged edge.',
       colors: ['#56301f', '#452416', '#351a10', '#a56b46'], glow: 0,

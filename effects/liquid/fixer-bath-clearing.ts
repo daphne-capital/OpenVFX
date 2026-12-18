@@ -270,6 +270,19 @@ export default defineEffect({
       colors: ['#ffca6b', '#8f4b10', '#fff2c2'],
       params: { traySize: 1.9, waveDetail: 0.35, bubbles: 0, milkDensity: 1.3 },
     },
+    muddyWater: {
+      about: 'A dense brown cloud of silt slowly clears from the top down, revealing blue-green water.',
+      colors: ['#a37b50', '#725032', '#dab782'],
+      speed: 0.27,
+      glow: 0.08,
+      params: { edgeStart: 90, thinRate: 0.62, milkDensity: 1.35, waveDetail: 1.15, sheenStrength: 0.3, rimWidth: 0.5, bubbles: 0 },
+      parts: {
+        traySheet: { colors: ['#8fdcd5', '#368e9c', '#b5dfdb'] },
+        drainRipples: { off: true },
+        glassGlint: { off: true },
+        light: { off: true },
+      },
+    },
     stillGlass: {
       about: 'A minimalist crystal-clear rinse draining down from the top with thin emulsion and no trailing drain ribbons.',
       colors: ['#7ce8ff', '#1b5f7a', '#e3fbff'],

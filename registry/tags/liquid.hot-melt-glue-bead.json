@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.hot-melt-glue-bead",
   "src": {
-    "effects/liquid/hot-melt-glue-bead.ts": "8f808ffff835800b7e623cf77a7c3d22f87a63c743547d9a20ac717f926267cb"
+    "effects/liquid/hot-melt-glue-bead.ts": "69c3600fb85cb593d54287903e99ae8d7419731728551f2883f26dd82e3ff6c4"
   },
   "kind": "liquid",
   "kind2": "drops",
@@ -129,6 +129,17 @@
         "c": [
           "beads of condensation",
           "water running down glass"
+        ]
+      },
+      "steadyGlassyDrops": {
+        "e": [
+          "steady glassy liquid drops",
+          "clear water dripping",
+          "continuous falling droplets"
+        ],
+        "c": [
+          "steady blue drips",
+          "glossy water beads"
         ]
       }
     },

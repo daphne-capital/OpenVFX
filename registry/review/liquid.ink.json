@@ -1,16 +1,16 @@
 {
   "id": "liquid.ink",
-  "author": "astra-build-3047",
+  "author": "astra-build-3119",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/liquid/ink.ts": "01e8e0bab01eaf286742cacc1acae26357c55407503ba4071211e259f0dc6882",
+    "effects/liquid/ink.ts": "3701c9eff176510893efbf5590dc7777c902bfa966504046702d39d28ddca8e1",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/liquid-ink.ts": "0d7aa230f48025f8d60162d0217795c8fcce57f3ae6f2753dd4560fb6a358e40"
   },
   "sheet": "64fc0c7950e130361bbc40deb7486ccbb5e37fada7a278871799d067b64a6c5f",
-  "at": "2026-12-18T01:53:01.709Z",
+  "at": "2026-12-18T02:14:39.429Z",
   "history": []
 }

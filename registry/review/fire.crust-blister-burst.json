@@ -1,0 +1,15 @@
+{
+  "id": "fire.crust-blister-burst",
+  "author": "astra-build-3082",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/fire/crust-blister-burst.ts": "114b7546472112e378414853de9130b6b6db71d426b9b44f8d3197153d2c6891",
+    "shapes/crust-blister.ts": "47eb3861ec4ce0b01ca931502dc094a38159fadfd7f17f4e880e65af348a2463"
+  },
+  "sheet": "4ac5b912bdcb9ca2819282dbc7a75101eef0d38177ebc64f8517af22ec597840",
+  "at": "2026-12-18T02:13:32.319Z",
+  "history": []
+}

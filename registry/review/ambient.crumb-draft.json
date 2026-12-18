@@ -1,0 +1,14 @@
+{
+  "id": "ambient.crumb-draft",
+  "author": "astra-build-3051",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/crumb-draft.ts": "cd9dfbccdb120ae89fd9ad919d04c481dc76409000d8ee8ab98ad4f71dab5049"
+  },
+  "sheet": "0241ae4d0d52a5778a5de8c8ad697cc95d4552c5df0ef4869cc02bee17312b1e",
+  "at": "2026-12-18T02:00:54.960Z",
+  "history": []
+}

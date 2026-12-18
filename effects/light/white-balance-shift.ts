@@ -477,6 +477,17 @@ export default defineEffect({
       params: { hearthGlow: 1.85, lampHeight: 0.7, dimDepth: 1.8, motes: 0 },
       parts: { wallRibbons: { off: true }, tablePool: { off: true }, lampWash: { off: true } },
     },
+    waveringFloorPool: {
+      about: 'A pool of warm amber lamplight widens and contracts in a soft oval on the floor.',
+      colors: ['#fff0be', '#9f501c', '#eea04d'],
+      speed: 0.82,
+      glow: 1.15,
+      params: {
+        amberGain: 1.5, hearthGlow: 1.7, washSpread: 1.65, lampHeight: 0.7,
+        dimDepth: 1.7, shiftSpeed: 2, tableRings: 1, motes: 0,
+      },
+      parts: { lampWash: { off: true }, filament: { size: 0.55 }, wallRibbons: { off: true } },
+    },
     candleToMoon: {
       about: 'A twilight transition balance: wide pale lavender-gold wash spreading lazily from a high lamp with dense floating motes.',
       colors: ['#c9a6ff', '#5362b8', '#ffe3a3'],

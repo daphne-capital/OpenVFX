@@ -202,13 +202,17 @@
           "soft ceiling light halo",
           "frosted ceiling lamp glow",
           "warm overhead light halo",
-          "frosted shade light ring"
+          "frosted shade light ring",
+          "soft halo above table",
+          "light halo above table"
         ],
         "c": [
           "ceiling fixture soft glow",
           "diffused dome lamp halo",
           "warm white sconce halo",
-          "soft indoor lamp halo"
+          "soft indoor lamp halo",
+          "pendant glow over dining table",
+          "soft overhead table lighting"
         ]
       },
       "roseGoldThroat": {

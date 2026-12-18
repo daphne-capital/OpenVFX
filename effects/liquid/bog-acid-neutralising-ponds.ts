@@ -352,6 +352,20 @@ export default defineEffect({
       params: { slurryThickness: 0.55, pourRate: 0.65, cloudSpread: 1.4, streamSplits: 2, foamCount: 8, flocCount: 28 },
       parts: { splashDrops: { off: true } },
     },
+    foamCrown: {
+      about: 'An amber stream pours into a small pool and raises a crown of creamy white foam around the impact.',
+      colors: ['#e48a22', '#8c3c0b', '#ffc356', '#fff2be'],
+      glow: 0.35,
+      shake: 0,
+      density: 1.4,
+      params: { slurryThickness: 1.28, pourRate: 0.52, cloudSpread: 1.58, streamSplits: 1, swirlTurns: 0.55, foamCount: 36, splashDrops: 8, flocCount: 0 },
+      parts: {
+        slurryCloud: { colors: ['#a64c12', '#652306', '#d58425', '#fff0bc'] },
+        foamPuffs: { size: 1.35, colors: ['#fff9e7', '#ffde9c', '#ffffff', '#ffffff'] },
+        splashDrops: { colors: ['#fff9de', '#ffbb51', '#fff0bf', '#ffffff'] },
+        light: { off: true },
+      },
+    },
     clearStream: {
       about: 'Two blue-green ripples spread over a murky patch of stream water as the brown silt settles out of sight.',
       colors: ['#756343', '#354e4e', '#439891', '#edffff'],

@@ -271,6 +271,8 @@ export default defineEffect({
   id: 'liquid.melting-clock-dream-drip',
   title: 'Melting Clock Dream Drip',
   category: 'liquid',
+  kind: 'deform',
+  objects: ['clockFace', 'clockHands'],
   source: 'melting-clock-dream-drip/mantel-clock-face-slumps',
   use: 'A surreal time-melt moment: a round brass mantel clock sags downward like warm wax as its numerals slide, hands droop, and the face settles into a flat shining puddle.',
   find: {
@@ -320,6 +322,22 @@ export default defineEffect({
       colors: ['#ff3b9a', '#6818a8', '#ffe45e'],
       glow: 1.25,
       params: { clockSize: 1.25, sagDepth: 1.8, numeralSlide: 1.75, handDroop: 1.8, rippleCount: 4, dripCount: 30 },
+    },
+    meltingWax: {
+      about: 'Soft ivory wax stretches downward in thick lobes and drips into a small pool.',
+      colors: ['#ffdfaa', '#d99b52', '#fff2d7'],
+      speed: 0.62,
+      glow: 0,
+      volume: 0,
+      params: { clockSize: 1.35, sagDepth: 1.9, puddleSpread: 0.85, dripCount: 8, shimmer: 0 },
+      parts: {
+        clockFace: { size: 0.61 },
+        drips: { size: 1.8 },
+        clockHands: { off: true },
+        ripples: { off: true },
+        glints: { off: true },
+        light: { off: true },
+      },
     },
     stillPool: {
       about: 'A quiet, serene melt with no falling drips or rising glints, leaving only the sagging face and flat mirror pool.',

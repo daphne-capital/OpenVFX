@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.fingertip-smears",
   "src": {
-    "effects/liquid/fingertip-smears.ts": "9cd740f6ef98a3bf04ad17df02d11b942097e4d50e30546243ae812212d4d49b"
+    "effects/liquid/fingertip-smears.ts": "0e194ebd2bb846f44b724c9469d931c5521ec6281ca32fb9e3e8d1950fc6f4eb"
   },
   "kind": "drops",
   "kind2": "trail",
@@ -129,6 +129,17 @@
         "c": [
           "grimy handprint sliding down",
           "oil stain on glass"
+        ]
+      },
+      "sweatSheen": {
+        "e": [
+          "sweat sheen on fingertips",
+          "sweaty fingertips",
+          "glistening finger pads"
+        ],
+        "c": [
+          "clammy fingers",
+          "perspiration on fingers"
         ]
       }
     },

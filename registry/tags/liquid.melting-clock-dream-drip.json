@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.melting-clock-dream-drip",
   "src": {
-    "effects/liquid/melting-clock-dream-drip.ts": "59e6c0845a5a2a4696976a902bf95d41eab8fc631df3df489ec1200206158f95"
+    "effects/liquid/melting-clock-dream-drip.ts": "1c6ef7c535218e9535aa8e1dd5fd1f4573312e7b6bcb2aaf6beacae7b56019f6"
   },
   "kind": "deform",
   "kind2": "liquid",
@@ -132,6 +132,18 @@
           "dripless calm melt",
           "still glossy pool",
           "gentle sagging dial"
+        ]
+      },
+      "meltingWax": {
+        "e": [
+          "melting wax stretches downward",
+          "candle wax dripping",
+          "soft wax sagging",
+          "molten wax pooling"
+        ],
+        "c": [
+          "thick liquid stretches down",
+          "beeswax melting"
         ]
       }
     },

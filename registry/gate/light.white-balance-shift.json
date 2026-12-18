@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/white-balance-shift.ts": "8c4bad149c7edfb07c4beb593e7e66fde35f83ab6b49f7710e2baa8a8e2212aa",
+    "effects/light/white-balance-shift.ts": "368f7f435a72c29f47e820f3396727b2aff71e75a9e8aa716bb74b530d1bc024",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/light-white-balance-shift.ts": "0ea4b8ae57de735a43da222fddebd628bbae39ab6a0258f42f727ba1db87d076",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
@@ -43,6 +43,7 @@
       "coolDaylight",
       "safelightRuby",
       "warmToCool",
+      "waveringFloorPool",
       "candleToMoon"
     ],
     "variantReach": {
@@ -50,6 +51,7 @@
       "coolDaylight": 1.924,
       "safelightRuby": 1.628,
       "warmToCool": 2.355,
+      "waveringFloorPool": 2.442,
       "candleToMoon": 2.812
     },
     "closest": {

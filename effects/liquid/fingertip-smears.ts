@@ -429,6 +429,20 @@ export default defineEffect({
         fingertips: { size: 1.52, colors: ['#676763', '#555552', '#81817c'] },
       },
     },
+    sweatSheen: {
+      about: 'Tiny beads of sweat glint across four warm fingertip pads as they slide down together.',
+      colors: ['#df896b', '#a75547', '#e2f9ff'],
+      speed: 0.72,
+      glow: 0.08,
+      params: { fingers: 4, sinkDistance: 0.95, fingerWidth: 0.48, spacing: 0.64, arch: 0.48, waver: 0.02, drips: 0, sheen: 28 },
+      parts: {
+        light: { off: true },
+        prints: { off: true },
+        smears: { size: 1.95, colors: ['#bc6955', '#874438', '#df8969'] },
+        fingertips: { size: 1.56 },
+        sheen: { size: 1.04, colors: ['#ddf7ff', '#b8e8f5', '#ffffff'] },
+      },
+    },
     compactSmudge: {
       about: 'Three short, tight teal-emerald fingertip smudges with minimal sink and subtle wet glints.',
       colors: ['#26d9a8', '#0d544c', '#c2ffec'],

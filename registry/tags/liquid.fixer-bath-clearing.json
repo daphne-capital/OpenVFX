@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.fixer-bath-clearing",
   "src": {
-    "effects/liquid/fixer-bath-clearing.ts": "84c4506e1becb9f968cca0fcbce1fe5d6176ef014be8e3e6c62d8527327530d3"
+    "effects/liquid/fixer-bath-clearing.ts": "b395d99abb893ff2d2f2592705daff6ef78be2d6e068714fb0827355eabfbb6b"
   },
   "kind": "creep",
   "kind2": null,
@@ -134,6 +134,17 @@
           "minimal thin drain",
           "clean glass tray",
           "quiet clear sheet"
+        ]
+      },
+      "muddyWater": {
+        "e": [
+          "muddy water clearing slowly",
+          "murky water turning clear",
+          "silt settling in water"
+        ],
+        "c": [
+          "brown sediment sinking",
+          "cloudy water clearing"
         ]
       }
     },

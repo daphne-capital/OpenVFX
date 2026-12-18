@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.ink",
   "src": {
-    "effects/liquid/ink.ts": "01e8e0bab01eaf286742cacc1acae26357c55407503ba4071211e259f0dc6882"
+    "effects/liquid/ink.ts": "3701c9eff176510893efbf5590dc7777c902bfa966504046702d39d28ddca8e1"
   },
   "kind": "rings",
   "kind2": "vapour",
@@ -130,6 +130,17 @@
         "c": [
           "leatherworking",
           "staining a hide"
+        ]
+      },
+      "greySmear": {
+        "e": [
+          "spreading grey ink smear",
+          "gray ink smudge",
+          "curved grey brushstroke"
+        ],
+        "c": [
+          "soft ink streak",
+          "wet brush mark"
         ]
       }
     },

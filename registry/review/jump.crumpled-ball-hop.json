@@ -1,0 +1,15 @@
+{
+  "id": "jump.crumpled-ball-hop",
+  "author": "astra-build-3056",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/jump/crumpled-ball-hop.ts": "7857cd90d2687952f93fbca35b113426261cfc42de1eb95397a5993501d31186",
+    "shapes/crumpled-ball-hop.ts": "f083c7ee3ca30ac004a6cca612fa12caae5740ad05869b5eea4dbaf96704214d"
+  },
+  "sheet": "9dd33d6c610e841222577ca3feb5655985d979fc4a44bab3cc9bd01eabaf1fa2",
+  "at": "2026-12-18T02:04:06.046Z",
+  "history": []
+}

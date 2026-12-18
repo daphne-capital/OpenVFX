@@ -425,6 +425,17 @@ export default defineEffect({
         inkLight: { off: true },
       },
     },
+    terracottaSoak: {
+      about: 'A bead of water loses its shine as a dark wet spot spreads through porous terracotta.',
+      colors: ['#a54f33', '#8e412b', '#af5739', '#fff1d8'],
+      params: { bleedRadius: 0.96, bleedSpeed: 0.82, feather: 0.15, veins: 0, soakHalo: 0.36, wetPool: 1.18, paperSize: 1.78, spatter: 0 },
+      parts: {
+        paper: { colors: ['#c76b49', '#9c482e', '#d87b53'] },
+        soakRim: { colors: ['#af5537', '#a74d33', '#b86142'] },
+        wetCore: { size: 1.22, colors: ['#bc7456', '#91462e', '#d68c65', '#fffaf0'] },
+        inkLight: { off: true },
+      },
+    },
     dryingInkSheen: {
       about: 'Fresh dark blue-black ink pooling with a bright glossy sheen on crisp paper, then gradually drying to a flat matte mark.',
       colors: ['#182644', '#09101f', '#2b416e', '#ffffff'],
