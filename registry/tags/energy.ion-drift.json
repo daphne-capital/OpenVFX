@@ -1,0 +1,83 @@
+{
+  "v": 1,
+  "id": "energy.ion-drift",
+  "search": {
+    "en": {
+      "e": [
+        "electrons streaming between plates",
+        "negative to positive flow",
+        "ions crossing a gap",
+        "particles between charged poles",
+        "electron stream between terminals",
+        "drifting charges between contacts"
+      ],
+      "c": [
+        "moving electric charges",
+        "electron flow animation",
+        "ion transport",
+        "polarity diagram",
+        "current flow particles",
+        "positive and negative terminals",
+        "electric particle stream",
+        "glowing dots flowing right",
+        "electrode pair",
+        "charge carrier motion"
+      ],
+      "l": [
+        "physics demonstration",
+        "circuit puzzle",
+        "science lab display",
+        "energy conduit",
+        "power transmission",
+        "battery animation"
+      ]
+    },
+    "zh": {
+      "e": [
+        "电极间电子流",
+        "负极流向正极",
+        "带电粒子漂移"
+      ],
+      "c": [
+        "离子流动",
+        "电流示意图",
+        "电场粒子"
+      ]
+    },
+    "variants": {
+      "trickle": {
+        "e": [
+          "slow blue electron trickle",
+          "large charges crossing short gap"
+        ],
+        "c": [
+          "weak leakage current",
+          "sparse ion stream"
+        ]
+      },
+      "current": {
+        "e": [
+          "fast amber electron stream",
+          "narrow golden current flow"
+        ],
+        "c": [
+          "live contact surge",
+          "concentrated ion jet"
+        ]
+      },
+      "plasma": {
+        "e": [
+          "turbulent violet ion field",
+          "wide weaving plasma stream"
+        ],
+        "c": [
+          "swirling purple charges",
+          "unstable plasma flow"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T01:20:09.043Z",
+    "src": "4cc26daed7a7fd4d0ee5ed7320fe768d934ede1d23661974fb217b6ac6b271e2"
+  }
+}
