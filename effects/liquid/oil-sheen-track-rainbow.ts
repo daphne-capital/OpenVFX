@@ -163,7 +163,7 @@ export default defineEffect({
   title: 'Oil Sheen Track Rainbow',
   category: 'liquid',
   kind: 'creep',
-  objects: ['cracks'],
+  objects: [],
   use: 'A weeping gearbox or tank leaks an iridescent oil slick across cracked asphalt; place on the ground where thin-film rainbow bands shimmer and drip ripples spread until cleared.',
   find: {
     en: ['oil slick', 'oil sheen', 'rainbow puddle', 'track spill', 'iridescent oil', 'asphalt leak', 'gearbox drip', 'petrol sheen', 'pit lane'],
@@ -244,6 +244,19 @@ export default defineEffect({
           blend: 'normal',
           colors: ['#c4d8e6', '#9db5c8', '#dce8f0'],
         },
+      },
+    },
+    amberResin: {
+      about: 'Shifting rainbow reflections sweep across a smooth piece of translucent honey amber.',
+      colors: ['#ffc43c', '#c45116', '#a5e4cf', '#fff3cb'],
+      speed: 0.75,
+      glow: 0.32,
+      params: { slickSpread: 1.35, filmThickness: 1.85, seepRate: 1, sheenGain: 1.05, lobeJitter: 0.15, drips: 0, glints: 16 },
+      parts: {
+        cracks: { off: true },
+        ripples: { off: true },
+        slick: { stretch: [1.02, 1.4] },
+        glints: { size: 1.85, colors: ['#fff4cf', '#85baff', '#ff8fd8'] },
       },
     },
     shiftingSoapFilm: {

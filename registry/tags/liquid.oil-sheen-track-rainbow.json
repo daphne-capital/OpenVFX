@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.oil-sheen-track-rainbow",
   "src": {
-    "effects/liquid/oil-sheen-track-rainbow.ts": "b6e922acaf436685a9d6ea8fef52586e86f558595d4662d96dbe6dc9e6310217"
+    "effects/liquid/oil-sheen-track-rainbow.ts": "08a94ebdfd71e718450eacd76a4e7df6b620e9d14b35187b654d7fc60639c09e"
   },
   "kind": "creep",
   "kind2": "reflect",
@@ -160,6 +160,17 @@
           "pastel rainbow thin film",
           "glinting iridescent soap sheen",
           "prismatic soap film shimmer"
+        ]
+      },
+      "amberResin": {
+        "e": [
+          "iridescent sheen on amber",
+          "rainbow reflections on resin",
+          "translucent amber shimmer"
+        ],
+        "c": [
+          "polished amber",
+          "iridescent resin"
         ]
       }
     },

@@ -117,7 +117,7 @@ export default defineEffect({
   },
   events: ['hit.heavy'],
   timing: 'once', duration, center: [0, 0.48], extent: 3.65, extentMax: 4.6,
-  kind: 'cord', objects: ['posts', 'slats', 'hangers'], elemental: true,
+  kind: 'cord', objects: ['posts', 'hangers', 'slats', 'handrails'], elemental: true,
   params: {
     span: { default: 3.15, min: 2.35, max: 4, about: 'Distance from the middle to each anchor post.' },
     sag: { default: 1.05, min: 0.48, max: 1.48, about: 'Depth of the loaded deck below its ends.' },
@@ -138,6 +138,15 @@ export default defineEffect({
       about: 'A short, heavy rope crossing slowly sheds three thick twists of hemp.',
       colors: ['#bc7139', '#743c27', '#f7bd53'], speed: 0.8,
       params: { gauge: 1.39, span: 2.5, height: 0.85, strands: 3, curl: 0.53, snap: 0.48 },
+    },
+    cableFan: {
+      about: 'A braided bundle splits at the center and fans out into three colorful cables on each side.',
+      colors: ['#7938f5', '#ffcb12', '#ff5121', '#00ddea'], glow: 0.52,
+      params: { strands: 3, gauge: 1.32, curl: 1.12, sag: 0.5, snap: 0.29 },
+      parts: {
+        posts: { off: true }, hangers: { off: true }, slats: { off: true },
+        handrails: { off: true }, splinters: { off: true },
+      },
     },
     silk: {
       about: 'Long silken threads fling out wide loops as a delicate hanging bridge tears.',

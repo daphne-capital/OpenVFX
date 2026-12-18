@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.unravelling-bridge",
   "src": {
-    "effects/destruction/unravelling-bridge.ts": "e1b64aabdf8f23171acb5cc7dcf5db0cf1653ce4884023c2f1c35672d0d6bf98"
+    "effects/destruction/unravelling-bridge.ts": "1275ba7b4683c495f2e81e1273c031b395dfbbc482856ce9bebe19fdfb3c8f69"
   },
   "kind": "cord",
   "kind2": null,
@@ -21,16 +21,11 @@
       "impact"
     ]
   },
-  "by": "text:gpt-6.3-astra",
+  "by": "migrate:astra-build-5213",
   "at": "2026-12-18T10:08:07.471Z",
   "passes": 2,
   "note": "Sagging strands snap, recoil toward both ends and scatter splinters.",
-  "flags": [
-    "moving-matter:posts",
-    "moving-matter:hangers",
-    "moving-matter:slats",
-    "moving-matter:handrails"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -99,6 +94,17 @@
         "c": [
           "delicate thread crossing",
           "long silken cables whipping"
+        ]
+      },
+      "cableFan": {
+        "e": [
+          "colorful cables splitting outward",
+          "multicolored wires fanning apart",
+          "braided cable snapping"
+        ],
+        "c": [
+          "wire bundle breaking apart",
+          "colored cords springing back"
         ]
       }
     },
