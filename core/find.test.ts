@@ -311,7 +311,7 @@ describe('core/find', () => {
     }
   });
 
-  test('Latin rescue chooses exact, matched, score and stable language order only after a total miss', async () => {
+  test('Latin rescue chooses exact, matched, score and stable language order after a weak result', async () => {
     const data = [
       { id: 'sky.rain', title: 'Rain' },
       { id: 'sky.first', title: 'First', find: { es: ['bruma espesa', 'chispa', 'nube tenue', 'luz'] } },
@@ -333,10 +333,46 @@ describe('core/find', () => {
       const expected = await findIndexed(q, store, { lang: 'en' });
       const standard = paths.splice(0);
       assert.deepEqual(await findIndexed(q, store), expected);
-      assert.deepEqual(paths, standard);
+      if (q === 'rain') assert.deepEqual(paths, standard, 'strong hit needs no rescue requests');
+      else assert.ok(paths.length > standard.length, 'weak hit tries rescue but rejects partial coverage');
       assert.deepEqual(rank(data, q), expected);
     }
     assert.deepEqual(rank(data, 'qzxv'), rank(data, 'qzxv', { lang: 'en' }));
+  });
+
+  test('weak Latin and Han answers yield to translations, but strong or fully covered standard hits stay', async () => {
+    const data = [
+      { id: 'sky.rain', title: 'Rain', use: 'natural', find: { zh: ['大雨'] } },
+      { id: 'glow.aura', title: 'Aura de luz' },
+      { id: 'blast.wave', title: 'Wave', find: { ja: ['衝撃波', '大雨'], fr: ['onde de choc'], es: ['aura de curación', 'natural brillante', 'bruma intensa al amanecer'] } },
+    ];
+    const files = splitIndex(buildIndex(data), { registry: 'weak', themes, elements });
+    const store = { manifest: JSON.parse(files.get('manifest.json')!), get: async (path: string) => JSON.parse(files.get(path)!) };
+    for (const [q, lang] of Object.entries({ 衝撃波: 'ja', 'onde de choc': 'fr', 'aura de curación': 'es', 'bruma intensa': 'es' })) {
+      const hits = rank(data, q);
+      assert.equal(hits[0]?.lang, lang, q);
+      assert.equal(hits[0]?.effect, 'blast.wave', q);
+      assert.deepEqual(await findIndexed(q, store), hits, q);
+      assert.deepEqual(await findIndexed(q, store, { lang: 'zh' }), rank(data, q, { lang: 'zh' }), q);
+    }
+    for (const q of ['大雨', 'natural', 'rain bruma']) {
+      const expected = rank(data, q, { lang: 'en' });
+      assert.deepEqual(rank(data, q), expected, q);
+      assert.deepEqual(await findIndexed(q, store), expected, q);
+    }
+  });
+
+  test('a translated primary name beats the same phrase in a later position', async () => {
+    const data = [
+      { id: 'air.wave', title: 'Air', quality: 0.58, find: { ru: ['волна воздуха', 'ударная волна'] } },
+      { id: 'blast.wave', title: 'Wave', quality: 0.52, find: { ru: ['ударная волна', 'взрыв'] } },
+    ];
+    const files = splitIndex(buildIndex(data), { registry: 'names', themes, elements });
+    const store = { manifest: JSON.parse(files.get('manifest.json')!), get: async (path: string) => JSON.parse(files.get(path)!) };
+    const hits = rank(data, 'ударная волна');
+    assert.deepEqual(hits.map((m) => m.effect), ['blast.wave', 'air.wave']);
+    assert.equal(hits[0]?.p, hits[1]?.p);
+    assert.deepEqual(await findIndexed('ударная волна', store), hits);
   });
 
   test('blocked terms are never indexed', () => {

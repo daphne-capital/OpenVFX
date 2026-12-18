@@ -139,12 +139,16 @@ node vfx.mjs find "lluvia de ceniza" --lang es --code
 ```
 
 - With no `lang`, Cyrillic tries `ru`, Arabic script `ar`, Hangul `ko`, and hiragana or katakana `ja`, in that
-  order of precedence. A miss continues to standard search. Han-only text stays on the Chinese path.
+  order of precedence. A miss continues to standard search. Han-only text tries Chinese first.
 - Standard search includes the existing `keywords/i18n/<lang>.json` term tables, which map terms to English
-  tokens. If it matches even one word, a Latin spelling such as `gift`, `red` or `pain` cannot displace the answer.
-- Only after a complete standard miss, a query containing Latin letters and no `lang` tries `es`, `pt`, `fr`, `de`.
-  Compare each language's first result by exact phrase, then most tokens matched, then highest score. Equal
-  results keep that language order. With no hit the usual nearest-kind fallback still applies.
+  tokens. If any returned match has `p` at least 0.5 (the CLI's strong-match threshold), the results stand.
+- With no `lang` and only weak standard results, Latin queries try `es`, `pt`, `fr`, `de`; Han-only queries try
+  `ja`. A translation must match an exact phrase or cover all its non-stop words with a higher `p` than the best
+  standard result. If a standard word match already covers every query token, only an exact translation can
+  replace it. This protects weak English matches from incidental words in longer translated phrases.
+- Compare eligible languages by exact phrase, then most tokens matched, then highest score. Ties keep the order
+  above. Within each language an exact match on the first phrase (the effect's name) gets more weight than a
+  later phrase. If nothing qualifies, keep the standard results, including any nearest-kind fallback.
 - Explicit `lang` disables detection and rescue. A supported translation language tries only its own keys first
   (for example `de:gift`), then standard search. `en`, `zh`, unsupported languages and literal effect ids use
   standard search directly.

@@ -8,8 +8,7 @@ import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const DEFAULT_SOURCE = 'https://openvfx.ai/registry/';
-/** A match whose p is below this does not fit the words (the threshold in keywords/required.json). */
-export const WEAK_P = 0.5;
+export { WEAK_P };
 /** What to do when no effect fits: build it with OpenVFX and contribute it (docs/BUILD-AN-EFFECT.md). */
 export const BUILD_URL = 'https://openvfx.ai/prompts/build-an-effect.md';
 const FORMAT = 1;
@@ -367,6 +366,7 @@ async function openRegistry(from, js = false) {
 
 // ---- core/find.ts, copied as JavaScript by node tools/find-sync.mjs: do not edit here ----
 const FIND_FORMAT = 1;
+const WEAK_P = 0.5;
 const SYNONYMS = {
   boom: ["explosion"],
   explode: ["explosion"],
@@ -600,7 +600,7 @@ function effectKeys(row) {
     for (const phrase of phrases) {
       const parts = localWords(phrase, lang);
       if (!parts.length) continue;
-      put(keys, `${ns}=${parts.join(" ")}`, 20);
+      put(keys, `${ns}=${parts.join(" ")}`, phrase === phrases[0] ? 22 : 20);
       for (const word of parts) {
         if (LOCAL_RUNS[lang]) putZh(keys, word, ns);
         else put(keys, ns + word, 8);
@@ -880,11 +880,17 @@ function* searchStages(query, standard, lang) {
   const preferred = localPlan(query, lang ?? scriptLanguage(query));
   if (preferred) yield [preferred];
   yield [standard];
-  if (lang !== void 0 || !/\p{Script=Latin}/u.test(query)) return;
-  const rescue = ["es", "pt", "fr", "de"].map((code) => localPlan(query, code)).filter((p) => !!p);
-  if (rescue.length) yield rescue;
 }
-function scoreStage(plans, lookup, effects, priors) {
+function rescueFor(query, o, p, out) {
+  if (p.ns || o.lang !== void 0 || o.limit === 0) return;
+  const best = out.reduce((v, m) => Math.max(v, m.p), 0);
+  if (best >= WEAK_P) return;
+  const langs = /^[\p{Script=Han}\s]+$/u.test(query) ? ["ja"] : /\p{Script=Latin}/u.test(query) ? ["es", "pt", "fr", "de"] : [];
+  const plans = langs.map((code) => localPlan(query, code)).filter((plan2) => !!plan2);
+  const covered = out.some((m) => m.kind !== "kind" && m.matched >= p.tokens.length);
+  if (plans.length) return { plans, best: covered ? Infinity : best };
+}
+function scoreStage(plans, lookup, effects, priors, rescueBest) {
   let winner;
   for (const p of plans) {
     if (!p.tokens.length) continue;
@@ -892,6 +898,7 @@ function scoreStage(plans, lookup, effects, priors) {
     const next = top[0];
     const best = winner?.top[0];
     if (!next) continue;
+    if (rescueBest !== void 0 && !next.exact && (next.matched < p.tokens.length || priors.own * ownFit(next.score, p.tokens.length) ** 2 <= rescueBest)) continue;
     if (!best || (Number(next.exact) - Number(best.exact) || next.matched - best.matched || next.score - best.score) > 0) {
       winner = { p, top };
     }
@@ -1191,20 +1198,27 @@ function rank(rows, query, o = {}) {
     winner = scoreStage(plans, use, n, index.priors);
     if (winner) break;
   }
-  const { p, top } = winner ?? { p: standard, top: [] };
-  const { out, full, add } = answers(o, index.fit);
-  const matchAt = (s) => {
-    const link = s.ord >= n ? index.links[s.ord - n] : void 0;
-    return matchOf(s, p, index.priors, (link ? link.e : [s.ord]).map((ord) => index.effects[ord]), link, themes, elements);
+  const results = (p2, top2) => {
+    const { out: out2, full, add } = answers(o, index.fit);
+    const matchAt = (s) => {
+      const link = s.ord >= n ? index.links[s.ord - n] : void 0;
+      return matchOf(s, p2, index.priors, (link ? link.e : [s.ord]).map((ord) => index.effects[ord]), link, themes, elements);
+    };
+    const first = top2[0] && matchAt(top2[0]);
+    const near = top2[0]?.preserved ? null : fallback(p2, index.kinds, first);
+    if (near) add(kindMatch(p2, near, index.effects[near.kind.lead], index.priors, themes, elements), top2[0]?.order ?? 0);
+    for (const s of top2) {
+      if (full(s)) break;
+      add(s === top2[0] ? first : matchAt(s), s.order);
+    }
+    return out2;
   };
-  const first = top[0] && matchAt(top[0]);
-  const near = top[0]?.preserved ? null : fallback(p, index.kinds, first);
-  if (near) add(kindMatch(p, near, index.effects[near.kind.lead], index.priors, themes, elements), top[0]?.order ?? 0);
-  for (const s of top) {
-    if (full(s)) break;
-    add(s === top[0] ? first : matchAt(s), s.order);
-  }
-  return out;
+  const { p, top } = winner ?? { p: standard, top: [] };
+  const out = results(p, top);
+  const rescue = rescueFor(query, o, p, out);
+  if (!rescue) return out;
+  const better = scoreStage(rescue.plans, use, n, index.priors, rescue.best);
+  return better ? results(better.p, better.top) : out;
 }
 const INLINE_HASHES = 512;
 const TABLE = 256;
@@ -1324,38 +1338,50 @@ async function findIndexed(query, store, o = {}) {
     const bucket = buckets.get(bucketOf(key, m.buckets));
     return bucket && Object.hasOwn(bucket, key) ? bucket[key] : void 0;
   } };
-  for (const plans of searchStages(query, standard, o.lang)) {
+  const fetchPlans = async (plans) => {
     const wanted = new Set(plans.filter((p2) => p2.tokens.length).flatMap(keysOf).map((k) => bucketOf(k, m.buckets)));
     await Promise.all([...wanted].filter((n) => !buckets.has(n)).map(async (n) => {
       const path = await pathIn(store, "t", n);
       buckets.set(n, await store.get(path));
     }));
+  };
+  for (const plans of searchStages(query, standard, o.lang)) {
+    await fetchPlans(plans);
     winner = scoreStage(plans, lookup, m.effects, m.priors);
     if (winner) break;
   }
+  const fit = o.profile ? await readFit(store) : void 0;
+  const results = async (p2, top2) => {
+    const matchAt = async (s) => {
+      if (s.ord < m.effects) return matchOf(s, p2, m.priors, [await effectAt(s.ord)], void 0, m.themes, m.elements);
+      const n = s.ord - m.effects;
+      const link = fromLinkRow((await page("l", pageOf(n, m.page)))[n % m.page]);
+      return matchOf(s, p2, m.priors, await Promise.all(link.e.map(effectAt)), link, m.themes, m.elements);
+    };
+    const limit = o.limit ?? 10;
+    const { out: out2, add, full } = answers(o, fit);
+    const compose = async (first) => {
+      const kinds = (m.kinds ?? []).map(([id, lead, w, modes]) => ({ id, lead, words: w, modes }));
+      const near = top2[0]?.preserved ? null : fallback(p2, kinds, first);
+      if (near) add(kindMatch(p2, near, await effectAt(near.kind.lead), m.priors, m.themes, m.elements), top2[0]?.order ?? 0);
+    };
+    if (!top2.length) await compose();
+    for (let i = 0; i < top2.length && !full(top2[i]); ) {
+      const batch = top2.slice(i, i + Math.max(1, limit - out2.length) + 2);
+      const matches = await Promise.all(batch.map(matchAt));
+      if (i === 0) await compose(matches[0]);
+      i += batch.length;
+      matches.forEach((match, j) => add(match, batch[j].order));
+    }
+    return out2;
+  };
   const { p, top } = winner ?? { p: standard, top: [] };
-  const matchAt = async (s) => {
-    if (s.ord < m.effects) return matchOf(s, p, m.priors, [await effectAt(s.ord)], void 0, m.themes, m.elements);
-    const n = s.ord - m.effects;
-    const link = fromLinkRow((await page("l", pageOf(n, m.page)))[n % m.page]);
-    return matchOf(s, p, m.priors, await Promise.all(link.e.map(effectAt)), link, m.themes, m.elements);
-  };
-  const limit = o.limit ?? 10;
-  const { out, add, full } = answers(o, o.profile ? await readFit(store) : void 0);
-  const compose = async (first) => {
-    const kinds = (m.kinds ?? []).map(([id, lead, w, modes]) => ({ id, lead, words: w, modes }));
-    const near = top[0]?.preserved ? null : fallback(p, kinds, first);
-    if (near) add(kindMatch(p, near, await effectAt(near.kind.lead), m.priors, m.themes, m.elements), top[0]?.order ?? 0);
-  };
-  if (!top.length) await compose();
-  for (let i = 0; i < top.length && !full(top[i]); ) {
-    const batch = top.slice(i, i + Math.max(1, limit - out.length) + 2);
-    const matches = await Promise.all(batch.map(matchAt));
-    if (i === 0) await compose(matches[0]);
-    i += batch.length;
-    matches.forEach((match, j) => add(match, batch[j].order));
-  }
-  return out;
+  const out = await results(p, top);
+  const rescue = rescueFor(query, o, p, out);
+  if (!rescue) return out;
+  await fetchPlans(rescue.plans);
+  const better = scoreStage(rescue.plans, lookup, m.effects, m.priors, rescue.best);
+  return better ? results(better.p, better.top) : out;
 }
 const liveId = (id, aliases) => aliases && Object.hasOwn(aliases, id) ? aliases[id] : id;
 function targetOffset(rotation) {
@@ -1416,6 +1442,7 @@ const ${fx} = host.vfx;
   SYNONYMS,
   TABLE,
   THEME_ALIASES,
+  WEAK_P,
   answerOf,
   blockedKeys,
   bucketOf,
