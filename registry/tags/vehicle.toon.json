@@ -2,7 +2,7 @@
   "v": 1,
   "id": "vehicle.toon",
   "src": {
-    "effects/vehicle/toon.ts": "f04ace0d05ba356e730cdf8605048a56f16321316acc8adcbaf124b71fa38bff"
+    "effects/vehicle/toon.ts": "f1584bd54084c625af07b5964b34b84ab9d2d8d9295c51f225bc1cc658f3bd94"
   },
   "kind": "trail",
   "kind2": null,
@@ -119,6 +119,18 @@
           "thick slow streaks",
           "gentle glide wake",
           "relaxed motion bands"
+        ]
+      },
+      "streetlightRush": {
+        "e": [
+          "streetlight streaks rushing past",
+          "passing street lights",
+          "night driving light trails",
+          "streetlamp motion blur"
+        ],
+        "c": [
+          "night highway",
+          "speeding through city lights"
         ]
       }
     },

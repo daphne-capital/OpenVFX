@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/vehicle/motorcycles.ts": "2683d01dc012867d316d07f3cfcdc6689457b7062c7ace7e5a8638fca896dfff"
+    "effects/vehicle/motorcycles.ts": "f2fe07aa33cc382189a8677cbc1069c5263aec95eaf5406bed19bab7f4a5754e"
   },
-  "core": "6c72e12c",
+  "core": "f8ffcfc44",
   "warned": [],
   "numbers": {
     "particles": 14,
@@ -34,6 +34,7 @@
       "scarlet",
       "dusk",
       "coldDraft",
+      "heavyCape",
       "clothStrips"
     ],
     "variantReach": {
@@ -42,6 +43,7 @@
       "scarlet": 1.838,
       "dusk": 2.248,
       "coldDraft": 2.518,
+      "heavyCape": 2.282,
       "clothStrips": 1.847
     },
     "closest": {

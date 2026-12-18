@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.courtyard-rain-training-puddles",
   "src": {
-    "effects/water/courtyard-rain-training-puddles.ts": "b9f511e12255da125de9a74431c0a741ccf2b8d2388793a321fe3defe0c48574"
+    "effects/water/courtyard-rain-training-puddles.ts": "57e1abbf86ce5f71ee7287f8efdcfa08ef340ecc1c01b67b48111299f5e9bf83"
   },
   "kind": "drops",
   "kind2": "vapour",
@@ -120,6 +120,18 @@
           "gentle breath curl rain",
           "soft misty practice",
           "peaceful courtyard drizzle"
+        ]
+      },
+      "coldMorningBreath": {
+        "e": [
+          "cold morning breath curling",
+          "visible breath in winter",
+          "frosty exhale",
+          "curling breath mist"
+        ],
+        "c": [
+          "cold air",
+          "winter morning"
         ]
       }
     },

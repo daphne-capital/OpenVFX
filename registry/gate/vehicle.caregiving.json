@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/vehicle/caregiving.ts": "609c9407b7d0bcd5e39a3719d13ecc8070932ad137b8d8e4b9c016ddda956cc6",
+    "effects/vehicle/caregiving.ts": "a619a732e84a037815fa951a48412cc235549e67939e69600bda3fe607d25f43",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
     "shapes/vehicle-caregiving.ts": "85ab9b01dbc4c9ee3601e588a16db8b48a118b1029d05e1d6b49d9a39d77666d"
   },
-  "core": "dd695054",
+  "core": "f8ffcfc44",
   "warned": [],
   "numbers": {
     "particles": 18,
@@ -38,12 +38,14 @@
       "ward",
       "cottage",
       "vigil",
+      "corridorTrail",
       "quiet"
     ],
     "variantReach": {
       "ward": 4.75,
       "cottage": 3.275,
       "vigil": 4.17,
+      "corridorTrail": 4.961,
       "quiet": 3.75
     },
     "closest": {

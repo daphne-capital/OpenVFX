@@ -2,7 +2,7 @@
   "v": 1,
   "id": "vehicle.scrape-sparks",
   "src": {
-    "effects/vehicle/scrape-sparks.ts": "67742bcfc0b1c370e9cf899b46c3114c8d5cde5a4470b117160d33a8ca2db450"
+    "effects/vehicle/scrape-sparks.ts": "d26af670ac10c7f63334a4c82205a0dc00cd4995607e843c27c3673bd54f426b"
   },
   "kind": "spray",
   "kind2": null,
@@ -130,6 +130,17 @@
           "clean spark stream only",
           "no gouge grind spray",
           "simple spark emitter"
+        ]
+      },
+      "rockGlint": {
+        "e": [
+          "glinting rock scrape marks",
+          "sparkling stone scratch",
+          "mineral glints along groove"
+        ],
+        "c": [
+          "rock scratch",
+          "stone scrape"
         ]
       }
     },

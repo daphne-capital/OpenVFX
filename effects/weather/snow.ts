@@ -309,6 +309,8 @@ export default defineEffect({
   id: 'weather.snow',
   title: 'Snowfall',
   category: 'weather',
+  kind: 'motes',
+  objects: [],
   use: 'Gentle snow is falling over part of the scene or the whole view: play it centred on the area and stop it when the snow ends.',
   find: {
     en: ['snow', 'snowfall', 'snowing', 'snowflakes', 'winter', 'flurry', 'frost', 'weather', 'drifting snow'],
@@ -333,8 +335,8 @@ export default defineEffect({
   },
   variants: {
     flurry: {
-      about: 'A gentle light flurry: sparse, wide-swaying small flakes drifting lazily in a quiet breeze.',
-      params: { density: 0.35, wind: 0.1, flakeSize: 0.8, sway: 1.6, crystals: 0.5 },
+      about: 'A gentle light flurry: sparse flakes drifting in wide arcs on a quiet breeze.',
+      params: { density: 0.55, wind: 0.1, flakeSize: 1.05, sway: 1.6, crystals: 0.5 },
     },
     heavy: {
       about: 'Thick winter snowfall: dense, large fluffy flakes and sparkling crystals slanting in a brisk wind.',
@@ -342,11 +344,10 @@ export default defineEffect({
       volume: 1.3,
     },
     blossoms: {
-      about: 'Drifting spring petals: soft pink and rose-white flakes swaying widely on a warm breeze.',
-      colors: ['#ffb3d1', '#ff6fa3', '#fff0f7'],
+      about: 'Drifting spring petals: pink and deep rose petals swaying widely on a warm breeze.',
+      colors: ['#ed527e', '#ac285e', '#ff9bb9'],
       shapes: { mote: 'petal', flare: 'petal' },
-      brightness: 1.2,
-      params: { sway: 1.8, wind: 0.45, flakeSize: 1.25 },
+      params: { sway: 1.8, wind: 0.45, flakeSize: 1.5 },
     },
     ash: {
       about: 'Smoldering volcanic ash and glowing ember flecks drifting slowly through hazy air.',

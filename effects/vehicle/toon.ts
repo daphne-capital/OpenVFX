@@ -16,6 +16,8 @@ export default defineEffect({
   id: 'vehicle.toon',
   title: 'Rushing speed bands',
   category: 'vehicle',
+  kind: 'trail',
+  objects: ['outline'],
   use: 'A runner, rider or vehicle moves fast to the right. Play it on the mover, with the mover facing +x; thin bright bands fan out behind and stretch toward the edge of the frame. Stop it when the speed ends.',
   find: {
     en: ['speed lines', 'rushing bands', 'speed streaks', 'running', 'sprint', 'dash trail', 'anime speed', 'motion lines', 'haste', 'boost'],
@@ -57,6 +59,12 @@ export default defineEffect({
     drift: {
       about: 'A lazy cruise: a few slow, thick bands and no outline arc.',
       speed: 0.6, params: { bands: 5, thickness: 0.3, rush: 1, fan: 0.25 }, parts: { outline: { off: true } },
+    },
+    streetlightRush: {
+      about: 'Amber and cool white streetlights streak past in nearly parallel lines.',
+      colors: ['#ff921f', '#ffc15e', '#a7d6ff', '#fff7de'], glow: 1.5,
+      params: { bands: 8, fan: 0.1, body: 1.4, flutter: 0, fadeDistance: 5.1, streakLength: 0.62, thickness: 0.25, rush: 3 },
+      parts: { outline: { off: true }, dust: { off: true }, streaks: { off: true } },
     },
   },
   source: 'toon/rushing-bands',

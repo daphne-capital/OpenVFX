@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ui.scoreboard-tile-arc",
   "src": {
-    "effects/ui/scoreboard-tile-arc.ts": "f0afba6c45388f8cb1b6c02f64be93334ed502dde16810bd0827ec7f4405ad3a"
+    "effects/ui/scoreboard-tile-arc.ts": "454bde951814c454f08cb8e935032e36cf50df08ee133ec4f57a5e0f02293015"
   },
   "kind": "trail",
   "kind2": "hud",
@@ -81,6 +81,17 @@
         "c": [
           "score transfer streak overlay",
           "flying point over existing hud"
+        ]
+      },
+      "palmPass": {
+        "e": [
+          "glowing arc between hands",
+          "palm to palm light transfer",
+          "pass light between hands"
+        ],
+        "c": [
+          "magic handoff",
+          "curved energy toss"
         ]
       }
     },

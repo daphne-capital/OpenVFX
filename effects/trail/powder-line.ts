@@ -399,6 +399,30 @@ export default defineEffect({
         glints: { size: 1.1, glow: 0.7 },
       },
     },
+    inkSmear: {
+      about: 'A dark ink line smears to the right, leaving fine streaks along its edges.',
+      colors: ['#434e67', '#252d40', '#717f95'],
+      params: { length: 3, width: 0.42, curve: 0.06, speed: 4.6, grains: 32, dust: 60, sparkle: 0, roughness: 0.15 },
+      parts: {
+        bed: { blend: 'normal' },
+        grains: { size: 0.65, stretch: [1.8, 0.65], offset: [0, -0.14], blend: 'normal' },
+        ridge: { colors: ['#131825', '#090c15', '#272c3a'], size: 2.4, blend: 'normal' },
+        dust: { colors: ['#465572', '#232a41', '#73849c'], size: 1.7, stretch: [2.8, 0.68], offset: [0, -0.06], blend: 'normal' },
+      },
+    },
+    settlingDust: {
+      about: 'Fine grey dust settles in a soft veil close to the ground.',
+      colors: ['#a3a4a5', '#717274', '#d0d0ce'],
+      speed: 0.62,
+      intensity: 1.45,
+      params: { length: 3.45, width: 0.56, curve: 0.03, speed: 3.9, grains: 144, dust: 46, sparkle: 0, roughness: 0.24 },
+      parts: {
+        bed: { off: true },
+        ridge: { off: true },
+        grains: { size: 0.5, offset: [0, 0.09], blend: 'normal' },
+        dust: { size: 1.2, stretch: [1.65, 0.8], offset: [0, -0.16], blend: 'normal' },
+      },
+    },
     fineLine: {
       about: 'A crisp, straight, fine-grained powder line laid down swiftly with light dust.',
       colors: ['#c8c0d4', '#6d6580', '#f0e8ff'],

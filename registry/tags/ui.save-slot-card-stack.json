@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ui.save-slot-card-stack",
   "src": {
-    "effects/ui/save-slot-card-stack.ts": "53cdd1a8f6b9b1d5a2a505894a2eaacd13ba4b10f8d409f68b1e736db87ee2c8"
+    "effects/ui/save-slot-card-stack.ts": "2c9e194d10922aebccc3d21170f3521fbae590654590794d50d21f61a276d634"
   },
   "kind": "peel",
   "kind2": "glow",
@@ -131,6 +131,17 @@
           "tiny neat card drawer",
           "low arc mini card stack",
           "small inline slot fan"
+        ]
+      },
+      "paperRuffle": {
+        "e": [
+          "paper stack ruffling like cards",
+          "ruffling paper stack",
+          "printed sheets fanning out"
+        ],
+        "c": [
+          "paper card shuffle",
+          "fanned ledger sheets"
         ]
       }
     },

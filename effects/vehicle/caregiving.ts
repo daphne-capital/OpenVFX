@@ -130,6 +130,8 @@ export default defineEffect({
   id: 'vehicle.caregiving',
   title: 'Lamp along the corridor',
   category: 'vehicle',
+  kind: 'lightcast',
+  objects: ['walls'],
   use: 'A night hallway seen from above: a night-light brightens at the far end as a carer walks to it, and each doorway she passes opens a warm wedge of light.',
   find: {
     en: ['corridor', 'hallway', 'night light', 'night rounds', 'nurse', 'carer', 'ward at night', 'doorway light', 'lamp', 'caregiving'],
@@ -171,6 +173,12 @@ export default defineEffect({
     vigil: {
       about: 'A slow, patient round: the light lingers long behind the carer and the lamp rests bright.',
       params: { linger: 4, walk: 0.95, lean: 0, lampSize: 1.4 }, speed: 0.7,
+    },
+    corridorTrail: {
+      about: 'A white light races down a narrow corridor, leaving a short trail of blue chevrons.',
+      colors: ['#168eff', '#305885', '#c3fbff', '#f4ffff'], speed: 1.6,
+      params: { hallLength: 8, hallWidth: 1.4, doorSpacing: 1, reach: 0.58, spread: 0.8, lean: -0.35, linger: 2.9, walk: 0.88, dust: 2, warmth: 0.55 },
+      parts: { lamp: { off: true }, carer: { size: 1.35 }, wedges: { colors: ['#198eff', '#17479d', '#37afff', '#67c9ff'] } },
     },
     quiet: {
       about: 'A minimal hallway with no carer or dust, only the lamp and the doors that open for her.',

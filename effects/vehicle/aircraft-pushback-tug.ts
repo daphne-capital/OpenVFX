@@ -294,6 +294,8 @@ export default defineEffect({
   id: 'vehicle.aircraft-pushback-tug',
   title: 'Aircraft Pushback Tug',
   category: 'vehicle',
+  kind: 'jolt',
+  objects: ['strut', 'jaws', 'lockPin'],
   source: 'aircraft-pushback-tug/pushback-tug-hitch-lock',
   use: 'A steel pushback tug hitch swings in and clamps around an aircraft nose-gear strut, driving a locking pin home with a bright metallic glint before settling into a locked steel collar.',
   find: {
@@ -351,6 +353,18 @@ export default defineEffect({
       volume: 0.6,
       params: { sparks: 0, dust: 0, hitchGlint: 1.5, jawAngle: 0.95 },
       parts: { sparks: { off: true }, dust: { off: true } },
+    },
+    slidingBolt: {
+      about: 'A steel bolt slides down into its locked position with a sharp silver glint.',
+      colors: ['#8c9cab', '#293947', '#b6c3cc'],
+      glow: 0.55,
+      shake: 0.25,
+      params: { hitchSize: 1.45, clampTravel: 0.35, pinSeatSpeed: 0.7, hitchGlint: 1.2, sparks: 0, dust: 0 },
+      parts: {
+        strut: { off: true }, jaws: { off: true }, lockRing: { off: true },
+        glint: { size: 0.54 }, lockPin: { size: 1.12 },
+        sparks: { off: true }, dust: { off: true }, light: { off: true },
+      },
     },
   },
   build(fx) {

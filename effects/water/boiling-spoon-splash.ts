@@ -311,7 +311,7 @@ export default defineEffect({
   id: 'water.boiling-spoon-splash',
   title: 'Boiling Spoon Splash',
   category: 'water',
-  kind: 'spray',
+  kind: 'liquid',
   objects: ['spoon'],
   use: 'Play over a cooking pot, cauldron or kitchen scene when boiling water surges and splashes out of a tilted spoon with popping boil bubbles, arcing hot droplets and rising steam.',
   find: {
@@ -390,6 +390,19 @@ export default defineEffect({
       colors: ['#f5a623', '#8c5319', '#ffe89e'],
       speed: 0.82,
       params: { splashForce: 0.72, boilIntensity: 0.75, steamAmount: 24, spoonTilt: 0.65 },
+    },
+    soupSpray: {
+      about: 'Bubbles in simmering tomato soup burst into a fine spray of orange droplets above the ladle.',
+      colors: ['#f06b26', '#b25c39', '#ffca70', '#fff0bc'],
+      speed: 0.9,
+      shake: 0.2,
+      params: { splashSize: 1.24, splashForce: 0.65, dropletCount: 52, boilIntensity: 0.78, steamAmount: 6, spraySpread: 1.32, spoonTilt: 0.32 },
+      parts: {
+        splashArc: { off: true },
+        boilCrown: { off: true },
+        droplets: { size: 0.48 },
+        boilBubbles: { size: 0.56 },
+      },
     },
     alchemistBrew: {
       about: 'Sizzling emerald potion boiling over a spoon with frantic popping bubbles, wide wild spray and glowing vapour.',
