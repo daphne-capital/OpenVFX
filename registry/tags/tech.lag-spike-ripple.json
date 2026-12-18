@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.lag-spike-ripple",
   "src": {
-    "effects/tech/lag-spike-ripple.ts": "4d48198b117fe8853f719c3389317e780ca5ae10664eb953b690e8f3043940b5"
+    "effects/tech/lag-spike-ripple.ts": "4d496040144f81eaf60dbb15b751ebe1cb6e5ccf78ded1280f52857a9d2f4c72"
   },
   "kind": "other",
   "kind2": "shimmer",
@@ -123,6 +123,17 @@
           "frozen slab glitch",
           "bold purple echo bars",
           "blocky horizontal tear"
+        ]
+      },
+      "scoreSparkRipple": {
+        "e": [
+          "score sparks screen ripple",
+          "bonus points spark wave",
+          "gold sparks cyan ripples"
+        ],
+        "c": [
+          "arcade score feedback",
+          "combo reward pulse"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.rooftop-cooking-smoke",
   "src": {
-    "effects/smoke/rooftop-cooking-smoke.ts": "eccfc73d9b9a42dbb0392857dc731efb6c2d4c79f334c74fb88d2047877e6381"
+    "effects/smoke/rooftop-cooking-smoke.ts": "70ff5187c63213fef4bbff24944cdeee2f2e0ab2bba6d864db9ab317979a6f32"
   },
   "kind": "vapour",
   "kind2": null,
@@ -164,6 +164,18 @@
         "c": [
           "thin blue-gray smoke",
           "heated metal"
+        ]
+      },
+      "steamThread": {
+        "e": [
+          "thin steam thread vanishing",
+          "single wisp of steam",
+          "fading steam tendril",
+          "fine rising vapor"
+        ],
+        "c": [
+          "hot tea steam",
+          "steaming coffee cup"
         ]
       }
     },

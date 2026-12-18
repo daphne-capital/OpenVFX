@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.lens-grinding-pitch-laps",
   "src": {
-    "effects/tech/lens-grinding-pitch-laps.ts": "67c72d73b7d8172dbf0558f229782d87b62593d4755ae627847b2af65a7ae830"
+    "effects/tech/lens-grinding-pitch-laps.ts": "c529eab1d3878055bfb3225e0b93b9958cdff494720809c5510cc457f03abba0"
   },
   "kind": "creep",
   "kind2": "orbit",
@@ -120,6 +120,17 @@
           "compact clean disc",
           "bright sheen sweep",
           "no rim spray"
+        ]
+      },
+      "rainbowStone": {
+        "e": [
+          "polishing dark stone to rainbow",
+          "iridescent stone polish",
+          "rainbow sheen on black stone"
+        ],
+        "c": [
+          "polished obsidian",
+          "gemstone polishing"
         ]
       }
     },

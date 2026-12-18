@@ -1,15 +1,15 @@
 {
   "id": "tech.hungarian",
-  "author": "build-39",
+  "author": "astra-build-4074",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/tech/hungarian.ts": "84f1b17fe3ead0c1d824ba07f07649c5ef017cc9ef255b24ebcb09b1a4f5f457",
+    "effects/tech/hungarian.ts": "61091da4df508056410d95097d9d8b89ee5883c4f89235ac26df24ed1f4471c8",
     "shapes/tech-hungarian.ts": "6a81657f2fca348403dd3e5b3078cd3d0ce9c04ab38086689545ee2b9b14bcf4"
   },
-  "sheet": "02a3c77caf31dec85e38072c26bc6d7388c67c7894612e867db945f0b19ac725",
-  "at": "2026-12-16T16:13:25.421Z",
+  "sheet": "b02c3d217820e7c8e204ec45effd4cf03a0782cf82922834c0e30b6fde169862",
+  "at": "2026-12-18T09:51:01.897Z",
   "history": []
 }

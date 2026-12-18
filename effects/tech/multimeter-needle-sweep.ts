@@ -276,6 +276,8 @@ export default defineEffect({
   id: 'tech.multimeter-needle-sweep',
   title: 'Analogue Meter Needle Sweep',
   category: 'tech',
+  kind: 'hud',
+  objects: ['scale', 'needle'],
   use: 'An analogue multimeter needle kicks hard across a backlit scale, overshoots the reading and settles through hairspring bounces: place it where a gauge, power surge or calibration readout triggers.',
   find: {
     en: ['multimeter', 'meter', 'needle', 'gauge', 'dial', 'overshoot', 'hairspring', 'analogue', 'voltmeter', 'tachometer', 'vu meter'],

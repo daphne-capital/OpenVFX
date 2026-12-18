@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/smoke/rooftop-cooking-smoke.ts": "eccfc73d9b9a42dbb0392857dc731efb6c2d4c79f334c74fb88d2047877e6381",
+    "effects/smoke/rooftop-cooking-smoke.ts": "70ff5187c63213fef4bbff24944cdeee2f2e0ab2bba6d864db9ab317979a6f32",
     "shapes/smoke-rooftop-cooking-smoke.ts": "639553ab07fec96986d8a4a4f1c5f4a2f0d74d8d5a3532b912c12f32d549a0ee"
   },
   "core": "f2966018d",
@@ -43,6 +43,7 @@
       "canopyFog",
       "eveningMist",
       "burntMetal",
+      "steamThread",
       "quietEmber"
     ],
     "variantReach": {
@@ -53,6 +54,7 @@
       "canopyFog": 1.488,
       "eveningMist": 1.516,
       "burntMetal": 2.62,
+      "steamThread": 2.319,
       "quietEmber": 2.217
     },
     "closest": {

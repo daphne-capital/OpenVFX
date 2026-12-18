@@ -87,7 +87,7 @@ export default defineEffect({
   title: 'Dome light shafts',
   category: 'tech',
   kind: 'lightcast',
-  objects: ['pool'],
+  objects: [],
   use: 'The hall of a thermal bath, a glasshouse or a cathedral where sunlight falls through a dome into steam. Play it over the scene and stop it when the hall empties.',
   find: {
     en: ['light shafts', 'god rays', 'sunbeams', 'dome light', 'bath house', 'steam hall', 'volumetric light', 'sun through steam', 'thermal bath'],
@@ -131,6 +131,15 @@ export default defineEffect({
       about: 'A night hall: pale silver-blue shafts falling straight onto still water.',
       colors: ['#9fc4ff', '#3b5bb5', '#6fe8e0', '#eef6ff'],
       params: { slant: 0, shimmer: 0.2, drift: 0.4, motes: 8 },
+    },
+    morningSteam: {
+      about: 'Pale steam drifts slowly over cool blue water in the first light of morning.',
+      colors: ['#ffc68c', '#8fc4d6', '#64b6c6', '#fff0d9'],
+      params: { hall: 4, steam: 1, drift: 0.85, pool: 0.65, motes: 0 },
+      parts: {
+        shafts: { off: true },
+        steam: { size: 1.65, colors: ['#ffe8c9', '#a0b8c4', '#d3e1e6', '#fff7e9'] },
+      },
     },
   },
   build(fx) {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.map-pantograph-copier",
   "src": {
-    "effects/tech/map-pantograph-copier.ts": "0b82eee0306f3d8a524d00cc14179292fedc45ce74d5f5da633e9193755ce863"
+    "effects/tech/map-pantograph-copier.ts": "36fab20ab1f4c18ae72d84b7d5377bbb2685c0682bd6f72770b15805c124efb3"
   },
   "kind": "other",
   "kind2": "glints",
@@ -122,6 +122,17 @@
           "bold joint glints",
           "lively workshop sparks",
           "busy copper mechanism"
+        ]
+      },
+      "steelFrameTrace": {
+        "e": [
+          "light tracing metal frame",
+          "light sweeping along steel bars",
+          "moving metal edge highlight"
+        ],
+        "c": [
+          "steel frame glint",
+          "metallic sheen sweep"
         ]
       }
     },

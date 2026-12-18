@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.process-fork-bloom",
   "src": {
-    "effects/tech/process-fork-bloom.ts": "d5559cc538268aefa4e9c46f92d76d70c419b8afc50144917841d45b7c5e7f6c"
+    "effects/tech/process-fork-bloom.ts": "f54588938859d187d2ef87ab39967d320c0d75274d6bb0a1af6af7f3b1893905"
   },
   "kind": "branch",
   "kind2": null,
@@ -130,6 +130,18 @@
           "no bezel trace",
           "clean trailing light line",
           "minimal floating pulse"
+        ]
+      },
+      "glassTraces": {
+        "e": [
+          "lit circuit traces under glass",
+          "glowing circuit paths",
+          "glass panel circuitry",
+          "turquoise branching traces"
+        ],
+        "c": [
+          "circuit board lighting up",
+          "backlit instrument panel"
         ]
       }
     },

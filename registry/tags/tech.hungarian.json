@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.hungarian",
   "src": {
-    "effects/tech/hungarian.ts": "84f1b17fe3ead0c1d824ba07f07649c5ef017cc9ef255b24ebcb09b1a4f5f457"
+    "effects/tech/hungarian.ts": "61091da4df508056410d95097d9d8b89ee5883c4f89235ac26df24ed1f4471c8"
   },
   "kind": "lightcast",
   "kind2": "vapour",
@@ -119,6 +119,17 @@
           "vertical moonlight rays",
           "pale nocturnal skylight",
           "quiet night hall glow"
+        ]
+      },
+      "morningSteam": {
+        "e": [
+          "morning steam drifting over pool",
+          "mist rising from water",
+          "steaming pool at sunrise"
+        ],
+        "c": [
+          "hot spring vapor",
+          "misty outdoor bath"
         ]
       }
     },

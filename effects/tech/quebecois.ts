@@ -30,6 +30,8 @@ export default defineEffect({
   id: 'tech.quebecois',
   title: 'Spout drip',
   category: 'tech',
+  kind: 'drops',
+  objects: ['spout', 'pail'],
   use: 'A maple is being tapped, or any slow drip fills a pail: play it centred between the spout and the pail and leave it running, or bind it to a sugar bush or a cabin scene.',
   find: {
     en: ['sap', 'maple sap', 'spout drip', 'maple syrup', 'sugar bush', 'tapped tree', 'bucket drip', 'pail', 'dripping', 'sugaring off', 'quebec'],
@@ -70,6 +72,13 @@ export default defineEffect({
     tiny: {
       about: 'A small cup at a close tap: a short fall into a little pail.',
       scale: 0.6, params: { pail: 0.8, height: 0.8, bead: 0.8, fill: 0.3 },
+    },
+    canopyDrips: {
+      about: 'A heavy blue raindrop stretches under a canopy edge and falls in slow motion into a small ripple.',
+      colors: ['#268ebc', '#267d91', '#5ba995', '#bdf9ff'],
+      speed: 0.42, glow: 0.35,
+      params: { rate: 3, height: 1.9, bead: 1.65, fill: 0.25, creep: 0, splash: 1.25, ripple: 1.45 },
+      parts: { spout: { off: true }, pail: { off: true }, ripples: { colors: ['#2788ab', '#267d91', '#5ba995', '#56bfda'] } },
     },
   },
   build(fx) {

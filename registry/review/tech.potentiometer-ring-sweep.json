@@ -1,16 +1,16 @@
 {
   "id": "tech.potentiometer-ring-sweep",
-  "author": "build-d-128",
+  "author": "astra-build-4109",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/tech/potentiometer-ring-sweep.ts": "0c561d139256bd4fee53bdbdc7bd6cd6077a4f6d241b7687da3f1f844fc935c2",
+    "effects/tech/potentiometer-ring-sweep.ts": "c59f1b569940cfa4411e7be3905d530ebd5380df441025870f4737d3b044a6b3",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/tech-potentiometer-ring-sweep.ts": "9043f699cdceade4859c184128a298a304a769d2f9ff03abfcb18032e8d67fde"
   },
-  "sheet": "b0fb8e79a457e3b4510e78c56180ad274a6fe55c9d448cfa18c7ce7b61f9754e",
-  "at": "2026-12-17T05:48:16.795Z",
+  "sheet": "58d6deaf174a0537d60c0cbee330191daf7dc3121b01ef1f8f9def40fbe3b81c",
+  "at": "2026-12-18T09:59:54.520Z",
   "history": []
 }

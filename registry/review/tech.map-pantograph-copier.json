@@ -1,15 +1,15 @@
 {
   "id": "tech.map-pantograph-copier",
-  "author": "neon",
+  "author": "astra-build-4113",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/tech/map-pantograph-copier.ts": "0b82eee0306f3d8a524d00cc14179292fedc45ce74d5f5da633e9193755ce863",
+    "effects/tech/map-pantograph-copier.ts": "36fab20ab1f4c18ae72d84b7d5377bbb2685c0682bd6f72770b15805c124efb3",
     "shapes/tech-map-pantograph-copier.ts": "ae9f754426cce0e3aab003893520721d89d8188ce72458d8b5663101bf09e1b6"
   },
-  "sheet": "7bdb39e70a71e1ac554f424833f6610b44d82514dd9918a30a5d7b416ae106f0",
-  "at": "2026-12-15T18:22:44.158Z",
+  "sheet": "7b179144f61dc16c6597dcba600f9b2c0a5d38de572c93c7165e0c575eb593e8",
+  "at": "2026-12-18T10:01:45.810Z",
   "history": []
 }

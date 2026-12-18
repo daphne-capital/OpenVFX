@@ -254,6 +254,14 @@ export default defineEffect({
       about: 'A large illuminated instrument dial with a broad track, slow sweeping arm and long afterglow.',
       params: { radius: 2.0, trackWidth: 1.6, dragSpeed: 0.65, trailLength: 0.92, glowTint: 1.6 },
     },
+    heatGaugeNeedle: {
+      about: 'A glowing red-orange needle sweeps across a semicircular heat gauge with a short amber trace at its tip.',
+      colors: ['#ff8126', '#c41e10', '#ffb02e'],
+      glow: 1.35,
+      speed: 0.7,
+      params: { radius: 1.65, arcSpan: 0.5, trackWidth: 0.65, ticks: 13, dragSpeed: 0.6, glowTint: 1.15, trailLength: 0.22, crackle: 0 },
+      parts: { sparks: { off: true }, arc: { off: true } },
+    },
     gaugeArc: {
       about: 'A glowing cyan gauge arc sweeping up a graduated scale with no central knob or sparks.',
       colors: ['#00a6ff', '#134278', '#5ce8ff'],

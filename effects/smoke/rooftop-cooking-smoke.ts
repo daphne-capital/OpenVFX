@@ -385,6 +385,21 @@ export default defineEffect({
         smokeThreads: { size: 0.9 }, smokePuffs: { size: 1.04 },
       },
     },
+    steamThread: {
+      about: 'A single thin thread of pale steam curls upward and vanishes into the air.',
+      colors: ['#9fbcca', '#849eae', '#e0f2f7', '#8098ac'],
+      scale: 1.6,
+      speed: 0.68,
+      glow: 0.45,
+      params: {
+        threadCount: 1, riseSpeed: 2, threadThinness: 1.85, plumeHeight: 0.82, windDrift: 0.14,
+        puffRate: 8, emberRate: 0,
+      },
+      parts: {
+        clayFlue: { off: true }, hearthMouth: { off: true }, hearthLight: { off: true },
+        smokePuffs: { size: 0.82 },
+      },
+    },
     quietEmber: {
       about: 'Compact, sleepy late-evening chimney releasing two thin slow threads with no drifting puffs or sparks.',
       scale: 0.8,

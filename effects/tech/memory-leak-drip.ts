@@ -409,6 +409,23 @@ export default defineEffect({
       params: { tankScale: 1.35, pinholeCount: 4, puddleSize: 1.65, beadGlow: 1.5, weepWidth: 0.14, splashRate: 22 },
       pitch: 0.8,
     },
+    darkLiquid: {
+      about: 'Heavy drops of dark liquid fall into a small inky pool with faint slate ripples.',
+      colors: { primary: '#212537', secondary: '#080911', accent: '#414859', core: '#737e91' },
+      glow: 0,
+      speed: 0.82,
+      scale: 1.12,
+      intensity: 0.72,
+      params: { pinholeCount: 1, dropRate: 2, tankScale: 1.16, beadGlow: 0.4, puddleSize: 0.72, splashRate: 3 },
+      parts: {
+        puddle: { colors: { primary: '#121521', core: '#4c5366', accent: '#34394a' } },
+        cistern: { off: true },
+        weeps: { off: true },
+        light: { off: true },
+        beads: { off: true },
+        drops: { size: 3 },
+      },
+    },
     waterDrip: {
       about: 'Pale blue water drops fall one by one into a small rippling puddle.',
       colors: { primary: '#459ad8', secondary: '#1f648a', accent: '#90dfff', core: '#d5f4ff' },

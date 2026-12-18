@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.radial-engine-cowl-blur",
   "src": {
-    "effects/tech/radial-engine-cowl-blur.ts": "890eafbff1e43ed74b7c14c853d4588db0fe516f45952722758873426b8d89d5"
+    "effects/tech/radial-engine-cowl-blur.ts": "ba920dcbd018d6f264d7eb809b5bf9335829120c155db182183be91e3ec371fa"
   },
   "kind": "sweep",
   "kind2": "orbit",
@@ -126,6 +126,17 @@
           "eleven cylinder dark motor",
           "ember exhaust engine sparks",
           "stealth night aircraft hub"
+        ]
+      },
+      "spinningBall": {
+        "e": [
+          "spinning ball motion blur ring",
+          "ball spin streaks",
+          "rotating ball speed lines"
+        ],
+        "c": [
+          "circular motion blur",
+          "twin orbiting arcs"
         ]
       }
     },

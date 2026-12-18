@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.airfield-fog-burnoff",
   "src": {
-    "effects/smoke/airfield-fog-burnoff.ts": "7dd5dc1498d34c202dd1c3dec7967cc91d29c41ef6bbec25ed2b385fa3e5ab5a"
+    "effects/smoke/airfield-fog-burnoff.ts": "060e42152b97c5f3912b524b1b553341f3d3ceb0d1f7bd05c4601db11eead47b"
   },
   "kind": "fog",
   "kind2": "peel",
@@ -193,6 +193,17 @@
         "c": [
           "fine droplets",
           "wet ground mist"
+        ]
+      },
+      "shadePull": {
+        "e": [
+          "smoke pulled into shade",
+          "smoke pulled back into shadow",
+          "retreating grey smoke"
+        ],
+        "c": [
+          "shadow retreat",
+          "smoky vanish"
         ]
       }
     },

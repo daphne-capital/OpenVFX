@@ -137,13 +137,18 @@
         "e": [
           "faint shimmer along bamboo frame",
           "subtle bamboo frame shimmer",
-          "gliding glint on cane border"
+          "gliding glint on cane border",
+          "faint shimmer around frame edge",
+          "subtle frame rim glint",
+          "soft glimmer along border"
         ],
         "c": [
           "bamboo kite frame resonance",
           "warm reed outline glow",
           "slender wood frame glint",
-          "soft sunlit bamboo edge"
+          "soft sunlit bamboo edge",
+          "shimmering picture frame",
+          "gentle border highlight"
         ]
       },
       "carvedWindow": {

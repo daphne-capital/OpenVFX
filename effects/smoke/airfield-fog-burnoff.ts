@@ -444,6 +444,21 @@ export default defineEffect({
         dewSparkles: { size: 1.65 },
       },
     },
+    shadePull: {
+      about: 'Grey smoke pulls back into a strip of deep shade and fades to wisps.',
+      colors: ['#58586d', '#171827', '#343449'],
+      glow: 0,
+      intensity: 1.45,
+      opacity: 0.58,
+      params: { slabWidth: 1.92, slabDepth: 0.65, driftSpeed: 1.46, wispCount: 42, dewCount: 0 },
+      parts: {
+        tarmacSlab: { off: true },
+        apronLamps: { off: true },
+        mistBlanket: { colors: ['#242636', '#0c0d17', '#252636'] },
+        peelCurl: { off: true },
+        mistWisps: { size: 6.35, colors: ['#686a77', '#313146', '#151625'] },
+      },
+    },
     riverMist: {
       about: 'A low pale morning mist bank rolling slowly off a wide river channel with rising vapor wisps and glistening water sparkles.',
       colors: ['#e6f7fa', '#4d9eb0', '#b8f0f8'],

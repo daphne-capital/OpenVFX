@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.multimeter-needle-sweep",
   "src": {
-    "effects/tech/multimeter-needle-sweep.ts": "8efc20ca176952cfea2270cc73f4d0d3688e66e280e68b4f9364b6957121c089"
+    "effects/tech/multimeter-needle-sweep.ts": "a62bf104e07899837326ecd35f8d56b60ec9333f45e66419f9e0a4259aa10bee"
   },
   "kind": "hud",
   "kind2": null,
@@ -116,12 +116,17 @@
       "compact": {
         "e": [
           "small cobalt orange gauge",
-          "tight panel mount scale"
+          "tight panel mount scale",
+          "gauge pointer swinging glowing trail",
+          "needle with luminous sweep",
+          "glowing dial pointer arc"
         ],
         "c": [
           "sparkless mini audio dial",
           "compact blue needle sweep",
-          "clean minimal arc meter"
+          "clean minimal arc meter",
+          "swinging meter needle",
+          "orange light trail"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.neuroscience",
   "src": {
-    "effects/tech/neuroscience.ts": "3730642776139b4fdcfa606f43672a64c7c4e01a5f30560f49707749a9f92c67"
+    "effects/tech/neuroscience.ts": "f05360fc2790f732c5beb3cf1394cef39d631845dc79305b6f84869b235d7344"
   },
   "kind": "pathpulse",
   "kind2": "branch",
@@ -120,6 +120,18 @@
           "sparkless quiet signal",
           "low energy idle neuron",
           "minimalist subtle impulse"
+        ]
+      },
+      "tubePulse": {
+        "e": [
+          "colored glow pulses along tube",
+          "light traveling through pipe",
+          "cyan pulse along conduit",
+          "glowing energy tube"
+        ],
+        "c": [
+          "power flowing through cable",
+          "neon pipe charging"
         ]
       }
     },

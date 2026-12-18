@@ -302,6 +302,7 @@ export default defineEffect({
   id: 'tech.lag-spike-ripple',
   title: 'Lag spike shear',
   category: 'tech',
+  objects: ['hallWall'],
   use: 'A scene wall or hallway jitters sideways in horizontal bands when a burst of late data arrives, easing straight over several stepped frames. Drive live strength with handle.set("lag", n) and call stop() when the connection settles.',
   find: {
     en: ['lag spike', 'jitter shear', 'glitch wall', 'horizontal tear', 'network lag', 'stutter', 'packet loss', 'displacement', 'scanline shear'],
@@ -353,6 +354,19 @@ export default defineEffect({
       params: { shearAmount: 1.4, settleFrames: 10, bandCount: 5, echoReach: 1.6, rippleWaves: 0 },
       parts: { waveRipples: { off: true } },
       speed: 0.75,
+    },
+    scoreSparkRipple: {
+      about: 'Gold score sparks scatter across three pulsing cyan screen ripples.',
+      colors: ['#ffb626', '#ff7338', '#ffe568', '#fffde0'],
+      params: { shearAmount: 1.65, settleFrames: 6, wobblePeriod: 0.65, wallSize: 1.6, rippleWaves: 3, shardRate: 36 },
+      parts: {
+        hallWall: { off: true },
+        shearBands: { off: true },
+        waveRipples: { size: 1.45, colors: ['#32cbff', '#5288ef', '#6ceeff', '#cefff9'] },
+        packetSparks: { size: 1.2 },
+      },
+      density: 1.85,
+      speed: 1.15,
     },
   },
   build(fx) {

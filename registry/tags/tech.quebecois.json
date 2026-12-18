@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.quebecois",
   "src": {
-    "effects/tech/quebecois.ts": "4200053e5caa8d56c504a5f6d268db28ff611364888707f194c949f4d3af28ff"
+    "effects/tech/quebecois.ts": "0f3a5ec8dc66f3aa67a46a2ddba22aa841b25e7adc7f80d6f68e100bbbdeaea9"
   },
   "kind": "drops",
   "kind2": null,
@@ -122,6 +122,18 @@
           "miniature sap cup",
           "short drop little pail",
           "compact drip icon"
+        ]
+      },
+      "canopyDrips": {
+        "e": [
+          "slow motion canopy drips",
+          "rain dripping from leaves",
+          "slow falling water drop",
+          "canopy edge raindrop"
+        ],
+        "c": [
+          "rainforest after rain",
+          "dripping awning"
         ]
       }
     },
