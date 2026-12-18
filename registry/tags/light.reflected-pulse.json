@@ -1,0 +1,77 @@
+{
+  "v": 1,
+  "id": "light.reflected-pulse",
+  "search": {
+    "en": {
+      "e": [
+        "expanding ring reflected in water",
+        "half circle with rippled reflection",
+        "waterline flash casting long shadows",
+        "mirrored light wave on floor",
+        "glowing arch with striped reflection",
+        "shadow streaks under expanding halo"
+      ],
+      "c": [
+        "semicircular flare",
+        "broken reflection on water",
+        "double arc spreading outward",
+        "wet pavement light sweep",
+        "horizontal glints on water",
+        "light reflected below horizon",
+        "shadows fanning outward",
+        "neon wave over water",
+        "reflected ring burst",
+        "radiating floor shadows"
+      ],
+      "l": [
+        "synthwave horizon",
+        "lakeside flash",
+        "polished floor lighting",
+        "waterfront at night",
+        "sunset silhouette"
+      ]
+    },
+    "zh": {
+      "e": [
+        "水面光环倒影",
+        "半圆光波与长影"
+      ],
+      "c": [
+        "湿地反光",
+        "水面波光"
+      ]
+    },
+    "variants": {
+      "stillPool": {
+        "e": [
+          "deep still water mirror pulse"
+        ],
+        "c": [
+          "smooth lake reflection",
+          "unbroken reflected arc"
+        ]
+      },
+      "sunset": {
+        "e": [
+          "amber wave across wet paving"
+        ],
+        "c": [
+          "sunset pavement shadows",
+          "low golden reflection"
+        ]
+      },
+      "skip": {
+        "e": [
+          "quick flash skipping over chop"
+        ],
+        "c": [
+          "small broken water reflection",
+          "brief jittery ripple"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T11:57:18.264Z",
+    "src": "66158d49b6ae0b981cd8a61a594e346d51278668bbe678726c10bc211602382e"
+  }
+}
