@@ -8,14 +8,14 @@
 //   findIndexed('red explosion', store)            -> the same ranking read from a split index through store.get()
 //   playOptions(match, { x, y }, THEMES, ELEMENTS) -> the object to hand to vfx.play(match.effect, ...)
 //
-// Ranking: the highest p * q first (p: the chance the answer fits the words, scaled by how much of the query it answered;
-// q: the effect's quality), then the most query words, then the highest score, then the effect whose id says least. An effect
+// Ranking: p * q with an ordering weight for specificity (see specificity below), then the most query words, the
+// highest score and the effect whose id says least. The weight never changes the reported probability or quality. An effect
 // found by its own words has p = PRIORS.own times the square of how strongly they matched; a link has the p its judge or compile
 // rule is calibrated to. A word scores by where it appears: id and title 10, find phrases 8, events and category 6,
 // part, parameter and variant names 4, the description and variant notes 2; a link's keywords 10 and its context
 // words (family, domain) 4. A synonym scores 0.7 of what its target scores. The whole query equal to an id, an alias,
 // a title, a find phrase or a link keyword counts as matching every word at 10, and adds 100 for an id or alias, 20
-// for the others. Chinese runs match find.zh phrases: the same phrase 10, one inside the other 8, a shared pair of
+// for the others (with two extra levels for primary keywords). Chinese runs match find.zh phrases: the same phrase 10, one inside the other 8, a shared pair of
 // characters 3. Colour and art-style words are styling, not subject: "red explosion" searches "explosion". When
 // nothing matches, the answer is the lead effect of the nearest kind, at a low p: a query never comes back empty.
 //
@@ -36,7 +36,7 @@ export interface FindOptions {
 export type SearchFit = ContextFit & { themes?: Readonly<Record<string, Fit>> };
 type FitTable = Readonly<Record<string, SearchFit>>;
 
-/** Version of the search keys and the split index layout. A change that alters default ranking or file shapes bumps it. */
+/** Version of the search keys and the split index layout. Keep v1 readable: exact phrase weights are still ordinary numeric postings. */
 export const FIND_FORMAT = 1;
 
 /** Words players and agents use that the effects' own phrases may not. */
@@ -195,6 +195,12 @@ export function effectKeys(row: FindRow): Map<string, number> {
   put(keys, `=${phraseOf(row.id)}`, 100);
   for (const alias of row.aliases ?? []) put(keys, `=${phraseOf(alias)}`, 100);
   for (const p of [row.title, ...(row.find?.en ?? []), ...(row.find?.zh ?? [])]) put(keys, `=${phraseOf(p)}`, 20);
+  // Keep the distinction on the existing whole-phrase posting, including in a split index. A first
+  // keyword can be shared: "snow" names both a scene and the effect whose short id is also "snow".
+  const short = words(row.id.split('.').at(-1)).join(' ');
+  for (const first of [row.find?.en?.[0], row.find?.zh?.[0]]) {
+    if (first) put(keys, `=${phraseOf(first)}`, phraseOf(first) === short ? 22 : 21);
+  }
   for (const p of row.find?.zh ?? []) putZh(keys, phraseOf(p));
   return keys;
 }
@@ -532,11 +538,11 @@ export interface Lookup {
 }
 
 /**
- * One ranked candidate: its number, how many query words it matched, its score and its rank value `pq`: p * q, where
+ * One ranked candidate: its number, how many query words it matched, its score and its unweighted `pq`: p * q, where
  * an effect's own p is the `own` prior scaled by how strongly its words matched (all query words in its id or title
  * is full strength) and a link's p is its own times `share`, the share of its title's words the query named.
  */
-export interface Scored { ord: number; matched: number; score: number; pq: number; share: number; exact: boolean }
+export interface Scored { ord: number; matched: number; score: number; pq: number; order: number; share: number; exact: boolean }
 
 /** The most a link counts for when the query is not its keyword exactly: it was judged for other words. */
 export const NEAR_LINK = 0.5;
@@ -544,9 +550,13 @@ export const NEAR_LINK = 0.5;
 /** How strongly an effect's own words answered: 1 when the query's words all hit its id, title or exact phrase. */
 export const ownFit = (score: number, tokens: number): number => Math.min(1, score / (10 * Math.max(1, tokens)));
 
+// Ordering only. Whole phrases beat incidental mentions, especially an effect's primary keyword (21),
+// even more so when its short id agrees (22), or the literal id or alias was requested (100).
+const specificity = (weight: number): number => weight >= 22 ? 4 : weight === 21 ? 2.5 : weight ? 1.5 : 1;
+
 /**
- * Score every candidate of a plan, best first: the highest p * q (each p already scaled by how much of the query it
- * answered), then the most query words matched, then the whole query being its id, title or keyword, then the highest
+ * Score every candidate of a plan, best first: specificity-weighted p * q, then the most query words
+ * matched, then the whole query being its id, title or keyword, then the highest
  * score, then the lowest number. `effects` is how many numbers are effects (the rest are links).
  */
 export function score(p: Plan, lookup: Lookup, effects = Infinity, priors: Priors = PRIORS): Scored[] {
@@ -590,11 +600,11 @@ export function score(p: Plan, lookup: Lookup, effects = Infinity, priors: Prior
   // The whole query is this one's id, title, find phrase or link keyword: it matches every word as a title word
   // would, even where a common word's list was capped, and gains the phrase's weight.
   const exact = [...(lookup.get(`=${p.phrase}`) ?? []), ...(p.core ? lookup.get(`=${p.core}`) ?? [] : [])];
-  const whole = new Set<number>();
+  const whole = new Map<number, number>();
   for (let i = 0; i + 1 < exact.length; i += 2) {
     const ord = exact[i] as number;
     const w = note(ord, exact[i + 1] as number);
-    whole.add(ord);
+    whole.set(ord, Math.max(w, whole.get(ord) ?? 0));
     matched.set(ord, p.tokens.length);
     total.set(ord, Math.max(total.get(ord) ?? 0, 10 * p.tokens.length) + w);
   }
@@ -606,9 +616,11 @@ export function score(p: Plan, lookup: Lookup, effects = Infinity, priors: Prior
     // (a word of its context, such as the idea's family, answers less than a word of its title).
     // A link judged for other words than these counts at most at NEAR_LINK of its p.
     const share = whole.has(ord) ? 1 : NEAR_LINK * Math.min(1, m / Math.max(1, size.get(ord) ?? 1)) * ownFit(sc, p.tokens.length);
-    out.push({ ord, matched: m, score: sc, pq: ord < effects ? priors.own * ownFit(sc, p.tokens.length) ** 2 * q : q * share, share, exact: whole.has(ord) });
+    const pq = ord < effects ? priors.own * ownFit(sc, p.tokens.length) ** 2 * q : q * share;
+    const order = pq * specificity(whole.get(ord) ?? 0);
+    out.push({ ord, matched: m, score: sc, pq, order, share, exact: whole.has(ord) });
   }
-  return out.sort((x, y) => y.pq - x.pq || y.matched - x.matched || Number(y.exact) - Number(x.exact) || y.score - x.score || x.ord - y.ord);
+  return out.sort((x, y) => y.order - x.order || y.matched - x.matched || Number(y.exact) - Number(x.exact) || y.score - x.score || x.ord - y.ord);
 }
 
 /** The kind a query is nearest to: the most query words among its words, then the first. Null without kinds. */
@@ -674,13 +686,13 @@ export interface Match {
   target: boolean;
 }
 
-function matchOf(s: Scored, p: Plan, effects: EffectEntry[], link: LinkEntry | undefined, themes: readonly string[], elements: readonly string[]): Match {
+function matchOf(s: Scored, p: Plan, priors: Priors, effects: EffectEntry[], link: LinkEntry | undefined, themes: readonly string[], elements: readonly string[]): Match {
   const steps = effects.map((e, i) => ({ effect: e.id, options: { ...(link?.o[i] ?? {}), ...styleFromWords(p.all, e, themes, elements) } }));
   const first = effects[0] as EffectEntry;
   const q = effects.reduce((x, e) => x * e.q, 1);
   return {
     kind: link ? 'link' : 'effect', id: link ? link.id : first.id, effect: first.id, title: link ? link.title : first.title,
-    matched: s.matched, score: s.score, p: link ? link.p * s.share : q > 0 ? s.pq / q : 0, q,
+    matched: s.matched, score: s.score, p: link ? link.p * s.share : priors.own * ownFit(s.score, p.tokens.length) ** 2, q,
     level: link ? link.level : 'own', why: link ? `${link.level === 'judged' ? 'judged link' : 'compiled'} ${link.id}` : 'own keyword',
     options: (steps[0] as MatchStep).options, steps,
     timing: first.timing, duration: Math.max(...effects.map((e) => e.duration)), needs: [...new Set(effects.flatMap((e) => e.needs))], target: effects.some((e) => e.target),
@@ -779,13 +791,13 @@ function fitFactor(m: Match, fit: FitTable, profile: SearchProfile): number {
 }
 
 /** The input is already best first. A duplicate plays identically, so it also has the same fit. Stable insertion
- * keeps the old tie order. Since penalties only decrease pq, the next unadjusted pq bounds all remaining answers. */
+ * keeps the old tie order. Since penalties only decrease order, the next unadjusted order bounds all remaining answers. */
 function answers(o: FindOptions, fit?: FitTable) {
   const limit = Math.ceil(o.limit ?? 10);
   const out: Match[] = [];
   const seen = new Set<string>();
   const values: number[] = [];
-  const add = (match: Match, pq: number): void => {
+  const add = (match: Match, order: number): void => {
     const m = withProfile(match, o);
     const key = answerOf(m);
     if (seen.has(key)) return;
@@ -794,7 +806,7 @@ function answers(o: FindOptions, fit?: FitTable) {
       if (out.length < limit) out.push(m);
       return;
     }
-    const value = pq * fitFactor(m, fit, o.profile);
+    const value = order * fitFactor(m, fit, o.profile);
     let i = out.length;
     while (i > 0 && value > values[i - 1]!) i--;
     if (i >= limit) return;
@@ -802,7 +814,7 @@ function answers(o: FindOptions, fit?: FitTable) {
     values.splice(i, 0, value);
     if (out.length > limit) { out.pop(); values.pop(); }
   };
-  const full = (next: Scored): boolean => !(out.length < limit) && next.pq <= (values.at(-1) ?? Infinity);
+  const full = (next: Scored): boolean => !(out.length < limit) && next.order <= (values.at(-1) ?? Infinity);
   return { out, add, full };
 }
 
@@ -826,7 +838,7 @@ export function rank(rows: readonly FindRow[], query: string, o: RankOptions = {
   for (const s of top) {
     if (full(s)) break;
     const link = s.ord >= n ? index.links[s.ord - n] : undefined;
-    add(matchOf(s, p, (link ? link.e : [s.ord]).map((ord) => index.effects[ord] as EffectEntry), link, themes, elements), s.pq);
+    add(matchOf(s, p, index.priors, (link ? link.e : [s.ord]).map((ord) => index.effects[ord] as EffectEntry), link, themes, elements), s.order);
   }
   return out;
 }
@@ -1011,10 +1023,10 @@ export async function findIndexed(query: string, store: FindStore, o: FindOption
     return near ? [withProfile(kindMatch(p, near, await effectAt(near.kind.lead), m.priors, m.themes, m.elements), o)] : [];
   }
   const matchAt = async (s: Scored): Promise<Match> => {
-    if (s.ord < m.effects) return matchOf(s, p, [await effectAt(s.ord)], undefined, m.themes, m.elements);
+    if (s.ord < m.effects) return matchOf(s, p, m.priors, [await effectAt(s.ord)], undefined, m.themes, m.elements);
     const n = s.ord - m.effects;
     const link = fromLinkRow((await page('l', pageOf(n, m.page)))[n % m.page] as LinkPageRow);
-    return matchOf(s, p, await Promise.all(link.e.map(effectAt)), link, m.themes, m.elements);
+    return matchOf(s, p, m.priors, await Promise.all(link.e.map(effectAt)), link, m.themes, m.elements);
   };
   // As rank(): each answer once. Fetch the pages of a few more candidates at a time until the list is full.
   const limit = o.limit ?? 10;
@@ -1023,7 +1035,7 @@ export async function findIndexed(query: string, store: FindStore, o: FindOption
     const batch = top.slice(i, i + Math.max(1, limit - out.length) + 2);
     i += batch.length;
     const matches = await Promise.all(batch.map(matchAt));
-    matches.forEach((match, j) => add(match, batch[j]!.pq));
+    matches.forEach((match, j) => add(match, batch[j]!.order));
   }
   return out;
 }

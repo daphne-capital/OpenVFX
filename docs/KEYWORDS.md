@@ -53,7 +53,7 @@ then the link's own theme. Use `{ profile: {} }` to check just the theme in the 
 profile**, even a theme word keeps the original order and there is no extra request.
 
 Search uses the worst applicable grade across the requested fields and both effects of a pair. It multiplies
-`p * q` by **0.1** for `n` (does not fit), **0.9** for `c` (needs adjustments), or **1** for `y` or no grade.
+the specificity-weighted rank by **0.1** for `n` (does not fit), **0.9** for `c` (needs adjustments), or **1** for `y` or no grade.
 These are ordering weights, not measured probabilities. They apply once, before the result limit, never filter out
 a match, and leave `p` (fit to the words) and `q` (quality) unchanged. Ties keep the original order.
 A missing axis neither helps nor hurts. For example, screen-only effects omit view, size and speed. Measured
@@ -122,7 +122,10 @@ idea is listed with "no match yet".
 `q` is the chance that a strict review approves the effect itself, from its records: 1 when approved on the current
 gate, 0 when rejected, otherwise the measured first-pass approval rate (0.58), lowered for an older gate, gate
 warnings or a known defect, and moved by a quick picture screen while there is no verdict. An effect that does not
-pass the gate is never served. Results are ranked by `p * q`, and both numbers are returned.
+pass the gate is never served. Search returns both numbers. For ordering only, it multiplies `p * q` by the strongest
+applicable specificity weight: 1 for a partial match, 1.5 for a whole phrase (including a link keyword), 2.5 for
+the effect's first English or Chinese find phrase, 4 for that first phrase matching its short id too, or for an
+exact id or alias. Thus `snow` favours `weather.snow` over a scene mentioning snow, without raising its probability.
 
 ## Open search and the benchmark
 
@@ -130,8 +133,7 @@ There is no fixed list of keywords to cover. Any words can be sent, and the inde
 best first. Search words make this work: an effect's exact phrases join its own words, so a request naming only
 some of their words still finds it; every close or loose phrase becomes a link with the match probability `p` of its
 level (0.5 and 0.25 until measured; exact matches count like the effect's own words, 0.8), and a variant's phrases
-are links that play that variant. Results rank by `p * q`, so when two effects share a phrase, the one it describes
-more exactly comes first, and one answer (the same effects with the same options) is listed once. The benchmark
+are links that play that variant. Search lists one answer (the same effects with the same options) only once. The benchmark
 measures each level: of the graded results found through it, the share judged `y`. `registry/calibration.json`
 `tag.<level>.p` replaces the starting value once measured.
 

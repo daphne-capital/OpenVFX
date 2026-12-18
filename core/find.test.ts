@@ -40,6 +40,45 @@ describe('core/find', () => {
     assert.equal(rank(rows, 'xyzzy', opts)[0]?.kind, 'kind', 'never empty: the nearest kind');
   });
 
+  const snow = { id: 'weather.snow', title: 'Snowfall', find: { en: ['snow'] }, quality: 0.406 };
+
+  test('snow: a primary phrase corroborated by the short id beats mentions and a shared first keyword', () => {
+    const found = rank([snow,
+      { id: 'ambient.flakes', title: 'Words in soft flakes', find: { en: ['snow'] }, quality: 0.58 },
+      { id: 'footstep.paws', title: 'Paw prints buried in snow', quality: 0.58 },
+    ], 'snow');
+    assert.deepEqual(found.map((m) => m.effect), ['weather.snow', 'ambient.flakes', 'footstep.paws']);
+    assert.ok(found.every((m) => m.p === PRIORS.own));
+  });
+
+  test('snow: approval cannot put a weak mention above the primary keyword', () => {
+    const found = rank([snow, { id: 'ambient.ash-fall', title: 'Falling ash', find: { en: ['ash', 'like snow'] }, quality: 1 }], 'snow');
+    assert.equal(found[0]?.effect, snow.id);
+    assert.equal(found[0]?.q, snow.quality);
+    assert.ok(Math.abs(found[1]!.p - 0.512) < 1e-9);
+    assert.equal(found[1]?.q, 1);
+  });
+
+  test('twenty primary keywords beat incidental title hits in memory and in a split index', async () => {
+    const primary = {
+      'weather.snow': 'snow', 'screen.flash': 'screen flash', 'dash.dodge-roll': 'dodge roll', 'weather.rain': 'rain',
+      'lightning.strike': 'lightning strike', 'pickup.coin': 'coin pickup', 'transition.iris': 'screen transition',
+      'impact.hit-spark': 'hit spark', 'explosion.blast': 'explosion', 'projectile.bolt': 'projectile', 'portal.swirl': 'portal',
+      'shield.bubble': 'shield', 'slash.arc': 'slash', 'heal.aura': 'healing aura', 'arcane.cast-circle': 'spell circle',
+      'fire.flame': 'fire', 'nature.vines': 'vines', 'ice.spikes': 'ice spikes', 'cosmic.black-hole': 'black hole', 'aura.pulse-ring': 'pulse aura',
+    };
+    const data = Object.entries(primary).flatMap(([id, phrase]) => [
+      { id, title: phrase, find: { en: [phrase] }, quality: 0.58 },
+      { id: `ambient.${id}`, title: `Scene with ${phrase}`, quality: 1 },
+    ]);
+    const files = splitIndex(buildIndex(data), { registry: 'primary', themes, elements });
+    const store = { manifest: JSON.parse(files.get('manifest.json')!), get: async (path: string) => JSON.parse(files.get(path)!) };
+    for (const [id, query] of Object.entries(primary)) {
+      assert.equal(rank(data, query)[0]?.effect, id, query);
+      assert.equal((await findIndexed(query, store))[0]?.effect, id, query);
+    }
+  });
+
   test('synonyms and prefixes', () => {
     assert.equal(ids('boom')[0], 'explosion.blast');
     assert.equal(ids('sword')[0], 'slash.arc');

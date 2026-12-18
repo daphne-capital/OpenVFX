@@ -498,6 +498,10 @@ function effectKeys(row) {
   put(keys, `=${phraseOf(row.id)}`, 100);
   for (const alias of row.aliases ?? []) put(keys, `=${phraseOf(alias)}`, 100);
   for (const p of [row.title, ...row.find?.en ?? [], ...row.find?.zh ?? []]) put(keys, `=${phraseOf(p)}`, 20);
+  const short = words(row.id.split(".").at(-1)).join(" ");
+  for (const first of [row.find?.en?.[0], row.find?.zh?.[0]]) {
+    if (first) put(keys, `=${phraseOf(first)}`, phraseOf(first) === short ? 22 : 21);
+  }
   for (const p of row.find?.zh ?? []) putZh(keys, phraseOf(p));
   return keys;
 }
@@ -738,6 +742,7 @@ function keysOf(p) {
 }
 const NEAR_LINK = 0.5;
 const ownFit = (score2, tokens) => Math.min(1, score2 / (10 * Math.max(1, tokens)));
+const specificity = (weight) => weight >= 22 ? 4 : weight === 21 ? 2.5 : weight ? 1.5 : 1;
 function score(p, lookup, effects = Infinity, priors = PRIORS) {
   const matched = /* @__PURE__ */ new Map();
   const total = /* @__PURE__ */ new Map();
@@ -779,11 +784,11 @@ function score(p, lookup, effects = Infinity, priors = PRIORS) {
     }
   }
   const exact = [...lookup.get(`=${p.phrase}`) ?? [], ...p.core ? lookup.get(`=${p.core}`) ?? [] : []];
-  const whole = /* @__PURE__ */ new Set();
+  const whole = /* @__PURE__ */ new Map();
   for (let i = 0; i + 1 < exact.length; i += 2) {
     const ord = exact[i];
     const w = note(ord, exact[i + 1]);
-    whole.add(ord);
+    whole.set(ord, Math.max(w, whole.get(ord) ?? 0));
     matched.set(ord, p.tokens.length);
     total.set(ord, Math.max(total.get(ord) ?? 0, 10 * p.tokens.length) + w);
   }
@@ -792,9 +797,11 @@ function score(p, lookup, effects = Infinity, priors = PRIORS) {
     const sc = total.get(ord) ?? 0;
     const q = prior.get(ord) ?? 1;
     const share = whole.has(ord) ? 1 : NEAR_LINK * Math.min(1, m / Math.max(1, size.get(ord) ?? 1)) * ownFit(sc, p.tokens.length);
-    out.push({ ord, matched: m, score: sc, pq: ord < effects ? priors.own * ownFit(sc, p.tokens.length) ** 2 * q : q * share, share, exact: whole.has(ord) });
+    const pq = ord < effects ? priors.own * ownFit(sc, p.tokens.length) ** 2 * q : q * share;
+    const order = pq * specificity(whole.get(ord) ?? 0);
+    out.push({ ord, matched: m, score: sc, pq, order, share, exact: whole.has(ord) });
   }
-  return out.sort((x, y) => y.pq - x.pq || y.matched - x.matched || Number(y.exact) - Number(x.exact) || y.score - x.score || x.ord - y.ord);
+  return out.sort((x, y) => y.order - x.order || y.matched - x.matched || Number(y.exact) - Number(x.exact) || y.score - x.score || x.ord - y.ord);
 }
 function nearestKind(p, kinds) {
   const stems = [...new Set([...p.tokens.map((t) => t.token), ...p.all].filter((w) => !HAS_CJK.test(w)).map(stem))];
@@ -818,7 +825,7 @@ function styleFromWords(all, effect, themes = [], elements = []) {
   if (variant) style.variant = variant;
   return style;
 }
-function matchOf(s, p, effects, link, themes, elements) {
+function matchOf(s, p, priors, effects, link, themes, elements) {
   const steps = effects.map((e, i) => ({ effect: e.id, options: { ...link?.o[i] ?? {}, ...styleFromWords(p.all, e, themes, elements) } }));
   const first = effects[0];
   const q = effects.reduce((x, e) => x * e.q, 1);
@@ -829,7 +836,7 @@ function matchOf(s, p, effects, link, themes, elements) {
     title: link ? link.title : first.title,
     matched: s.matched,
     score: s.score,
-    p: link ? link.p * s.share : q > 0 ? s.pq / q : 0,
+    p: link ? link.p * s.share : priors.own * ownFit(s.score, p.tokens.length) ** 2,
     q,
     level: link ? link.level : "own",
     why: link ? `${link.level === "judged" ? "judged link" : "compiled"} ${link.id}` : "own keyword",
@@ -927,7 +934,7 @@ function answers(o, fit) {
   const out = [];
   const seen = /* @__PURE__ */ new Set();
   const values = [];
-  const add = (match, pq) => {
+  const add = (match, order) => {
     const m = withProfile(match, o);
     const key = answerOf(m);
     if (seen.has(key)) return;
@@ -936,7 +943,7 @@ function answers(o, fit) {
       if (out.length < limit) out.push(m);
       return;
     }
-    const value = pq * fitFactor(m, fit, o.profile);
+    const value = order * fitFactor(m, fit, o.profile);
     let i = out.length;
     while (i > 0 && value > values[i - 1]) i--;
     if (i >= limit) return;
@@ -947,7 +954,7 @@ function answers(o, fit) {
       values.pop();
     }
   };
-  const full = (next) => !(out.length < limit) && next.pq <= (values.at(-1) ?? Infinity);
+  const full = (next) => !(out.length < limit) && next.order <= (values.at(-1) ?? Infinity);
   return { out, add, full };
 }
 function rank(rows, query, o = {}) {
@@ -966,7 +973,7 @@ function rank(rows, query, o = {}) {
   for (const s of top) {
     if (full(s)) break;
     const link = s.ord >= n ? index.links[s.ord - n] : void 0;
-    add(matchOf(s, p, (link ? link.e : [s.ord]).map((ord) => index.effects[ord]), link, themes, elements), s.pq);
+    add(matchOf(s, p, index.priors, (link ? link.e : [s.ord]).map((ord) => index.effects[ord]), link, themes, elements), s.order);
   }
   return out;
 }
@@ -1092,10 +1099,10 @@ async function findIndexed(query, store, o = {}) {
     return near ? [withProfile(kindMatch(p, near, await effectAt(near.kind.lead), m.priors, m.themes, m.elements), o)] : [];
   }
   const matchAt = async (s) => {
-    if (s.ord < m.effects) return matchOf(s, p, [await effectAt(s.ord)], void 0, m.themes, m.elements);
+    if (s.ord < m.effects) return matchOf(s, p, m.priors, [await effectAt(s.ord)], void 0, m.themes, m.elements);
     const n = s.ord - m.effects;
     const link = fromLinkRow((await page("l", pageOf(n, m.page)))[n % m.page]);
-    return matchOf(s, p, await Promise.all(link.e.map(effectAt)), link, m.themes, m.elements);
+    return matchOf(s, p, m.priors, await Promise.all(link.e.map(effectAt)), link, m.themes, m.elements);
   };
   const limit = o.limit ?? 10;
   const { out, add, full } = answers(o, o.profile ? await readFit(store) : void 0);
@@ -1103,7 +1110,7 @@ async function findIndexed(query, store, o = {}) {
     const batch = top.slice(i, i + Math.max(1, limit - out.length) + 2);
     i += batch.length;
     const matches = await Promise.all(batch.map(matchAt));
-    matches.forEach((match, j) => add(match, batch[j].pq));
+    matches.forEach((match, j) => add(match, batch[j].order));
   }
   return out;
 }
