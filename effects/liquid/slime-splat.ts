@@ -1,12 +1,11 @@
 import { defineEffect, ease, fade, fall, keys } from '../../core/index.ts';
-import type { Fx, Rgb, Role } from '../../core/index.ts';
+import type { Fx } from '../../core/index.ts';
 import { slimeBubble, slimePuddle, slimeStrings } from '../../shapes/slime.ts';
 
 type Params = 'size' | 'wobble' | 'stringLength' | 'strings' | 'blobs' | 'bubbleSize' | 'lobes' | 'bounce';
 
 // Total length: squashes twice, throws sticky strings, shivers, blows one bubble and shrinks cleanly by 1.5 s.
 const DURATION = 1.5;
-const lum = (c: Rgb): number => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 
 /** Shared builder for full and reduced-motion versions; `calm` removes double recoil, shake and fast fling. */
 function make(fx: Fx<Params>, calm: boolean): void {
@@ -17,8 +16,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const chunk = fx.look.chunk;
   const wob = calm ? fx.p.wobble * 0.2 : fx.p.wobble;
   const lobes = Math.round(fx.p.lobes);
-  // Keep the glossy specular highlight lighter than the goo on light backgrounds (where neon's core turns dark navy).
-  const shine: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.good) ? 'core' : 'good';
+  const shine = 'core';
 
   // ---- 1. Sticky strings (drawn behind the puddle so tendrils pull cleanly out from its edge)
   const strCount = Math.round(fx.p.strings);
@@ -34,7 +32,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     fx.shape(slimeStrings, {
       name: 'strings', at: 0.03, dur: 0.6,
       size: (u) => (u > 0.95 ? 0 : strQuad),
-      color: 'good', color2: shine, glow: soft ? 0.28 : 0.1,
+      color: 'primary', color2: shine, glow: soft ? 0.28 : 0.1,
       p: {
         count: strCount,
         inner: strInnerU / strQuad,
@@ -68,7 +66,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   fx.shape(slimePuddle, {
     name: 'puddle', space: 'ground', dur: 1.46,
     size: (u) => (u > 0.97 ? 0 : puddleQuad),
-    color: 'good', color2: shine, glow: soft ? 0.25 : 0.1,
+    color: 'primary', color2: 'accent', color3: 'secondary', glow: soft ? 0.25 : 0.1,
     p: {
       radius: 0.56,
       lobes,
@@ -112,7 +110,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     name: 'squash', dur: 0.36,
     pos: (u) => [0, moundH(u) * 0.24],
     size: [moundW, moundH],
-    color: 'good', color2: shine, glow: soft ? 0.22 : 0.1,
+    color: 'primary', color2: 'accent', color3: 'secondary', glow: soft ? 0.22 : 0.1,
     p: {
       radius: 0.6,
       lobes: Math.max(3, lobes - 1),
@@ -137,7 +135,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       size: [0.075 * k, 0.135 * k], aspect: [1.1, 1.5], rot: 'velocity',
       sizeOver: keys([0, 0.5], [0.12, 1], [0.76, 0.88], [1, 0]),
       alphaOver: fade(0.05, 0.22),
-      color: ['good', 'good', shine], glow: soft ? 0.45 : 0.1,
+      color: ['primary', 'primary', shine], glow: soft ? 0.45 : 0.1,
     });
     const speckCount = Math.round(blobTotal * 0.4);
     if (speckCount > 0) {
@@ -147,7 +145,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         dir: Math.PI / 2, spread: 2.6, speed: [2.0 * S * fling, 4.8 * S * fling],
         drag: 2.4, gravity: gForce,
         size: [0.05 * k, 0.088 * k], sizeOver: fall(0.45), alphaOver: fade(0.05, 0.25),
-        color: ['good', 'good', shine], glow: soft ? 0.5 : 0.1,
+        color: ['primary', 'primary', shine], glow: soft ? 0.5 : 0.1,
       });
     }
   }
@@ -163,7 +161,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       name: 'bubble', at: 0.44, dur: 0.54,
       pos: (u) => [bx, by + bubR * 0.3 * ease.outCubic(Math.min(1, u / 0.85))],
       size: (u) => (u > 0.96 ? 0 : bubQuad),
-      color: 'good', color2: shine, glow: soft ? 0.55 : 0.1,
+      color: 'primary', color2: shine, glow: soft ? 0.55 : 0.1,
       p: {
         radius: keys([0, 0.08], [0.22, 0.38], [0.54, 0.56], [0.78, 0.66], [0.86, 0.7], [1, 0.74]),
         pop: keys([0, 0], [0.84, 0], [0.96, 1]),
@@ -176,14 +174,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
       life: [0.16, 0.3], from: { shape: 'ring', r: bubR * 0.75, at: [bx, by + bubR * 0.3] },
       speed: [1.5 * S, 3.4 * S], drag: 3.2, gravity: 7.5,
       size: [0.055 * k, 0.09 * k], sizeOver: fall(0.3), alphaOver: fade(0.05, 0.3),
-      color: [shine, 'good'], glow: soft ? 0.65 : 0.1,
+      color: [shine, 'primary'], glow: soft ? 0.65 : 0.1,
     });
     fx.sound('pop', { at: popAt - 0.02, volume: 0.52, pitch: 1.32 });
   }
 
   // ---- 6. Light, camera feel and soft squishy sounds
   fx.light({
-    name: 'light', dur: 0.75, color: 'good', radius: 3.4 * S,
+    name: 'light', dur: 0.75, color: 'primary', radius: 3.4 * S,
     intensity: keys([0, 0.9], [0.18, 0.75], [1, 0]),
   });
   if (!calm) {
@@ -197,6 +195,8 @@ export default defineEffect({
   id: 'liquid.slime-splat',
   title: 'Slime splat',
   category: 'liquid',
+  kind: 'liquid',
+  objects: [],
   use: 'A blob of thick goo or jelly lands or is struck: squashes flat with a double bounce, throws sticky strings that thin and snap, shivers, blows one bubble and shrinks away.',
   find: {
     en: ['slime splat', 'slime', 'goo', 'jelly', 'ooze', 'blob hit', 'sticky splat', 'slime hit', 'mucus'],
@@ -213,7 +213,7 @@ export default defineEffect({
     wobble: { default: 1, min: 0, max: 2, about: 'Strength of the double bounce and jelly shiver; 0 settles calmly without jiggling.' },
     stringLength: { default: 1.15, min: 0.35, max: 2.2, about: 'How far the sticky goo strings stretch out before thinning and snapping, as a multiple of size.' },
     strings: { default: 6, min: 0, max: 10, about: 'Number of stretching goo tendrils pulling out from the splat; 0 leaves none.' },
-    blobs: { default: 14, min: 0, max: 36, about: 'Number of thick sticky droplets flung outward on impact.' },
+    blobs: { default: 14, min: 0, max: 36, about: 'Number of thick sticky droplets flung outward on impact; 0 for none.' },
     bubbleSize: { default: 1, min: 0, max: 1.8, about: 'Size of the bubble blown by the shivering puddle before it pops; 0 leaves out the bubble.' },
     lobes: { default: 5, min: 3, max: 8, about: 'Number of rounded organic lobes around the puddle edge; rounded to a whole number.' },
     bounce: { default: 1, min: 0.2, max: 2, about: 'How high the upright impact mound stretches and recoils on landing.' },

@@ -246,6 +246,8 @@ export default defineEffect({
   id: 'earth.stone-wall',
   title: 'Stone wall',
   category: 'earth',
+  kind: 'growth',
+  objects: ['wall'],
   use: 'A solid barrier of rock pushes up out of a cracked floor along x, holds still while the wall stands, and crumbles from the top into rubble and dust when stopped. Place it on the ground line.',
   find: {
     en: ['stone wall', 'rock wall', 'earth wall', 'earth barrier', 'stone barricade', 'raise rock', 'earthbender wall', 'boulder wall'],
@@ -285,7 +287,7 @@ export default defineEffect({
     },
     gravel: {
       default: 22, min: 0, max: 48,
-      about: 'How many stone chips pour off the top and sides as the wall pushes out of the ground.',
+      about: 'How many stone chips pour off the top and sides as the wall pushes out of the ground; 0 for none.',
     },
     dust: {
       default: 18, min: 4, max: 36,

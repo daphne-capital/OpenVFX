@@ -83,10 +83,10 @@ vec4 shape(vec2 uv) {
   float crackFill = fillw(d, max(p_width, 0.022));
   float glowA = EDGE * p_bloom * (0.42 + 0.38 * p_pulse) * halo(max(d, 0.0), lipW * 2.6 + 0.07) * edgeFade;
 
-  // Deep trench in shaded c2 with a hot pulsing centre on soft themes; crisp bevelled rock lip in c0/c1.
-  float trenchHot = clamp(1.0 + d / max(p_width, 0.006), 0.0, 1.0);
-  vec3 trenchRgb = mix(c2 * 0.38, c1, trenchHot * (0.22 + 0.58 * p_pulse) * (0.18 + 0.82 * EDGE));
-  vec3 lipRgb = mix(c0, c1, 0.2 + 0.45 * p_pulse);
+  // Keep the trench in shadow and catch the tremor pulse on the raised bevel.
+  float depth = clamp(-d / max(p_width, 0.006), 0.0, 1.0);
+  vec3 trenchRgb = c2 * (0.94 - 0.45 * depth);
+  vec3 lipRgb = mix(c0, c1, 0.42 + 0.38 * p_pulse);
   vec3 bodyRgb = mix(lipRgb, trenchRgb, crackFill);
   // Ease out the ink outline as the cracks narrow shut so closing never leaves a thin black spiderweb.
   float inkAmt = smoothstep(0.018, 0.048, totalW);

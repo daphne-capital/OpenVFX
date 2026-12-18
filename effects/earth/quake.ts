@@ -62,7 +62,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- 1. Ground cracks (space: 'ground'): tear open over 0..1 s, pulse/widen with each tremor, close over 1 s
   fx.shape(quakeCracks, {
     name: 'cracks', space: 'ground', loop: false, at: 0, dur: OPEN, size: quad,
-    color: 'primary', color2: 'core', color3: 'secondary', glow: soft ? 0.72 : 0.08,
+    color: 'primary', color2: 'accent', color3: 'secondary', glow: soft ? 0.72 : 0.08,
     alpha: 1,
     p: {
       cracks: nCracks,
@@ -77,7 +77,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
   fx.shape(quakeCracks, {
     name: 'cracks', space: 'ground', at: OPEN, size: quad,
-    color: 'primary', color2: 'core', color3: 'secondary', glow: soft ? 0.75 : 0.08,
+    color: 'primary', color2: 'accent', color3: 'secondary', glow: soft ? 0.75 : 0.08,
     p: {
       cracks: nCracks,
       reach: 0.88,
@@ -292,6 +292,8 @@ export default defineEffect({
   id: 'earth.quake',
   title: 'Earthquake',
   category: 'earth',
+  kind: 'jolt',
+  objects: [],
   use: 'The ground shakes continuously over an area during a quake or boss tremor. Play it at the centre of the shaking ground and call stop() when the quake ends.',
   find: {
     en: ['earthquake', 'quake', 'tremor', 'ground shake', 'fissures', 'cracking ground', 'seismic', 'rumble', 'boss quake'],
@@ -312,7 +314,7 @@ export default defineEffect({
     crackWidth: { default: 1, min: 0.45, max: 1.8, about: 'Width of the open floor fissures and their heaved rock lips.' },
     jagged: { default: 1, min: 0.2, max: 1.8, about: 'How sharply the fault lines kink and zig-zag across the ground.' },
     strength: { default: 1, min: 0.4, max: 1.8, about: 'Strength of the rolling seismic tremor waves, slab heave and camera shake.' },
-    pebbles: { default: 22, min: 0, max: 44, about: 'How many pebbles and stone chips hop continuously across the shaking area.' },
+    pebbles: { default: 22, min: 0, max: 44, about: 'How many pebbles and stone chips hop continuously across the shaking area; 0 for none.' },
     hop: { default: 1, min: 0.4, max: 1.8, about: 'How high the pebbles and fractured slabs bounce off the quaking ground.' },
     dust: { default: 18, min: 4, max: 36, about: 'Streams of fine dust sifting through the cracks and billowing off the floor per second.' },
   },

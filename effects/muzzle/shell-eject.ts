@@ -481,6 +481,8 @@ export default defineEffect({
   id: 'muzzle.shell-eject',
   title: 'Shell eject',
   category: 'muzzle',
+  kind: 'debris',
+  objects: [],
   use: 'A spent brass casing flips up and back from a firearm ejection port, trailing a thin smoke wisp and bouncing twice on the floor.',
   find: {
     en: ['shell eject', 'brass casing', 'spent casing', 'bullet casing', 'cartridge eject', 'gun shell', 'casing bounce', 'brass'],
@@ -531,7 +533,7 @@ export default defineEffect({
     subsonic: {
       about: 'A quiet low-power pistol drop: small muted shell tumbling softly with minimal bounce and no breech sparks.',
       colors: ['#c4a46b', '#6e5638', '#e6d8b5'],
-      params: { casingSize: 0.09, throwHeight: 0.3, backSpeed: 1.0, bounce: 0.2, smoke: 0.4, dust: 0.5 },
+      params: { throwHeight: 0.3, backSpeed: 1.0, bounce: 0.2, smoke: 0.4, dust: 0.5 },
       parts: { eject: { off: true } },
       volume: 0.5,
       pitch: 1.15,

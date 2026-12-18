@@ -8,7 +8,7 @@ export const slimePuddle = defineShape({
   name: 'slime-puddle',
   about:
     'A thick, glossy, multi-lobed goo puddle with wet rim shading and curved specular highlight. c0 is the main goo ' +
-    'colour, c1 its glossy highlight. Animate radius, stretch and shiver to squash, recoil and shrink cleanly.',
+    'colour, c1 its glossy reflection and c2 the deep rim. Animate radius, stretch and shiver to squash, recoil and shrink cleanly.',
   params: {
     /** Mean radius of the puddle as a fraction of the quad half-size (keep <= 0.72 for bounce/glow room). */
     radius: 0.58,
@@ -47,8 +47,9 @@ export const slimePuddle = defineShape({
   float frac = clamp(r / max(rimR, 1e-4), 0.0, 1.0);
 
   // Thick glossy jelly shading: darker translucent rim, rich body, crisp curved wet specular shine top-left.
-  vec3 deep = c0 * 0.48;
-  vec3 body = mix(c0 * 0.94, deep, smoothstep(0.52, 1.0, frac));
+  float reflection = smoothstep(-0.24, 0.46, (uv.y - 0.4 * uv.x) / max(R, 1e-4));
+  vec3 surface = mix(c0, c1, 0.7 * reflection * p_gloss);
+  vec3 body = mix(surface, c2 * 0.74, smoothstep(0.58, 0.98, frac));
   // Curved upper-left wet shine crescent, scaling with the puddle.
   vec2 sp = (uv - vec2(-0.24, 0.26) * R) / max(R, 1e-4);
   vec2 sRot = rot2(0.65) * sp;

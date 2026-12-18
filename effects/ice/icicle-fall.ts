@@ -129,7 +129,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       dur: warnDur,
       pos: [d.lx, d.ly],
       size: keys([0, markSize * 0.58], [hitU * 0.5, markSize], [hitU, markSize * 0.94], [1, markSize * 1.1]),
-      color: bodyRole,
+      color: shadowRole,
       color2: hotRole,
       alpha: flat ? 1 : keys([0, 0.42], [0.1, 0.94], [hitU, 1], [1, 0]),
       glow: soft ? 0.78 : 0,
@@ -249,7 +249,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         sizeOver: keys([0, 0.4], [0.22, 1], [0.72, 0.85], [1, 0]),
         alpha: flat ? 0.92 : 0.72,
         alphaOver: fade(0.08, 0.45),
-        color: [hotRole, bodyRole, bodyRole],
+        color: [hotRole, bodyRole, shadowRole],
         glow: soft ? 0.7 : 0,
       });
       fx.sprites({
@@ -416,6 +416,8 @@ export default defineEffect({
   id: 'ice.icicle-fall',
   title: 'Icicle rain',
   category: 'ice',
+  kind: 'debris',
+  objects: [],
   use: 'An ice spell rains sharp icicles straight down onto a target area: place it at the centre of the ground zone.',
   find: {
     en: ['icicle rain', 'icicle fall', 'ice shards', 'ice storm', 'blizzard', 'frost spell', 'falling icicles', 'ice barrage'],
