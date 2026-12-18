@@ -170,6 +170,13 @@ export default defineEffect({
       parts: { wisps: { off: true } },
       volume: 0.5,
     },
+    moonlitPulse: {
+      about: 'A silver-blue rim pulses along the lower edge of a midnight shadow at the top of the screen.',
+      colors: ['#425887', '#101833', '#dae5ff'],
+      params: { depth: 0.46, darkness: 0.8, blinkRate: 1, blinkDepth: 0.92, corners: 0.7, softness: 0.56, wisps: 0.24 },
+      speed: 0.85,
+      volume: 0.35,
+    },
     abyss: {
       about: 'An eerie void overhang: deep violet-black corner drapes laced with dense hanging shadow filaments.',
       colors: ['#8a38ff', '#1e063d', '#e88cff'],

@@ -1,15 +1,15 @@
 {
   "id": "screen.film-scratch-lines",
-  "author": "neon",
+  "author": "astra-build-3505",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/screen/film-scratch-lines.ts": "999a023d0057c87e4c36a9882266e0f849d3944f5af9dc304c852e356058c9d6",
+    "effects/screen/film-scratch-lines.ts": "5d500a6a5b97013406f398c3c245fc45c3909d1510e361d709f1a43a4f643e2e",
     "shapes/screen-film-scratch-lines.ts": "f9eeb8234dc1c458e33376d6b97c04d20f05d219b79e9230231aeb95ba333f2f"
   },
-  "sheet": "090bd1b3fa8b76a2b4c06ee823005fb4c3b20cdb1bfe2290161531adefd46b74",
-  "at": "2026-12-14T23:44:16.752Z",
+  "sheet": "81e86a9aeed89c162bf3e15e9f81c902abd14e89daa9ff12692776281defe858",
+  "at": "2026-12-18T05:40:37.145Z",
   "history": []
 }

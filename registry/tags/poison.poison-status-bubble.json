@@ -2,7 +2,7 @@
   "v": 1,
   "id": "poison.poison-status-bubble",
   "src": {
-    "effects/poison/poison-status-bubble.ts": "e1cfbe5d9ede457a5441599fb774a323364a87688f2d2d8c9bfea1d0a30bfdb4"
+    "effects/poison/poison-status-bubble.ts": "19490d68246e6334cd9393d3e9449bc4d8d8f4d21327a91ef35ad8a9c7747555"
   },
   "kind": "bubbles",
   "kind2": "orbit",
@@ -115,6 +115,17 @@
         "c": [
           "sky blue bubbles",
           "dreamy status effect"
+        ]
+      },
+      "dimmingGold": {
+        "e": [
+          "bubbles dimming from gold",
+          "fading golden bubbles",
+          "gold bubbles turning amber"
+        ],
+        "c": [
+          "rising gold bubbles",
+          "bubbles losing their glow"
         ]
       }
     },

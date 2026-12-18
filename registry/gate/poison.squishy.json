@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/poison/squishy.ts": "34ca60fe4bfaca9df81d9bd7c9eb3e704447e9da8339f9afc525c9d82166d7f7",
+    "effects/poison/squishy.ts": "23801d9846ac1027f0e2adeb19c38a41f5e4ebd41c30244a025768a19ed4dfe2",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/poison-jelly.ts": "8ab2e84b4929c5765de0db846946302c30bd823522e3ca363d35269934631487",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "dd695054",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 7,
@@ -39,6 +39,7 @@
       "stiff",
       "lime",
       "mini",
+      "gelatinRim",
       "bare"
     ],
     "variantReach": {
@@ -46,6 +47,7 @@
       "stiff": 1.61,
       "lime": 1.649,
       "mini": 1.046,
+      "gelatinRim": 1.744,
       "bare": 1.526
     },
     "closest": {

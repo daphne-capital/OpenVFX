@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.dark-wave",
   "src": {
-    "effects/shadow/dark-wave.ts": "756cacc89abf8a3cf7f9fdf0760a1b66c2a838b8b7284c4dd5937e71ab53cd51"
+    "effects/shadow/dark-wave.ts": "33cd36e54243645ceb9af2679e7538ca01107359bfb96ef4861450e00c094a66"
   },
   "kind": "shadow",
   "kind2": "vapour",
@@ -123,6 +123,30 @@
         "c": [
           "massive dark smoke surge",
           "wide boss shadow wave"
+        ]
+      },
+      "colorWave": {
+        "e": [
+          "color wave rolling forward",
+          "rolling wave of color",
+          "multicolor wave",
+          "colour wave sweeping forward"
+        ],
+        "c": [
+          "curling pink crest",
+          "turquoise wake"
+        ]
+      },
+      "steelRipple": {
+        "e": [
+          "dark waves across metal",
+          "shadow ripple over steel",
+          "gunmetal wave",
+          "silver edged black wave"
+        ],
+        "c": [
+          "metal surface",
+          "steel floor"
         ]
       }
     },

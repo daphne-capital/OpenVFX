@@ -369,6 +369,8 @@ export default defineEffect({
   id: 'shadow.sleep-paralysis-shadow-veil',
   title: 'Sleep Paralysis Shadow Veil',
   category: 'shadow',
+  kind: 'shadow',
+  objects: [],
   use: 'A quiet, dim shadow veil pools in the narrow gap beside a wardrobe and spreads low along the skirting board while the room stays still. Place at the floor corner where the furniture meets the wall, and stop it when light clears the room.',
   find: {
     en: [
@@ -462,6 +464,16 @@ export default defineEffect({
       colors: ['#ffb066', '#6e4963', '#ffe5a8'],
       params: { gapHeight: 0.9, skirtingSpread: 1.8, veilDensity: 0.8, wisps: 0, motes: 16 },
       parts: { hazeWisps: { off: true } },
+    },
+    moonlitWallMist: {
+      about: 'Silver moonlight rims a soft blue veil of mist that curls along the foot of the wall.',
+      colors: ['#a6c9f5', '#416db0', '#ecf5ff'],
+      speed: 0.68,
+      glow: 0.65,
+      params: {
+        gapHeight: 1.8, skirtingSpread: 1.85, veilDensity: 1.2, edgeSoftness: 1.9,
+        breathDepth: 0.55, wisps: 15, motes: 0,
+      },
     },
     heavyStillness: {
       about: 'Deep, unmoving night stillness: a wide, dense shadow pool spreading far along the skirting board with zero drift.',

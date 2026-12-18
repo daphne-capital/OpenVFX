@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "shadow.deep-blue-spread",
+  "src": {
+    "effects/shadow/deep-blue-spread.ts": "025e7287d862c5c5ff578233c1b53d8907479ec4ff8ab1a96d0d2234c2e9b43e"
+  },
+  "kind": "shadow",
+  "kind2": "creep",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": [
+      "aura",
+      "debuff"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T05:31:58.044Z",
+  "passes": 1,
+  "note": "A pool of shade spreads in fingers and retreats.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

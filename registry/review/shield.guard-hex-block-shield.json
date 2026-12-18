@@ -1,15 +1,15 @@
 {
   "id": "shield.guard-hex-block-shield",
-  "author": "neon",
+  "author": "astra-build-3688",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/shield/guard-hex-block-shield.ts": "1048511dbdca0beaba1964e39a2a923c98cad27476e0993c6bdbdae7f87deffc",
+    "effects/shield/guard-hex-block-shield.ts": "da4c5d45dfa552f2d926c0a83da708393457b5b0ee50c31117bbce8d121aa898",
     "shapes/shield-guard-hex-block-shield.ts": "767eb5eae1920a0d0276e860da513246f42adda92d9e57666f3d67c05b23dc0a"
   },
-  "sheet": "7a760d82e7605664dff8f50dfe78396b872488cdbb7f9d3b8c5532cac8fab649",
-  "at": "2026-12-15T21:04:37.459Z",
+  "sheet": "8f6d685e8c5327429842f0608839fca2b8fdd83e77910de938c2d437ae83b646",
+  "at": "2026-12-18T06:58:46.473Z",
   "history": []
 }

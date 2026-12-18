@@ -123,6 +123,16 @@ export default defineEffect({
       about: 'Only the plates unfolding: no shock ring, sparks or glints, for a quiet equipment screen.',
       parts: { shock: { off: true }, sparks: { off: true }, glints: { off: true } }, volume: 0.5, shake: 0,
     },
+    rimGlint: {
+      about: 'A bright reflection travels along the upper rim of an oval steel plate.',
+      colors: ['#43576c', '#141e2a', '#9eb4c9'],
+      params: { knuckles: 3, opening: 50, plate: 0.3, palm: 0.8, seam: 0.55, stagger: 0, curl: 1, shine: 0.5, glints: 6 },
+      parts: {
+        plates: { stretch: [1.55, 0.38] }, shock: { off: true }, sparks: { off: true },
+        glints: { size: 3.2, stretch: [1.45, 0.5], offset: [0, -0.34], colors: ['#ffffff', '#e4f6ff', '#c6dfff'] },
+      },
+      shake: 0, volume: 0, speed: 1.25,
+    },
     edgeSparks: {
       about: 'Tiny warm sparks fly off the curved edge of a fan of steel plates.',
       colors: ['#a2b7c8', '#394961', '#ecfaff'],

@@ -1,0 +1,14 @@
+{
+  "id": "projectile.ember-arrow",
+  "author": "astra-build-3585",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/projectile/ember-arrow.ts": "4d58cdb317895983438f4902db3aa2ac2b7da8624e265da75204414cec52bdac"
+  },
+  "sheet": "3be40475a84dc8a836aa05dc6802b8d08f24553bf1eeb9ad1cc2d6a770afe2a1",
+  "at": "2026-12-18T06:13:21.511Z",
+  "history": []
+}

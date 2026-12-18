@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.forests",
   "src": {
-    "effects/nature/forests.ts": "c6a360699bb58b8275fe826d13c8fa5f3a78ebcadd033503517c7a7ecb8b3020"
+    "effects/nature/forests.ts": "6a23a1495db9d2f3b0b21db533c237dc7850eec8c04b50441bf9966b3d0c3642"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -185,6 +185,29 @@
         "c": [
           "doorway shade",
           "swaying foliage"
+        ]
+      },
+      "fenceSunlight": {
+        "e": [
+          "gold sunlight stripes on fence",
+          "sunlit fence boards",
+          "slanted golden light bands"
+        ],
+        "c": [
+          "sunlight across wooden slats",
+          "striped afternoon sunlight"
+        ]
+      },
+      "moonlitMoss": {
+        "e": [
+          "pale moonlight spot on moss",
+          "moonlit moss",
+          "dappled moonlight patch",
+          "moonlight on forest floor"
+        ],
+        "c": [
+          "woodland at night",
+          "mossy ground"
         ]
       }
     },

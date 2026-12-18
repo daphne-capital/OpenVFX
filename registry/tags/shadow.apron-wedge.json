@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "shadow.apron-wedge",
+  "src": {
+    "effects/shadow/apron-wedge.ts": "98a51f49d0f4e7b1f4f357c8b9c829b5d0de7a3d626a77afd60372d7cedd600b"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "apron",
+    "lines"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": [
+      "vehicle"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T05:31:57.742Z",
+  "passes": 1,
+  "note": "Split: pavement and painted lines are scenery; widening soft shadow remains.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

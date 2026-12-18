@@ -1,0 +1,15 @@
+{
+  "id": "light.floating-ice-refraction",
+  "author": "astra-build-3464",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/floating-ice-refraction.ts": "69431c283d330e806a95dc0a121b43b52acc050ed066b3bf5748f804d7b4b287",
+    "shapes/floe-prism.ts": "cda076ee5acec9c557f002e26f74fd729c6fe4b0decd69b51cbe11d7c743950e"
+  },
+  "sheet": "0aa5408e5b2c6a07eeae215d7b5135f274478a218349c0f2bdda5d17c127535e",
+  "at": "2026-12-18T05:28:53.632Z",
+  "history": []
+}

@@ -1,15 +1,15 @@
 {
   "id": "shadow.growing-paper-pile",
-  "author": "build-d-528",
+  "author": "astra-build-3617",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/shadow/growing-paper-pile.ts": "907a9f8225eb04c3c3bc120018571db37d832daa66378df2967cbf0d894da57f",
+    "effects/shadow/growing-paper-pile.ts": "11122504f95d060ed684c24267753eb551b4e26c53fa202c1abfb2a91d99079b",
     "shapes/shadow-growing-paper-pile.ts": "38e88ba3a017c1ffdccb0e130363f661388f677eb7fa346ced2b1d53e97a5500"
   },
-  "sheet": "041eaa717ad6aa2b8ad89d18ab69e5c5717731d03776a605913e1656b3825857",
-  "at": "2026-12-17T09:39:31.039Z",
+  "sheet": "66cbeb90340fbe871a1afa55291bbfd323bd04de52373589303aa488c75e3d80",
+  "at": "2026-12-18T06:23:26.969Z",
   "history": []
 }

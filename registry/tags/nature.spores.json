@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.spores",
   "src": {
-    "effects/nature/spores.ts": "581875b7927609a381c50c7090e345f0fc5b072150b742a788fd5cc60ef875a4"
+    "effects/nature/spores.ts": "924ee8b94d1d24f2c9cdc802355f600765d38136d6a6a8f0e8c50d54f624c84d"
   },
   "kind": "motes",
   "kind2": "vapour",
@@ -139,6 +139,17 @@
         "c": [
           "blue sparks",
           "sparkling burst"
+        ]
+      },
+      "footstepPuff": {
+        "e": [
+          "footstep puff of glowing spores",
+          "bioluminescent spores underfoot",
+          "kick up luminous spores"
+        ],
+        "c": [
+          "glowing forest footsteps",
+          "mushroom dust underfoot"
         ]
       }
     },

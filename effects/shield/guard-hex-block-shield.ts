@@ -215,6 +215,7 @@ export default defineEffect({
   id: 'shield.guard-hex-block-shield',
   title: 'Guard Hex Block Shield',
   category: 'shield',
+  objects: ['guardCross'],
   use: 'Two crossed forearms meet a strike and snap open a hexagonal light lattice that fans out, throws sparks, and drops into a warm lingering rim; place at the block or parry contact point.',
   find: {
     en: ['guard block', 'hex shield', 'parry', 'forearm block', 'honeycomb barrier', 'deflect', 'fighting guard', 'block spark'],
@@ -303,6 +304,12 @@ export default defineEffect({
       colors: ['#56e89a', '#1b6b4c', '#ffe066', '#f2fff8'],
       params: { hexCells: 2.3, flareSize: 1.3, rimHold: 0.54, sparkCount: 14 },
       parts: { hexChips: { off: true } },
+    },
+    raisedGuardFlash: {
+      about: 'A bright yellow flash bursts where two raised forearms cross, leaving a brief gold rim along the guard.',
+      colors: ['#ffed00', '#ffe51a', '#ffbd00', '#ffffba'],
+      params: { crossAngle: 0.49, flareSize: 1.14, rimHold: 0.23, sparkCount: 7, sparkSpeed: 7.2 },
+      parts: { hexLattice: { off: true }, hexChips: { off: true }, deflectRibbons: { off: true } },
     },
     crimsonCounter: {
       about: 'Aggressive scarlet counter-guard: fierce red-orange flare with fast wide ricochet sparks and no crossed brace.',

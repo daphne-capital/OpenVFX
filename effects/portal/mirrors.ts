@@ -155,6 +155,41 @@ export default defineEffect({
         flash: { size: 0.55 },
       },
     },
+    puddleReflection: {
+      about: 'A raindrop breaks a streetlight reflection in a puddle into wavering arcs that settle back together.',
+      colors: ['#78abc6', '#ffc177', '#ffe4a9', '#f2faff'], glow: 0.32, volume: 0.6,
+      params: { dropSize: 0.75, height: 1.45, spray: 4, rings: 4, ringWidth: 0.65, reach: 1.7, settle: 1.35, lampAngle: 105, lamp: 1.35, waver: 1.85 },
+      parts: {
+        bead: { colors: ['#78abc6', '#abd9ed', '#d4edfa', '#f2faff'], stretch: [0.8, 1.45] },
+        lamp: { offset: [-0.03, -0.68], stretch: [0.56, 1.55] },
+        rings: { stretch: [1.12, 0.64] },
+        flash: { size: 0.4, brightness: 0.5 },
+      },
+    },
+    fishNose: {
+      about: 'A fish noses the pond surface, leaving a tiny dimple and widening green ripples.',
+      colors: ['#339887', '#245c55', '#71caba', '#d1f6e9'], glow: 0.22, volume: 0.22,
+      params: { dropSize: 0.6, height: 0.8, spray: 0, rings: 3, ringWidth: 0.88, reach: 1.85, settle: 1.5, lamp: 0.4, waver: 0.35 },
+      parts: {
+        bead: { off: true },
+        reflection: { off: true },
+        lamp: { off: true },
+        flash: { colors: ['#bf8054', '#7a4d38', '#ebae78', '#ffdbad'], blend: 'normal', size: 0.62, stretch: [1.12, 0.82], brightness: 0.95, speed: 0.32 },
+        rings: { stretch: [1.12, 0.68], blend: 'normal' },
+      },
+    },
+    goldenReflection: {
+      about: 'A golden reflection shimmers beneath a portal as bright oval rings open above it.',
+      colors: ['#ffb421', '#da750d', '#ffe06a', '#fff5bc'], glow: 0.98, speed: 0.8,
+      params: { dropSize: 1.15, height: 0.9, rings: 3, ringWidth: 1.4, reach: 1.55, settle: 1.5, lamp: 1.15, lampAngle: 270, waver: 0.55, spray: 14 },
+      parts: {
+        bead: { off: true },
+        reflection: { off: true },
+        lamp: { stretch: [1.75, 0.7], offset: [0, -0.65] },
+        rings: { stretch: [0.6, 0.89], offset: [0, 0.18], colors: ['#ffad09', '#df7605', '#ffcd32', '#fff4a2'] },
+        flash: { stretch: [0.7, 1.4], speed: 0.4, offset: [0, 0.18] },
+      },
+    },
     gravelPuddle: {
       about: 'An overcast raindrop hitting a gravel puddle: muted wet-stone ripples, fine splash droplets and no mirror lamp.',
       colors: ['#95a4ad', '#6b655c', '#d4dce0'], glow: 0.2, volume: 0.7,

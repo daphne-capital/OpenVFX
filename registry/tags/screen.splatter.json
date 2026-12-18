@@ -2,7 +2,7 @@
   "v": 1,
   "id": "screen.splatter",
   "src": {
-    "effects/screen/splatter.ts": "99287e209a1261e82bfb47baab27cc3473f4ee5edda780e239809ec903c29b31"
+    "effects/screen/splatter.ts": "6a9ce9c626058df794fa2d8ffa159d804d080ef80623ba3425af3834c73d5b2c"
   },
   "kind": "drops",
   "kind2": null,
@@ -126,6 +126,17 @@
           "subtle corner splash",
           "non-blocking minor splats",
           "quick edge liquid flecks"
+        ]
+      },
+      "snow": {
+        "e": [
+          "snow splatter on lens",
+          "snowball hits camera",
+          "snow stuck to screen"
+        ],
+        "c": [
+          "snowball fight",
+          "skiing through powder"
         ]
       }
     },

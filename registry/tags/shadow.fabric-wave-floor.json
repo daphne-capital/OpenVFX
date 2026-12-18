@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.fabric-wave-floor",
   "src": {
-    "effects/shadow/fabric-wave-floor.ts": "5b9cdbe32b9c2aef622cc2da58000d1087f2e949b26b2fdf5620bc4c3f6c16c4"
+    "effects/shadow/fabric-wave-floor.ts": "1cedbdf2516193d4a04b3c2cc712352e57aab43613882f302658fcf7aa58b05b"
   },
   "kind": "deform",
   "kind2": null,
@@ -154,6 +154,29 @@
           "bending brushed steel plate",
           "rippling chrome sheet wobble",
           "metallic sheet flexing reflection"
+        ]
+      },
+      "clothDustWave": {
+        "e": [
+          "dust wave lifted by cloth",
+          "canvas shaking off dust",
+          "dust rising from fabric"
+        ],
+        "c": [
+          "shaking out a dusty rug",
+          "dusty blanket ripple"
+        ]
+      },
+      "twistedShadowStripes": {
+        "e": [
+          "twisted fabric shadow stripes",
+          "striped cloth shadows",
+          "wavy shadow bands",
+          "twisting folds of silk"
+        ],
+        "c": [
+          "rippling striped fabric",
+          "silver cloth with dark stripes"
         ]
       }
     },

@@ -228,6 +228,8 @@ export default defineEffect({
   id: 'nature.regen-buff-leaf-spiral',
   title: 'Regen Buff Leaf Spiral',
   category: 'nature',
+  kind: 'vortex',
+  objects: ['sprout'],
   use: 'A character has an active nature regeneration buff: play it over their chest and stop it when the buff expires.',
   find: {
     en: ['regen buff', 'leaf spiral', 'sorrel sprout', 'nature heal', 'regeneration', 'leaf aura', 'healing spiral', 'druid regen'],
@@ -271,6 +273,14 @@ export default defineEffect({
       colors: ['#63e6be', '#12b886', '#c3fae8', '#e6fcf5'],
       params: { radius: 0.8, sproutSize: 0.55, coilTurns: 1.0, ribbonWidth: 0.09, leafCount: 0, motes: 12, glowWarmth: 0.65 },
       speed: 0.8,
+    },
+    shellGuide: {
+      about: 'Two slender pearl and turquoise spirals unfurl over a shell, hold still for tracing and fade when stopped.',
+      colors: ['#fff2ce', '#32afa8', '#e69962', '#fff9e6'],
+      params: { radius: 1.4, coilTurns: 1.65, ribbonWidth: 0.1, sproutSize: 0.38, spin: 0, leafCount: 0, motes: 0 },
+      parts: { sprout: { off: true }, pulse: { off: true }, light: { off: true } },
+      speed: 0.65,
+      glow: 0.35,
     },
     briarVortex: {
       about: 'A vigorous woodland tempest: large tightly coiled emerald-teal vortex with rapid spin and dense leaves.',

@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "shadow.skirt-snap",
+  "src": {
+    "effects/shadow/skirt-snap.ts": "e5d7e6cf7bd1d5365475363fea23cb6dbd72adadf4fc888a8b114cbeb240130a"
+  },
+  "kind": "shadow",
+  "kind2": "strips",
+  "objects": [
+    "skirt",
+    "hem"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": [
+      "impact",
+      "wind"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T06:28:13.443Z",
+  "passes": 1,
+  "note": "Split: skirt and trim are clothing; offset snapping shadow remains.",
+  "flags": []
+}

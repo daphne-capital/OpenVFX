@@ -1,0 +1,15 @@
+{
+  "id": "water.rainbow-soap-bubble-dome",
+  "author": "astra-build-3544",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/rainbow-soap-bubble-dome.ts": "8c3e129e9f334d4513eebb1a8703dac42385717d98515c270230ebda0f35f22d",
+    "shapes/rainbow-soap-bubble-dome.ts": "7fce80087bde5bf853be4ed13bc4fbf1038a06b6688801c783186246224cd299"
+  },
+  "sheet": "3f399b1ad7e5d35c2d32ba42b017bbb96c668ef69624a2415efaefde5b3861b4",
+  "at": "2026-12-18T06:01:55.888Z",
+  "history": []
+}

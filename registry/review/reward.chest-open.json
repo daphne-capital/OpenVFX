@@ -1,6 +1,6 @@
 {
   "id": "reward.chest-open",
-  "author": "fix-55",
+  "author": "astra-build-3473",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
@@ -12,6 +12,6 @@
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "8609498e3673c727dcc5fc39cd993b3d625719702e054f5725444e9bb3581d9d",
-  "at": "2026-12-16T16:25:28.784Z",
+  "at": "2026-12-18T05:23:54.134Z",
   "history": []
 }

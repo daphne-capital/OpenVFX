@@ -1,15 +1,15 @@
 {
   "id": "screen.top-edge-vignette",
-  "author": "build2-34",
+  "author": "astra-build-3575",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/screen/top-edge-vignette.ts": "86b5e7c6daad4b3dca91990dc2cc974e198fb02ecebca4d249899966e657381d",
+    "effects/screen/top-edge-vignette.ts": "462d3c640f3f40bc6f7d850344edbc4d80088e50b540db838574ba7c67dc1f93",
     "shapes/top-edge-vignette.ts": "14f243340d872a1ca12736f4f0b98d59a50ab7d8da52751749b6a9f47956c015"
   },
-  "sheet": "36b59eee2463d121590072e07ff60a453075e66ee6c37fe7b271e48467d51bda",
-  "at": "2026-12-16T23:03:43.978Z",
+  "sheet": "19a468c531f64fa8769cabb972ab3f1a479f34bd631700760b3c02bafe75cd62",
+  "at": "2026-12-18T06:02:04.719Z",
   "history": []
 }

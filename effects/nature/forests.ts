@@ -114,6 +114,12 @@ export default defineEffect({
     leaves: { default: 0.7, min: 0, max: 2.5, about: 'Leaves turning down through the light per second; 0 for none.' },
   },
   variants: {
+    fenceSunlight: {
+      about: 'Slanting bands of golden sunlight fall across the boards when placed over a fence.',
+      colors: ['#ffca47', '#efa829', '#ffefac', '#ffc455'], glow: 0.32, speed: 0.65,
+      params: { area: 10, spacing: 1.32, size: 0.8, slide: 0.055, sway: 1, flutter: 0.045, gap: 3, trunk: 0.23, pinch: 0.14, shade: 0.6, leaves: 0, motes: 0 },
+      parts: { pool: { off: true }, flecks: { stretch: [0.4, 1.53], rotation: -0.82 }, trunks: { stretch: [0.61, 1.22] } },
+    },
     sunlitPlanks: {
       about: 'Patches of golden sunlight wobble across the floorboards when placed on a wooden floor.',
       colors: ['#ffe19a', '#d2904c', '#fff8d8', '#ffca76'], glow: 0.18,
@@ -159,6 +165,15 @@ export default defineEffect({
     still: {
       about: 'Windless noon: steady coins that barely move and no falling leaves.',
       params: { slide: 0.05, sway: 1, flutter: 0, leaves: 0, motes: 3 }, speed: 0.6,
+    },
+    moonlitMoss: {
+      about: 'A small pool of pale moonlight shimmers gently when placed on moss.',
+      colors: ['#cee4ff', '#659972', '#ecfcff', '#a0caba'], speed: 0.55, glow: 0.35, intensity: 0.85,
+      params: { area: 14, spacing: 1.2, size: 0.59, slide: 0.16, sway: 1, flutter: 0.12, gap: 9, trunk: 0.12, pinch: 0.6, leaves: 0, motes: 0 },
+      parts: {
+        trunks: { off: true }, pool: { stretch: [0.54, 0.68], rotation: -0.28 },
+        flecks: { stretch: [0.36, 0.46], rotation: -0.28, colors: ['#467779', '#214936', '#7297ad', '#3b614a'] },
+      },
     },
     moonlit: {
       about: 'Cold moonlight through the leaves: pale blue flecks that drift slowly.',

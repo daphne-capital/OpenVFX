@@ -1,0 +1,15 @@
+{
+  "id": "earth.gleaming-pebbles",
+  "author": "astra-build-3560",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/earth/gleaming-pebbles.ts": "d43e8852d4a141702e3b7a5bb1e90172a5001d15d37524d7389682531bbc007d",
+    "shapes/gleaming-pebbles.ts": "acdccdb5b5d9d25be188739f62ac11dd6d1b964edd75f52eb4d79dc7c857503d"
+  },
+  "sheet": "097f7e81c1f4447458ae39a138e5149ef380854ffea130f6ce441cfcab0409e0",
+  "at": "2026-12-18T06:14:46.408Z",
+  "history": []
+}

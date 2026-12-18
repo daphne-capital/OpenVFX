@@ -137,6 +137,16 @@ export default defineEffect({
     dust: { default: 6, min: 0, max: 16, about: 'Specks of dust drifting in the light each second; 0 for none.' },
   },
   variants: {
+    amberHall: {
+      about: 'Five amber hallway lamps dim one by one from left to right.',
+      colors: { gold: '#ed7905', core: '#ffdc85' },
+      params: { lights: 5, door: 1.1, dim: 3, length: 2, sheen: 0, dust: 0 },
+      parts: {
+        door: { off: true },
+        strip: { offset: [0.95, 0.81], stretch: [1.05, 1.2] },
+        lamps: { offset: [1.15, -2.96], stretch: [1.25, 1.6], size: 1.2 },
+      },
+    },
     paleMotes: {
       about: 'Pale flecks curl in a thin band of moonlight under the door.',
       colors: { secondary: '#374866', gold: '#afc7e6', core: '#ffffff', accent: '#edf8ff' },

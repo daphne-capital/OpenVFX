@@ -244,6 +244,8 @@ export default defineEffect({
   id: 'shadow.dark-wave',
   title: 'Dark wave',
   category: 'shadow',
+  kind: 'shadow',
+  objects: [],
   use: 'A low wave of dark smoke and shadow rolls forward along +x across the ground, curling with bad-role wisps and motes while darkening the floor behind it until it lightens again; play it at the caster facing the wave direction.',
   find: {
     en: ['dark wave', 'shadow wave', 'darkness wave', 'rolling shadow', 'curse wave', 'corrupt ground', 'dark surge', 'shadow spell'],
@@ -287,6 +289,30 @@ export default defineEffect({
     narrow: {
       about: 'A focused shadow corridor: narrow dark lane reaching far forward along the ground.',
       params: { width: 1.3, travel: 6.5, height: 1.0, curl: 0.7 },
+    },
+    colorWave: {
+      about: 'A bright wave of color rolls forward with a curling pink lip and a turquoise wake.',
+      colors: ['#ff468e', '#12e4ed', '#ffce39'],
+      params: { width: 2.3, height: 1.7, travel: 4.55, rollTime: 1.1, curl: 1.18, smoke: 0, motes: 8 },
+      parts: {
+        surge: { off: true },
+        wake: { brightness: 1.6 },
+        crest: { colors: ['#675aff', '#15ecff', '#fff455'] },
+        wisps: { colors: ['#ff4085', '#ff62c5', '#ffd54a'], size: 1.85 },
+      },
+    },
+    steelRipple: {
+      about: 'A low black wave sweeps across a gunmetal surface with silver glints along its edge.',
+      colors: ['#73889d', '#0c131c', '#dcebf6'],
+      glow: 0.12,
+      params: { width: 2.1, height: 0.95, travel: 4.8, rollTime: 1.1, curl: 0.82, smoke: 0, motes: 0 },
+      parts: {
+        surge: { off: true },
+        light: { off: true },
+        wake: { colors: ['#acbcc8', '#99a6b3', '#f5fbff'], brightness: 1.45 },
+        crest: { colors: ['#283745', '#05090e', '#bbc5cf'], size: 1.32 },
+        wisps: { colors: ['#ecf7ff', '#78828c', '#dbe3ea'], size: 0.86 },
+      },
     },
     colossal: {
       about: 'A towering wall of darkness: wide rolling shadow front, high crest and dense smoke and motes.',

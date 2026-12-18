@@ -222,6 +222,8 @@ export default defineEffect({
   id: 'nature.willow-withy-figure-bend',
   title: 'Willow Withy Figure Bend',
   category: 'nature',
+  kind: 'growth',
+  objects: ['coppiceStool'],
   source: 'willow-withy-figure-bend/osier-stool-shoot-rise',
   use: 'Play on mossy ground, a druid summon point or a waking thicket: fresh willow withy shoots rise from a cut coppice stool, arch into supple curves and unfurl narrow leaves.',
   find: {
@@ -301,6 +303,23 @@ export default defineEffect({
       colors: ['#7ce0ff', '#5d738a', '#d4f7ff'],
       speed: 1.25,
       params: { riseSpeed: 1.55, bendCurve: 0.2, leafBurst: 6, sapBeads: 26, shootCount: 6 },
+    },
+    vineBrush: {
+      about: 'Green tendrils arch through a spray of fluttering lime leaves.',
+      colors: ['#439844', '#206141', '#c0e865'],
+      speed: 0.78,
+      glow: 0.15,
+      params: {
+        shootCount: 3, stoolWidth: 0.6, shootHeight: 1.4, bendCurve: 0.4,
+        riseSpeed: 1.12, leafBurst: 19, sapBeads: 0, ribbonWidth: 0.075,
+      },
+      parts: {
+        rootWake: { off: true },
+        coppiceStool: { off: true },
+        withyShoots: { rotation: -0.7 },
+        sapRibbons: { rotation: -0.7, colors: ['#328749', '#9bd93d'] },
+        leafBurst: { size: 2.05, speed: 0.78, offset: [0.34, 0], colors: ['#89d446', '#60b840', '#d3ef74'] },
+      },
     },
     bareWithies: {
       about: 'Minimal weaver bundle: compact cut stool with three clean bare green wands climbing tightly and no loose leaves or sap.',

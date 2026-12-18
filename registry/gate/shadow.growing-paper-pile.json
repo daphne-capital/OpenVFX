@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/shadow/growing-paper-pile.ts": "907a9f8225eb04c3c3bc120018571db37d832daa66378df2967cbf0d894da57f",
+    "effects/shadow/growing-paper-pile.ts": "11122504f95d060ed684c24267753eb551b4e26c53fa202c1abfb2a91d99079b",
     "shapes/shadow-growing-paper-pile.ts": "38e88ba3a017c1ffdccb0e130363f661388f677eb7fa346ced2b1d53e97a5500"
   },
-  "core": "6c72e12c",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 16,
@@ -34,6 +34,7 @@
       "paperPile"
     ],
     "variants": [
+      "fallingObject",
       "overtime",
       "tidy",
       "urgent",
@@ -41,6 +42,7 @@
       "looming"
     ],
     "variantReach": {
+      "fallingObject": 2.354,
       "overtime": 3.515,
       "tidy": 1.855,
       "urgent": 2.611,

@@ -150,6 +150,8 @@ export default defineEffect({
   id: 'screen.defeat-screen-fade-out',
   title: 'Defeat Screen Fade Out',
   category: 'screen',
+  kind: 'wash',
+  objects: [],
   use: 'A gentle full-screen fade for a failed attempt or defeat: colour soaks inward from the edges like a wet print while a faint warm tint lingers in the centre. Play it centred on the screen or character.',
   find: {
     en: [
@@ -199,6 +201,14 @@ export default defineEffect({
       about: 'A sumi-ink wash soaking across damp paper: heavy organic bleed, deep violet-charcoal edges and no drifting motes.',
       colors: ['#4b445e', '#171421', '#b8a9d9', '#eee8ff'],
       params: { soakBleed: 2.1, washDepth: 0.95, tideWidth: 1.6, residualTint: 0.85, motes: 0 },
+    },
+    warmBoardGlow: {
+      about: 'A soft pool of golden light spreads over the game board and gently fades away.',
+      colors: ['#f99a48', '#ffc472', '#ffca66', '#fff4cc'],
+      speed: 0.65,
+      intensity: 0.72,
+      params: { drainSpeed: 2, residualTint: 2, motes: 0 },
+      parts: { wash: { off: true }, tide: { off: true } },
     },
   },
   build(fx) {

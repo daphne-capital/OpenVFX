@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.nightmare-corridor-stretch",
   "src": {
-    "effects/shadow/nightmare-corridor-stretch.ts": "85d9251bb94ceb16fe13bd742d2e0f8b0463ff66d34133234cec7036561ff991"
+    "effects/shadow/nightmare-corridor-stretch.ts": "7492541fced229e80f24228aa0728a1f7d7160f42a2805c47e87e15ec9c92b94"
   },
   "kind": "other",
   "kind2": null,
@@ -131,6 +131,17 @@
         "c": [
           "short gentle hallway illusion",
           "tight portal corridor"
+        ]
+      },
+      "stripedShadows": {
+        "e": [
+          "long striped shadows stretching",
+          "lengthening bands of shadow",
+          "striped shadows down hallway"
+        ],
+        "c": [
+          "sunlit corridor",
+          "barred window shadows"
         ]
       }
     },

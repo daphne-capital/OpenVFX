@@ -2,7 +2,7 @@
   "v": 1,
   "id": "reward.bouncing-coin-sparks",
   "src": {
-    "effects/reward/bouncing-coin-sparks.ts": "26add2a34d21b7c0d0aee0b894d2e045793e5e989b4ee86ee31375e06704e56c"
+    "effects/reward/bouncing-coin-sparks.ts": "f5e7191c4fa63dd187eb7986ea25b1b5545425a403506478b355e16e560defd4"
   },
   "kind": "debris",
   "kind2": "spray",
@@ -131,6 +131,51 @@
           "floating arcane coins",
           "mystic glowing tokens",
           "magical loot bounce"
+        ]
+      },
+      "candyScatter": {
+        "e": [
+          "bouncing candy scatter on floor",
+          "candy buttons bouncing apart",
+          "spilled sweets",
+          "colorful candy drops"
+        ],
+        "c": [
+          "sweets tumbling across ground",
+          "scattered sugar drops"
+        ]
+      },
+      "neonFloorRipple": {
+        "e": [
+          "rippling neon floor sparks",
+          "neon ground ripple",
+          "cyan sparks skipping across floor"
+        ],
+        "c": [
+          "electric floor pulse",
+          "glowing ground sparks"
+        ]
+      },
+      "garageFloorSparks": {
+        "e": [
+          "sparks spraying across garage floor",
+          "metal sparks skipping across concrete",
+          "low grinding spark spray"
+        ],
+        "c": [
+          "workshop grinding sparks",
+          "metal scraping on pavement"
+        ]
+      },
+      "whiteGroundSparks": {
+        "e": [
+          "sharp white sparks on ground",
+          "white floor sparks",
+          "sparks skipping across ground"
+        ],
+        "c": [
+          "metal scraping pavement",
+          "ground impact sparks"
         ]
       }
     },

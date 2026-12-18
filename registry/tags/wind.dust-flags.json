@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "wind.dust-flags",
+  "src": {
+    "effects/wind/dust-flags.ts": "7311516536e2baf3365e68cffb507560f58554f163d0993c84f8f538eceaaa1d"
+  },
+  "kind": "vapour",
+  "kind2": "strips",
+  "objects": [
+    "flags"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind",
+      "weather",
+      "earth"
+    ],
+    "c": [
+      "smoke"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T06:28:14.248Z",
+  "passes": 1,
+  "note": "Dust billows and airborne grit still sweep across the ground.",
+  "flags": []
+}

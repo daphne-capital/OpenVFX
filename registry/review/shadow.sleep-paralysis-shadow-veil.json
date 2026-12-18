@@ -1,15 +1,15 @@
 {
   "id": "shadow.sleep-paralysis-shadow-veil",
-  "author": "neon",
+  "author": "astra-build-3636",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/shadow/sleep-paralysis-shadow-veil.ts": "72c77a2071426111db06a32a1e7270ccc39b402be5b72d44c9fcd454275e3fb3",
+    "effects/shadow/sleep-paralysis-shadow-veil.ts": "e977cd4f7fcb1f91a91fadc9e90584f06ed91528b94bc72230d0a19aee1f505d",
     "shapes/shadow-sleep-paralysis-shadow-veil.ts": "1231bba45ab3de755d1fc1db6c6df3b53f9796749bb8101279f58516a36a44ad"
   },
-  "sheet": "5b86a614f601d0fcd8d9586f084a35754923c206397930cdb0d10a5d600d9eed",
-  "at": "2026-12-14T23:32:05.156Z",
+  "sheet": "eb84162bbe3c5fa18644c80a4b5787e12a4214816e363ed009329185b46469ea",
+  "at": "2026-12-18T06:29:42.232Z",
   "history": []
 }

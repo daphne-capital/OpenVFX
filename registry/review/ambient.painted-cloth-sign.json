@@ -1,0 +1,15 @@
+{
+  "id": "ambient.painted-cloth-sign",
+  "author": "astra-build-3444",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/painted-cloth-sign.ts": "e81bb78d1d5cb89cc014246361d2c8aa7d57823d0acff895a54113e76f85140d",
+    "shapes/painted-cloth-sign.ts": "e2ca82faed84ab599732cb913e192d548e954fff161bf4ac757e65ac75bf26f2"
+  },
+  "sheet": "0477df853d067a83984f2386f25addd773c01409817ba86bb7015df5eeb1be48",
+  "at": "2026-12-18T05:23:54.992Z",
+  "history": []
+}

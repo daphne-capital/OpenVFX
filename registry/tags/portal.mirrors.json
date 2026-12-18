@@ -2,7 +2,7 @@
   "v": 1,
   "id": "portal.mirrors",
   "src": {
-    "effects/portal/mirrors.ts": "1d0b0c479153533699c9da120e36f038bbfb79393c086473654b4dbec984eba1"
+    "effects/portal/mirrors.ts": "566442f500389128239bbf6e67881d8b2547f3145eb74f8cce5f923257b17e9f"
   },
   "kind": "rings",
   "kind2": "reflect",
@@ -170,6 +170,41 @@
         "c": [
           "dark bead silver rings",
           "obsidian splash"
+        ]
+      },
+      "puddleReflection": {
+        "e": [
+          "raindrop breaking puddle reflection",
+          "rain rippling reflected streetlight",
+          "water drop distorts reflection"
+        ],
+        "c": [
+          "wet pavement",
+          "streetlight in rain"
+        ]
+      },
+      "fishNose": {
+        "e": [
+          "fish nose ripple on pond",
+          "fish surfacing ripples",
+          "pond surface dimple",
+          "fish sipping pond ripples"
+        ],
+        "c": [
+          "koi sipping water",
+          "fish feeding at surface"
+        ]
+      },
+      "goldenReflection": {
+        "e": [
+          "golden portal reflection materializes",
+          "golden gateway opens",
+          "portal above reflected light",
+          "glowing gold oval portal"
+        ],
+        "c": [
+          "golden reflection",
+          "oval rings"
         ]
       }
     },

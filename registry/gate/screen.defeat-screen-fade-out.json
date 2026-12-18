@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/screen/defeat-screen-fade-out.ts": "14effff616d5a95afa276fc2b49d60eb081365986fc01c7f168877322d6e4fb5",
+    "effects/screen/defeat-screen-fade-out.ts": "8ae23cb84b66cc56512eadaff10f925ece43d4ae0afe8e3c85282bae0d91d84f",
     "shapes/screen-defeat-screen-fade-out.ts": "17aec066206c4c69b0b4cdd7d11a598faaad4294cfc709c4a0c4da1129c5ffdb"
   },
-  "core": "dd695054",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 15,
@@ -35,14 +35,16 @@
       "coldSlate",
       "crimsonHush",
       "quickEbb",
-      "inkWash"
+      "inkWash",
+      "warmBoardGlow"
     ],
     "variantReach": {
       "sepiaPrint": 2.892,
       "coldSlate": 3,
       "crimsonHush": 2.892,
       "quickEbb": 2.74,
-      "inkWash": 0
+      "inkWash": 0,
+      "warmBoardGlow": 0
     },
     "closest": {
       "id": "transition.fade",

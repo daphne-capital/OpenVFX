@@ -1,0 +1,14 @@
+{
+  "id": "smoke.frozen-glass-ribbons",
+  "author": "astra-build-3529",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/smoke/frozen-glass-ribbons.ts": "f870d9368a6c3d50046bfd8704717455353586c415f28374ba097c3ed7f30be4"
+  },
+  "sheet": "27c98a6283136f15a301b861c12a4485cfcf08216ca18272b3a41cbe261016a8",
+  "at": "2026-12-18T05:54:24.377Z",
+  "history": []
+}

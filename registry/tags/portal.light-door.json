@@ -2,7 +2,7 @@
   "v": 1,
   "id": "portal.light-door",
   "src": {
-    "effects/portal/light-door.ts": "d82d97e141d88cd589bb579bc5d0aae6fd375828f07940c0e78b22e0eb5800a0"
+    "effects/portal/light-door.ts": "fd6ec6a5fbb6cb3e46497be44b8cc84d9805a907ea554fbb494f69f1c91078bd"
   },
   "kind": "glow",
   "kind2": null,
@@ -127,6 +127,17 @@
           "stark abstract doorway",
           "flat glowing portal frame",
           "simple no spill door"
+        ]
+      },
+      "speedBand": {
+        "e": [
+          "opening gate speed light band",
+          "dash gate light stripe",
+          "starting gate runway glow"
+        ],
+        "c": [
+          "speed boost launch lane",
+          "race start portal"
         ]
       }
     },

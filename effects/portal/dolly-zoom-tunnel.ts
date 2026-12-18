@@ -244,6 +244,7 @@ export default defineEffect({
   id: 'portal.dolly-zoom-tunnel',
   title: 'Dolly Zoom Tunnel',
   category: 'portal',
+  objects: ['recedingArches', 'nearArch'],
   use: 'A dramatic perspective pull along a marble colonnade archway: the nearest arch stays anchored while deeper arches crowd together into a thin bright vanishing line and snap shut like a shutter.',
   find: {
     en: ['dolly zoom', 'vertigo zoom', 'colonnade tunnel', 'marble archway', 'perspective pull', 'receding arches', 'portal shutter', 'corridor zoom'],
@@ -326,10 +327,31 @@ export default defineEffect({
       params: { columnSpacing: 0.58, archWidth: 1.65, vanishGlow: 0.45, motes: 0 },
       parts: { tunnelMotes: { off: true } },
     },
+    infinityMirror: {
+      about: 'A silver arch repeats into the distance like successively dimmer reflections in an infinity mirror.',
+      colors: ['#e3ffff', '#99ede9', '#042334'],
+      speed: 0.58,
+      glow: 0.32,
+      params: { tunnelSize: 2.15, columnSpacing: 0.98, lensTightness: 0.42, glideSpeed: 0.68, archWidth: 1.32, vanishGlow: 0.3, motes: 0 },
+      parts: {
+        recedingArches: { colors: ['#93e8ed', '#0b3a48'] },
+        depthLines: { off: true },
+        shutterSlit: { off: true },
+      },
+    },
     solarShutter: {
       about: 'A grand amber-gold temple corridor converging into a blazing solar slit with bold converging rays.',
       colors: ['#ffae38', '#9c361c', '#fff3a8'],
       params: { tunnelSize: 1.95, lensTightness: 1.45, vanishGlow: 1.7, depthLines: 1.5 },
+    },
+    whiteRimSolarShutter: {
+      about: 'A white rim frames a sunlit orange portal that snaps shut into a golden slit.',
+      colors: ['#ffae23', '#f65b09', '#ffcc32'],
+      params: { tunnelSize: 2.05, columnSpacing: 0.75, archWidth: 0.78, vanishGlow: 1.25, motes: 24 },
+      parts: {
+        nearArch: { colors: ['#ffffff', '#fff6df'] },
+        depthLines: { off: true },
+      },
     },
   },
   build(fx) {

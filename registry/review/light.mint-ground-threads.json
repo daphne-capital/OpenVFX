@@ -1,0 +1,14 @@
+{
+  "id": "light.mint-ground-threads",
+  "author": "astra-build-3628",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/mint-ground-threads.ts": "aace80db86d4119f21acf983b0a19820c7b67c2ed2ea80798032f9234768e32f"
+  },
+  "sheet": "43fc85c1ceffbca400456e3642c87892831a100bd74814f8cba551c3e48438cb",
+  "at": "2026-12-18T06:34:58.226Z",
+  "history": []
+}

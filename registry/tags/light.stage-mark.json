@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.stage-mark",
+  "search": {
+    "variants": {
+      "shadow": {
+        "e": [
+          "dark x shadow on floor",
+          "cross shaped floor shadow"
+        ],
+        "c": [
+          "shadow under crossed beams"
+        ]
+      }
+    }
+  }
+}

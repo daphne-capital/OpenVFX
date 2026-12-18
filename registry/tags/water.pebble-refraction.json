@@ -1,0 +1,41 @@
+{
+  "v": 1,
+  "id": "water.pebble-refraction",
+  "src": {
+    "effects/water/pebble-refraction.ts": "b59b0b5065028c3a70d0ff6fbdb156651f54870b58d684ce0d1f89a60bad3fdc"
+  },
+  "kind": "rings",
+  "kind2": "shimmer",
+  "objects": [
+    "pebbles",
+    "weight"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "impact"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T06:28:13.896Z",
+  "passes": 1,
+  "note": "Split: stones are scenery; splash rings, fans and droplets remain.",
+  "flags": [],
+  "search": {
+    "variants": {
+      "heavyCrate": {
+        "e": [
+          "heavy crate water ring splash",
+          "cargo box plunging into water"
+        ],
+        "c": [
+          "wooden crate splash ripples"
+        ]
+      }
+    }
+  }
+}

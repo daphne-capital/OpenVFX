@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "earth.gravel-wall-collapse",
+  "src": {
+    "effects/earth/gravel-wall-collapse.ts": "6ea3832cded6e01925b24af95097269b5ba052678062fe83052f3495360bfb63"
+  },
+  "kind": "debris",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth",
+      "destruction"
+    ],
+    "c": [
+      "smoke"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T05:31:57.599Z",
+  "passes": 1,
+  "note": "Falling gravel scatters and kicks up rolling dust clouds.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

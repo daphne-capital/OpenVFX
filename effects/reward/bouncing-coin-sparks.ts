@@ -857,6 +857,38 @@ export default defineEffect({
       gravity: 0.65,
       pitch: 0.92,
     },
+    neonFloorRipple: {
+      about: 'A neon ring expands across the floor as cyan sparks skip outward and fade to magenta.',
+      colors: ['#17efff', '#5951ff', '#ff29d6'],
+      params: { coins: 17, coinSize: 0.11, dropHeight: 2.1, spread: 2.65, bounce: 0.45, sparksPerBounce: 8, sparkHeat: 0.8, embers: 14 },
+      parts: {
+        coins: { size: 0.52, colors: ['#19dbff', '#725bff', '#ff29d6'] },
+        embers: { size: 0.72 }, strikeBurst: { size: 2.1 }, impactFlashes: { size: 2 },
+        sparks: { size: 1.3, colors: ['#49ffff', '#438cff', '#ff29d6'] },
+      },
+      gravity: 1.35, speed: 0.85, glow: 1.15, shake: 0, volume: 0,
+    },
+    garageFloorSparks: {
+      about: 'Hot metal sparks spray across the garage floor, skipping low and cooling to red.',
+      colors: ['#ffac34', '#ff7215', '#ffce58'], gravity: 1.5, shake: 0, volume: 0,
+      params: { coins: 19, coinSize: 0.11, dropHeight: 2.3, spread: 2.65, bounce: 0.58, sparksPerBounce: 10, sparkHeat: 1.06, embers: 0 },
+      parts: { coins: { size: 0.32 }, strikeBurst: { off: true }, impactFlashes: { size: 0.55 }, sparks: { size: 0.86, colors: ['#ffe79a', '#ff921d', '#f5430b'] } },
+    },
+    whiteGroundSparks: {
+      about: 'Sharp white sparks fan out in low bursts and skip across the ground.',
+      colors: ['#ffffff', '#e0e8f2', '#a3b0c2'], gravity: 1.65, glow: 0.45, shake: 0, volume: 0,
+      params: { coins: 17, coinSize: 0.11, dropHeight: 2.3, spread: 2.7, bounce: 0.6, sparksPerBounce: 10, sparkHeat: 1.2, embers: 0 },
+      parts: { coins: { size: 0.32 }, strikeBurst: { off: true }, impactFlashes: { size: 0.52 }, sparks: { size: 1.17, colors: ['#ffffff', '#edf3fb', '#8492a4'] } },
+    },
+    candyScatter: {
+      about: 'A handful of glossy candy buttons bounce apart and skitter across the floor.',
+      colors: ['#ff365f', '#19d6c4', '#ffb92e'],
+      params: { coins: 16, coinSize: 0.25, dropHeight: 1.18, spread: 2.34, bounce: 0.59, embers: 0 },
+      parts: { strikeBurst: { off: true }, sparks: { off: true }, impactFlashes: { off: true } },
+      glow: 0.15,
+      shake: 0,
+      volume: 0,
+    },
   },
   build(fx) {
     make(fx, false);

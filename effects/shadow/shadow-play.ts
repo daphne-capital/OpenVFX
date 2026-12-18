@@ -188,6 +188,8 @@ export default defineEffect({
   id: 'shadow.shadow-play',
   title: 'Shadow play',
   category: 'shadow',
+  kind: 'shadow',
+  objects: ['doorway'],
   use: 'A character steps out of a doorway and their shadow stays behind, stands up, stretches and walks off alone. Play it at the doorway threshold.',
   find: {
     en: ['shadow walks away', 'living shadow', 'shadow stays behind', 'doorway shadow', 'detached shadow', 'shadow figure', 'shadow puppet', 'silhouette walking', 'haunting'],
@@ -226,6 +228,17 @@ export default defineEffect({
       about: 'A pale ghostly shadow that lingers on the floor, stretches slowly and drifts away without dust.',
       params: { delay: 1, stretch: 1.2, walkSpeed: 1, fadeRate: 0.55, dust: 0, glints: 20 },
       colors: ['#b9ffe9', '#5fd9b3', '#f2fff9'],
+    },
+    paperPuppet: {
+      about: 'A dark paper puppet spreads its arms in warm lamplight and marches away with high steps.',
+      colors: { primary: '#efad53', secondary: '#1e1011', accent: '#bb7539', core: '#fff1bc' },
+      glow: 0,
+      params: { delay: 0.55, walkSpeed: 0.85, fadeRate: 2.8, height: 0.75, stretch: 0.4, stride: 1.55, girth: 1.22, doorway: 1.5, dust: 0, glints: 0 },
+      parts: {
+        doorway: { size: 2.8, colors: { secondary: '#ffe3a2' } },
+        shadow: { size: 1.35 },
+        flecks: { off: true },
+      },
     },
     ember: {
       about: 'A shadow lit by a furnace door, trailing glowing flecks as it paces away.',

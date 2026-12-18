@@ -2,7 +2,7 @@
   "v": 1,
   "id": "pickup.xp-orb-collect-stream",
   "src": {
-    "effects/pickup/xp-orb-collect-stream.ts": "b2bc9ca5d8df95dd91def87f5844b6a356575505b28500b3e032d3021a3947d7"
+    "effects/pickup/xp-orb-collect-stream.ts": "a69f00dd13c99afbe414f458db1cd94549e1666af2a86144e3c58a08982fec5a"
   },
   "kind": "spray",
   "kind2": "trail",
@@ -116,6 +116,17 @@
           "long reach ghost orb drain",
           "ethereal slow essence stream",
           "hypnotic cyan pink siphon"
+        ]
+      },
+      "orangePlasma": {
+        "e": [
+          "curving orange plasma stream",
+          "arcing orange energy jet",
+          "plasma ribbon with embers"
+        ],
+        "c": [
+          "curved fire trail",
+          "glowing orange arc"
         ]
       }
     },

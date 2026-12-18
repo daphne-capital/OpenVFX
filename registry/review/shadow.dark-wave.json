@@ -1,17 +1,17 @@
 {
   "id": "shadow.dark-wave",
-  "author": "neon",
+  "author": "astra-build-3661",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/shadow/dark-wave.ts": "756cacc89abf8a3cf7f9fdf0760a1b66c2a838b8b7284c4dd5937e71ab53cd51",
+    "effects/shadow/dark-wave.ts": "33cd36e54243645ceb9af2679e7538ca01107359bfb96ef4861450e00c094a66",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/dark-wave.ts": "812d976ad582dc28c22abedba0acd6391e928c300ee209650ac6f00c38703574",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "sheet": "709f85fce18a481a8b06034e0d8c52a05d81436682c2987c4b571a00012a0234",
-  "at": "2026-12-14T21:15:00.718Z",
+  "sheet": "4e848acb8f3af36abd17e7e9c86cde7c5ea6e1cb021023c18dcb118ad66a06aa",
+  "at": "2026-12-18T06:46:52.551Z",
   "history": []
 }

@@ -1,16 +1,16 @@
 {
   "id": "shadow.nightlife",
-  "author": "sonnet-93",
+  "author": "astra-build-3632",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/shadow/nightlife.ts": "24fa7f7c8e9ce3028cab524d7e2e6db7292a1a39a632c3f6146c515643f6a08f",
+    "effects/shadow/nightlife.ts": "d97d6b2f1bdd179cf4d8256cc2d437060049ddc18559ada4489cd1df54eb7adf",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/shadow-nightlife.ts": "a49f61a0d90b38b5fccc0dac08f4e5538b13b358b728ebfc16f9efc3bee62550"
   },
   "sheet": "1e70feefad7404c5bddae2ea0302fbecbf23c02a5b758d69e896ca2ec14fdea8",
-  "at": "2026-12-15T22:19:01.740Z",
+  "at": "2026-12-18T06:28:20.191Z",
   "history": []
 }

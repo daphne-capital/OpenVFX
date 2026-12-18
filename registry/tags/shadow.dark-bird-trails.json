@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.dark-bird-trails",
   "src": {
-    "effects/shadow/dark-bird-trails.ts": "51c1c822b516ae431d5b5633a9809ffd83cb876bbbf88723cafbf9514e78fab6"
+    "effects/shadow/dark-bird-trails.ts": "a656469df6880dd5b42ad7f1a3e0dd80e631ef4e3f16f158dcca30615d9ba824"
   },
   "kind": "trail",
   "kind2": "flock",
@@ -20,13 +20,11 @@
       "summon"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:look:gpt-6.3-astra",
   "at": "2026-12-17T00:33:16.975Z",
   "passes": 2,
   "note": "dark air trails, vortex lines, wisps and feathers remain",
-  "flags": [
-    "moving-matter:birds"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -130,6 +128,28 @@
         ],
         "l": [
           "haunted spirit migration"
+        ]
+      },
+      "turbineMist": {
+        "e": [
+          "twisting mist turbine wakes",
+          "wind turbine wake vortices",
+          "spiraling fog trails"
+        ],
+        "c": [
+          "turbine wake",
+          "mist vortex"
+        ]
+      },
+      "mistLight": {
+        "e": [
+          "glowing trail through mist",
+          "cyan streaks through fog",
+          "luminous vapor trails"
+        ],
+        "c": [
+          "misty light ribbons",
+          "blue light in haze"
         ]
       }
     },
