@@ -148,6 +148,7 @@ The tests check two things. Every host plus every theme plus any one effect give
 
 ```sh
 node vfx.mjs search <words> [--limit 10] [--json]
+node vfx.mjs find --each "red explosion" "coin pickup" --code
 node vfx.mjs find <words> [--code] [--limit 5] [--json]
 node vfx.mjs info <id> [--json]
 node vfx.mjs add <id>... [--to <dir>] [--host canvas,...] [--theme <theme ids>|all] [--events] [--elements] [--force]

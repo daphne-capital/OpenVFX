@@ -1327,6 +1327,7 @@ export function llmsText(data, index, runtime, { js = false, words = 'coin picku
   L.push(`node vfx.mjs find "${words}" --code`);
   L.push(`node vfx.mjs add ${answer} --to . --host probe --theme ${index.defaults.theme}`);
   L.push('```');
+  L.push('For one page with several effects, run `node vfx.mjs find --each "red explosion" "coin pickup" --code`.', '');
   L.push('`add` copies the effect (use the id `find` printed) and the runtime it needs into `vfx/`, checking the sha256 of every file. `--host` is how your game draws: see Hosts below.', '');
   L.push('**Plain Node, no browser, no bundler.** Node 22.18 runs the installed TypeScript files as they are. After the `add` line above, save this as `game.mjs` next to `vfx/` and run `node game.mjs`:');
   L.push('```js');
