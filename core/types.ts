@@ -225,6 +225,12 @@ export interface SpritesSpec extends LayerTiming {
   sizeOver?: Curve;
   /** Length over width; with rot 'velocity' this makes streaks. */
   aspect?: Range;
+  /**
+   * Point along the particle's projected motion and multiply length by 1 + amount × speed, up to max (default 5).
+   * Speed is in projected effect units per effect second, before camera or emitter movement. Off in reduced motion.
+   * A number is shorthand for { amount }. Set vx/vy in each if it supplies a different path.
+   */
+  velocityStretch?: number | { amount: number; max?: number };
   rot?: 'velocity' | 'radial' | Range;
   spin?: Range;
   color: Paint;
