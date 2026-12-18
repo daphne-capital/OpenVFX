@@ -168,7 +168,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         const bodyScale = soft ? 1 : leave;
         const bodyAlpha = soft ? ease.out(leave) : 1;
         if (bodyScale > 0.02 && bodyAlpha > 0.02) {
-          const role: Role = p.shade < 0.62 ? 'primary' : 'secondary';
+          const role: Role = p.shade < 0.38 ? 'primary' : p.shade < 0.62 ? 'accent' : 'secondary';
           pen.mark({
             x: p.x, y: p.y, size: p.size * bodyScale, aspect: p.aspect, rot: p.rot,
             sprite: 'square', color: role, alpha: bodyAlpha, glow: baseGlow, rand: p.r,
@@ -214,7 +214,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
         bounced: false,
         resting: false,
         restRot: 0,
-        shade: (i % 3 === 0 ? 0.78 : 0.25) + rng.range(-0.1, 0.1),
+        // Alternate dark bark, plank faces and freshly exposed grain across the fan.
+        shade: (i % 3 === 0 ? 0.78 : i % 3 === 1 ? 0.25 : 0.5) + rng.range(-0.1, 0.1),
         fadeAt: 1.08 + rng.range(0, 0.08),
         goneAt: 1.32 + rng.range(0, 0.07),
         r,
@@ -299,6 +300,7 @@ export default defineEffect({
   id: 'destruction.wood-break',
   title: 'Wood break',
   category: 'destruction',
+  kind: 'debris', objects: [],
   use: 'A wooden crate, barrel, door or plank is smashed. Place it at the centre of the broken object.',
   find: {
     en: ['wood break', 'crate break', 'barrel smash', 'splinters', 'planks', 'wooden crate', 'smash wood', 'door break'],
@@ -316,7 +318,7 @@ export default defineEffect({
     spread: { default: 2.4, min: 0.9, max: 4.4, about: 'Angle of the fan the planks split into, in radians; 0.9 is tight upward, 4.4 fans wide.' },
     size: { default: 1, min: 0.55, max: 1.7, about: 'Overall scale of the planks, splinters, floor drop and dust puff.' },
     splinters: { default: 16, min: 4, max: 36, about: 'Number of small sharp wood splinters sprayed alongside the planks.' },
-    dust: { default: 6, min: 0, max: 18, about: 'Puffs of sawdust released as the wood snaps and bounces.' },
+    dust: { default: 6, min: 0, max: 18, about: 'Puffs of sawdust released as the wood snaps and bounces; 0 for none.' },
     force: { default: 1, min: 0.55, max: 1.55, about: 'How hard the planks and splinters are flung outward.' },
     spin: { default: 1, min: 0.3, max: 2.2, about: 'How fast the planks tumble end over end through the air.' },
     bounce: { default: 0.36, min: 0.1, max: 0.65, about: 'How high the planks and splinters rebound on their bounce off the floor.' },
