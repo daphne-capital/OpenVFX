@@ -241,6 +241,8 @@ export default defineEffect({
   id: 'weather.blizzard',
   title: 'Blizzard',
   category: 'weather',
+  kind: 'motes',
+  objects: [],
   use: 'A howling sideways snowstorm with rolling whiteout gusts, breathing mist and swirling floor eddies. Place at the centre of the scene and stop it when the storm clears.',
   find: {
     en: ['blizzard', 'snowstorm', 'whiteout', 'winter storm', 'driving snow', 'arctic wind', 'gale snow', 'ice storm'],
@@ -273,7 +275,7 @@ export default defineEffect({
     },
     squall: {
       about: 'A brisk mountain snow squall: sharp slanted snow streaks and lively floor eddies with no rolling curtain or screen haze.',
-      params: { density: 0.65, wind: 1.0, gust: 0, haze: 0, eddies: 1.6, flakeSize: 0.85 },
+      params: { density: 1.15, wind: 1.0, gust: 0, haze: 0, eddies: 1.6, flakeSize: 1.28 },
     },
     frostbite: {
       about: 'An arcane glacial tempest: piercing icy cyan-blue snow shards driving hard with glowing frost mist.',
