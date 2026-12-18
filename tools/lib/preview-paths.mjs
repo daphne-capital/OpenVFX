@@ -7,6 +7,11 @@ const routed = new WeakSet();
 export async function previewPaths(page, names) {
   if (!names) names = await page.evaluate(() => window.__stage.pathNames());
   if (!names.length) return;
+  const origin = await servePaths(page);
+  await page.evaluate(([names, url]) => (window.__stage ?? window.__bake).loadPaths(names, url), [names, origin]);
+}
+
+export async function servePaths(page) {
   const origin = 'https://paths.invalid';
   if (!routed.has(page)) {
     await page.route(`${origin}/**`, route => {
@@ -16,5 +21,5 @@ export async function previewPaths(page, names) {
     });
     routed.add(page);
   }
-  await page.evaluate(([names, url]) => (window.__stage ?? window.__bake).loadPaths(names, url), [names, origin]);
+  return origin;
 }
