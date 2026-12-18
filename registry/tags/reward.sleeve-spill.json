@@ -5,7 +5,7 @@
     "effects/reward/sleeve-spill.ts": "335408493e2f235e5e371f978a69e899e69546912fe60392022486ef849e2e19"
   },
   "kind": "debris",
-  "kind2": null,
+  "kind2": "glints",
   "objects": [
     "sleeve"
   ],
@@ -20,9 +20,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T05:31:56.633Z",
-  "passes": 1,
-  "note": "Spinning coins tumble down with scattered glints.",
+  "at": "2026-12-18T06:28:14.540Z",
+  "passes": 2,
+  "note": "Tumbling coin sprites and glints continue pouring from the wrist position.",
   "flags": [
     "moving-matter:sleeve"
   ],

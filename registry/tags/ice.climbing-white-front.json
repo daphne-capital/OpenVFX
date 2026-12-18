@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ice.climbing-white-front",
+  "src": {
+    "effects/ice/climbing-white-front.ts": "b969caa566810d67b1855fd1cb4c3835aecbfa74be93a7bce9dc04a601bf788c"
+  },
+  "kind": "creep",
+  "kind2": "branch",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": [
+      "weather",
+      "debuff"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T06:28:11.758Z",
+  "passes": 1,
+  "note": "All layers climb and melt together as branching frost.",
+  "flags": []
+}

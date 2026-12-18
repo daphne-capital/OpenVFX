@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.paper-stain-peel",
+  "src": {
+    "effects/ambient/paper-stain-peel.ts": "458f4b8e6cf803c28c530167da6e527b1d2339a22d151497ec6b57e84437c994"
+  },
+  "kind": "peel",
+  "kind2": null,
+  "objects": [
+    "paper"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "transition"
+    ],
+    "c": [
+      "ui",
+      "liquid"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T06:28:12.062Z",
+  "passes": 1,
+  "note": "Split: paper is backing; the stain and curling fold remain.",
+  "flags": []
+}

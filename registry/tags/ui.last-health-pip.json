@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ui.last-health-pip",
+  "src": {
+    "effects/ui/last-health-pip.ts": "438737ac0fe0645d79081659cff38a7746e34766bbea68bede6259d596b9b587"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "status"
+    ],
+    "c": [
+      "debuff"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T06:28:14.324Z",
+  "passes": 1,
+  "note": "Sockets, beating heart, pulsing last segment and pointers form the HUD.",
+  "flags": []
+}

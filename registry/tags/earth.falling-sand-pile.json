@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "earth.falling-sand-pile",
+  "src": {
+    "effects/earth/falling-sand-pile.ts": "b1199fc30021ed6bdb52a3f79e9e13923963f43141a2265f7fe061c62be8c271"
+  },
+  "kind": "grains",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T06:28:12.848Z",
+  "passes": 1,
+  "note": "Pouring grains form the heap and skip down its slopes.",
+  "flags": []
+}

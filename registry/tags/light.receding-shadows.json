@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "light.receding-shadows",
+  "src": {
+    "effects/light/receding-shadows.ts": "f47a34ebbe3b07f581adad21be5391f0160ea551dca0f6f1d8b97c067649b1bb"
+  },
+  "kind": "shadow",
+  "kind2": "lightcast",
+  "objects": [
+    "posts",
+    "bulb",
+    "lamp"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "light"
+    ],
+    "c": [
+      "beam"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T06:28:14.393Z",
+  "passes": 1,
+  "note": "Flickering beam and floor pool illuminate the retreating shadows.",
+  "flags": []
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "light.gold-jar-highlights",
+  "src": {
+    "effects/light/gold-jar-highlights.ts": "847a6c150242cd842c01e46406545327f4501eb32a268ad4f4546ebc0e6b2fcd"
+  },
+  "kind": "glints",
+  "kind2": null,
+  "objects": [
+    "jar"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "reward",
+      "pickup"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T06:28:11.209Z",
+  "passes": 1,
+  "note": "Split: pass zero draws pottery; reflections and glints remain.",
+  "flags": []
+}

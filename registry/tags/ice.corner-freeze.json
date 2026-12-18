@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ice.corner-freeze",
+  "src": {
+    "effects/ice/corner-freeze.ts": "0715038a7dbdd5a3a8943642bbef7940d625a62079bd463115952ff6e205944a"
+  },
+  "kind": "creep",
+  "kind2": "branch",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "screen"
+    ],
+    "c": [
+      "debuff",
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T06:28:11.910Z",
+  "passes": 1,
+  "note": "Corner ice, branching fronds and glints advance then thaw.",
+  "flags": []
+}

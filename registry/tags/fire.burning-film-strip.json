@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "fire.burning-film-strip",
+  "src": {
+    "effects/fire/burning-film-strip.ts": "79c0909ebf823d5992e69d627f946fb58dd62bc97c931a97b00da41745abc530"
+  },
+  "kind": "flame",
+  "kind2": "spray",
+  "objects": [
+    "film"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire",
+      "destruction"
+    ],
+    "c": [
+      "transition"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T06:28:11.988Z",
+  "passes": 1,
+  "note": "Split: film is substrate; moving flames, sparks and cinders remain.",
+  "flags": []
+}

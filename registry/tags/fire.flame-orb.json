@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "fire.flame-orb",
+  "src": {
+    "effects/fire/flame-orb.ts": "faee3a8fa7e48fc301373f4ea74a2ba1fcbf196665d4ad3a3f3f2d7c42176847"
+  },
+  "kind": "flame",
+  "kind2": "glow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire",
+      "charge"
+    ],
+    "c": [
+      "arcane",
+      "projectile"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T06:28:12.706Z",
+  "passes": 1,
+  "note": "The orb itself is fire, with a bright heart and embers.",
+  "flags": []
+}
