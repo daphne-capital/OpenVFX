@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.window-flash",
   "src": {
-    "effects/light/window-flash.ts": "f0808c78d6f9029d1d36bf23ccf33fc2c0cd2df14cf80b8c8632f4cc3e0848cc"
+    "effects/light/window-flash.ts": "638e4248844a72df8372e847fd1fef218edad32ab55919e935b5cecead3518b9"
   },
   "kind": "sweep",
   "kind2": "glints",
@@ -143,6 +143,17 @@
         "c": [
           "sweeping diagonal shadow",
           "sudden backlight"
+        ]
+      },
+      "paneGust": {
+        "e": [
+          "gust flashing across glass panes",
+          "wind flash across windows",
+          "windblown streaks on glass"
+        ],
+        "c": [
+          "aqua window sweep",
+          "twin streaks across panes"
         ]
       }
     },

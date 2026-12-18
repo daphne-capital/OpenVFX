@@ -1,0 +1,14 @@
+{
+  "id": "light.crossed-string-peaks",
+  "author": "astra-build-3039",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/crossed-string-peaks.ts": "8ca34e9322cecebc8ffc9175a4229ecb46d341f55c6b7c3e72d5e31c6e85c16e"
+  },
+  "sheet": "f9ccc313326aab7510073bcc6581f6b82996c7f05029dc249f381521fa35e715",
+  "at": "2026-12-18T01:55:39.354Z",
+  "history": []
+}

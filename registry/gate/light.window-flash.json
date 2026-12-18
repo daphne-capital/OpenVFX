@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/window-flash.ts": "f0808c78d6f9029d1d36bf23ccf33fc2c0cd2df14cf80b8c8632f4cc3e0848cc",
+    "effects/light/window-flash.ts": "638e4248844a72df8372e847fd1fef218edad32ab55919e935b5cecead3518b9",
     "shapes/window-flash.ts": "f59f7699efddfe9a27b5d2fedf636e2f1ab0743db65586f42898a1922cc00f20"
   },
   "core": "6c72e12c8",
@@ -40,7 +40,8 @@
       "sniper",
       "moonlit",
       "flashShadow",
-      "rollingSheen"
+      "rollingSheen",
+      "paneGust"
     ],
     "variantReach": {
       "lightning": 1.598,
@@ -48,7 +49,8 @@
       "sniper": 1.477,
       "moonlit": 1.598,
       "flashShadow": 1.814,
-      "rollingSheen": 1.477
+      "rollingSheen": 1.477,
+      "paneGust": 1.667
     },
     "closest": {
       "id": "ui.calculator-lcd-digits",

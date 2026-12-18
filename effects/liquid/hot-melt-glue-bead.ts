@@ -335,6 +335,8 @@ export default defineEffect({
   id: 'liquid.hot-melt-glue-bead',
   title: 'Hot-Melt Glue Bead',
   category: 'liquid',
+  kind: 'liquid',
+  objects: ['glueStick'],
   source: 'hot-melt-glue-bead/amber-gum-stick-feed',
   use: 'A hot-melt glue gun barrel heats and feeds a translucent glue stick forward into a swelling glossy molten bead with stringing threads and slow drips; stop it when the trigger is released.',
   find: {
@@ -398,6 +400,23 @@ export default defineEffect({
       colors: ['#5ee8c8', '#226c7a', '#c9fff0'],
       scale: 0.82,
       params: { barrelLength: 1.1, beadSize: 0.28, meltGlow: 0.65, dripRate: 4, threads: 0.55 },
+    },
+    slidingBeads: {
+      about: 'A glossy blue bead swells as smaller drops slide slowly down from its lower edge.',
+      colors: ['#42bde2', '#155985', '#84e3fa', '#efffff'],
+      speed: 0.46,
+      glow: 0.08,
+      scale: 1.35,
+      params: { barrelLength: 0.95, beadSize: 0.72, stickClarity: 1.1, meltGlow: 0.35, dripRate: 4, heatWisps: 0 },
+      parts: {
+        glueStick: { off: true },
+        heatGlow: { off: true },
+        glueThreads: { off: true },
+        heatShimmer: { off: true },
+        light: { off: true },
+        meltBead: { size: 0.56 },
+        glueDrips: { size: 1.4 },
+      },
     },
   },
   build(fx) {

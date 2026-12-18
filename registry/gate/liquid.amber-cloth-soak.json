@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/liquid/amber-cloth-soak.ts": "ad23d9dc8a00e10f4cdd88bdd4ad6adb91d045ca0f9d8855f3d532ae22f51a6b",
+    "effects/liquid/amber-cloth-soak.ts": "f193fee2e0ea6d8006f9369d740510ad58b6b7db0de626852baab816bd3116de",
     "shapes/liquid-amber-cloth-soak.ts": "0ffa83dbfefde22176226ef90021000f787c21c822e1cd44b3c382cb62d4c838"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 10,
@@ -42,7 +42,8 @@
       "stainOnly",
       "embroideryWeave",
       "greenFilamentKnot",
-      "oilOnMetal"
+      "oilOnMetal",
+      "fadedWhitePatch"
     ],
     "variantReach": {
       "honeyResin": 2.11,
@@ -52,7 +53,8 @@
       "stainOnly": 2.135,
       "embroideryWeave": 2.361,
       "greenFilamentKnot": 2.235,
-      "oilOnMetal": 2.361
+      "oilOnMetal": 2.361,
+      "fadedWhitePatch": 2.11
     },
     "closest": {
       "id": "liquid.ink-bleed",

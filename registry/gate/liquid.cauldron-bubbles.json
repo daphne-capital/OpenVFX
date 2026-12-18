@@ -4,13 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/liquid/cauldron-bubbles.ts": "f5f97a608a43a1e611c6dff7c6bcda311508d1bd5a69e35eb5ceef2722ae4be1",
+    "effects/liquid/cauldron-bubbles.ts": "74b3afcf19d834ad54f3ae834c8670e93a4e1c2f1dce29890f4a6a734150513a",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/cauldron.ts": "f61baabed0de0554c11e03cd797489d44bb27956575b3c2167398364f814cb4b"
   },
-  "core": "a2781fb3",
+  "core": "6c72e12c8",
   "warned": [
-    "no-kind",
     "has-event",
     "parts-at-ends"
   ],
@@ -44,6 +43,7 @@
       "swamp",
       "alchemist",
       "stew",
+      "claySlip",
       "boiling"
     ],
     "variantReach": {
@@ -51,6 +51,7 @@
       "swamp": 2.822,
       "alchemist": 2.025,
       "stew": 1.786,
+      "claySlip": 2.574,
       "boiling": 2.684
     },
     "closest": {

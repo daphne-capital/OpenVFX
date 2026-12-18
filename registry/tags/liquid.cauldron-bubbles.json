@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.cauldron-bubbles",
   "src": {
-    "effects/liquid/cauldron-bubbles.ts": "f5f97a608a43a1e611c6dff7c6bcda311508d1bd5a69e35eb5ceef2722ae4be1"
+    "effects/liquid/cauldron-bubbles.ts": "74b3afcf19d834ad54f3ae834c8670e93a4e1c2f1dce29890f4a6a734150513a"
   },
   "kind": "bubbles",
   "kind2": "vapour",
@@ -126,6 +126,17 @@
         "c": [
           "violent overheating vat",
           "intense churning boil"
+        ]
+      },
+      "claySlip": {
+        "e": [
+          "clay liquid bubbles popping",
+          "bubbling clay slip",
+          "wet red clay bubbles"
+        ],
+        "c": [
+          "thick mud bubbles popping",
+          "bubbling mud pool"
         ]
       }
     },

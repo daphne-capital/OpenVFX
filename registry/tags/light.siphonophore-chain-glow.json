@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.siphonophore-chain-glow",
   "src": {
-    "effects/light/siphonophore-chain-glow.ts": "c9c0e1bcd667e974b0c6b11b807a1dbd274240156454b9e44c809c716712130f"
+    "effects/light/siphonophore-chain-glow.ts": "a4ff360369f0835afba64d92d8ae24c623ec5e282f35443d558bbece4e3e70e0"
   },
   "kind": "pathpulse",
   "kind2": "lamprow",
@@ -193,6 +193,17 @@
         "c": [
           "glowing data wire",
           "electric thread unspooling"
+        ]
+      },
+      "risingSeaBeads": {
+        "e": [
+          "glowing beads rising underwater",
+          "rising turquoise beads",
+          "glowing plankton drifting upward"
+        ],
+        "c": [
+          "bioluminescent bubbles",
+          "underwater light particles"
         ]
       }
     },

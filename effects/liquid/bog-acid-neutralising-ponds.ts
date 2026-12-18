@@ -264,6 +264,8 @@ export default defineEffect({
   id: 'liquid.bog-acid-neutralising-ponds',
   title: 'Ochre pool slurry pour',
   category: 'liquid',
+  kind: 'liquid',
+  objects: [],
   source: 'bog-acid-neutralising-ponds/ochre-pool-slurry-pour',
   use: 'A pale lime slurry pours down a chute into a brown acid pond, splits into thin surface streams, swirls into milky clouds and settles. Place it where the stream meets the water.',
   find: {
@@ -349,6 +351,19 @@ export default defineEffect({
       speed: 0.85,
       params: { slurryThickness: 0.55, pourRate: 0.65, cloudSpread: 1.4, streamSplits: 2, foamCount: 8, flocCount: 28 },
       parts: { splashDrops: { off: true } },
+    },
+    clearStream: {
+      about: 'Two blue-green ripples spread over a murky patch of stream water as the brown silt settles out of sight.',
+      colors: ['#756343', '#354e4e', '#439891', '#edffff'],
+      speed: 0.8,
+      glow: 0.65,
+      shake: 0,
+      params: { slurryThickness: 0.72, pourRate: 0.45, cloudSpread: 2.65, swirlTurns: 0.95, foamCount: 0, splashDrops: 0, flocCount: 14 },
+      parts: {
+        pourStream: { off: true },
+        light: { off: true },
+        ripples: { size: 0.92, colors: ['#75e6ee', '#3198bc', '#c0fff7', '#ffffff'] },
+      },
     },
   },
   build(fx) {

@@ -383,6 +383,18 @@ export default defineEffect<Params>({
         catchlight: { delay: 0.05, speed: 0.85 },
       },
     },
+    paneGust: {
+      about: 'A gust sends twin streaks of pale aqua light racing across four glass panes.',
+      colors: ['#74b3bf', '#24516b', '#c6ffef'],
+      params: { windowWidth: 2.2, windowHeight: 1.1, paneCols: 4, paneRows: 1, sheenWidth: 0.16, sheenAngle: 56, sparkleCount: 0 },
+      parts: {
+        spill: { off: true },
+        catchlight: { off: true },
+        window: { speed: 1.18 },
+        paneFlash: { brightness: 0.32 },
+        sheen: { colors: ['#b1f8f4', '#72eadd', '#beefff'], speed: 0.82 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

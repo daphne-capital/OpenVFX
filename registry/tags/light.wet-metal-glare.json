@@ -150,12 +150,17 @@
           "cool light sweeping across jars",
           "cool sheen across clay jars",
           "soft blue light over jars",
-          "slow cool sweep across vessels"
+          "slow cool sweep across vessels",
+          "moving light reflection on drum",
+          "drum shell highlight sweep",
+          "light gliding across snare drum"
         ],
         "c": [
           "moonlight gliding across pottery row",
           "cool highlight sweep on ceramics",
-          "gentle teal light across pots"
+          "gentle teal light across pots",
+          "polished drum shell",
+          "blue stage light reflection"
         ]
       },
       "wetDropSparks": {

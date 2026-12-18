@@ -341,6 +341,14 @@ export default defineEffect({
       glow: 0,
       shake: 0,
     },
+    faintSurfaceGlow: {
+      about: 'A faint silver-blue glow sweeps across a flat reflective surface.',
+      colors: ['#728da0', '#536c80', '#91b6c9', '#d9f4ff'],
+      params: { rollSpeed: 1.85, sheetWidth: 1.1, sheetLength: 3.2, dragFriction: 0.2, gravelCount: 0, rayCount: 0, glintCount: 0 },
+      parts: { rollCore: { off: true }, glareSweep: { off: true } },
+      glow: 0.7,
+      shake: 0,
+    },
     narrowStrip: {
       about: 'A quick narrow parapet trim strip snapped down cleanly with sparkling glints and no gravel dust or rays.',
       scale: 0.82,

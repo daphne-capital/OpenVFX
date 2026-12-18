@@ -1,0 +1,15 @@
+{
+  "id": "water.metal-dew-glints",
+  "author": "astra-build-2975",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/metal-dew-glints.ts": "397fade74399eba39e799df044e28e76c64d9fd9571c4be4d0c5f860493b0991",
+    "shapes/metal-dew-glints.ts": "ed787effa3898d222404cf0ebc5802d03986e759ccbe3c0d001c906362be7851"
+  },
+  "sheet": "042f399703812408c3edacf4966e212010a9fc0ce7cd1b9801b6bd65e0b02364",
+  "at": "2026-12-18T01:44:11.643Z",
+  "history": []
+}

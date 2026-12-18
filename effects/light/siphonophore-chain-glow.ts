@@ -379,6 +379,20 @@ export default defineEffect({
     },
   },
   variants: {
+    risingSeaBeads: {
+      about: 'Small glowing turquoise beads rise through the water in loose clusters.',
+      colors: ['#9effde', '#1cb8ec', '#5dfde1'],
+      speed: 0.44,
+      glow: 1.3,
+      params: { stemLength: 1.6, runSpeed: 0.88, glowWidth: 0.85, segmentGap: 1.65, trailLength: 0.24, sway: 0.85, plankton: 27, sparks: 0 },
+      parts: {
+        stemChain: { rotation: Math.PI, colors: ['#2488ab', '#114975', '#6cf7dc'] },
+        stemTrail: { off: true },
+        floatCrown: { off: true },
+        fuseHead: { off: true },
+        plankton: { size: 3.5, rotation: Math.PI },
+      },
+    },
     milkyCaveJelly: {
       about: 'Milky white light seeps from a cave jelly’s broad bell down its swaying body as pale specks drift past.',
       colors: ['#9dd5d6', '#407c98', '#fff6de'],

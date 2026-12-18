@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.white-roof-albedo-sheets",
   "src": {
-    "effects/light/white-roof-albedo-sheets.ts": "25feeae423c54aee66d0427f8ba521c094233350e0aaab1678c11134b8f456a1"
+    "effects/light/white-roof-albedo-sheets.ts": "4d905a2db3cf83a11681453ba43719da944b916b4e5d96b410431289694be5c7"
   },
   "kind": "peel",
   "kind2": "sweep",
@@ -129,6 +129,17 @@
         "c": [
           "panel slides to the right",
           "blue sheen on dark silicon"
+        ]
+      },
+      "faintSurfaceGlow": {
+        "e": [
+          "flat reflective surface faint glow",
+          "soft sheen on flat surface",
+          "faint silver blue reflection"
+        ],
+        "c": [
+          "subtle moving highlight",
+          "polished panel glow"
         ]
       }
     },

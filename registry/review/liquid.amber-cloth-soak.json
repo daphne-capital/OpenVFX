@@ -1,15 +1,15 @@
 {
   "id": "liquid.amber-cloth-soak",
-  "author": "build-d-125",
+  "author": "astra-build-3046",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/liquid/amber-cloth-soak.ts": "ad23d9dc8a00e10f4cdd88bdd4ad6adb91d045ca0f9d8855f3d532ae22f51a6b",
+    "effects/liquid/amber-cloth-soak.ts": "f193fee2e0ea6d8006f9369d740510ad58b6b7db0de626852baab816bd3116de",
     "shapes/liquid-amber-cloth-soak.ts": "0ffa83dbfefde22176226ef90021000f787c21c822e1cd44b3c382cb62d4c838"
   },
   "sheet": "9863f6e7db4962be6a82642610435b3d53b691f6e6e07d559036c0a4973e0f34",
-  "at": "2026-12-17T05:43:54.916Z",
+  "at": "2026-12-18T01:52:45.770Z",
   "history": []
 }

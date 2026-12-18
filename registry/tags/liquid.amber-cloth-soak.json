@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.amber-cloth-soak",
   "src": {
-    "effects/liquid/amber-cloth-soak.ts": "ad23d9dc8a00e10f4cdd88bdd4ad6adb91d045ca0f9d8855f3d532ae22f51a6b"
+    "effects/liquid/amber-cloth-soak.ts": "f193fee2e0ea6d8006f9369d740510ad58b6b7db0de626852baab816bd3116de"
   },
   "kind": "creep",
   "kind2": "liquid",
@@ -170,6 +170,17 @@
           "dark oil puddle spreading",
           "machine oil slick",
           "iridescent oil sheen"
+        ]
+      },
+      "fadedWhitePatch": {
+        "e": [
+          "faded white patch on cloth",
+          "bleached spot on fabric",
+          "white patch on blue cloth"
+        ],
+        "c": [
+          "worn denim discoloration",
+          "pale fabric stain"
         ]
       }
     },

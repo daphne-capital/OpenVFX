@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.ink",
   "src": {
-    "effects/liquid/ink.ts": "bc97afad96e1319dfa8afcaad0381bf1a2f6a8b7388f604a4dcec99111b71db2"
+    "effects/liquid/ink.ts": "01e8e0bab01eaf286742cacc1acae26357c55407503ba4071211e259f0dc6882"
   },
   "kind": "rings",
   "kind2": "vapour",
@@ -119,6 +119,17 @@
           "minimal stamp ring",
           "bare pigment halo",
           "crisp overlay mark"
+        ]
+      },
+      "leatherDye": {
+        "e": [
+          "dark dye spreading on leather",
+          "brown leather stain",
+          "dye soaking into leather"
+        ],
+        "c": [
+          "leatherworking",
+          "staining a hide"
         ]
       }
     },

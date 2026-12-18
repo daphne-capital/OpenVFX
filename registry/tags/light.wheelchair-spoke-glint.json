@@ -160,7 +160,9 @@
         "e": [
           "rotating spoked wheel shadow",
           "spinning wheel silhouette",
-          "turning wheel shadow"
+          "turning wheel shadow",
+          "rotating wheel spoke shadows",
+          "spinning spoke shadows"
         ],
         "c": [
           "revolving spokes",

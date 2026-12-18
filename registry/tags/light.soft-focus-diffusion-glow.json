@@ -133,10 +133,15 @@
       "spreadingMist": {
         "e": [
           "spreading soft mist halo",
-          "expanding pale fog glow"
+          "expanding pale fog glow",
+          "blue glow spreading through mist",
+          "blue light diffusing through fog",
+          "expanding pale blue haze"
         ],
         "c": [
-          "breathing seafoam haze"
+          "breathing seafoam haze",
+          "foggy moonlight",
+          "misty blue halo"
         ]
       },
       "lensCircles": {

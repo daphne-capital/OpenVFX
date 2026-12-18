@@ -1,0 +1,14 @@
+{
+  "id": "ice.fracture-ripples",
+  "author": "astra-build-3024",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ice/fracture-ripples.ts": "5d71818014735756ae25f012ceab5b9d5c091ce7ff5a81e47da511cd854af7b1"
+  },
+  "sheet": "9c876d9c21cfceba4cc04de26956d641cbbda36f94072e692f205c5d9d0bc261",
+  "at": "2026-12-18T01:59:51.720Z",
+  "history": []
+}

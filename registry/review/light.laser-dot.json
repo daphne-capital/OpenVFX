@@ -1,0 +1,16 @@
+{
+  "id": "light.laser-dot",
+  "author": "astra-build-3037",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/laser-dot.ts": "54e90d7e13bb2defc8b9a04cffa3d27026d62c0ffccbe859f1b8ec3b65e98407",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/laser-scatter.ts": "49b318d2742857aefd764ba2e6e17c2f7f38a802e1505e2ee980b90cb182dcd9"
+  },
+  "sheet": "81d01ff9f1942de7776136285e317dee1d3a0d96fdaff3acc0f8ebe1ae591219",
+  "at": "2026-12-18T01:53:42.524Z",
+  "history": []
+}

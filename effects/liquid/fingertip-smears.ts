@@ -343,7 +343,7 @@ export default defineEffect({
   extent: 1.85,
   extentMax: 2.35,
   elemental: true,
-  kind: 'trace',
+  kind: 'drops',
   objects: [],
   params: {
     fingers: {
@@ -415,6 +415,19 @@ export default defineEffect({
       colors: ['#e8293b', '#5e0a16', '#ff9aa4'],
       speed: 1.2,
       params: { fingers: 4, sinkDistance: 2.4, fingerWidth: 0.44, waver: 0.22, drips: 30, sheen: 6 },
+    },
+    greyGrease: {
+      about: 'A thick grease smudge drags a grey streak downward with a faint oily shine.',
+      colors: ['#727372', '#373837', '#a5a59f'],
+      speed: 0.88,
+      glow: 0,
+      params: { fingers: 2, spacing: 0.34, fingerWidth: 0.48, arch: 0.16, sinkDistance: 2.38, waver: 0.04, drips: 0, sheen: 0 },
+      parts: {
+        light: { off: true },
+        prints: { size: 1.8 },
+        smears: { size: 2.1 },
+        fingertips: { size: 1.52, colors: ['#676763', '#555552', '#81817c'] },
+      },
     },
     compactSmudge: {
       about: 'Three short, tight teal-emerald fingertip smudges with minimal sink and subtle wet glints.',

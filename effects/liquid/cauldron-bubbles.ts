@@ -141,6 +141,8 @@ export default defineEffect({
   id: 'liquid.cauldron-bubbles',
   title: 'Bubbling cauldron',
   category: 'liquid',
+  kind: 'bubbles',
+  objects: [],
   use: 'A cauldron, swamp pool or alchemist\'s vat simmering and bubbling; place it on the liquid surface and stop it when the brew settles.',
   find: {
     en: ['cauldron', 'bubbling cauldron', 'bubbles', 'potion brew', 'alchemist vat', 'swamp bubbles', 'boiling liquid', 'simmer'],
@@ -189,6 +191,14 @@ export default defineEffect({
       colors: ['#f5a638', '#8a4312', '#fff0c2'],
       params: { radius: 0.75, bubbleRate: 7, bubbleSize: 0.7, vapour: 12, vapourHeight: 1.1, splash: 0.45, underglow: 0.5 },
       parts: { fumes: { off: true } },
+    },
+    claySlip: {
+      about: 'Large bubbles swell and pop in thick red clay, flinging wet flecks across the surface.',
+      colors: ['#ac593b', '#593327', '#da926c', '#f2bd98'],
+      speed: 0.72,
+      glow: 0,
+      params: { radius: 1.32, bubbleRate: 11, bubbleSize: 1.65, vapour: 0, splash: 0.72, swirl: 0, underglow: 0.2 },
+      parts: { fumes: { off: true }, light: { off: true }, splashes: { size: 1.85 } },
     },
     boiling: {
       about: 'A furious rolling boil: rapid churning bubbles, high splashing droplets and a thick billowing vapour plume.',

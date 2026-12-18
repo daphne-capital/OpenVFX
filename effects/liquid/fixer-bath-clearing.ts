@@ -200,6 +200,8 @@ export default defineEffect({
   id: 'liquid.fixer-bath-clearing',
   title: 'Fixer Bath Clearing',
   category: 'liquid',
+  kind: 'creep',
+  objects: ['traySheet'],
   use: 'Play over a darkroom tray, alchemy plate or cleansed tile: a cloudy milky gelatin film drains outward from one corner with a shimmering meniscus to reveal a clean glassy sheet.',
   find: {
     en: ['fixer bath', 'darkroom clearing', 'gelatin film', 'milky liquid', 'emulsion clear', 'glassy sheen', 'cleanse liquid', 'wash clear'],
