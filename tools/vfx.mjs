@@ -33,7 +33,7 @@ export const HELP = `OpenVFX: ready-made game effects, copied into your game as 
                                                         --size, --backdrop, --ambient, --quality and --theme
                                                         can refine the profile; flags override JSON
   node vfx.mjs info <id> [--json]                       parameters, events, timing and a snippet
-  node vfx.mjs add <id>... [--to <dir>] [--host canvas] [--theme neon] [--events] [--elements] [--js] [--force] [--sheet <preset.json>]
+  node vfx.mjs add <id>... [--to <dir>] [--host canvas] [--theme neon] [--events] [--elements] [--js] [--force] [--sheet <name|preset.json>]
                                                         copy effects and the runtime they need into <dir>/vfx/
   node vfx.mjs list [--to <dir>] [--json]               what is installed
   node vfx.mjs verify [--to <dir>]                      re-check every file against vfx/vfx.lock.json
@@ -60,6 +60,8 @@ const SET = /^[a-z0-9]+(:[a-z0-9-]+)?$/;
 const HEX = /^[0-9a-f]{64}$/;
 const SAFE_PATH = /^[A-Za-z0-9_][A-Za-z0-9._-]*(\/[A-Za-z0-9_][A-Za-z0-9._-]*)*$/;
 const SAFE_EXT = /\.(ts|js|mjs|json|glsl|wgsl)$/;
+// Keep the standalone installer's binary exception limited to known simulation pairs.
+const SHEET_NAMES = new Set(['puff', 'rolling-smoke', 'plume', 'fireball', 'flame', 'ember', 'dust', 'steam', 'energy', 'wisp', 'crown', 'droplets', 'dust-ring', 'shock']);
 const DEVICE = /^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i;
 
 /**
@@ -67,19 +69,24 @@ const DEVICE = /^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i;
  * backslashes, no device names. The files this tool generates itself can never come from a registry.
  */
 export function checkPath(p, { generated = false } = {}) {
-  if (generated && typeof p === 'string' && /^sheets\/(fireball|plume|puff|flame|wisp)\.png$/.test(p)) return p;
-  const ok = typeof p === 'string' && p.length > 0 && p.length <= 200 && SAFE_PATH.test(p) && SAFE_EXT.test(p)
+  const sheet = generated && typeof p === 'string' && SHEET_NAMES.has(/^sheets\/([a-z][a-z0-9-]*)\.png$/.exec(p)?.[1]);
+  const ok = typeof p === 'string' && p.length > 0 && p.length <= 200 && SAFE_PATH.test(p) && (SAFE_EXT.test(p) || sheet)
     && !p.split('/').some((s) => s === '.' || s === '..' || DEVICE.test(s));
   if (!ok) throw new Fail(`Refused an unsafe path from the registry: ${JSON.stringify(p)}`);
   if (!generated && (p === LOCK || p === INDEX_TS || p === INDEX_JS)) throw new Fail(`Refused: the registry may not supply ${p}`);
   return p;
 }
 
-function checkFileEntry(f) {
+function checkedBytes(f) {
   if (!f || typeof f !== 'object' || !HEX.test(f.sha256) || !Number.isInteger(f.bytes) || f.bytes < 0 || f.bytes > MAX_FILE) {
     throw new Fail(`Refused a malformed file entry in the registry: ${JSON.stringify(f)?.slice(0, 120)}`);
   }
-  return { path: checkPath(f.path), sha256: f.sha256, bytes: f.bytes };
+  return { sha256: f.sha256, bytes: f.bytes };
+}
+
+function checkFileEntry(f) {
+  const info = checkedBytes(f);
+  return { path: checkPath(f.path), ...info };
 }
 
 /** Same rule as tools/lib/registry.mjs contentHash: one hash over every path, checksum and size. */
@@ -1421,11 +1428,22 @@ async function install({ ids, to, from, hosts, themes, events, elements, force, 
   };
   for (const n of setNames) for (const f of sets[n].files) want(f, n);
   for (const path of sheets) {
-    const match = /(?:^|[\\/])(fireball|plume|puff|flame|wisp)\.json$/.exec(path);
-    if (!match) throw new Fail('--sheet needs a local simbake preset.json (fireball, plume, puff, flame or wisp)', 2);
-    const name = match[1];
+    const named = /^[a-z][a-z0-9-]*$/.test(path);
+    const match = /(?:^|[\\/])([a-z][a-z0-9-]*)\.json$/.exec(path);
+    if (!named && !SHEET_NAMES.has(match?.[1])) throw new Fail('--sheet needs a shipped name or a local simbake preset.json', 2);
+    const name = named ? path : match[1];
+    if (!SHEET_NAMES.has(name)) throw new Fail(`No shipped sheet ${name} in ${src.label}`, 2);
     for (const ext of ['json', 'png']) {
       const file = name + '.' + ext;
+      const rel = checkPath('sheets/' + file, { generated: true });
+      if (named) {
+        const entry = index.sheets?.find(f => f.path === rel);
+        if (!entry) throw new Fail(`No shipped sheet ${name} in ${src.label}`, 2);
+        // Optional data is published once beside the TypeScript sources, even for --js.
+        const asset = src.mirrorOf ?? (!isJs ? src : src.url ? urlSource(new URL('../', src.url).href) : dirSource(dirname(src.metaRoot)));
+        want({ path: rel, ...checkedBytes(entry), asset }, 'simbake');
+        continue;
+      }
       const local = join(dirname(path), file);
       if (!existsSync(local) || !statSync(local).isFile()) throw new Fail('Missing sheet file: ' + local);
       const bytes = readFileSync(local);
@@ -1490,10 +1508,10 @@ async function install({ ids, to, from, hosts, themes, events, elements, force, 
   }
 
   // Fetch and check everything before writing anything.
-  if (src.fresh) for (const f of plan.values()) if (!f.local) src.fresh(f.path);
+  if (src.fresh) for (const f of plan.values()) if (!f.local && !f.asset) src.fresh(f.path);
   const data = new Map();
   for (const f of toFetch) {
-    const bytes = f.local ? readFileSync(f.local) : await src.file(f.path);
+    const bytes = f.local ? readFileSync(f.local) : await (f.asset ?? src).file(f.path);
     const source = f.source ?? f;
     if (bytes.length !== source.bytes || sha256(bytes) !== source.sha256) {
       throw new Fail(`Checksum mismatch for ${f.path} from ${src.label}: nothing was written. ${staleHint(src)}`);

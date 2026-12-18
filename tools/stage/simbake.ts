@@ -1,5 +1,7 @@
 // One full-screen draw updates all z slices. Coordinates are in voxels, y up;
 // only the ray pass flips y, so readPixels yields top-down frames.
+import { jets, type JetPlan } from './simbake-jets.ts';
+
 type Plan = {
   preset: string; cell: number; frames: number;
   solver: {
@@ -248,10 +250,16 @@ export function resample(samples: Uint8Array[], steps: number, overlap: number, 
   });
 }
 
-let frames: Uint8Array[], cell: number;
-export function run(plan: Plan) {
+let frames: Uint8Array[], cell: number, preset: string;
+function isJet(plan: Plan | JetPlan): plan is JetPlan { return 'model' in plan.solver; }
+export function run(plan: Plan | JetPlan) {
   cell = plan.cell;
-  frames = resample(simulate(plan), plan.solver.steps, plan.solver.overlap, plan.frames);
+  preset = plan.preset;
+  frames = isJet(plan) ? jets(plan) : resample(simulate(plan), plan.solver.steps, plan.solver.overlap, plan.frames);
+  if (!plan.solver.overlap) {
+    frames[0]!.fill(0);
+    frames[frames.length - 1]!.fill(0);
+  }
 }
 export function frame(index: number) {
   const bytes = frames[index]!;
@@ -261,11 +269,13 @@ export function frame(index: number) {
 }
 export function preview() {
   const sheet = document.createElement('canvas'), tile = document.createElement('canvas');
-  const n = Math.min(10, frames.length), side = Math.min(cell, 156);
+  const n = Math.min(40, frames.length), side = Math.min(cell, 156, Math.floor(2400/n));
   sheet.width = n*side; sheet.height = 2*side; tile.width = tile.height = cell;
   const ctx = sheet.getContext('2d')!, brush = tile.getContext('2d')!;
   const image = brush.createImageData(cell, cell), data = image.data;
-  const smoke = [78, 84, 98], mid = [248, 71, 14], hot = [255, 247, 176];
+  const cool = ['droplets', 'crown', 'shock', 'energy'].includes(preset);
+  const smoke = cool ? [22, 65, 122] : ['dust', 'dust-ring'].includes(preset) ? [148, 108, 74] : [78, 84, 98];
+  const mid = cool ? [46, 161, 226] : [248, 71, 14], hot = cool ? [223, 255, 255] : [255, 247, 176];
   for (let col = 0; col < n; col++) {
     const src = frames[Math.round(col*(frames.length-1)/(n-1))]!;
     for (let i = 0; i < src.length; i += 4) {

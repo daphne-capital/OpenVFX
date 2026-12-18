@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // Offline volume baker. Keep data out of canvas colour management and alpha conversions.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { openPage } from './lib/browser.mjs';
 import { bundle } from './lib/bundle.mjs';
 import { encodePng } from './lib/sheet.mjs';
+import { shipped } from './lib/simbake-presets.mjs';
 
 // Distances in voxels, velocities in voxels/step, decay factors per step.
 const recipes = {
@@ -14,8 +15,20 @@ const recipes = {
   puff: { y: 20, radius: 7, speed: 2.27, rise: .35, buoyancy: .018, curl: .43, cooling: .94, retention: .968, opacity: .39, heat: .15, burst: 7, drag: .949, warmup: 0, lift: 0, bend: 0 },
   flame: { y: 8, radius: 7.5, speed: .68, rise: 1.86, buoyancy: .089, curl: .47, cooling: .959, retention: .916, opacity: .39, heat: 1.97, burst: 0, drag: .983, warmup: 51, lift: .047, bend: .12 },
   wisp: { y: 7, radius: 2.5, speed: .06, rise: 2.25, buoyancy: .068, curl: .37, cooling: .969, retention: .985, opacity: .54, heat: .18, burst: 38, drag: .994, warmup: 0, lift: .083, bend: .19 },
+  'rolling-smoke': { y: 23, radius: 8.6, speed: 1.7, rise: .48, buoyancy: .053, curl: .59, cooling: .94, retention: .982, opacity: .61, heat: .17, burst: 9, drag: .952, warmup: 0, lift: 0, bend: 0, radial: 1 },
+  dust: { y: 13, radius: 6.8, speed: 2.76, rise: .96, buoyancy: -.056, curl: .29, cooling: .956, retention: .956, opacity: .34, heat: .36, burst: 6, drag: .94, warmup: 0, lift: 0, bend: 0, radial: 1, flatten: 1 },
+  steam: { y: 6, radius: 3.8, speed: .24, rise: 2.14, buoyancy: .08, curl: .37, cooling: .94, retention: .965, opacity: .32, heat: .13, burst: 0, drag: .99, warmup: 58, lift: .088, bend: .21 },
+  energy: { y: 9, radius: 2.9, speed: .25, rise: 1.84, buoyancy: .055, curl: .53, cooling: .988, retention: .972, opacity: .6, heat: 1.76, burst: 0, drag: .988, warmup: 60, lift: .09, bend: .36 },
+  ember: { y: 20, radius: 5.5, speed: .87, rise: .79, buoyancy: .07, curl: .6, cooling: .942, retention: .854, opacity: .53, heat: 2.64, burst: 0, drag: .97, warmup: 38, lift: .027, bend: .12 },
+  crown: { model: 'splash', jets: 17, gravity: 1.46, spread: .34 },
+  droplets: { model: 'splash', jets: 58, gravity: 1.3, spread: .48 },
+  'dust-ring': { model: 'front', jets: 100, drag: 2.5, spread: .38 },
+  shock: { model: 'front', jets: 140, drag: 1.8, spread: .45 },
 };
+
 const help = `Usage: node tools/simbake.mjs <${Object.keys(recipes).join('|')}> [options]
+  node tools/simbake.mjs --ship|--verify [--out sheets] [--preview]
+  Rebuild or byte-compare the shipped pairs, one at a time. Previews go to .preview/sheets/.
   --seed 1          unsigned 32-bit seed
   --frames 64       2..256 samples of the same simulation
   --cell 128        128 or 256 pixels
@@ -23,7 +36,7 @@ const help = `Usage: node tools/simbake.mjs <${Object.keys(recipes).join('|')}> 
   --out dir         default .work/simbake
   --preview         also write a two-background .look.jpg
   --software        force software WebGL2
-Writes <preset>.png (linear data, not sRGB) and <preset>.json. Plume and flame loop.`;
+Writes <preset>.png (linear data, not sRGB) and <preset>.json. See docs/FLIPBOOKS.md for playback.`;
 
 export function optionsFrom(argv) {
   const [preset, ...flags] = argv;
@@ -65,14 +78,15 @@ export function metadata({ preset, seed, cell, frames, columns, rows }) {
     const angle = (i + random() * .86) * Math.PI / 4;
     emitters.push([Math.cos(angle), random() * 1.6 - .7, Math.sin(angle), .44 + .47 * random()]);
   }
-  const loop = !recipe.burst;
+  const loop = recipe.burst === 0;
   return {
     version: 1, preset, seed, grid: { columns, rows, order: 'row-major, top left' }, cell, frames, fps: frames / 2,
     loop, seam: loop ? 'smoothstep crossfade from 24 continuation steps into the first 24; endpoint excluded' : 'none',
     channels: { r: 'density (coverage)', g: 'temperature', b: 'overhead transmittance at visible matter', a: 'density (copy of R)' },
     premultiplied: false, encoding: 'linear UNORM8; no sRGB conversion',
-    solver: { grid: [64, 64, 48], steps: 64, stepsPerSecond: 32, pressureIterations: 10, overlap: loop ? 24 : 0,
-      ...recipe, radial: Number(preset === 'fireball' || preset === 'puff'), flatten: Number(preset === 'puff'),
+    solver: recipe.model ? { ...recipe, steps: frames, overlap: 0, noiseSeed: seed } : {
+      grid: [64, 64, 48], steps: 64, stepsPerSecond: 32, pressureIterations: 10, overlap: loop ? 24 : 0,
+      radial: Number(preset === 'fireball' || preset === 'puff'), flatten: Number(preset === 'puff'), ...recipe,
       emitters, phase: random() * 6.283185, noiseSeed: state },
   };
 }
@@ -84,12 +98,10 @@ export function pack(atlas, frame, index, { grid, cell }) {
   for (let y = 0; y < cell; y++) frame.copy(atlas, start + y * stride, y * cell * 4, (y + 1) * cell * 4);
 }
 
-async function bake(options) {
-  const start = performance.now();
-  const meta = metadata(options);
+export async function bake(options, meta = metadata(options)) {
   const script = await bundle('tools/stage/simbake.ts', { only: [], globalName: 'sim' });
   const { page, problems, close } = await openPage({ script, software: options.software });
-  const { columns, rows, cell, frames, preset, out } = options;
+  const { columns, rows, cell, frames } = options;
   const atlas = Buffer.alloc(columns * rows * cell * cell * 4);
   let preview;
   try {
@@ -103,21 +115,57 @@ async function bake(options) {
     if (problems.length) throw new Error(problems.join('\n'));
   } finally { await close(); }
   const png = encodePng(columns * cell, rows * cell, atlas);
-  mkdirSync(out, { recursive: true });
+  return { png, json: Buffer.from(JSON.stringify(meta, null, 2) + '\n'), preview };
+}
+
+export function shippingOptions(preset) {
+  return optionsFrom([preset, '--frames', String(shipped[preset]), '--software', '--out', 'sheets']);
+}
+
+async function writeOrVerify(options, mode, remaining) {
+  const start = performance.now();
+  const { preset, frames, out } = options;
+  const { png, json, preview } = await bake(options);
+  const bytes = png.length + json.length;
+  if (mode && (bytes > 400000 || bytes > remaining)) throw new Error(`${preset}: ${bytes} bytes exceeds the shipping budget`);
   const base = join(out, preset);
-  writeFileSync(`${base}.png`, png);
-  writeFileSync(`${base}.json`, JSON.stringify(meta, null, 2) + '\n');
-  if (preview) writeFileSync(`${base}.look.jpg`, preview);
-  console.log(`${base}.png (${png.length} bytes, ${frames} frames, ${((performance.now() - start) / 1000).toFixed(2)}s)${preview ? `  ${base}.look.jpg` : ''}`);
+  if (mode !== '--verify') mkdirSync(out, { recursive: true });
+  for (const [ext, data] of Object.entries({ png, json })) {
+    const file = `${base}.${ext}`;
+    if (mode !== '--verify') writeFileSync(file, data);
+    else if (!data.equals(readFileSync(file))) throw new Error(`Re-bake differs: ${file}`);
+  }
+  if (preview) {
+    const directory = mode ? '.preview/sheets' : out;
+    mkdirSync(directory, { recursive: true });
+    writeFileSync(join(directory, `${preset}.look.jpg`), preview);
+  }
+  console.log(`${base}.png (${png.length} bytes, ${bytes} with JSON, ${frames} frames, ${((performance.now() - start) / 1000).toFixed(2)}s)${preview ? `  ${mode ? '.preview/sheets/' + preset : base}.look.jpg` : ''}`);
+  return bytes;
+}
+
+async function batch([mode, ...args]) {
+  let out = 'sheets', preview = false;
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === '--preview') preview = true;
+    else if (args[i] === '--out' && args[i+1] && !args[i+1].startsWith('--')) out = args[++i];
+    else throw new Error(`Invalid ${mode} argument: ${args[i]}`);
+  }
+  let total = 0;
+  for (const preset of Object.keys(shipped)) {
+    total += await writeOrVerify({ ...shippingOptions(preset), out, preview }, mode, 6000000 - total);
+  }
+  console.log(`${mode === '--verify' ? 'Verified' : 'Wrote'} ${Object.keys(shipped).length} pairs, ${total} bytes`);
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   const argv = process.argv.slice(2);
   if (argv.includes('--help')) console.log(help);
+  else if (['--ship', '--verify'].includes(argv[0])) await batch(argv).catch(error => { console.error(error.message); process.exitCode = 1; });
   else {
     let options;
     try { options = optionsFrom(argv); }
     catch (error) { console.error(`${error.message}\n${help}`); process.exitCode = 2; }
-    if (options) await bake(options).catch(error => { console.error(error.message); process.exitCode = 1; });
+    if (options) await writeOrVerify(options).catch(error => { console.error(error.message); process.exitCode = 1; });
   }
 }
