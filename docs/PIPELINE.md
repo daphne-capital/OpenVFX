@@ -118,7 +118,7 @@ Bulk judging jobs carry planted items with known answers. A batch that misses th
 
 ## Hero effects
 
-This lane is **parked**. Default planning and `next` skip both types, even at tier `strong`. Start it only on
+This lane is off by default. Default planning and `next` skip both types, even at tier `strong`. Start it only on
 request. Use one work folder throughout (`--work <dir>` on every command or `OPENVFX_WORK`).
 
 1. In the target checkout run `node tools/hero.mjs open impact.hit-spark --candidates 8`. Choose 2–12 authors,
@@ -128,7 +128,7 @@ request. Use one work folder throughout (`--work <dir>` on every command or `OPE
    again. For `hero` only, an explicit `fail` sets that candidate aside immediately. Wait for every entry to pass
    or be set aside. `node tools/hero.mjs status [id]` counts passing, waiting and failed jobs.
 2. Run `node tools/hero.mjs pairs impact.hit-spark`. Give a fresh judge `next --types duel --tier strong --agent <name>`.
-   Each batch uses random sides, identical themes, framing, seed and times from the original, and excludes both
+   Each batch uses random sides, identical themes, extent, seed and times from the original, and excludes both
    authors of every pair. The judge picks a side, gives confidence from 0 to 1 and explains one visible difference.
    Repeat `pairs` after the batch finishes. It favours uncertain, close comparisons among contenders and spreads
    the work across the field.
@@ -138,7 +138,7 @@ request. Use one work folder throughout (`--work <dir>` on every command or `OPE
    estimate assumes more wins against the least certain rival at confidence 0.8. Split votes can take much longer.
 4. Optionally `open impact.hit-spark --round 2 --candidates 3` after comparing everyone. Each new author gets
    the winner's sheet and reasons, and a finalist to develop from the top two or three. Repeat judging from zero.
-5. The owner chooses from either round. `node tools/hero.mjs promote impact.hit-spark <candidate>` prints the diff.
+5. A maintainer chooses from either round. `node tools/hero.mjs promote impact.hit-spark <candidate>` prints the diff.
    Repeat with `--yes` to replace only the source. That voids any approval. Run the gate and request a new review.
 
 Both jobs are data only. Drafts, draw settings and pictures live under `<work>/hero/`; the queue's accepted

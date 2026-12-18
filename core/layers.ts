@@ -221,7 +221,9 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
   const clock = clockOf(spec, def);
   // One of the game's own pictures in place of the mark, when it gave one (Styling.shapes, PartStyle.sprite). It turns
   // the way the mark it replaces turns.
-  const pic = pictureOf(spec.sprite, look);
+  const given = pictureOf(spec.sprite, look);
+  // A field has no frame cursor per particle, so a sheet of frames would be drawn whole on each: it keeps its mark.
+  const pic = field && sheetOf(given, look) ? null : given;
   const sheet = sheetOf(pic, look);
   const picMark = pic ? pictureMark(pic, sheet) : null;
   const shapeName = markShape(spec.sprite, look);
@@ -907,6 +909,9 @@ export class Builder implements Fx {
   mesh(spec: MeshSpec): void {
     this.uses.push({ kind: 'mesh', name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start', ground: true,
       geometry: spec.geometry, fallback: spec.fallback !== undefined, empty: spec.count === 0 });
+    if (spec.fallback && spec.fallback !== 'none' && (spec.fallback.shape.flash || spec.fallback.shape.warp)) {
+      throw new Error(`mesh "${spec.name}": its fallback "${spec.fallback.shape.name}" is a flash or a warp. A fallback is an ordinary shape`);
+    }
     const part = this.part(spec.name, spec.color ?? 'primary', spec.color2 ?? 'secondary', spec.color3 ?? 'accent');
     if (!part) { this.layers.push(OFF); return; }
     const { look, mods } = part;

@@ -2,7 +2,7 @@
 // may draw changes. In particular, a quality change never rebuilds an effect or replays a running simulation.
 import { maxOf } from './curve.ts';
 import { FIELD_ADD, FIELD_ALPHA, FIELD_PEAK } from './field.ts';
-import type { Frame } from './frame.ts';
+import type { Frame, MeshItem, ShapeItem } from './frame.ts';
 import { MARK_FLOATS, RIBBON_FLOATS } from './glsl.ts';
 import { hash } from './rng.ts';
 import type { EffectDef, Handle, SpritesSpec, VfxOptions } from './types.ts';
@@ -90,6 +90,7 @@ interface Play {
   readonly seamless: boolean;
   readonly def: EffectDef;
   kill(): void;
+  evict?(): void;
   readonly layers: readonly { particles?: ParticleSlots }[];
 }
 
@@ -134,7 +135,10 @@ export class Budget {
     this.building++;
     try {
       const handle = build();
-      if (handle.alive && victim && this.active(plays) > this.effects) victim.kill();
+      if (handle.alive && victim && this.active(plays) > this.effects) {
+        if (victim.evict) victim.evict();
+        else victim.kill();
+      }
       return handle;
     } finally {
       this.building--;
@@ -251,7 +255,12 @@ export class Budget {
     for (const light of lights) total += light.intensity;
     for (const item of items) {
       if (item.kind === 'field') total += item.count * item.data[FIELD_PEAK]! * item.data[FIELD_ALPHA]! * item.data[FIELD_ADD]!;
-      if (item.kind === 'mesh' && item.add > 0) total += item.count * item.alpha * item.add;
+      if (item.kind === 'mesh') {
+        // A host draws the mesh or its stand-in, never both: count the brighter of the two.
+        const solid = item.add > 0 ? item.count * item.alpha * item.add : 0;
+        const flat = item.fallback && item.fallback.add > 0 ? item.fallback.t[3] * item.fallback.add : 0;
+        total += Math.max(solid, flat);
+      }
       if (item.kind === 'shape' && item.add > 0) total += item.t[3] * item.add;
     }
     for (let i = 0; i < frame.markCount * MARK_FLOATS; i += MARK_FLOATS) {
@@ -261,7 +270,8 @@ export class Budget {
     for (let i = 0; i < frame.vertCount * RIBBON_FLOATS; i += 12 * RIBBON_FLOATS) {
       if (verts[i + 3]! > 0) total += verts[i + 11]! * verts[i + 3]!;
     }
-    if (total <= this.brightness) return frame;
+    // Not `total <= brightness`: a NaN from an effect's own curve must leave the frame alone, not spread to every item.
+    if (!(total > this.brightness)) return frame;
     const gain = this.brightness / total;
     // The usual blend splits alpha between ordinary coverage and added light. Fade the coverage
     // more slowly, but recombine so alpha * add still falls by exactly the requested gain.
@@ -276,11 +286,19 @@ export class Budget {
     };
     for (const light of lights) light.intensity *= gain;
     for (const item of items) if (item.kind === 'field') fade(item.data, FIELD_ALPHA, FIELD_ADD);
-    for (const item of items) if ((item.kind === 'shape' || item.kind === 'mesh') && item.add > 0) {
+    const dim = (item: ShapeItem | MeshItem): void => {
+      if (!(item.add > 0)) return;
       const factor = scale(item.add);
       if (item.kind === 'mesh') item.alpha *= factor;
       else item.t[3] *= factor;
       item.add = factor > 0 ? item.add * gain / factor : 0;
+    };
+    for (const item of items) {
+      if (item.kind === 'shape') dim(item);
+      else if (item.kind === 'mesh') {
+        dim(item);
+        if (item.fallback) dim(item.fallback);
+      }
     }
     for (let i = 0; i < frame.markCount * MARK_FLOATS; i += MARK_FLOATS) fade(marks, i + 15, i + 16);
     for (let i = 0; i < frame.vertCount * RIBBON_FLOATS; i += RIBBON_FLOATS) fade(verts, i + 11, i + 3);

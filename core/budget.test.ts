@@ -406,3 +406,55 @@ test('without a budget, an empty budget or generous limits produce identical fra
   assert.deepEqual(snapshot({ particles: 100, effects: 10, brightness: 100, frameMs: 50 }), baseline);
   assert.deepEqual(snapshot({ particles: NaN, effects: -1, brightness: Infinity, frameMs: 0 }), baseline);
 });
+
+test('a play ended to make room reports its end once and fires nothing more; the game\'s own kill stays silent', () => {
+  const sounds: string[] = [];
+  const long = probe((fx) => { fx.sprites(grains); fx.sound('charge', { loop: true, at: 0.05 }); });
+  const v = createVfx({ theme: neon, effects: [long, spark], budget: { effects: 1 }, on: { sound: (e) => sounds.push(e.name) } });
+  let ends = 0;
+  const first = v.play(long, { onEnd: () => { ends += 1; } });
+  assert.ok(v.play(spark).alive);
+  assert.ok(!first.alive);
+  assert.equal(ends, 0);
+  v.update(0.1);
+  assert.equal(ends, 1);
+  assert.ok(!sounds.includes('charge'), 'a loop sound of the replaced play started after it was ended');
+  v.update(0.1);
+  assert.equal(ends, 1);
+
+  let told = 0;
+  const own = createVfx({ theme: neon, effects: [long], on: { sound: (e) => sounds.push(e.name) } });
+  own.play(long, { onEnd: () => { told += 1; } }).kill();
+  own.update(0.1);
+  assert.equal(told, 0);
+  assert.ok(!sounds.includes('charge'));
+});
+
+test('a chain whose playing step is replaced is not left waiting', () => {
+  const v = createVfx({ theme: neon, effects: [hit, spark], budget: { effects: 1 } });
+  const chain = v.sequence([{ effect: hit.id }, { effect: spark.id }]);
+  assert.ok(chain.alive);
+  assert.ok(v.play(spark).alive);
+  v.update(0.01);
+  // The second step found the one slot taken by the hit that replaced the first, so the chain is over.
+  assert.ok(!chain.alive);
+  v.update(1);
+  assert.equal(v.active, 0);
+});
+
+test('a NaN in one effect\'s light leaves the frame as it is instead of spreading to the others', () => {
+  const bad = probe((fx) => fx.sprites({ ...grains, name: 'bad', sprite: 'glow', alphaOver: () => Number.NaN }));
+  const good = probe((fx) => fx.sprites({ ...grains, name: 'good', sprite: 'glow' }), 'once', 'weather');
+  const v = createVfx({ theme: neon, effects: [bad, good], budget: { brightness: 1 }, lights: true });
+  v.play(good, { x: 1 });
+  v.play(bad, { x: 2 });
+  v.update(0.1);
+  const f = v.frame();
+  let finite = 0; let lit = 0;
+  for (let i = 0; i < f.markCount; i++) {
+    if (Number.isFinite(f.marks[i * MARK_FLOATS + 15]!)) finite += 1;
+    if (f.marks[i * MARK_FLOATS + 16]! > 0) lit += 1;
+  }
+  assert.ok(lit > 0, 'the probe draws no added light, so it tests nothing');
+  assert.ok(finite >= 20, `${finite} marks kept a finite alpha`);
+});

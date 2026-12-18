@@ -20,7 +20,11 @@ import { TOGETHER_LEVEL, togetherWays } from './wide.mjs';
 import { comboHolds, varyHolds } from './takes.mjs';
 import { variantChecks } from './variants.mjs';
 
+import { Frame } from '../../core/frame.ts';
+import { CANVAS_FIELD_LIMIT, fieldMarks } from '../../render/canvas2d/field.ts';
 import { meshBoxes } from './mesh.mjs';
+
+const FIELD_SCRATCH = new Frame();
 const MARK = 20;
 const VERT = 12;
 export const STEP = 1 / 60;
@@ -147,6 +151,9 @@ export function digest(frame) {
     } else if (item.kind === 'text') {
       h.update(`t:${item.text}:${item.family}:${item.weight}:${item.outline}`);
       h.update(Buffer.from(Float32Array.from([...item.pos, ...item.u, ...item.v, ...item.rgba]).buffer));
+    } else if (item.kind === 'field') {
+      h.update(`field:${item.count}`);
+      h.update(f32(item.data, item.data.length));
     } else h.update(`${item.kind}:${item.first}:${item.count}`);
   }
   for (const l of frame.lights) h.update(`l:${l.x},${l.y},${l.z},${l.r},${l.g},${l.b},${l.intensity},${l.radius}`);
@@ -166,6 +173,8 @@ export function measure(frame, center = [0, 0]) {
   const out = {
     marks: frame.markCount, verts: frame.vertCount, items: frame.items.length, lights: frame.lights.length,
     energy: 0, ribbon: 0, shapes: 0, posts: 0, text: 0, reach: 0, energyOutside: 0, bad: 0, alphaMax: 0, extentUsed: 0,
+    // Particles a field draws on the GPU. They are not CPU marks, so they are counted apart from `marks`.
+    field: 0,
     // The largest single particle (area x alpha), and how opaque it is, so one bright mark that vanishes is seen.
     markMax: 0, markMaxAlpha: 0,
   };
@@ -223,6 +232,21 @@ export function measure(frame, center = [0, 0]) {
       for (const box of meshBoxes(item)) {
         out.shapes += box.energy;
         out.reach = Math.max(out.reach, Math.abs(box.x - cx) + box.w, Math.abs(box.y - cy) + box.h);
+      }
+    } else if (item.kind === 'field') {
+      // The first particles of the stream (the Canvas fallback's own reference) stand for all of them.
+      if (!item.data.every(Number.isFinite)) out.bad += 1;
+      fieldMarks(item, FIELD_SCRATCH);
+      const fm = FIELD_SCRATCH.marks;
+      const share = item.count / Math.max(1, Math.min(CANVAS_FIELD_LIMIT, item.count));
+      out.field += Math.round(FIELD_SCRATCH.markCount * share);
+      for (let i = 0; i < FIELD_SCRATCH.markCount; i += 1) {
+        const o = i * MARK;
+        const a = fm[o + 15];
+        if (!Number.isFinite(a) || !Number.isFinite(fm[o]) || !Number.isFinite(fm[o + 1])) { out.bad += 1; continue; }
+        out.energy += Math.hypot(fm[o + 4], fm[o + 5], fm[o + 6]) * Math.hypot(fm[o + 8], fm[o + 9], fm[o + 10]) * 4 * a * share;
+        if (a > 0.004) out.reach = Math.max(out.reach, Math.abs(fm[o] - cx), Math.abs(fm[o + 1] - cy));
+        out.alphaMax = Math.max(out.alphaMax, a);
       }
     } else if (item.kind === 'text') {
       if ([...item.pos, ...item.u, ...item.v, ...item.rgba].some((n) => !Number.isFinite(n))) out.bad += 1;

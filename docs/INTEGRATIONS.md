@@ -882,7 +882,7 @@ it loops, the playing effect's id and its position. When the game has swapped th
 Each recipe keeps its characteristic notes or noise sweep, shapes a short attack, and adds a delayed ring or
 filtered wash. Heavy impacts also have a descending sub and send more to a shared short room. The room uses
 synthesised early reflections and a filtered noise decay. Set `createSynth({ room: 0 })` for dry sound, or use
-`room: 0.5` for half the normal send. Loops and the game's own files stay dry. A heavy one-shot briefly lowers
+`room: 0.5` for half the normal send. Loops and the game's own files stay dry. A heavy one-shot (volume above 0.35) briefly lowers
 lighter built-in loops before the master limiter, never the game's own buffers.
 
 The player sends pitch, brightness and intensity-adjusted volume, but not the play's seed, scale or raw intensity.

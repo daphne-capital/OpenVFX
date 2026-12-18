@@ -3,8 +3,8 @@
 // rank <effect>, promote <effect> <candidate> [--yes]. Author: preview <candidate>.
 // Every command accepts --work <dir>. See docs/PIPELINE.md, Hero effects.
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { choosePairs, forecast, rate } from './lib/hero-rating.mjs';
 import { GATE_VERSION } from './lib/records.mjs';
@@ -49,6 +49,11 @@ function finalists(ctx, round, count) {
   if (waiting.length || pending || ids.length < 2 || !ids.every(id => votes.some(v => v.winner === id || v.loser === id))) {
     throw new Error('Finish round one and compare every passing candidate first');
   }
+  // Two groups never compared with each other have no order between them, whatever each group's own ratings say.
+  const group = new Map(ids.map(id => [id, id]));
+  const top = (id) => { while (group.get(id) !== id) id = group.get(id); return id; };
+  for (const v of votes) if (group.has(v.winner) && group.has(v.loser)) group.set(top(v.winner), top(v.loser));
+  if (new Set(ids.map(top)).size > 1) throw new Error('Some candidates were never compared with the rest, even indirectly: run pairs again first');
   const { rows } = rate(ids, votes);
   return rows.slice(0, Math.min(count, 3)).map(({ id }) => ({
     sheet: sheet(ctx, id), reasons: votes.filter(v => v.winner === id || v.loser === id).map(v => `${v.winner === id ? 'Won' : 'Lost'}: ${v.reason}`),
@@ -116,8 +121,15 @@ function promote(ctx, cup, id, yes) {
   console.log(`This edit voids any existing approval. Rerun node tools/check.mjs ${cup.effect} and request independent review. No records, staging or commits.`);
   if (!yes) return console.log('No changes. Pass --yes to apply.');
   if (ctx.here !== ctx.root || baseHash(ctx, cup) !== cup.base) throw new Error('Run in the unchanged target checkout');
-  writeFileSync(join(ctx.root, cup.file), source);
-  console.log('Applied.');
+  const target = join(ctx.root, cup.file);
+  // Keep what is replaced (it may never have been committed), then swap the new file in whole.
+  const kept = join(dirname(manifest(ctx, cup.effect)), 'replaced', `${cup.effect}.${cup.base.slice(0, 12)}.ts`);
+  mkdirSync(dirname(kept), { recursive: true });
+  copyFileSync(target, kept);
+  const fresh = `${target}.promote.tmp`;
+  writeFileSync(fresh, source);
+  renameSync(fresh, target);
+  console.log(`Applied. The file it replaced is kept at ${kept}`);
 }
 
 export async function run(ctx, [cmd, effect, candidate, ...extra], opts = {}) {

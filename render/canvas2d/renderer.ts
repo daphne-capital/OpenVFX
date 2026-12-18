@@ -192,6 +192,18 @@ function screen(ctx: Ctx, item: ShapeItem): boolean {
       }
       return count > 0;
     }
+    case 'exposure': {
+      // The shader's two beats: a bright tint of the first colour, then a dip into shadow tinted by the second.
+      const u = item.t[1];
+      const cut = Math.min(0.99, Math.max(0.01, p('split')));
+      const step = (a: number, b: number, v: number) => { const k = unit((v - a) / (b - a)); return k * k * (3 - 2 * k); };
+      if (u < cut) {
+        ctx.fillStyle = colour([0, 1, 2].map((i) => 1 - (1 - item.c[i]!) * 0.28));
+        return wash(p('peak') * (1 - step(0, cut, u)));
+      }
+      ctx.fillStyle = colour([4, 5, 6].map((i) => item.c[i]! * 0.08));
+      return wash(p('dip') * step(cut, cut + (1 - cut) * 0.2, u) * (1 - step(cut, 1, u)));
+    }
     default: return false; // An unknown screen shader must never turn into a solid flash.
   }
 }

@@ -135,7 +135,7 @@ function wrapFx(fx: Fx, def: EffectDef, clock: SheetClock, record: LayerRecord[]
       fx.shape(shape, spec);
     },
     post(shape: ShapeDef, spec) {
-      timed('post', spec, { shape: shape.name, flash: spec.flash === true, warp: shape.warp === true, color: spec.color ?? 'primary' });
+      timed('post', spec, { shape: shape.name, flash: spec.flash === true || shape.flash === true, warp: shape.warp === true, color: spec.color ?? 'primary' });
       // Kept as a layer (so later layers keep their index and random numbers) but drawn at alpha 0. A scene warp
       // still draws its declared fallback shape, which is an ordinary shape inside the effect's square.
       fx.post(shape, { ...spec, alpha: 0 });

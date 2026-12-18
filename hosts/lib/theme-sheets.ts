@@ -21,6 +21,8 @@ export async function loadThemeSheets(theme: Theme, directory = './vfx/sheets', 
       image.crossOrigin = 'anonymous';
       image.src = `${base}.png`;
       await image.decode();
+      // A picture that is not a whole number of cells is some other file: the marks stay.
+      if (image.naturalWidth > 0 && image.naturalHeight > 0 && (image.naturalWidth % grid.columns !== 0 || image.naturalHeight % grid.rows !== 0)) throw new Error(`Sheet ${name}: the picture does not fit its ${grid.columns} x ${grid.rows} grid`);
       const picture: Picture = { image, grid, frames, matter: true, fps: 'life', loop: loop === true, randomStart: loop === true };
       for (const kind of kinds) if (sheets[kind] === name) pictures[kind] = picture;
     } catch (error) {
