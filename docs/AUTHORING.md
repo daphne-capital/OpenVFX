@@ -146,6 +146,7 @@ Call these inside `build(fx)`. Later layers draw on top.
 | Call | Draws |
 | --- | --- |
 | `fx.sprites({...})` | Particles: a burst (`count`, optional `emit` window) or a stream (`rate`). Motion from `from`, `dir`, `spread`, `speed`, `gravity`, `drag`, `orbit`, `pull`, `wobble`; look from `size`, `sizeOver`, `aspect`, `rot`, `color`, `alphaOver`, `glow`. `each(p)` has the last word on every particle and must be pure. |
+| `fx.field({...})` | Thousands of particles in one draw call, moved on the GPU. See [Fields](#fields-many-particles). |
 | `fx.ribbon({...})` | A band along `path(s, u)` whose `head` and `tail` sweep over time: slashes, arcs, beams. |
 | `fx.trail({...})` | A ribbon that follows the effect as it moves. |
 | `fx.shape(def, {...})` | A quad with a small fragment shader from `shapes/`: rings, discs, bursts, or your own. |
@@ -234,6 +235,91 @@ layer order rather than writing scene depth.
 The material shades `color` against `color2` with a key and up to four of this play's lights (`lights: true`).
 `color3` lights the rim and dissolving edges. `erode` sweeps scrolling noise from intact (0) to gone (1);
 `alpha` controls coverage and `emissive` sends a share to bloom. Use roles, never literal colours.
+
+### Fields: many particles
+
+```ts
+fx.field({ name: 'embers', count: 12000, emit: 0.4, life: [0.8, 1.6], sprite: 'spark', from: { shape: 'disc', r: 0.4 },
+  speed: [1, 4], gravity: 0.3, drag: 1.2, size: [0.02, 0.05], sizeOver: u => 1 - u,
+  color: ['core', 'primary', 'secondary'], alphaOver: u => 1 - u * u, glow: 0.8,
+  flow: { strength: 0.9, scale: 0.7, scroll: 1 } });
+```
+
+`fx.field` takes the options of `fx.sprites` and draws them as one item whose particles are computed in the vertex
+shader, so a count in the tens of thousands costs about what a few hundred sprites cost. Use it when the number of
+particles is the look: dust storms, ember showers, swarms, spray, snow.
+
+- It has no `each`, `world`, `wobble` or `velocityStretch`: nothing runs per particle on the CPU.
+- `color` is one role, or a list of roles the particle passes through over its life.
+- `flow` adds curl motion: `strength` in units/s, `scale` the eddy size in units, `scroll` how fast the eddies change.
+- Curves over life (`sizeOver`, `alphaOver`, colour) are sampled at 17 ages. Keep them smooth.
+- Canvas 2D draws the first 1024 particles of the same stream. The same index is the same particle everywhere, so a
+  lower density keeps a subset of the full picture.
+- A field keeps its mark when a game replaces the sprite with a sheet of frames.
+- The gate counts a field's particles apart from sprite marks; its reach, energy and endings are measured as for sprites.
+
+### Matter shapes
+
+[`shapes/matter.ts`](../shapes/matter.ts) holds eight shapes that draw volume instead of flat marks. Each takes three
+colour roles (`color`, `color2`, `color3`) and a few parameters to animate:
+
+| Shape | Draws | Animate |
+| --- | --- | --- |
+| `fireball` | An expanding detonation | `age` 0 to 1; `color` the hottest light, `color3` the smoke |
+| `flame` (named `matter-flame`) | A looping upright flame with a hot foot | `sway` for gusts, `width` as it dies down |
+| `billow` | A rolling smoke bank | `light` toward the flash, then `age` 0 to 1 to tear it apart |
+| `shockfront` | A pressure wave with an inner reflection | `radius` 0.1 to 0.9, `breakup` up to 1 |
+| `core` | A charged nucleus with twisting filaments | `radius` pulse, `corona` on release |
+| `flow` | Streaming bands for beams and auras | stretch along x; `erosion` 0 to 1 to dissolve |
+| `splash` | An upright splash crown | `age` 0 to 1: rise, beads, fall |
+| `scorch` | A charred scar with glowing fissures | `heat` 1 to 0, then fade the layer |
+
+```ts
+import { billow, fireball, scorch } from '../../shapes/matter.ts';
+
+fx.shape(scorch, { name: 'scar', space: 'ground', size: R, dur: 2.4, color: 'secondary', color2: 'primary', color3: 'core',
+  p: { heat: u => 1 - u }, alpha: u => 1 - u * u * u });
+fx.shape(fireball, { name: 'fire', size: u => R * (0.5 + 0.7 * u), dur: 0.7, color: 'core', color2: 'primary', color3: 'secondary',
+  p: { age: u => u }, glow: 0.9 });
+fx.shape(billow, { name: 'smoke', at: 0.15, size: u => R * (0.8 + 0.6 * u), dur: 1.6, color: 'secondary', color2: 'primary', color3: 'core',
+  p: { age: u => u, light: u => 2.3 * (1 - u) }, alpha: u => 1 - u });
+```
+
+Build an effect from matter first (the body), then add sprites, ribbons and lights as accents. One matter shape with
+the right timing reads better than six flat rings.
+
+### Lens shapes
+
+[`shapes/lens.ts`](../shapes/lens.ts) bends, blurs or re-exposes the picture behind an effect. Five are warps, drawn with
+`fx.post(shape, { anchored: true, fallback })`; a host without the game's picture draws the fallback shape instead, so
+always give one unless the other layers carry the moment (`'none'`).
+
+| Shape | Does | Parameters (defaults) |
+| --- | --- | --- |
+| `radialBlur` | Zoom streaks out of the anchor, easing to rest | `strength` 0.095, `decay` 2 |
+| `fringe` | Splits red and blue toward the edges | `strength` 0.006, `falloff` 1.5 |
+| `shockLens` | A travelling pressure crest that bends the scene | `start` 0.15, `end` 3.5, `width` 0.48, `strength` 0.16 |
+| `heatBlur` | Rising air above the anchor | `width` 1.3, `height` 1.8, `grain` 0.38, `rise` 1.7, `strength` 0.12 |
+| `focusPull` | A soft-focus pulse outside a sharp disc | `radius` 0.8, `feather` 0.9, `strength` 0.014 |
+| `exposure` | A flash to a bright tint, a dip into shadow, a recovery. A flash, not a warp | `peak` 0.55, `dip` 0.18, `split` 0.24 |
+
+```ts
+import { ring } from '../../shapes/basic.ts';
+import { exposure, shockLens } from '../../shapes/lens.ts';
+
+fx.post(shockLens, { name: 'pressure', anchored: true, dur: 0.5, p: { strength: u => 0.16 * (1 - u) },
+  fallback: { shape: ring, spec: { size: u => 3.5 * u, color: 'primary', alpha: u => 0.5 * (1 - u) } } });
+fx.post(exposure, { name: 'flare', dur: 0.14, color: 'core', color2: 'secondary' });
+```
+
+Keep a lens short and small: it is the accent of a heavy moment, not a layer of every effect. `exposure` is counted
+by the flash limiter and left out in reduced motion, like every flash.
+
+### Velocity stretch
+
+`fx.sprites({ ..., velocityStretch: 0.6 })` draws each particle longer along its motion, in proportion to its speed, so
+fast sparks read as streaks and slow ones as dots. `{ amount: 0.6, max: 4 }` caps the length at `max` times the
+particle's size (default 5). It is off in reduced motion and for sprites a game replaced with a picture.
 
 ## Every effect is fully customisable
 
