@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "arcane.clay-sigils",
+  "search": {
+    "en": {
+      "e": [
+        "stamping clay runes",
+        "three clay seal impressions",
+        "press glyphs into clay",
+        "rune stamp moving across tokens",
+        "clay discs stamped in order",
+        "row of imprinted sigils"
+      ],
+      "c": [
+        "magic seal press",
+        "stamp each symbol",
+        "engraved clay medallions",
+        "rune lock sequence",
+        "three symbol combination",
+        "clay tablet markings",
+        "geometric seal stamps",
+        "ritual puzzle tokens",
+        "glyphs appearing in order",
+        "stamp leaving an imprint",
+        "pressed rune discs"
+      ],
+      "l": [
+        "ancient temple puzzle",
+        "magic lock opening",
+        "crafting confirmation",
+        "pottery workshop",
+        "secret code entry",
+        "ritual completion"
+      ]
+    },
+    "zh": {
+      "e": [
+        "泥印符文",
+        "依次盖下三枚印章",
+        "黏土压印符号"
+      ],
+      "c": [
+        "符文锁机关",
+        "仪式印记",
+        "解谜盖章"
+      ]
+    },
+    "variants": {
+      "terracotta": {
+        "e": [
+          "rough terracotta rune stamps",
+          "deep ochre clay impressions"
+        ],
+        "c": [
+          "ragged pottery seals",
+          "ancient earthenware marks"
+        ]
+      },
+      "jadePair": {
+        "e": [
+          "two polished jade sigils",
+          "twin green seal impressions"
+        ],
+        "c": [
+          "paired rune lock",
+          "large jade tokens"
+        ]
+      },
+      "fastCipher": {
+        "e": [
+          "rapid four rune stamping",
+          "four glyph code confirmation"
+        ],
+        "c": [
+          "quick puzzle unlock",
+          "short cipher sequence"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T01:28:40.609Z",
+    "src": "fc5e7b7ee596aab6eb6e56b7108611205e9a296d591e0dff7dd08eee6172e0a0"
+  }
+}
