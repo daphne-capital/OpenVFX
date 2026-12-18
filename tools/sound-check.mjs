@@ -306,6 +306,10 @@ try {
 
   const expressive = async (changes = {}, room = 0) => decode(await page.evaluate(
     ({ e, room }) => window.__sound.expressive(e, room), { e: { name: 'heavy', seed: 42, ...changes }, room }));
+  const followed = await page.evaluate(() => window.__sound.followed());
+  const bridge = maxDiff(decode(followed.actual), decode(followed.direct));
+  console.log(`Followed player vs direct seeded play: ${bridge.toExponential(2)} max difference`);
+  if (!(bridge < 1e-6)) fail('player seed, scale or intensity lost');
   const dry = await expressive();
   const replay = maxDiff(dry, await expressive({ id: 101 }));
   const variant = maxDiff(dry, await expressive({ seed: 43 }));

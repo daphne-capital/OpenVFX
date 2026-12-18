@@ -139,6 +139,26 @@ const api = {
     return (await render(0.8, { ...RAW, room }, (s) => s.play(e))).pcm;
   },
 
+  /** Replay the player's actual event directly to check the handle-to-motion bridge. */
+  async followed(): Promise<{ actual: string; direct: string }> {
+    const motion = { seed: 7.5, scale: 1.8, intensity: 1.6 };
+    const events: SoundEvent[] = [];
+    const actual = await render(0.8, RAW, (s) => {
+      const theme = THEMES[0];
+      if (!theme) throw new Error('no theme');
+      const vfx = createVfx({ theme, effects: EFFECTS, on: {
+        sound(e) { events.push(e); s.callbacks.sound(e); }, soundStop: s.callbacks.soundStop,
+      } });
+      s.follow(vfx.play('impact.hit-spark', motion), motion);
+      vfx.update(1 / 60);
+    });
+    if (!events.length) throw new Error('no player event');
+    const direct = await render(0.8, RAW, (s) => {
+      for (const e of events) s.play({ ...e, ...motion });
+    });
+    return { actual: actual.pcm, direct: direct.pcm };
+  },
+
   /** One sound at pitch 1, volume 1: raw (master 1, no limiter) and as heard (default settings). */
   async oneShot(name: SoundName): Promise<{ pre: Rendered; post: Rendered; master: number }> {
     const e = { name, pitch: 1, volume: 1, loop: false, id: 1, x: 0, y: 0, z: 0 };
