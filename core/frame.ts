@@ -135,6 +135,10 @@ export class Frame {
   declare ambient?: string;
   /** Remaining ray-march slots, only present when requested by a volume renderer. */
   declare volumeSlots?: number;
+  declare volumeQuality?: readonly [number, number];
+  declare flatParticles?: boolean;
+  declare skipPaths?: boolean;
+  declare lazyPaths?: boolean;
   marks = new Float32Array(MARK_FLOATS * 1024);
   markCount = 0;
   /** Final ceiling even if a callback replaces an emitter after the frame was budgeted. */
@@ -163,6 +167,10 @@ export class Frame {
 
   begin(): void {
     if (this.volumeSlots !== undefined) delete this.volumeSlots;
+    if (this.volumeQuality) delete this.volumeQuality;
+    if (this.lazyPaths) delete this.lazyPaths;
+    if (this.skipPaths) delete this.skipPaths;
+    if (this.flatParticles) delete this.flatParticles;
     this.markCount = 0;
     this.vertCount = 0;
     this.items.length = 0;

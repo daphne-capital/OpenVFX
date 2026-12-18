@@ -56,6 +56,26 @@ test('matter slots use sheets, keep plain sprite pictures separate and obey part
   assert.notDeepEqual(frameBytes(draw(sparks, 0.17)), frameBytes(draw(sparks, 0.17, {}, { wind: 8, gravity: -1 })));
 });
 
+for (const title of ['sparkStreaks', 'debrisChips', 'embers']) {
+  test(`${title}: spatial spray keeps its groups and budget`, () => {
+    const def = EFFECTS.find(e => e.title === title);
+    const summary = describeEffect(def, THEMES[0]);
+    assert.equal(summary.layers.length, title === 'sparkStreaks' ? 3 : 2);
+    assert.ok(summary.layers.every(l => l.from3d?.shape === 'sphere'));
+    if (title === 'embers') assert.deepEqual(summary.sheetSlots, ['ember']);
+    if (title === 'debrisChips') assert.deepEqual(summary.fieldPaths, ['debris']);
+    const p = createVfx({ theme: THEMES[0], effects: [def], unit: 1, budget: { particles: 9 } });
+    p.play(def, { seed: 9 }); p.setTime(.19);
+    const view = { right: [1,0,0], up: [0,1,0], normal: [0,0,1], groundX: [1,0,0], groundY: [0,0,-1], groundN: [0,1,0] };
+    const f = p.frame(view);
+    const fields = f.items.filter(i => i.kind === 'field');
+    assert.ok(f.markCount + fields.reduce((n, i) => n + i.count, 0) <= 9);
+    if (title === 'debrisChips') assert.ok(fields.length && fields.every(i => i.data[90] === 2));
+    else assert.ok(Array.from({ length: f.markCount }, (_, i) => f.marks[i * 20 + 2]).some(z => Math.abs(z) > .001));
+    assert.equal(p.frame(view, false, { flatParticles: true, skipPaths: true }).items.some(i => i.kind === 'field'), false);
+  });
+}
+
 test('scan, gate records, registry and subset bundle follow transitive blocks', async () => {
   const file = 'effects/fire/crust-blister-burst.ts';
   const scan = scanEffect(file);

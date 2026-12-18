@@ -9,6 +9,7 @@ import type {
 
 /** One part's changes, merged. */
 export interface PartMods {
+  volume?: false;
   off: boolean;
   size: number;
   opacity: number;
@@ -230,6 +231,7 @@ export function mergeStyles(list: readonly (Styling | undefined)[]): Style {
         const from: PartStyle | undefined = s.parts[name];
         if (!from || typeof from !== 'object') continue;
         const to = (parts[name] ??= newPart());
+        if (from.volume === false) to.volume = false;
         if (typeof from.off === 'boolean') to.off = from.off;
         if (num(from.size)) to.size *= from.size;
         if (num(from.opacity)) to.opacity *= from.opacity;

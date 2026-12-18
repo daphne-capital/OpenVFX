@@ -18,10 +18,10 @@ export function pullSlope(curve: Curve, u: number, life: number): number {
 }
 
 /** Project velocity, not position: no camera translation or previous-frame state. No per-particle allocation. */
-export function stretchMark(p: Particle, pl: Place, view: View, rate: number, amount: number, cap: number): void {
-  const x = pl.bxx * p.vx + pl.byx * p.vy;
-  const y = pl.bxy * p.vx + pl.byy * p.vy;
-  const z = pl.bxz * p.vx + pl.byz * p.vy;
+export function stretchMark(p: Particle, pl: Place, view: View, rate: number, amount: number, cap: number, vz = 0): void {
+  const x = pl.bxx * p.vx + pl.byx * p.vy + pl.bnx * vz;
+  const y = pl.bxy * p.vx + pl.byy * p.vy + pl.bny * vz;
+  const z = pl.bxz * p.vx + pl.byz * p.vy + pl.bnz * vz;
   const dx = x * view.right[0] + y * view.right[1] + z * view.right[2];
   const dy = x * view.up[0] + y * view.up[1] + z * view.up[2];
   const speed = Math.hypot(dx, dy) * rate;

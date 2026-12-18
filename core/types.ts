@@ -242,6 +242,9 @@ export interface FieldSpec extends Omit<SpritesSpec, 'each' | 'world' | 'wobble'
 }
 
 export interface SpritesSpec extends LayerTiming {
+  /** Spatial counterpart of a planar spray. Keep the ordinary sprite for a flat projection or a sheet. */
+  flight?: { from3d: { shape: 'sphere'; at: Vec3; r: number }; tilt?: number; dragZ?: number; flowZ?: number;
+    path?: import('./field-paths.ts').FieldPathName; pathScale?: number };
   /** Draw this picture from Styling.shapes when available; the procedural layer is its fallback. */
   sheet?: SheetSlot;
   /** The colour order of this layer. Set automatically by materialPaint or materialShape. */
@@ -353,6 +356,8 @@ export interface ShapeDef {
 }
 
 export interface ShapeSpec extends LayerTiming {
+  /** Keep the ordinary shape or sheet even on a ray-marching host. */
+  volume?: false;
   /** Draw this picture from Styling.shapes when available; the procedural layer is its fallback. */
   sheet?: SheetSlot;
   /** The colour order of this layer. Set automatically by materialPaint or materialShape. */
@@ -630,6 +635,8 @@ export interface Variant extends Styling {
 
 /** Changes to one named part of an effect (a layer's `name`). */
 export interface PartStyle {
+  /** Disable ray marching for every shape in this part. */
+  volume?: false;
   /** Leave the part out. */
   off?: boolean;
   /** Recolour only this part, as `Styling.colors`. */

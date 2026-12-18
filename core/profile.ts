@@ -19,7 +19,7 @@ export function sizeClass(size: Profile['size']): SizeClass {
 
 /** Never override an explicit renderer budget. */
 export function volumeLimit(profile: Profile | undefined, requested?: number): number {
-  return requested ?? (profile?.quality === 'low' ? 0 : profile?.quality === 'mid' ? 2 : Infinity);
+  return requested ?? (profile?.quality === 'low' ? 0 : profile?.quality === 'mid' ? 2 : 3);
 }
 
 /** Fill only missing player options. Keep the caller's profile intact, including 'auto' for a host that can sample. */

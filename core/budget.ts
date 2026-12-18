@@ -104,6 +104,42 @@ interface Play {
 
 const limit = (n?: number): number => typeof n === 'number' && Number.isFinite(n) && n >= 0 ? n : Infinity;
 
+/** Shared hysteresis for update-driven particle budgets and host frame intervals. */
+export class FrameFeedback {
+  private average = 0;
+  private streak = 0;
+  private trial = 0;
+  private trialCost = 0;
+  private recovery = 45;
+  private readonly target: number;
+  constructor(target: number) { this.target = target; }
+  /** update() receives seconds. Bound the effect of long pauses and never use wall time in a replay. */
+  step(dt: number, canDrop: boolean, canRaise: boolean): number {
+    if (this.target === Infinity || !(dt > 0) || !Number.isFinite(dt)) return 0;
+    const ratio = Math.min(2, dt * 1000 / this.target);
+    this.average += (ratio - this.average) * (this.average === 0 ? 1 : 0.125);
+    if (this.average > 1.05) this.streak = Math.max(0, this.streak) + 1;
+    else if (this.average < 0.9) this.streak = Math.min(0, this.streak) - 1;
+    else this.streak = 0;
+    // A raise is a trial: if it quickly forces a drop, the low cost at the old level was not spare
+    // capacity. Back off retries until the load really drops, or the higher level proves sustainable.
+    if (this.trial > 0 && --this.trial === 0) this.recovery = 45;
+    if (this.average < this.trialCost * 0.85) this.recovery = 45;
+    if (canDrop && this.streak >= 6) {
+      this.recovery = this.trial > 0 ? Math.min(2880, this.recovery * 4) : 45;
+      this.trial = 0;
+      this.streak = 0;
+      return -1;
+    } else if (canRaise && this.streak <= -this.recovery) {
+      this.trialCost = this.average;
+      this.trial = 45;
+      this.streak = 0;
+      return 1;
+    }
+    return 0;
+  }
+}
+
 export class Budget {
   readonly effects: number;
   readonly volumes?: number;
@@ -111,11 +147,8 @@ export class Budget {
   private readonly brightness: number;
   readonly sheetLights: number;
   private readonly target: number;
-  private average = 0;
-  private streak = 0;
-  private trial = 0;
-  private trialCost = 0;
-  private recovery = 45;
+  private readonly feedback: FrameFeedback;
+  private fieldScale = 1;
   level = 1;
   private readonly hits: ParticleSlots[] = [];
   private readonly background: ParticleSlots[] = [];
@@ -128,6 +161,7 @@ export class Budget {
     this.brightness = limit(options.brightness);
     this.sheetLights = Math.min(MAX_SHEET_LIGHTS, Math.floor(limit(options.sheetLights)));
     this.target = limit(options.frameMs) || Infinity;
+    this.feedback = new FrameFeedback(this.target);
   }
 
   private building = 0;
@@ -165,45 +199,25 @@ export class Budget {
     return live;
   }
 
-  /** update() receives seconds. Bound the effect of long pauses and never use wall time in a replay. */
   step(dt: number): void {
-    if (this.target === Infinity || !(dt > 0) || !Number.isFinite(dt)) return;
-    const ratio = Math.min(2, dt * 1000 / this.target);
-    this.average += (ratio - this.average) * (this.average === 0 ? 1 : 0.125);
-    if (this.average > 1.05) this.streak = Math.max(0, this.streak) + 1;
-    else if (this.average < 0.9) this.streak = Math.min(0, this.streak) - 1;
-    else this.streak = 0;
-    // A raise is a trial: if it quickly forces a drop, the low cost at the old level was not spare
-    // capacity. Back off retries until the load really drops, or the higher level proves sustainable.
-    if (this.trial > 0 && --this.trial === 0) this.recovery = 45;
-    if (this.average < this.trialCost * 0.85) this.recovery = 45;
-    if (this.level > 0.25 && this.streak >= 6) {
-      this.recovery = this.trial > 0 ? Math.min(2880, this.recovery * 4) : 45;
-      this.trial = 0;
-      this.level -= 0.25;
-      this.streak = 0;
-    } else if (this.level < 1 && this.streak <= -this.recovery) {
-      this.trialCost = this.average;
-      this.trial = 45;
-      this.level += 0.25;
-      this.streak = 0;
-    }
+    this.level += this.feedback.step(dt, this.level > .25, this.level < 1) * .25;
   }
 
   /** A draw callback may restyle a later play after prepare. Keep its reservations until the next split. */
   replace(previous: Play['layers'], layers: Play['layers']): void {
-    if (this.particles === Infinity && this.target === Infinity) return;
+    if (this.particles === Infinity && this.target === Infinity && this.fieldScale === 1) return;
     for (let i = 0; i < layers.length; i++) {
       const p = layers[i]?.particles;
       if (!p) continue;
-      p.reset(this.level);
+      p.reset(p.instanced ? this.level * this.fieldScale : this.level);
       if (this.particles !== Infinity) p.limit = Math.min(p.limit, previous[i]?.particles?.limit ?? 0);
     }
   }
 
   /** Split the available slots before drawing, independently of camera depth, art style and layer batching. */
-  prepare(plays: readonly Play[]): void {
-    if (this.particles === Infinity && this.target === Infinity) return;
+  prepare(plays: readonly Play[], fields = 1): void {
+    if (this.particles === Infinity && this.target === Infinity && fields === 1 && this.fieldScale === 1) return;
+    this.fieldScale = fields;
     const { hits, background, level } = this;
     // Scale the ceiling too. If demand is far above the hard limit, scaling demand alone would save no work.
     const capacity = this.particles === 0 ? 0 : Math.max(1, Math.floor(this.particles * level));
@@ -212,7 +226,7 @@ export class Budget {
       for (const layer of play.layers) {
         const p = layer.particles;
         if (!p || !p.count) continue;
-        p.reset(level);
+        p.reset(p.instanced ? level * fields : level);
         const age = play.age - (p.onStop ? play.stopAge : 0);
         if (age + 1e-9 < p.at || age > p.until) { p.limit = 0; continue; }
         if (p.count === Infinity) sims++;

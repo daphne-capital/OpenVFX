@@ -25,6 +25,7 @@ export function sparkStreaks(fx: Fx, prefix: string, o: SprayOptions = {}) {
   for (const [offset, count, power] of [[-0.31, first, 1], [0.26, second, 0.84], [0.06, n - first - second, 0.63]] as const) {
     const top = speed * power * fx.rand.range(0.92, 1.13);
     fx.sprites({ name: part(prefix, o.name ?? 'sparks'), at, count, sprite: 'spark', from: { shape: 'point', at: [x, y] },
+      flight: { from3d: { shape: 'sphere', at: [x, y, 0], r: 0.025 * r }, tilt: offset * 1.4, dragZ: 1.09 / d },
       emit: d * 0.08, life: [0.55 * d, 0.92 * d], dir: (o.dir ?? Math.PI / 2) + (offset + tilt) * span,
       spread: span * 0.26, speed: [0.68 * top, top], drag: 1.09 / d, gravity: (o.gravity ?? 9 * r) * motion,
       size: [0.52 * width, width], sizeOver: fall(0.19), rot: 'velocity', aspect: fx.reduced ? 1.45 : 2.2,
@@ -43,6 +44,7 @@ export function debrisChips(fx: Fx, prefix: string, o: SprayOptions = {}) {
     const w = large ? width : width * 0.54;
     fx.sprites({ name: part(prefix, o.name ?? 'chips'), at, count: large ? Math.ceil(n / 3) : n - Math.ceil(n / 3),
       emit: 0.08 * d, life: [0.59 * d, 0.92 * d], sprite: 'shard', from: { shape: 'point', at: [x, y] },
+      flight: { from3d: { shape: 'sphere', at: [x, y, 0], r: 0.025 * r }, path: 'debris', pathScale: r },
       speed: [0.63 * speed, speed * (large ? 0.93 : 1.21)], dir, spread: o.spread ?? 2.48, drag: 0.72 / d,
       gravity: (o.gravity ?? 14 * r) * motion, rot: [0, 6.28], spin: [-11 * motion, 11 * motion],
       size: [w * 0.64, w], aspect: [1.32, 2.45], sizeOver: fall(0.54), color: materialPaint(o.material ?? 'earth'), glow: 0.05 });

@@ -93,8 +93,9 @@ export function fieldPacket(s: FieldSpec, k: Settings) {
       // The floor's axes are X, -Z, Y. Remap positions, never billboard axes.
       v.set([p.bnx, p.bny, p.bnz, 0, -p.byx, -p.byy, -p.byz], 64);
     }
-    const path = s.path && run.fieldPaths?.[s.path];
+    const path = !run.frame.skipPaths && s.path ? run.fieldPaths?.[s.path] : undefined;
     if (spatial) {
+      v[90] = run.frame.flatParticles && !path ? 0 : s.path && !run.frame.skipPaths ? FIELD_PATH_NAMES.indexOf(s.path) + 2 : 1;
       v[63] = path?.particles ?? 0; v[67] = path?.takes ?? 0;
       v[71] = k.look.wind; v[75] = k.look.lift; v[79] = k.look.gravity;
       v[91] = !world && run.view.normal[2] === 1 ? 1 : 0;
