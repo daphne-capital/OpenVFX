@@ -1,4 +1,5 @@
-import { defineEffect, ease, fade, fall, keys, ramp, TAU } from '../../core/index.ts';
+import { defineEffect, ease, fade, fall, keys, materialPaint, ramp, TAU } from '../../core/index.ts';
+import { sparkStreaks } from '../../blocks/impact.ts';
 import type { Fx } from '../../core/index.ts';
 import { burst, glow, ring } from '../../shapes/basic.ts';
 import { igniteFlames } from '../../shapes/ignite.ts';
@@ -72,7 +73,7 @@ function ignite(fx: Fx<Param>, calm: boolean): void {
 
   fx.shape(igniteFlames, {
     name: 'flames', dur: 0.78, pos: [0, flameCenterY], size: [flameHalfW, flameHalfH],
-    color: 'primary', color2: 'secondary', color3: 'core', alpha: 1, glow: flat ? 0 : 0.96,
+    material: 'fire', color: 'primary', color2: 'secondary', color3: 'core', alpha: 1, glow: flat ? 0 : 0.96,
     p: {
       rise: flameRise,
       width: flameWidth,
@@ -107,7 +108,7 @@ function ignite(fx: Fx<Param>, calm: boolean): void {
         tail: keys([0, 0], [0.32, 0], [1, 1]),
         width: keys([0, 0.14 * S], [0.32, 0.24 * S], [0.82, 0.07 * S], [1, 0]),
         taper: (s) => Math.sin(s * Math.PI) * 0.85 + 0.15,
-        color: i === 0 ? ['core', 'accent', 'accent', 'primary'] : ['accent', 'accent', 'primary', 'secondary'],
+        material: 'fire', color: i === 0 ? materialPaint('fire', 'head') : ['secondary', 'primary', 'accent', 'accent'],
         alpha: 1, glow: flat ? 0 : 0.95, segments: 24,
       });
     }
@@ -115,21 +116,14 @@ function ignite(fx: Fx<Param>, calm: boolean): void {
 
   // 5. Fast ignition sparks snapping outward from the base and arcing down under real gravity.
   if (fx.p.sparks >= 1) {
-    fx.sprites({
-      name: 'sparks', sprite: 'spark', at: 0.01, count: fx.p.sparks * n, emit: calm ? 0.1 : 0.05,
-      life: [0.24, 0.42], from: { shape: 'ring', r: 0.5 * S, at: [0, baseY * 0.4] },
-      speed: calm ? [1.6 * S, 3.0 * S] : [3.2 * S, 6.2 * S], drag: 3.8, gravity: (calm ? 2.0 : 4.2) * S,
-      size: [0.065 * Math.sqrt(S), 0.105 * Math.sqrt(S)], aspect: [2.4, 4.2],
-      sizeOver: flat ? keys([0, 0.85], [0.15, 1], [0.68, 0.68], [1, 0]) : fall(0.32),
-      alphaOver: flat ? undefined : fall(0.45),
-      color: ['accent', 'accent', 'core'], glow: g,
-    });
+    sparkStreaks(fx, '', { at: 0.01, duration: 0.46, pos: [0, baseY * 0.4], count: fx.p.sparks,
+      speed: 7.3 * S, gravity: 4.2 * S, spread: TAU, width: 0.098 * Math.sqrt(S) });
   }
 
   // 6. Embers bursting out wide around the wrapped body and rising on real buoyant (negative) gravity.
   if (fx.p.embers >= 1) {
     fx.sprites({
-      name: 'embers', sprite: 'mote', at: 0.04, count: fx.p.embers * n, emit: 0.16,
+      name: 'embers', sprite: 'mote', sheet: 'ember', at: 0.04, count: fx.p.embers * n, emit: 0.16,
       life: [0.35, 0.56], from: { shape: 'ring', r: 0.68 * S, at: [0, 0.1 * S] },
       speed: calm ? [0.9 * F, 1.8 * F] : [1.8 * F, 3.4 * F],
       gravity: -(calm ? 1.8 : 3.6) * F, drag: 2.1,
@@ -137,7 +131,7 @@ function ignite(fx: Fx<Param>, calm: boolean): void {
       sizeOver: keys([0, 0.55], [0.15, 1], [0.7, 0.78], [1, 0]),
       alphaOver: flat ? undefined : fade(0.06, 0.35),
       wobble: calm ? undefined : { amp: 0.12 * fx.p.flicker, freq: 3.2 },
-      color: ['accent', 'accent', 'primary', 'secondary'], glow: g,
+      color: materialPaint('embers'), glow: g,
     });
   }
 
@@ -150,7 +144,7 @@ function ignite(fx: Fx<Param>, calm: boolean): void {
     sizeOver: keys([0, 0.5], [0.22, 1], [0.7, 0.6], [1, 0]),
     rot: [0, TAU], spin: calm ? 0 : [-1.8, 1.8],
     alphaOver: flat ? undefined : fade(0.12, 0.45),
-    color: ['primary', 'secondary', 'secondary'], glow: flat ? 0 : 0.65,
+    color: materialPaint('fire'), glow: flat ? 0 : 0.65,
   });
 
   // 8. Dynamic warm light pulsing with the catch and settling down.
