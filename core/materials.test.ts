@@ -67,7 +67,7 @@ test('one to four game colours reach their own stops and part overrides still wi
     assert.deepEqual(paintSlots(probe(paint), resolveLook(neon, null)), slots);
     for (let n = 1; n <= 4; n++) {
       const colors = palette.slice(0, n);
-      const at = Math.max(0.001, Math.min(0.999, paint.indexOf(slots[n - 1]!) / (paint.length - 1)));
+      const at = Math.max(0.03, Math.min(0.97, paint.indexOf(slots[n - 1]!) / (paint.length - 1)));
       const a = mark(paint, at, { colors });
       colors[n - 1] = '#28df4a';
       const b = mark(paint, at, { parts: { flame: { colors } } });
