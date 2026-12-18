@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.board-dust-air-blast",
   "src": {
-    "effects/tech/board-dust-air-blast.ts": "97fec4898cc951c264e2220e1ee0dec3e84c76ec47e84ea9c2694d4ee87830aa"
+    "effects/tech/board-dust-air-blast.ts": "ac1b804db91a8c85027554e17164f5224d504162feb5210cc4b3504db1a0b26d"
   },
   "kind": "spray",
   "kind2": "vapour",
@@ -166,6 +166,17 @@
         "c": [
           "dusty gust",
           "pulsing air waves"
+        ]
+      },
+      "redDustJets": {
+        "e": [
+          "air jets blowing red dust",
+          "compressed air scattering red grit",
+          "red powder blown away"
+        ],
+        "c": [
+          "red dust plume",
+          "air blast through dust"
         ]
       }
     },

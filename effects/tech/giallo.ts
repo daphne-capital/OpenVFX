@@ -80,6 +80,8 @@ export default defineEffect({
   id: 'tech.giallo',
   title: 'Giallo corridor',
   category: 'tech',
+  kind: 'lightcast',
+  objects: ['door'],
   use: 'A thriller scene in a long hall: red light from an open door, a blue gel sliding in from the far end and a hard violet seam crossing the floor. Play it on the floor of the corridor, centred, and stop it when the scene ends.',
   find: {
     en: ['giallo', 'red blue gel', 'corridor light', 'thriller corridor', 'hallway lighting', 'neon noir', 'gel light', 'colour seam', 'open door light'],
@@ -127,6 +129,13 @@ export default defineEffect({
     crossfire: {
       about: 'Thin gels that slide in and out three times a period, with a narrow hard seam leaning the other way.',
       params: { sweeps: 3, seam: 0.18, slant: -0.6, density: 1.3, haze: 0.3 },
+    },
+    hullReflection: {
+      about: 'A slanted turquoise reflection slides across the blue panels of a polished hull.',
+      colors: ['#15263d', '#215d84', '#25edfa', '#e4ffff'],
+      params: { hall: 5.6, width: 1.5, reach: 0.82, seam: 0.52, slant: -0.6, haze: 0, dust: 0, tile: 1.4, density: 0.85 },
+      parts: { door: { off: true }, seam: { stretch: [1, 0.76] } },
+      glow: 0.5, speed: 0.75,
     },
   },
   build(fx) {

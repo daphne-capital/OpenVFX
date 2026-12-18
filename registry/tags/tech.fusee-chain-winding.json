@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.fusee-chain-winding",
   "src": {
-    "effects/tech/fusee-chain-winding.ts": "e3e11227d0e408dc2dcbf5b397312b8b25bf2f46023bdd9a9085ceb1b293d319"
+    "effects/tech/fusee-chain-winding.ts": "cbaa8dfb40c0fbb8bc777e845fc4be63babec0389ce8c5484fc2a2bc9fd4fb6f"
   },
   "kind": "orbit",
   "kind2": "cord",
@@ -130,6 +130,17 @@
         "c": [
           "vintage copper winding",
           "gentle barrel taper"
+        ]
+      },
+      "candyCord": {
+        "e": [
+          "candy cord winding on drum",
+          "candy rope winding",
+          "striped candy spool"
+        ],
+        "c": [
+          "pink candy cord",
+          "winding drum"
         ]
       }
     },

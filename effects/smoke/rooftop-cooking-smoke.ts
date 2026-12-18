@@ -370,6 +370,21 @@ export default defineEffect({
         smokePuffs: { size: 2.9 },
       },
     },
+    burntMetal: {
+      about: 'A thin thread of blue-gray smoke curls up from scorched metal as it cools.',
+      colors: ['#96a6b6', '#656d75', '#626873', '#b0becb'],
+      scale: 1.42,
+      glow: 0,
+      speed: 0.86,
+      params: {
+        threadCount: 1, riseSpeed: 2, threadThinness: 1.8, plumeHeight: 0.96, windDrift: 0.23,
+        puffRate: 7, emberRate: 0,
+      },
+      parts: {
+        clayFlue: { off: true }, hearthMouth: { off: true }, hearthLight: { off: true },
+        smokeThreads: { size: 0.9 }, smokePuffs: { size: 1.04 },
+      },
+    },
     quietEmber: {
       about: 'Compact, sleepy late-evening chimney releasing two thin slow threads with no drifting puffs or sparks.',
       scale: 0.8,

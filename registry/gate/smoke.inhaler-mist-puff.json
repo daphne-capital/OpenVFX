@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/smoke/inhaler-mist-puff.ts": "a53047bcfd5a60f86bb2168d0e366c2de389238c3c50ef7dcbb08aaf9bfb87f2",
+    "effects/smoke/inhaler-mist-puff.ts": "f231729556799516da7a24f41bec952bf150f4b082d0f464f30e9cbee24ea157",
     "shapes/smoke-inhaler-mist-puff.ts": "982825e1b9020943b2933d8dbb537875ca17cb0bff9a4af4ce190a4b27119189"
   },
   "core": "f2966018d",
@@ -41,6 +41,7 @@
       "quietClick",
       "vanishingMist",
       "blueSmokeCough",
+      "starlitMist",
       "paleHush"
     ],
     "variantReach": {
@@ -50,6 +51,7 @@
       "quietClick": 1.619,
       "vanishingMist": 2.085,
       "blueSmokeCough": 1.219,
+      "starlitMist": 1.875,
       "paleHush": 1.662
     },
     "closest": {

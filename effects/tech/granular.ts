@@ -82,6 +82,12 @@ export default defineEffect({
       params: { neckWidth: 2.2, grainSize: 1.8, flowRate: 1.35, height: 1.38, fill: 0.45, glints: 0, splash: 1.65 },
       parts: { glass: { off: true }, sand: { off: true }, light: { off: true } },
     },
+    poolingSand: {
+      about: 'A steady stream of warm sand pools in a widening mound as loose grains bounce off its crest.',
+      colors: ['#e5ad56', '#e6aa56', '#edb66a', '#ffedbf'], intensity: 2, glow: 1.1,
+      params: { neckWidth: 2.2, grainSize: 1.85, flowRate: 1.15, height: 1.05, belly: 0.8, flare: 0.4, fill: 0.9, glints: 0, splash: 0.85 },
+      parts: { glass: { off: true }, light: { off: true } },
+    },
     lastGravel: {
       about: 'A stream of rust-coloured gravel dwindles to a few last stones and stops.',
       colors: ['#a4422c', '#b23a26', '#d29a75', '#ff9a70'], intensity: 2, glow: 1.35,

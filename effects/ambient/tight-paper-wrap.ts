@@ -1,0 +1,75 @@
+import { defineEffect } from '../../core/index.ts';
+import { paperTurn } from '../../shapes/tight-paper-wrap.ts';
+
+function smooth(t: number) {
+  const x = Math.min(1, Math.max(0, t));
+  return x * x * (3 - 2 * x);
+}
+
+function winding(calm: boolean): Parameters<typeof defineEffect>[0]['build'] {
+  return function build(fx) {
+    const { count, radius, height, overlap, slack, windingTime, depth } = fx.p as Record<
+      'count' | 'radius' | 'height' | 'overlap' | 'slack' | 'windingTime' | 'depth', number>;
+    const turns = Math.round(count);
+    const step = height / (turns + overlap);
+    const half = step * (1 + overlap) / 2;
+    const size = 1.48 * Math.sqrt(fx.intensity);
+    const lean = fx.rand.range(-0.08, 0.08);
+    const course = windingTime / (turns + 0.45);
+    const squeeze = (u: number) => smooth((u - windingTime + 0.09) / 0.12);
+    const scale = (u: number) => size * (1 - (calm ? 0.02 : 0.085) * squeeze(u)) * (1 - smooth((u - 0.81) / 0.17));
+    // Hide the far wall behind every near face, even as the next lap starts.
+    for (const back of [1, 0]) {
+      for (let i = 0; i < turns; i++) {
+        const last = i === turns - 1;
+        const start = i * course;
+        const progress = (u: number) => calm
+          ? 0.96 + 0.04 * smooth((u - start) / course)
+          : Math.max(0, Math.min(1, (u - start) / (1.45 * course)));
+        fx.shape(paperTurn, {
+          name: back ? 'lining' : last ? 'tuck' : 'paper',
+          size: u => scale(u) * (calm ? smooth(u / 0.17) : 1),
+          rot: lean,
+          color: back ? 'secondary' : i % 2 ? 'accent' : 'primary',
+          color2: back ? 'accent' : 'secondary', color3: 'core', glow: 0,
+          p: {
+            radius: radius + i * 0.003, level: (i - (turns - 1) / 2) * step,
+            pitch: step * 0.29, half, bow: depth, slack: calm ? 0 : slack,
+            progress, back, last: last ? 1 : 0,
+          },
+        });
+      }
+    }
+    fx.sound('hit', { at: 2 * windingTime, volume: 0.21, pitch: 1.55 });
+  };
+}
+
+export default defineEffect({
+  id: 'ambient.tight-paper-wrap',
+  title: 'Tight paper wrap',
+  category: 'ambient',
+  use: 'Center on a package or captive as overlapping turns of paper wind upward and pull tight.',
+  find: {
+    en: ['paper wrapping tight in layers', 'paper strips winding around a parcel', 'overlapping paper bands', 'wrap a bundle', 'paper binding spell'],
+    zh: ['纸张层层裹紧', '纸带缠绕', '包装纸包裹', '纸条束缚', '一圈圈收紧'],
+  },
+  events: ['hit.heavy'],
+  timing: 'once', duration: 2, extent: 1.55, extentMax: 1.8,
+  kind: 'sweep', objects: [],
+  params: {
+    count: { default: 4, min: 3, max: 6, about: 'Number of overlapping turns around the bundle.' },
+    radius: { default: 0.55, min: 0.38, max: 0.64, about: 'Radius of the paper once it grips the bundle.' },
+    height: { default: 1.12, min: 0.72, max: 1.23, about: 'Height covered by the stack of turns.' },
+    overlap: { default: 0.38, min: 0.13, max: 0.78, about: 'Extra strip width pressed over the previous seam.' },
+    slack: { default: 0.19, min: 0.07, max: 0.29, about: 'Loose paper standing out before each pull.' },
+    windingTime: { default: 0.65, min: 0.46, max: 0.75, about: 'Fraction of the play spent winding before the final squeeze.' },
+    depth: { default: 0.14, min: 0.07, max: 0.2, about: 'Curvature of the front and back edges around the bundle.' },
+  },
+  variants: {
+    kraft: { about: 'Broad brown packing paper wraps a squat parcel in three turns.', colors: ['#d7a263', '#70432c', '#f5cc91'], params: { count: 3, height: 0.8, radius: 0.62, depth: 0.11 } },
+    talisman: { about: 'Narrow red and ivory wards close quickly around a slender target.', colors: ['#f8e8c6', '#9c2540', '#e64b35'], params: { count: 6, radius: 0.4, height: 1.21, windingTime: 0.58 }, speed: 1.18 },
+    tissue: { about: 'Loose pastel tissue curls slowly into a deeply overlapping wrap.', colors: ['#c5dcfc', '#866db8', '#f3bbd7'], params: { slack: 0.28, overlap: 0.74, depth: 0.19, windingTime: 0.74 }, speed: 0.78 },
+  },
+  build: winding(false),
+  reduced: winding(true),
+});

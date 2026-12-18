@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.airfield-fog-burnoff",
   "src": {
-    "effects/smoke/airfield-fog-burnoff.ts": "6969b96f58b45e7a73ed7487377a1b9d633adf3135ebdd4c32562ded12da36ff"
+    "effects/smoke/airfield-fog-burnoff.ts": "7dd5dc1498d34c202dd1c3dec7967cc91d29c41ef6bbec25ed2b385fa3e5ab5a"
   },
   "kind": "fog",
   "kind2": "peel",
@@ -182,6 +182,17 @@
         "c": [
           "woodland mist",
           "forest haze"
+        ]
+      },
+      "groundSpray": {
+        "e": [
+          "ground spray fog",
+          "low water spray",
+          "ground hugging spray mist"
+        ],
+        "c": [
+          "fine droplets",
+          "wet ground mist"
         ]
       }
     },

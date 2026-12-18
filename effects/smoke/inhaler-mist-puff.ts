@@ -366,6 +366,21 @@ export default defineEffect({
       glow: 0.08,
       volume: 0,
     },
+    starlitMist: {
+      about: 'A small blue-violet cloud of mist catches starlight in tiny silver glints as it rises.',
+      colors: ['#85aeff', '#514296', '#c8bcff', '#f4fcff'],
+      parts: {
+        coatPocket: { off: true },
+        capNozzle: { off: true },
+        hallwayLight: { size: 0.42 },
+        lightMotes: { size: 1.15 },
+        mistPlume: { size: 1.3 },
+      },
+      params: { plumeSize: 0.96, fadeTime: 1.12, zipSpeed: 1.75, lightBeam: 0.62, puffCount: 2, glintCount: 13 },
+      speed: 0.72,
+      glow: 0.55,
+      volume: 0,
+    },
     paleHush: {
       about: 'A soft shaft of pale light slowly dims to nothing.',
       colors: ['#fff0cd', '#c9c4b9', '#e7dac0', '#fff6df'],

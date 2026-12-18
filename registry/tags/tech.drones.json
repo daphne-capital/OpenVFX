@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.drones",
   "src": {
-    "effects/tech/drones.ts": "fc9110ba7db151014065703fba2e06425fbe8269f048e207ff47f44e6e389b86"
+    "effects/tech/drones.ts": "69c979d4a67ec080444a0fc89a283c595f3c274241ebea2c301fe2bba9be2ffe"
   },
   "kind": "rings",
   "kind2": "vapour",
@@ -126,6 +126,18 @@
           "no rotor floor swirl",
           "offscreen chopper dust",
           "pure surface blast"
+        ]
+      },
+      "cleanroomDoor": {
+        "e": [
+          "cleanroom door air wash",
+          "cleanroom air shower",
+          "doorway air curtain"
+        ],
+        "c": [
+          "airlock decontamination jets",
+          "filtered air downdraft",
+          "threshold mist"
         ]
       }
     },

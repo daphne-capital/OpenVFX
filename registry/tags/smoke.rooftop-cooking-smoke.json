@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.rooftop-cooking-smoke",
   "src": {
-    "effects/smoke/rooftop-cooking-smoke.ts": "08041f3e256b829a9216ed880a8f55ee679d0aef9af896973fe6d5ff5fa27b33"
+    "effects/smoke/rooftop-cooking-smoke.ts": "eccfc73d9b9a42dbb0392857dc731efb6c2d4c79f334c74fb88d2047877e6381"
   },
   "kind": "vapour",
   "kind2": null,
@@ -152,6 +152,18 @@
         "c": [
           "cool haze drifting upward",
           "soft violet mist"
+        ]
+      },
+      "burntMetal": {
+        "e": [
+          "thin smoke from burnt metal",
+          "scorched steel smoke",
+          "smoke from cooling metal",
+          "wisp from hot iron"
+        ],
+        "c": [
+          "thin blue-gray smoke",
+          "heated metal"
         ]
       }
     },

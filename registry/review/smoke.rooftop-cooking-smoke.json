@@ -1,15 +1,15 @@
 {
   "id": "smoke.rooftop-cooking-smoke",
-  "author": "astra-build-3995",
+  "author": "astra-build-4054",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/smoke/rooftop-cooking-smoke.ts": "08041f3e256b829a9216ed880a8f55ee679d0aef9af896973fe6d5ff5fa27b33",
+    "effects/smoke/rooftop-cooking-smoke.ts": "eccfc73d9b9a42dbb0392857dc731efb6c2d4c79f334c74fb88d2047877e6381",
     "shapes/smoke-rooftop-cooking-smoke.ts": "639553ab07fec96986d8a4a4f1c5f4a2f0d74d8d5a3532b912c12f32d549a0ee"
   },
   "sheet": "9dad3dbb67e99a37e910a494015887488c3809383abcce68d57f5469ecd8f0ca",
-  "at": "2026-12-18T09:28:42.963Z",
+  "at": "2026-12-18T09:43:56.537Z",
   "history": []
 }

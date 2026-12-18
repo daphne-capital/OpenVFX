@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.focal-plane-curtain-sweep",
   "src": {
-    "effects/tech/focal-plane-curtain-sweep.ts": "4b56d70d094928f6088295006ae621917bc8ad1253a96cfb3310d0174acc3636"
+    "effects/tech/focal-plane-curtain-sweep.ts": "accf5ff5f471a22a95c3e26e4c4cef180763cb40e1186caf53c38019cedb1964"
   },
   "kind": "sweep",
   "kind2": null,
@@ -108,12 +108,18 @@
       "silkVeil": {
         "e": [
           "magenta silk veil wave",
-          "frameless curtain ripple"
+          "frameless curtain ripple",
+          "sweeping bright cloth sheen",
+          "silk fabric shimmer",
+          "light sweeping across satin",
+          "rippling silk highlight"
         ],
         "c": [
           "loose bowing cloth light",
           "pink fabric tension wave",
-          "soft unframed sweep"
+          "soft unframed sweep",
+          "cloth glint",
+          "fabric shine"
         ]
       }
     },

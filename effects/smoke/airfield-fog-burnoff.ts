@@ -427,6 +427,23 @@ export default defineEffect({
         mistWisps: { size: 6.5 },
       },
     },
+    groundSpray: {
+      about: 'A low sweep of water spray throws up pale mist as fine droplets fall back to the ground.',
+      colors: ['#c7e6ed', '#679db4', '#edfcff'],
+      speed: 1.12,
+      intensity: 1.55,
+      glow: 0,
+      opacity: 0.38,
+      params: { slabWidth: 2.16, slabDepth: 0.58, driftSpeed: 1.7, wispCount: 42, dewCount: 28 },
+      parts: {
+        tarmacSlab: { off: true },
+        apronLamps: { off: true },
+        mistBlanket: { off: true },
+        peelCurl: { off: true },
+        mistWisps: { size: 4.1, colors: ['#78acc2', '#6094a7', '#acd1dd'] },
+        dewSparkles: { size: 1.65 },
+      },
+    },
     riverMist: {
       about: 'A low pale morning mist bank rolling slowly off a wide river channel with rising vapor wisps and glistening water sparkles.',
       colors: ['#e6f7fa', '#4d9eb0', '#b8f0f8'],

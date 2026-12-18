@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.iron-sponge-steam-hiss",
   "src": {
-    "effects/smoke/iron-sponge-steam-hiss.ts": "59f2fbed4d105a8077513318bbf9a2c00e87db51ef4fc75f0e6370e4d539fd3e"
+    "effects/smoke/iron-sponge-steam-hiss.ts": "48421f23e5a122dd8ca040ad44d8f59fac07b7739aab6838450d1bc5b02fabd4"
   },
   "kind": "vapour",
   "kind2": null,
@@ -156,6 +156,17 @@
         "c": [
           "desert track launch spray",
           "wet sand tire spray"
+        ]
+      },
+      "coolingFilings": {
+        "e": [
+          "dimming filings after steam quench",
+          "cooling iron filings",
+          "metal sparks fading in steam"
+        ],
+        "c": [
+          "quenched metal shavings",
+          "hot filings losing their glow"
         ]
       }
     },

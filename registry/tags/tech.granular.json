@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.granular",
   "src": {
-    "effects/tech/granular.ts": "d120804da49a39ae6b0e1d38cba834b1b861ea6c284a042f745223e3e9db163f"
+    "effects/tech/granular.ts": "d9613dfa0ff13dfc71f0c087b3256df120c04227fc405883720fe69a381768aa"
   },
   "kind": "grains",
   "kind2": null,
@@ -146,6 +146,17 @@
         ],
         "c": [
           "falling red pebbles"
+        ]
+      },
+      "poolingSand": {
+        "e": [
+          "falling sand stream pooling",
+          "sand pouring into a pile",
+          "growing sand mound"
+        ],
+        "c": [
+          "grains piling up",
+          "steady sand flow"
         ]
       }
     },

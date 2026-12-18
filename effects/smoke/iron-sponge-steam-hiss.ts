@@ -385,6 +385,23 @@ export default defineEffect({
         sizzleDrops: { colors: ['#a0ebfa', '#48899e'], size: 0.9 },
       },
     },
+    coolingFilings: {
+      about: 'Hot metal filings scatter through a burst of steam and fade from gold to dull orange.',
+      colors: ['#413738', '#6e7882', '#ff661b', '#ffda82'],
+      scale: 1.24,
+      speed: 0.66,
+      glow: 0.58,
+      params: { spongeSize: 1.4, spongeDamp: 1.12, plumeSpread: 0.83, riseHeight: 1.36, steamPuffCount: 9, sizzleDrops: 32, hissTime: 0.8 },
+      parts: {
+        sponge: { off: true },
+        kissRing: { off: true },
+        fluxWisps: { off: true },
+        light: { off: true },
+        steamPuffs: { colors: ['#94a8b4', '#475362'], size: 0.86 },
+        steamDome: { colors: ['#c2d1da', '#768894'], size: 0.82 },
+        sizzleDrops: { size: 1.18 },
+      },
+    },
     quickWipe: {
       about: 'A brisk hot-iron tip wipe: compact, snappy ember-orange kiss with tight bench mist and fast dissipation.',
       colors: ['#ff7847', '#7a2518', '#ffe184', '#fff9eb'],

@@ -18,6 +18,8 @@ export default defineEffect({
   id: 'tech.drones',
   title: 'Drone rotor wash',
   category: 'tech',
+  kind: 'rings',
+  objects: [],
   use: 'A drone or quadcopter hovers over dry ground and its downdraft pushes a ring of dust outward. Play it on the ground point under the drone and stop it when the drone leaves.',
   find: {
     en: ['drone', 'rotor wash', 'downdraft', 'dust ring', 'hover dust', 'quadcopter', 'helicopter dust', 'propeller wash', 'landing dust'],
@@ -58,6 +60,12 @@ export default defineEffect({
       about: 'A heavy lifter at full throttle: a huge ring, broken into patches, with flying grit everywhere.',
       colors: ['#ff8a3c', '#7a2f12', '#ffd08a'], params: { ringRadius: 3.4, hoverHeight: 3.2, amount: 2.3, dustLift: 2, gaps: 0.9, band: 1.8 },
       speed: 1.2,
+    },
+    cleanroomDoor: {
+      about: 'Twin jets of filtered air sweep down the sides of a cleanroom doorway and scatter a thin mist across the threshold.',
+      colors: ['#b3ddec', '#75a6be', '#86cede', '#e4f8ff'], density: 3, intensity: 3, glow: 0.55, speed: 1.5,
+      params: { hoverHeight: 2.75, ringRadius: 1.35, amount: 0.3, grain: 1.25, dustLift: 0 },
+      parts: { rotor: { off: true }, downdraft: { size: 1.25 }, wave: { off: true }, ridges: { off: true }, grit: { off: true } },
     },
     hidden: {
       about: 'Only the dust: the drone itself is out of frame, so no rotors or downdraft streaks are drawn.',

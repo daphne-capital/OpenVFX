@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.inhaler-mist-puff",
   "src": {
-    "effects/smoke/inhaler-mist-puff.ts": "a53047bcfd5a60f86bb2168d0e366c2de389238c3c50ef7dcbb08aaf9bfb87f2"
+    "effects/smoke/inhaler-mist-puff.ts": "f231729556799516da7a24f41bec952bf150f4b082d0f464f30e9cbee24ea157"
   },
   "kind": "vapour",
   "kind2": null,
@@ -156,6 +156,17 @@
         "c": [
           "brief smoke exhale",
           "fading blue cloud"
+        ]
+      },
+      "starlitMist": {
+        "e": [
+          "small mist cloud catching starlight",
+          "starlit mist",
+          "silver glints in blue fog"
+        ],
+        "c": [
+          "shimmering night mist",
+          "sparkling violet vapor"
         ]
       }
     },
