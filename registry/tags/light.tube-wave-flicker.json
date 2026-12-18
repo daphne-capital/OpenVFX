@@ -25,5 +25,80 @@
   "at": "2026-12-18T06:28:13.968Z",
   "passes": 1,
   "note": "A bright discharge races forward with flickering wake and spill.",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "flashing bands inside glass tube",
+        "energy pulse through straight tube",
+        "light sweeping along neon tube",
+        "pulses chasing through conduit",
+        "tube with moving luminous bands",
+        "flickering charge traveling right"
+      ],
+      "c": [
+        "pulsing neon rod",
+        "electricity flowing through pipe",
+        "horizontal tube light",
+        "running light bands",
+        "power conduit animation",
+        "glowing tube with end caps",
+        "plasma moving right",
+        "fluorescent light pulse",
+        "energy packet in tube",
+        "light streak with wake"
+      ],
+      "l": [
+        "sci fi power line",
+        "reactor feed",
+        "electric surge",
+        "energy transfer",
+        "neon lighting",
+        "powered machinery"
+      ]
+    },
+    "zh": {
+      "e": [
+        "玻璃管内光带闪动",
+        "霓虹灯管光波向右移动",
+        "能量脉冲穿过直管"
+      ],
+      "c": [
+        "管内流光",
+        "荧光灯闪烁"
+      ]
+    },
+    "variants": {
+      "coolant": {
+        "e": [
+          "slow turquoise wave in tubing"
+        ],
+        "c": [
+          "thick coolant pipe",
+          "wide aqua pulse"
+        ]
+      },
+      "faultySign": {
+        "e": [
+          "broken pink neon tube pulses"
+        ],
+        "c": [
+          "thin glitching sign light",
+          "short magenta flickers"
+        ]
+      },
+      "powerCell": {
+        "e": [
+          "amber pulse inside stubby cell"
+        ],
+        "c": [
+          "heavy battery terminals",
+          "single trailing charge band"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T07:01:02.514Z",
+    "src": "df52f86636f4e11b19f09efe36b8b1e33e44f9a6e7f6dba80a0e1a0d2ed53ec8"
+  }
 }
