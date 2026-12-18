@@ -230,6 +230,8 @@ export default defineEffect({
   id: 'status.stun-stars',
   title: 'Stunned',
   category: 'status',
+  kind: 'orbit',
+  objects: [],
   use: 'A character is dazed or stunned: small golden stars circle above their head on a tilted orbit ring, twinkling in front, and scatter outward when stopped. Play at their centre or feet and stop when the stun wears off.',
   find: {
     en: ['stun', 'stunned', 'stun stars', 'dazed', 'dizzy', 'knockout', 'stars around head', 'concussed'],
@@ -266,13 +268,13 @@ export default defineEffect({
     dazed: {
       about: 'A mild cartoon daze: three small stars circling slowly on a tight level ring with no extra sparkles.',
       speed: 0.7,
-      params: { stars: 3, radius: 0.55, starSize: 0.19, cant: 0, sparkles: 0 },
+      params: { stars: 3, radius: 0.66, starSize: 0.27, cant: 0, sparkles: 0 },
     },
     sleepy: {
       about: 'A dreamy lavender daze: pale violet stars drifting lazily on a high, steeply tilted ring with no orbit line.',
       colors: ['#c7a6ff', '#6a40cc', '#f2e8ff'],
       speed: 0.65,
-      params: { stars: 4, height: 1.55, tilt: 0.52, sparkles: 16 },
+      params: { stars: 4, radius: 0.86, starSize: 0.36, height: 1.55, tilt: 0.52, sparkles: 16 },
       parts: { orbit: { off: true } },
     },
     shocked: {
