@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "ambient.sliding-beads",
+  "search": {
+    "variants": {
+      "brightClicks": {
+        "e": [
+          "row of bright little clicks",
+          "quick luminous tally ticks"
+        ],
+        "c": [
+          "flashing beads in sequence",
+          "sparkling counter row"
+        ]
+      }
+    }
+  }
+}
