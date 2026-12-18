@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ui.new-high-score-flare",
   "src": {
-    "effects/ui/new-high-score-flare.ts": "c3c109873bc907949c8d17865abb58931fc5ea40231356a711a745521b82b8d3"
+    "effects/ui/new-high-score-flare.ts": "23494d9955f516ecb7899d74ea00ed1b32f689198e0cceda83b37ce6952c94e1"
   },
   "kind": "sweep",
   "kind2": null,
@@ -120,6 +120,18 @@
           "wide spectrum hyper score",
           "dense sparkle overdrive hud",
           "electrifying best score"
+        ]
+      },
+      "roundedEdgeShimmer": {
+        "e": [
+          "shimmering rounded edge loop",
+          "rounded rectangle border shimmer",
+          "empty glowing frame",
+          "looping edge glint"
+        ],
+        "c": [
+          "blue button highlight",
+          "selection border"
         ]
       }
     },

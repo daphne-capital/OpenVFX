@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ui.hud",
   "src": {
-    "effects/ui/hud.ts": "0c17cd23935385e4ad083a350991d8adb47960e4e9b526aa45f8bc1534b11969"
+    "effects/ui/hud.ts": "be3077b39af251731a4f01c15ea6aebef8b6191b644487138fb72962f5f9d1e9"
   },
   "kind": "hud",
   "kind2": "drops",
@@ -118,6 +118,17 @@
           "wide calm boss bar",
           "fat heavy liquid gauge",
           "steady dark fluid meter"
+        ]
+      },
+      "coolingDrop": {
+        "e": [
+          "blue cooling readout drop",
+          "temperature gauge falling",
+          "blue heat meter draining"
+        ],
+        "c": [
+          "cooling bar",
+          "temperature drop"
         ]
       }
     },

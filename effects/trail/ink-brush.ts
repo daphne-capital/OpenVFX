@@ -381,6 +381,18 @@ export default defineEffect({
       params: { width: 0.36, dryness: 0.06, holdTime: 0.58, dryTime: 0.45, bristles: 90, flecks: 0, splatter: 0 },
       parts: { brushHead: { off: true }, stroke: { size: 0.46 }, bristles: { size: 0.8 } },
     },
+    dryingMatte: {
+      about: 'A silvery sheen on fresh blue-black ink fades to a matte charcoal stroke as it dries.',
+      colors: ['#a0aec0', '#505460', '#383d48'],
+      speed: 0.48,
+      params: { width: 0.74, dryness: 0.07, holdTime: 0.62, dryTime: 0.32, bristles: 68, flecks: 0, splatter: 0 },
+      parts: {
+        underStroke: { colors: ['#303544', '#515461', '#292f3f'] },
+        stroke: { size: 0.17, colors: ['#dae2ee', '#515461', '#414551'] },
+        bristles: { size: 0.46 },
+        brushHead: { size: 0.72, colors: ['#252b39', '#4a5163', '#b1bdcc'] },
+      },
+    },
     metallicPaint: {
       about: 'Bright flakes shimmer along the edges of a wet metallic gold paint trail as it breaks into specks.',
       colors: ['#ffe58a', '#804314', '#fff8c2'],

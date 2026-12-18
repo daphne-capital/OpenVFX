@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ui/checker-tile-flip.ts": "f5c705ee9ab24c4bd5065d66d7e403fa206bc3016116d752ad3459098c6bd1c2",
+    "effects/ui/checker-tile-flip.ts": "51fd40530e70e939b7a8ab0cd804dd1275f314fe75c5df2423983c4f7e299741",
     "shapes/ui-checker-tile-flip.ts": "6c2857b9f39e3bddce25746156f11c36e2640e87ccc97055380c90bf7567e4df"
   },
   "core": "f8ffcfc44",
@@ -39,6 +39,7 @@
       "mini",
       "bare",
       "greyCards",
+      "alternatingTargets",
       "streaks"
     ],
     "variantReach": {
@@ -48,6 +49,7 @@
       "mini": 1.182,
       "bare": 2.273,
       "greyCards": 2.614,
+      "alternatingTargets": 2.614,
       "streaks": 2.891
     },
     "closest": {

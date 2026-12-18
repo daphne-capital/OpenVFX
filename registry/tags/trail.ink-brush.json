@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.ink-brush",
   "src": {
-    "effects/trail/ink-brush.ts": "9215a289b8d1032880cea8c37861615bda981f16b6962ed0cfd0cf32b10cfee1"
+    "effects/trail/ink-brush.ts": "6500d3444480d95e2cbe94b4dd23bedabb129f5e58fb6bb7a9bdc67dd0459939"
   },
   "kind": "trail",
   "kind2": null,
@@ -155,6 +155,17 @@
         "c": [
           "metallic gold paint",
           "shimmering brush trail"
+        ]
+      },
+      "dryingMatte": {
+        "e": [
+          "wet ink drying matte",
+          "ink losing its shine",
+          "glossy ink drying flat"
+        ],
+        "c": [
+          "drying brush stroke",
+          "wet calligraphy ink"
         ]
       }
     },

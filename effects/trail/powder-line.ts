@@ -371,6 +371,18 @@ export default defineEffect({
       params: { width: 0.72, grains: 136, dust: 44, sparkle: 0, curve: 0.12, roughness: 0.94 },
       parts: { dust: { size: 1.2 } },
     },
+    windblownSoot: {
+      about: 'A gust sweeps a dark trail of soot sideways, shedding fine black flecks as it thins.',
+      colors: ['#46474b', '#1b1c20', '#86858a'],
+      intensity: 1.35,
+      params: { length: 3.85, width: 0.54, curve: 0.39, speed: 5.6, grains: 56, dust: 60, sparkle: 0, roughness: 0.75 },
+      parts: {
+        bed: { off: true },
+        ridge: { off: true },
+        grains: { size: 0.72, blend: 'normal' },
+        dust: { size: 1.7, stretch: [2.25, 0.69], blend: 'normal' },
+      },
+    },
     huskScatter: {
       about: 'Dark brown husk pieces tumble apart in a fast sideways scatter.',
       colors: ['#62422e', '#36231b', '#ac794d'],

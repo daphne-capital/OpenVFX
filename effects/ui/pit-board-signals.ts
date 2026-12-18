@@ -281,6 +281,8 @@ export default defineEffect({
   id: 'ui.pit-board-signals',
   title: 'Pit Board Signals',
   category: 'ui',
+  kind: 'wave',
+  objects: ['rail', 'boards'],
   use: 'A motorsport pit-wall board rack or race-status row signals a lap update: top-hinged painted flaps cascade-flip left to right, snapping open to reveal bright new signal faces.',
   find: {
     en: [
@@ -382,6 +384,16 @@ export default defineEffect({
       params: { boardCount: 3, boardWidth: 0.5, boardHeight: 0.72, chalkDust: 0, hingeGlints: 0, snapBounce: 0.1 },
       parts: { snapRing: { off: true } },
       volume: 0.65,
+    },
+    chalkTileRow: {
+      about: 'Five square slate tiles flip from left to right, shaking loose flecks of chalk as they settle.',
+      colors: ['#a1b9ae', '#203b36', '#f1f6f5'],
+      glow: 0,
+      params: {
+        boardCount: 5, boardWidth: 0.76, boardHeight: 0.76, flapGap: 0.12, flipSpeed: 0.8,
+        snapBounce: 0.08, chalkDust: 34, hingeGlints: 0,
+      },
+      parts: { rail: { off: true }, snapWave: { off: true }, snapRing: { off: true }, light: { off: true } },
     },
   },
   build(fx) {

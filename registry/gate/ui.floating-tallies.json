@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ui/floating-tallies.ts": "05fae4dce75a235f0435c40d409f1ecaacbd4ef7b9a8103ec9e62b8fba1bcfef"
+    "effects/ui/floating-tallies.ts": "91730ce38c4812241e6c94fc89be842745bcc8d17c3004ca986b2e9a749bc1c6"
   },
-  "core": "6c72e12c",
+  "core": "f8ffcfc44",
   "warned": [],
   "numbers": {
     "particles": 14,
@@ -31,12 +31,14 @@
     "variants": [
       "slidingGlow",
       "fadingRow",
-      "appearingRow"
+      "appearingRow",
+      "scaleTicks"
     ],
     "variantReach": {
       "slidingGlow": 1.962,
       "fadingRow": 1.383,
-      "appearingRow": 1.611
+      "appearingRow": 1.611,
+      "scaleTicks": 0.847
     },
     "closest": {
       "id": "tech.lens-grinding-pitch-laps",

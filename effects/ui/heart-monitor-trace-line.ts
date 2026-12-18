@@ -252,6 +252,8 @@ export default defineEffect({
   id: 'ui.heart-monitor-trace-line',
   title: 'Heart Monitor Trace Line',
   category: 'ui',
+  kind: 'hud',
+  objects: [],
   use: 'A calm sweeping arm traces gentle pulse rises and falls across a pale sunlit graticule grid before softening into the paper.',
   find: {
     en: ['heart monitor', 'trace line', 'graticule grid', 'oscilloscope sweep', 'pulse waveform', 'morning window', 'calm monitor'],
@@ -339,6 +341,17 @@ export default defineEffect({
       params: { cardWidth: 2.3, sweepSpeed: 2, gridFade: 0.35, traceWidth: 0.85, moteRate: 0 },
       parts: { windowMotes: { off: true } },
       volume: 0.65,
+    },
+    graphSweep: {
+      about: 'A bright vertical cursor sweeps from left to right across a wide graph grid.',
+      colors: ['#20445b', '#112034', '#ffdb52', '#0e1b27'],
+      params: {
+        cardWidth: 4, gridFade: 0.25, windowWarmth: 0.3, moteRate: 0,
+        waveHeight: 0.45, beatCount: 1, traceWidth: 1.35,
+      },
+      glow: 0.45,
+      parts: { windowLight: { off: true }, sweepBead: { off: true }, traceLight: { off: true } },
+      volume: 0,
     },
   },
   build(fx) {

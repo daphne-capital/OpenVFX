@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.streaming-braid",
   "src": {
-    "effects/trail/streaming-braid.ts": "1ad28d893a23e5bf9d697f09c278130e712e15bec5a466aef8333bd58db87674"
+    "effects/trail/streaming-braid.ts": "07dc6ac22a3e25bdb1ebfd46c2f4832b2b2b5f0f1a9045e866d5f3f7ad98ee89"
   },
   "kind": "trail",
   "kind2": null,
@@ -118,6 +118,17 @@
         "c": [
           "blue light ribbon",
           "wavy glowing trail"
+        ]
+      },
+      "prismStream": {
+        "e": [
+          "colored light ribbons streaming out",
+          "three glowing ribbons",
+          "multicolor ribbon trail"
+        ],
+        "c": [
+          "streaming light",
+          "woven light trails"
         ]
       }
     },

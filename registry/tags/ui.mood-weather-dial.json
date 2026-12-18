@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ui.mood-weather-dial",
   "src": {
-    "effects/ui/mood-weather-dial.ts": "588aea4c02db173dc01058be3fa88f29c8a5ee6aa55047a720ce36ed88679e27"
+    "effects/ui/mood-weather-dial.ts": "1a2e0fb688c4851573df1fc70296b8674ec9c78c8bde9cd3f4713363efa3dea0"
   },
   "kind": "hud",
   "kind2": null,
@@ -130,6 +130,17 @@
           "sparkless floating gauge",
           "clean minimal dial face",
           "frameless brass selector"
+        ]
+      },
+      "compassNeedle": {
+        "e": [
+          "rotating compass dial needle",
+          "red compass pointer",
+          "four bearing navigation dial"
+        ],
+        "c": [
+          "turning compass",
+          "compass needle"
         ]
       }
     },

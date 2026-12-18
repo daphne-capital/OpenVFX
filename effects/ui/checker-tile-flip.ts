@@ -255,6 +255,14 @@ export default defineEffect({
         light: { off: true },
       },
     },
+    alternatingTargets: {
+      about: 'Four square targets light up in diagonal pairs, switching back and forth on each beat.',
+      colors: ['#c4ff30', '#101c2a', '#43647b', '#ecffac'],
+      speed: 1.4,
+      glow: 1.15,
+      params: { grid: 2, boardSize: 2.3, gap: 0.32, trim: 0.24, stagger: 0, flipSnap: 0.18 },
+      parts: { glints: { off: true }, sparks: { off: true }, light: { off: true } },
+    },
     streaks: {
       about: 'Bright multi-colored tiles rotating in a brisk three-by-three wave that leaves long glowing color streaks across the grid.',
       colors: ['#ff3b5c', '#00c2ff', '#ffd426', '#ffffff'],

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ui.heart-monitor-trace-line",
   "src": {
-    "effects/ui/heart-monitor-trace-line.ts": "cc709478e6fd81c1f031b6bc9ad153e7161bc9fcb924e6e5e384c9f9558e03fd"
+    "effects/ui/heart-monitor-trace-line.ts": "b4070a21a3e385925f9340052226bc1b44c8b01cf98700b714fac3e6b9603fd4"
   },
   "kind": "hud",
   "kind2": "trace",
@@ -116,6 +116,17 @@
           "minimal heart rate chart",
           "brisk medical telemetry",
           "sharp vitals graph"
+        ]
+      },
+      "graphSweep": {
+        "e": [
+          "vertical line sweeping across graph",
+          "moving chart cursor",
+          "graph scan line"
+        ],
+        "c": [
+          "left to right sweep",
+          "vertical playhead"
         ]
       }
     },

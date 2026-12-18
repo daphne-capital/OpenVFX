@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/trail/powder-line.ts": "de423feb7c84dee558f14dcc27f8b9e6125ec9c9342533ec955e307f136fc0e5",
+    "effects/trail/powder-line.ts": "d32bfbb326665fda1146c910ddf4bd5f96a4e965d3f921d1d958fa8826e55409",
     "shapes/powder-line.ts": "7aa16a4f1e149400e030cc887e40b32d2df3207dbab1e87bb25d125adecbf482"
   },
   "core": "f8ffcfc44",
@@ -37,6 +37,7 @@
       "sparklingWhite",
       "coloredTrail",
       "charcoal",
+      "windblownSoot",
       "huskScatter",
       "metalShower",
       "fineLine"
@@ -45,6 +46,7 @@
       "sparklingWhite": 2.284,
       "coloredTrail": 2.284,
       "charcoal": 2.284,
+      "windblownSoot": 2.304,
       "huskScatter": 2.053,
       "metalShower": 1.639,
       "fineLine": 2.368

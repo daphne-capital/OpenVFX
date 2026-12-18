@@ -222,6 +222,8 @@ export default defineEffect({
   id: 'ui.lightbulb-idea-ping',
   title: 'Lightbulb Idea Ping',
   category: 'ui',
+  kind: 'jolt',
+  objects: ['bulb'],
   use: 'A character has a sudden bright idea or clue: place it just above their head as a cartoon glass bulb shoots up, squashes flat, wobbles and lights up with a ping.',
   find: {
     en: ['lightbulb', 'idea', 'eureka', 'aha', 'idea ping', 'cartoon bulb', 'hint', 'thought bulb', 'inspiration'],
@@ -265,6 +267,16 @@ export default defineEffect({
       speed: 0.85,
       params: { bulbSize: 0.75, popHeight: 0.3, squashAmount: 0.5, settleWobbles: 2, sparkles: 0, motes: 16 },
       parts: { rays: { off: true } },
+    },
+    softIndicator: {
+      about: 'A mint status light flashes once with two soft ripples and fades away.',
+      colors: ['#33d9af', '#18af96', '#148c7e', '#a2fbe6'],
+      scale: 0.9,
+      intensity: 0.8,
+      glow: 0.65,
+      shake: 0,
+      params: { bulbSize: 1.4, popHeight: 0.15, ringSpread: 1.4, sparkles: 0, motes: 0 },
+      parts: { bulb: { off: true }, rays: { off: true }, pingRing: { speed: 0.65 } },
     },
     spicyScheme: {
       about: 'A mischievous crimson-amber scheme: extra-bouncy multi-wobble bulb with hot coral rays and brisk ping rings.',

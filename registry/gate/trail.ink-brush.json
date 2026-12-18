@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/trail/ink-brush.ts": "9215a289b8d1032880cea8c37861615bda981f16b6962ed0cfd0cf32b10cfee1",
+    "effects/trail/ink-brush.ts": "6500d3444480d95e2cbe94b4dd23bedabb129f5e58fb6bb7a9bdc67dd0459939",
     "shapes/ink-brush.ts": "2a87182a65f163b5e6b312e209fda3100a65a709c154e3e634054b7a45252574"
   },
   "core": "f8ffcfc44",
@@ -40,6 +40,7 @@
       "calligraphy",
       "watercolor",
       "snailTrail",
+      "dryingMatte",
       "metallicPaint"
     ],
     "variantReach": {
@@ -49,6 +50,7 @@
       "calligraphy": 2.842,
       "watercolor": 2.816,
       "snailTrail": 1.923,
+      "dryingMatte": 2.426,
       "metallicPaint": 2.653
     },
     "closest": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.crescent-kick-arc-trail",
   "src": {
-    "effects/trail/crescent-kick-arc-trail.ts": "1ae8bd508bd38212f9e6e57a0521ff218ff4bf377fa79ed0d2fd4ec09f2ceefe"
+    "effects/trail/crescent-kick-arc-trail.ts": "552b4254534cecd7a5721ff3fd8ef82207c9c828f219caf93569d21a394b6617"
   },
   "kind": "trail",
   "kind2": null,
@@ -137,6 +137,17 @@
         "c": [
           "dust sweep",
           "settling dust"
+        ]
+      },
+      "silkSpin": {
+        "e": [
+          "spinning fabric trail arc",
+          "silk sash sweep",
+          "gold edged ribbon arc"
+        ],
+        "c": [
+          "twirling cape trail",
+          "dancer spinning scarf"
         ]
       }
     },

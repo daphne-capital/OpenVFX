@@ -99,6 +99,12 @@ export default defineEffect({
     sparks: { default: 25, min: 0, max: 56, about: 'Loose flecks shed each second, or 0 for none.' },
   },
   variants: {
+    prismStream: {
+      about: 'Cyan, pink and gold ribbons of light stream out from a bright point.',
+      colors: ['#14dfff', '#ff51ae', '#ffc437'],
+      glow: 2,
+      params: { length: 4.7, radius: 0.55, width: 0.15, turns: 1.05, sway: 0.36, speed: 2, knot: 0.18, sparks: 0 },
+    },
     lightRibbon: {
       about: 'A single pale blue ribbon fades behind a glowing dot.',
       colors: ['#409ef4', '#407bd8', '#a5f6ff'],

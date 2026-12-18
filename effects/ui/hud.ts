@@ -112,6 +112,8 @@ export default defineEffect({
   id: 'ui.hud',
   title: 'Ink bar drains',
   category: 'ui',
+  kind: 'hud',
+  objects: ['glass'],
   use: 'A health or stamina gauge drawn as a glass tube of ink: each blow sends a dark bead down the tube and the level falls, leaving a glowing wet rim.',
   find: {
     en: ['health bar', 'ink bar', 'health gauge', 'life bar', 'hp bar', 'ink tube', 'glass tube', 'drain', 'diegetic hud', 'vital readout', 'bleed'],
@@ -153,6 +155,12 @@ export default defineEffect({
     deep: {
       about: 'Ink the colour of a bruise in a fat, long tube that barely sloshes, for a calm boss bar.',
       colors: ['#7a3bff', '#2a0f6b', '#e0b8ff'], params: { length: 4.2, thickness: 0.9, ripple: 0.3, splash: 16, glowDecay: 1.1 }, shake: 1.5,
+    },
+    coolingDrop: {
+      about: 'A slim blue cooling gauge drops from nearly full to one-third, leaving a pale icy rim.',
+      colors: ['#0872fa', '#082879', '#65ceff'],
+      params: { length: 3.6, thickness: 0.4, level: 0.93, drop: 0.6, bleed: 0.85, glowDecay: 0.65, ripple: 0, splash: 0, drips: 0 },
+      parts: { bead: { off: true } }, volume: 0, shake: 0,
     },
   },
   build(fx) {

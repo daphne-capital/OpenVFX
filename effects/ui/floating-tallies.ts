@@ -100,6 +100,12 @@ export default defineEffect({
       colors: ['#ff603e', '#941924', '#ffce72'],
       params: { rise: 0, slide: 0, cadence: 0.2, spacing: 0.62, weight: 0.15, vanish: 0.25 },
     },
+    scaleTicks: {
+      about: 'Four small blue scale marks appear one by one from left to right and fade in place.',
+      colors: ['#69caff', '#174574', '#c2eeff'], scale: 0.68, glow: 0.55,
+      params: { rise: 0, slide: 0, height: 1, spacing: 0.68, weight: 0.2, cadence: 0.19, vanish: 0.32 },
+      parts: { crossbar: { off: true }, flecks: { off: true } },
+    },
   },
   build(fx) { writeRow(fx, false); },
   reduced(fx) { writeRow(fx, true); },

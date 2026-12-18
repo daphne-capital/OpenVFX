@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ui.lightbulb-idea-ping",
   "src": {
-    "effects/ui/lightbulb-idea-ping.ts": "e0303cf830de2e39e3cf03cdd483f7fa7375031b925c81cba5e555dc2807bcd1"
+    "effects/ui/lightbulb-idea-ping.ts": "1fbbfa76b8ebb07cbc2af1a3c4184e8657cd68e998ec8573d5de99abc3f50c62"
   },
   "kind": "jolt",
   "kind2": "rings",
@@ -118,6 +118,18 @@
           "wobbly coral plot emote",
           "devious bright idea flash",
           "fiery cunning lightbulb"
+        ]
+      },
+      "softIndicator": {
+        "e": [
+          "soft light indicator flashes fades",
+          "fading status light",
+          "mint notification pulse",
+          "gentle indicator flash"
+        ],
+        "c": [
+          "status indicator",
+          "soft light"
         ]
       }
     },

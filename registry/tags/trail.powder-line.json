@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.powder-line",
   "src": {
-    "effects/trail/powder-line.ts": "de423feb7c84dee558f14dcc27f8b9e6125ec9c9342533ec955e307f136fc0e5"
+    "effects/trail/powder-line.ts": "d32bfbb326665fda1146c910ddf4bd5f96a4e965d3f921d1d958fa8826e55409"
   },
   "kind": "grains",
   "kind2": "trail",
@@ -142,6 +142,18 @@
         "c": [
           "iron dust",
           "metallic grit"
+        ]
+      },
+      "windblownSoot": {
+        "e": [
+          "wind blowing dark soot trails",
+          "windblown soot",
+          "black ash blowing sideways",
+          "drifting soot streaks"
+        ],
+        "c": [
+          "ash in a gust",
+          "windswept charcoal dust"
         ]
       }
     },

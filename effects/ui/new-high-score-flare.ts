@@ -282,6 +282,8 @@ export default defineEffect({
   id: 'ui.new-high-score-flare',
   title: 'New High Score Flare',
   category: 'ui',
+  kind: 'sweep',
+  objects: ['frame'],
   use: 'A new best score is celebrated on the HUD: a row of score digits lit left-to-right by a sliding spectrum colour band inside a glowing record banner until dismissed.',
   find: {
     en: ['new high score flare', 'high score', 'new record', 'score banner', 'rainbow digits', 'leaderboard celebration', 'ui flare', 'arcade score'],
@@ -324,6 +326,13 @@ export default defineEffect({
     compactHud: {
       about: 'A sleek four-digit HUD badge with tight spacing, subtle glow and no falling glitter motes.',
       params: { digits: 4, barWidth: 1.35, flareHeight: 0.72, letterGap: 0.18, motes: 0, sparkles: 6 },
+    },
+    roundedEdgeShimmer: {
+      about: 'A pale glint sweeps across the edges of an empty rounded blue frame in a continuous loop.',
+      colors: ['#2263de', '#24c9f5', '#91efff', '#f4ffff'],
+      glow: 0.8,
+      parts: { digits: { off: true }, ring: { off: true } },
+      params: { bandSpeed: 1, hueSpan: 0.65, barWidth: 1.6, flareHeight: 1.2, sparkles: 0, motes: 0 },
     },
     hyperRecord: {
       about: 'An electrifying violet-and-mint overdrive banner sweeping four times per loop with wide spectrum bands and dense particles.',

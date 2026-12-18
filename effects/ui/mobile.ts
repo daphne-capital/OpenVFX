@@ -156,6 +156,8 @@ export default defineEffect({
   id: 'ui.mobile',
   title: 'Rubber band overscroll',
   category: 'ui',
+  kind: 'jolt',
+  objects: ['finger'],
   use: 'A finger drags a list past its edge: the first row stretches like a rubber band, then springs back. Drive it with handle.set("pull", n) and keep that value when you stop().',
   find: {
     en: ['overscroll', 'rubber band', 'pull to refresh', 'scroll bounce', 'elastic scroll', 'stretch edge', 'mobile ui', 'spring back', 'swipe'],
@@ -197,6 +199,12 @@ export default defineEffect({
     mini: {
       about: 'A small strip for a phone menu, with a short pull and a quiet snap.',
       params: { width: 1.8, stretch: 0.5, rows: 2, sparks: 4 }, scale: 0.8, volume: 0.6, shake: 0,
+    },
+    elasticBand: {
+      about: 'A single rubber band stretches into a deep V, snaps back and wobbles to rest.',
+      colors: ['#ffb24d', '#e34c32', '#ffce83'], glow: 0.35,
+      params: { rows: 0, stretch: 1.65, stiffness: 2.6, bounce: 0.4, thickness: 1.25, sharpness: 3, tremble: 0.55, sparks: 0 },
+      parts: { finger: { off: true }, pins: { off: true }, snap: { off: true }, shine: { off: true } },
     },
     bare: {
       about: 'Only the band and its finger: no list under it, no shine and no dust.',

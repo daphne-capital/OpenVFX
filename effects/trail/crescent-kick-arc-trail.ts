@@ -375,6 +375,23 @@ export default defineEffect({
       },
       sounds: { sparkle: 'sweep' },
     },
+    silkSpin: {
+      about: 'A broad crimson sash sweeps around the pivot with a gold hem trailing the turn.',
+      colors: ['#b41242', '#520935', '#ffcd67', '#ff9960'],
+      scale: 1.45,
+      glow: 0,
+      shake: 0,
+      speed: 0.65,
+      params: { scuffLength: 4.4, arcRadius: 0.84, bandWidth: 1.85, chalkPuff: 0, moteCount: 8, fadeSpeed: 1.8 },
+      parts: {
+        tatamiScuff: { off: true },
+        heelGlint: { off: true },
+        lamplight: { off: true },
+        heelArc: { size: 2.6 },
+        lamplightMotes: { size: 0.55 },
+      },
+      sounds: { sparkle: 'sweep' },
+    },
     grassDust: {
       about: 'A sharp turn on grass kicks up a curved trail of tan dust and green clippings.',
       colors: ['#69943c', '#385b24', '#a3ba50', '#809c42'],

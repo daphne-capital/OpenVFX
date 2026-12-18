@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ui.pit-board-signals",
   "src": {
-    "effects/ui/pit-board-signals.ts": "4c8dde24fcdde92b63eea369af5b22ca57342837edb937e4c22261a419f1b2dc"
+    "effects/ui/pit-board-signals.ts": "8f7de410c0a708cdfa0cfc9ebf2a0fc125bd3c19e3959a5661a416333183ab23"
   },
   "kind": "wave",
   "kind2": "peel",
@@ -130,6 +130,18 @@
           "glint free hinge bar",
           "crisp minimal pit board",
           "neat three card flip"
+        ]
+      },
+      "chalkTileRow": {
+        "e": [
+          "chalk tiles flipping row",
+          "chalkboard tile cascade",
+          "slate squares flipping in sequence"
+        ],
+        "c": [
+          "chalk dust",
+          "tile flip",
+          "chalkboard row"
         ]
       }
     },

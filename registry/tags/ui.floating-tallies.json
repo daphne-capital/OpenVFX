@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ui.floating-tallies",
   "src": {
-    "effects/ui/floating-tallies.ts": "05fae4dce75a235f0435c40d409f1ecaacbd4ef7b9a8103ec9e62b8fba1bcfef"
+    "effects/ui/floating-tallies.ts": "91730ce38c4812241e6c94fc89be842745bcc8d17c3004ca986b2e9a749bc1c6"
   },
   "kind": "trace",
   "kind2": null,
@@ -89,6 +89,17 @@
         ],
         "c": [
           "counting score strokes"
+        ]
+      },
+      "scaleTicks": {
+        "e": [
+          "small scale marks appearing",
+          "ruler ticks appearing",
+          "short blue tick marks"
+        ],
+        "c": [
+          "gauge markings",
+          "measurement scale"
         ]
       }
     },

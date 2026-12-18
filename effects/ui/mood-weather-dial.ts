@@ -347,6 +347,8 @@ export default defineEffect({
   id: 'ui.mood-weather-dial',
   title: 'Mood Weather Dial',
   category: 'ui',
+  kind: 'hud',
+  objects: ['card', 'dial'],
   use: 'A tactile brass weather dial on a soft rounded card whose pointer swings between sun, cloud and rain stops with a crisp click and a brief ring of light.',
   find: {
     en: ['mood dial', 'weather dial', 'brass dial', 'detent click', 'ui selector', 'rotary dial', 'sun cloud rain', 'barometer dial'],
@@ -396,6 +398,18 @@ export default defineEffect({
       params: { dialSize: 0.72, cardMargin: 1.14, bezelWidth: 0.13, sparkCount: 4, arcWidth: 0.06 },
       volume: 0.65,
       shake: 0.4,
+    },
+    compassNeedle: {
+      about: 'A red compass needle swings clockwise between four bearings on a round steel dial.',
+      colors: ['#63849c', '#243848', '#ff3026'],
+      params: { detentCount: 4, dialStiffness: 0.3, bezelWidth: 0.14, clickGlow: 0.2, dialSize: 1.35 },
+      parts: {
+        dial: { colors: ['#88a5b9', '#455b68', '#394a57'] },
+        card: { off: true }, dragArc: { off: true }, clickRing: { off: true }, sparks: { off: true },
+      },
+      speed: 0.7,
+      volume: 0,
+      shake: 0,
     },
     minimal: {
       about: 'A bare floating brass dial with the backing card and click sparks switched off.',

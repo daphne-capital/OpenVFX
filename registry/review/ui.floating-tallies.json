@@ -1,14 +1,14 @@
 {
   "id": "ui.floating-tallies",
-  "author": "astra-build-1209",
+  "author": "astra-build-4368",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ui/floating-tallies.ts": "05fae4dce75a235f0435c40d409f1ecaacbd4ef7b9a8103ec9e62b8fba1bcfef"
+    "effects/ui/floating-tallies.ts": "91730ce38c4812241e6c94fc89be842745bcc8d17c3004ca986b2e9a749bc1c6"
   },
-  "sheet": "55833c46f579d400c2d5b7f86de1e15380195769c9849116a00be3488b118b6c",
-  "at": "2026-12-17T09:19:37.322Z",
+  "sheet": "579ac734590571c2d1c0cd475a2c43e5556a8fe42c0237877e8f4a0e93dcf400",
+  "at": "2026-12-18T11:33:45.143Z",
   "history": []
 }
