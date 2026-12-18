@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "nature.leaf-press",
+  "src": {
+    "effects/nature/leaf-press.ts": "963b3dd0b32143aa22d7e6857e0499c35001dd1043b536647053da23296b1608"
+  },
+  "kind": "deform",
+  "kind2": null,
+  "objects": [
+    "bed",
+    "leaf",
+    "lid"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T05:31:59.861Z",
+  "passes": 1,
+  "note": "Only pressure jets remain; no specimen remains to flatten.",
+  "flags": []
+}

@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "light.falling-glasses-lens-glint",
+  "src": {
+    "effects/light/falling-glasses-lens-glint.ts": "2edc62df09d1843dba7aa4fcc516aed65a3293faaf12aa85b0fd6cdd1a104771"
+  },
+  "kind": "glints",
+  "kind2": "sweep",
+  "objects": [
+    "temples",
+    "lenses",
+    "frames"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T05:31:59.728Z",
+  "passes": 1,
+  "note": "Split: layers 0 through 2 form spectacles; sweeping reflection and glint remain.",
+  "flags": [
+    "split-shape:temples:falling-glasses-lens-glint#fallingSpectacles",
+    "split-shape:lenses:falling-glasses-lens-glint#fallingSpectacles",
+    "split-shape:frames:falling-glasses-lens-glint#fallingSpectacles"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "light.dusty-metal-glint",
+  "src": {
+    "effects/light/dusty-metal-glint.ts": "e5b09e62b8de3a317005033e45ce5e9bcdcab7283ec82c76c44e53a6f9b2a25f"
+  },
+  "kind": "sweep",
+  "kind2": "glints",
+  "objects": [
+    "metal"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "pickup"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T05:31:56.433Z",
+  "passes": 1,
+  "note": "Split: metal is the plate; travelling sunbeam, glints and dust remain.",
+  "flags": []
+}

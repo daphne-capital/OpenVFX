@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.erratic-bat-silhouettes",
+  "src": {
+    "effects/ambient/erratic-bat-silhouettes.ts": "551b0fc193775beb11fbc11e12d2b8163616003db76e1185953bbc468eeb3afd"
+  },
+  "kind": "flock",
+  "kind2": "figure",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "shadow"
+    ],
+    "c": [
+      "summon"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T05:31:58.830Z",
+  "passes": 1,
+  "note": "The darting bats themselves form the entire swarm.",
+  "flags": []
+}

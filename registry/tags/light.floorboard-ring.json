@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.floorboard-ring",
+  "src": {
+    "effects/light/floorboard-ring.ts": "3406fb075519fe225f865a13967fdfd4935df864f29786e5a09afbcb6c016117"
+  },
+  "kind": "rings",
+  "kind2": "lightcast",
+  "objects": [
+    "boards"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "footstep"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T05:32:00.058Z",
+  "passes": 1,
+  "note": "Split: boards form floor; moving light ring and seam reflections remain.",
+  "flags": []
+}

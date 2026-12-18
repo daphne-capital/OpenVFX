@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "impact.drilling-wall-dust-ring",
+  "src": {
+    "effects/impact/drilling-wall-dust-ring.ts": "37767b3b51fe89d85745997faf07c922990246832f6954dd9c32095f3ea2190b"
+  },
+  "kind": "rings",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact",
+      "destruction"
+    ],
+    "c": [
+      "earth"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T05:31:56.844Z",
+  "passes": 1,
+  "note": "A turning powder ring breaks into puffs, falling grit and chips.",
+  "flags": []
+}

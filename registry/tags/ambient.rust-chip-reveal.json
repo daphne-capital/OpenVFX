@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.rust-chip-reveal",
+  "src": {
+    "effects/ambient/rust-chip-reveal.ts": "9f0c2df8a398f93bc337a89e93604693baf1eada6f0820fc0d92d0d70524ea7c"
+  },
+  "kind": "creep",
+  "kind2": "debris",
+  "objects": [
+    "plate"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "destruction"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T05:31:59.772Z",
+  "passes": 1,
+  "note": "Split: plate is substrate; retreating rust sheds chips and grit.",
+  "flags": []
+}

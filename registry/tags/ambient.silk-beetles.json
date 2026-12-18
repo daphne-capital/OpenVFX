@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "ambient.silk-beetles",
+  "src": {
+    "effects/ambient/silk-beetles.ts": "6ed7231ffa074bece5965b9620355e05732d48b61cdce8a8ddecd712bed98916"
+  },
+  "kind": "creep",
+  "kind2": "glyph",
+  "objects": [
+    "silk",
+    "hem"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "arcane",
+      "shadow"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T05:31:58.002Z",
+  "passes": 1,
+  "note": "Beetle silhouettes darken as dye soaks through.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

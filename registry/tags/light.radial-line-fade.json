@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "light.radial-line-fade",
+  "src": {
+    "effects/light/radial-line-fade.ts": "3f9e09eee6ad7dc4f3493b4ce6a95d084ab08226663cf8a31d781db3ce2d3ddf"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "reward"
+    ],
+    "c": [
+      "ui",
+      "celebration"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T05:31:59.014Z",
+  "passes": 1,
+  "note": "Alternating rays spread around a clear centre and fade.",
+  "kindWords": "radial ray burst",
+  "flags": []
+}

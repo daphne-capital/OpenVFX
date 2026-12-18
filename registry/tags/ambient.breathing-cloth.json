@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.breathing-cloth",
+  "src": {
+    "effects/ambient/breathing-cloth.ts": "5137fdf5adb9c828b675ffd9ef8ec4de13217e9fb2092f3e34522dc1c3e39af9"
+  },
+  "kind": "deform",
+  "kind2": null,
+  "objects": [
+    "cloth",
+    "hem"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": [
+      "wind"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T05:31:58.525Z",
+  "passes": 1,
+  "note": "Split: only rippling sheen remains without the sheet and sewn edge.",
+  "flags": []
+}

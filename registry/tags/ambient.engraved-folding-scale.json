@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.engraved-folding-scale",
+  "src": {
+    "effects/ambient/engraved-folding-scale.ts": "526d13bd1971191bc180272fdcc5aabe2fd406b90930fb9c7bcd7c837a68eff7"
+  },
+  "kind": "peel",
+  "kind2": "hud",
+  "objects": [
+    "leaves",
+    "graduations",
+    "pivots"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T05:31:58.586Z",
+  "passes": 1,
+  "note": "Travelling polish alone conveys neither the fold nor the measurement.",
+  "flags": []
+}

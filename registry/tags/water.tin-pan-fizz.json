@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "water.tin-pan-fizz",
+  "src": {
+    "effects/water/tin-pan-fizz.ts": "b9952f3b9aa36af73ad1d25b122f7043db867737b7982e549cd1478b39e226e1"
+  },
+  "kind": "drops",
+  "kind2": "bubbles",
+  "objects": [
+    "pan"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "liquid"
+    ],
+    "c": [
+      "smoke"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T05:31:56.897Z",
+  "passes": 1,
+  "note": "Drops land, spit bubbles and send up steam wisps.",
+  "flags": []
+}

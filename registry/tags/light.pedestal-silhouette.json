@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "light.pedestal-silhouette",
+  "src": {
+    "effects/light/pedestal-silhouette.ts": "5fa254e93d509e22fad83540e0d26b67b26ceab9afd7ba7dc1d15a754871845e"
+  },
+  "kind": "rim",
+  "kind2": "glow",
+  "objects": [
+    "stone"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "aura"
+    ],
+    "c": [
+      "arcane",
+      "pickup"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T05:32:00.014Z",
+  "passes": 1,
+  "note": "Split: static stone is solid; aura, rim and inlay pulse together.",
+  "flags": []
+}
