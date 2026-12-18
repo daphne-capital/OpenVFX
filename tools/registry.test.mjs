@@ -42,6 +42,31 @@ describe('generated files', () => {
     assert.ok(built.runtime['host:three'].files.some(f => f.path === 'hosts/lib/theme-sheets.ts'));
     assert.deepEqual(built.index.themes, ['neon', 'pixel', 'toon']);
   });
+  test('one install locks the directional sheet, density sequence and field path from the same registry', async () => {
+    const { main } = await import('./vfx.mjs');
+    const { decodeVolume } = await import('../render/three/volume-cache.ts');
+    const index = JSON.parse(built.outputs.get('registry/index.json'));
+    assert.deepEqual(index.volumes, ['rolling-smoke', 'plume'].map(name => fileInfo(`sheets/volumes/${name}.json`)));
+    for (const { path } of index.volumes) {
+      const { frames, pixels } = await decodeVolume(JSON.parse(readFileSync(join(ROOT, path), 'utf8')));
+      assert.equal(frames, 24);
+      assert.ok(pixels.some(value => value > 0));
+    }
+    const root = temp();
+    const runtime = JSON.stringify({ sets: { core: { files: [] } } });
+    const { sheets, volumes, fieldPaths } = index;
+    const fixture = { name: 'openvfx', format: 1, runtime: { sha256: sha256(runtime) }, effects: [], sheets, volumes, fieldPaths };
+    const assets = ['sheets/rolling-smoke.json', 'sheets/rolling-smoke.png', 'sheets/rolling-smoke.six.png',
+      'sheets/volumes/plume.json', 'paths/fountain.json', 'paths/fountain.bin'];
+    writeTree(root, [['index.json', JSON.stringify(fixture)], ['runtime.json', runtime],
+      ...assets.map(path => [`files/${path}`, readFileSync(join(ROOT, path))])]);
+    assert.equal(await main(['add', '--from', root, '--to', root, '--sheet', 'rolling-smoke', '--sixway',
+      '--volume', 'plume', '--path', 'fountain'], () => {}), 0);
+    const lock = JSON.parse(readFileSync(join(root, 'vfx/vfx.lock.json'), 'utf8'));
+    for (const path of assets) assert.equal(lock.files[path].sha256, fileInfo(path).sha256);
+    assert.equal(await main(['verify', '--to', root], () => {}), 0);
+  });
+
   test('are byte-identical on a second build', async () => {
     const again = await buildRegistry();
     assert.deepEqual([...again.outputs.keys()], [...built.outputs.keys()]);
