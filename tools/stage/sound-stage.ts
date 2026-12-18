@@ -93,6 +93,72 @@ const api = {
   describe: (name: SoundName) => describeSound(name),
   rate: RATE,
 
+  /** Count actual graph allocations after warming the shared bus, including modulation sources. */
+  async nodeCounts(loop = false, busy = false): Promise<Record<string, number>> {
+    const ctx = new OfflineAudioContext(1, RATE, RATE);
+    let count = 0;
+    for (const key of Object.getOwnPropertyNames(BaseAudioContext.prototype)) {
+      if (!key.startsWith('create') || key === 'createBuffer') continue;
+      const factory = Reflect.get(ctx, key);
+      if (typeof factory !== 'function') continue;
+      Object.defineProperty(ctx, key, { value: (...args: unknown[]) => {
+        count++;
+        return Reflect.apply(factory, ctx, args);
+      } });
+    }
+    const result: Record<string, number> = {};
+    for (const name of SOUND_NAMES) {
+      const synth = createSynth({ context: ctx, rateLimit: 0 });
+      await synth.resume();
+      if (busy) for (let i = 0; i < 8; i++) synth.play({ name: 'pop', id: 10 + i });
+      count = 0;
+      synth.play({ name, loop });
+      result[name] = count;
+      synth.dispose();
+    }
+    return result;
+  },
+
+  /** Paired dry renders let the meter subtract the impact and measure just the loop bus. */
+  async duck(loop: boolean, impact: boolean): Promise<string> {
+    const ctx = new OfflineAudioContext(1, RATE, RATE);
+    const synth = createSynth({ ...RAW, room: 0, context: ctx });
+    try {
+      if (loop) synth.play({ name: 'rain', id: 1, loop: true });
+      void ctx.suspend(0.4).then(() => {
+        if (impact) synth.play({ name: 'heavy', id: 2 });
+        return ctx.resume();
+      });
+      return encode((await ctx.startRendering()).getChannelData(0));
+    } finally {
+      synth.dispose();
+    }
+  },
+
+  async expressive(e: SoundInput, room: number): Promise<string> {
+    return (await render(0.8, { ...RAW, room }, (s) => s.play(e))).pcm;
+  },
+
+  /** Replay the player's actual event directly to check the handle-to-motion bridge. */
+  async followed(): Promise<{ actual: string; direct: string }> {
+    const motion = { seed: 7.5, scale: 1.8, intensity: 1.6 };
+    const events: SoundEvent[] = [];
+    const actual = await render(0.8, RAW, (s) => {
+      const theme = THEMES[0];
+      if (!theme) throw new Error('no theme');
+      const vfx = createVfx({ theme, effects: EFFECTS, on: {
+        sound(e) { events.push(e); s.callbacks.sound(e); }, soundStop: s.callbacks.soundStop,
+      } });
+      s.follow(vfx.play('impact.hit-spark', motion), motion);
+      vfx.update(1 / 60);
+    });
+    if (!events.length) throw new Error('no player event');
+    const direct = await render(0.8, RAW, (s) => {
+      for (const e of events) s.play({ ...e, ...motion });
+    });
+    return { actual: actual.pcm, direct: direct.pcm };
+  },
+
   /** One sound at pitch 1, volume 1: raw (master 1, no limiter) and as heard (default settings). */
   async oneShot(name: SoundName): Promise<{ pre: Rendered; post: Rendered; master: number }> {
     const e = { name, pitch: 1, volume: 1, loop: false, id: 1, x: 0, y: 0, z: 0 };

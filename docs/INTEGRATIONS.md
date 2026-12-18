@@ -877,8 +877,50 @@ it loops, the playing effect's id and its position. When the game has swapped th
   the game's way (`sounds: { coin: (e) => myAudio.play(e) }`, called in place of `on.sound`).
 - **OpenGames**: the bridge uses the engine's audio presets where they match and the synthesiser otherwise.
 
-`tools/sound-check.mjs` renders the synthesiser's sounds offline and measures them (silence, clipping, clicks at
-the start and end, the limiter). Nobody has listened to them yet.
+### Weight, variation and space
+
+Each recipe keeps its characteristic notes or noise sweep, shapes a short attack, and adds a delayed ring or
+filtered wash. Heavy impacts also have a descending sub and send more to a shared short room. The room uses
+synthesised early reflections and a filtered noise decay. Set `createSynth({ room: 0 })` for dry sound, or use
+`room: 0.5` for half the normal send. Loops and the game's own files stay dry. A heavy one-shot briefly lowers
+lighter built-in loops before the master limiter, never the game's own buffers.
+
+The player sends pitch, brightness and intensity-adjusted volume, but not the play's seed, scale or raw intensity.
+To match those three options too, give the synth the same options and handle **before the first update**:
+
+```ts
+const synth = createSynth({ room: 0.6 });
+const fx = createVfx({ theme, effects, on: synth.callbacks });
+const options = { x: 300, y: 180, seed: 73, scale: 1.6, intensity: 1.3 };
+const handle = synth.follow(fx.play('explosion.blast', options), options);
+```
+
+`follow` snapshots those options for this handle; call it again with the updated values after restyling.
+It does not resolve inherited styles or follow child handles. Direct calls also accept those fields, e.g.
+`synth.play({ name: 'heavy', seed: 73, scale: 1.6, intensity: 1.3 })`. Without a seed, variation follows the
+event id, or the play sequence for direct calls without an id. Pitch, level, attack timing, noise and filter
+vary together reproducibly. Scale adds sub and tail; intensity brightens the attack. Both controls saturate at 2.
+
+### Measured levels and cost
+
+`node tools/sound-check.mjs --offline` renders at 48 kHz without real-time audio. Levels below are the loudest
+50 ms RMS in dBFS at pitch 1, id 1, volume and master 1, limiter off. The default master halves the amplitude.
+Counts include the output gain, modulation sources and room send, not shared nodes. At eight active voices
+(or half the voice budget, if lower), new voices lose optional returns and ornament first. The budgets are
+32 nodes per one-shot and 40 per loop. A heavy hit drops from 21 to 13 nodes under load, an explosion from
+24 to 12, and thunder from 29 to 17.
+
+| Sound | dBFS | Nodes | Sound | dBFS | Nodes |
+| --- | ---: | ---: | --- | ---: | ---: |
+| hit | -15.8 | 21 | sparkle | -16.8 | 16 |
+| heavy | -9.3 | 21 | heal | -14.1 | 26 |
+| explosion | -9.6 | 24 | shield | -13.6 | 16 |
+| zap | -17.3 | 29 | portal | -13.7 | 32 |
+| thunder | -10.8 | 29 | rain | -18.4 | 26 |
+| whoosh | -14.3 | 26 | rise | -13.9 | 20 |
+| slash | -15.9 | 23 | pop | -16.4 | 14 |
+| shoot | -13.7 | 20 | charge | -14.3 | 23 |
+| coin | -17.4 | 13 | sweep | -14.2 | 21 |
 
 ## Camera feel
 

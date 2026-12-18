@@ -19,7 +19,10 @@
 //
 // Safe to import anywhere: nothing touches window, document or AudioContext until the first play() or resume(), and
 // preload() only fetches until then.
-import { Rng, hash01 } from '../core/rng.ts';
+import { Rng } from '../core/rng.ts';
+import type { Handle } from '../core/types.ts';
+import { expression, isHeavy, roomReturn } from './sound/mix.ts';
+import type { SoundMotion } from './sound/mix.ts';
 import { SOUND_NAMES } from '../core/types.ts';
 import type { SoundEvent, SoundName } from '../core/types.ts';
 import { Kit, RECIPES, clamp01 } from './sound/recipes.ts';
@@ -32,6 +35,8 @@ export interface SynthOptions {
   context?: BaseAudioContext;
   /** Where the output goes. Default: the context's destination. */
   destination?: AudioNode;
+  /** Built-in room send multiplier, 0 (dry) to 1 (default). Never applied to swapped audio. */
+  room?: number;
   /** Master gain, 0..1. Default 0.5. */
   volume?: number;
   /** The same name played again within this many milliseconds is dropped, so a burst in one frame plays once. Default 40. */
@@ -48,9 +53,11 @@ export interface SynthOptions {
 }
 
 /** A full SoundEvent, or just a name with any of the other fields (pitch 1, volume 1, loop false, id 0). */
-export type SoundInput = Pick<SoundEvent, 'name'> & Partial<Omit<SoundEvent, 'name'>>;
+export type SoundInput = Pick<SoundEvent, 'name'> & Partial<Omit<SoundEvent, 'name'>> & SoundMotion;
 
 export interface Synth {
+  /** Associate a player's handle with its play options before the first update. Returns that same handle. */
+  follow(handle: Handle, motion: SoundMotion): Handle;
   /**
    * Play a sound. A looping event keeps sounding until stop(e.id). With `asset`, the game's own audio plays in place of
    * the built-in sound `name`; `asset.volume` is not applied again here, because the core multiplies it into `volume`.
@@ -240,6 +247,11 @@ export function createSynth(options: SynthOptions = {}): Synth {
   let live: AudioContext | null = null;
   let owned = false;
   let bus: GainNode | null = null;
+  let bed: GainNode | null = null;
+  let room: ConvolverNode | null = null;
+  const wet = clamp01(options.room ?? 1);
+  const follows = new Map<number, { handle: Handle; motion: SoundMotion }>();
+  let serial = 0;
   /** The limiter's nodes, for dispose(). */
   let stage: AudioNode[] = [];
   let noise: AudioBuffer | null = null;
@@ -296,6 +308,9 @@ export function createSynth(options: SynthOptions = {}): Synth {
     const dest = options.destination ?? c.destination;
     if (options.limiter === false) bus.connect(dest);
     else stage = outputStage(c, bus, dest);
+    bed = c.createGain();
+    bed.connect(bus);
+    if (wet > 0) room = roomReturn(c, bus);
     const rng = new Rng(0x0ff5eed);
     noise = c.createBuffer(1, Math.round(c.sampleRate * 2), c.sampleRate);
     const d = noise.getChannelData(0);
@@ -473,17 +488,31 @@ export function createSynth(options: SynthOptions = {}): Synth {
     const now = c.currentTime;
     if (!admit(e.name, loop, id, now)) return;
 
-    const nameIndex = SOUND_NAMES.indexOf(e.name);
+    const motion = expression(e, e.bright, e.id ?? ++serial, SOUND_NAMES.indexOf(e.name));
     const raw = e.pitch ?? 1;
-    const pitch = Math.min(4, Math.max(0.25, Number.isFinite(raw) && raw > 0 ? raw : 1)) * (1 + (hash01(id, nameIndex, 7) - 0.5) * 0.03);
-    const level = vol * recipe.level;
+    const pitch = Math.min(4, Math.max(0.25, Number.isFinite(raw) && raw > 0 ? raw : 1)) * motion.pitch;
+    const level = vol * recipe.level * motion.gain;
     const out = c.createGain();
     out.gain.setValueAtTime(level, now);
-    out.connect(bus);
+    const heavy = isHeavy(e.name);
+    out.connect(loop && !heavy && bed ? bed : bus);
+    if (!loop && heavy && bed && vol > 0.35) {
+      // A separate loop bus: repeated hits extend the dip rather than multiplying it.
+      bed.gain.cancelScheduledValues(now);
+      bed.gain.setTargetAtTime(1 - 0.35 * vol, now, 0.004);
+      bed.gain.setTargetAtTime(1, now + 0.065, 0.045);
+    }
+    const detail = voices.length < Math.min(8, Math.ceil(maxVoices / 2));
     const mode: Mode = !loop ? 'once' : recipe.hold !== undefined ? 'hold' : 'repeat';
     const mark = mode === 'hold' ? (recipe.hold ?? recipe.len) : Math.max(recipe.len, recipe.every ?? recipe.len);
-    const k = new Kit({ ctx: c, t: now, pitch, len: recipe.len, mode, mark, out, noise, seed: (id * 31 + nameIndex) | 0, curves });
+    const k = new Kit({ ctx: c, t: now, pitch, len: recipe.len, mode, mark, out, noise, motion, detail, curves });
     recipe.build(k);
+    if (room && detail && !loop) {
+      const send = c.createGain();
+      send.gain.value = wet * (heavy ? 0.21 : 0.075) * motion.decay;
+      out.connect(send).connect(room);
+      k.nodes.push(send);
+    }
     track({ name: e.name, key: e.name, id, loop, out, level, start: now, nodes: k.nodes, sources: k.sources, live: k.sources.length, fading: false, done: false });
   }
 
@@ -545,6 +574,11 @@ export function createSynth(options: SynthOptions = {}): Synth {
   }
 
   const synth: Synth = {
+    follow(handle, { seed, intensity, scale }) {
+      for (const [id, entry] of follows) if (!entry.handle.alive) follows.delete(id);
+      if (!disposed && handle.alive) follows.set(handle.id, { handle, motion: { seed, intensity, scale } });
+      return handle;
+    },
     play: (e) => play(e),
     stop,
     preload,
@@ -577,7 +611,10 @@ export function createSynth(options: SynthOptions = {}): Synth {
       return voices.length;
     },
     callbacks: {
-      sound: (e: SoundEvent): void => play(e),
+      sound: (e: SoundEvent): void => {
+        const entry = follows.get(e.id);
+        play(entry?.handle.alive ? { ...e, ...entry.motion } : e);
+      },
       soundStop: (id: number): void => stop(id),
     },
     dispose(): void {
@@ -596,6 +633,11 @@ export function createSynth(options: SynthOptions = {}): Synth {
         }
         release(v);
       }
+      follows.clear();
+      room?.disconnect();
+      room = null;
+      bed?.disconnect();
+      bed = null;
       bus?.disconnect();
       for (const n of stage) n.disconnect();
       stage = [];

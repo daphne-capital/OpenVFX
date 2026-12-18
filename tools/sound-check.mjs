@@ -13,6 +13,11 @@ import { join } from 'node:path';
 import { chromium } from 'playwright-core';
 import { findBrowser, openPage } from './lib/browser.mjs';
 
+if (process.argv.includes('--help')) {
+  console.log('node tools/sound-check.mjs [--offline]  Measure the synth and write WAVs to .preview/sounds.\n  --offline  Use only OfflineAudioContext; skip real-time playback and gesture checks.');
+  process.exit(0);
+}
+const offline = process.argv.includes('--offline');
 const ROOT = join(import.meta.dirname, '..');
 const OUT = join(ROOT, '.preview', 'sounds');
 const ASSETS = join(OUT, 'assets');
@@ -284,10 +289,51 @@ const failures = [];
 const fail = (what) => failures.push(what);
 try {
   const names = await page.evaluate(() => window.__sound.names());
+  const counts = await page.evaluate(() => window.__sound.nodeCounts());
+  console.log('Nodes per play (excluding shared stage):', JSON.stringify(counts));
+  const busy = await page.evaluate(() => window.__sound.nodeCounts(false, true));
+  const loops = await page.evaluate(() => window.__sound.nodeCounts(true));
+  console.log('Nodes per play (eight voices already running):', JSON.stringify(busy));
+  console.log('Nodes per loop:', JSON.stringify(loops));
+  for (const name of names) {
+    if (!(counts[name] > 0 && counts[name] <= 32 && busy[name] < counts[name])) fail(`${name}: node budget or detail shedding`);
+    if (!(loops[name] > 0 && loops[name] <= 40)) fail(`${name}: loop node budget`);
+  }
   const sr = await page.evaluate(() => window.__sound.rate);
   const stage = await page.evaluate(() => window.__sound.makeup());
   console.log(`Output stage: ${stage.db.toFixed(2)} dB, ${stage.delay} samples of delay, for a quiet tone (the no-limiting reference).\n`);
   mkdirSync(OUT, { recursive: true });
+
+  const expressive = async (changes = {}, room = 0) => decode(await page.evaluate(
+    ({ e, room }) => window.__sound.expressive(e, room), { e: { name: 'heavy', seed: 42, ...changes }, room }));
+  const followed = await page.evaluate(() => window.__sound.followed());
+  const bridge = maxDiff(decode(followed.actual), decode(followed.direct));
+  console.log(`Followed player vs direct seeded play: ${bridge.toExponential(2)} max difference`);
+  if (!(bridge < 1e-6)) fail('player seed, scale or intensity lost');
+  const dry = await expressive();
+  const replay = maxDiff(dry, await expressive({ id: 101 }));
+  const variant = maxDiff(dry, await expressive({ seed: 43 }));
+  const wet = await expressive({}, 1);
+  const onset = maxDiff(dry.subarray(0, 400), wet.subarray(0, 400));
+  const reflection = maxDiff(dry, wet);
+  const body = (x) => windowRms(x, sr, 0.2, 0.35, 0.15)[0];
+  const size = db(body(await expressive({ scale: 2 })) / body(await expressive({ scale: 0.25 })));
+  const attack = (x) => spectrum(x.slice(0, 0.02 * sr), sr, 0.02 * sr).centroid;
+  const edge = attack(await expressive({ intensity: 2 })) / attack(await expressive({ intensity: 0.25 }));
+  console.log(`Seed replay diff ${replay}, new seed diff ${variant.toFixed(3)}, room onset diff ${onset}, wet diff ${reflection.toFixed(3)}, large body +${size.toFixed(2)} dB, intense attack centroid x${edge.toFixed(2)}`);
+  if (!(replay < 1e-6 && variant > 0.01 && onset < 1e-6 && reflection > 0.01 && size > 1 && edge > 1.05)) fail('seed, space or expression');
+  const loopOnly = decode(await page.evaluate(() => window.__sound.duck(true, false)));
+  const hitOnly = decode(await page.evaluate(() => window.__sound.duck(false, true)));
+  const mixed = decode(await page.evaluate(() => window.__sound.duck(true, true)));
+  const under = mixed.map((v, i) => v - hitOnly[i]);
+  const ratio = (t) => {
+    const level = (x) => windowRms(x, sr, t, t + 0.04, 0.03)[0];
+    return db(level(under) / level(loopOnly));
+  };
+  const dip = ratio(0.425);
+  const restored = ratio(0.8);
+  console.log(`Loop under heavy hit: ${dip.toFixed(2)} dB, recovered to ${restored.toFixed(2)} dB`);
+  if (!(dip < -2 && dip > -5 && Math.abs(restored) < 0.1)) fail('loop duck or recovery');
 
   // One-shots.
   const rows = [];
@@ -455,7 +501,7 @@ try {
 }
 
 // The real-time path, in a browser that requires a user gesture before audio, as a public web page does.
-{
+if (!offline) {
   console.log('\nReal-time AudioContext, autoplay policy "user-gesture-required":');
   // Playwright passes --autoplay-policy=no-user-gesture-required by default; take it out so the page needs a click.
   const browser = await chromium.launch({
@@ -602,6 +648,7 @@ async function assetChecks(page, sr, fail) {
     `missing file, undecodable file, a file that fails while a sound waits for it, two bad buffers: threw ${broken.threw ?? 'nothing'}, preload failed ${broken.failed.length}, ${broken.warnings.length} warnings (one per file, one for buffers), output vs the built-in sounds ${db1.toExponential(1)}`);
   for (const w of broken.warnings) console.log(`    warned: ${w}`);
 
+  if (offline) return;
   // Real time: a sound asked for while its file loads.
   const r = await page.evaluate(([a, b, c]) => window.__sound.assetLoading(a, b, c), [`${ASSET_ORIGIN}/fast.wav`, `${ASSET_ORIGIN}/slow.wav`, `${ASSET_ORIGIN}/slower.wav`]);
   line(r.waitingAtOnce === 0 && r.fastPlayedAfterMs >= 0 && r.fastPlayedAfterMs < 300 && r.mostWhileSlow === 1 && r.afterSlow === 1 && r.afterStop === 0 && r.warnings.length === 0,
