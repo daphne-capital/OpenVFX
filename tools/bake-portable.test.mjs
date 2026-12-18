@@ -87,6 +87,20 @@ test('portable events retain fired values and lights retain their sampled curve'
   }
 });
 
+test('portable six-way sprites bake their selected sheet and validate both files', () => {
+  const def = { ...probe, build(fx) {
+    fx.sprites({ name: 'gas', sheet: 'steam', sprite: 'mote', count: 1, life: 1, size: 1, color: 'primary' });
+    fx.light({ color: 'accent', intensity: 1, radius: 3 });
+  } };
+  const steam = { file: 'sheets/steam.png', sixWay: 'sheets/steam.six.png', grid: { columns: 5, rows: 5 }, frames: 24, matter: true, loop: true };
+  const style = { shapes: { steam } };
+  const { data } = describePortable(def, { ...options, style });
+  assert.equal(data.layers[0].reason, 'Picture texture');
+  assert.match(data.layers[0].sheet, /layer-0\.json$/);
+  assert.ok(data.layers[1].samples.length > 0);
+  assert.throws(() => describePortable(def, { ...options, style: { shapes: { steam: { ...steam, sixWay: 'sheets/puff.six.png' } } } }), /mismatched six-way grid/);
+});
+
 test('isolating a repeated part preserves its index and random mark', () => {
   const def = { ...probe, build(fx) {
     for (let i = 0; i < 2; i++) fx.sprites({ name: 'same', sprite: 'square', life: 1, size: 1, speed: [1, 2], color: 'core' });

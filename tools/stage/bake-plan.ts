@@ -14,6 +14,8 @@ import type { EffectDef, Fx, Particle, ShapeDef, SpritesSpec } from '../../core/
 /** Only for isolated sheets and portable sampling. Indices include disabled layers but not motion. */
 export interface SheetCapture {
   layer?: number;
+  /** Let isolated six-way marks see their emitters, without exporting extra light tracks. */
+  sheetLighting?: boolean;
   built?: (builder: Builder) => void;
   sprite?: (spec: SpritesSpec) => void;
   particle?: (p: Particle) => void;
@@ -183,7 +185,10 @@ export function wrapForSheet(def: EffectDef, clock: SheetClock, record: LayerRec
     // The player always passes its Builder. Replace entries, not draw methods: disabled layers share one object.
     const builder = fx as Builder;
     if (capture.layer !== undefined) {
+      // Light layers emit no marks. Keep them as illumination inputs when the
+      // isolated layer is baked from directional matter instead of live data.
       builder.layers.forEach((_, i) => {
+        if (capture.sheetLighting && builder.uses[i]?.kind === 'light') return;
         if (i !== capture.layer) builder.layers[i] = { draw() {} };
       });
     }
