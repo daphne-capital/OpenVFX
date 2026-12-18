@@ -2,6 +2,46 @@
   "v": 1,
   "id": "light.warm-fur-rim",
   "search": {
+    "en": {
+      "e": [
+        "sunlit cat silhouette",
+        "seated cat with glowing edges",
+        "cat ears edged in gold",
+        "backlighting on fluffy cat",
+        "cat fur catching sunlight",
+        "rim lit curled tail",
+        "golden hour cat portrait"
+      ],
+      "c": [
+        "glowing fur tips",
+        "cat facing away",
+        "sun behind kitten",
+        "tufted ear highlights",
+        "sitting cat shadow",
+        "fuzzy edge lighting",
+        "cat with curled tail",
+        "fur swaying in light",
+        "warm feline halo",
+        "sunset pet outline"
+      ],
+      "l": [
+        "quiet animal companion",
+        "cozy evening scene",
+        "golden hour lighting",
+        "feline familiar",
+        "peaceful pet idle"
+      ]
+    },
+    "zh": {
+      "e": [
+        "猫咪逆光金边",
+        "夕阳下的猫背影"
+      ],
+      "c": [
+        "猫耳绒毛高光",
+        "卷尾猫剪影"
+      ]
+    },
     "variants": {
       "longShadow": {
         "e": [
@@ -11,7 +51,28 @@
         "c": [
           "cat casting long shadow"
         ]
+      },
+      "moonlit": {
+        "e": [
+          "silver moonlit cat fur"
+        ],
+        "c": [
+          "cool sleek fur highlights",
+          "nighttime kitty silhouette"
+        ]
+      },
+      "shaggy": {
+        "e": [
+          "shaggy cat in honey light"
+        ],
+        "c": [
+          "tousled glowing locks",
+          "wide warm fur halo"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T00:43:28.460Z",
+    "src": "af65cbe06bc699d30830fe2639390027c09c01ebe1dd72b086c3f39256ed5618"
   }
 }

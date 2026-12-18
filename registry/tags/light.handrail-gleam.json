@@ -1,0 +1,83 @@
+{
+  "v": 1,
+  "id": "light.handrail-gleam",
+  "search": {
+    "en": {
+      "e": [
+        "sparkle sliding up handrail",
+        "light tracing a curved banister",
+        "stair rail highlight sweep",
+        "moving star on railing",
+        "shine traveling along balustrade",
+        "upward handrail glint"
+      ],
+      "c": [
+        "shiny staircase banister",
+        "curved railing with posts",
+        "metal rail light streak",
+        "sparkle following a curve",
+        "ascending line highlight",
+        "staircase guide light",
+        "bright point moving uphill",
+        "gleaming guardrail",
+        "stairway path hint",
+        "sliding specular highlight"
+      ],
+      "l": [
+        "go upstairs cue",
+        "polished metal",
+        "architectural detail",
+        "guided exploration",
+        "interactable scenery",
+        "wayfinding sparkle"
+      ]
+    },
+    "zh": {
+      "e": [
+        "楼梯扶手流光",
+        "星光沿栏杆上移",
+        "弧形扶手高光扫过"
+      ],
+      "c": [
+        "金属栏杆反光",
+        "上楼引导光点",
+        "曲线闪光"
+      ]
+    },
+    "variants": {
+      "brass": {
+        "e": [
+          "long brass banister reflection",
+          "warm shine on thick railing"
+        ],
+        "c": [
+          "golden metal balustrade",
+          "heavy polished handrail"
+        ]
+      },
+      "switchback": {
+        "e": [
+          "fast glint on steep rail",
+          "short staircase pinpoint highlight"
+        ],
+        "c": [
+          "sharp uphill light cue",
+          "quick banister sparkle"
+        ]
+      },
+      "moonlight": {
+        "e": [
+          "moonlit promenade rail gleam",
+          "broad silver railing reflection"
+        ],
+        "c": [
+          "low arched handrail",
+          "cool walkway glint"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T00:43:28.451Z",
+    "src": "71e65a85615b74dc2844e743a828507ceca1a40b70d4abfa4b5d61a64b153162"
+  }
+}
