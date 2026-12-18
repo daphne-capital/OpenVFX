@@ -13,6 +13,11 @@ import { join } from 'node:path';
 import { chromium } from 'playwright-core';
 import { findBrowser, openPage } from './lib/browser.mjs';
 
+if (process.argv.includes('--help')) {
+  console.log('node tools/sound-check.mjs [--offline]  Measure the synth and write WAVs to .preview/sounds.\n  --offline  Use only OfflineAudioContext; skip real-time playback and gesture checks.');
+  process.exit(0);
+}
+const offline = process.argv.includes('--offline');
 const ROOT = join(import.meta.dirname, '..');
 const OUT = join(ROOT, '.preview', 'sounds');
 const ASSETS = join(OUT, 'assets');
@@ -284,6 +289,8 @@ const failures = [];
 const fail = (what) => failures.push(what);
 try {
   const names = await page.evaluate(() => window.__sound.names());
+  const counts = await page.evaluate(() => window.__sound.nodeCounts());
+  console.log('Nodes per play (excluding shared stage):', JSON.stringify(counts));
   const sr = await page.evaluate(() => window.__sound.rate);
   const stage = await page.evaluate(() => window.__sound.makeup());
   console.log(`Output stage: ${stage.db.toFixed(2)} dB, ${stage.delay} samples of delay, for a quiet tone (the no-limiting reference).\n`);
@@ -455,7 +462,7 @@ try {
 }
 
 // The real-time path, in a browser that requires a user gesture before audio, as a public web page does.
-{
+if (!offline) {
   console.log('\nReal-time AudioContext, autoplay policy "user-gesture-required":');
   // Playwright passes --autoplay-policy=no-user-gesture-required by default; take it out so the page needs a click.
   const browser = await chromium.launch({
@@ -602,6 +609,7 @@ async function assetChecks(page, sr, fail) {
     `missing file, undecodable file, a file that fails while a sound waits for it, two bad buffers: threw ${broken.threw ?? 'nothing'}, preload failed ${broken.failed.length}, ${broken.warnings.length} warnings (one per file, one for buffers), output vs the built-in sounds ${db1.toExponential(1)}`);
   for (const w of broken.warnings) console.log(`    warned: ${w}`);
 
+  if (offline) return;
   // Real time: a sound asked for while its file loads.
   const r = await page.evaluate(([a, b, c]) => window.__sound.assetLoading(a, b, c), [`${ASSET_ORIGIN}/fast.wav`, `${ASSET_ORIGIN}/slow.wav`, `${ASSET_ORIGIN}/slower.wav`]);
   line(r.waitingAtOnce === 0 && r.fastPlayedAfterMs >= 0 && r.fastPlayedAfterMs < 300 && r.mostWhileSlow === 1 && r.afterSlow === 1 && r.afterStop === 0 && r.warnings.length === 0,

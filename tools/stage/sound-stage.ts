@@ -93,6 +93,31 @@ const api = {
   describe: (name: SoundName) => describeSound(name),
   rate: RATE,
 
+  /** Count actual graph allocations after warming the shared bus, including modulation sources. */
+  async nodeCounts(): Promise<Record<string, number>> {
+    const ctx = new OfflineAudioContext(1, RATE, RATE);
+    let count = 0;
+    for (const key of Object.getOwnPropertyNames(BaseAudioContext.prototype)) {
+      if (!key.startsWith('create') || key === 'createBuffer') continue;
+      const factory = Reflect.get(ctx, key);
+      if (typeof factory !== 'function') continue;
+      Object.defineProperty(ctx, key, { value: (...args: unknown[]) => {
+        count++;
+        return Reflect.apply(factory, ctx, args);
+      } });
+    }
+    const result: Record<string, number> = {};
+    for (const name of SOUND_NAMES) {
+      const synth = createSynth({ context: ctx, rateLimit: 0 });
+      await synth.resume();
+      count = 0;
+      synth.play({ name });
+      result[name] = count;
+      synth.dispose();
+    }
+    return result;
+  },
+
   /** One sound at pitch 1, volume 1: raw (master 1, no limiter) and as heard (default settings). */
   async oneShot(name: SoundName): Promise<{ pre: Rendered; post: Rendered; master: number }> {
     const e = { name, pitch: 1, volume: 1, loop: false, id: 1, x: 0, y: 0, z: 0 };
