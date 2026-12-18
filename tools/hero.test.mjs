@@ -7,7 +7,7 @@ import { run } from './hero.mjs';
 import { choosePairs, forecast, rate } from './lib/hero-rating.mjs';
 import { fail, next } from './work/commands.mjs';
 import { hash, picture, stage } from './work/hero-state.mjs';
-import { readJson, writeJsonAtomic } from './work/state.mjs';
+import { readJson, takeLock, writeJsonAtomic } from './work/state.mjs';
 
 test('hero sheets keep the original center even when a draft moves it', async t => {
   const { ctx } = await fixture(t);
@@ -70,6 +70,42 @@ test('ratings tolerate cycles, reduce uncertainty and forecast under stated assu
   assert.equal(rate(two, wins).settled, true);
   assert.equal(forecast(two, wins), 0);
   assert.deepEqual(choosePairs(two, wins), []);
+});
+
+test('pairs waits once for a busy planner and queues the saved batch on release', async t => {
+  const { ctx, cmd, submit, printed, cup } = await fixture(t);
+  await submit(0);
+  await submit(1);
+  const release = takeLock(join(ctx.paths.locks, 'plan.lock'), Infinity);
+  try {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const pending = cmd('pairs');
+    t.mock.timers.tick(3000);
+    await Promise.resolve();
+    release();
+    t.mock.timers.tick(3000);
+    await pending;
+    assert.equal(printed().match(/Waiting for the running plan/g)?.length, 1);
+    const [batch] = cup().rounds[0].batches;
+    assert.ok(readJson(ctx.paths.job('duel', batch.id)));
+  } finally { release(); }
+});
+
+test('pairs stops waiting for the planner after three minutes', async t => {
+  const { ctx, cmd, submit, printed } = await fixture(t);
+  await submit(0);
+  await submit(1);
+  const release = takeLock(join(ctx.paths.locks, 'plan.lock'), Infinity);
+  try {
+    t.mock.timers.enable({ apis: ['Date', 'setTimeout'], now: Date.now() });
+    const pending = cmd('pairs');
+    t.mock.timers.tick(179_999);
+    await Promise.resolve();
+    assert.doesNotMatch(printed(), /Another plan is running/);
+    t.mock.timers.tick(1);
+    await assert.rejects(pending, /Saved; retry/);
+    assert.match(printed(), /Another plan is running/);
+  } finally { release(); }
 });
 
 test('the private batch seed replays every duel side without reaching the judge', async t => {

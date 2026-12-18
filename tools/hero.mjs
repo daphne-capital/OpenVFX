@@ -79,7 +79,7 @@ function open(ctx, effect, cup, count, round) {
 
 async function queue(ctx, cup, type) {
   writeJsonAtomic(manifest(ctx, cup.effect), cup);
-  const code = await plan(ctx, { types: type, strict: true });
+  const code = await plan(ctx, { types: type, strict: true, waitMs: type === 'duel' ? 180_000 : 0 });
   if (code) throw new Error(`Saved; retry node tools/work.mjs plan --types ${type} --strict --work "${ctx.work}"`);
 }
 
