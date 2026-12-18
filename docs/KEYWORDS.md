@@ -116,12 +116,59 @@ The words the library answers come from five places:
   the game genres, and a few hundred **head keywords**, the terms asked most (`keywords/head.json`).
 - **The catalogue**: hundreds of thousands of effect ideas grouped in domains and families (`catalog/domains/`).
   Each idea is a keyword with a title and a short description.
-- **Other languages**: `keywords/i18n/<language>.json` maps words in each language of the site to English index
-  words, so a search in that language reaches the same effects.
+- **Other languages**: per-effect phrases and term tables, described below.
 
 Names of brands, games, studios, franchises and their characters are never keywords: `keywords/block.json` lists
 them, and `node tools/hygiene.mjs check` fails when one appears in anything served. Near-duplicate ideas are folded
 to one by `node tools/hygiene.mjs fold`.
+
+## Other languages
+
+Pass the page language explicitly. `OpenVFX.find`, the last argument of `OpenVFX.play`, `rank` and `findIndexed`
+accept `lang`; `vfx.mjs find` and `search` take `--lang`. Use `es`, `pt`, `fr`, `de`, `ru`, `ar`, `ja` or `ko`.
+A regional tag such as `pt-BR` selects `pt`.
+
+```js
+const [match] = await OpenVFX.find(words, { lang: document.documentElement.lang });
+await OpenVFX.play(fx, 'lluvia de ceniza', { x, y }, { lang: 'es' });
+```
+
+```sh
+node vfx.mjs find "lluvia de ceniza" --lang es --code
+```
+
+- With no `lang`, `en`, `zh` or an unsupported language, search uses only the original English/Chinese index.
+  It never guesses from a spelling like `gift`, `red` or `pain`. Literal effect ids also use this index.
+- An explicit supported language searches only that language's per-effect keys first (for example `de:gift`). A
+  hit uses those results without applying English style words: Spanish `red` does not tint the effect red.
+- If no translated token or phrase matches, the entire query goes through the original search, including its
+  existing `keywords/i18n/<lang>.json` term tables. These map terms to English tokens and work even without `lang`.
+
+Latin words lose accents and common articles and prepositions. Russian folds `ё` to `е`; Arabic ignores vowel
+marks and tatweel. Japanese and Korean match runs and substrings like Chinese, including kana and Hangul. Whole
+runs are indexed at any length; all substrings are indexed up to a run length of 12. Registry rows expose the
+phrases as `find.<lang>`. The split index stores their weighted keys, not a second copy of the text on effect pages.
+
+### Importing phrases
+
+Use a current `registry/index.json` for coverage and id checks. A chunk in `<dir>/<lang>/` looks like this:
+
+```json
+{ "v": 1, "lang": "es", "chunk": "00", "effects": { "weather.rain": ["lluvia", "gotas de lluvia"] } }
+```
+
+```sh
+node tools/i18n.mjs import <dir>
+node tools/i18n.mjs check
+node tools/i18n.mjs report
+node tools/registry.mjs --keywords
+```
+
+Import replaces the listed ids only, keeping other entries and sorting ids in
+`keywords/i18n/phrases/<lang>/<category>.json`. Each file has the chunk format without `chunk`; the category is
+before the dot in each id. Use 1–8 distinct, nonempty phrases per id in the language's script. Invalid files,
+repeated entries and blocked names fail validation. Former ids resolve through aliases. Unknown or retired ids
+produce warnings and do not count towards coverage. `report` counts served effects, excluding quality zero.
 
 ## Links
 

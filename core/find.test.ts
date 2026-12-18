@@ -248,6 +248,46 @@ describe('core/find', () => {
     assert.equal(buildIndex(rows, { i18n, block: ['moneda'] }).postings.has('moneda'), false);
   });
 
+  test('translated tokens use their own script and agree across both indexes', async () => {
+    const translated = {
+      es: ['explosión de la torre'], pt: ['fumaça do chão'], fr: ['l’éclat du soleil'], de: ['der weiße Blitz'],
+      ru: ['зелёный огонёк'], ar: ['نَـار ساطعة'], ja: ['青いカミナリ'], ko: ['번쩍이는하늘'],
+    };
+    const data = [{ id: 'other.lead', title: 'Lead' }, { id: 'spark.light', title: 'Light', find: translated }];
+    const index = buildIndex(data);
+    for (const k of ['es:de', 'es:la', 'pt:do', 'fr:du', 'de:der']) assert.equal(index.postings.has(k), false, k);
+    const files = splitIndex(index, { registry: 'locales', themes, elements });
+    const store = { manifest: JSON.parse(files.get('manifest.json')!), get: async (path: string) => JSON.parse(files.get(path)!) };
+    for (const [lang, q] of Object.entries({ es: 'explosion', 'pt-BR': 'fumaca', fr: 'éclat', de: 'weisse', ru: 'ОГОНЕК', ar: 'نار', ja: 'いカミ', ko: '이는하' })) {
+      const matches = rank(data, q, { lang });
+      assert.equal(matches[0]?.effect, 'spark.light', q);
+      assert.equal(matches[0]?.level, 'own', q);
+      assert.deepEqual(await findIndexed(q, store, { lang }), matches, q);
+    }
+  });
+
+  test('only an explicit language can select a false friend or displace the word table', async () => {
+    const translated = { de: ['gift', 'brand', 'bad'], es: ['red', 'sin', 'once', 'moneda'], fr: ['pain'], ja: ['金币'] };
+    const base = [...rows, { id: 'scene.other', title: 'Other' }];
+    const data = [...rows, { id: 'scene.other', title: 'Other', find: translated }];
+    const files = splitIndex(buildIndex(data, input), { registry: 'friends', themes, elements });
+    const store = { manifest: JSON.parse(files.get('manifest.json')!), get: async (path: string) => JSON.parse(files.get(path)!) };
+    for (const [lang, terms] of Object.entries(translated)) for (const q of terms) {
+      const expected = rank(base, q, opts);
+      for (const locale of [undefined, 'en', 'zh']) assert.deepEqual(rank(data, q, { ...opts, lang: locale }), expected, q);
+      assert.deepEqual(await findIndexed(q, store), rank(base, q, { ...opts, prefix: false }), q);
+      const local = rank(data, q, { ...opts, lang });
+      assert.equal(local[0]?.effect, 'scene.other', q);
+      assert.deepEqual(local[0]?.options, {}, q);
+      assert.deepEqual(await findIndexed(q, store, { lang }), local, q);
+    }
+    for (const q of QUERIES) assert.deepEqual(rank(data, q, opts), rank(base, q, opts), q);
+    for (const q of ['bola de fuego', 'pickup.coin']) {
+      assert.deepEqual(rank(data, q, { ...opts, lang: 'es' }), rank(base, q, opts));
+      assert.deepEqual(await findIndexed(q, store, { lang: 'es' }), rank(base, q, { ...opts, prefix: false }));
+    }
+  });
+
   test('blocked terms are never indexed', () => {
     const blocked = buildIndex(rows, { links, block: ['suanpan', 'ash storm'] });
     assert.equal(blocked.postings.has('suanpan'), false);
