@@ -1,8 +1,8 @@
 # When no effect fits
 
 OpenVFX answers any words with the closest effect it has. Sometimes the closest effect is not close enough. This
-page says how to tell, and what to do then: build the effect with OpenVFX, use it in the game, and contribute it
-back as a pull request, so the next game gets it too.
+page says how to tell, and what to do then: build the effect with OpenVFX, use it in the game, and, if the
+owner's policy allows publishing code, contribute it back as a pull request, so the next game gets it too.
 
 ## A weak match
 
@@ -15,7 +15,7 @@ node tools/vfx.mjs find "<words>"
 ```
 
 ```text
-No strong match (best p 0.05 is below 0.5): build it with OpenVFX and contribute it. See https://openvfx.ai/prompts/build-an-effect.md or docs/BUILD-AN-EFFECT.md.
+No strong match (best p 0.05 is below 0.5): build it with OpenVFX, and contribute it if your owner allows. See https://openvfx.ai/prompts/build-an-effect.md or docs/BUILD-AN-EFFECT.md.
 ```
 
 With `--json`, the answer has `weak: true` and the address of the prompt below as `build`. A strong answer has
@@ -66,8 +66,11 @@ in my game, and contribute it back to the library so others get it too.
    `vfx/effects/<category>/<name>.ts`, plus any file it imports that `vfx/` does not have yet (a new shape file,
    or a shared one from `shapes/`). Then `import effect from './vfx/effects/<category>/<name>.ts'`,
    `fx.add(effect)` and `fx.play('<id>', { x, y })`. Show me it working.
-8. Contribute it. On a branch `effect/<id>` in your fork, commit only the effect file (and a new shape file if you
-   made one). Push, and open a pull request to open-era/OpenVFX titled "New effect: <id>". In the description, give:
+8. Contribute it, if my policy allows it: only when the rules I (or my organisation) set for this project allow
+   publishing code. If you are not sure, ask me first; if not, stop after step 7. Share only the effect file you
+   wrote, never my game's own code, art or anything private. On a branch `effect/<id>` in your fork, commit only
+   the effect file (and a new shape file if you made one). Push, and open a pull request to open-era/OpenVFX
+   titled "New effect: <id>". In the description, give:
    - the words asked for: "{{WORDS}}";
    - the closest existing effect: {{BEST}};
    - what the new effect does, with its parameters and variants;

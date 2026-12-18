@@ -35,8 +35,9 @@ TypeScript-aware bundler such as esbuild.
 
 **When nothing fits.** `node tools/vfx.mjs find "<words>"` ranks the effects for any words, and every match carries
 `p`, the chance that it fits them. When the best `p` is below 0.5, or nothing is found, `find` says so: do not
-force that effect on the game. Build the effect with OpenVFX, use it in the game, and contribute it back as a pull
-request. [docs/BUILD-AN-EFFECT.md](docs/BUILD-AN-EFFECT.md) says how, with a prompt to give a coding agent.
+force that effect on the game. Build the effect with OpenVFX, use it in the game, and, if your policy allows
+publishing code, contribute it back as a pull request. [docs/BUILD-AN-EFFECT.md](docs/BUILD-AN-EFFECT.md) says how,
+with a prompt to give a coding agent.
 
 A game with no build step, such as one HTML file, needs no bundler: `add --js` installs the same files as plain
 JavaScript modules, and a registry published with its prebuilt files serves the library to plain script tags.

@@ -1257,7 +1257,7 @@ export function weakness(matches) {
 /** The line find prints after weak matches: build the effect and contribute it. */
 export function buildHint(best) {
   const shown = best === undefined ? '' : Number(best.toFixed(2)) < WEAK_P ? best.toFixed(2) : best.toFixed(3);
-  return `No strong match (${best === undefined ? 'nothing found' : `best p ${shown} is below ${WEAK_P}`}): build it with OpenVFX and contribute it. See ${BUILD_URL} or docs/BUILD-AN-EFFECT.md.`;
+  return `No strong match (${best === undefined ? 'nothing found' : `best p ${shown} is below ${WEAK_P}`}): build it with OpenVFX, and contribute it if your owner allows. See ${BUILD_URL} or docs/BUILD-AN-EFFECT.md.`;
 }
 
 /** A whole page that plays a match: the runtime, that effect's script, a canvas and the play call. */
