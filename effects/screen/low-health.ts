@@ -67,7 +67,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // ---- 1. Main soft screen-edge vignette in the `bad` role: always keeps the centre of the screen clear.
   fx.post(lowHealthVignette, {
-    name: 'vignette', color: 'bad', color2: 'secondary',
+    name: 'vignette', color: 'bad', color2: fx.recoloured('vignette') ? 'secondary' : 'bad',
+    color3: fx.recoloured('vignette') ? 'core' : 'bad',
     alpha: () => level() * 0.88,
     p: { ...shared, body: 1, rim: 0, veins: 0 },
     close: fadeOut,
@@ -101,6 +102,8 @@ export default defineEffect({
   id: 'screen.low-health',
   title: 'Low health',
   category: 'screen',
+  kind: 'rim',
+  objects: [],
   use: 'The player is close to death: play it as a screen overlay, drive it live with handle.set("health", 0..1) and call stop() once health recovers.',
   find: {
     en: ['low health', 'heartbeat', 'danger vignette', 'near death', 'critical health', 'red screen edge', 'health warning', 'dying'],
