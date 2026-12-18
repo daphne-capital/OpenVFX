@@ -23,5 +23,79 @@
   "at": "2026-12-18T02:56:20.533Z",
   "passes": 1,
   "note": "A rectangular outline pulses with paired glints.",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "pulsing cupboard outline",
+        "searchable cabinet glow",
+        "cabinet corner sparkles",
+        "double door wardrobe glow",
+        "cabinet proximity highlight",
+        "flashing armoire border"
+      ],
+      "c": [
+        "cupboard interaction prompt",
+        "closet door sparkle",
+        "loot cabinet indicator",
+        "highlight furniture in range",
+        "glowing storage doors",
+        "wardrobe selection outline",
+        "outlined cabinet handles",
+        "closet inspection hint",
+        "cupboard frame glint",
+        "furniture outline flashes twice"
+      ],
+      "l": [
+        "hidden item clue",
+        "loot search",
+        "point and click hotspot",
+        "interactable object",
+        "puzzle room hint",
+        "nearby container"
+      ]
+    },
+    "zh": {
+      "e": [
+        "柜子轮廓闪光",
+        "可搜寻衣柜高亮"
+      ],
+      "c": [
+        "柜门提示",
+        "交互物体描边"
+      ]
+    },
+    "variants": {
+      "wardrobe": {
+        "e": [
+          "tall wardrobe golden pulse"
+        ],
+        "c": [
+          "long brass handles",
+          "slow closet shimmer"
+        ]
+      },
+      "sideboard": {
+        "e": [
+          "low sideboard mint flash"
+        ],
+        "c": [
+          "wide cupboard hint",
+          "quick stash highlight"
+        ]
+      },
+      "enchanted": {
+        "e": [
+          "magic cabinet purple rim"
+        ],
+        "c": [
+          "pink wardrobe glints",
+          "thick violet cupboard outline"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T03:27:33.786Z",
+    "src": "50519cf8c9472243c10855b87f8f4feee30ecba82ff5378e4043ff47a62e1220"
+  }
 }
