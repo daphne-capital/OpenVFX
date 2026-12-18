@@ -24,5 +24,78 @@
   "at": "2026-12-18T06:28:14.248Z",
   "passes": 1,
   "note": "Dust billows and airborne grit still sweep across the ground.",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "three flags in blowing dust",
+        "forked banners above drifting sand",
+        "dust blowing around flagpoles",
+        "desert pennants whipping sideways",
+        "flags flapping over rolling dirt",
+        "dusty wind rattling standards"
+      ],
+      "c": [
+        "swallowtail flags in wind",
+        "three waving banners",
+        "gusty desert flags",
+        "sand blowing past poles",
+        "outpost flags fluttering",
+        "snapping battle standards",
+        "crosswind kicking up dirt",
+        "wind direction flags",
+        "ground dust and banners",
+        "storm battered pennants"
+      ],
+      "l": [
+        "desert checkpoint",
+        "windswept encampment",
+        "rally point",
+        "arid battlefield",
+        "sandstorm warning"
+      ]
+    },
+    "zh": {
+      "e": [
+        "风沙中飘动的三面旗",
+        "沙尘中的燕尾旗"
+      ],
+      "c": [
+        "狂风卷起尘土",
+        "沙漠哨站旗帜"
+      ]
+    },
+    "variants": {
+      "dustStorm": {
+        "e": [
+          "red flags in dense sandstorm"
+        ],
+        "c": [
+          "crimson desert standards",
+          "wall of brown grit"
+        ]
+      },
+      "seaBreeze": {
+        "e": [
+          "long blue flags over sand"
+        ],
+        "c": [
+          "seaside pennants",
+          "pale beach sand blowing"
+        ]
+      },
+      "ashField": {
+        "e": [
+          "black gold flags in ash"
+        ],
+        "c": [
+          "volcanic pass markers",
+          "short banners in grey dust"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T07:32:01.419Z",
+    "src": "7311516536e2baf3365e68cffb507560f58554f163d0993c84f8f538eceaaa1d"
+  }
 }
