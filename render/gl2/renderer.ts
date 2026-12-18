@@ -489,6 +489,7 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
   /** With `isolate`: what unit 1 held before this draw first bound a mask there (undefined: untouched). */
   let savedUnit1: WebGLTexture | null | undefined;
   let savedSheetUnit: WebGLTexture | null | undefined;
+  let savedSheetSampler: WebGLSampler | null = null;
 
   /**
    * What an item needs besides its art style: its blend factors (its program was built for its blend), its clip area
@@ -966,6 +967,7 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
       if (savedSheetUnit !== undefined) {
         gl.activeTexture(gl.TEXTURE2);
         gl.bindTexture(gl.TEXTURE_2D, savedSheetUnit);
+        gl.bindSampler(2, savedSheetSampler);
         gl.activeTexture(gl.TEXTURE0);
       }
       if (savedUnit1 !== undefined) {
@@ -1003,7 +1005,11 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
           const panel = sheetUniforms(sheet, item.tex, frame.lights, frame);
           if (panel) {
             gl.activeTexture(gl.TEXTURE2);
-            if (o.isolate && savedSheetUnit === undefined) savedSheetUnit = gl.getParameter(gl.TEXTURE_BINDING_2D);
+            if (o.isolate && savedSheetUnit === undefined) {
+              savedSheetUnit = gl.getParameter(gl.TEXTURE_BINDING_2D);
+              savedSheetSampler = gl.getParameter(gl.SAMPLER_BINDING);
+              gl.bindSampler(2, null);
+            }
             const six = pictureTexture(panel);
             if (six) {
               gl.bindTexture(gl.TEXTURE_2D, six.texture);
@@ -1030,6 +1036,8 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
         const stride = MARK_FLOATS * 4;
         for (let i = 0; i < 5; i += 1) gl.vertexAttribPointer(i, 4, gl.FLOAT, false, stride, item.first * stride + i * 16);
         gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, item.count);
+        // A host may render into the image it keeps on unit 2 on the next draw.
+        if (item.tex && sheet[3] === 2) gl.uniform1i(loc(p, 'uSixWay'), 0);
         p.drawn = true;
         calls += 1;
       } else if (item.kind === 'ribbon') {

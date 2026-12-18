@@ -101,6 +101,13 @@ export async function sample(directory: string) {
       gl.clear(gl.COLOR_BUFFER_BIT);
       direct.draw(down, { ...opts, viewProj: ortho2d(n, n, true) });
       yDownDelta = delta(images[2]!, pixels());
+      const prior = gl.createTexture(), sampler = gl.createSampler();
+      gl.activeTexture(gl.TEXTURE2);
+      gl.bindTexture(gl.TEXTURE_2D, prior); gl.bindSampler(2, sampler);
+      direct.draw(down, { ...opts, viewProj: ortho2d(n, n, true), isolate: true });
+      if (gl.getParameter(gl.ACTIVE_TEXTURE) !== gl.TEXTURE2 || gl.getParameter(gl.TEXTURE_BINDING_2D) !== prior
+        || gl.getParameter(gl.SAMPLER_BINDING) !== sampler) throw new Error('Sheet texture state was not restored');
+      gl.deleteTexture(prior); gl.deleteSampler(sampler); gl.activeTexture(gl.TEXTURE0);
     }
     const turned = make(true, true, undefined, false, Math.PI);
     turned.lights.splice(0, turned.lights.length, lamp(.87, 0, 1, .29, .08));
