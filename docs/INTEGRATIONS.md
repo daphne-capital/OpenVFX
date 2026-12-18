@@ -885,18 +885,18 @@ early reflections and a short tail of damped echoes. Set `createSynth({ room: 0 
 `room: 0.5` for half the normal send. Loops and the game's own files stay dry. A heavy one-shot (volume above 0.35) briefly lowers
 lighter built-in loops before the master limiter, never the game's own buffers.
 
-The player sends pitch, brightness and intensity-adjusted volume, but not the play's seed, scale or raw intensity.
-To match those three options too, give the synth the same options and handle **before the first update**:
+The player sends pitch, brightness and intensity-adjusted volume, plus the explicit play seed (if given)
+and the current scale and intensity. The built-in synth uses those values automatically:
 
 ```ts
 const synth = createSynth({ room: 0.6 });
 const fx = createVfx({ theme, effects, on: synth.callbacks });
 const options = { x: 300, y: 180, seed: 73, scale: 1.6, intensity: 1.3 };
-const handle = synth.follow(fx.play('explosion.blast', options), options);
+const handle = fx.play('explosion.blast', options);
 ```
 
-`follow` snapshots those options for this handle; call it again with the updated values after restyling.
-It does not resolve inherited styles or follow child handles. Direct calls also accept those fields, e.g.
+To override the sound independently, `synth.follow(handle, motion)` snapshots the three values for this handle
+before the first update. Call it again to replace the snapshot. Direct calls also accept those fields, e.g.
 `synth.play({ name: 'heavy', seed: 73, scale: 1.6, intensity: 1.3 })`. Without a seed, variation follows the
 event id, or the play sequence for direct calls without an id. Pitch, level, attack timing, noise and filter
 vary together reproducibly. Scale adds sub and tail; intensity brightens the attack. Both controls saturate at 2.

@@ -247,6 +247,17 @@ describe('the OpenGames bridge (hosts/opengames2d.ts)', () => {
   });
 });
 
+test('player sound events carry seed, scale and intensity without synth.follow', () => {
+  const heard: SoundEvent[] = [];
+  const fx = createVfx({ theme: neon, effects: EFFECTS, on: { sound: (e) => heard.push(e) } });
+  fx.play('aura.hum', { seed: 0, scale: 1.6, intensity: 1.3 });
+  fx.update(1 / 60);
+  assert.deepEqual(heard.map((e) => [e.seed, e.scale, e.intensity]), [[0, 1.6, 1.3], [0, 1.6, 1.3]]);
+  fx.play('aura.hum');
+  fx.update(1 / 60);
+  assert.deepEqual(heard.slice(2).map((e) => [e.seed, e.scale, e.intensity]), [[undefined, 1, 1], [undefined, 1, 1]]);
+});
+
 describe('the synth where there is no Web Audio (hosts/sound.ts)', () => {
   test('the game\'s own audio, preload and stop do nothing and never throw', async () => {
     const warnings: string[] = [];

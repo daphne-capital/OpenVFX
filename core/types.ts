@@ -861,6 +861,11 @@ export interface Handle {
 export interface FeelEvent { shake: number; hitstop: number; zoom: number; x: number; y: number; z: number }
 export interface SoundEvent {
   name: SoundName;
+  /** Explicit play seed, if supplied. Otherwise the synth varies by handle id. */
+  seed?: number;
+  /** Resolved effect size and force at the moment the sound fires. */
+  scale?: number;
+  intensity?: number;
   /** 0.25..4. The effect's pitch times the theme's and the element's. */
   pitch: number;
   volume: number;
