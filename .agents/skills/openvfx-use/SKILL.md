@@ -15,6 +15,7 @@ the OpenVFX repository: `registry/llms.txt`, after `npm install`). Read it; this
 
 ```sh
 curl -fsSLO https://openvfx.ai/registry/vfx.mjs     # one file, no dependencies, Node 22.18+
+node vfx.mjs find --each "red explosion" "coin pickup" --code  # one page for both
 node vfx.mjs search "coin pickup"                            # English or Chinese
 node vfx.mjs info pickup.coin                                # parameters, events, a ready snippet
 ```

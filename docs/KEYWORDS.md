@@ -23,6 +23,8 @@ and why it was chosen. `OpenVFX.load(id)` loads one effect by id. To see the ans
 `node vfx.mjs find "red explosion" --code`: it prints the page with that effect's own script tag and one plain
 `fx.play(...)` line, which also works from a page opened from disk. Details: [PLAIN-JS.md](PLAIN-JS.md).
 
+Run `node vfx.mjs find --each "red explosion" "coin pickup" --code` for one page with both effects. Each query gets one match by default; `--limit` applies to each. Pass up to 100 queries, or use `--each-file queries.txt` (or `-` for stdin), one query per line, skipping blank lines and `#` comments.
+
 ## From words to play options
 
 Search keeps the full phrase for exact matches. With a subject present it also searches without colours, art

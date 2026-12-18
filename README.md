@@ -18,21 +18,41 @@ Gallery, playground and search: **https://openvfx.ai/**
 
 ## How it works
 
-**1. Describe the effect.** You can use any words, in any of 10 languages. You don't need to know effect IDs.
+**1. Describe the effect.** You can use any words, in any of 10 languages. You don't need to know effect IDs, and
+there's nothing to install. Ask the API:
 
 ```sh
-curl -fsSLO https://openvfx.ai/registry/vfx.mjs
-node vfx.mjs find "blue lightning strike" --code
+curl "https://openvfx.ai/api/search?q=blue+lightning+strike&format=code"
 ```
 
 **2. Get working code.** The best match comes back as one line:
 
 ```js
-fx.play('lightning.strike', { x, y, colors: ['#0080ff'] });
+fx.play('lightning.strike', { x, y, element: OpenVFX.lightning, colors: ["#4295ff"] });
 ```
 
-Each match also has a probability `p` that it fits your words. If the best `p` is below 0.5, OpenVFX doesn't have
-that effect yet, so don't use the closest one anyway: [build it and share it back](docs/BUILD-AN-EFFECT.md).
+**Need several effects? Ask for them in one call.** Repeat `q`, up to 50 times:
+
+```sh
+curl "https://openvfx.ai/api/search?q=red+explosion&q=coin+pickup&q=healing+aura&format=code"
+```
+
+```js
+// Load once:
+// <script src="https://openvfx.ai/registry/dist/v0/openvfx.js"></script>
+// <script src="https://openvfx.ai/registry/dist/v0/classic/effects/explosion/blast.js"></script>
+// <script src="https://openvfx.ai/registry/dist/v0/classic/effects/pickup/coin.js"></script>
+// <script src="https://openvfx.ai/registry/dist/v0/classic/effects/heal/aura.js"></script>
+// red explosion
+fx.play('explosion.blast', { x, y, element: OpenVFX.fire, colors: ["#ff424c"] });
+// coin pickup
+fx.play('pickup.coin', { x, y, text: '+25' });
+// healing aura
+...
+```
+
+Leave out `format=code` to get JSON (each match with its script, page and record). Add `format=html` to a single
+query for a whole working page.
 
 **3. Drop it in.** This is a complete page, with no build step:
 
@@ -51,6 +71,15 @@ host.vfx.play('explosion.blast', { x: 320, y: 180 });
 
 The explosion itself is a 196-line file (`effects/explosion/blast.ts`) that your game never has to hold or debug.
 
+**Or skip the lookup altogether.** In the page, play an effect by its words. The runtime finds the effect and loads
+its script when it's first asked for:
+
+```js
+OpenVFX.play(host.vfx, 'red explosion', { x: 320, y: 180 });
+```
+
+To keep a shipped game's answers fixed, use the line the API or `find` gives you instead.
+
 ## Copy this for your AI agent
 
 Paste this into Claude Code, Cursor, Codex or any other coding agent:
@@ -58,16 +87,21 @@ Paste this into Claude Code, Cursor, Codex or any other coding agent:
 ```text
 Add visual effects to my game with OpenVFX (https://openvfx.ai, zlib licence). Don't write particle or shader code yourself.
 
-1. For each effect I need, describe it in plain words:
+1. List every effect the game needs, then look them all up in ONE call, describing each in plain words:
+     curl "https://openvfx.ai/api/search?q=<words>&q=<more words>&format=code"
+   (Repeat q, up to 50. Drop format=code for JSON.) Use each answer's line of code and load the scripts it lists.
+   If a query comes back with no match, tell me nothing fits instead of forcing another effect.
+2. Mount the player once and reuse the game's render loop:
+     const host = OpenVFX.mountCanvas(canvas, { theme: OpenVFX.neon, effects: OpenVFX.EFFECTS }); host.start();
+     const fx = host.vfx;
+   Then call the fx.play(...) line on each game event, with the event's x and y. Keep the handle of looping
+   effects and call handle.stop() when the event ends.
+3. For a TypeScript project or an engine (three.js, Phaser, PixiJS), install only the effects you use as local source
+   (Node 22.18+), finding them in one call as well:
      curl -fsSLO https://openvfx.ai/registry/vfx.mjs
-     node vfx.mjs find "<words describing the effect>" --code
-   Use the top match's line of code. If its p is below 0.5, tell me nothing fits instead of forcing it.
-2. Install only the effects you use, as local source (Node 22.18+):
+     node vfx.mjs find --each "<words>" "<more words>" --code
      node vfx.mjs add <effect ids> --to . --host <canvas|canvas2d|three|phaser|pixi|overlay> --theme neon
      node vfx.mjs verify --to .
-   For a game with no build step, add --js, or load the scripts from https://openvfx.ai/registry/dist/v0/.
-3. Mount the player once, reuse the game's render loop, and call fx.play(id, { x, y, ...options }) on each game event.
-   Keep the handle of looping effects and call handle.stop() when the event ends.
 
 Full setup for every engine, every option and every effect: https://openvfx.ai/llms.txt
 ```

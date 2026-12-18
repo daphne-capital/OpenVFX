@@ -386,6 +386,35 @@ describe('refusals', () => {
   });
 });
 
+describe('find', () => {
+  const find = async (...args) => JSON.parse((await runHere(['find', ...args, '--json', '--from', base])).stdout);
+
+  test('bulk find matches single queries and shares scripts and host', async () => {
+    const words = ['red explosion', 'coin pickup', 'red explosion'];
+    const { results, code } = await find('--each', ...words, '--code');
+    for (const [i, query] of words.entries()) {
+      assert.equal(results[i].query, query);
+      assert.deepEqual(results[i].matches, (await find(query, '--limit', '1')).matches);
+    }
+    const scripts = code.match(/<script src=.*$/gm);
+    assert.equal(scripts.length, new Set(scripts).size);
+    assert.equal((code.match(/mountCanvas/g) ?? []).length, 1);
+    assert.equal((code.match(/\/\/ "red explosion"/g) ?? []).length, 2);
+  });
+
+  test('unquoted find joins words into one query', async () => {
+    assert.deepEqual(await find('red', 'explosion'), await find('red explosion'));
+  });
+
+  test('bulk find rejects empty and oversized batches', async () => {
+    for (const args of [[], Array(101).fill('rain')]) {
+      const r = await runHere(['find', '--each', ...args]);
+      assert.equal(r.code, 2);
+      assert.match(r.stderr, args.length ? /100/ : /find --each/);
+    }
+  });
+});
+
 describe('search and info', () => {
   const search = async (words) => JSON.parse((await run(['search', ...words, '--json', '--from', base])).stdout).map((e) => e.id);
 

@@ -25,6 +25,7 @@ const LOOPBACK = new Set(['127.0.0.1', 'localhost', '[::1]', '::1']);
 export const HELP = `OpenVFX: ready-made game effects, copied into your game as checksummed source.
 
   node vfx.mjs search <words> [--limit 10] [--json]     find effects (English or Chinese)
+  node vfx.mjs find --each "red explosion" "coin pickup" --code  or --each-file <path|->
   node vfx.mjs find <words> [--code] [--limit 5] [--json]  the best effects and links for words, with the options
                                                         their colour, style and element words ask for; --code
                                                         prints a whole page that plays the first, inline;
@@ -144,8 +145,8 @@ function parseArgs(argv, command) {
   const flags = { host: [], theme: [], sheet: [] };
   const valued = new Set(['to', 'from', 'host', 'theme', 'limit']);
   if (command === 'add') valued.add('sheet');
-  if (command === 'find') for (const key of ['profile', 'revision', ...Object.keys(PROFILE_FIELDS)]) valued.add(key);
-  const switches = new Set(['json', 'events', 'elements', 'force', 'help', 'js', 'code']);
+  if (command === 'find') for (const key of ['each-file', 'profile', 'revision', ...Object.keys(PROFILE_FIELDS)]) valued.add(key);
+  const switches = new Set([...(command === 'find' ? ['each'] : []), 'json', 'events', 'elements', 'force', 'help', 'js', 'code']);
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (!arg.startsWith('--')) {
@@ -1383,12 +1384,14 @@ async function keywordStore(src, revision) {
     throw new Fail(`k/v1/manifest.json from ${src.label} is not a keyword index this tool can read`);
   }
   if (manifest.format !== FIND_FORMAT) throw new Fail(`The keyword index of ${src.label} is format ${manifest.format}; this tool reads format ${FIND_FORMAT}. Update vfx.mjs.`);
+  const cache = new Map();
   const FILE = /^(t|e|l|x\/[tel])\/\d{1,7}\.[0-9a-f]{8}\.json$/;
   return {
     manifest,
     get: async (path) => {
       if (!FILE.test(path) && !/^fit\/[0-9a-f]{16}\.json$/.test(path)) throw new Fail(`Refused a malformed keyword index file name: ${JSON.stringify(path)}`);
-      return (await metaJson(src, `k/v1/${path}`)).value;
+      if (!cache.has(path)) cache.set(path, metaJson(src, `k/v1/${path}`));
+      return (await cache.get(path)).value;
     },
   };
 }
@@ -1398,7 +1401,10 @@ async function keywordStore(src, revision) {
  * revision, through that pinned revision of the index. `revision` in the answer names the index revision used.
  */
 export async function findMatches(src, index, query, limit = 5, revision = undefined, profile = undefined) {
-  const store = await keywordStore(src, revision);
+  return searchStore(await keywordStore(src, revision), index, query, limit, profile);
+}
+
+async function searchStore(store, index, query, limit, profile) {
   const matches = store ? await findIndexed(query, store, { limit, profile }) : rank(index.effects, query, { limit, profile, themes: index.themes ?? [] });
   for (const m of matches) for (const step of m.steps) if (!ID.test(step.effect)) throw new Fail(`Refused a malformed effect id from the keyword index: ${JSON.stringify(step.effect)}`);
   return { matches, indexed: store !== null, revision: store?.manifest.revision };
@@ -1420,30 +1426,83 @@ export function buildHint(best) {
   return `No strong match (${best === undefined ? 'nothing found' : `best p ${shown} is below ${WEAK_P}`}): build it with OpenVFX, and contribute it if your owner allows. See ${BUILD_URL} or docs/BUILD-AN-EFFECT.md.`;
 }
 
-/** A whole page that plays a match: the runtime, that effect's script, a canvas and the play call. */
-export function pageCode(match, index, query, revision = undefined, hint = undefined) {
+function pageStart(index, steps, profile) {
   const base = `${String(index.registry ?? DEFAULT_SOURCE).replace(/\/?$/, '/')}dist/v${String(index.version ?? '0').split('.')[0]}/`;
-  const scripts = match.steps.map((s) => {
+  const scripts = steps.map((s) => {
     const [category, name] = s.effect.split('.');
     return `<script src="${base}classic/effects/${category}/${name}.js"></script>`;
   });
-  const where = [revision && `revision: '${revision}'`, match.profile && `profile: ${JSON.stringify(match.profile)}`].filter(Boolean);
   return [
     '<canvas id="fx" width="640" height="360"></canvas>',
     `<script src="${base}openvfx.js"></script>`,
-    ...scripts,
+    ...new Set(scripts),
     '<script>',
-    ...(match.profile ? ["const canvas = document.getElementById('fx'), x = 320, y = 180;"] : [
+    ...(profile ? ["const canvas = document.getElementById('fx'), x = 320, y = 180;"] : [
       "const host = OpenVFX.mountCanvas(document.getElementById('fx'), { theme: OpenVFX.neon, effects: OpenVFX.EFFECTS });",
       'host.start();',
       'const fx = host.vfx, x = 320, y = 180;',
     ]),
+  ];
+}
+
+/** A whole page that plays a match: the runtime, that effect's script, a canvas and the play call. */
+export function pageCode(match, index, query, revision = undefined, hint = undefined) {
+  const where = [revision && `revision: '${revision}'`, match.profile && `profile: ${JSON.stringify(match.profile)}`].filter(Boolean);
+  return [
+    ...pageStart(index, match.steps, match.profile),
     `// The answer to ${JSON.stringify(String(query))}${revision ? ` (keyword index revision ${revision})` : ''}, inline: this line needs no index at run time.`,
     ...(hint ? [`// ${hint}`] : []),
     playCode(match),
     `// Or by words, loading the effect when asked${revision ? ', pinned to the same answers' : ''}: OpenVFX.play(host.vfx, ${JSON.stringify(String(query))}, { x, y }${where.length ? `, { ${where.join(', ')} }` : ''});`,
     '</script>',
   ].join('\n');
+}
+
+function matchLine(m, i) {
+  return `${String(i + 1).padStart(2)}. ${m.steps.map((s) => s.effect).join(' + ')}  ${m.title}  p ${m.p.toFixed(2)} q ${m.q.toFixed(2)}  (${m.why})${m.steps.some((s) => Object.keys(s.options).length) ? `  ${JSON.stringify(m.steps.length > 1 ? m.steps.map((s) => s.options) : m.options)}` : ''}`;
+}
+
+function bulkQueries(args, file) {
+  const queries = args.filter((arg) => arg.trim());
+  if (file) {
+    const lines = readFileSync(file === '-' ? 0 : file, 'utf8').split(/\r?\n/);
+    for (const line of lines) {
+      const query = line.trim();
+      if (query && !query.startsWith('#')) queries.push(query);
+    }
+  }
+  if (!queries.length) throw new Fail('Give at least one query: node vfx.mjs find --each "red explosion" "coin pickup" --code', 2);
+  if (queries.length > 100) throw new Fail('Bulk find accepts at most 100 queries.', 2);
+  return queries;
+}
+
+async function bulkFind(src, index, queries, flags, profile, emit) {
+  const store = await keywordStore(src, flags.revision);
+  const revision = store?.manifest.revision ?? null;
+  const results = [], blocks = [], steps = [], plays = [];
+  let first;
+  for (const query of queries) {
+    const { matches } = await searchStore(store, index, query, Number(flags.limit ?? 1), profile);
+    const { weak, best } = weakness(matches);
+    const hint = weak ? buildHint(best) : undefined;
+    results.push({ query, matches, weak, ...(weak ? { build: BUILD_URL } : {}) });
+    blocks.push([query, ...matches.map(matchLine), ...(hint ? [hint] : [])].join('\n'));
+    if (!flags.code) continue;
+    plays.push(`// ${JSON.stringify(query).replaceAll('<', '\\u003c')}`);
+    const match = matches[0];
+    if (!match) {
+      plays.push(`// No match. ${hint}`);
+      continue;
+    }
+    steps.push(...match.steps);
+    // With a profile, playCode mounts the host on the first playable line.
+    plays.push(playCode(match, 'fx', first ? null : match.profile));
+    first ??= match;
+  }
+  const code = flags.code ? [...pageStart(index, steps, first?.profile), ...plays, '</script>'].join('\n') : undefined;
+  if (code) blocks.push(code);
+  emit({ revision, results, code }, blocks.join('\n\n'));
+  return 0;
 }
 
 function distance(a, b) {
@@ -1944,10 +2003,12 @@ export async function main(argv, out = console.log) {
       return 0;
     }
     case 'find': {
-      if (args.length === 0) throw new Fail('Give some words to find: node vfx.mjs find "red explosion" --code', 2);
+      const queries = flags.each || flags['each-file'] ? bulkQueries(args, flags['each-file']) : null;
+      if (!queries && args.length === 0) throw new Fail('Give some words to find: node vfx.mjs find "red explosion" --code', 2);
       const profile = findProfile(flags);
       const src = openSource(flags.from);
       const index = await loadIndex(src);
+      if (queries) return bulkFind(src, index, queries, flags, profile, emit);
       const query = args.join(' ');
       const { matches, indexed, revision } = await findMatches(src, index, query, Number(flags.limit ?? 5), flags.revision, profile);
       // A weak answer says so: below WEAK_P the effect does not fit, so build one and contribute it (BUILD_URL).
@@ -1957,7 +2018,7 @@ export async function main(argv, out = console.log) {
         emit({ query, matches, weak, build: BUILD_URL }, `Nothing matches "${query}". Try a plainer word, such as hit, pickup, rain or explosion.\n${hint}`);
         return 0;
       }
-      const lines = matches.map((m, i) => `${String(i + 1).padStart(2)}. ${m.steps.map((s) => s.effect).join(' + ')}  ${m.title}  p ${m.p.toFixed(2)} q ${m.q.toFixed(2)}  (${m.why})${m.steps.some((s) => Object.keys(s.options).length) ? `  ${JSON.stringify(m.steps.length > 1 ? m.steps.map((s) => s.options) : m.options)}` : ''}`);
+      const lines = matches.map(matchLine);
       if (!indexed) lines.push('(searched index.json: this registry has no keyword index, so no links)');
       else lines.push(`(keyword index revision ${revision}; pin it with --revision ${revision})`);
       if (hint) lines.push(hint);
