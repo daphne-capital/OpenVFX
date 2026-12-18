@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.sunbreak-cloth-pull",
   "src": {
-    "effects/weather/sunbreak-cloth-pull.ts": "098a6c5c9501b7a60b36a07fed72cdff71a4dd3937008c82eda46d8f7706afb2"
+    "effects/weather/sunbreak-cloth-pull.ts": "5e76f13eb89e17c1a635ca2a137a6c38d32a5fc54dbce51f9e05920bf714b993"
   },
   "kind": "fog",
   "kind2": "lightcast",
@@ -148,6 +148,17 @@
         "c": [
           "sunlit sheets",
           "fluttering cloth"
+        ]
+      },
+      "linenDapple": {
+        "e": [
+          "shimmering sun dapple on cloth",
+          "dappled sunlight on linen",
+          "sun flecks on fabric"
+        ],
+        "c": [
+          "sunlight shimmering on curtains",
+          "golden patches on cloth"
         ]
       }
     },

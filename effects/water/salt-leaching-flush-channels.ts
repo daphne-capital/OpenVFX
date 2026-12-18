@@ -412,6 +412,28 @@ export default defineEffect({
         surfaceSheen: { size: 0.48, opacity: 0.34 },
       },
     },
+    wetTileReveal: {
+      about: 'A thin sheet of water darkens pale stone tiles to reveal a slate mosaic.',
+      colors: ['#345769', '#102331', '#d3f6ff'],
+      speed: 0.78,
+      glow: 0,
+      params: {
+        wetEdgeSpeed: 0.88,
+        crustGloss: 0.68,
+        edgeDarkening: 1,
+        fieldReach: 2.4,
+        channelCount: 1,
+        crackScale: 5.4,
+        frontWave: 0.12,
+        leachSpray: 0,
+      },
+      parts: {
+        saltCrust: { colors: ['#e6ddc9', '#326280', '#6994a6'] },
+        wetFront: { opacity: 0.44 },
+        flushChannels: { off: true },
+        surfaceSheen: { size: 0.92, opacity: 0.85 },
+      },
+    },
   },
   source: 'salt-leaching-flush-channels/saltbed-wetting-front',
   build(fx) {

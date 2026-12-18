@@ -69,6 +69,13 @@ export default defineEffect({
       params: { floors: 6, cols: 4, height: 1.8, span: 1.4, bandWidth: 2.8, tilt: 1.4, pace: 0.75, flare: 1, sheen: 0.7, glints: 0.22, flecks: 3 },
       parts: { sun: { size: 1.4 }, glow: { off: true }, light: { off: true } },
     },
+    harbourSweep: {
+      about: 'A thin teal band sweeps down with a line of gold harbour lights and a brighter beacon at one end.',
+      colors: ['#087885', '#010916', '#ffbf57', '#fff1bc'],
+      speed: 0.85,
+      params: { span: 1.4, height: 1.4, floors: 16, cols: 8, bandWidth: 1.1, pace: 0.8, tilt: 0, sheen: 0, flare: 0.4, glints: 1.6, flecks: 0 },
+      parts: { frame: { off: true }, sun: { size: 0.8 }, light: { off: true } },
+    },
     lightsOut: {
       about: 'Office windows light up amber and fade to black floor by floor from the roof down.',
       colors: ['#ffab40', '#030713', '#263758', '#ffda84'],

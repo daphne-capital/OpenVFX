@@ -87,6 +87,13 @@ export default defineEffect({
       params: { radius: 0.72, softness: 0.12, memory: 1, darkness: 0.75, reach: 1.45, heading: 12, patch: 1.1, sprinkle: 7 },
       parts: { land: { off: true }, scout: { off: true } },
     },
+    shadowClearing: {
+      about: 'A soft clearing moves through a pool of dark fog, leaving a fringe of shadow around it.',
+      colors: ['#85909e', '#41485c', '#aebac4'],
+      params: { radius: 1.08, softness: 0.68, memory: 1, darkness: 0.97, reach: 0.66, heading: 10, patch: 1.25, sprinkle: 0 },
+      parts: { land: { off: true }, scout: { off: true }, rim: { off: true } },
+      speed: 0.7,
+    },
   },
   build(fx) {
     const flat = fx.look.solid > 0;

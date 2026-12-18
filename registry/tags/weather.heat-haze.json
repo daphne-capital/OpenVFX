@@ -186,12 +186,17 @@
         "e": [
           "metal sheet heat strain ripple",
           "thermal strain ripple on metal",
-          "metal plate heat stress waves"
+          "metal plate heat stress waves",
+          "faint lines blurring on surface",
+          "soft horizontal surface streaks",
+          "fine ripples fading across metal"
         ],
         "c": [
           "temperature cycle metal strain shimmer",
           "heated sheet metal distortion waves",
-          "taut steel heat expansion ripple"
+          "taut steel heat expansion ripple",
+          "blurred surface lines",
+          "faint wavy lines"
         ]
       },
       "latticeShimmer": {

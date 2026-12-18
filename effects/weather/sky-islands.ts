@@ -73,6 +73,19 @@ export default defineEffect({
       parts: { ledge: { off: true }, sheet: { off: true }, spray: { size: 2.2 }, drops: { size: 2.4 } },
       density: 2, intensity: 1.4, gravity: 0, speed: 0.4, glow: 1.5,
     },
+    seedMist: {
+      about: 'Golden seeds drift through a veil of cool mist at the foot of a waterfall.',
+      colors: ['#419eaa', '#286880', '#9be1d8', '#e7fff8'],
+      params: { width: 2.4, height: 4.2, flow: 2, spray: 2.4, drops: 2.5, mist: 2, cloud: 1.55 },
+      parts: {
+        ledge: { off: true },
+        sheet: { stretch: [0.52, 1] },
+        mist: { colors: ['#b6efe9', '#def9ff', '#8adcd3', '#ffffff'] },
+        spray: { size: 2.1 },
+        drops: { colors: ['#cb7814', '#79421a', '#f4ae26', '#ffea87'], size: 3, stretch: [1.4, 0.9], offset: [0, -0.85] },
+      },
+      gravity: 0.12, density: 1.65, speed: 0.68, glow: 0.35,
+    },
     mistSpill: {
       about: 'Soft pale mist pouring slowly over a dark ledge into a wide pooling fog bank with no water sheet or droplets.',
       colors: ['#b8cddc', '#849eb2', '#d8e6f0', '#eef5fa'],

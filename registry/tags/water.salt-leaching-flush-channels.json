@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.salt-leaching-flush-channels",
   "src": {
-    "effects/water/salt-leaching-flush-channels.ts": "72b54281505325b1dcd00cca78cb96ab74657b7ddcb67abe78e20dca06d7258f"
+    "effects/water/salt-leaching-flush-channels.ts": "ac66b9e5f4bad94103032f9a113f9757164826ad1ec1165073ea00ea07a95156"
   },
   "kind": "creep",
   "kind2": null,
@@ -161,6 +161,17 @@
         "c": [
           "mineral buildup",
           "efflorescence"
+        ]
+      },
+      "wetTileReveal": {
+        "e": [
+          "wet tiles darkening to reveal",
+          "water reveals stone mosaic",
+          "wet slate tile sweep"
+        ],
+        "c": [
+          "wet stone floor",
+          "darkening tiles"
         ]
       }
     },

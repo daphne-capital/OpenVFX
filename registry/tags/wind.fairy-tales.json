@@ -2,7 +2,7 @@
   "v": 1,
   "id": "wind.fairy-tales",
   "src": {
-    "effects/wind/fairy-tales.ts": "e7449e9c6c98eb09e3257be590775b3bc0c73abfd8bc7d05d7ec12db62475575"
+    "effects/wind/fairy-tales.ts": "0872b3f9450c2896e798b7007c7761aff24d220e3fe92486a33d3dbe29b4194a"
   },
   "kind": "glints",
   "kind2": "rings",
@@ -118,6 +118,17 @@
           "snappy magic wink",
           "compact flash ring",
           "brief crystal twinkle"
+        ]
+      },
+      "glassPolish": {
+        "e": [
+          "glass polishing sparkling dust",
+          "glass buffing glints",
+          "polished glass shimmer"
+        ],
+        "c": [
+          "window cleaning sparkle",
+          "ice blue dust"
         ]
       }
     },

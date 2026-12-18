@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.cloud-sweeping-brooms",
   "src": {
-    "effects/weather/cloud-sweeping-brooms.ts": "10b3b77fd1a8880967dc7db0af01804f6e7cec6f96f1c38b2283b81f0c304c1a"
+    "effects/weather/cloud-sweeping-brooms.ts": "2f89f09db74c084ed9c54cd9d00065f271f4d3c41b3698ab060c21272b379e4b"
   },
   "kind": "fog",
   "kind2": null,
@@ -150,6 +150,17 @@
         "c": [
           "debris sweep",
           "sweeping arc"
+        ]
+      },
+      "dustSweep": {
+        "e": [
+          "broom sweeping dust cloud",
+          "sweeping up dust",
+          "straw brooms kicking up grit"
+        ],
+        "c": [
+          "dusty floor cleaning",
+          "dust plume"
         ]
       }
     },

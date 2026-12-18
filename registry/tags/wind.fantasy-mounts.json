@@ -2,7 +2,7 @@
   "v": 1,
   "id": "wind.fantasy-mounts",
   "src": {
-    "effects/wind/fantasy-mounts.ts": "9196b40930de479153b446b8671198886eb638c1caeeec7c18f635919a355419"
+    "effects/wind/fantasy-mounts.ts": "e142a53a2821c51dbf20be94686ad9c284281b216d0f6fce9c2fd8eb4430ce54"
   },
   "kind": "cord",
   "kind2": null,
@@ -18,13 +18,11 @@
     ],
     "c": []
   },
-  "by": "text:gemini-3-flash",
+  "by": "migrate:astra-build-4945",
   "at": "2026-12-16T21:36:50.065Z",
   "passes": 2,
   "note": "tightening strap, stitching, click ring, sheen and dust remain",
-  "flags": [
-    "moving-matter:saddle"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -121,6 +119,17 @@
           "dusty heavy buckle",
           "thick battle harness",
           "sturdy cavalry belt"
+        ]
+      },
+      "plasticStrap": {
+        "e": [
+          "plastic strap pulling tight",
+          "tighten plastic buckle strap",
+          "blue plastic strap cinching"
+        ],
+        "c": [
+          "secure cargo with strap",
+          "pull a strap taut"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.water-column-figure-rise",
   "src": {
-    "effects/water/water-column-figure-rise.ts": "6a02fca0c52c0b5fcf64d7246dbb956f1b9db9cb9dd75f7dafad54050670d4fb"
+    "effects/water/water-column-figure-rise.ts": "ed50ce79b0f65d536f7ae325a9995db3649fb7122a4a0a70e35e08188730227c"
   },
   "kind": "creep",
   "kind2": "spray",
@@ -140,6 +140,18 @@
         "c": [
           "incoming tide",
           "wet sand ripples"
+        ]
+      },
+      "surfColumn": {
+        "e": [
+          "seawater column rising surf",
+          "water pillar from waves",
+          "sea spray column",
+          "ocean plume with foam"
+        ],
+        "c": [
+          "foaming surf",
+          "sea spray"
         ]
       }
     },

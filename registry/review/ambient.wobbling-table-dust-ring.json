@@ -1,0 +1,15 @@
+{
+  "id": "ambient.wobbling-table-dust-ring",
+  "author": "astra-build-4950",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/wobbling-table-dust-ring.ts": "0e16494841eb209b25f5d32564dcc80028f7c34227c79aa98149e9dbb6d21867",
+    "shapes/rocking-table.ts": "c833de680fcb8f49ad2326fb20fe6a78195ddecd386ff515f0c2fe2135fca329"
+  },
+  "sheet": "fd09bff31c6726c4163a5b174c79d6441a56fa8851a668bee77ca3556daddaa4",
+  "at": "2026-12-18T15:20:46.657Z",
+  "history": []
+}

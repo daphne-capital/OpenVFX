@@ -109,14 +109,17 @@
         "e": [
           "wind sculpted snow drift shadow",
           "deep blue snow drift shadows",
-          "sculpted snowbank shadow ridges"
+          "sculpted snowbank shadow ridges",
+          "drifting snow bank shadow",
+          "drifting snowbank shadows"
         ],
         "c": [
           "carved snow ridge shadow",
           "snowbank lee shadow",
           "wind carved snow drifts",
           "icy blue snowbank shadows",
-          "steep snow drift shade"
+          "steep snow drift shade",
+          "shadows under drifting snow"
         ]
       },
       "wetSand": {

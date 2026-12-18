@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/salt-leaching-flush-channels.ts": "72b54281505325b1dcd00cca78cb96ab74657b7ddcb67abe78e20dca06d7258f",
+    "effects/water/salt-leaching-flush-channels.ts": "ac66b9e5f4bad94103032f9a113f9757164826ad1ec1165073ea00ea07a95156",
     "shapes/water-salt-leaching-flush-channels.ts": "9182ec9fcf10f9e06963bb77e0533dc1f7473f6b172ed3534e3e52fc92a5314f"
   },
   "core": "e7e13f670",
@@ -42,7 +42,8 @@
       "waterRampSheen",
       "whiteSaltRim",
       "moonlitCartTrail",
-      "creepingMineralCrust"
+      "creepingMineralCrust",
+      "wetTileReveal"
     ],
     "variantReach": {
       "flashFlood": 2.36,
@@ -52,7 +53,8 @@
       "waterRampSheen": 2.959,
       "whiteSaltRim": 2.643,
       "moonlitCartTrail": 2.773,
-      "creepingMineralCrust": 2.36
+      "creepingMineralCrust": 2.36,
+      "wetTileReveal": 2.832
     },
     "closest": {
       "id": "energy.sympathetic-string-echo",

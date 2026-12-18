@@ -473,6 +473,22 @@ export default defineEffect({
         waterRipples: { colors: ['#25b6c8', '#0b789b', '#b5f9fa'], size: 1.25 },
       },
     },
+    surfColumn: {
+      about: 'A tall turquoise column of seawater rises from foaming surf and spills white spray from its crest.',
+      colors: ['#0086ab', '#064d70', '#a2fff1'],
+      speed: 0.72,
+      intensity: 1.35,
+      glow: 0.22,
+      params: { steps: 3, stride: 1.2, wetSheen: 1.2, columnHeight: 2.2, spray: 40, foam: 44 },
+      parts: {
+        wetFootprints: { off: true },
+        waterRipples: { off: true },
+        shingleBed: { size: 1.55, colors: ['#078ea6', '#075573', '#c5fff8'] },
+        columnRise: { size: 1.2, colors: ['#047998', '#075573', '#43dfd0'] },
+        sprayDrops: { size: 1.32, colors: ['#32c9ec', '#088eb5', '#f0fffe'] },
+        tideFoam: { size: 1.6, colors: ['#a4f5ff', '#60e1de', '#f3fffc'] },
+      },
+    },
     quietEbb: {
       about: 'A subtle two-step ghost imprint on a calm flat tideline: shallow prints, low mist and no splash droplets.',
       params: { steps: 2, stride: 1.4, printDepth: 0.6, columnHeight: 0.75, spray: 0, foam: 10 },

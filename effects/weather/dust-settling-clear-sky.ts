@@ -451,6 +451,24 @@ export default defineEffect({
         dustVeil: { offset: [0, 0.36], stretch: [1.15, 1.4] },
       },
     },
+    glowingReefDust: {
+      about: 'Glowing turquoise grains and tiny coral glints sink slowly into a low veil of reef dust.',
+      colors: ['#42fcd7', '#104b83', '#ff9989'],
+      speed: 0.55,
+      intensity: 1.35,
+      density: 1.85,
+      glow: 1.4,
+      params: { skySpan: 1.45, hazeDensity: 0.5, goldShift: 0.25, dustRate: 42, glints: 12 },
+      parts: {
+        skyBand: { off: true },
+        sunDisc: { off: true },
+        sunShafts: { off: true },
+        light: { off: true },
+        dustVeil: { colors: ['#09294f', '#11788a', '#49c3c2'], offset: [0, 0.24], stretch: [1, 1.15] },
+        settlingDust: { size: 1.3, offset: [0, -0.41] },
+        glintMotes: { size: 0.48, offset: [0, -0.12] },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.weather-magic",
   "src": {
-    "effects/weather/weather-magic.ts": "15a81c3231359cb331b6582ee1b8e27126d917aba3c9c9c1c5b6b0f419916294"
+    "effects/weather/weather-magic.ts": "acc1faef5397afd5f0b22a15746cdc26456cddc9230dcfa198e1916fb251bd26"
   },
   "kind": "drops",
   "kind2": "rings",
@@ -140,6 +140,19 @@
         "c": [
           "pale rising fog",
           "thin white vapor"
+        ]
+      },
+      "harbourMist": {
+        "e": [
+          "harbour water mist rising",
+          "harbor fog lifting",
+          "mist over sea ripples",
+          "dockside mist"
+        ],
+        "c": [
+          "sea fog",
+          "mist rising from water",
+          "harbour haze"
         ]
       }
     },

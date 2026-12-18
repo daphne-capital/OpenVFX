@@ -385,6 +385,20 @@ export default defineEffect({
         glints: { size: 1.2, speed: 1.05 },
       },
     },
+    settlingSpecks: {
+      about: 'Tiny pale specks settle slowly through blue liquid in a clear glass flask.',
+      colors: ['#5088a8', '#102e46', '#396681', '#e3faff'],
+      scale: 1.14,
+      speed: 0.62,
+      params: { flaskScale: 1.12, liquidLevel: 0.64, crystalGlow: 0.4, specks: 42, glints: 0 },
+      parts: {
+        fronds: { off: true },
+        veins: { off: true },
+        chill: { off: true },
+        light: { off: true },
+        specks: { colors: ['#fff2c9', '#f1cc87', '#ffedc2', '#fffffa'], size: 0.85, brightness: 1.25 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

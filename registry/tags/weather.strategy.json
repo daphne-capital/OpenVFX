@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.strategy",
   "src": {
-    "effects/weather/strategy.ts": "3c64db84805430e31ed5bd8079515f00983c1bcf1ef89091bc02cbe7431224fd"
+    "effects/weather/strategy.ts": "362065801b830d847170b302c20a06265ea39790faf425e7a3f3c8d49b3137d9"
   },
   "kind": "fog",
   "kind2": null,
@@ -132,6 +132,17 @@
           "frost skin slide",
           "icy trail ring",
           "melting frost track"
+        ]
+      },
+      "shadowClearing": {
+        "e": [
+          "clearing fog inside shadow",
+          "mist lifting in shadow",
+          "dark fog clearing"
+        ],
+        "c": [
+          "soft shadow opening",
+          "parting gloom"
         ]
       }
     },

@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/weather/sky-islands.ts": "cd6cbb3da85944db9e635a488257fc7f6a41b3061f027217aea1a69bda2a392c",
+    "effects/weather/sky-islands.ts": "ae51ed0937363dc68db3ba81ce863ca1d520bbc6038674c15a01f78d7bc02272",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/weather-sheet.ts": "d7eb671209e7cccb8d0847a92261b4f60275829c1104599566618c74cd4bc51a"
   },
@@ -40,6 +40,7 @@
       "lava",
       "frozen",
       "frozenSpray",
+      "seedMist",
       "mistSpill"
     ],
     "variantReach": {
@@ -49,6 +50,7 @@
       "lava": 4.76,
       "frozen": 3.85,
       "frozenSpray": 4.26,
+      "seedMist": 4.83,
       "mistSpill": 4.98
     },
     "closest": {

@@ -55,6 +55,16 @@ export default defineEffect({
       },
       sounds: { pop: false, rain: false, whoosh: false },
     },
+    harbourMist: {
+      about: 'A low bank of blue-grey mist lifts slowly from widening ripples on harbour water.',
+      colors: ['#789da9', '#648897', '#669eae', '#dce9ea'], speed: 0.5, glow: 0, particleSize: 2.65, density: 3.5,
+      params: { width: 2, mist: 40, rain: 0, rise: 1.25, fill: 1, spread: 1.15 },
+      parts: {
+        bowl: { off: true }, water: { off: true }, drops: { off: true }, light: { off: true },
+        mist: { opacity: 0.36 }, rings: { opacity: 0.55 },
+      },
+      sounds: { pop: false, rain: false, whoosh: false },
+    },
     blessing: {
       about: 'A golden blessing: warm light drops fill a brimming bowl and a soft, wide shimmer rings the water.',
       colors: ['#ffd23f', '#ff9f1c', '#fff3b0'], particleSize: 1.3, params: { drops: 50, rain: 12, fill: 1, spread: 1.3 }, parts: { mist: { opacity: 0.6 } },

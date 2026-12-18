@@ -311,6 +311,17 @@ export default defineEffect({
       colors: ['#7c9cc2', '#4c617a', '#b8d0eb'],
       params: { darkness: 0.2, flicker: 0, sag: 0.4, virga: 0, underlight: 0.8, wisps: 6 },
     },
+    driftingStripe: {
+      about: 'A narrow charcoal stripe of cloud drifts across the sky.',
+      colors: ['#657184', '#394558', '#8595ab'],
+      params: { coverage: 1.22, darkness: 0.65, flicker: 0, sag: 0.2, drift: 1, wisps: 0, underlight: 0.52, virga: 0 },
+      glow: 0, speed: 0.8,
+      parts: {
+        clouds: { stretch: [1.05, 0.47] },
+        tendrils: { off: true },
+        light: { off: true },
+      },
+    },
     paleShimmer: {
       about: 'A pearly shimmer moves through pale blue storm clouds as their scalloped edges drift overhead.',
       colors: ['#ddf2ff', '#becde3', '#fff4ff'],

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.dust-settling-clear-sky",
   "src": {
-    "effects/weather/dust-settling-clear-sky.ts": "4fcf4785e8fd4e993872b0ef00ddcd83c20914af194275db0b63b055fe8f2f30"
+    "effects/weather/dust-settling-clear-sky.ts": "9187d01fc677606a750c1aaaf750390d71b0cf989a36cdb07277b313f674b1a1"
   },
   "kind": "fog",
   "kind2": "lightcast",
@@ -198,6 +198,18 @@
         "c": [
           "misty hemisphere",
           "hazy light arch"
+        ]
+      },
+      "glowingReefDust": {
+        "e": [
+          "settling glowing reef dust",
+          "sinking bioluminescent reef particles",
+          "luminous underwater silt",
+          "glowing coral dust"
+        ],
+        "c": [
+          "underwater sediment",
+          "reef particles"
         ]
       }
     },

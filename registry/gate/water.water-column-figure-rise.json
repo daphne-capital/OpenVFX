@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/water-column-figure-rise.ts": "6a02fca0c52c0b5fcf64d7246dbb956f1b9db9cb9dd75f7dafad54050670d4fb",
+    "effects/water/water-column-figure-rise.ts": "ed50ce79b0f65d536f7ae325a9995db3649fb7122a4a0a70e35e08188730227c",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/water-water-column-figure-rise.ts": "3a873c0d71f58749c75751605b73a2ca5d9783ccfce9919393b0301fb4ba5c65"
   },
@@ -41,6 +41,7 @@
       "stormSurge",
       "drainingDimple",
       "beachHoles",
+      "surfColumn",
       "quietEbb"
     ],
     "variantReach": {
@@ -49,6 +50,7 @@
       "stormSurge": 2.98,
       "drainingDimple": 3.389,
       "beachHoles": 3.23,
+      "surfColumn": 3.297,
       "quietEbb": 2.139
     },
     "closest": {

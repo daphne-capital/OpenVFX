@@ -362,6 +362,21 @@ export default defineEffect({
         sunMotes: { size: 1.12 },
       },
     },
+    linenDapple: {
+      about: 'Patches of warm sunlight shimmer across the folds of a hanging linen sheet.',
+      colors: ['#b49969', '#b8b2a2', '#d9bd85'],
+      speed: 0.76,
+      glow: 0.24,
+      params: { tearLength: 0.65, ripSpeed: 0.55, goldWidth: 0.45, veilWidth: 2.2, shaftReach: 0.95, frayCount: 38, moteCount: 12 },
+      parts: {
+        valleyPool: { off: true },
+        sunShafts: { off: true },
+        ripThreads: { off: true },
+        cloudVeil: { stretch: [1.08, 1.48], saturation: 0.65, brightness: 0.85 },
+        frayShreds: { size: 4.3, colors: ['#ffe3a1', '#ffcf73', '#fff1bd'], brightness: 1.08, speed: 0.81, stretch: [1.8, 1.15], offset: [0, 0.1] },
+        sunMotes: { size: 0.9, offset: [0, 0.32] },
+      },
+    },
     clearingSmoke: {
       about: 'Warm hazy sunbeams widening slowly through a parting bank of charcoal smoke and drifting ash motes.',
       colors: ['#f7bf65', '#5a5552', '#ffdc9e'],

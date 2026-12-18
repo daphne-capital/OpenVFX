@@ -429,6 +429,22 @@ export default defineEffect({
         dripSpray: { size: 1.35 },
       },
     },
+    liquidThreadSnap: {
+      about: 'A thin blue liquid thread stretches between two beads, pinches in the middle and tears as the lower drop falls.',
+      colors: ['#158cd6', '#104881', '#49c5ef', '#b6f4ff'],
+      scale: 1.85,
+      speed: 0.75,
+      glow: 0.12,
+      params: { beadSize: 0.88, dripInterval: 2, wobble: 0.45, glossStrength: 1.2, threadStretch: 1.8, fallDistance: 2.25, sprayDrops: 0 },
+      parts: {
+        spoon: { off: true },
+        syrupBead: { size: 0.65 },
+        syrupThread: { size: 0.78, colors: ['#239fe0', '#1979c3'] },
+        fallingDrop: { size: 0.68 },
+        dropGlint: { off: true },
+        dripSpray: { off: true },
+      },
+    },
     bareDrop: {
       about: 'Just the swelling translucent syrup bead and falling drop without the measuring spoon, for hanging drips on any ledge.',
       colors: ['#56d4ff', '#2b5f9e', '#dff8ff'],

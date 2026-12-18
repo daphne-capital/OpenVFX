@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.sky-islands",
   "src": {
-    "effects/weather/sky-islands.ts": "cd6cbb3da85944db9e635a488257fc7f6a41b3061f027217aea1a69bda2a392c"
+    "effects/weather/sky-islands.ts": "ae51ed0937363dc68db3ba81ce863ca1d520bbc6038674c15a01f78d7bc02272"
   },
   "kind": "liquid",
   "kind2": "fog",
@@ -153,6 +153,17 @@
         "c": [
           "silt laden river spray",
           "churning brown rapids"
+        ]
+      },
+      "seedMist": {
+        "e": [
+          "waterfall mist and seeds",
+          "golden seeds in waterfall spray",
+          "seeds drifting through mist"
+        ],
+        "c": [
+          "seeds in cascade fog",
+          "misty waterfall with seeds"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.storm-glass-flasks",
   "src": {
-    "effects/weather/storm-glass-flasks.ts": "1398aacadcda7e276c2836bb3848d58002ad5c03846217c6170b9d28ee46170a"
+    "effects/weather/storm-glass-flasks.ts": "b063791a72affb9c5dde3b0c8e2f21dec8d2129e549b44142ccbbcff035274d5"
   },
   "kind": "growth",
   "kind2": "branch",
@@ -151,6 +151,18 @@
         "c": [
           "amber flask halo",
           "glowing ring in syrup"
+        ]
+      },
+      "settlingSpecks": {
+        "e": [
+          "tiny specks settling in glass",
+          "particles sinking in liquid",
+          "sediment settling in bottle",
+          "fine grains drifting down"
+        ],
+        "c": [
+          "suspended sediment",
+          "glass flask"
         ]
       }
     },

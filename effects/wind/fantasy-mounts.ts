@@ -16,6 +16,8 @@ export default defineEffect({
   id: 'wind.fantasy-mounts',
   title: 'Girth cinch',
   category: 'wind',
+  kind: 'cord',
+  objects: ['buckle', 'saddle'],
   use: 'A rider saddles a mount: play it on the mount\'s flank as the girth is tightened and the buckle shuts, for saddling, equipping a steed or readying a mount.',
   find: {
     en: ['girth cinch', 'saddle up', 'saddle', 'tighten strap', 'buckle', 'mount ready', 'equip mount', 'tack', 'steed', 'leather strap'],
@@ -54,6 +56,15 @@ export default defineEffect({
     quick: {
       about: 'Two fast pulls and a click, played faster, for a rider who saddles up in a hurry or many mounts at once.',
       speed: 1.6, params: { pulls: 2, sparks: 3, dust: 4, slack: 0.5 },
+    },
+    plasticStrap: {
+      about: 'A glossy blue plastic strap pulls tight through a dark buckle to secure a load.',
+      colors: ['#11baff', '#0065b2', '#8deaff', '#ecfcff'], glow: 0.08, speed: 1.2,
+      params: { pulls: 2, slack: 1.5, strapWidth: 1.08, length: 1.32, snap: 0.85, buckleSize: 0.86, settle: 0, dust: 0, sparks: 0 },
+      parts: {
+        saddle: { off: true }, stitching: { off: true }, click: { off: true }, sheen: { off: true },
+        buckle: { colors: ['#55728b', '#1f3550', '#55728b', '#c4ddeb'] },
+      },
     },
     heavy: {
       about: 'A broad war-horse girth: a wide, long strap hauled up hard, with a deep settle and a cloud of dust.',

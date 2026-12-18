@@ -120,6 +120,8 @@ export default defineEffect({
   id: 'wind.fairy-tales',
   title: 'Glass slipper glint',
   category: 'wind',
+  kind: 'glints',
+  objects: [],
   use: 'A glass shoe catches a spotlight: a starburst glints on it, a ring of sparks races across the floor, then the sparks drift back in and settle into the outline of a small heel. Place it on the shoe.',
   find: {
     en: ['glass slipper', 'fairy tale', 'glint', 'sparkle ring', 'storybook magic', 'cinderella', 'crystal shoe', 'magic sparkle'],
@@ -152,6 +154,15 @@ export default defineEffect({
     rosegold: {
       about: 'A warm rose-gold shimmer with a small, loose heel and a wide ring.',
       colors: ['#ffb38a', '#ff6f91', '#fff1d6'], params: { radius: 2.6, heel: 0.7, drift: 1 },
+    },
+    glassPolish: {
+      about: 'Fine ice-blue dust scatters from a buffing spot on glass and clears to a few crisp glints.',
+      colors: ['#67b9dd', '#357aa8', '#28749a', '#f5fdff'], speed: 1.55, glow: 0.7, density: 1.6,
+      params: { facets: 4, glint: 0.8, radius: 1, pace: 0.5, sparks: 72, drift: 1.1, heel: 1.25 },
+      parts: {
+        heel: { off: true }, floor: { off: true }, ring: { off: true },
+        sparks: { size: 0.72 }, twinkles: { size: 1.3 },
+      },
     },
     snap: {
       about: 'A quick tiny glint: a small ring thrown and gathered fast, with a thin outline.',
