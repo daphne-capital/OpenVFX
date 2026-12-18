@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.pwm-dimming-shimmer",
   "src": {
-    "effects/light/pwm-dimming-shimmer.ts": "4b1acb9b13ba42003c437c62e58f6c880a780e66ea3671b1cde0255f05d2eaca"
+    "effects/light/pwm-dimming-shimmer.ts": "de55153bd0c8ef5025e6c6b948755401367e90cf8c843bdf8fc8aae9633406e1"
   },
   "kind": "glow",
   "kind2": null,
@@ -210,6 +210,17 @@
           "dimming filament bulb sparks",
           "warm lamp shedding orange embers",
           "last lantern going out"
+        ]
+      },
+      "forgeBreath": {
+        "e": [
+          "warm forge light breathing",
+          "pulsing furnace glow",
+          "breathing orange forge glow"
+        ],
+        "c": [
+          "rising sparks over hot coals",
+          "blacksmith hearth light"
         ]
       }
     },

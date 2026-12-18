@@ -152,6 +152,20 @@ export default defineEffect({
       about: 'A bath-time shake: pink and blue suds, big beads and a lot of mist.',
       colors: ['#7fd7ff', '#ff9bd2', '#fff2fb', '#ffffff'], params: { dropSize: 1.6, mist: 16, spray: 20 },
     },
+    coatFoam: {
+      about: 'Blue water splashes across the coat and leaves a cluster of white suds.',
+      colors: ['#128ecd', '#44c3f4', '#b3f3ff', '#ffffff'],
+      glow: 0.5, speed: 0.9, intensity: 2.6, scale: 1.5,
+      params: {
+        shakes: 6, beat: 0.06, spray: 6, reach: 0.6, arc: 2.4, fall: 0.85,
+        dropSize: 0.92, mist: 16, splashes: 0, size: 0.78,
+      },
+      parts: {
+        wave: { size: 0.32, colors: ['#daffff', '#ffffff', '#a1e7ff'] },
+        glints: { off: true }, windowLight: { off: true },
+        mist: { size: 3.25, colors: ['#ffffff', '#c1efff'] },
+      },
+    },
     muddy: {
       about: 'A muddy puddle shake: heavy brown drops that fall fast and no sparkle of light.',
       colors: ['#8a5a2b', '#5a3a1c', '#c89a63'], params: { fall: 1.6, dropSize: 1.4, reach: 0.8, light: 0.4 },

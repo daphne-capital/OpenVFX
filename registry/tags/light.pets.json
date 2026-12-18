@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.pets",
   "src": {
-    "effects/light/pets.ts": "3a8559c350af6ec584db46e4ea43a6f6a756dd0ee283c7f73667abb7d828ba33"
+    "effects/light/pets.ts": "8450c492c4ccb6578e02c7e18bd1f58b9c6e4b525280e31d73389a0e6f6b171a"
   },
   "kind": "spray",
   "kind2": null,
@@ -154,6 +154,17 @@
         "c": [
           "sunlight through flying droplets",
           "water spray catching light"
+        ]
+      },
+      "coatFoam": {
+        "e": [
+          "water splash foam on coat",
+          "suds on wet fur",
+          "foamy pet bath splash"
+        ],
+        "c": [
+          "dog shampoo lather",
+          "rinsing soapy fur"
         ]
       }
     },

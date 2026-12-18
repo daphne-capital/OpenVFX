@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.reflector-board-fill",
   "src": {
-    "effects/light/reflector-board-fill.ts": "fb8b6646e1a65c92e9b79ce81324d6de49dd156653b3052f73b6dac6004580fb"
+    "effects/light/reflector-board-fill.ts": "db90fa3cb1968e090507bd3bed838c13f9df98d15ec7692b245819e5e856b978"
   },
   "kind": "lightcast",
   "kind2": "glints",
@@ -116,6 +116,17 @@
           "purple studio gel beam",
           "neon tinted catchlights",
           "clean vivid color fill"
+        ]
+      },
+      "leatherFloodlight": {
+        "e": [
+          "sliding floodlight reflection on leather",
+          "moving leather highlight",
+          "polished leather sheen"
+        ],
+        "c": [
+          "brown leather under stadium lights",
+          "glossy leather light sweep"
         ]
       }
     },

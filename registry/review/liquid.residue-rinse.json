@@ -1,0 +1,14 @@
+{
+  "id": "liquid.residue-rinse",
+  "author": "astra-build-2869",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/liquid/residue-rinse.ts": "87da3755a537b65ebcf2d08075f99c946ae1311b53382b089320883008a8ecf7"
+  },
+  "sheet": "9e272ea36757c62bf2f952cff41702af3aa14d4047a3ac5d8d879b816df7552f",
+  "at": "2026-12-18T00:58:11.519Z",
+  "history": []
+}

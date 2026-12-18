@@ -183,6 +183,17 @@ export default defineEffect({
         light: { offset: [0, 0.86], delay: 0.72, speed: 4 },
       },
     },
+    paperSpotlight: {
+      about: 'A warm spotlight picks out the folds of an ivory sheet as it opens.',
+      colors: { primary: '#e3d6bb', secondary: '#403452', accent: '#ffba50', core: '#fff3cb' },
+      params: { folds: 5, bladeSpeed: 0.6, petalDepth: 0.24, gape: 0.6, slant: 0, spread: 1.2, glare: 1.4, chips: 0, dust: 5 },
+      parts: {
+        blade: { off: true }, patches: { off: true },
+        paper: { offset: [0, -1.1], size: 1.3 },
+        glow: { offset: [0.25, 1.6], size: 1.25, speed: 1.15 },
+        light: { offset: [0.25, 0.45], speed: 1.15 }, dust: { offset: [0.25, 1.6] },
+      },
+    },
   },
   build(fx) {
     rosette(fx, false);

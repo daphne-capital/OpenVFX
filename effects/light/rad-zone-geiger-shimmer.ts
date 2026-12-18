@@ -181,6 +181,8 @@ export default defineEffect({
   id: 'light.rad-zone-geiger-shimmer',
   title: 'Rad Zone Geiger Shimmer',
   category: 'light',
+  kind: 'glow',
+  objects: ['placard'],
   use: 'A radiation warning sign hangs at the edge of a contaminated industrial zone, swaying slowly while its trefoil emblem pulses with Geiger shimmer until the zone clears.',
   find: {
     en: ['rad zone', 'geiger shimmer', 'radiation sign', 'warning placard', 'trefoil', 'radioactive glow', 'hazard sign', 'nuclear warning', 'fallout'],
@@ -227,6 +229,13 @@ export default defineEffect({
       speed: 0.72,
       params: { flickerRate: 1, signGlow: 0.65, ticks: 0, motes: 18 },
       parts: { field: { off: true } },
+    },
+    redTriangle: {
+      about: 'A red triangular warning light pulses outward once a second from a soft scarlet glow.',
+      colors: ['#ff0911', '#850006', '#ff161c', '#ff9881'],
+      glow: 1.25,
+      params: { size: 1.4, signGlow: 1.55, edgeWidth: 1.85, sway: 0, waveReach: 1.3, ticks: 0, motes: 0 },
+      parts: { placard: { off: true }, field: { off: true } },
     },
     gateBeacon: {
       about: 'A large industrial checkpoint placard swinging boldly in the wind with a broad rim and luminous ground shimmer.',

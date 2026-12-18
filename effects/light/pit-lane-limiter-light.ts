@@ -515,6 +515,16 @@ export default defineEffect({
       parts: { wheel: { off: true }, pulseRing: { off: true }, lamp: { size: 0.75 } },
       speed: 0.8,
     },
+    phoneLed: {
+      about: 'A small green phone notification LED slowly brightens and dims every four seconds.',
+      colors: ['#08b839', '#023917', '#8effa6'],
+      speed: 0.5,
+      glow: 1.15,
+      volume: 0,
+      shake: 0,
+      params: { glowRadius: 0.75, dimLevel: 1, breathDepth: 0.75, breathRate: 1, glints: 0, dust: 0 },
+      parts: { wheel: { off: true }, ticks: { off: true }, pulseRing: { off: true } },
+    },
   },
   build(fx) {
     make(fx, false);

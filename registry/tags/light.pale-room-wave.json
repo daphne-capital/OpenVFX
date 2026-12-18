@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.pale-room-wave",
   "src": {
-    "effects/light/pale-room-wave.ts": "41928be3b6ad43c6db1905deef9035a41c0c660669a68b5face2f93b54961ca6"
+    "effects/light/pale-room-wave.ts": "d747ad4d7a7eb502ced783cbb48d8c285c17fd42133d02c9ed4859bb0449a629"
   },
   "kind": "rings",
   "kind2": null,
@@ -159,6 +159,17 @@
         "c": [
           "floor scan wave",
           "blue tile illumination"
+        ]
+      },
+      "snowfieldHush": {
+        "e": [
+          "pale wave quieting snowfield",
+          "snowfield hush",
+          "pale ripple through snow"
+        ],
+        "c": [
+          "fading snow flurries",
+          "winter calm spell"
         ]
       }
     },

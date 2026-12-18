@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.pit-lane-limiter-light",
   "src": {
-    "effects/light/pit-lane-limiter-light.ts": "6bdb601199bee89353b3297aecb6a6ba34e2abfde73d21e53819af0c01792556"
+    "effects/light/pit-lane-limiter-light.ts": "8ab75d055286172a577e9a3362d49977847dc848b22b2ae391ffa0fd0b6d2eed"
   },
   "kind": "glow",
   "kind2": "hud",
@@ -142,6 +142,17 @@
         "c": [
           "center out led sweep",
           "illuminated dimmer knob"
+        ]
+      },
+      "phoneLed": {
+        "e": [
+          "pulsing green phone led",
+          "slow green led pulse",
+          "green phone notification light"
+        ],
+        "c": [
+          "breathing status indicator",
+          "slow pulsing notification led"
         ]
       }
     },
