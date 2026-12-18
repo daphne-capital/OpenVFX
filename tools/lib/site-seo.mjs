@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT } from './effects.mjs';
+import { aliasTarget } from '../pages.mjs';
 import { OPTION_GROUPS, SITE, collect, headerOf, interfaceMembers, optionRanges } from './registry.mjs';
 import { LANGUAGES, fmt, hreflangTags, ogLocaleTags, tCategory, tEffect, tElement, tGenre, tStyle, uiOf } from './site-i18n.mjs';
 
@@ -111,6 +112,18 @@ export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '
 const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : '');
 const effectSlug = (id) => id.replace('.', '/');
 const effectUrlPath = (id) => `effects/${effectSlug(id)}/`;
+// Keep old HTML and Markdown addresses without listing the same effect twice in the sitemap.
+export function formerPage(rec, from, lang) {
+  const path = lang.prefix + effectUrlPath(from);
+  const target = aliasTarget(rec, from);
+  const href = relPrefix(effectUrlPath(from)) + target;
+  const url = SITE + lang.prefix + target;
+  return { file: path + 'index.html', mdFile: path + 'index.md',
+    html: '<!doctype html><meta charset="utf-8"><title>' + esc(rec.title) + '</title><link rel="canonical" href="' + esc(url) +
+      '"><meta http-equiv="refresh" content="0;url=' + esc(href) + '"><a href="' + esc(href) + '">' + esc(rec.title) + '</a>',
+    md: '[' + from + '](' + url + ')\n' };
+}
+
 const hashOf = (id) => id.replace('.', '-');
 const rgbHex = (rgb) => `#${rgb.map((v) => Math.max(0, Math.min(255, Math.round(v * 255))).toString(16).padStart(2, '0')).join('')}`;
 const kb = (bytes) => `${(bytes / 1024).toFixed(1)} KB`;
@@ -620,7 +633,7 @@ export async function generateSitePages({
     return [h, { id: h, file, ...meta, prose: hdr.prose, example: hdr.example.join('\n'), set: data.sets[`host:${h}`] }];
   }));
 
-  const pages = [];
+  const pages = [], redirects = [];
   for (const lang of LANGUAGES) {
     const ui = uiOf(lang.code);
     const langPages = [];
@@ -1049,6 +1062,12 @@ ${allEffects.map((e) => `| [${e.title}](${SITE}${effectUrlPath(e.id)}index.md) |
 
   // ================================================================ 3. INDIVIDUAL EFFECT PAGES (/effects/<cat>/<name>/)
   for (const rec of allEffects) {
+    for (const from of Object.keys(rec.aliasVariants ?? {})) {
+      if (data.aliases.table[from] !== rec.id) continue;
+      const page = formerPage(rec, from, lang);
+      if (onPage) onPage(page);
+      else redirects.push(page);
+    }
     const path = effectUrlPath(rec.id);
     const rel = relPrefix(path);
     const trail = [
@@ -2835,5 +2854,6 @@ ${hostIds.map((h) => `- ${hostDocs[h].label}: ${SITE}engines/${h}/index.md`).joi
     hostCount: hostIds.length,
   });
 
+  for (const page of redirects) pages.push(page);
   return { pages, sitemapXml, robotsTxt, llmsFullTxt, ogSvg, effectCount: allEffects.length };
 }

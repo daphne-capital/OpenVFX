@@ -107,7 +107,12 @@ export function lockText(lock) {
 
 // ------------------------------------------------------------------------------------------------ check
 
-/** The fixed pages of the site. */
+/** The exact destination used by both the lock check and the static page writer. */
+export function aliasTarget(effect, from) {
+  const variant = effect.aliasVariants?.[from];
+  return 'effects/' + effect.id.replace('.', '/') + '/' + (variant ? '?variant=' + encodeURIComponent(variant) : '');
+}
+
 export const STATIC_PATHS = ['/', '/effects/', '/genres/', '/matrix/', '/categories/', '/styles/', '/elements/', '/engines/', '/events/', '/customise/', '/map/', '/studio/', '/docs/', '/docs/api/', '/engines/sprite-sheets/'];
 export const MATRIX_ENGINES = ['canvas', 'canvas2d', 'three', 'phaser', 'pixi', 'overlay'];
 
@@ -137,7 +142,10 @@ export function produced(world) {
   const redirects = new Map();
   const aliases = { ...(world.aliases ?? {}) };
   for (const e of world.effects) for (const a of e.aliases ?? []) aliases[a] = e.id;
-  for (const [from, to] of Object.entries(aliases)) redirects.set(`/effects/${from.replace('.', '/')}/`, `/effects/${to.replace('.', '/')}/`);
+  const live = new Map(world.effects.map((e) => [e.id, e]));
+  for (const [from, to] of Object.entries(aliases)) {
+    if (live.has(to)) redirects.set(`/effects/${from.replace('.', '/')}/`, '/' + aliasTarget(live.get(to), from));
+  }
   return { pages, listings, redirects };
 }
 
@@ -167,8 +175,8 @@ export function checkLock(lock, world) {
 }
 
 /** The current registry as `produced` reads it, from the repository at `root`. */
-export async function loadWorld(root = ROOT) {
-  const index = JSON.parse(readFileSync(join(root, 'registry', 'index.json'), 'utf8'));
+export async function loadWorld(root = ROOT, indexOverride) {
+  const index = indexOverride ?? JSON.parse(readFileSync(join(root, 'registry', 'index.json'), 'utf8'));
   const url = (p) => pathToFileURL(join(root, p)).href;
   const { CATEGORIES } = await import(url('core/define.ts'));
   const { THEMES } = await import(url('themes/index.ts'));
@@ -181,7 +189,7 @@ export async function loadWorld(root = ROOT) {
   else if (existsSync(join(root, 'registry', 'aliases.json'))) aliases = JSON.parse(readFileSync(join(root, 'registry', 'aliases.json'), 'utf8')).aliases ?? {};
   const hosts = readdirSync(join(root, 'hosts')).filter((n) => n.endsWith('.ts') && !n.endsWith('.test.ts')).map((n) => n.slice(0, -3));
   return {
-    effects: index.effects.map((e) => ({ id: e.id, category: e.category, elemental: !!e.elemental, aliases: e.aliases ?? [] })),
+    effects: index.effects.map((e) => ({ id: e.id, category: e.category, elemental: !!e.elemental, aliases: e.aliases ?? [], aliasVariants: e.aliasVariants })),
     categories: [...CATEGORIES],
     themes: THEMES.map((t) => t.id),
     elements: ELEMENTS.map((e) => e.id),
