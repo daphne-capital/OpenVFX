@@ -4,8 +4,7 @@ import { defineShape } from '../core/define.ts';
 /**
  * Full-screen dimming veil with a vignette and a subtle horizontal band behind the title.
  * In the theme's own colours (p_recol 0) it dims in c0 (`dark`) with a faint mood tint toward c1 at the outer edges.
- * When the effect or backdrop part is recoloured (p_recol 1), it dims in a darkened shade of c0 so the veil stays
- * moody and dark behind the title while following the game's colour.
+ * A custom palette runs from an accent band at the title into secondary shadows at the edges.
  */
 export const gameOverVeil = defineShape({
   name: 'game-over-veil',
@@ -15,12 +14,11 @@ export const gameOverVeil = defineShape({
   vec2 q = (uv - ANCHOR) * vec2(ASPECT, 1.0);
   float r = length(q * vec2(0.72, 1.0));
   float vignette = smoothstep(0.26, 1.48, r);
-  float band = exp(-pow(q.y * 2.3, 2.0)) * p_band;
-  float cover = clamp(mix(1.0 - p_vig, 1.0, vignette) + band, 0.0, 1.0);
-  vec3 base = mix(c0, c0 * 0.34, p_recol);
-  vec3 edge = mix(c1 * 0.20, c1 * 0.42, p_recol);
-  vec3 col = mix(base, edge, vignette * 0.32);
-  return vec4(col, cover);
+  float stripe = exp(-5.29 * q.y * q.y);
+  float cover = clamp(mix(1.0 - p_vig, 1.0, vignette) + stripe * p_band, 0.0, 1.0);
+  vec3 shadow = mix(c0, c1 * 0.20, vignette * 0.32);
+  vec3 tinted = mix(c0, c2, stripe * (1.0 - vignette)) * (0.64 - 0.16 * vignette);
+  return vec4(mix(shadow, tinted, p_recol), cover);
 }`,
 });
 

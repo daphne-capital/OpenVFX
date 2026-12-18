@@ -88,6 +88,8 @@ export default defineEffect({
   id: 'transition.wipe',
   title: 'Wipe',
   category: 'transition',
+  kind: 'transition',
+  objects: [],
   use: 'Change scene or level: a straight soft-edged cover with a bright leading line sweeps across the screen, fires "covered" while held, and carries on in the same direction to reveal the new scene.',
   find: {
     en: ['wipe', 'screen wipe', 'linear wipe', 'scene transition', 'level transition', 'sweep transition', 'cut transition', 'curtain wipe'],

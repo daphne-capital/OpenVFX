@@ -161,8 +161,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
       name: 'backdrop',
       dur: fadeEnd,
       color: recol ? 'secondary' : 'dark',
-      color2: 'bad',
-      color3: 'secondary',
+      color2: 'primary',
+      color3: 'accent',
       alpha: dimAlpha,
       p: { vig: 0.44, band: 0.16, recol: recol ? 1 : 0 },
     });
@@ -507,6 +507,8 @@ export default defineEffect({
   id: 'text.game-over',
   title: 'Game over title',
   category: 'text',
+  kind: 'glyph',
+  objects: [],
   use: 'The player\'s run ends in defeat: heavy letters drop in one by one under gravity, bounce twice, sag over a dimmed screen, pulse slowly and fade. Play at the centre of the screen.',
   find: {
     en: ['game over', 'defeat', 'lose', 'you died', 'run ended', 'falling letters', 'death title', 'failure banner'],
