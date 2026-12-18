@@ -1,4 +1,6 @@
-import { defineEffect, ease, fall, keys, ramp } from '../../core/index.ts';
+import { defineEffect, keys, materialShape } from '../../core/index.ts';
+import { fireBurst } from '../../blocks/fire.ts';
+import { debrisChips, flashLight, sparkStreaks } from '../../blocks/impact.ts';
 import { crustBlister, ventFlare } from '../../shapes/crust-blister.ts';
 
 export default defineEffect({
@@ -42,7 +44,7 @@ export default defineEffect({
     const size = radius * k;
     fx.shape(ventFlare, {
       name: 'melt', dur: pop + 0.49, size: keys([0, 0.24 * size], [0.43, 1.19 * size], [0.64, 1.32 * size], [0.86, 0.87 * size], [1, 0]),
-      color: 'accent', color2: 'primary', color3: 'secondary', glow: 0.18,
+      ...materialShape('fire'), glow: 0.18,
       p: { height: 0.21, rays: 0.12, lift: 0 },
     });
     fx.shape(crustBlister, {
@@ -50,23 +52,11 @@ export default defineEffect({
       color: 'secondary', color2: 'primary', color3: 'accent', glow: 0,
       p: { swell: keys([0, 0.02], [peak, 1], [1, 0.68]), split: keys([0, 0], [peak, 0], [1, 1]), seam: seams },
     });
-    fx.shape(ventFlare, {
-      name: 'flash', at: pop, dur: 0.19, size: keys([0, 0.62 * k], [0.24, flash * k], [0.56, 0.86 * flash * k], [1, 0]),
-      color: 'core', color2: 'accent', color3: 'primary', glow: 0.72,
-      p: { height: 0.61, rays: ramp(0.95, 0.18, ease.out), lift: ramp(0.47, 0.34, ease.out) },
-    });
-    fx.sprites({
-      name: 'flakes', at: pop, sprite: 'shard', count: count * fx.intensity, life: [0.34, 0.57],
-      dir: Math.PI / 2, spread, speed: [speed * 0.78, speed * 1.22], gravity: 14, drag: 0.97,
-      size: [0.075 * k, 0.15 * k], aspect: [1.1, 1.85], sizeOver: keys([0, 0.55], [0.22, 1], [0.65, 0.81], [1, 0]),
-      color: ['primary', 'secondary', 'secondary'], glow: 0.04,
-    });
-    fx.sprites({
-      name: 'spatter', at: pop + 0.035, sprite: 'spark', count: 1.45 * count * fx.intensity, life: [0.22, 0.48],
-      dir: Math.PI / 2, spread: spread * 0.9, speed: [speed * 0.97, speed * 1.48], gravity: 10, drag: 2.15,
-      size: [0.048 * k, 0.084 * k], aspect: [1.35, 2.7], sizeOver: fall(0.27),
-      color: ['core', 'accent', 'primary'], glow: 0.9,
-    });
+    fireBurst(fx, '', { at: pop, duration: 0.62, radius: flash * 0.72, rise: 0.82, pos: [0, 0.36 * size] });
+    flashLight(fx, '', { at: pop, duration: 0.19, radius: flash, pos: [0, 0.38 * size] });
+    debrisChips(fx, '', { name: 'flakes', at: pop, duration: 0.57, speed, spread, count, width: 0.105 });
+    sparkStreaks(fx, '', { name: 'spatter', at: pop + 0.035, duration: 0.48, speed: 1.92 * speed,
+      spread, count: 1.45 * count, width: 0.078, gravity: 10 });
     fx.feel({ at: pop, shake: 0.13 });
     fx.sound('hit', { at: pop });
   },
