@@ -142,6 +142,17 @@ The walk stops at a file that another set owns and records that set in `requires
 
 The tests check two things. Every host plus every theme plus any one effect gives a tree whose imports all resolve. The import walker also finds every file that esbuild bundles.
 
+## Search API and MCP server
+
+Without installing anything, `GET https://openvfx.ai/api/search?q=<words>` returns the best matches (`format=json`,
+the default; `format=code` for the play line; `format=html` for a whole page). Repeat `q`, up to 50 times, to look
+up several effects in one call: the answer lists each script to load once, then one play line per query.
+
+`https://openvfx.ai/mcp` is the same search as a remote MCP server (Streamable HTTP, no sign-in), with the tools
+`find_effects` (many descriptions in one call) and `get_effect` (one effect's parameters, variants and parts).
+Claude Code: `claude mcp add --transport http openvfx https://openvfx.ai/mcp`. The Claude Code plugin in this
+repository connects it automatically (`.mcp.json`).
+
 ## The fetch tool
 
 `tools/vfx.mjs` is one file that uses only Node built-ins, so it can be copied into any repository. It needs Node 22.18 or newer.

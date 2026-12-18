@@ -13,6 +13,15 @@ the OpenVFX repository: `registry/llms.txt`, after `npm install`). Read it; this
 
 ## 1. Get the tool and find the effect
 
+List every effect the project needs and look them all up at once. With no install, ask the search API (repeat `q`,
+up to 50) or, if you have MCP tools, call `find_effects` on `https://openvfx.ai/mcp` with every description:
+
+```sh
+curl "https://openvfx.ai/api/search?q=red+explosion&q=coin+pickup&format=code"   # play lines + scripts to load
+```
+
+To install effects as source, use the fetch tool:
+
 ```sh
 curl -fsSLO https://openvfx.ai/registry/vfx.mjs     # one file, no dependencies, Node 22.18+
 node vfx.mjs find --each "red explosion" "coin pickup" --code  # one page for both
@@ -22,10 +31,7 @@ node vfx.mjs info pickup.coin                                # parameters, event
 
 Search by what happens in the game ("enemy dies", "level up", "下雨"), not by technique.
 
-On 2026-12-14 the site did not serve these files yet: `https://openvfx.ai/registry/vfx.mjs` and
-`https://openvfx.ai/llms.txt` both redirected to the project's GitHub page, so the `curl` line does not
-fetch the tool. Check that the file you downloaded is JavaScript before running it. In a checkout of the OpenVFX
-repository the same tool is `tools/vfx.mjs`, and it reads the checkout. If it reports a checksum mismatch, the
+In a checkout of the OpenVFX repository the same tool is `tools/vfx.mjs`, and it reads the checkout. If it reports a checksum mismatch, the
 checkout's generated registry is older than its files: run `node tools/registry.mjs` there first. The commands:
 
 ```sh

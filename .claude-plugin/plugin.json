@@ -1,10 +1,16 @@
 {
   "name": "openvfx",
   "version": "0.1.0",
-  "description": "Ready-made game visual effects for AI coding agents: skills to use OpenVFX effects in a game, to author a new effect, and to judge one.",
-  "author": { "name": "open-era", "url": "https://github.com/open-era" },
+  "description": "Ready-made visual effects for AI coding agents: skills to use OpenVFX effects in a project, to author a new effect, and to judge one, plus the OpenVFX MCP server (find effects by words).",
+  "author": {
+    "name": "open-era",
+    "url": "https://github.com/open-era"
+  },
   "homepage": "https://openvfx.ai/",
   "repository": "https://github.com/open-era/OpenVFX",
   "license": "Zlib",
-  "skills": ["./.agents/skills/"]
+  "skills": [
+    "./.agents/skills/"
+  ],
+  "mcpServers": "./.mcp.json"
 }

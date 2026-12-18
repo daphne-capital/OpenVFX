@@ -1,15 +1,15 @@
 # OpenVFX
 
-**Any words in, a working game effect out.**
+**Any words in, a working visual effect out.**
 
-When an AI coding agent writes a game effect from scratch, it writes about 300 lines of particles, shaders and
+When an AI coding agent writes a visual effect from scratch, it writes about 300 lines of particles, shaders and
 screen shake, and then has to maintain them. With OpenVFX the agent describes the effect in plain words and gets
 back one line of code to call. A whole working page is 10 lines.
 
 - **Less code to maintain.** The effect is a small, tested file that the agent doesn't have to write or debug.
 - **Fewer tokens.** The agent sends a few words and gets back one line, instead of writing hundreds of lines.
 - **Fully customisable.** Every effect takes colours, size, strength, timing, variants and art style per play.
-- **Open source.** zlib licence. Every effect is TypeScript you can read, and it is copied into your game as source.
+- **Open source.** zlib licence. Every effect is TypeScript you can read, and it is copied into your project as source.
 
 Gallery, playground and search: **https://openvfx.ai/**
 
@@ -69,7 +69,7 @@ host.vfx.play('explosion.blast', { x: 320, y: 180 });
 </script>
 ```
 
-The explosion itself is a 196-line file (`effects/explosion/blast.ts`) that your game never has to hold or debug.
+The explosion itself is a 196-line file (`effects/explosion/blast.ts`) that your project never has to hold or debug.
 
 **Or skip the lookup altogether.** In the page, play an effect by its words. The runtime finds the effect and loads
 its script when it's first asked for:
@@ -78,23 +78,23 @@ its script when it's first asked for:
 OpenVFX.play(host.vfx, 'red explosion', { x: 320, y: 180 });
 ```
 
-To keep a shipped game's answers fixed, use the line the API or `find` gives you instead.
+To keep a shipped project's answers fixed, use the line the API or `find` gives you instead.
 
 ## Copy this for your AI agent
 
 Paste this into Claude Code, Cursor, Codex or any other coding agent:
 
 ```text
-Add visual effects to my game with OpenVFX (https://openvfx.ai, zlib licence). Don't write particle or shader code yourself.
+Add visual effects to my project with OpenVFX (https://openvfx.ai, zlib licence). Don't write particle or shader code yourself.
 
-1. List every effect the game needs, then look them all up in ONE call, describing each in plain words:
+1. List every effect the project needs, then look them all up in ONE call, describing each in plain words:
      curl "https://openvfx.ai/api/search?q=<words>&q=<more words>&format=code"
    (Repeat q, up to 50. Drop format=code for JSON.) Use each answer's line of code and load the scripts it lists.
    If a query comes back with no match, tell me nothing fits instead of forcing another effect.
-2. Mount the player once and reuse the game's render loop:
+2. Mount the player once and reuse the project's render loop:
      const host = OpenVFX.mountCanvas(canvas, { theme: OpenVFX.neon, effects: OpenVFX.EFFECTS }); host.start();
      const fx = host.vfx;
-   Then call the fx.play(...) line on each game event, with the event's x and y. Keep the handle of looping
+   Then call the fx.play(...) line on each event, with the event's x and y. Keep the handle of looping
    effects and call handle.stop() when the event ends.
 3. For a TypeScript project or an engine (three.js, Phaser, PixiJS), install only the effects you use as local source
    (Node 22.18+), finding them in one call as well:
@@ -103,19 +103,35 @@ Add visual effects to my game with OpenVFX (https://openvfx.ai, zlib licence). D
      node vfx.mjs add <effect ids> --to . --host <canvas|canvas2d|three|phaser|pixi|overlay> --theme neon
      node vfx.mjs verify --to .
 
+If you can use MCP tools, connect https://openvfx.ai/mcp instead of step 1 and call find_effects once with every effect.
 Full setup for every engine, every option and every effect: https://openvfx.ai/llms.txt
 ```
+
+## Connect the MCP server
+
+For chat apps and agents that use tools rather than a shell, OpenVFX is also a remote MCP server at
+**`https://openvfx.ai/mcp`** (Streamable HTTP, no sign-in). It has two tools:
+
+- `find_effects`: give it every effect you need in plain words, in one call. Each one comes back with its
+  `fx.play(...)` line, plus the scripts to load once.
+- `get_effect`: one effect's parameters with their ranges, its variants, parts, events and timing.
+
+| Client | How to connect |
+| --- | --- |
+| Claude Code | `claude mcp add --transport http openvfx https://openvfx.ai/mcp`, or install the plugin below |
+| Claude Desktop, claude.ai | Settings → Connectors → Add custom connector → `https://openvfx.ai/mcp` |
+| Cursor, VS Code, others | `{ "mcpServers": { "openvfx": { "url": "https://openvfx.ai/mcp" } } }` |
 
 ## Use it in a typed project
 
 ```sh
 node vfx.mjs search coin                     # browse by keyword
 node vfx.mjs info pickup.coin                # its parameters, parts, variants and a ready snippet
-node vfx.mjs add impact.hit-spark explosion.blast --to ../my-game --host canvas --theme neon --events
-node vfx.mjs verify --to ../my-game          # every installed file still matches its checksum
+node vfx.mjs add impact.hit-spark explosion.blast --to ../my-project --host canvas --theme neon --events
+node vfx.mjs verify --to ../my-project       # every installed file still matches its checksum
 ```
 
-`add` writes a `vfx/` folder into your game: the effects you picked, the shared runtime and `vfx/vfx.lock.json`.
+`add` writes a `vfx/` folder into your project: the effects you picked, the shared runtime and `vfx/vfx.lock.json`.
 Nothing is installed from npm. Then:
 
 ```ts
@@ -144,7 +160,7 @@ AI agents wrote, tested and tagged every effect. Each one passes an automatic ga
 is judged by a separate reviewer. The keyword index is measured against an open-query benchmark, so any words find the
 closest effect. Nobody has to maintain a fixed keyword list.
 
-The repository is also a Claude Code plugin:
+The repository is also a Claude Code plugin. It brings the skills and connects the MCP server:
 
 ```
 /plugin install openvfx --marketplace open-era/OpenVFX
@@ -157,7 +173,7 @@ Other agents can read the same skills in [.agents/skills/](.agents/skills/).
 - [Integrations](docs/INTEGRATIONS.md): each engine, every option, sound and camera feel
 - [Plain JavaScript](docs/PLAIN-JS.md) and [offline games](docs/OFFLINE.md): no build step
 - [Build an effect](docs/BUILD-AN-EFFECT.md) and [Authoring](docs/AUTHORING.md): when nothing fits yet
-- [Testing](docs/TESTING.md): check your game's effects in its own tests
+- [Testing](docs/TESTING.md): check your project's effects in its own tests
 - [Sprite sheets](docs/SPRITE-SHEETS.md), [video](docs/VIDEO.md), [portable data](docs/PORTABLE.md)
 - [Architecture](docs/ARCHITECTURE.md), [registry](docs/REGISTRY.md), [keywords](docs/KEYWORDS.md)
 - [Contributing](CONTRIBUTING.md) · [Issues](https://github.com/open-era/OpenVFX/issues)
