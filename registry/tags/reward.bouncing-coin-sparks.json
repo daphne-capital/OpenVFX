@@ -2,7 +2,7 @@
   "v": 1,
   "id": "reward.bouncing-coin-sparks",
   "src": {
-    "effects/reward/bouncing-coin-sparks.ts": "bd6eb3c1f38d041a69fd5494cc7419ba5f4461551a7059f86b713814be2f9ef2"
+    "effects/reward/bouncing-coin-sparks.ts": "f5e7191c4fa63dd187eb7986ea25b1b5545425a403506478b355e16e560defd4"
   },
   "kind": "debris",
   "kind2": "spray",
@@ -165,6 +165,17 @@
         "c": [
           "workshop grinding sparks",
           "metal scraping on pavement"
+        ]
+      },
+      "whiteGroundSparks": {
+        "e": [
+          "sharp white sparks on ground",
+          "white floor sparks",
+          "sparks skipping across ground"
+        ],
+        "c": [
+          "metal scraping pavement",
+          "ground impact sparks"
         ]
       }
     },

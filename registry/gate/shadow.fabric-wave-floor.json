@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/shadow/fabric-wave-floor.ts": "fa2d00d4bf12374ce0ca67bb2658e6bab141fe3efd68fa1d2c52de99802b46e8",
+    "effects/shadow/fabric-wave-floor.ts": "1cedbdf2516193d4a04b3c2cc712352e57aab43613882f302658fcf7aa58b05b",
     "shapes/shadow-fabric-wave-floor.ts": "49b81e5a8f73a8ab5aecc5c2ca993a732962af6b10770e43520d98c83dbb5596"
   },
   "core": "f2966018d",
@@ -42,6 +42,7 @@
       "inkTide",
       "darkFurSheen",
       "wobblingMetalSheet",
+      "twistedShadowStripes",
       "clothDustWave"
     ],
     "variantReach": {
@@ -52,6 +53,7 @@
       "inkTide": 1.922,
       "darkFurSheen": 1.5,
       "wobblingMetalSheet": 2.618,
+      "twistedShadowStripes": 2.2,
       "clothDustWave": 1.788
     },
     "closest": {

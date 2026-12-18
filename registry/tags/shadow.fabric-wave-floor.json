@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.fabric-wave-floor",
   "src": {
-    "effects/shadow/fabric-wave-floor.ts": "fa2d00d4bf12374ce0ca67bb2658e6bab141fe3efd68fa1d2c52de99802b46e8"
+    "effects/shadow/fabric-wave-floor.ts": "1cedbdf2516193d4a04b3c2cc712352e57aab43613882f302658fcf7aa58b05b"
   },
   "kind": "deform",
   "kind2": null,
@@ -165,6 +165,18 @@
         "c": [
           "shaking out a dusty rug",
           "dusty blanket ripple"
+        ]
+      },
+      "twistedShadowStripes": {
+        "e": [
+          "twisted fabric shadow stripes",
+          "striped cloth shadows",
+          "wavy shadow bands",
+          "twisting folds of silk"
+        ],
+        "c": [
+          "rippling striped fabric",
+          "silver cloth with dark stripes"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.shadow-play",
   "src": {
-    "effects/shadow/shadow-play.ts": "2b6c2f0840288d02ceff6ec8ddfb1484def3bb952f543601ef9eab6d89238d36"
+    "effects/shadow/shadow-play.ts": "877dbfbba46ee5a26ef73e0c48c8da985ffd5108243cbe224353f5a7d546906f"
   },
   "kind": "shadow",
   "kind2": null,
@@ -115,6 +115,17 @@
         "c": [
           "fiery doorway silhouette",
           "sparking walking shadow"
+        ]
+      },
+      "paperPuppet": {
+        "e": [
+          "paper puppet shadow play",
+          "walking paper cutout",
+          "backlit shadow puppet"
+        ],
+        "c": [
+          "shadow theatre",
+          "puppet show"
         ]
       }
     },

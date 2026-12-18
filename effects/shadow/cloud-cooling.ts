@@ -87,6 +87,12 @@ export default defineEffect({
       colors: ['#3176d6', '#09245c', '#e4b878', '#fff1d6'],
       params: { depth: 0.54, width: 0.59, softness: 0.04, billow: 0.05, track: -0.38, crossing: 0.95 },
     },
+    moonlitCloud: {
+      about: 'A passing cloud casts an indigo shadow across a pool of silver moonlight.',
+      colors: ['#6685c5', '#101735', '#bad9ff', '#effaff'],
+      params: { depth: 0.69, width: 0.5, softness: 0.14, billow: 0.13, track: -0.33, crossing: 0.87 },
+      speed: 0.68,
+    },
   },
   build: fx => draw(fx),
   reduced: fx => draw(fx, true),

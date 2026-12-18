@@ -521,6 +521,20 @@ export default defineEffect({
       params: { width: 2.8, height: 4.4, folds: 7, swell: 1.45, breathRate: 1, slant: 0.08, sheer: 0.32, dust: 0 },
       parts: { windowSpill: { off: true }, hemShadow: { off: true }, wallDust: { off: true } },
     },
+    overhangSlivers: {
+      about: 'Narrow slivers of shade fall across the wall beneath a long overhang shadow.',
+      colors: ['#506077', '#354259', '#728295'],
+      speed: 0.45,
+      glow: 0,
+      params: { width: 4.2, height: 1.8, folds: 3, swell: 0.3, breathRate: 1, slant: 0.58, sheer: 0.32, dust: 0 },
+      parts: {
+        windowSpill: { off: true },
+        curtainShadows: { off: true },
+        foldRims: { size: 2.4, colors: ['#354259', '#42516a', '#506077'] },
+        hemShadow: { size: 1.8 },
+        wallDust: { off: true },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

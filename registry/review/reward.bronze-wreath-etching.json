@@ -1,0 +1,15 @@
+{
+  "id": "reward.bronze-wreath-etching",
+  "author": "astra-build-3624",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/reward/bronze-wreath-etching.ts": "66a05deb3c432cac49264b3d500ce0f888f8266c12c5e9d7b3a285c64d66a49b",
+    "shapes/bronze-laurel.ts": "614f6242443651472e05f93e48843b7009cc73dd488cbf0a790a23f1c369ba23"
+  },
+  "sheet": "0f29f84faf509f6227328f5de10f0512d787e995008aa05533c30ae436c75d02",
+  "at": "2026-12-18T06:36:08.206Z",
+  "history": []
+}

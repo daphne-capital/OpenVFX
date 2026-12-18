@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.sleep-paralysis-shadow-veil",
   "src": {
-    "effects/shadow/sleep-paralysis-shadow-veil.ts": "72c77a2071426111db06a32a1e7270ccc39b402be5b72d44c9fcd454275e3fb3"
+    "effects/shadow/sleep-paralysis-shadow-veil.ts": "e977cd4f7fcb1f91a91fadc9e90584f06ed91528b94bc72230d0a19aee1f505d"
   },
   "kind": "shadow",
   "kind2": "fog",
@@ -113,6 +113,18 @@
         "c": [
           "heavy motionless baseboard shade",
           "zero drift deep darkness"
+        ]
+      },
+      "moonlitWallMist": {
+        "e": [
+          "silver moonlit blue wall mist",
+          "blue fog against wall",
+          "moonlight on corner mist",
+          "silver edged floor haze"
+        ],
+        "c": [
+          "moonlit room corner",
+          "blue skirting board fog"
         ]
       }
     },

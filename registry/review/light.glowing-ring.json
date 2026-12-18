@@ -1,0 +1,15 @@
+{
+  "id": "light.glowing-ring",
+  "author": "astra-build-3647",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/glowing-ring.ts": "1121b8fb2dec55e30f8a311453cf05fccb4dcd822bf52d9673a926eed63765cb",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "c90580627bb619be9033bf11b87625d0cc32c706b2ab3ed82349279c15a36d1e",
+  "at": "2026-12-18T06:46:34.999Z",
+  "history": []
+}

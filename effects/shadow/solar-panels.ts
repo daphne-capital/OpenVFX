@@ -56,6 +56,12 @@ export default defineEffect({
     roundness: { default: 0.6, min: 0, max: 1, about: 'Contour from rolling cloud edges at 0 to a circular eclipse at 1.' },
   },
   variants: {
+    coolWhiteDim: {
+      about: 'A cool white panel dims across its face and brightens again as the shade clears.',
+      colors: { primary: '#e7f7ff', secondary: '#b0dafa', accent: '#d7efff', core: '#ffffff' },
+      params: { tilt: 0, rows: 3, radius: 1.15, track: 0, depth: 0.68, roundness: 1 },
+      parts: { rack: { off: true }, shadow: { colors: '#314762' } },
+    },
     circularSweep: {
       about: 'A sharply circular shadow sweeps across a dense bank of solar panels during an eclipse.',
       params: { roundness: 1, radius: 0.47, tilt: 0, rows: 7, depth: 1 },

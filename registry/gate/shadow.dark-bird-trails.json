@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/shadow/dark-bird-trails.ts": "af643a92f36e3731d01ddecef043dff72b8f1e3648d983b6548c1a5d7883bb59",
+    "effects/shadow/dark-bird-trails.ts": "a656469df6880dd5b42ad7f1a3e0dd80e631ef4e3f16f158dcca30615d9ba824",
     "shapes/shadow-dark-bird-trails.ts": "977f11eb46e42dc7bbdc03fbd04452724ea084f271781883a6d89d68ddcfe4a8"
   },
   "core": "f2966018d",
@@ -38,6 +38,7 @@
       "emberSwallows",
       "inkSwifts",
       "turbineMist",
+      "mistLight",
       "phantomFlock"
     ],
     "variantReach": {
@@ -45,6 +46,7 @@
       "emberSwallows": 3.52,
       "inkSwifts": 3.651,
       "turbineMist": 2.715,
+      "mistLight": 2.815,
       "phantomFlock": 3.584
     },
     "closest": {

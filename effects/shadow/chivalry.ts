@@ -190,6 +190,15 @@ export default defineEffect({
       params: { helm: 0.95, visorAngle: 12, flashWidth: 1, trail: 0.5, sweepTime: 1.8, fadeTime: 0.5, glitter: 0, flecks: 0 },
       parts: { star: { off: true }, glare: { off: true }, ghosts: { off: true } }, volume: 0,
     },
+    warmVisorTrail: {
+      about: 'A warm glint slides across the helmet glass, leaving a curved amber trail behind it.',
+      colors: ['#fff1ad', '#ed5722', '#ffa334'], glow: 1.15,
+      params: {
+        helm: 0.84, visorAngle: 16, flashWidth: 0.98, sweepTime: 1.65, fadeTime: 0.55,
+        trail: 0.5, glare: 0.86, ghosts: 0.6, rays: 0.12, glitter: 0, flecks: 0,
+      },
+      parts: { star: { size: 0.23 } }, volume: 0,
+    },
     matte: {
       about: 'A worn plate: just a thin star and a short streak, with no glare, rings, glitter or sparks.',
       params: { rays: 0, trail: 0.15, flashWidth: 0.95 }, parts: { glare: { off: true }, ghosts: { off: true }, glitter: { off: true }, flecks: { off: true } }, volume: 0.4,

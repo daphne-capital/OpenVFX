@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/shadow/curtain-wall-shadows.ts": "fcd303c5a2e85309e94ec0864dac7f5cc7e1e340d6794fdcd31f828c50847998",
+    "effects/shadow/curtain-wall-shadows.ts": "180d9ac04d37262bfcd0fd812a724b151c3afac9bb03c5224f0bfeb54ab93308",
     "shapes/shadow-curtain-wall.ts": "2cadaf51ab0fb92e0fa06058558d9e2116979526c627c61fb2d83a4f1dade5f5"
   },
   "core": "f2966018d",
@@ -42,7 +42,8 @@
       "sepia",
       "heavyDrape",
       "goldFlash",
-      "longSway"
+      "longSway",
+      "overhangSlivers"
     ],
     "variantReach": {
       "moonlit": 1.798,
@@ -52,7 +53,8 @@
       "sepia": 2.091,
       "heavyDrape": 2.1,
       "goldFlash": 1.777,
-      "longSway": 2.2
+      "longSway": 2.2,
+      "overhangSlivers": 2.12
     },
     "closest": {
       "id": "water.stone-runes",

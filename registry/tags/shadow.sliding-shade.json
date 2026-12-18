@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.sliding-shade",
   "src": {
-    "effects/shadow/sliding-shade.ts": "c9351ffdbcbf5b3de6e860249f9d899517dd09c589114c57eb343df1f66c3da3"
+    "effects/shadow/sliding-shade.ts": "6c30282d2adf727c33b983ba401da21e5442bcbb2aca25e529522cb0c6a36a1f"
   },
   "kind": "shadow",
   "kind2": null,
@@ -102,6 +102,17 @@
         ],
         "c": [
           "cargo landing"
+        ]
+      },
+      "lensPass": {
+        "e": [
+          "dark shadow passing over lens",
+          "shadow crosses camera lens",
+          "shade sweeps across view"
+        ],
+        "c": [
+          "camera obscured",
+          "foreground shadow"
         ]
       }
     },

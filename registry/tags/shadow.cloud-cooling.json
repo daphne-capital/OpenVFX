@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.cloud-cooling",
   "src": {
-    "effects/shadow/cloud-cooling.ts": "3400e1de882f195bee9059232ba10ebce21151da3022dfe007541f472d9cc506"
+    "effects/shadow/cloud-cooling.ts": "7f5b39a6ab4528cab23f7dafc7d1e081c855447014b89846aad8f1767384039d"
   },
   "kind": "shadow",
   "kind2": null,
@@ -100,6 +100,17 @@
         "c": [
           "cloud shading the ground",
           "cooling sunlight"
+        ]
+      },
+      "moonlitCloud": {
+        "e": [
+          "cloud shadow over moonlight",
+          "clouds dim the moonlight",
+          "shadow crossing moonlit ground"
+        ],
+        "c": [
+          "passing cloud at night",
+          "moonlight fading under clouds"
         ]
       }
     },

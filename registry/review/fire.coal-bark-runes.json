@@ -1,0 +1,15 @@
+{
+  "id": "fire.coal-bark-runes",
+  "author": "astra-build-3596",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/fire/coal-bark-runes.ts": "929784270fb3578fce05dbde0dfbf6c94ce6f8fd3920a33b7de3f6d12bab9242",
+    "shapes/coal-bark-runes.ts": "7a890f0f647305463ece46480b370481c400ec9baa14adc5359579789ae5bb57"
+  },
+  "sheet": "c6d49c859a753d7a4e7b847d5738452387d9cbde2db59b06e65177acb95686e8",
+  "at": "2026-12-18T06:39:46.502Z",
+  "history": []
+}

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.dark-wave",
   "src": {
-    "effects/shadow/dark-wave.ts": "29d27e28b8466be5904e5febbbd1b1552bea12006f7bd28010388a6cb37dfda0"
+    "effects/shadow/dark-wave.ts": "33cd36e54243645ceb9af2679e7538ca01107359bfb96ef4861450e00c094a66"
   },
   "kind": "shadow",
   "kind2": "vapour",
@@ -135,6 +135,18 @@
         "c": [
           "curling pink crest",
           "turquoise wake"
+        ]
+      },
+      "steelRipple": {
+        "e": [
+          "dark waves across metal",
+          "shadow ripple over steel",
+          "gunmetal wave",
+          "silver edged black wave"
+        ],
+        "c": [
+          "metal surface",
+          "steel floor"
         ]
       }
     },

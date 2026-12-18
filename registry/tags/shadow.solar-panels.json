@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.solar-panels",
   "src": {
-    "effects/shadow/solar-panels.ts": "18a24ebd95f2b8636be8bfed8c90a0bd88579a8c0443cc5b9de9aa17bbe184d3"
+    "effects/shadow/solar-panels.ts": "3b09b40ce0bcd80c1a8648df71f59d49e468067e3fe4a0efce2ad05c640b491c"
   },
   "kind": "shadow",
   "kind2": null,
@@ -81,6 +81,16 @@
         "c": [
           "partial cloud shade on panel",
           "compact collector edge shadow"
+        ]
+      },
+      "coolWhiteDim": {
+        "e": [
+          "cool white panel dimming",
+          "white light panel dims",
+          "cool white grid darkens"
+        ],
+        "c": [
+          "panel brightness drops"
         ]
       }
     },

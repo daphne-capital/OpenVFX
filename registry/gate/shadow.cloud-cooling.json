@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/shadow/cloud-cooling.ts": "3400e1de882f195bee9059232ba10ebce21151da3022dfe007541f472d9cc506",
+    "effects/shadow/cloud-cooling.ts": "7f5b39a6ab4528cab23f7dafc7d1e081c855447014b89846aad8f1767384039d",
     "shapes/cloud-cooling.ts": "19bf149355f5e2c8a4fc3b0d7a7f1bddb9474b4a9598b61f6e7724e9216355e2"
   },
   "core": "f2966018d",
@@ -32,14 +32,16 @@
       "squall",
       "sunset",
       "ashVeil",
-      "blueWedge"
+      "blueWedge",
+      "moonlitCloud"
     ],
     "variantReach": {
       "pottery": 2.16,
       "squall": 3,
       "sunset": 3,
       "ashVeil": 3,
-      "blueWedge": 3
+      "blueWedge": 3,
+      "moonlitCloud": 3
     },
     "closest": {
       "id": "light.warming-floor-pool",

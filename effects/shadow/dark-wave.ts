@@ -301,6 +301,19 @@ export default defineEffect({
         wisps: { colors: ['#ff4085', '#ff62c5', '#ffd54a'], size: 1.85 },
       },
     },
+    steelRipple: {
+      about: 'A low black wave sweeps across a gunmetal surface with silver glints along its edge.',
+      colors: ['#73889d', '#0c131c', '#dcebf6'],
+      glow: 0.12,
+      params: { width: 2.1, height: 0.95, travel: 4.8, rollTime: 1.1, curl: 0.82, smoke: 0, motes: 0 },
+      parts: {
+        surge: { off: true },
+        light: { off: true },
+        wake: { colors: ['#acbcc8', '#99a6b3', '#f5fbff'], brightness: 1.45 },
+        crest: { colors: ['#283745', '#05090e', '#bbc5cf'], size: 1.32 },
+        wisps: { colors: ['#ecf7ff', '#78828c', '#dbe3ea'], size: 0.86 },
+      },
+    },
     colossal: {
       about: 'A towering wall of darkness: wide rolling shadow front, high crest and dense smoke and motes.',
       params: { width: 3.3, travel: 6.4, height: 2.1, smoke: 34, motes: 36 },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.chivalry",
   "src": {
-    "effects/shadow/chivalry.ts": "a60a5e56dfadcee25b892fe19c52baad78c4be2483fe54c101deaae0244f3ca3"
+    "effects/shadow/chivalry.ts": "8f2ca367a242f6ea185503574a23992f0ccd4ad67eb4bbba4004333844ed07ed"
   },
   "kind": "sweep",
   "kind2": null,
@@ -140,6 +140,18 @@
         "c": [
           "curved water reflection",
           "helmet rim highlight"
+        ]
+      },
+      "warmVisorTrail": {
+        "e": [
+          "helmet glass warm glare trail",
+          "amber visor reflection",
+          "sunlight streak across helmet visor",
+          "curved glass glint"
+        ],
+        "c": [
+          "warm visor glare",
+          "golden helmet reflection"
         ]
       }
     },

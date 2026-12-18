@@ -1,0 +1,15 @@
+{
+  "id": "light.pebble-sort",
+  "author": "astra-build-3627",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/pebble-sort.ts": "c2f2e4569e0074135d29ad35072b0ff68cfeef4b0964da77cf302cf7c417e659",
+    "shapes/sorting-pebble.ts": "1efd2dae50907f0ecf83e690e00e03e3138a0375083bdcda483f407b6660f6e6"
+  },
+  "sheet": "16163c9d2d44959ca256fb2e59c7dcb43adce44aa512965a655a2cd9abf65d28",
+  "at": "2026-12-18T06:38:18.955Z",
+  "history": []
+}

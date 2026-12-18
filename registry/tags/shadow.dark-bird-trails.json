@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.dark-bird-trails",
   "src": {
-    "effects/shadow/dark-bird-trails.ts": "af643a92f36e3731d01ddecef043dff72b8f1e3648d983b6548c1a5d7883bb59"
+    "effects/shadow/dark-bird-trails.ts": "a656469df6880dd5b42ad7f1a3e0dd80e631ef4e3f16f158dcca30615d9ba824"
   },
   "kind": "trail",
   "kind2": "flock",
@@ -139,6 +139,17 @@
         "c": [
           "turbine wake",
           "mist vortex"
+        ]
+      },
+      "mistLight": {
+        "e": [
+          "glowing trail through mist",
+          "cyan streaks through fog",
+          "luminous vapor trails"
+        ],
+        "c": [
+          "misty light ribbons",
+          "blue light in haze"
         ]
       }
     },

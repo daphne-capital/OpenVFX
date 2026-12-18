@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.curtain-wall-shadows",
   "src": {
-    "effects/shadow/curtain-wall-shadows.ts": "fcd303c5a2e85309e94ec0864dac7f5cc7e1e340d6794fdcd31f828c50847998"
+    "effects/shadow/curtain-wall-shadows.ts": "180d9ac04d37262bfcd0fd812a724b151c3afac9bb03c5224f0bfeb54ab93308"
   },
   "kind": "shadow",
   "kind2": "motes",
@@ -129,6 +129,16 @@
         ],
         "c": [
           "flickering window light"
+        ]
+      },
+      "overhangSlivers": {
+        "e": [
+          "wall overhang shadow slivers",
+          "thin ledge shadows",
+          "slivers of shade under eaves"
+        ],
+        "c": [
+          "overhang casting narrow shadows"
         ]
       }
     },

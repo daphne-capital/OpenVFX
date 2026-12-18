@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/shadow/chivalry.ts": "a60a5e56dfadcee25b892fe19c52baad78c4be2483fe54c101deaae0244f3ca3",
+    "effects/shadow/chivalry.ts": "8f2ca367a242f6ea185503574a23992f0ccd4ad67eb4bbba4004333844ed07ed",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/shadow-chivalry.ts": "c559caa5828b1606ccd58814203a2bbe1915c6558861d1ee4cba4801dc38f906",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
@@ -40,6 +40,7 @@
       "mini",
       "blinding",
       "visorWaterline",
+      "warmVisorTrail",
       "matte"
     ],
     "variantReach": {
@@ -48,6 +49,7 @@
       "mini": 2.18,
       "blinding": 3.85,
       "visorWaterline": 1.545,
+      "warmVisorTrail": 2.104,
       "matte": 2.23
     },
     "closest": {

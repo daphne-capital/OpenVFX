@@ -76,6 +76,12 @@ export default defineEffect({
       about: 'A sparse windswept crown flickers rapidly over a blustery hillside.',
       params: { angle: 0.23, flutter: 1, foliage: 0.74, sway: 0.17, trunk: 0.8 }, speed: 1.45,
     },
+    passingShade: {
+      about: 'A dark patch of shade sweeps across the ground and back.',
+      params: { length: 2.15, spread: 1.24, angle: -0.2, sway: 0.48, breath: 0.02, foliage: 1.13, flutter: 0 },
+      speed: 1.6,
+      parts: { branches: { off: true } },
+    },
     driftingFoliage: {
       about: 'Dappled leaf shadows drift gently sideways across a sign or wall without a trunk.',
       params: { length: 1.72, spread: 1.88, breath: 0.02, sway: 0.42, angle: -0.26, foliage: 1.13, flutter: 0.82 },

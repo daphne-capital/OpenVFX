@@ -339,6 +339,20 @@ export default defineEffect({
         trailWisps: { colors: ['#bbd6e3', '#789aaf', '#e2f4ff'], size: 3.5 },
       },
     },
+    mistLight: {
+      about: 'Twin cyan trails glow through drifting banks of violet mist.',
+      colors: ['#55faff', '#239bff', '#ebffff'],
+      glow: 1.8,
+      speed: 0.82,
+      density: 1.6,
+      params: { birds: 2, flightSpan: 5.4, arcHeight: 0.58, birdSize: 0.48, flapRate: 1.5, trailWidth: 0.4, trailLength: 0.76, feathers: 0 },
+      parts: {
+        birds: { off: true },
+        airTrails: { colors: ['#38cfff', '#176ed8', '#67ddff'], size: 0.95, blend: 'add' },
+        vortexLines: { size: 2.1, blend: 'add' },
+        trailWisps: { colors: ['#827cb1', '#48547e', '#b4cbe6'], size: 4.6 },
+      },
+    },
     phantomFlock: {
       about: 'A slow, eerie spectral flock of large birds trailing wide pale-edged vapour ribbons.',
       colors: ['#38e8c8', '#144c59', '#b2fff0'],

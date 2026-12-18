@@ -493,6 +493,19 @@ export default defineEffect({
         hemRipple: { colors: ['#bec6cf', '#3d444d', '#f2f7fc'], size: 0.85 },
       },
     },
+    twistedShadowStripes: {
+      about: 'Bands of shadow twist across a rippling sheet of silver fabric.',
+      colors: ['#b7b6c0', '#4f4a5b', '#eeeaf1'],
+      speed: 0.7,
+      glow: 0,
+      params: { width: 4.4, depth: 3.2, waveCount: 5.2, waveHeight: 1.25, waveSpeed: 1, sheen: 0.85, threads: 0 },
+      parts: {
+        floorShadow: { size: 0.93 },
+        waveCrests: { colors: ['#15141b', '#090910', '#1b1921'], size: 2.6 },
+        hemRipple: { off: true },
+        fabricThreads: { off: true },
+      },
+    },
     clothDustWave: {
       about: 'A broad fold sweeps across rough canvas and lifts a wave of pale dust above the cloth.',
       colors: ['#626263', '#262529', '#a09380'],

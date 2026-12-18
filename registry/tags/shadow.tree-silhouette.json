@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.tree-silhouette",
   "src": {
-    "effects/shadow/tree-silhouette.ts": "96a6eb8818170e6714233b687074517ee05bae0a69e7e267c843091014fc319b"
+    "effects/shadow/tree-silhouette.ts": "d1ea72e4577f292710512c57708af76f238043e28ec2211fb72b2f14be4d7000"
   },
   "kind": "shadow",
   "kind2": null,
@@ -116,6 +116,17 @@
           "sunlit leaf shadow on wall",
           "foliage shadow on panel",
           "passing canopy leaf shadows"
+        ]
+      },
+      "passingShade": {
+        "e": [
+          "passing dark shade over ground",
+          "shadow sweeping across path",
+          "moving patch of shade"
+        ],
+        "c": [
+          "ground shadow",
+          "sweeping shade"
         ]
       }
     },

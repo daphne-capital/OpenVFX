@@ -1,6 +1,6 @@
 {
   "id": "portal.mirrors",
-  "author": "astra-build-3591",
+  "author": "astra-build-3651",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
@@ -11,6 +11,6 @@
     "shapes/portal-mirrors.ts": "98f599c192701fbc0f7102d61c13b47b441dec8c916489e5d6604e1ae62502a8"
   },
   "sheet": "d4e4750203bf37312aa78f526f33e4e9b3cc2acaaab8af4a78a38580c3d7f28b",
-  "at": "2026-12-18T06:07:25.474Z",
+  "at": "2026-12-18T06:39:36.517Z",
   "history": []
 }
