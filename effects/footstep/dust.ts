@@ -111,6 +111,8 @@ export default defineEffect({
   id: 'footstep.dust',
   title: 'Footstep dust',
   category: 'footstep',
+  kind: 'vapour',
+  objects: [],
   use: 'A character walks or runs on dry ground: a tiny puff of dust swells behind the foot toward -x while a few specks hop backward. Play it at the heel on each step.',
   find: {
     en: ['footstep dust', 'footstep', 'step puff', 'run dust', 'walk dust', 'dust puff', 'heel puff', 'running steps'],
@@ -130,7 +132,7 @@ export default defineEffect({
     specks: { default: 3, min: 0, max: 10, about: 'How many tiny dirt specks hop backward in an arc off the heel; 0 leaves only the dust puff.' },
     lift: { default: 1, min: 0.35, max: 1.8, about: 'How high the curling dust puff and hopping specks lift off the ground.' },
     billow: { default: 1, min: 0.45, max: 1.6, about: 'How plump and full the main dust cloud swells as it curls back.' },
-    wisps: { default: 3, min: 0, max: 10, about: 'How many fine trailing dust motes drift behind the main puff.' },
+    wisps: { default: 3, min: 0, max: 10, about: 'How many fine trailing dust motes drift behind the main puff; 0 for none.' },
   },
   variants: {
     sprint: {
@@ -152,7 +154,7 @@ export default defineEffect({
     sneak: {
       about: 'A quiet tiptoe step: a tiny low wisp of dust with no ground scuff, no hopping specks and soft audio.',
       volume: 0.4, speed: 0.85,
-      params: { size: 0.6, kickBack: 0.5, specks: 0, lift: 0.5, billow: 0.65, wisps: 2 },
+      params: { size: 0.9, kickBack: 0.5, specks: 0, lift: 0.5, billow: 1, wisps: 2 },
       parts: { scuff: { off: true } },
     },
     ash: {
