@@ -1,0 +1,77 @@
+{
+  "v": 1,
+  "id": "ambient.rising-music-notes",
+  "search": {
+    "en": {
+      "e": [
+        "notes floating out of mouth",
+        "melody drifting upward",
+        "sparkling music notes",
+        "rising quaver particles",
+        "musical symbols floating away",
+        "singing note trail"
+      ],
+      "c": [
+        "humming notes",
+        "paired musical notes",
+        "colorful note particles",
+        "song bubbles",
+        "notes above head",
+        "cartoon singing",
+        "music coming from instrument",
+        "whistle emote",
+        "little tune animation",
+        "dancing quavers"
+      ],
+      "l": [
+        "rhythm game",
+        "karaoke",
+        "music buff",
+        "happy humming",
+        "instrument interaction"
+      ]
+    },
+    "zh": {
+      "e": [
+        "飘起的音符",
+        "唱歌冒出音符"
+      ],
+      "c": [
+        "哼歌表情",
+        "彩色音符粒子"
+      ]
+    },
+    "variants": {
+      "lullaby": {
+        "e": [
+          "slow lavender lullaby notes"
+        ],
+        "c": [
+          "soft bedtime melody",
+          "sleepy purple music"
+        ]
+      },
+      "fanfare": {
+        "e": [
+          "golden victory notes"
+        ],
+        "c": [
+          "trumpet flourish",
+          "triumphant music sparkles"
+        ]
+      },
+      "whistle": {
+        "e": [
+          "single turquoise whistle notes"
+        ],
+        "c": [
+          "unaccompanied whistling",
+          "teal solo melody"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T07:32:01.400Z",
+    "src": "9d41c48df8eb31be834a8c926803a0e145f39f9bd22aa4b439374960233825b5"
+  }
+}

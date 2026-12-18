@@ -2,7 +2,7 @@
   "v": 1,
   "id": "slash.quick-draw",
   "src": {
-    "effects/slash/quick-draw.ts": "1960a56ce1d5d0da48bb49f771691d3e5fcc820b0379166ca4212a792346afee"
+    "effects/slash/quick-draw.ts": "a746c5c4fa3e5fa97eabcd624170d21045c94bcb8be8fe19849bcbf58d04f915"
   },
   "kind": "other",
   "kind2": null,
@@ -116,6 +116,17 @@
           "poetic slow night slash",
           "shimmering calm slice",
           "lunar stillness cut"
+        ]
+      },
+      "blueGapFlash": {
+        "e": [
+          "quick blue gap flash",
+          "blue slit of light",
+          "brief blue seam flash"
+        ],
+        "c": [
+          "glowing horizontal rift",
+          "blue energy cut"
         ]
       }
     },

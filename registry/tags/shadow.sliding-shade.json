@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.sliding-shade",
   "src": {
-    "effects/shadow/sliding-shade.ts": "6c30282d2adf727c33b983ba401da21e5442bcbb2aca25e529522cb0c6a36a1f"
+    "effects/shadow/sliding-shade.ts": "ce058d1bba99ceb40240ad1eb4bd287527a4c92ac7588c44669fdf927dd97f69"
   },
   "kind": "shadow",
   "kind2": null,
@@ -113,6 +113,17 @@
         "c": [
           "camera obscured",
           "foreground shadow"
+        ]
+      },
+      "timberBridge": {
+        "e": [
+          "wooden bridge shadow shifting",
+          "moving footbridge shadow",
+          "timber bridge plank shadows"
+        ],
+        "c": [
+          "shade under a wooden bridge",
+          "sliding deck shadows"
         ]
       }
     },

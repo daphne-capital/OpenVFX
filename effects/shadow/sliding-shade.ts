@@ -70,6 +70,16 @@ export default defineEffect({
       params: { curve: 0, count: 5, coverage: 0.55, slant: -0.4, depth: 0.8, drop: 0 },
       parts: { planking: { off: true } },
     },
+    timberBridge: {
+      about: 'The shadow of a wooden footbridge shifts slowly, with narrow strips of light between the boards.',
+      params: { span: 2.55, depth: 0.48, curve: 0, count: 6, coverage: 0.9, slant: -0.12, softness: 0.07, pace: 0.92, drop: 0 },
+      parts: {
+        planking: { off: true },
+        penumbra: { colors: ['#403b36', '#353334', '#494039'] },
+        shadow: { colors: ['#18191d', '#12141a', '#222126'] },
+      },
+      speed: 0.55,
+    },
     lensPass: {
       about: 'A broad dark shadow passes diagonally over the lens and clears the view.',
       params: { span: 3.2, depth: 0.95, curve: 0, count: 1, slant: -0.4, coverage: 0.32, softness: 0.09, pace: 0.92, drop: 0 },

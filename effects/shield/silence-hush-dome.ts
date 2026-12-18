@@ -277,6 +277,8 @@ export default defineEffect({
   id: 'shield.silence-hush-dome',
   title: 'Silence Hush Dome',
   category: 'shield',
+  kind: 'trace',
+  objects: [],
   use: 'A pale chalk circle draws across stone flagstones and lifts into a hushed dome that bends light as it climbs and seals.',
   find: {
     en: ['silence dome', 'hush dome', 'chalk ring', 'mute shield', 'quiet ward', 'sound barrier', 'arcane dome', 'silence magic'],
@@ -343,6 +345,14 @@ export default defineEffect({
       colors: ['#f4a261', '#5a4e7c', '#e9c46a', '#fff3d6'],
       speed: 0.78,
       params: { domeHeight: 1.45, riseSpeed: 0.55, refractBands: 6, chalkDust: 24, hushMotes: 18 },
+    },
+    canvasBillow: {
+      about: 'A sand-colored canopy swells upward from a broad base, pulling its curved seams taut.',
+      colors: ['#51281b', '#ffcc88', '#271715', '#553427'],
+      glow: 0,
+      speed: 0.8,
+      params: { ringRadius: 1.9, domeHeight: 0.78, riseSpeed: 0.55, refractBands: 7, rimThickness: 0.45, chalkDust: 0, hushMotes: 0 },
+      parts: { chalkRing: { off: true }, chalkTrace: { off: true }, hushRings: { off: true } },
     },
     quietCircle: {
       about: 'Minimal muffled ward: compact low-profile teal-silver hush dome with a crisp rim and no loose dust or motes.',

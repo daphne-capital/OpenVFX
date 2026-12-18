@@ -2,7 +2,7 @@
   "v": 1,
   "id": "portal.mirrors",
   "src": {
-    "effects/portal/mirrors.ts": "566442f500389128239bbf6e67881d8b2547f3145eb74f8cce5f923257b17e9f"
+    "effects/portal/mirrors.ts": "8d3627deb442a9e47eae9bcc0edad65909efe39809ffe6a9b0f0d148dfe58544"
   },
   "kind": "rings",
   "kind2": "reflect",
@@ -205,6 +205,17 @@
         "c": [
           "golden reflection",
           "oval rings"
+        ]
+      },
+      "reflectionBurst": {
+        "e": [
+          "water reflection bursting into rings",
+          "reflected light breaking into ripples",
+          "silver rings on water"
+        ],
+        "c": [
+          "disturbed pond reflection",
+          "moonlight on rippling water"
         ]
       }
     },

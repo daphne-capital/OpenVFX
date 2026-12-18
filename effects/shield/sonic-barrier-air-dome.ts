@@ -33,6 +33,8 @@ export default defineEffect({
   id: 'shield.sonic-barrier-air-dome',
   title: 'Sonic Barrier Air Dome',
   category: 'shield',
+  kind: 'shimmer',
+  objects: [],
   source: 'sonic-barrier-air-dome/lute-warden-hum-cloak',
   use: 'Looping protective air-dome shield held by a plucked harmonic hum with shimmering rings, dancing dust and a sharp ground seal; place at the character feet or centre.',
   find: {
@@ -115,6 +117,21 @@ export default defineEffect({
       about: 'Compact, hushed sentry cloak dome with gentle low shiver and no dancing dust or chimes.',
       scale: 0.84,
       params: { humPitch: 2, cloakWidth: 0.78, rippleCount: 3, tremor: 0.35, dust: 0, chimes: 0 },
+    },
+    climberWake: {
+      about: 'Blue-grey ripples spread through the air around a climber as flecks of dust drift past.',
+      colors: ['#b5d2dc', '#7297a5', '#80b4c8'],
+      speed: 1.25,
+      glow: 0.28,
+      intensity: 1.55,
+      params: { cloakWidth: 0.76, domeHeight: 1.4, rimWeight: 1.65, dust: 7, chimes: 0 },
+      parts: {
+        groundRim: { off: true },
+        dome: { off: true },
+        string: { off: true },
+        light: { off: true },
+        ripples: { size: 1.65, colors: ['#49778d', '#86bfd3', '#608fa8'] },
+      },
     },
     stormBulwark: {
       about: 'Wide, high-tension protective air bastion surging with intense tremor and dense dancing motes.',

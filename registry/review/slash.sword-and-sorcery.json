@@ -1,15 +1,15 @@
 {
   "id": "slash.sword-and-sorcery",
-  "author": "sonnet-153",
+  "author": "astra-build-3743",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/slash/sword-and-sorcery.ts": "f2e3eadf25bca50fa684627300f1702b316de14f81e56a754528a19581c5298f",
+    "effects/slash/sword-and-sorcery.ts": "69d460481463f488afb951ce8bf631fa1bdc3276823750b0a064cdccb39b5d48",
     "shapes/slash-panel.ts": "55a45aa5c6c498a1c6a44facb50693feb8efb8b72bbcf588644ddfd6a67c6ac1"
   },
   "sheet": "3e4261ef21e9fdc35d9abd8b51b4b4ca700d9da61dffbcc40d3ac335bd740461",
-  "at": "2026-12-15T22:19:12.479Z",
+  "at": "2026-12-18T07:27:00.195Z",
   "history": []
 }

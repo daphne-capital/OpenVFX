@@ -165,6 +165,12 @@ export default defineEffect({
       params: { tileSize: 0.96, gap: 0.04, spread: 6, resetDelay: 0.76, afterglow: 0.08, tail: 0.12, scatter: 0.65, snare: 0 },
       parts: { sparks: { off: true }, flash: { off: true }, underlight: { off: true }, light: { off: true } },
     },
+    blueGridShadows: {
+      about: 'Deep blue shadows ripple across a grid of slate blue squares from shifting starting points.',
+      colors: ['#224574', '#376299', '#071b45', '#061337'], glow: 0, speed: 0.65,
+      params: { tileSize: 0.54, gap: 0.08, spread: 8, resetDelay: 0.76, afterglow: 0.12, tail: 0.22, scatter: 0.85, snare: 0 },
+      parts: { sparks: { off: true }, flash: { off: true }, underlight: { off: true }, light: { off: true } },
+    },
     bare: {
       about: 'Only the panels: no frames, no sparks, no flare, no underlight.',
       parts: { frames: { off: true }, sparks: { off: true }, flash: { off: true }, underlight: { off: true }, light: { off: true } },

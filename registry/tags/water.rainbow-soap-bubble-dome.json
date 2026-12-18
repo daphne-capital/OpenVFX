@@ -2,6 +2,56 @@
   "v": 1,
   "id": "water.rainbow-soap-bubble-dome",
   "search": {
+    "en": {
+      "e": [
+        "iridescent half bubble",
+        "rainbow bubble bursting on water",
+        "soap dome inflates then pops",
+        "surface bubble tears open",
+        "prismatic soap hemisphere",
+        "bursting bubble cap",
+        "soap dome droplet spray"
+      ],
+      "c": [
+        "giant soap bubble",
+        "bubble growing on water",
+        "rainbow rimmed bubble",
+        "thin film shimmer",
+        "glossy transparent dome",
+        "tiny bubbles orbiting",
+        "bubble skin ruptures",
+        "suds popping",
+        "bubble scatters droplets",
+        "shiny half sphere",
+        "rainbow sheen on water",
+        "waterline bubble burst"
+      ],
+      "l": [
+        "bubble bath",
+        "playful water magic",
+        "soap making",
+        "bubble shield break",
+        "dreamy pastel shimmer",
+        "bubbly potion"
+      ]
+    },
+    "zh": {
+      "e": [
+        "水面彩虹泡泡破裂",
+        "半球形肥皂泡",
+        "七彩泡膜鼓起爆开"
+      ],
+      "c": [
+        "泡泡破裂飞溅",
+        "透明泡泡罩",
+        "肥皂膜虹彩",
+        "小气泡环绕"
+      ],
+      "l": [
+        "泡泡浴",
+        "梦幻水魔法"
+      ]
+    },
     "variants": {
       "swirlingBurst": {
         "e": [
@@ -11,7 +61,30 @@
         "c": [
           "iridescent bubble cluster"
         ]
+      },
+      "pearl": {
+        "e": [
+          "milky pink rimmed bubble dome"
+        ],
+        "c": [
+          "slow pearlescent bubble",
+          "thick pink fringe",
+          "sparse tiny soap beads"
+        ]
+      },
+      "seaFoam": {
+        "e": [
+          "shallow turquoise froth dome"
+        ],
+        "c": [
+          "quick seafoam pop",
+          "tumbling surf bubbles",
+          "low blue green bubble"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T07:32:01.429Z",
+    "src": "8c3e129e9f334d4513eebb1a8703dac42385717d98515c270230ebda0f35f22d"
   }
 }
