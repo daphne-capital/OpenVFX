@@ -2,6 +2,7 @@
 // scrub any effect to any moment. Every preview is drawn through the Canvas 2D host, so the page is also a test.
 import { CATEGORIES } from '../core/define.ts';
 import { describeEffect } from '../core/describe.ts';
+import { localWords } from '../core/find.ts';
 import { createVfx } from '../core/player.ts';
 import type { Vfx } from '../core/player.ts';
 import { mergeStyles } from '../core/style.ts';
@@ -391,7 +392,24 @@ function buildWall(): void {
   filter();
 }
 
+// The static gallery filters all words rather than ranking results. Tokenize the page's translations once.
+const translatedText = new WeakMap<HTMLElement, string>();
+function matchesTranslation(query: string): (row: HTMLElement) => boolean {
+  const lang = document.documentElement.lang;
+  const terms = localWords(query, lang);
+  return (row) => {
+    if (!terms.length || !row.dataset.phrases) return false;
+    let text = translatedText.get(row);
+    if (text === undefined) {
+      text = localWords(row.dataset.phrases, lang).join(' ');
+      translatedText.set(row, text);
+    }
+    return terms.every((word) => text.includes(word));
+  };
+}
+
 function filter(): void {
+  const translated = matchesTranslation(state.query);
   const words = state.query.toLowerCase().split(/\s+/).filter(Boolean);
   const activeGenre = state.genre ? GENRES.find((g) => g.id === state.genre) ?? null : null;
   let shown = 0;
@@ -402,7 +420,7 @@ function filter(): void {
     const matchCat = !state.category || def.category === state.category;
     const matchTiming = !state.timing || def.timing === state.timing;
     const hay = [def.id, def.title, def.use, def.category, def.timing, ...def.find.en, ...def.find.zh, ...def.events].join(' ').toLowerCase();
-    const matchQuery = words.every((word) => hay.includes(word));
+    const matchQuery = words.every((word) => hay.includes(word)) || translated(card);
     const match = matchGenre && matchCat && matchTiming && matchQuery;
     card.hidden = !match;
     if (match) shown += 1;
@@ -1034,11 +1052,12 @@ function wireExtras(): void {
     const rows = [...scope.querySelectorAll<HTMLElement>('[data-filter-row]')];
     const out = scope.querySelector<HTMLElement>('[data-filter-count]');
     const update = (): void => {
+      const translated = matchesTranslation(input.value);
       const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
       let shown = 0;
       for (const row of rows) {
         const hay = (row.getAttribute('data-filter-hay') ?? row.textContent ?? '').toLowerCase();
-        const ok = words.every((w) => hay.includes(w));
+        const ok = words.every((w) => hay.includes(w)) || translated(row);
         row.hidden = !ok;
         if (ok) shown += 1;
       }

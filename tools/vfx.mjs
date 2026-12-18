@@ -549,7 +549,13 @@ const LOCAL_RUNS = {
   ja: new RegExp(`[${CJK.slice(1, -1)}\\u3040-\\u30ff\\u31f0-\\u31ff]+`, "g"),
   ko: new RegExp(`[${CJK.slice(1, -1)}\\u1100-\\u11ff\\u3130-\\u318f\\uac00-\\ud7af]+`, "g")
 };
-function localWords(text, lang) {
+const phraseLanguage = (locale) => {
+  const lang = locale?.toLowerCase().split("-")[0];
+  return lang && Object.hasOwn(LOCAL_STOP, lang) ? lang : void 0;
+};
+function localWords(text, locale) {
+  const lang = phraseLanguage(locale);
+  if (!lang) return [];
   const p = text.normalize("NFKC").toLowerCase();
   if (lang === "ru") return p.replace(/\u0451/g, "е").match(/[\p{Script=Cyrillic}0-9]+/gu) ?? [];
   if (lang === "ar") return p.replace(/[\p{M}\u0640]/gu, "").match(/[\p{Script=Arabic}0-9]+/gu) ?? [];
@@ -855,8 +861,8 @@ function runAlts(token, ns) {
   return alts;
 }
 function localPlan(query, locale) {
-  const lang = locale?.toLowerCase().split("-")[0];
-  if (!lang || !Object.hasOwn(LOCAL_STOP, lang) || /^[a-z0-9-]+\.[a-z0-9-]+$/i.test(query.trim())) return;
+  const lang = phraseLanguage(locale);
+  if (!lang || /^[a-z0-9-]+\.[a-z0-9-]+$/i.test(query.trim())) return;
   const parts = localWords(query, lang);
   if (!parts.length) return;
   const ns = `${lang}:`;
@@ -1387,6 +1393,7 @@ const ${fx} = host.vfx;
   linkOrder,
   linkRow,
   liveId,
+  localWords,
   memoryIndex,
   nameWords,
   nearestKind,
