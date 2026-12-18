@@ -10,7 +10,7 @@ function edge(points: Point[]) {
   return (s: number): Point => {
     const t = clamp(s) * (points.length - 1);
     const i = Math.min(points.length - 2, Math.floor(t));
-    const a = points[i], b = points[i + 1];
+    const a = points[i]!, b = points[i + 1]!;
     return [a[0] + (b[0] - a[0]) * (t - i), a[1] + (b[1] - a[1]) * (t - i)];
   };
 }

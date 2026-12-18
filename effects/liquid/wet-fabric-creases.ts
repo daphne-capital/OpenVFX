@@ -5,7 +5,7 @@ type Builder = Parameters<typeof defineEffect>[0]['build'];
 const duration = 2.1;
 
 function drape(fx: Parameters<Builder>[0], calm: boolean) {
-  const { reach, folds, travelSpeed, amplitude, bow, sheen } = fx.p;
+  const { reach, folds, travelSpeed, amplitude, bow, sheen } = fx.p as Record<'reach' | 'folds' | 'travelSpeed' | 'amplitude' | 'bow' | 'sheen', number>;
   const k = Math.sqrt(fx.intensity);
   const smooth = (t: number) => {
     const a = Math.min(1, Math.max(0, t));
@@ -30,7 +30,7 @@ function drape(fx: Parameters<Builder>[0], calm: boolean) {
     name: 'beads', dur: duration, size, color: 'secondary', color2: 'primary', color3: 'core', glow: 0,
     p: { ...p, pass: 2 },
   });
-  fx.sound('whoosh', { gain: 0.24, pitch: 0.72 });
+  fx.sound('whoosh', { pitch: 0.72 });
 }
 
 export default defineEffect({

@@ -3,7 +3,7 @@ import { disc, glow } from '../../shapes/basic.ts';
 import { clayWick, firelitTablet } from '../../shapes/firelit-clay-discs.ts';
 
 function build(fx: Fx, calm: boolean) {
-  const { count, radius, depth, stamp, height, width, flicker, spill } = fx.p;
+  const { count, radius, depth, stamp, height, width, flicker, spill } = fx.p as Record<'count' | 'radius' | 'depth' | 'stamp' | 'height' | 'width' | 'flicker' | 'spill', number>;
   const k = Math.sqrt(fx.intensity);
   const seed = fx.rand.range(0, TAU);
   const flutter = calm ? 0.06 : flicker;

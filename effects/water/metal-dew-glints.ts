@@ -30,7 +30,7 @@ function dew(fx: Fx<Param>, calm: boolean) {
     const taper = keys([0, 1], [i === 0 ? 0.4 : 0.3, 0]);
     const close = { size: keys([0, 1], [0.4, 1], [0.68, 0]), p: { r0: taper, r1: taper, r2: taper, r3: taper } };
     for (let j = 0; j < 4; ++j) {
-      const [x, y, scale] = sites[i + j];
+      const [x, y, scale] = sites[i + j]!;
       group[`x${j}`] = x + fx.rand.range(-0.027, 0.027);
       group[`y${j}`] = y + fx.rand.range(-0.025, 0.025);
       group[`r${j}`] = i + j < total ? scale * radius * fx.rand.range(0.94, 1.04) : 0;

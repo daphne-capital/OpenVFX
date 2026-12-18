@@ -55,6 +55,6 @@ export default defineEffect({
       name: 'river', dur: 5, size, color: 'core', color2: 'accent', color3: 'primary', glow: 0,
       p: { ...common, pass: 2 },
     });
-    fx.sound('wind');
+    fx.sound('wind' as Parameters<typeof fx.sound>[0]);
   },
 });

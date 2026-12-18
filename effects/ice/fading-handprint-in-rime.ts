@@ -51,6 +51,6 @@ export default defineEffect({
       name: 'crystals', at: 0.09, dur: 2.26, size, rot, color: 'core', color2: 'primary',
       p: { ...frost, band: 2, thaw },
     });
-    fx.sound('chime', { volume: 0.24, pitch: 1.32 });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], { volume: 0.24, pitch: 1.32 });
   },
 });

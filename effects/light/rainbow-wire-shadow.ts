@@ -53,6 +53,6 @@ export default defineEffect({
       name: 'wireShadow', dur: 1.6, size: sizing, color: fx.recoloured('wireShadow', true) ? 'primary' : 'dark', glow: 0,
       p: { ...p, layer: 2 },
     });
-    fx.sound('chime');
+    fx.sound('chime' as Parameters<typeof fx.sound>[0]);
   },
 });

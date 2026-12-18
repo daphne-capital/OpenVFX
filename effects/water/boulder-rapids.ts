@@ -4,7 +4,7 @@ import { rapidChannel, rapidCrag } from '../../shapes/boulder-rapids.ts';
 
 function channelBuilder(calm: boolean) {
   return function build(fx: Fx) {
-    const { reach, radius, width, strands, speed, foam, spray } = fx.p;
+    const { reach, radius, width, strands, speed, foam, spray } = fx.p as Record<'reach' | 'radius' | 'width' | 'strands' | 'speed' | 'foam' | 'spray', number>;
     const scale = reach * Math.sqrt(fx.intensity);
     const phase = fx.rand.range(0, 1);
     // Whole crest passages keep the wave train continuous as the loop wraps.
@@ -30,7 +30,7 @@ function channelBuilder(calm: boolean) {
       color: calm ? 'primary' : 'core', color2: calm ? 'accent' : 'primary', glow: calm ? 0 : 0.08,
       p: { ...water, crest: 1, gleam: !calm && fx.look.backdrop === 'light' ? 1.85 : 1 },
     });
-    for (const [x, y, ratio, tilt] of [[-0.22, 0.045, 1, 0.16], [0.36, width*0.31/0.6, 0.69, -0.54], [0.2, -width*0.32/0.6, 0.55, 0.68]]) {
+    for (const [x, y, ratio, tilt] of [[-0.22, 0.045, 1, 0.16], [0.36, width*0.31/0.6, 0.69, -0.54], [0.2, -width*0.32/0.6, 0.55, 0.68]] as const) {
       const rock = radius * scale * ratio;
       const angle = tilt + fx.rand.range(-0.12, 0.12);
       fx.shape(rapidCrag, {

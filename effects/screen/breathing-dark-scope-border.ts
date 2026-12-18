@@ -12,17 +12,17 @@ function sight(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], c
   const aperture = (u: number) => radius + depth * cycle(u);
   const tint = fx.recoloured('shadow') ? 1 : 0.105;
   fx.post(scopeShade, {
-    name: 'shadow', color: 'primary', color2: 'secondary', color3: 'accent', glow: 0,
+    name: 'shadow', color: 'primary', color2: 'secondary', color3: 'accent',
     alpha: (u) => 0.95 - 0.035 * cycle(u),
     p: { radius: aperture, softness, tint },
   });
   fx.post(scopeScale, {
-    name: 'bezel', color: 'primary', color2: 'secondary', color3: 'accent', glow: 0,
+    name: 'bezel', color: 'primary', color2: 'secondary', color3: 'accent',
     p: { radius: aperture, weight, divisions: Math.round(divisions) * 3,
       reflection: (u) => 0.76 + (calm ? 0.01 : 0.13) * cycle(u - 0.08) },
   });
   fx.post(scopeSight, {
-    name: 'reticle', color: 'primary', color2: 'secondary', color3: 'accent', glow: 0,
+    name: 'reticle', color: 'primary', color2: 'secondary', color3: 'accent',
     p: { radius: aperture, reference: radius, gap, weight },
   });
   fx.sound('click' as Parameters<typeof fx.sound>[0]);

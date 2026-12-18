@@ -7,32 +7,32 @@ type Builder = Parameters<typeof defineEffect>[0]['build'];
 function along(points: Point[], s: number): Point {
   const t = s * (points.length - 1);
   const i = Math.min(points.length - 2, Math.floor(t));
-  const a = points[i], b = points[i + 1];
+  const a = points[i]!, b = points[i + 1]!;
   return [a[0] + (b[0] - a[0]) * (t - i), a[1] + (b[1] - a[1]) * (t - i)];
 }
 
 function fracture(fx: Parameters<Builder>[0], calm: boolean) {
   const p = fx.p;
   const k = Math.sqrt(fx.intensity);
-  const radius = p.radius * k;
-  const depth = p.depth;
+  const radius = p.radius! * k;
+  const depth = p.depth!;
   const flat = fx.look.solid > 0;
-  const line = k * p.thickness * (flat ? 1.26 : 1.12);
+  const line = k * p.thickness! * (flat ? 1.26 : 1.12);
   const mirrorFade = fall(0.44, ease.in);
   const crestFade = fall(0.3, ease.in);
-  const count = Math.round(p.cracks);
+  const count = Math.round(p.cracks!);
   const turn = fx.rand.range(0, 1) * 0.8;
   const ground = 'ground' as const;
   const pool = (x: number, y: number): Point => [x * radius, y * radius * depth];
 
   // An interrupted reflection runs across the impact. Successive strips of the
   // reflected light shear sideways as the same wavefront crosses them.
-  const firstWave = 0.08 + p.splitTime * 0.33;
+  const firstWave = 0.08 + p.splitTime! * 0.33;
   const waveFront = ramp(calm ? 0.66 * 1.14 : 0.07, 1.14, ease.out);
   for (let i = 0; i < 11; i++) {
     const y = (i - 5) * 0.123 + 0.034 * Math.sin(i * 1.7);
     const x = 0.39 - y * 0.26 + fx.rand.range(-0.06, 0.06);
-    const span = (0.55 + fx.rand.range(0, 1) * 0.64) * p.mirror * (1 - 0.64 * Math.abs(y));
+    const span = (0.55 + fx.rand.range(0, 1) * 0.64) * p.mirror! * (1 - 0.64 * Math.abs(y));
     const shift = (i % 2 ? -1 : 1) * (calm ? 0.012 : 0.087);
     const at = 0.025 + Math.abs(y) * 0.21;
     const distance = Math.hypot(x, y);
@@ -62,7 +62,7 @@ function fracture(fx: Parameters<Builder>[0], calm: boolean) {
     const at = fx.rand.range(0, 1) * 0.062;
     const dur = 1.04 - at - fx.rand.range(0, 1) * 0.12;
     const open = ramp(calm ? 0.68 : 0.025, 1, ease.outCubic);
-    const head = (u: number) => open(Math.min(1, u * dur / p.splitTime));
+    const head = (u: number) => open(Math.min(1, u * dur / p.splitTime!));
     const shrink = fall(0.51);
     const width = (u: number) => line * (i % 2 ? 0.73 : 1) * shrink(u);
     const path = (s: number) => along(pts, s);
@@ -70,16 +70,16 @@ function fracture(fx: Parameters<Builder>[0], calm: boolean) {
     fx.ribbon({ ...seam, width: u => width(u) * 1.72, color: 'secondary', glow: 0 });
     fx.ribbon({ ...seam, width: u => width(u) * 0.8, color: ['core', 'primary', 'accent'], glow: 0.42 });
 
-    const fork = [pts[2], joint(0.51, -0.19 * side), joint(0.62, -0.2 * side), joint(0.72, -0.32 * side)];
+    const fork = [pts[2]!, joint(0.51, -0.19 * side), joint(0.62, -0.2 * side), joint(0.72, -0.32 * side)];
     fx.ribbon({
-      name: 'forks', space: ground, at: at + p.splitTime * 0.17, dur: dur * 0.84,
+      name: 'forks', space: ground, at: at + p.splitTime! * 0.17, dur: dur * 0.84,
       path: s => along(fork, s), segments: fork.length - 1, head,
       width: u => width(u) * 1.04, taper: s => 1 - s * s, color: ['accent', 'primary'], glow: 0.28,
     });
   }
 
   // Each low crest has two separated shoulders, with a narrow travelling catchlight.
-  for (let i = 0; i < Math.round(p.waves); i++) {
+  for (let i = 0; i < Math.round(p.waves!); i++) {
     const at = firstWave + i * 0.115;
     const dur = 1.32 - at;
     const reach = 1.14 - i * 0.135;
@@ -93,15 +93,15 @@ function fracture(fx: Parameters<Builder>[0], calm: boolean) {
       };
       const crest = { name: 'ripples', space: ground, at, dur, path, segments: 20,
         taper: (s: number) => Math.sin(s * Math.PI) ** 0.65 };
-      const thin = (u: number) => k * p.crest * (flat ? 1.4 : 1.26) * (1 - i * 0.1) * crestFade(u);
+      const thin = (u: number) => k * p.crest! * (flat ? 1.4 : 1.26) * (1 - i * 0.1) * crestFade(u);
       fx.ribbon({ ...crest, width: thin, color: ['secondary', 'primary', 'secondary'], glow: 0.16 });
       fx.ribbon({ ...crest, path: (s, u) => path(0.1 + 0.6 * s, u), segments: 12,
         width: u => thin(u) * 0.46, color: ['accent', 'core', 'accent'], glow: 0.56 });
     }
   }
   if (!calm) fx.feel({ shake: 0.075 });
-  fx.sound('hit', { pitch: 1.45, gain: 0.55 });
-  fx.sound('splash', { at: firstWave, gain: 0.28 });
+  fx.sound('hit', { pitch: 1.45 });
+  fx.sound('splash' as Parameters<typeof fx.sound>[0], { at: firstWave });
 }
 
 export default defineEffect({

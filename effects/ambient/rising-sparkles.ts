@@ -15,7 +15,7 @@ function lift(fx: Builder, calm: boolean) {
     const tint = (['primary', 'accent', 'secondary'] as const)[band]!;
     const n = Math.round(count * fx.intensity);
     const flight = {
-      at: start, gravity: lift, life: [1.21, 1.12, 1.25][band],
+      at: start, gravity: lift, life: [1.21, 1.12, 1.25][band]!,
       emit: 0.015 + (1 - hollow) * 0.24,
       from: { shape: 'ring' as const, r: width * (1 - (1 - hollow) * [0.5, 0.16, 0.67][band]!) },
       speed: [-width * (1 - hollow) * 0.46, width * (1 - hollow) * 0.34] as const,

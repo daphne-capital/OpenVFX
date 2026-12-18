@@ -5,7 +5,7 @@ const duration = 1.55;
 type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function hop(fx: Builder, calm: boolean) {
-  const { radius, height, spin, crinkle, spread, depth, count, puffSize, hang } = fx.p;
+  const { radius, height, spin, crinkle, spread, depth, count, puffSize, hang } = fx.p as Record<'radius' | 'height' | 'spin' | 'crinkle' | 'spread' | 'depth' | 'count' | 'puffSize' | 'hang', number>;
   const strength = Math.sqrt(fx.intensity);
   const lift = height * (calm ? 0.18 : 1) * strength;
   const size = radius * strength;
@@ -22,7 +22,7 @@ function hop(fx: Builder, calm: boolean) {
     return 4 * f * (1 - f) * (phase < 1 ? 1 : 0.5);
   };
   const body = keys([0, 0.65], [0.065, 1], [0.78, 1], [0.84, 0.92], [0.94, 0]);
-  for (const [at, weight] of [[0, 0.7], [first, 1], [last, 0.82]]) {
+  for (const [at, weight] of [[0, 0.7], [first, 1], [last, 0.82]] as const) {
     const reach = spread * strength * weight * (calm ? 0.78 : 1);
     const dur = 0.42 * weight;
     fx.shape(scuffedDustRing, {

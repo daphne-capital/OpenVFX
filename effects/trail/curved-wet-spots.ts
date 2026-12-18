@@ -67,6 +67,6 @@ export default defineEffect({
         });
       }
     }
-    fx.sound('splash', { volume: 0.32 });
+    fx.sound('splash' as Parameters<typeof fx.sound>[0], { volume: 0.32 });
   },
 });

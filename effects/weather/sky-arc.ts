@@ -17,17 +17,17 @@ function sunrise(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0],
   const power = Math.min(1.25, Math.sqrt(fx.intensity));
   fx.post(dawnSky, {
     name: 'sky', dur: duration, color: 'primary', color2: 'secondary', color3: 'accent',
-    alpha: u => envelope(u) * Math.min(1, 0.94 * power), glow: 0,
+    alpha: u => envelope(u) * Math.min(1, 0.94 * power),
     p: { height, bend, day, stars },
   });
   fx.post(dawnFan, {
     name: 'rays', dur: duration, color: 'accent', color2: 'core',
-    alpha: u => envelope(u) * day(u) * power * (calm ? 0.18 : 0.52), glow: 0.9,
+    alpha: u => envelope(u) * day(u) * power * (calm ? 0.18 : 0.52),
     p: { height, bend, count: rays, reach },
   });
   fx.post(dawnArc, {
     name: 'arc', dur: duration, color: 'accent', color2: 'primary', color3: 'core',
-    alpha: u => envelope(u) * (0.28 + 0.72 * day(u)) * Math.min(1, power), glow: 0.14,
+    alpha: u => envelope(u) * (0.28 + 0.72 * day(u)) * Math.min(1, power),
     p: { height, bend, width, mist },
   });
   fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: duration * climb * 0.74 });

@@ -69,6 +69,6 @@ export default defineEffect({
       name: 'flecks', dur: 1.8, size, color: 'accent', color2: 'core', glow: 0.55,
       p: { ...body, layer: 4, bloom: (u: number) => step(warmup - 0.02, 0.89, u) },
     });
-    fx.sound('chime', { at: 1.8 * warmup });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: 1.8 * warmup });
   },
 });

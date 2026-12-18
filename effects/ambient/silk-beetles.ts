@@ -53,7 +53,7 @@ export default defineEffect({
       [0.478, 0.195, 0.18, -0.46], [-0.476, -0.198, 0.181, 0.43],
     ];
     for (let i = 0; i < Math.round(count); i++) {
-      const [cx, cy, r, angle] = prints[i];
+      const [cx, cy, r, angle] = prints[i] as [number, number, number, number];
       const start = 0.065 + i * 0.042;
       const bloom = (u: number) => Math.max(0, Math.min(1, (u - start) / 0.115));
       fx.shape(silkImprint, {

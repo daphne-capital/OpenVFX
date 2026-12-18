@@ -19,7 +19,7 @@ function standards(calm: boolean) {
     // Farther billows blow through behind the cloth. The shorter eddies cross the feet in front.
     for (const near of [false, true]) {
       if (near) {
-        for (const [mast, h, base, offset] of [[1.08, 1.04, 0.23, 2.3], [-2.19, 1.21, 0.16, 0.9], [-0.69, 1.78, 0, 0]]) {
+        for (const [mast, h, base, offset] of [[1.08, 1.04, 0.23, 2.3], [-2.19, 1.21, 0.16, 0.9], [-0.69, 1.78, 0, 0]] as const) {
           const w = h * 0.79;
           fx.shape(dustStandard, {
             name: 'flags', dur: 2, pos: [mast + 0.86 * w, base + 0.93 * h], size: [w, h],

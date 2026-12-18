@@ -7,7 +7,7 @@ const smooth = (x: number) => clamp(x) ** 2 * (3 - 2 * clamp(x));
 // A banked, top-down view. The same shoulder and wrist motion drives both
 // the flight feathers and the history sampled by the two streamers.
 const flight = (calm: boolean): Parameters<typeof defineEffect>[0]['build'] => function build(fx) {
-  const { birds, span, reach, beats, afterglow, thickness, spiral, sweep } = fx.p;
+  const { birds, span, reach, beats, afterglow, thickness, spiral, sweep } = fx.p as Record<'birds' | 'span' | 'reach' | 'beats' | 'afterglow' | 'thickness' | 'spiral' | 'sweep', number>;
   const count = Math.round(birds);
   const weight = Math.sqrt(fx.intensity);
   const flat = fx.look.solid > 0;

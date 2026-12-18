@@ -48,7 +48,7 @@ export default defineEffect({
       const x = r * Math.cos(angle);
       const y = r * Math.sin(angle) * height;
       const phase = (i * 0.231 + fx.rand.range(-0.12, 0.12)) * turn;
-      const color = (['primary', 'secondary', 'accent'] as const)[group];
+      const color = (['primary', 'secondary', 'accent'] as const)[group]!;
       const span = size * fx.rand.range(0.91, 1.09) * (flat ? 1.19 : 1);
       const pulse = (u: number) => Math.pow(0.5 + 0.5 * Math.cos(turn * u * (i % 4 === 0 ? 2 : 1) + phase), linger);
       fx.shape(faintGlimmer, {
@@ -61,6 +61,6 @@ export default defineEffect({
         p: { rays: u => rays * (0.19 + 0.81 * pulse(u)), bloom: 0.62 }, close,
       });
     }
-    fx.sound('chime', { volume: 0.09 });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], { volume: 0.09 });
   },
 });

@@ -38,7 +38,7 @@ export default defineEffect({
 
 function build(calm: number): Parameters<typeof defineEffect>[0]['build'] {
   return (fx) => {
-    const { radius, breadth, mouth, sheen, rays, count, beats } = fx.p;
+    const { radius, breadth, mouth, sheen, rays, count, beats } = fx.p as Record<'radius' | 'breadth' | 'mouth' | 'sheen' | 'rays' | 'count' | 'beats', number>;
     const size = radius * Math.sqrt(fx.intensity);
     const close = { size: keys([0, 1], [0.22, 0.96], [0.67, 0.25], [0.88, 0], [1, 0]) };
     const p = { breadth, mouth, sheen, rays, count: Math.round(count), beats: Math.round(beats), calm };

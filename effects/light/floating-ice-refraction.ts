@@ -44,6 +44,6 @@ export default defineEffect({
     fx.shape(floePrism, { ...base, name: 'floe', color: 'primary', color2: 'secondary', color3: 'core', glow: 0, p: { ...shared, layer: 2 } });
     fx.shape(floePrism, { ...base, name: 'waterline', color: 'accent', color2: 'primary', glow: 0.18, p: { ...shared, layer: 4 } });
     fx.shape(floePrism, { ...base, name: 'refraction', color: 'primary', color2: 'accent', color3: 'core', glow: 0.64, p: { ...shared, layer: 3 } });
-    fx.sound('chime');
+    fx.sound('chime' as Parameters<typeof fx.sound>[0]);
   },
 });

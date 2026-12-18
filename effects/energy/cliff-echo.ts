@@ -8,12 +8,12 @@ const bluff = [
 function section(s: number, axis: number) {
   const p = s * (bluff.length - 1);
   const i = Math.min(bluff.length - 2, Math.floor(p));
-  return bluff[i][axis] + (bluff[i + 1][axis] - bluff[i][axis]) * (p - i);
+  return bluff[i]![axis]! + (bluff[i + 1]![axis]! - bluff[i]![axis]!) * (p - i);
 }
 
 function echo(calm: boolean): Parameters<typeof defineEffect>[0]['build'] {
   return function build(fx) {
-    const { count, radius, spread, thickness, interval, decay, height } = fx.p;
+    const { count, radius, spread, thickness, interval, decay, height } = fx.p as Record<'count' | 'radius' | 'spread' | 'thickness' | 'interval' | 'decay' | 'height', number>;
     const weight = Math.sqrt(fx.intensity);
     const flat = fx.look.solid > 0;
     const n = Math.round(count);

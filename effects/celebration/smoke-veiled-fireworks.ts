@@ -70,6 +70,6 @@ export default defineEffect({
         cover: keys([0, 0.38], [0.17, 1], [0.62, 1], [1, 0]),
       },
     });
-    fx.sound('boom');
+    fx.sound('boom' as Parameters<typeof fx.sound>[0]);
   },
 });

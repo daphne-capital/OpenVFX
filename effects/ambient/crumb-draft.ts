@@ -3,8 +3,8 @@ import { defineEffect, keys } from '../../core/index.ts';
 type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function liftCrumbs(fx: Builder, calm: boolean) {
-  const { count, spread, drift, lift, flutter, stagger } = fx.p;
-  const size = fx.p.size * (fx.look.solid > 0 ? 0.93 : 1.42) * (calm ? 1.12 : 1);
+  const { count, spread, drift, lift, flutter, stagger } = fx.p as Record<'count' | 'spread' | 'drift' | 'lift' | 'flutter' | 'stagger', number>;
+  const size = fx.p.size! * (fx.look.solid > 0 ? 0.93 : 1.42) * (calm ? 1.12 : 1);
   const motion = calm ? 0.38 : 1;
   const grow = keys([0, 0.2], [0.1, 1], [0.55, 0.96], [0.78, 0.7], [1, 0]);
   const fade = keys([0, 0], [0.09, 1], [0.6, 1], [1, 0]);

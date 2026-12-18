@@ -102,7 +102,7 @@ export default defineEffect({
         size: [0.05 * k, 0.079 * k], aspect: [1.15, 1.85], sizeOver: fall(0.42),
         color: ['core', 'accent', 'primary'], glow: 0.36,
       });
-      if (i % 2 === 0) fx.sound('splash', { at: hit, volume: 0.2, pitch: 1.25 + 0.35 * i / n });
+      if (i % 2 === 0) fx.sound('splash' as Parameters<typeof fx.sound>[0], { at: hit, volume: 0.2, pitch: 1.25 + 0.35 * i / n });
     }
   },
 });

@@ -52,6 +52,6 @@ export default defineEffect({
       name: 'ridges', dur: 1.44, size, rot, color: 'core', color2: 'accent', glow: .66,
       alpha: flat ? 1 : u => .65 * fade(.12, linger + .04)(u), p: { ...p, band: 2 },
     });
-    fx.sound('chime');
+    fx.sound('chime' as Parameters<typeof fx.sound>[0]);
   },
 });

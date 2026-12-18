@@ -5,7 +5,7 @@ const duration = 3.2;
 
 function makeBuild(calm: boolean): Parameters<typeof defineEffect>[0]['build'] {
   return function build(fx) {
-    const { radius, drift, sway, softness, rim, linger, tilt } = fx.p;
+    const { radius, drift, sway, softness, rim, linger, tilt } = fx.p as Record<'radius' | 'drift' | 'sway' | 'softness' | 'rim' | 'linger' | 'tilt', number>;
     const flat = fx.look.solid > 0;
     const k = Math.sqrt(fx.intensity);
     const phase = fx.rand.range(0, Math.PI * 2);
@@ -44,7 +44,7 @@ function makeBuild(calm: boolean): Parameters<typeof defineEffect>[0]['build'] {
       width: u => flat && !solid(u) ? 0 : rim * r(u), taper: s => Math.sin(Math.PI * s),
       alpha: flat ? 1 : u => 0.34 * light(u) * Math.sin(Math.PI * u), glow: 0.7,
     });
-    fx.sound('chime', { volume: 0.12 });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], { volume: 0.12 });
   };
 }
 

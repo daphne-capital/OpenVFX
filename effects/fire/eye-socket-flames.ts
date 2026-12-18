@@ -40,6 +40,6 @@ export default defineEffect({
       ...common, name: 'cinders', color: 'accent', color2: 'core',
       p: { count: Math.round(count), height, curl },
     });
-    fx.sound('fire', { loop: true });
+    fx.sound('fire' as Parameters<typeof fx.sound>[0], { loop: true });
   },
 });

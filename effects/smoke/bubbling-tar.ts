@@ -34,7 +34,7 @@ function boil(fx: Fx<Params>, calm: boolean): void {
   const spots = [[-0.27, 0.09, 0.82], [0.42, 0.07, 0.68], [0.04, -0.02, 1.1],
     [-0.55, -0.03, 0.55], [0.32, -0.11, 0.55], [-0.22, -0.15, 0.46], [0.58, -0.05, 0.42]];
   for (let i = 0; i < Math.round(bubbles); i++) {
-    const [x, y, r] = spots[i];
+    const [x, y, r] = spots[i] as [number, number, number];
     fx.shape(tarBlister, {
       name: 'bubbles', dur: 3, pos: [x*radius*k, y*radius*k], size: r*bubbleSize*k,
       color: 'primary', color2: 'secondary', color3: 'core', glow: 0,

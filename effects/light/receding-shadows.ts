@@ -5,7 +5,9 @@ const duration = 2.4;
 
 function build(calm: boolean): Parameters<typeof defineEffect>[0]['build'] {
   return (fx) => {
-    const { radius, depth, shade, spacing, width, height, length, flicker, settle } = fx.p;
+    const { radius, depth, shade, spacing, width, height, length, flicker, settle } = fx.p as Record<
+      'radius' | 'depth' | 'shade' | 'spacing' | 'width' | 'height' | 'length' | 'flicker' | 'settle', number
+    >;
     const k = Math.sqrt(fx.intensity);
     const envelope = keys([0, 0], [.085, 1], [.8, 1], [.91, .48], [.98, 0], [1, 0]);
     const size = (u: number) => 2.4 * k * envelope(u);
@@ -43,8 +45,8 @@ function build(calm: boolean): Parameters<typeof defineEffect>[0]['build'] {
       ...common, name: 'lamp', color: 'primary', color2: 'secondary', color3: 'accent',
       p: { shade, power },
     });
-    fx.sound('click', { at: .06 });
-    fx.sound('click', { at: .94, pitch: .78 });
+    fx.sound('click' as Parameters<typeof fx.sound>[0], { at: .06 });
+    fx.sound('click' as Parameters<typeof fx.sound>[0], { at: .94, pitch: .78 });
   };
 }
 

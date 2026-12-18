@@ -36,8 +36,8 @@ export default defineEffect({
     const { count, size, cuff, spread, gravity, pour, spin } = fx.p;
     const k = Math.sqrt(fx.intensity);
     // Thin complete coins in reduced motion: each individual layer has only one mark.
-    const n = Math.max(2, Math.round(count * fx.intensity * (fx.reduced ? 0.4 : 1)));
-    const shake = fx.reduced ? 0 : 1;
+    const n = Math.max(2, Math.round(count * fx.intensity * ((fx as typeof fx & { reduced?: boolean }).reduced ? 0.4 : 1)));
+    const shake = (fx as typeof fx & { reduced?: boolean }).reduced ? 0 : 1;
     fx.shape(trickSleeve, {
       name: 'sleeve', dur: pour + 0.42,
       size: keys([0, 0], [0.12, 1.86*k], [0.22, 1.73*k], [0.78, 1.73*k], [1, 0]),
@@ -49,7 +49,7 @@ export default defineEffect({
     for (let i = 0; i < n; i++) {
       const at = 0.105 + pour * i / (n-1);
       const angle = -0.53 + spread * ((i * 0.618 + 0.5) % 1 - 0.5);
-      const pace = fx.rand.range(1.55, 2.67) * (fx.reduced ? 0.55 : 1);
+      const pace = fx.rand.range(1.55, 2.67) * ((fx as typeof fx & { reduced?: boolean }).reduced ? 0.55 : 1);
       const radius = size * fx.rand.range(0.88, 1.16) * k * (1 + 0.24 * fx.look.edge) / fx.look.chunk;
       const tilt = fx.rand.range(0.5, 1);
       const flight = {

@@ -70,7 +70,7 @@ export default defineEffect({
       };
       const head = (u: number) => ease.outCubic(progress(u * 1.6, launch - 0.08, 0.38));
       const tail = (u: number) => progress(u, 0.55, 0.25);
-      const tone = tones[i % 3];
+      const tone = tones[i % 3]!;
       const soft = fx.look.edge > 0.2;
       fx.ribbon({
         name: 'radiance', dur: 1.6, path, head, tail,

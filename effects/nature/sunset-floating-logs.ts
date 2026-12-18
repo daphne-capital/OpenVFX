@@ -3,7 +3,7 @@ import { sunsetReflections, sunsetTimber } from '../../shapes/sunset-floating-lo
 
 function floatingLogs(calm: number): Parameters<typeof defineEffect>[0]['build'] {
   return function build(fx) {
-    const { count, length, thickness, spacing, bob, drift, tilt, rim, spread } = fx.p;
+    const { count, length, thickness, spacing, bob, drift, tilt, rim, spread } = fx.p as Record<'count' | 'length' | 'thickness' | 'spacing' | 'bob' | 'drift' | 'tilt' | 'rim' | 'spread', number>;
     const size = 2.65 * Math.sqrt(fx.intensity);
     const close = { size: keys([0, 1], [0.19, 0.88], [0.56, 0.19], [0.68, 0], [1, 0]) };
     const base = { size, dur: 4, close };

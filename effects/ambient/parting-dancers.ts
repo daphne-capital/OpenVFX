@@ -10,7 +10,7 @@ function smooth(x: number) {
 
 function choreography(calm: boolean): Parameters<typeof defineEffect>[0]['build'] {
   return function build(fx) {
-    const { pairs, height, opening, delay, reach, flare, sweep } = fx.p;
+    const { pairs, height, opening, delay, reach, flare, sweep } = fx.p as Record<'pairs' | 'height' | 'opening' | 'delay' | 'reach' | 'flare' | 'sweep', number>;
     const count = Math.round(pairs);
     const k = Math.sqrt(fx.intensity);
     const pace = calm ? 0.28 : 1;

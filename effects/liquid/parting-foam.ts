@@ -61,6 +61,6 @@ export default defineEffect({
         },
       });
     }
-    fx.sound('bubble', { at: 0.36 });
+    fx.sound('bubble' as Parameters<typeof fx.sound>[0], { at: 0.36 });
   },
 });

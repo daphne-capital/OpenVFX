@@ -4,8 +4,8 @@ type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 const duration = 1.6;
 
 function weave(fx: Builder, calm: boolean) {
-  const { span, height, crossing, thickness, tension, knot, stagger } = fx.p;
-  const count = Math.round(fx.p.peaks);
+  const { span, height, crossing, thickness, tension, knot, stagger } = fx.p as Record<'span' | 'height' | 'crossing' | 'thickness' | 'tension' | 'knot' | 'stagger', number>;
+  const count = Math.round(fx.p.peaks!);
   const pitch = span / (count - 1 + 2 * crossing);
   const weight = Math.sqrt(fx.intensity);
   const cord = thickness * weight * (1 + 0.25 * fx.look.solid);
@@ -63,7 +63,7 @@ function weave(fx: Builder, calm: boolean) {
       color: ['primary', 'core', 'accent'], glow: 0.75,
     });
   }
-  fx.sound('chime');
+  fx.sound('chime' as Parameters<typeof fx.sound>[0]);
 }
 
 export default defineEffect({

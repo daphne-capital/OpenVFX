@@ -42,7 +42,7 @@ export default defineEffect({
       [ -1.24, -0.13, 0.62, -0.09, -0.36 ],
       [ 0.84, -0.1, 0.74, 0.11, 0.2 ],
       [ 0.16, -0.32, 0.47, -0.06, -0.21 ],
-    ];
+    ] as const;
     for (const [x, y, r, lean, seam] of stones) {
       fx.shape(riverCobble, {
         name: 'stones', dur: 1.15, pos: [x * bed, y * bed],
@@ -53,7 +53,7 @@ export default defineEffect({
     }
     // Each crown sheds its own load when the gust reaches it. Coarse grit drops back first.
     for (const i of [1, 0, 2]) {
-      const [x, y, r] = stones[i];
+      const [x, y, r] = stones[i]!;
       const at = 0.05 + sweep * (x + 1.24) / 2.08;
       const top = (y + 0.8 * depth * r) * bed;
       fx.ribbon({

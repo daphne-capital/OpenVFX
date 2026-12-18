@@ -110,7 +110,6 @@ export default defineEffect({
     goldenFilm: {
       about: 'A thin, shimmering film of golden water rising smoothly without a boat.',
       colors: ['#ffd700', '#e6a817', '#ffe866', '#fff8c4'],
-      alpha: 0.78,
       glow: 1.6,
       stretch: [1, 0.78],
       params: { rise: 1.58, swell: 0.06, cycles: 2.2, width: 2.28, ripples: 15 },

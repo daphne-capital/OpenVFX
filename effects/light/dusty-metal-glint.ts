@@ -46,7 +46,7 @@ export default defineEffect({
       p: { ...base, shine: 1, travel: u => 2.48 * u - 1.24 }, glow: 0.62,
     });
     // A nick flashes only as the tilted band crosses that exact point on the lip.
-    for (const [x, side, weight] of [[-0.48, -1, 0.46], [0.14, 1, 1], [0.51, -1, 0.54]]) {
+    for (const [x, side, weight] of [[-0.48, -1, 0.46], [0.14, 1, 1], [0.51, -1, 0.54]] as const) {
       const y = side * (height - 0.02);
       const peak = 0.13 + sweep * (0.5 + (x - 0.39 * y) / 2.48);
       const life = sweep * (0.22 + 0.23 * weight);
@@ -65,6 +65,6 @@ export default defineEffect({
       sizeOver: keys([0, 0], [0.42, 1], [0.74, 0.85], [1, 0]),
       color: ['primary', 'accent', 'core'], glow: 0.36,
     });
-    fx.sound('chime', { at: 0.13 + sweep * 0.51, volume: 0.24, pitch: 1.36 });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: 0.13 + sweep * 0.51, volume: 0.24, pitch: 1.36 });
   },
 });

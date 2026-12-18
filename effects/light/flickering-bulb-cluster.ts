@@ -41,9 +41,9 @@ function pendants(calm: boolean) {
       const half = 1.89 * scale;
       const heights = group.map(bulb => bulb.y / half);
       fx.shape(pendantCord, {
-        name: 'cords', pos: [(group[0].x + group[group.length - 1].x) / 2, 0],
+        name: 'cords', pos: [(group[0]!.x + group[group.length - 1]!.x) / 2, 0],
         size: [spread * scale * group.length / 2, half], color: 'secondary', color2: 'accent', glow: 0,
-        p: { a: heights[0], b: heights[1] ?? 0, c: heights[2] ?? 0, d: heights[3] ?? 0,
+        p: { a: heights[0]!, b: heights[1] ?? 0, c: heights[2] ?? 0, d: heights[3] ?? 0,
           gauge: 0.297 * gauge / spread, count: group.length, neck: 0.79 * radius * scale / half, retract: 1 },
         close: { p: { retract: close.size }, alpha: keys([0, 1], [0.53, 1], [0.64, 0], [1, 0]) },
       });
@@ -54,7 +54,7 @@ function pendants(calm: boolean) {
         color2: 'secondary', color3: fx.recoloured('bulbs') ? 'accent' : 'core', glow: 0, p: { heat }, close,
       });
     }
-    fx.sound('hum', { loop: true, volume: 0.09 });
+    fx.sound('hum' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.09 });
   };
 }
 

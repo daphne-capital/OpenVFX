@@ -47,6 +47,6 @@ export default defineEffect({
     fx.shape(floodPlan, {
       name: 'gauge', dur: 2, size, color: 'primary', color2: 'core', color3: 'accent', glow: 0, p: { ...p, layer: 2 },
     });
-    fx.sound('click');
+    fx.sound('click' as Parameters<typeof fx.sound>[0]);
   },
 });

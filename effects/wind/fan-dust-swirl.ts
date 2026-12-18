@@ -5,7 +5,7 @@ const turn = 2 * Math.PI;
 const close = { size: keys([0, 1], [0.18, 0.95], [0.78, 0], [1, 0]) };
 
 const makeBuilder = (calm: boolean) => function build(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0]) {
-  const { radius, blades, spin, height, spread, curl, streak, count, grain } = fx.p;
+  const { radius, blades, spin, height, spread, curl, streak, count, grain } = fx.p as Record<'radius' | 'blades' | 'spin' | 'height' | 'spread' | 'curl' | 'streak' | 'count' | 'grain', number>;
   const phase = 0.35;
   const speed = calm ? 0 : Math.round(spin);
   const flat = fx.look.solid > 0;
@@ -48,7 +48,7 @@ const makeBuilder = (calm: boolean) => function build(fx: Parameters<Parameters<
       close: { size: keys([0, 1], [0.42, 0], [1, 0]) },
     });
   }
-  fx.sound('hum', { loop: true });
+  fx.sound('hum' as Parameters<typeof fx.sound>[0], { loop: true });
 };
 
 export default defineEffect({

@@ -17,7 +17,7 @@ function instruments(fx: Builder, calm: boolean) {
     level: (u: number) => p.power! + sway*0.12*Math.sin(phase(u)*2),
     bars: Math.round(p.bars!), haze: p.haze! * (calm ? 0.35 : 1),
   };
-  const glass = { size: p.radius, dur: 4, close, glow: 0.34 };
+  const glass = { size: p.radius!, dur: 4, close, glow: 0.34 };
   fx.shape(cockpitGlass, {
     ...glass, name: 'heatWaves', color: 'secondary', color2: 'primary', p: { ...common, part: 5 },
   });

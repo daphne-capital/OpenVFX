@@ -37,7 +37,7 @@ export default defineEffect({
 });
 
 function drawCabinet(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
-    const { span, height, trim, thickness, inset, pull, beats, glint } = fx.p;
+    const { span, height, trim, thickness, inset, pull, beats, glint } = fx.p as Record<'span' | 'height' | 'trim' | 'thickness' | 'inset' | 'pull' | 'beats' | 'glint', number>;
     const flat = fx.look.solid > 0;
     const scale = 1.82 * Math.sqrt(fx.intensity);
     const count = calm ? 1 : Math.round(beats);
@@ -70,5 +70,5 @@ function drawCabinet(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>
           radius: u => glint * shine(u) * (calm ? 0.42 : 1) / reflectionBox },
       });
     }
-    fx.sound('chime');
+    fx.sound('chime' as Parameters<typeof fx.sound>[0]);
 }

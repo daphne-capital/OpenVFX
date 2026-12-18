@@ -74,8 +74,8 @@ export default defineEffect({
     for (const side of [-1, 1]) {
       for (let i = 0; i < 5; i++) {
         const root = 0.26 + i * 0.105;
-        const lean = [-0.33, 0.28, -0.1, 0.54, 0.91][i];
-        const h = bladeHeight * [0.72, 0.93, 1.18, 0.88, 0.61][i];
+        const lean = [-0.33, 0.28, -0.1, 0.54, 0.91][i]!;
+        const h = bladeHeight * [0.72, 0.93, 1.18, 0.88, 0.61][i]!;
         fx.ribbon({
           name: 'grass', dur: 0.54, color: ['secondary', 'accent', 'accent'],
           width: u => h * 0.29 * bladeWidth(u), taper: s => (1 - s) * (0.92 + 1.65 * s),

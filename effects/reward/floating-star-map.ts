@@ -75,6 +75,6 @@ export default defineEffect({
       size: [starSize * 0.14, starSize * 0.27], sizeOver: keys([0, 0.3], [0.18, 1], [0.58, 0.78], [1, 0]),
       color: ['core', 'accent', 'primary'], glow: 0.48,
     });
-    fx.sound('pickup');
+    fx.sound('pickup' as Parameters<typeof fx.sound>[0]);
   },
 });

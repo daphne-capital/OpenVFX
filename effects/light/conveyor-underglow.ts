@@ -3,7 +3,7 @@ import { conveyor } from '../../shapes/conveyor-underglow.ts';
 
 function belt(calm: boolean) {
   return function build(fx: Fx) {
-    const { span, thickness, banks, speed, flicker, depth } = fx.p;
+    const { span, thickness, banks, speed, flicker, depth } = fx.p as Record<'span' | 'thickness' | 'banks' | 'speed' | 'flicker' | 'depth', number>;
     const size = span * Math.sqrt(fx.intensity);
     const phase = fx.rand.next();
     const p = {

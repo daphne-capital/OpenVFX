@@ -58,6 +58,6 @@ export default defineEffect({
       ...common, name: 'knots', color: 'accent', color2: 'core', glow: 0.36,
       p: { ...p, pass: 2, strength: (u) => knots(u) * strength * 1.2 },
     });
-    fx.sound('chime', { at: duration * crossing, volume: 0.08, pitch: 1.3 });
+    fx.sound('chime' as Parameters<typeof fx.sound>[0], { at: duration * crossing, volume: 0.08, pitch: 1.3 });
   },
 });

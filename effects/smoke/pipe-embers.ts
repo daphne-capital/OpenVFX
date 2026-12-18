@@ -84,6 +84,6 @@ export default defineEffect({
       color: ['core', 'accent', 'accent', 'secondary'], alphaOver: fade(0.08, 0.65), glow: 0.82,
       close: { size: keys([0, 1], [0.32, 0]) },
     });
-    fx.sound('fire', { loop: true, volume: 0.15 });
+    fx.sound('fire' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.15 });
   },
 });

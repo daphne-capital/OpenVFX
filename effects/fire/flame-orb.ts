@@ -55,6 +55,6 @@ export default defineEffect({
       color: fx.recoloured('heart', true) ? 'primary' : 'core', color2: 'accent', glow: 0.26,
       p: { phase },
     });
-    fx.sound('fire', { loop: true });
+    fx.sound('fire' as Parameters<typeof fx.sound>[0], { loop: true });
   },
 });

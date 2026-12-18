@@ -39,6 +39,6 @@ export default defineEffect({
     fx.shape(shelfLight, { ...shared, name: 'books', color: 'secondary', color2: 'primary', color3: 'accent', p: { ...p, layer: 1 } });
     fx.shape(shelfLight, { ...shared, name: 'wash', color: 'accent', color2: 'primary', glow: 0.58, p: { ...p, layer: 2 } });
     fx.shape(shelfLight, { ...shared, name: 'reflection', color: 'core', color2: 'accent', glow: 0.75, p: { ...p, layer: 3 } });
-    fx.sound('hum', { loop: true, volume: 0.08 });
+    fx.sound('hum' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.08 });
   },
 });

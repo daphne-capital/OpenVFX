@@ -4,7 +4,7 @@ import { paintedClothSign } from '../../shapes/painted-cloth-sign.ts';
 
 function sign(calm: boolean) {
   return function build(fx: Fx) {
-    const { size, drop, breeze, folds, sag, flicker, crest } = fx.p;
+    const { size, drop, breeze, folds, sag, flicker, crest } = fx.p as Record<'size' | 'drop' | 'breeze' | 'folds' | 'sag' | 'flicker' | 'crest', number>;
     const phase = fx.rand.range(0, Math.PI * 2);
     const cloth = {
       phase, drop, folds, sag, crest,

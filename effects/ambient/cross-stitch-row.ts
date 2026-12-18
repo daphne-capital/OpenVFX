@@ -49,7 +49,7 @@ export default defineEffect({
     fx.shape(crossStitch, { name: 'underThread', size, dur, color: 'primary', color2: 'secondary', color3: 'core', p: { ...p, pass: 1 } });
     fx.shape(crossStitch, { name: 'overThread', size, dur, color: 'accent', color2: 'secondary', color3: 'core', p: { ...p, pass: 2 } });
     for (let i = 0; i < count; i++) {
-      fx.sound('click', { at: (i + 0.92) * sewTime / count, volume: 0.19, pitch: 0.86 + i * 0.055 });
+      fx.sound('click' as Parameters<typeof fx.sound>[0], { at: (i + 0.92) * sewTime / count, volume: 0.19, pitch: 0.86 + i * 0.055 });
     }
   },
 });

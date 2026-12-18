@@ -37,7 +37,7 @@ export default defineEffect({
   reduced(fx) {
     const { count, spread, flare, width, reach } = fx.p;
     for (let i = 0; i < Math.round(count); i++) {
-      const [x, y, depth] = sites[i];
+      const [x, y, depth] = sites[i] as [number, number, number];
       for (let j = 0; j < 3; j++) {
         const a = j * Math.PI / 3;
         const r = depth * (j === 0 ? flare * 1.48 : reach * 0.48);
@@ -61,7 +61,7 @@ export default defineEffect({
     const weight = width * (1 + 0.13 * fx.look.solid) * power;
     // Interleave the near and far points so the eye never follows a straight sweep.
     for (let i = 0; i < n; i++) {
-      const [sx, sy, depth] = sites[i];
+      const [sx, sy, depth] = sites[i] as [number, number, number];
       const x = (sx + fx.rand.range(-0.1, 0.1)) * spread;
       const y = (sy + fx.rand.range(-0.16, 0.16)) * spread;
       const at = cadence * i / (n - 1);

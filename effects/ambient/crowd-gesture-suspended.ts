@@ -62,7 +62,7 @@ function crowd(fx: Fx<Controls>, calm: boolean) {
   fx.signal('freeze', freeze * duration);
   fx.signal('resume', resume * duration);
   fx.sound('rise', { at: 0.14, pitch: 0.8, volume: 0.32 });
-  fx.sound('click', { at: freeze * duration, volume: 0.56 });
+  fx.sound('click' as Parameters<typeof fx.sound>[0], { at: freeze * duration, volume: 0.56 });
   fx.sound('whoosh', { at: resume * duration, pitch: 1.25, volume: 0.38 });
 }
 

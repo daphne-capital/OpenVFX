@@ -3,7 +3,7 @@ import { descentWall } from '../../shapes/descent-wall.ts';
 
 function tunnel(calm: boolean) {
   return function build(fx: Fx) {
-    const { radius, drop, turns, gauge, lamps, bore, speed } = fx.p;
+    const { radius, drop, turns, gauge, lamps, bore, speed } = fx.p as Record<'radius' | 'drop' | 'turns' | 'gauge' | 'lamps' | 'bore' | 'speed', number>;
     const size = radius * Math.sqrt(fx.intensity);
     const phase = fx.rand.next();
     const p = { drop, turns, gauge, lamps: Math.round(lamps), bore, phase, travel: calm ? 0 : Math.round(speed) };

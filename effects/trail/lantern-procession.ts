@@ -4,7 +4,7 @@ import { processionLamp, processionLight } from '../../shapes/trail-lantern-proc
 
 function build(calm: boolean) {
   return function build(fx: Fx) {
-    const { count, span, bend, radius, sway, trailWidth, halo, pace } = fx.p;
+    const { count, span, bend, radius, sway, trailWidth, halo, pace } = fx.p as Record<'count' | 'span' | 'bend' | 'radius' | 'sway' | 'trailWidth' | 'halo' | 'pace', number>;
     const number = Math.round(count);
     const power = Math.sqrt(fx.intensity);
     const phase = fx.rand.next();

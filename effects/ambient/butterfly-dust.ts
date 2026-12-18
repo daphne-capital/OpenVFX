@@ -67,6 +67,6 @@ export default defineEffect({
       color: fx.recoloured('butterfly') ? 'primary' : 'gold', color2: 'secondary', color3: fx.recoloured('butterfly') ? 'accent' : 'core',
       p: { open: u => 0.7 + 0.3 * Math.cos(6.283185 * (u * flutter - 0.15)) },
     });
-    fx.sound('chime');
+    fx.sound('chime' as Parameters<typeof fx.sound>[0]);
   },
 });

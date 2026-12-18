@@ -38,7 +38,7 @@ function tube(calm: boolean) {
       name: 'terminals', size, close, color: 'secondary', color2: 'accent', color3: 'primary', glow: 0,
       p: { terminal: 1, collar },
     });
-    fx.sound('hum', { loop: true, pitch: 0.86 + 0.09 * passes, volume: 0.25 });
+    fx.sound('hum' as Parameters<typeof fx.sound>[0], { loop: true, pitch: 0.86 + 0.09 * passes, volume: 0.25 });
   };
 }
 

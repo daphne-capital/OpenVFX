@@ -52,6 +52,6 @@ export default defineEffect({
       name: 'spot', dur: 1, size: u => focus(u) / 0.62, color: fx.recoloured('spot', true) ? 'primary' : 'core',
       p: { radius: 0.62, hole: -0.2 }, glow: 0, close,
     });
-    fx.sound('hit', { gain: 0.08 });
+    fx.sound('hit', {});
   },
 });

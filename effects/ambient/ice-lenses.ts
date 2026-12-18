@@ -19,7 +19,7 @@ function floating(motion: number) {
     const start = TAU * fx.rand.next();
     const close = { size: keys([0, 1], [0.14, 1.04], [0.53, 0.35], [0.78, 0]) };
     for (let i = 0; i < total; i++) {
-      const [x, y, scale] = seats[i];
+      const [x, y, scale] = seats[i] as [number, number, number];
       const phase = start + i * 2.4;
       const tilt = (fx.rand.next() - 0.5) * 0.64;
       const r = radius * size * scale;

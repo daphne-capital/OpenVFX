@@ -69,6 +69,6 @@ export default defineEffect({
       name: 'gleams', dur: 2, size, color: 'accent', alpha: soft ? 0.83 : 1, glow: 0.16,
       p: { ...p, weight: face * gleam, offset: face * (1 - gleam) * 0.67 }, close,
     });
-    fx.sound('tick');
+    fx.sound('tick' as Parameters<typeof fx.sound>[0]);
   },
 });

@@ -51,6 +51,6 @@ export default defineEffect({
       name: 'overhang', dur: 3, size, close, color: 'primary', color2: 'accent', color3: 'secondary',
       p: { ...drift, count: Math.max(1, leaves - 2), front: 1 },
     });
-    fx.sound('wind', { loop: true, volume: 0.12 });
+    fx.sound('wind' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.12 });
   },
 });

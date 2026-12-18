@@ -67,6 +67,6 @@ export default defineEffect({
       p: { height, bob: (u) => float(u) / boxSize },
     });
     orbit(1);
-    fx.sound('pickup', { when: 'stop' });
+    fx.sound('pickup' as Parameters<typeof fx.sound>[0], { when: 'stop' });
   },
 });

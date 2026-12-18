@@ -12,7 +12,7 @@ function openWing(u: number) {
 // different times; its roll anticipates the next change of altitude.
 function flight(calm: boolean): Parameters<typeof defineEffect>[0]['build'] {
   return function build(fx) {
-    const { count, span, reach, height, swerve, beats, bank, rim } = fx.p;
+    const { count, span, reach, height, swerve, beats, bank, rim } = fx.p as Record<'count' | 'span' | 'reach' | 'height' | 'swerve' | 'beats' | 'bank' | 'rim', number>;
     // Each articulated silhouette takes one draw; keep up to five per depth.
     const n = Math.max(3, Math.min(15, Math.round(count * Math.sqrt(fx.intensity))));
     const k = Math.sqrt(fx.intensity);
@@ -40,7 +40,7 @@ function flight(calm: boolean): Parameters<typeof defineEffect>[0]['build'] {
           ],
           rot: u => bank * travel * (0.78 * Math.cos(dart(u) + 0.45) + 0.22 * Math.sin(29 * u + phase)),
           size: u => size * openWing(u) * (1 + travel * 0.12 * Math.sin(dart(u))),
-          color: roles[depth], color2: roles[(depth + 1) % 3], color3: roles[(depth + 2) % 3], glow: 0,
+          color: roles[depth]!, color2: roles[(depth + 1) % 3], color3: roles[(depth + 2) % 3], glow: 0,
           p: { phase, beats: beats * (0.9 + 0.2 * offset) * (calm ? 0.24 : 1), stroke: calm ? 0.24 : 1,
             rim, shade: fx.recoloured(name) ? 0.82 : 0.36 },
         });

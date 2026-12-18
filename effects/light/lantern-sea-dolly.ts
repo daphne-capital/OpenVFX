@@ -6,7 +6,7 @@ type Builder = Parameters<Parameters<typeof defineEffect>[0]['build']>[0];
 
 function scene(calm: boolean): (fx: Builder) => void {
   return function build(fx) {
-    const { count, spacing, breadth, height, swell, reach, glow, travel, speed } = fx.p;
+    const { count, spacing, breadth, height, swell, reach, glow, travel, speed } = fx.p as Record<'count' | 'spacing' | 'breadth' | 'height' | 'swell' | 'reach' | 'glow' | 'travel' | 'speed', number>;
     const rows = Math.round(count);
     const size = 3.6 * Math.sqrt(fx.intensity);
     for (let row = rows - 1; row >= 0; row--) {
@@ -40,7 +40,7 @@ function scene(calm: boolean): (fx: Builder) => void {
         glow: 0.12, p: { ...p, pass: 2 },
       });
     }
-    fx.sound('chime');
+    fx.sound('chime' as Parameters<typeof fx.sound>[0]);
   };
 }
 

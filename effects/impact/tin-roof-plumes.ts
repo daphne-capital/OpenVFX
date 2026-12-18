@@ -54,7 +54,7 @@ export default defineEffect({
       },
     });
     for (let i = 0; i < n; i++) {
-      const at = hits[i];
+      const at = hits[i]!;
       const lane = i % 2 === 0 ? i / 2 : n - 1 - (i - 1) / 2;
       const x = (lane / (n - 1) - 0.5) * span * 0.98;
       const y = -depth * span * (i % 3) * 0.11;
@@ -66,7 +66,7 @@ export default defineEffect({
         const drop = h - j * 0.035;
         fx.sprites({
           name: 'plumes', at: at - fallTime + delay, sprite: 'puff', count: (j === 0 ? 3 : 2) * fx.intensity,
-          from: { at: [x + Math.sin(i * 3 + j * 1.8) * j * 0.034, y + drop] },
+          from: { shape: 'point', at: [x + Math.sin(i * 3 + j * 1.8) * j * 0.034, y + drop] },
           gravity: 2 * drop / (flight * flight), speed: [0.03, 0.19], life: flight,
           size: [r * (0.98 - j * 0.24), r * (1.32 - j * 0.27)], aspect: [1, 1.4],
           sizeOver: keys([0, 0], [0.22, 0.84], [0.82, 1], [0.96, 0.88], [1, 0]),
@@ -80,7 +80,7 @@ export default defineEffect({
       });
       for (const side of [-1, 1]) {
         fx.sprites({
-          name: 'billows', at: at - 0.018, from: { at: [x, y] }, sprite: 'puff', count: 5 * fx.intensity,
+          name: 'billows', at: at - 0.018, from: { shape: 'point', at: [x, y] }, sprite: 'puff', count: 5 * fx.intensity,
           dir: side === 1 ? 0.64 : Math.PI - 0.64, spread: 0.78, speed: [0.65 * fan, fan * 1.18], gravity: 2.8,
           drag: 1.8, life: [0.26, 0.42], size: [r * 0.65, r * 1.22],
           sizeOver: keys([0, 0.35], [0.26, 1.15], [0.6, 0.92], [1, 0]),
@@ -88,7 +88,7 @@ export default defineEffect({
         });
       }
       fx.sprites({
-        name: 'flecks', at, from: { at: [x, y] }, sprite: 'spark', count: 8 * fx.intensity, life: [0.14, 0.32],
+        name: 'flecks', at, from: { shape: 'point', at: [x, y] }, sprite: 'spark', count: 8 * fx.intensity, life: [0.14, 0.32],
         dir: Math.PI / 2, spread: 2.65, speed: [fan * 0.75, fan * 1.45], gravity: 12, drag: 1.4,
         size: [r * 0.24, r * 0.39], aspect: [1.4, 2.8], sizeOver: fall(0.22), color: ['core', 'accent'], glow: 0.6,
       });

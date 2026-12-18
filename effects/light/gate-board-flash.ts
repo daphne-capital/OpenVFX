@@ -3,7 +3,7 @@ import { gateBoard } from '../../shapes/gate-board.ts';
 
 function makeBoard(steady: boolean): Parameters<typeof defineEffect>[0]['build'] {
   return function build(fx) {
-    const { span, height, lamps, weight, duty, arrow } = fx.p;
+    const { span, height, lamps, weight, duty, arrow } = fx.p as Record<'span' | 'height' | 'lamps' | 'weight' | 'duty' | 'arrow', number>;
     const size = span * Math.sqrt(fx.intensity);
     const flash = (u: number) => steady ? 0.91 : Math.pow(0.5 + 0.5 * Math.cos(2 * Math.PI * (u - 0.23)), duty);
     const common = { dur: 1, size, close: { size: keys([0, 1], [0.18, 1.035], [0.7, 0.08], [0.84, 0]) } };
@@ -24,7 +24,7 @@ function makeBoard(steady: boolean): Parameters<typeof defineEffect>[0]['build']
       ...common, name: 'lamps', color: fx.recoloured('lamps', true) ? 'primary' : 'core', color2: 'accent', glow: 0.16,
       p: { ...plate, layer: 3, power: fx.recoloured('lamps') ? 0 : 1, beam: flash, chase: steady ? 0 : 1 },
     });
-    fx.sound('click');
+    fx.sound('click' as Parameters<typeof fx.sound>[0]);
   };
 }
 

@@ -39,7 +39,7 @@ export default defineEffect({
     const size = radius * Math.sqrt(fx.intensity);
     const close = { size: keys([0, 1], [0.24, 0.93], [0.78, 0], [1, 0]) };
     const common = { size, dur: 4, close };
-    const motion = fx.reduced ? 0.18 : 1;
+    const motion = (fx as typeof fx & { reduced?: boolean }).reduced ? 0.18 : 1;
     const surface = { depth, waves: Math.round(waves), wobble: wobble * motion };
     const sway = flutter * motion;
     fx.shape(cutBasin, {

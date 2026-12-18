@@ -56,6 +56,6 @@ export default defineEffect({
         p: { ...base, mode: 3 },
       });
     }
-    fx.sound('hum', { loop: true, volume: 0.09 });
+    fx.sound('hum' as Parameters<typeof fx.sound>[0], { loop: true, volume: 0.09 });
   },
 });

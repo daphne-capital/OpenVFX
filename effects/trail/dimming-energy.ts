@@ -83,7 +83,7 @@ export default defineEffect({
       size: [0.05, 0.087], aspect: [1.6, 3.2], sizeOver: fall(0.24), alphaOver: fall(0.1),
       color: ['core', 'accent', 'secondary'], glow: 0.85, close: { size: u => Math.max(0, 1 - u * 3) },
     });
-    fx.sound('hum', { loop: true });
+    fx.sound('hum' as Parameters<typeof fx.sound>[0], { loop: true });
   },
   reduced(fx) {
     const { length, width, spread, turns, depth } = fx.p;
@@ -96,6 +96,6 @@ export default defineEffect({
         color: side === 0 ? ['secondary', 'primary', 'core'] : ['secondary', 'accent', 'primary'], glow: 0.55,
       });
     }
-    fx.sound('hum', { loop: true });
+    fx.sound('hum' as Parameters<typeof fx.sound>[0], { loop: true });
   },
 });

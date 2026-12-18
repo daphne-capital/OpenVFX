@@ -48,7 +48,7 @@ export default defineEffect({
       const y = 0.21*x + curl*Math.sin(4*x + 0.4);
       const at = u*burnTime;
       const point: [number, number] = [x*size, (y + width*0.53*Math.sin(i*2.4))*size];
-      const from = { at: point };
+      const from = { shape: 'point' as const, at: point };
       fx.sprites({
         name: 'sparks', at, from, sprite: 'spark', count: sparks*fx.intensity/16, emit: burnTime*0.052,
         dir: 1.88, spread: 1.32, speed: [speed*0.48, speed], drag: 2.6, gravity: 3.6,
