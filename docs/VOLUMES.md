@@ -48,7 +48,9 @@ node tools/volume-bake.mjs rolling-smoke --seed 1 --frames 24 --software --out p
 node tools/volume-bake.mjs plume --software --out public/clouds
 ```
 
-Use a fluid preset from [the sheet baker](FLIPBOOKS.md), not a jet preset. `--frames` accepts 2 to 32 (default 24), `--seed` is an unsigned 32-bit integer, `--software` makes the offline solver use software WebGL2 and `--out` defaults to `.work/volume-bake`. For a registry release run `node tools/volume-bake.mjs --ship` **before generating the registry**. This creates ignored `sheets/volumes/rolling-smoke.json` and `sheets/volumes/plume.json`; the publisher hashes available files under `index.volumes`. Install from a registry that includes them with `node tools/vfx.mjs add --host three --volume plume --volume rolling-smoke --to game` and serve `game/vfx/sheets/volumes/` unchanged.
+Use a fluid preset from [the sheet baker](FLIPBOOKS.md), not a jet preset. `--frames` accepts 2 to 32 (default 24), `--seed` is an unsigned 32-bit integer, `--software` makes the offline solver use software WebGL2 and `--out` defaults to `.work/volume-bake`. The two 24-frame sequences `sheets/volumes/rolling-smoke.json` and `sheets/volumes/plume.json` ship with the source. `node tools/registry.mjs` hashes both under `index.volumes` without running the solver. The publisher copies both to `files/sheets/volumes/`.
+
+Use `node tools/volume-bake.mjs --verify` to rebake both with software WebGL2 and compare the JSON byte for byte without writing. A missing or different file fails verification. To intentionally regenerate the committed files, run `node tools/volume-bake.mjs --ship` and review the changes. Install from a registry that includes them with `node tools/vfx.mjs add --host three --volume plume --volume rolling-smoke --to game` and serve `game/vfx/sheets/volumes/` unchanged.
 
 ```ts
 // Instead of volumes: true, and with sequence: 'plume' on the layer:

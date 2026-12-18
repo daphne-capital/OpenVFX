@@ -559,8 +559,7 @@ export async function buildRegistry({ js = false } = {}) {
     hosts, themes,
     // Optional data, not a source/runtime set. Both languages share the parent registry's files/.
     sheets: Object.keys(shipped).flatMap(name => ['json', 'png', 'six.png'].map(ext => fileInfo(`sheets/${name}.${ext}`))),
-    volumes: ['rolling-smoke', 'plume'].map(name => `sheets/volumes/${name}.json`)
-      .filter(path => existsSync(join(ROOT, path))).map(fileInfo),
+    volumes: ['rolling-smoke', 'plume'].map(name => fileInfo(`sheets/volumes/${name}.json`)),
     fieldPaths: FIELD_PATH_NAMES.flatMap(name => ['json', 'bin'].map(ext => fileInfo(`paths/${name}.${ext}`))),
     // What every effect takes (Styling) and every named part takes (PartStyle), so `vfx info` lists them as they are.
     customise: customiseOptions(),
