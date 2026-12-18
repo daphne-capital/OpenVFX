@@ -9,7 +9,7 @@ import type * as T from 'three';
 import type { Art, DrawItem, Frame, LightItem, MarksItem, RibbonItem, ShapeItem, TextItem } from '../../core/frame.ts';
 import {
   MARK_FLOATS, RIBBON_FLOATS, blendDefine, clipUniforms, marksFragment, marksVertex, pictureSize, pictureUv, quadVertex,
-  ribbonFragment, ribbonVertex, screenToPlane, shapeFragment, shapeKey, textFragment,
+  ribbonFragment, ribbonVertex, screenToPlane, shapeFragment, shapeKey, textFragment, warpFragment,
 } from '../../core/glsl.ts';
 import type { ProgramBlend, ProgramUse, WarmReport } from '../../core/glsl.ts';
 import { createWarmup } from './warm.ts';
@@ -55,6 +55,22 @@ export interface ThreeRendererOptions {
    * mapped once on that path too. Default false: effect colours reach the screen as authored, as in the WebGL2 renderer.
    */
   toneMapped?: boolean;
+  /**
+   * Fade world layers into the scene over `distance` world units. Pass a depth texture rendered with the same
+   * camera into a separate target. Reads near and far from the drawing camera; standard perspective or orthographic
+   * depth only. Screen and ground layers do not fade. Default off; a distance of 0 also turns it off.
+   */
+  softParticles?: { depth: T.DepthTexture; distance: number };
+  /**
+   * The game's colour texture before effects, drawn into a separate target. With it, warps bend that picture;
+   * without it the player draws their fallbacks. With a player of your own also set `sceneImage: true`.
+   */
+  sceneColor?: T.Texture;
+  /**
+   * Multiply the light share of each layer in linear light, before tone mapping. Use more than 1 with a floating
+   * point render target to feed the game's bloom pass. Default 1. Does not change opacity or the point lights.
+   */
+  emissiveGain?: number;
 }
 
 /** The target being drawn to, in device pixels. */
@@ -81,7 +97,7 @@ export interface ThreeRenderer {
    * Build shader programs before anything is drawn with them, so the first play of an effect does not hold a frame
    * up. `programs` is `programsOf(options)` from core/describe.ts. One hidden mesh is made for each program, and three
    * builds them for the scene they are in (its lights and fog are part of a program), off the page's thread where the
-   * browser has KHR_parallel_shader_compile. Warps are skipped: this renderer never draws them.
+   * browser has KHR_parallel_shader_compile. Warps are built only with `sceneColor`.
    *
    * With `on`, the game's own WebGLRenderer and camera, the programs are built at once and the promise resolves when
    * they are. Without it nothing can be built yet, and the promise resolves once the meshes are made, with `built` 0:
@@ -199,6 +215,13 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
   const depthBias = depthTest ? Math.max(0, options.depthBias ?? 1) : 0;
   /** The shaders write their own depth. Off with depthBias 0, which leaves three's own depth untouched. */
   const deep = depthBias > 0;
+  const distance = options.softParticles?.distance ?? 0;
+  const soft = Number.isFinite(distance) && distance > 0 ? options.softParticles : undefined;
+  const gain = Number.isFinite(options.emissiveGain) ? Math.max(0, options.emissiveGain ?? 1) : 1;
+  const sceneColor = options.sceneColor;
+  // Borrow the game's textures. three owns their GL handles and restores them with the game's render targets.
+  const sceneDepth = { value: soft?.depth ?? null };
+  const sceneImage = { value: sceneColor ?? null };
   const groundN = new THREE.Vector3(0, 1, 0);
 
   let fixedSize: RenderSize | null = null;
@@ -219,7 +242,8 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
       transparent: true, blending: THREE.CustomBlending, premultipliedAlpha: true,
       blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
       blendEquationAlpha: THREE.AddEquation, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneMinusSrcAlphaFactor,
-      depthWrite: false, depthTest: test, toneMapped: options.toneMapped === true,
+      // A warp redraws linear scene colour, so it follows the scene's output pass, not the effect palette.
+      depthWrite: false, depthTest: test, toneMapped: !!uniforms.uScene || options.toneMapped === true,
       // Without the shaders' own depth corrections, at least nudge every effect toward the camera as decals are, so a
       // layer lying on the game's floor does not flicker against it.
       polygonOffset: test && !deep, polygonOffsetFactor: -2, polygonOffsetUnits: -4,
@@ -227,14 +251,28 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
       // double-sided mesh as two passes (back faces, then front), which would reorder its triangles.
       side: THREE.DoubleSide, forceSinglePass: true,
     });
+    if (uniforms.uScene) {
+      uniforms.uContactViewport = { value: viewport };
+    } else {
+      if (soft) {
+        m.defines.VFX_SOFT = '';
+        uniforms.uContactViewport = { value: viewport };
+        uniforms.uSceneDepth = sceneDepth;
+        uniforms.uSoft = { value: new THREE.Vector3() };
+      }
+      if (gain !== 1) {
+        m.defines.VFX_EMISSIVE = '';
+        uniforms.uEmissiveGain = { value: gain };
+      }
+    }
     m.userData.isVfx = true;
     return m;
   };
 
   /** Pixel size and screen aspect from the renderer drawing this mesh, unless update() was given a size. */
   const live = (r: T.WebGLRenderer, look: Look, q: V4 | null): void => {
+    if (!fixedSize || soft || sceneColor) r.getCurrentViewport(viewport);
     if (fixedSize) return;
-    r.getCurrentViewport(viewport);
     look.style.value.x = look.pixel * r.getPixelRatio();
     look.style.value.w = viewport.w;
     if (q) q.value.y = viewport.z / Math.max(1, viewport.w);
@@ -320,7 +358,12 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
 
   /** Give a mesh its item's blend (define and factors) and clip area (uniforms and mask). */
   const dress = (m: T.ShaderMaterial, x: Extras, item: DrawItem, camera: T.Camera): void => {
-    blended(m, x, item.blend);
+    const warp = item.kind === 'shape' && item.def.warp;
+    blended(m, x, warp ? undefined : item.blend);
+    if (soft && m.uniforms.uSoft) {
+      const flat = item.kind !== 'ribbon' && (item.lying || (item.kind === 'shape' && item.screen));
+      m.uniforms.uSoft.value.z = flat ? 0 : distance;
+    }
     const clip = item.clip;
     const mask = clip?.mask ? pictureTexture(clip.mask) : null;
     if (clip && viewProjFor !== camera) {
@@ -349,6 +392,12 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
     m.raycast = () => {};
     m.onBeforeRender = (r, _scene, camera, _geometry, drawnWith) => {
       live(r, look, q);
+      if (soft && mat.uniforms.uSoft) {
+        const lens = camera as T.PerspectiveCamera | T.OrthographicCamera;
+        const distances: T.Vector3 = mat.uniforms.uSoft.value;
+        distances.x = lens.near;
+        distances.y = lens.far;
+      }
       // A pass that swaps every material for its own (scene.overrideMaterial) draws with none of these programs.
       if (drawnWith === mat) seen(r, camera, mat);
     };
@@ -488,7 +537,7 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
 
   // ---------------------------------------------------------------- shapes and text: one quad each
 
-  const quadSlot = (fragmentShader: string, screen: boolean, text: boolean): QuadSlot => {
+  const quadSlot = (fragmentShader: string, screen: boolean, text: boolean, warp = false): QuadSlot => {
     const v4 = (): V4 => ({ value: new THREE.Vector4() });
     const slot: Omit<QuadSlot, 'mesh'> = {
       screen,
@@ -505,6 +554,7 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
           uC0: slot.c[0] as V4, uC1: slot.c[1] as V4, uC2: slot.c[2] as V4,
         };
     Object.assign(uniforms, clipSet(slot.x));
+    if (warp) uniforms.uScene = sceneImage;
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute('position', placeholder());
     const mat = material(src.quadVs, fragmentShader, uniforms, depthTest && !screen);
@@ -517,15 +567,14 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
     const key = `${shapeKey(def)}|${screen ? 'screen' : 'world'}`;
     let pool = shapes.get(key);
     if (!pool) {
-      const fs = shapeFragment('three', def, deep);
-      pool = new Pool(() => quadSlot(fs, screen, false));
+      const fs = def.warp ? warpFragment(def, 'three') : shapeFragment('three', def, deep);
+      pool = new Pool(() => quadSlot(fs, screen, false, def.warp));
       shapes.set(key, pool);
     }
     return pool;
   };
   const drawShape = (frame: Frame, item: ShapeItem, camera: T.Camera): T.Object3D | null => {
-    // Warps need the scene image, which this renderer does not take; the core draws their fallback instead.
-    if (item.def.warp) return null;
+    if (item.def.warp && !sceneColor) return null;
     const s = shapePool(item.def, item.screen).next();
     stand(s.floor, s.pull, item);
     paint(s.look, frame, item.art);
@@ -684,9 +733,9 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
     programs.seen(r, camera);
   };
 
-  /** The mesh a program is warmed with: one of its pool, in its blend. Null for a warp. */
+  /** The mesh a program is warmed with: one of its pool, in its blend. Null for a warp without a picture. */
   const warmSlot = (use: ProgramUse): { slot: Slot<T.BufferGeometry> | QuadSlot; pool: Pool<Slot<T.BufferGeometry> | QuadSlot>; index: number } | null => {
-    if (use.kind === 'shape' && (!use.shape || use.shape.warp)) return null;
+    if (use.kind === 'shape' && (!use.shape || (use.shape.warp && !sceneColor))) return null;
     const pool: Pool<Slot<T.BufferGeometry> | QuadSlot> = use.kind === 'marks' ? marks : use.kind === 'ribbon' ? ribbons
       : use.kind === 'text' ? textPool : shapePool(use.shape as ShapeItem['def'], use.screen === true);
     // One mesh for each blend of a pool. A material keeps every program it has drawn with, so each of these keeps
@@ -708,6 +757,7 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
     },
     add(key, use) {
       if (plan.has(key)) return true;
+      if (use.shape?.warp) use = { kind: 'shape', shape: use.shape, screen: true };
       const made = warmSlot(use);
       if (!made) return false;
       plan.set(key, { key, use, ...made });
@@ -825,6 +875,8 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
         p.list.length = 0;
         p.used = 0;
       }
+      sceneDepth.value = null;
+      sceneImage.value = null;
       programs.dispose(materials);
       shapes.clear();
       for (const t of texts.values()) t.texture.dispose();

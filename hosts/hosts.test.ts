@@ -18,6 +18,7 @@ import type { ProgramUse } from '../core/glsl.ts';
 import type { EffectDef, Fx, Handle, SoundEvent, Timing } from '../core/types.ts';
 import { createGl2Renderer } from '../render/gl2/renderer.ts';
 import { ring } from '../shapes/basic.ts';
+import { ripple } from '../shapes/warp.ts';
 import { neon } from '../themes/neon.ts';
 import { mountCanvas } from './canvas.ts';
 import { createCanvas2dBridge } from './canvas2d.ts';
@@ -317,6 +318,88 @@ describe('shader warm-up (docs/WARM-UP.md)', () => {
     return drawnNow;
   };
   const stage = () => ({ scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera() });
+
+  test('three: emissive gain configures the warmed materials without adding programs', async () => {
+    for (const emissiveGain of [undefined, 1, 0, 6]) {
+      const { webgl } = fakeWebgl();
+      const host = mountThree(THREE, { ...game, ...stage(), webgl, emissiveGain });
+      const report = await host.warmed;
+      assert.equal(report.asked, asked);
+      assert.equal(report.built, asked);
+      const active = emissiveGain !== undefined && emissiveGain !== 1;
+      for (const mesh of meshes(host)) {
+        const m = mesh.material as THREE.ShaderMaterial;
+        assert.equal('VFX_EMISSIVE' in m.defines, active);
+        assert.equal(m.uniforms.uEmissiveGain?.value, active ? emissiveGain : undefined);
+      }
+      host.dispose();
+    }
+  });
+
+  test('three: soft particles use the drawing camera and viewport, not the bias or the ground', async () => {
+    const effect = probe('aura.contact', (fx) => {
+      dot(fx);
+      fx.shape(ring, { name: 'floor', size: 1, color: 'primary', space: 'ground' });
+    });
+    const { webgl } = fakeWebgl();
+    const { scene, camera } = stage();
+    camera.position.z = 5;
+    const depth = new THREE.DepthTexture(640, 360);
+    let freed = false;
+    depth.addEventListener('dispose', () => { freed = true; });
+    const host = mountThree(THREE, { scene, camera, webgl, theme: neon, effects: [effect],
+      size: () => ({ width: 640, height: 360 }), softParticles: { depth, distance: 0.4 } });
+    assert.equal((await host.warmed).built, 2);
+    host.vfx.play(effect);
+    host.seek(0.1);
+    const lens = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.2, 80);
+    assert.equal(render(host, webgl, scene, lens), 2);
+    const materials = meshes(host).map((m) => m.material as THREE.ShaderMaterial);
+    for (const mesh of meshes(host)) {
+      const m = mesh.material as THREE.ShaderMaterial;
+      assert.equal(m.uniforms.uSceneDepth?.value, depth);
+      assert.deepEqual(m.uniforms.uContactViewport?.value.toArray(), [0, 0, 640, 360]);
+      const fade = mesh.geometry instanceof THREE.InstancedBufferGeometry ? 0.4 : 0;
+      assert.deepEqual(m.uniforms.uSoft?.value.toArray(), [0.2, 80, fade]);
+    }
+    host.dispose();
+    assert.equal(freed, false);
+    for (const m of materials) assert.equal(m.uniforms.uSceneDepth?.value, null);
+    depth.dispose();
+  });
+
+  test('three: warm and play just the warp or just its fallback, never both', async () => {
+    const wave = probe('screen.wave', (fx) => fx.post(ripple, {
+      name: 'bend', anchored: true, fallback: { shape: ring, spec: { size: 1, color: 'primary' } },
+    }));
+    const texture = new THREE.Texture();
+    let freed = false;
+    texture.addEventListener('dispose', () => { freed = true; });
+    for (const sceneColor of [undefined, texture]) {
+      const { webgl } = fakeWebgl();
+      const { scene, camera } = stage();
+      camera.position.z = 5;
+      const host = mountThree(THREE, { scene, camera, webgl, effects: [wave], theme: neon, sceneColor, emissiveGain: 3 });
+      const report = await host.warmed;
+      assert.equal(report.asked, 1);
+      assert.equal(report.built, 1);
+      assert.equal(host.vfx.options.sceneImage, !!sceneColor);
+      host.vfx.play(wave);
+      host.seek(0.2);
+      assert.equal(host.renderer.drawn, 1);
+      assert.equal(render(host, webgl, scene, camera), 1);
+      assert.equal(host.renderer.unprimed, 0);
+      assert.equal(meshes(host).length, 1);
+      const m = meshes(host)[0]?.material as THREE.ShaderMaterial;
+      assert.equal(m.uniforms.uScene?.value, sceneColor);
+      assert.equal(m.depthTest, !sceneColor);
+      assert.equal('VFX_EMISSIVE' in m.defines, !sceneColor);
+      host.dispose();
+      assert.equal(freed, false);
+      if (sceneColor) assert.equal(m.uniforms.uScene?.value, null);
+    }
+    texture.dispose();
+  });
 
   test('the probe needs the three programs it was written to need', () => {
     assert.equal(asked, 3);

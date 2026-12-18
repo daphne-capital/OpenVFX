@@ -51,8 +51,8 @@ import { createThreeRenderer } from '../render/three/renderer.ts';
 import type { RenderSize, ThreeLib, ThreeRenderer, ThreeRendererOptions, WarmReport } from '../render/three/renderer.ts';
 
 /**
- * VfxOptions without yDown (three is y up) and sceneImage (this renderer has no warps, so their fallbacks are drawn),
- * plus the renderer's options: renderOrder, depthTest, depthBias, maxLights, lightScale, toneMapped (render/three/renderer.ts).
+ * VfxOptions plus the renderer's options (render/three/renderer.ts). World y is up; `sceneColor` selects
+ * warps instead of their fallbacks for both the player and the shader warm-up.
  */
 export interface ThreeHostOptions extends Omit<VfxOptions, 'yDown' | 'sceneImage'>, Omit<ThreeRendererOptions, 'lights'> {
   /** Where the effects group is added: usually the scene itself. */
@@ -151,16 +151,21 @@ export function viewFromCamera(camera: T.Camera, out?: ViewBuffer, ground: 'floo
 
 export function mountThree(THREE: ThreeLib, options: ThreeHostOptions): ThreeHost {
   const {
-    scene, camera, size, ground, renderOrder, depthTest, depthBias, maxLights, lightScale, toneMapped, webgl, warmTarget, warm, ...vfxOptions
+    scene, camera, size, ground, renderOrder, depthTest, depthBias, maxLights, lightScale, toneMapped,
+    softParticles, sceneColor, emissiveGain, webgl, warmTarget, warm, ...vfxOptions
   } = options;
-  const renderer = createThreeRenderer(THREE, { renderOrder, depthTest, depthBias, maxLights, lightScale, toneMapped, lights: options.lights === true });
+  const renderer = createThreeRenderer(THREE, {
+    renderOrder, depthTest, depthBias, maxLights, lightScale, toneMapped, lights: options.lights === true,
+    softParticles, sceneColor, emissiveGain,
+  });
+  const game = { ...vfxOptions, sceneImage: !!sceneColor };
   // Effects added later (vfx.add) are warmed as they are added, with the renderer handed over at mount if any.
-  const vfx = warmAdded(createVfx({ unit: 1, ...vfxOptions, yDown: false, sceneImage: false }),
-    (added) => renderer.warm(warmList({ ...vfxOptions, effects: added, sceneImage: false }, warm), webgl ? { webgl, camera, target: warmTarget } : undefined));
+  const vfx = warmAdded(createVfx({ unit: 1, ...game, yDown: false }),
+    (added) => renderer.warm(warmList({ ...game, effects: added }, warm), webgl ? { webgl, camera, target: warmTarget } : undefined));
   const squash = vfx.options.groundSquash ?? 1;
   scene.add(renderer.object);
   const view: ViewBuffer = { right: [1, 0, 0], up: [0, 1, 0], normal: [0, 0, 1], groundX: [1, 0, 0], groundY: [0, 0, -1], groundN: [0, 1, 0] };
-  const programs = (how: boolean | WarmOptions | undefined): ReturnType<typeof warmList> => warmList({ ...vfxOptions, sceneImage: false }, how);
+  const programs = (how: boolean | WarmOptions | undefined): ReturnType<typeof warmList> => warmList(game, how);
   const warmed = renderer.warm(programs(warm), webgl ? { webgl, camera, target: warmTarget } : undefined);
   const host: ThreeHost = {
     vfx, renderer, camera, warmed,

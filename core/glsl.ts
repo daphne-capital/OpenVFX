@@ -23,6 +23,29 @@ const PULL_VS = `uniform vec2 uPull; // x: own-size pull (0 for layers lying on 
 out vec3 vfxWorld; out vec2 vfxZW; flat out vec3 vfxOwn;
 #define VFX_PULL(world, size) vfxWorld = world; vfxZW = gl_Position.zw; vfxOwn = vec3(uPull.x * (size), projectionMatrix[2][2], projectionMatrix[2][3]);
 `;
+const THREE_CONTACT = `
+#ifdef VFX_SOFT
+uniform highp sampler2D uSceneDepth;
+uniform vec3 uSoft; // camera near, far, fade distance in world units (0 for screen and ground layers)
+uniform vec4 uContactViewport;
+float vfxDistance(float z) {
+  if (isOrthographic) return mix(uSoft.x, uSoft.y, z);
+  return uSoft.x * uSoft.y / mix(uSoft.y, uSoft.x, z);
+}
+float vfxContact() {
+  if (uSoft.z <= 0.0) return 1.0;
+  vec2 uv = (gl_FragCoord.xy - uContactViewport.xy) / uContactViewport.zw;
+  float z = texture(uSceneDepth, uv).x;
+  // The visibility bias is not a displacement: fade at the particle's actual plane.
+  if (z >= 1.0) return 1.0;
+  return smoothstep(0.0, uSoft.z, vfxDistance(z) - vfxDistance(gl_FragCoord.z));
+}
+#endif
+#ifdef VFX_EMISSIVE
+uniform float uEmissiveGain;
+#endif
+`;
+
 const PULL_FS = `uniform vec4 uFloor; // xyz: the ground's normal, w: height of the effect's floor along it
 uniform vec2 uPull;
 in vec3 vfxWorld; in vec2 vfxZW; flat in vec3 vfxOwn;
@@ -64,7 +87,7 @@ const header = (target: Target, stage: 'vs' | 'fs', depth = false): string => {
   // Its tonemapping and colorspace chunks write gl_FragColor, so alias that to the output, as three does itself.
   return stage === 'vs'
     ? `#define VFX_VIEWPROJ (projectionMatrix * viewMatrix)\n#define VFX_ASPECT abs(projectionMatrix[1][1] / projectionMatrix[0][0])\n${depth ? PULL_VS : '#define VFX_PULL(world, size)\n'}`
-    : `layout(location = 0) out highp vec4 pc_fragColor;\n#define gl_FragColor pc_fragColor\n${depth ? PULL_FS : '#define VFX_DEPTH\n'}`;
+    : `layout(location = 0) out highp vec4 pc_fragColor;\n#define gl_FragColor pc_fragColor\n${depth ? PULL_FS : '#define VFX_DEPTH\n'}${THREE_CONTACT}`;
 };
 
 // How an item is laid over the picture, each written for the blend factors its renderer sets:
@@ -106,6 +129,12 @@ const emit = (target: Target, hot = '1.0'): string =>
     // Effect colours are display sRGB. Decode with three's exact sRGB curve so that its colorspace chunk (the exact
     // inverse when drawing to an sRGB canvas) gives back the authored value; then premultiply as gl2 does.
     : `pc_fragColor = sRGBTransferEOTF(vec4(max(rgb, 0.0), 1.0));
+  #ifdef VFX_SOFT
+    a *= vfxContact();
+  #endif
+  #if defined(VFX_EMISSIVE) && !defined(VFX_MULTIPLY) && !defined(VFX_SCREEN)
+    pc_fragColor.rgb *= mix(1.0, uEmissiveGain, add);
+  #endif
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
   ${BLEND('pc_fragColor', 'pc_fragColor.rgb', hot)}`;
@@ -431,20 +460,22 @@ void main() {
 }
 
 /**
- * Warp: redraws the scene image shifted by warp(uv). gl2 only; other hosts use the declared fallback.
+ * Warp: redraws the scene image shifted by warp(uv). Hosts without that image use the declared fallback.
  * warp() returns how far to look, as a share of the screen's height on both axes, so a round warp stays round.
  */
-export function warpFragment(def: ShapeDef): string {
-  return `${header('gl2', 'fs')}
+export function warpFragment(def: ShapeDef, target: Target = 'gl2'): string {
+  return `${header(target, 'fs')}
 ${COMMON_FS}${SHAPE_HEAD}
-uniform sampler2D uScene; uniform vec2 uViewport;
+uniform sampler2D uScene; ${target === 'three' ? 'uniform vec4 uContactViewport;' : 'uniform vec2 uViewport;'}
 ${paramDefines(def)}
 ${def.glsl}
 void main() {
   // A clipped warp fades back to the unbent picture at the clip's edge: drawn over it with this as alpha.
   float keep = vfxClip();
   // Pixel themes bend whole blocks, so the warped picture keeps the theme's grid.
-  vec2 fc = uStyle.x > 1.0 ? (floor(gl_FragCoord.xy / uStyle.x) + 0.5) * uStyle.x : gl_FragCoord.xy;
+  ${target === 'three' ? `vec2 uViewport = uContactViewport.zw;
+  vec2 fc = gl_FragCoord.xy - uContactViewport.xy;
+  if (uStyle.x > 1.0) fc = (floor(fc / uStyle.x) + 0.5) * uStyle.x;` : 'vec2 fc = uStyle.x > 1.0 ? (floor(gl_FragCoord.xy / uStyle.x) + 0.5) * uStyle.x : gl_FragCoord.xy;'}
   vec2 st = fc / uViewport;
   vec2 off = warp(st * 2.0 - 1.0) * uT.w;
   float far = length(off);
@@ -452,7 +483,11 @@ void main() {
   // Pixel themes: a bend of under half an art pixel would move only a few blocks here and there, as broken dashes.
   if (uStyle.x > 1.0 && far * uViewport.y < 0.5 * uStyle.x) discard;
   if (far > 0.25) off *= 0.25 / far;
-  vfxFrag = vec4(texture(uScene, clamp(st + off * vec2(uViewport.y / uViewport.x, 1.0), 0.0, 1.0)).rgb * keep, keep);
+  ${target === 'three' ? `// Render-target samples are already linear, including any HDR light.
+  pc_fragColor = texture(uScene, clamp(st + off * vec2(uViewport.y / uViewport.x, 1.0), 0.0, 1.0));
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+  pc_fragColor = vec4(pc_fragColor.rgb * keep, keep);` : 'vfxFrag = vec4(texture(uScene, clamp(st + off * vec2(uViewport.y / uViewport.x, 1.0), 0.0, 1.0)).rgb * keep, keep);'}
 }`;
 }
 
