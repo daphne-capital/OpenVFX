@@ -710,6 +710,10 @@ export function behave(def) {
     const summary = describeEffect(def, theme('neon'));
     numbers.kinds = summary.kinds;
     numbers.layers = summary.layers.length;
+    if (summary.kinds.includes('volume')) {
+      numbers.volumeLayers = summary.layers.filter(l => l.kind === 'volume').length;
+      add('volume-cost', false, 'The gate measures volume fallbacks. Profile ray marching with the game camera and depth buffer.', 'warn');
+    }
     numbers.flashLayers = summary.flashes;
     numbers.moves = summary.moves;
     add('has-sound', numbers.sounds.length > 0, numbers.sounds.length > 0 ? numbers.sounds.map((e) => `${e.name}@${e.t.toFixed(2)}s`).join(', ') : 'no sound is timed to this effect: every effect ships with at least one');

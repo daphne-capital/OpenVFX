@@ -1057,7 +1057,8 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
         (meshes ??= meshBuffers(gl)).draw(frame, item, loc(p, 'uMesh[0]'));
         p.drawn = true;
         calls += 1;
-      } else if (item.kind === 'shape') drawShape(item, frame, o);
+      } else if (item.kind === 'volume') drawShape(item.fallback, frame, o);
+      else if (item.kind === 'shape') drawShape(item, frame, o);
       else drawText(item, frame, o);
     }
     if (blendNow !== 0) {

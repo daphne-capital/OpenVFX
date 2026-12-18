@@ -105,6 +105,7 @@ const limit = (n?: number): number => typeof n === 'number' && Number.isFinite(n
 
 export class Budget {
   readonly effects: number;
+  readonly volumes?: number;
   readonly particles: number;
   private readonly brightness: number;
   readonly sheetLights: number;
@@ -120,6 +121,8 @@ export class Budget {
 
   constructor(options: NonNullable<VfxOptions['budget']>) {
     this.effects = Math.floor(limit(options.effects));
+    const volumes = limit(options.volumes);
+    if (volumes !== Infinity) this.volumes = Math.floor(volumes);
     this.particles = Math.floor(limit(options.particles));
     this.brightness = limit(options.brightness);
     this.sheetLights = Math.min(4, Math.floor(limit(options.sheetLights)));
@@ -281,6 +284,7 @@ export class Budget {
         const flat = item.fallback && item.fallback.add > 0 ? item.fallback.t[3] * item.fallback.add : 0;
         total += Math.max(solid, flat);
       }
+      if (item.kind === 'volume' && item.fallback.add > 0) total += item.fallback.t[3] * item.fallback.add;
       if (item.kind === 'shape' && item.add > 0) total += item.t[3] * item.add;
     }
     for (let i = 0; i < frame.markCount * MARK_FLOATS; i += MARK_FLOATS) {
@@ -314,6 +318,7 @@ export class Budget {
       item.add = factor > 0 ? item.add * gain / factor : 0;
     };
     for (const item of items) {
+      if (item.kind === 'volume') dim(item.fallback);
       if (item.kind === 'shape') dim(item);
       else if (item.kind === 'mesh') {
         dim(item);

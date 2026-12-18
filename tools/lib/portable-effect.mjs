@@ -17,6 +17,7 @@ export const portableSchema = JSON.parse(readFileSync(join(ROOT, 'schema', 'port
 const round = n => Math.round(n * 10000) / 10000;
 const reasons = {
   shape: 'GLSL shape', post: 'Screen shader', mesh: '3D geometry and material',
+  volume: 'Volume: fallback shape only',
   field: 'Instanced field shader', sim: 'Stateful simulation',
 };
 

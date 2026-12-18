@@ -86,7 +86,7 @@ function playThrough(def: EffectDef, reduced: boolean, said: EffectSummary): Pla
 }
 
 /** What a declared layer kind puts in the frame. Sims draw marks; trails draw ribbons. */
-const drawnAs: Record<string, string> = { sprites: 'marks', sim: 'marks', ribbon: 'ribbon', trail: 'ribbon', shape: 'shape', post: 'post', text: 'text', light: 'light' };
+const drawnAs: Record<string, string> = { sprites: 'marks', sim: 'marks', ribbon: 'ribbon', trail: 'ribbon', volume: 'shape', shape: 'shape', post: 'post', text: 'text', light: 'light' };
 
 describe('describeEffect agrees with what plays', () => {
   for (const def of EFFECTS) {

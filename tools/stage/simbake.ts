@@ -147,7 +147,8 @@ void main(){
   result=alpha<.5/255. ? vec4(0.) : vec4(alpha,accum.yz/max(.0001,accum.x),alpha);
 }`;
 
-function simulate({ solver: s, cell }: Plan, lighting?: Lobes[]) {
+// Optional consumer of the unprojected dye atlas. Ordinary sheet bakes keep the same lighting and ray passes.
+export function simulate({ solver: s, cell }: Plan, capture?: (gl: WebGL2RenderingContext, dye: WebGLTexture, tick: number) => Uint8Array, lighting?: Lobes[]) {
   const gl = document.createElement('canvas').getContext('webgl2', { antialias: false });
   if (!gl?.getExtension('EXT_color_buffer_float')) throw new Error('WebGL2 floating-point targets unavailable; try --software');
   gl.disable(gl.DITHER);
@@ -218,6 +219,7 @@ function simulate({ solver: s, cell }: Plan, lighting?: Lobes[]) {
     for (let i = 0; i < s.pressureIterations; i++) relax(pressures[1 - i % 2]!, [pressures[i % 2]!, curlDiv]);
     subtract(velocity, [confined, pressures[s.pressureIterations % 2]!]);
     if (tick < s.warmup) continue;
+    if (capture) { samples.push(capture(gl, matter, tick)); continue; }
     light(lit, [matter]);
     if (volume) {
       gl.readPixels(0, 0, width, height, gl.RGBA, gl.FLOAT, volume);
@@ -267,7 +269,7 @@ export function run(plan: Plan | JetPlan, sixWay = false) {
   preset = plan.preset;
   const lighting: Lobes[] | undefined = sixWay ? [] : undefined;
   const steps = isJet(plan) ? plan.frames : plan.solver.steps, overlap = plan.solver.overlap;
-  frames = isJet(plan) ? jets(plan, lighting) : resample(simulate(plan, lighting), steps, overlap, plan.frames);
+  frames = isJet(plan) ? jets(plan, lighting) : resample(simulate(plan, undefined, lighting), steps, overlap, plan.frames);
   panels = lighting ? [0, 1].map(side => {
     const samples = lighting.map(pair => pair[side]!);
     return isJet(plan) ? samples : resample(samples, steps, overlap, plan.frames, true);

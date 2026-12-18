@@ -127,7 +127,7 @@ export async function publish(out, { js = false } = {}) {
     count += 1;
   }
   // Optional non-code pairs stay outside the JS mirror and prebuilt bundles.
-  for (const { path } of built.index.sheets) {
+  for (const { path } of [...built.index.sheets, ...built.index.volumes]) {
     writeAtomic(join(target, 'files', path), readFileSync(join(ROOT, path)));
     count += 1;
   }

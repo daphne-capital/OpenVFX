@@ -239,6 +239,7 @@ Call these inside `build(fx)`. Later layers draw on top.
 | `fx.ribbon({...})` | A band along `path(s, u)` whose `head` and `tail` sweep over time: slashes, arcs, beams. |
 | `fx.trail({...})` | A ribbon that follows the effect as it moves. |
 | `fx.shape(def, {...})` | A quad with a small fragment shader from `shapes/`: rings, discs, bursts, or your own. |
+| `fx.volume({...})` | [Procedural or baked matter](VOLUMES.md) with a required ordinary shape fallback. |
 | `fx.mesh({...})` | A batch of solid triangles with a moving material. See [Ground meshes](#ground-meshes). |
 | `fx.text({...})` | A number or word: damage, score, combo. Declare `needs: ['text']`. |
 | `fx.post(def, {...})` | A whole-screen shape: flashes, tints, transitions. A flash must set `flash: true`. |
@@ -463,7 +464,7 @@ while it runs (`handle.style`) and chain plays (`fx.sequence`, `fx.compose`). `r
 under "Customise any effect". Your file must not defeat them, and must add what only it can give: named parts,
 parameters and variants.
 
-**Name every drawn layer.** Every `sprites`, `ribbon`, `trail`, `mesh`, `shape`, `post`, `text`, `light` and `sim` layer
+**Name every drawn layer.** Every `sprites`, `ribbon`, `trail`, `mesh`, `volume`, `shape`, `post`, `text`, `light` and `sim` layer
 has a `name`. By that name a game recolours, retones, resizes, fades, dims or thins out a part, starts it later,
 plays it faster, moves, turns or stretches it, lays it over the scene with another blend, draws its particles as
 another mark or its own picture, or switches it off (`Styling.parts`).

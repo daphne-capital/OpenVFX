@@ -13,7 +13,7 @@ import { Frame, Place } from './frame.ts';
 import type { Art, ClipArea } from './frame.ts';
 import type { FlashClock, Layer, Run, Timed } from './layers.ts';
 import { Builder } from './layers.ts';
-import { profileFallback, profileOptions, warnProfile } from './profile.ts';
+import { profileFallback, profileOptions, volumeLimit, warnProfile } from './profile.ts';
 import { checkParams, clipArea, dot, finite, floorIn, isElement, keepsSims, needsBuild, notElement, resolveLook, resolveParams, resolveStyle, restyled, sharedChain, view2d } from './resolve.ts';
 import { hash } from './rng.ts';
 import { playOnSurface, reactionFor } from './surface.ts';
@@ -884,6 +884,10 @@ class System {
     if (view) this.view = view;
     const f = this.frameData;
     f.begin();
+    if (options?.volumes) {
+      const cap = volumeLimit(this.options.profile, this.budget?.volumes);
+      f.volumeSlots = Math.floor(cap * (this.budget?.level ?? 1));
+    }
     const gn = this.view.groundN;
     f.ground[0] = gn[0]; f.ground[1] = gn[1]; f.ground[2] = gn[2];
     const theme = this.options.theme;
@@ -916,6 +920,7 @@ class System {
       const marks = f.markCount;
       const verts = f.vertCount;
       const items = f.items.length;
+      const volumeSlots = f.volumeSlots;
       const lights = f.lights.length;
       const last = f.items[items - 1];
       const lastCount = last && (last.kind === 'marks' || last.kind === 'ribbon') ? last.count : 0;
@@ -935,6 +940,7 @@ class System {
         // One broken effect must not blank the others: take back what it drew in this frame, end it, warn once.
         f.blend = null; f.tex = null;
         f.markCount = marks; f.vertCount = verts; f.items.length = items; f.lights.length = lights;
+        if (volumeSlots !== undefined) f.volumeSlots = volumeSlots;
         if (last && (last.kind === 'marks' || last.kind === 'ribbon')) last.count = lastCount;
         this.broke(inst, error);
       }
@@ -967,6 +973,8 @@ class System {
 }
 
 export interface FrameOptions {
+  /** Request optional ray-march packets instead of plain shapes. */
+  volumes?: boolean;
   /** Brightness of the scene behind an automatic play, in host coordinates. */
   probe?: BackdropProbe;
 }
