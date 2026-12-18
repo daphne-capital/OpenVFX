@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/bark-darkening.ts": "12075d72ce0cb408206564c82d9dbba8226f7a3fd5cfdb797d43929ff363c965",
+    "effects/nature/bark-darkening.ts": "12e3de5e4e32e1632354b3cae3a293325f24df40a85ece80d59fc49a41a1254d",
     "shapes/bark-darkening.ts": "7f7a98e390007c1a7e7a7ba649da515730228d36cc477cd0aca05fccdd3fc12e"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 6,
@@ -38,6 +38,7 @@
       "blight",
       "charred",
       "overlay",
+      "scratchGrey",
       "beamShine"
     ],
     "variantReach": {
@@ -45,6 +46,7 @@
       "blight": 1.713,
       "charred": 1.713,
       "overlay": 1.713,
+      "scratchGrey": 1.713,
       "beamShine": 2.022
     },
     "closest": {

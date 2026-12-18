@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.spill",
   "src": {
-    "effects/liquid/spill.ts": "0579654d82cbec281bd3a1ca3cb9153b903967478574901ce8303158aa367845"
+    "effects/liquid/spill.ts": "101a7b1cbb183c908faa0dc073ded2e947c0d63bdb039dad31c0ced1d40972ec"
   },
   "kind": "liquid",
   "kind2": null,
@@ -139,6 +139,17 @@
         "c": [
           "shallow seawater drying away",
           "pale edge around teal water"
+        ]
+      },
+      "darkSeep": {
+        "e": [
+          "dark liquid pooling on stone",
+          "black puddle spreading",
+          "dark liquid seeping"
+        ],
+        "c": [
+          "wet stone floor",
+          "slow inky pool"
         ]
       }
     },

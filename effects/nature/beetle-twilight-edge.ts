@@ -395,6 +395,13 @@ export default defineEffect({
       speed: 0.82,
       params: { shellSize: 1.4, shellWidth: 0.66, rimSpan: 0.82, thickness: 0.15, traceSpeed: 0.65, glints: 20, motes: 18 },
     },
+    capEdgeShimmer: {
+      about: 'A warm gold shimmer travels along the curved brim of a cap placed beneath it.',
+      objects: false,
+      colors: ['#d98226', '#693622', '#ffcf73', '#fffbea'],
+      stretch: [1.28, 0.62],
+      params: { shellSize: 1.36, shellWidth: 0.68, thickness: 0.16, rimSpan: 0.48, lightAngle: -1.1, traceSpeed: 0.92, glints: 0, motes: 0 },
+    },
     quietSilhouette: {
       about: 'A hushed dusk silhouette with a slim violet-rose rim catch and no floating glints or motes.',
       colors: ['#c46bff', '#2a1d3d', '#ffb3d9', '#fff0f7'],

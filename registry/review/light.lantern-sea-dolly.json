@@ -1,0 +1,15 @@
+{
+  "id": "light.lantern-sea-dolly",
+  "author": "astra-build-3205",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/lantern-sea-dolly.ts": "3b7e6f75ac86c904d0cb33beef833ea5d376bae414621c1252d2310d820e7584",
+    "shapes/lantern-flotilla.ts": "636d75f4f95b00e53272bae9bb9c313dfecb42e7a2e8a771c03972aeaf2b67b2"
+  },
+  "sheet": "40c2753736539e09d08b2fbda58e03de6a95ebc1b4156fb8e5731a71b1ea8147",
+  "at": "2026-12-18T03:10:46.654Z",
+  "history": []
+}

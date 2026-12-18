@@ -105,6 +105,12 @@ export default defineEffect({
     linger: { default: 0.43, min: 0.24, max: 0.54, about: 'Seconds the wake hangs in the air.' },
   },
   variants: {
+    reddeningStarTrail: {
+      about: 'A trail of four-point stars sweeps across a shallow arc as its golden wake turns red.',
+      colors: ['#ffbd31', '#ed0016', '#fb0018', '#ffed99'],
+      parts: { bird: { off: true } },
+      params: { depth: 1.22, span: 3.45, scatter: 0.44, count: 21, starSize: 0.54, width: 0.18, linger: 0.39 },
+    },
     skimmer: { about: 'A swift skims just above the water with a blue wake.', colors: ['#29b9ff', '#303896', '#5594ed'], speed: 1.32, params: { depth: 0.73, birdSize: 1.07, width: 0.14 } },
     sunbird: { about: 'A golden bird climbs steeply through large sparks for a reward.', colors: ['#ff9f28', '#b42c67', '#ffe356'], params: { starSize: 0.39, count: 15, depth: 3.5, birdSize: 1.1 } },
     fairy: { about: 'A slow violet glide scatters a wide cloud of fairy dust.', speed: 0.79, colors: ['#ad74ff', '#653fbc', '#f9aeed'], parts: { wake: { off: true } }, params: { count: 23, scatter: 0.8, beats: 1.4 } },

@@ -1,0 +1,14 @@
+{
+  "id": "light.distant-streak-bursts",
+  "author": "astra-build-3200",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/distant-streak-bursts.ts": "d457342c7d2f27eec7f5aff80d7552b1a7c85cc6421935a252f9d4058a6ae892"
+  },
+  "sheet": "268d32777c4e750e5f9f379dc3ead0000d0a675fbaaf01e22b7909a4d42fd7c0",
+  "at": "2026-12-18T03:06:38.697Z",
+  "history": []
+}

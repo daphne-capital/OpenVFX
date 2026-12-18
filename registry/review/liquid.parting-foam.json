@@ -1,0 +1,15 @@
+{
+  "id": "liquid.parting-foam",
+  "author": "astra-build-3214",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/liquid/parting-foam.ts": "3874742046fcb6730a668c9efee685e4af77380183f8ca558b46aa0eb6728d17",
+    "shapes/parting-foam.ts": "df98abe982a2c4d77828af2217a0ab18ad47672b9e76f4512f45a4877bade929"
+  },
+  "sheet": "16ecc1a2c591c7fd43a6ec43f345916bcae905625d7f71bbfabdd1c875507d7e",
+  "at": "2026-12-18T03:12:23.250Z",
+  "history": []
+}

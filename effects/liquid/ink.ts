@@ -91,6 +91,12 @@ export default defineEffect({
       colors: ['#91e7fa', '#299bc7', '#1978ac', '#efffff'], glow: 0,
       params: { dropSize: 0.5, spread: 3.2, bloomSpeed: 0.69, rings: 4, wobble: 0.07, feather: 0, threads: 0, splash: 4, water: 0, halo: 0 },
     },
+    latchRing: {
+      about: 'A single dark ring spreads from the latch and thins as it fades.',
+      colors: ['#383344', '#0a0811', '#857b93', '#b7adbf'], glow: 0, scale: 0.85,
+      params: { dropSize: 0.7, spread: 3.1, bloomSpeed: 0.68, rings: 1, wobble: 0, feather: 0, threads: 0, splash: 0, water: 0, halo: 0 },
+      parts: { drop: { off: true }, ring: { off: false } },
+    },
   },
   build(fx) {
     const P = fx.p;

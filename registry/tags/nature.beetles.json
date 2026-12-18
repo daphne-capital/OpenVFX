@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.beetles",
   "src": {
-    "effects/nature/beetles.ts": "8a3bd9b2f9cbfc40c746d960cb1b124cd3ea72fa44a9fb65dd5d48a7ef7f3087"
+    "effects/nature/beetles.ts": "bdb62e0504d1415f76b63366132dcfbab84db0a9e35e8029803bb2d53f3e3c00"
   },
   "kind": "peel",
   "kind2": null,
@@ -121,6 +121,17 @@
           "calm green shell",
           "slow bug wings",
           "soft insect reveal"
+        ]
+      },
+      "twilightRim": {
+        "e": [
+          "beetle edge catches twilight",
+          "blue beetle rim light",
+          "beetle shell at dusk"
+        ],
+        "c": [
+          "twilight gleam on elytra",
+          "indigo carapace edge light"
         ]
       }
     },

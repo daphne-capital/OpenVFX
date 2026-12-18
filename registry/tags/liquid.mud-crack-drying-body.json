@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.mud-crack-drying-body",
   "src": {
-    "effects/liquid/mud-crack-drying-body.ts": "9e8ae45dcca6feeb8a5aa7de20b4f0c423eba7a6d37fd42bacef8ee7c92f7006"
+    "effects/liquid/mud-crack-drying-body.ts": "74730fbfe4d3e0d4e860662daccc84211164bac938f86fcdedc25e51d3517fee"
   },
   "kind": "creep",
   "kind2": null,
@@ -142,6 +142,17 @@
         ],
         "c": [
           "mud dripping from palms"
+        ]
+      },
+      "amberToGrey": {
+        "e": [
+          "wet amber drying dull grey",
+          "amber dries to grey",
+          "glossy amber turning matte gray"
+        ],
+        "c": [
+          "drying coating on cupped hands",
+          "grey cracked crust"
         ]
       }
     },

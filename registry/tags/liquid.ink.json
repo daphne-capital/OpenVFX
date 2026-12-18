@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.ink",
   "src": {
-    "effects/liquid/ink.ts": "95e21f686510a745989f4ea041a46ac9f795d83d8de445d476421f2166c9d982"
+    "effects/liquid/ink.ts": "65e84cfbc0d59dbe9ffc6e469fb3effb40979389235c5fa35e0db2cdfd39a22f"
   },
   "kind": "rings",
   "kind2": "vapour",
@@ -164,6 +164,16 @@
         "c": [
           "sepia ink curl",
           "dye trail in current"
+        ]
+      },
+      "latchRing": {
+        "e": [
+          "spreading dark ring from latch",
+          "expanding black ring",
+          "dark ripple from lock"
+        ],
+        "c": [
+          "shadow spreading from door latch"
         ]
       }
     },

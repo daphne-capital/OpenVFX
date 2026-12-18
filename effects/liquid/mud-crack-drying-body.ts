@@ -350,6 +350,20 @@ export default defineEffect({
       },
       parts: { sunGlaze: { off: true }, tightenLines: { off: true }, earthLight: { off: true }, wetDrips: { size: 1.4 } },
     },
+    amberToGrey: {
+      about: 'A glossy amber coating drips from cupped hands and dries to a dull grey crust.',
+      colors: ['#f69c00', '#707980', '#ffd565'],
+      speed: 0.78,
+      glow: 0,
+      params: {
+        sheenGloss: 0.84, tighteningSpeed: 1.18, crackDensity: 0.5, palmSize: 1.28,
+        dripCount: 10, flakeCount: 0, dustCount: 0,
+      },
+      parts: {
+        wetDrips: { size: 1.4, colors: ['#ffb000', '#be6200', '#ffe494'] },
+        sunGlaze: { off: true }, tightenLines: { off: true }, earthLight: { off: true },
+      },
+    },
     skySheen: {
       about: 'Wet brown mud on cupped hands catches a pale blue sky reflection as it drips.',
       colors: ['#815236', '#39271f', '#99d6ff'],
