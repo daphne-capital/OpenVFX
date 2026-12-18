@@ -2,6 +2,50 @@
   "v": 1,
   "id": "water.swaying-pot",
   "search": {
+    "en": {
+      "e": [
+        "water sloshing in pot",
+        "rippling water in earthenware",
+        "liquid swaying inside cauldron",
+        "water rocking in crock",
+        "handled pot with ripples",
+        "glazed pot water slosh"
+      ],
+      "c": [
+        "pot of moving water",
+        "cauldron surface waves",
+        "liquid tilting side to side",
+        "full ceramic pot",
+        "ripples across a bowl",
+        "water jar wobble",
+        "soup sloshing",
+        "two handled water vessel",
+        "pot of swirling liquid",
+        "bowl water animation",
+        "rocking liquid surface",
+        "clay pot full of water"
+      ],
+      "l": [
+        "cooking station",
+        "potion brewing",
+        "kitchen prop",
+        "water container",
+        "alchemy table",
+        "camp stew"
+      ]
+    },
+    "zh": {
+      "e": [
+        "陶罐里的水晃动",
+        "锅中水波荡漾",
+        "双耳罐水面涟漪"
+      ],
+      "c": [
+        "碗里水晃动",
+        "药锅漩涡",
+        "装水的陶壶"
+      ]
+    },
     "variants": {
       "hangingShadows": {
         "e": [
@@ -11,7 +55,30 @@
         "c": [
           "suspended pottery moving shadows"
         ]
+      },
+      "jadeBasin": {
+        "e": [
+          "slow ripples in jade basin"
+        ],
+        "c": [
+          "shallow green water bowl",
+          "wide courtyard basin",
+          "calm broad ripples"
+        ]
+      },
+      "bubblingBrew": {
+        "e": [
+          "fast purple potion eddies"
+        ],
+        "c": [
+          "deep little cauldron",
+          "swirling violet brew",
+          "tight potion ripples"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T01:11:09.167Z",
+    "src": "887329ac1e61ea3b3269f043b4704dbc4ce25d8b90d6ee7ccddcc5b91465ae58"
   }
 }

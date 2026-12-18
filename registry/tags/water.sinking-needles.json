@@ -2,6 +2,50 @@
   "v": 1,
   "id": "water.sinking-needles",
   "search": {
+    "en": {
+      "e": [
+        "needles sinking through water",
+        "underwater falling splinters",
+        "glinting slivers sinking",
+        "needle shaped underwater debris",
+        "thin shards drifting underwater",
+        "sinking spines in water"
+      ],
+      "c": [
+        "slivers fluttering down",
+        "submerged shard shower",
+        "glittering underwater fragments",
+        "slow falling needles",
+        "thin tumbling particles",
+        "sinking debris loop",
+        "spiky marine snow",
+        "underwater flecks",
+        "glinting splinters",
+        "falling streaks in haze",
+        "drifting silt and shards",
+        "particles below waterline"
+      ],
+      "l": [
+        "underwater passage",
+        "deep sea particles",
+        "submerged debris",
+        "hazy ocean depths",
+        "disturbed water",
+        "undersea ambience"
+      ]
+    },
+    "zh": {
+      "e": [
+        "水下针状碎片下沉",
+        "水中飘落的细刺",
+        "闪光细针沉入水中"
+      ],
+      "c": [
+        "水下碎屑",
+        "悬浮微粒",
+        "碎片缓慢翻转"
+      ]
+    },
     "variants": {
       "sandHaze": {
         "e": [
@@ -11,7 +55,30 @@
         "c": [
           "drifting seabed silt"
         ]
+      },
+      "deepIce": {
+        "e": [
+          "slow sinking blue ice spines"
+        ],
+        "c": [
+          "long icy needles",
+          "sparse blue shards",
+          "drifting under ice"
+        ]
+      },
+      "kelp": {
+        "e": [
+          "short green splinters swirling"
+        ],
+        "c": [
+          "kelp fragments falling",
+          "green debris eddy",
+          "fluttering seaweed bits"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T01:11:09.167Z",
+    "src": "4e2fd21c7d6790849dd4a40259e4aa971bbda95f3bcf88e206fea7f4e9625ea6"
   }
 }
