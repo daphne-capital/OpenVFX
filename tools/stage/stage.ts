@@ -2,13 +2,13 @@
 // measures what was drawn (coverage, white share, brightness swings, a small signature, render time).
 import { EFFECTS } from '../../effects/index.ts';
 import { ELEMENTS } from '../../elements/index.ts';
-import { mountCanvas } from '../../hosts/canvas.ts';
+import { loadThemeSheets, mountCanvas } from '../../hosts/canvas.ts';
 import type { CanvasHost } from '../../hosts/canvas.ts';
 import { MARK_FLOATS } from '../../core/glsl.ts';
 import { createSceneTexture, ortho2d } from '../../render/gl2/renderer.ts';
 import { THEMES } from '../../themes/index.ts';
 import { previewThemes } from './themes.ts';
-import type { EffectDef, Handle, PlayOptions, Styling } from '../../core/types.ts';
+import type { EffectDef, Handle, PlayOptions, Styling, Theme } from '../../core/types.ts';
 import { flashGrid, flashSeries, measureFlashes, measureFrame } from './flash.ts';
 import type { FlashResult } from './flash.ts';
 
@@ -47,6 +47,16 @@ export interface Variant {
   overlay?: boolean;
   /** Draw it through the canvas host's light path at this strength (CanvasHostOptions.hdr). 0 overrides a theme default. */
   hdr?: number;
+  /** Use the matter pictures loaded by loadSheets() for this preview. */
+  sheets?: boolean;
+}
+
+let loadedSheets: Styling['shapes'];
+async function loadSheets(theme: Theme, directory: string): Promise<string[]> {
+  loadedSheets = await loadThemeSheets(theme, directory, (name, error) => {
+    throw new Error(`Cannot load sheet ${name}: ${error}`);
+  });
+  return Object.keys(loadedSheets);
 }
 
 /** A style as the player takes it: a theme or element named by id becomes that one (an unknown id is an error, not a silent default). */
@@ -180,6 +190,7 @@ export function session(v: Variant, cell: number, screen = false, room = 1.08, e
     ...(scene ? { scene } : {}),
     ...(inBuffer ? { background: scene ?? bgColor } : {}),
     hdr: v.hdr,
+    ...(v.sheets ? { lights: true, styles: { '*': { shapes: loadedSheets } } } : {}),
   });
   host.resize(width, height, 1);
   const center = def.center ?? [0, 0];
@@ -753,6 +764,7 @@ const api = {
   themes: () => THEMES.map((t) => t.id),
   elements: () => ELEMENTS.map((e) => e.id),
   sheet,
+  loadSheets,
   measure,
   timing,
   warps,

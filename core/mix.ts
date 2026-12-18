@@ -204,7 +204,6 @@ const PLAIN: Theme = {
   font: { family: '"Segoe UI", "Microsoft YaHei", system-ui, sans-serif', weight: 800, outline: 0.1 }, styles: [],
 };
 
-/** A usable theme: each field of the one given where it is valid, the fallback's where not. A valid theme comes back equal. */
 function copySheets(sheets: Theme['sheets']): Theme['sheets'] {
   if (!sheets || typeof sheets !== 'object') return undefined;
   const result: NonNullable<Theme['sheets']> = {};
@@ -215,6 +214,7 @@ function copySheets(sheets: Theme['sheets']): Theme['sheets'] {
   return result;
 }
 
+/** A usable theme: each field of the one given where it is valid, the fallback's where not. A valid theme comes back equal. */
 function themeOk(t: unknown): Theme {
   const x = (typeof t === 'object' && t !== null ? t : PLAIN) as Partial<Theme>;
   const text = (v: unknown, fallback: string): string => (typeof v === 'string' && v !== '' ? v : fallback);
