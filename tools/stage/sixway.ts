@@ -14,7 +14,7 @@ const def = defineEffect({
   params: {}, events: [], use: 'Compare point lighting on a single rolling cloud.',
   find: { en: ['smoke', 'light', 'sheet'], zh: ['烟', '光'] },
   build(fx) {
-    fx.shape(billow, { name: 'cloud', sheet: 'rolling-smoke', size: 1, glow: 0 });
+    fx.shape(billow, { name: 'cloud', sheet: 'rolling-smoke', color: 'secondary', size: 1, glow: 0 });
     fx.light({ name: 'key', color: 'primary', intensity: 3, pos: [-.87, .1], radius: 3 });
   },
 });
@@ -48,9 +48,9 @@ export async function sample(directory: string) {
     ({ x: mid+x*mid, y: mid, z: z*mid, radius: mid*3, intensity: 3, r, g, b });
   const blue = lamp(.87, 0, .12, .46, 1);
   const setups = [[lamp(-.87, 0, 1, .29, .08)], [blue], [lamp(0, .87, 1, 1, 1)], [lamp(0, -.87, 1, 1, 1)], [lamp(-.87, 0, 1, .29, .08), blue]];
-  function make(lit: boolean, lights: boolean, extra?: LightItem[]) {
-    const vfx = createVfx({ theme: cinematic, effects: [def], unit: mid, lights, ...(extra && { sheetLights: extra }) });
-    vfx.play(def, { x: mid, y: mid, seed: 7, shapes: { 'rolling-smoke': lit ? sheet : plain },
+  function make(lit: boolean, lights: boolean, extra?: LightItem[], yDown = false, rotation = 0) {
+    const vfx = createVfx({ theme: cinematic, effects: [def], unit: mid, yDown, lights, ...(extra && { sheetLights: extra }) });
+    vfx.play(def, { x: mid, y: mid, seed: 7, rotation, shapes: { 'rolling-smoke': lit ? sheet : plain },
       colors: { primary: '#ff4914', secondary: '#a2a8b5' } });
     vfx.setTime(.36);
     return vfx.frame();
@@ -71,7 +71,7 @@ export async function sample(directory: string) {
     const delta = (a: Uint8Array, b: Uint8Array) => a.reduce((s, v, i) => s + Math.abs(v-b[i]!), 0);
     draw(make(false, false)); const off = pixels();
     draw(make(true, false)); const offDelta = delta(off, pixels());
-    const times = [], images = [];
+    const images: Uint8Array[] = [];
     for (const [j, frame] of rows.entries()) {
       const y = (j + (backend === 'gl2' ? 0 : 2)) * (n+21);
       for (const [i, lamps] of setups.entries()) {
@@ -81,18 +81,36 @@ export async function sample(directory: string) {
         ctx.drawImage(backend === 'gl2' ? canvas : three.domElement, i*n, y+21);
         if (j) images.push(pixels());
       }
-      // Include completion, not only command submission. Warm the two-point draw first.
+    }
+    // Alternate order and include a completed readback in each batch.
+    const batches: number[][] = [[], []];
+    for (let pass = 0; pass < 6; pass++) for (const j of pass % 2 ? [1, 0] : [0, 1]) {
+      const frame = rows[j]!;
       for (let i = 0; i < 8; i++) draw(frame);
       pixels();
       const start = performance.now();
-      for (let i = 0; i < 80; i++) draw(frame);
+      for (let i = 0; i < 100; i++) draw(frame);
       pixels();
-      times.push((performance.now()-start)/80);
+      if (pass) batches[j]!.push((performance.now()-start)/100);
     }
+    const times = batches.map(a => a.sort((x,y) => x-y)[2]);
+    let yDownDelta;
+    if (backend === 'gl2') {
+      const down = make(true, true, undefined, true);
+      down.lights.splice(0, down.lights.length, ...setups[2]!);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      direct.draw(down, { ...opts, viewProj: ortho2d(n, n, true) });
+      yDownDelta = delta(images[2]!, pixels());
+    }
+    const turned = make(true, true, undefined, false, Math.PI);
+    turned.lights.splice(0, turned.lights.length, lamp(.87, 0, 1, .29, .08));
+    draw(turned);
+    const reverse = pixels();
+    const rotationDelta = images[0]!.reduce((s, v, i) => s + Math.abs(v - reverse[reverse.length - 4 - (i & ~3) + i%4]!), 0);
     draw(make(true, true, [blue])); const sceneLit = pixels();
     draw(make(true, true)); const effectOnly = pixels();
     const sums = images.slice(0, 2).map(data => [0, 2].map(c => data.reduce((s, v, i) => i%4 === c ? s+v : s, 0)));
-    stats.push({ backend, offDelta, sums, frontBack: delta(images[2]!, images[3]!), sceneDelta: delta(sceneLit, effectOnly), ms: times, error: web.getError() });
+    stats.push({ backend, offDelta, yDownDelta, rotationDelta, sums, frontBack: delta(images[2]!, images[3]!), sceneDelta: delta(sceneLit, effectOnly), ms: times, error: web.getError() });
   }
   tr.dispose(); direct.dispose(); three.dispose();
   return { renderer, stats, image: out.toDataURL('image/jpeg', .91).split(',')[1] };
