@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.hearing-test-tone-rings",
   "src": {
-    "effects/light/hearing-test-tone-rings.ts": "5009ba6e08deaf1c5db3fa114d3322bffbbdc71e4392dc5c507f8cde4ad8c19d"
+    "effects/light/hearing-test-tone-rings.ts": "003628e751bf6ac8612fbe25d795fe7807f7645866b71a14a64940f7f2da9914"
   },
   "kind": "rings",
   "kind2": "lamprow",
@@ -130,6 +130,17 @@
         "c": [
           "blue halo on glass plates",
           "silver light spreading outward"
+        ]
+      },
+      "lowStairLights": {
+        "e": [
+          "low glowing stair lights",
+          "amber step lighting",
+          "soft stairwell lights"
+        ],
+        "c": [
+          "illuminated staircase",
+          "ascending path lights"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.lamplight-dust",
   "src": {
-    "effects/light/lamplight-dust.ts": "c1c03144e2d27d680b9236d4663ea3022b429c8f1065735c50fa06e649fca43d"
+    "effects/light/lamplight-dust.ts": "f8bbb9ee3b1d9e33f18d4e640be3c142f623e9d5e4cb0a659ee99f3bd1308b33"
   },
   "kind": "lightcast",
   "kind2": "motes",
@@ -115,6 +115,17 @@
           "thin mist in lamp cone",
           "curling steam under warm lamp",
           "delicate haze wisps in spotlight"
+        ]
+      },
+      "redLaserMotes": {
+        "e": [
+          "falling motes in red laser",
+          "dust in red laser beam",
+          "laser lit falling dust"
+        ],
+        "c": [
+          "red shaft of light",
+          "drifting red specks"
         ]
       }
     },

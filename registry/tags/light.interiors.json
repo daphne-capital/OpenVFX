@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.interiors",
   "src": {
-    "effects/light/interiors.ts": "e34a3ea4cdd6a4964526b1bb3a288a1daa781a92bd8e1e64dc57f9d1228d3cb2"
+    "effects/light/interiors.ts": "8812d238cf5c8414ddb2ccc04146080b174d529c3489cb1d6a112bae7632a427"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -189,6 +189,16 @@
         "c": [
           "evening light on wall",
           "last sunlight in room"
+        ]
+      },
+      "snowSunbeam": {
+        "e": [
+          "sliding sunbeam across snow",
+          "winter sunlight on snow",
+          "sunbeam sweeping over ice"
+        ],
+        "c": [
+          "sunlight glinting on snow crystals"
         ]
       }
     },

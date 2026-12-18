@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/jewish-traditions.ts": "6e967b96c581e6a3ebbd3a253a052f8530c65a9d1dcfe0ff378fe7084b69314c",
+    "effects/light/jewish-traditions.ts": "148ec74108fd9b4580e6444c775a70581ae331843f3d9b321370f373f043209f",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/light-jewish-traditions.ts": "a53e22e92edd6f7f19fce472d3624196047356bc58a417deb7b314f0214b590d"
   },
-  "core": "dd695054",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 10,
@@ -40,14 +40,16 @@
       "ember",
       "slow",
       "grand",
-      "quick"
+      "quick",
+      "gasPulse"
     ],
     "variantReach": {
       "silver": 2.198,
       "ember": 2.065,
       "slow": 2.384,
       "grand": 3.29,
-      "quick": 1.594
+      "quick": 1.594,
+      "gasPulse": 1.686
     },
     "closest": {
       "id": "tech.draw-call-batch-merge",

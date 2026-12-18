@@ -328,6 +328,17 @@ export default defineEffect({
     },
   },
   variants: {
+    lowStairLights: {
+      about: 'A soft amber glow climbs the edges of five shallow steps in a dim stairwell.',
+      colors: ['#ed9140', '#352324', '#ffda94'],
+      speed: 0.62,
+      glow: 0.92,
+      params: {
+        rungCount: 5, riseSpeed: 0.8, glassTint: 0.95, stairHeight: 1.2, stepWidth: 1.6, topHold: 0.45, motes: 0,
+      },
+      parts: { toneRibbon: { off: true }, toneRings: { off: true }, topCrest: { off: true } },
+      volume: 0,
+    },
     glassRipple: {
       about: 'A single silver-blue ring of light spreads across the top of a stack of glass plates.',
       colors: ['#195776', '#081d33', '#98faff'],

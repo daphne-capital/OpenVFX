@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.light-shows",
   "src": {
-    "effects/light/light-shows.ts": "53ec7d0e20173ad9f257cbf4657baf78d8791ed490e24650f5299380ef288a7d"
+    "effects/light/light-shows.ts": "075a939d8fffd413b8a524859f66c6f6fabe263f597b7368b6b8872d382be8b6"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -119,6 +119,17 @@
           "slow ceremonial rays",
           "thick atmospheric haze",
           "deep folding light"
+        ]
+      },
+      "goldenSilk": {
+        "e": [
+          "folding golden cloth of light",
+          "pleated golden light",
+          "unfurling silk of light"
+        ],
+        "c": [
+          "golden fabric folds",
+          "curved fan of gold"
         ]
       }
     },

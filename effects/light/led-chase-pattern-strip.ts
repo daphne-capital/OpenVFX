@@ -308,6 +308,8 @@ export default defineEffect({
   id: 'light.led-chase-pattern-strip',
   title: 'LED Chase Pattern Strip',
   category: 'light',
+  kind: 'lamprow',
+  objects: ['rail'],
   use: 'A workbench or corridor strip of tiny LED lamps chases in a steady hopping loop with a fading afterglow trail: place it along a panel, runway or console and stop it when powered off.',
   find: {
     en: ['led', 'led strip', 'chase light', 'marquee', 'lamp chain', 'runway lights', 'sequencer', 'blinking strip', 'neon strip'],
@@ -388,6 +390,16 @@ export default defineEffect({
       about: 'A caution warning bar: bold crimson-amber pulses reversing right-to-left with three chasing spots and no dust motes.',
       colors: ['#ff4824', '#5c1414', '#ffd038'],
       params: { hopSpeed: -2, pulses: 3, lampCount: 9, lampSize: 1.35, tailLength: 0.22, motes: 0 },
+    },
+    steelRailPulse: {
+      about: 'A single blue-white pulse runs along a steel rail, leaving a short cyan trail.',
+      colors: ['#39d7ff', '#0865ab', '#b6f6ff'],
+      params: { stripLength: 3.9, lampCount: 16, hopSpeed: 2, tailLength: 0.23, lampSize: 0.85, motes: 0 },
+      parts: {
+        rail: { colors: ['#b1becb', '#526071', '#edf5fc'] },
+        hopper: { size: 0.7 },
+        lamps: { off: true },
+      },
     },
     workbench: {
       about: 'A compact vintage green-phosphor bench test strip tilted slightly, with six crisp diodes and gentle dust motes.',

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.window-tremor",
+  "search": {
+    "variants": {
+      "lightTaps": {
+        "e": [
+          "light taps on window",
+          "gentle knocks on glass"
+        ],
+        "c": [
+          "window pane ripples"
+        ]
+      }
+    }
+  }
+}

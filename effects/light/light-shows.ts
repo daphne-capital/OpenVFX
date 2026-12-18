@@ -19,6 +19,8 @@ export default defineEffect({
   id: 'light.light-shows',
   title: 'Laser fan',
   category: 'light',
+  kind: 'lightcast',
+  objects: [],
   use: 'A rig sends one laser beam into the haze, then splits it into a fan of thin beams that folds down over the crowd. Play it at the rig and aim it along +x, for a concert, a club level or a ceremony.',
   find: {
     en: ['laser', 'laser show', 'laser fan', 'light show', 'concert beams', 'stage lights', 'club lasers', 'beam fan', 'haze beams', 'rave'],
@@ -52,6 +54,12 @@ export default defineEffect({
     mini: {
       about: 'A small club laser: short thin beams over a faint haze, with no glints.',
       scale: 0.75, colors: ['#35e0a0', '#1f9fff', '#b6ff66'], params: { beams: 6, width: 0.16, glints: 0, haze: 12 },
+    },
+    goldenSilk: {
+      about: 'A pleated sheet of golden light unfurls from a point and folds down at the hem.',
+      colors: ['#eba11b', '#914009', '#ffe48a'], speed: 0.7, glow: 0.3,
+      params: { beams: 16, fan: 0.6, width: 0.22, reach: 3, fold: 0.65, haze: 0, glints: 0, hold: 0.75 },
+      parts: { beams: { size: 1.85 }, rig: { off: true }, haze: { off: true } },
     },
     cathedral: {
       about: 'A slow warm shaft of light fanning out wide and folding deeply, with a thick haze.',

@@ -26,6 +26,8 @@ export default defineEffect({
   id: 'light.jewish-traditions',
   title: 'Passing the flame',
   category: 'light',
+  kind: 'flame',
+  objects: [],
   use: 'One flame lights the next: a tall helper flame tips toward a new wick, a bright bead slides across and the new candle catches. Play it on a candle row, a menorah, a torch relay or any "light the next one" step.',
   find: {
     en: ['passing the flame', 'light the candle', 'candle lighting', 'menorah', 'shamash', 'hanukkah', 'light a torch', 'flame relay', 'light the next', 'candle catches'],
@@ -72,6 +74,12 @@ export default defineEffect({
     quick: {
       about: 'A fast pass along a tight row of candles, with a short thread and no sparks.',
       params: { gap: 0.75, flight: 0.25, sparks: 0, arc: 0.15, thread: 0.2, flameHeight: 0.9 }, speed: 1.2,
+    },
+    gasPulse: {
+      about: 'Three blue gas flames jump up in quick succession and flicker out together.',
+      colors: ['#1254ff', '#271cc9', '#00cfff', '#adffff'], speed: 2, glow: 0.65,
+      params: { gap: 0.7, flight: 0.25, lean: 0, sparks: 0, flameHeight: 1.45, flicker: 2, halo: 0.55 },
+      parts: { bead: { off: true }, thread: { off: true } },
     },
   },
   build(fx) {

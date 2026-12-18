@@ -81,6 +81,8 @@ export default defineEffect({
   id: 'light.libraries',
   title: 'Green lamp pools',
   category: 'light',
+  kind: 'glow',
+  objects: ['lamps', 'pages'],
   use: 'A reading room or archive at night: green-shaded lamps stand along a long table and throw pools of light that blend where they meet. Play it at the middle of the table.',
   find: {
     en: ['green lamp', 'library', 'reading room', 'banker lamp', 'lamp light', 'study', 'archive', 'desk lamp', 'pool of light'],
@@ -118,6 +120,12 @@ export default defineEffect({
     candle: {
       about: 'A single dim lamp pooled on one open book, no band and a lot of dust, for a lonely study.',
       params: { lamps: 1, brightness: 0.6, dust: 12, poolRadius: 0.9 }, parts: { band: { off: true } },
+    },
+    deskPulse: {
+      about: 'A single desk lamp casts a warm amber pool that gently brightens and dims.',
+      colors: ['#ffad47', '#af602b', '#ffd680', '#fff1c5'], speed: 1.6, scale: 1.3,
+      params: { lamps: 1, poolRadius: 1.35, lampHeight: 1.35, shadeSize: 1.25, brightness: 0.95, beams: 0.75, band: 0, dust: 0 },
+      parts: { pages: { off: true } },
     },
     grand: {
       about: 'A great hall table: five broad lamps whose pools run into one long band of light.',

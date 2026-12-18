@@ -1,0 +1,15 @@
+{
+  "id": "destruction.celestial-doors-shatter",
+  "author": "astra-build-2782",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/destruction/celestial-doors-shatter.ts": "925533b8378b96883da1f3efdae19ed3493afed6529bcd35d46859f88a3a9e1d",
+    "shapes/celestial-doors-shatter.ts": "7fe68b9316891d18514c12d72a18f7b2774222013792436b16bff53d2e6b4ee7"
+  },
+  "sheet": "6fd62189fc773a564987d42c0d2939b1b8bfdec54e48ada6aaebe5abff31d573",
+  "at": "2026-12-18T00:31:27.364Z",
+  "history": []
+}

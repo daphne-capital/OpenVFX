@@ -93,6 +93,19 @@ export default defineEffect({
       params: { sillHeight: 0.35, walkSpeed: 0.74, edgeSoftness: 0.38, size: 1.12, bars: 0.25, lean: 0.9, dimming: 0.9, dust: 0 },
       parts: { dust: { off: true }, sun: { off: true } },
     },
+    snowSunbeam: {
+      about: 'A low stripe of pale gold sunlight slides across snow, catching ice crystals along its blue fringe.',
+      colors: ['#ffda86', '#439aff', '#bceaff', '#fff7cc'],
+      speed: 0.72,
+      stretch: [1, 0.21],
+      params: { sillHeight: 0.35, walkSpeed: 1.25, edgeSoftness: 1, size: 1.2, bars: 0, lean: 0.9, dimming: 1, dust: 22 },
+      parts: {
+        patch: { stretch: [0.82, 1.8], brightness: 0.84 },
+        halo: { stretch: [1, 2], brightness: 1.85, colors: ['#bedfff', '#6abaff', '#82d7ff', '#effaff'] },
+        dust: { size: 2, offset: [0, -0.8], colors: ['#e4f5ff', '#92ceff', '#bceaff', '#ffffff'] },
+        sun: { off: true },
+      },
+    },
     warmWindowFade: {
       about: 'Four panes of amber sunlight fade as they climb the wall.',
       colors: ['#ffae4c', '#d55b22', '#ff8538', '#ffe5ab'],

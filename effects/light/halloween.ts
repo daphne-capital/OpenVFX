@@ -18,6 +18,8 @@ export default defineEffect({
   id: 'light.halloween',
   title: 'Lid off the lantern',
   category: 'light',
+  kind: 'lightcast',
+  objects: ['pumpkin', 'lid'],
   use: 'A carved lantern is opened: its lid tips off on a stem hinge and warm light pours from the face across the boards in two wedges. Play it on the lantern, on a chest or a door that opens onto light.',
   find: {
     en: ['halloween', 'pumpkin', 'jack-o-lantern', 'lantern', 'spooky', 'carved pumpkin', 'lid off', 'chest open', 'light spill', 'porch', 'candle glow'],
@@ -53,6 +55,16 @@ export default defineEffect({
     floodlight: {
       about: 'A blazing lantern: wide, long beams over a steady light, with the lid flung back and a shower of embers.',
       params: { lightSpill: 4.4, beamAngle: 105, beamSpread: 0.7, flickerDepth: 0.05, lidAngle: 105, lidLift: 1.1, embers: 32 },
+    },
+    chestGlow: {
+      about: 'A warm glow brightens over a chest as tiny gold specks drift gently upward.',
+      colors: ['#ffa21a', '#9e3904', '#d87306', '#ffdb74'], speed: 0.72, scale: 1.4, glow: 0.8, intensity: 1.5,
+      params: { flickerDepth: 0, pumpkinSize: 1.15, lightSpill: 1.4, embers: 24 },
+      parts: {
+        pumpkin: { off: true }, lid: { off: true }, beams: { off: true },
+        glow: { colors: ['#ff910a', '#f96306', '#ff8108', '#ffac16'], stretch: [1.2, 0.72], offset: [0, 0.4] },
+        embers: { size: 2, offset: [0, -0.15] },
+      },
     },
     smoulder: {
       about: 'A dying ember glow: dark red light, narrow beams without board lines and a lazy flicker.',

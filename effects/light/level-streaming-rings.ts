@@ -407,6 +407,13 @@ export default defineEffect({
       glow: 0.12,
       parts: { roofs: { off: true }, lantern: { off: true }, arcs: { off: true } },
     },
+    warmRipples: {
+      about: 'Rings of golden light spread outward from the centre and fade into a soft amber glow.',
+      colors: ['#ffab38', '#894011', '#ffa820'],
+      params: { ringRadius: 2.3, revealSpeed: 0.5, glowWarmth: 0.8, rimArcs: 2, motes: 0 },
+      glow: 0.65,
+      parts: { roofs: { off: true }, lantern: { off: true }, arcs: { off: true } },
+    },
     wideHorizon: {
       about: 'A broad high-reach streaming ring waking oversized rooftops across a wide expanse of terrain.',
       params: { ringRadius: 2.85, roofSize: 0.56, houseCount: 7, rimArcs: 5 },

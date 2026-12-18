@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.level-streaming-rings",
   "src": {
-    "effects/light/level-streaming-rings.ts": "230a178e8e71fbfb8c9a6ea71efd5005b4900721953acf00a818eb92e011feb0"
+    "effects/light/level-streaming-rings.ts": "e200ec6ec95f74038f525c8ffc078666b6cdbed509176c618bf005cc762dd136"
   },
   "kind": "rings",
   "kind2": "glow",
@@ -143,6 +143,17 @@
         ],
         "c": [
           "circular area reveal"
+        ]
+      },
+      "warmRipples": {
+        "e": [
+          "warm light rings spreading outward",
+          "expanding golden rings",
+          "amber light ripples"
+        ],
+        "c": [
+          "radiating glow",
+          "concentric waves of light"
         ]
       }
     },
