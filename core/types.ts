@@ -424,9 +424,9 @@ export interface ParamSpec {
   about: string;
 }
 
-/** What an effect file's `build` receives. K is the effect's own parameter names. */
 export type { MeshSpec } from './mesh.ts';
 export type { MeshKind } from './mesh-geometry.ts';
+/** What an effect file's `build` receives. K is the effect's own parameter names. */
 export interface Fx<K extends string = string> {
   /** Resolved parameters, by the names the effect declared. */
   readonly p: Readonly<Record<K, number>>;

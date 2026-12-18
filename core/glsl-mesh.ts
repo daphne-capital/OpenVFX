@@ -1,7 +1,6 @@
 import { meshShader } from './glsl.ts';
 import type { Target } from './glsl.ts';
 import type { Frame } from './frame.ts';
-import { meshLights } from './mesh.ts';
 import type { MeshItem } from './mesh.ts';
 
 export const meshAttributes = ['aPoint', 'aSmooth', 'aX', 'aY', 'aZ'];
@@ -50,15 +49,19 @@ void main() {
   float a = uMesh[0].w * vfxClip();
   float add = uMesh[1].w;
   float threshold = uMesh[3].x;
+  float outline = uStyle.z * 1.6 + min(fwidth(facing),0.4) * 0.55;
+  float ink = 1.0-smoothstep(outline,outline+0.045,abs(facing));
   if (threshold > 0.0) {
     vec2 uv = pixelUv(vLocal.xy * 4.7 + vLocal.z * vec2(2.3,-3.8)) + uMesh[3].z * 18.0;
-    float noise = fbm(uv + vec2(0.7,-1.3) * uMesh[3].y);
+    vec2 yz = pixelUv(vLocal.zy * 6.3 - vLocal.x * vec2(3.1,1.7)) - uMesh[3].z * 9.0;
+    float noise = mix(fbm(uv + vec2(0.7,-1.3) * uMesh[3].y), fbm(yz + vec2(-1.5,0.6) * uMesh[3].y), 0.45);
     float d = noise - threshold;
     float width = mix(0.08,0.001,flatness);
     a *= smoothstep(-width,width,d);
-    rgb += uMesh[2].rgb * (1.0-smoothstep(0.0,0.085,abs(d)));
+    rgb += uMesh[2].rgb * (1.0-smoothstep(0.0,0.065,abs(d)));
+    ink = max(ink, 1.0-smoothstep(0.0,0.035,abs(d)));
   }
-  float ink = step(0.001,uStyle.z) * (1.0-smoothstep(uStyle.z, uStyle.z+0.055,abs(facing)));
+  ink *= step(0.001,uStyle.z);
   rgb = mix(rgb,uInk.rgb,ink);
   add *= 1.0-ink;
   if (uStyle.x > 0.5) rgb = floor(rgb*5.0+0.5)/5.0;
@@ -76,7 +79,9 @@ export function meshUniforms(frame: Frame, item: MeshItem, data: Float32Array): 
   data.set(item.colors[2], 8); data[11] = item.rim;
   data[12] = item.erode; data[13] = item.age; data[14] = item.seed;
   data[15] = item.geometry === 'cracks' ? 0 : 1;
-  meshLights(frame, item).forEach((l, i) => {
+  for (let i = 0; i < Math.min(4, item.lightCount); i++) {
+    const l = frame.lights[item.firstLight + i];
+    if (!l) break;
     data.set([l.x, l.y, l.z, l.radius, l.r * l.intensity, l.g * l.intensity, l.b * l.intensity, 0], 16 + i * 8);
-  });
+  }
 }

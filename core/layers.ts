@@ -7,7 +7,7 @@ import { Frame, reducedLights } from './frame.ts';
 import { addOf, bounced, dressed, FLAT, flatFade, flatLevel, flatShape, FLIGHT, markShape, modsOf, NO_MODS, pictureMark, pictureOf, placed, SPRITE_SHAPES, uprightRot } from './part.ts';
 import type { Mods } from './part.ts';
 import { hash, hash01, noise1, Rng } from './rng.ts';
-import { lightOwners, meshBatch } from './mesh.ts';
+import { meshBatch } from './mesh.ts';
 import type { MeshSpec } from './mesh.ts';
 import { simLayer } from './sim.ts';
 import type { SimMem } from './sim.ts';
@@ -747,7 +747,6 @@ function lightLayer(spec: LightSpec, def: EffectDef, look: Look, m: Mods): Layer
         z: pl.oz + pl.s * (pl.bxz * x + pl.byz * y), r: rgb[0], g: rgb[1], b: rgb[2], intensity, radius: spec.radius * pl.s,
       };
       if (run.reduced) reducedLights.add(light);
-      lightOwners.set(light, run);
       run.frame.lights.push(light);
     },
   };

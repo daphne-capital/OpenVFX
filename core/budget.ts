@@ -247,6 +247,7 @@ export class Budget {
     let total = 0;
     for (const light of lights) total += light.intensity;
     for (const item of items) {
+      if (item.kind === 'mesh' && item.add > 0) total += item.count * item.alpha * item.add;
       if (item.kind === 'shape' && item.add > 0) total += item.t[3] * item.add;
     }
     for (let i = 0; i < frame.markCount * MARK_FLOATS; i += MARK_FLOATS) {
@@ -270,9 +271,10 @@ export class Budget {
       data[share] = factor > 0 ? add * gain / factor : 0;
     };
     for (const light of lights) light.intensity *= gain;
-    for (const item of items) if (item.kind === 'shape' && item.add > 0) {
+    for (const item of items) if ((item.kind === 'shape' || item.kind === 'mesh') && item.add > 0) {
       const factor = scale(item.add);
-      item.t[3] *= factor;
+      if (item.kind === 'mesh') item.alpha *= factor;
+      else item.t[3] *= factor;
       item.add = factor > 0 ? item.add * gain / factor : 0;
     }
     for (let i = 0; i < frame.markCount * MARK_FLOATS; i += MARK_FLOATS) fade(marks, i + 15, i + 16);

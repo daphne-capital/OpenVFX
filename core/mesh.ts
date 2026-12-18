@@ -1,5 +1,5 @@
 import { at, clamp01, TAU } from './curve.ts';
-import type { Frame, LightItem, ShapeItem, Standing, Styled } from './frame.ts';
+import type { ShapeItem, Standing, Styled } from './frame.ts';
 import type { Run } from './layers.ts';
 import { MESH_VERTICES } from './mesh-geometry.ts';
 import type { MeshKind } from './mesh-geometry.ts';
@@ -53,15 +53,9 @@ export interface MeshItem extends Styled, Standing {
   erode: number;
   age: number;
   seed: number;
+  firstLight: number;
+  lightCount: number;
   fallback?: ShapeItem;
-}
-
-// Keep ownership out of the serializable frame. Resolve after all layers have run (light order is arbitrary).
-export const lightOwners = new WeakMap<LightItem, Run>();
-const owners = new WeakMap<MeshItem, Run>();
-export function meshLights(frame: Frame, item: MeshItem): LightItem[] {
-  const owner = owners.get(item);
-  return frame.lights.filter(light => !owner || lightOwners.get(light) === owner).slice(0, 4);
 }
 
 export function meshBatch(spec: MeshSpec, look: Look, m: Mods, density: number) {
@@ -113,18 +107,18 @@ export function meshBatch(spec: MeshSpec, look: Look, m: Mods, density: number) 
       const a = theta + spin * 0.63, b = tilt + spin + (flying ? TAU * jitter(5) : 0);
       const c = Math.cos(a), s = Math.sin(a), t = Math.cos(b), h = Math.sin(b);
       const scale = size * pl.s * (1 + 0.8 * jitter(6));
+      const aspect = 1 + jitter(7) * 0.5;
       const offset = i * 12;
       for (const k of [0, 1, 2] as const) {
         const right = x[k] * c + y[k] * s;
         instances[offset + k] = scale * (right * t - z[k] * h);
-        instances[offset + 4 + k] = scale * (y[k] * c - x[k] * s) * (1 + jitter(7) * 0.5);
+        instances[offset + 4 + k] = scale * (y[k] * c - x[k] * s) * aspect;
         instances[offset + 8 + k] = scale * (right * h + z[k] * t);
         instances[offset + 4 * k + 3] = (k === 0 ? pl.ox : k === 1 ? pl.oy : pl.oz) + pl.s * (x[k] * px + y[k] * py + z[k] * pz);
       }
     }
     const item = run.frame.stamp<MeshItem>({ kind: 'mesh', geometry: kind, count, vertices: count * MESH_VERTICES[kind], instances,
-      colors, alpha, add, rim: spec.rim ?? 0.45, erode, age, seed: hash01(seed, 13) });
-    owners.set(item, run);
+      firstLight: 0, lightCount: 0, colors, alpha, add, rim: spec.rim ?? 0.45, erode, age, seed: hash01(seed, 13) });
     return item;
   };
 }
