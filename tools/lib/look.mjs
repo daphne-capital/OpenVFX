@@ -69,20 +69,31 @@ function decodeSignature(text) {
  * different movement (a still bubble and a turning portal) score well under a copy.
  */
 export function similarity(a, b) {
-  const x = decodeSignature(a);
-  const y = decodeSignature(b);
+  return compareSignatures(prepareSignature(a), prepareSignature(b));
+}
+
+/** Decode and normalise once for all-pairs comparisons. Keep the gate's order of operations. */
+export function prepareSignature(text) {
+  const x = decodeSignature(text);
+  if (!x) return null;
+  const norm = Math.sqrt(dot(x.shape, x.shape));
+  if (norm <= 0) return null;
+  const motion = x.motion.map((v) => v / norm);
+  return { shape: x.shape, norm, motion, power: dot(motion, motion) };
+}
+
+function dot(p, q) {
+  let sum = 0;
+  for (let i = 0; i < p.length; i++) sum += p[i] * q[i];
+  return sum;
+}
+
+export function compareSignatures(x, y) {
   if (!x || !y) return 0;
-  const dot = (p, q) => p.reduce((sum, v, i) => sum + v * q[i], 0);
-  const nx = Math.sqrt(dot(x.shape, x.shape));
-  const ny = Math.sqrt(dot(y.shape, y.shape));
-  if (nx <= 0 || ny <= 0) return 0;
-  const shape = dot(x.shape, y.shape) / (nx * ny);
-  // Motion is taken relative to each effect's own picture strength, and compared by size as well as by place:
-  // a still effect and a busy one differ even where they move in the same cells.
-  const mx = x.motion.map((v) => v / nx);
-  const my = y.motion.map((v) => v / ny);
-  const both = dot(mx, mx) + dot(my, my);
-  const motion = both > 1e-9 ? (2 * dot(mx, my)) / both : 1;
+  const shape = dot(x.shape, y.shape) / (x.norm * y.norm);
+  // Motion is relative to each picture's strength, compared by size as well as by place.
+  const both = x.power + y.power;
+  const motion = both > 1e-9 ? (2 * dot(x.motion, y.motion)) / both : 1;
   return shape * (0.5 + 0.5 * motion);
 }
 

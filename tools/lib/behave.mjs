@@ -345,7 +345,7 @@ function vanished(from, to, r) {
   return total > 0 ? lost / total : 0;
 }
 
-function looks(def) {
+export function looks(def) {
   const list = [];
   for (const t of THEMES) {
     list.push({ theme: t, element: null, name: t.id });

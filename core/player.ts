@@ -634,11 +634,12 @@ class System {
   }
 
   /** The game's style for an effect (VfxOptions.styles), by its id or, when none is given for that, a former id. */
-  styleOf(def: EffectDef): Styling | undefined {
+  styleOf(def: EffectDef, former?: string): Styling | undefined {
     const styles = this.options.styles;
     if (!styles) return undefined;
+    if (former && Object.hasOwn(styles, former)) return styles[former];
     if (Object.hasOwn(styles, def.id)) return styles[def.id];
-    const old = (def.aliases ?? []).find((a) => Object.hasOwn(styles, a) && this.aliases.get(a) === def);
+    const old = (def.aliases ?? []).find((a) => !def.aliasVariants?.[a] && Object.hasOwn(styles, a) && this.aliases.get(a) === def);
     return old === undefined ? undefined : styles[old];
   }
 
@@ -663,42 +664,46 @@ class System {
       this.warn(`OpenVFX: effect "${String(effect)}" is not in the effects given to createVfx. Add it with the fetch tool: vfx.mjs add ${String(effect)}`);
       return NO_HANDLE;
     }
+    const former = typeof effect === 'string' && effect !== def.id && def.aliasVariants?.[effect] ? effect : undefined;
     if (o.surface !== undefined) {
       const reaction = reactionFor(def, o.surface, (m) => this.warn(m));
       if (reaction && claimSurface(o)) {
         const companion = this.named(reaction.effect);
-        if (def.id === reaction.effect || companion?.id === def.id) return this.single(def, o, extra);
+        if (def.id === reaction.effect || companion?.id === def.id) return this.single(def, o, extra, undefined, former);
         if (companion) {
           // Keep the companion next to the contact in draw and flash order, but out of the game's id/seed stream.
           const startCompanion = (options: PlayOptions, contactId: number) =>
-            this.single(companion, options, undefined, { defaults: reaction.style, id: contactId + 0.5 });
-          return playOnSurface(o, this.styleOf(def), extra, this.options.yDown === true,
-            (options) => this.single(def, options, extra), startCompanion);
+            this.single(companion, options, undefined, { defaults: reaction.style, id: contactId + 0.5 },
+              companion.aliasVariants?.[reaction.effect] ? reaction.effect : undefined);
+          return playOnSurface(o, this.styleOf(def, former), extra, this.options.yDown === true,
+            (options) => this.single(def, options, extra, undefined, former), startCompanion);
         }
         this.warn(`OpenVFX: surface "${o.surface}" needs "${reaction.effect}". Played without it.`);
       }
     }
-    return this.single(def, o, extra);
+    return this.single(def, o, extra, undefined, former);
   }
 
   // Every start, a surface's companion included, is admitted by the player's budget when it has one.
-  private single(def: EffectDef, o: PlayOptions, extra?: PlayOptions, companion?: { defaults: Styling; id: number }): Handle {
-    if (!this.budget || this.budget.effects === Infinity) return this.start(def, o, extra, companion);
-    return this.budget.admit(this.insts, companion ? undefined : def, () => this.start(def, o, extra, companion)) ?? NO_HANDLE;
+  private single(def: EffectDef, o: PlayOptions, extra?: PlayOptions, companion?: { defaults: Styling; id: number }, former?: string): Handle {
+    if (!this.budget || this.budget.effects === Infinity) return this.start(def, o, extra, companion, former);
+    return this.budget.admit(this.insts, companion ? undefined : def, () => this.start(def, o, extra, companion, former)) ?? NO_HANDLE;
   }
 
-  private start(def: EffectDef, o: PlayOptions, extra?: PlayOptions, companion?: { defaults: Styling; id: number }): Handle {
+  private start(def: EffectDef, o: PlayOptions, extra?: PlayOptions, companion?: { defaults: Styling; id: number }, former?: string): Handle {
     if (!companion) this.counter += 1;
     try {
       // What the game changed about this play: its own options over the style it shares with a group, over the event
       // binding's, over the game's style for this effect, over its style for every effect.
       const styles = this.options.styles;
       const star = styles?.['*'];
-      const own = this.styleOf(def);
+      const own = this.styleOf(def, former);
       const shared = sharedChain(o.shared);
       const warn = (message: string): void => this.warn(message);
       const pieces: Pieces = [star, own, extra, ...shared, o];
       if (companion) pieces.unshift(companion.defaults);
+      // A former id supplies a default, below even the game's shared parameter overrides.
+      if (former) pieces.unshift({ variant: def.aliasVariants?.[former] });
       const st = resolveStyle(def, pieces, warn, this.options);
       // The game's style for every effect ('*') and a style shared by a group are meant for effects that differ, so
       // their parameter names are not checked.

@@ -366,6 +366,7 @@ export function keywordFields(def, parts, tags, kinds) {
     objects: ownObjects ? [...def.objects] : (tagObjects ?? []),
     objectsFrom: ownObjects ? 'effect' : tagObjects ? 'tags' : null,
     aliases: Array.isArray(def.aliases) ? [...def.aliases] : [],
+    ...(def.aliasVariants ? { aliasVariants: def.aliasVariants } : {}),
     bare: tags?.bare === 'y' || tags?.bare === 'c' || tags?.bare === 'n' ? tags.bare : null,
   };
 }
@@ -471,6 +472,7 @@ function compact(record) {
     layers: record.layers, parts: record.parts.map((p) => p.name), variants: record.variants.map((v) => ({ name: v.name, about: v.about })), sounds: [...new Set(record.sounds.map((s) => s.name))],
     feel: record.feel.length > 0, flash: record.flashes > 0, warp: record.warps > 0,
     kind: record.kind, objects: record.objects, aliases: record.aliases, quality: record.quality, fit: record.fit,
+    ...(record.aliasVariants ? { aliasVariants: record.aliasVariants } : {}),
     ...(record.roles ? { roles: record.roles } : {}), ...(record.undecided ? { undecided: record.undecided } : {}),
     verified: record.verified, files: record.files.map((f) => f.path), hash: record.hash,
   };

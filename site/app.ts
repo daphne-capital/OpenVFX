@@ -1185,7 +1185,11 @@ function start(): void {
   const pageEffect = main?.getAttribute('data-effect-page');
   if (pageEffect) {
     const def = EFFECTS.find((d) => d.id === pageEffect);
-    if (def) openInspector(def, true);
+    if (def) {
+      const variant = def.aliasVariants && new URLSearchParams(location.search).get('variant');
+      if (variant && def.variants && Object.hasOwn(def.variants, variant)) customFor(def).variant = variant;
+      openInspector(def, true);
+    }
   } else {
     window.addEventListener('hashchange', route);
     route();

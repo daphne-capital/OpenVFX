@@ -582,6 +582,8 @@ export interface EffectDef<K extends string = string> {
    * plays this effect, unless another effect has that id now. Never a live id.
    */
   aliases?: readonly string[];
+  /** Former ids that default to a particular named look after a merge. */
+  aliasVariants?: Readonly<Record<string, string>>;
   build(fx: Fx<K>): void;
   /**
    * Named ready-made restyles that ship with the effect: 'toxic', 'mini', 'royal'. Each is a Styling with an `about`

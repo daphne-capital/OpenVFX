@@ -155,6 +155,7 @@ export interface FindRow {
   quality?: number;
   /** Earlier ids of this effect: they find it and resolve to it. */
   aliases?: readonly string[];
+  aliasVariants?: Readonly<Record<string, string>>;
   /** Names of its object parts: what the play option `objects: false` turns off. */
   objects?: readonly string[];
   /** Whether it still draws with its objects off: 'y', 'c' (partly) or 'n' (then a link's `objects: false` is ignored). */
@@ -217,6 +218,9 @@ function putZh(keys: Map<string, number>, phrase: string): void {
   for (let i = 0; i < phrase.length; i += 1) for (let j = i + 1; j <= phrase.length; j += 1) put(keys, `z:${phrase.slice(i, j)}`, 8);
 }
 
+// Distinguish a former id with a preserved preset from an ordinary search phrase in either index.
+const PRESET_ID = 101;
+
 /** Every search key of an effect with its weight. Latin keys are stems; '=' keys whole phrases; 'z:'/'Z:' Chinese. */
 export function effectKeys(row: FindRow): Map<string, number> {
   const keys = new Map<string, number>();
@@ -227,7 +231,7 @@ export function effectKeys(row: FindRow): Map<string, number> {
   latin([...(Array.isArray(row.parts) ? row.parts : []), ...paramNames(row), ...variantsOf(row).map((v) => v.name)].flatMap(nameWords), 4);
   latin([...words(row.use), ...variantsOf(row).flatMap((v) => words(v.about))], 2);
   put(keys, `=${phraseOf(row.id)}`, 100);
-  for (const alias of row.aliases ?? []) put(keys, `=${phraseOf(alias)}`, 100);
+  for (const alias of row.aliases ?? []) put(keys, `=${phraseOf(alias)}`, row.aliasVariants?.[alias] ? PRESET_ID : 100);
   for (const p of [row.title, ...(row.find?.en ?? []), ...(row.find?.zh ?? [])]) put(keys, `=${phraseOf(p)}`, 20);
   // Keep the distinction on the existing whole-phrase posting, including in a split index. A first
   // keyword can be shared: "snow" names both a scene and the effect whose short id is also "snow".
@@ -287,6 +291,7 @@ export function expandObjects(o: PlainStyle, objects: readonly string[] | undefi
 /** What a ranked match needs of an effect: one row of an effect page. `q` is its quality. */
 export interface EffectEntry {
   id: string; title: string; timing: string; duration: number; needs: string[]; elemental: boolean; variants: string[]; target: boolean; q: number;
+  aliasVariants?: Readonly<Record<string, string>>;
 }
 /** What a ranked match needs of a link: one row of a link page. `e` holds its effects' numbers (one, or a pair). */
 export interface LinkEntry { id: string; e: number[]; o: PlainStyle[]; title: string; p: number; level: 'judged' | 'compiled' }
@@ -350,6 +355,7 @@ const findEntryOf = (row: FindRow): EffectEntry => ({
   id: row.id, title: row.title, timing: String(row.timing ?? 'once'), duration: Number(row.duration ?? 1),
   needs: [...(row.needs ?? [])], elemental: row.elemental === true, variants: variantsOf(row).map((v) => v.name), target: row.target === true,
   q: unit(row.quality, 1),
+  ...(row.aliasVariants ? { aliasVariants: row.aliasVariants } : {}),
 });
 
 /** Effects with quality 0 (not passing the gate, or rejected) are never served: buildIndex leaves them out. */
@@ -406,6 +412,8 @@ export function buildIndex(rows: readonly FindRow[], input: IndexInput = {}): Fi
       id: row.id, e: ords, title, p, level: row.level === 'judged' ? 'judged' : 'compiled',
       o: ords.map((ord, i) => {
         const o: PlainStyle = { ...((given[i] ?? {}) as PlainStyle) };
+        const former = entries[ord]?.aliasVariants?.[effectsOf(row)[i]!];
+        if (former && o.variant === undefined) o.variant = former;
         // An effect that draws nothing without its objects keeps them.
         if (sorted[ord]?.bare === 'n' && o.objects === false) delete o.objects;
         return expandObjects(o, sorted[ord]?.objects);
@@ -583,7 +591,7 @@ export interface Lookup {
  * an effect's own p is the `own` prior scaled by how strongly its words matched (all query words in its id or title
  * is full strength) and a link's p is its own times `share`, the share of its title's words the query named.
  */
-export interface Scored { ord: number; matched: number; score: number; pq: number; order: number; share: number; exact: boolean }
+export interface Scored { ord: number; matched: number; score: number; pq: number; order: number; share: number; exact: boolean; preserved?: boolean }
 
 /** The most a link counts for when the query is not its keyword exactly: it was judged for other words. */
 export const NEAR_LINK = 0.5;
@@ -645,6 +653,11 @@ export function score(p: Plan, lookup: Lookup, effects = Infinity, priors: Prior
   for (let i = 0; i + 1 < exact.length; i += 2) {
     const ord = exact[i] as number;
     const w = note(ord, exact[i + 1] as number);
+    // A direct request for a preserved id is unambiguous, even beside a higher-quality word match.
+    if (ord < effects && w === PRESET_ID && p.phrase.includes('.')) {
+      const pq = priors.own * (prior.get(ord) ?? 1);
+      return [{ ord, matched: p.tokens.length, score: w, pq, order: pq * specificity(w), share: 1, exact: true, preserved: true }];
+    }
     whole.set(ord, Math.max(w, whole.get(ord) ?? 0));
     matched.set(ord, p.tokens.length);
     total.set(ord, Math.max(total.get(ord) ?? 0, 10 * p.tokens.length) + w);
@@ -745,7 +758,11 @@ export interface Match {
 }
 
 function matchOf(s: Scored, p: Plan, priors: Priors, effects: EffectEntry[], link: LinkEntry | undefined, themes: readonly string[], elements: readonly string[]): Match {
-  const steps = effects.map((e, i) => ({ effect: e.id, options: { ...(link?.o[i] ?? {}), ...styleFromWords(p.all, e, themes, elements) } }));
+  const steps = effects.map((e, i) => {
+    // An exact former id selects its preserved look, not style words embedded in the id.
+    const variant = !link && e.aliasVariants && Object.hasOwn(e.aliasVariants, p.phrase) ? e.aliasVariants[p.phrase] : undefined;
+    return { effect: e.id, options: variant ? { variant } : { ...(link?.o[i] ?? {}), ...styleFromWords(p.all, e, themes, elements) } };
+  });
   const first = effects[0] as EffectEntry;
   const q = effects.reduce((x, e) => x * e.q, 1);
   return {
@@ -920,7 +937,7 @@ export function rank(rows: readonly FindRow[], query: string, o: RankOptions = {
     return matchOf(s, p, index.priors, (link ? link.e : [s.ord]).map((ord) => index.effects[ord] as EffectEntry), link, themes, elements);
   };
   const first = top[0] && matchAt(top[0]);
-  const near = fallback(p, index.kinds, first);
+  const near = top[0]?.preserved ? null : fallback(p, index.kinds, first);
   if (near) add(kindMatch(p, near, index.effects[near.kind.lead]!, index.priors, themes, elements), top[0]?.order ?? 0);
   for (const s of top) {
     if (full(s)) break;
@@ -977,13 +994,17 @@ export const filePath = (group: FileGroup | `x/${FileGroup}`, n: number, hash: s
 /** The page a number is on. */
 export const pageOf = (ord: number, page: number): number => Math.floor(ord / page);
 /** An effect page row: [id, title, timing, duration, needs, elemental 0|1, variants, target 0|1, quality]. */
-export type EffectPageRow = [string, string, string, number, string[], 0 | 1, string[], 0 | 1, number];
+export type EffectPageRow = [string, string, string, number, string[], 0 | 1, string[], 0 | 1, number, Readonly<Record<string, string>>?];
 /** A link page row: [keyword ref, effect numbers, options per effect, title, p, 'j' judged | 'c' compiled]. */
 export type LinkPageRow = [string, number[], PlainStyle[], string, number, 'j' | 'c'];
 
-export const effectRow = (e: EffectEntry): EffectPageRow => [e.id, e.title, e.timing, e.duration, e.needs, e.elemental ? 1 : 0, e.variants, e.target ? 1 : 0, e.q];
+export const effectRow = (e: EffectEntry): EffectPageRow => {
+  const row: EffectPageRow = [e.id, e.title, e.timing, e.duration, e.needs, e.elemental ? 1 : 0, e.variants, e.target ? 1 : 0, e.q];
+  if (e.aliasVariants) row[9] = e.aliasVariants;
+  return row;
+};
 export const linkRow = (l: LinkEntry): LinkPageRow => [l.id, l.e, l.o, l.title, l.p, l.level === 'judged' ? 'j' : 'c'];
-const fromEffectRow = (r: EffectPageRow): EffectEntry => ({ id: r[0], title: r[1], timing: r[2], duration: r[3], needs: r[4], elemental: r[5] === 1, variants: r[6], target: r[7] === 1, q: r[8] ?? 1 });
+const fromEffectRow = (r: EffectPageRow): EffectEntry => ({ id: r[0], title: r[1], timing: r[2], duration: r[3], needs: r[4], elemental: r[5] === 1, variants: r[6], target: r[7] === 1, q: r[8] ?? 1, ...(r[9] ? { aliasVariants: r[9] } : {}) });
 const fromLinkRow = (r: LinkPageRow): LinkEntry => ({ id: r[0], e: r[1], o: r[2], title: r[3], p: r[4], level: r[5] === 'j' ? 'judged' : 'compiled' });
 
 /** Bucket count for an index: a power of two giving buckets of about `target` posting numbers each, at least 16. */
@@ -1116,7 +1137,7 @@ export async function findIndexed(query: string, store: FindStore, o: FindOption
   const { out, add, full } = answers(o, o.profile ? await readFit(store) : undefined);
   const compose = async (first?: Match) => {
     const kinds = (m.kinds ?? []).map(([id, lead, w, modes]) => ({ id, lead, words: w, modes }));
-    const near = fallback(p, kinds, first);
+    const near = top[0]?.preserved ? null : fallback(p, kinds, first);
     if (near) add(kindMatch(p, near, await effectAt(near.kind.lead), m.priors, m.themes, m.elements), top[0]?.order ?? 0);
   };
   if (!top.length) await compose();

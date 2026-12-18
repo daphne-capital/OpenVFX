@@ -53,6 +53,9 @@ export function effectProblems(def: EffectDef): string[] {
   const aliases: unknown = def.aliases;
   need(aliases === undefined || (Array.isArray(aliases) && aliases.every((a) => typeof a === 'string' && ID.test(a) && a !== def.id) && new Set(aliases).size === aliases.length),
     'aliases must be distinct former ids like "category.kebab-name", other than the id');
+  if (def.aliasVariants !== undefined) need(!!def.aliasVariants && typeof def.aliasVariants === 'object' && !Array.isArray(def.aliasVariants)
+    && Object.entries(def.aliasVariants).every(([id, name]) => Array.isArray(aliases) && aliases.includes(id) && variants.includes(name)),
+    'aliasVariants must map former ids to declared variants');
   const names = Object.keys(def.params);
   // Every effect is fully customisable, so it declares many parameters; the cap only keeps `info` readable.
   need(names.length <= 24, 'at most 24 parameters');

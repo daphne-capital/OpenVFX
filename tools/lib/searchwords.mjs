@@ -147,5 +147,6 @@ export function searchOf(tags, blocked) {
   add({ ...en, e: [...learned, ...en.e] }, 'en', null, enProblem);
   add(s?.zh, 'zh', null, zhProblem);
   for (const [name, phrases] of Object.entries(s?.variants && typeof s.variants === 'object' ? s.variants : {})) add(phrases, 'en', name, enProblem);
+  for (const [name, phrases] of Object.entries(s?.variantsZh ?? {})) add(phrases, 'zh', name, zhProblem);
   return out.length ? out : null;
 }
