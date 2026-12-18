@@ -102,14 +102,14 @@ the play: the sheet then follows the play as styled, and the second line says wh
   not assume more than that: a generated flat style may be smooth (`fps` 0) or step at 8 to 15 drawings a second, a
   soft one may have an ink outline, step at up to 30, or have art pixels (a mix of neon and pixel does), and art
   pixels run from 2 to 4 screen pixels.
-- Imports only from `../../core/*.ts` and `../../shapes/*.ts`. The file ends in `export default defineEffect({...})`,
+- Imports only from `../../core/*.ts`, `../../blocks/*.ts` and `../../shapes/*.ts`. The file ends in `export default defineEffect({...})`,
   stays under 900 lines, and has no `any` and no suppression comments.
-- Do not change anything under `core/`, `render/`, `hosts/` or `tools/`. If the contract cannot express what you
+- Do not change anything under `blocks/`, `core/`, `render/`, `hosts/` or `tools/`. If the contract cannot express what you
   need, say so in your report; do not work around it.
 
 ### Type errors
 
-The gate type-checks your effect file and its own shape files under the repository's `tsconfig.json` (the `types`
+The gate type-checks your effect file and the blocks and shapes it uses under the repository's `tsconfig.json` (the `types`
 check). An effect can run and still fail it, and one such file fails the type check of the whole library. The usual
 causes, and the fix for each:
 
@@ -163,6 +163,70 @@ For `loop`, `sustained` and `reactive`:
 - **Loops must close.** A stream of particles repeats every *longest life*, so the longest life must divide the
   period (period 2 s: lives up to 1 s, 0.5 s, ...). Make the period a multiple of 1/3 s (1, 2, 3 ...), which is
   a whole number of drawings in the stepped themes; anything else stutters there.
+
+## Compose shared blocks
+
+Use a block when the motion already has a name: a pressure wave, a rolling cloud, a branching strike.
+Write a layer for what makes this effect different, such as the paving that reflects a strike. Import the block
+from its module; do not edit shared files to tune one effect. `node tools/blocks.mjs` renders every block alone
+in neon, toon and pixel to `.preview/blocks/library.look.jpg`.
+
+Call `block(fx, prefix, options)` in draw order. All take `at` (seconds, default 0), `duration` (seconds),
+`pos` (`[x, y]`, default origin) and `radius` (effect units, default 1). Leave room for the whole motion:
+`radius` is a scale, not a bound. Use positive sizes and durations. Counts are before intensity, density and budget.
+The prefix `vent` makes `smoke` into `ventSmoke`; `''` keeps `smoke`. Use different prefixes for independent copies.
+`parts: { ventSmoke: { opacity: 0.45 } }` changes just the smoke. The normal part and role rules apply:
+assign a role such as `cue` to the **resulting part name** before styling it with `@cue`.
+
+```ts
+import { defineEffect } from '../../core/index.ts';
+import { fireBurst } from '../../blocks/fire.ts';
+import { sparkStreaks } from '../../blocks/impact.ts';
+export default defineEffect({
+  id: 'fire.vent-pop', category: 'fire', title: 'Vent pop', timing: 'once', duration: 1, extent: 3, extentMax: 5,
+  use: 'Play when a pocket of gas catches fire at a vent.', elemental: true, events: ['hit.heavy'],
+  find: { en: ['vent pop', 'gas ignition', 'fire burst'], zh: ['喷火', '燃气爆燃'] }, kind: 'spray', objects: [],
+  params: {
+    radius: { default: 1, min: 0.5, max: 1.5, about: 'Radius of the flame.' },
+    rise: { default: 0.6, min: 0, max: 1, about: 'Lift in flame radii.' },
+    smoke: { default: 0.7, min: 0, max: 1, about: 'Opacity of the soot.' },
+    count: { default: 20, min: 4, max: 40, about: 'Sparks in the jet.' },
+    speed: { default: 9, min: 5, max: 12, about: 'Jet speed in units per second.' },
+    spread: { default: 2, min: 1, max: 4, about: 'Fan angle in radians.' },
+  },
+  variants: { clean: { about: 'A clear flame.', params: { smoke: 0 } },
+    narrow: { about: 'A tight jet.', params: { spread: 1 } }, wide: { about: 'A wide fan.', params: { spread: 4 } } },
+  build(fx) {
+    const { radius, rise, smoke, count, speed, spread } = fx.p;
+    fireBurst(fx, 'vent', { radius, rise, smoke });
+    sparkStreaks(fx, 'vent', { count, speed, spread });
+  },
+});
+```
+
+Costs are peak **marks / ribbon vertices / procedural quads**, sampled at 60 Hz, neon, seed 9, default options,
+no pictures. A sheet replaces a procedural quad with one budgeted mark. Sprite counts vary with seed and age.
+`flashLight` also emits one point light. Angles are radians, speeds units/s and accelerations units/s².
+
+| Module in `blocks/` | Block | Parts before prefix | Other options | Cost |
+| --- | --- | --- | --- | --- |
+| `fire.ts` | `fireBurst` | smoke, fireball | smoke 0–1, rise, turbulence 0–1 | 0 / 0 / 6 |
+| `fire.ts` | `embers` | embers | count, buoyancy, spread | 17 / 0 / 0 |
+| `smoke.ts` | `smokeLobes` | smoke | lobes 2–7, spread 0–2, rise, opacity 0–1 | 0 / 0 / 4 |
+| `smoke.ts` | `risingPlume` | plume, feed | height in radii, count | 9 / 0 / 1 |
+| `smoke.ts` | `steamWisp` | steam, wisp | height in radii, curl 0–1 | 0 / 0 / 2 |
+| `impact.ts` | `sparkStreaks` | sparks | count, dir, spread, speed, width, gravity, material, name | 24 / 0 / 0 |
+| `impact.ts` | `debrisChips` | chips | same as sparkStreaks | 14 / 0 / 0 |
+| `impact.ts` | `shockRing` | ring, echo | depth 0.2–1, width 0.01–0.12, material | 0 / 0 / 2 |
+| `impact.ts` | `dustRing` | scorch, dust | depth 0.2–1, heat 0–1, count | 13 / 0 / 2 |
+| `impact.ts` | `flashLight` | flash, light | brightness 0–3, material | 0 / 0 / 2 |
+| `energy.ts` | `electricArc` | pool, bolt, forks, contact | height, width, bend 0–0.4, forks 0–5, contact delay in seconds | 0 / 792 / 2 |
+| `energy.ts` | `waterCrown` | crown, droplets | lift 0.4–1.5, count | 13 / 0 / 1 |
+| `energy.ts` | `healingRise` | circle, sign, motes | height, count | 14 / 0 / 2 |
+
+`describeEffect(def, theme).layers` lists the ordinary layers. Its optional `sheetSlots` lists their requested
+pictures, also in the registry record. The installer follows block imports automatically; the optional pictures
+are separate. See [loading block sheets](FLIPBOOKS.md#loading-block-sheets).
 
 ## Layers
 

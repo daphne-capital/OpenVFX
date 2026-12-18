@@ -29,6 +29,29 @@ host.vfx.play('explosion.blast', { shapes, colors: ['#67efbd', '#173484', '#b0c7
 
 For every play, put `styles: { '*': { shapes } }` on the host instead. That style also applies to plays in other themes; a play can replace a picture with a mark, e.g. `shapes: { puff: 'smoke' }`. Missing or invalid assets leave their marks intact. Omit the loader entirely for no requests. The preview command is stricter: `--sheets` requires all named files and enables point lights; omit it to compare the plain marks. `hdr: 0` overrides cinematic’s canvas default of 1.
 
+## Loading block sheets
+
+A shape or sprite can request a picture with `sheet: 'fireball'` (or another `SheetSlot`). Without a matching
+sheet, the shape still draws its shader and the sprite still uses its normal mark or picture. A part's own
+`sprite` takes precedence. A plain image for `puff` replaces puff particles, not smoke shapes.
+
+`node tools/render.mjs fire.crust-blister-burst --theme cinematic --hdr 1 --sheets sheets` loads the extra
+slots that the effect declares, plus the theme defaults. For a game, install the matching files, for example
+`node tools/vfx.mjs add fire.crust-blister-burst --theme cinematic --sheet puff --sheet flame --sheet rolling-smoke --sheet fireball`.
+Use the same loader as above, adding just those slots before loading. A theme's explicit mappings win:
+
+```ts
+// def is the installed effect; import describeEffect from './vfx/core/index.ts'.
+const slots = describeEffect(def, cinematic).sheetSlots ?? [];
+const extra = Object.fromEntries(slots.map(slot => [slot, slot]));
+const theme = { ...cinematic, sheets: { ...extra, ...cinematic.sheets } };
+const shapes = await loadThemeSheets(theme, './vfx/sheets', console.warn);
+host.vfx.play(def, { shapes });
+```
+
+A game can also pass its own animated `Picture` in `shapes: { fireball: picture }`. Loading pictures is optional;
+no block fetches anything while it plays.
+
 ## Shipped matter sheets
 
 | Name | Motion | Frames | Playback | PNG + JSON (bytes) |

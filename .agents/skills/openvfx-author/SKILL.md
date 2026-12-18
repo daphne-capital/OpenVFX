@@ -36,6 +36,10 @@ node tools/render.mjs <id> --matrix       # prints the PNG contact sheet, then i
 
 Open the `.look.jpg` copy, never the PNG, and at most 8 pictures for the whole effect. Read two finished effects close to yours before changing the body.
 
+Before writing a layer, check [Compose shared blocks](../../../docs/AUTHORING.md#compose-shared-blocks).
+Use a block for a familiar motion, with a prefix and your parameters. Keep the signature silhouette custom.
+Import from `blocks/` without editing it.
+
 ## 3. The loop: render, look, fix the worst thing
 
 Do this at least three times, and keep going while anything still looks wrong:

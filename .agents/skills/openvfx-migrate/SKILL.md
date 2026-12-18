@@ -51,6 +51,9 @@ refused for a published id. A `REFUSED` line means stop and report it.
 Only the defects named for this file (a part that vanishes at the loop seam, a warp that shares a part name...).
 Keep every option working: colours only through the roles, every parameter across its range, every variant.
 
+When a listed defect needs a replacement layer, check [Compose shared blocks](../../../docs/AUTHORING.md#compose-shared-blocks)
+first. Preserve existing part names and timing. Import blocks without editing them; do not replace unaffected layers.
+
 ## 4. Look, if anything drawn changed
 
 ```
