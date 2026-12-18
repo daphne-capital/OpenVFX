@@ -1,4 +1,5 @@
-import { clamp01, defineEffect, ease, fade, fall, keys, ramp, TAU } from '../../core/index.ts';
+import { clamp01, defineEffect, ease, fade, fall, keys, materialPaint, ramp, TAU } from '../../core/index.ts';
+import { sparkStreaks } from '../../blocks/impact.ts';
 import type { Fx, Role } from '../../core/index.ts';
 import { ring } from '../../shapes/basic.ts';
 import { pressureWave } from '../../shapes/shockwave.ts';
@@ -82,7 +83,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     color: 'primary',
     color2: calm ? 'primary' : 'core',
     color3: 'accent',
-    glow: soft ? (calm ? 0.32 : 0.58) : 0.15,
+    glow: soft ? (calm ? 0.32 : 0.42) : 0.15,
     alpha: flat
       ? 1
       : calm
@@ -95,7 +96,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       turbulence: (calm ? 0.25 : 0.75) * dist,
       crest: (calm ? 0.62 : 0.76) + 0.14 * Math.min(1.5, chunk),
       inside: soft ? (calm ? 0.26 : 0.38) : 0,
-      bloom: soft ? (calm ? 0.4 : 0.78) : 0,
+      bloom: soft ? (calm ? 0.4 : 0.52) : 0,
     },
   });
 
@@ -125,7 +126,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     color: 'secondary',
     color2: 'accent',
     color3: 'secondary',
-    glow: soft ? (calm ? 0.2 : 0.38) : 0.1,
+    glow: soft ? (calm ? 0.2 : 0.26) : 0.1,
     alpha: flat
       ? 1
       : calm
@@ -138,7 +139,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       turbulence: (calm ? 0.2 : 0.95) * dist,
       crest: calm ? 0.65 : 0.82,
       inside: soft ? (calm ? 0.18 : 0.24) : 0,
-      bloom: soft ? (calm ? 0.25 : 0.45) : 0,
+      bloom: soft ? (calm ? 0.25 : 0.32) : 0,
     },
   });
 
@@ -259,32 +260,17 @@ function make(fx: Fx<Params>, calm: boolean): void {
       spin: calm ? 0 : [-10, 10],
       sizeOver: keys([0, 0.55], [0.14, 1], [0.74, 0.88], [1, 0]),
       alphaOver: fade(0.05, 0.18),
-      color: ['accent', 'primary', 'secondary'],
+      color: materialPaint('earth'),
       glow: soft ? 0.5 : 0,
     });
   }
 
   // ---- 6. Radial supersonic air-rush streaks riding just behind the leading edge ----
   if (!calm) {
-    const streakSpeed = 10.5 * (R / 5);
-    fx.sprites({
-      name: 'streaks',
-      sprite: 'spark',
-      at: 0.015,
-      count: (14 + 6 * thick) * n,
-      emit: 0.08,
-      life: [0.18, 0.34],
-      from: { shape: 'ring', r: R * 0.18 },
-      speed: [streakSpeed * 0.65, streakSpeed],
-      drag: 4.2,
-      size: [0.05, 0.085],
-      aspect: [3.2, 5.8],
-      rot: 'velocity',
-      sizeOver: keys([0, 0.6], [0.18, 1], [0.7, 0.7], [1, 0]),
-      alphaOver: fall(0.45, ease.out),
-      color: ['accent', 'primary', 'secondary'],
-      glow: 0.9,
-    });
+    for (const dir of [0, Math.PI]) {
+      sparkStreaks(fx, '', { name: 'streaks', at: 0.015, duration: 0.4, count: 7 + 3 * thick,
+        speed: 16 * (R / 5), dir, spread: Math.PI, gravity: 0, width: 0.094, material: 'lightning' });
+    }
   }
 
   // ---- Brief compression light, heavy thump sound and camera kick ----
