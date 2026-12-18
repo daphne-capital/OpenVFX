@@ -61,6 +61,12 @@ test('row-major atlas retains straight channels and leaves unused cells blank th
   assert.deepEqual([...atlas.subarray(56)], Array(8).fill(0));
 });
 
+test('six-way resampling keeps red independent of alpha and ignores uncovered light', () => {
+  const a = Uint8Array.of(20, 40, 60, 200), b = Uint8Array.of(240, 20, 80, 0);
+  assert.deepEqual([...mixFrames(a, b, .5, true)], [20, 40, 60, 100]);
+  assert.deepEqual([...resample([a, b], 2, 0, 3, true)[1]], [20, 40, 60, 100]);
+});
+
 test('straight heat and light are coverage weighted, even at zero opacity', () => {
   const clear = Uint8Array.of(0, 0, 255, 0), bright = Uint8Array.of(200, 240, 60, 200);
   assert.deepEqual([...mixFrames(clear, bright, .5)], [100, 240, 60, 100]);

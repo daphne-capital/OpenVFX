@@ -33,7 +33,7 @@ export const HELP = `OpenVFX: ready-made game effects, copied into your game as 
                                                         --size, --backdrop, --ambient, --quality and --theme
                                                         can refine the profile; flags override JSON
   node vfx.mjs info <id> [--json]                       parameters, events, timing and a snippet
-  node vfx.mjs add <id>... [--to <dir>] [--host canvas] [--theme neon] [--events] [--elements] [--js] [--force] [--sheet <name|preset.json>]
+  node vfx.mjs add <id>... [--to <dir>] [--host canvas] [--theme neon] [--events] [--elements] [--js] [--force] [--sheet <name|preset.json>] [--sixway]
                                                         copy effects and the runtime they need into <dir>/vfx/
   node vfx.mjs list [--to <dir>] [--json]               what is installed
   node vfx.mjs verify [--to <dir>]                      re-check every file against vfx/vfx.lock.json
@@ -69,7 +69,7 @@ const DEVICE = /^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i;
  * backslashes, no device names. The files this tool generates itself can never come from a registry.
  */
 export function checkPath(p, { generated = false } = {}) {
-  const sheet = generated && typeof p === 'string' && SHEET_NAMES.has(/^sheets\/([a-z][a-z0-9-]*)\.png$/.exec(p)?.[1]);
+  const sheet = generated && typeof p === 'string' && SHEET_NAMES.has(/^sheets\/([a-z][a-z0-9-]*)(?:\.six)?\.png$/.exec(p)?.[1]);
   const ok = typeof p === 'string' && p.length > 0 && p.length <= 200 && SAFE_PATH.test(p) && (SAFE_EXT.test(p) || sheet)
     && !p.split('/').some((s) => s === '.' || s === '..' || DEVICE.test(s));
   if (!ok) throw new Fail(`Refused an unsafe path from the registry: ${JSON.stringify(p)}`);
@@ -146,6 +146,7 @@ function parseArgs(argv, command) {
   if (command === 'add') valued.add('sheet');
   if (command === 'find') for (const key of ['profile', 'revision', ...Object.keys(PROFILE_FIELDS)]) valued.add(key);
   const switches = new Set(['json', 'events', 'elements', 'force', 'help', 'js', 'code']);
+  if (command === 'add') switches.add('sixway');
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (!arg.startsWith('--')) {
@@ -1551,7 +1552,8 @@ function setsFor(sets, hosts, themes, extra) {
  * Install effects and runtime sets into <to>/vfx/. Plans every file first, fetches and checks every checksum,
  * and only then writes, so a bad download leaves the folder as it was.
  */
-async function install({ ids, to, from, hosts, themes, events, elements, force, js = false, sheets = [] }) {
+async function install({ ids, to, from, hosts, themes, events, elements, force, js = false, sheets = [], sixway = false }) {
+  if (sixway && !sheets.length) throw new Fail('--sixway needs --sheet', 2);
   const target = resolve(to ?? '.');
   const vfxDir = join(target, 'vfx');
   const lock = readLock(vfxDir);
@@ -1586,7 +1588,7 @@ async function install({ ids, to, from, hosts, themes, events, elements, force, 
     if (!named && !SHEET_NAMES.has(match?.[1])) throw new Fail('--sheet needs a shipped name or a local simbake preset.json', 2);
     const name = named ? path : match[1];
     if (!SHEET_NAMES.has(name)) throw new Fail(`No shipped sheet ${name} in ${src.label}`, 2);
-    for (const ext of ['json', 'png']) {
+    for (const ext of sixway ? ['json', 'png', 'six.png'] : ['json', 'png']) {
       const file = name + '.' + ext;
       const rel = checkPath('sheets/' + file, { generated: true });
       if (named) {
@@ -1998,7 +2000,7 @@ export async function main(argv, out = console.log) {
         const index = await loadIndex(openSource(source));
         entryOf(index, id);
       }
-      const r = await install({ ids, to: flags.to, from: source, hosts: flags.host, themes: flags.theme, sheets: flags.sheet, events: flags.events, elements: flags.elements, force: flags.force, js: flags.js === true });
+      const r = await install({ ids, to: flags.to, from: source, hosts: flags.host, themes: flags.theme, sheets: flags.sheet, sixway: flags.sixway, events: flags.events, elements: flags.elements, force: flags.force, js: flags.js === true });
       const lines = [
         `Installed into ${r.vfxDir} from ${r.source} (registry ${r.index.version}, revision ${r.index.revision}).`,
         `Effects: ${r.effects.join(', ') || 'none'}`,

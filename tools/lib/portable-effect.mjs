@@ -92,7 +92,7 @@ function sample(plan, o) {
           const disabled = part?.off || use.empty || (st.reduced && (use.flash || use.warp));
           let reason = reasons[kind];
           const look = part?.sprite ? { ...b.look, mark: part.sprite } : b.look;
-          if (spec && pictureOf(spec.sprite, look)) reason = 'Picture texture';
+          if (spec && (pictureOf(spec.sprite, look) || (spec.sheet && look.mark === undefined && look.pictures?.[spec.sheet]))) reason = 'Picture texture';
           if (use.warp) reason = use.fallbackShape ? 'Scene warp: fallback shape only' : 'Scene warp: no scene or visible fallback (transparent)';
           if (disabled || reason) {
             if (disabled) layer.disabled = true;

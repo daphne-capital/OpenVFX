@@ -555,7 +555,7 @@ export async function buildRegistry({ js = false } = {}) {
     defaults: { host: hosts.includes('canvas') ? 'canvas' : (hosts[0] ?? null), theme: data.THEMES[0] ? themeFileOf(data, data.THEMES[0]) : (themes[0] ?? null) },
     hosts, themes,
     // Optional data, not a source/runtime set. Both languages share the parent registry's files/.
-    sheets: Object.keys(shipped).flatMap(name => ['json', 'png'].map(ext => fileInfo(`sheets/${name}.${ext}`))),
+    sheets: Object.keys(shipped).flatMap(name => ['json', 'png', 'six.png'].map(ext => fileInfo(`sheets/${name}.${ext}`))),
     // What every effect takes (Styling) and every named part takes (PartStyle), so `vfx info` lists them as they are.
     customise: customiseOptions(),
     runtime: { path: 'runtime.json', sha256: sha256(runtimeText) },
