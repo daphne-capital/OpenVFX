@@ -143,5 +143,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:30.427Z",
     "src": "dbf8c71c7a809e4690e40c9c4bb2bb0bb183594a56c55e49e3ccd282df8189ee"
-  }
+  },
+  "learned": [
+    "horizontal light blur shrinking"
+  ]
 }

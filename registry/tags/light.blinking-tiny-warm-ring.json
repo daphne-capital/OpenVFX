@@ -200,5 +200,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-17T00:44:54.185Z",
     "src": "ff7fcbdc748958d46c0372a0513ea9fce4172b982314991270998793d0e0ddac"
-  }
+  },
+  "learned": [
+    "tool tip rhythmic glow pulse"
+  ]
 }

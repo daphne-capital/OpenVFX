@@ -112,6 +112,8 @@
   },
   "learned": [
     "fading lamp light on tiles",
-    "pale moonlight spot on moss"
+    "pale moonlight spot on moss",
+    "dimming moonlight patch on stone",
+    "spotlight dimming to dark glow"
   ]
 }

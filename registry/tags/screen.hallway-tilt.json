@@ -110,5 +110,8 @@
     "by": "look:gpt-6.3-astra",
     "at": "2026-12-18T07:32:01.429Z",
     "src": "a38e24b0880305f7ea2f857b968aa23fee99ef4c6e5593796fcccbc697df352d"
-  }
+  },
+  "learned": [
+    "tilting stone floor camera drift"
+  ]
 }
