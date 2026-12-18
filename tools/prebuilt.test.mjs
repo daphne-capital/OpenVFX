@@ -1539,7 +1539,8 @@ describe('a registry published with --js: node tools/registry.mjs --out <dir> --
   test('every path is one any static host and a checksum list take: plain folder names, a known ending', () => {
     // Folder names of letters, digits, _ and - only (no dots: v0, not 0.1.0), so a manifest that pins each file by
     // its sha256 needs one more file ending, js, and nothing else to carry a release with its JavaScript.
-    const odd = tree(out).filter((path) => !/^(?:[\w-]+\/)*[\w.-]+\.(?:json|mjs|ts|txt|js)$/.test(path));
+    // The shipped simulation sheets are the only pictures: files/sheets/<name>.png, each beside its .json.
+    const odd = tree(out).filter((path) => !/^(?:[\w-]+\/)*[\w.-]+\.(?:json|mjs|ts|txt|js)$/.test(path) && !/^files\/sheets\/[\w-]+\.png$/.test(path));
     assert.deepEqual(odd, []);
   });
 
