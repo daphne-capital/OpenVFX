@@ -118,13 +118,13 @@ repeated `[leftX,leftY,rightX,rightY,r,g,b]` cross-sections. Join adjacent pairs
 the exported path, not the future motion of a game object.
 
 **Baked layers.** `sheet` is a relative [sheet JSON](SPRITE-SHEETS.md) filename, `reason` says why, `shape` may
-name the shader. `shape`, `post`, `field`, `sim`, `mesh` and picture-textured sprites use this path. Look up a
+name the shader. `shape`, `post`, `field`, `sim`, `mesh`, `volume` and picture-textured sprites use this path. Look up a
 sheet frame by **time**, not manifest frame number: identical cells may be merged. Use that sheet's pivot and
 pixels per unit; the exporter retries clipped layers with the baker's measured margin. `screen: true` maps the
 whole square to the viewport, which can stretch a screen shader. For `screen: false` place it at the effect
 origin. Draw the sheet's split normal page then its additive page, or the recommended multiply/screen page.
 A warp cannot sample the destination scene in a sheet: it records its declared fallback, or a transparent layer
-explicitly labelled as such. A baked mesh is a flat view, not geometry. Baked layers cannot be independently
+explicitly labelled as such. A baked mesh is a flat view, not geometry. A [volume](VOLUMES.md) records its ordinary shape fallback, not the density grid. Baked layers cannot be independently
 resimulated or recoloured like data tracks.
 
 ## Mapping to an engine
