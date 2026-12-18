@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "screen.spinning-cap-zoom",
+  "search": {
+    "variants": {
+      "slowHold": {
+        "e": [
+          "slow camera zoom hold",
+          "gradual push in and hold"
+        ],
+        "c": [
+          "linger on close-up"
+        ]
+      }
+    }
+  }
+}

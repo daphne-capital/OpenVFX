@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.rainbow-soap-bubble-dome",
+  "search": {
+    "variants": {
+      "swirlingBurst": {
+        "e": [
+          "swirling soap bubbles bursting",
+          "spinning bubbles popping"
+        ],
+        "c": [
+          "iridescent bubble cluster"
+        ]
+      }
+    }
+  }
+}

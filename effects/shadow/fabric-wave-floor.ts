@@ -493,6 +493,18 @@ export default defineEffect({
         hemRipple: { colors: ['#bec6cf', '#3d444d', '#f2f7fc'], size: 0.85 },
       },
     },
+    clothDustWave: {
+      about: 'A broad fold sweeps across rough canvas and lifts a wave of pale dust above the cloth.',
+      colors: ['#626263', '#262529', '#a09380'],
+      glow: 0,
+      density: 3,
+      intensity: 1.65,
+      params: { width: 3.1, depth: 1.3, waveCount: 1.8, waveHeight: 1.65, waveSpeed: 2, sheen: 0.28, threads: 28 },
+      parts: {
+        waveCrests: { off: true },
+        fabricThreads: { colors: ['#c5a178', '#896244', '#e2c69e'], size: 0.8, offset: [0.04, 0.5] },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

@@ -249,6 +249,7 @@ export default defineEffect({
   id: 'shadow.nightmare-corridor-stretch',
   title: 'Nightmare Corridor Stretch',
   category: 'shadow',
+  objects: ['walls', 'frames', 'farDoor'],
   source: 'nightmare-corridor-stretch/pinstripe-hall-lengthening',
   use: 'An uncanny pinstripe hallway stretches endlessly away toward a luminous ajar far doorway while dust and draughts drain inward; place at a portal, threshold, or cursed character and stop when the illusion breaks.',
   find: {
@@ -299,6 +300,14 @@ export default defineEffect({
       colors: ['#64748b', '#1e293b', '#94a3b8', '#e2e8f0'],
       params: { pullSpeed: 0, wallTilt: 0, dust: 0, draught: 4, stretchLength: 1.2 },
       volume: 0.4,
+    },
+    stripedShadows: {
+      about: 'Long striped shadows stretch out from the far end of a sunlit passage.',
+      colors: ['#fff0c5', '#0e1122', '#645351', '#fff2d4'],
+      glow: 0,
+      speed: 0.4,
+      params: { hallWidth: 1.75, stretchLength: 1.85, stripes: 4, wallTilt: -0.08, pullSpeed: -1, dust: 0, draught: 0 },
+      parts: { frames: { off: true }, farDoor: { off: true } },
     },
     compact: {
       about: 'A narrow doorway stretch suited to a small threshold or trap, with fewer frames and gentle motion.',

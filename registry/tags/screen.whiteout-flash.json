@@ -2,7 +2,7 @@
   "v": 1,
   "id": "screen.whiteout-flash",
   "src": {
-    "effects/screen/whiteout-flash.ts": "88ba5d88692bb1000199db3e8e1190a1b04da69ebb86729e0dee80427f1eccfc"
+    "effects/screen/whiteout-flash.ts": "f644b7abcbe5e36d885a7681f8ad7ae3a19ae57577791f7ec4e168146e4eab5f"
   },
   "kind": "wash",
   "kind2": null,
@@ -141,6 +141,17 @@
         "c": [
           "soft warm screen flash",
           "peach glow fade"
+        ]
+      },
+      "complementaryAfterimage": {
+        "e": [
+          "fading complementary color afterimage",
+          "negative retinal afterimage",
+          "orange glare cyan afterimage"
+        ],
+        "c": [
+          "retinal burn in",
+          "lingering cyan ghost"
         ]
       }
     },

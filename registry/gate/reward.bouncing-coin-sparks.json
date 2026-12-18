@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/reward/bouncing-coin-sparks.ts": "01dc18c5e482faf28e1811752bec0e87a492a75009c162c2f6f2c268c063dab0",
+    "effects/reward/bouncing-coin-sparks.ts": "bd6eb3c1f38d041a69fd5494cc7419ba5f4461551a7059f86b713814be2f9ef2",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
@@ -42,6 +42,7 @@
       "jackpotBlaze",
       "arcaneMints",
       "neonFloorRipple",
+      "garageFloorSparks",
       "candyScatter"
     ],
     "variantReach": {
@@ -51,6 +52,7 @@
       "jackpotBlaze": 4.211,
       "arcaneMints": 3.511,
       "neonFloorRipple": 2.853,
+      "garageFloorSparks": 3.328,
       "candyScatter": 2.375
     },
     "closest": {

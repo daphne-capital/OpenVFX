@@ -246,6 +246,12 @@ export default defineEffect({
       about: 'Someone running up the stairs: four light steps in a cycle, a single ripple each and a thin puff.',
       params: { steps: 4, weight: 0.55, pulses: 1, rings: 1, dust: 0.6, rippleSpeed: 1.8 },
     },
+    stairDust: {
+      about: 'Each quiet step sends a faint dust ripple across a tread on an existing staircase.',
+      colors: ['#a9977e', '#796e60', '#746657', '#e8dac1'], glow: 0, shake: 0, opacity: 0.68,
+      params: { steps: 2, weight: 0.7, rings: 1, dust: 0.55, reach: 1.55, lift: 0.75 },
+      parts: { stair: { off: true }, impact: { off: true }, ripples: { off: true }, dustRings: { size: 1.55 }, dust: { size: 1.2 } },
+    },
     cellar: {
       about: 'A damp cellar stair: a thick brown haze of dust in four slow rings.',
       colors: ['#b59a72', '#4a3524', '#8a6a3c', '#f0e2c0'], params: { dust: 3, rings: 4, lift: 0.7, rippleSpeed: 0.6, reach: 1.3 },

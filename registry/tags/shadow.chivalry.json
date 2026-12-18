@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.chivalry",
   "src": {
-    "effects/shadow/chivalry.ts": "b82265dc0c57910fa2d1bf45cd83b55dcaaf70c982db76bf708ffbd0dd82054a"
+    "effects/shadow/chivalry.ts": "a60a5e56dfadcee25b892fe19c52baad78c4be2483fe54c101deaae0244f3ca3"
   },
   "kind": "sweep",
   "kind2": null,
@@ -128,6 +128,18 @@
           "subtle dull armor catch",
           "plain clean short gleam",
           "understated weathered shine"
+        ]
+      },
+      "visorWaterline": {
+        "e": [
+          "bright waterline around visor",
+          "visor waterline",
+          "aqua visor rim",
+          "wet visor edge highlight"
+        ],
+        "c": [
+          "curved water reflection",
+          "helmet rim highlight"
         ]
       }
     },

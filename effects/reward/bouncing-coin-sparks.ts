@@ -874,6 +874,12 @@ export default defineEffect({
       shake: 0,
       volume: 0,
     },
+    garageFloorSparks: {
+      about: 'Hot metal sparks spray across the garage floor, skipping low and cooling to red.',
+      colors: ['#ffac34', '#ff7215', '#ffce58'], gravity: 1.5, shake: 0, volume: 0,
+      params: { coins: 19, coinSize: 0.11, dropHeight: 2.3, spread: 2.65, bounce: 0.58, sparksPerBounce: 10, sparkHeat: 1.06, embers: 0 },
+      parts: { coins: { size: 0.32 }, strikeBurst: { off: true }, impactFlashes: { size: 0.55 }, sparks: { size: 0.86, colors: ['#ffe79a', '#ff921d', '#f5430b'] } },
+    },
     candyScatter: {
       about: 'A handful of glossy candy buttons bounce apart and skitter across the floor.',
       colors: ['#ff365f', '#19d6c4', '#ffb92e'],

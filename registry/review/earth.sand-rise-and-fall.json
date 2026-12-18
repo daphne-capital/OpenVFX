@@ -1,0 +1,14 @@
+{
+  "id": "earth.sand-rise-and-fall",
+  "author": "astra-build-3553",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/earth/sand-rise-and-fall.ts": "5804797ad89d83f5e76b31bcf8829901880fe71e6ec3835dbbc7d8b9cc1a2d3f"
+  },
+  "sheet": "029f34b08b8e4a6263a31a658c4970bc27730cb172d01360ff6fcab6c1b143d2",
+  "at": "2026-12-18T05:59:37.833Z",
+  "history": []
+}

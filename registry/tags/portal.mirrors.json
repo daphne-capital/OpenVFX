@@ -2,7 +2,7 @@
   "v": 1,
   "id": "portal.mirrors",
   "src": {
-    "effects/portal/mirrors.ts": "feab17e653f7e9241681f10dbe0de815db60c1aff3f319470caba630654b96d4"
+    "effects/portal/mirrors.ts": "566442f500389128239bbf6e67881d8b2547f3145eb74f8cce5f923257b17e9f"
   },
   "kind": "rings",
   "kind2": "reflect",
@@ -192,6 +192,18 @@
         "c": [
           "koi sipping water",
           "fish feeding at surface"
+        ]
+      },
+      "goldenReflection": {
+        "e": [
+          "golden portal reflection materializes",
+          "golden gateway opens",
+          "portal above reflected light",
+          "glowing gold oval portal"
+        ],
+        "c": [
+          "golden reflection",
+          "oval rings"
         ]
       }
     },

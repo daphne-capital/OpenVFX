@@ -311,6 +311,15 @@ export default defineEffect({
       params: { kickSpeed: 1.55, barLength: 0.5, dragEase: 1.8, streakCount: 7, smearWidth: 2.2, bandHeight: 1.8, skew: 0, peelSparks: 0 },
       parts: { panBar: { off: true }, edgePeel: { off: true } },
     },
+    shrinkingLight: {
+      about: 'Horizontal blurs of pale blue light stretch out briefly, then shrink and fade.',
+      colors: ['#d5f6ff', '#68bcff', '#f4ffff', '#ffffff'],
+      speed: 0.72,
+      intensity: 0.94,
+      glow: 1.85,
+      params: { kickSpeed: 0.9, barLength: 0.5, dragEase: 1.85, streakCount: 4, smearWidth: 2.4, bandHeight: 0.61, skew: 0, peelSparks: 0 },
+      parts: { panBar: { off: true }, edgePeel: { off: true } },
+    },
     retroAction: {
       about: 'A punchy action-film snap pan: fiery amber-red slanted smear bands with strong rolling-shutter skew.',
       colors: ['#ff9f1a', '#c23616', '#fff200', '#fffbe6'],

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.growing-paper-pile",
   "src": {
-    "effects/shadow/growing-paper-pile.ts": "907a9f8225eb04c3c3bc120018571db37d832daa66378df2967cbf0d894da57f"
+    "effects/shadow/growing-paper-pile.ts": "11122504f95d060ed684c24267753eb551b4e26c53fa202c1abfb2a91d99079b"
   },
   "kind": "shadow",
   "kind2": null,
@@ -110,6 +110,18 @@
         "c": [
           "oversized soft purple silhouette",
           "slow narrow paperwork tower"
+        ]
+      },
+      "fallingObject": {
+        "e": [
+          "falling object shadow growing",
+          "expanding landing shadow",
+          "falling crate shadow",
+          "drop zone shadow"
+        ],
+        "c": [
+          "incoming object warning",
+          "crate landing spot"
         ]
       }
     },

@@ -296,8 +296,8 @@ export default defineEffect({
   extent: 3.0,
   extentMax: 4.7,
   elemental: true,
-  kind: 'flock',
-  objects: [],
+  kind: 'trail',
+  objects: ['birds'],
   params: {
     birds: { default: 4, min: 2, max: 5, about: 'Number of flying birds in the flock; rounded to a whole number.' },
     flightSpan: { default: 4.4, min: 2.8, max: 6.2, about: 'Horizontal distance the flock crosses from entry to exit, in units.' },
@@ -325,6 +325,19 @@ export default defineEffect({
       colors: ['#3d4a66', '#181c2b', '#88a8cc'],
       params: { birds: 2, flightSpan: 4.8, arcHeight: 0.28, birdSize: 0.84, flapRate: 2.0, trailWidth: 0.30, trailLength: 0.75, feathers: 0 },
       parts: { trailWisps: { off: true } },
+    },
+    turbineMist: {
+      about: 'Two pale turbine wakes twist through drifting banks of blue-grey mist.',
+      colors: ['#9abaca', '#7096ac', '#d0e7ee'],
+      speed: 0.78,
+      density: 2,
+      params: { birds: 2, flightSpan: 5.2, arcHeight: 0.2, birdSize: 1.08, flapRate: 4.6, trailWidth: 0.44, trailLength: 0.78, feathers: 0 },
+      parts: {
+        birds: { off: true },
+        airTrails: { colors: ['#84adbf', '#557387', '#e2f6fc'], size: 1.25 },
+        vortexLines: { size: 2 },
+        trailWisps: { colors: ['#bbd6e3', '#789aaf', '#e2f4ff'], size: 3.5 },
+      },
     },
     phantomFlock: {
       about: 'A slow, eerie spectral flock of large birds trailing wide pale-edged vapour ribbons.',

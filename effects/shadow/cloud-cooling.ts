@@ -82,6 +82,11 @@ export default defineEffect({
       params: { width: 0.92, crossing: 0.89, softness: 0.31, billow: 0.1, track: -0.18 },
       speed: 0.62,
     },
+    blueWedge: {
+      about: 'A wedge of dark blue shade spreads across sunlit ground and recedes.',
+      colors: ['#3176d6', '#09245c', '#e4b878', '#fff1d6'],
+      params: { depth: 0.54, width: 0.59, softness: 0.04, billow: 0.05, track: -0.38, crossing: 0.95 },
+    },
   },
   build: fx => draw(fx),
   reduced: fx => draw(fx, true),

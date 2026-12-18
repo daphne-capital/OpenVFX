@@ -502,6 +502,17 @@ export default defineEffect({
       params: { width: 3.8, height: 4.2, folds: 4, swell: 1.55, breathRate: 1, slant: -0.08, sheer: 0.2, dust: 0 },
       parts: { windowSpill: { off: true }, foldRims: { off: true }, wallDust: { off: true } },
     },
+    goldFlash: {
+      about: 'Gold light flashes between dark curtain shadows as the folds snap shut and part again.',
+      colors: ['#ffbd17', '#371904', '#fff08a'],
+      speed: 2.2,
+      glow: 1.25,
+      params: { folds: 5, swell: 1.8, breathRate: 3, slant: 0.08, sheer: 0.65, dust: 0 },
+      parts: {
+        curtainShadows: { colors: ['#572b06', '#190e09', '#b56a09'] },
+        windowSpill: { colors: ['#ffcb19', '#ffb400', '#fff184'] },
+      },
+    },
     longSway: {
       about: 'A tall, slender pleated curtain ripples and sways in a slow rolling wave.',
       colors: ['#a4b4eb', '#3b4680', '#e4e9ff'],

@@ -141,6 +141,8 @@ export default defineEffect({
   id: 'shadow.chivalry',
   title: 'Helm flash',
   category: 'shadow',
+  kind: 'sweep',
+  objects: [],
   use: 'A knight turns his visor to the sun: a star of light leaps across the brow and slides down the cheek plate. Play it on the head, and drive it with the head turn.',
   find: {
     en: ['helm flash', 'helmet glint', 'visor glint', 'armor glint', 'sun on steel', 'knight', 'sun glare', 'lens flare', 'metal shine'],
@@ -181,6 +183,12 @@ export default defineEffect({
     blinding: {
       about: 'A huge, quick flash with wide rays and big ghost rings, as the sun hits polished plate full on.',
       params: { flashWidth: 1.1, glare: 2, rays: 1, ghosts: 2, sweepTime: 0.8, fadeTime: 0.4, glitter: 6, flecks: 16 }, pitch: 1.2,
+    },
+    visorWaterline: {
+      about: 'A bright aqua waterline sweeps around the curved rim of the visor.',
+      colors: ['#b9ffff', '#0365b9', '#00c9ed'], scale: 1.5, glow: 1.35,
+      params: { helm: 0.95, visorAngle: 12, flashWidth: 1, trail: 0.5, sweepTime: 1.8, fadeTime: 0.5, glitter: 0, flecks: 0 },
+      parts: { star: { off: true }, glare: { off: true }, ghosts: { off: true } }, volume: 0,
     },
     matte: {
       about: 'A worn plate: just a thin star and a short streak, with no glare, rings, glitter or sparks.',

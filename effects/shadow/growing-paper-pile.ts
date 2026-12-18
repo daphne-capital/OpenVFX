@@ -316,6 +316,19 @@ export default defineEffect({
     dust: { default: 12, min: 0, max: 26, about: 'Paper dust puffs and motes raised as the stack settles; 0 for none.' },
   },
   variants: {
+    fallingObject: {
+      about: 'A soft rectangular shadow expands at the landing spot of a falling crate.',
+      colors: ['#39394b', '#030309', '#656577', '#77778a'],
+      speed: 2.4,
+      glow: 0,
+      params: { stackWidth: 0.65, stackHeight: 0.75, length: 0.85, skew: 0.08, lightAngle: 56, softness: 0.5, sheets: 0, dust: 0 },
+      parts: {
+        groundShadow: { size: 2.35 },
+        castShadow: { size: 0.15, colors: ['#16151e', '#030309', '#252532'] },
+        paperPile: { off: true },
+        lightRim: { off: true },
+      },
+    },
     overtime: {
       about: 'Warm late-night desk lamp casting a very long, crooked shadow from a towering stack of overtime paperwork.',
       colors: ['#ffbe55', '#3d2247', '#ffe299', '#fff7e0'],

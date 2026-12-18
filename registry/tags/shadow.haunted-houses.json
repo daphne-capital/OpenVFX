@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.haunted-houses",
   "src": {
-    "effects/shadow/haunted-houses.ts": "f0bbcf610a464ab3a2b944380fe7ec5d162f2948c6c159b66233435c2fb48821"
+    "effects/shadow/haunted-houses.ts": "e6ce0d9a3bfaa76e1d6c9454ac33dc8e1df60faea52c4c6126147d025ea1a056"
   },
   "kind": "rings",
   "kind2": null,
@@ -122,6 +122,17 @@
           "thick brown dust haze",
           "musty stair rings",
           "dark basement footsteps"
+        ]
+      },
+      "stairDust": {
+        "e": [
+          "faint dust ripple from stair",
+          "dust ring on a step",
+          "light footfall dust"
+        ],
+        "c": [
+          "dusty staircase",
+          "soft footsteps"
         ]
       }
     },

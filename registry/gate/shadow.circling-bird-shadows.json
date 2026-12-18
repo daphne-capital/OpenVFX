@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/shadow/circling-bird-shadows.ts": "647448d3066bac23f3adf593b61d38a649e0ffa46819b4d820ed5423166b4a81",
+    "effects/shadow/circling-bird-shadows.ts": "4a8f0927a876db9779dfb17c13a650b023c4c339cac683d3242e3e59e736cf5a",
     "shapes/shadow-circling-bird-shadows.ts": "7d53c1b905818bf8957ce87df16b8f623f6b327865480c1fe4754ce432f30f4d"
   },
-  "core": "6c72e12c",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 18,
@@ -38,13 +38,15 @@
       "desertNoon",
       "carrionFlock",
       "duskCrows",
-      "highThermal"
+      "highThermal",
+      "roofTilePass"
     ],
     "variantReach": {
       "desertNoon": 2.788,
       "carrionFlock": 3.08,
       "duskCrows": 3.13,
-      "highThermal": 1.882
+      "highThermal": 1.882,
+      "roofTilePass": 3.384
     },
     "closest": {
       "id": "light.star-projector-night-light",

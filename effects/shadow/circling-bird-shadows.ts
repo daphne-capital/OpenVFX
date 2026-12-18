@@ -281,6 +281,14 @@ export default defineEffect({
       params: { birds: 2, wingSpan: 0.65, edgeSoftness: 0.88, shadeDepth: 0.6, swirlWidth: 0.07 },
       parts: { dustPuffs: { off: true } },
     },
+    roofTilePass: {
+      about: 'Two bird shadows glide in broad arcs over existing roof tiles without dust or ground markings.',
+      colors: ['#655052', '#40333d', '#514049'],
+      glow: 0,
+      speed: 0.66,
+      params: { birds: 2, orbitRadius: 2.14, wingSpan: 1.04, orbitTurns: 1, edgeSoftness: 0.22, shadeDepth: 0.85, dust: 0 },
+      parts: { groundRing: { off: true }, dustSwirls: { off: true }, sunGlow: { off: true } },
+    },
   },
   build(fx) {
     make(fx, false);
