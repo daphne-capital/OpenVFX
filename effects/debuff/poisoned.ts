@@ -125,7 +125,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       rot: [0, TAU],
       spin: calm ? 0 : [-0.6, 0.6],
       wobble: calm ? undefined : { amp: 0.07, freq: 1.3 },
-      color: ['secondary', 'primary', 'secondary'],
+      color: ['secondary', 'accent', 'secondary'],
       glow: soft ? 0.38 : 0.1,
       close: shrinkOut,
     });
@@ -168,7 +168,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- 3. Small bubbles in the main colour rise from the body and pop with tiny rings
 
   const bubbleRate = fx.p.bubbleRate * n;
-  // Main rising bubbles: plump discs in the main colour (with crisp ink outline in toon, luminous orb in neon, chunky
+  // Main rising bubbles: plump discs that take on the accent as they swell (with crisp ink outline in toon, luminous orb in neon, chunky
   // bubble in pixel), rising buoyantly on negative gravity and swelling slightly right before popping.
   fx.sprites({
     name: 'bubbles',
@@ -186,7 +186,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     alpha: soft ? 0.96 : 1,
     alphaOver: fade(0.08, 0.12),
     wobble: calm ? undefined : { amp: 0.08, freq: 2.2 },
-    color: ['primary', 'primary', hot],
+    color: ['primary', 'accent', hot],
     glow: soft ? 0.75 : 0.15,
     close: shrinkOut,
   });
@@ -438,6 +438,7 @@ export default defineEffect({
   id: 'debuff.poisoned',
   title: 'Poisoned',
   category: 'debuff',
+  kind: 'bubbles', objects: [],
   use: 'A character is poisoned and taking damage over time. Play it at their feet and stop it when the poison wears off or is cured.',
   find: {
     en: ['poisoned', 'poison', 'toxic', 'venom', 'debuff', 'poison debuff', 'damage over time', 'acid', 'sickness', 'status effect'],
@@ -457,7 +458,7 @@ export default defineEffect({
     bubbleSize: { default: 1, min: 0.5, max: 2, about: 'Size of the rising bubbles and the tiny rings when they pop.' },
     rise: { default: 1, min: 0.5, max: 1.6, about: 'How high the bubbles and lifting haze climb above the character.' },
     radius: { default: 0.75, min: 0.45, max: 1.4, about: 'Width of the body area and floor haze in units; 0.75 suits a character one unit wide.' },
-    drips: { default: 3, min: 0, max: 8, about: 'Viscous poison drips falling from the body to the floor each second; rounded to a whole number.' },
+    drips: { default: 3, min: 0, max: 8, about: 'Viscous poison drips falling from the body to the floor each second; rounded to a whole number, 0 for no drips or splotches.' },
     dripSize: { default: 1, min: 0.5, max: 2, about: 'Size of the falling droplets and the fading splotches they leave on the floor.' },
     pulseStrength: { default: 1, min: 0, max: 2, about: 'Strength of the bad-colour damage flicker over the body each second; 0 holds the body steady.' },
   },
