@@ -156,6 +156,7 @@ class Probe extends Builder {
   override trail(spec: TrailSpec): void { this.note('ribbon', spec.name); super.trail(spec); }
   override text(spec: TextSpec): void { this.note('text', spec.name); super.text(spec); }
   override shape(def: ShapeDef, spec: ShapeSpec): void { this.note('shape', spec.name, def); super.shape(def, spec); }
+  override mesh(spec: import('./mesh.ts').MeshSpec): void { this.note('mesh', spec.name); super.mesh(spec); }
   override post(def: ShapeDef, spec: PostSpec): void {
     // A warp is drawn where the host hands over its picture; elsewhere what stands in for it is drawn, as a shape.
     if (!def.warp || this.warps) this.note('shape', spec.name, def, true);

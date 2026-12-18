@@ -425,6 +425,8 @@ export interface ParamSpec {
 }
 
 /** What an effect file's `build` receives. K is the effect's own parameter names. */
+export type { MeshSpec } from './mesh.ts';
+export type { MeshKind } from './mesh-geometry.ts';
 export interface Fx<K extends string = string> {
   /** Resolved parameters, by the names the effect declared. */
   readonly p: Readonly<Record<K, number>>;
@@ -451,6 +453,7 @@ export interface Fx<K extends string = string> {
   ribbon(spec: RibbonSpec): void;
   trail(spec: TrailSpec): void;
   shape(def: ShapeDef, spec: ShapeSpec): void;
+  mesh(spec: import('./mesh.ts').MeshSpec): void;
   post(def: ShapeDef, spec: PostSpec): void;
   text(spec: TextSpec): void;
   feel(spec: FeelSpec): void;

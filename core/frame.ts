@@ -66,7 +66,8 @@ export interface TextItem extends Standing, Styled {
   v: [number, number, number];
   rgba: [number, number, number, number];
 }
-export type DrawItem = MarksItem | RibbonItem | ShapeItem | TextItem;
+export type { MeshItem } from './mesh.ts';
+export type DrawItem = import('./mesh.ts').MeshItem | MarksItem | RibbonItem | ShapeItem | TextItem;
 export interface LightItem { x: number; y: number; z: number; r: number; g: number; b: number; intensity: number; radius: number }
 
 /** Per-play motion preference for hosts that need it. Keep the shared and baked light records plain. */

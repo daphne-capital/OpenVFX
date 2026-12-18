@@ -7,6 +7,8 @@ import { Frame, reducedLights } from './frame.ts';
 import { addOf, bounced, dressed, FLAT, flatFade, flatLevel, flatShape, FLIGHT, markShape, modsOf, NO_MODS, pictureMark, pictureOf, placed, SPRITE_SHAPES, uprightRot } from './part.ts';
 import type { Mods } from './part.ts';
 import { hash, hash01, noise1, Rng } from './rng.ts';
+import { lightOwners, meshBatch } from './mesh.ts';
+import type { MeshSpec } from './mesh.ts';
 import { simLayer } from './sim.ts';
 import type { SimMem } from './sim.ts';
 import { partLook, rampAt, slotsOf, wholeRecolour } from './style.ts';
@@ -67,7 +69,8 @@ export interface Layer {
 }
 /** One declared layer, as the registry and the gate see it. */
 export interface LayerUse {
-  kind: 'sprites' | 'ribbon' | 'trail' | 'shape' | 'post' | 'text' | 'light' | 'sim';
+  kind: 'sprites' | 'ribbon' | 'trail' | 'shape' | 'post' | 'text' | 'light' | 'sim' | 'mesh';
+  geometry?: MeshSpec['geometry'];
   /** The part this layer belongs to (LayerTiming.name), when it has one. */
   name?: string;
   at: number;
@@ -744,6 +747,7 @@ function lightLayer(spec: LightSpec, def: EffectDef, look: Look, m: Mods): Layer
         z: pl.oz + pl.s * (pl.bxz * x + pl.byz * y), r: rgb[0], g: rgb[1], b: rgb[2], intensity, radius: spec.radius * pl.s,
       };
       if (run.reduced) reducedLights.add(light);
+      lightOwners.set(light, run);
       run.frame.lights.push(light);
     },
   };
@@ -857,6 +861,35 @@ export class Builder implements Fx {
     const again = part !== null && typeof part.look.mark === 'object' && spec.name !== undefined && this.pictured.has(spec.name);
     if (part && typeof part.look.mark === 'object' && spec.name !== undefined) this.pictured.add(spec.name);
     this.layers.push(part && !again ? dressed(shapeLayer(def, spec, this.def, part.look, this.layers.length, part.mods), part.look) : OFF);
+  }
+  mesh(spec: MeshSpec): void {
+    this.uses.push({ kind: 'mesh', name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start', ground: true,
+      geometry: spec.geometry, fallback: spec.fallback !== undefined, empty: spec.count === 0 });
+    const part = this.part(spec.name, spec.color ?? 'primary', spec.color2 ?? 'secondary', spec.color3 ?? 'accent');
+    if (!part) { this.layers.push(OFF); return; }
+    const { look, mods } = part;
+    const index = this.layers.length;
+    const clock = clockOf(spec, this.def);
+    const turns = turnsOf(this.def, clock.dur, mods.rate);
+    const batch = meshBatch(spec, look, mods, this.density);
+    const fallback = spec.fallback && spec.fallback !== 'none'
+      ? shapeLayer(spec.fallback.shape, spec.fallback.spec, this.def, look.mark ? { ...look, mark: undefined } : look, index, mods) : null;
+    this.layers.push(dressed({ draw(run) {
+      if (phase(clock, run, mods) < 0) return;
+      ending(spec, clock, run, mods);
+      const u = PHASE.u;
+      const seed = hash(run.seed, index, run.seamless ? turnOf(PHASE.k, turns) : PHASE.k);
+      const item = batch(run, u, u * clock.dur, seed, at(spec.size, u) * END.s,
+        at(spec.alpha, u) * END.a * END.o * (clock.loop ? run.rise : 1));
+      if (!item) return;
+      if (fallback) {
+        const before = run.frame.items.length;
+        fallback.draw(run);
+        const shape = run.frame.items.length > before ? run.frame.items.pop() : null;
+        if (shape?.kind === 'shape') item.fallback = shape;
+      }
+      run.frame.items.push(item);
+    } }, look));
   }
   post(def: ShapeDef, spec: PostSpec): void {
     // Styling.flash dims every full-screen flash, and at 0 leaves them out like a part switched off.

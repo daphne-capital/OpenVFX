@@ -379,6 +379,8 @@ function canvasRenderer(canvas: HTMLCanvasElement, bloom: boolean) {
         }
         return Math.floor(item.count / 3);
       }
+      case 'mesh':
+        return item.fallback ? drawItem(ctx, frame, { ...item.fallback, art: item.art, blend: item.blend }) : 0;
       case 'shape':
         ctx.globalCompositeOperation = blend(item.add);
         opacity(ctx, item.t[3]);
