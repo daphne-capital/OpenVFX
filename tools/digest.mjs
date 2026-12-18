@@ -20,7 +20,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = resolve(import.meta.dirname, '..');
 export const SAMPLES = 12;
 export const THEME_IDS = ['neon', 'toon', 'pixel'];
-export const EXPORT_DIRS = ['core', 'render', 'shapes', 'themes', 'elements', 'events', 'effects'];
+export const EXPORT_DIRS = ['core', 'render', 'shapes', 'blocks', 'themes', 'elements', 'events', 'effects'];
 const HEADER = `# openvfx digest v1 samples=${SAMPLES} seed=1 themes=${THEME_IDS.join(',')}`;
 const MARK = 20;
 const VERT = 12;
