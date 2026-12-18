@@ -39,6 +39,8 @@ function bytes(f: Frame): Buffer {
       parts.push(Buffer.from(`t${item.text}`), Buffer.from(Float64Array.from([...item.pos, ...item.u, ...item.v, ...item.rgba]).buffer));
     } else if (item.kind === 'mesh') {
       parts.push(Buffer.from(`${item.geometry}:${item.colors}:${item.alpha}:${item.add}:${item.erode}:${item.rim}:${item.age}:${item.seed}`), Buffer.from(item.instances.buffer));
+    } else if (item.kind === 'field') {
+      parts.push(Buffer.from(`f${item.count}`), Buffer.from(item.data.buffer, item.data.byteOffset, item.data.byteLength));
     } else parts.push(Buffer.from(`${item.kind}${item.first}+${item.count}`));
   }
   for (const l of f.lights) parts.push(Buffer.from(Float64Array.from([l.x, l.y, l.z, l.r, l.g, l.b, l.intensity, l.radius]).buffer));

@@ -19,7 +19,7 @@ export interface SheetClock { age: number; stopAge: number; parts?: Readonly<Rec
 
 /** One declared layer or timed event, as the sheet planner sees it. */
 export interface LayerRecord {
-  kind: 'sprites' | 'ribbon' | 'trail' | 'shape' | 'post' | 'text' | 'light' | 'sim' | 'motion';
+  kind: 'sprites' | 'ribbon' | 'trail' | 'mesh' | 'shape' | 'post' | 'text' | 'light' | 'sim' | 'motion';
   at: number;
   when: 'start' | 'stop';
   /** Seconds, resolved the way core/layers.ts resolves a layer clock. */
@@ -125,6 +125,10 @@ function wrapFx(fx: Fx, def: EffectDef, clock: SheetClock, record: LayerRecord[]
     trail(spec) {
       timed('trail', spec);
       fx.trail(spec);
+    },
+    mesh(spec) {
+      timed('mesh', spec);
+      fx.mesh(spec);
     },
     shape(shape, spec) {
       timed('shape', spec, { shape: shape.name });

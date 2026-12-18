@@ -95,7 +95,7 @@ export class SceneProbe {
         const canvas = typeof OffscreenCanvas === 'function' ? new OffscreenCanvas(WIDTH, HEIGHT) : document.createElement('canvas');
         canvas.width = WIDTH;
         canvas.height = HEIGHT;
-        this.ctx = canvas.getContext('2d', { willReadFrequently: cpu });
+        this.ctx = canvas.getContext('2d', { willReadFrequently: cpu }) as CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D | null;
       }
       const ctx = this.ctx;
       if (!ctx) return null;
