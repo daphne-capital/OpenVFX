@@ -55,7 +55,8 @@ export const poisonHaze = defineShape({
     float wisp = smoothstep(0.26, 0.78, n1 * 0.74 + n2 * 0.26);
     float a = clamp(ringBand * mix(0.2, 1.0, wisp) * edgeFade * open * (0.24 + 0.22 * str), 0.0, 0.6);
     vec3 col = mix(c1, c0, smoothstep(0.34, 0.72, n1));
-    col = mix(col, c2, smoothstep(0.7, 0.92, n1) * 0.35);
+    // Catch the bubble colour on the inner bank of mist, leaving the outer wisps two-tone.
+    col = mix(col, c2, 1.0 - smoothstep(0.24, 0.61, (r - hole) / max(outer - hole, 0.01)));
     return vec4(col, a);
   }
 

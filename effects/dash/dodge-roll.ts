@@ -96,7 +96,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       tail: keys([0, 0], [0.34, 0], [0.94, 1]),
       width: keys([0, W * 0.3], [0.26, W * 0.34], [0.68, W * 0.18], [0.94, 0]),
       taper: (q) => Math.sin(Math.PI * q) ** 0.5,
-      color: ['primary', 'core', 'core'], alpha: fall(0.7), glow: soft ? 0.95 : 0.15, segments: 64,
+      color: ['primary', 'accent', 'core'], alpha: fall(0.7), glow: soft ? 0.95 : 0.15, segments: 64,
     });
   }
 
@@ -110,7 +110,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     sizeOver: keys([0, 0.4], [0.22, 1.06], [0.66, 0.82], [1, 0]),
     alphaOver: keys([0, 0.92], [0.52, 0.85], [1, 0]),
     rot: [0, TAU], spin: calm ? [-1.0, -0.3] : [-5.5, -2.0],
-    color: ['core', 'primary', 'secondary'], glow: soft ? 0.48 : 0.05,
+    color: ['accent', 'accent', 'secondary'], glow: soft ? 0.48 : 0.05,
     each(p: Particle) {
       const frac = (p.i + 0.5) / p.n;
       const phi = frac * loops * TAU + phase + (p.r[0] - 0.5) * 0.7;
@@ -204,7 +204,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     size: [0.17 * puffScale * Math.sqrt(sp), 0.32 * puffScale * Math.sqrt(sp)],
     sizeOver: keys([0, 0.38], [0.22, 1.15], [0.64, 0.86], [1, 0]),
     alphaOver: keys([0, 1], [0.5, 0.85], [1, 0]),
-    rot: [0, TAU], spin: [-2.8, 2.8], color: ['core', 'primary', 'secondary'], glow: soft ? 0.52 : 0.05,
+    rot: [0, TAU], spin: [-2.8, 2.8], color: ['accent', 'primary', 'secondary'], glow: soft ? 0.52 : 0.05,
   });
   fx.sprites({
     name: 'endPuff', sprite: 'puff', at: 0.25, emit: 0.03,
@@ -231,6 +231,7 @@ export default defineEffect({
   id: 'dash.dodge-roll',
   title: 'Dodge roll',
   category: 'dash',
+  kind: 'trail', objects: [],
   use: 'A character rolls out of the way along the floor. Play it at their feet where the roll starts, pointing along the roll direction.',
   find: {
     en: ['dodge roll', 'roll', 'evade', 'tumble', 'somersault', 'combat roll', 'dodge dust', 'evasion', 'dash roll'],
@@ -249,7 +250,7 @@ export default defineEffect({
     loops: { default: 3, min: 1.5, max: 4.5, about: 'Number of tumbling loops the dust curl makes along the roll path.' },
     curlHeight: { default: 0.55, min: 0.25, max: 1.0, about: 'How high the rolling dust curls rise off the ground, in units.' },
     ribbonWidth: { default: 0.28, min: 0.1, max: 0.5, about: 'Thickness of the curling dust wake band, in units.' },
-    pebbles: { default: 14, min: 0, max: 28, about: 'How many small pebbles kick up and bounce along the floor.' },
+    pebbles: { default: 14, min: 0, max: 28, about: 'How many small pebbles kick up and bounce along the floor; 0 for none.' },
     bounce: { default: 1, min: 0.4, max: 1.8, about: 'How high and fast the kicked pebbles hop off the ground.' },
     stopPuff: { default: 1, min: 0.3, max: 1.8, about: 'Size and strength of the settling dust puff where the character stops.' },
   },

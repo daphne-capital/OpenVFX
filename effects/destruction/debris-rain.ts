@@ -602,6 +602,7 @@ export default defineEffect({
   id: 'destruction.debris-rain',
   title: 'Falling debris',
   category: 'destruction',
+  kind: 'debris', objects: [],
   use: 'Debris falls from above during a cave tremor, crumbling ceiling or the aftermath of a blast; place it centred on the area and stop it when the tremor ends.',
   find: {
     en: ['falling debris', 'debris rain', 'rubble', 'ceiling collapse', 'cave tremor', 'earthquake debris', 'falling rocks', 'splinters', 'wreckage'],
@@ -628,7 +629,7 @@ export default defineEffect({
   variants: {
     tremor: {
       about: 'A light cave tremor: sparse small pebbles, gentle grit and thin drifting dust over a narrow area.',
-      params: { area: 4, density: 0.4, chunkSize: 0.65, dust: 0.5, haze: 0.6 },
+      params: { area: 4, density: 0.68, chunkSize: 0.88, dust: 0.7, haze: 0.6 },
       shake: 0.4,
     },
     caveIn: {

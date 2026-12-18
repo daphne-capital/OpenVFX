@@ -6,10 +6,10 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/destruction/metal-tear.ts": "177160ff4716c815f80813898048e05f3b25102c716a52aaae47fba31215e055",
+    "effects/destruction/metal-tear.ts": "ff689ecb8bdfbedf93d8a62531f5d8560bc2aa4caf95a837602a20ac596f7a53",
     "shapes/metal-tear.ts": "a871a914a802dd201fed49595281015c54ad134ea0b8cec97f8561a67c372ff2"
   },
-  "sheet": "766c80fe85bc49a03348ef08249f285504d6a3fe027d33eb43dbd8d0adaa1c07",
-  "at": "2026-12-14T14:35:24.999Z",
+  "sheet": "7c61f75e06655e660dc85b83d9f7965ddb482c24fc6f4c75abf22a1afeb0e2aa",
+  "at": "2026-12-18T12:49:41.028Z",
   "history": []
 }
