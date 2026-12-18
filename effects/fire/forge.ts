@@ -1,4 +1,4 @@
-import { defineEffect, ease, fall, keys, ramp } from '../../core/index.ts';
+import { defineEffect, ease, fall, keys, materialPaint, ramp } from '../../core/index.ts';
 import type { Fx, Vec2 } from '../../core/index.ts';
 import { burst, disc, glow, ring } from '../../shapes/basic.ts';
 
@@ -92,16 +92,17 @@ function forge(fx: Fx<Params>, calm: boolean): void {
   const origin = { shape: 'disc' as const, r: 0.12, at: [0, 0.2] as const };
   fx.sprites({
     name: 'sparks', sprite: 'spark', dur: P, count: n, emit: 0.03, life: [0.35, 0.65], from: origin, dir: Math.PI / 2, spread: fx.p.spread,
-    speed: [2.2 * power, 5.2 * power], gravity: fx.p.fall, drag: 1.1, size: [0.05 * bold, 0.09 * bold], aspect: [3.5, 7], sizeOver: fall(0.35),
-    color: ['core', 'primary', 'secondary'], alpha: 1, alphaOver: fall(0.4), glow: 1, close: closing,
+    speed: [2.2 * power, 5.2 * power], gravity: fx.p.fall, drag: 1.1, size: [0.05 * bold, 0.09 * bold], rot: 'velocity', aspect: [2, 3.4],
+    velocityStretch: { amount: 0.32, max: 3 }, sizeOver: fall(0.35),
+    color: materialPaint('embers'), alpha: 1, alphaOver: fall(0.4), glow: 0.8, close: closing,
     each: (p) => { p.size *= 0.55 + 0.45 * Math.min(1.5, live()); },
   });
   // A few slower, heavier embers that hang a moment before falling.
   if (fx.p.embers > 0) {
     fx.sprites({
-      name: 'embers', sprite: 'mote', dur: P, count: fx.p.embers * fx.intensity * (calm ? 0.6 : 1), emit: 0.05, life: [0.3, Math.min(0.9, P * 0.9)], from: origin,
+      name: 'embers', sprite: 'mote', sheet: 'ember', dur: P, count: fx.p.embers * fx.intensity * (calm ? 0.6 : 1), emit: 0.05, life: [0.3, Math.min(0.9, P * 0.9)], from: origin,
       dir: Math.PI / 2, spread: fx.p.spread * 0.8, speed: [1, 2.8 * power], gravity: fx.p.fall * 0.35, drag: 1.4,
-      size: [0.07 * bold, 0.13 * bold], sizeOver: fall(0.4), color: ['primary', 'accent'], alpha: 0.9, alphaOver: fall(0.45), glow: 0.8, close: closing,
+      size: [0.07 * bold, 0.13 * bold], sizeOver: fall(0.4), color: materialPaint('embers'), alpha: 0.9, alphaOver: fall(0.45), glow: 0.8, close: closing,
     });
   }
 
