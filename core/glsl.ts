@@ -224,6 +224,8 @@ float vfxClip() {
 
 // ---------------------------------------------------------------- marks (instanced sprites)
 
+export const meshShader = { header, COMMON_FS, emit };
+
 export function marksVertex(target: Target, depth = false): string {
   return `${header(target, 'vs', depth)}
 in vec4 a0; in vec4 a1; in vec4 a2; in vec4 a3; in vec4 a4;

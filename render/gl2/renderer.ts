@@ -3,6 +3,8 @@
 // A shader program is built the first time something is drawn with it, which holds that frame up; warm() builds the
 // programs a game's effects can need ahead of their first play, off the page's thread where the browser can, and
 // draw() then gives each one its first, empty draw, which is where a driver finishes its own share (docs/WARM-UP.md).
+import { meshAttributes, meshFragment, meshVertex } from '../../core/glsl-mesh.ts';
+import { meshBuffers } from './mesh.ts';
 import type { Art, ClipArea, DrawItem, Frame, ShapeItem, TextItem } from '../../core/frame.ts';
 import {
   MARK_FLOATS, RIBBON_FLOATS, blendDefine, clipUniforms, marksFragment, marksVertex, pictureSize, pictureUv, programKey, quadVertex,
@@ -154,6 +156,7 @@ function recipe(use: ProgramUse): Recipe {
     return [quadVertex('gl2'), withDefine(shapeFragment('gl2', use.shape), blendDefine(use.blend)), NO_ATTRIBS];
   }
   const d = blendDefine(use.blend);
+  if (use.kind === 'mesh') return [meshVertex('gl2'), withDefine(meshFragment('gl2'), d), meshAttributes];
   if (use.kind === 'ribbon') return [ribbonVertex('gl2'), withDefine(ribbonFragment('gl2'), d), RIBBON_ATTRIBS];
   if (use.kind === 'text') return [quadVertex('gl2'), withDefine(textFragment('gl2'), d), NO_ATTRIBS];
   return [marksVertex('gl2'), withDefine(marksFragment('gl2'), d), MARK_ATTRIBS];
@@ -238,6 +241,7 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
   };
 
   /** Warmed programs that have not drawn yet, oldest first. One that has drawn since is dropped when it is met. */
+  let meshes: ReturnType<typeof meshBuffers> | undefined;
   const unprimed: Unprimed[] = [];
   const zeros = new Float32Array(Math.max(MARK_FLOATS, 3 * RIBBON_FLOATS));
 
@@ -654,6 +658,8 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
       if (marks < 1) gl.bufferData(gl.ARRAY_BUFFER, zeros.subarray(0, MARK_FLOATS), gl.DYNAMIC_DRAW);
       for (let i = 0; i < 5; i += 1) gl.vertexAttribPointer(i, 4, gl.FLOAT, false, MARK_FLOATS * 4, i * 16);
       gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, 1);
+    } else if (use.kind === 'mesh') {
+      (meshes ??= meshBuffers(gl)).prime();
     } else if (use.kind === 'ribbon') {
       gl.bindVertexArray(ribbonVao);
       if (verts < 3) {
@@ -1003,6 +1009,14 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
         gl.drawArrays(gl.TRIANGLES, item.first, item.count);
         p.drawn = true;
         calls += 1;
+      } else if (item.kind === 'mesh') {
+        const p = compile({ kind: 'mesh', blend: item.blend });
+        if (!p) continue;
+        useProgram(p, frame, o, item.art);
+        if (!useExtras(p, item, o, false)) continue;
+        (meshes ??= meshBuffers(gl)).draw(frame, item, loc(p, 'uMesh[0]'));
+        p.drawn = true;
+        calls += 1;
       } else if (item.kind === 'shape') drawShape(item, frame, o);
       else drawText(item, frame, o);
     }
@@ -1046,6 +1060,7 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
       pictures.clear();
       programs.clear();
       texts.clear();
+      meshes?.dispose();
       gl.deleteBuffer(marksBuffer);
       gl.deleteBuffer(ribbonBuffer);
       gl.deleteVertexArray(marksVao);
