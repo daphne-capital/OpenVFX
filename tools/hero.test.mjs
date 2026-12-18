@@ -7,7 +7,7 @@ import { run } from './hero.mjs';
 import { choosePairs, forecast, rate } from './lib/hero-rating.mjs';
 import { fail, next } from './work/commands.mjs';
 import { hash, picture, stage } from './work/hero-state.mjs';
-import { readJson, takeLock, writeJsonAtomic } from './work/state.mjs';
+import { LEASE_MINUTES, readJson, takeLock, writeJsonAtomic } from './work/state.mjs';
 
 test('hero sheets keep the original center even when a draft moves it', async t => {
   const { ctx } = await fixture(t);
@@ -106,6 +106,23 @@ test('pairs stops waiting for the planner after three minutes', async t => {
     await assert.rejects(pending, /Saved; retry/);
     assert.match(printed(), /Another plan is running/);
   } finally { release(); }
+});
+
+test('pairs respects a live heartbeat and reopens an expired duel for another judge', async t => {
+  const { ctx, cmd, batch, cup } = await fixture(t, 3);
+  const b = await batch();
+  const path = ctx.paths.claim('duel', b.id);
+  assert.equal(await next(ctx, { agent: 'first', types: 'duel' }), 0);
+  const at = new Date(Date.now() - (LEASE_MINUTES + 1) * 60_000).toISOString();
+  const live = { ...readJson(path), at };
+  writeJsonAtomic(path, live);
+  await assert.rejects(cmd('pairs'), e => e.message.includes(`held by first since ${at}`));
+  assert.deepEqual(readJson(path), live);
+  writeJsonAtomic(path, { ...live, beat: at });
+  await cmd('pairs');
+  assert.deepEqual(cup().rounds[0].batches, [b]);
+  assert.equal(await next(ctx, { agent: 'second', types: 'duel' }), 0);
+  assert.equal(readJson(path).agent, 'second');
 });
 
 test('the private batch seed replays every duel side without reaching the judge', async t => {

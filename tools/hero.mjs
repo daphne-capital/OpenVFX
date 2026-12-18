@@ -11,18 +11,18 @@ import { GATE_VERSION } from './lib/records.mjs';
 import { makeContext } from './work/context.mjs';
 import { plan } from './work/commands.mjs';
 import { accepted, baseHash, draft, hash, manifest, picture, sheet, stage, tournaments } from './work/hero-state.mjs';
-import { ID, jobLock, readJson, takeLock, writeJsonAtomic } from './work/state.mjs';
+import { ID, LEASE_MINUTES, jobLock, readJson, removeFile, takeLock, writeJsonAtomic } from './work/state.mjs';
 import { makeBatch } from './work/types/duel.mjs';
 
 function results(ctx, round) {
   const ids = round.ids.filter(id => accepted(ctx, 'hero', id));
   const waiting = round.ids.filter(id => !ids.includes(id) && !existsSync(ctx.paths.failed('hero', id)));
   const votes = [];
-  let pending = 0;
+  const pendingBatches = [];
   for (const batch of round.batches) {
     const record = accepted(ctx, 'duel', batch.id);
     if (!record) {
-      if (!existsSync(ctx.paths.failed('duel', batch.id))) pending += batch.key.length;
+      if (!existsSync(ctx.paths.failed('duel', batch.id))) pendingBatches.push(batch);
       continue;
     }
     record.output.forEach(({ pick, confidence, reason }, i) => {
@@ -30,7 +30,8 @@ function results(ctx, round) {
       votes.push({ winner: pick === 'left' ? left : right, loser: pick === 'left' ? right : left, confidence, reason });
     });
   }
-  return { ids, waiting, votes, pending };
+  const pending = pendingBatches.reduce((n, batch) => n + batch.key.length, 0);
+  return { ids, waiting, votes, pending, pendingBatches };
 }
 
 function ranking(ctx, cup) {
@@ -83,10 +84,34 @@ async function queue(ctx, cup, type) {
   if (code) throw new Error(`Saved; retry node tools/work.mjs plan --types ${type} --strict --work "${ctx.work}"`);
 }
 
+// Follow work reap's lease rule, but never release jobs from another tournament.
+function pendingDuel(S, id) {
+  const release = jobLock(S, 'duel', id);
+  if (!release) return `duel/${id} busy`;
+  try {
+    if (existsSync(S.done('duel', id)) || existsSync(S.failed('duel', id))) return `duel/${id} just closed`;
+    const path = S.claim('duel', id);
+    const claim = readJson(path);
+    if (!claim) return existsSync(S.job('duel', id)) ? `duel/${id} unclaimed` : null;
+    const beat = claim.beat ?? claim.at;
+    if (claim.slot === undefined && Date.now() - Date.parse(beat) > LEASE_MINUTES * 60_000 && removeFile(path)) {
+      S.event({ ev: 'reap', type: 'duel', id, agent: claim.agent });
+      console.log(`Released duel/${id} held by ${claim.agent} since ${claim.at} (last beat ${beat}).`);
+      return null;
+    }
+    return `duel/${id} held by ${claim.agent} since ${claim.at} (last beat ${beat})`;
+  } finally { release(); }
+}
+
 function pairs(ctx, cup) {
   const round = cup.rounds.at(-1);
-  const { ids, votes, waiting, pending } = results(ctx, round);
-  if (waiting.length || pending) throw new Error(`Finish ${waiting.length} candidates and ${pending} pending comparisons first`);
+  const { ids, votes, waiting, pending, pendingBatches } = results(ctx, round);
+  if (waiting.length || pending) {
+    const details = pendingBatches.map(({ id }) => pendingDuel(ctx.paths, id)).filter(Boolean);
+    // Resume the same batch after a stale claim or an interrupted plan, never draw it twice.
+    if (!waiting.length && !details.length) return queue(ctx, cup, 'duel');
+    throw new Error([`Finish ${waiting.length} candidates and ${pending} pending comparisons first`, ...details].join('; '));
+  }
   if (ids.length < 2) throw new Error('Need at least two passing candidates');
   const next = choosePairs(ids, votes);
   if (!next.length) return console.log('Settled; no more duels queued.');
