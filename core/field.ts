@@ -51,6 +51,8 @@ export function fieldPacket(s: FieldSpec, k: Settings) {
     size: number, opacity: number, upright: number | null, picture: Picture | null) => {
     const count = Math.min(slots.limit, slots.count);
     if (!count || !(size > 0 && opacity > 0 && fade > 0) || time >= Math.min(stop, k.period === Infinity ? k.emit : Infinity) + last) return;
+    // Between the bursts of a repeating field nothing is alive: submit nothing, so nothing is counted or drawn.
+    if (Number.isFinite(k.period) && k.emit + last < k.period && time % k.period > k.emit + last) return;
     const seed = hash(run.seed, k.index);
     // Reduce steady seamless clocks before converting to float. Opposite ends of a sheet
     // then use identical sub-frame times even if a long-running layer has a short period.

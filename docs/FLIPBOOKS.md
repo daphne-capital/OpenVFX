@@ -22,6 +22,7 @@ import { EFFECTS } from './vfx/effects/index.ts';
 
 const shapes = await loadThemeSheets(cinematic, './vfx/sheets', console.warn);
 const host = mountCanvas(canvas, { theme: cinematic, effects: EFFECTS, lights: true });
+host.start(); // or call host.vfx.update(dt) and host.render() from the game's own loop
 host.vfx.play('explosion.blast', { shapes, colors: ['#67efbd', '#173484', '#b0c7fd'] });
 ```
 

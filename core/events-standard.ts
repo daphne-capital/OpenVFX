@@ -1,5 +1,6 @@
 // Scheduled game cues, separate from an effect's own signals (which can also drive a sequence).
 import { MAX_FADE } from './define.ts';
+import { FIELD_ALPHA, FIELD_PEAK } from './field.ts';
 import type { Frame } from './frame.ts';
 import { MARK_FLOATS, RIBBON_FLOATS } from './glsl.ts';
 import type { Run, Timed } from './layers.ts';
@@ -70,6 +71,17 @@ function drawnArea(frame: Frame): number {
   }
   for (const item of frame.items) {
     if (item.kind === 'shape' && !item.screen) area += 4 * Math.hypot(...item.u) * Math.hypot(...item.v) * item.t[3];
+    else if (item.kind === 'field') {
+      // An upper bound from the packet: every particle at its mean size and the layer's peak opacity.
+      const d = item.data;
+      const half = 0.5 * (d[36]! + d[37]!) * d[53]! * d[59]!;
+      area += item.count * 4 * half * half * d[FIELD_PEAK]! * d[FIELD_ALPHA]!;
+    } else if (item.kind === 'mesh') {
+      const m = item.instances;
+      for (let i = 0, o = 0; i < item.count; i++, o += 12) {
+        area += 4 * Math.hypot(m[o]!, m[o + 1]!, m[o + 2]!) * Math.hypot(m[o + 4]!, m[o + 5]!, m[o + 6]!) * item.alpha;
+      }
+    }
   }
   return area;
 }

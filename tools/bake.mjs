@@ -349,7 +349,7 @@ function styleNotes(def, theme, element, style, play) {
  * a layer).
  */
 function namingLayers(def, names) {
-  const nameAt = { sprites: 0, ribbon: 0, trail: 0, text: 0, light: 0, sim: 0, shape: 1, post: 1, motion: -1 };
+  const nameAt = { sprites: 0, field: 0, ribbon: 0, trail: 0, mesh: 0, text: 0, light: 0, sim: 0, shape: 1, post: 1, motion: -1 };
   const spy = (fx) => new Proxy(fx, {
     get(target, key) {
       const value = Reflect.get(target, key);
@@ -1243,8 +1243,10 @@ export function describeResult(r, o) {
 if (import.meta.filename === process.argv[1]) {
   // parseArgs otherwise consumes the next effect id as a flag's value.
   const argv = process.argv.slice(2);
-  const args = parseArgs(argv.filter((a) => a !== '--lights'));
+  const SWITCHES = ['--lights', '--standard-events'];
+  const args = parseArgs(argv.filter((a) => !SWITCHES.includes(a)));
   args.lights = argv.includes('--lights');
+  if (argv.includes('--standard-events')) args['standard-events'] = true;
   let o;
   try {
     o = optionsFrom(args);

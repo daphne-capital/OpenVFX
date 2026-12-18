@@ -477,6 +477,13 @@ class Inst implements Run, Handle {
     this.alive = false;
   }
 
+  /** Ended by the budget to make room for another play. Unlike kill(), onEnd is still called in the next update. */
+  evicted = false;
+  evict(): void {
+    if (this.alive) this.evicted = true;
+    this.kill();
+  }
+
   moveTo(x: number, y: number, z = 0): void {
     if (!Number.isFinite(x) || !Number.isFinite(y)) return;
     z = finite(z, 0);
@@ -673,7 +680,7 @@ class System {
   // Every start, a surface's companion included, is admitted by the player's budget when it has one.
   private single(def: EffectDef, o: PlayOptions, extra?: PlayOptions, companion?: { defaults: Styling; id: number }): Handle {
     if (!this.budget || this.budget.effects === Infinity) return this.start(def, o, extra, companion);
-    return this.budget.admit(this.insts, def, () => this.start(def, o, extra, companion)) ?? NO_HANDLE;
+    return this.budget.admit(this.insts, companion ? undefined : def, () => this.start(def, o, extra, companion)) ?? NO_HANDLE;
   }
 
   private start(def: EffectDef, o: PlayOptions, extra?: PlayOptions, companion?: { defaults: Styling; id: number }): Handle {
@@ -804,12 +811,14 @@ class System {
       if (!inst) continue;
       if (ticked[i] === true) {
         if (standard && inst.alive) standard.collect(inst, this.time - dt, inst.stopFresh);
-        this.fire(inst, inst.prevAge, inst.rawAge);
+        // A killed play is silent from the kill on: a looping sound started now would never be told to stop.
+        if (inst.alive) this.fire(inst, inst.prevAge, inst.rawAge);
         inst.prevAge = inst.rawAge;
       }
       if (inst.ended) {
-        // Finished by itself (or its release ran out after a stop): the game is told. Killed or broken plays are not.
-        const done = inst.alive ? inst.onEnd : null;
+        // Finished by itself (or its release ran out after a stop): the game is told. Killed or broken plays are not,
+        // except one the budget ended to make room: the game did not end it, and a chain waiting for it must go on.
+        const done = inst.alive || inst.evicted ? inst.onEnd : null;
         if (inst.alive) inst.kill();
         this.insts.splice(i, 1);
         if (done) (ended ??= []).push({ id: inst.def.id, done });
