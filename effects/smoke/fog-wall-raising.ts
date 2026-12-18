@@ -368,6 +368,20 @@ export default defineEffect({
       params: { brickCount: 4, wallWidth: 1.7, wallHeight: 1.15, mistSwirl: 0.35, settlePuffs: 0, mistDrops: 0 },
       parts: { settlePuffs: { off: true }, mistDrops: { off: true } },
     },
+    lowRiverFog: {
+      about: 'A shallow bank of cool silver mist spreads slowly over the river and fades away.',
+      colors: ['#8ba7b4', '#bccfd5', '#dcebef'],
+      speed: 0.35,
+      glow: 0.12,
+      params: { wallWidth: 3.15, wallHeight: 1.15, mistSwirl: 1.5, settlePuffs: 0, mistDrops: 0 },
+      parts: {
+        mistBed: { off: false, colors: ['#8ba7b4', '#bccfd5'] },
+        mistBricks: { off: true },
+        tamarackFrame: { off: true },
+        wallSeal: { off: true },
+        wallLight: { off: true },
+      },
+    },
     clayBricks: {
       about: 'Terracotta clay bricks stacking in staggered courses into a freestanding masonry wall with dry mortar dust and no fog bed or timber frame.',
       colors: ['#c25634', '#6b2916', '#d9c2a7'],

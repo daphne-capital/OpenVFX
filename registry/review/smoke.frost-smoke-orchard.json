@@ -1,15 +1,15 @@
 {
   "id": "smoke.frost-smoke-orchard",
-  "author": "neon",
+  "author": "astra-build-3802",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/smoke/frost-smoke-orchard.ts": "e1d191888b01ec767bc3cf6bf85900f47f022a0a253830669497d91ec1a1c78d",
+    "effects/smoke/frost-smoke-orchard.ts": "8dc34a044c9135cd112628058cbed3bc746ab24e6821e43a60a99362afa9cfe6",
     "shapes/smoke-frost-smoke-orchard.ts": "1ee5cbf2a6b23d50c0c05c578bd3209c1feaa0b8d6fe4e72e08d504d081ac75e"
   },
-  "sheet": "c3324391f37c6445d999bf488a14223a69754181442d6d52e8711451a104200b",
-  "at": "2026-12-15T12:36:04.470Z",
+  "sheet": "91d1dba3fb18edcb5236fdbcd74c58b5d7962e70ec5e254d6574be199efbe23e",
+  "at": "2026-12-18T07:52:21.861Z",
   "history": []
 }

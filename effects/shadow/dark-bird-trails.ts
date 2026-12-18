@@ -365,6 +365,22 @@ export default defineEffect({
         vortexLines: { size: 2.1 },
       },
     },
+    snowScatter: {
+      about: 'Five shadow birds sweep low and scatter powdery snow in their wake.',
+      colors: ['#f9fdff', '#a8d1ed', '#e2f6ff'],
+      speed: 0.86,
+      intensity: 1.25,
+      density: 2,
+      glow: 0.25,
+      params: { birds: 5, flightSpan: 4.8, arcHeight: 0.48, birdSize: 0.64, flapRate: 4.2, trailWidth: 0.38, feathers: 32 },
+      parts: {
+        birds: { colors: ['#526984', '#142137', '#9fbcd6'] },
+        airTrails: { off: true },
+        vortexLines: { off: true },
+        trailWisps: { colors: ['#fcfeff', '#c7e4fa', '#91b8da'], size: 0.9 },
+        feathers: { size: 0.86 },
+      },
+    },
     phantomFlock: {
       about: 'A slow, eerie spectral flock of large birds trailing wide pale-edged vapour ribbons.',
       colors: ['#38e8c8', '#144c59', '#b2fff0'],

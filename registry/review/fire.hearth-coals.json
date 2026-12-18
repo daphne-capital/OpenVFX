@@ -1,0 +1,16 @@
+{
+  "id": "fire.hearth-coals",
+  "author": "astra-build-3756",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/fire/hearth-coals.ts": "2173a28619b33e4ec65e3b5a06b8cbc5d207d40faf8847f52566b9c0fe409f61",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/hearth-coals.ts": "0be0a8f36ed59a3cf26d0a13e5e6cf57512aff608be2c6b0ea4b6e18ca2533e3"
+  },
+  "sheet": "e6fec3f5b197cb1cd34c926eca06a9b4196fc98deb9d183f52280dc12603f81c",
+  "at": "2026-12-18T07:41:18.918Z",
+  "history": []
+}

@@ -140,6 +140,16 @@ export default defineEffect({
       parts: { plates: { stretch: [1.25, 1] }, shock: { off: true }, sparks: { off: true }, glints: { off: true } },
       speed: 0.8, shake: 0, volume: 0,
     },
+    slidingGlint: {
+      about: 'A silver glint slides up a narrow steel edge and thins to a point.',
+      colors: ['#6395b7', '#1b3554', '#b4e5ff'],
+      params: { knuckles: 3, opening: 50, palm: 0.8, plate: 0.3, seam: 0.5, stagger: 0, curl: 1, shine: 0.5, sparks: 1 },
+      parts: {
+        plates: { stretch: [0.27, 1.25], offset: [0, -0.42] }, shock: { off: true }, glints: { off: true },
+        sparks: { size: 3.6, stretch: [0.6, 2.3], offset: [0.16, -4.25], speed: 0.75, colors: ['#ffffff', '#d2ffff', '#f1fbff'] },
+      },
+      speed: 0.85, shake: 0, volume: 0,
+    },
     edgeSparks: {
       about: 'Tiny warm sparks fly off the curved edge of a fan of steel plates.',
       colors: ['#a2b7c8', '#394961', '#ecfaff'],

@@ -286,6 +286,8 @@ export default defineEffect({
   id: 'smoke.cartridge-dust-blow',
   title: 'Cartridge dust blow',
   category: 'smoke',
+  kind: 'vapour',
+  objects: ['cartridgeShell'],
   use: 'Play on an old cartridge, slot or retro prop when a breath crosses the bottom opening, lifting a curling puff of grey dust over the label and leaving the pins glinting clean.',
   find: {
     en: [
@@ -366,6 +368,20 @@ export default defineEffect({
       about: 'A cool indigo-cyan handheld cartridge swept by a broad curling breath and wide shimmering plumes.',
       colors: ['#63d2ff', '#2a3d73', '#d4f6ff', '#f0ffff'],
       params: { curlSpread: 1.55, liftHeight: 1.35, cartridgeSize: 1.15 },
+    },
+    cardDustWipe: {
+      about: 'A sweep across the lower edge of a card lifts a cloud of warm gray dust and scatters loose grains to the right.',
+      colors: ['#b4aca1', '#696563', '#dad0be', '#fff6dd'],
+      speed: 1.15,
+      glow: 0,
+      params: {
+        puffCount: 38, liftHeight: 0.5, greyTone: 0.54, blowSpeed: 0.64,
+        cartridgeSize: 1.4, curlSpread: 1.65, flecks: 32, pinGlints: 7,
+      },
+      parts: {
+        cartridgeShell: { off: true }, breathStream: { off: true }, dustCurl: { off: true },
+        dustPuffs: { size: 0.83 }, dustFlecks: { size: 1.6 },
+      },
     },
     quickPuff: {
       about: 'A compact, quick slot blow with slim crisp breath lines and no lingering dust puffs or flecks.',

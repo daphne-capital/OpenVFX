@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.fog-wall-raising",
   "src": {
-    "effects/smoke/fog-wall-raising.ts": "4755b25c379046f4a0e697c8433ee1068284f6e38368be4cc1e2ead4ad973f90"
+    "effects/smoke/fog-wall-raising.ts": "fbfb760a79f243018f2affd2b26b07bb2caf51ef66f279c22fba85a56dfc43e1"
   },
   "kind": "fog",
   "kind2": "vapour",
@@ -131,6 +131,18 @@
           "bricklaying wall rising",
           "stacked earthen clay blocks",
           "terracotta wall construction"
+        ]
+      },
+      "lowRiverFog": {
+        "e": [
+          "low river fog",
+          "mist over water",
+          "low lying river mist",
+          "shallow fog bank"
+        ],
+        "c": [
+          "morning mist on a river",
+          "fog hugging the water"
         ]
       }
     },

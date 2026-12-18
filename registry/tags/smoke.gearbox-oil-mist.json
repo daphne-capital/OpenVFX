@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.gearbox-oil-mist",
   "src": {
-    "effects/smoke/gearbox-oil-mist.ts": "36bb888d3e698c4dd0f8a92f4d93eb1171ca613ecb296282c465c002ef476288"
+    "effects/smoke/gearbox-oil-mist.ts": "e6a646840415f43ce1820e8aa4d40d6b6cae14ceb3dd1badbab63c052304ac53"
   },
   "kind": "vapour",
   "kind2": null,
@@ -141,6 +141,17 @@
           "emerald indicator vent vapor plume",
           "sci fi green mist pipe",
           "neon green machine exhaust vapour"
+        ]
+      },
+      "creaseWisps": {
+        "e": [
+          "pale wisps curling from creases",
+          "wispy smoke from seams",
+          "thin curling vapour"
+        ],
+        "c": [
+          "smoke seeping through folds",
+          "pale mist rising from cracks"
         ]
       }
     },

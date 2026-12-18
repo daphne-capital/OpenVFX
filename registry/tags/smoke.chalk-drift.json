@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.chalk-drift",
   "src": {
-    "effects/smoke/chalk-drift.ts": "66d438dbb673213ac493bfd36dc667c2b883db789bf204e637725fc4104fe0cb"
+    "effects/smoke/chalk-drift.ts": "7bf3da17e3aa1b22a4d5bb6a0f71948c15af9be48ac13f8e0b3151d5cf1c7a45"
   },
   "kind": "vapour",
   "kind2": null,
@@ -93,6 +93,17 @@
           "leftward powder drift",
           "rose pastel smudge",
           "wide dusty brushstroke"
+        ]
+      },
+      "shimmerPowder": {
+        "e": [
+          "fine shimmering powder drifting down",
+          "falling glitter dust",
+          "gold and silver powder"
+        ],
+        "c": [
+          "sparkling powder",
+          "shimmering dust"
         ]
       }
     },

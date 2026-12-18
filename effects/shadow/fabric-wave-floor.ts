@@ -461,6 +461,18 @@ export default defineEffect({
         hemRipple: { size: 0.65 },
       },
     },
+    twoToneStreamer: {
+      about: 'Ripples travel along a narrow blue silk streamer edged in gold.',
+      colors: ['#176bec', '#153eae', '#ffcd32'],
+      speed: 0.9,
+      glow: 0,
+      params: { width: 4.8, depth: 1.3, waveCount: 2.65, waveHeight: 1.75, waveSpeed: 2, sheen: 0.76, threads: 0 },
+      parts: {
+        floorShadow: { off: true },
+        waveCrests: { off: true },
+        hemRipple: { colors: ['#ffcd32', '#ed9215', '#ffe06a'], size: 3 },
+      },
+    },
     phantomShroud: {
       about: 'Wide spectral teal burial shroud billowing gently without hem borders and shedding ghostly motes.',
       colors: ['#38e0c4', '#16454d', '#c4fff4'],

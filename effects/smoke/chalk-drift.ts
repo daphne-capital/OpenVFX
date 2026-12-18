@@ -112,6 +112,26 @@ export default defineEffect({
       colors: ['#f2aac0', '#947bc3', '#fff4d9'],
       params: { width: 2.7, drift: -0.94, settle: 0.78, density: 1.32, curl: 0.64 },
     },
+    shimmerPowder: {
+      about: 'Fine powder glints gold and silver as it drifts down through a faint haze.',
+      colors: ['#bc9a65', '#846799', '#ffedbe'],
+      intensity: 1.95,
+      params: { width: 2.15, settle: 1.16, drift: 0.21, density: 0.62, tuft: 0.78, grains: 110, curl: 0.48 },
+      parts: {
+        veil: { off: true },
+        folds: { off: true },
+        wisps: { size: 0.62 },
+        grains: {
+          size: 1.19,
+          colors: [
+            { at: 0, color: '#996639' }, { at: 0.16, color: '#fffbd9' },
+            { at: 0.26, color: '#58361f' }, { at: 0.4, color: '#edfaff' },
+            { at: 0.5, color: '#523453' }, { at: 0.64, color: '#ffed92' },
+            { at: 0.78, color: '#a78259' }, { at: 1, color: '#fffefa' },
+          ],
+        },
+      },
+    },
   },
   build(fx) { drift(fx, false); },
   reduced(fx) { drift(fx, true); },

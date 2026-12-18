@@ -1,17 +1,17 @@
 {
   "id": "smoke.fog-cloak-unbind",
-  "author": "neon",
+  "author": "astra-build-3776",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/smoke/fog-cloak-unbind.ts": "18e9d2e65a9c78752fb7691d0a4412cabfb3fd55e88473f130a7ac6a2ff25e3b",
+    "effects/smoke/fog-cloak-unbind.ts": "214cfe950fa7907ebf10dacd18a01449b43e2f55cc527280d407d5dc19f9fbff",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/smoke-fog-cloak-unbind.ts": "2fb173d4a565d7772f6100d4287f0b574df892eb97290694bb0418ef41ea8af4",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "sheet": "29d2a48e5dd669125bff4d4f06a4afb0997a1761c53c1a4772febe28b006811e",
-  "at": "2026-12-15T12:09:47.608Z",
+  "sheet": "8b6a0db1d2db2862d1c9a7168a7215ae068cce360fcfa4341a5ec21b89b92631",
+  "at": "2026-12-18T07:42:09.154Z",
   "history": []
 }

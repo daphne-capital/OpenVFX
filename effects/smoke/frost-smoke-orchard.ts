@@ -261,6 +261,8 @@ export default defineEffect({
   id: 'smoke.frost-smoke-orchard',
   title: 'Frost Smoke Orchard',
   category: 'smoke',
+  kind: 'vapour',
+  objects: ['frostGround', 'smudgePot'],
   source: 'frost-smoke-orchard/smudge-pot-kindling-glow',
   use: 'Play at a smudge pot or hearth on a frosty night when kindling catches and sends its first leaning smoke ribbon over the ground.',
   find: {
@@ -344,6 +346,19 @@ export default defineEffect({
       about: 'Minimalist smudge pot and single leaning smoke ribbon with billowing puff clouds off.',
       colors: ['#10b981', '#0ea5e9', '#a3e635', '#ecfdf5'],
       params: { smokePuffs: 0, windLean: 1.55, plumeHeight: 2.1, potSize: 0.82 },
+    },
+    windblownFire: {
+      about: 'A crosswind bends a trail of grey smoke to the right above glowing fire embers.',
+      speed: 0.84,
+      glow: 0.55,
+      colors: ['#615d5c', '#aaa49e', '#ff6829', '#ffcc73'],
+      params: { windLean: 1.75, plumeHeight: 1.32, smokePuffs: 36, emberCount: 15, glowWarmth: 0.7, frostRadius: 0.7 },
+      parts: {
+        frostGround: { off: true },
+        smudgePot: { off: true },
+        kindlingEmbers: { colors: ['#ff551a', '#ffbd48'], size: 1.3 },
+        smokePlume: { colors: ['#968d84', '#615e60'], size: 1.8 },
+      },
     },
     blossomNight: {
       about: 'Slow dreamlike spring orchard glow with rose-gold warmth, large kettle pot and petals.',
