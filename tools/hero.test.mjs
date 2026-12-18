@@ -6,7 +6,32 @@ import { base, change, effect, file, fixture } from './fixtures/hero.mjs';
 import { run } from './hero.mjs';
 import { choosePairs, forecast, rate } from './lib/hero-rating.mjs';
 import { fail, next } from './work/commands.mjs';
+import { picture, stage } from './work/hero-state.mjs';
 import { readJson, writeJsonAtomic } from './work/state.mjs';
+
+test('hero sheets keep the original center even when a draft moves it', async t => {
+  const { ctx } = await fixture(t);
+  const tool = (name, code) => writeFileSync(join(ctx.root, 'tools', `${name}.mjs`), code);
+  tool('hero-stage', readFileSync(new URL('./hero-stage.mjs', import.meta.url)));
+  tool('lib/effects', `export const ROOT = process.cwd(), fileOfEffect = () => '${file}';`);
+  tool('lib/scan', 'export const scanEffect = () => ({ findings: [] });');
+  tool('lib/records', 'export const sourceHashes = () => ({}), GATE_VERSION = 1;');
+  tool('lib/behave', 'export const span = () => ({});');
+  tool('render', `import { writeFileSync } from 'node:fs';
+    export const timelineOf = () => [0];
+    export const renderSheet = rows => writeFileSync('sheet.look.jpg', JSON.stringify(rows));`);
+  const source = base.replace(' };', ', center: [2, -1] };');
+  writeFileSync(join(ctx.root, file), source);
+  const cup = { effect, file };
+  cup.profile = stage(ctx, cup, source, 'original').profile;
+  assert.deepEqual(cup.profile.center, [2, -1]);
+  for (const id of ['current', 'legacy']) {
+    if (id === 'legacy') delete cup.profile.center;
+    stage(ctx, cup, source.replace('[2, -1]', '[9, 9]'), id);
+    for (const row of readJson(picture(ctx, id))) assert.deepEqual(row.center, [2, -1]);
+  }
+  assert.deepEqual(stage(ctx, { effect, file }, base, 'default').profile.center, [0, 0]);
+});
 
 test('only the current claim holder can preview a candidate', async t => {
   const { ctx, ids: [id], printed } = await fixture(t);
