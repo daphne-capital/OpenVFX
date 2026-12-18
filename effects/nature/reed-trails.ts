@@ -74,7 +74,7 @@ export default defineEffect({
   },
   events: ['footstep'],
   timing: 'once', duration: 1.9, extent: 2.43, extentMax: 3.48, center: [0.21, 1.36],
-  kind: 'trail', objects: ['stalks', 'leaves', 'seedHeads'],
+  kind: 'strips', objects: [],
   params: {
     count: { default: 5, min: 3, max: 7, about: 'Number of reeds across the bed.' },
     height: { default: 3, min: 2.2, max: 3.6, about: 'Length of the central reed.' },
@@ -93,6 +93,15 @@ export default defineEffect({
     moonlit: {
       about: 'Three tall blue reeds draw long silver arcs in a night breeze.',
       colors: ['#51adea', '#4840ac', '#adfaff'], params: { count: 3, height: 3.5, memory: 0.21 }, speed: 0.72,
+    },
+    nightWind: {
+      about: 'A night gust bends glowing mint leaves in a wave from left to right.',
+      colors: ['#35efce', '#237bb3', '#bcffdb'], glow: 2.4, speed: 0.84,
+      params: { count: 4, spread: 1.24, height: 3.05, bend: 1.82, width: 0.14 },
+      parts: {
+        leaves: { size: 1.65 }, stalks: { size: 0.68, colors: ['#172043', '#296da0'] },
+        seedHeads: { off: true }, trails: { off: true },
+      },
     },
     squall: {
       about: 'A sharp gust whips short reeds low and leaves broad streaks.',

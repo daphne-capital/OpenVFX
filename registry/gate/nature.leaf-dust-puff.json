@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/leaf-dust-puff.ts": "01196c02f362fa4f6f4242bf9a7f88a4d852af6a2f8d520df0c4a20cdea4359e",
+    "effects/nature/leaf-dust-puff.ts": "0ab120deea2518fdb463f2a488bddac3e375611a86886829769a3888359eb7b8",
     "shapes/nature-leaf-dust-puff.ts": "d427d828986921f093d1fb6d4b41b0c4451f9a1106274d6e6612153f0808f6b1"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 43,
@@ -36,13 +36,15 @@
       "uncurlGreen",
       "autumnCrunch",
       "ashWither",
-      "dewRevive"
+      "dewRevive",
+      "ventCrumbs"
     ],
     "variantReach": {
       "uncurlGreen": 1.756,
       "autumnCrunch": 2.268,
       "ashWither": 1.593,
-      "dewRevive": 1.651
+      "dewRevive": 1.651,
+      "ventCrumbs": 0.95
     },
     "closest": {
       "id": "pickup.ammo",

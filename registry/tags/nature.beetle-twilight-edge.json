@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.beetle-twilight-edge",
   "src": {
-    "effects/nature/beetle-twilight-edge.ts": "b62c22c0133c2ae73516e2f438822e8ee14adec1c3b69516fdf889fcf9fa41c8"
+    "effects/nature/beetle-twilight-edge.ts": "2b820cb6a1b76773a4ddbaa48ededeae85bd8204d0f22a339425036da812f5fb"
   },
   "kind": "rim",
   "kind2": null,
@@ -136,6 +136,27 @@
         "c": [
           "curved edge gleam",
           "visor reflection"
+        ]
+      },
+      "whiteWingSnap": {
+        "e": [
+          "brief white snap along wing",
+          "white wing edge flash",
+          "quick wing glint"
+        ],
+        "c": [
+          "light sweeps across wingtip"
+        ]
+      },
+      "paneEdgeGlint": {
+        "e": [
+          "moving highlight along pane edge",
+          "window pane edge glint",
+          "sliding glass edge reflection"
+        ],
+        "c": [
+          "blue glass rim shimmer",
+          "vertical window highlight"
         ]
       }
     },

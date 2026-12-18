@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.falling-sky-ribbon",
+  "search": {
+    "variants": {
+      "driftingFolds": {
+        "e": [
+          "drifting folded sky ribbons",
+          "floating aurora streamers"
+        ],
+        "c": [
+          "billowing ribbons of light"
+        ]
+      }
+    }
+  }
+}

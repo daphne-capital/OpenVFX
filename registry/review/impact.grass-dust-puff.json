@@ -1,0 +1,14 @@
+{
+  "id": "impact.grass-dust-puff",
+  "author": "astra-build-3255",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/impact/grass-dust-puff.ts": "2ec06aac231a4142ffaef630ba6fddd8735e524bc6ebd04d53f56501d0fb923f"
+  },
+  "sheet": "85ae570317cd5197f41b060fc6de0bfbe13dd6cdd34a635c716820495e393b93",
+  "at": "2026-12-18T03:35:21.568Z",
+  "history": []
+}

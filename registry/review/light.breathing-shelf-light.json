@@ -1,0 +1,15 @@
+{
+  "id": "light.breathing-shelf-light",
+  "author": "astra-build-3324",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/breathing-shelf-light.ts": "005c3bea7b063a538657849d8501444d0de511d2be1912d25b5341dbe82f1b43",
+    "shapes/breathing-shelf-light.ts": "2660de7901b59c3ff02770b9007a371aa25eb230acb69bb00119b5c27d703538"
+  },
+  "sheet": "a7428f35733d4942981bf71db82cb042fb71efdf271ef70966b390d1f83d82cf",
+  "at": "2026-12-18T04:24:54.694Z",
+  "history": []
+}

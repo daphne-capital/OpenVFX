@@ -313,6 +313,8 @@ export default defineEffect({
   id: 'nature.folding-fan-making',
   title: 'Folding Fan Making',
   category: 'nature',
+  kind: 'peel',
+  objects: ['stalk', 'blade', 'ribs'],
   use: 'A bamboo stalk splits along a steel blade into a fanned row of curved ribs shedding fine dust; place at the craft bench, weapon draw or fan reveal.',
   find: {
     en: ['folding fan', 'bamboo split', 'fan ribs', 'craft', 'bamboo', 'woodworking', 'fan open', 'splinters'],
@@ -398,6 +400,21 @@ export default defineEffect({
       speed: 1.35,
       params: { splitCount: 5, fanSpread: 2.35, ribWidth: 0.21, curlLength: 0.24, peelPace: 0.14, fiberSpark: 1.9 },
       parts: { dustMotes: { off: true } },
+    },
+    handFanShiver: {
+      about: 'A rose hand fan snaps open with a quick shiver along its gold-edged folds.',
+      speed: 1.24,
+      colors: ['#ef5079', '#751949', '#ffbf51', '#fff1ca'],
+      scale: 1.28,
+      params: { splitCount: 10, ribLength: 1.2, fanSpread: 1.95, ribWidth: 0.24, curlLength: 0.32, peelPace: 0.17 },
+      parts: {
+        ribs: { size: 1.5 },
+        splitArc: { off: true },
+        stalk: { off: true },
+        blade: { off: true },
+        fiberSparks: { off: true },
+        dustMotes: { off: true },
+      },
     },
     hinokiWood: {
       about: 'Warm hinoki cypress slats: six broad honey-amber ribs opening in a compact fan with lingering dust and no outer arc.',

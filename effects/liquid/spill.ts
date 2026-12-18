@@ -359,6 +359,14 @@ export default defineEffect({
       params: { size: 1.68, spread: 0.68, hold: 1.02, lobes: 6, fingers: 0.4, pour: 0, sheen: 0, droplets: 0 },
       parts: { light: { off: true } },
     },
+    dryingDrop: {
+      about: 'A single glossy blue droplet catches a white glint and shrinks as it dries.',
+      colors: ['#4daed9', '#226496', '#85d9ec'],
+      glow: 0,
+      speed: 0.8,
+      params: { size: 0.76, spread: 0.5, hold: 0.18, lobes: 3, fingers: 0.12, pour: 0, sheen: 0.94, droplets: 0 },
+      parts: { light: { off: true }, sheen: { colors: ['#eaffff', '#b9f6ff', '#ffffff'], brightness: 1.12 } },
+    },
     small: {
       about: 'A tipped small vial: compact spill that spreads quickly and dries soon after.',
       params: { size: 0.75, spread: 0.85, hold: 0.4, pour: 0.7, droplets: 10 },

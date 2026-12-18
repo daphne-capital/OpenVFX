@@ -74,7 +74,7 @@ export default defineEffect({
   },
   events: ['footstep'],
   timing: 'once', duration: 1.42, extent: 2.1, extentMax: 2.7, center: [0, 0.64],
-  kind: 'strips', objects: [],
+  kind: 'strips', objects: ['stems', 'blades'],
   params: {
     span: { default: 0.72, min: 0.34, max: 1.02, about: 'Half the spread of the roots.' },
     height: { default: 1.26, min: 0.86, max: 1.57, about: 'Length of the tallest blades.' },
@@ -86,6 +86,16 @@ export default defineEffect({
     taper: { default: 1, min: 0.06, max: 1, about: 'Narrowing along a strand from blunt to pointed.' },
   },
   variants: {
+    prismDew: {
+      about: 'Pearlescent cyan and pink dew clings to green grass tips before scattering into violet glints.',
+      colors: ['#13ccf5', '#6476ff', '#b55aff', '#ffb1ef'], speed: 0.72, glow: 0.55,
+      params: { count: 12, width: 0.15, span: 0.92, height: 1.26, rebound: 0.34, bounce: 0.14, dew: 0.13 },
+      parts: {
+        stems: { colors: ['#49b558', '#105247', '#c8fc68'] },
+        blades: { colors: ['#23a570', '#136556', '#a0ef63'] },
+        beads: { size: 1.08 },
+      },
+    },
     threads: {
       about: 'Fine blunt fibres stand back up after fabric is pressed flat.',
       colors: ['#eb8878', '#942058', '#ffd59c'], params: { width: 0.075, taper: 0.06, count: 15, rebound: 0.31 },

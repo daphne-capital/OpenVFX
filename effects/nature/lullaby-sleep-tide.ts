@@ -196,6 +196,8 @@ export default defineEffect({
   id: 'nature.lullaby-sleep-tide',
   title: 'Lullaby Sleep Tide',
   category: 'nature',
+  kind: 'wave',
+  objects: ['barleyField'],
   source: 'lullaby-sleep-tide/lullwater-swell-over-barley',
   use: 'Slow blue-tinted wind swells roll across a swaying barley field toward the far hedge, lifting crest light and drowsy motes before settling back into shaded furrows.',
   find: {
@@ -292,6 +294,23 @@ export default defineEffect({
       colors: ['#a88cff', '#251e4a', '#ebd9ff'],
       params: { swellHeight: 0.45, swellPeriod: 0.65, fieldWidth: 1.25, ribbonWeight: 0.05 },
       parts: { drowsyMotes: { off: true }, barleyPollen: { off: true } },
+    },
+    dimGrainDrift: {
+      about: 'Fine, dim grains drift to the right through a low haze of dust.',
+      colors: ['#bdac8d', '#756653', '#e9d5ad'],
+      speed: 0.85,
+      scale: 1.35,
+      density: 3,
+      glow: 0.24,
+      params: { swellHeight: 0.3, swellPeriod: 1.8, blueDepth: 0.35, fieldWidth: 1.45, moteRate: 18, seedRate: 24 },
+      parts: {
+        tideLightVeil: { colors: ['#766854', '#534a3f', '#91826f'] },
+        barleyField: { off: true },
+        swellRibbons: { off: true },
+        light: { off: true },
+        drowsyMotes: { colors: ['#b7a58a', '#887962', '#d5c7b0', '#b7a58a'], size: 0.78 },
+        barleyPollen: { size: 1.05 },
+      },
     },
     stormLull: {
       about: 'A sweeping coastal night squall: steep bright cyan swells surging rapidly across a broad hillside with bold wind ribbons.',

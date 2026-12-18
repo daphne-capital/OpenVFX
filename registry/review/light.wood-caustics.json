@@ -1,0 +1,15 @@
+{
+  "id": "light.wood-caustics",
+  "author": "astra-build-3236",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/wood-caustics.ts": "09400da567954e3490faf83feb196b52a92d0ae3acf6a1c674d8e7b00ffc6e3a",
+    "shapes/wood-caustics.ts": "32a0e83b9a3b5d265a260a2f989d05a49b505304cef127556e7957cab8a6186e"
+  },
+  "sheet": "6603f90c1cfbef2ccae0cb234b63417cb792ffe2b4f8f9df5c6c580c3a17b5fb",
+  "at": "2026-12-18T03:45:03.050Z",
+  "history": []
+}

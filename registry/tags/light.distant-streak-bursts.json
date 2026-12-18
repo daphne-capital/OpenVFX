@@ -1,0 +1,99 @@
+{
+  "v": 1,
+  "id": "light.distant-streak-bursts",
+  "src": {
+    "effects/light/distant-streak-bursts.ts": "d457342c7d2f27eec7f5aff80d7552b1a7c85cc6421935a252f9d4058a6ae892"
+  },
+  "kind": "glints",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "explosion"
+    ],
+    "c": [
+      "celebration",
+      "cosmic"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T04:48:12.294Z",
+  "passes": 1,
+  "note": "Cross glints bloom while needle rays detach and streak outward.",
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "distant needle flash volley",
+        "tiny skyline light explosions",
+        "scattered faraway spark bursts",
+        "horizon flashes with rays",
+        "staggered miniature sky bursts",
+        "distant flares shooting streaks"
+      ],
+      "c": [
+        "background firework pops",
+        "glints bursting into spokes",
+        "several radial flashes",
+        "thin light splinters",
+        "faraway battle sparks",
+        "little aerial detonations",
+        "streaks radiating outward",
+        "horizontal flare cluster",
+        "twinkles in succession"
+      ],
+      "l": [
+        "night skyline",
+        "space battle backdrop",
+        "festival finale",
+        "distant combat",
+        "skyline celebration",
+        "arcade sparkle"
+      ]
+    },
+    "zh": {
+      "e": [
+        "远处连续放射光束",
+        "天际线点状闪爆"
+      ],
+      "c": [
+        "远景小烟花",
+        "夜空星芒"
+      ]
+    },
+    "variants": {
+      "horizon": {
+        "e": [
+          "wide amber skyline volley"
+        ],
+        "c": [
+          "tiny golden background pops",
+          "distant orange flash line"
+        ]
+      },
+      "salvo": {
+        "e": [
+          "three simultaneous blue white bursts"
+        ],
+        "c": [
+          "tight flare trio",
+          "rapid icy salvo"
+        ]
+      },
+      "silent": {
+        "e": [
+          "slow violet sky pinpricks"
+        ],
+        "c": [
+          "long purple glints",
+          "quiet nighttime twinkles"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T04:48:13.692Z",
+    "src": "d457342c7d2f27eec7f5aff80d7552b1a7c85cc6421935a252f9d4058a6ae892"
+  }
+}

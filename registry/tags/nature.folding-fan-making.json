@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.folding-fan-making",
   "src": {
-    "effects/nature/folding-fan-making.ts": "bcd797a9410cf6b32ab47eacc674f3e41ec45bd2d2ca3d6b0b0b294dcd812aba"
+    "effects/nature/folding-fan-making.ts": "09ad68cb51cac3e1de813fc938007e81edd3ad1e6135adf3d833dd3cc6dc249e"
   },
   "kind": "peel",
   "kind2": "spray",
@@ -135,6 +135,17 @@
           "warm cedar ribs",
           "honey timber fan",
           "compact wood craft"
+        ]
+      },
+      "handFanShiver": {
+        "e": [
+          "unfolding handheld fan with shiver",
+          "hand fan snaps open",
+          "rippling fan folds"
+        ],
+        "c": [
+          "fan dance flourish",
+          "gold edged rose fan"
         ]
       }
     },

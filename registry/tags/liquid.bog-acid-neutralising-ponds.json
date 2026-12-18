@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.bog-acid-neutralising-ponds",
   "src": {
-    "effects/liquid/bog-acid-neutralising-ponds.ts": "544c4742fa38d1540120677f85a1ac6d947067336c773832deda9a9c7c5ad6c9"
+    "effects/liquid/bog-acid-neutralising-ponds.ts": "51bdb76fd0bbfdcdb4eff2dc7991f11d7de89c790afb545bba0053e3688b11c2"
   },
   "kind": "liquid",
   "kind2": null,
@@ -170,6 +170,28 @@
         "c": [
           "fresh water inflow",
           "pale blue eddies"
+        ]
+      },
+      "dyeRinse": {
+        "e": [
+          "colored stream turning clear",
+          "dye washing out of water",
+          "violet stream fading to clear"
+        ],
+        "c": [
+          "purple water rinse",
+          "dye dilution"
+        ]
+      },
+      "brownSiltCloud": {
+        "e": [
+          "brown silt cloud in water",
+          "stirred up river sediment",
+          "underwater mud plume"
+        ],
+        "c": [
+          "fine sediment settling",
+          "murky pond water"
         ]
       }
     },

@@ -294,6 +294,7 @@ export default defineEffect({
   id: 'nature.dragonfly-wing-flicker',
   title: 'Dragonfly Wing Flicker',
   category: 'nature',
+  objects: ['forewings', 'hindwings'],
   use: 'A pale seam of light splits between the shoulders and four veined dragonfly gauze wings slide out, flutter briefly and catch the dusk.',
   find: {
     en: [
@@ -382,6 +383,17 @@ export default defineEffect({
       about: 'A crisp cobalt-and-violet high-speed snap-open with wide spread, brisk flutter and dense iridescent sparks.',
       colors: ['#4da3ff', '#251e6e', '#d6b8ff'],
       params: { unfoldSpeed: 1.65, wingSpan: 2.1, tremor: 1.85, glints: 46, motes: 10 },
+    },
+    guardianVeil: {
+      about: 'Four translucent blue wings fan out quickly and hold a protective stance around a golden seam of light.',
+      colors: ['#43c9ee', '#355bc4', '#ffdb87'],
+      speed: 0.72,
+      glow: 0.65,
+      parts: { hindwings: { size: 1.16 } },
+      params: {
+        wingSpan: 2.15, unfoldSpeed: 1.7, spreadAngle: 0.43, tremor: 0.18,
+        gauzeGlow: 0.65, veinDensity: 1.2, glints: 8, motes: 0,
+      },
     },
     quietSilk: {
       about: 'A slender pale-gauze emergence with narrow span, soft vein shimmer and no pollen motes or glints.',

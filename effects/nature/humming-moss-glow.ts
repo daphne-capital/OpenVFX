@@ -241,6 +241,8 @@ export default defineEffect({
   id: 'nature.humming-moss-glow',
   title: 'Humming Moss Glow',
   category: 'nature',
+  kind: 'wave',
+  objects: ['hummocks'],
   source: 'humming-moss-glow/hummock-ridge-brightening',
   use: 'A low magical hum rolls across a cluster of sphagnum moss hummocks, brightening each cushion in turn with acoustic ripples and lifting glowing spores before settling back into quiet dusk. Play it on forest ground.',
   find: {
@@ -339,6 +341,14 @@ export default defineEffect({
       colors: ['#ff5eb8', '#6b1854', '#ffe07a'],
       params: { waveWidth: 0.24, ringCount: 4, spores: 38 },
       parts: { hummocks: { off: true } },
+    },
+    shrinkingDarkMoss: {
+      about: 'A dark green patch of moss settles on the ground, then shrinks inward until it disappears.',
+      colors: ['#396337', '#1f3b24', '#536c37'],
+      speed: 0.85,
+      glow: 0,
+      params: { patchRadius: 2, glowGain: 0.25, ridgeWidth: 0.22, spores: 0 },
+      parts: { humWave: { off: true }, rings: { off: true }, light: { off: true } },
     },
   },
   build(fx) {

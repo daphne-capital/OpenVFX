@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "ambient.silk-beetles",
+  "search": {
+    "en": {
+      "e": [
+        "beetle pattern appearing on silk",
+        "ink beetles on fabric",
+        "silk revealing hidden bugs",
+        "black beetle motif emerging",
+        "beetle stains bleeding through cloth",
+        "five beetles on satin"
+      ],
+      "c": [
+        "scarab pattern reveal",
+        "insect stamp on silk",
+        "black bugs on waving fabric",
+        "secret symbols on cloth",
+        "ink soaking through silk",
+        "beetle emblem",
+        "shimmering cloth with insects",
+        "fabric print turning black",
+        "hidden textile clue",
+        "pattern developing on fabric",
+        "invisible ink reveal"
+      ],
+      "l": [
+        "mystery puzzle clue",
+        "cursed relic",
+        "silk handkerchief",
+        "occult symbol reveal",
+        "ancient textile",
+        "inspect quest item"
+      ]
+    },
+    "zh": {
+      "e": [
+        "丝绸浮现甲虫图案",
+        "布上显出黑甲虫",
+        "甲虫印记渗出"
+      ],
+      "c": [
+        "绸缎暗纹显现",
+        "昆虫图案染黑",
+        "布料隐藏线索"
+      ]
+    },
+    "variants": {
+      "scarab": {
+        "e": [
+          "single scarab on gold hem",
+          "large ink scarab reveal"
+        ],
+        "c": [
+          "gold bordered beetle seal",
+          "sealed cloth clue"
+        ]
+      },
+      "mourning": {
+        "e": [
+          "three beetles on lilac silk"
+        ],
+        "c": [
+          "funeral cloth turning black",
+          "slow insect print reveal",
+          "mourning silk markings"
+        ]
+      },
+      "brocade": {
+        "e": [
+          "tiny jade beetles on brocade"
+        ],
+        "c": [
+          "embroidered green insects",
+          "finely pleated patterned silk",
+          "quick beetle motif glimpse"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T04:25:29.487Z",
+    "src": "6ed7231ffa074bece5965b9620355e05732d48b61cdce8a8ddecd712bed98916"
+  }
+}

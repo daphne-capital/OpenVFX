@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.fox-tail-bloom",
   "src": {
-    "effects/nature/fox-tail-bloom.ts": "671d44330b097258ea193d76128b5057c1f5c7ee8a95a1dfa155463cfc237bda"
+    "effects/nature/fox-tail-bloom.ts": "396d35999a48f2b63acc556a82adf8079909acadeccabc94e809b03804770e20"
   },
   "kind": "peel",
   "kind2": null,
@@ -145,6 +145,17 @@
           "horizontal fox tail flick",
           "cartoon skid stop tail",
           "sweeping brush fur wisps"
+        ]
+      },
+      "jadeGrab": {
+        "e": [
+          "green glow tail on grab",
+          "jade pickup trail",
+          "green light ribbon"
+        ],
+        "c": [
+          "collect a jade charm",
+          "green item pickup flash"
         ]
       }
     },

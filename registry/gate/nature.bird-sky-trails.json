@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/bird-sky-trails.ts": "f38cd961645ee090930f09a775ad520d35d904559eab988895572d6512abf383",
+    "effects/nature/bird-sky-trails.ts": "1337587e1546ab59ad8cb20876a57c003f1be03c5b9ebc60f9cdae66e4eba0da",
     "shapes/bird-sky-trails.ts": "e3b672059c502d8d9ced84800e9663585db3a7d94b2de9cb0820fb82170dfacb"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 28,
@@ -36,12 +36,14 @@
       "wakeStreams"
     ],
     "variants": [
+      "faintSkyHalo",
       "dawnSwallows",
       "twilightCranes",
       "phoenixDive",
       "ghostGlide"
     ],
     "variantReach": {
+      "faintSkyHalo": 2.19,
       "dawnSwallows": 2.283,
       "twilightCranes": 2.375,
       "phoenixDive": 2.364,

@@ -1,0 +1,85 @@
+{
+  "v": 1,
+  "id": "shadow.deep-blue-spread",
+  "search": {
+    "en": {
+      "e": [
+        "blue shadow growing then shrinking",
+        "navy shadow pooling underfoot",
+        "dark blue puddle expanding",
+        "blue edged shadow spreading",
+        "dark patch expands and retreats",
+        "shadow blooming beneath target"
+      ],
+      "c": [
+        "inky ground blot",
+        "dark stain creeping outward",
+        "irregular pool of shade",
+        "shadow retracting into center",
+        "black spot with blue fringe",
+        "fingers of darkness",
+        "shadow puddle under character",
+        "floor turning dark",
+        "rippling shadow edges",
+        "pulsing dark ground aura",
+        "pool of night",
+        "darkness gathering at feet"
+      ],
+      "l": [
+        "shadow magic",
+        "void area warning",
+        "cursed terrain",
+        "ominous presence",
+        "enemy spawn cue",
+        "dark spell telegraph"
+      ]
+    },
+    "zh": {
+      "e": [
+        "深蓝暗影扩散回缩",
+        "脚下蓝黑阴影蔓延",
+        "蓝边暗斑扩大"
+      ],
+      "c": [
+        "地面暗影池",
+        "阴影向中心收拢",
+        "黑暗从脚下涌出"
+      ]
+    },
+    "variants": {
+      "midnight": {
+        "e": [
+          "slow wide midnight shadow"
+        ],
+        "c": [
+          "dark blanket covering ground",
+          "broad navy shade",
+          "darkness slowly filling clearing"
+        ]
+      },
+      "eclipse": {
+        "e": [
+          "fast narrow violet shadow"
+        ],
+        "c": [
+          "purple shadow darting past",
+          "fleeting creature shadow",
+          "thin streak of shade"
+        ]
+      },
+      "blight": {
+        "e": [
+          "jagged green blight spreading"
+        ],
+        "c": [
+          "crawling green ground stain",
+          "corruption infecting soil",
+          "sickly green shadow"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T04:25:29.487Z",
+    "src": "025e7287d862c5c5ff578233c1b53d8907479ec4ff8ab1a96d0d2234c2e9b43e"
+  }
+}

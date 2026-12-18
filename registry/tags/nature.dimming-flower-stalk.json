@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.dimming-flower-stalk",
   "src": {
-    "effects/nature/dimming-flower-stalk.ts": "ed1bb0a3118f0b4fafc23e8ffa57bb74233ee994a0ea58288b41d2461e0282d9"
+    "effects/nature/dimming-flower-stalk.ts": "954d643b821b3075a6ec4977fd6a5e668d33745b9fcaef7632a3be72244ed62a"
   },
   "kind": "glow",
   "kind2": "motes",
@@ -108,6 +108,27 @@
           "dimming amber ember halo",
           "warm amber aura fading out",
           "red ember glow dying out"
+        ]
+      },
+      "hangingBloom": {
+        "e": [
+          "hanging flowers glowing dropping petals",
+          "glowing flower shedding petals",
+          "hanging pink blossom"
+        ],
+        "c": [
+          "petals falling from arched stem",
+          "drooping luminous flower"
+        ]
+      },
+      "descendingSap": {
+        "e": [
+          "glow traveling down stalk",
+          "light draining down stem",
+          "glowing sap receding downward"
+        ],
+        "c": [
+          "plant losing its light"
         ]
       }
     },

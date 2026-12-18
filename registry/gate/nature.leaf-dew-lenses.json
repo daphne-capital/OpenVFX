@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/leaf-dew-lenses.ts": "74093bd01bf63e22d5f932c53da6f750cd085190d47ee20733037e7fcf0c35e7",
+    "effects/nature/leaf-dew-lenses.ts": "6765ed600b7d11fa94af0f261663449b8fc60519a431596d232a20fdfdf2e592",
     "shapes/nature-leaf-dew-lenses.ts": "01ac42226eb87fce464369cf4521bdf815ef2594ac5099550f5d0426db5ff85b"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -30,11 +30,13 @@
     ],
     "variants": [
       "morningGlints",
+      "roseDawn",
       "macro",
       "frost"
     ],
     "variantReach": {
       "morningGlints": 2.589,
+      "roseDawn": 2.478,
       "macro": 2.314,
       "frost": 2.612
     },

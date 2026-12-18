@@ -24,5 +24,79 @@
   "at": "2026-12-18T02:56:20.151Z",
   "passes": 1,
   "note": "Radial beams radiate through a field of sparkling glints.",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "crystal flower shooting rays",
+        "light from petal tips",
+        "six petal beam burst",
+        "jeweled flower radiating light",
+        "crystal bloom laser spokes",
+        "prismatic blossom opening"
+      ],
+      "c": [
+        "flower shaped starburst",
+        "gem petals unfolding",
+        "multicolor ray spokes",
+        "radiant crystal rosette",
+        "flower casting light",
+        "six pointed floral flare",
+        "diamond petal bloom",
+        "sparkling lotus burst",
+        "crystal star opening",
+        "rainbow flower spell"
+      ],
+      "l": [
+        "magical blessing",
+        "floral magic",
+        "healing burst",
+        "jewel pickup",
+        "spell focus",
+        "elemental star"
+      ]
+    },
+    "zh": {
+      "e": [
+        "水晶花发射光束",
+        "花瓣尖端放光"
+      ],
+      "c": [
+        "六瓣光花",
+        "宝石绽放"
+      ]
+    },
+    "variants": {
+      "sunstone": {
+        "e": [
+          "four pointed amber blossom"
+        ],
+        "c": [
+          "broad golden gem rays",
+          "sun blessing flare"
+        ]
+      },
+      "frostLily": {
+        "e": [
+          "nine ray ice lily"
+        ],
+        "c": [
+          "slow pale blue bloom",
+          "fine frost spokes"
+        ]
+      },
+      "bud": {
+        "e": [
+          "tiny pink five petal flash"
+        ],
+        "c": [
+          "quick flower pickup",
+          "small rosy bud"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T03:57:12.631Z",
+    "src": "4ec143bc55830cd5b9b19250ac7cf2d4daa55bae84c4cd620933ea6760bf26d4"
+  }
 }

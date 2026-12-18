@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.leaf-dew-lenses",
   "src": {
-    "effects/nature/leaf-dew-lenses.ts": "74093bd01bf63e22d5f932c53da6f750cd085190d47ee20733037e7fcf0c35e7"
+    "effects/nature/leaf-dew-lenses.ts": "6765ed600b7d11fa94af0f261663449b8fc60519a431596d232a20fdfdf2e592"
   },
   "kind": "shimmer",
   "kind2": "glints",
@@ -80,6 +80,17 @@
         "c": [
           "upright cold leaf",
           "icy points on foliage"
+        ]
+      },
+      "roseDawn": {
+        "e": [
+          "pink white morning dew glints",
+          "white sparkles on pink dew",
+          "rosy leaf dew drops"
+        ],
+        "c": [
+          "sunrise water glints",
+          "sparkling pink leaf"
         ]
       }
     },

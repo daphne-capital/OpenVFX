@@ -1,0 +1,15 @@
+{
+  "id": "light.steel-screen-sheen",
+  "author": "astra-build-3336",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/steel-screen-sheen.ts": "d2397df601959d90e8551bd380b361f73feb2d31c6d09e40102e3f724c14660f",
+    "shapes/steel-weave.ts": "b76e6c317f0564fa28711cf7260bfbd0fd22450a9efb916e1f152ce7ce40d0ef"
+  },
+  "sheet": "aed41f396b592442a368df0904961e9d7d6f362f7e7653d895bad25146b2963d",
+  "at": "2026-12-18T04:27:59.366Z",
+  "history": []
+}

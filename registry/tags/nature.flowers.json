@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.flowers",
   "src": {
-    "effects/nature/flowers.ts": "40555aed20ddaeb7554326206c04c3cc33b5ac3e82146c74cedaf2178c2165b2"
+    "effects/nature/flowers.ts": "ce79909fd029abaab85542bea7facc7e6e2fbaa0775f8109378bcff424f35625"
   },
   "kind": "growth",
   "kind2": null,
@@ -131,6 +131,39 @@
           "clean simple blossom",
           "flat graphic petals",
           "unadorned flower head"
+        ]
+      },
+      "violetSky": {
+        "e": [
+          "shrinking violet sky bloom",
+          "violet sky bloom shrinking down",
+          "purple starburst closing inward"
+        ],
+        "c": [
+          "luminous petals folding shut",
+          "violet flower shrinking to speck"
+        ]
+      },
+      "clockworkBloom": {
+        "e": [
+          "glowing mechanical flower opens closes",
+          "clockwork flower",
+          "steel petals glowing hub"
+        ],
+        "c": [
+          "robotic blossom",
+          "spinning cyan iris"
+        ]
+      },
+      "waterLily": {
+        "e": [
+          "flower bud opening on water",
+          "water lily blooming",
+          "pink pond flower"
+        ],
+        "c": [
+          "floating blossom",
+          "pond ripple"
         ]
       }
     },
