@@ -84,6 +84,19 @@ test('matter gets the styled roles, four live lights and no stale state on plain
   assert.ok(out.every(v => v === 0));
 });
 
+test('lit sheets keep fourteen brightest points, stable ties and no stale lamps', () => {
+  const sheet = player({ ...pic, matter: true, sixWay: { image: {} } })(0.2).items[0]!.tex!;
+  const out = new Float32Array(SHEET_FLOATS);
+  const lamps = Array.from({ length: 17 }, (_, x) => ({ x, y: 0, z: 0, radius: 2, intensity: x + 1, r: 1, g: 1, b: 1 }));
+  reducedLights.add(lamps[16]!);
+  sheetUniforms(out, sheet, lamps.slice(0, 8), { sheetLights: lamps.slice(8), sheetLightLimit: 99 });
+  assert.equal(out[7], 14);
+  assert.deepEqual(lamps.slice(2, 16).map(l => l.x), Array.from({ length: 14 }, (_, i) => out[20 + i * 8]));
+  sheetUniforms(out, sheet, lamps.slice(0, 1));
+  assert.equal(out[7], 1);
+  assert.ok(out.slice(28).every(x => x === 0));
+});
+
 test('six-way lights obey the sheet cap, ignore reduced flashes and never feed back to the scene', () => {
   const sixWay = { image: {} }, picture = { ...pic, matter: true, sixWay };
   const scene = [1, 2].map(x => ({ x, y: 0, z: 0, r: 0, g: 0, b: 1, intensity: 1, radius: 3 }));

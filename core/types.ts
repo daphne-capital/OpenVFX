@@ -1019,7 +1019,7 @@ export interface VfxOptions {
     frameMs?: number;
     /** Sum of additive alpha and scene light intensity per frame, before projection. */
     brightness?: number;
-    /** Point lights sampled per six-way sheet, 0..4. Zero uses ordinary sheet shading. */
+    /** Point lights sampled per lit sheet, 0..14. Zero uses ordinary sheet shading. */
     sheetLights?: number;
   };
   /** Optional scene points in host coordinates, after effect lights. Read only by six-way sheets with lights on. */

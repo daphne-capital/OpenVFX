@@ -1,5 +1,6 @@
 // Per-player limits. The player keeps its clocks, draw order and handles; only the number of marks an emitter
 // may draw changes. In particular, a quality change never rebuilds an effect or replays a running simulation.
+import { MAX_SHEET_LIGHTS } from './flipbook-glsl.ts';
 import { maxOf } from './curve.ts';
 import { FIELD_ADD, FIELD_ALPHA, FIELD_PEAK } from './field.ts';
 import type { Frame, MeshItem, ShapeItem } from './frame.ts';
@@ -125,7 +126,7 @@ export class Budget {
     if (volumes !== Infinity) this.volumes = Math.floor(volumes);
     this.particles = Math.floor(limit(options.particles));
     this.brightness = limit(options.brightness);
-    this.sheetLights = Math.min(4, Math.floor(limit(options.sheetLights)));
+    this.sheetLights = Math.min(MAX_SHEET_LIGHTS, Math.floor(limit(options.sheetLights)));
     this.target = limit(options.frameMs) || Infinity;
   }
 

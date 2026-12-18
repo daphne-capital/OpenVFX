@@ -1,6 +1,7 @@
 // Part of the marks program, not another program to compile on first use.
+export const MAX_SHEET_LIGHTS = 14;
 export const SHEET_FS = `
-uniform vec4 uSheet[13];
+uniform vec4 uSheet[${5 + 2 * MAX_SHEET_LIGHTS}];
 uniform sampler2D uSixWay;
 flat in vec4 vSheetU; flat in vec3 vSheetV;
 in vec3 vSheetPos;
@@ -45,7 +46,7 @@ vec4 sheetPixel(vec2 uv, float cursor) {
     vec3 lo = minus.a > 0.0 ? minus.rgb / minus.a : vec3(1.0);
     vec3 x = normalize(vSheetU.xyz), y = normalize(vSheetV);
     vec3 z = normalize(cross(x, y)) * vSheetU.w;
-    for (int i = 5; i < 13; i += 2) {
+    for (int i = 5; i < 5 + 2 * int(uSheet[1].w); i += 2) {
       vec4 lamp = uSheet[i];
       if (lamp.w <= 0.0) break;
       vec3 delta = lamp.xyz - vSheetPos;
@@ -62,7 +63,7 @@ vec4 sheetPixel(vec2 uv, float cursor) {
     // Radial lobe on a camera-facing puff. Position and reach are in the same host space,
     // even when the particle is rotated, lying on a floor or drawn by a perspective camera.
     vec3 radial = vSheetPos - vSheetCenter;
-    for (int i = 5; i < 13; i += 2) {
+    for (int i = 5; i < 5 + 2 * int(uSheet[1].w); i += 2) {
       vec4 lamp = uSheet[i];
       if (lamp.w <= 0.0) break;
       vec3 delta = lamp.xyz - vSheetPos;
