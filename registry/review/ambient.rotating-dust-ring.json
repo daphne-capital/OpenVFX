@@ -6,10 +6,10 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/rotating-dust-ring.ts": "0da9e31a36960446d3f62fd95da4a44473813218956f19f77fb29e8278041ea9",
+    "effects/ambient/rotating-dust-ring.ts": "f7f1f88be7021e8521b440b766421fc734605b84f54dd4f7f6942dd6f4947baf",
     "shapes/dust-orbit.ts": "07716c2a4c3c1ba274e5626422a0c9d44c49f1413ca743f2899c386df0a70e4c"
   },
-  "sheet": "ce52c6ec860527dd4cf6bd5f328b2f0f29cabda8b110c9ec7285deb725f7be70",
-  "at": "2026-12-17T18:55:14.991Z",
+  "sheet": "1bb3926f1e3a89493eb2893a071ab9c7d2e60a6841e7c257ae2d69130e847030",
+  "at": "2026-12-18T07:24:17.093Z",
   "history": []
 }

@@ -6,10 +6,10 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/liquid/wet-fabric-drying.ts": "2de022af14325d6471c8e388e48c01955d4f480068b971939b3a6506410255d8",
+    "effects/liquid/wet-fabric-drying.ts": "35f9271d1c4288ada94fc6acf2c43525b18eb645221b8e0a187fa07d4b12cc50",
     "shapes/wet-fabric.ts": "a661c85f01e541681ae3016db7ec11292b01afbba1e80e42720acf0d1104b3c8"
   },
   "sheet": "818d6a810bf5a123aabdc41908ecd3c91c48824706423048c41a7f885018249d",
-  "at": "2026-12-17T21:39:44.547Z",
+  "at": "2026-12-18T07:34:40.816Z",
   "history": []
 }

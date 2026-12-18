@@ -6,10 +6,10 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/feather-spark.ts": "63e629e15fac23196b6003bb45a51b0f79fc1bc7571dfbe15db1b614a662e74b",
+    "effects/ambient/feather-spark.ts": "c6ee234d34f1c64bbd8c9fee5abff6e44cf34752a2905f1cf31accae9cad7c4e",
     "shapes/feather-spark.ts": "e9d1e19feb42b53c3c8f04059fffe94702908658b2db3c2e26d50b491802cdc0"
   },
   "sheet": "d3113d389fc18f0fd026a89ba5cdd71bb690bd6b4df9468b25941c34e0514a34",
-  "at": "2026-12-17T20:53:32.427Z",
+  "at": "2026-12-18T07:24:45.477Z",
   "history": []
 }

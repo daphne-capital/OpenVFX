@@ -6,10 +6,10 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ui/newest-item-strip.ts": "6b9b8993ddc4d474b74e9a2c4159b682dde939a65445e608c49447d24b6d1597",
+    "effects/ui/newest-item-strip.ts": "b16c7bb54a344e2aa914c8810351051ee7c631bcdb07fd8ed6c882dfea17f1db",
     "shapes/newest-strip.ts": "e3410de65b295206135c68346ab0b63867074edcb30af93c53db9bac43042c73"
   },
   "sheet": "29467ae019752eb9356f28018353874fce273b2c93628d1aa9960faaf114dbfb",
-  "at": "2026-12-17T23:29:04.748Z",
+  "at": "2026-12-18T07:59:05.234Z",
   "history": []
 }

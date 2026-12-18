@@ -6,10 +6,10 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/scrolling-dot-grid.ts": "fc431845e0c7b4afc67d7842d51cf2c20a2ec9b0025fff69f178b4ae8daeba83",
+    "effects/light/scrolling-dot-grid.ts": "b15be20e573bee257856e7120ea4bed8839b36ebaf27a2656a51a54bf7c617e7",
     "shapes/scrolling-dot-grid.ts": "f4b4d57b74e70bfe150c29051ab687144a2a2d3549d2a59b68173b22cf47bd65"
   },
-  "sheet": "f3f6a11fbfb14f68ee858777e2f9bdfefb0411d4900a9c1949a476fd2d45bed6",
-  "at": "2026-12-17T18:59:07.173Z",
+  "sheet": "2d2f556d697527b913d4efd56b4192160647fb085a1c346676dd700c1a4de5ef",
+  "at": "2026-12-18T07:32:17.646Z",
   "history": []
 }

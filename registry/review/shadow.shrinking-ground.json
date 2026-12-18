@@ -6,10 +6,10 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/shadow/shrinking-ground.ts": "579693fc42eddef2f3c08501a4da0518bc8b7ce1406c825dae90668f182b6971",
+    "effects/shadow/shrinking-ground.ts": "94c6b5d97e26e8d8972d447b7f8a377105937687e658c4b6720e531483748eff",
     "shapes/retreating-shade.ts": "62e9ea0f7e8420c0ed730450ee40f153a0f2efe912cf5917c2b13b17215dac55"
   },
-  "sheet": "a8e2ac3c2023f50c340f774f2322b625dc39c6e235e60e71ac5f5464e1a00e4d",
-  "at": "2026-12-17T19:11:54.451Z",
+  "sheet": "984dd7cf1262a54b50daefbc83a866f757d1cbcacd684849e6923e57242ec226",
+  "at": "2026-12-18T07:39:07.896Z",
   "history": []
 }

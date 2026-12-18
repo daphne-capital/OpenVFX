@@ -6,10 +6,10 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/nature/leaf-fog-reveal.ts": "2e354def2af341f3e29ddf767858ab9bb231d65ee1707aa6ff88ef4829ac4d99",
+    "effects/nature/leaf-fog-reveal.ts": "339396cdc38ec10c39aac09d3bdd2589a8c7dcbcfeb2e5db207fcb1a20d05e00",
     "shapes/leaf-fog-reveal.ts": "4fd22df764354cfaa485147a11085f168a2655a537c4cd73f158d0280e914cf7"
   },
-  "sheet": "24f70fe635919dfa996434a5fb38a79a46b01dcd5fdf7b3e4e90495f04fde8c1",
-  "at": "2026-12-17T18:35:14.829Z",
+  "sheet": "72c582fd9ce8a85d56c454832b702efd7b9fd68ef78fa10b260a16cf220b6d5d",
+  "at": "2026-12-18T07:56:05.656Z",
   "history": []
 }

@@ -6,11 +6,11 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/trail/spider-jump-arc.ts": "c963ceec9c96b2a5f75cc6c9f148ae8ad305cb5d7308ac803aced32c008fc086",
+    "effects/trail/spider-jump-arc.ts": "2799034d22527829ddbc75b5f90680e9c59e5333f8334f6b10a65f7cc0302e15",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/silk-jumper.ts": "b029099c07210864272265746738630afe9f9a48191584d00f32a9dca1f1116a"
   },
-  "sheet": "a8dc13f445799d5e1f5047a262d7114fb49412bb69ba06ba8cd63001bcc6229d",
-  "at": "2026-12-17T20:04:32.025Z",
+  "sheet": "3fe6f737b3887a746e51c9f57f7d85b73d762b080a7d3f36dfde9b941f05f278",
+  "at": "2026-12-18T07:41:42.145Z",
   "history": []
 }

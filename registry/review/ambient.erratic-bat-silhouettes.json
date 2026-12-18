@@ -6,10 +6,10 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/erratic-bat-silhouettes.ts": "551b0fc193775beb11fbc11e12d2b8163616003db76e1185953bbc468eeb3afd",
+    "effects/ambient/erratic-bat-silhouettes.ts": "94fb7553edf9847d36311e0723192c1eea2f3913391adabd24fee7460d0d694a",
     "shapes/darting-bat.ts": "67e9baad885926ed496602324242cfce6ac49f326ec1f4729ab587a3d63d0abe"
   },
   "sheet": "6140ecc855cfc4e3f1b46e3cc998da60230797abd15d26bbbcdd7044b76efe21",
-  "at": "2026-12-18T04:03:06.240Z",
+  "at": "2026-12-18T07:24:31.868Z",
   "history": []
 }

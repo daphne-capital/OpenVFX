@@ -6,10 +6,10 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/weather/star-heat-haze.ts": "9870c7162cafeb049ae07ea59e2cd24fc190891d6c11015ca522dea25088809e",
+    "effects/weather/star-heat-haze.ts": "befca3df289326f7b655604ddf28311cbb618111e913bc597075b1b8313f081a",
     "shapes/star-heat-haze.ts": "2d3863d2d4739876dba168ab3c2b306224d0fe1ecc8b745cf36ef6bc0fd190cc"
   },
-  "sheet": "7830c5c1e09f19b88498c453ffcd3f04cdab9d997aea88d2a348ee268428c4cb",
-  "at": "2026-12-17T16:33:29.506Z",
+  "sheet": "492b08b1d5e2e60f823cb32cf09a12a474612ad831688803ac5201df5a26edd9",
+  "at": "2026-12-18T08:00:55.797Z",
   "history": []
 }

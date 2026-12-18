@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/frozen-cloth-glint.ts": "e0b3e3d8ef810e2eb7b65199e266c85acddc52d99f148baa28153b87acec5c5f",
+    "effects/ice/frozen-cloth-glint.ts": "14ad4ae745dad1c501243bb922c96bfaf80fc7fd7fac9394baafad67642073af",
     "shapes/frozen-cloth-glint.ts": "1b0a2dad6d6bc6ce43a765c50cba12f38d7060d1eda64bb01e7e57595ff8be0e"
   },
   "core": "f2966018d",

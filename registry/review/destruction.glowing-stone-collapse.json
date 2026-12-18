@@ -6,10 +6,10 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/destruction/glowing-stone-collapse.ts": "f64b5b36e0137ddd450e9c736ae231fdab8dd95c78446236a0b3608e81a71570",
+    "effects/destruction/glowing-stone-collapse.ts": "84cf20b7e46aa92f6f5b585f247288d7ce90b44fd85f93552355ba096670f5e1",
     "shapes/glowing-stone-collapse.ts": "1e66af7821a974b253d65bed644c52d8f11bfa3bdde2aefa246f222d412be9ab"
   },
   "sheet": "50154ad8a5aaa756e83b22dd496ca45e4f94191767b1c0de43aada3761a05445",
-  "at": "2026-12-17T20:05:34.814Z",
+  "at": "2026-12-18T07:26:12.402Z",
   "history": []
 }

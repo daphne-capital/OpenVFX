@@ -6,10 +6,10 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ui/bird-arrival-tally-glow.ts": "44d2a04c72e1852426c01ca46ed595de45464b10376d5381475d9189f71a4333",
+    "effects/ui/bird-arrival-tally-glow.ts": "cd52e5cf70e0ba32015b4ea3c0c095a4e412255fd2610040147f9872ecbce938",
     "shapes/bird-arrival-tally-glow.ts": "24bbd5388d2fd34f7153c0ced7f5cd5d1c7c62f80110b798daf0952a4e850dd5"
   },
-  "sheet": "c02f6d970e8da668ddebf15d3d618170799450caea803fc1d04754598c1c2613",
-  "at": "2026-12-17T23:39:56.701Z",
+  "sheet": "9255d710f897294e02169b4ccc3e887d9852c75edeb7b94f68fa0cec03c3e29f",
+  "at": "2026-12-18T07:41:54.678Z",
   "history": []
 }

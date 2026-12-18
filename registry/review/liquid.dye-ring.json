@@ -6,10 +6,10 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/liquid/dye-ring.ts": "f644dea1432d7ab91fe3572e0db243a1f26d0ee717c065390dd606b3bd7f5aaf",
+    "effects/liquid/dye-ring.ts": "edf38dd080d820a80e5a7943147b5b5f672e9039c5155f257f0a5ae66ade029a",
     "shapes/dye-meniscus.ts": "9f175a7846079391ea4fc2b446abd8bd38bdda9df2e4988afeccc314e8b97089"
   },
-  "sheet": "4ec4fbf9d4c9e2eab7c61549085c48dd6e10e50e9c6f8c5545e59df6ffa907d1",
-  "at": "2026-12-17T19:41:12.838Z",
+  "sheet": "b76c23905f7f325ef1c460829d97d125aeb293eae7fea48abab154cfd108e8d6",
+  "at": "2026-12-18T07:55:06.925Z",
   "history": []
 }

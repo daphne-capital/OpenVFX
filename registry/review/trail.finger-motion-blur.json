@@ -6,10 +6,10 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/trail/finger-motion-blur.ts": "a4aaae89bd4d37a179d97e244cf9ca5e1846118feea12e238f3a058c84d19132",
+    "effects/trail/finger-motion-blur.ts": "12d25b63a8fdcc23d0a7b6abec46f220d7d5d999b0d27e1e0198d21323dec7f6",
     "shapes/swipe-finger.ts": "cb570d898f4b139fb8e0d88029705243b854635b682bdb4f0c475e7f32ccdcae"
   },
   "sheet": "05d8841472543b99e94d6aa8b28e202b998cfca754114e7afd8a22a50eeec928",
-  "at": "2026-12-17T07:15:59.404Z",
+  "at": "2026-12-18T07:41:21.144Z",
   "history": []
 }

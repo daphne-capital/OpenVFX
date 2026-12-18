@@ -6,10 +6,10 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/portal/spiral-descent.ts": "f6553bb7c1e02073f8786e05874bc4f13970c36d3682378f451a4bb8fe554fb0",
+    "effects/portal/spiral-descent.ts": "d7d3df488e33cc6544a90466ab2842ccad46a4562bacfc909b98d7b287ac368c",
     "shapes/descent-wall.ts": "8267b17b760cb3030a378fd218689a275a1bc848e340b6ad330122f1ee4db7df"
   },
-  "sheet": "81f830c5fb8ef9479d4b162f1df0a5fca3bfb4154c06ea615869d9e4c4ce9235",
-  "at": "2026-12-18T02:53:05.974Z",
+  "sheet": "b07567e8ef28c9539fdc51e123fbd5e3afa32cd6dbbae851901fba25cfe9f288",
+  "at": "2026-12-18T07:57:03.589Z",
   "history": []
 }

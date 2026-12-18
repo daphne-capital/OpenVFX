@@ -6,10 +6,10 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/haze-halo.ts": "d3fd34dfafd389085a5032d0bdb55dc4ddc60d9fab5cb6fe7265623bc18fec22",
+    "effects/light/haze-halo.ts": "e5725e4337b14a64b2a4de9aa7ebd9e4d66a0853965d04095509b98d5db20628",
     "shapes/haze-halo.ts": "9535118ad62ecdd6424b7722e2ecdfa4462fc951ecb4c9f111c71d2a3d295336"
   },
-  "sheet": "b0582e58934d69782b04b936c07c1a07e4dcffc2cffbcc28f4d1ef4179040841",
-  "at": "2026-12-17T17:51:09.195Z",
+  "sheet": "6d95a1ab7e391c2ac609162cdede6d420bd260f6691b2118bcb85d8d60713533",
+  "at": "2026-12-18T07:30:55.874Z",
   "history": []
 }

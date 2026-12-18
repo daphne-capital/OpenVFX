@@ -6,10 +6,10 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/water/overlapping-ripples.ts": "18a38a766ff7f2a36b2a2ce99c0f8069af4efd330e90562d56ea6796eabdc7b8",
+    "effects/water/overlapping-ripples.ts": "365205d4c703f11f86da72e784e7c81c6a9f1e6b3b887b4ed9b1c91c5a64ec16",
     "shapes/crossing-ripples.ts": "b79ecbc2cf2e17d4266cd5ff81123f87e546ad00c8a6f12ab06f2d46f6716e3a"
   },
   "sheet": "a72563e637e7e59299039a12c9827b6376e299128b79fea8badfed7ac763f4f8",
-  "at": "2026-12-17T17:14:47.944Z",
+  "at": "2026-12-18T08:00:04.045Z",
   "history": []
 }

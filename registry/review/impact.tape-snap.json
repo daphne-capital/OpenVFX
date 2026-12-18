@@ -6,11 +6,11 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/impact/tape-snap.ts": "5765ce4095076a2ae2821cd08c8557fd90620284e39a8337fa27b84dab452667",
+    "effects/impact/tape-snap.ts": "af5a0ad88a8fa79b127145dd14299c12d85be82abae8147e08a9b4d60bb3a5c2",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/snap-tape.ts": "58dad6b676fd7b7857f4f940cdb5925f3944f08e12481217f735e1dc811fa0d4"
   },
-  "sheet": "3b78a82273700df06b23a16502dca3c59a9d5c3ff5735cabcb995531c777e4e6",
-  "at": "2026-12-17T19:47:22.258Z",
+  "sheet": "8942f1759af8c4f5389dfaa81bef8f806a8004fd68cd90501bfba406ac6bd23e",
+  "at": "2026-12-18T07:28:48.611Z",
   "history": []
 }

@@ -6,10 +6,10 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/impact/glass-impact-rings.ts": "cda4915d6aa5d27f675fdb437416b10f27227ed495e9711a8e0637e092464926",
+    "effects/impact/glass-impact-rings.ts": "f759571eb694fe1dc310e85ea7fcf2511ea1e1ffecf0aea12aeb5419ce6cc3c8",
     "shapes/glass-pressure-ring.ts": "2466003191738bd29a83983d7a11a9913d649f68c5fb46fcd1ee8ccadc198136"
   },
-  "sheet": "e7983cdea102c523f96fa70a706214dc7e5c416aea62a52d6d6f0214c04d3842",
-  "at": "2026-12-17T23:43:26.232Z",
+  "sheet": "5dec22504962b7591cc86fe06613fe3c04d2385023fc8b45bc45f89719aa1506",
+  "at": "2026-12-18T07:28:39.946Z",
   "history": []
 }

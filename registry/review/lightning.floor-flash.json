@@ -6,10 +6,10 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/lightning/floor-flash.ts": "e6211bd934fe2c85ce6197f77593c101708856296c6ee4d4cf132c8dd9fb6b19",
+    "effects/lightning/floor-flash.ts": "e164244ee9f16c46f680eff40cf54309492f4bdbaaa2b487f498427b3f4b1baa",
     "shapes/floor-flash.ts": "89be99c08de93f6fc94c7258fca3497e95ea5b130826cb1c3f854e301bfe267e"
   },
   "sheet": "bb64f966ae2e4fb6f55059cc46c320faa6b8cfce35a584306e07cab2987ae9be",
-  "at": "2026-12-17T16:38:21.564Z",
+  "at": "2026-12-18T07:54:54.984Z",
   "history": []
 }

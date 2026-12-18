@@ -6,10 +6,10 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/beam/slow-bend.ts": "6d35ba4e8802d22780d23bbcb24365bec126ddb1920bd123307e9ce4d380393a",
+    "effects/beam/slow-bend.ts": "80ef712f632c5a6a58129e9255f81c99bab1b64efd14834975a04553bbb8f57a",
     "shapes/flex-span.ts": "64d885fb3c502df2c1ff5ad23fe3823f7a94f15319b4b6d5b7d953f95732d2b3"
   },
   "sheet": "51397e881c17cf81b19d505c21e5f1d3886b4c1c9ebff4e7b3450fe8e29db80a",
-  "at": "2026-12-17T16:25:40.470Z",
+  "at": "2026-12-18T07:50:15.977Z",
   "history": []
 }

@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/wool-yarn-fuzz.ts": "d4271650d4d65d74a7e98a72b581b0195b6e549301b9655ce7ddda8623562372",
+    "effects/ambient/wool-yarn-fuzz.ts": "a1d82b959ea54a67fa133aa7ce0e7093ab299e1b04e40e357ea848148cecd8eb",
     "shapes/wool-pile.ts": "56baeb2edb1912b4e482b43f59c0bd7f9a0f6a50cc80f4edb96c8f470cb6c917"
   },
   "core": "f2966018d",

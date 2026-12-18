@@ -6,10 +6,10 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/eclipse-projection.ts": "c9d7ca4e47142dde92e8772385f640baa7eef3effc02b79b75726fff5d64c39c",
+    "effects/ambient/eclipse-projection.ts": "99928ba61e19631912d132945c6de99b6a14370c727ebb9b74025b37bc6ef8a3",
     "shapes/eclipse-projection.ts": "e27feef75a2938b5bae2279bb45e6fc4492e8c4f458cf58f343827be2cc1920c"
   },
-  "sheet": "a1f0159c26360d976fb8a3b204af7e8b372407fb11398cdd24e4037d83be3647",
-  "at": "2026-12-17T17:44:48.832Z",
+  "sheet": "2e8820f0fb021391388b8014ced205278de980d457ddac711593f6a71d984baa",
+  "at": "2026-12-18T07:24:25.578Z",
   "history": []
 }

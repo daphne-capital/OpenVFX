@@ -6,10 +6,10 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/river-fog-lamp.ts": "8dd5434cc634a8d78a240e89be3fbccffce3e363d3b15b09b37166e4127095f5",
+    "effects/light/river-fog-lamp.ts": "b538cc1d10bc6b4abd7323487c2ffccd4ea1c3b026aac3fbf53e698174667ba2",
     "shapes/river-fog-lamp.ts": "9f05b73b05efaabb03cf815b7c54db56dd011f2dbe5e72ac5726d459fb3840b3"
   },
-  "sheet": "8be955b945d203ea5e3a01fc28140462faf65d39101c4446589c3a24c7e7cc1e",
-  "at": "2026-12-17T23:23:10.679Z",
+  "sheet": "d879942d243beccd4a13ad2ee0a12112430856a064bbdd322fef8488fa53f434",
+  "at": "2026-12-18T07:32:10.633Z",
   "history": []
 }

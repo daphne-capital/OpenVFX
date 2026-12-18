@@ -6,10 +6,10 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/flickering-bulb-cluster.ts": "35c9fcc11483dfe96ab5b07b691e5c24bd21b729e94938456179ac2e876379c1",
+    "effects/light/flickering-bulb-cluster.ts": "ec2990640df15b1a95cd345ab9bacf932cf0814cf3d4e3e6294f2cf0d0624fec",
     "shapes/flickering-bulb-cluster.ts": "8f58a6c4a88cb9e2aaf2bcd169754132eba4ad98315d22c35275924aca34d1ea"
   },
-  "sheet": "5e2587fd8dcf3a414cfc2c534ce2c051ead52ff1a281d83cfdd913358d808607",
-  "at": "2026-12-18T05:30:56.549Z",
+  "sheet": "642084f372a530f073578646533e8beb55551c6cc4bc2aeb16c78b80d4421c45",
+  "at": "2026-12-18T07:30:31.702Z",
   "history": []
 }

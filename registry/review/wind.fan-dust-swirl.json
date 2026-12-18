@@ -6,10 +6,10 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/wind/fan-dust-swirl.ts": "03d936f5d88e335781bb099b20e93534ce82d8cd194e9f6cf3b5c6c5d9825088",
+    "effects/wind/fan-dust-swirl.ts": "b4b59f10b807325f108866b528e22ae34e98ac74cbc6b3620d820e9c2b658468",
     "shapes/dust-fan.ts": "e4c8c5acf6ceb165787ac36e743249ef854e3516d71ec93c4fb5b5e682663c19"
   },
   "sheet": "18c4ca964f0766d64ba98c41dc91bfa1cd915c584a110c3d88f9cf613a78f7cc",
-  "at": "2026-12-18T03:56:13.065Z",
+  "at": "2026-12-18T08:01:02.100Z",
   "history": []
 }
