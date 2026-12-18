@@ -94,7 +94,7 @@ const api = {
   rate: RATE,
 
   /** Count actual graph allocations after warming the shared bus, including modulation sources. */
-  async nodeCounts(): Promise<Record<string, number>> {
+  async nodeCounts(loop = false, busy = false): Promise<Record<string, number>> {
     const ctx = new OfflineAudioContext(1, RATE, RATE);
     let count = 0;
     for (const key of Object.getOwnPropertyNames(BaseAudioContext.prototype)) {
@@ -110,12 +110,33 @@ const api = {
     for (const name of SOUND_NAMES) {
       const synth = createSynth({ context: ctx, rateLimit: 0 });
       await synth.resume();
+      if (busy) for (let i = 0; i < 8; i++) synth.play({ name: 'pop', id: 10 + i });
       count = 0;
-      synth.play({ name });
+      synth.play({ name, loop });
       result[name] = count;
       synth.dispose();
     }
     return result;
+  },
+
+  /** Paired dry renders let the meter subtract the impact and measure just the loop bus. */
+  async duck(loop: boolean, impact: boolean): Promise<string> {
+    const ctx = new OfflineAudioContext(1, RATE, RATE);
+    const synth = createSynth({ ...RAW, room: 0, context: ctx });
+    try {
+      if (loop) synth.play({ name: 'rain', id: 1, loop: true });
+      void ctx.suspend(0.4).then(() => {
+        if (impact) synth.play({ name: 'heavy', id: 2 });
+        return ctx.resume();
+      });
+      return encode((await ctx.startRendering()).getChannelData(0));
+    } finally {
+      synth.dispose();
+    }
+  },
+
+  async expressive(e: SoundInput, room: number): Promise<string> {
+    return (await render(0.8, { ...RAW, room }, (s) => s.play(e))).pcm;
   },
 
   /** One sound at pitch 1, volume 1: raw (master 1, no limiter) and as heard (default settings). */
