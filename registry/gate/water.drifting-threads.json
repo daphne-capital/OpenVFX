@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/drifting-threads.ts": "fd636a22dca387bf11f877381f3e2c1650563ccb06c57a4ae5ffea34d4f87d99"
+    "effects/water/drifting-threads.ts": "987a8446d7d6e6071ed367b00e9b874b3ac298a755ce8cc5dad455250c5d9e82"
   },
-  "core": "6c72e12c8",
+  "core": "f8ffcfc44",
   "warned": [],
   "numbers": {
     "particles": 18,
@@ -33,6 +33,7 @@
       "silk",
       "silkUpdraft",
       "silverSilk",
+      "thrashingWorms",
       "twistingFibers"
     ],
     "variantReach": {
@@ -41,6 +42,7 @@
       "silk": 2.63,
       "silkUpdraft": 3.366,
       "silverSilk": 2.741,
+      "thrashingWorms": 1.475,
       "twistingFibers": 2.771
     },
     "closest": {

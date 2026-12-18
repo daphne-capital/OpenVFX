@@ -2,7 +2,7 @@
   "v": 1,
   "id": "vehicle.racing-line-rubber-groove",
   "src": {
-    "effects/vehicle/racing-line-rubber-groove.ts": "dfbfe96c6934d26c594e68b4878ff5b55a7ff2f9b2851ab9aa1007e2aaa35be3"
+    "effects/vehicle/racing-line-rubber-groove.ts": "f91e0656b5d5939699985caba344e4ee82e1a6d3b0b7f9c971ab0ff7335cfe19"
   },
   "kind": "sweep",
   "kind2": "glints",
@@ -143,6 +143,17 @@
         "c": [
           "water glints",
           "sunlit shimmer"
+        ]
+      },
+      "curveGuides": {
+        "e": [
+          "tilting guide marks on curve",
+          "paired racing line markers",
+          "sweeping bend guides"
+        ],
+        "c": [
+          "curved track guidance",
+          "cornering aid"
         ]
       }
     },

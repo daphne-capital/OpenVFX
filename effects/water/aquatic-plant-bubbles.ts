@@ -657,6 +657,22 @@ export default defineEffect({
         fizz: { stretch: [0.5, 1], offset: [0, -0.4], size: 1.65 },
       },
     },
+    silverStream: {
+      about: 'A steady column of silver bubbles rises with a gentle wobble and bright white reflections.',
+      colors: ['#bcc6d1', '#768290', '#e2e8ef', '#ffffff'],
+      speed: 0.85,
+      glow: 0.48,
+      params: { fronds: 3, height: 1.1, bladeWidth: 0.11, sway: 0.15, bubbleRate: 23, bubbleSize: 0.95, riseReach: 2.35, wobble: 0.3 },
+      parts: {
+        seabed: { off: true },
+        plant: { off: true },
+        pearls: { off: true },
+        fizz: { off: true },
+        pops: { off: true },
+        light: { off: true },
+        bubbles: { stretch: [0.88, 1], offset: [0, -0.32] },
+      },
+    },
     seaweedWake: {
       about: 'Swaying brown seaweed fronds streaming horizontally through a frothy trail of churning wake bubbles.',
       colors: ['#7d5228', '#361f0d', '#d8f4f8', '#ffffff'],

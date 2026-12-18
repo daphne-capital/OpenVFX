@@ -321,6 +321,18 @@ export default defineEffect({
     splashDrops: { default: 12, min: 0, max: 26, about: 'Rate of tiny raindrop splashes hopping off the wet puddle per second; 0 for none.' },
   },
   variants: {
+    waterMistPuffs: {
+      about: 'Small silver mist puffs drift slowly over a rippling blue puddle.',
+      colors: ['#72b4ce', '#265775', '#c4e7ef', '#f1fbff'],
+      speed: 0.68,
+      glow: 0.38,
+      params: { figureScale: 0.68, puddleSize: 2.35, steamRise: 1.45, breathDensity: 1, coolLight: 0.8, splashDrops: 0 },
+      parts: {
+        puddleStone: { size: 1.36 }, steamCloud: { size: 1.95 },
+        studentForm: { off: true }, breathPlume: { off: true },
+        drizzle: { off: true }, puddleSplashes: { off: true },
+      },
+    },
     coldMorningBreath: {
       about: 'A pale puff of breath curls upward in two fine wisps and fades into the cold morning air.',
       colors: ['#7196b5', '#4a6984', '#c6dfef', '#f3f9fc'],

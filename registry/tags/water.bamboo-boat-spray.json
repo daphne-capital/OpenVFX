@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.bamboo-boat-spray",
   "src": {
-    "effects/water/bamboo-boat-spray.ts": "e3a1fdb40648a760b102c02c35925b7a36f658d4b25350660efe9a55d12cedcc"
+    "effects/water/bamboo-boat-spray.ts": "20dc5d19d09d2107da9fe732287debccbbee4437e941d4a53844f942789b213a"
   },
   "kind": "spray",
   "kind2": null,
@@ -139,6 +139,18 @@
         "c": [
           "misty fountain spray",
           "pale blue droplets"
+        ]
+      },
+      "windblownSpindrift": {
+        "e": [
+          "windblown white spray over water",
+          "sea spindrift",
+          "whitecap spray",
+          "windblown sea spray"
+        ],
+        "c": [
+          "foam blowing off waves",
+          "sea mist over open water"
         ]
       }
     },

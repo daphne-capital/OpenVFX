@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.gully-streams",
   "src": {
-    "effects/water/gully-streams.ts": "6ef77b68717da5546d8d26e3abd6413881c0796a19242b61954e818346f20d0b"
+    "effects/water/gully-streams.ts": "548fd630e9c14b2d960bfb3344ebb7f4cf79005950bb4381da14a5c0c7da387e"
   },
   "kind": "liquid",
   "kind2": "branch",
@@ -95,6 +95,17 @@
           "glowing lava drainage channels",
           "incandescent split lava streams",
           "dark volcanic fissure flow"
+        ]
+      },
+      "braidedFoam": {
+        "e": [
+          "braided water foam ribbons",
+          "intertwined whitewater streams",
+          "braided foam trails"
+        ],
+        "c": [
+          "ribbons of sea foam",
+          "frothy branching currents"
         ]
       }
     },

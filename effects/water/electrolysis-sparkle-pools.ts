@@ -189,6 +189,8 @@ export default defineEffect({
   id: 'water.electrolysis-sparkle-pools',
   title: 'Electrolysis Sparkle Pool',
   category: 'water',
+  kind: 'reflect',
+  objects: ['electrodes'],
   use: 'A calm sealed colony pool with a pale overhead sheen bent by slow ripples, glowing perimeter electrodes, and rising gas bubbles; place it on a chamber floor and stop it when leaving.',
   find: {
     en: [
@@ -294,6 +296,16 @@ export default defineEffect({
     compactTank: {
       about: 'A small laboratory electrolysis tank: compact basin with brisk four-band ripples and four corner electrodes.',
       params: { poolRadius: 0.9, rippleBands: 4, rippleCalm: 0.22, electrodes: 4 },
+    },
+    bandedSheen: {
+      about: 'Ripples break a silver reflection into moving bands across deep blue water.',
+      colors: ['#168cb2', '#072c54', '#64bed2'],
+      glow: 0.45,
+      parts: { ripples: { off: true } },
+      params: {
+        sheenWidth: 0.29, sheenAngle: 0.08, rippleCalm: 0, rippleBands: 6,
+        blueDepth: 0.86, electrodes: 0, bubbles: 0, sparkles: 0,
+      },
     },
   },
   build(fx) {

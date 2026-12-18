@@ -435,6 +435,27 @@ export default defineEffect({
         },
       },
     },
+    greenMorningSteam: {
+      about: 'Mint-green curls of steam rise slowly through a shaft of pale morning light.',
+      colors: ['#67d899', '#328663', '#a6efac', '#e6ffdb'],
+      speed: 0.76,
+      glow: 0.78,
+      density: 0.8,
+      params: { steamDensity: 1.55, steamHeight: 1.8, waterWarmth: 1.55, lightGain: 0.7, bubbleCount: 0 },
+      parts: {
+        basin: { off: true },
+        tapStream: { off: true },
+        waterRipples: { off: true },
+        soapBubbles: { off: true },
+        steamCurl: { offset: [0, -0.2], size: 1.16 },
+        morningLight: {
+          colors: ['#d5e9a6', '#a8c686', '#e8f7bd', '#fffbe0'],
+          offset: [-0.34, 0.08],
+          speed: 1.24,
+          brightness: 0.65,
+        },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

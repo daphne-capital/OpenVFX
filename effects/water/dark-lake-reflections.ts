@@ -302,6 +302,27 @@ export default defineEffect({
         dimGlints: { off: true },
       },
     },
+    moonlitSwell: {
+      about: 'A broad swell rolls slowly across dark blue water, lifting a band of silver moonlight.',
+      colors: ['#517db4', '#13234b', '#e5f3ff'],
+      speed: 0.5,
+      glow: 0.8,
+      params: {
+        lakeWidth: 2.75,
+        lakeHeight: 2.05,
+        blur: 0.7,
+        darkness: 0.62,
+        waveAmp: 1,
+        waveFreq: 1,
+        glitter: 0.58,
+        mist: 0,
+      },
+      parts: {
+        shoreBank: { off: true },
+        lakeMist: { off: true },
+        dimGlints: { off: true },
+      },
+    },
     brokenMoonlight: {
       about: 'A bright silver moonlight reflection on open dark water that repeatedly breaks apart into rippling horizontal streaks and reforms, without shoreline or mist.',
       colors: ['#9bc0fa', '#0c152e', '#f5faff'],

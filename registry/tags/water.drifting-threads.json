@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.drifting-threads",
   "src": {
-    "effects/water/drifting-threads.ts": "fd636a22dca387bf11f877381f3e2c1650563ccb06c57a4ae5ffea34d4f87d99"
+    "effects/water/drifting-threads.ts": "987a8446d7d6e6071ed367b00e9b874b3ac298a755ce8cc5dad455250c5d9e82"
   },
   "kind": "trail",
   "kind2": null,
@@ -118,6 +118,16 @@
           "weaving flax fibers onto span",
           "grass rope bridge fibers",
           "intertwined dry silk bridge strands"
+        ]
+      },
+      "thrashingWorms": {
+        "e": [
+          "tiny worms thrashing in water",
+          "wriggling aquatic worms",
+          "swimming nematodes"
+        ],
+        "c": [
+          "pink worms among bubbles"
         ]
       }
     },

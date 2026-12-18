@@ -295,6 +295,13 @@ export default defineEffect({
       params: { trackScale: 1.22, curveBend: 0.13, rubberDepth: 0.45, grooveGloss: 1.6, sunAngle: 0.62, marbles: 0, glints: 26 },
       parts: { tarmac: { off: true }, sheen: { size: 0.85 }, glints: { size: 1.65, colors: ['#fff6d6', '#ffe1a1', '#ffbf4d'] } },
     },
+    curveGuides: {
+      about: 'Two bright guide strokes tilt together as they sweep along a tight bend.',
+      colors: ['#143d56', '#102139', '#35ffca'],
+      speed: 0.82,
+      params: { curveBend: 0.7, trackScale: 1.18, sunAngle: 1, grooveGloss: 1.6, rubberDepth: 1.15, marbles: 0, glints: 0 },
+      parts: { tarmac: { off: true }, groove: { colors: ['#163953', '#28546b', '#317088'] }, sheen: { size: 2.5 }, light: { off: true } },
+    },
     chicaneSwoop: {
       about: 'Tight heavily rubbered right-hand chicane kicking loose rubber marbles off the shoulder with no glints.',
       colors: ['#2d3748', '#8b95a5', '#f59e0b'],

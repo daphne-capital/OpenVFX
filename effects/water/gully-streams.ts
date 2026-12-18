@@ -415,7 +415,7 @@ export default defineEffect({
   release: 0.56,
   extent: 2.5,
   extentMax: 3.45,
-  kind: 'branch',
+  kind: 'liquid',
   objects: ['gullies'],
   params: {
     reach: { default: 2.0, min: 1.35, max: 2.5, about: 'Half-length of the hillside gully network from headwaters to outflow, in units.' },
@@ -448,6 +448,19 @@ export default defineEffect({
       colors: ['#ff6a1a', '#7a1c0c', '#ffe27a'],
       glow: 1.35,
       params: { meander: 0.4, streamWidth: 0.28, flowSpeed: 2, foam: 1.4 },
+    },
+    braidedFoam: {
+      about: 'White foam races along narrow turquoise ribbons that split and curl around one another.',
+      colors: ['#20aeb8', '#096287', '#9deee4'],
+      glow: 0.25,
+      intensity: 1.35,
+      params: { reach: 1.88, spread: 0.54, branches: 6, streamWidth: 0.33, meander: 0.5, flowSpeed: 3, foam: 1.8 },
+      parts: {
+        gullies: { off: true },
+        current: { colors: ['#ffffff', '#cefaff', '#f6ffff'], size: 1.35 },
+        foam: { colors: ['#ffffff', '#befaff', '#edffff'], size: 0.38 },
+        spray: { colors: ['#ebffff', '#a2f6ff', '#ffffff'], size: 0.8 },
+      },
     },
   },
   build(fx) {

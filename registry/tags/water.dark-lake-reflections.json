@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.dark-lake-reflections",
   "src": {
-    "effects/water/dark-lake-reflections.ts": "9ded2a87d05583a0d2fa59d590b233793f7ec6ce58abf296e052c5dd190c6c43"
+    "effects/water/dark-lake-reflections.ts": "74225c2bc1f18dc832d9a69fb3d9e957d79a1dbd7c93648eef2b08446327d6cc"
   },
   "kind": "reflect",
   "kind2": null,
@@ -158,6 +158,16 @@
           "moonlight shimmer on dark water",
           "moonbeam broken by water ripples",
           "night river moonlight ripples"
+        ]
+      },
+      "moonlitSwell": {
+        "e": [
+          "slow water swell under moonlight",
+          "slow moonlit waves",
+          "silver moonlight on rolling water"
+        ],
+        "c": [
+          "moonlit swell"
         ]
       }
     },

@@ -1,14 +1,14 @@
 {
   "id": "water.drifting-threads",
-  "author": "build-d-760",
+  "author": "astra-build-4550",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/water/drifting-threads.ts": "fd636a22dca387bf11f877381f3e2c1650563ccb06c57a4ae5ffea34d4f87d99"
+    "effects/water/drifting-threads.ts": "987a8446d7d6e6071ed367b00e9b874b3ac298a755ce8cc5dad455250c5d9e82"
   },
-  "sheet": "ce15dc344f4776ba8f7d1237f3b2cb02ce621d0a675c86e166b328bd164856a6",
-  "at": "2026-12-17T11:15:50.759Z",
+  "sheet": "5d603082f3aab75179f21e7a5b54f384ba2cfba003d59c6c1b55910bb1b90342",
+  "at": "2026-12-18T12:53:29.788Z",
   "history": []
 }

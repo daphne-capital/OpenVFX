@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.lane-rope-wave-dampers",
   "src": {
-    "effects/water/lane-rope-wave-dampers.ts": "4fb923e97b066d765b4145e3bf0b38d250c28ca0edf4dd70197bd58335ffd7c9"
+    "effects/water/lane-rope-wave-dampers.ts": "ccea1300118438895c8964ac43deeb36f42131fb1645973611a269e16cbe239a"
   },
   "kind": "cord",
   "kind2": "rings",
@@ -142,6 +142,17 @@
         ],
         "l": [
           "championship pool course"
+        ]
+      },
+      "ropeShadow": {
+        "e": [
+          "sagging rope shadow trembling water",
+          "rope shadow on ripples",
+          "slack rope reflection"
+        ],
+        "c": [
+          "trembling water",
+          "sagging rope"
         ]
       }
     },

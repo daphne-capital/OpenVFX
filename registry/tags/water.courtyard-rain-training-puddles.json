@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.courtyard-rain-training-puddles",
   "src": {
-    "effects/water/courtyard-rain-training-puddles.ts": "57e1abbf86ce5f71ee7287f8efdcfa08ef340ecc1c01b67b48111299f5e9bf83"
+    "effects/water/courtyard-rain-training-puddles.ts": "02d8bcdbf3ef82979aa6a4251c406389666d8110fe68078284d7718f6c8d08fa"
   },
   "kind": "drops",
   "kind2": "vapour",
@@ -132,6 +132,17 @@
         "c": [
           "cold air",
           "winter morning"
+        ]
+      },
+      "waterMistPuffs": {
+        "e": [
+          "small mist puffs over water",
+          "mist above a puddle",
+          "wisps over rippling water"
+        ],
+        "c": [
+          "water vapor",
+          "puddle mist"
         ]
       }
     },

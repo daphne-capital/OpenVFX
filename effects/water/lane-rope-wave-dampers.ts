@@ -284,6 +284,8 @@ export default defineEffect({
   id: 'water.lane-rope-wave-dampers',
   title: 'Lane Rope Wave Dampers',
   category: 'water',
+  kind: 'cord',
+  objects: ['dampers', 'posts'],
   use: 'A taut competition pool lane rope with spinning wave-damper discs stretches between two anchor posts, humming and flattening its sag as tension rises; place centred across a water lane and stop when the lane relaxes.',
   find: {
     en: ['lane rope', 'wave damper', 'pool rope', 'swimming lane', 'taut rope', 'water barrier', 'buoy line', 'pool divider'],
@@ -346,6 +348,16 @@ export default defineEffect({
       parts: { spray: { off: true }, waterRipple: { opacity: 0.55 } },
       volume: 0.45,
       shake: 0,
+    },
+    ropeShadow: {
+      about: 'A slack rope casts a dark bowed shadow that trembles across blue-green ripples.',
+      colors: ['#70c7c6', '#357e9b', '#9bdfdc'],
+      params: { span: 3.5, ropeTension: 0.12, sagDepth: 0.94, humPitch: 5, sheen: 0.65, sprayRate: 0 },
+      parts: {
+        dampers: { off: true }, posts: { off: true }, humWaves: { off: true }, light: { off: true },
+        rope: { brightness: 0.45, saturation: 0.55, opacity: 0.95, size: 1.8, offset: [0, -0.32] },
+      },
+      glow: 0, volume: 0, shake: 0,
     },
     longSpan: {
       about: 'A wide Olympic lane stretch spanning four units with bold floats and steady wave damping across the full lane.',

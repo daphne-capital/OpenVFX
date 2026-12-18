@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.liquid-glare",
   "src": {
-    "effects/water/liquid-glare.ts": "69979c90c078f6092d4b43784bc01995e2f95e58b940adbfb0edcc7c7b225f74"
+    "effects/water/liquid-glare.ts": "b896f94e7569ca710c7abe00d2aaa4b1b706ced5dfe5ff69cdddd9a52c9c318e"
   },
   "kind": "reflect",
   "kind2": null,
@@ -78,6 +78,17 @@
         "c": [
           "shimmering mercury surface",
           "round metallic liquid pool"
+        ]
+      },
+      "rippleSpecks": {
+        "e": [
+          "bright specks rippling on surface",
+          "sun glints on ripples",
+          "sparkling water surface"
+        ],
+        "c": [
+          "glittering pond",
+          "dancing water reflections"
         ]
       }
     },

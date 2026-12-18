@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/bamboo-boat-spray.ts": "e3a1fdb40648a760b102c02c35925b7a36f658d4b25350660efe9a55d12cedcc",
+    "effects/water/bamboo-boat-spray.ts": "20dc5d19d09d2107da9fe732287debccbbee4437e941d4a53844f942789b213a",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
     "shapes/water-bamboo-boat-spray.ts": "6079d6043f6121ccc95406605f094224af100f2bae8a127c0579b5dbc225317a"
@@ -45,6 +45,7 @@
       "sprayOnly",
       "sunlitDropletArc",
       "softSprayFan",
+      "windblownSpindrift",
       "waterwheelSpray"
     ],
     "variantReach": {
@@ -55,6 +56,7 @@
       "sprayOnly": 2.356,
       "sunlitDropletArc": 1.704,
       "softSprayFan": 1.8,
+      "windblownSpindrift": 2.497,
       "waterwheelSpray": 2.297
     },
     "closest": {

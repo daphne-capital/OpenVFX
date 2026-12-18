@@ -474,6 +474,23 @@ export default defineEffect({
         ripple: { colors: ['#c8ecff', '#a88cff', '#ffffff'] },
       },
     },
+    tinyDrips: {
+      about: 'Tiny blue water beads slip off a wet edge and fall in a loose trail without a splash.',
+      colors: ['#38bce5', '#b4f7ff', '#155d91', '#256a97'],
+      scale: 1.22,
+      speed: 0.86,
+      density: 1.45,
+      glow: 0.65,
+      params: { beadSize: 0.24, fallSpeed: 1.05, shrink: 0.18, sparkles: 20, rimWidth: 1.05 },
+      parts: {
+        thimbleRim: { colors: ['#3598ca', '#176398', '#9deaff'], stretch: [1, 0.72] },
+        bead: { colors: ['#75daff', '#2389c7', '#b3efff'], size: 0.52 },
+        wake: { size: 0.55 },
+        lens: { off: true },
+        sparkles: { size: 1.12, stretch: [0.85, 1.35] },
+        ripple: { off: true },
+      },
+    },
   },
   build(fx) {
     eyeDrop(fx, false);

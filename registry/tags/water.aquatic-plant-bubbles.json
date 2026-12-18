@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.aquatic-plant-bubbles",
   "src": {
-    "effects/water/aquatic-plant-bubbles.ts": "ec09bf2584e7f8aa8cf89c1b4f381c6501dad2c5fde1ffd978af5250c8caf92f"
+    "effects/water/aquatic-plant-bubbles.ts": "cce75a316fc3a911ffea5ff4c684d083d78e1c7f056c6e351d56a2ac5d203c2f"
   },
   "kind": "bubbles",
   "kind2": null,
@@ -149,6 +149,17 @@
         ],
         "c": [
           "bubbles fanning out"
+        ]
+      },
+      "silverStream": {
+        "e": [
+          "steady stream of silver bubbles",
+          "rising silver bubbles",
+          "continuous silver bubble column"
+        ],
+        "c": [
+          "underwater air bubbles",
+          "aquarium aerator"
         ]
       }
     },

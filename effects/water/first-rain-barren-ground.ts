@@ -228,6 +228,8 @@ export default defineEffect({
   id: 'water.first-rain-barren-ground',
   title: 'First rain dust puff',
   category: 'water',
+  kind: 'vapour',
+  objects: [],
   use: 'A single raindrop strikes dry, barren dust and kicks up a brief puff that hangs and settles. Play it on the ground where the drop lands.',
   find: {
     en: ['first rain', 'raindrop dust puff', 'barren ground rain', 'dust puff', 'dry ground splash', 'regolith impact', 'rain impact'],
@@ -270,6 +272,17 @@ export default defineEffect({
       colors: ['#8b9bb0', '#485668', '#5cc4e8', '#edf4ff'],
       params: { puffSize: 1.35, liftHeight: 1.35, settleTime: 1.02, puffCount: 22, droplets: 0 },
       gravity: 0.55,
+    },
+    soilGust: {
+      about: 'A gust lifts loose soil into tawny clouds that drift sideways as the heavier grains fall back.',
+      colors: ['#b37b49', '#73452c', '#d09c62', '#e3bd87'],
+      wind: 5.4,
+      gravity: 0.85,
+      glow: 0,
+      shake: 0,
+      volume: 0,
+      params: { puffSize: 1.3, liftHeight: 1.15, settleTime: 0.92, puffCount: 22, gritCount: 15, craterSize: 1.7, droplets: 0 },
+      parts: { drop: { off: true }, crater: { off: true }, crown: { off: true } },
     },
     mistyTap: {
       about: 'A delicate drizzle tap on compact sand: a small, quick-settling puff with sparkling droplets and no loose grit.',

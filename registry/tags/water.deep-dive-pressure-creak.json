@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.deep-dive-pressure-creak",
   "src": {
-    "effects/water/deep-dive-pressure-creak.ts": "d24d6e6b5acdb4aa6fb1ca16abb5120d9a9256e54228634148c21ccb7d5e5ae4"
+    "effects/water/deep-dive-pressure-creak.ts": "32db0ba37a359af66dc9e6bea242a166be0b91cdbb16832656a7cfacb156a2ec"
   },
   "kind": "deform",
   "kind2": "rings",
@@ -128,6 +128,18 @@
           "invisible shockwave distortion",
           "debris free pressure rings",
           "minimal refractive flex"
+        ]
+      },
+      "quietSwell": {
+        "e": [
+          "slow underwater swell fading quiet",
+          "gentle underwater pressure wave",
+          "deep sea ripples fading away",
+          "quiet swell with rising bubbles"
+        ],
+        "c": [
+          "submerged wave",
+          "ocean pulse"
         ]
       }
     },

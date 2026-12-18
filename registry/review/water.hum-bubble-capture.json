@@ -1,15 +1,15 @@
 {
   "id": "water.hum-bubble-capture",
-  "author": "neon",
+  "author": "astra-build-4605",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/water/hum-bubble-capture.ts": "5611df1277a9fffdb7ea75b0e7e57336d49fe8da1b209cb817cee9cdbbdfa037",
+    "effects/water/hum-bubble-capture.ts": "cdab1c6adf478d79aff72beb3f4647a67ab8751450663914e8f7e27b5151a4af",
     "shapes/water-hum-bubble-capture.ts": "f1e5018c536d194f07068d263934e34b07b366668d3a1ca46934089a6794846e"
   },
   "sheet": "e1a62d82e3b9f5b69694c7fae68f27f6ffe03d497e6f1a9fa58f73b74097b7a8",
-  "at": "2026-12-15T12:10:36.933Z",
+  "at": "2026-12-18T13:18:22.209Z",
   "history": []
 }

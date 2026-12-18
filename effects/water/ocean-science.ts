@@ -84,6 +84,8 @@ export default defineEffect({
   id: 'water.ocean-science',
   title: 'Ocean conveyor',
   category: 'water',
+  kind: 'trail',
+  objects: ['surface', 'floor'],
   use: 'The slow loop of the ocean: a cold ribbon sinks, crawls under a warm surface band and rises again. Play it as a map or diagram overlay and stop it when the scene changes.',
   find: {
     en: ['ocean conveyor', 'ocean current', 'thermohaline circulation', 'deep water', 'current loop', 'sea current', 'tides', 'ocean science'],
@@ -108,6 +110,12 @@ export default defineEffect({
     bubbles: { default: 10, min: 0, max: 30, about: 'Bubbles per second sinking at the left and rising at the right; 0 for none.' },
   },
   variants: {
+    oceanSwell: {
+      about: 'A broad blue ocean swell rolls beneath a pale turquoise crest.',
+      colors: ['#0586bc', '#063571', '#66e6ec'], speed: 0.72, scale: 1.18, glow: 0.2,
+      params: { size: 3.4, height: 0.7, surface: 2, swell: 2.5, bubbles: 5, width: 2 },
+      parts: { current: { off: true }, surface: { size: 3.6 }, floor: { size: 10, colors: ['#0875b4', '#063571', '#08589c'] } },
+    },
     arctic: {
       about: 'A glacial loop of pale ice-blue ribbons, long and thin and slow.',
       colors: ['#7fd8ff', '#2a6fd6', '#e8fbff'], params: { pulseLength: 1.1, width: 0.6, laps: 1, pulses: 3 }, speed: 0.8,

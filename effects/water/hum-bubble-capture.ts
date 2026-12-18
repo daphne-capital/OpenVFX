@@ -315,6 +315,8 @@ export default defineEffect({
   id: 'water.hum-bubble-capture',
   title: 'Hum Bubble Capture',
   category: 'water',
+  kind: 'bubbles',
+  objects: ['soapDish', 'reedWand'],
   source: 'hum-bubble-capture/skein-reed-film-blow',
   use: 'A tapered reed wand dips into liquid soap and trails a trembling film that a hummed breath inflates into a wobbling iridescent capture bubble, ringing with harmonic waves before popping cleanly.',
   find: {
@@ -403,6 +405,20 @@ export default defineEffect({
       about: 'Delicate golden hum bubble blown softly with almost no wobble, bold concentric resonance rings and zero soap drips.',
       colors: ['#fff2b8', '#7d52a8', '#73f5ff'],
       params: { filmThickness: 0.58, blowStrength: 0.65, bubbleSize: 0.72, wobble: 0.22, humRings: 1.65, soapDrops: 0 },
+    },
+    bubbleChorus: {
+      about: 'A tight cluster of aqua bubbles inflates one by one and drifts upward with small pearly glints.',
+      colors: ['#50e3ec', '#3987d9', '#b8fff5'],
+      speed: 0.52,
+      scale: 1.55,
+      params: { bubbleSize: 0.74, blowStrength: 1.05, wobble: 0.35, miniBubbles: 13, humRings: 0, soapDrops: 0 },
+      parts: {
+        soapDish: { off: true },
+        reedWand: { off: true },
+        breathFlow: { off: true },
+        humBubble: { size: 0.45 },
+        miniBubbles: { size: 1.95 },
+      },
     },
     deepTide: {
       about: 'Heavy lagoon-blue capture sphere with a thick viscous membrane, tight reach, buoyant foam bubbles and no hum rings.',
