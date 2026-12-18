@@ -67,19 +67,24 @@ export default defineEffect({
     const endWidth = (u: number) => band * Math.min(1, head(u) * 28);
     fx.ribbon({ name: 'charge', dur: duration, path, segments: 72, taper: () => 1, head, width: endWidth,
       color: ['accent', 'primary', 'primary', 'accent'], glow: 0.55 });
+    // The hot filament flickers as it drains, from a different moment each play.
+    const flicker = fx.rand.range(0, Math.PI * 2);
     fx.ribbon({ name: 'filament', dur: duration, segments: 72, taper: () => 1, head,
-      path: s => point(radius - band * 0.22, arc, s), width: u => endWidth(u) * 0.24, color: 'core', glow: 0.85 });
+      path: s => point(radius - band * 0.22, arc, s), width: u => endWidth(u) * 0.24 * (1 + 0.22 * Math.sin(flicker + u * 44)), color: 'core', glow: 0.85 });
     const needle = (s: number, u: number) => point(radius + (2 * s - 1) * tip * k * release(u), arc, head(u));
     fx.ribbon({ name: 'needle', dur: duration, path: needle, segments: 8,
       width: u => tip * k * release(u), taper: s => 1 - Math.abs(2 * s - 1), color: 'accent', glow: 0.6 });
     fx.ribbon({ name: 'needle', dur: duration, path: needle, segments: 8,
       width: u => tip * k * 0.5 * release(u), taper: s => 1 - Math.abs(2 * s - 1), color: 'core', glow: 1 });
     const [x, y] = path(0);
+    // The last charge breaks off differently each time: the seed turns the six sparks and sets how far each flies.
+    const turn = fx.rand.range(0, Math.PI / 3);
     for (let i = 0; i < 6; i++) {
-      const angle = arc / 2 + i * Math.PI / 3;
+      const angle = arc / 2 + turn + i * Math.PI / 3;
+      const reach = fx.rand.range(0.8, 1.2);
       fx.ribbon({ name: 'sparks', at: duration * 0.8, dur: 0.15, segments: 4,
         path: (s, u) => {
-          const d = tip * k * (0.25 + 1.15 * u + s * (1 - u));
+          const d = tip * k * reach * (0.25 + 1.15 * u + s * (1 - u));
           return [x + d * Math.cos(angle), y + d * Math.sin(angle)];
         },
         width: u => tip * k * 0.45 * (1 - u), color: ['accent', 'core'], glow: 0.75 });
