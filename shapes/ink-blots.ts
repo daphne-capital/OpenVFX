@@ -105,13 +105,12 @@ float inkCombinedD(vec2 q, float spread, float recede, float blots, float ragged
 
 /**
  * The ink blot body: spreading ragged blots that merge to cover the screen, then dry inward from the edges.
- * Paint with color 'gold', color2 'primary', color3 'secondary': default theme uses INK tinted toward secondary;
- * a recolour (where gold and primary match) paints the ink in primary marbled with secondary.
+ * The default wash is dark pigment tinted toward secondary. A recolour marbles both pigments at full strength.
  */
 export const inkCover = defineShape({
   name: 'ink-cover',
   about: 'Organic spreading ink blots that merge across the screen and recede inward as they dry.',
-  params: { spread: 0, recede: 0, blots: 4, ragged: 0.75, drySoft: 1, tint: 0.28, px: 0 },
+  params: { spread: 0, recede: 0, blots: 4, ragged: 0.75, drySoft: 1, tint: 0.28, px: 0, dyed: 0 },
   glsl: `${INK_COMMON}
 vec4 shape(vec2 uv) {
   if (p_spread <= 0.0005 || p_recede >= 0.9995) return vec4(0.0);
@@ -126,18 +125,18 @@ vec4 shape(vec2 uv) {
   float marb = fbm(q * 2.5 + vec2(s * 7.0, s * 11.0));
   float pool = smoothstep(-0.34, 0.02, d);
   float shade = clamp(marb * 0.55 + pool * 0.35, 0.0, 1.0);
-  bool recoloured = distance(c0, c1) < 0.004;
-  vec3 col = recoloured
-    ? mix(c1, c2, shade * 0.55)
-    : mix(INK, c2, clamp(p_tint * (0.62 + 0.58 * shade), 0.0, 1.0));
+  // Pigment collects behind the wet rim and settles into softer pools in the interior.
+  float pigment = smoothstep(0.36, 0.79, marb + pool * 0.21);
+  vec3 col = p_dyed > 0.5
+    ? mix(c0, c1, pigment)
+    : mix(c0 * 0.035, c1, clamp(p_tint * (0.62 + 0.58 * shade), 0.0, 1.0));
   return vec4(col, cover);
 }`,
 });
 
 /**
  * The wet capillary bleed & drying tide-line hugging the ragged perimeter of the ink blots.
- * Paint with color 'accent', color2 'primary', color3 'secondary'.
- * `whole` is 1 when the play is recoloured so the accent capillary rim shines at full saturation; in default
+ * `whole` is 1 when the play or rim is recoloured so the accent capillary rim shines at full saturation; in default
  * theme colours it stays a richer, painterly dark-ink wet bleed (avoiding harsh strobe luminance when stacked).
  */
 export const inkBleed = defineShape({
@@ -167,7 +166,7 @@ vec4 shape(vec2 uv) {
   vec3 vivid = mix(c1, c0, 0.72 + 0.28 * rimPos);
   // In default theme colours, keep the capillary rim painterly and low-glare (deep wet pigment sheen);
   // when recoloured by a game or variant, honour the game's full accent colour.
-  vec3 moody = mix(INK, vivid, mix(0.68, 0.52, EDGE));
+  vec3 moody = vivid * mix(0.68, 0.52, EDGE);
   vec3 col = mix(moody, vivid, step(0.5, p_whole));
   return vec4(col, a);
 }`,
@@ -175,7 +174,7 @@ vec4 shape(vec2 uv) {
 
 /**
  * Organic ink splatter droplets flung outward ahead of each blot as it lands, plus delicate flecks as the ink dries.
- * Paint with color 'accent', color2 'primary', color3 'secondary'.
+ * The drops carry a little of the secondary pigment inside their accent colour.
  */
 export const inkSplatter = defineShape({
   name: 'ink-splatter',
@@ -231,10 +230,11 @@ vec4 shape(vec2 uv) {
   }
   float aa = max(fwidth(dMin) * 0.75 + 0.001, mix(0.004, 0.012, EDGE));
   float a = mix(1.0 - smoothstep(-aa, aa, dMin), step(dMin, 0.0), hard);
-  vec3 vivid = mix(c0, c2, tintPick * 0.3);
-  vec3 moody = mix(INK, vivid, mix(0.65, 0.54, EDGE));
+  vec3 vivid = mix(c0, c1, tintPick * 0.3);
+  vec3 moody = vivid * mix(0.65, 0.54, EDGE);
   vec3 col = mix(moody, vivid, step(0.5, p_whole));
-  col = mix(inked(col, dMin), col, hard);
+  // Keep the pigment visible even when a small drop fits entirely inside the toon outline.
+  col = mix(inked(col, dMin), col, max(hard, 0.65 * p_whole));
   return vec4(col, a);
 }`,
 });

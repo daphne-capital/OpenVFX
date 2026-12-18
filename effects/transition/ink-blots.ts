@@ -25,14 +25,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const b = a + hold;
   const px = fx.look.theme.pixel;
   const chunk = fx.look.chunk;
-  // Detect whole-effect recolour (same pattern as transition.iris): gold matches primary when a game recolours.
-  const main = fx.look.rgb.primary;
-  const gold = fx.look.rgb.gold;
-  const whole = Math.abs(main[0] - gold[0]) + Math.abs(main[1] - gold[1]) + Math.abs(main[2] - gold[2]) < 0.004 ? 1 : 0;
-
-  // PostSpec supports color3 at runtime via spread (same pattern as transition.iris).
-  const coverLook = { color: 'gold', color2: 'primary', color3: 'secondary' } as const;
-  const accentLook = { color: 'accent', color2: 'primary', color3: 'secondary' } as const;
+  const coverLook = { color: 'primary', color2: 'secondary' } as const;
+  const dyed = fx.recoloured('blots') ? 1 : 0;
 
   if (calm) {
     // Calm version: smooth stationary ink wash fading cleanly in and out, zero spreading motion.
@@ -44,7 +38,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     };
     fx.post(inkCover, {
       name: 'blots', ...coverLook, alpha: veil,
-      p: { spread: 1, recede: 0, blots, ragged: 0.2, drySoft, tint, px },
+      p: { spread: 1, recede: 0, blots, ragged: 0.2, drySoft, tint, px, dyed },
     });
   } else {
     // Spread rises 0 -> 1 over [START_PAD, a] at a steady organic pace so separate blots visibly merge by 0.6 s.
@@ -66,17 +60,17 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
     if (splatter > 0) {
       fx.post(inkSplatter, {
-        name: 'splatter', ...accentLook,
-        p: { spread, recede, blots, splatter, px, whole },
+        name: 'splatter', color: 'accent', color2: 'secondary',
+        p: { spread, recede, blots, splatter, px, whole: fx.recoloured('splatter') ? 1 : 0 },
       });
     }
     fx.post(inkCover, {
       name: 'blots', ...coverLook,
-      p: { spread, recede, blots, ragged, drySoft, tint, px },
+      p: { spread, recede, blots, ragged, drySoft, tint, px, dyed },
     });
     fx.post(inkBleed, {
-      name: 'bleed', ...accentLook,
-      p: { spread, recede, blots, ragged, bleed: rimW, drySoft, px, whole },
+      name: 'bleed', color: 'accent', color2: 'primary',
+      p: { spread, recede, blots, ragged, bleed: rimW, drySoft, px, whole: fx.recoloured('bleed') ? 1 : 0 },
     });
   }
 
@@ -91,6 +85,8 @@ export default defineEffect({
   id: 'transition.ink-blots',
   title: 'Ink splash',
   category: 'transition',
+  kind: 'transition',
+  objects: [],
   use: 'Change scene or level with an organic painterly wipe: spreading ink blots cover the screen, fire "covered" for the scene swap, then dry inward from the edges.',
   find: {
     en: ['ink splash', 'ink blot', 'ink transition', 'paint wipe', 'sumi-e', 'watercolour', 'scene change', 'brush wipe'],
