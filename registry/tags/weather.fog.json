@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.fog",
   "src": {
-    "effects/weather/fog.ts": "1228e487eed84ba962d77ed0037306f8711d9c9abc396084e2c499b287b7b5c7"
+    "effects/weather/fog.ts": "93b2fc057a7fe08bda5a9e7bb3ce2c8b0051b24294c6354c0f797f9c4eb3bf97"
   },
   "kind": "fog",
   "kind2": null,
@@ -136,6 +136,17 @@
           "reverse drifting shadow fog",
           "heavy cursed violet curls",
           "eldritch dark vapor bank"
+        ]
+      },
+      "lowCloudHaze": {
+        "e": [
+          "dim haze covering lower clouds",
+          "mist over low clouds",
+          "hazy grey cloud bank"
+        ],
+        "c": [
+          "dark overcast haze",
+          "low cloud cover"
         ]
       }
     },

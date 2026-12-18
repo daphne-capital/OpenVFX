@@ -288,6 +288,8 @@ export default defineEffect({
   id: 'weather.cloud-dough-kneading',
   title: 'Cloud Dough Kneading',
   category: 'weather',
+  kind: 'deform',
+  objects: ['kneadBoard', 'flourPalms', 'cloudDough'],
   source: 'cloud-dough-kneading/cumulus-dough-palm-press',
   use: 'A pair of floured palms rhythmically presses into a billowing heap of cumulus cloud-dough on a wooden board, puffing up soft domes and sifting flour mist. Loop during crafting, cooking, weather shrines or cosy bakery scenes.',
   find: {
@@ -337,6 +339,18 @@ export default defineEffect({
     selfRising: {
       about: 'An enchanted self-kneading cloud mound pulsing gently in mid-air without palms or board.',
       params: { palmScale: 0, boardScale: 0, foldRate: 1, doughSoftness: 1.65, flourMist: 24 },
+    },
+    cookingSteam: {
+      about: 'A sudden cloud of white steam billows up as a hot pot is uncovered.',
+      colors: ['#f7fbff', '#b9c9d4', '#e0edf5'],
+      speed: 2.25,
+      glow: 0,
+      density: 1.35,
+      params: { palmScale: 0, boardScale: 0, flourDust: 0, flourMist: 36, doughSoftness: 1.8, doughSize: 0.9 },
+      parts: {
+        puffRings: { off: true }, light: { off: true }, cloudDough: { off: true }, cloudWisps: { off: true },
+        flourMist: { size: 7.5 },
+      },
     },
     miniBun: {
       about: 'A compact, briskly kneaded cloud pastry bun worked quickly with light flour dusting.',

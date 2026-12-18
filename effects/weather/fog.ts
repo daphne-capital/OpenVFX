@@ -183,6 +183,8 @@ export default defineEffect({
   id: 'weather.fog',
   title: 'Fog',
   category: 'weather',
+  kind: 'fog',
+  objects: [],
   use: 'Low pale mist drifts slowly in layered banks across the ground, thickest near the floor and parting into gaps. Play it along the ground and stop it when the fog clears.',
   find: {
     en: ['fog', 'mist', 'ground fog', 'low fog', 'haze', 'morning mist', 'swamp fog', 'graveyard mist', 'weather'],
@@ -231,6 +233,13 @@ export default defineEffect({
       about: 'A quiet sunrise haze: warm golden-cream light mist thinning into wide gaps with no drifting puffs.',
       colors: ['#ffe2a8', '#c98e5b', '#fff6dc'],
       params: { density: 0.55, height: 3.2, parting: 0.74, drift: 1, wisps: 0, far: 0.6 },
+    },
+    lowCloudHaze: {
+      about: 'A dim slate haze hangs over low banks of slowly rolling grey clouds.',
+      colors: ['#647080', '#333c49', '#9faab4'],
+      glow: 0,
+      speed: 0.32,
+      params: { height: 4.5, density: 1.38, parting: 0.4, billow: 1.32, far: 1.6, wisps: 0 },
     },
     abyss: {
       about: 'A dark arcane fog bank: deep violet creeping mist drifting slowly backward with heavy billowing curls.',

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.water-worlds",
   "src": {
-    "effects/water/water-worlds.ts": "8cb18b5c08113012146217adf9813631e6da32ffca083d105ee324fe5257f99f"
+    "effects/water/water-worlds.ts": "8733589f3b1e7dfb89c73bf5eacb3fab1c753de9400934f6eb4f81b18a39228c"
   },
   "kind": "orbit",
   "kind2": null,
@@ -127,6 +127,17 @@
           "giant banded swell world",
           "dense overlapping planet rings",
           "rapid pulse wave globe"
+        ]
+      },
+      "crustRipple": {
+        "e": [
+          "glowing planet crust ripple",
+          "planetary seismic ripple",
+          "amber planetary shockwave"
+        ],
+        "c": [
+          "glowing rings across a planet",
+          "shockwave on rocky planet"
         ]
       }
     },
