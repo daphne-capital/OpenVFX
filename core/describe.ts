@@ -150,6 +150,7 @@ class Probe extends Builder {
     this.found.push(use);
   }
 
+  override field(spec: import('./types.ts').FieldSpec): void { this.note('field', spec.name); super.field(spec); }
   override sprites(spec: SpritesSpec): void { this.note('marks', spec.name); super.sprites(spec); }
   override sim<S>(spec: SimSpec<S>): void { this.note('marks', spec.name); super.sim(spec); }
   override ribbon(spec: RibbonSpec): void { this.note('ribbon', spec.name); super.ribbon(spec); }

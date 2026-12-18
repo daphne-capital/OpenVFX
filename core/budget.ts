@@ -1,6 +1,7 @@
 // Per-player limits. The player keeps its clocks, draw order and handles; only the number of marks an emitter
 // may draw changes. In particular, a quality change never rebuilds an effect or replays a running simulation.
 import { maxOf } from './curve.ts';
+import { FIELD_ADD, FIELD_ALPHA } from './field.ts';
 import type { Frame } from './frame.ts';
 import { MARK_FLOATS, RIBBON_FLOATS } from './glsl.ts';
 import { hash } from './rng.ts';
@@ -247,6 +248,7 @@ export class Budget {
     let total = 0;
     for (const light of lights) total += light.intensity;
     for (const item of items) {
+      if (item.kind === 'field') total += item.count * item.data[80]! * item.data[FIELD_ALPHA]! * item.data[FIELD_ADD]!;
       if (item.kind === 'shape' && item.add > 0) total += item.t[3] * item.add;
     }
     for (let i = 0; i < frame.markCount * MARK_FLOATS; i += MARK_FLOATS) {
@@ -270,6 +272,7 @@ export class Budget {
       data[share] = factor > 0 ? add * gain / factor : 0;
     };
     for (const light of lights) light.intensity *= gain;
+    for (const item of items) if (item.kind === 'field') fade(item.data, FIELD_ALPHA, FIELD_ADD);
     for (const item of items) if (item.kind === 'shape' && item.add > 0) {
       const factor = scale(item.add);
       item.t[3] *= factor;

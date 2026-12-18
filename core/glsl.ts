@@ -526,7 +526,7 @@ export type ProgramBlend = 'multiply' | 'screen';
  * can need comes from programsOf in core/describe.ts; a renderer builds them before the first play with its warm().
  */
 export interface ProgramUse {
-  kind: 'marks' | 'ribbon' | 'text' | 'shape';
+  kind: 'marks' | 'field' | 'ribbon' | 'text' | 'shape';
   /** The shape, for kind 'shape'. With `warp` set it is drawn only by a renderer that is handed the game's picture. */
   shape?: ShapeDef;
   blend?: ProgramBlend;

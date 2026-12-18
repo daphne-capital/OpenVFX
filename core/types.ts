@@ -202,6 +202,14 @@ export interface Particle {
   glow: number;
 }
 
+/** Instanced, seekable particles. As sprites, but no per-particle callbacks or motion history.
+ * Life curves and colour ramps are sampled at 17 evenly spaced ages. Use rate for a continuous stream. */
+export interface FieldSpec extends Omit<SpritesSpec, 'each' | 'world' | 'wobble' | 'color'> {
+  color: Role | readonly Role[];
+  /** Curl velocity in effect units/s, eddy scale in effect units, scroll in radians/s. */
+  flow?: { strength: number; scale?: number; scroll?: number };
+}
+
 export interface SpritesSpec extends LayerTiming {
   sprite: Sprite;
   /** Particles per burst. Use `count` or `rate`. */
@@ -448,6 +456,7 @@ export interface Fx<K extends string = string> {
   /** Live number set by the game through handle.set. Read it inside curves and `each`. */
   input(name: string, fallback: number): number;
   sprites(spec: SpritesSpec): void;
+  field(spec: FieldSpec): void;
   ribbon(spec: RibbonSpec): void;
   trail(spec: TrailSpec): void;
   shape(def: ShapeDef, spec: ShapeSpec): void;
