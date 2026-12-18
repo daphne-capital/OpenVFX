@@ -434,6 +434,7 @@ export async function collect() {
       extent: def.extent, extentMax: def.extentMax ?? def.extent, center: def.center ? [...def.center] : [0, 0], elemental: def.elemental === true, needs: [...(def.needs ?? [])],
       params: Object.fromEntries(Object.entries(def.params).map(([n, p]) => [n, { default: p.default, min: p.min, max: p.max, about: p.about }])),
       source: def.source ?? null,
+      ...(summary.sheetSlots ? { sheetSlots: summary.sheetSlots } : {}),
       layers: summary.kinds, layerCount: summary.layers.length, parts, unnamedLayers,
       ...(roles ? { roles } : {}), ...(undecided?.length ? { undecided } : {}),
       variants: Object.entries(def.variants ?? {}).map(([name, v]) => ({ name, about: String(v?.about ?? ''), style: variantStyle(v) })),

@@ -1,4 +1,5 @@
 import { defineEffect, keys } from '../../core/index.ts';
+import { electricArc } from '../../blocks/energy.ts';
 import { flashPaving, flashReflection } from '../../shapes/floor-flash.ts';
 
 export default defineEffect({
@@ -53,31 +54,7 @@ export default defineEffect({
     });
 
     // Each fork starts on a specific knee of the main path, not a point in free space.
-    const spine = [[0, 0], [-0.26, 0.09], [0.45, 0.23], [0.12, 0.22], [0.77, 0.39],
-      [0.54, 0.44], [1.02, 0.57], [0.27, 0.52], [0.74, 0.68], [0.57, 0.73], [1.33, 0.9], [1.24, 1]] as const;
-    const lean = fx.rand.range(-0.23, 0.23);
-    function channel(points: readonly (readonly [number, number])[], fork: boolean) {
-      const path = (s: number): [number, number] => {
-        const place = s * (points.length - 1);
-        const i = Math.min(points.length - 2, Math.floor(place));
-        const a = points[i]!, b = points[i + 1]!;
-        const y = a[1] + (b[1] - a[1]) * (place - i);
-        return [(a[0] + (b[0] - a[0]) * (place - i) + lean * y) * bend * height * k, y * height * k];
-      };
-      const weight = width * k * (fork ? 0.88 : 1.32);
-      const dur = linger * (fork ? 0.46 : 0.61);
-      const thickness = keys([0, 0.15], [0.18, 1], [0.38, 0.82], [0.75, 0.29], [1, 0]);
-      const taper = (s: number) => fork ? 1 - s : 1.15 - 0.68 * s;
-      const name = fork ? 'forks' : 'bolt';
-      fx.ribbon({ name, path, dur, segments: (points.length - 1) * 2, taper,
-        width: u => weight * thickness(u) * (flat ? 1.75 : 2.4), color: ['primary', 'secondary'], glow: 0.55, alpha: flat ? 1 : 0.56 });
-      fx.ribbon({ name, path, dur, segments: (points.length - 1) * 2, taper,
-        width: u => weight * thickness(u), color: ['core', 'core', 'accent'], glow: 0.9 });
-    }
-    channel(spine, false);
-    channel([spine[7], [-0.24, 0.46], [-0.59, 0.47], [-1.05, 0.33], [-1.5, 0.29]], true);
-    channel([spine[8], [1.52, 0.62], [1.47, 0.57], [1.96, 0.49], [2.1, 0.42]], true);
-    channel([spine[4], [1.05, 0.29], [1.47, 0.27], [1.36, 0.19]], true);
+    electricArc(fx, '', { height, bend, width, radius: radius * 0.54, duration: linger * 0.61, contact: linger * 0.11 });
     fx.sound('zap');
     fx.sound('thunder', { at: 0.11 });
     fx.feel({ shake: 0.12 });

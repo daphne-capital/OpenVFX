@@ -1,4 +1,5 @@
 import { defineEffect, ease, fade, fall, keys, ramp } from '../../core/index.ts';
+import { smokeLobes } from '../../blocks/smoke.ts';
 import { smokeBank } from '../../shapes/smoke-bank.ts';
 
 export default defineEffect({
@@ -13,8 +14,8 @@ export default defineEffect({
   events: ['hit.heavy'],
   timing: 'once',
   duration: 2.2,
-  extent: 2.1,
-  extentMax: 2.9,
+  extent: 2.4,
+  extentMax: 3.1,
   kind: 'vapour',
   objects: [],
   params: {
@@ -39,6 +40,8 @@ export default defineEffect({
     const size = radius * Math.sqrt(fx.intensity);
     const soft = fx.look.edge > 0.2;
     const drift = 0.08;
+    smokeLobes(fx, '', { at: 0.065, duration: 2.03, radius: 0.59 * radius, spread: spread * 1.34,
+      rise: 0.57, pos: [0, 0.025 * size], opacity: 0.62, lobes: 5 });
     for (const name of ['backlight', 'smoke'] as const) {
       const front = name === 'smoke';
       const tinted = fx.recoloured(name);

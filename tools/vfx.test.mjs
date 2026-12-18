@@ -237,6 +237,20 @@ describe('add over HTTP from a published registry', () => {
 });
 
 describe('add from the checkout', () => {
+  test('add installs the transitive blocks and bundles only the requested effect', async () => {
+    const game = temp('blocks');
+    const result = await run(['add', 'fire.crust-blister-burst', '--to', game, '--from', base]);
+    assert.equal(result.code, 0, result.stderr);
+    const files = tree(join(game, 'vfx'));
+    for (const file of ['blocks/common.ts', 'blocks/fire.ts', 'blocks/smoke.ts', 'blocks/impact.ts', 'shapes/matter.ts']) {
+      assert.ok(files.includes(file), file);
+    }
+    assert.ok(!files.includes('blocks/energy.ts'));
+    const built = await bundleConsumer(game, "export { EFFECTS } from './vfx/effects/index.ts';");
+    assert.match(built.outputFiles[0].text, /crust-blister-burst/);
+    assert.equal((await run(['verify', '--to', game])).code, 0);
+  });
+
   test('installs the three host and a theme set; the tree bundles and type-checks', async () => {
     // The install checks every file it copies against registry/; a stale registry/ fails here, so say how to fix it.
     const game = temp('checkout');

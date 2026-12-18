@@ -7,6 +7,7 @@ import { hash, hash01 } from './rng.ts';
 import { LIGHT_ROLES, browns, lchOf, lightOf, maxChroma, olive, parseColor, rampAt, rampOf, rgbOf, standOut } from './style.ts';
 import type { Lch } from './style.ts';
 import { MARK_SHAPES, ROLES } from './types.ts';
+import { MATTER_SLOTS } from './types.ts';
 import type { EffectDef, Element, MarkShape, Rgb, Role, Styling, Theme, ThemedSprite } from './types.ts';
 
 // ---------------------------------------------------------------- numbers
@@ -207,7 +208,7 @@ const PLAIN: Theme = {
 function copySheets(sheets: Theme['sheets']): Theme['sheets'] {
   if (!sheets || typeof sheets !== 'object') return undefined;
   const result: NonNullable<Theme['sheets']> = {};
-  for (const kind of KINDS) {
+  for (const kind of [...KINDS, ...MATTER_SLOTS]) {
     const name = sheets[kind];
     if (typeof name === 'string' && /^[a-z][a-z0-9-]*$/.test(name)) result[kind] = name;
   }

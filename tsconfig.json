@@ -14,5 +14,5 @@
     "noEmit": true,
     "skipLibCheck": true
   },
-  "include": ["core/**/*.ts", "render/**/*.ts", "hosts/**/*.ts", "effects/**/*.ts", "shapes/**/*.ts", "themes/**/*.ts", "elements/**/*.ts", "events/**/*.ts", "site/**/*.ts", "tools/stage/**/*.ts", "examples/**/*.ts"]
+  "include": ["core/**/*.ts", "render/**/*.ts", "hosts/**/*.ts", "effects/**/*.ts", "shapes/**/*.ts", "blocks/**/*.ts", "themes/**/*.ts", "elements/**/*.ts", "events/**/*.ts", "site/**/*.ts", "tools/stage/**/*.ts", "examples/**/*.ts"]
 }

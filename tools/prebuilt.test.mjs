@@ -260,6 +260,15 @@ describe('the prebuilt folder', () => {
     assert.ok(built.files.has(scripts[0].slice('vendor/'.length)));
   });
 
+  test('a classic block effect links to the runtime and describes its named layers', () => {
+    const script = 'classic/effects/lightning/floor-flash.js';
+    const v = runClassic([['openvfx.js', built.files.get('openvfx.js')], [script, built.files.get(script)]]);
+    assert.deepEqual(idsIn(v), ['lightning.floor-flash']);
+    const summary = v.describeEffect(v.EFFECTS[0], v.neon);
+    assert.ok(summary.parts.includes('contact'));
+    assert.deepEqual(Array.from(summary.sheetSlots), ['energy']);
+  });
+
   test('a second build gives the same bytes', async () => {
     const again = await buildPrebuilt({ revision: REVISION });
     assert.deepEqual([...again.files.keys()], [...built.files.keys()]);
@@ -368,7 +377,7 @@ describe('in a copy of the tree', () => {
   before(async () => {
     rmSync(root, { recursive: true, force: true });
     const keep = (path) => !/\.test\.(?:ts|mjs)$/.test(path);
-    for (const part of ['core', 'shapes', 'themes', 'elements', 'events', 'hosts', 'render', 'effects', 'package.json', 'docs/OFFLINE.md', 'tools/lib/prebuilt.mjs', 'tools/lib/effects.mjs', 'tools/lib/role-record.mjs', 'tools/vfx.mjs', 'registry/roles']) {
+    for (const part of ['core', 'shapes', 'blocks', 'themes', 'elements', 'events', 'hosts', 'render', 'effects', 'package.json', 'docs/OFFLINE.md', 'tools/lib/prebuilt.mjs', 'tools/lib/effects.mjs', 'tools/lib/role-record.mjs', 'tools/vfx.mjs', 'registry/roles']) {
       cpSync(join(ROOT, part), join(root, part), { recursive: true, filter: keep });
     }
     copy = await import(pathToFileURL(join(root, 'tools', 'lib', 'prebuilt.mjs')).href);
@@ -432,10 +441,10 @@ describe('in a copy of the tree', () => {
     await assert.rejects(buildWith({ 'hosts/own.ts': 'export const EFFECTS: number[] = [];\n' }), /The classic runtime keeps "EFFECTS" for itself, and hosts\/own\.ts exports the same name/);
   });
 
-  test('an effect that imports anything but the core and the shapes stops the build', async () => {
+  test('an effect that imports a host stops the build', async () => {
     await assert.rejects(
       buildWith({ 'effects/impact/hit-bad.ts': `import { createFeel } from '../../hosts/feel.ts';\n${hitSpark.replace("id: 'impact.hit-spark'", "id: 'impact.hit-bad'")}\nexport const unused = createFeel;\n` }),
-      /effects\/impact\/hit-bad\.ts imports hosts\/feel\.ts\. An effect and its shapes import only core\/ and shapes\//,
+      /effects\/impact\/hit-bad\.ts imports hosts\/feel\.ts\. An effect imports only core\/, blocks\/ and shapes\//,
     );
   });
 });

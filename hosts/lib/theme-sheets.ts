@@ -1,12 +1,12 @@
-import type { Picture, Theme, ThemedSprite } from '../../core/types.ts';
+import type { Picture, Theme, SheetSlot } from '../../core/types.ts';
 
 /** Load installed matter sheets once, before play. Pass the result as Styling.shapes.
  * Missing sheets leave the corresponding marks alone. Supply a reporter to diagnose bad assets. */
-export async function loadThemeSheets(theme: Theme, directory = './vfx/sheets', onError?: (name: string, error: unknown) => void): Promise<Partial<Record<ThemedSprite, Picture>>> {
-  const pictures: Partial<Record<ThemedSprite, Picture>> = {};
+export async function loadThemeSheets(theme: Theme, directory = './vfx/sheets', onError?: (name: string, error: unknown) => void): Promise<Partial<Record<SheetSlot, Picture>>> {
+  const pictures: Partial<Record<SheetSlot, Picture>> = {};
   const sheets = theme.sheets;
   if (!sheets) return pictures;
-  const kinds = Object.keys(sheets) as ThemedSprite[];
+  const kinds = Object.keys(sheets) as SheetSlot[];
   for (const name of new Set(kinds.map(kind => sheets[kind]))) {
     if (!name) continue;
     try {

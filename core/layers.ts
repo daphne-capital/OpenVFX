@@ -74,6 +74,7 @@ export interface Layer {
 }
 /** One declared layer, as the registry and the gate see it. */
 export interface LayerUse {
+  sheet?: ShapeSpec['sheet'];
   /** Opt-in colour law and the actual painted roles, in axis order, for description and the gate. */
   material?: Material;
   materialRoles?: readonly Role[];
@@ -229,7 +230,8 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
   const clock = clockOf(spec, def);
   // One of the game's own pictures in place of the mark, when it gave one (Styling.shapes, PartStyle.sprite). It turns
   // the way the mark it replaces turns.
-  const given = pictureOf(spec.sprite, look);
+  const given = (spec.sheet && look.mark === undefined ? look.pictures?.[spec.sheet] : undefined)
+    ?? pictureOf(spec.sprite, look);
   // A field has no frame cursor per particle, so a sheet of frames would be drawn whole on each: it keeps its mark.
   const pic = field && sheetOf(given, look) ? null : given;
   const sheet = sheetOf(pic, look);
@@ -638,8 +640,10 @@ function shapeLayer(shape: ShapeDef, spec: ShapeSpec, def: EffectDef, look: Look
   const flat = solid > 0 ? flatShape(shape, spec.alpha) : null;
   // The game's own mark or picture in place of this part (PartStyle.sprite): drawn where the shape is, as large as
   // the shape's box and turned the same way, in the shape's first colour. A picture keeps its own proportions.
-  const pic = typeof look.mark === 'object' ? look.mark : null;
-  const sheet = sheetOf(pic, look);
+  const override = typeof look.mark === 'object' ? look.mark : null;
+  // A plain picture for a sprite kind must not also replace procedural shapes.
+  const sheet = sheetOf(look.mark === undefined && spec.sheet ? look.pictures?.[spec.sheet] ?? null : override, look);
+  const pic = override ?? sheet;
   const stand = pic ? pictureMark(pic, sheet) : typeof look.mark === 'string' ? { shape: SPRITE_SHAPES.get(look.mark) ?? 0, param: 0.35, aspect: 1 } : null;
   const soft = look.mark === 'glow';
   const standAdd = pic ? addOf(look, 0) : add;
@@ -820,7 +824,7 @@ export class Builder implements Fx {
   private readonly def: EffectDef;
   private readonly density: number;
   private readonly top: boolean;
-  private readonly reduced: boolean;
+  readonly reduced: boolean;
   private readonly inputs: Map<string, number>;
   private readonly aim: { target: [number, number] | null };
   private readonly parts: Readonly<Record<string, PartMods>> | null;
@@ -910,7 +914,7 @@ export class Builder implements Fx {
     this.layers.push(part ? dressed(spritesLayer(spec, this.def, part.look, this.layers.length, this.density * part.mods.density, this.grains(part.mods), this.top, spec), part.look) : OFF);
   }
   sprites(spec: SpritesSpec): void {
-    const use: LayerUse = { kind: 'sprites', name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start', ground: spec.space === 'ground' };
+    const use: LayerUse = { kind: 'sprites', ...(spec.sheet ? { sheet: spec.sheet } : {}), name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start', ground: spec.space === 'ground' };
     if ((spec.rate ?? spec.count) === 0) use.empty = true;
     this.uses.push(use);
     const part = this.paintedPart(spec);
@@ -930,7 +934,7 @@ export class Builder implements Fx {
     // A warp on fx.shape would be drawn by some hosts and silently skipped by the rest, with nothing in its place.
     if (def.flash) throw new Error(`Flash "${def.name}" must use fx.post so the flash limiter can count it`);
     if (def.warp) throw new Error(`shape "${def.name}" is a warp: draw it with fx.post(shape, { anchored: true, fallback }), not fx.shape`);
-    this.uses.push({ kind: 'shape', name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start', ground: spec.space === 'ground', shape: def.name, ...(spec.p ? { p: spec.p } : {}) });
+    this.uses.push({ kind: 'shape', ...(spec.sheet ? { sheet: spec.sheet } : {}), name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start', ground: spec.space === 'ground', shape: def.name, ...(spec.p ? { p: spec.p } : {}) });
     const part = this.paintedPart(spec);
     // A picture stands in for a part once, where its first shape is: the part's other shapes are left out.
     const again = part !== null && typeof part.look.mark === 'object' && spec.name !== undefined && this.pictured.has(spec.name);

@@ -193,7 +193,7 @@ async function buildEffectList(src, version) {
 async function linkedCore(src, version, inputs) {
   const wanted = new Set(['core/index.ts', 'core/define.ts']); // role entries link withRoles directly
   for (const [path, input] of Object.entries(inputs)) {
-    if (!path.startsWith('effects/') && !path.startsWith('shapes/')) continue;
+    if (!path.startsWith('effects/') && !path.startsWith('shapes/') && !path.startsWith('blocks/')) continue;
     for (const i of input.imports) if (i.path.startsWith('core/')) wanted.add(i.path);
   }
   const files = [...wanted].sort();
@@ -307,8 +307,8 @@ function classicPlugin(version, linked) {
         if (!['file', 'classic-effect', 'role-entry'].includes(args.namespace)) return undefined;
         const path = posix(relative(ROOT, resolve(args.resolveDir, args.path)));
         if (path.startsWith('core/')) return { path, namespace: 'classic-core' };
-        if (path.startsWith('shapes/') || path.startsWith('effects/')) return undefined;
-        return { errors: [{ text: `${posix(relative(ROOT, args.importer))} imports ${path}. An effect and its shapes import only core/ and shapes/.` }] };
+        if (path.startsWith('shapes/') || path.startsWith('blocks/') || path.startsWith('effects/')) return undefined;
+        return { errors: [{ text: `${posix(relative(ROOT, args.importer))} imports ${path}. An effect imports only core/, blocks/ and shapes/.` }] };
       });
       b.onLoad({ filter: /.*/, namespace: 'classic-core' }, (args) => {
         const names = linked.get(args.path);

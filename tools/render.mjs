@@ -253,7 +253,7 @@ function gridSheet([variants, time, cell, title, labels, columns]) {
     ctx.fillStyle = '#262c3b';
     ctx.fillRect(x, y, cell, labelH);
     ctx.fillStyle = '#cfd6e4';
-    const shot = window.__stage.pixels({ ...v, overlay: v.overlay ?? false }, [time], cell);
+    const shot = window.__stage.pixels({ ...v, overlay: v.overlay ?? false }, [Array.isArray(time) ? time[i] : time], cell);
     ctx.fillText(shot.blendCase ? `${labels[i]} [${shot.blendCase}]` : labels[i], x + 4, y + labelH / 2);
     const bg = BG[v.bg ?? 'dark'] ?? [0, 0, 0];
     const bin = atob(shot.frames[0].rgba);
@@ -302,12 +302,12 @@ async function lookCopy([url, edge, quality]) {
   return c.toDataURL('image/jpeg', quality);
 }
 
-export async function renderSheet(variants, { frames = 12, cell = 192, software = false, out, times, grid, sheets }) {
+export async function renderSheet(variants, { frames = 12, cell = 192, software = false, out, times, grid, sheets, blockSamples = false }) {
   // Loaded here, not at the top: many tools import parseArgs from this file and never draw.
   const { bundle } = await import('./lib/bundle.mjs');
   const { openPage } = await import('./lib/browser.mjs');
   const only = [...new Set(variants.map((v) => fileOfEffect(v.effect)))];
-  const script = await bundle('tools/stage/stage.ts', { only });
+  const script = await bundle('tools/stage/stage.ts', { only, blockSamples });
   const { page, problems, warnings, close } = await openPage({ script, software });
   try {
     if (sheets) {
@@ -533,7 +533,10 @@ if (import.meta.filename === process.argv[1]) {
   const selected = typeof style?.theme === 'object' ? style.theme : previewThemes.find(t => t.id === (style?.theme ?? theme));
   const hdr = num('hdr', args.matrix ? 0 : selected?.hdr ?? 0, (n) => n >= 0 && n <= 2, 'a number from 0 to 2');
   if (args.sheets && !selected?.sheets) stop('--sheets needs a theme that names sheets, such as --theme cinematic.');
-  const sheets = args.sheets && { directory: args.sheets, theme: selected };
+  // Only fetch extra matter for layers this play uses. A theme may remap a slot to its own preset.
+  const extras = args.sheets && (describeEffect(def, selected, { params, reduced: args.reduced === true }).sheetSlots ?? [])
+    .map(slot => [slot, slot]);
+  const sheets = args.sheets && { directory: args.sheets, theme: { ...selected, sheets: { ...Object.fromEntries(extras), ...selected.sheets } } };
   const names = { themeName: madeTheme?.id, elementName: madeElement?.id, style: asked, sheets };
 
   const takes = num('takes', undefined, (n) => Number.isInteger(n) && n >= 1 && n <= 64, 'a whole number of takes from 1 to 64');
