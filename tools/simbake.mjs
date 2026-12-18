@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { openPage } from './lib/browser.mjs';
 import { bundle } from './lib/bundle.mjs';
 import { encodePng } from './lib/sheet.mjs';
+import { LIGHT_CELL } from './stage/simbake-light.ts';
 import { shipped } from './lib/simbake-presets.mjs';
 
 // Distances in voxels, velocities in voxels/step, decay factors per step.
@@ -28,13 +29,14 @@ const recipes = {
 
 const help = `Usage: node tools/simbake.mjs <${Object.keys(recipes).join('|')}> [options]
   node tools/simbake.mjs --ship|--verify [--out sheets] [--preview]
-  Rebuild or byte-compare the shipped pairs, one at a time. Previews go to .preview/sheets/.
+  Rebuild or byte-compare the shipped pairs and lighting, one at a time. Previews go to .preview/sheets/.
   --seed 1          unsigned 32-bit seed
   --frames 64       2..256 samples of the same simulation
   --cell 128        128 or 256 pixels
   --grid 8x8        columns x rows (auto square if omitted)
   --out dir         default .work/simbake
   --preview         also write a two-background .look.jpg
+  --sixway          also bake <preset>.six.png (included in --ship and --verify)
   --software        force software WebGL2
 Writes <preset>.png (linear data, not sRGB) and <preset>.json. See docs/FLIPBOOKS.md for playback.`;
 
@@ -45,7 +47,7 @@ export function optionsFrom(argv) {
   let grid;
   for (let i = 0; i < flags.length; i++) {
     const flag = flags[i];
-    if (flag === '--preview' || flag === '--software') { o[flag.slice(2)] = true; continue; }
+    if (flag === '--preview' || flag === '--software' || flag === '--sixway') { o[flag.slice(2)] = true; continue; }
     if (!['--frames', '--cell', '--seed', '--out', '--grid'].includes(flag)) throw new Error(`Unknown option: ${flag}`);
     const value = flags[++i];
     if (!value || value.startsWith('--')) throw new Error(`${flag} needs a value`);
@@ -103,34 +105,41 @@ export async function bake(options, meta = metadata(options)) {
   const { page, problems, close } = await openPage({ script, software: options.software });
   const { columns, rows, cell, frames } = options;
   const atlas = Buffer.alloc(columns * rows * cell * cell * 4);
+  const lighting = options.sixway && Buffer.alloc(columns * rows * 2 * LIGHT_CELL ** 2 * 4);
   let preview;
   try {
-    await page.evaluate(m => sim.run(m), meta);
+    await page.evaluate(([m, lit]) => sim.run(m, lit), [meta, !!lighting]);
     for (let i = 0; i < frames; i++) {
       const frame = Buffer.from(await page.evaluate(n => sim.frame(n), i), 'base64');
       if (frame.length !== cell * cell * 4) throw new Error(`Incomplete frame ${i}`);
       pack(atlas, frame, i, meta);
+      if (lighting) for (const side of [0, 1]) {
+        const panel = Buffer.from(await page.evaluate(([n, s]) => sim.frame(n, s), [i, side]), 'base64');
+        if (panel.length !== LIGHT_CELL ** 2 * 4) throw new Error('Incomplete lighting panel');
+        pack(lighting, panel, i + side * columns * rows, { grid: meta.grid, cell: LIGHT_CELL });
+      }
     }
     if (options.preview) preview = Buffer.from(await page.evaluate(() => sim.preview()), 'base64');
     if (problems.length) throw new Error(problems.join('\n'));
   } finally { await close(); }
   const png = encodePng(columns * cell, rows * cell, atlas);
-  return { png, json: Buffer.from(JSON.stringify(meta, null, 2) + '\n'), preview };
+  const six = lighting && encodePng(columns * LIGHT_CELL, 2 * rows * LIGHT_CELL, lighting);
+  return { png, six, json: Buffer.from(JSON.stringify(meta, null, 2) + '\n'), preview };
 }
 
 export function shippingOptions(preset) {
-  return optionsFrom([preset, '--frames', String(shipped[preset]), '--software', '--out', 'sheets']);
+  return optionsFrom([preset, '--frames', String(shipped[preset]), '--software', '--sixway', '--out', 'sheets']);
 }
 
 async function writeOrVerify(options, mode, remaining) {
   const start = performance.now();
   const { preset, frames, out } = options;
-  const { png, json, preview } = await bake(options);
+  const { png, six, json, preview } = await bake(options);
   const bytes = png.length + json.length;
-  if (mode && (bytes > 400000 || bytes > remaining)) throw new Error(`${preset}: ${bytes} bytes exceeds the shipping budget`);
+  if (mode && (bytes > 400000 || bytes + (six?.length ?? 0) > remaining)) throw new Error(`${preset}: ${bytes} bytes + ${six?.length ?? 0} lighting bytes exceeds the shipping budget`);
   const base = join(out, preset);
   if (mode !== '--verify') mkdirSync(out, { recursive: true });
-  for (const [ext, data] of Object.entries({ png, json })) {
+  for (const [ext, data] of Object.entries({ png, json, ...(six && { 'six.png': six }) })) {
     const file = `${base}.${ext}`;
     if (mode !== '--verify') writeFileSync(file, data);
     else if (!data.equals(readFileSync(file))) throw new Error(`Re-bake differs: ${file}`);
@@ -141,7 +150,8 @@ async function writeOrVerify(options, mode, remaining) {
     writeFileSync(join(directory, `${preset}.look.jpg`), preview);
   }
   console.log(`${base}.png (${png.length} bytes, ${bytes} with JSON, ${frames} frames, ${((performance.now() - start) / 1000).toFixed(2)}s)${preview ? `  ${mode ? '.preview/sheets/' + preset : base}.look.jpg` : ''}`);
-  return bytes;
+  if (six) console.log(`${base}.six.png (${six.length} bytes)`);
+  return bytes + (six?.length ?? 0);
 }
 
 async function batch([mode, ...args]) {
@@ -155,7 +165,7 @@ async function batch([mode, ...args]) {
   for (const preset of Object.keys(shipped)) {
     total += await writeOrVerify({ ...shippingOptions(preset), out, preview }, mode, 6000000 - total);
   }
-  console.log(`${mode === '--verify' ? 'Verified' : 'Wrote'} ${Object.keys(shipped).length} pairs, ${total} bytes`);
+  console.log(`${mode === '--verify' ? 'Verified' : 'Wrote'} ${Object.keys(shipped).length} pairs with lighting, ${total} bytes`);
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {

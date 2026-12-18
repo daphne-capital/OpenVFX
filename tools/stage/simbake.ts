@@ -2,6 +2,8 @@
 // only the ray pass flips y, so readPixels yields top-down frames.
 import { jets, type JetPlan } from './simbake-jets.ts';
 
+import { lightVolume, type Lobes } from './simbake-light.ts';
+
 type Plan = {
   preset: string; cell: number; frames: number;
   solver: {
@@ -145,7 +147,7 @@ void main(){
   result=alpha<.5/255. ? vec4(0.) : vec4(alpha,accum.yz/max(.0001,accum.x),alpha);
 }`;
 
-function simulate({ solver: s, cell }: Plan) {
+function simulate({ solver: s, cell }: Plan, lighting?: Lobes[]) {
   const gl = document.createElement('canvas').getContext('webgl2', { antialias: false });
   if (!gl?.getExtension('EXT_color_buffer_float')) throw new Error('WebGL2 floating-point targets unavailable; try --software');
   gl.disable(gl.DITHER);
@@ -205,6 +207,7 @@ function simulate({ solver: s, cell }: Plan) {
   }
   const move = pass(transport), measure = pass(derivatives), swirl = pass(confine);
   const relax = pass(pressure), subtract = pass(project), light = pass(shade), march = pass(ray);
+  const volume = lighting && new Float32Array(width * height * 4);
   const samples: Uint8Array[] = [];
   for (; tick < s.warmup + s.steps + s.overlap; tick++) {
     const matter = dye[1 - tick % 2]!;
@@ -215,7 +218,12 @@ function simulate({ solver: s, cell }: Plan) {
     for (let i = 0; i < s.pressureIterations; i++) relax(pressures[1 - i % 2]!, [pressures[i % 2]!, curlDiv]);
     subtract(velocity, [confined, pressures[s.pressureIterations % 2]!]);
     if (tick < s.warmup) continue;
-    light(lit, [matter]); march(pixels, [lit]);
+    light(lit, [matter]);
+    if (volume) {
+      gl.readPixels(0, 0, width, height, gl.RGBA, gl.FLOAT, volume);
+      lighting!.push(lightVolume(volume, s.grid, s.opacity));
+    }
+    march(pixels, [lit]);
     const data = new Uint8Array(cell * cell * 4);
     gl.readPixels(0, 0, cell, cell, gl.RGBA, gl.UNSIGNED_BYTE, data);
     const error = gl.getError();
@@ -226,43 +234,53 @@ function simulate({ solver: s, cell }: Plan) {
 }
 
 // Blend heat and lighting weighted by coverage, then return to straight data.
-export function mixFrames(a: Uint8Array, b: Uint8Array, t: number) {
+export function mixFrames(a: Uint8Array, b: Uint8Array, t: number, panel = false) {
   if (!t) return a;
   const out = new Uint8Array(a.length);
   for (let i = 0; i < out.length; i += 4) {
-    const u = a[i]! * (1 - t), v = b[i]! * t;
+    const coverage = panel ? i+3 : i;
+    const u = a[coverage]! * (1 - t), v = b[coverage]! * t;
     out[i] = out[i + 3] = Math.round(u + v);
-    if (out[i]) for (let k = 1; k <= 2; k++) out[i+k] = Math.round((a[i+k]! * u + b[i+k]! * v) / (u + v));
+    if (out[i]) for (let k = panel ? 0 : 1; k <= 2; k++) out[i+k] = Math.round((a[i+k]! * u + b[i+k]! * v) / (u + v));
   }
   return out;
 }
 
-export function resample(samples: Uint8Array[], steps: number, overlap: number, count: number) {
+export function resample(samples: Uint8Array[], steps: number, overlap: number, count: number, panel = false) {
   const sequence = samples.slice(0, steps);
   for (let i = 0; i < overlap; i++) {
     const t = i / overlap;
-    sequence[i] = mixFrames(samples[steps + i]!, samples[i]!, t*t*(3-2*t));
+    sequence[i] = mixFrames(samples[steps + i]!, samples[i]!, t*t*(3-2*t), panel);
   }
   return Array.from({ length: count }, (_, i) => {
     const time = overlap ? steps*i/count : (steps-1)*i/(count-1);
     const j = Math.floor(time);
-    return mixFrames(sequence[j]!, sequence[(j+1) % steps]!, time-j);
+    return mixFrames(sequence[j]!, sequence[(j+1) % steps]!, time-j, panel);
   });
 }
 
 let frames: Uint8Array[], cell: number, preset: string;
 function isJet(plan: Plan | JetPlan): plan is JetPlan { return 'model' in plan.solver; }
-export function run(plan: Plan | JetPlan) {
+let panels: Uint8Array[][] = [];
+export function run(plan: Plan | JetPlan, sixWay = false) {
   cell = plan.cell;
   preset = plan.preset;
-  frames = isJet(plan) ? jets(plan) : resample(simulate(plan), plan.solver.steps, plan.solver.overlap, plan.frames);
+  const lighting: Lobes[] | undefined = sixWay ? [] : undefined;
+  const steps = isJet(plan) ? plan.frames : plan.solver.steps, overlap = plan.solver.overlap;
+  frames = isJet(plan) ? jets(plan, lighting) : resample(simulate(plan, lighting), steps, overlap, plan.frames);
+  panels = lighting ? [0, 1].map(side => {
+    const samples = lighting.map(pair => pair[side]!);
+    return isJet(plan) ? samples : resample(samples, steps, overlap, plan.frames, true);
+  }) : [];
   if (!plan.solver.overlap) {
-    frames[0]!.fill(0);
-    frames[frames.length - 1]!.fill(0);
+    for (const sequence of [frames, ...panels]) {
+      sequence[0]!.fill(0);
+      sequence[sequence.length - 1]!.fill(0);
+    }
   }
 }
-export function frame(index: number) {
-  const bytes = frames[index]!;
+export function frame(index: number, side?: number) {
+  const bytes = (side === undefined ? frames : panels[side]!)[index]!;
   let text = '';
   for (let i = 0; i < bytes.length; i += 8192) text += String.fromCharCode(...bytes.subarray(i, i+8192));
   return btoa(text);

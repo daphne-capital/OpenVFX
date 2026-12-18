@@ -13,7 +13,7 @@ const directory = join(root, 'sheets');
 const names = Object.keys(shipped);
 
 test('shipped pairs match their plans, dimensions, channels and budgets', () => {
-  assert.deepEqual(readdirSync(directory).sort(), names.flatMap(n => [n + '.png', n + '.json']).sort());
+  assert.deepEqual(readdirSync(directory).sort(), names.flatMap(n => [n + '.png', n + '.json', n + '.six.png']).sort());
   let total = 0;
   for (const name of names) {
     const json = readFileSync(join(directory, name + '.json'));
@@ -26,6 +26,26 @@ test('shipped pairs match their plans, dimensions, channels and budgets', () => 
     for (let i = 0; i < data.length; i += 4) if (data[i] !== data[i+3]) assert.fail(`${name}: density differs at ${i}`);
     assert.ok(json.length + png.length <= 400000, name);
     total += json.length + png.length;
+  }
+  assert.ok(total <= 6000000);
+});
+
+test('six-way panels share the frame grid, coverage and release cap', () => {
+  let total = 0;
+  for (const name of names) {
+    const { grid } = metadata(shippingOptions(name));
+    const bytes = readFileSync(join(directory, name + '.six.png'));
+    total += bytes.length + readFileSync(join(directory, name + '.png')).length + readFileSync(join(directory, name + '.json')).length;
+    const { width, height, data } = decodePng(bytes);
+    assert.equal(width, 64*grid.columns);
+    assert.equal(height, 128*grid.rows);
+    const half = data.length / 2;
+    const distinct = [false, false, false];
+    for (let i = 0; i < half; i += 4) {
+      if (data[i+3] !== data[i+half+3]) assert.fail(name + ' mismatched coverage');
+      for (let c = 0; c < 3; c++) if (data[i+3] && data[i+c] !== data[i+half+c]) distinct[c] = true;
+    }
+    assert.ok(distinct.every(Boolean), name);
   }
   assert.ok(total <= 6000000);
 });
