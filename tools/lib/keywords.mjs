@@ -58,6 +58,7 @@ export function keywordRow(record) {
     needs: record.needs ?? [], elemental: record.elemental === true, target: record.target === true,
     ...(isObject(record.fit) ? { fit: record.fit } : {}),
     ...(typeof record.quality === 'number' ? { quality: record.quality } : {}),
+    ...(isObject(record.aliasVariants) ? { aliasVariants: record.aliasVariants } : {}),
     ...(Array.isArray(record.aliases) ? { aliases: record.aliases.map(String) } : {}),
     // objects: false is a play option for an effect whose file declares its objects; for one whose objects come from
     // its tags record the index turns it into those parts' off.

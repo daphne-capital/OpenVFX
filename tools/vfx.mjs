@@ -485,6 +485,7 @@ function putZh(keys, phrase) {
   if (phrase.length > ZH_SUB_MAX) return;
   for (let i = 0; i < phrase.length; i += 1) for (let j = i + 1; j <= phrase.length; j += 1) put(keys, `z:${phrase.slice(i, j)}`, 8);
 }
+const PRESET_ID = 101;
 function effectKeys(row) {
   const keys = /* @__PURE__ */ new Map();
   const latin = (list, weight) => {
@@ -496,7 +497,7 @@ function effectKeys(row) {
   latin([...Array.isArray(row.parts) ? row.parts : [], ...paramNames(row), ...variantsOf(row).map((v) => v.name)].flatMap(nameWords), 4);
   latin([...words(row.use), ...variantsOf(row).flatMap((v) => words(v.about))], 2);
   put(keys, `=${phraseOf(row.id)}`, 100);
-  for (const alias of row.aliases ?? []) put(keys, `=${phraseOf(alias)}`, 100);
+  for (const alias of row.aliases ?? []) put(keys, `=${phraseOf(alias)}`, row.aliasVariants?.[alias] ? PRESET_ID : 100);
   for (const p of [row.title, ...row.find?.en ?? [], ...row.find?.zh ?? []]) put(keys, `=${phraseOf(p)}`, 20);
   for (const p of row.find?.zh ?? []) putZh(keys, phraseOf(p));
   return keys;
@@ -552,7 +553,8 @@ const findEntryOf = (row) => ({
   elemental: row.elemental === true,
   variants: variantsOf(row).map((v) => v.name),
   target: row.target === true,
-  q: unit(row.quality, 1)
+  q: unit(row.quality, 1),
+  ...row.aliasVariants ? { aliasVariants: row.aliasVariants } : {}
 });
 function buildIndex(rows, input = {}) {
   const sorted = rows.filter((r) => r.quality !== 0).sort(effectOrder);
@@ -613,6 +615,8 @@ function buildIndex(rows, input = {}) {
       level: row.level === "judged" ? "judged" : "compiled",
       o: ords.map((ord, i2) => {
         const o = { ...given[i2] ?? {} };
+        const former = entries[ord]?.aliasVariants?.[effectsOf(row)[i2]];
+        if (former && o.variant === void 0) o.variant = former;
         if (sorted[ord]?.bare === "n" && o.objects === false) delete o.objects;
         return expandObjects(o, sorted[ord]?.objects);
       })
@@ -783,6 +787,9 @@ function score(p, lookup, effects = Infinity, priors = PRIORS) {
   for (let i = 0; i + 1 < exact.length; i += 2) {
     const ord = exact[i];
     const w = note(ord, exact[i + 1]);
+    if (ord < effects && w === PRESET_ID && p.phrase.includes(".")) {
+      return [{ ord, matched: p.tokens.length, score: w, pq: priors.own * (prior.get(ord) ?? 1), share: 1, exact: true }];
+    }
     whole.add(ord);
     matched.set(ord, p.tokens.length);
     total.set(ord, Math.max(total.get(ord) ?? 0, 10 * p.tokens.length) + w);
@@ -819,7 +826,10 @@ function styleFromWords(all, effect, themes = [], elements = []) {
   return style;
 }
 function matchOf(s, p, effects, link, themes, elements) {
-  const steps = effects.map((e, i) => ({ effect: e.id, options: { ...link?.o[i] ?? {}, ...styleFromWords(p.all, e, themes, elements) } }));
+  const steps = effects.map((e, i) => {
+    const variant = !link && e.aliasVariants && Object.hasOwn(e.aliasVariants, p.phrase) ? e.aliasVariants[p.phrase] : void 0;
+    return { effect: e.id, options: variant ? { variant } : { ...link?.o[i] ?? {}, ...styleFromWords(p.all, e, themes, elements) } };
+  });
   const first = effects[0];
   const q = effects.reduce((x, e) => x * e.q, 1);
   return {
@@ -974,9 +984,13 @@ const INLINE_HASHES = 512;
 const TABLE = 256;
 const filePath = (group, n, hash) => `${group}/${n}.${hash}.json`;
 const pageOf = (ord, page) => Math.floor(ord / page);
-const effectRow = (e) => [e.id, e.title, e.timing, e.duration, e.needs, e.elemental ? 1 : 0, e.variants, e.target ? 1 : 0, e.q];
+const effectRow = (e) => {
+  const row = [e.id, e.title, e.timing, e.duration, e.needs, e.elemental ? 1 : 0, e.variants, e.target ? 1 : 0, e.q];
+  if (e.aliasVariants) row[9] = e.aliasVariants;
+  return row;
+};
 const linkRow = (l) => [l.id, l.e, l.o, l.title, l.p, l.level === "judged" ? "j" : "c"];
-const fromEffectRow = (r) => ({ id: r[0], title: r[1], timing: r[2], duration: r[3], needs: r[4], elemental: r[5] === 1, variants: r[6], target: r[7] === 1, q: r[8] ?? 1 });
+const fromEffectRow = (r) => ({ id: r[0], title: r[1], timing: r[2], duration: r[3], needs: r[4], elemental: r[5] === 1, variants: r[6], target: r[7] === 1, q: r[8] ?? 1, ...r[9] ? { aliasVariants: r[9] } : {} });
 const fromLinkRow = (r) => ({ id: r[0], e: r[1], o: r[2], title: r[3], p: r[4], level: r[5] === "j" ? "judged" : "compiled" });
 function bucketsFor(index, target = 2048) {
   let numbers = 0;
@@ -1311,7 +1325,7 @@ export function nearest(index, given, count = 3) {
 }
 
 function entryOf(index, id) {
-  const entry = index.effects.find((e) => e.id === id);
+  const entry = index.effects.find((e) => e.id === id) ?? index.effects.find((e) => e.id === liveId(id, index.aliases));
   if (entry) return entry;
   const near = nearest(index, id);
   throw new Fail(`Unknown effect "${id}".${near.length > 0 ? ` Did you mean: ${near.join(', ')}?` : ''}\nFind effects with: node vfx.mjs search <words>`, 2);
@@ -1443,6 +1457,8 @@ async function install({ ids, to, from, hosts, themes, events, elements, force, 
 
   const effects = { ...(lock?.effects ?? {}) };
   for (const r of records) {
+    // An older install must not shadow a variant alias. Leave direct imports and local files intact.
+    for (const old of Object.keys(r.aliasVariants ?? {})) if (index.aliases?.[old] === r.id) delete effects[old];
     effects[r.id] = { hash: r.hash, title: String(r.title ?? ''), files: r.files.map((f) => f.path), ...(r.roles ? { roles: r.roles } : {}) };
   }
   // Keep direct imports and the index on the same definitions. Generate only this install's data, including
