@@ -20,6 +20,7 @@ import { TOGETHER_LEVEL, togetherWays } from './wide.mjs';
 import { comboHolds, varyHolds } from './takes.mjs';
 import { variantChecks } from './variants.mjs';
 
+import { meshBoxes } from './mesh.mjs';
 const MARK = 20;
 const VERT = 12;
 export const STEP = 1 / 60;
@@ -219,11 +220,9 @@ export function measure(frame, center = [0, 0]) {
       out.verts += item.vertices;
       const a = item.instances;
       if (![item.alpha, item.add, item.rim, item.erode, ...item.colors.flat()].every(Number.isFinite) || !a.every(Number.isFinite)) out.bad++;
-      for (let j = 0; j < a.length; j += 12) {
-        const w = Math.hypot(a[j], a[j + 4], a[j + 8]);
-        const h = Math.hypot(a[j + 1], a[j + 5], a[j + 9]);
-        out.shapes += w * h * 4 * item.alpha * (1 - item.erode);
-        out.reach = Math.max(out.reach, Math.abs(a[j + 3] - cx) + w, Math.abs(a[j + 7] - cy) + h);
+      for (const box of meshBoxes(item)) {
+        out.shapes += box.energy;
+        out.reach = Math.max(out.reach, Math.abs(box.x - cx) + box.w, Math.abs(box.y - cy) + box.h);
       }
     } else if (item.kind === 'text') {
       if ([...item.pos, ...item.u, ...item.v, ...item.rgba].some((n) => !Number.isFinite(n))) out.bad += 1;
@@ -269,6 +268,7 @@ function points(frame) {
     if (e > 0) list.push([m[o], m[o + 1], e]);
   }
   for (const item of frame.items) {
+    if (item.kind === 'mesh') for (const b of meshBoxes(item)) list.push([b.x, b.y, b.energy]);
     if (item.kind !== 'shape' || item.screen) continue;
     const e = Math.hypot(...item.u) * Math.hypot(...item.v) * 4 * item.t[3];
     if (e > 0) list.push([item.pos[0], item.pos[1], e]);
