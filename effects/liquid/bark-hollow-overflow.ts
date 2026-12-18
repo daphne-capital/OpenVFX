@@ -372,6 +372,14 @@ export default defineEffect({
       glow: 1.35,
       params: { dropHeight: 2.55, streamWidth: 0.85, flowRate: 1.2, rippleWave: 1.5, droplets: 22, splash: 26 },
     },
+    whiteLiquidFold: {
+      about: 'A broad ribbon of white liquid folds downward as it spills into a rippling puddle.',
+      colors: ['#e6ebf4', '#8896ae', '#fffef9'],
+      glow: 0,
+      speed: 0.82,
+      params: { dropHeight: 1, streamWidth: 1.9, flowRate: 0.55, poolSpread: 1.3, rippleWave: 0.75, droplets: 3, splash: 9 },
+      parts: { barkHollow: { off: true }, brim: { off: true }, stream: { size: 4 } },
+    },
     bareStream: {
       about: 'Only the brimming overflow, thin stream and catch pool with the bark hollow prop hidden for custom tree art.',
       params: { streamWidth: 1.1, flowRate: 1.15, poolSpread: 1.2 },

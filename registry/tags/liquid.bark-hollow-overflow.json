@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.bark-hollow-overflow",
   "src": {
-    "effects/liquid/bark-hollow-overflow.ts": "cae1d40bd955147685db6dbd39f98bf267ee7d3f8134ecf35cb055587c55abba"
+    "effects/liquid/bark-hollow-overflow.ts": "2c740856c124e02fdf1b3d018c91e407c0c68e9d7101f2407270c373f0d494f2"
   },
   "kind": "liquid",
   "kind2": "drops",
@@ -102,6 +102,17 @@
         "c": [
           "custom tree water overlay",
           "unframed trickle and pool"
+        ]
+      },
+      "whiteLiquidFold": {
+        "e": [
+          "spilling white liquid fold",
+          "white liquid spilling over",
+          "milky ribbon pouring down"
+        ],
+        "c": [
+          "milk spilling into puddle",
+          "creamy white cascade"
         ]
       }
     },

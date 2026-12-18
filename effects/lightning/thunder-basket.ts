@@ -89,6 +89,19 @@ export default defineEffect({
     picnic: { about: 'A wide honey wicker picnic basket rocks under a summer storm.', colors: ['#ffc25c', '#793827', '#ea5344', '#fffbc6'], params: { width: 1.3, handle: 0.54, courses: 4 } },
     distant: { about: 'Distant rolling thunder gives the basket a slow tremor.', speed: 0.79, params: { tilt: 0.14, speed: 2.7, count: 4, bolt: 0.37 }, shake: 0.32 },
     squall: { about: 'A sharp violet strike rocks a tall hamper in a sudden squall.', colors: ['#bbadff', '#5538ad', '#5ff2fa'], params: { width: 0.86, tilt: 0.42, count: 16, bolt: 0.7, handle: 0.85 } },
+    strawDust: {
+      about: 'A wicker basket rocks gently as wisps of straw dust lift from its rim.',
+      colors: ['#e8af55', '#804622', '#ffda87'], speed: 0.74, shake: 0, gravity: -1.6, wind: 7,
+      params: { width: 1.04, courses: 6, handle: 0.58, tilt: 0.13, speed: 2.5, count: 12 },
+      sounds: { thunder: { off: true } },
+      parts: {
+        lightning: { off: true }, rumble: { off: true },
+        dust: {
+          offset: [0, 0.73], stretch: [0.68, 1], speed: 0.75, size: 2.8, opacity: 0.48,
+          colors: ['#ebbd6b', '#c99344', '#fff1b5'],
+        },
+      },
+    },
   },
   build: fx => shake(fx, false),
   reduced: fx => shake(fx, true),

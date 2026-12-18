@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/window-flash.ts": "2925b431e205bdc520ee39155dcc8f1a360ff375403277b5db4f27aadf5ac7b8",
+    "effects/light/window-flash.ts": "f0808c78d6f9029d1d36bf23ccf33fc2c0cd2df14cf80b8c8632f4cc3e0848cc",
     "shapes/window-flash.ts": "f59f7699efddfe9a27b5d2fedf636e2f1ab0743db65586f42898a1922cc00f20"
   },
   "core": "6c72e12c8",
@@ -39,6 +39,7 @@
       "headlight",
       "sniper",
       "moonlit",
+      "flashShadow",
       "rollingSheen"
     ],
     "variantReach": {
@@ -46,6 +47,7 @@
       "headlight": 1.727,
       "sniper": 1.477,
       "moonlit": 1.598,
+      "flashShadow": 1.814,
       "rollingSheen": 1.477
     },
     "closest": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.xray-light-box-glow",
   "src": {
-    "effects/light/xray-light-box-glow.ts": "d123eb1d4396f3edc9f7df7257eec0fde38fdd577e1030d4985fb21a36447b39"
+    "effects/light/xray-light-box-glow.ts": "c5b97169d6c334349d020894edf1fb8e64ff502d6c2f03ccd7fe78c720117267"
   },
   "kind": "rim",
   "kind2": "glow",
@@ -129,6 +129,17 @@
           "broad wall halo",
           "corner glint panel",
           "extra wide screen"
+        ]
+      },
+      "warmBoxSpill": {
+        "e": [
+          "warm light spilling from box",
+          "amber glow under box",
+          "light leaking beneath box"
+        ],
+        "c": [
+          "golden pool of light",
+          "glowing bottom seam"
         ]
       }
     },

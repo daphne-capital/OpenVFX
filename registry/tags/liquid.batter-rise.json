@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.batter-rise",
   "src": {
-    "effects/liquid/batter-rise.ts": "5eb84023be5b33c41e91c14549fccf3276635b36215abf7b916fa1188ad6dd52"
+    "effects/liquid/batter-rise.ts": "6a0d1817ba1c44d244933c71301dc5c20d81657c21ec32635bbfc7c3862fbf24"
   },
   "kind": "deform",
   "kind2": "bubbles",
@@ -106,6 +106,16 @@
           "brownie batter rising",
           "chocolate pancake bubbles",
           "dark cocoa griddle cake"
+        ]
+      },
+      "chalkSlurry": {
+        "e": [
+          "rising white chalky liquid",
+          "chalk slurry rising",
+          "bubbling white slurry"
+        ],
+        "c": [
+          "milky puddle swelling"
         ]
       }
     },

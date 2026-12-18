@@ -344,6 +344,21 @@ export default defineEffect<WheelParams>({
       intensity: 1.2,
       glow: 1.15,
     },
+    wheelShadow: {
+      about: 'A dark wheel shadow turns slowly with distinct spokes and a narrow rim.',
+      colors: ['#727d90', '#727d90', '#727d90', '#727d90'],
+      params: { spokeCount: 10, flashRate: 1, wheelRadius: 1.65, discBlur: 0.15, rimSparks: 0 },
+      parts: {
+        sunbeam: { off: true },
+        glintArc: { off: true },
+        flares: { off: true },
+        sparks: { off: true },
+        wheel: { opacity: 0.95 },
+        spokes: { opacity: 0.7 },
+      },
+      speed: 0.55,
+      glow: 0,
+    },
   },
   build(fx) {
     buildWheelGlint(fx, false);

@@ -429,6 +429,20 @@ export default defineEffect({
       params: { stemLength: 2.35, runSpeed: 0.77, glowWidth: 0.72, segmentGap: 0.95, trailLength: 0.72, sway: 1.32, plankton: 0, sparks: 0 },
       parts: { floatCrown: { off: true }, fuseHead: { off: true }, stemTrail: { off: true } },
     },
+    sparklingFiber: {
+      about: 'A blue fiber optic cable grows downward from a sparkling white tip as two strands twist together.',
+      colors: ['#159fe8', '#383bd6', '#f4fcff'],
+      speed: 0.6,
+      glow: 0.82,
+      params: { stemLength: 2.35, runSpeed: 0.88, glowWidth: 0.9, segmentGap: 0.5, trailLength: 0.75, sway: 0.1, plankton: 12, sparks: 29 },
+      parts: {
+        stemChain: { stretch: [0.42, 1], colors: ['#2854bb', '#182a66', '#4aadff'] },
+        floatCrown: { off: true },
+        fuseHead: { size: 0.52, colors: ['#ffffff', '#b6fbff', '#68ceff'] },
+        sparks: { size: 0.73 },
+        plankton: { size: 1.45, colors: ['#dcffff', '#6bcaff'] },
+      },
+    },
     cablePulse: {
       about: 'A pale silver pulse travels down a taut cable and leaves a short streak of light.',
       colors: ['#a2d6ef', '#29476d', '#eefaff'],

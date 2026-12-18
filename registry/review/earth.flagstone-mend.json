@@ -1,0 +1,15 @@
+{
+  "id": "earth.flagstone-mend",
+  "author": "astra-build-2995",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/earth/flagstone-mend.ts": "3bfc24fc8aab9834d98034932db9af34c5cceb5558cbd0639c26360557f1e778",
+    "shapes/flagstone-bed.ts": "7a2ac390ee4469e53d8e34f975c553e3f823258c9aaedc42b86768495a44f553"
+  },
+  "sheet": "73e5e547c1cb5181ae559e2f60c163132521ba7e173deac583d4ade837459d65",
+  "at": "2026-12-18T01:33:15.996Z",
+  "history": []
+}

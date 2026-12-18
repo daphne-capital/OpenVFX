@@ -315,6 +315,19 @@ export default defineEffect({
       params: { ringCount: 3, ringRadius: 1.15, ringWidth: 0.13, arcs: 4, arcReach: 1.05, sparks: 14, sparkSpeed: 4.8 },
       parts: { motes: { off: true } },
     },
+    palePunch: {
+      about: 'A tight ring of pale ivory sparks snaps outward on impact and fades into silver flecks.',
+      colors: ['#fff1cd', '#c3d6ef', '#fffbe8', '#ffffff'],
+      speed: 1.4,
+      gravity: 0.18,
+      density: 2.4,
+      glow: 0.65,
+      params: { ringRadius: 1.85, sparks: 46, sparkSpeed: 9.4 },
+      parts: {
+        arcs: { off: true }, core: { off: true }, rings: { off: true },
+        sparks: { size: 0.62 }, motes: { size: 1.55 },
+      },
+    },
     arcaneRipple: {
       about: 'Mystical magenta-violet ripple with no central flash: four delicate wide rings, sweeping arcs and buoyant low-gravity sparks.',
       colors: ['#f05cff', '#6e2bff', '#80f5ff'],

@@ -134,12 +134,15 @@
           "thin metal band pulsing bright",
           "bright pulsing metal band",
           "thin steel band bright pulse",
-          "gleaming metal strip flash"
+          "gleaming metal strip flash",
+          "bright silver line across metal",
+          "silver streak crossing steel"
         ],
         "c": [
           "bright shine on metal ring",
           "pulsing metallic wire highlight",
-          "silver band central glare"
+          "silver band central glare",
+          "polished metal edge glint"
         ]
       },
       "coolJarSweep": {

@@ -1,15 +1,15 @@
 {
   "id": "light.window-flash",
-  "author": "build-d-798",
+  "author": "astra-build-3002",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/window-flash.ts": "2925b431e205bdc520ee39155dcc8f1a360ff375403277b5db4f27aadf5ac7b8",
+    "effects/light/window-flash.ts": "f0808c78d6f9029d1d36bf23ccf33fc2c0cd2df14cf80b8c8632f4cc3e0848cc",
     "shapes/window-flash.ts": "f59f7699efddfe9a27b5d2fedf636e2f1ab0743db65586f42898a1922cc00f20"
   },
   "sheet": "4dcc79daf21dd4c647cc834a5c88aeefb5fd2b46b7ddf607bc9bc9c5e1d7b747",
-  "at": "2026-12-17T11:38:46.850Z",
+  "at": "2026-12-18T01:31:29.304Z",
   "history": []
 }

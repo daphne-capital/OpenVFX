@@ -397,6 +397,12 @@ export default defineEffect({
       speed: 0.85,
       params: { jag: 0.56, bow: 0.5, crackle: 4, branchRate: 1.6, sparks: 12 },
     },
+    plasmaWeave: {
+      about: 'Two plasma arcs weave around each other and flare at both ends in a spray of sparks.',
+      colors: ['#18bfff', '#6722da', '#ff99e6'],
+      glow: 1.05,
+      params: { reach: 3.9, bow: 0.62, jag: 0.55, thickness: 0.1, crackle: 4, branchRate: 0, sparks: 34, nodeSize: 0.48 },
+    },
     quiet: {
       about: 'A calm low-power lab conduit: slender emerald-cyan filament, gentle crackle, tiny nodes and minimal sparks.',
       colors: ['#16b892', '#095c50', '#c4fff0'],

@@ -69,6 +69,18 @@ export default defineEffect({
         shaft: { off: true }, tap: { off: true },
       },
     },
+    underlitSlate: {
+      about: 'Amber light from a fissure catches the underside of a layered slate ledge.',
+      colors: { primary: '#ff680e', secondary: '#343348', accent: '#ffad4d', core: '#fff2a0' },
+      scale: 1.55, speed: 0.72, glow: 1.4,
+      params: { width: 2.8, sheet: 0.7, splitAngle: -0.09, parting: 0.4, dust: 14, beam: 1 },
+      parts: {
+        sheet: { colors: ['#413142', '#29273b', '#ffc68e', '#ffbc63'] },
+        block: { colors: ['#ee5309', '#783321', '#ffb144', '#ffe58c'] },
+        crack: { size: 1.35 },
+        shaft: { off: true }, chisel: { off: true }, tap: { off: true }, chips: { off: true },
+      },
+    },
     quake: {
       about: 'A violent split: a steep angle, a wide scatter of chips and a cloud of dust, with no chisel.',
       params: { splitAngle: -0.4, chips: 30, dust: 64, parting: 1.5 }, parts: { chisel: { off: true } }, shake: 1.5,

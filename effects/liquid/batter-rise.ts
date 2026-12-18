@@ -34,6 +34,12 @@ export default defineEffect({
     souffle: { about: 'A tall, lightly set cake rises slowly.', params: { height: 0.51, riseTime: 0.62, toast: 0.3 }, speed: 0.8 },
     crepe: { about: 'A thin crepe spreads wide and toasts quickly.', params: { radius: 1.95, height: 0.13, riseTime: 0.26, toast: 1.25 }, speed: 1.3 },
     cocoa: { about: 'A small chocolate hotcake bubbles vigorously.', colors: ['#d8804d', '#672633', '#ffe2ac'], params: { radius: 1.08, bubbles: 7, steam: 5 } },
+    chalkSlurry: {
+      about: 'A chalky white puddle swells slowly as tiny bubbles break the surface.',
+      colors: ['#eef0ed', '#d8dfe1', '#ffffff'],
+      params: { radius: 1.68, height: 0.32, riseTime: 0.63, toast: 0.25, bubbles: 8 },
+      parts: { steam: { off: true } },
+    },
   },
   build(fx) {
     const { radius, height, riseTime, toast, bubbles, steam } = fx.p;

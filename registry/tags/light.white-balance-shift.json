@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.white-balance-shift",
   "src": {
-    "effects/light/white-balance-shift.ts": "af2a6f95293f9d1e11b0b078c610d6bc7ae2c2349b3fae620a9c85db63129d46"
+    "effects/light/white-balance-shift.ts": "8c4bad149c7edfb07c4beb593e7e66fde35f83ab6b49f7710e2baa8a8e2212aa"
   },
   "kind": "wash",
   "kind2": "lightcast",
@@ -118,6 +118,17 @@
           "high lamp twilight",
           "pale moonlight fade",
           "dense dusk motes"
+        ]
+      },
+      "warmToCool": {
+        "e": [
+          "warm to cool light shift",
+          "amber to blue light",
+          "light temperature change"
+        ],
+        "c": [
+          "orange flare then blue halo",
+          "lamp glow turns cool"
         ]
       }
     },

@@ -357,6 +357,19 @@ export default defineEffect<Params>({
       params: { paneCols: 3, paneRows: 3, sheenAngle: 52, sheenWidth: 0.24, glintSize: 0.52, sparkleCount: 10 },
       speed: 0.75,
     },
+    flashShadow: {
+      about: 'A brief white flash lights up a broad diagonal shadow sliding across it.',
+      colors: ['#fffef3', '#dceaff', '#fff4cf'],
+      params: { windowWidth: 2.1, windowHeight: 1.65, paneCols: 1, paneRows: 1, sheenWidth: 0.58, sheenAngle: 28, sparkleCount: 0 },
+      speed: 1.45,
+      glow: 0.55,
+      parts: {
+        window: { off: true },
+        paneFlash: { brightness: 1.35, speed: 0.78, size: 1.13 },
+        sheen: { colors: ['#03040c', '#090c1b', '#020410'], speed: 0.78, size: 1.13 },
+        catchlight: { off: true },
+      },
+    },
     rollingSheen: {
       about: 'Slow, broad rolling light sheen gliding across a single clear glass pane without a window frame or outer spill.',
       colors: ['#d6f2ff', '#3884a6', '#ffdf85'],

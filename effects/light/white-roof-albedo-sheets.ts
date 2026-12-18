@@ -287,6 +287,8 @@ export default defineEffect({
   id: 'light.white-roof-albedo-sheets',
   title: 'Albedo sheet roll out',
   category: 'light',
+  kind: 'peel',
+  objects: ['sheet', 'rollCore'],
   use: 'A reflective white roof membrane unspools along +x, snaps flat over gravel and lifts its first glare. Place it at the roll edge facing the direction it unrolls.',
   find: {
     en: ['albedo sheet', 'white roof', 'membrane roll out', 'reflective sheet', 'solarpunk roof', 'roof glare', 'sheet unroll'],
@@ -329,6 +331,15 @@ export default defineEffect({
       colors: ['#d4c7b4', '#7a6855', '#68c8ff', '#fff8e8'],
       params: { rollSpeed: 0.62, sheetWidth: 1.5, dragFriction: 1.75, gravelCount: 28, rayCount: 8 },
       shake: 1.8,
+    },
+    darkSilicon: {
+      about: 'A dark silicon sheet slides out to the right with a cool reflection across its face.',
+      colors: ['#344260', '#0b1221', '#91b8df', '#c6e5ff'],
+      params: { rollSpeed: 0.68, sheetWidth: 1.55, sheetLength: 3.15, dragFriction: 0.2, gravelCount: 0, rayCount: 0, glintCount: 0 },
+      speed: 0.82,
+      parts: { rollCore: { off: true }, glareSweep: { off: true } },
+      glow: 0,
+      shake: 0,
     },
     narrowStrip: {
       about: 'A quick narrow parapet trim strip snapped down cleanly with sparkling glints and no gravel dust or rays.',

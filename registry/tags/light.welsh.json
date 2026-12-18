@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.welsh",
   "src": {
-    "effects/light/welsh.ts": "1a2071db29b44e9323b4dfaaaecea9c08125033924f1ec3df9b2252f690c12b2"
+    "effects/light/welsh.ts": "236020853784eb9ddb4ef534c954326afa047c8e37a0a71ccb28f3f4773b70df"
   },
   "kind": "debris",
   "kind2": "lightcast",
@@ -134,6 +134,17 @@
         "c": [
           "soil cross section",
           "crumbling dirt layers"
+        ]
+      },
+      "underlitSlate": {
+        "e": [
+          "layered rock lit from below",
+          "underlit slate",
+          "glowing fissure beneath stone"
+        ],
+        "c": [
+          "amber rock strata",
+          "illuminated stone ledge"
         ]
       }
     },

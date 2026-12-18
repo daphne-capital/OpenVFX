@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.wheelchair-spoke-glint",
   "src": {
-    "effects/light/wheelchair-spoke-glint.ts": "8675b2a1ce4447567ebbb730fd63ca20653ff06b5ff35b0d6651efe51528fb43"
+    "effects/light/wheelchair-spoke-glint.ts": "3303452977c0611673f928a58c12f60538a569715efdd6a414867e964c039aef"
   },
   "kind": "glints",
   "kind2": "orbit",
@@ -154,6 +154,17 @@
           "sharp gold radial spokes",
           "radiating brass light flare",
           "crisp brass spoke glints"
+        ]
+      },
+      "wheelShadow": {
+        "e": [
+          "rotating spoked wheel shadow",
+          "spinning wheel silhouette",
+          "turning wheel shadow"
+        ],
+        "c": [
+          "revolving spokes",
+          "bicycle wheel shadow"
         ]
       }
     },

@@ -1,0 +1,15 @@
+{
+  "id": "water.well-ripples",
+  "author": "astra-build-2976",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/well-ripples.ts": "97ed811da0a71daff6c987512b25b2df12de71ebdd3807402f516d7bef1dcb20",
+    "shapes/well-ripples.ts": "87b946ab82d87831ac2416eebe596cccbb0fbd45d8fd34efb5b857d77e5c4bc5"
+  },
+  "sheet": "35c74faf3c1ca03404b6e7b31bf6fa4949546cab4848f92db92dadf839a04080",
+  "at": "2026-12-18T01:31:28.889Z",
+  "history": []
+}

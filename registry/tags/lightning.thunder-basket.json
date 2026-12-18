@@ -2,7 +2,7 @@
   "v": 1,
   "id": "lightning.thunder-basket",
   "src": {
-    "effects/lightning/thunder-basket.ts": "bbc225abba1d39aeca6cd998453050d82b60fcc178c17de79017cfe0e1308ddd"
+    "effects/lightning/thunder-basket.ts": "1f98752308245d5e392df185a034eca62e896afa5c8eec45217119564e6e73d6"
   },
   "kind": "jolt",
   "kind2": "branch",
@@ -83,6 +83,17 @@
         "c": [
           "sudden purple storm",
           "sharp thunder jolt"
+        ]
+      },
+      "strawDust": {
+        "e": [
+          "straw dust wisp from basket",
+          "wicker basket shedding dust",
+          "chaff drifting from basket"
+        ],
+        "c": [
+          "hay dust puff",
+          "rocking wicker basket"
         ]
       }
     },

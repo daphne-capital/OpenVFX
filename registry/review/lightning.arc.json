@@ -1,16 +1,16 @@
 {
   "id": "lightning.arc",
-  "author": "fix-45",
+  "author": "astra-build-3016",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/lightning/arc.ts": "f2d2acf52553bf531c14517e4293a3c77208ca0a8df4d0a19935f2bc095bbe5e",
+    "effects/lightning/arc.ts": "42445f5e644cdc527f55e8905a7417b98fb6b21dfed2349b4040d1d986587bb4",
     "shapes/arc.ts": "18d731e42ce61aec2ae9abc7bba11aa4fc4b015c3875d3a06365502370782c0f",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "e7957b0cf1cd7465eaa5441aece196e12833c270195f350edf85f1b5b9948169",
-  "at": "2026-12-16T15:57:57.120Z",
+  "at": "2026-12-18T01:37:27.502Z",
   "history": []
 }

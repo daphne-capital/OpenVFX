@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.siphonophore-chain-glow",
   "src": {
-    "effects/light/siphonophore-chain-glow.ts": "079e102012bc70066f7ab47426fd545b18224308e81316d2c14808f1b262d965"
+    "effects/light/siphonophore-chain-glow.ts": "c9c0e1bcd667e974b0c6b11b807a1dbd274240156454b9e44c809c716712130f"
   },
   "kind": "pathpulse",
   "kind2": "lamprow",
@@ -182,6 +182,17 @@
         "c": [
           "underwater bioluminescence",
           "pale swaying tentacle"
+        ]
+      },
+      "sparklingFiber": {
+        "e": [
+          "sparkling fiber cable growing downward",
+          "fiber optic cable extending down",
+          "twisting blue light strands"
+        ],
+        "c": [
+          "glowing data wire",
+          "electric thread unspooling"
         ]
       }
     },
