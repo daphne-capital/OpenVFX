@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ui.brass-corner-flash",
   "src": {
-    "effects/ui/brass-corner-flash.ts": "cc06bdab2448892d98cb9f0e99f0ec060d929a303126d6ed86d7d95fb65a5ddd"
+    "effects/ui/brass-corner-flash.ts": "f61843a5374b35ac4cf2692f7a757a216043c3ee8252017d51b67569a3c45e32"
   },
   "kind": "hud",
   "kind2": "glints",
@@ -94,6 +94,17 @@
           "tall steel frame guards",
           "cool silver bracket flash",
           "crisp metallic portrait corners"
+        ]
+      },
+      "claspGlint": {
+        "e": [
+          "metal clasp highlight glint",
+          "silver buckle glint",
+          "polished clasp shine"
+        ],
+        "c": [
+          "belt buckle",
+          "satchel clasp"
         ]
       }
     },

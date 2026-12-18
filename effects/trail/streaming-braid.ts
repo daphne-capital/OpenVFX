@@ -99,6 +99,18 @@ export default defineEffect({
     sparks: { default: 25, min: 0, max: 56, about: 'Loose flecks shed each second, or 0 for none.' },
   },
   variants: {
+    lightRibbon: {
+      about: 'A single pale blue ribbon fades behind a glowing dot.',
+      colors: ['#409ef4', '#407bd8', '#a5f6ff'],
+      glow: 1.2,
+      params: { length: 5, radius: 0.32, width: 0.22, turns: 1.05, sway: 0.09, speed: 1, knot: 0.25, sparks: 0 },
+      parts: {
+        knot: { stretch: [0.83, 1] },
+        sunThread: { stretch: [1, 0.46] },
+        shadeThread: { off: true },
+        gleamThread: { off: true },
+      },
+    },
     jumpScarf: {
       about: 'A scarlet scarf flares up and ripples behind a jumper.',
       colors: ['#e63836', '#af1c32', '#ff5341'],

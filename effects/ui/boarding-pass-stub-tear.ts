@@ -295,6 +295,8 @@ export default defineEffect({
   id: 'ui.boarding-pass-stub-tear',
   title: 'Boarding Pass Stub Tear',
   category: 'ui',
+  kind: 'peel',
+  objects: ['stub'],
   use: 'A cardstock boarding pass stub tears cleanly along its row of punched perforation dots, peeling open with pale puffs of paper fibre and falling cardstock crumbs. Place it at the centre of the pass.',
   find: {
     en: [
@@ -385,6 +387,17 @@ export default defineEffect({
       colors: ['#d8f3ff', '#4b6b8a', '#38bdf8'],
       params: { dotCount: 10, gapWidth: 1.25, fibrePuffs: 8, crumbs: 10 },
       parts: { tearSeam: { off: true } },
+    },
+    whiteFlashRip: {
+      about: 'A quick white flash races down the perforations as the paper tears apart.',
+      colors: ['#d9d3c8', '#373748', '#ffffff'],
+      speed: 1.85,
+      params: { tearSpeed: 1.8, gapWidth: 1.5, seamGlow: 1.55, fibrePuffs: 10, crumbs: 8 },
+      parts: {
+        ripTip: { colors: ['#ffffff', '#ffffff', '#ffffff'], size: 1.85 },
+        tearSeam: { colors: ['#ffffff', '#eef5ff'] },
+        tearPulse: { off: true },
+      },
     },
   },
   build(fx) {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.powder-line",
   "src": {
-    "effects/trail/powder-line.ts": "46c3a6c9e1a8379b1662b1a81ae66714b6b816927adfcddb03f3b09546eb6c1f"
+    "effects/trail/powder-line.ts": "de423feb7c84dee558f14dcc27f8b9e6125ec9c9342533ec955e307f136fc0e5"
   },
   "kind": "grains",
   "kind2": "trail",
@@ -130,6 +130,18 @@
         "c": [
           "dry chaff scatter",
           "dark shell chips"
+        ]
+      },
+      "metalShower": {
+        "e": [
+          "metal shower settling grey powder",
+          "falling steel filings",
+          "silver shavings settling into dust",
+          "gray metal powder trail"
+        ],
+        "c": [
+          "iron dust",
+          "metallic grit"
         ]
       }
     },

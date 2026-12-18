@@ -1,15 +1,15 @@
 {
   "id": "trail.ink-brush",
-  "author": "astra-build-4262",
+  "author": "astra-build-4321",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/trail/ink-brush.ts": "d2d6cd673cfd782507a53a287a7a352dc0fd473c17093e093cac02869e0af84a",
+    "effects/trail/ink-brush.ts": "9215a289b8d1032880cea8c37861615bda981f16b6962ed0cfd0cf32b10cfee1",
     "shapes/ink-brush.ts": "2a87182a65f163b5e6b312e209fda3100a65a709c154e3e634054b7a45252574"
   },
   "sheet": "31b1c09e3474368d724651919c7257c7f14159be519a210971da61be928d5127",
-  "at": "2026-12-18T10:55:50.093Z",
+  "at": "2026-12-18T11:14:45.620Z",
   "history": []
 }

@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/transition/cartoon-hole-portable.ts": "1f54372bc4b1a64e7aab7900d2b1a383972af7b66931c8fc00678b8e569f47d1",
+    "effects/transition/cartoon-hole-portable.ts": "e7bb26f4249f43816d6c06513128df8235013c036c673898347a0cf885ce9ec1",
     "shapes/transition-cartoon-hole-portable.ts": "1923ca5c86dbbc95f93f005af08bb7a90685f9d94f33700fac4333ffa581fba0"
   },
-  "core": "b8d2d7d3",
+  "core": "f2966018d",
   "warned": [
     "flash-stacked"
   ],
@@ -38,7 +38,8 @@
       "inkwell",
       "portal",
       "bubblegum",
-      "flatPeel"
+      "flatPeel",
+      "redFilm"
     ],
     "variantReach": {
       "sticker": 0,
@@ -46,11 +47,12 @@
       "inkwell": 0,
       "portal": 0,
       "bubblegum": 0,
-      "flatPeel": 0
+      "flatPeel": 0,
+      "redFilm": 0
     },
     "closest": {
-      "id": "transition.iris",
-      "similarity": 0.584
+      "id": "transition.dust-ring",
+      "similarity": 0.704
     }
   },
   "signature": "v2:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMjAAAAAAAAAvLAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgTV1fSQsAIX+dn5+deDRSnJ+goJ+ZR22foKCgoJ9ndZ+goKCgn29enJ+goJ+YQyRxmZ+fl1cAABpSenpJAACdnp6enp6emp6en5+fn56bnp+foKCfn5uen6CgoKCfm56foKCgoJ+bnp+foKCfn5uenp+fn5+em5qbm5ubm5uXnp6enp6enpqenp+fn5+em56fn5+fn5+cnp+foKCfn5uen5+goJ+fm56fn5+fn5+cnp6fn5+fnpuam5ybm5ybmJ6en56en52Snp6en5+enpafnp+fn5+enJ6fn6Cgn5+bnp+foKCfn5ufnp+fn5+enJ6enp+fnp6am5qcm5ucmpienZ2DIAAAAJ2enpldAAAAnp6fno43AACen5+glnseAJ6fn6CgmWgQnp6fn5+flVudn56fn56ekZuam5ycm5qXAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAOgAAAAAAAAB4GAAAAAAAAJVYAAAAAAAAmI07AAAAAACbmH4nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzMQAAAAAAADAuAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACBLWl5ICwAheG5cWIx4NE9tCwcHKKZHY1gHBwcHZGxvSgcHBwc+dFlyDwcHGIBDJG13QDt+VQQAGlB1d0YGAAwGBwkJBwcMBgkHBwcHCQYHBwoHCAoHBwkHBwYGCAcJCQcIBgYIBwkHBwoICAoHBwcJBwcHBwkHDAYHCQkHBwwHCAYICAYIBwgJCAcHCAgIBggKCAgJCAYIBwgEBAkHCAgHCAQECQcIBggJCQkJCAYICAgHBwgICAcIBggIBggHBwkGBwcGDYIJCAgHBwkIbwYICAoKCAkGBwcKBAQKBwcHBwoEBAoHBwYJCAoKCAkGCQgJBwcJBwkHCQYHBwYJBwYKPbFeAwAACgYKkJcvAAAGCQgnqHgUAAcHCwCSmlsGBwcLABmNoUQGCgcLCxOglAoGCgcHCiKiBgkGBwcGCiIAAAAAAAAAAAwAAAAAAAAAPAAAAAAAAAB+FAAAAAAAALFTAAAAAAAAlowwAAAAAAB1on4cAAAAAAZYsWkPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="

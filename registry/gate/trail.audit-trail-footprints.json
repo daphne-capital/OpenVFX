@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/trail/audit-trail-footprints.ts": "f112f361efa80a8dad4ea873333502d945ce147ddc297a228da05bfc753cff76",
+    "effects/trail/audit-trail-footprints.ts": "4e5d12a6f2ee37d0022dff73ea53fb82b25512aab560f3ec6cfbc40ad1f8373f",
     "shapes/trail-audit-trail-footprints.ts": "d24627d3dc18293e6f14a86feb9b2ba2958c49512fb2595702ff38ead52c996b"
   },
-  "core": "f2966018d",
+  "core": "f8ffcfc44",
   "warned": [],
   "numbers": {
     "particles": 7,
@@ -36,6 +36,7 @@
       "tileGrid"
     ],
     "variants": [
+      "greyChalk",
       "snowTracks",
       "duneTracks",
       "forensic",
@@ -44,6 +45,7 @@
       "compact"
     ],
     "variantReach": {
+      "greyChalk": 2.684,
       "snowTracks": 2.821,
       "duneTracks": 2.647,
       "forensic": 2.33,

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ui.combo-counter-climb",
   "src": {
-    "effects/ui/combo-counter-climb.ts": "e81a136ddb67f62c2b713a6df3f1e2c8d055953ed9d93424e3c3b88e5ce8f6c9"
+    "effects/ui/combo-counter-climb.ts": "60bee1f06c8a0ae15d0c7206a51728ff9c056d73d54dc936ef75d01d09631664"
   },
   "kind": "hud",
   "kind2": null,
@@ -126,6 +126,17 @@
         "c": [
           "heavy jolt spark counter",
           "oversized payout score drums"
+        ]
+      },
+      "scorePulse": {
+        "e": [
+          "pulsing score counter numbers",
+          "score digits bounce",
+          "score update pulse"
+        ],
+        "c": [
+          "score increases",
+          "hud points counter"
         ]
       }
     },

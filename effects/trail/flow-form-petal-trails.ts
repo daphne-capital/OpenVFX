@@ -315,6 +315,16 @@ export default defineEffect({
       params: { arcRadius: 1.5, arcSpan: 1.3, ribbonWidth: 1.75, trailLife: 0.92 },
       speed: 1.35,
     },
+    wetSlateTrail: {
+      about: 'A wet streak slides across dark slate and fades behind the moving reflection.',
+      colors: ['#a4d2df', '#48535e', '#4e6c7b'],
+      params: { arcRadius: 1.4, arcSpan: 0.96, stoneDepth: 1.4, dewShine: 1.3, trailLife: 0.76, petalRate: 0 },
+      parts: {
+        mistArc: { off: true }, wristFocus: { off: true }, petals: { off: true },
+        dewGlints: { size: 0.55 }, light: { off: true },
+      },
+      glow: 0, speed: 0.78, volume: 0,
+    },
     paleStoneTrail: {
       about: 'A soft sheen travels along a path of smooth pale limestone slabs.',
       colors: ['#fff4df', '#dbd6c9', '#fff9ef'],

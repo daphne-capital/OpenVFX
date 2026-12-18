@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.contrail-sunset-fade",
   "src": {
-    "effects/trail/contrail-sunset-fade.ts": "7a59296defc81f42b7c30ec04ab1f868a62e3a2983c378e185f9b9b000896bc8"
+    "effects/trail/contrail-sunset-fade.ts": "f700069b9ff86b5e9933570a5828ce3a61ef55b471b390f275b4541101b0f8d9"
   },
   "kind": "trail",
   "kind2": "vapour",
@@ -134,6 +134,17 @@
         "c": [
           "tracer fire",
           "ranged attack"
+        ]
+      },
+      "skyRibbons": {
+        "e": [
+          "green violet ribbons in sky",
+          "green and purple sky ribbons",
+          "twin bands of light"
+        ],
+        "c": [
+          "glowing sky trails",
+          "night sky streaks"
         ]
       }
     },

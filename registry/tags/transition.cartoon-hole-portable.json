@@ -2,7 +2,7 @@
   "v": 1,
   "id": "transition.cartoon-hole-portable",
   "src": {
-    "effects/transition/cartoon-hole-portable.ts": "1f54372bc4b1a64e7aab7900d2b1a383972af7b66931c8fc00678b8e569f47d1"
+    "effects/transition/cartoon-hole-portable.ts": "e7bb26f4249f43816d6c06513128df8235013c036c673898347a0cf885ce9ec1"
   },
   "kind": "transition",
   "kind2": "peel",
@@ -140,6 +140,17 @@
           "rimless modern page wipe",
           "crisp steady graphic cut",
           "minimalist ui corner peel"
+        ]
+      },
+      "redFilm": {
+        "e": [
+          "red film peeling away",
+          "red peel off transition",
+          "red sheet corner curl"
+        ],
+        "c": [
+          "peeling protective film",
+          "glossy red sticker wipe"
         ]
       }
     },

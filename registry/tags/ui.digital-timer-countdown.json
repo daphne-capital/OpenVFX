@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ui.digital-timer-countdown",
   "src": {
-    "effects/ui/digital-timer-countdown.ts": "541d6e8d2b21e37a553d24ff27fc6df6e695e47ec99c7ffb639f364779b11a28"
+    "effects/ui/digital-timer-countdown.ts": "09c6489e29d757511389193aed2779f69932ccd7f78a318545a06c5ce1800ef3"
   },
   "kind": "hud",
   "kind2": null,
@@ -132,6 +132,18 @@
           "intense zero flare countdown",
           "oversized match end alarm",
           "dramatic sudden death clock"
+        ]
+      },
+      "fadingNine": {
+        "e": [
+          "fading numbers counting down nine",
+          "countdown from nine",
+          "fading digital countdown",
+          "nine to zero"
+        ],
+        "c": [
+          "blue led numbers",
+          "frameless countdown timer"
         ]
       }
     },

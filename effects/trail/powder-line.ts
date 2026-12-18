@@ -378,6 +378,15 @@ export default defineEffect({
       params: { length: 3.4, width: 0.82, curve: 0.64, speed: 6.5, grains: 42, dust: 0, sparkle: 0, roughness: 1 },
       parts: { bed: { off: true }, ridge: { off: true }, grains: { size: 3.8, blend: 'normal' } },
     },
+    metalShower: {
+      about: 'A shower of glinting metal filings settles into a low bank of grey powder.',
+      colors: ['#858a90', '#454950', '#bdc2c7'],
+      params: { length: 2.5, width: 0.35, curve: 0.04, speed: 2.5, grains: 148, dust: 20, sparkle: 0.85, roughness: 0.76 },
+      parts: {
+        grains: { colors: ['#becad5', '#f8fcff', '#687685'], size: 0.92, stretch: [1, 1.85], offset: [0, 0.23] },
+        glints: { size: 1.1, glow: 0.7 },
+      },
+    },
     fineLine: {
       about: 'A crisp, straight, fine-grained powder line laid down swiftly with light dust.',
       colors: ['#c8c0d4', '#6d6580', '#f0e8ff'],

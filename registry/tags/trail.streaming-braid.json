@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.streaming-braid",
   "src": {
-    "effects/trail/streaming-braid.ts": "507f2ea3e96d146a1dd74524417d7940f2d3e0049f3a16242e8a22a85279352c"
+    "effects/trail/streaming-braid.ts": "1ad28d893a23e5bf9d697f09c278130e712e15bec5a466aef8333bd58db87674"
   },
   "kind": "trail",
   "kind2": null,
@@ -107,6 +107,17 @@
         "c": [
           "windblown silk",
           "trailing sash"
+        ]
+      },
+      "lightRibbon": {
+        "e": [
+          "fading light ribbon behind dot",
+          "glowing dot with ribbon trail",
+          "single tapering light trail"
+        ],
+        "c": [
+          "blue light ribbon",
+          "wavy glowing trail"
         ]
       }
     },

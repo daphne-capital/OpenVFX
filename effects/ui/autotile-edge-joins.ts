@@ -306,6 +306,8 @@ export default defineEffect({
   id: 'ui.autotile-edge-joins',
   title: 'Autotile edge joins',
   category: 'ui',
+  kind: 'trace',
+  objects: ['tileBodies', 'cornerCaps'],
   use: 'Play on the shared edge when a level editor places a new wall tile beside an existing one so the seam stitches corner-to-corner and settles into one unified border.',
   find: {
     en: [
@@ -387,6 +389,19 @@ export default defineEffect({
       colors: ['#ff9c3b', '#7a3319', '#ffe875', '#fff8d6'],
       speed: 0.85,
       params: { seamWidth: 1.65, redrawSpeed: 0.72, stitchGlow: 1.55, sparks: 32 },
+    },
+    shiftingStitch: {
+      about: 'A glowing gold thread crosses from side to side as it stitches down a violet seam.',
+      colors: ['#743be1', '#372267', '#b783ff', '#ede3ff'],
+      speed: 0.68,
+      scale: 1.4,
+      params: { tileSize: 2, seamWidth: 1.35, stitchCount: 5, redrawSpeed: 0.65, stitchGlow: 1.18, sparks: 3, glints: 0 },
+      parts: {
+        tileBodies: { off: true },
+        cornerCaps: { off: true },
+        stitchSeam: { colors: ['#412077', '#7544ae', '#5a31a1'] },
+        stitchNeedle: { colors: ['#ffde68', '#ff9f1c'] },
+      },
     },
     minimalGrid: {
       about: 'Compact, quiet violet-and-gold editor join with slim borders and no sparks or corner glints.',

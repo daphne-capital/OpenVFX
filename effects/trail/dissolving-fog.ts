@@ -126,6 +126,17 @@ export default defineEffect({
         shreds: { off: true },
       },
     },
+    odorWisp: {
+      about: 'A faint yellow-green wisp of odor curls away on the breeze.',
+      params: { length: 1.86, width: 0.5, curl: 1.52, drift: 1.58, erosion: 2.7 },
+      colors: ['#b8c872', '#829055', '#e1e9a3'],
+      intensity: 0.56, speed: 0.94, scale: 1.35,
+      parts: {
+        fog: { off: true },
+        wisps: { rotation: 0.18, brightness: 0.78 },
+        shreds: { off: true },
+      },
+    },
     footwork: {
       about: 'A brisk curling ribbon of court dust trails behind quick shuffling footwork.',
       params: { length: 1.72, width: 0.64, curl: 1.58, drift: 1.05, count: 48, erosion: 2.35 },

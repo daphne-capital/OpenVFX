@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/trail/crescent-kick-arc-trail.ts": "8c37e229cd6686561fc3b4c536c1c90744a64a47fe90f82bae4283ef8e850dfb",
+    "effects/trail/crescent-kick-arc-trail.ts": "1ae8bd508bd38212f9e6e57a0521ff218ff4bf377fa79ed0d2fd4ec09f2ceefe",
     "shapes/trail-crescent-kick-arc-trail.ts": "6e5f63312472501146e876a0316328f94ec29230dbe46791f76e2a810062bb81"
   },
-  "core": "f2966018d",
+  "core": "f8ffcfc44",
   "warned": [],
   "numbers": {
     "particles": 38,
@@ -40,6 +40,7 @@
       "wideSweep",
       "quickPivot",
       "dryMat",
+      "greyDustArc",
       "grassDust"
     ],
     "variantReach": {
@@ -47,6 +48,7 @@
       "wideSweep": 2.681,
       "quickPivot": 1.484,
       "dryMat": 2.051,
+      "greyDustArc": 1.802,
       "grassDust": 2.366
     },
     "closest": {

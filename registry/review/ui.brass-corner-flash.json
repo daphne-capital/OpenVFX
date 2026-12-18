@@ -1,15 +1,15 @@
 {
   "id": "ui.brass-corner-flash",
-  "author": "build3-23",
+  "author": "astra-build-4353",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ui/brass-corner-flash.ts": "cc06bdab2448892d98cb9f0e99f0ec060d929a303126d6ed86d7d95fb65a5ddd",
+    "effects/ui/brass-corner-flash.ts": "f61843a5374b35ac4cf2692f7a757a216043c3ee8252017d51b67569a3c45e32",
     "shapes/brass-corners.ts": "e4f959e48b73539aae29b3e011646dc5bbfe7f75db802e1b58d91ce9e63ac2e0"
   },
-  "sheet": "266156f0f64c148c91cc5f505b4ecde573b619db5a5ec0927b1791cfc596d9a7",
-  "at": "2026-12-17T00:18:11.875Z",
+  "sheet": "5459a75c10cac3cce0e4aeed12309529aa2d7a9345007adbb9758dbb5ca2b49e",
+  "at": "2026-12-18T11:27:55.379Z",
   "history": []
 }

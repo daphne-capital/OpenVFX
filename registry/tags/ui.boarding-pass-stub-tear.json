@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ui.boarding-pass-stub-tear",
   "src": {
-    "effects/ui/boarding-pass-stub-tear.ts": "964a5314926258d210a7e7af9bd8c6a5b7eaac4e11f0281e236fb09a0595a47a"
+    "effects/ui/boarding-pass-stub-tear.ts": "78c5bb060eef1888a6f7291a831cd3f2e8bf666d2ad82eb5565870d0d6f51573"
   },
   "kind": "peel",
   "kind2": null,
@@ -118,6 +118,17 @@
           "sharp flat coupon split",
           "no glow paper tear",
           "simple modern pass rip"
+        ]
+      },
+      "whiteFlashRip": {
+        "e": [
+          "paper tearing quick white flash",
+          "white flash along perforations",
+          "ticket rip with white spark"
+        ],
+        "c": [
+          "fast paper tear",
+          "flashing stub tear"
         ]
       }
     },

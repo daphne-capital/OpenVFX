@@ -309,6 +309,8 @@ export default defineEffect({
   id: 'ui.bug-report-pin-board',
   title: 'Bug ticket pin drop',
   category: 'ui',
+  kind: 'debris',
+  objects: ['bugTicket', 'pushPin'],
   use: 'A paper bug report ticket slides down onto a cork board, lands with a dip under a pushpin, bounces loose cork crumbs and settles flat.',
   find: {
     en: ['bug report', 'pin board', 'ticket drop', 'pushpin', 'corkboard', 'ui card', 'triage note'],
@@ -372,6 +374,21 @@ export default defineEffect({
     },
   },
   variants: {
+    corkboardFlash: {
+      about: 'A red pushpin snaps into cork with a white flash and a spray of tan flecks.',
+      colors: ['#ffffff', '#502514', '#ffffff'],
+      speed: 1.35,
+      intensity: 1.75,
+      glow: 1.8,
+      params: { dropHeight: 0.6, bounceCount: 1, ticketTilt: 0.05, pinSize: 1.45, impactRing: 1.55, crumbCount: 12 },
+      parts: {
+        bugTicket: { off: true },
+        cardShadow: { off: true },
+        dropStreaks: { off: true },
+        pushPin: { colors: ['#e52c21', '#fff7e2', '#ffffff'] },
+        corkCrumbs: { colors: ['#edb36f', '#ad6536'], size: 1.55 },
+      },
+    },
     urgentRed: {
       about: 'A high-severity crimson bug ticket dropped from high up with extra bounces, bold rings and heavy cork crumbs.',
       colors: ['#ff8070', '#631a26', '#ff2d42'],

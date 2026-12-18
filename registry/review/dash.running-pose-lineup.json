@@ -1,0 +1,15 @@
+{
+  "id": "dash.running-pose-lineup",
+  "author": "astra-build-4295",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/dash/running-pose-lineup.ts": "6ae3af50e62e184659f5dd1916b94c56ffc90fdc25883ce62abf64b36a74fd83",
+    "shapes/stride-print.ts": "e2a03c163070ed43614ac3b0aabaebb5be6048a71fbfaa50350d24365858fde9"
+  },
+  "sheet": "650e47ca6ab76051e1d6f244f98d83c9ec40467de419e623f6c36a33b58d1a13",
+  "at": "2026-12-18T11:11:11.276Z",
+  "history": []
+}
