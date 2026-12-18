@@ -1,0 +1,15 @@
+{
+  "id": "tech.chrome-paddle-flex",
+  "author": "astra-build-2829",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/chrome-paddle-flex.ts": "e86a2bec3baaf6ca77d1b936b3bbba6949955205d04f5b53a4dc6b63fc83a06f",
+    "shapes/chrome-paddle-flex.ts": "c8a2e6ba8d35c82a57e518dd8050311252599c16facf6df4c2ba67649b37a884"
+  },
+  "sheet": "3f577fa972526b902e6a77c9155ffa4e0ea637243448a1aaa0645098c138f0d1",
+  "at": "2026-12-18T00:44:01.047Z",
+  "history": []
+}

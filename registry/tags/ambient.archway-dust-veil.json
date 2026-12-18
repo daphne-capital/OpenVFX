@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "ambient.archway-dust-veil",
+  "src": {
+    "effects/ambient/archway-dust-veil.ts": "ea85798061d23438e9eb8450396c5ad2a6de0e043df3a5efdb078165ebfbb49b"
+  },
+  "kind": "vapour",
+  "kind2": "grains",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth",
+      "destruction"
+    ],
+    "c": [
+      "smoke"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:05.038Z",
+  "passes": 1,
+  "note": "A curved curtain of powder, grit and silt falls and billows.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

@@ -1,6 +1,32 @@
 {
   "v": 1,
   "id": "projectile.bouncing-ball",
+  "src": {
+    "effects/projectile/bouncing-ball.ts": "fa3523c0df902620db5ec7b373be21fd10415956e97df3de24d15b20f8766a89"
+  },
+  "kind": "trail",
+  "kind2": "rings",
+  "objects": [
+    "ball"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "projectile",
+      "trail"
+    ],
+    "c": [
+      "impact",
+      "jump"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:05.900Z",
+  "passes": 1,
+  "note": "The faint trail follows shrinking arcs above contact ripples.",
+  "flags": [
+    "moving-matter:ball"
+  ],
   "search": {
     "en": {
       "e": [

@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "light.two-tone-flicker-line",
+  "src": {
+    "effects/light/two-tone-flicker-line.ts": "9506f651ba712164d2171f9c659f7b9454cb7725b0c966d20aca2806510fe51a"
+  },
+  "kind": "lamprow",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "tech"
+    ],
+    "c": [
+      "energy"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:49.648Z",
+  "passes": 1,
+  "note": "Alternating light strips flicker on sequentially with sparks.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

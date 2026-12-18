@@ -243,6 +243,8 @@ export default defineEffect({
   id: 'light.ring-light-catchlight-eyes',
   title: 'Ring Light Catchlight Eyes',
   category: 'light',
+  kind: 'glints',
+  objects: ['iris'],
   source: 'ring-light-catchlight-eyes/ring-light-pupil-circle',
   use: 'A portrait eye catches a glowing studio ring light in its pupil: play centred on the eye and stop when the gaze or lamp turns away.',
   find: {
@@ -292,6 +294,12 @@ export default defineEffect({
       params: { pupilSize: 0.64, ringBrightness: 0.48, ringDiameter: 0.62, dilation: 0.24, dustMotes: 0, glints: 3 },
       parts: { wash: { off: true } },
       scale: 0.9,
+    },
+    coldGlint: {
+      about: 'A pale blue glint flickers against the dark pupil of a steel-blue eye.',
+      colors: ['#789ab2', '#192d45', '#c2ecff', '#f1fbff'],
+      params: { ringDiameter: 0.48, pupilSize: 0.48, dilation: 0.07, wetness: 0.28, glints: 3, dustMotes: 0 },
+      parts: { wash: { off: true }, catchlight: { off: true }, glints: { size: 1.9, colors: '#d3f3ff' } },
     },
     emeraldCloseUp: {
       about: 'Dramatic emerald macro close-up: huge glossy green iris with a wide ring catchlight and rich corneal sheen.',

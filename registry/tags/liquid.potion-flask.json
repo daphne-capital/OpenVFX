@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.potion-flask",
   "src": {
-    "effects/liquid/potion-flask.ts": "adc958c3282094394e0b99d0a94d970c8a78e3dc9dbbbf10c27dd687a9461bc7"
+    "effects/liquid/potion-flask.ts": "6d2f4663e116e90cf5619340d2a2476eab2141ce55d2dcf7eb8a32dd34941d13"
   },
   "kind": "liquid",
   "kind2": "vapour",
@@ -131,6 +131,17 @@
           "towering vapour alchemy blast",
           "oversized arcane flask shatter",
           "massive purple gold puddle"
+        ]
+      },
+      "steamingYardPuddle": {
+        "e": [
+          "steaming yard puddles shining",
+          "steam rising from rainwater",
+          "shimmering puddle with steam"
+        ],
+        "c": [
+          "wet courtyard after rain",
+          "sunlit water on pavement"
         ]
       }
     },

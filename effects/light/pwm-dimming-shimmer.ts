@@ -412,6 +412,22 @@ export default defineEffect({
         glints: { colors: ['#ff6a14', '#cc2204', '#ff9e2c', '#ffcc5c'], brightness: 1.05, saturation: 1.45, size: 0.9 },
       },
     },
+    forgeBreath: {
+      about: 'A wide bed of orange forge light swells and cools to ember red as a few sparks drift upward.',
+      colors: ['#ff7006', '#a82002', '#ff9520', '#ff990d'],
+      speed: 0.78,
+      stretch: [1.32, 0.78],
+      glow: 1.15,
+      intensity: 1.15,
+      params: { breathPeriod: 2, depthRange: 0.8, warmTint: 1.85, bulbSize: 1.35, haloReach: 2.15, shimmerBands: 1, dustCount: 0, glints: 5 },
+      parts: {
+        lamp: { off: true },
+        rays: { off: true },
+        pulseRing: { off: true },
+        halo: { brightness: 1.35, saturation: 1.4 },
+        glints: { colors: ['#ff5b0a', '#af1903', '#ff8b16', '#ffb536'], size: 1.05 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

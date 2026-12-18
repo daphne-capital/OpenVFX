@@ -1,0 +1,15 @@
+{
+  "id": "tech.contactless-reader-pulse",
+  "author": "astra-build-2970",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/contactless-reader-pulse.ts": "3b81bcff671f5120085aeb8ad1eac699c5348e9899435515c551a627c10150b3",
+    "shapes/contactless-reader-pulse.ts": "ed6a7db284df3da6eee2e3c9b7198603e7fb6e840e5e64babdfad5ad5bc83a73"
+  },
+  "sheet": "211bcf65f6e460093114a0c2a9d63f4699adf3b5946f11d13bd015bf9eb4bfe8",
+  "at": "2026-12-18T01:28:19.309Z",
+  "history": []
+}

@@ -1,16 +1,16 @@
 {
   "id": "liquid.ink",
-  "author": "sonnet-87",
+  "author": "astra-build-3155",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/liquid/ink.ts": "bc97afad96e1319dfa8afcaad0381bf1a2f6a8b7388f604a4dcec99111b71db2",
+    "effects/liquid/ink.ts": "bf7e83e1a368ba0bdeb315207a8190482d8ec2f4f201e0acbe576ab0d6995676",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/liquid-ink.ts": "0d7aa230f48025f8d60162d0217795c8fcce57f3ae6f2753dd4560fb6a358e40"
   },
   "sheet": "64fc0c7950e130361bbc40deb7486ccbb5e37fada7a278871799d067b64a6c5f",
-  "at": "2026-12-15T22:18:38.173Z",
+  "at": "2026-12-18T02:28:51.308Z",
   "history": []
 }

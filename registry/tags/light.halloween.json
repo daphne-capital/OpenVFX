@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.halloween",
   "src": {
-    "effects/light/halloween.ts": "0094b73dbe4e5c3333d66bc52b0402f0a802f74f7053b924252e507103251a10"
+    "effects/light/halloween.ts": "ed7eea0b69252eadbe70e198247545c2d79e0cd27c4bf3b2d26551a571b2c0a3"
   },
   "kind": "lightcast",
   "kind2": "peel",
@@ -119,6 +119,17 @@
           "fading ember gourd glow",
           "narrow dim red beams",
           "lazy dying lantern light"
+        ]
+      },
+      "chestGlow": {
+        "e": [
+          "chest glow brightens lifts specks",
+          "treasure chest rising motes",
+          "loot glow drifting gold dust"
+        ],
+        "c": [
+          "warm golden glow",
+          "specks floating upward"
         ]
       }
     },

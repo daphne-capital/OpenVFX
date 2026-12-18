@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "fire.campfire-rewind",
+  "src": {
+    "effects/fire/campfire-rewind.ts": "7c3dc3f85dac8e428008af3443acbc1351afda86693df7b5fb94a51256e85e61"
+  },
+  "kind": "flame",
+  "kind2": "trail",
+  "objects": [
+    "wood"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": [
+      "arcane"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:08.595Z",
+  "passes": 1,
+  "note": "Cinders arc back into the shrinking flames and glowing heart.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

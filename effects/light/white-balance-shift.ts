@@ -371,6 +371,8 @@ export default defineEffect({
   id: 'light.white-balance-shift',
   title: 'White Balance Shift',
   category: 'light',
+  kind: 'wash',
+  objects: [],
   use: 'A low hanging tungsten lamp fills a room with a rich colour-temperature wash that clings to the table and spreads outward to warm the walls as the bulb dims. Place over a table or hearth, and stop it when the lamp switches off.',
   find: {
     en: [
@@ -465,6 +467,34 @@ export default defineEffect({
       speed: 0.75,
       params: { amberGain: 1.4, washSpread: 1.1, lampHeight: 0.95, motes: 6 },
       parts: { wallRibbons: { off: true } },
+    },
+    warmToCool: {
+      about: 'A warm amber flare opens into a cool blue halo around a point of light.',
+      colors: ['#007bff', '#2655e6', '#ff7008', '#6cdaff'],
+      speed: 0.48,
+      scale: 1.45,
+      glow: 1.35,
+      params: { hearthGlow: 1.85, lampHeight: 0.7, dimDepth: 1.8, motes: 0 },
+      parts: { wallRibbons: { off: true }, tablePool: { off: true }, lampWash: { off: true } },
+    },
+    waveringFloorPool: {
+      about: 'A pool of warm amber lamplight widens and contracts in a soft oval on the floor.',
+      colors: ['#fff0be', '#9f501c', '#eea04d'],
+      speed: 0.82,
+      glow: 1.15,
+      params: {
+        amberGain: 1.5, hearthGlow: 1.7, washSpread: 1.65, lampHeight: 0.7,
+        dimDepth: 1.7, shiftSpeed: 2, tableRings: 1, motes: 0,
+      },
+      parts: { lampWash: { off: true }, filament: { size: 0.55 }, wallRibbons: { off: true } },
+    },
+    shrinkingWarmPool: {
+      about: 'A round pool of golden light holds steady, then shrinks and fades when stopped.',
+      colors: ['#ffb64d', '#cd611f', '#934218', '#ffb85c'],
+      speed: 0.64,
+      scale: 1.5,
+      params: { hearthGlow: 1.85, lampHeight: 0.7, dimDepth: 0, shiftSpeed: 0, motes: 0 },
+      parts: { lampWash: { off: true }, tablePool: { off: true }, wallRibbons: { off: true } },
     },
     candleToMoon: {
       about: 'A twilight transition balance: wide pale lavender-gold wash spreading lazily from a high lamp with dense floating motes.',

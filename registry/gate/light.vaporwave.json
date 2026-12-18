@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/vaporwave.ts": "f4211ee53fe2653a82f7871730330d38e8e474bc88073d4114819591b460b315",
+    "effects/light/vaporwave.ts": "b9bdb13d37add0e515c440c2c78e88b1a86b4a68fbff4fdcc9bf77aeb679a4da",
     "shapes/light-grid.ts": "129643f7f1e9c702a2c00de2cd2b079aaf97277494a88f4e13e14f1e84dfff13"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 14,
@@ -37,6 +37,7 @@
       "cyber",
       "arena",
       "quiet",
+      "firstLight",
       "lightBar"
     ],
     "variantReach": {
@@ -44,6 +45,7 @@
       "cyber": 3.2,
       "arena": 3.2,
       "quiet": 3.2,
+      "firstLight": 3.2,
       "lightBar": 3.2
     },
     "closest": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.rad-zone-geiger-shimmer",
   "src": {
-    "effects/light/rad-zone-geiger-shimmer.ts": "3917a23b1c2441f5a8435a30f5997143799c67d5e10ea326252fbcf802f92001"
+    "effects/light/rad-zone-geiger-shimmer.ts": "0db8b607734961944ce67ae1ea3cd1a1bcb4bfa2652f4240fb3db63a14384cdd"
   },
   "kind": "glow",
   "kind2": null,
@@ -117,6 +117,17 @@
           "windblown industrial placard",
           "broad glowing rim sign",
           "luminous ground pulse"
+        ]
+      },
+      "redTriangle": {
+        "e": [
+          "pulsing red triangle light",
+          "flashing red warning triangle",
+          "glowing red triangle outline"
+        ],
+        "c": [
+          "triangular alarm beacon",
+          "red hazard indicator"
         ]
       }
     },

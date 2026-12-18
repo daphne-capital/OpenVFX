@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "ambient.glowing-chalk-line",
+  "src": {
+    "effects/ambient/glowing-chalk-line.ts": "379f6adf3183e21f65dc665a4dc886ea422636a6ab2a2478275aac93edd0a77d"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "ramp"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "trail"
+    ],
+    "c": [
+      "jump",
+      "ui"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:52.425Z",
+  "passes": 1,
+  "note": "A bright tip draws a grainy chalk streak with loose powder.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

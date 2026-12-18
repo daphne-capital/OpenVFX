@@ -90,6 +90,14 @@ export default defineEffect({
         glare: { brightness: 1.08 },
       },
     },
+    wetMudGlare: {
+      about: 'Pale glints shift across two waterlogged ruts in brown mud.',
+      colors: ['#805437', '#3c271b', '#c3b399', '#f1ede2'],
+      glow: 0.26,
+      speed: 1.35,
+      params: { width: 2.65, length: 1.55, spacing: 0.29, beam: 0.32, grain: 15, shimmer: 1.45, flare: 0.65 },
+      parts: { lanePaint: { off: true }, glare: { brightness: 0.62 } },
+    },
     lightStreak: {
       about: 'Long bright streaks of passing lights smear across rain-slick road lanes.',
       colors: ['#fff0c4', '#415975', '#7ad9ff', '#ffffff'],

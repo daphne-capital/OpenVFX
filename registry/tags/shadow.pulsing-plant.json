@@ -1,6 +1,25 @@
 {
   "v": 1,
   "id": "shadow.pulsing-plant",
+  "src": {
+    "effects/shadow/pulsing-plant.ts": "96453028b6d47801c89252a2291f4e5c4fb3ca1873e6ccb18fd703605140ad41"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:06.620Z",
+  "passes": 1,
+  "note": "All three layers cast pulsing leaf silhouettes, not the plant.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

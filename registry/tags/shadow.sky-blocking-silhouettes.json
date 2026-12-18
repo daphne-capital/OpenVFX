@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "shadow.sky-blocking-silhouettes",
+  "src": {
+    "effects/shadow/sky-blocking-silhouettes.ts": "67f41ae66e0e9e4adb6b957ac4a212c230f69065fcdc04d549872882b10413bf"
+  },
+  "kind": "flock",
+  "kind2": null,
+  "objects": [
+    "sky"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:46.300Z",
+  "passes": 1,
+  "note": "Three depths of dark wing silhouettes still pass overhead.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "ambient.shifting-shadows",
+  "src": {
+    "effects/ambient/shifting-shadows.ts": "03b8d6aba2aecdd21a9d634ba8ba92dd12815a492ccd8883ed32bf7ff6ffc25e"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "nature"
+    ],
+    "c": [
+      "wind"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:47.232Z",
+  "passes": 1,
+  "note": "Only overlapping palm shadows sway across the ground.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

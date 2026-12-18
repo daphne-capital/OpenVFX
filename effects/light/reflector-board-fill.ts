@@ -258,6 +258,8 @@ export default defineEffect({
   id: 'light.reflector-board-fill',
   title: 'Reflector Board Fill',
   category: 'light',
+  kind: 'lightcast',
+  objects: ['board'],
   use: 'A tilted round silver studio reflector board bounces fill light onto a subject with sliding hard specular glints; drive "tilt" live or let it rock smoothly, and stop when lowered.',
   find: {
     en: ['reflector board', 'silver reflector', 'studio fill light', 'bounce light', 'specular glint', 'cheekbone glint', 'photo shoot light', 'light fill'],
@@ -340,6 +342,14 @@ export default defineEffect({
       about: 'A large outdoor silk-and-silver bounce board casting a wide warm daylight wash with floating dust and bright catch-lights.',
       colors: ['#ffe28a', '#7c9eb8', '#ffffff'],
       params: { boardSize: 1.2, fillReach: 2.45, beamSpread: 0.95, glintCount: 4, dustRate: 30 },
+    },
+    leatherFloodlight: {
+      about: 'A broad white floodlight reflection slides across a curved patch of polished chestnut leather.',
+      colors: ['#884829', '#2d1610', '#fff4df'],
+      speed: 0.72,
+      glow: 0.04,
+      params: { tiltAngle: 0.85, tiltSwing: 0.1, boardSize: 1.3, dustRate: 0 },
+      parts: { wash: { off: true }, flare: { off: true }, glints: { off: true }, light: { off: true } },
     },
     prismGel: {
       about: 'A studio reflector fitted with a magenta-violet fashion gel throwing vivid coloured catch-lights downward with no floating dust.',

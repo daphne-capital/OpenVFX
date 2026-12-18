@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "impact.ember-sink",
+  "src": {
+    "effects/impact/ember-sink.ts": "ee80b65cd899286a9f0bea43472c8b97900634d00980d3a894a44b5055d5e476"
+  },
+  "kind": "liquid",
+  "kind2": "spray",
+  "objects": [
+    "plate"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact",
+      "fire",
+      "destruction"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:47.085Z",
+  "passes": 1,
+  "note": "Sinking ember, cooling melt pool and thrown sparks remain.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

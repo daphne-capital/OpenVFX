@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "impact.sawdust-puff",
+  "src": {
+    "effects/impact/sawdust-puff.ts": "de987fe90ab7301b04efe3008a8345b84a7969ecea6d5a14c3c51abdc14eaa18"
+  },
+  "kind": "vapour",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact",
+      "destruction"
+    ],
+    "c": [
+      "earth",
+      "smoke"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:49.714Z",
+  "passes": 1,
+  "note": "Fine powder billows between flying wood flakes and grains.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

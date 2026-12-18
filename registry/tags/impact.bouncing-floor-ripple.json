@@ -1,0 +1,100 @@
+{
+  "v": 1,
+  "id": "impact.bouncing-floor-ripple",
+  "src": {
+    "effects/impact/bouncing-floor-ripple.ts": "f69386f4aa9f78f31941aec95f450be1ac5ed1a4cb4f4dbd9eea03cfa67376c1"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact",
+      "jump"
+    ],
+    "c": [
+      "energy",
+      "water"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:05.942Z",
+  "passes": 1,
+  "note": "A rebounding ring sends widening ripples and glints across the floor.",
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "ring bounces twice",
+        "hopping halo with ripples",
+        "double bounce ground rings",
+        "light hoop rebounding off floor",
+        "landing rings spreading outward",
+        "bouncing circle shockwaves",
+        "ring springs off ground"
+      ],
+      "c": [
+        "jump pad pulse",
+        "concentric floor ripples",
+        "touchdown wave",
+        "bouncy platform feedback",
+        "expanding oval rings",
+        "neon impact circles",
+        "successive ground pulses",
+        "jump landing ripple",
+        "rubber ring bounce",
+        "skipping water rings"
+      ],
+      "l": [
+        "platformer landing",
+        "trampoline jump",
+        "ground contact",
+        "sci fi launch pad",
+        "rhythmic footfall"
+      ]
+    },
+    "zh": {
+      "e": [
+        "光环弹跳两次",
+        "落地扩散波纹"
+      ],
+      "c": [
+        "弹跳板光圈",
+        "脚下涟漪"
+      ]
+    },
+    "variants": {
+      "blue": {
+        "e": [
+          "high bouncing blue hoop"
+        ],
+        "c": [
+          "blue launch pad rings",
+          "bright azure rebound"
+        ]
+      },
+      "puddle": {
+        "e": [
+          "low skipping puddle splash"
+        ],
+        "c": [
+          "wide shallow water spray",
+          "quick splash rings"
+        ]
+      },
+      "tremor": {
+        "e": [
+          "slow thick violet shockwaves"
+        ],
+        "c": [
+          "heavy stomp rings",
+          "purple ground tremor"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T00:43:28.460Z",
+    "src": "f69386f4aa9f78f31941aec95f450be1ac5ed1a4cb4f4dbd9eea03cfa67376c1"
+  }
+}

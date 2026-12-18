@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "nature.autumn-leaf-return",
+  "src": {
+    "effects/nature/autumn-leaf-return.ts": "8dba309577b9e17ddcc458a622f94055e57fa62a33d63ac82ed99d5b4fae4a04"
+  },
+  "kind": "motes",
+  "kind2": null,
+  "objects": [
+    "tree"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "wind"
+    ],
+    "c": [
+      "heal"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:05.156Z",
+  "passes": 1,
+  "note": "Veined leaves swirl upward from the ground into a canopy shape.",
+  "flags": [
+    "moving-matter:tree"
+  ],
   "search": {
     "en": {
       "e": [

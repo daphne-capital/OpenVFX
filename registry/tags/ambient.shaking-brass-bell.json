@@ -1,6 +1,32 @@
 {
   "v": 1,
   "id": "ambient.shaking-brass-bell",
+  "src": {
+    "effects/ambient/shaking-brass-bell.ts": "4498a76f4cb6ffa38e1acb445952d5f1b509e8b24de30235548965d63fb96333"
+  },
+  "kind": "jolt",
+  "kind2": "spray",
+  "objects": [
+    "bell"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "impact",
+      "earth"
+    ],
+    "c": [
+      "smoke"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:09.597Z",
+  "passes": 1,
+  "note": "Rhythmic sprays of loose dust and powder puffs remain.",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [

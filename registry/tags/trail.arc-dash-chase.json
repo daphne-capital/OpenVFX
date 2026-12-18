@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "trail.arc-dash-chase",
+  "src": {
+    "effects/trail/arc-dash-chase.ts": "a8c7eda33e560acaf9ec2f3dfcb32bee441973e04340da4163516c9ce1596bef"
+  },
+  "kind": "pathpulse",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail",
+      "jump"
+    ],
+    "c": [
+      "slash",
+      "dash"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:08.388Z",
+  "passes": 1,
+  "note": "Bright dashes and their trailing echoes race along an arch.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

@@ -195,6 +195,18 @@ export default defineEffect({
       params: { slant: -0.7, source: 0.9, height: 1.65, tilt: 34, cardSize: 1.2, shadow: 0.86, touch: 0.84, bob: 0.1 },
       parts: { card: { off: true }, desk: { stretch: [1.65, 1.4] }, contact: { off: true }, dust: { off: true } },
     },
+    treeBase: {
+      about: 'A still, soft oval of shade spreads around the foot of a tree trunk.',
+      colors: ['#a9b477', '#080b06', '#151c0f'], glow: 0,
+      params: { slant: 0, source: 1.2, height: 1.55, tilt: 6, cardSize: 0.6, shadow: 1, touch: 0, bob: 0, dust: 0 },
+      parts: { card: { off: true }, desk: { stretch: [1.35, 1.35] }, shadow: { stretch: [0.72, 1] }, contact: { off: true }, dust: { off: true } },
+    },
+    sensorShadow: {
+      about: 'A deep rectangular shadow sharpens directly beneath a sensor as it lowers into place.',
+      colors: ['#77828d', '#030711', '#a2b3bd'], glow: 0, stretch: [0.8, 1],
+      params: { slant: 0, source: 0.62, height: 1.15, tilt: 6, cardSize: 0.78, shadow: 1, touch: 1, bob: 0, dust: 0 },
+      parts: { card: { off: true }, desk: { stretch: [1.2, 1.25] }, contact: { off: true }, dust: { off: true } },
+    },
     shelfFade: {
       about: 'A soft shadow gathers beneath a shelf item and fades as the item lifts away.',
       colors: ['#b68764', '#422c27', '#edcfac'], speed: 0.78, stretch: [1, 0.56],

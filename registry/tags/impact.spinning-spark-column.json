@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "impact.spinning-spark-column",
+  "src": {
+    "effects/impact/spinning-spark-column.ts": "cf6c112b5416bbf9a249d2f9186d3bbe65f087187760f0390b0d06033c15c250"
+  },
+  "kind": "vortex",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact",
+      "energy",
+      "arcane"
+    ],
+    "c": [
+      "explosion",
+      "lightning"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:04.307Z",
+  "passes": 1,
+  "note": "Twin spiralling streaks fracture into sideways sparks and drifting embers.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

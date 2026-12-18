@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "destruction.shelf-break",
+  "src": {
+    "effects/destruction/shelf-break.ts": "46dad2d0d92edba81e0100f172aa1cfcf7c420cf1b2601b324cf49160b4ec3f4"
+  },
+  "kind": "debris",
+  "kind2": "vapour",
+  "objects": [
+    "shelf"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "destruction",
+      "smoke"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:36:36.961Z",
+  "passes": 2,
+  "note": "Splinters tumble through a burst of sawdust and soft dust clouds.",
+  "flags": [
+    "moving-matter:shelf"
+  ],
   "search": {
     "en": {
       "e": [

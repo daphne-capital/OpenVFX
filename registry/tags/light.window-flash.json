@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.window-flash",
   "src": {
-    "effects/light/window-flash.ts": "2925b431e205bdc520ee39155dcc8f1a360ff375403277b5db4f27aadf5ac7b8"
+    "effects/light/window-flash.ts": "638e4248844a72df8372e847fd1fef218edad32ab55919e935b5cecead3518b9"
   },
   "kind": "sweep",
   "kind2": "glints",
@@ -132,6 +132,28 @@
           "display glass shimmer band",
           "poster glass light glide",
           "frameless glass surface sheen"
+        ]
+      },
+      "flashShadow": {
+        "e": [
+          "brief bright flash and shadow",
+          "shadow crossing a flash",
+          "white flash with shadow"
+        ],
+        "c": [
+          "sweeping diagonal shadow",
+          "sudden backlight"
+        ]
+      },
+      "paneGust": {
+        "e": [
+          "gust flashing across glass panes",
+          "wind flash across windows",
+          "windblown streaks on glass"
+        ],
+        "c": [
+          "aqua window sweep",
+          "twin streaks across panes"
         ]
       }
     },

@@ -1,6 +1,32 @@
 {
   "v": 1,
   "id": "ambient.swinging-flower",
+  "src": {
+    "effects/ambient/swinging-flower.ts": "27234cc2de24e20423582849eb747d7eaa1427ee3eadf4044b53b6c4cb3e65f7"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [
+    "stem",
+    "petals",
+    "heart"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "aura"
+    ],
+    "c": [
+      "arcane",
+      "pickup"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:50.138Z",
+  "passes": 1,
+  "note": "Silver ripples radiate from a gently swaying point.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

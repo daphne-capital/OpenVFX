@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "light.rain-spotlight",
+  "src": {
+    "effects/light/rain-spotlight.ts": "0ab7d4ec18a680ecf99fd7d1ddf298f0b28b3625634a62c7e5b8d5f81bf4f41e"
+  },
+  "kind": "lightcast",
+  "kind2": "drops",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "weather",
+      "water"
+    ],
+    "c": [
+      "beam"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:09.675Z",
+  "passes": 1,
+  "note": "A moving beam lights falling rain and overlapping ground ripples.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

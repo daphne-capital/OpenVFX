@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.skipping-rope-rhythm-arcs",
   "src": {
-    "effects/light/skipping-rope-rhythm-arcs.ts": "c6cac123399d2c4542e5b411725cd9d45d672060577f73572eb467e1f18c6cf1"
+    "effects/light/skipping-rope-rhythm-arcs.ts": "d471a17d2d586fdb8969517211e51343092b2c7d51886622f72c8e253aba77eb"
   },
   "kind": "trail",
   "kind2": "echo",
@@ -133,6 +133,17 @@
           "elliptical light scrub loop",
           "subtle cyan ribbon loop",
           "floating faint light loop"
+        ]
+      },
+      "ribbonSway": {
+        "e": [
+          "swaying glowing ribbon loop",
+          "slow swaying light ribbon",
+          "undulating luminous loop"
+        ],
+        "c": [
+          "violet turquoise trails",
+          "gentle vertical sway"
         ]
       }
     },

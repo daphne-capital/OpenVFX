@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.ink",
   "src": {
-    "effects/liquid/ink.ts": "bc97afad96e1319dfa8afcaad0381bf1a2f6a8b7388f604a4dcec99111b71db2"
+    "effects/liquid/ink.ts": "bf7e83e1a368ba0bdeb315207a8190482d8ec2f4f201e0acbe576ab0d6995676"
   },
   "kind": "rings",
   "kind2": "vapour",
@@ -119,6 +119,40 @@
           "minimal stamp ring",
           "bare pigment halo",
           "crisp overlay mark"
+        ]
+      },
+      "leatherDye": {
+        "e": [
+          "dark dye spreading on leather",
+          "brown leather stain",
+          "dye soaking into leather"
+        ],
+        "c": [
+          "leatherworking",
+          "staining a hide"
+        ]
+      },
+      "greySmear": {
+        "e": [
+          "spreading grey ink smear",
+          "gray ink smudge",
+          "curved grey brushstroke"
+        ],
+        "c": [
+          "soft ink streak",
+          "wet brush mark"
+        ]
+      },
+      "waterRings": {
+        "e": [
+          "spreading water rings",
+          "concentric pond ripples",
+          "expanding water ripples",
+          "raindrop ripple rings"
+        ],
+        "c": [
+          "rain on still water",
+          "drop in a puddle"
         ]
       }
     },

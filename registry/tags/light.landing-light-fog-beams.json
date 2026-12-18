@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.landing-light-fog-beams",
   "src": {
-    "effects/light/landing-light-fog-beams.ts": "90997bf644052924788fb2bcdd6dc6545aec30b41ef19a8b9c6e389756b279e8"
+    "effects/light/landing-light-fog-beams.ts": "8b88cac09eaa365aa6890e3be509ae92bcf755302699f32e300a1911e1774a48"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -139,6 +139,17 @@
           "spinning harbour searchlight beam",
           "lighthouse lantern fog sweep",
           "revolving sea beacon glow"
+        ]
+      },
+      "flashingFogSweep": {
+        "e": [
+          "sweeping beam flashing in fog",
+          "flashing searchlight through mist",
+          "rotating fog beacon"
+        ],
+        "c": [
+          "night rescue searchlight",
+          "harbor warning light"
         ]
       }
     },

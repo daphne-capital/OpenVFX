@@ -357,6 +357,19 @@ export default defineEffect<Params>({
       params: { paneCols: 3, paneRows: 3, sheenAngle: 52, sheenWidth: 0.24, glintSize: 0.52, sparkleCount: 10 },
       speed: 0.75,
     },
+    flashShadow: {
+      about: 'A brief white flash lights up a broad diagonal shadow sliding across it.',
+      colors: ['#fffef3', '#dceaff', '#fff4cf'],
+      params: { windowWidth: 2.1, windowHeight: 1.65, paneCols: 1, paneRows: 1, sheenWidth: 0.58, sheenAngle: 28, sparkleCount: 0 },
+      speed: 1.45,
+      glow: 0.55,
+      parts: {
+        window: { off: true },
+        paneFlash: { brightness: 1.35, speed: 0.78, size: 1.13 },
+        sheen: { colors: ['#03040c', '#090c1b', '#020410'], speed: 0.78, size: 1.13 },
+        catchlight: { off: true },
+      },
+    },
     rollingSheen: {
       about: 'Slow, broad rolling light sheen gliding across a single clear glass pane without a window frame or outer spill.',
       colors: ['#d6f2ff', '#3884a6', '#ffdf85'],
@@ -368,6 +381,18 @@ export default defineEffect<Params>({
         paneFlash: { brightness: 0.72, speed: 0.58 },
         sheen: { brightness: 1.15, speed: 0.72 },
         catchlight: { delay: 0.05, speed: 0.85 },
+      },
+    },
+    paneGust: {
+      about: 'A gust sends twin streaks of pale aqua light racing across four glass panes.',
+      colors: ['#74b3bf', '#24516b', '#c6ffef'],
+      params: { windowWidth: 2.2, windowHeight: 1.1, paneCols: 4, paneRows: 1, sheenWidth: 0.16, sheenAngle: 56, sparkleCount: 0 },
+      parts: {
+        spill: { off: true },
+        catchlight: { off: true },
+        window: { speed: 1.18 },
+        paneFlash: { brightness: 0.32 },
+        sheen: { colors: ['#b1f8f4', '#72eadd', '#beefff'], speed: 0.82 },
       },
     },
   },

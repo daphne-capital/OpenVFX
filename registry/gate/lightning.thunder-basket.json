@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/lightning/thunder-basket.ts": "bbc225abba1d39aeca6cd998453050d82b60fcc178c17de79017cfe0e1308ddd",
+    "effects/lightning/thunder-basket.ts": "1f98752308245d5e392df185a034eca62e896afa5c8eec45217119564e6e73d6",
     "shapes/thunder-basket.ts": "41c958a28e8f4c38ac2b3afee33d92789ac825323af5fa7ecd4d952423324041"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 18,
@@ -33,12 +33,14 @@
     "variants": [
       "picnic",
       "distant",
-      "squall"
+      "squall",
+      "strawDust"
     ],
     "variantReach": {
       "picnic": 1.998,
       "distant": 1.785,
-      "squall": 1.576
+      "squall": 1.576,
+      "strawDust": 1.263
     },
     "closest": {
       "id": "ambient.embers",

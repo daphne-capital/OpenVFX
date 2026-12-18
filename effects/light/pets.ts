@@ -152,6 +152,20 @@ export default defineEffect({
       about: 'A bath-time shake: pink and blue suds, big beads and a lot of mist.',
       colors: ['#7fd7ff', '#ff9bd2', '#fff2fb', '#ffffff'], params: { dropSize: 1.6, mist: 16, spray: 20 },
     },
+    coatFoam: {
+      about: 'Blue water splashes across the coat and leaves a cluster of white suds.',
+      colors: ['#128ecd', '#44c3f4', '#b3f3ff', '#ffffff'],
+      glow: 0.5, speed: 0.9, intensity: 2.6, scale: 1.5,
+      params: {
+        shakes: 6, beat: 0.06, spray: 6, reach: 0.6, arc: 2.4, fall: 0.85,
+        dropSize: 0.92, mist: 16, splashes: 0, size: 0.78,
+      },
+      parts: {
+        wave: { size: 0.32, colors: ['#daffff', '#ffffff', '#a1e7ff'] },
+        glints: { off: true }, windowLight: { off: true },
+        mist: { size: 3.25, colors: ['#ffffff', '#c1efff'] },
+      },
+    },
     muddy: {
       about: 'A muddy puddle shake: heavy brown drops that fall fast and no sparkle of light.',
       colors: ['#8a5a2b', '#5a3a1c', '#c89a63'], params: { fall: 1.6, dropSize: 1.4, reach: 0.8, light: 0.4 },
@@ -174,6 +188,32 @@ export default defineEffect({
         dropSize: 0.95, mist: 12, splashes: 0, light: 0.8, size: 0.65,
       },
       parts: { wave: { off: true } },
+    },
+    backlitSpray: {
+      about: 'Fast droplets fan out through a shaft of light, softening it into a pale blue haze.',
+      colors: ['#399edb', '#9fe2ff', '#75c4ef', '#ffedc2'],
+      speed: 1.55, glow: 1.65,
+      params: {
+        shakes: 4, beat: 0.07, spray: 23, reach: 1.35, arc: 2.5, fall: 0.48,
+        dropSize: 1.45, mist: 16, splashes: 0, light: 1.55, size: 0.9,
+      },
+      parts: {
+        wave: { off: true }, glints: { off: true },
+        mist: { size: 5.2, colors: ['#dbf6ff', '#79bce6'] }, windowLight: { size: 2.25 },
+      },
+    },
+    birdSleet: {
+      about: 'A bird shakes sleet from its feathers in quick side bursts that glitter in warm light.',
+      colors: ['#77c5ff', '#c9ecff', '#70a7e3', '#e8faff'],
+      scale: 0.95, speed: 1.12,
+      params: {
+        shakes: 4, beat: 0.085, spray: 19, reach: 1.04, arc: 2.4, fall: 1.5,
+        dropSize: 0.86, mist: 0, splashes: 0, light: 1.6, size: 0.5,
+      },
+      parts: {
+        wave: { off: true }, glints: { size: 2, colors: ['#fffce5', '#e6faff'] },
+        windowLight: { size: 3.4, colors: ['#fff0be', '#ffda94'] },
+      },
     },
     tinyBird: {
       about: 'A tiny bird ruffling wet feathers, scattering a small quick burst of fine sunlit water drops.',

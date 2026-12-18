@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.jewish-traditions",
   "src": {
-    "effects/light/jewish-traditions.ts": "6e967b96c581e6a3ebbd3a253a052f8530c65a9d1dcfe0ff378fe7084b69314c"
+    "effects/light/jewish-traditions.ts": "148ec74108fd9b4580e6444c775a70581ae331843f3d9b321370f373f043209f"
   },
   "kind": "flame",
   "kind2": "trail",
@@ -130,6 +130,16 @@
           "snappy wick transfer",
           "rapid clean flame",
           "brisk sparkless relay"
+        ]
+      },
+      "gasPulse": {
+        "e": [
+          "jumping gas flame pulses",
+          "blue gas jets igniting"
+        ],
+        "c": [
+          "burner flames flaring in sequence",
+          "gas stove lighting up"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.libraries",
   "src": {
-    "effects/light/libraries.ts": "207c4413af0c76f31bfa541fd00b5c8ede49da4e4e9090be8cbc100773174485"
+    "effects/light/libraries.ts": "2451e4e6c0d07653016cdd57da1e0aa220d0c5de01d3aa07ed767a1f3efe7e91"
   },
   "kind": "glow",
   "kind2": null,
@@ -118,6 +118,18 @@
           "grand reading hall",
           "continuous table glow",
           "wide banquet lamps"
+        ]
+      },
+      "deskPulse": {
+        "e": [
+          "warm desk lamp pool pulsing",
+          "pulsing desk lamp glow",
+          "breathing amber light pool",
+          "single warm reading lamp"
+        ],
+        "c": [
+          "soft light on a desk",
+          "desk light brightens and dims"
         ]
       }
     },

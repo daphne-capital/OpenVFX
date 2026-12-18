@@ -1,0 +1,14 @@
+{
+  "id": "energy.ion-drift",
+  "author": "astra-build-2823",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/energy/ion-drift.ts": "4cc26daed7a7fd4d0ee5ed7320fe768d934ede1d23661974fb217b6ac6b271e2"
+  },
+  "sheet": "acc1963de909ee8cf4df87c28842bcc612be94f91e11982f04a7db626ee91980",
+  "at": "2026-12-18T00:52:59.760Z",
+  "history": []
+}

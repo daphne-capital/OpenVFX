@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "energy.needle-warp",
+  "src": {
+    "effects/energy/needle-warp.ts": "4d16c3666ff6f5b1d508c38cdddb4b59356ba45d9ea87081819a7e5892e3d556"
+  },
+  "kind": "shimmer",
+  "kind2": "trace",
+  "objects": [
+    "needle"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy",
+      "arcane"
+    ],
+    "c": [
+      "trail"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:48.567Z",
+  "passes": 1,
+  "note": "Thread draws stitches as each puncture ripples the air.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

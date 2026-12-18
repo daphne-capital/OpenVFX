@@ -1,6 +1,37 @@
 {
   "v": 1,
   "id": "destruction.unravelling-bridge",
+  "src": {
+    "effects/destruction/unravelling-bridge.ts": "80996c0b0a44e6e4f38473b4283cae22f11efd355ea63aac44ee99a4794fbf61"
+  },
+  "kind": "cord",
+  "kind2": null,
+  "objects": [
+    "posts",
+    "hangers",
+    "slats",
+    "handrails"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "destruction"
+    ],
+    "c": [
+      "impact",
+      "energy"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:36:37.178Z",
+  "passes": 2,
+  "note": "Loose binding strands snap and recoil with flying splinters.",
+  "flags": [
+    "moving-matter:posts",
+    "moving-matter:hangers",
+    "moving-matter:slats",
+    "moving-matter:handrails"
+  ],
   "search": {
     "en": {
       "e": [

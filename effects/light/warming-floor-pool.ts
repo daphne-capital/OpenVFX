@@ -37,6 +37,13 @@ export default defineEffect({
       colors: ['#649cff', '#294bc9', '#89cdff', '#effcff'],
       params: { depth: 0.86, boards: 4, radius: 3.1, sheen: 0.72 },
     },
+    dryingFloor: {
+      about: 'A silvery reflection fades from wet floorboards as they dry.',
+      colors: ['#80919b', '#536473', '#b0c6d2', '#c2efff'],
+      speed: 0.65, glow: 0.12,
+      params: { radius: 3.15, depth: 0.58, warmup: 0.68, fade: 0.8, boards: 8, sheen: 0.59 },
+      parts: { spill: { colors: ['#344859', '#213540', '#455d68', '#607889'] }, pool: { off: true } },
+    },
     footlight: {
       about: 'A narrow blush of pink light picks out the edge of a stage.',
       colors: ['#ff5672', '#b62458', '#ffa09a', '#fff2dd'],

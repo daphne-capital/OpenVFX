@@ -1,0 +1,75 @@
+import { defineEffect } from '../../core/index.ts';
+import { chalkDeposit, slateChalk, writingSlate } from '../../shapes/chalkboard-line.ts';
+
+const duration = 1.85;
+const smooth = (x: number) => {
+  const t = Math.max(0, Math.min(1, x));
+  return t * t * (3 - 2 * t);
+};
+
+function draw(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
+  const { reach, slope, bend, width, tooth, drawTime, stick, height, rim } = fx.p;
+  const end = 0.18 + drawTime;
+  const size = (u: number) => 2.35 * Math.sqrt(fx.intensity) *
+    (calm ? 1 : smooth(u / 0.095)) * (1 - smooth((u - 0.78) / 0.195));
+  const progress = (u: number) => smooth((u * duration - 0.18) / drawTime);
+  const head = (u: number) => reach * (2 * progress(u) - 1);
+  const path = { head: calm ? reach : head, slope, bend };
+  const pressure = (u: number) => width * smooth((u * duration - 0.1) / (calm ? drawTime : 0.1));
+  const mark = { ...path, reach, tooth, width: pressure };
+
+  fx.shape(writingSlate, {
+    name: 'board', dur: duration, size, color: 'secondary', color2: 'primary', color3: 'accent',
+    glow: 0, p: { height, rim, pigment: fx.recoloured('board') ? 0.88 : 0.25 },
+  });
+  fx.shape(chalkDeposit, {
+    name: 'powder', dur: duration, size, color: 'primary', color2: 'core', glow: 0,
+    p: { ...mark, flecks: 1 },
+  });
+  fx.shape(chalkDeposit, {
+    name: 'line', dur: duration, size, color: 'core', color2: 'primary', glow: 0,
+    p: { ...mark, flecks: 0 },
+  });
+  fx.shape(slateChalk, {
+    name: 'stick', dur: duration, size, color: 'core', color2: 'primary', color3: 'accent', glow: 0,
+    p: {
+      ...path,
+      size: (u) => stick * smooth(u / 0.09) * (1 - smooth((u * duration - end) / 0.22)),
+      lift: (u) => calm ? 0 : 0.1 * smooth((u * duration - end) / 0.2),
+    },
+  });
+  fx.sound('click', { at: 0.18, volume: 0.25 });
+  fx.signal('written', end);
+}
+
+export default defineEffect({
+  id: 'ambient.chalkboard-line',
+  title: 'Chalk line drawn on a board',
+  category: 'ambient',
+  use: 'Centre on a lesson or hint to draw a dry chalk underline from left to right, with an optional slate and chalk stick.',
+  find: {
+    en: ['chalk line drawn on board', 'blackboard writing', 'chalkboard underline', 'chalk dust', 'hand drawn chalk stroke'],
+    zh: ['黑板上画粉笔线', '粉笔划线', '黑板板书', '粉笔灰', '手绘下划线'],
+  },
+  events: ['ui.confirm'],
+  timing: 'once', duration, extent: 2.4,
+  kind: 'trace', objects: ['board', 'stick'],
+  params: {
+    reach: { default: 0.69, min: 0.36, max: 0.74, about: 'Half the length of the line on the slate.' },
+    slope: { default: 0.055, min: -0.16, max: 0.16, about: 'Rise of the stroke per unit to the right.' },
+    bend: { default: 0.013, min: 0.002, max: 0.044, about: 'Amount the hand wanders above and below the ruled line.' },
+    width: { default: 0.078, min: 0.04, max: 0.13, about: 'Thickness of the chalk deposit under full pressure.' },
+    tooth: { default: 0.66, min: 0.18, max: 1, about: 'Roughness of the stroke and spread of stray powder.' },
+    drawTime: { default: 0.88, min: 0.46, max: 1.07, about: 'Seconds spent pulling the chalk across the board.' },
+    stick: { default: 1, min: 0.7, max: 1.16, about: 'Size of the worn piece of chalk.' },
+    height: { default: 0.48, min: 0.34, max: 0.64, about: 'Half the height of the slate including its rim.' },
+    rim: { default: 0.068, min: 0.035, max: 0.105, about: 'Width of the bevel around the writing surface.' },
+  },
+  variants: {
+    fineRule: { about: 'A thin, precise line for ruling a column or underlining an answer.', params: { width: 0.043, tooth: 0.25, slope: 0, bend: 0.003, stick: 0.75, drawTime: 1.06 } },
+    yellowChalk: { about: 'A powdery yellow swipe for a quick emphasis mark.', colors: ['#ffe78a', '#28443c', '#d79959', '#fffacb'], params: { width: 0.124, drawTime: 0.52, bend: 0.03, tooth: 0.94 } },
+    underline: { about: 'Draw just the chalk stroke on an existing surface without the board or stick.', objects: false, params: { slope: -0.06, reach: 0.59, width: 0.1 } },
+  },
+  build(fx) { draw(fx, false); },
+  reduced(fx) { draw(fx, true); },
+});

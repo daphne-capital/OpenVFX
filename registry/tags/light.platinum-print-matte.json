@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.platinum-print-matte",
   "src": {
-    "effects/light/platinum-print-matte.ts": "149d5e404626d318e0ddeaaa6495a4bed1ca130cc6a74a2e0c6ed7bf60827cf6"
+    "effects/light/platinum-print-matte.ts": "439d2a00f809c29d610c59652195bc02732a3dae5a1bdc2dc34c90f641f8c505"
   },
   "kind": "sweep",
   "kind2": "glints",
@@ -119,6 +119,17 @@
           "smooth fine grain print",
           "compact lintless photo proof",
           "warm darkroom inspection"
+        ]
+      },
+      "rakedFelt": {
+        "e": [
+          "raking light on textured fabric",
+          "grazing light across felt",
+          "side lit cloth swatch"
+        ],
+        "c": [
+          "low light reveals fabric nap",
+          "light sweeping over teal felt"
         ]
       }
     },

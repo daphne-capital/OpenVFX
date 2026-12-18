@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "weather.brick-runoff",
+  "src": {
+    "effects/weather/brick-runoff.ts": "0c2d98a9fc670c8365ed40df722c90d510e4f5923c51c47347d3109ce2ba1007"
+  },
+  "kind": "drops",
+  "kind2": null,
+  "objects": [
+    "wall"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather",
+      "water"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:05.340Z",
+  "passes": 1,
+  "note": "Split: wall is masonry; rain streaks and wet stains remain.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

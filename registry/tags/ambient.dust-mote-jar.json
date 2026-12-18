@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "ambient.dust-mote-jar",
+  "src": {
+    "effects/ambient/dust-mote-jar.ts": "30499790053abb25d3f593558eccb0bcdf996db29f858fb4bde1a1acacf71a4b"
+  },
+  "kind": "vortex",
+  "kind2": "motes",
+  "objects": [
+    "glass",
+    "lid",
+    "reflections"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind",
+      "earth"
+    ],
+    "c": [
+      "arcane"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:49.800Z",
+  "passes": 1,
+  "note": "Fine dust circles in a compact vortex without the jar.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

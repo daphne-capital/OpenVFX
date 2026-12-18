@@ -1,0 +1,15 @@
+{
+  "id": "ambient.clear-hose-loops",
+  "author": "astra-build-2867",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/clear-hose-loops.ts": "8c8a4279f56817540ef8013a7358ad9be53172ef2f22bef7251be75560ceb79b",
+    "shapes/hose-turn.ts": "e8068487750e9dad8c0d8ca5107096e60d0306579da54ba9b2037ae808a00362"
+  },
+  "sheet": "dca538963e24cd47d1b4e8bac63e6301a7091e07c78bec2748ff189e11310c20",
+  "at": "2026-12-18T00:58:12.190Z",
+  "history": []
+}

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.seam-bloom",
   "src": {
-    "effects/light/seam-bloom.ts": "c4da503419b473e024ece1410b84f523b27bcbf0a85baa608ac1e64c24952585"
+    "effects/light/seam-bloom.ts": "6be0f0fba57da1d67941173f94a31821ca9e61c4947675425db835d876f228f4"
   },
   "kind": "rim",
   "kind2": "branch",
@@ -129,6 +129,28 @@
           "shadowy violet glowing fissures",
           "dark arcane fracture web",
           "slow abyssal light cracks"
+        ]
+      },
+      "seamDust": {
+        "e": [
+          "faintly glowing dust in seam",
+          "gold dust in cracks",
+          "dim motes along seams"
+        ],
+        "c": [
+          "soft golden specks",
+          "glowing fractured stone"
+        ]
+      },
+      "crackedGlass": {
+        "e": [
+          "bright streaks from cracked glass",
+          "glowing glass fractures",
+          "light through shattered glass"
+        ],
+        "c": [
+          "cracked window",
+          "blue fracture lines"
         ]
       }
     },

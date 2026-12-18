@@ -61,6 +61,13 @@ export default defineEffect({
       params: { ridgeCount: 6, ridgeHeight: 0.8, brushAngle: 0, strokeWave: 0, lightAngle: -0.35, lampReach: 1.15, gloss: 1.25 },
       parts: { flecks: { off: true }, lamp: { off: true }, glints: { off: true } },
     },
+    wavyReflection: {
+      about: 'A wavy reflection sweeps across the brush strokes of glossy red paint.',
+      colors: ['#c51535', '#760d29', '#ffcfb8', '#fff6e9'],
+      glow: 0.2,
+      params: { ridgeCount: 7, ridgeHeight: 0.72, brushAngle: -0.24, strokeWave: 1.5, lightAngle: -0.4, lampReach: 1.4, gloss: 0.9, troughShade: 0.25 },
+      parts: { flecks: { off: true }, lamp: { off: true } },
+    },
   },
   build(fx) {
     const S = fx.p.panelSize;

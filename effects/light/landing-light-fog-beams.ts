@@ -346,6 +346,20 @@ export default defineEffect({
         mistMotes: { size: 0.85, density: 2, glow: 1.35 },
       },
     },
+    flashingFogSweep: {
+      about: 'An icy searchlight sweeps through drifting fog with sharp white flashes at its source.',
+      colors: ['#87ceff', '#304b72', '#caf5ff', '#ffffff'],
+      spin: 3.6,
+      gravity: 0,
+      params: { lampGap: 0.24, beamSpread: 0.85, hazeDensity: 1.95, beamLength: 1.95, glidePitch: 0, flareSize: 1.8, mistCount: 32 },
+      parts: {
+        nosePod: { off: true },
+        runwayWash: { off: true },
+        fogBeams: { offset: [0, -0.78], stretch: [1.08, 1], opacity: 0.62 },
+        lampFlares: { offset: [0, -0.87], size: 2.8, speed: 2.4, density: 0.25, sprite: 'glow', blend: 'add' },
+        mistMotes: { offset: [0, -0.4], sprite: 'glow', size: 6, opacity: 0.19 },
+      },
+    },
     lighthouseSweep: {
       about: 'A rotating coastal lighthouse beam sweeping steadily around a bright lantern core through dense harbour haze.',
       colors: ['#fff2cc', '#3b5066', '#ffd27a', '#ffffff'],

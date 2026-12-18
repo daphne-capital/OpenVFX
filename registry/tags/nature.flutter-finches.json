@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "nature.flutter-finches",
+  "src": {
+    "effects/nature/flutter-finches.ts": "216f6061af59209ada2aa154c4eb964c06f11208f3432117c89b7a40693a7a47"
+  },
+  "kind": "flock",
+  "kind2": "motes",
+  "objects": [
+    "birds"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "wind"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:50.722Z",
+  "passes": 1,
+  "note": "Loose quills and down still swirl, but the flock is gone.",
+  "flags": [
+    "moving-matter:birds"
+  ],
   "search": {
     "en": {
       "e": [

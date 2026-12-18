@@ -200,6 +200,8 @@ export default defineEffect({
   id: 'liquid.fixer-bath-clearing',
   title: 'Fixer Bath Clearing',
   category: 'liquid',
+  kind: 'creep',
+  objects: ['traySheet'],
   use: 'Play over a darkroom tray, alchemy plate or cleansed tile: a cloudy milky gelatin film drains outward from one corner with a shimmering meniscus to reveal a clean glassy sheet.',
   find: {
     en: ['fixer bath', 'darkroom clearing', 'gelatin film', 'milky liquid', 'emulsion clear', 'glassy sheen', 'cleanse liquid', 'wash clear'],
@@ -267,6 +269,33 @@ export default defineEffect({
       about: 'A warm honey-gold vintage chemical bath on a broad tray with smooth clearing curves and no surface bubbles.',
       colors: ['#ffca6b', '#8f4b10', '#fff2c2'],
       params: { traySize: 1.9, waveDetail: 0.35, bubbles: 0, milkDensity: 1.3 },
+    },
+    muddyWater: {
+      about: 'A dense brown cloud of silt slowly clears from the top down, revealing blue-green water.',
+      colors: ['#a37b50', '#725032', '#dab782'],
+      speed: 0.27,
+      glow: 0.08,
+      params: { edgeStart: 90, thinRate: 0.62, milkDensity: 1.35, waveDetail: 1.15, sheenStrength: 0.3, rimWidth: 0.5, bubbles: 0 },
+      parts: {
+        traySheet: { colors: ['#8fdcd5', '#368e9c', '#b5dfdb'] },
+        drainRipples: { off: true },
+        glassGlint: { off: true },
+        light: { off: true },
+      },
+    },
+    brownToBlue: {
+      about: 'A rippling wave sweeps brown silt aside to reveal clear blue water.',
+      colors: ['#b3743e', '#754221', '#e4b881'],
+      speed: 0.48,
+      glow: 0.12,
+      params: { edgeStart: 120, thinRate: 0.81, milkDensity: 1.6, waveDetail: 1.2, sheenStrength: 0.55, rimWidth: 0.6, bubbles: 8 },
+      parts: {
+        traySheet: { colors: ['#51baff', '#1475ed', '#a7ebff'] },
+        bubbles: { colors: ['#c1efff', '#68bcff'] },
+        drainRipples: { off: true },
+        glassGlint: { colors: ['#a7e5ff', '#4cbaff', '#176cda'] },
+        light: { off: true },
+      },
     },
     stillGlass: {
       about: 'A minimalist crystal-clear rinse draining down from the top with thin emulsion and no trailing drain ribbons.',

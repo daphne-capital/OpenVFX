@@ -1,0 +1,109 @@
+{
+  "v": 1,
+  "id": "trail.broom-dust",
+  "src": {
+    "effects/trail/broom-dust.ts": "42724e7b1b2acf269274abbda7bb6c02845421aa9addd2fb749a5bed63cf8713"
+  },
+  "kind": "vapour",
+  "kind2": "motes",
+  "objects": [
+    "broom"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail",
+      "earth"
+    ],
+    "c": [
+      "smoke",
+      "wind"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:50.215Z",
+  "passes": 1,
+  "note": "Low powder clouds and loose grit drift along the sweep.",
+  "flags": [
+    "moving-matter:broom"
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "broom sweeping dust right",
+        "dust puffs behind broom",
+        "broom dragging through dirt",
+        "sweeping brush powder trail",
+        "broom scattering floor grit",
+        "dust rising from broom bristles"
+      ],
+      "c": [
+        "broom sweep animation",
+        "dusty floor brush",
+        "sweeping up dirt",
+        "low drifting dust puffs",
+        "brush stroke across floor",
+        "broomstick cleaning",
+        "loose dirt scattering",
+        "powder wake",
+        "dust hanging after sweep",
+        "brushing debris aside",
+        "trail of dust clouds"
+      ],
+      "l": [
+        "housekeeping minigame",
+        "spring cleaning",
+        "tidying a room",
+        "dusty workshop",
+        "chore animation",
+        "floor cleanup"
+      ]
+    },
+    "zh": {
+      "e": [
+        "扫帚向右扫起灰尘",
+        "扫把后扬起尘土",
+        "扫地灰尘拖尾"
+      ],
+      "c": [
+        "扫地动画",
+        "清扫地面"
+      ]
+    },
+    "variants": {
+      "attic": {
+        "e": [
+          "long broom stroke brown dust"
+        ],
+        "c": [
+          "thick attic dust trail",
+          "sweeping a neglected room",
+          "heavy dirt cloud"
+        ]
+      },
+      "flour": {
+        "e": [
+          "wide brush sweeping up flour"
+        ],
+        "c": [
+          "pale flour puff",
+          "bakery powder cloud",
+          "white dust behind brush"
+        ]
+      },
+      "quickFlick": {
+        "e": [
+          "quick broom flick red clay"
+        ],
+        "c": [
+          "short bristle swipe",
+          "scattered red grit",
+          "sparse clay dust"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T00:33:09.118Z",
+    "src": "42724e7b1b2acf269274abbda7bb6c02845421aa9addd2fb749a5bed63cf8713"
+  }
+}

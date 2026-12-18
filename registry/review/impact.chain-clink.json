@@ -1,0 +1,15 @@
+{
+  "id": "impact.chain-clink",
+  "author": "astra-build-2884",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/impact/chain-clink.ts": "8a224dac935256ad33d97c0f6e2c86533960e3067059f07167b82df10b85b873",
+    "shapes/chain-clink.ts": "a0c419392f7e2d962b3a004bb22107425ca0c7ff11864a3c7d18778190bbbae6"
+  },
+  "sheet": "a0a1e5e75e42531f5b044a4532d8b1a6595b28cf90239c1ead0fb2827628df2c",
+  "at": "2026-12-18T01:02:12.903Z",
+  "history": []
+}

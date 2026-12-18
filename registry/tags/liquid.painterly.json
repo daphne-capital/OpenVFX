@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.painterly",
   "src": {
-    "effects/liquid/painterly.ts": "ebda8f7b361ab12c62535d25ccd3136bbdd58c3600ba083e5a64e0e79778614f"
+    "effects/liquid/painterly.ts": "47f35db3a5f241df311a1b47f040a0d03946747e4c0a61a46905ee47972df2ec"
   },
   "kind": "other",
   "kind2": null,
@@ -131,6 +131,17 @@
         ],
         "c": [
           "light across padded upholstery"
+        ]
+      },
+      "wavyReflection": {
+        "e": [
+          "wavy reflection on glossy paint",
+          "rippling paint highlights",
+          "glossy red brush strokes"
+        ],
+        "c": [
+          "glint on wet paint",
+          "light sweeping over paint"
         ]
       }
     },

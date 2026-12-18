@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.light-shows",
   "src": {
-    "effects/light/light-shows.ts": "53ec7d0e20173ad9f257cbf4657baf78d8791ed490e24650f5299380ef288a7d"
+    "effects/light/light-shows.ts": "3356a51757f4d2ebfcace0011d213e0172f4b55bf50120332776b941c1bdc1e9"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -119,6 +119,38 @@
           "slow ceremonial rays",
           "thick atmospheric haze",
           "deep folding light"
+        ]
+      },
+      "goldenSilk": {
+        "e": [
+          "folding golden cloth of light",
+          "pleated golden light",
+          "unfurling silk of light"
+        ],
+        "c": [
+          "golden fabric folds",
+          "curved fan of gold"
+        ]
+      },
+      "faintJointFan": {
+        "e": [
+          "faint joint light fan",
+          "dim blue fan of rays"
+        ],
+        "c": [
+          "soft light from a hinge",
+          "five faint beams"
+        ]
+      },
+      "northernLights": {
+        "e": [
+          "streaking northern lights ray fan",
+          "aurora ray fan",
+          "northern lights streaks"
+        ],
+        "c": [
+          "curving green and violet rays",
+          "teal aurora beams"
         ]
       }
     },

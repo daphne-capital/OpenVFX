@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.warming-floor-pool",
   "src": {
-    "effects/light/warming-floor-pool.ts": "ffdfe37f57c71471827d5c85ba933d46e22267eddbc606c1685871adb8d6a5da"
+    "effects/light/warming-floor-pool.ts": "8fc3cfbcb469f7777777909c8e4ec36236e63cc082397422c4b667ecfb85af8c"
   },
   "kind": "glow",
   "kind2": null,
@@ -92,6 +92,17 @@
           "narrow blush spotlight",
           "rosy stage lip",
           "thin pink floor glow"
+        ]
+      },
+      "dryingFloor": {
+        "e": [
+          "drying floor reflection fade",
+          "wet floor sheen fading",
+          "damp floorboards drying"
+        ],
+        "c": [
+          "freshly mopped wood floor",
+          "evaporating water shine"
         ]
       }
     },

@@ -334,6 +334,20 @@ export default defineEffect<RopeParams>({
       params: { arcHeight: 1.5, loopSpan: 1.7, echoHang: 1.65, ribbonWidth: 0.2, matSparks: 16 },
       parts: { mat: { off: true } },
     },
+    ribbonSway: {
+      about: 'A luminous ribbon sways slowly up and down, tracing a loop with violet and turquoise trails.',
+      colors: ['#9968f5', '#7051ba', '#48fff3', '#f9daff'],
+      params: { loopSpeed: 1, arcHeight: 1.04, loopSpan: 2.95, ribbonWidth: 0.26, trailLength: 1.5, matSparks: 0 },
+      speed: 0.48,
+      glow: 1.35,
+      parts: {
+        mat: { off: true },
+        handles: { off: true },
+        echoArcs: { off: true },
+        arcHalo: { brightness: 0.35 },
+        ropeArc: { brightness: 1.12 },
+      },
+    },
     faintScrubLoop: {
       about: 'A faint, pale-cyan glowing ribbon looping briskly in a wide elliptical scrub motion with soft ghost trails and no mat or handles.',
       colors: ['#5fa8bd', '#234a5c', '#43859e', '#a8dce8'],

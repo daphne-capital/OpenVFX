@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/staff-spin-motion-trails.ts": "2bcdacec07f9e3b498fedbbc6f831120810c001f03781793c2d849d463ee7ec5",
+    "effects/light/staff-spin-motion-trails.ts": "3d3596319f99a271ec789c420724d5db48d4c2617d4204f49da38c092fcc140c",
     "shapes/light-staff-spin-motion-trails.ts": "0c828fa52e948e7b7bfeac836b947e8583f9c8f0137ec182a20411f19b96b03c"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 13,
@@ -41,6 +41,8 @@
       "quietRack",
       "strapSheen",
       "cableTrail",
+      "woodGrainPulse",
+      "metalSheen",
       "softStaffTrail"
     ],
     "variantReach": {
@@ -50,6 +52,8 @@
       "quietRack": 1.543,
       "strapSheen": 2.128,
       "cableTrail": 2.296,
+      "woodGrainPulse": 1.942,
+      "metalSheen": 2.083,
       "softStaffTrail": 1.704
     },
     "closest": {

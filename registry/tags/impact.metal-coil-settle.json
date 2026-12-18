@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "impact.metal-coil-settle",
+  "src": {
+    "effects/impact/metal-coil-settle.ts": "72cecb073a19d0c4bc99d4b1c58e041f8dda1ff88157db8b55a8cb4ab75228ea"
+  },
+  "kind": "jolt",
+  "kind2": null,
+  "objects": [
+    "wire",
+    "bevel"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "impact",
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:08.970Z",
+  "passes": 1,
+  "note": "Glints and contracting ticks alone do not show spring recoil.",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [

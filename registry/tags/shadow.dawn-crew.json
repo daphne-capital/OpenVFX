@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "shadow.dawn-crew",
+  "src": {
+    "effects/shadow/dawn-crew.ts": "24b6b7abfba890362cb6a8a4058d8ea7e469935e35340f545711c472379f7802"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "ground",
+    "workers"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "light"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:08.856Z",
+  "passes": 1,
+  "note": "Split: workers are figures; their shadows shorten under rising light.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

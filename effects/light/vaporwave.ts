@@ -103,6 +103,13 @@ export default defineEffect({
       about: 'A slow, faint reveal with no sparks and no bloom, for a calm menu or a map screen.',
       speed: 0.8, params: { ignite: 1.4, sparks: 0, bloom: 0.3, afterglow: 0.35, width: 0.7 }, parts: { nodes: { off: true } },
     },
+    firstLight: {
+      about: 'A faint lavender glow hangs above a dark horizon, then fades away.',
+      colors: ['#897cac', '#182039', '#39324b', '#0c1020'],
+      speed: 0.65, intensity: 0.55, glow: 0.25,
+      params: { horizon: -0.18, width: 2.4, ignite: 0.4, bloom: 1.5, sparks: 0 },
+      parts: { rows: { off: true }, columns: { off: true }, nodes: { off: true }, seam: { off: true } },
+    },
     lightBar: {
       about: 'A single glowing floor light bar powering on with a bright core and soft halo, without the grid.',
       colors: ['#2ef2ff', '#0088cc', '#9ef8ff', '#ffffff'],

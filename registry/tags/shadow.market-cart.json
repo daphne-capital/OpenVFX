@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "shadow.market-cart",
+  "src": {
+    "effects/shadow/market-cart.ts": "31e57dfaca2a218ea1c1b32fa113d3a4eb564380bd6b83e5ea01bbfae9a863be"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "lane",
+    "stalls",
+    "cart"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "vehicle"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:07.641Z",
+  "passes": 1,
+  "note": "Split: cart is the vehicle; its long wheeled shadow rolls past.",
+  "flags": [
+    "split-shape:cart:market-cart#marketWagon"
+  ],
   "search": {
     "en": {
       "e": [

@@ -1,7 +1,75 @@
 {
   "v": 1,
   "id": "water.swaying-pouch-droplets",
+  "src": {
+    "effects/water/swaying-pouch-droplets.ts": "e984848b3d0de92b5ee1e5803435591a52f51f21f68de329cb67e57f78d49605"
+  },
+  "kind": "drops",
+  "kind2": "jolt",
+  "objects": [
+    "cloth",
+    "drawstring"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "liquid"
+    ],
+    "c": [
+      "weather"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:53.402Z",
+  "passes": 1,
+  "note": "Split: cloth and drawstring form the pouch; swaying water beads remain.",
+  "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "swinging bag with raindrops",
+        "water drops on dangling pouch",
+        "damp cloth sack swaying",
+        "rain beading on drawstring pouch",
+        "wet hanging loot bag",
+        "swaying sack with dew"
+      ],
+      "c": [
+        "hanging fabric purse",
+        "raindrops on a bag",
+        "swinging drawstring pouch",
+        "water on woven fabric",
+        "wet coin purse",
+        "dangling tied sack",
+        "sack rocking side to side",
+        "glossy drops on cloth",
+        "rain soaked pouch",
+        "suspended bundle",
+        "swinging loot sack",
+        "damp fabric beads"
+      ],
+      "l": [
+        "rainy campsite",
+        "hanging inventory item",
+        "wet gear",
+        "loot bag idle",
+        "cloth texture",
+        "rain aftermath"
+      ]
+    },
+    "zh": {
+      "e": [
+        "挂着水珠的布袋摇摆",
+        "雨中摇晃的束口袋",
+        "湿布袋上的水珠"
+      ],
+      "c": [
+        "摇摆的钱袋",
+        "布料沾水",
+        "悬挂的袋子"
+      ]
+    },
     "variants": {
       "fabric": {
         "e": [
@@ -12,7 +80,30 @@
         "c": [
           "wet fabric"
         ]
+      },
+      "drizzle": {
+        "e": [
+          "fine droplets on green pouch"
+        ],
+        "c": [
+          "slim moss colored bag",
+          "lightly damp sack",
+          "drizzle on small pouch"
+        ]
+      },
+      "soaked": {
+        "e": [
+          "rust sack with three drops"
+        ],
+        "c": [
+          "heavy soaked bag swinging",
+          "large glistening rain beads",
+          "wet reddish brown pouch"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T01:11:09.167Z",
+    "src": "e984848b3d0de92b5ee1e5803435591a52f51f21f68de329cb67e57f78d49605"
   }
 }

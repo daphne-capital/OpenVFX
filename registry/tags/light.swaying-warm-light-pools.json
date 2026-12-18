@@ -1,6 +1,26 @@
 {
   "v": 1,
   "id": "light.swaying-warm-light-pools",
+  "src": {
+    "effects/light/swaying-warm-light-pools.ts": "9063251e62be067caa98c12e5909d224272c6e2e8ca4a231c83b0e8749eaefb0"
+  },
+  "kind": "glow",
+  "kind2": "lightcast",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "celebration"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:04.622Z",
+  "passes": 1,
+  "note": "Overlapping pools, soft spill and reflected highlights swing across the floor.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

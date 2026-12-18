@@ -1,0 +1,15 @@
+{
+  "id": "screen.cool-to-warm-halo",
+  "author": "astra-build-2987",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/screen/cool-to-warm-halo.ts": "39afd42b07d37deb4f0049dc32bd1d081277bc7cd4a8b710aa8ae01b4e26c46a",
+    "shapes/cool-to-warm-halo.ts": "5506b6a59054c05e485223640a2163d90c055e7c65433fee9f8e5ff18a01a198"
+  },
+  "sheet": "61aac426cf6f9f86a5c9107b37f19d00b22804aa9187adf9f4b15739121a9cbb",
+  "at": "2026-12-18T01:37:17.369Z",
+  "history": []
+}

@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "smoke.tiny-puff-fade",
+  "src": {
+    "effects/smoke/tiny-puff-fade.ts": "28b4917a2432d476295aeec3c05bc9910f617e782a30bde79861365e1e9fac97"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": [
+      "footstep",
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:08.004Z",
+  "passes": 1,
+  "note": "Small drifting puff sheds wisps and grit as its glow fades.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

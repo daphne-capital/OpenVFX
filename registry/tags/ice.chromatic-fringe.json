@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "ice.chromatic-fringe",
+  "src": {
+    "effects/ice/chromatic-fringe.ts": "14c4ad5396b226838fc5305884348e1658b62c18db93b2a7cff137a2e6415c5e"
+  },
+  "kind": "rim",
+  "kind2": "sweep",
+  "objects": [
+    "ice"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:06.788Z",
+  "passes": 1,
+  "note": "Split: ice is the substrate; split-color seams and sweeping reflection remain.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.hot-melt-glue-bead",
   "src": {
-    "effects/liquid/hot-melt-glue-bead.ts": "4a8cb0a99f38c709ac391e2068e2d5d7cc5c6d127878060f5aee1fa43b3f27eb"
+    "effects/liquid/hot-melt-glue-bead.ts": "f639b84d6a10d975d93f851d0763cc8537b525134625fca946610f71dce22935"
   },
   "kind": "liquid",
   "kind2": "drops",
@@ -118,6 +118,38 @@
           "delicate small bead",
           "slender detail barrel",
           "thin crisp threads"
+        ]
+      },
+      "slidingBeads": {
+        "e": [
+          "liquid beads swelling and sliding",
+          "sliding water droplets",
+          "swelling blue drops"
+        ],
+        "c": [
+          "beads of condensation",
+          "water running down glass"
+        ]
+      },
+      "steadyGlassyDrops": {
+        "e": [
+          "steady glassy liquid drops",
+          "clear water dripping",
+          "continuous falling droplets"
+        ],
+        "c": [
+          "steady blue drips",
+          "glossy water beads"
+        ]
+      },
+      "slowMeltingWax": {
+        "e": [
+          "slow melting wax beads",
+          "dripping beeswax",
+          "molten wax drops"
+        ],
+        "c": [
+          "candle wax slowly dripping"
         ]
       }
     },

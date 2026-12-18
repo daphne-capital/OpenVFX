@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "trail.spark-ribbons",
+  "src": {
+    "effects/trail/spark-ribbons.ts": "da75297f3355fccecd7a2072d69198f4efd4fd85cfafa5bce5c9cdf52f730d6e"
+  },
+  "kind": "trail",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail",
+      "dash",
+      "light"
+    ],
+    "c": [
+      "arcane",
+      "energy"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:10.027Z",
+  "passes": 1,
+  "note": "Bright spark tips pull curling ribbons and scatter loose embers.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

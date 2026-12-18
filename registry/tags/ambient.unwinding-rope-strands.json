@@ -1,6 +1,26 @@
 {
   "v": 1,
   "id": "ambient.unwinding-rope-strands",
+  "src": {
+    "effects/ambient/unwinding-rope-strands.ts": "37f522647e5d7cee9f9e50ecfb24ddbd7dcbc8d755869f881c3013f587530e77"
+  },
+  "kind": "cord",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "destruction"
+    ],
+    "c": [
+      "wind"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:51.359Z",
+  "passes": 1,
+  "note": "Three twisted plies spring apart and shed loose fibres.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

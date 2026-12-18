@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "ambient.spark-hole",
+  "src": {
+    "effects/ambient/spark-hole.ts": "361f0774e79bfff04ec27cb662e23a2496ba14baf8311e43ccb6d1c0ab19b7ee"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [
+    "hole"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "fire"
+    ],
+    "c": [
+      "reward",
+      "pickup"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:50.455Z",
+  "passes": 1,
+  "note": "Two jets of golden sparks carry dust and glints upward.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

@@ -337,7 +337,7 @@ export default defineEffect({
   extent: 2.4,
   // At max spread (1.55), bobHeight (0.68), radius (0.86), pulseDepth (1.3): outer spheres and rings stay within 3.5.
   extentMax: 3.5,
-  kind: 'deform',
+  kind: 'bubbles',
   objects: [],
   params: {
     count: {
@@ -415,6 +415,28 @@ export default defineEffect({
       about: 'Small, quick-bobbing jelly beads in a tight cluster for compact props or pickups.',
       params: { count: 4, radius: 0.4, spread: 0.68, bobRate: 3, pulseRate: 4, droplets: 3 },
       speed: 1.15,
+    },
+    rimPulse: {
+      about: 'A mint rim pulses around a blue jelly bubble as it swells and wobbles.',
+      colors: ['#074c81', '#60ffed', '#04e5bf', '#2a53bb'],
+      glow: 1.85,
+      intensity: 1.6,
+      params: {
+        count: 3, radius: 0.86, spread: 0.65, bobHeight: 0.12, bobRate: 1,
+        pulseDepth: 1.3, pulseRate: 3, wobble: 1.1, droplets: 0,
+      },
+      parts: { spheres: { off: true }, satellites: { size: 1.9 }, aura: { off: true }, pulses: { off: true } },
+    },
+    gelButton: {
+      about: 'A glossy red gel button bounces in place, squashing and springing back on each beat.',
+      colors: ['#ff6252', '#550323', '#f81723', '#fff8ed'],
+      glow: 0.16,
+      intensity: 1.35,
+      params: {
+        count: 3, radius: 0.86, spread: 0.65, bobHeight: 0.34, bobRate: 3,
+        pulseDepth: 0.45, pulseRate: 3, wobble: 0.62, droplets: 0,
+      },
+      parts: { spheres: { off: true }, satellites: { size: 2 }, aura: { off: true }, pulses: { off: true } },
     },
     calm: {
       about: 'Three large, slow-breathing jelly spheres without pulse rings, for a quiet floating ambience.',

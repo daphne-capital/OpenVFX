@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.polar",
   "src": {
-    "effects/light/polar.ts": "8335ece3f875574392017fdf38c75354db005a49a2a1a81b12dcee3788525922"
+    "effects/light/polar.ts": "8cee80f9fdbee5f2b553a7cb5e48240a6842a510777842b5a5e1c5db5dbb40b6"
   },
   "kind": "rim",
   "kind2": null,
@@ -143,6 +143,17 @@
           "diagonal glass gleam split",
           "broken light reflection line",
           "crisp white seam glint"
+        ]
+      },
+      "zipFlicker": {
+        "e": [
+          "thin zip seam light flicker",
+          "flickering zipper seam",
+          "glints along a narrow slit"
+        ],
+        "c": [
+          "zipper teeth catching light",
+          "blue light through a seam"
         ]
       }
     },

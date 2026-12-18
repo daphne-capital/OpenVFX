@@ -2,7 +2,7 @@
   "v": 1,
   "id": "muzzle.barrel-smoke",
   "src": {
-    "effects/muzzle/barrel-smoke.ts": "d916309153bee8a67e10251e6d5f379bc4714f7652d436aacd62b751ae02c638"
+    "effects/muzzle/barrel-smoke.ts": "de8c82d8f2ba1c9b4a93bc0c12483db0f1bfd140eacbc5be65a2bbc5105e2e67"
   },
   "kind": "vapour",
   "kind2": "trail",
@@ -131,6 +131,17 @@
           "sideways smoke trail",
           "horizontal barrel drift",
           "breezy aftermath smoke"
+        ]
+      },
+      "turfWall": {
+        "e": [
+          "smoke curling up turf wall",
+          "peat smoke rising",
+          "smoke curling along wall"
+        ],
+        "c": [
+          "smoldering sod",
+          "smoky earthen bank"
         ]
       }
     },

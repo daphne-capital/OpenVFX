@@ -1,0 +1,15 @@
+{
+  "id": "ambient.parting-dancers",
+  "author": "astra-build-3116",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/parting-dancers.ts": "c0117f9ac4a978850784da4340abade84aea8f66215e4ded303799e0f3238e08",
+    "shapes/parting-dancers.ts": "608e1e1276b701ef8d3f2ada8d9a6fad6939a1c54e5fe50ad22d8771f8d7defa"
+  },
+  "sheet": "1211c85cadd8e523583e01aa7275340f58c40d1e5f380f897c4fc8d32ae43414",
+  "at": "2026-12-18T02:23:38.216Z",
+  "history": []
+}

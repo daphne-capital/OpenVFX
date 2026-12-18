@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "light.pulse-wash",
+  "src": {
+    "effects/light/pulse-wash.ts": "109024c40f0a9cf87c7ca21a8aceb6e5a884ba6c9f49c0ee94b9af9a1680134d"
+  },
+  "kind": "glow",
+  "kind2": "fog",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "smoke"
+    ],
+    "c": [
+      "charge",
+      "reward"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:06.312Z",
+  "passes": 1,
+  "note": "Light beats through textured mist among shining flecks.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

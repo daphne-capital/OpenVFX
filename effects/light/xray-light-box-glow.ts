@@ -274,6 +274,8 @@ export default defineEffect({
   id: 'light.xray-light-box-glow',
   title: 'X-Ray Light Box Glow',
   category: 'light',
+  kind: 'rim',
+  objects: ['frameHousing', 'opalSheet'],
   source: 'xray-light-box-glow/opal-panel-edge-wake',
   use: 'A backlit opal viewing box wakes along its four inner edges before filling smoothly to an even luminous sheet; play when powering on a viewing screen, scanner, or inspection panel.',
   find: {
@@ -365,6 +367,35 @@ export default defineEffect({
       speed: 0.78,
       params: { wakeSpeed: 0.6, edgeWidth: 1.8, sheetTint: 0.95, haloSpread: 1.3, glintCount: 14 },
       pitch: 0.85,
+    },
+    warmBoxSpill: {
+      about: 'A pool of warm amber light spills out from under a dark box.',
+      colors: ['#ff941c', '#d0540c', '#ffb52a'],
+      params: {
+        panelWidth: 1.2, panelHeight: 0.8, wakeSpeed: 1.55, edgeWidth: 0.45,
+        haloSpread: 1.85, moteCount: 0, glintCount: 0,
+      },
+      parts: {
+        opalSheet: { colors: ['#421f12', '#291307', '#602e0e'], brightness: 0.36 },
+        edgeSeep: { offset: [0, -0.49], stretch: [1.08, 0.06], brightness: 0.65 },
+        frameHousing: { brightness: 1.5 },
+        haloSpill: { offset: [0, -0.55], stretch: [1.2, 0.36] },
+      },
+      glow: 1.15,
+    },
+    concreteEdge: {
+      about: 'Warm backlight grazes the top edge of a broad concrete-gray slab.',
+      colors: ['#ffe4bb', '#ffd39c', '#fff4de'],
+      params: {
+        panelWidth: 1.78, panelHeight: 1.15, wakeSpeed: 1.85,
+        sheetTint: 1, haloSpread: 1.6, moteCount: 0, glintCount: 0,
+      },
+      parts: {
+        frameHousing: { off: true },
+        opalSheet: { colors: ['#707273', '#52565b', '#928e86'], brightness: 0.73 },
+        edgeSeep: { off: true },
+        haloSpill: { offset: [0, 0.575], stretch: [0.68, 0.14], brightness: 0.8 },
+      },
     },
     portraitViewer: {
       about: 'A tall portrait-format viewing box with a crisp bright centre and no floating dust.',

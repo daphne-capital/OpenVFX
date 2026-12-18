@@ -1,0 +1,15 @@
+{
+  "id": "trail.lantern-procession",
+  "author": "astra-build-3101",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/trail/lantern-procession.ts": "229a8aeb7b581495c2e7558aa93f13e03c73e6c9bef7a2a29ca197954bb0b786",
+    "shapes/trail-lantern-procession.ts": "ed3171ab6882f75adefae72da6505d5616f6c73ef9b09aab55e9e90c24a76197"
+  },
+  "sheet": "4566318132f3586665c9211e8cf16c65ec4f008cf924b4a826297fa0f8973e45",
+  "at": "2026-12-18T02:25:47.371Z",
+  "history": []
+}

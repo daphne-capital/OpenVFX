@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "ambient.sandbag-tarp",
+  "src": {
+    "effects/ambient/sandbag-tarp.ts": "18085dd6faadf61686270cfeaf47eeaf490363350801394b19e29d00b19edc75"
+  },
+  "kind": "peel",
+  "kind2": "deform",
+  "objects": [
+    "footing",
+    "sandbags"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": [
+      "weather"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:07.145Z",
+  "passes": 1,
+  "note": "The unfurling sheet itself billows and pulls taut without the barrier.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

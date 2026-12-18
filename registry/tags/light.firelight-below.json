@@ -1,6 +1,25 @@
 {
   "v": 1,
   "id": "light.firelight-below",
+  "src": {
+    "effects/light/firelight-below.ts": "08be8e8bda7655f377c0d66d0403c8a404e16e50b357b927c15223a0808b019a"
+  },
+  "kind": "lightcast",
+  "kind2": "flame",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire",
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:06.769Z",
+  "passes": 1,
+  "note": "Flickering uplight rises above reflected flames with drifting embers.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

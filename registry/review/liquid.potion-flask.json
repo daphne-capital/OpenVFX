@@ -1,16 +1,16 @@
 {
   "id": "liquid.potion-flask",
-  "author": "neon",
+  "author": "astra-build-3139",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/liquid/potion-flask.ts": "adc958c3282094394e0b99d0a94d970c8a78e3dc9dbbbf10c27dd687a9461bc7",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "effects/liquid/potion-flask.ts": "6d2f4663e116e90cf5619340d2a2476eab2141ce55d2dcf7eb8a32dd34941d13",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/potion-flask.ts": "1ed5c0572942e0ccdb080e2b81be1edff04387df39b1f6dc9f442ec9eda6e62b"
   },
-  "sheet": "cac9904945b0b3222fa8abe3519e23ad525ef6ca282907bcb41f4d91f073aaf3",
-  "at": "2026-12-14T14:49:02.433Z",
+  "sheet": "1a40a0a59b28d20fc6a46b3e835bc90827aa6dec7ceb615ab46792639c7969bb",
+  "at": "2026-12-18T02:22:29.225Z",
   "history": []
 }

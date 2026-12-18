@@ -84,6 +84,11 @@ export default defineEffect({
       scale: 0.68, speed: 1.5,
       params: { depth: 1, width: 0.052, chop: 0.12, spacing: 0.14 },
     },
+    thickeningSyrup: {
+      about: 'Broad, shallow ripples slow and fade as amber syrup thickens.',
+      colors: ['#bb6829', '#692412', '#e8a449', '#ffda95'], speed: 0.52, glow: 0.06,
+      params: { radius: 2.3, count: 3, width: 0.11, spacing: 0.145, depth: 0.4, chop: 0.18, current: 0.045 },
+    },
   },
   build(fx) { ripple(fx, false); },
   reduced(fx) { ripple(fx, true); },

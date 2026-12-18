@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.speaker-bass-pool-ripples",
   "src": {
-    "effects/light/speaker-bass-pool-ripples.ts": "590c8c7ab20aec0128576c674139a49bbfa474192b59dfff47ed59d2cac29c15"
+    "effects/light/speaker-bass-pool-ripples.ts": "87cd7f833fdcf1199c1dd7449f44b74f0b8bb1279b19cae1f679796816a730f3"
   },
   "kind": "lamprow",
   "kind2": "rings",
@@ -130,6 +130,17 @@
           "reverse beat chase",
           "broad nocturnal deck",
           "electric green speakers"
+        ]
+      },
+      "streetlightPools": {
+        "e": [
+          "row of glowing street pools",
+          "amber streetlight pools",
+          "streetlights on wet pavement"
+        ],
+        "c": [
+          "wet road reflections",
+          "night street glow"
         ]
       }
     },

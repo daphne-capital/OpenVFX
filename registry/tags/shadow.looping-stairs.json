@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "shadow.looping-stairs",
+  "src": {
+    "effects/shadow/looping-stairs.ts": "148cb5236ea516a208f6569590dcdd9f8af16b40391cbe6fee9d9a6f5182f530"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "arches",
+    "stairs",
+    "runner"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": [
+      "arcane"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:04.436Z",
+  "passes": 1,
+  "note": "Split: architecture and carpet disappear; the walking shadow keeps stretching.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

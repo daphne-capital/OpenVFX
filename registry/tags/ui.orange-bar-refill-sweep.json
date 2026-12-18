@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "ui.orange-bar-refill-sweep",
+  "src": {
+    "effects/ui/orange-bar-refill-sweep.ts": "63c1524aef26de535c90c7e13112bf2c1a00588f748335aba1d6ac474edeaa00"
+  },
+  "kind": "hud",
+  "kind2": "sweep",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "charge",
+      "status"
+    ],
+    "c": [
+      "heal",
+      "pickup"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:08.803Z",
+  "passes": 1,
+  "note": "The gauge fills as a highlight sweeps along its track.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

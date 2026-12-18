@@ -407,6 +407,25 @@ export default defineEffect({
       glow: 0.12,
       parts: { roofs: { off: true }, lantern: { off: true }, arcs: { off: true } },
     },
+    warmRipples: {
+      about: 'Rings of golden light spread outward from the centre and fade into a soft amber glow.',
+      colors: ['#ffab38', '#894011', '#ffa820'],
+      params: { ringRadius: 2.3, revealSpeed: 0.5, glowWarmth: 0.8, rimArcs: 2, motes: 0 },
+      glow: 0.65,
+      parts: { roofs: { off: true }, lantern: { off: true }, arcs: { off: true } },
+    },
+    warmRoofLights: {
+      about: 'Warm amber windows light up one by one beneath dark slate roofs.',
+      colors: ['#465470', '#29324a', '#ffb039', '#ffa637'],
+      params: { ringRadius: 1.82, roofSize: 0.58, houseCount: 4, revealSpeed: 0.5, glowWarmth: 1.15, motes: 0 },
+      parts: {
+        groundRing: { colors: ['#26324a', '#13192b', '#435371', '#516382'] },
+        revealWave: { off: true },
+        arcs: { off: true },
+        lantern: { off: true },
+        roofs: { size: 1.75 },
+      },
+    },
     wideHorizon: {
       about: 'A broad high-reach streaming ring waking oversized rooftops across a wide expanse of terrain.',
       params: { ringRadius: 2.85, roofSize: 0.56, houseCount: 7, rimArcs: 5 },

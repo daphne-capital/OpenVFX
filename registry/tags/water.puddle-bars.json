@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "water.puddle-bars",
+  "src": {
+    "effects/water/puddle-bars.ts": "fce6f4fd471de3a59f0f3bdbb36d4ec3a1d37508b2552f6b127ff692efaddb45"
+  },
+  "kind": "reflect",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "light"
+    ],
+    "c": [
+      "weather"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:08.350Z",
+  "passes": 1,
+  "note": "Ripple crests bend reflected stripes; no actual railing is drawn.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

@@ -1,6 +1,26 @@
 {
   "v": 1,
   "id": "nature.banking-flock",
+  "src": {
+    "effects/nature/banking-flock.ts": "897a410b2c4dc03ee0ca91de342f410682f8ca18b9ad3bee8a00e91fd4603fa2"
+  },
+  "kind": "flock",
+  "kind2": "wave",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:46.600Z",
+  "passes": 1,
+  "note": "A silver flash ripples across the banking flock.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

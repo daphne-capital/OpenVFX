@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.ink-bleed",
   "src": {
-    "effects/liquid/ink-bleed.ts": "ff9469ab16f91946591a5377527a4f033c8e2c03822e24c7823c21d100fbb3bd"
+    "effects/liquid/ink-bleed.ts": "84989e37ad4f4adb64e2f69a780987e9e0a580a62409609ee3c975e016de70ec"
   },
   "kind": "creep",
   "kind2": "branch",
@@ -184,6 +184,28 @@
           "fresh ink gloss drying matte",
           "shiny ink pool drying",
           "wet dark ink gleam paper"
+        ]
+      },
+      "terracottaSoak": {
+        "e": [
+          "wet spot soaking into terracotta",
+          "water darkening porous clay",
+          "damp patch on terracotta tile"
+        ],
+        "c": [
+          "water absorbed by unglazed pottery",
+          "moisture spreading through fired clay"
+        ]
+      },
+      "greaseHalo": {
+        "e": [
+          "fading greasy halo spreading outward",
+          "expanding grease ring",
+          "oily halo fading away"
+        ],
+        "c": [
+          "translucent oil stain",
+          "amber grease spreading"
         ]
       }
     },

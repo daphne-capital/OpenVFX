@@ -186,6 +186,8 @@ export default defineEffect({
   id: 'light.japanese-crafts',
   title: 'Kintsugi, Aizome and Washi',
   category: 'light',
+  kind: 'trace',
+  objects: ['bowl'],
   use: 'A broken thing is being mended or an old relic gleams: place it on a cracked bowl, a vase or a sealed door. Lacquer creeps along the crack, gold settles into it and the seam catches the light for as long as it stays on.',
   find: {
     en: ['kintsugi', 'gold seam', 'golden repair', 'lacquer crack', 'cracked bowl', 'mended', 'repair glow', 'gold crack', 'relic shine'],
@@ -220,6 +222,18 @@ export default defineEffect({
     hairline: {
       about: 'A fine hairline crack, straight and thin, with a barely-there glint.',
       params: { jagged: 0.1, seamWidth: 0.5, lacquer: 0.4, branches: 0, goldDensity: 6, shimmer: 1 },
+    },
+    glazeCracks: {
+      about: 'Fine branching cracks spread across the pale celadon glaze of a ceramic bowl.',
+      colors: ['#d5e6dc', '#76958e', '#a6c9bb', '#f6f4df'], glow: 0,
+      params: { length: 1.17, jagged: 0.78, seamWidth: 0.5, lacquer: 0.4, branches: 3, goldDensity: 0, shimmer: 0 },
+      parts: { lacquer: { size: 0.57 }, gold: { off: true }, glint: { off: true }, light: { off: true } },
+    },
+    seamSeal: {
+      about: 'A thin line of ice-blue light seals a dark seam from one end to the other.',
+      colors: ['#bef6ff', '#415a79', '#74dfff', '#f4ffff'],
+      params: { length: 1.2, jagged: 0.08, seamWidth: 0.6, lacquer: 1, branches: 0, goldDensity: 0, shimmer: 1 },
+      parts: { bowl: { off: true }, light: { off: true } },
     },
     shower: {
       about: 'A rich repair: a dense shower of gold powder and three runs of light along the seam.',

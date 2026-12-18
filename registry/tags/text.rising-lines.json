@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "text.rising-lines",
+  "src": {
+    "effects/text/rising-lines.ts": "a203475c9191ceaf3d48ed25ee78a8cf99e059b21b8cca4584b16ca4d28a9484"
+  },
+  "kind": "hud",
+  "kind2": "glyph",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "text",
+      "ui",
+      "status"
+    ],
+    "c": [
+      "reward"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:08.454Z",
+  "passes": 1,
+  "note": "Staggered text rows rise and fade with tabs and receding rules.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

@@ -1,0 +1,15 @@
+{
+  "id": "ambient.crowd-gesture-suspended",
+  "author": "astra-build-3044",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/crowd-gesture-suspended.ts": "8a7eb255ff857aea1cdba568630d91c044dfc4ae809ccac34083572b6b4ccaaf",
+    "shapes/ambient-crowd-gesture-suspended.ts": "83b1aeadda23ec742f1b209a90eb6f5452b92c954115b1b71621095b140b4ef3"
+  },
+  "sheet": "671761560d805fee52b568f5263cffc9871eacfc11249c8aaeab60fc31d81b6f",
+  "at": "2026-12-18T02:02:39.131Z",
+  "history": []
+}

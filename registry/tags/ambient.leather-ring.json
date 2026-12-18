@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "ambient.leather-ring",
+  "src": {
+    "effects/ambient/leather-ring.ts": "f767002b2db297cf4276b2fd902a41f4ec72323836c0c3a09afca49346ffd3ff"
+  },
+  "kind": "orbit",
+  "kind2": null,
+  "objects": [
+    "soil"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact",
+      "status"
+    ],
+    "c": [
+      "ui"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:09.376Z",
+  "passes": 1,
+  "note": "The rotating stitched ring itself remains as the strike marker.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

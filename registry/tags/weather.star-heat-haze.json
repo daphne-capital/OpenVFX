@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "weather.star-heat-haze",
+  "src": {
+    "effects/weather/star-heat-haze.ts": "9870c7162cafeb049ae07ea59e2cd24fc190891d6c11015ca522dea25088809e"
+  },
+  "kind": "shimmer",
+  "kind2": "fog",
+  "objects": [
+    "stars",
+    "starlight"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "weather",
+      "cosmic"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:05.550Z",
+  "passes": 1,
+  "note": "Rising thermals remain; refraction may depend on the removed stars.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

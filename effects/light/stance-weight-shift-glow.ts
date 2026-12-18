@@ -204,6 +204,8 @@ export default defineEffect({
   id: 'light.stance-weight-shift-glow',
   title: 'Stance Weight Shift Glow',
   category: 'light',
+  kind: 'rings',
+  objects: [],
   use: 'A pale ring of pressed earth spreads outward from a bare heel as stance weight settles onto packed ground, fading on lift to leave a brief damp catch-light.',
   find: {
     en: [
@@ -276,6 +278,14 @@ export default defineEffect({
       about: 'Warm sun-baked dojo clay with pale ochre pressure rings, bold radial load lines and kicking earth dust.',
       colors: ['#f0d4a4', '#5c412c', '#9ee0e8'],
       params: { pressureStrength: 1.55, radialLines: 14, dustRate: 26, ringRadius: 1.2 },
+    },
+    pressedClay: {
+      about: 'Warm light catches the rings and fine radial grooves of a stamp pressed into damp terracotta.',
+      colors: ['#b84c2a', '#60211a', '#ffb578', '#ffe4ae'],
+      params: { pressureStrength: 1.75, radialLines: 16, dampSheen: 1.6, fadeTime: 1.65, dustRate: 0 },
+      parts: { weightArcs: { off: true }, dampGlints: { size: 0.55 }, pressureRings: { size: 0.85 } },
+      speed: 0.55,
+      glow: 0.28,
     },
     morningDew: {
       about: 'Cool damp dawn earth with shimmering cyan-white moisture sheen, slow lingering rings and scarce dust.',

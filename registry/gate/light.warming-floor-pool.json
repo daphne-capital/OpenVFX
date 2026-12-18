@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/warming-floor-pool.ts": "ffdfe37f57c71471827d5c85ba933d46e22267eddbc606c1685871adb8d6a5da",
+    "effects/light/warming-floor-pool.ts": "8fc3cfbcb469f7777777909c8e4ec36236e63cc082397422c4b667ecfb85af8c",
     "shapes/warming-floor.ts": "d77b56e8467736c2023ceb779b9428116d15cb4ead64fd814e22781ac2b1cb2e"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -30,11 +30,13 @@
     "variants": [
       "fadeOut",
       "moonlight",
+      "dryingFloor",
       "footlight"
     ],
     "variantReach": {
       "fadeOut": 2.5,
       "moonlight": 3.1,
+      "dryingFloor": 3.15,
       "footlight": 2.5
     },
     "closest": {

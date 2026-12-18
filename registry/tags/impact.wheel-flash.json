@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "impact.wheel-flash",
+  "src": {
+    "effects/impact/wheel-flash.ts": "2a842db236592c23ee17d71897658f8a87ffc73136b457fa136e7d48dbfac295"
+  },
+  "kind": "rim",
+  "kind2": "glints",
+  "objects": [
+    "wheel"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact",
+      "light",
+      "vehicle"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:48.105Z",
+  "passes": 1,
+  "note": "A contact star throws sharp rays and light forks along arcs.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

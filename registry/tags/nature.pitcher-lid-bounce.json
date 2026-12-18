@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "nature.pitcher-lid-bounce",
+  "src": {
+    "effects/nature/pitcher-lid-bounce.ts": "bcf9738b771f6fde369db5fe44718efa3cac62268147de627d5d6f7e3b09f0d1"
+  },
+  "kind": "drops",
+  "kind2": "jolt",
+  "objects": [
+    "pitcher",
+    "lid"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "nature"
+    ],
+    "c": [
+      "weather",
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:06.373Z",
+  "passes": 1,
+  "note": "A raindrop rebounds and scatters tiny splash droplets.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

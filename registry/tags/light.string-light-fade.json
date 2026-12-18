@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "light.string-light-fade",
+  "src": {
+    "effects/light/string-light-fade.ts": "0ca9ef11b6a38d0d2911534a16542b09a4af7029000c8abc5418b897c334e9c2"
+  },
+  "kind": "lamprow",
+  "kind2": null,
+  "objects": [
+    "cord"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "reward"
+    ],
+    "c": [
+      "pickup",
+      "celebration"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:48.317Z",
+  "passes": 1,
+  "note": "A curved row of lights fades sequentially with its surrounding glow.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

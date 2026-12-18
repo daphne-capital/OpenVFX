@@ -22,6 +22,8 @@ export default defineEffect({
   id: 'liquid.living-paintings',
   title: 'Bristle track fill',
   category: 'liquid',
+  kind: 'trace',
+  objects: ['brush'],
   use: 'A flat brush sweeps across a bare patch and leaves separate bristle tracks that fill with pigment until the stroke is solid: play it where a banner, sign or card gets painted.',
   find: {
     en: ['brush stroke', 'paint stroke', 'bristle tracks', 'paint fill', 'painting', 'dry brush', 'painted line', 'ink stroke', 'canvas', 'paint swipe', 'brush sweep'],
@@ -68,6 +70,14 @@ export default defineEffect({
     mini: {
       about: 'A small quick touch of paint, for a button or a tiny sign.',
       scale: 0.6, params: { length: 0.7, bristles: 4 }, speed: 1.2,
+    },
+    silverLane: {
+      about: 'A silver highlight runs along a straight lane marking and wipes away from the starting end.',
+      colors: ['#dce3ea', '#8894a3', '#ffffff'],
+      speed: 1.35,
+      params: { length: 1.4, thickness: 0.8, arch: 0, bristles: 2, grain: 0.3, strokeSpeed: 1.4, paintLoad: 1.2, spread: 0.2, flecks: 0, drips: 0 },
+      parts: { brush: { off: true }, light: { off: true } },
+      glow: 0.35,
     },
   },
   source: 'living-paintings/bristle-track-fill',

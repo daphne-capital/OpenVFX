@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "ui.chip-sheen",
+  "src": {
+    "effects/ui/chip-sheen.ts": "7a5f4d47837246758173d27964ed0b22b084e8639e90d6f78c0d95b52ad89c6f"
+  },
+  "kind": "sweep",
+  "kind2": "rim",
+  "objects": [
+    "counters"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "light"
+    ],
+    "c": [
+      "reward"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:10.071Z",
+  "passes": 1,
+  "note": "Split: pass 0 draws chips; passes 1–2 retain sheen and highlights.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

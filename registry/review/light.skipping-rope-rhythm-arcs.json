@@ -1,15 +1,15 @@
 {
   "id": "light.skipping-rope-rhythm-arcs",
-  "author": "build3-91",
+  "author": "astra-build-2911",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/skipping-rope-rhythm-arcs.ts": "c6cac123399d2c4542e5b411725cd9d45d672060577f73572eb467e1f18c6cf1",
+    "effects/light/skipping-rope-rhythm-arcs.ts": "d471a17d2d586fdb8969517211e51343092b2c7d51886622f72c8e253aba77eb",
     "shapes/light-skipping-rope-rhythm-arcs.ts": "2a89733b037928d4e5c1f820fee8d3ca1b1a3f7c01d188fc7b9038b4f3cd986c"
   },
   "sheet": "16ac76e1da6b8f005a3db234a3c569df63f11b2691c049165e43c234e68e0709",
-  "at": "2026-12-17T01:26:25.596Z",
+  "at": "2026-12-18T01:03:36.589Z",
   "history": []
 }

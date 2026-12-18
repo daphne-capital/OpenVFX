@@ -1,0 +1,15 @@
+{
+  "id": "fire.frostfire-trunk",
+  "author": "astra-build-2929",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/fire/frostfire-trunk.ts": "4a9fa1a9440bfaaaac6e3e63489c691c63e3c902029507cb38a930d6dce04f33",
+    "shapes/frostfire-trunk.ts": "1448acb69f76971d9720c0ebb9bc771ae6dc195afc3226acec04b797226aed5f"
+  },
+  "sheet": "1f3a39895451a92e0e461350455f5a358ae7d17ba53161b357e1628489f1083d",
+  "at": "2026-12-18T01:19:41.328Z",
+  "history": []
+}

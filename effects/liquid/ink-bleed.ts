@@ -425,6 +425,29 @@ export default defineEffect({
         inkLight: { off: true },
       },
     },
+    terracottaSoak: {
+      about: 'A bead of water loses its shine as a dark wet spot spreads through porous terracotta.',
+      colors: ['#a54f33', '#8e412b', '#af5739', '#fff1d8'],
+      params: { bleedRadius: 0.96, bleedSpeed: 0.82, feather: 0.15, veins: 0, soakHalo: 0.36, wetPool: 1.18, paperSize: 1.78, spatter: 0 },
+      parts: {
+        paper: { colors: ['#c76b49', '#9c482e', '#d87b53'] },
+        soakRim: { colors: ['#af5537', '#a74d33', '#b86142'] },
+        wetCore: { size: 1.22, colors: ['#bc7456', '#91462e', '#d68c65', '#fffaf0'] },
+        inkLight: { off: true },
+      },
+    },
+    greaseHalo: {
+      about: 'A glossy drop leaves an amber grease halo that spreads outward and fades away.',
+      colors: ['#b18b48', '#756038', '#d2b675', '#fff5cc'],
+      params: { bleedRadius: 1.24, bleedSpeed: 0.8, feather: 0.15, veins: 0, soakHalo: 1.08, wetPool: 0.84, spatter: 0 },
+      parts: {
+        paper: { off: true },
+        inkBlot: { off: true },
+        soakRim: { stretch: [1.1, 0.88] },
+        wetCore: { speed: 1.32, stretch: [1.1, 0.88], colors: ['#e2b761', '#b28a46', '#efcd87', '#fff9db'] },
+        inkLight: { off: true },
+      },
+    },
     dryingInkSheen: {
       about: 'Fresh dark blue-black ink pooling with a bright glossy sheen on crisp paper, then gradually drying to a flat matte mark.',
       colors: ['#182644', '#09101f', '#2b416e', '#ffffff'],

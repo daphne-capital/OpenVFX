@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "light.swinging-weight-glint",
+  "src": {
+    "effects/light/swinging-weight-glint.ts": "cb1e52c60a689836c0935aaa66624c74548670db931f85630dc2eb0cfba49ce1"
+  },
+  "kind": "glints",
+  "kind2": "cord",
+  "objects": [
+    "weight"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "trail"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:36:37.001Z",
+  "passes": 2,
+  "note": "Swinging cord, curved streak and periodic flare remain over soft light.",
+  "flags": [
+    "basic-shape:weight"
+  ],
   "search": {
     "en": {
       "e": [

@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "light.amber-embrace",
+  "src": {
+    "effects/light/amber-embrace.ts": "1ebbbb372b2c315115fe288d0b3914b1845483401c4da76dd2c9841a03e1cc04"
+  },
+  "kind": "trace",
+  "kind2": "glyph",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "heal",
+      "light",
+      "aura"
+    ],
+    "c": [
+      "buff"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:04.831Z",
+  "passes": 1,
+  "note": "Twin light curves wrap together beneath a heart and glittering flecks.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

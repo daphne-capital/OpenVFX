@@ -424,6 +424,17 @@ export default defineEffect({
         droplets: { off: true },
       },
     },
+    fadedWhitePatch: {
+      about: 'A faded white patch spreads across the weave of a blue cloth swatch.',
+      colors: ['#f7f7f5', '#d8d8d6', '#e8e8e6', '#ffffff'],
+      glow: 0,
+      params: { soakRadius: 0.98, soakSpeed: 1.45, weave: 0.74, wickThreads: 0, droplets: 0 },
+      parts: {
+        cloth: { colors: ['#435971', '#2b3f55', '#758ba1', '#c3ced7'] },
+        soakRim: { off: true },
+        amberBead: { off: true },
+      },
+    },
   },
   build(fx) {
     buildAmberClothSoak(fx, false);

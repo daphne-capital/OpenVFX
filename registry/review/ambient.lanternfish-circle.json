@@ -1,0 +1,15 @@
+{
+  "id": "ambient.lanternfish-circle",
+  "author": "astra-build-2842",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/lanternfish-circle.ts": "00c63fbaf8477e673d2cff193047618b4ab67957af2334a2c49f7a8ebbfdb07f",
+    "shapes/lanternfish-circle.ts": "f6f82062025701181cfa86cd7882140c2c8071dcab9f860c49998920c8df0297"
+  },
+  "sheet": "71f26e8e2335f59104896b41b8fa271568c8a5bd0c5613b67e6f555d467df9d1",
+  "at": "2026-12-18T00:51:17.548Z",
+  "history": []
+}

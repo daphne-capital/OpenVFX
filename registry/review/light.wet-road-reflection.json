@@ -1,15 +1,15 @@
 {
   "id": "light.wet-road-reflection",
-  "author": "build-d-124",
+  "author": "astra-build-2992",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/wet-road-reflection.ts": "95127be4e6ba15cdbb60a00651117e2af4cdf9933b50e47f2469c61c064be268",
+    "effects/light/wet-road-reflection.ts": "818361551bcf59ec4f9ec55d077eecc4fc98b5aca0ae1b03d02c8d0e11a2976d",
     "shapes/wet-road-reflection.ts": "14071c099664489e87a454b3f97460081e50534a69d58d6a5da053ef82ef83de"
   },
   "sheet": "92bda14c016d492f7f8440755bb101c9949c70a4597755342f6b953e8782a582",
-  "at": "2026-12-17T05:44:03.331Z",
+  "at": "2026-12-18T01:26:57.192Z",
   "history": []
 }

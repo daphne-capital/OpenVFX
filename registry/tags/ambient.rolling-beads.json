@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "ambient.rolling-beads",
+  "src": {
+    "effects/ambient/rolling-beads.ts": "ce9f8a55c77fd1c1f2d34827aa45aad112c7dbfd21e435c5d87ef900186e3d6f"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "pickup",
+      "reward"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:08.217Z",
+  "passes": 1,
+  "note": "Rolling beads cluster and settle with contact streaks and reflections.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

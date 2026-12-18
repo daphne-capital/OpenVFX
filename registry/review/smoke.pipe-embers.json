@@ -1,0 +1,14 @@
+{
+  "id": "smoke.pipe-embers",
+  "author": "astra-build-3096",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/smoke/pipe-embers.ts": "45f2e77b2946e76ec352d02faa65ba10fb9cc3dbba2b5e5ab43731ed5710b9a1"
+  },
+  "sheet": "1ab33c7498986dcf85219417b5b4cfff09f54d38eed774a8d720541318c51d84",
+  "at": "2026-12-18T02:16:54.700Z",
+  "history": []
+}

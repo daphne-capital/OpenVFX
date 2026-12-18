@@ -1,6 +1,32 @@
 {
   "v": 1,
   "id": "tech.aerial-pulse",
+  "src": {
+    "effects/tech/aerial-pulse.ts": "bacf9cc9d599c624b8d3c234b910ef5d1d58fb04bb9a116ba83d9ea44702bbfc"
+  },
+  "kind": "pathpulse",
+  "kind2": "rings",
+  "objects": [
+    "aerial",
+    "terminals"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech",
+      "energy"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:06.286Z",
+  "passes": 1,
+  "note": "A climbing bead trails light and emits paired wavefronts.",
+  "flags": [
+    "basic-shape:terminals"
+  ],
   "search": {
     "en": {
       "e": [

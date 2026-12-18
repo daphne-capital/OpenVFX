@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "pickup.hay-wagon",
+  "src": {
+    "effects/pickup/hay-wagon.ts": "4274a9a22ad08277e95aaad90d845015f87bbf18a81b6e1a0dd016a55cf55b0e"
+  },
+  "kind": "debris",
+  "kind2": "spray",
+  "objects": [
+    "wagon"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "pickup",
+      "vehicle"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:52.787Z",
+  "passes": 1,
+  "note": "Hay bundles arc into a stack and shed loose straw.",
+  "flags": [
+    "moving-matter:wagon"
+  ],
   "search": {
     "en": {
       "e": [

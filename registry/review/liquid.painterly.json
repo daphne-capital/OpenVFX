@@ -1,16 +1,16 @@
 {
   "id": "liquid.painterly",
-  "author": "astra-build-1021",
+  "author": "astra-build-3135",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/liquid/painterly.ts": "ebda8f7b361ab12c62535d25ccd3136bbdd58c3600ba083e5a64e0e79778614f",
+    "effects/liquid/painterly.ts": "47f35db3a5f241df311a1b47f040a0d03946747e4c0a61a46905ee47972df2ec",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/liquid-impasto.ts": "4cbb88d5234c269b8cd9cc48800371e221c7da7897681411e8a3ea33d6700e17"
   },
   "sheet": "bdf3554307888400a15ad3d972127bd9fd52edf322753b5130c8a4afcce63054",
-  "at": "2026-12-17T04:26:47.377Z",
+  "at": "2026-12-18T02:21:51.660Z",
   "history": []
 }

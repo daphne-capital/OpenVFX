@@ -49,6 +49,8 @@ export default defineEffect({
   id: 'light.molluscs',
   title: 'Nacre cutaway',
   category: 'light',
+  kind: 'sweep',
+  objects: [],
   use: 'A slice through the inside of a shell: staggered tablets like bricks, each seam held by a thin film, with light passing over each layer in turn. Play it as a panel or a window over a shell, armour or a gem, and stop it when the view closes.',
   find: {
     en: ['nacre', 'mother of pearl', 'shell', 'cutaway', 'bricks', 'brick wall', 'iridescent', 'pearl', 'armour layers', 'layered shell'],
@@ -88,6 +90,18 @@ export default defineEffect({
     still: {
       about: 'A held cross-section with no slide, one band of light and no glints, for a diagram.',
       params: { drift: 0, bands: 1, glints: 0, mortar: 0.16 }, parts: { glints: { off: true } },
+    },
+    stainedGlassTiles: {
+      about: 'A stained-glass pattern of gold and turquoise light drifts over fixed violet tiles.',
+      colors: ['#a22567', '#203583', '#12e9cc', '#ffbc46'], speed: 0.28,
+      params: { layers: 6, tablet: 0.52, mortar: 0.05, corners: 0.21, drift: 0, bands: 2, shine: 0.9, glints: 0 },
+      parts: { film: { size: 0.76 }, underglow: { off: true }, light: { size: 0.76 } },
+    },
+    driftingWall: {
+      about: 'A transparent layer of thin brick outlines drifts slowly down the wall.',
+      colors: ['#718794', '#456072', '#486980', '#668ca0'], speed: 0.32,
+      params: { layers: 8, tablet: 0.88, mortar: 0.065, corners: 0, drift: 1, bands: 1, shine: 0.3, glints: 0 },
+      parts: { tablets: { off: true }, underglow: { off: true }, light: { off: true }, glints: { off: true } },
     },
   },
   build(fx) {

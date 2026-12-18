@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "water.black-sand-breaker",
+  "src": {
+    "effects/water/black-sand-breaker.ts": "cbcfad53c3a3f51dfa5f18da51137ef376050e3cd20c9ea0123147d2ecf72eee"
+  },
+  "kind": "liquid",
+  "kind2": "spray",
+  "objects": [
+    "sand"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "nature"
+    ],
+    "c": [
+      "liquid",
+      "earth"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:48.064Z",
+  "passes": 1,
+  "note": "A curling breaker throws foam, spray and grit across the waterline.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.polish",
   "src": {
-    "effects/light/polish.ts": "1379c52763f4f1dbc324374f23d51ef6491bcb52948d2d273ef8cad7d22f38d8"
+    "effects/light/polish.ts": "60b9d74c21b8b4f821db0a02b1c9cbfc67eb509a99996451c1873db6a15e1683"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -142,6 +142,17 @@
         "c": [
           "golden flash",
           "violet paper"
+        ]
+      },
+      "paperSpotlight": {
+        "e": [
+          "spotlight on folded paper",
+          "spotlit paper folds",
+          "paper under a spotlight"
+        ],
+        "c": [
+          "illuminated paper rosette",
+          "warm light on paper"
         ]
       }
     },

@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "light.cracking-pillars",
+  "src": {
+    "effects/light/cracking-pillars.ts": "581e4f974c32beb96d0c10c56fa2a86f891dbb5d943a9b5d348e65252a26496a"
+  },
+  "kind": "branch",
+  "kind2": "lamprow",
+  "objects": [
+    "pillars"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "destruction",
+      "light",
+      "earth"
+    ],
+    "c": [
+      "shield",
+      "arcane"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:36:37.273Z",
+  "passes": 1,
+  "note": "Split: stone is layer zero; fading inlay lights, cracks and chips remain.",
+  "flags": []
+}

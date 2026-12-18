@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/libraries.ts": "207c4413af0c76f31bfa541fd00b5c8ede49da4e4e9090be8cbc100773174485",
+    "effects/light/libraries.ts": "2451e4e6c0d07653016cdd57da1e0aa220d0c5de01d3aa07ed767a1f3efe7e91",
     "shapes/light-libraries.ts": "5e3776d27fb1003fe4682890c1223640c2edea24635e4798d3142a9da93e3f13"
   },
-  "core": "dd695054",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 8,
@@ -37,12 +37,14 @@
       "brass",
       "cold",
       "candle",
+      "deskPulse",
       "grand"
     ],
     "variantReach": {
       "brass": 2.64,
       "cold": 2.64,
       "candle": 1.9,
+      "deskPulse": 2.535,
       "grand": 4.02
     },
     "closest": {

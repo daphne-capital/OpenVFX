@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/lightning/arc-rings.ts": "9e6115f68cc4dcbe5368bd51acdb98ff6900051bd1d99d66efa66014cc854aa1",
+    "effects/lightning/arc-rings.ts": "416b752c6513dfed3e83004759b34e0268839b859f05b2fd1cb7ff204dd9c3d4",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 35,
@@ -37,12 +37,14 @@
       "tesla",
       "emberPulse",
       "microZap",
+      "palePunch",
       "arcaneRipple"
     ],
     "variantReach": {
       "tesla": 2.443,
       "emberPulse": 2.273,
       "microZap": 0.941,
+      "palePunch": 2.491,
       "arcaneRipple": 2.557
     },
     "closest": {

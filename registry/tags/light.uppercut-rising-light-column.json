@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.uppercut-rising-light-column",
   "src": {
-    "effects/light/uppercut-rising-light-column.ts": "2252c5cb72966dcd8be25dd137b12ff3e674b1b9781b10927e3aae18342d3e3c"
+    "effects/light/uppercut-rising-light-column.ts": "d7db484e176163da7fe90e3f7cbe29d915879edd5e5849d99071e16fbb419cd3"
   },
   "kind": "rings",
   "kind2": null,
@@ -128,6 +128,17 @@
           "pure vertical beam",
           "wide solar rings",
           "bright rising shaft"
+        ]
+      },
+      "risingSparkColumn": {
+        "e": [
+          "tall column of rising sparks",
+          "rising spark column",
+          "vertical fountain of golden sparks"
+        ],
+        "c": [
+          "upward spray of embers",
+          "golden spark burst"
         ]
       }
     },

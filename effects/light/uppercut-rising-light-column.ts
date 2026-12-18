@@ -329,6 +329,8 @@ export default defineEffect({
   id: 'light.uppercut-rising-light-column',
   title: 'Uppercut Rising Light Column',
   category: 'light',
+  kind: 'rings',
+  objects: [],
   source: 'uppercut-rising-light-column/lacquer-gong-charge-ring',
   use: 'A fighting-game rising strike: inward-spiraling gong charge rings tighten to the fist point before unleashing a sweeping arc, a tall harmonic column of light and lifted arena debris.',
   find: {
@@ -431,6 +433,22 @@ export default defineEffect({
       speed: 0.8,
       params: { chargeRadius: 2.1, ringCount: 5, columnHeight: 4.5, columnWidth: 1.05 },
       parts: { arc: { off: true } },
+    },
+    risingSparkColumn: {
+      about: 'Gold sparks gather at a point and shoot upward in a tall, narrow column.',
+      colors: ['#ff6717', '#ffb830', '#ffdc61'],
+      speed: 0.85,
+      scale: 1.25,
+      density: 2,
+      params: { chargeRadius: 0.8, columnHeight: 4.8, columnWidth: 0.38, sparks: 56, debris: 36 },
+      parts: {
+        sparks: { size: 0.52 },
+        debris: { size: 0.5 },
+        gongRings: { off: true },
+        fistCore: { off: true },
+        column: { off: true },
+        arc: { off: true },
+      },
     },
   },
   build(fx) {

@@ -267,6 +267,8 @@ export default defineEffect({
   id: 'liquid.spill',
   title: 'Spill',
   category: 'liquid',
+  kind: 'liquid',
+  objects: [],
   use: 'A bottle or barrel tips over and liquid pours along +x, spreading across the floor into an uneven lobed puddle that settles and dries. Play it at the tipped mouth on the floor.',
   find: {
     en: ['spill', 'puddle', 'pour', 'liquid spill', 'oil slick', 'potion spill', 'ooze', 'leak', 'tipped barrel', 'floor pool'],
@@ -340,6 +342,14 @@ export default defineEffect({
       colors: ['#7dff32', '#268018', '#d8ff7a'],
       speed: 0.85,
       params: { lobes: 8, fingers: 0.74, spread: 1.75, hold: 1.05, pour: 1.45 },
+    },
+    dryingTide: {
+      about: 'A shallow blue-green tide puddle settles and dries with a pale salt rim around its uneven edge.',
+      colors: ['#579493', '#285965', '#fff5d9'],
+      glow: 0,
+      speed: 0.7,
+      params: { size: 1.68, spread: 0.68, hold: 1.02, lobes: 6, fingers: 0.4, pour: 0, sheen: 0, droplets: 0 },
+      parts: { light: { off: true } },
     },
     small: {
       about: 'A tipped small vial: compact spill that spreads quickly and dries soon after.',

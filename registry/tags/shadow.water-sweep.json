@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "shadow.water-sweep",
+  "src": {
+    "effects/shadow/water-sweep.ts": "241b8a151b9071982661014ea2e63bd31ddc2d0b422f56a5f1a4d34a6a76681f"
+  },
+  "kind": "shadow",
+  "kind2": "reflect",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "water"
+    ],
+    "c": [
+      "weather"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:04.181Z",
+  "passes": 1,
+  "note": "Cloud shade crosses animated wavelets and interrupts their reflected glitter.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

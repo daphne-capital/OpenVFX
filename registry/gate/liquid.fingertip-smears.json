@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/liquid/fingertip-smears.ts": "83f8cd02935457d3210bbf5794a71b95e75d1877df84ae21dfb1aa27d1529978",
+    "effects/liquid/fingertip-smears.ts": "424d90f8948e802244a5923c68393bd931e7214a3671ee3199ce7d42f9c43871",
     "shapes/liquid-fingertip-smears.ts": "190e4843b804e07a12d2ecb31cb2d754c7d14c81541b987abdfd3c956864323a"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 26,
@@ -39,12 +39,18 @@
       "cobaltInk",
       "spectralPress",
       "crimsonDrag",
+      "greyGrease",
+      "sweatSheen",
+      "hardWaterMarks",
       "compactSmudge"
     ],
     "variantReach": {
       "cobaltInk": 1.734,
       "spectralPress": 1.584,
       "crimsonDrag": 1.776,
+      "greyGrease": 1.857,
+      "sweatSheen": 1.64,
+      "hardWaterMarks": 1.233,
       "compactSmudge": 0.954
     },
     "closest": {

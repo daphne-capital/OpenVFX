@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "light.sweeping-stage-grid",
+  "src": {
+    "effects/light/sweeping-stage-grid.ts": "831a6e604ba052ec2d5d343799494f852b0335bbb9bd7e39482f50338f0790b2"
+  },
+  "kind": "lightcast",
+  "kind2": "sweep",
+  "objects": [
+    "stage",
+    "lamp"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "beam"
+    ],
+    "c": [
+      "celebration",
+      "tech"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:04.683Z",
+  "passes": 1,
+  "note": "Split: floor and fixture are props; shafts and projected grid remain.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

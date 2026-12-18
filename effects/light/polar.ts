@@ -165,6 +165,16 @@ export default defineEffect({
       },
       volume: 0.35,
     },
+    zipFlicker: {
+      about: 'Blue-white pinpricks flicker along a thin, straight zip seam between two dark edges.',
+      colors: ['#49bdff', '#101629', '#e5fcff'], speed: 3, volume: 0.15,
+      params: { length: 5.6, gap: 0.2, tilt: 0, jag: 0, drift: 0, glow: 0.75, pulse: 2, glints: 16, frost: 0, chips: 0 },
+      parts: {
+        lips: { size: 0.45, opacity: 0.45 },
+        light: { opacity: 0.8 },
+        glints: { size: 1.1, stretch: [0.65, 1.9] },
+      },
+    },
   },
   build(fx) {
     crevasse(fx, false);

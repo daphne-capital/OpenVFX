@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.molluscs",
   "src": {
-    "effects/light/molluscs.ts": "7320e36d0fcea392dfd8ed277864a14148dd392d3b3fe8deb53469d0df776355"
+    "effects/light/molluscs.ts": "f5de370bd270c9267255570c28ba9b5abb3cb851958412471461c92506034b17"
   },
   "kind": "sweep",
   "kind2": null,
@@ -115,6 +115,29 @@
           "held textbook view",
           "single steady light band",
           "frozen brick diagram"
+        ]
+      },
+      "stainedGlassTiles": {
+        "e": [
+          "stained glass light on tiles",
+          "stained glass projection",
+          "colored light on tiles"
+        ],
+        "c": [
+          "sunlight through stained glass",
+          "jeweled mosaic glow"
+        ]
+      },
+      "driftingWall": {
+        "e": [
+          "slow shifting thin wall layer",
+          "drifting brick outlines",
+          "transparent brick wall overlay",
+          "slowly scrolling masonry"
+        ],
+        "c": [
+          "brick pattern",
+          "moving wall texture"
         ]
       }
     },

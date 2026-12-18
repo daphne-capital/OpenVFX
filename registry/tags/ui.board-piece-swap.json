@@ -1,6 +1,38 @@
 {
   "v": 1,
   "id": "ui.board-piece-swap",
+  "src": {
+    "effects/ui/board-piece-swap.ts": "f68f121eeb23643899e1725698cf84e6bb4b8b69387c1b13b913b683524fdb2e"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [
+    "leftTile",
+    "rightTile",
+    "diamond",
+    "cross"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ui",
+      "trail"
+    ],
+    "c": [
+      "transition"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:51.338Z",
+  "passes": 1,
+  "note": "Opposing arcs trace the exchange and sparks mark each landing.",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": [
+    "moving-matter:diamond",
+    "moving-matter:cross"
+  ],
   "search": {
     "en": {
       "e": [

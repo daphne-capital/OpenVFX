@@ -1,15 +1,15 @@
 {
   "id": "muzzle.barrel-smoke",
-  "author": "fix-5",
+  "author": "astra-build-3166",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/muzzle/barrel-smoke.ts": "d916309153bee8a67e10251e6d5f379bc4714f7652d436aacd62b751ae02c638",
+    "effects/muzzle/barrel-smoke.ts": "de8c82d8f2ba1c9b4a93bc0c12483db0f1bfd140eacbc5be65a2bbc5105e2e67",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "8f917c35efa531945d191cb85e3255860d777288fb75c75eb32d0b96f06c30d1",
-  "at": "2026-12-16T14:20:19.966Z",
+  "at": "2026-12-18T02:35:39.408Z",
   "history": []
 }

@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "ambient.silver-feathers",
+  "src": {
+    "effects/ambient/silver-feathers.ts": "b40871d6d7a1e1adff7447d326ff4ad6b72d16cb96025b4fb2a202e99a9d00e8"
+  },
+  "kind": "glow",
+  "kind2": "glints",
+  "objects": [
+    "feathers"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "heal",
+      "aura",
+      "holy"
+    ],
+    "c": [
+      "buff"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:09.330Z",
+  "passes": 1,
+  "note": "Breathing luminous mist and scattered glints remain.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

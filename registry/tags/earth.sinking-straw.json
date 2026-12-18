@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "earth.sinking-straw",
+  "src": {
+    "effects/earth/sinking-straw.ts": "6f4f4264fcda39e16ed870ecb07b76b78b75693d790a0efd3e97b63f1a396a7b"
+  },
+  "kind": "vapour",
+  "kind2": "spray",
+  "objects": [
+    "straw"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth",
+      "nature"
+    ],
+    "c": [
+      "smoke"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:50.789Z",
+  "passes": 1,
+  "note": "A shifting furrow kicks up dust puffs and flying chaff.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "ui.blinking-line-clear",
+  "src": {
+    "effects/ui/blinking-line-clear.ts": "06400859018b6cb932ff16eb238a1cebc45b2f6ff2b8a8d234c67a9cea6aceac"
+  },
+  "kind": "wave",
+  "kind2": "spray",
+  "objects": [
+    "tiles"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "destruction"
+    ],
+    "c": [
+      "reward"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:46.839Z",
+  "passes": 1,
+  "note": "Split: tiles are blocks; blink, retreating brackets and chips remain.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

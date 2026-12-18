@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/muzzle/barrel-smoke.ts": "d916309153bee8a67e10251e6d5f379bc4714f7652d436aacd62b751ae02c638",
+    "effects/muzzle/barrel-smoke.ts": "de8c82d8f2ba1c9b4a93bc0c12483db0f1bfd140eacbc5be65a2bbc5105e2e67",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "a2781fb3",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 17,
@@ -39,14 +39,16 @@
       "overheated",
       "silenced",
       "plasma",
-      "windy"
+      "windy",
+      "turfWall"
     ],
     "variantReach": {
       "cordite": 1.765,
       "overheated": 1.998,
       "silenced": 1.553,
       "plasma": 1.782,
-      "windy": 1.679
+      "windy": 1.679,
+      "turfWall": 1.849
     },
     "closest": {
       "id": "summon.unicorn-horn-prism-light",

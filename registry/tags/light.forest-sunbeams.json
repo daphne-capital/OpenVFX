@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "light.forest-sunbeams",
+  "src": {
+    "effects/light/forest-sunbeams.ts": "27383dd5e29eedae6355eeb47656de26291bd343946f4b6fe9d71080e04be95f"
+  },
+  "kind": "lightcast",
+  "kind2": "motes",
+  "objects": [
+    "canopy"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "beam",
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:09.102Z",
+  "passes": 1,
+  "note": "Swaying shafts illuminate drifting pollen and fade into dappled pools.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

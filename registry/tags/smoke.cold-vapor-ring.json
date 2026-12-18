@@ -1,0 +1,109 @@
+{
+  "v": 1,
+  "id": "smoke.cold-vapor-ring",
+  "src": {
+    "effects/smoke/cold-vapor-ring.ts": "e8f4d25d0bbbef6b3b6a3b515841ccf894fb8ca8f7c155182ecf6fe4c66b987c"
+  },
+  "kind": "rings",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke",
+      "ice"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:46.923Z",
+  "passes": 1,
+  "note": "An expanding hollow bank of mist carries frozen flecks outward.",
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "expanding ring of ice fog",
+        "rolling frost vapor halo",
+        "cold smoke ring burst",
+        "hollow wave of freezing mist",
+        "ground hugging frost ring",
+        "outward rush of icy fog",
+        "spreading circle of cold mist"
+      ],
+      "c": [
+        "frost nova",
+        "icy smoke shockwave",
+        "expanding fog donut",
+        "circular freeze blast",
+        "mist rolling outwards",
+        "chilling ground pulse",
+        "cryogenic vapor burst",
+        "smoke ring dissipating",
+        "frost blast radius",
+        "ice mist ripple",
+        "turbulent vapor rim",
+        "radial fog wave"
+      ],
+      "l": [
+        "ice spell impact",
+        "winter magic",
+        "freezing area attack",
+        "cold trap triggered",
+        "ice mage cast",
+        "chill debuff"
+      ]
+    },
+    "zh": {
+      "e": [
+        "寒雾环向外扩散",
+        "冰雾冲击环",
+        "贴地扩散的冷气圈"
+      ],
+      "c": [
+        "冰霜新星",
+        "环形烟雾波",
+        "寒气爆发",
+        "冰冻冲击波"
+      ]
+    },
+    "variants": {
+      "dryIce": {
+        "e": [
+          "slow dry ice ring",
+          "dense fog spilling from vent"
+        ],
+        "c": [
+          "heavy rolling vapor",
+          "cold vent discharge",
+          "thick mist without particles"
+        ]
+      },
+      "snapFreeze": {
+        "e": [
+          "fast frost ring with crystals",
+          "thin flash freeze wave"
+        ],
+        "c": [
+          "explosive ice crystal spray",
+          "instant freezing pulse"
+        ]
+      },
+      "ghostMist": {
+        "e": [
+          "violet ghost fog ring",
+          "churning spectral mist halo"
+        ],
+        "c": [
+          "phantom arrival smoke",
+          "purple apparition ripple"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T02:00:54.762Z",
+    "src": "e8f4d25d0bbbef6b3b6a3b515841ccf894fb8ca8f7c155182ecf6fe4c66b987c"
+  }
+}

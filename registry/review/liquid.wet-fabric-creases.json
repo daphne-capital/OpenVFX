@@ -1,0 +1,15 @@
+{
+  "id": "liquid.wet-fabric-creases",
+  "author": "astra-build-3076",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/liquid/wet-fabric-creases.ts": "03db5c3fea22827b39cfee9af022e5bcfdef9d05d42740a21da3f4b8400e1075",
+    "shapes/wet-fabric-creases.ts": "0e2e1a6e361e943ee4427bf324119d52215efd20fd46a012d650b496954301fe"
+  },
+  "sheet": "7abbef5f99d8968a18caea8b7a97c4a56f7e72c23daf4ba35b54003f7471631c",
+  "at": "2026-12-18T02:14:44.895Z",
+  "history": []
+}

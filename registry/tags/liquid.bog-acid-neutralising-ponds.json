@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.bog-acid-neutralising-ponds",
   "src": {
-    "effects/liquid/bog-acid-neutralising-ponds.ts": "49466723d39639500d6ab1d3fb0524c0cf84467bdae8bb2c7fc04d0a416e8ffd"
+    "effects/liquid/bog-acid-neutralising-ponds.ts": "96aac7718bedfc0c314856602998d65260159333488297fad1042dbb389b2f77"
   },
   "kind": "liquid",
   "kind2": null,
@@ -115,6 +115,39 @@
         "c": [
           "gentle measured liquid dose",
           "splashless slow pour"
+        ]
+      },
+      "clearStream": {
+        "e": [
+          "ripples clear murky stream",
+          "ripples clear muddy water",
+          "silt settles under ripples"
+        ],
+        "c": [
+          "stream purification",
+          "water clearing"
+        ]
+      },
+      "foamCrown": {
+        "e": [
+          "pouring liquid foam crown",
+          "amber stream with froth",
+          "foamy ring around pour"
+        ],
+        "c": [
+          "liquid pouring into a pool",
+          "creamy white foam"
+        ]
+      },
+      "greenWaterClears": {
+        "e": [
+          "cloudy green water settles clear",
+          "murky green water clears",
+          "green pond sediment settling"
+        ],
+        "c": [
+          "pond water clearing",
+          "silt settling beneath ripples"
         ]
       }
     },

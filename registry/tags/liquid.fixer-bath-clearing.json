@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.fixer-bath-clearing",
   "src": {
-    "effects/liquid/fixer-bath-clearing.ts": "87eae5d084a01c61a9c1d20e75cb74e9a6841da9433d7c217e83316f6f7bbbef"
+    "effects/liquid/fixer-bath-clearing.ts": "4f67301760e082bdc063bc6a88fbbf6530537edab566c9682777d68a71a3e5fa"
   },
   "kind": "creep",
   "kind2": null,
@@ -79,12 +79,17 @@
       "safelightRuby": {
         "e": [
           "ruby safelight bath",
-          "red darkroom wash"
+          "red darkroom wash",
+          "red liquid turning glassy gloss",
+          "red liquid turning glossy",
+          "crimson film revealing glass"
         ],
         "c": [
           "crimson chemical tray",
           "slow dense clear",
-          "classic photo lab"
+          "classic photo lab",
+          "ruby liquid glass sheen",
+          "glossy red surface"
         ]
       },
       "rapidFix": {
@@ -129,6 +134,28 @@
           "minimal thin drain",
           "clean glass tray",
           "quiet clear sheet"
+        ]
+      },
+      "muddyWater": {
+        "e": [
+          "muddy water clearing slowly",
+          "murky water turning clear",
+          "silt settling in water"
+        ],
+        "c": [
+          "brown sediment sinking",
+          "cloudy water clearing"
+        ]
+      },
+      "brownToBlue": {
+        "e": [
+          "brown water clearing to blue",
+          "muddy water turning blue",
+          "silt revealing blue water"
+        ],
+        "c": [
+          "water purification",
+          "dirty pond cleanup"
         ]
       }
     },

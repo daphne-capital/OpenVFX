@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.spill",
   "src": {
-    "effects/liquid/spill.ts": "5274d252c1dbd67a8008018a22eaee423f88ead8417e4d64ef0bcf46cf4e0f63"
+    "effects/liquid/spill.ts": "0579654d82cbec281bd3a1ca3cb9153b903967478574901ce8303158aa367845"
   },
   "kind": "liquid",
   "kind2": null,
@@ -128,6 +128,17 @@
           "small short lived leak",
           "mini bottle floor spot",
           "little quick drying spill"
+        ]
+      },
+      "dryingTide": {
+        "e": [
+          "drying tide puddle pale rim",
+          "receding tide pool",
+          "salt rimmed puddle"
+        ],
+        "c": [
+          "shallow seawater drying away",
+          "pale edge around teal water"
         ]
       }
     },

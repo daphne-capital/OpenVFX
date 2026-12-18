@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "light.underwater-core",
+  "src": {
+    "effects/light/underwater-core.ts": "cc19ae754c1df921c27e638a33cb5fbae6ce61fa6a993de2e394f63e4c283a43"
+  },
+  "kind": "glow",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "water"
+    ],
+    "c": [
+      "energy"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:17:04.147Z",
+  "passes": 1,
+  "note": "A golden core pulses behind rippling water and rising flecks.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

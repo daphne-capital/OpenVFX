@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "ambient.wood-grain-lint",
+  "src": {
+    "effects/ambient/wood-grain-lint.ts": "0079b67091829dddc938e2c2a472d045d8a169a1dd2b66e8e0671dd1c5d16cca"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "grain",
+    "knot"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "trail"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:49.051Z",
+  "passes": 1,
+  "note": "Fine curling fibers and flecks catch along the sweep.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

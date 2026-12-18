@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.optics",
   "src": {
-    "effects/light/optics.ts": "8bf7dd48dc6521722bf4c02bd5871cbacbb4ea580be8d6177fda100de213a1a5"
+    "effects/light/optics.ts": "25b3ffcae97152eea73016f2b4a62d10d2a2021a4f0203cda5792e8289fbba04"
   },
   "kind": "shadow",
   "kind2": null,
@@ -152,6 +152,27 @@
         ],
         "c": [
           "lifting object shadow"
+        ]
+      },
+      "treeBase": {
+        "e": [
+          "soft shadow around tree base",
+          "shade under tree trunk",
+          "tree root contact shadow"
+        ],
+        "c": [
+          "soft oval ground shadow"
+        ]
+      },
+      "sensorShadow": {
+        "e": [
+          "deep shadow sharpening under sensor",
+          "sensor contact shadow",
+          "rectangular shadow sharpening"
+        ],
+        "c": [
+          "dark footprint beneath detector",
+          "soft shadow turns crisp"
         ]
       }
     },

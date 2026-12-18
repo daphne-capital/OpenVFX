@@ -25,6 +25,8 @@ export default defineEffect({
   id: 'liquid.ink',
   title: 'Ink drop bloom',
   category: 'liquid',
+  kind: 'rings',
+  objects: [],
   use: 'A single drop of ink or dye touches still water and spreads into a dark ring that thins and fades to a pale halo. Play it on the surface of a bowl, a pond or a puddle, or as a mark of magic, corruption or a signature.',
   find: {
     en: ['ink drop', 'ink bloom', 'ink in water', 'dye drop', 'ripple', 'water ring', 'sumi', 'calligraphy', 'stain', 'blot', 'drop in water'],
@@ -65,6 +67,23 @@ export default defineEffect({
     pure: {
       about: 'Only the ring and its halo on a clear surface: no water, threads or splash, for a clean mark over any picture.',
       params: { water: 0, threads: 0, splash: 0, halo: 1 }, parts: { water: { off: true } },
+    },
+    greySmear: {
+      about: 'Grey ink spreads in a broad curved smear that narrows as it fades.',
+      colors: ['#686868', '#969696', '#505050', '#bdbdbd'], glow: 0, scale: 1.5,
+      params: { dropSize: 1.8, spread: 3.6, bloomSpeed: 0.6, threads: 1, splash: 0, water: 0, halo: 0 },
+      parts: { drop: { off: true }, ring: { off: true }, threads: { size: 4 } },
+    },
+    leatherDye: {
+      about: 'Dark brown dye spreads across leather, leaving a soft stain with a ragged edge.',
+      colors: ['#56301f', '#452416', '#351a10', '#a56b46'], glow: 0,
+      params: { dropSize: 1.7, spread: 1.8, bloomSpeed: 0.82, rings: 1, wobble: 0.46, feather: 0.78, threads: 0, splash: 0, water: 1, halo: 0 },
+      parts: { water: { size: 0.8 }, ring: { size: 0.87 } },
+    },
+    waterRings: {
+      about: 'A raindrop sends four circular ripples spreading across still water.',
+      colors: ['#91e7fa', '#299bc7', '#1978ac', '#efffff'], glow: 0,
+      params: { dropSize: 0.5, spread: 3.2, bloomSpeed: 0.69, rings: 4, wobble: 0.07, feather: 0, threads: 0, splash: 4, water: 0, halo: 0 },
     },
   },
   build(fx) {

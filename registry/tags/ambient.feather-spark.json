@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "ambient.feather-spark",
+  "src": {
+    "effects/ambient/feather-spark.ts": "63e629e15fac23196b6003bb45a51b0f79fc1bc7571dfbe15db1b614a662e74b"
+  },
+  "kind": "glints",
+  "kind2": "glow",
+  "objects": [
+    "feather"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "pickup"
+    ],
+    "c": [
+      "arcane",
+      "nature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:50.015Z",
+  "passes": 1,
+  "note": "A tiny rotating spark pulses inside its soft halo.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

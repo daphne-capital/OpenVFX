@@ -174,6 +174,8 @@ export default defineEffect({
   id: 'light.solar-powered-wing-glide',
   title: 'Solar Powered Wing Glide',
   category: 'light',
+  kind: 'wave',
+  objects: ['wingFrame'],
   use: 'A slender solar-powered wing glides steadily through the light: thin photovoltaic cells take turns catching the sun in a soft root-to-tip wave, separated by crisp fine gaps.',
   find: {
     en: [
@@ -267,6 +269,16 @@ export default defineEffect({
       scale: 0.74,
       params: { wingspan: 1.15, dihedral: 0.05, cellCount: 4, sunSparks: 4 },
       volume: 0.6,
+    },
+    paleTipTrail: {
+      about: 'Pale blue-white light trails from each tip of a dim swept wing.',
+      colors: ['#587595', '#85afce', '#c9edff', '#f8fdff'],
+      params: { wakeLength: 1.8, rippleSpeed: 1, dihedral: 0.16, sunSparks: 0 },
+      parts: {
+        wingFrame: { colors: ['#587595', '#263959', '#7894af', '#7994ad'] },
+        solarCells: { off: true },
+        sunWave: { off: true },
+      },
     },
     cleanSkin: {
       about: 'Pure photovoltaic wing skin with crisp cell seams and sweeping sun waves alone, without tip wakes or thermal sparks.',

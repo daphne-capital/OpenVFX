@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.staff-spin-motion-trails",
   "src": {
-    "effects/light/staff-spin-motion-trails.ts": "2bcdacec07f9e3b498fedbbc6f831120810c001f03781793c2d849d463ee7ec5"
+    "effects/light/staff-spin-motion-trails.ts": "3d3596319f99a271ec789c420724d5db48d4c2617d4204f49da38c092fcc140c"
   },
   "kind": "sweep",
   "kind2": "trail",
@@ -154,6 +154,29 @@
           "warm herder staff glow",
           "slow pulsing pole aura",
           "peaceful floating staff motes"
+        ]
+      },
+      "woodGrainPulse": {
+        "e": [
+          "light pulsing along wood grain",
+          "golden pulse through oak",
+          "glowing wood grain",
+          "light sweeping across timber"
+        ],
+        "c": [
+          "varnish shimmer",
+          "warm wood reflection"
+        ]
+      },
+      "metalSheen": {
+        "e": [
+          "soft sheen sliding on metal",
+          "brushed steel highlight",
+          "moving silver reflection"
+        ],
+        "c": [
+          "polished metal",
+          "steel bar"
         ]
       }
     },

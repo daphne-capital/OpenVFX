@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.japanese-crafts",
   "src": {
-    "effects/light/japanese-crafts.ts": "42e67799036a487528f9513b2769c168b41d72ae17cbaa721daaab26523e3fa4"
+    "effects/light/japanese-crafts.ts": "de7bfe5a5bcc529d9b14a1962aebe5c4d5bf8fcea8029105e3ea192e623be059"
   },
   "kind": "trace",
   "kind2": "glints",
@@ -19,13 +19,11 @@
       "arcane"
     ]
   },
-  "by": "text:gemini-3-flash",
+  "by": "migrate:text:gpt-6.3-astra",
   "at": "2026-12-16T21:36:52.052Z",
   "passes": 2,
   "note": "lacquer seam, gold ribbon, powder and sparkles remain",
-  "flags": [
-    "basic-shape:bowl"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -137,6 +135,28 @@
           "no glint repair",
           "still ceramic mend",
           "plain gilded crack"
+        ]
+      },
+      "seamSeal": {
+        "e": [
+          "thin light line closes seam",
+          "glowing seam seal",
+          "line of light mends split"
+        ],
+        "c": [
+          "repair beam"
+        ]
+      },
+      "glazeCracks": {
+        "e": [
+          "fine ceramic glaze cracks",
+          "hairline cracks in porcelain",
+          "cracked celadon glaze",
+          "branching pottery cracks"
+        ],
+        "c": [
+          "glaze crazing",
+          "crackle glaze"
         ]
       }
     },

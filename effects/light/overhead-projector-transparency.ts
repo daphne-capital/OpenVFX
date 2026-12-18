@@ -213,6 +213,8 @@ export default defineEffect({
   id: 'light.overhead-projector-transparency',
   title: 'Overhead Projector Transparency',
   category: 'light',
+  kind: 'glow',
+  objects: ['lampHousing', 'fresnelDome'],
   source: 'overhead-projector-transparency/projector-lamp-cold-start',
   use: 'An overhead projector lamp housing clicks on, warming a filament glow through its side cooling vents until its Fresnel glass dome steadies into a bright luminous disc.',
   find: {
@@ -258,6 +260,13 @@ export default defineEffect({
       about: 'A small tabletop transparency unit with a snug glass dome, coarse Fresnel grooves and no chalk dust.',
       colors: ['#10b981', '#1e3a5f', '#eab308'],
       params: { stageSize: 1.15, domeRadius: 0.6, fresnelRings: 4, dustMotes: 0 },
+    },
+    warmBoxLeak: {
+      about: 'Warm amber light leaks through the side slits of a dark metal box.',
+      colors: ['#ffb433', '#352829', '#ff8d19'],
+      speed: 0.8,
+      params: { warmUpTime: 0.56, flickerRate: 0, lampGlow: 1.5, stageSize: 1.4, domeRadius: 0.48, ventCount: 3, dustMotes: 0 },
+      parts: { fresnelDome: { off: true }, beamCorona: { off: true }, ventSpill: { size: 1.08 } },
     },
   },
   build(fx) {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.shop-shutter-sunrise-rise",
   "src": {
-    "effects/light/shop-shutter-sunrise-rise.ts": "80e86e71be214b452fd6ec6cce917227b65f6bdb3a49172866eaa887fbf300bb"
+    "effects/light/shop-shutter-sunrise-rise.ts": "10369abbb6b8387fb9969b711a997be0437e07144fb972da6a6e9ec8c39ad7c1"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -117,6 +117,17 @@
           "freshly swept storefront",
           "neat fast shutter lift",
           "clear bright doorway light"
+        ]
+      },
+      "darkShutter": {
+        "e": [
+          "dark shutter rising across screen",
+          "black shutter lifting",
+          "slatted shutter screen reveal"
+        ],
+        "c": [
+          "roll up door transition",
+          "reveal scene from below"
         ]
       }
     },

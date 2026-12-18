@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.siphonophore-chain-glow",
   "src": {
-    "effects/light/siphonophore-chain-glow.ts": "87a72feeff3aa928d04bfb7ed032ce4211df651462d43b5ac626682bfec1d234"
+    "effects/light/siphonophore-chain-glow.ts": "a4ff360369f0835afba64d92d8ae24c623ec5e282f35443d558bbece4e3e70e0"
   },
   "kind": "pathpulse",
   "kind2": "lamprow",
@@ -149,6 +149,61 @@
         ],
         "c": [
           "amber lights turning on"
+        ]
+      },
+      "submergedLantern": {
+        "e": [
+          "dimming underwater lantern light",
+          "fading submerged lantern",
+          "sea green lantern glow"
+        ],
+        "c": [
+          "underwater light fading out",
+          "deep sea lantern"
+        ]
+      },
+      "pearlGlints": {
+        "e": [
+          "swaying beads catching pale glints",
+          "shimmering string of pearls",
+          "silver beads swaying"
+        ],
+        "c": [
+          "pale glints",
+          "hanging bead strand"
+        ]
+      },
+      "milkyCaveJelly": {
+        "e": [
+          "milky underwater cave creature glow",
+          "glowing cave jellyfish",
+          "pearly jellyfish pulse"
+        ],
+        "c": [
+          "underwater bioluminescence",
+          "pale swaying tentacle"
+        ]
+      },
+      "sparklingFiber": {
+        "e": [
+          "sparkling fiber cable growing downward",
+          "fiber optic cable extending down",
+          "twisting blue light strands"
+        ],
+        "c": [
+          "glowing data wire",
+          "electric thread unspooling"
+        ]
+      },
+      "risingSeaBeads": {
+        "e": [
+          "glowing beads rising underwater",
+          "rising turquoise beads",
+          "glowing plankton drifting upward"
+        ],
+        "c": [
+          "bioluminescent bubbles",
+          "underwater light particles"
         ]
       }
     },

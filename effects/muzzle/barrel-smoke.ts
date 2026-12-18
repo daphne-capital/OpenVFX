@@ -248,6 +248,14 @@ export default defineEffect({
       params: { drift: 1.0, curl: 1.5, amount: 22, height: 2.1 },
       parts: { heat: { opacity: 0.6 } },
     },
+    turfWall: {
+      about: 'Peat-grey smoke curls slowly up the face of a turf wall and breaks into pale wisps.',
+      colors: ['#887d65', '#c5c5b5', '#aaa88c'],
+      speed: 0.65,
+      glow: 0,
+      params: { amount: 28, curl: 1.2, drift: 0.08, height: 2.8, thickness: 0.3, heat: 0, embers: 0, puff: 0.85 },
+      parts: { ribbon: { opacity: 0.68 }, strand: { opacity: 0.58 }, wisps: { size: 1.45, opacity: 0.7 } },
+    },
   },
   build(fx) {
     make(fx, false);

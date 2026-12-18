@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.pets",
   "src": {
-    "effects/light/pets.ts": "ca3f191ca581813f560973cea897a3702524c51e8d50d0aab7228febf958fe47"
+    "effects/light/pets.ts": "093fab4789931ad903d9699f9efcc8a0dc0aeffaf797ac12bbd3d779416d3701"
   },
   "kind": "spray",
   "kind2": null,
@@ -143,6 +143,39 @@
           "bird bath droplet flutter",
           "little bird water spray",
           "sunlit birdbath water drops"
+        ]
+      },
+      "backlitSpray": {
+        "e": [
+          "fast droplets blurring light",
+          "backlit water spray",
+          "light diffused by mist"
+        ],
+        "c": [
+          "sunlight through flying droplets",
+          "water spray catching light"
+        ]
+      },
+      "coatFoam": {
+        "e": [
+          "water splash foam on coat",
+          "suds on wet fur",
+          "foamy pet bath splash"
+        ],
+        "c": [
+          "dog shampoo lather",
+          "rinsing soapy fur"
+        ]
+      },
+      "birdSleet": {
+        "e": [
+          "bird shaking sleet in light",
+          "bird shaking off sleet",
+          "ice shaken from feathers"
+        ],
+        "c": [
+          "backlit sleet spray",
+          "icy feather shiver"
         ]
       }
     },

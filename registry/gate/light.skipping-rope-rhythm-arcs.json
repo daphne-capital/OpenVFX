@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/skipping-rope-rhythm-arcs.ts": "c6cac123399d2c4542e5b411725cd9d45d672060577f73572eb467e1f18c6cf1",
+    "effects/light/skipping-rope-rhythm-arcs.ts": "d471a17d2d586fdb8969517211e51343092b2c7d51886622f72c8e253aba77eb",
     "shapes/light-skipping-rope-rhythm-arcs.ts": "2a89733b037928d4e5c1f820fee8d3ca1b1a3f7c01d188fc7b9038b4f3cd986c"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 7,
@@ -39,6 +39,7 @@
       "doubleUnder",
       "slowWarmup",
       "neonStudio",
+      "ribbonSway",
       "faintScrubLoop"
     ],
     "variantReach": {
@@ -46,6 +47,7 @@
       "doubleUnder": 2.105,
       "slowWarmup": 2.022,
       "neonStudio": 1.81,
+      "ribbonSway": 1.844,
       "faintScrubLoop": 1.36
     },
     "closest": {

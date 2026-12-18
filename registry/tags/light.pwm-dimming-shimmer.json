@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.pwm-dimming-shimmer",
   "src": {
-    "effects/light/pwm-dimming-shimmer.ts": "4b1acb9b13ba42003c437c62e58f6c880a780e66ea3671b1cde0255f05d2eaca"
+    "effects/light/pwm-dimming-shimmer.ts": "de55153bd0c8ef5025e6c6b948755401367e90cf8c843bdf8fc8aae9633406e1"
   },
   "kind": "glow",
   "kind2": null,
@@ -138,13 +138,16 @@
         "e": [
           "gas bands pulsing warm light",
           "pulsing warm gas bands",
-          "warm glowing gas belts"
+          "warm glowing gas belts",
+          "pulsing horizontal light bands",
+          "pulsing horizontal glow stripes"
         ],
         "c": [
           "rolling amber storm bands",
           "horizontal warm light bands",
           "breathing ochre gas clouds",
-          "soft glowing planetary belts"
+          "soft glowing planetary belts",
+          "parallel bands of light"
         ]
       },
       "slowDimmingWave": {
@@ -190,13 +193,18 @@
         "e": [
           "dimming warm glow into dark",
           "warm glow fading to dark",
-          "dimming warm amber glow"
+          "dimming warm amber glow",
+          "warm rhythmic room light",
+          "pulsing amber room glow",
+          "slow breathing ambient light"
         ],
         "c": [
           "soft warm glow dimming",
           "fading amber lantern glow",
           "slowly dimming golden light",
-          "lamp free warm dimming glow"
+          "lamp free warm dimming glow",
+          "cozy interior lighting",
+          "soft dimmer pulse"
         ]
       },
       "emberSheddingLamp": {
@@ -210,6 +218,17 @@
           "dimming filament bulb sparks",
           "warm lamp shedding orange embers",
           "last lantern going out"
+        ]
+      },
+      "forgeBreath": {
+        "e": [
+          "warm forge light breathing",
+          "pulsing furnace glow",
+          "breathing orange forge glow"
+        ],
+        "c": [
+          "rising sparks over hot coals",
+          "blacksmith hearth light"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.taxiway-light-chase",
   "src": {
-    "effects/light/taxiway-light-chase.ts": "c560e7e81ed50e752cebed3831a41dce528f86b0a954153fb1b53964d4d50e64"
+    "effects/light/taxiway-light-chase.ts": "7e7338a06aad9b8dd5fbb31eb294704fd2bfa11ae95e8e0d8af798c76f947973"
   },
   "kind": "lamprow",
   "kind2": "glow",
@@ -133,6 +133,17 @@
         ],
         "c": [
           "hallway light sequence"
+        ]
+      },
+      "overheadCables": {
+        "e": [
+          "bright overhead cables converging",
+          "glowing overhead wires",
+          "converging overhead power lines"
+        ],
+        "c": [
+          "twin wires receding into distance",
+          "blue cable marker lights"
         ]
       }
     },

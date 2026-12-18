@@ -290,6 +290,8 @@ export default defineEffect({
   id: 'light.shop-shutter-sunrise-rise',
   title: 'Shop Shutter Sunrise Rise',
   category: 'light',
+  kind: 'lightcast',
+  objects: ['shutters', 'hoistRope'],
   use: 'Wooden shopfront shutters climb on a hand-cranked hoist rope with a dry slat rattle, spreading a bar of morning sunlight across the stone step as slat shadows retreat. Play it centred on the shop threshold.',
   find: {
     en: ['shop shutter', 'sunrise', 'wooden slats', 'rope hoist', 'morning light', 'sunbeam wedge', 'market stall', 'shutter rise', 'dawn opening'],
@@ -335,6 +337,17 @@ export default defineEffect({
       colors: ['#fff0a6', '#4a5c78', '#8ae8ff'],
       params: { hoistSpeed: 1.45, sunMotes: 28, beamReach: 2.7 },
       parts: { rattleDust: { off: true } },
+    },
+    darkShutter: {
+      about: 'A wide charcoal shutter lifts to reveal the scene beneath its slats.',
+      colors: ['#202632', '#2b333f', '#566477'],
+      glow: 0,
+      scale: 2.2,
+      params: { shutterCount: 1, frameWidth: 3.25, shutterHeight: 2.75, hoistSpeed: 1.12, rattleDust: 0, sunMotes: 0 },
+      parts: {
+        shutters: { size: 1.65, offset: [0, -1.35], speed: 0.72 },
+        sunBar: { off: true }, stepLight: { off: true }, hoistRope: { off: true },
+      },
     },
   },
   build(fx) {

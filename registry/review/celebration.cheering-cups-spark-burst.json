@@ -1,0 +1,16 @@
+{
+  "id": "celebration.cheering-cups-spark-burst",
+  "author": "astra-build-2827",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/celebration/cheering-cups-spark-burst.ts": "3f911412abf89d0b0e4e96e62f49a02f9c396ccbdb323ac85a0b3034d2f22b28",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/toast-cup.ts": "d4917145c7967751867093f9ed3120030caace092c25c900dbebc4a609b232cc"
+  },
+  "sheet": "7eabc73340869b4bed56241cc4e3da1e9ce44f8a71335825abd95ca1f39c21f9",
+  "at": "2026-12-18T00:42:26.655Z",
+  "history": []
+}

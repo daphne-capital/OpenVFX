@@ -2,7 +2,7 @@
   "v": 1,
   "id": "lightning.arc",
   "src": {
-    "effects/lightning/arc.ts": "f2d2acf52553bf531c14517e4293a3c77208ca0a8df4d0a19935f2bc095bbe5e"
+    "effects/lightning/arc.ts": "42445f5e644cdc527f55e8905a7417b98fb6b21dfed2349b4040d1d986587bb4"
   },
   "kind": "branch",
   "kind2": null,
@@ -129,6 +129,17 @@
         "c": [
           "subtle lab wire glow",
           "low power electric link"
+        ]
+      },
+      "plasmaWeave": {
+        "e": [
+          "weaving plasma arcs flaring",
+          "intertwined plasma arcs",
+          "crossing electric filaments"
+        ],
+        "c": [
+          "sparking plasma tether",
+          "blue and pink lightning"
         ]
       }
     },

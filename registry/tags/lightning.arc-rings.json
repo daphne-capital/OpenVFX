@@ -2,7 +2,7 @@
   "v": 1,
   "id": "lightning.arc-rings",
   "src": {
-    "effects/lightning/arc-rings.ts": "9e6115f68cc4dcbe5368bd51acdb98ff6900051bd1d99d66efa66014cc854aa1"
+    "effects/lightning/arc-rings.ts": "416b752c6513dfed3e83004759b34e0268839b859f05b2fd1cb7ff204dd9c3d4"
   },
   "kind": "rings",
   "kind2": "branch",
@@ -119,6 +119,17 @@
           "delicate purple spell rings",
           "floating mana spark ripple",
           "enchanted energy pulse"
+        ]
+      },
+      "palePunch": {
+        "e": [
+          "punched ring of pale sparks",
+          "ivory spark impact ring",
+          "pale sparks bursting outward"
+        ],
+        "c": [
+          "punch impact",
+          "silver spark halo"
         ]
       }
     },
