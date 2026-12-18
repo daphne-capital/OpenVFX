@@ -1,4 +1,4 @@
-import { bump, defineEffect, ease, fade, fall, keys, ramp, TAU } from '../../core/index.ts';
+import { bump, defineEffect, ease, fade, fall, keys, materialPaint, materialShape, ramp, TAU } from '../../core/index.ts';
 import type { Fx } from '../../core/index.ts';
 import { glow, ring } from '../../shapes/basic.ts';
 import { bolt } from '../../shapes/bolt.ts';
@@ -76,7 +76,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       name: 'crackle',
       space: 'ground',
       size: R * 1.12,
-      color: 'primary',
+      color: 'accent',
       color2: 'core',
       color3: 'secondary',
       glow: soft ? 0.78 : 0.15,
@@ -100,7 +100,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       aspect: [2.2, 3.6],
       sizeOver: bump(0.3),
       alphaOver: fade(0.15, 0.45),
-      color: ['core', 'primary'],
+      color: materialPaint('lightning'),
       glow: 0.9,
       close: closeFast,
     });
@@ -128,7 +128,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
           (u) => (localU(u, teleStart, teleDur) < 0 ? 0 : scorchR * 0.95),
           (u) => (localU(u, teleStart, teleDur) < 0 ? 0 : scorchR * 0.95 * 0.48),
         ],
-        color: 'primary',
+        color: 'accent',
         color2: 'secondary',
         glow: 0.2,
         p: {
@@ -157,7 +157,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
             return lu < 0 ? 0 : scorchR * 0.48 * ramp(0.45, 1.1, ease.outCubic)(lu);
           },
         ],
-        color: 'primary',
+        color: 'accent',
         color2: 'core',
         glow: 0.95,
         alpha: (u) => {
@@ -177,7 +177,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         (u) => (localU(u, scorchStart, scorchDur) < 0 ? 0 : scorchR),
         (u) => (localU(u, scorchStart, scorchDur) < 0 ? 0 : scorchR * 0.48),
       ],
-      color: 'primary',
+      color: 'accent',
       color2: 'core',
       color3: 'secondary',
       glow: soft ? 0.5 : 0.1,
@@ -211,7 +211,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
           (u) => (localU(u, scorchStart, 0.28) < 0 ? 0 : scorchR * 1.2),
           (u) => (localU(u, scorchStart, 0.28) < 0 ? 0 : scorchR * 1.2 * 0.48),
         ],
-        color: 'primary',
+        color: 'accent',
         color2: 'core',
         glow: 0.82,
         alpha: (u) => {
@@ -241,9 +241,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         (u) => (localU(u, boltStart, boltDur) < 0 ? 0 : hw),
         (u) => (localU(u, boltStart, boltDur) < 0 ? 0 : hh),
       ],
-      color: 'core',
-      color2: 'primary',
-      color3: 'secondary',
+      ...materialShape('lightning'),
       glow: 0.88,
       alpha: (u) => {
         const lu = localU(u, boltStart, boltDur);
@@ -273,7 +271,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
           if (lu < 0) return 0;
           return calm ? 1 : Math.min(1, (lu / 0.11) ** 1.15);
         },
-        halo: 0.65,
+        halo: 0.46,
         glow: (u) => {
           const lu = localU(u, boltStart, boltDur);
           if (lu < 0) return 0;
@@ -318,7 +316,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         aspect: [2.6, 4.4],
         sizeOver: fall(0.28),
         alphaOver: fade(0.04, 0.35),
-        color: ['core', 'primary', 'secondary'],
+        color: materialPaint('lightning'),
         glow: 1,
         close: closeFast,
       });
