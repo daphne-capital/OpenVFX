@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/optics.ts": "bf4e8ea360d5daea20a0f274a5d2b880722d652b11fe3401971123a0f51ddcb9",
+    "effects/light/optics.ts": "25b3ffcae97152eea73016f2b4a62d10d2a2021a4f0203cda5792e8289fbba04",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/light-optics.ts": "161eb5f0b0c8b830c90b4381df3ec8264e4b6d2b7a1aa0c76ed48e931ba51d22",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
@@ -40,6 +40,7 @@
       "slow",
       "longShadow",
       "treeBase",
+      "sensorShadow",
       "shelfFade"
     ],
     "variantReach": {
@@ -50,6 +51,7 @@
       "slow": 3.253,
       "longShadow": 2.632,
       "treeBase": 2.492,
+      "sensorShadow": 2.018,
       "shelfFade": 2.912
     },
     "closest": {

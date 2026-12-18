@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.pets",
   "src": {
-    "effects/light/pets.ts": "ca3f191ca581813f560973cea897a3702524c51e8d50d0aab7228febf958fe47"
+    "effects/light/pets.ts": "3a8559c350af6ec584db46e4ea43a6f6a756dd0ee283c7f73667abb7d828ba33"
   },
   "kind": "spray",
   "kind2": null,
@@ -143,6 +143,17 @@
           "bird bath droplet flutter",
           "little bird water spray",
           "sunlit birdbath water drops"
+        ]
+      },
+      "backlitSpray": {
+        "e": [
+          "fast droplets blurring light",
+          "backlit water spray",
+          "light diffused by mist"
+        ],
+        "c": [
+          "sunlight through flying droplets",
+          "water spray catching light"
         ]
       }
     },

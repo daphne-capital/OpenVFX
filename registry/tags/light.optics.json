@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.optics",
   "src": {
-    "effects/light/optics.ts": "bf4e8ea360d5daea20a0f274a5d2b880722d652b11fe3401971123a0f51ddcb9"
+    "effects/light/optics.ts": "25b3ffcae97152eea73016f2b4a62d10d2a2021a4f0203cda5792e8289fbba04"
   },
   "kind": "shadow",
   "kind2": null,
@@ -162,6 +162,17 @@
         ],
         "c": [
           "soft oval ground shadow"
+        ]
+      },
+      "sensorShadow": {
+        "e": [
+          "deep shadow sharpening under sensor",
+          "sensor contact shadow",
+          "rectangular shadow sharpening"
+        ],
+        "c": [
+          "dark footprint beneath detector",
+          "soft shadow turns crisp"
         ]
       }
     },

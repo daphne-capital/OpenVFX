@@ -1,17 +1,17 @@
 {
   "id": "light.pit-lane-limiter-light",
-  "author": "neon",
+  "author": "astra-build-2845",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/pit-lane-limiter-light.ts": "e32347b7ab5515c6cdcc2a074284804e1756559ed2f508b9b23b59067b28e948",
+    "effects/light/pit-lane-limiter-light.ts": "6bdb601199bee89353b3297aecb6a6ba34e2abfde73d21e53819af0c01792556",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/light-pit-lane-limiter-light.ts": "bc3db08890a2c0e72d977d98fb0d033ab07fce331fa1a891860f9dfccb3ae496",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "ce293ae9b5d617bea967e18c60cd098e519153a9e0a0f3565d013a3eb958efbc",
-  "at": "2026-12-15T07:12:25.395Z",
+  "at": "2026-12-18T00:44:45.841Z",
   "history": []
 }

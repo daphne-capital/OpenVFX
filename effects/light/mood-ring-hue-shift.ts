@@ -257,6 +257,13 @@ export default defineEffect({
       parts: { stone: { off: true } },
       params: { bandWidth: 0.36, sweepSpeed: 0.78, sheenStrength: 0.9, glintCount: 0, moteCount: 0 },
     },
+    gemPulse: {
+      about: 'A bright turquoise band pulses between violet and ruby inside a glossy oval gem.',
+      colors: ['#38ffe4', '#250075', '#b00048'],
+      parts: { band: { off: true }, light: { off: true } },
+      glow: 0.55,
+      params: { ringRadius: 1.9, stoneSize: 1.55, sweepSpeed: 2, sheenStrength: 0.52, glintCount: 0, moteCount: 0 },
+    },
     petiteCharm: {
       about: 'A delicate compact mood ring charm with a slender band and gentle sparkle.',
       params: { ringRadius: 0.95, bandWidth: 0.18, glintCount: 8 },

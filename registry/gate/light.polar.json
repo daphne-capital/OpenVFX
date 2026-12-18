@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/polar.ts": "8335ece3f875574392017fdf38c75354db005a49a2a1a81b12dcee3788525922"
+    "effects/light/polar.ts": "8cee80f9fdbee5f2b553a7cb5e48240a6842a510777842b5a5e1c5db5dbb40b6"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [
     "has-event"
   ],
@@ -40,7 +40,8 @@
       "thin",
       "magma",
       "faceSplit",
-      "seamReflection"
+      "seamReflection",
+      "zipFlicker"
     ],
     "variantReach": {
       "glacier": 3.209,
@@ -48,7 +49,8 @@
       "thin": 1.612,
       "magma": 2.861,
       "faceSplit": 2.1,
-      "seamReflection": 2.378
+      "seamReflection": 2.378,
+      "zipFlicker": 2.8
     },
     "closest": {
       "id": "vehicle.climate",

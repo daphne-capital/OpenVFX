@@ -67,6 +67,12 @@ export default defineEffect({
       params: { beams: 5, fan: 1.35, reach: 4.4, width: 0.14, fold: 0, haze: 0, glints: 0, hold: 1.3 },
       parts: { rig: { size: 0.6 }, haze: { off: true }, light: { off: true } },
     },
+    northernLights: {
+      about: 'Green, teal and violet rays streak outward and curl into a fan of northern lights.',
+      colors: ['#33ef8c', '#6943b8', '#0cae89', '#127667'], speed: 0.72, glow: 0.68,
+      params: { beams: 16, fan: 0.82, reach: 5, width: 0.22, fold: 0.32, haze: 0, glints: 0, hold: 1.4 },
+      parts: { beams: { size: 1.8 }, rig: { off: true }, light: { off: true } },
+    },
     cathedral: {
       about: 'A slow warm shaft of light fanning out wide and folding deeply, with a thick haze.',
       colors: ['#ffd27a', '#ff9d3d', '#fff2d0'], speed: 0.8, params: { beams: 9, fan: 1.7, fold: 0.9, width: 0.18, haze: 40, hold: 1.4 },

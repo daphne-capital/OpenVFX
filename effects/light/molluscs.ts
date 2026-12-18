@@ -97,6 +97,12 @@ export default defineEffect({
       params: { layers: 6, tablet: 0.52, mortar: 0.05, corners: 0.21, drift: 0, bands: 2, shine: 0.9, glints: 0 },
       parts: { film: { size: 0.76 }, underglow: { off: true }, light: { size: 0.76 } },
     },
+    driftingWall: {
+      about: 'A transparent layer of thin brick outlines drifts slowly down the wall.',
+      colors: ['#718794', '#456072', '#486980', '#668ca0'], speed: 0.32,
+      params: { layers: 8, tablet: 0.88, mortar: 0.065, corners: 0, drift: 1, bands: 1, shine: 0.3, glints: 0 },
+      parts: { tablets: { off: true }, underglow: { off: true }, light: { off: true }, glints: { off: true } },
+    },
   },
   build(fx) {
     make(fx, false);

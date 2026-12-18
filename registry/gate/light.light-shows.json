@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/light-shows.ts": "724be91426883f164abd0b713a25d4b95c4e9dfaf124c7d2e234c2fa71288f10",
+    "effects/light/light-shows.ts": "3356a51757f4d2ebfcace0011d213e0172f4b55bf50120332776b941c1bdc1e9",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "core": "6c72e12c8",
@@ -39,6 +39,7 @@
       "mini",
       "goldenSilk",
       "faintJointFan",
+      "northernLights",
       "cathedral"
     ],
     "variantReach": {
@@ -47,6 +48,7 @@
       "mini": 2.937,
       "goldenSilk": 2.551,
       "faintJointFan": 3.383,
+      "northernLights": 3.272,
       "cathedral": 4.788
     },
     "closest": {

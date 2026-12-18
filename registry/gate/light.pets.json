@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/pets.ts": "ca3f191ca581813f560973cea897a3702524c51e8d50d0aab7228febf958fe47",
+    "effects/light/pets.ts": "3a8559c350af6ec584db46e4ea43a6f6a756dd0ee283c7f73667abb7d828ba33",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 91,
@@ -40,6 +40,7 @@
       "shiver",
       "drizzle",
       "wetHair",
+      "backlitSpray",
       "tinyBird"
     ],
     "variantReach": {
@@ -48,6 +49,7 @@
       "shiver": 6.585,
       "drizzle": 6.138,
       "wetHair": 7.118,
+      "backlitSpray": 6.551,
       "tinyBird": 4.955
     },
     "closest": {

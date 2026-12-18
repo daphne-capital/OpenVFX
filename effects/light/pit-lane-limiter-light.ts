@@ -401,6 +401,8 @@ export default defineEffect({
   title: 'Pit Lane Limiter Light',
   source: 'pit-lane-limiter-light/amber-limiter-dash-glow',
   category: 'light',
+  kind: 'glow',
+  objects: ['lamp', 'wheel'],
   use: 'A racing cockpit pit-lane speed limiter is active: place on the dashboard or HUD while the recessed lamp, governor LED arc and steering-wheel spill hold until stopped.',
   find: {
     en: [
@@ -504,6 +506,14 @@ export default defineEffect({
       about: 'A small, steady four-LED instrument telltale suited to a compact gauge cluster with light dust.',
       params: { glowRadius: 0.85, ledCount: 4, wheelSpan: 0.65, glints: 5, dust: 6 },
       volume: 0.65,
+    },
+    dimmerSteps: {
+      about: 'Nine dimmer indicators light up in steps from the center of the dial toward both ends.',
+      colors: ['#154357', '#102332', '#63ffdc'],
+      glow: 0.65,
+      params: { glowRadius: 1.65, dimLevel: 0.45, breathDepth: 0.6, ledCount: 9, glints: 0, dust: 0 },
+      parts: { wheel: { off: true }, pulseRing: { off: true }, lamp: { size: 0.75 } },
+      speed: 0.8,
     },
   },
   build(fx) {

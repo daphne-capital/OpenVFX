@@ -396,6 +396,8 @@ export default defineEffect({
   id: 'light.platinum-print-matte',
   title: 'Platinum Print Matte',
   category: 'light',
+  kind: 'sweep',
+  objects: ['printSheet'],
   source: 'platinum-print-matte/dove-grey-tooth-raking',
   use: 'A low raking lamp sweeps across a deckle-edged sheet of fine matte paper, casting tiny directional shadows in its tooth hollows and sparkling mineral grain glints until settled on stop.',
   find: {
@@ -485,6 +487,17 @@ export default defineEffect({
       about: 'Sun-printed Prussian blue plate: bold indigo-cyan raking sheen, tight crisp edges and dense mineral sparkles.',
       colors: ['#4ca8ff', '#1b3e73', '#c8f0ff'],
       params: { sheetSize: 1.9, rakingAngle: 0.85, toothContrast: 1.4, deckle: 0.2, beamWidth: 0.65, sparkles: 32, lintDust: 6 },
+    },
+    rakedFelt: {
+      about: 'A low light sweeps across a swatch of deep teal felt, picking out the raised nap.',
+      colors: ['#39736e', '#153541', '#bee4ce'],
+      speed: 0.62,
+      glow: 0.08,
+      params: {
+        sheetSize: 2.1, rakingAngle: -0.38, grainDepth: 0.62, toothContrast: 1.02,
+        beamWidth: 0.8, deckle: 0.48, sparkles: 0, lintDust: 0,
+      },
+      parts: { plateMark: { off: true }, sheenRibbons: { off: true } },
     },
     darkroomAmber: {
       about: 'Compact safelight inspection: warm amber grazing beam over a smooth fine-grain proof with no lint dust.',

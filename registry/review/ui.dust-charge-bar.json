@@ -1,0 +1,15 @@
+{
+  "id": "ui.dust-charge-bar",
+  "author": "astra-build-2824",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ui/dust-charge-bar.ts": "d416e6225761738d984598230fbdb45691237724241023297252ce1ee00b716b",
+    "shapes/dust-charge-bar.ts": "9091ab7d6d87ab1a2083860d34f656e5f94006ba3f442831f1d1e6d771a318d0"
+  },
+  "sheet": "09aa90222def13a047524ad723948e149cb3b4c89fbd839976f0f9b2ef6bfb06",
+  "at": "2026-12-18T00:43:37.566Z",
+  "history": []
+}

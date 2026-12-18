@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.molluscs",
   "src": {
-    "effects/light/molluscs.ts": "1f4d0ba1510a40b15e1ebbdf1b462f6d2ff6aa5677c7e2d2253d5ded37380771"
+    "effects/light/molluscs.ts": "f5de370bd270c9267255570c28ba9b5abb3cb851958412471461c92506034b17"
   },
   "kind": "sweep",
   "kind2": null,
@@ -126,6 +126,18 @@
         "c": [
           "sunlight through stained glass",
           "jeweled mosaic glow"
+        ]
+      },
+      "driftingWall": {
+        "e": [
+          "slow shifting thin wall layer",
+          "drifting brick outlines",
+          "transparent brick wall overlay",
+          "slowly scrolling masonry"
+        ],
+        "c": [
+          "brick pattern",
+          "moving wall texture"
         ]
       }
     },

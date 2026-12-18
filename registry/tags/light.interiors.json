@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.interiors",
   "src": {
-    "effects/light/interiors.ts": "b80463f6105be4dd3b23d4dc93ab7d2c0fe5aead94d347c466ff9e59738793f8"
+    "effects/light/interiors.ts": "c561c99989718b858e4756a8106fc88b2554398a6d045cf217fdf5be8f17c537"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -210,6 +210,18 @@
         "c": [
           "moving translucent rectangles",
           "tinted glass light"
+        ]
+      },
+      "sandSunbeam": {
+        "e": [
+          "golden sunbeam across sand",
+          "sunlight sliding over sand",
+          "sunbeam sweeping across dunes",
+          "sunlit sand grains"
+        ],
+        "c": [
+          "desert sunlight",
+          "golden beach light"
         ]
       }
     },

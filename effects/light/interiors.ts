@@ -106,6 +106,21 @@ export default defineEffect({
         sun: { off: true },
       },
     },
+    sandSunbeam: {
+      about: 'A low ribbon of golden sunlight slides across sand, picking out fine grains in its amber fringe.',
+      colors: ['#ffbd32', '#cf721f', '#ffdc72', '#fff2b0'],
+      speed: 0.8,
+      stretch: [1, 0.11],
+      density: 1.5,
+      glow: 0.85,
+      params: { sillHeight: 0.35, walkSpeed: 1.25, edgeSoftness: 1, size: 1.3, bars: 0, lean: 0.9, dimming: 1, dust: 28 },
+      parts: {
+        patch: { stretch: [0.86, 2.65], brightness: 0.72 },
+        halo: { stretch: [1, 3.6], brightness: 2 },
+        dust: { size: 1.9, offset: [0, -1.25], colors: ['#ffbf4a', '#c0772c', '#ed972a', '#ffdc77'] },
+        sun: { off: true },
+      },
+    },
     slidingPanes: {
       about: 'A translucent cyan pane slides over a trailing sheet of violet light.',
       colors: ['#21daef', '#963fff', '#153864', '#71ffec'],

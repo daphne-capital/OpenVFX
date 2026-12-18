@@ -1,0 +1,15 @@
+{
+  "id": "light.clasped-hands-glow",
+  "author": "astra-build-2859",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/clasped-hands-glow.ts": "1832e9c3230b9fa003b3bbc42b5c665a6cecfb100ac5801b65c22ddff3c48c07",
+    "shapes/clasped-hands-glow.ts": "2f0de210f9de9f891b96e48f525d1d227430f9bbc2d6196ed05f3f2effa6d866"
+  },
+  "sheet": "05f8415d663c1cd0716c634a308f02535a282f8b3230ab69297222832ce8909e",
+  "at": "2026-12-18T00:52:52.310Z",
+  "history": []
+}

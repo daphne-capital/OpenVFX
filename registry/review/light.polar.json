@@ -1,14 +1,14 @@
 {
   "id": "light.polar",
-  "author": "build3-299",
+  "author": "astra-build-2849",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/polar.ts": "8335ece3f875574392017fdf38c75354db005a49a2a1a81b12dcee3788525922"
+    "effects/light/polar.ts": "8cee80f9fdbee5f2b553a7cb5e48240a6842a510777842b5a5e1c5db5dbb40b6"
   },
   "sheet": "1ea573e7f8d50382f890af64d8ded27ee8b05c8c0e0c5fc7966146e9ce0300b4",
-  "at": "2026-12-17T03:37:00.378Z",
+  "at": "2026-12-18T00:46:38.884Z",
   "history": []
 }

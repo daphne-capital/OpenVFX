@@ -141,6 +141,15 @@ export default defineEffect({
       },
       params: { rise: 0, radius: 3.6, breadth: 0.068, depth: 0.38, pace: 0.88, dust: 0, lag: 0.25 },
     },
+    gridRipple: {
+      about: 'A cyan ring and a fainter echo spread across a luminous blue grid.',
+      colors: ['#40cbff', '#08132b', '#141639', '#efffff'],
+      speed: 0.9,
+      glow: 0.55,
+      stretch: [1, 1.35],
+      parts: { echo: { alpha: 0.8 } },
+      params: { rise: 0, tiles: 9, depth: 0.32, radius: 4.2, dust: 0, breadth: 0.052, pace: 0.85, lag: 0.24 },
+    },
     risingShimmer: {
       about: 'A faint pale shimmer rises slowly up the walls of a dim room with drifting motes.',
       colors: ['#d8e6ff', '#6c7c99', '#c2d4f0', '#f5f9ff'],

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.pale-room-wave",
   "src": {
-    "effects/light/pale-room-wave.ts": "33bf595a3e74367f15b8e92cabc3959d8756b0ccc596967e2d920e2dd93e73d9"
+    "effects/light/pale-room-wave.ts": "41928be3b6ad43c6db1905deef9035a41c0c660669a68b5face2f93b54961ca6"
   },
   "kind": "rings",
   "kind2": null,
@@ -148,6 +148,17 @@
         "c": [
           "sensor activation glow",
           "green scanner sweep"
+        ]
+      },
+      "gridRipple": {
+        "e": [
+          "spreading light ripple across grid",
+          "cyan pulse over tiled floor",
+          "expanding grid ripple"
+        ],
+        "c": [
+          "floor scan wave",
+          "blue tile illumination"
         ]
       }
     },

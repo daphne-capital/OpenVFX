@@ -1,0 +1,14 @@
+{
+  "id": "nature.sprout-circle",
+  "author": "astra-build-2837",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/sprout-circle.ts": "819317e2119c5abb6882fafaeb3bd7b5e3496632a84b6a296a37b85232461f82"
+  },
+  "sheet": "624a2b790d86bf4ff4903834ead9ed63874873c8c107c7b72dafb1210735d32e",
+  "at": "2026-12-18T00:48:50.198Z",
+  "history": []
+}

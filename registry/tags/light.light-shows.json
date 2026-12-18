@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.light-shows",
   "src": {
-    "effects/light/light-shows.ts": "724be91426883f164abd0b713a25d4b95c4e9dfaf124c7d2e234c2fa71288f10"
+    "effects/light/light-shows.ts": "3356a51757f4d2ebfcace0011d213e0172f4b55bf50120332776b941c1bdc1e9"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -140,6 +140,17 @@
         "c": [
           "soft light from a hinge",
           "five faint beams"
+        ]
+      },
+      "northernLights": {
+        "e": [
+          "streaking northern lights ray fan",
+          "aurora ray fan",
+          "northern lights streaks"
+        ],
+        "c": [
+          "curving green and violet rays",
+          "teal aurora beams"
         ]
       }
     },

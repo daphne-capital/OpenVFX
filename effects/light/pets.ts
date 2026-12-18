@@ -175,6 +175,19 @@ export default defineEffect({
       },
       parts: { wave: { off: true } },
     },
+    backlitSpray: {
+      about: 'Fast droplets fan out through a shaft of light, softening it into a pale blue haze.',
+      colors: ['#399edb', '#9fe2ff', '#75c4ef', '#ffedc2'],
+      speed: 1.55, glow: 1.65,
+      params: {
+        shakes: 4, beat: 0.07, spray: 23, reach: 1.35, arc: 2.5, fall: 0.48,
+        dropSize: 1.45, mist: 16, splashes: 0, light: 1.55, size: 0.9,
+      },
+      parts: {
+        wave: { off: true }, glints: { off: true },
+        mist: { size: 5.2, colors: ['#dbf6ff', '#79bce6'] }, windowLight: { size: 2.25 },
+      },
+    },
     tinyBird: {
       about: 'A tiny bird ruffling wet feathers, scattering a small quick burst of fine sunlit water drops.',
       colors: ['#2ea8e8', '#68d4ff', '#ffd966', '#ffffff'],
