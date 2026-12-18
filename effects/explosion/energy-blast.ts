@@ -1,4 +1,5 @@
-import { defineEffect, ease, fall, keys, ramp, TAU } from '../../core/index.ts';
+import { defineEffect, ease, fall, keys, materialShape, ramp, TAU } from '../../core/index.ts';
+import { shockRing } from '../../blocks/impact.ts';
 import type { Fx } from '../../core/index.ts';
 import { burst, disc, glow, ring } from '../../shapes/basic.ts';
 import { plasmaArcs, plasmaShell } from '../../shapes/plasma.ts';
@@ -64,7 +65,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     name: 'shell', dur: SHELL_DUR,
     // Drop quad size to 0 right after the wall hits 0 so flat/pixel themes never hold an empty full-size quad.
     size: (u) => (u > 0.95 ? 0 : shellQuad),
-    color: 'primary', color2: 'core', color3: 'secondary',
+    color: 'primary', color2: 'accent', color3: 'secondary',
     glow: soft ? 0.85 : 0.2,
     alpha: shellAlpha,
     p: {
@@ -85,7 +86,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (flat) {
     fx.shape(solidRing, {
       name: 'rings', at: 0.02, dur: upDur, size: upQuad,
-      color: 'primary', color2: 'core', glow: 0.15,
+      color: 'accent', color2: 'core', glow: 0.15,
       p: {
         radius: ramp(0.18, 0.78, ease.outCubic),
         width: (u) => Math.max(0, 0.14 * rw * (1 - ease.out(u))),
@@ -94,7 +95,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   } else {
     fx.shape(ring, {
       name: 'rings', at: 0.02, dur: upDur, size: upQuad,
-      color: 'primary', color2: 'core', glow: 0.95,
+      color: 'accent', color2: 'core', glow: 0.95,
       alpha: keys([0, 0.95], [0.16, 1], [0.62, 0.75], [0.92, 0]),
       p: {
         radius: ramp(0.16, 0.78, ease.outCubic),
@@ -104,29 +105,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
     });
   }
   // Ground ring (ground space): slower and wider, sweeping cleanly across the floor and gone before turning dull.
-  const gndQuad = maxRingR / 0.78;
-  const gndDur = calm ? 0.46 : 0.4;
-  if (flat) {
-    fx.shape(solidRing, {
-      name: 'rings', space: 'ground', at: 0.04, dur: gndDur, size: gndQuad,
-      color: 'primary', color2: 'core', glow: 0.15,
-      p: {
-        radius: ramp(0.14, 0.78, ease.outCubic),
-        width: (u) => Math.max(0, 0.13 * rw * (1 - ease.out(u))),
-      },
-    });
-  } else {
-    fx.shape(ring, {
-      name: 'rings', space: 'ground', at: 0.04, dur: gndDur, size: gndQuad,
-      color: 'primary', color2: 'core', glow: 0.92,
-      alpha: keys([0, 0.92], [0.16, 1], [0.64, 0.74], [0.9, 0]),
-      p: {
-        radius: ramp(0.12, 0.78, ease.outCubic),
-        width: ramp(0.12 * rw, 0.026 * rw, ease.out),
-        bloom: 0.9,
-      },
-    });
-  }
+  shockRing(fx, 'ground', { at: 0.04, duration: calm ? 0.46 : 0.4, radius: fx.p.radius * fx.p.rings * 1.05,
+    pos: [0, -0.42 * R], depth: 0.45, width: 0.054 * fx.p.ringWidth, material: 'lightning' });
 
   // ---- 4. Jagged arcs crackling off the shell's surface
   const arcCount = Math.round(fx.p.arcs);
@@ -139,7 +119,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     fx.shape(plasmaArcs, {
       name: 'arcs', at: 0.04, dur: 0.4,
       size: (u) => (u > 0.94 ? 0 : arcQuad),
-      color: 'core', color2: 'primary', color3: 'secondary',
+      ...materialShape('lightning'),
       glow: soft ? 0.95 : 0.2,
       alpha: flat ? 1 : keys([0, 0], [0.08, 1], [0.74, 0.9], [0.95, 0]),
       p: {
