@@ -869,6 +869,35 @@ function localPlan(query, locale) {
   const tokens = [...new Set(parts)].map((token) => ({ token, alts: LOCAL_RUNS[lang] ? runAlts(token, ns) : [{ key: ns + token, factor: 1, group: "a" }] }));
   return { ns, phrase: parts.join(" "), all: [], tokens };
 }
+function scriptLanguage(query) {
+  if (/\p{Script=Cyrillic}/u.test(query)) return "ru";
+  if (/\p{Script=Arabic}/u.test(query)) return "ar";
+  if (/\p{Script=Hangul}/u.test(query)) return "ko";
+  if (/[\p{Script=Hiragana}\p{Script=Katakana}]/u.test(query)) return "ja";
+  return void 0;
+}
+function* searchStages(query, standard, lang) {
+  const preferred = localPlan(query, lang ?? scriptLanguage(query));
+  if (preferred) yield [preferred];
+  yield [standard];
+  if (lang !== void 0 || !/\p{Script=Latin}/u.test(query)) return;
+  const rescue = ["es", "pt", "fr", "de"].map((code) => localPlan(query, code)).filter((p) => !!p);
+  if (rescue.length) yield rescue;
+}
+function scoreStage(plans, lookup, effects, priors) {
+  let winner;
+  for (const p of plans) {
+    if (!p.tokens.length) continue;
+    const top = score(p, lookup, effects, priors);
+    const next = top[0];
+    const best = winner?.top[0];
+    if (!next) continue;
+    if (!best || (Number(next.exact) - Number(best.exact) || next.matched - best.matched || next.score - best.score) > 0) {
+      winner = { p, top };
+    }
+  }
+  return winner;
+}
 const exactKey = (p) => `${p.ns ?? ""}=${p.phrase}`;
 function keysOf(p) {
   const keys = /* @__PURE__ */ new Set([exactKey(p), ...p.core ? [`=${p.core}`] : []]);
@@ -998,6 +1027,7 @@ function matchOf(s, p, priors, effects, link, themes, elements) {
   const first = effects[0];
   const q = effects.reduce((x, e) => x * e.q, 1);
   return {
+    ...p.ns ? { lang: p.ns.slice(0, -1) } : {},
     kind: link ? "link" : "effect",
     id: link ? link.id : first.id,
     effect: first.id,
@@ -1150,14 +1180,18 @@ function answers(o, fit) {
   return { out, add, full };
 }
 function rank(rows, query, o = {}) {
-  const p = localPlan(query, o.lang) ?? plan(query, o.themes);
+  const standard = plan(query, o.themes);
   const { index, lookup } = memoryIndex(rows, o.input ?? NO_INPUT);
   const use = o.prefix === false ? { get: lookup.get } : lookup;
   const n = index.effects.length;
   const themes = o.themes ?? [];
   const elements = o.elements ?? [];
-  const top = p.tokens.length > 0 ? score(p, use, n, index.priors) : [];
-  if (p.ns && !top.length) return rank(rows, query, { ...o, lang: void 0 });
+  let winner;
+  for (const plans of searchStages(query, standard, o.lang)) {
+    winner = scoreStage(plans, use, n, index.priors);
+    if (winner) break;
+  }
+  const { p, top } = winner ?? { p: standard, top: [] };
   const { out, full, add } = answers(o, index.fit);
   const matchAt = (s) => {
     const link = s.ord >= n ? index.links[s.ord - n] : void 0;
@@ -1275,7 +1309,7 @@ async function readFit(store) {
 async function findIndexed(query, store, o = {}) {
   const m = store.manifest;
   if (m.format !== FIND_FORMAT) throw new Error(`OpenVFX: this keyword index is format ${m.format}; this runtime reads format ${FIND_FORMAT}.`);
-  const p = localPlan(query, o.lang) ?? plan(query, m.themes);
+  const standard = plan(query, m.themes);
   const pages = /* @__PURE__ */ new Map();
   const page = (group, n) => {
     const at = `${group}${n}`;
@@ -1284,16 +1318,22 @@ async function findIndexed(query, store, o = {}) {
     return got;
   };
   const effectAt = async (ord) => fromEffectRow((await page("e", pageOf(ord, m.page)))[ord % m.page]);
-  let top = [];
-  if (p.tokens.length > 0) {
-    const keys = keysOf(p);
-    const wanted = [...new Set(keys.map((k) => bucketOf(k, m.buckets)))];
-    const buckets = await Promise.all(wanted.map((b) => pathIn(store, "t", b).then((path) => store.get(path))));
-    const merged = /* @__PURE__ */ new Map();
-    for (const bucket of buckets) for (const key of keys) if (bucket && Object.hasOwn(bucket, key)) merged.set(key, bucket[key]);
-    top = score(p, { get: (k) => merged.get(k) }, m.effects, m.priors);
-    if (p.ns && !top.length) return findIndexed(query, store, { ...o, lang: void 0 });
+  let winner;
+  const buckets = /* @__PURE__ */ new Map();
+  const lookup = { get(key) {
+    const bucket = buckets.get(bucketOf(key, m.buckets));
+    return bucket && Object.hasOwn(bucket, key) ? bucket[key] : void 0;
+  } };
+  for (const plans of searchStages(query, standard, o.lang)) {
+    const wanted = new Set(plans.filter((p2) => p2.tokens.length).flatMap(keysOf).map((k) => bucketOf(k, m.buckets)));
+    await Promise.all([...wanted].filter((n) => !buckets.has(n)).map(async (n) => {
+      const path = await pathIn(store, "t", n);
+      buckets.set(n, await store.get(path));
+    }));
+    winner = scoreStage(plans, lookup, m.effects, m.priors);
+    if (winner) break;
   }
+  const { p, top } = winner ?? { p: standard, top: [] };
   const matchAt = async (s) => {
     if (s.ord < m.effects) return matchOf(s, p, m.priors, [await effectAt(s.ord)], void 0, m.themes, m.elements);
     const n = s.ord - m.effects;
