@@ -1,4 +1,4 @@
-import { defineEffect, keys, TAU, type Fx } from '../../core/index.ts';
+import { defineEffect, keys, materialPaint, TAU, type Fx } from '../../core/index.ts';
 import { glow } from '../../shapes/basic.ts';
 import { coalBank } from '../../shapes/hearth-coals.ts';
 
@@ -43,10 +43,10 @@ function bank(motion: number) {
       });
     }
     fx.sprites({
-      name: 'cinders', sprite: 'spark', rate: sparks * fx.intensity, life: [0.54, 1],
+      name: 'cinders', sprite: 'spark', sheet: 'ember', rate: sparks * fx.intensity, life: [0.54, 1],
       from: { shape: 'line', from: [-0.69 * w, 0.36 * h], to: [0.69 * w, 0.36 * h] },
       gravity: -draft * k * motion, dir: Math.PI / 2, spread: 0.92, speed: [0.14 * k, 0.55 * k], drag: 0.65,
-      size: [0.04 * k, 0.082 * k], aspect: [1, 1.85], color: ['core', 'accent', 'primary', 'secondary'],
+      size: [0.048 * k, 0.1 * k], aspect: [1, 1.85], color: materialPaint('embers'),
       sizeOver: keys([0, 0.16], [0.14, 1], [0.48, 0.8], [1, 0]), glow: 0.75,
       close: { size: keys([0, 1], [0.34, 0], [1, 0]) },
     });
