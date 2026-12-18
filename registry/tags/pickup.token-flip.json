@@ -1,0 +1,80 @@
+{
+  "v": 1,
+  "id": "pickup.token-flip",
+  "search": {
+    "en": {
+      "e": [
+        "three flipping coins fan out",
+        "tokens spin on twin streaks",
+        "row of coins turning over",
+        "coins pop up with trails",
+        "reward chips flipping upward",
+        "star tokens spreading apart"
+      ],
+      "c": [
+        "coin toss reward",
+        "spinning bonus coins",
+        "token payout animation",
+        "staggered coin flips",
+        "coins flying in formation",
+        "coin pickup sparkle",
+        "medallions turning face up",
+        "arc of prize tokens",
+        "star stamped coins",
+        "chips with light trails"
+      ],
+      "l": [
+        "arcade reward",
+        "bonus round",
+        "currency gained",
+        "prize reveal",
+        "level payout",
+        "loot pickup"
+      ]
+    },
+    "zh": {
+      "e": [
+        "三枚金币翻转散开",
+        "代币拖着双光线飞起",
+        "奖励币成排翻面"
+      ],
+      "c": [
+        "金币弹出",
+        "筹码旋转",
+        "奖励揭晓"
+      ]
+    },
+    "variants": {
+      "jackpot": {
+        "e": [
+          "five gold coins cascading"
+        ],
+        "c": [
+          "wide jackpot payout",
+          "golden token cascade"
+        ]
+      },
+      "duel": {
+        "e": [
+          "two blue chips flip once"
+        ],
+        "c": [
+          "paired heavy tokens",
+          "duel result coin toss"
+        ]
+      },
+      "quick": {
+        "e": [
+          "rapid compact token flip"
+        ],
+        "c": [
+          "short thin coin trails",
+          "fast bonus pop"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T15:30:17.712Z",
+    "src": "47f5bda4114da22804745ac16231b7f8bb5758a71435d7a5dd6a9a6d690ff83a"
+  }
+}

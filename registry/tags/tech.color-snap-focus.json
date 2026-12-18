@@ -1,0 +1,80 @@
+{
+  "v": 1,
+  "id": "tech.color-snap-focus",
+  "search": {
+    "en": {
+      "e": [
+        "split photo layers aligning",
+        "two exposures snapping together",
+        "color channels sliding into place",
+        "double vision photo correction",
+        "overlapping landscape icons merging",
+        "chromatic ghosting clearing"
+      ],
+      "c": [
+        "autofocus confirmation",
+        "photo focus brackets",
+        "stereo image convergence",
+        "misaligned colors resolving",
+        "picture sharpening",
+        "dual exposure merge",
+        "viewfinder lock on",
+        "photo capture indicator",
+        "mountain thumbnail reveal",
+        "image calibration"
+      ],
+      "l": [
+        "camera mode",
+        "photography minigame",
+        "scan complete",
+        "lens adjustment",
+        "gallery ui",
+        "digital restoration"
+      ]
+    },
+    "zh": {
+      "e": [
+        "双色照片对齐",
+        "重影合一对焦",
+        "分离色层重合"
+      ],
+      "c": [
+        "相机自动对焦",
+        "取景框锁定",
+        "照片变清晰"
+      ]
+    },
+    "variants": {
+      "anaglyph": {
+        "e": [
+          "red cyan stereo plates merging"
+        ],
+        "c": [
+          "wide horizontal color separation",
+          "stereoscopic photo snap"
+        ]
+      },
+      "instant": {
+        "e": [
+          "quick unframed photo alignment"
+        ],
+        "c": [
+          "small autofocus tick",
+          "subtle color offset correction"
+        ]
+      },
+      "survey": {
+        "e": [
+          "diagonal terrain scan alignment"
+        ],
+        "c": [
+          "amber viewfinder corners",
+          "slow landscape focus"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T15:30:17.707Z",
+    "src": "0de5a994ef3db85b93baa55903af4a417dc1f3595bb50070f77038c67d8aa563"
+  }
+}

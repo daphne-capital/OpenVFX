@@ -1,0 +1,80 @@
+{
+  "v": 1,
+  "id": "tech.twin-vertical-scanner",
+  "search": {
+    "en": {
+      "e": [
+        "dual vertical laser scan",
+        "two light bars sweeping right",
+        "parallel lasers scanning sideways",
+        "twin upright reader beams",
+        "double scan bars with ticks",
+        "vertical scanners moving right"
+      ],
+      "c": [
+        "left to right scan",
+        "moving laser rulers",
+        "glowing inspection lines",
+        "parallel light columns",
+        "lateral scanner sweep",
+        "object analysis pass",
+        "holographic measurement bars",
+        "barcode reader animation",
+        "security laser sweep",
+        "blue purple scan pair"
+      ],
+      "l": [
+        "item identification",
+        "checkpoint inspection",
+        "identity verification",
+        "sci fi interface",
+        "target analysis",
+        "access control"
+      ]
+    },
+    "zh": {
+      "e": [
+        "双竖线向右扫描",
+        "两道平行激光扫过",
+        "双光柱横向扫描"
+      ],
+      "c": [
+        "物品扫描",
+        "激光刻度线",
+        "安检光束"
+      ]
+    },
+    "variants": {
+      "access": {
+        "e": [
+          "tight green token scan"
+        ],
+        "c": [
+          "quick badge reader",
+          "short green laser pair"
+        ]
+      },
+      "lockdown": {
+        "e": [
+          "widely spaced red amber scanners"
+        ],
+        "c": [
+          "heavy security beams",
+          "warning laser inspection"
+        ]
+      },
+      "finePrint": {
+        "e": [
+          "slow violet document scanner"
+        ],
+        "c": [
+          "thin tall reading beams",
+          "detailed page scan"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T15:30:17.707Z",
+    "src": "195ba3067cc9421d62724bb83a756bc8c43d19ac695dd611019b646bd4e6a32e"
+  }
+}
