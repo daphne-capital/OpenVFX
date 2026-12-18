@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ui.arc-drain",
   "src": {
-    "effects/ui/arc-drain.ts": "e29ff6eaa58db732aa84ba0b584861009c99667a3a8f12e6c9b24760110ed7e5"
+    "effects/ui/arc-drain.ts": "7120329cdcea733aa0da2885f34153fb3bd620514f1da6f20d7f6766dafe5435"
   },
   "kind": "hud",
   "kind2": null,
@@ -11,16 +11,16 @@
   "cats": {
     "y": [
       "ui",
-      "charge",
-      "status"
+      "charge"
     ],
     "c": [
-      "shield"
+      "shield",
+      "status"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T09:34:19.261Z",
+  "at": "2026-12-18T11:57:17.151Z",
   "passes": 1,
-  "note": "The marked gauge drains backward with a bright needle and sparks.",
+  "note": "Gauge track, ticks, retreating filament, needle and sparks form the HUD.",
   "flags": []
 }

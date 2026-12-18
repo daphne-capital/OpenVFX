@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "water.submerged-disc",
+  "src": {
+    "effects/water/submerged-disc.ts": "220a167f3502d7d512d542afdd51899bd77b105c724ddb3b49337400453a09df"
+  },
+  "kind": "lightcast",
+  "kind2": "reflect",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T11:57:17.409Z",
+  "passes": 1,
+  "note": "Wavering disc, reflections and ripples are all projected underwater light.",
+  "flags": []
+}

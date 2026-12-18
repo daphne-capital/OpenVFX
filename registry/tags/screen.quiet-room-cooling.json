@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "screen.quiet-room-cooling",
+  "src": {
+    "effects/screen/quiet-room-cooling.ts": "5d7ed78e8edb06f207216027a75c727a7891e9820714b97686c93aa98942dc23"
+  },
+  "kind": "wash",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen",
+      "light"
+    ],
+    "c": [
+      "transition"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T11:57:17.017Z",
+  "passes": 1,
+  "note": "Full screen cooling grade, shaded corners and window spill remain.",
+  "flags": []
+}

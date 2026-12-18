@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.wood-shaving-ripple",
+  "src": {
+    "effects/ambient/wood-shaving-ripple.ts": "70b865f2d455a32a6c68eccd3fe8d9d61a80f36f19eaaf54d93fa5c78db4e1e4"
+  },
+  "kind": "deform",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "earth"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T11:57:17.086Z",
+  "passes": 1,
+  "note": "The entire curled shaving is the deforming strip carrying ridges.",
+  "flags": []
+}

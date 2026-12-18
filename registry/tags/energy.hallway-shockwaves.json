@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "energy.hallway-shockwaves",
+  "src": {
+    "effects/energy/hallway-shockwaves.ts": "c3a50855a6a98fb5ce29689a81fd2e29a8859f84216a6645dd3bf17f1a0b1bd3"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [
+    "hall"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy",
+      "impact"
+    ],
+    "c": [
+      "explosion"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T11:57:17.220Z",
+  "passes": 1,
+  "note": "Receding pressure fronts, trailing backwash and perspective streaks remain.",
+  "flags": []
+}

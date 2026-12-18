@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "pickup.vending-can",
+  "src": {
+    "effects/pickup/vending-can.ts": "7331f81a45d56d81567821fcfc20451a5bf084da7126f6e118b8c1f46a6e39de"
+  },
+  "kind": "figure",
+  "kind2": null,
+  "objects": [
+    "machine",
+    "hand",
+    "can"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "pickup"
+    ],
+    "c": [
+      "reward",
+      "tech"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T11:57:17.314Z",
+  "passes": 1,
+  "note": "Only pickup sparks remain; no reaching or lifting motion survives.",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

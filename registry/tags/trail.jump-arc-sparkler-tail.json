@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "trail.jump-arc-sparkler-tail",
+  "src": {
+    "effects/trail/jump-arc-sparkler-tail.ts": "782a78cb45081631fd220d8bad90a869dd0c995e67e1a245ed3a0f159c182fd0"
+  },
+  "kind": "trail",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail",
+      "jump"
+    ],
+    "c": [
+      "celebration"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T11:57:16.855Z",
+  "passes": 1,
+  "note": "Star trails arc over falling sparks and a landing ring.",
+  "flags": []
+}

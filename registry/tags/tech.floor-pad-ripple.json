@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "tech.floor-pad-ripple",
+  "src": {
+    "effects/tech/floor-pad-ripple.ts": "53575af13fac9ac7d5074be90d7896d1b050be6440a6aa05e9fcc0c31003a203"
+  },
+  "kind": "wave",
+  "kind2": "rings",
+  "objects": [
+    "pads"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech",
+      "impact"
+    ],
+    "c": [
+      "jump"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T11:57:16.914Z",
+  "passes": 1,
+  "note": "Split: pads are flooring; pressure highlights and radial wave remain.",
+  "flags": []
+}

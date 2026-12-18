@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "fire.rhythmic-jets",
+  "src": {
+    "effects/fire/rhythmic-jets.ts": "71d71368fc7f740b72bf76f8c513623ffcfbe35701da975b0c9643de108ee6b0"
+  },
+  "kind": "flame",
+  "kind2": "lamprow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": [
+      "celebration"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T11:57:17.027Z",
+  "passes": 1,
+  "note": "Pilot lights, timed flame columns and flying embers remain.",
+  "flags": []
+}

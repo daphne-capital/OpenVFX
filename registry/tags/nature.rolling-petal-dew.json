@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "nature.rolling-petal-dew",
+  "src": {
+    "effects/nature/rolling-petal-dew.ts": "413bd9a469a0315028a5fdc34c26d49d3f94dc9e9dda07d4554542e7d1e6bb18"
+  },
+  "kind": "drops",
+  "kind2": null,
+  "objects": [
+    "petals",
+    "pollen"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "water",
+      "nature"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T11:57:17.057Z",
+  "passes": 1,
+  "note": "Beads gather, roll outward, stretch and slip off.",
+  "fixes": [
+    "bare y -> n: nothing-left"
+  ],
+  "flags": []
+}
