@@ -850,6 +850,7 @@ export class Builder implements Fx {
   }
   shape(def: ShapeDef, spec: ShapeSpec): void {
     // A warp on fx.shape would be drawn by some hosts and silently skipped by the rest, with nothing in its place.
+    if (def.flash) throw new Error(`Flash "${def.name}" must use fx.post so the flash limiter can count it`);
     if (def.warp) throw new Error(`shape "${def.name}" is a warp: draw it with fx.post(shape, { anchored: true, fallback }), not fx.shape`);
     this.uses.push({ kind: 'shape', name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start', ground: spec.space === 'ground', shape: def.name, ...(spec.p ? { p: spec.p } : {}) });
     const part = this.part(spec.name, spec.color, spec.color2, spec.color3);
@@ -859,6 +860,8 @@ export class Builder implements Fx {
     this.layers.push(part && !again ? dressed(shapeLayer(def, spec, this.def, part.look, this.layers.length, part.mods), part.look) : OFF);
   }
   post(def: ShapeDef, spec: PostSpec): void {
+    if (spec.fallback && spec.fallback !== 'none' && spec.fallback.shape.flash) throw new Error('A flash cannot be a warp fallback');
+    if (def.flash) spec = { ...spec, flash: true };
     // Styling.flash dims every full-screen flash, and at 0 leaves them out like a part switched off.
     const dim = spec.flash ? this.flash : 1;
     const named = dim > 0 ? this.part(spec.name, spec.color ?? 'primary', spec.color2, spec.color3) : null;
