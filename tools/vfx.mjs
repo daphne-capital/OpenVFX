@@ -24,8 +24,8 @@ const LOOPBACK = new Set(['127.0.0.1', 'localhost', '[::1]', '::1']);
 
 export const HELP = `OpenVFX: ready-made game effects, copied into your game as checksummed source.
 
-  node vfx.mjs search <words> [--limit 10] [--json]     find effects (English or Chinese)
-  node vfx.mjs find <words> [--code] [--limit 5] [--json]  the best effects and links for words, with the options
+  node vfx.mjs search <words> [--lang es] [--limit 10] [--json]     find effects
+  node vfx.mjs find <words> [--lang es] [--code] [--limit 5] [--json]  the best effects and links for words, with the options
                                                         their colour, style and element words ask for; --code
                                                         prints a whole page that plays the first, inline;
                                                         --revision <r> pins the answers to one index revision
@@ -144,6 +144,7 @@ function parseArgs(argv, command) {
   const flags = { host: [], theme: [], sheet: [] };
   const valued = new Set(['to', 'from', 'host', 'theme', 'limit']);
   if (command === 'add') valued.add('sheet');
+  if (command === 'find' || command === 'search') valued.add('lang');
   if (command === 'find') for (const key of ['profile', 'revision', ...Object.keys(PROFILE_FIELDS)]) valued.add(key);
   const switches = new Set(['json', 'events', 'elements', 'force', 'help', 'js', 'code']);
   for (let i = 0; i < argv.length; i += 1) {
@@ -534,6 +535,28 @@ function stem(w) {
 }
 const nameWords = (name) => [.../* @__PURE__ */ new Set([...words(name), ...words(String(name).replace(/([a-z0-9])([A-Z])/g, "$1 $2"))])];
 const phraseOf = (text) => String(text ?? "").toLowerCase().trim().replace(/\s+/g, " ");
+const LOCAL_STOP = {
+  es: ["a", "al", "con", "de", "del", "el", "en", "la", "las", "los", "para", "por", "un", "una", "y"],
+  pt: ["a", "as", "com", "da", "das", "de", "do", "dos", "e", "em", "na", "no", "o", "os", "para", "um", "uma"],
+  fr: ["a", "au", "aux", "avec", "d", "de", "des", "du", "en", "et", "l", "la", "le", "les", "pour", "un", "une"],
+  de: ["am", "an", "auf", "aus", "das", "dem", "den", "der", "des", "die", "ein", "eine", "im", "in", "mit", "und", "von", "zu", "zum"],
+  ru: [],
+  ar: [],
+  ja: [],
+  ko: []
+};
+const LOCAL_RUNS = {
+  ja: new RegExp(`[${CJK.slice(1, -1)}\\u3040-\\u30ff\\u31f0-\\u31ff]+`, "g"),
+  ko: new RegExp(`[${CJK.slice(1, -1)}\\u1100-\\u11ff\\u3130-\\u318f\\uac00-\\ud7af]+`, "g")
+};
+function localWords(text, lang) {
+  const p = text.normalize("NFKC").toLowerCase();
+  if (lang === "ru") return p.replace(/\u0451/g, "е").match(/[\p{Script=Cyrillic}0-9]+/gu) ?? [];
+  if (lang === "ar") return p.replace(/[\p{M}\u0640]/gu, "").match(/[\p{Script=Arabic}0-9]+/gu) ?? [];
+  const runs = LOCAL_RUNS[lang];
+  if (runs) return p.match(runs) ?? [];
+  return words(p.replace(/\u00df/g, "ss").replace(/\u0153/g, "oe")).filter((w) => !LOCAL_STOP[lang].includes(w));
+}
 const PRIORS = { own: 0.8, kind: 0.2, none: 0.05 };
 const variantsOf = (row) => (Array.isArray(row.variants) ? row.variants : []).map((v) => typeof v === "string" ? { name: v, about: "" } : { name: String(v?.name ?? ""), about: String(v?.about ?? "") });
 const paramNames = (row) => Array.isArray(row.params) ? [...row.params] : Object.keys(row.params ?? {});
@@ -541,10 +564,10 @@ const unit = (x, fallback2) => typeof x === "number" && Number.isFinite(x) ? Mat
 function put(keys, key, weight) {
   if (key && (keys.get(key) ?? 0) < weight) keys.set(key, weight);
 }
-function putZh(keys, phrase) {
-  put(keys, `Z:${phrase}`, 10);
+function putZh(keys, phrase, ns = "") {
+  put(keys, `${ns}Z:${phrase}`, 10);
   if (phrase.length > ZH_SUB_MAX) return;
-  for (let i = 0; i < phrase.length; i += 1) for (let j = i + 1; j <= phrase.length; j += 1) put(keys, `z:${phrase.slice(i, j)}`, 8);
+  for (let i = 0; i < phrase.length; i += 1) for (let j = i + 1; j <= phrase.length; j += 1) put(keys, `${ns}z:${phrase.slice(i, j)}`, 8);
 }
 const PRESET_ID = 101;
 function effectKeys(row) {
@@ -565,6 +588,19 @@ function effectKeys(row) {
     if (first) put(keys, `=${phraseOf(first)}`, phraseOf(first) === short ? 22 : 21);
   }
   for (const p of row.find?.zh ?? []) putZh(keys, phraseOf(p));
+  for (const [lang, phrases] of Object.entries(row.find ?? {})) {
+    if (!Object.hasOwn(LOCAL_STOP, lang) || !phrases) continue;
+    const ns = `${lang}:`;
+    for (const phrase of phrases) {
+      const parts = localWords(phrase, lang);
+      if (!parts.length) continue;
+      put(keys, `${ns}=${parts.join(" ")}`, 20);
+      for (const word of parts) {
+        if (LOCAL_RUNS[lang]) putZh(keys, word, ns);
+        else put(keys, ns + word, 8);
+      }
+    }
+  }
   return keys;
 }
 function linkKeys(l) {
@@ -772,7 +808,10 @@ function fnv1a(text, seed = 2166136261) {
   return h >>> 0;
 }
 const hex8 = (n) => n.toString(16).padStart(8, "0");
-const bucketOf = (key, buckets) => fnv1a(key.startsWith("z:") || key.startsWith("Z:") ? `z:${key.slice(2, 3)}` : key) % buckets;
+const bucketOf = (key, buckets) => {
+  const start = /^(?:ja:|ko:)?[zZ]:/.exec(key)?.[0];
+  return fnv1a(start ? start.toLowerCase() + key.charAt(start.length) : key) % buckets;
+};
 function plan(query, themes = []) {
   const phrase = phraseOf(query);
   const all = words(phrase);
@@ -798,21 +837,35 @@ function altsOf(token) {
     const syns = SYNONYMS[token] ?? SYNONYMS[stem(token)] ?? [];
     return [...latinAlts(token, 1, "a"), ...syns.flatMap((syn) => latinAlts(syn, 0.7, "s"))];
   }
-  const alts = [{ key: `Z:${token}`, factor: 1, group: "a" }, { key: `z:${token}`, factor: 1, group: "a" }];
-  if (token.length <= ZH_SUB_MAX + 8) {
-    for (let i = 0; i < token.length; i += 1) for (let j = i + 1; j <= token.length; j += 1) {
-      if (j - i < token.length) alts.push({ key: `Z:${token.slice(i, j)}`, factor: 0, value: 8, group: "a" });
-    }
-  }
-  for (let i = 0; i + 2 <= token.length; i += 1) alts.push({ key: `z:${token.slice(i, i + 2)}`, factor: 0, value: 3, group: "b" });
+  const alts = runAlts(token, "");
   for (const [key, syns] of Object.entries(SYNONYMS)) {
     if (/^[a-z]/.test(key) || !token.includes(key)) continue;
     for (const syn of syns) alts.push(...latinAlts(syn, 0.7, "s"));
   }
   return alts;
 }
+function runAlts(token, ns) {
+  const alts = [{ key: `${ns}Z:${token}`, factor: 1, group: "a" }, { key: `${ns}z:${token}`, factor: 1, group: "a" }];
+  if (token.length <= ZH_SUB_MAX + 8) {
+    for (let i = 0; i < token.length; i += 1) for (let j = i + 1; j <= token.length; j += 1) {
+      if (j - i < token.length) alts.push({ key: `${ns}Z:${token.slice(i, j)}`, factor: 0, value: 8, group: "a" });
+    }
+  }
+  for (let i = 0; i + 2 <= token.length; i += 1) alts.push({ key: `${ns}z:${token.slice(i, i + 2)}`, factor: 0, value: 3, group: "b" });
+  return alts;
+}
+function localPlan(query, locale) {
+  const lang = locale?.toLowerCase().split("-")[0];
+  if (!lang || !Object.hasOwn(LOCAL_STOP, lang) || /^[a-z0-9-]+\.[a-z0-9-]+$/i.test(query.trim())) return;
+  const parts = localWords(query, lang);
+  if (!parts.length) return;
+  const ns = `${lang}:`;
+  const tokens = [...new Set(parts)].map((token) => ({ token, alts: LOCAL_RUNS[lang] ? runAlts(token, ns) : [{ key: ns + token, factor: 1, group: "a" }] }));
+  return { ns, phrase: parts.join(" "), all: [], tokens };
+}
+const exactKey = (p) => `${p.ns ?? ""}=${p.phrase}`;
 function keysOf(p) {
-  const keys = /* @__PURE__ */ new Set([`=${p.phrase}`, ...p.core ? [`=${p.core}`] : []]);
+  const keys = /* @__PURE__ */ new Set([exactKey(p), ...p.core ? [`=${p.core}`] : []]);
   for (const t of p.tokens) for (const a of t.alts) if (!a.prefix) keys.add(a.key);
   return [...keys];
 }
@@ -859,7 +912,7 @@ function score(p, lookup, effects = Infinity, priors = PRIORS) {
       total.set(ord, (total.get(ord) ?? 0) + v);
     }
   }
-  const exact = [...lookup.get(`=${p.phrase}`) ?? [], ...p.core ? lookup.get(`=${p.core}`) ?? [] : []];
+  const exact = [...lookup.get(exactKey(p)) ?? [], ...p.core ? lookup.get(`=${p.core}`) ?? [] : []];
   const whole = /* @__PURE__ */ new Map();
   for (let i = 0; i + 1 < exact.length; i += 2) {
     const ord = exact[i];
@@ -958,7 +1011,7 @@ function matchOf(s, p, priors, effects, link, themes, elements) {
   };
 }
 function fallback(p, kinds, best) {
-  if (best && best.p >= 0.7) return null;
+  if (p.ns || best && best.p >= 0.7) return null;
   const near = nearestKind(p, kinds);
   if (!best) return near;
   if (!near?.overlap) return null;
@@ -1091,13 +1144,14 @@ function answers(o, fit) {
   return { out, add, full };
 }
 function rank(rows, query, o = {}) {
-  const p = plan(query, o.themes);
+  const p = localPlan(query, o.lang) ?? plan(query, o.themes);
   const { index, lookup } = memoryIndex(rows, o.input ?? NO_INPUT);
   const use = o.prefix === false ? { get: lookup.get } : lookup;
   const n = index.effects.length;
   const themes = o.themes ?? [];
   const elements = o.elements ?? [];
   const top = p.tokens.length > 0 ? score(p, use, n, index.priors) : [];
+  if (p.ns && !top.length) return rank(rows, query, { ...o, lang: void 0 });
   const { out, full, add } = answers(o, index.fit);
   const matchAt = (s) => {
     const link = s.ord >= n ? index.links[s.ord - n] : void 0;
@@ -1215,7 +1269,7 @@ async function readFit(store) {
 async function findIndexed(query, store, o = {}) {
   const m = store.manifest;
   if (m.format !== FIND_FORMAT) throw new Error(`OpenVFX: this keyword index is format ${m.format}; this runtime reads format ${FIND_FORMAT}.`);
-  const p = plan(query, m.themes);
+  const p = localPlan(query, o.lang) ?? plan(query, m.themes);
   const pages = /* @__PURE__ */ new Map();
   const page = (group, n) => {
     const at = `${group}${n}`;
@@ -1232,6 +1286,7 @@ async function findIndexed(query, store, o = {}) {
     const merged = /* @__PURE__ */ new Map();
     for (const bucket of buckets) for (const key of keys) if (bucket && Object.hasOwn(bucket, key)) merged.set(key, bucket[key]);
     top = score(p, { get: (k) => merged.get(k) }, m.effects, m.priors);
+    if (p.ns && !top.length) return findIndexed(query, store, { ...o, lang: void 0 });
   }
   const matchAt = async (s) => {
     if (s.ord < m.effects) return matchOf(s, p, m.priors, [await effectAt(s.ord)], void 0, m.themes, m.elements);
@@ -1356,9 +1411,9 @@ const ${fx} = host.vfx;
  * effect whose id says the least else, so "coin" gives pickup.coin before death.coin-burst however many effects there
  * are. Here a word also scores against longer words it begins ("expl" finds explosions).
  */
-export function search(index, query, limit = 10) {
+export function search(index, query, limit = 10, lang = undefined) {
   const byId = new Map(index.effects.map((e) => [e.id, e]));
-  return rank(index.effects, query, { limit, themes: index.themes ?? [] }).filter((m) => m.kind === 'effect').map((m) => byId.get(m.id)).filter(Boolean);
+  return rank(index.effects, query, { limit, lang, themes: index.themes ?? [] }).filter((m) => m.kind === 'effect').map((m) => byId.get(m.id)).filter(Boolean);
 }
 
 export { rank, findIndexed, buildIndex, splitIndex, playCode, EFFECT_CAP };
@@ -1397,9 +1452,9 @@ async function keywordStore(src, revision) {
  * Matches for words: through the registry's keyword index (links too) when it has one, else over index.json. With a
  * revision, through that pinned revision of the index. `revision` in the answer names the index revision used.
  */
-export async function findMatches(src, index, query, limit = 5, revision = undefined, profile = undefined) {
+export async function findMatches(src, index, query, limit = 5, revision = undefined, profile = undefined, lang = undefined) {
   const store = await keywordStore(src, revision);
-  const matches = store ? await findIndexed(query, store, { limit, profile }) : rank(index.effects, query, { limit, profile, themes: index.themes ?? [] });
+  const matches = store ? await findIndexed(query, store, { limit, profile, lang }) : rank(index.effects, query, { limit, profile, lang, themes: index.themes ?? [] });
   for (const m of matches) for (const step of m.steps) if (!ID.test(step.effect)) throw new Fail(`Refused a malformed effect id from the keyword index: ${JSON.stringify(step.effect)}`);
   return { matches, indexed: store !== null, revision: store?.manifest.revision };
 }
@@ -1421,13 +1476,13 @@ export function buildHint(best) {
 }
 
 /** A whole page that plays a match: the runtime, that effect's script, a canvas and the play call. */
-export function pageCode(match, index, query, revision = undefined, hint = undefined) {
+export function pageCode(match, index, query, revision = undefined, hint = undefined, lang = undefined) {
   const base = `${String(index.registry ?? DEFAULT_SOURCE).replace(/\/?$/, '/')}dist/v${String(index.version ?? '0').split('.')[0]}/`;
   const scripts = match.steps.map((s) => {
     const [category, name] = s.effect.split('.');
     return `<script src="${base}classic/effects/${category}/${name}.js"></script>`;
   });
-  const where = [revision && `revision: '${revision}'`, match.profile && `profile: ${JSON.stringify(match.profile)}`].filter(Boolean);
+  const where = [lang && `lang: ${JSON.stringify(lang).replaceAll('<', '\\u003c')}`, revision && `revision: '${revision}'`, match.profile && `profile: ${JSON.stringify(match.profile)}`].filter(Boolean);
   return [
     '<canvas id="fx" width="640" height="360"></canvas>',
     `<script src="${base}openvfx.js"></script>`,
@@ -1939,7 +1994,7 @@ export async function main(argv, out = console.log) {
     case 'search': {
       if (args.length === 0) throw new Fail('Give some words to search for: node vfx.mjs search explosion', 2);
       const index = await loadIndex(openSource(flags.from));
-      const hits = search(index, args.join(' '), Number(flags.limit ?? 10));
+      const hits = search(index, args.join(' '), Number(flags.limit ?? 10), flags.lang);
       emit(hits, hits.length > 0 ? hits.map(printEntry).join('\n') : `No effect matches "${args.join(' ')}". Try a plainer word, such as hit, pickup, rain or explosion.`);
       return 0;
     }
@@ -1949,7 +2004,7 @@ export async function main(argv, out = console.log) {
       const src = openSource(flags.from);
       const index = await loadIndex(src);
       const query = args.join(' ');
-      const { matches, indexed, revision } = await findMatches(src, index, query, Number(flags.limit ?? 5), flags.revision, profile);
+      const { matches, indexed, revision } = await findMatches(src, index, query, Number(flags.limit ?? 5), flags.revision, profile, flags.lang);
       // A weak answer says so: below WEAK_P the effect does not fit, so build one and contribute it (BUILD_URL).
       const { weak, best } = weakness(matches);
       const hint = weak ? buildHint(best) : undefined;
@@ -1961,7 +2016,7 @@ export async function main(argv, out = console.log) {
       if (!indexed) lines.push('(searched index.json: this registry has no keyword index, so no links)');
       else lines.push(`(keyword index revision ${revision}; pin it with --revision ${revision})`);
       if (hint) lines.push(hint);
-      const code = flags.code ? pageCode(matches[0], index, query, revision, hint) : undefined;
+      const code = flags.code ? pageCode(matches[0], index, query, revision, hint, flags.lang) : undefined;
       if (code) lines.push('', code);
       emit({ query, revision, matches, weak, ...(weak ? { build: BUILD_URL } : {}), ...(code ? { code } : {}) }, lines.join('\n'));
       return 0;

@@ -27,6 +27,8 @@ import type { ContextFit, Fit, Profile } from './context.ts';
 /** Search can name a theme alongside the player's context, without importing a theme object. */
 export type SearchProfile = Profile & { theme?: string };
 export interface FindOptions {
+  /** Prefer per-effect phrases in this language; otherwise use the standard English/Chinese index. */
+  lang?: string;
   limit?: number;
   /** Only an explicit profile enables fit ranking. An empty one checks the theme of each play. */
   profile?: SearchProfile;
@@ -130,6 +132,28 @@ export const nameWords = (name: string): string[] => [...new Set([...words(name)
 /** A phrase as one key: lower case, single spaces. */
 const phraseOf = (text: unknown): string => String(text ?? '').toLowerCase().trim().replace(/\s+/g, ' ');
 
+// Only explicitly selected locales use these tokens. Keep words(), including its English stem callers,
+// and CJK_RUN unchanged: they also determine default posting caps, ties, style options and link sizes.
+const LOCAL_STOP: Readonly<Record<string, readonly string[]>> = {
+  es: ['a', 'al', 'con', 'de', 'del', 'el', 'en', 'la', 'las', 'los', 'para', 'por', 'un', 'una', 'y'],
+  pt: ['a', 'as', 'com', 'da', 'das', 'de', 'do', 'dos', 'e', 'em', 'na', 'no', 'o', 'os', 'para', 'um', 'uma'],
+  fr: ['a', 'au', 'aux', 'avec', 'd', 'de', 'des', 'du', 'en', 'et', 'l', 'la', 'le', 'les', 'pour', 'un', 'une'],
+  de: ['am', 'an', 'auf', 'aus', 'das', 'dem', 'den', 'der', 'des', 'die', 'ein', 'eine', 'im', 'in', 'mit', 'und', 'von', 'zu', 'zum'],
+  ru: [], ar: [], ja: [], ko: [],
+};
+const LOCAL_RUNS: Readonly<Record<string, RegExp>> = {
+  ja: new RegExp(`[${CJK.slice(1, -1)}\\u3040-\\u30ff\\u31f0-\\u31ff]+`, 'g'),
+  ko: new RegExp(`[${CJK.slice(1, -1)}\\u1100-\\u11ff\\u3130-\\u318f\\uac00-\\ud7af]+`, 'g'),
+};
+function localWords(text: string, lang: string): string[] {
+  const p = text.normalize('NFKC').toLowerCase();
+  if (lang === 'ru') return p.replace(/\u0451/g, '\u0435').match(/[\p{Script=Cyrillic}0-9]+/gu) ?? [];
+  if (lang === 'ar') return p.replace(/[\p{M}\u0640]/gu, '').match(/[\p{Script=Arabic}0-9]+/gu) ?? [];
+  const runs = LOCAL_RUNS[lang];
+  if (runs) return p.match(runs) ?? [];
+  return words(p.replace(/\u00df/g, 'ss').replace(/\u0153/g, 'oe')).filter((w) => !LOCAL_STOP[lang]!.includes(w));
+}
+
 // ---------------------------------------------------------------- rows
 
 /** What search reads of an effect: the registry's index.json entry has every field. */
@@ -138,7 +162,7 @@ export interface FindRow {
   title: string;
   category?: string;
   use?: string;
-  find?: { en?: readonly string[]; zh?: readonly string[] };
+  find?: Readonly<Record<string, readonly string[] | undefined>>;
   events?: readonly string[];
   parts?: readonly string[];
   /** Parameter names, or the registry's { name: spec } table. */
@@ -212,10 +236,10 @@ const unit = (x: unknown, fallback: number): number => (typeof x === 'number' &&
 function put(keys: Map<string, number>, key: string, weight: number): void {
   if (key && (keys.get(key) ?? 0) < weight) keys.set(key, weight);
 }
-function putZh(keys: Map<string, number>, phrase: string): void {
-  put(keys, `Z:${phrase}`, 10);
+function putZh(keys: Map<string, number>, phrase: string, ns = ''): void {
+  put(keys, `${ns}Z:${phrase}`, 10);
   if (phrase.length > ZH_SUB_MAX) return;
-  for (let i = 0; i < phrase.length; i += 1) for (let j = i + 1; j <= phrase.length; j += 1) put(keys, `z:${phrase.slice(i, j)}`, 8);
+  for (let i = 0; i < phrase.length; i += 1) for (let j = i + 1; j <= phrase.length; j += 1) put(keys, `${ns}z:${phrase.slice(i, j)}`, 8);
 }
 
 // Distinguish a former id with a preserved preset from an ordinary search phrase in either index.
@@ -240,6 +264,19 @@ export function effectKeys(row: FindRow): Map<string, number> {
     if (first) put(keys, `=${phraseOf(first)}`, phraseOf(first) === short ? 22 : 21);
   }
   for (const p of row.find?.zh ?? []) putZh(keys, phraseOf(p));
+  for (const [lang, phrases] of Object.entries(row.find ?? {})) {
+    if (!Object.hasOwn(LOCAL_STOP, lang) || !phrases) continue;
+    const ns = `${lang}:`;
+    for (const phrase of phrases) {
+      const parts = localWords(phrase, lang);
+      if (!parts.length) continue;
+      put(keys, `${ns}=${parts.join(' ')}`, 20);
+      for (const word of parts) {
+        if (LOCAL_RUNS[lang]) putZh(keys, word, ns);
+        else put(keys, ns + word, 8);
+      }
+    }
+  }
   return keys;
 }
 
@@ -515,7 +552,11 @@ export function fnv1a(text: string, seed = 0x811c9dc5): number {
 }
 const hex8 = (n: number): string => n.toString(16).padStart(8, '0');
 /** The bucket of a key. Chinese keys go by their first character, so the substrings of one query run share buckets. */
-export const bucketOf = (key: string, buckets: number): number => fnv1a(key.startsWith('z:') || key.startsWith('Z:') ? `z:${key.slice(2, 3)}` : key) % buckets;
+export const bucketOf = (key: string, buckets: number): number => {
+  // Keep a run's substring lookups together by namespace and initial character.
+  const start = /^(?:ja:|ko:)?[zZ]:/.exec(key)?.[0];
+  return fnv1a(start ? start.toLowerCase() + key.charAt(start.length) : key) % buckets;
+};
 
 // ---------------------------------------------------------------- queries
 
@@ -524,6 +565,8 @@ interface Alt { key: string; factor: number; value?: number; group: 'a' | 'b' | 
 /** A query read once: its subject words, how each can score, and the words that ask for a style. */
 export interface Plan {
   phrase: string;
+  /** Prefix for explicit translated phrases only. */
+  ns?: string;
   /** The phrase without its colour and art-style words ("pixel red explosion" -> "explosion"), when that differs. */
   core?: string;
   /** All the query's latin words, for the style. */
@@ -559,13 +602,7 @@ function altsOf(token: string): Alt[] {
     const syns = SYNONYMS[token] ?? SYNONYMS[stem(token)] ?? [];
     return [...latinAlts(token, 1, 'a'), ...syns.flatMap((syn) => latinAlts(syn, 0.7, 's'))];
   }
-  const alts: Alt[] = [{ key: `Z:${token}`, factor: 1, group: 'a' }, { key: `z:${token}`, factor: 1, group: 'a' }];
-  if (token.length <= ZH_SUB_MAX + 8) {
-    for (let i = 0; i < token.length; i += 1) for (let j = i + 1; j <= token.length; j += 1) {
-      if (j - i < token.length) alts.push({ key: `Z:${token.slice(i, j)}`, factor: 0, value: 8, group: 'a' });
-    }
-  }
-  for (let i = 0; i + 2 <= token.length; i += 1) alts.push({ key: `z:${token.slice(i, i + 2)}`, factor: 0, value: 3, group: 'b' });
+  const alts = runAlts(token, '');
   for (const [key, syns] of Object.entries(SYNONYMS)) {
     if (/^[a-z]/.test(key) || !token.includes(key)) continue;
     for (const syn of syns) alts.push(...latinAlts(syn, 0.7, 's'));
@@ -573,9 +610,33 @@ function altsOf(token: string): Alt[] {
   return alts;
 }
 
+function runAlts(token: string, ns: string): Alt[] {
+  const alts: Alt[] = [{ key: `${ns}Z:${token}`, factor: 1, group: 'a' }, { key: `${ns}z:${token}`, factor: 1, group: 'a' }];
+  if (token.length <= ZH_SUB_MAX + 8) {
+    for (let i = 0; i < token.length; i += 1) for (let j = i + 1; j <= token.length; j += 1) {
+      if (j - i < token.length) alts.push({ key: `${ns}Z:${token.slice(i, j)}`, factor: 0, value: 8, group: 'a' });
+    }
+  }
+  for (let i = 0; i + 2 <= token.length; i += 1) alts.push({ key: `${ns}z:${token.slice(i, i + 2)}`, factor: 0, value: 3, group: 'b' });
+  return alts;
+}
+
+/** Do not infer a language from a shared spelling or interpret translated words as English styles. */
+function localPlan(query: string, locale?: string): Plan | undefined {
+  const lang = locale?.toLowerCase().split('-')[0];
+  if (!lang || !Object.hasOwn(LOCAL_STOP, lang) || /^[a-z0-9-]+\.[a-z0-9-]+$/i.test(query.trim())) return;
+  const parts = localWords(query, lang);
+  if (!parts.length) return;
+  const ns = `${lang}:`;
+  const tokens = [...new Set(parts)].map((token) => ({ token, alts: LOCAL_RUNS[lang] ? runAlts(token, ns) : [{ key: ns + token, factor: 1, group: 'a' as const }] }));
+  return { ns, phrase: parts.join(' '), all: [], tokens };
+}
+
+const exactKey = (p: Plan): string => `${p.ns ?? ''}=${p.phrase}`;
+
 /** Every key a plan reads (prefix scans aside): what a split index must fetch the buckets of. */
 export function keysOf(p: Plan): string[] {
-  const keys = new Set<string>([`=${p.phrase}`, ...(p.core ? [`=${p.core}`] : [])]);
+  const keys = new Set<string>([exactKey(p), ...(p.core ? [`=${p.core}`] : [])]);
   for (const t of p.tokens) for (const a of t.alts) if (!a.prefix) keys.add(a.key);
   return [...keys];
 }
@@ -648,7 +709,7 @@ export function score(p: Plan, lookup: Lookup, effects = Infinity, priors: Prior
   }
   // The whole query is this one's id, title, find phrase or link keyword: it matches every word as a title word
   // would, even where a common word's list was capped, and gains the phrase's weight.
-  const exact = [...(lookup.get(`=${p.phrase}`) ?? []), ...(p.core ? lookup.get(`=${p.core}`) ?? [] : [])];
+  const exact = [...(lookup.get(exactKey(p)) ?? []), ...(p.core ? lookup.get(`=${p.core}`) ?? [] : [])];
   const whole = new Map<number, number>();
   for (let i = 0; i + 1 < exact.length; i += 2) {
     const ord = exact[i] as number;
@@ -777,7 +838,7 @@ function matchOf(s: Scored, p: Plan, priors: Priors, effects: EffectEntry[], lin
 // With no close literal answer, compose a recognised shape. Require a real subject match: a colour,
 // material or manner alone must not turn a longer, unrelated request into a kind hit.
 function fallback(p: Plan, kinds: readonly KindEntry[], best?: Match): Near | null {
-  if (best && best.p >= 0.7) return null;
+  if (p.ns || (best && best.p >= 0.7)) return null;
   const near = nearestKind(p, kinds);
   if (!best) return near;
   if (!near?.overlap) return null;
@@ -924,13 +985,14 @@ function answers(o: FindOptions, fit?: FitTable) {
  * with the same options is listed at its better place). Never empty while there is an effect: the nearest kind's lead.
  */
 export function rank(rows: readonly FindRow[], query: string, o: RankOptions = {}): Match[] {
-  const p = plan(query, o.themes);
+  const p = localPlan(query, o.lang) ?? plan(query, o.themes);
   const { index, lookup } = memoryIndex(rows, o.input ?? NO_INPUT);
   const use: Lookup = o.prefix === false ? { get: lookup.get } : lookup;
   const n = index.effects.length;
   const themes = o.themes ?? [];
   const elements = o.elements ?? [];
   const top = p.tokens.length > 0 ? score(p, use, n, index.priors) : [];
+  if (p.ns && !top.length) return rank(rows, query, { ...o, lang: undefined });
   const { out, full, add } = answers(o, index.fit);
   const matchAt = (s: Scored): Match => {
     const link = s.ord >= n ? index.links[s.ord - n] : undefined;
@@ -1108,7 +1170,7 @@ async function readFit(store: FindStore): Promise<FitTable | undefined> {
 export async function findIndexed(query: string, store: FindStore, o: FindOptions = {}): Promise<Match[]> {
   const m = store.manifest;
   if (m.format !== FIND_FORMAT) throw new Error(`OpenVFX: this keyword index is format ${m.format}; this runtime reads format ${FIND_FORMAT}.`);
-  const p = plan(query, m.themes);
+  const p = localPlan(query, o.lang) ?? plan(query, m.themes);
   const pages = new Map<string, Promise<unknown[]>>();
   const page = (group: FileGroup, n: number): Promise<unknown[]> => {
     const at = `${group}${n}`;
@@ -1125,6 +1187,7 @@ export async function findIndexed(query: string, store: FindStore, o: FindOption
     const merged = new Map<string, number[]>();
     for (const bucket of buckets) for (const key of keys) if (bucket && Object.hasOwn(bucket, key)) merged.set(key, bucket[key] as number[]);
     top = score(p, { get: (k) => merged.get(k) }, m.effects, m.priors);
+    if (p.ns && !top.length) return findIndexed(query, store, { ...o, lang: undefined });
   }
   const matchAt = async (s: Scored): Promise<Match> => {
     if (s.ord < m.effects) return matchOf(s, p, m.priors, [await effectAt(s.ord)], undefined, m.themes, m.elements);
