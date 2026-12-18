@@ -51,7 +51,7 @@ export async function fixture(t, n = 2) {
     const job = `hero/${ids[i]}`;
     assert.equal(await next(ctx, { agent, job }), 0);
     writeFileSync(draft(ctx, ids[i]), change(i));
-    await run(ctx, ['preview', ids[i]]);
+    await run(ctx, ['preview', ids[i]], { agent });
     assert.equal(await done(ctx, job, { agent }), 0, printed());
   }
   async function batch() {

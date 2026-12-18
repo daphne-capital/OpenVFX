@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Coordinator: open <effect> --candidates N [--round 2], status [effect], pairs <effect>,
-// rank <effect>, promote <effect> <candidate> [--yes]. Author: preview <candidate>.
+// rank <effect>, promote <effect> <candidate> [--yes]. Author: preview <candidate> --agent <name>.
 // Every command accepts --work <dir>. See docs/PIPELINE.md, Hero effects.
 import { spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
@@ -11,7 +11,7 @@ import { GATE_VERSION } from './lib/records.mjs';
 import { makeContext } from './work/context.mjs';
 import { plan } from './work/commands.mjs';
 import { accepted, baseHash, draft, hash, manifest, picture, sheet, stage, tournaments } from './work/hero-state.mjs';
-import { ID, readJson, takeLock, writeJsonAtomic } from './work/state.mjs';
+import { ID, jobLock, readJson, takeLock, writeJsonAtomic } from './work/state.mjs';
 import { makeBatch } from './work/types/duel.mjs';
 
 function results(ctx, round) {
@@ -95,14 +95,20 @@ function pairs(ctx, cup) {
   return queue(ctx, cup, 'duel');
 }
 
-function preview(ctx, id) {
-  if (!ID.test(id) || !readJson(ctx.paths.claim('hero', id)) || accepted(ctx, 'hero', id)) throw new Error('Preview requires an active hero claim');
-  const job = readJson(ctx.paths.job('hero', id));
-  const cup = readJson(manifest(ctx, job.in.effect));
-  const source = readFileSync(draft(ctx, id), 'utf8');
-  stage(ctx, cup, source, `preview-${id}`);
-  writeJsonAtomic(ctx.paths.out('hero', id), { source });
-  console.log(picture(ctx, `preview-${id}`));
+function preview(ctx, id, agent) {
+  if (!ID.test(id) || !agent) throw new Error('Preview requires an active hero claim and --agent');
+  const release = jobLock(ctx.paths, 'hero', id);
+  if (!release) throw new Error(`hero/${id} is busy`);
+  try {
+    if (readJson(ctx.paths.claim('hero', id))?.agent !== agent || existsSync(ctx.paths.done('hero', id)) ||
+        existsSync(ctx.paths.failed('hero', id))) throw new Error(`You do not hold hero/${id}`);
+    const job = readJson(ctx.paths.job('hero', id));
+    const cup = readJson(manifest(ctx, job.in.effect));
+    const source = readFileSync(draft(ctx, id), 'utf8');
+    stage(ctx, cup, source, `preview-${id}`);
+    writeJsonAtomic(ctx.paths.out('hero', id), { source });
+    console.log(picture(ctx, `preview-${id}`));
+  } finally { release(); }
 }
 
 function promote(ctx, cup, id, yes) {
@@ -135,8 +141,9 @@ function promote(ctx, cup, id, yes) {
 export async function run(ctx, [cmd, effect, candidate, ...extra], opts = {}) {
   if (!ctx.paths || !ctx.root) throw new Error('Run in a checkout with a work folder');
   if (extra.length || (cmd === 'promote') !== (candidate !== undefined) || (cmd !== 'promote' && opts.yes) ||
+      (cmd !== 'preview' && opts.agent !== undefined) ||
       (cmd !== 'open' && (opts.round !== undefined || opts.candidates !== undefined))) throw new Error('Unexpected arguments');
-  if (cmd === 'preview' && effect) return preview(ctx, effect);
+  if (cmd === 'preview' && effect) return preview(ctx, effect, opts.agent);
   if (cmd === 'status' && !effect) {
     for (const cup of tournaments(ctx)) await run(ctx, ['status', cup.effect]);
     return;
@@ -165,7 +172,7 @@ export async function run(ctx, [cmd, effect, candidate, ...extra], opts = {}) {
 if (import.meta.filename === process.argv[1]) {
   try {
     const { positionals, values } = parseArgs({ allowPositionals: true, options: {
-      work: { type: 'string' }, round: { type: 'string' }, candidates: { type: 'string' }, yes: { type: 'boolean' },
+      agent: { type: 'string' }, work: { type: 'string' }, round: { type: 'string' }, candidates: { type: 'string' }, yes: { type: 'boolean' },
     } });
     if (values.work !== undefined && !values.work.trim()) throw new Error('--work needs a directory');
     await run(makeContext({ work: values.work }), positionals, values);

@@ -8,6 +8,17 @@ import { choosePairs, forecast, rate } from './lib/hero-rating.mjs';
 import { fail, next } from './work/commands.mjs';
 import { readJson, writeJsonAtomic } from './work/state.mjs';
 
+test('only the current claim holder can preview a candidate', async t => {
+  const { ctx, ids: [id], printed } = await fixture(t);
+  assert.equal(await next(ctx, { agent: 'maker', job: `hero/${id}` }), 0);
+  assert.ok(printed().includes(`preview ${id} --agent maker`));
+  await assert.rejects(run(ctx, ['preview', id]), /--agent/);
+  await assert.rejects(run(ctx, ['preview', id], { agent: 'other' }), /do not hold/);
+  assert.ok(!readJson(ctx.paths.out('hero', id)));
+  await run(ctx, ['preview', id], { agent: 'maker' });
+  assert.equal(readJson(ctx.paths.out('hero', id)).source, base);
+});
+
 test('giving up retires a failed entry without blocking the surviving pair', async t => {
   const { ctx, submit, cmd, ids, cup } = await fixture(t, 3);
   await submit(0);
