@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.powder-line",
   "src": {
-    "effects/trail/powder-line.ts": "d32bfbb326665fda1146c910ddf4bd5f96a4e965d3f921d1d958fa8826e55409"
+    "effects/trail/powder-line.ts": "200a651ab7d75761ccca9455e13b9f9f4515b7bed93c7c8be35edf2d367fc991"
   },
   "kind": "grains",
   "kind2": "trail",
@@ -154,6 +154,17 @@
         "c": [
           "ash in a gust",
           "windswept charcoal dust"
+        ]
+      },
+      "inkSmear": {
+        "e": [
+          "dark ink line smearing sideways",
+          "black ink streak",
+          "horizontal ink smudge"
+        ],
+        "c": [
+          "smeared brush stroke",
+          "dragged ink"
         ]
       }
     },

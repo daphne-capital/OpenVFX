@@ -1,15 +1,15 @@
 {
   "id": "trail.powder-line",
-  "author": "astra-build-4397",
+  "author": "astra-build-4452",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/trail/powder-line.ts": "d32bfbb326665fda1146c910ddf4bd5f96a4e965d3f921d1d958fa8826e55409",
+    "effects/trail/powder-line.ts": "200a651ab7d75761ccca9455e13b9f9f4515b7bed93c7c8be35edf2d367fc991",
     "shapes/powder-line.ts": "7aa16a4f1e149400e030cc887e40b32d2df3207dbab1e87bb25d125adecbf482"
   },
   "sheet": "4e1225a84bdfa2566754a47cc88dab5dcdc76b3494786b397d5910a3c8a768cf",
-  "at": "2026-12-18T11:44:32.212Z",
+  "at": "2026-12-18T12:07:54.735Z",
   "history": []
 }

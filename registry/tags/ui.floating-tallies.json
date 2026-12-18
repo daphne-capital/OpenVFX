@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ui.floating-tallies",
   "src": {
-    "effects/ui/floating-tallies.ts": "91730ce38c4812241e6c94fc89be842745bcc8d17c3004ca986b2e9a749bc1c6"
+    "effects/ui/floating-tallies.ts": "4a7f82dfbf13a6715de97bc1935c1465bb5cb0d77ba1831e18773e366d9d1cc3"
   },
   "kind": "trace",
   "kind2": null,
@@ -100,6 +100,17 @@
         "c": [
           "gauge markings",
           "measurement scale"
+        ]
+      },
+      "chalkFive": {
+        "e": [
+          "five chalk tally marks",
+          "chalkboard tally strokes",
+          "white chalk counting marks"
+        ],
+        "c": [
+          "chalk scoreboard",
+          "handwritten count of five"
         ]
       }
     },

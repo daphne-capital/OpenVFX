@@ -25,6 +25,8 @@ export default defineEffect({
   id: 'ui.viscous',
   title: 'Honey rope',
   category: 'ui',
+  kind: 'liquid',
+  objects: ['plate', 'spoon'],
   use: 'A thick liquid, such as honey, syrup or jam, pours from a spoon and coils itself into a growing stack. Place it at the middle of the plate; stop it when the pouring ends.',
   find: {
     en: ['honey', 'honey pour', 'syrup', 'spoon rope', 'viscous fluid', 'coiling honey', 'jam', 'molasses', 'thick liquid', 'drizzle'],
@@ -67,6 +69,12 @@ export default defineEffect({
     tall: {
       about: 'A long thin pour from high above that wanders as it lands.',
       params: { drop: 2.6, thickness: 0.1, sway: 1, swing: 1, coils: 6 },
+    },
+    inkRibbon: {
+      about: 'A thick ribbon of dark ink pours down and folds over itself in broad glossy layers.',
+      colors: ['#393348', '#100d19', '#625578', '#aea2c1'], glow: 0,
+      params: { thickness: 0.26, drop: 1.65, coils: 4, radius: 0.74, sway: 1, sink: 0, swing: 1, shine: 0.85, glints: 0 },
+      parts: { spoon: { off: true }, plate: { off: true }, pool: { off: true }, rope: { size: 2.6 } },
     },
   },
   build(fx) {

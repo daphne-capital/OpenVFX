@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ui.vaccination-card-stamp-glow",
   "src": {
-    "effects/ui/vaccination-card-stamp-glow.ts": "b9117380d02d48e4ed86f74f6a816913b77cbea2494b45030ddf37544fb02b98"
+    "effects/ui/vaccination-card-stamp-glow.ts": "a58e9a7538d38eb82dac849df7b82824579ae6e7f73727a4fb1d1e073944b610"
   },
   "kind": "sweep",
   "kind2": "glints",
@@ -140,6 +140,17 @@
         "c": [
           "gold embossed stamp",
           "dark plaque gold stamp"
+        ]
+      },
+      "glowingInkCircle": {
+        "e": [
+          "glowing ink circle on paper",
+          "luminous blue ink ring",
+          "circular stamp on kraft paper"
+        ],
+        "c": [
+          "glowing paper seal",
+          "blue stamp halo"
         ]
       }
     },

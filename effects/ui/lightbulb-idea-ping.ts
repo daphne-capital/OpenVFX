@@ -278,6 +278,15 @@ export default defineEffect({
       params: { bulbSize: 1.4, popHeight: 0.15, ringSpread: 1.4, sparkles: 0, motes: 0 },
       parts: { bulb: { off: true }, rays: { off: true }, pingRing: { speed: 0.65 } },
     },
+    alertRipple: {
+      about: 'A bright amber flash sends two red and gold warning rings rippling outward.',
+      colors: ['#ff4829', '#ffb428', '#ff283b', '#fffbd6'],
+      intensity: 1.35,
+      glow: 1.55,
+      speed: 1.12,
+      params: { bulbSize: 1.28, popHeight: 0.15, rayCount: 3, ringSpread: 1.55, sparkles: 3, motes: 0 },
+      parts: { bulb: { off: true }, rays: { size: 0.38, speed: 2, colors: ['#ffde76', '#fffde0'] } },
+    },
     spicyScheme: {
       about: 'A mischievous crimson-amber scheme: extra-bouncy multi-wobble bulb with hot coral rays and brisk ping rings.',
       colors: ['#ff6b6b', '#c92a2a', '#ffd43b', '#fff5f5'],

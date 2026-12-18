@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ui.viscous",
   "src": {
-    "effects/ui/viscous.ts": "ec56caa93911a47ce158da3f8ac504b01ca1b84b25491cb94d8d309f99741d53"
+    "effects/ui/viscous.ts": "fd25d3f63501343bb0756ece1ab1998f1d856e4bdaedf7395c299001f6c77e05"
   },
   "kind": "liquid",
   "kind2": null,
@@ -20,13 +20,11 @@
       "ambient"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:astra-build-4461",
   "at": "2026-12-16T21:36:07.706Z",
   "passes": 2,
   "note": "split: spoon is a prop; coils, pool, rope remain",
-  "flags": [
-    "basic-shape:plate"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -122,6 +120,18 @@
         "c": [
           "tall golden drizzle",
           "delicate spoon pour"
+        ]
+      },
+      "inkRibbon": {
+        "e": [
+          "dark thick folding liquid ribbon",
+          "ink folding over itself",
+          "heavy black syrup pour",
+          "glossy liquid folds"
+        ],
+        "c": [
+          "coiling ink",
+          "viscous ribbon"
         ]
       }
     },

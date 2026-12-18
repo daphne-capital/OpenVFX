@@ -2,7 +2,7 @@
   "v": 1,
   "id": "vehicle.motorcycles",
   "src": {
-    "effects/vehicle/motorcycles.ts": "2683d01dc012867d316d07f3cfcdc6689457b7062c7ace7e5a8638fca896dfff"
+    "effects/vehicle/motorcycles.ts": "f2fe07aa33cc382189a8677cbc1069c5263aec95eaf5406bed19bab7f4a5754e"
   },
   "kind": "strips",
   "kind2": null,
@@ -146,6 +146,17 @@
           "loose fabric streamers flapping",
           "frayed cloth ribbons in airflow",
           "trailing fabric strips blowing"
+        ]
+      },
+      "heavyCape": {
+        "e": [
+          "heavy cape billowing in wind",
+          "windblown crimson cloak",
+          "gold trimmed cape"
+        ],
+        "c": [
+          "slow billowing mantle",
+          "cloak caught in a gust"
         ]
       }
     },

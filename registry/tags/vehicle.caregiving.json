@@ -2,7 +2,7 @@
   "v": 1,
   "id": "vehicle.caregiving",
   "src": {
-    "effects/vehicle/caregiving.ts": "609c9407b7d0bcd5e39a3719d13ecc8070932ad137b8d8e4b9c016ddda956cc6"
+    "effects/vehicle/caregiving.ts": "a619a732e84a037815fa951a48412cc235549e67939e69600bda3fe607d25f43"
   },
   "kind": "lightcast",
   "kind2": "glow",
@@ -117,6 +117,17 @@
           "no dust bare hallway",
           "unattended opening doors",
           "quiet ambient corridor"
+        ]
+      },
+      "corridorTrail": {
+        "e": [
+          "short light trail down corridor",
+          "blue hallway light trail",
+          "fading corridor chevrons"
+        ],
+        "c": [
+          "running lights",
+          "short glowing trail"
         ]
       }
     },

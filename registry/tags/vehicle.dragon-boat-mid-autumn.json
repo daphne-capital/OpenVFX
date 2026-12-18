@@ -2,7 +2,7 @@
   "v": 1,
   "id": "vehicle.dragon-boat-mid-autumn",
   "src": {
-    "effects/vehicle/dragon-boat-mid-autumn.ts": "17b755245c365a8736e05132f383c3a4bdd8849f90a20c46df9429b7ac4f3aa0"
+    "effects/vehicle/dragon-boat-mid-autumn.ts": "78d50c778584b92aa47ac54f7b71490d21b8cb6e1ff5de9308e956f5cf47599e"
   },
   "kind": "rings",
   "kind2": null,
@@ -21,14 +21,11 @@
       "ambient"
     ]
   },
-  "by": "text:claude-haiku-5-5",
+  "by": "migrate:look:gpt-6.3-astra",
   "at": "2026-12-16T04:13:47.489Z",
   "passes": 2,
   "note": "rings, wake and spray remain; no boats or drum",
-  "flags": [
-    "basic-shape:boats",
-    "basic-shape:drum"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -110,12 +107,17 @@
       "storm": {
         "e": [
           "stormy ragged ripples",
-          "rough water spray wake"
+          "rough water spray wake",
+          "water ripples bending around wake",
+          "waves curving around boat wake",
+          "distorted river ripple rings"
         ],
         "c": [
           "choppy river rings",
           "torn water ripples",
-          "crowded storm waves"
+          "crowded storm waves",
+          "rough water",
+          "boat wake"
         ]
       },
       "glass": {

@@ -399,6 +399,17 @@ export default defineEffect({
         glints: { size: 1.1, glow: 0.7 },
       },
     },
+    inkSmear: {
+      about: 'A dark ink line smears to the right, leaving fine streaks along its edges.',
+      colors: ['#434e67', '#252d40', '#717f95'],
+      params: { length: 3, width: 0.42, curve: 0.06, speed: 4.6, grains: 32, dust: 60, sparkle: 0, roughness: 0.15 },
+      parts: {
+        bed: { blend: 'normal' },
+        grains: { size: 0.65, stretch: [1.8, 0.65], offset: [0, -0.14], blend: 'normal' },
+        ridge: { colors: ['#131825', '#090c15', '#272c3a'], size: 2.4, blend: 'normal' },
+        dust: { colors: ['#465572', '#232a41', '#73849c'], size: 1.7, stretch: [2.8, 0.68], offset: [0, -0.06], blend: 'normal' },
+      },
+    },
     fineLine: {
       about: 'A crisp, straight, fine-grained powder line laid down swiftly with light dust.',
       colors: ['#c8c0d4', '#6d6580', '#f0e8ff'],

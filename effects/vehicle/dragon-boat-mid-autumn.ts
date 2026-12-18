@@ -107,6 +107,8 @@ export default defineEffect({
   id: 'vehicle.dragon-boat-mid-autumn',
   title: 'Drum beat ripples',
   category: 'vehicle',
+  kind: 'rings',
+  objects: ['boats', 'drum'],
   use: 'A dragon boat race on a river: loop it where the drummer sits at the bow of a boat, and the rings of the beat spread across the water.',
   find: {
     en: ['drum ripples', 'dragon boat', 'drum beat', 'water ripples', 'boat wake', 'river ripples', 'rowing beat', 'race drum'],

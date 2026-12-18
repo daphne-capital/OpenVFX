@@ -283,6 +283,8 @@ export default defineEffect({
   id: 'vehicle.night-endurance-headlight-stint',
   title: 'Night Endurance Headlight Stint',
   category: 'vehicle',
+  kind: 'lightcast',
+  objects: ['lamps'],
   use: 'Twin racing high-beam cones cut along +x through a damp foggy night road with rolling mist, rain needles, wet tarmac glare and flickering moths, then dip smoothly down when stopped; place at the car nose pointing forward.',
   find: {
     en: [
@@ -380,6 +382,17 @@ export default defineEffect({
       colors: ['#ffe399', '#8c693a', '#ffb84d', '#fff6dc'],
       params: { beamReach: 1.8, beamSpread: 0.85, fogDensity: 0.7, rainRate: 0, flareWidth: 0.55 },
       parts: { roadSheen: { off: true } },
+    },
+    fogSpotlight: {
+      about: 'A steady shaft of cool white light cuts through drifting blue-gray fog.',
+      colors: ['#d7edff', '#647e9a', '#b4d3e8', '#ffffff'],
+      glow: 0.22,
+      params: { beamReach: 3.65, beamSpread: 0.92, lampGap: 0.22, fogDensity: 1.5, dipPulse: 0, rainRate: 0, mothCount: 0 },
+      parts: {
+        lamps: { off: true },
+        roadSheen: { off: true },
+        fogBanks: { size: 2.3, colors: ['#32475d', '#50677e'] },
+      },
     },
     cyberNightRun: {
       about: 'Neon expressway midnight stint: electric cyan-magenta high beams slicing through driving rain and wide wet tarmac sheen.',
