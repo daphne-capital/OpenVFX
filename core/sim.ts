@@ -8,7 +8,7 @@ import type { Place } from './frame.ts';
 import type { Layer, Run } from './layers.ts';
 import { addOf, markShape, pictureMark, pictureOf, placed, SPRITE_SHAPES, uprightRot } from './part.ts';
 import type { Mods } from './part.ts';
-import { hash, Rng } from './rng.ts';
+import { hash, hash01, Rng } from './rng.ts';
 import type { Look, Pen, Picture, SimIo, SimSpec, Vec2 } from './types.ts';
 
 const SIM_STEP = 1 / 60;
@@ -91,6 +91,7 @@ export function simLayer<S>(spec: SimSpec<S>, look: Look, index: number, density
   // A sim can size private state once from io.density. Keep that contract unchanged and thin its output instead.
   const particles = new ParticleSlots(Infinity, start + mods.delay);
   let first = 0;
+  let ordinal = 0;
   let fraction = 0;
   const sheets = new Map<Picture, Sheet>();
   let elapsed = 0;
@@ -98,6 +99,7 @@ export function simLayer<S>(spec: SimSpec<S>, look: Look, index: number, density
     mark(m) {
       if (!current || !place) return;
       const frame = current.frame;
+      const rank = ordinal++; // Count before thinning so a budget change cannot shift the surviving marks' cells.
       if (frame.markCount - first >= particles.limit) return;
       if (particles.level < 1) {
         fraction += particles.level;
@@ -112,7 +114,8 @@ export function simLayer<S>(spec: SimSpec<S>, look: Look, index: number, density
         if (sheet && !sheets.has(pic)) sheets.set(pic, sheet);
         const as = pictureMark(pic, sheet);
         const age = m.age ?? elapsed;
-        const edge = sheet ? sheetTime(sheet, age, clamp01(age / (m.life || duration)), m.rand ?? 0) : look.edge;
+        const random = m.rand ?? (sheet?.randomStart ? hash01(current.seed, index, rank) : 0);
+        const edge = sheet ? sheetTime(sheet, age, clamp01(age / (m.life || duration)), random) : look.edge;
         const tint = typeof m.color === 'string' ? look.rgb[m.color] : m.color;
         const before = frame.tex;
         frame.tex = sheet ?? pic;
@@ -189,6 +192,7 @@ export function simLayer<S>(spec: SimSpec<S>, look: Look, index: number, density
       io.sinceStop = io.stopped ? lt - stopAt : 0;
       place = placed(run, ground, false, mods);
       first = run.frame.markCount;
+      ordinal = 0;
       fraction = 1 - particles.level;
       elapsed = lt;
       spec.draw(state, pen, lt, io);

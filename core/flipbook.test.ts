@@ -47,6 +47,28 @@ test('random cells vary per particle and survive backward seeks without consumin
   for (let i = 18; i < plain.markCount * MARK_FLOATS; i += MARK_FLOATS) assert.equal(plain.marks[i], animated.marks[i]);
 });
 
+test('sim marks without rand get repeatable random start cells', () => {
+  const sim = defineEffect({ ...effect, build(fx) {
+    fx.sim({ name: 'cloud', init: () => ({}), step() {}, draw(_, pen) {
+      for (let i = 0; i < 10; i++) {
+        pen.mark({ sprite: 'puff', color: 'primary', size: 1, x: i, y: 0, rand: i === 8 ? 0 : i === 9 ? 0.5 : undefined });
+      }
+    } });
+  } });
+  const vfx = createVfx({ effects: [sim], theme: neon });
+  vfx.play(sim, { seed: 12, shapes: { puff: { ...pic, matter: true, randomStart: true, loop: true, fps: 2 } } });
+  const cells = (t: number) => {
+    vfx.setTime(t);
+    const f = vfx.frame();
+    return Array.from({ length: f.markCount }, (_, i) => f.marks[i * MARK_FLOATS + 7]!);
+  };
+  const first = cells(0);
+  assert.ok(new Set(first.slice(0, 8)).size > 1);
+  assert.deepEqual(first.slice(8), [0, 3]);
+  assert.deepEqual(cells(0.5), first.map(x => (x + 1) % 7));
+  assert.deepEqual(cells(0), first);
+});
+
 test('matter gets the styled roles, four live lights and no stale state on plain marks', () => {
   const sheet = player({ ...pic, matter: true })(0.2).items[0]!.tex!;
   assert.ok(asSheet(sheet));
