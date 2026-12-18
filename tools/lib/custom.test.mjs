@@ -20,7 +20,7 @@ const MUTATIONS = [
   ['hue is ignored', 'core/style.ts', 'rgb = toned(rgb, hue, saturation, brightness);', 'rgb = toned(rgb, 0, saturation, brightness);', 'impact.fx-clean', 'tone-kept', /at hue 120 only 0%/],
   // The richer options of core/options.ts.
   ['colour stops are ignored', 'core/style.ts', '  if (!Array.isArray(colors) || colors.length === 0) return null;', '  if (Array.isArray(colors)) return null;', 'impact.fx-clean', 'style-kept', /given colour stops .* only 0% of what it draws changes colour/],
-  ['a restyle while it plays is not built', 'core/player.ts', 'if (needsBuild(changes, st.floor !== null || this.st.floor !== null)) {', 'if (false) {', 'impact.fx-clean', 'restyle-live', /given a recolour at [\d.]+s, at [\d.]+s it draws other frames than a play started with it/],
+  ['a restyle while it plays is not built', 'core/player.ts', 'if (resize || needsBuild(changes, st.floor !== null || this.st.floor !== null)) {', 'if (false) {', 'impact.fx-clean', 'restyle-live', /given a recolour at [\d.]+s, at [\d.]+s it draws other frames than a play started with it/],
   ["a play's blend is ignored", 'core/part.ts', "look.blend === 'add' ? 1 : 0);", 'own);', 'impact.fx-clean', 'blend-kept', /with blend 'add', \d+ mark\(s\)/],
   ["a part's offset is ignored", 'core/part.ts', 'return t ? pl.shift(t.dx, t.dy, t.rot, t.sx, t.sy) : pl;', 'return t ? pl.shift(0, 0, t.rot, t.sx, t.sy) : pl;', 'impact.fx-clean', 'parts-placed', /offset \[[\d.]+, -[\d.]+\] does not move \d+ of the \d+ places/],
   ["a part's delay is ignored", 'core/part.ts', 'delay: p.delay, rate: p.speed,', 'delay: 0, rate: p.speed,', 'impact.fx-clean', 'parts-placed', /with a delay of [\d.]+s it first shows at/],

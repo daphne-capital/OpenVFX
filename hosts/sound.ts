@@ -248,7 +248,7 @@ export function createSynth(options: SynthOptions = {}): Synth {
   let owned = false;
   let bus: GainNode | null = null;
   let bed: GainNode | null = null;
-  let room: ConvolverNode | null = null;
+  let room: ReturnType<typeof roomReturn> | null = null;
   const wet = clamp01(options.room ?? 1);
   const follows = new Map<number, { handle: Handle; motion: SoundMotion }>();
   let serial = 0;
@@ -510,7 +510,7 @@ export function createSynth(options: SynthOptions = {}): Synth {
     if (room && detail && !loop) {
       const send = c.createGain();
       send.gain.value = wet * (heavy ? 0.21 : 0.075) * motion.decay;
-      out.connect(send).connect(room);
+      out.connect(send).connect(room.input);
       k.nodes.push(send);
     }
     track({ name: e.name, key: e.name, id, loop, out, level, start: now, nodes: k.nodes, sources: k.sources, live: k.sources.length, fading: false, done: false });
@@ -634,7 +634,7 @@ export function createSynth(options: SynthOptions = {}): Synth {
         release(v);
       }
       follows.clear();
-      room?.disconnect();
+      room?.dispose();
       room = null;
       bed?.disconnect();
       bed = null;
