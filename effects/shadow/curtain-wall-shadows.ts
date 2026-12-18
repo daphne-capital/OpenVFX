@@ -521,6 +521,19 @@ export default defineEffect({
       params: { width: 2.8, height: 4.4, folds: 7, swell: 1.45, breathRate: 1, slant: 0.08, sheer: 0.32, dust: 0 },
       parts: { windowSpill: { off: true }, hemShadow: { off: true }, wallDust: { off: true } },
     },
+    silverSheen: {
+      about: 'A broad patch of silver moonlight falls across the wall through a slanted window.',
+      colors: ['#8aa8d5', '#526484', '#edf5ff'],
+      speed: 0.48,
+      glow: 1.2,
+      params: { width: 4, height: 2.8, folds: 3, swell: 0.42, breathRate: 1, slant: 0.58, sheer: 0.66, dust: 0 },
+      parts: {
+        curtainShadows: { off: true },
+        foldRims: { size: 0.48, colors: ['#627fa8', '#9fbadd', '#ceddf5'] },
+        hemShadow: { size: 0.5, colors: ['#526484', '#7794b9', '#b7cbe5'] },
+        wallDust: { off: true },
+      },
+    },
     overhangSlivers: {
       about: 'Narrow slivers of shade fall across the wall beneath a long overhang shadow.',
       colors: ['#506077', '#354259', '#728295'],

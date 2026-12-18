@@ -133,6 +133,13 @@ export default defineEffect({
       },
       shake: 0, volume: 0, speed: 1.25,
     },
+    steelSheen: {
+      about: 'A silver sheen flows from the knuckles to the tips of a steel gauntlet.',
+      colors: ['#63778a', '#192534', '#e6f5ff'],
+      params: { knuckles: 5, opening: 50, plate: 0.38, palm: 0.42, seam: 1.8, stagger: 0, curl: 1, shine: 1.5 },
+      parts: { plates: { stretch: [1.25, 1] }, shock: { off: true }, sparks: { off: true }, glints: { off: true } },
+      speed: 0.8, shake: 0, volume: 0,
+    },
     edgeSparks: {
       about: 'Tiny warm sparks fly off the curved edge of a fan of steel plates.',
       colors: ['#a2b7c8', '#394961', '#ecfaff'],

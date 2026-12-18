@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shield.sonic-barrier-air-dome",
   "src": {
-    "effects/shield/sonic-barrier-air-dome.ts": "02d31f4950d534d414104b7d9936c2bf05feac0c5e937e2478d1602b4d73683c"
+    "effects/shield/sonic-barrier-air-dome.ts": "a047e8ec677ec4a7241b33cec217dbdb624a4f5a45d106c0d8dfd3c5be408c0b"
   },
   "kind": "shimmer",
   "kind2": "rings",
@@ -128,6 +128,17 @@
           "wide turbulent wind bastion",
           "dense mote sound barrier",
           "heavy storm forcefield"
+        ]
+      },
+      "climberWake": {
+        "e": [
+          "rippling air around climber",
+          "climbing air ripples",
+          "oval pressure wave"
+        ],
+        "c": [
+          "rock climbing",
+          "air shimmer"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.dark-bird-trails",
   "src": {
-    "effects/shadow/dark-bird-trails.ts": "a656469df6880dd5b42ad7f1a3e0dd80e631ef4e3f16f158dcca30615d9ba824"
+    "effects/shadow/dark-bird-trails.ts": "bc50d947f0e2769853245bcbba79af921b40399aaee9e5a8265447b2e9e26ee1"
   },
   "kind": "trail",
   "kind2": "flock",
@@ -150,6 +150,17 @@
         "c": [
           "misty light ribbons",
           "blue light in haze"
+        ]
+      },
+      "zigzagFlight": {
+        "e": [
+          "zigzag light arc behind bird",
+          "bird with electric trail",
+          "zigzag wingtip light trails"
+        ],
+        "c": [
+          "blue lightning bird",
+          "glowing flight path"
         ]
       }
     },

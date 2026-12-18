@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.dark-wave",
   "src": {
-    "effects/shadow/dark-wave.ts": "33cd36e54243645ceb9af2679e7538ca01107359bfb96ef4861450e00c094a66"
+    "effects/shadow/dark-wave.ts": "970faa3089026e6871fff7f951f6987b58096b6c1b88dced40090c200cc7edca"
   },
   "kind": "shadow",
   "kind2": "vapour",
@@ -147,6 +147,17 @@
         "c": [
           "metal surface",
           "steel floor"
+        ]
+      },
+      "chalkShockwave": {
+        "e": [
+          "dark red shockwave over chalk",
+          "blood red chalk ripple",
+          "crimson wave kicking up chalk"
+        ],
+        "c": [
+          "chalk dust",
+          "blood magic shockwave"
         ]
       }
     },

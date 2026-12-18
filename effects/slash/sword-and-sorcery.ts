@@ -143,6 +143,8 @@ export default defineEffect({
   id: 'slash.sword-and-sorcery',
   title: 'Painted cover keyline',
   category: 'slash',
+  kind: 'trace',
+  objects: [],
   use: 'A thick inked line races across the screen and closes round a hero while halftone dots and flat colour blocks fill in behind it, like a pulp painted cover: an attack finisher or a hero reveal. Play it on the hero.',
   find: {
     en: ['keyline', 'comic panel', 'halftone', 'pulp cover', 'sword and sorcery', 'ink outline', 'painted cover', 'hero reveal', 'finisher', 'pop art'],
@@ -177,6 +179,12 @@ export default defineEffect({
     quick: {
       about: 'A fast finisher: a snappy, narrow loop that is gone almost at once.',
       speed: 1.5, params: { wipeTime: 0.14, hold: 0.1, weight: 0.12, squash: 0.55 },
+    },
+    paintedStripes: {
+      about: 'Three bright painted stripes slide into place one after another, then shrink away.',
+      colors: ['#ff3265', '#ffb415', '#04bfcf'], speed: 0.85, scale: 1.25, glow: 0, intensity: 2,
+      params: { size: 2.2, blocks: 3, squash: 0.82, tilt: -0.1, wipeTime: 0.14, hold: 0.24 },
+      parts: { keyline: { off: true }, dots: { off: true }, glint: { off: true }, light: { off: true } },
     },
     bare: {
       about: 'Just the inked outline and flat colour: no halftone dots and no glint.',

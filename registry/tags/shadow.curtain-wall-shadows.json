@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.curtain-wall-shadows",
   "src": {
-    "effects/shadow/curtain-wall-shadows.ts": "180d9ac04d37262bfcd0fd812a724b151c3afac9bb03c5224f0bfeb54ab93308"
+    "effects/shadow/curtain-wall-shadows.ts": "a6ed445f7eddbcf430ed84921863e5c11101843a3a933e122d68a8af77b7db08"
   },
   "kind": "shadow",
   "kind2": "motes",
@@ -139,6 +139,17 @@
         ],
         "c": [
           "overhang casting narrow shadows"
+        ]
+      },
+      "silverSheen": {
+        "e": [
+          "silver moonlight sheen on wall",
+          "moonlight through window panes",
+          "silvery wall light"
+        ],
+        "c": [
+          "moonlit window reflection",
+          "pale window glow"
         ]
       }
     },

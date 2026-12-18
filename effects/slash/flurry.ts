@@ -217,6 +217,7 @@ export default defineEffect({
   id: 'slash.flurry',
   title: 'Blade flurry',
   category: 'slash',
+  objects: [],
   use: 'A fighter unleashes a storm of quick cuts on one spot. Play it on the attacker facing the target; the cuts land in front and the last one bursts.',
   find: {
     en: ['blade flurry', 'flurry of cuts', 'rapid slashes', 'multi slash', 'sword combo', 'thousand cuts', 'blade storm', 'quick cuts'],
@@ -259,6 +260,12 @@ export default defineEffect({
       about: 'A phantom flurry: vivid violet spectral cuts that linger in a dense web, with no burst at the end.',
       colors: ['#9b6bff', '#5b2ae6', '#e8d9ff'], params: { cuts: 16, width: 0.12, length: 1.25, linger: 0.18, sparks: 6 },
       parts: { burst: { off: true } },
+    },
+    harvest: {
+      about: 'A steel blade scatters golden grains with each crossing cut.',
+      colors: ['#315575', '#5286a0', '#779da8', '#e9f8ff'], glow: 0, speed: 0.82,
+      params: { cuts: 8, area: 0.72, window: 0.56, length: 1.35, width: 0.125, linger: 0.17, scatter: 0.75, sparks: 12, finale: 1.65 },
+      parts: { sparks: { colors: ['#eeb956', '#d39832', '#ffdb84', '#f6cd73'], size: 0.76 }, burst: { off: true }, light: { off: true } },
     },
   },
   build(fx) {

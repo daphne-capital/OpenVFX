@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shield.silence-hush-dome",
   "src": {
-    "effects/shield/silence-hush-dome.ts": "dcaed0c0ba01778f2f971731055bed855ffbd3b09bd73237dc6ca9df9eadd92d"
+    "effects/shield/silence-hush-dome.ts": "746cd870bd28cece3b2354185601aa53f95e729ef514be7b0b14c605616c0348"
   },
   "kind": "trace",
   "kind2": "shimmer",
@@ -117,6 +117,17 @@
           "clean rimmed mute bubble",
           "dustless silence barrier",
           "subtle quiet shield"
+        ]
+      },
+      "canvasBillow": {
+        "e": [
+          "bulging fabric dome rise",
+          "canvas canopy billows upward",
+          "inflating cloth dome"
+        ],
+        "c": [
+          "tent roof swelling",
+          "taut curved seams"
         ]
       }
     },

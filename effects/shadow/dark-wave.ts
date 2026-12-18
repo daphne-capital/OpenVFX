@@ -314,6 +314,20 @@ export default defineEffect({
         wisps: { colors: ['#ecf7ff', '#78828c', '#dbe3ea'], size: 0.86 },
       },
     },
+    chalkShockwave: {
+      about: 'A dark red shockwave races over a pale chalk streak and kicks up flecks of white dust.',
+      colors: ['#b21521', '#640813', '#e03230'],
+      glow: 0.12,
+      params: { width: 3.1, travel: 4.6, height: 1.05, rollTime: 0.91, curl: 0.46, smoke: 0, motes: 32 },
+      parts: {
+        light: { off: true },
+        wake: { colors: ['#fffdf0', '#ede9dd', '#fffdf6'], brightness: 1.55 },
+        surge: { colors: ['#bc1019', '#a30a12', '#de211b'], size: 1.3, brightness: 1.45 },
+        crest: { colors: ['#b71017', '#720610', '#e52a26'], size: 1.48 },
+        wisps: { colors: ['#8b0916', '#700812', '#db2428'], size: 1.25 },
+        motes: { colors: ['#fffcf5', '#ebe6d8', '#fffdf1'], size: 0.7 },
+      },
+    },
     colossal: {
       about: 'A towering wall of darkness: wide rolling shadow front, high crest and dense smoke and motes.',
       params: { width: 3.3, travel: 6.4, height: 2.1, smoke: 34, motes: 36 },

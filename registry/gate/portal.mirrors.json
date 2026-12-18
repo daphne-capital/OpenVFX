@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/portal/mirrors.ts": "566442f500389128239bbf6e67881d8b2547f3145eb74f8cce5f923257b17e9f",
+    "effects/portal/mirrors.ts": "8d3627deb442a9e47eae9bcc0edad65909efe39809ffe6a9b0f0d148dfe58544",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/portal-mirrors.ts": "98f599c192701fbc0f7102d61c13b47b441dec8c916489e5d6604e1ae62502a8"
   },
@@ -47,6 +47,7 @@
       "puddleReflection",
       "fishNose",
       "goldenReflection",
+      "reflectionBurst",
       "gravelPuddle"
     ],
     "variantReach": {
@@ -60,6 +61,7 @@
       "puddleReflection": 2.441,
       "fishNose": 2.656,
       "goldenReflection": 1.949,
+      "reflectionBurst": 2.372,
       "gravelPuddle": 2.004
     },
     "closest": {

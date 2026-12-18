@@ -190,6 +190,18 @@ export default defineEffect({
         flash: { stretch: [0.7, 1.4], speed: 0.4, offset: [0, 0.18] },
       },
     },
+    reflectionBurst: {
+      about: 'A still reflection on water bursts into widening rings of silver and blue.',
+      colors: ['#459abc', '#a1d8e9', '#87e1ef', '#f0fcff'], glow: 0.38, volume: 0.55,
+      params: { dropSize: 1, height: 2, spray: 0, rings: 5, ringWidth: 0.8, reach: 1.85, settle: 1.25, lampAngle: 90, lamp: 1.55, waver: 1.9 },
+      parts: {
+        bead: { off: true },
+        reflection: { off: true },
+        lamp: { offset: [0, -1.34], stretch: [0.51, 1.32], speed: 2.75 },
+        flash: { size: 0.65 },
+        rings: { stretch: [1, 0.56] },
+      },
+    },
     gravelPuddle: {
       about: 'An overcast raindrop hitting a gravel puddle: muted wet-stone ripples, fine splash droplets and no mirror lamp.',
       colors: ['#95a4ad', '#6b655c', '#d4dce0'], glow: 0.2, volume: 0.7,

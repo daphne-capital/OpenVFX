@@ -353,6 +353,18 @@ export default defineEffect({
         trailWisps: { colors: ['#827cb1', '#48547e', '#b4cbe6'], size: 4.6 },
       },
     },
+    zigzagFlight: {
+      about: 'Two birds sweep across the sky with a zigzag arc of cyan light trailing each wingtip.',
+      colors: ['#00c6f5', '#2062cf', '#2876ff'],
+      glow: 1.55,
+      params: { birds: 2, flightSpan: 4.6, arcHeight: 0.75, birdSize: 0.72, flapRate: 6, trailWidth: 0.42, trailLength: 0.78, feathers: 0 },
+      parts: {
+        birds: { colors: ['#a4f4ff', '#478bff', '#e4ffff'] },
+        airTrails: { off: true },
+        trailWisps: { off: true },
+        vortexLines: { size: 2.1 },
+      },
+    },
     phantomFlock: {
       about: 'A slow, eerie spectral flock of large birds trailing wide pale-edged vapour ribbons.',
       colors: ['#38e8c8', '#144c59', '#b2fff0'],

@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/shadow/curtain-wall-shadows.ts": "180d9ac04d37262bfcd0fd812a724b151c3afac9bb03c5224f0bfeb54ab93308",
+    "effects/shadow/curtain-wall-shadows.ts": "a6ed445f7eddbcf430ed84921863e5c11101843a3a933e122d68a8af77b7db08",
     "shapes/shadow-curtain-wall.ts": "2cadaf51ab0fb92e0fa06058558d9e2116979526c627c61fb2d83a4f1dade5f5"
   },
   "core": "f2966018d",
@@ -43,6 +43,7 @@
       "heavyDrape",
       "goldFlash",
       "longSway",
+      "silverSheen",
       "overhangSlivers"
     ],
     "variantReach": {
@@ -54,6 +55,7 @@
       "heavyDrape": 2.1,
       "goldFlash": 1.777,
       "longSway": 2.2,
+      "silverSheen": 2.08,
       "overhangSlivers": 2.12
     },
     "closest": {

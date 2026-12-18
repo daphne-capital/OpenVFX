@@ -450,6 +450,17 @@ export default defineEffect({
       speed: 1.3,
       params: { waveCount: 4.2, waveHeight: 1.45, sheen: 1.65, threads: 22 },
     },
+    crimsonTrail: {
+      about: 'Quick folds flutter down a long strip of crimson silk with bright red hems.',
+      colors: ['#e3123c', '#920225', '#ff5966'],
+      glow: 0.1,
+      params: { width: 4.8, depth: 1.3, waveCount: 3.8, waveHeight: 1.7, waveSpeed: 3, sheen: 0.54, threads: 0 },
+      parts: {
+        floorShadow: { off: true },
+        waveCrests: { off: true },
+        hemRipple: { size: 0.65 },
+      },
+    },
     phantomShroud: {
       about: 'Wide spectral teal burial shroud billowing gently without hem borders and shedding ghostly motes.',
       colors: ['#38e0c4', '#16454d', '#c4fff4'],

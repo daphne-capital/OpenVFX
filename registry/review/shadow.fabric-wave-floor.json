@@ -1,15 +1,15 @@
 {
   "id": "shadow.fabric-wave-floor",
-  "author": "astra-build-3663",
+  "author": "astra-build-3729",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/shadow/fabric-wave-floor.ts": "1cedbdf2516193d4a04b3c2cc712352e57aab43613882f302658fcf7aa58b05b",
+    "effects/shadow/fabric-wave-floor.ts": "9b4985c9c8b8fb5313e689495f9ebdc68f149fbe79f608681238962655534cb5",
     "shapes/shadow-fabric-wave-floor.ts": "49b81e5a8f73a8ab5aecc5c2ca993a732962af6b10770e43520d98c83dbb5596"
   },
   "sheet": "c6911dd300dfd5d651358fcc04a1f7b3e32e268528f2659f8c0ed5583b0911b9",
-  "at": "2026-12-18T06:48:37.041Z",
+  "at": "2026-12-18T07:19:03.533Z",
   "history": []
 }
