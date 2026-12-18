@@ -229,6 +229,8 @@ export default defineEffect({
   id: 'trail.contrail-sunset-fade',
   title: 'Contrail Sunset Fade',
   category: 'trail',
+  kind: 'trail',
+  objects: ['sun', 'aircraft'],
   source: 'contrail-sunset-fade/vapour-rose-ribbon-turn',
   use: 'A long twin-engine vapour trail hangs across the evening sky as low sunlight walks its colour from pale white through gold to dusk rose; ideal for flight milestones, scenic transitions, or dusk sky atmosphere.',
   find: {
@@ -274,6 +276,20 @@ export default defineEffect({
       colors: ['#f59bb2', '#6a6596', '#ffe4ad', '#ffffff'],
       params: { trailWidth: 0.28, roseHueShift: 0.55, crystals: 0, wisps: 10 },
       parts: { sun: { off: true } },
+    },
+    projectileStreak: {
+      about: 'A golden projectile streak sweeps across the sky and fades from the tail forward.',
+      colors: ['#ff8a24', '#7d200b', '#ffdf83', '#fffefa'],
+      speed: 1.85,
+      glow: 1.6,
+      params: { sunAngle: 0.36, rampSpeed: 0.85, trailLength: 3.9, trailWidth: 0.18, wisps: 0, crystals: 5 },
+      parts: {
+        aircraft: { off: true },
+        sun: { off: true },
+        contrail: { off: true },
+        wave: { size: 9.5 },
+        crystals: { size: 0.55 },
+      },
     },
   },
   build(fx) {

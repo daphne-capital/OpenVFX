@@ -99,6 +99,18 @@ export default defineEffect({
     sparks: { default: 25, min: 0, max: 56, about: 'Loose flecks shed each second, or 0 for none.' },
   },
   variants: {
+    jumpScarf: {
+      about: 'A scarlet scarf flares up and ripples behind a jumper.',
+      colors: ['#e63836', '#af1c32', '#ff5341'],
+      glow: 0,
+      params: { length: 4, radius: 0.32, width: 0.22, turns: 1.05, sway: 0.39, speed: 1, sparks: 0 },
+      parts: {
+        knot: { off: true },
+        sunThread: { stretch: [1, 1.8] },
+        shadeThread: { off: true },
+        gleamThread: { off: true },
+      },
+    },
     comet: {
       about: 'A long copper and gold wake with flying cinders for fast travel.',
       colors: ['#ff8629', '#b23152', '#ffdb55'],

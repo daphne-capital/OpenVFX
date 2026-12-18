@@ -70,7 +70,7 @@ export default defineEffect({
   timing: 'sustained',
   duration: 1, release: 0.65, attack: 0.14,
   center: [-1.55, 0], extent: 2.1, extentMax: 4,
-  kind: 'trail', objects: [], elemental: true,
+  kind: 'spray', objects: [], elemental: true,
   params: {
     rate: { default: 38, min: 22, max: 62, about: 'Coals shed each second, with sparks and chips in proportion.' },
     size: { default: 0.115, min: 0.08, max: 0.17, about: 'Half width of a typical ember in world units.' },
@@ -96,6 +96,13 @@ export default defineEffect({
       colors: ['#ff5121', '#b82234', '#ffae19'],
       params: { spread: 0.9, size: 0.16, rate: 28, spacing: 0.28, lift: 1.7 },
       parts: { jets: { off: true } },
+    },
+    submarineSilt: {
+      about: 'A submarine stirs up a widening trail of fine silt that glows turquoise and fades to deep teal.',
+      colors: ['#65efdc', '#2387a0', '#36c5bd'],
+      speed: 0.52, density: 2.4, glow: 1.28,
+      params: { spacing: 0, lift: 0.12, speed: 4.95, spread: 0.6, rate: 59, size: 0.085 },
+      parts: { jets: { off: true }, coals: { size: 0.63 } },
     },
   },
   build(fx) { emit(fx, false); },

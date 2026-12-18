@@ -2,7 +2,7 @@
   "v": 1,
   "id": "teleport.shadow-step",
   "src": {
-    "effects/teleport/shadow-step.ts": "5ccfca42fe582573b31bcf94a0c78b83a25b4a7d5ccf27e59843efef46765572"
+    "effects/teleport/shadow-step.ts": "bf40497dcc369dea379e0462c23a480d7aecf08aff989aa68cc64ce930d1dea0"
   },
   "kind": "other",
   "kind2": "vapour",
@@ -125,6 +125,17 @@
           "poison bog floor teleport",
           "swamp acid darkness dive",
           "dense green murky wisps"
+        ]
+      },
+      "floorStretch": {
+        "e": [
+          "stretching floor shadow steps",
+          "shadow stretches between steps",
+          "sliding ground shadow"
+        ],
+        "c": [
+          "dark floor trail",
+          "shadow slide"
         ]
       }
     },

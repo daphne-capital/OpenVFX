@@ -1,15 +1,15 @@
 {
   "id": "trail.flow-form-petal-trails",
-  "author": "neon",
+  "author": "astra-build-4239",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/trail/flow-form-petal-trails.ts": "b8e7f3eafd819a2a639560eed52e0b19e7c171c4a7b38031fe167a2972e58c7d",
+    "effects/trail/flow-form-petal-trails.ts": "8ee664cad76fbe8a45c2c444aeedc3206ddf210053bb12ba3618f8bb3c862e86",
     "shapes/trail-flow-form-petal-trails.ts": "6ae78a097ae2b3a45e4d3f0f5636be5ab15b50a7805594fee9562e867f9ee413"
   },
-  "sheet": "87993e03098f8c5fa66c5b3e7e1868654cdb5d1406a5ad9b814f7bc71bb69d73",
-  "at": "2026-12-15T20:37:23.012Z",
+  "sheet": "05509d8dfd162b75b5d00ad57eb237fcd52ceaf91c741d42e01962682e0a1f79",
+  "at": "2026-12-18T10:47:59.732Z",
   "history": []
 }

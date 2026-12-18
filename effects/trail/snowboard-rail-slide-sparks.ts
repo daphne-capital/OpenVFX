@@ -302,6 +302,8 @@ export default defineEffect({
   id: 'trail.snowboard-rail-slide-sparks',
   title: 'Snowboard Rail Slide Sparks',
   category: 'trail',
+  kind: 'spray',
+  objects: ['steelRail', 'boardEdge'],
   source: 'snowboard-rail-slide-sparks/kinked-rail-run-up-glow',
   use: 'Play while a rider runs up to and grinds a kinked steel snow-park rail, calling stop() when they pop off.',
   find: {
@@ -393,6 +395,14 @@ export default defineEffect({
       speed: 0.72,
       colors: ['#06b6d4', '#818cf8', '#f472b6', '#e0f2fe'],
       params: { glowLength: 2.9, ribbonWidth: 0.42, runSpeed: 0.65, snowLift: 40, contactFlare: 1.35 },
+    },
+    iceGlide: {
+      about: 'A low blue glow skims the ice, trailing a fine spray of frost.',
+      colors: ['#2590ff', '#85e8ff', '#cefaff', '#f2ffff'],
+      glow: 1.7,
+      intensity: 1.2,
+      params: { glowLength: 2.3, ribbonWidth: 0.43, railKink: 0.1, runSpeed: 1.35, sparkRate: 0, snowLift: 32, contactFlare: 1.55 },
+      parts: { steelRail: { off: true }, boardEdge: { size: 0.32 } },
     },
   },
   build(fx) {

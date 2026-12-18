@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/tech/street-sports.ts": "151fe2848f46fc45f30b7d688bbae0fcd3777e99f37d823a9624d91d7acd0054",
+    "effects/tech/street-sports.ts": "cb08e9f59346f5a05c1ca9c9bdd3f0b3f301509ce64167603a8aecfefd1e82f2",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "core": "f2966018d",
@@ -37,6 +37,7 @@
       "heavy",
       "ghost",
       "trainWheel",
+      "warmRailGlint",
       "downhill"
     ],
     "variantReach": {
@@ -44,6 +45,7 @@
       "heavy": 3.767,
       "ghost": 2.926,
       "trainWheel": 4.078,
+      "warmRailGlint": 2.323,
       "downhill": 3.309
     },
     "closest": {

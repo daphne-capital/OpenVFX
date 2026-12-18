@@ -2,7 +2,7 @@
   "v": 1,
   "id": "teleport.warp-in",
   "src": {
-    "effects/teleport/warp-in.ts": "cd790b018f82074f353c48383cc4668b580d2056f3c3985e795f7b29ddc5661d"
+    "effects/teleport/warp-in.ts": "ea8168bd33bdf4dbc70218a76569a92442c436b2c540262e6db005322fee71eb"
   },
   "kind": "glow",
   "kind2": "rings",
@@ -135,6 +135,17 @@
         "c": [
           "inward light streak",
           "blue violet glow"
+        ]
+      },
+      "iceRing": {
+        "e": [
+          "expanding light ring in ice",
+          "ice blue light ring",
+          "expanding frost ring"
+        ],
+        "c": [
+          "frost shockwave",
+          "icy pulse"
         ]
       }
     },

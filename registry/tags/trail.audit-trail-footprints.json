@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.audit-trail-footprints",
   "src": {
-    "effects/trail/audit-trail-footprints.ts": "3a1d69580f73f21c1a33c127baacf4fee1cf6afcce0d32c488165acc15697eb6"
+    "effects/trail/audit-trail-footprints.ts": "f112f361efa80a8dad4ea873333502d945ce147ddc297a228da05bfc753cff76"
   },
   "kind": "lamprow",
   "kind2": "trail",
@@ -128,6 +128,17 @@
         "c": [
           "walking across dunes",
           "sand prints"
+        ]
+      },
+      "snowTracks": {
+        "e": [
+          "fading snow footprints",
+          "footsteps in fresh snow",
+          "disappearing tracks in snow"
+        ],
+        "c": [
+          "snowy footprint trail",
+          "winter boot tracks"
         ]
       }
     },

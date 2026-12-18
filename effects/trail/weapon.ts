@@ -308,6 +308,13 @@ export default defineEffect({
       params: { length: 0.14, width: 0.56, edge: 0.65, tipGlow: 1.75, sparks: 24 },
       pitch: 1.15,
     },
+    auroraStar: {
+      about: 'A four-point star sweeps through twin arcs, trailing a broad smear of mint and violet light.',
+      colors: ['#36efb6', '#7139d6', '#e1fcff'],
+      speed: 0.8,
+      params: { length: 0.22, width: 0.66, minSpeed: 0.7, edge: 0.15, sparks: 0, tipGlow: 2, wake: 1.4, swingReach: 1.85 },
+      parts: { tip: { size: 1.35 }, wake: { size: 1.45 }, sparks: { off: true } },
+    },
   },
   build(fx) {
     make(fx, false);

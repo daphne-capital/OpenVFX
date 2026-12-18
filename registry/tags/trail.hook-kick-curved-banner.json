@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.hook-kick-curved-banner",
   "src": {
-    "effects/trail/hook-kick-curved-banner.ts": "85993b459ac5f58ae3e0a7d834127bd989d7e63e22b17cd27e235acadfde1c36"
+    "effects/trail/hook-kick-curved-banner.ts": "3d8c8fe8ded67ca8f65cf290e3ec9bacd3453696c74d38ddc0c16cc900fbf0dc"
   },
   "kind": "trail",
   "kind2": null,
@@ -118,6 +118,17 @@
           "narrow heel ribbon",
           "restrained form trail",
           "simple training sweep"
+        ]
+      },
+      "linkedStrike": {
+        "e": [
+          "linked colored strike trails",
+          "twin neon kick trails",
+          "pink and turquoise slash"
+        ],
+        "c": [
+          "paired attack arcs",
+          "dual color melee sweep"
         ]
       }
     },

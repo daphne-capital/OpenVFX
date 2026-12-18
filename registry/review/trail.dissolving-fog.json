@@ -1,15 +1,15 @@
 {
   "id": "trail.dissolving-fog",
-  "author": "build-d-159",
+  "author": "astra-build-4231",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/trail/dissolving-fog.ts": "effe1fd6212f2a20bba2f11edceea732e5226fddef763414c6024e174c457e2d",
+    "effects/trail/dissolving-fog.ts": "5b4e82115c1f5b8bc47923f9d0a295fb847faf0c70073d2fa75b2e2e3ab09140",
     "shapes/dissolving-fog.ts": "3edf6bcb34d50012b4504b2d4d4bdfeb7cf3f1c737c524d83c06fa4ed65dfafb"
   },
-  "sheet": "8f5408e646ff05f973f5777922da0840d78af808cbd8122dc580201e461c26c4",
-  "at": "2026-12-17T06:15:27.089Z",
+  "sheet": "97b0bb79ede993c69bbe1add0c66371bd563af08630517b3fb459203ae00e718",
+  "at": "2026-12-18T10:44:32.733Z",
   "history": []
 }

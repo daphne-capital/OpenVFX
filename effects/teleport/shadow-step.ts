@@ -237,6 +237,7 @@ export default defineEffect({
   id: 'teleport.shadow-step',
   title: 'Shadow step',
   category: 'teleport',
+  objects: [],
   use: 'A character sinks into a floor pool of darkness with lashing shadow wisps and rises from a matching pool at the target; listen for "vanish" and "arrive" to move them.',
   find: {
     en: ['shadow step', 'shadow teleport', 'stealth blink', 'dark pool', 'shadow doorway', 'assassin blink', 'night step', 'phase shadow'],
@@ -282,6 +283,12 @@ export default defineEffect({
       about: 'A tight close-quarters sidestep: compact pools close together with restrained, crisp wisps.',
       colors: ['#9466ff', '#241842', '#e0aaff'], speed: 1.2,
       params: { distance: 1.45, poolSize: 0.62, lashHeight: 1.2, tendrils: 3, wisps: 8 },
+    },
+    floorStretch: {
+      about: 'A low shadow stretches across the floor from one step to the next, then draws in behind it.',
+      colors: ['#625c7b', '#100f19', '#908aa9'], speed: 0.65, glow: 0,
+      params: { distance: 2.7, poolSize: 0.9, curl: 0.25, rimWidth: 0.9, wisps: 0, flecks: 0 },
+      parts: { lashWisps: { off: true }, riseWisps: { off: true }, shadowSlip: { size: 3.8 } },
     },
     mire: {
       about: 'A venomous bog-shadow step: toxic emerald pools venting dense, low-curling shreds and flecks.',

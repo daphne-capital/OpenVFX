@@ -364,6 +364,8 @@ export default defineEffect({
   id: 'trail.journal-ink-bloom',
   title: 'Journal Ink Bloom',
   category: 'trail',
+  kind: 'trace',
+  objects: ['pageRule', 'nib', 'feedChannel'],
   use: 'A fountain-pen capillary writing trail: ink climbs along a steel nib split, gathers into a glossy bead at the tip and draws out as one unbroken calligraphic thread across a ruled page until stopped.',
   find: {
     en: [
@@ -450,6 +452,22 @@ export default defineEffect({
       params: { flowRate: 1.65, beadSize: 1.4, strokeLength: 2.0, threadWidth: 1.55, droplets: 18 },
       speed: 1.25,
       pitch: 1.12,
+    },
+    pagePulse: {
+      about: 'Violet ink marks swell and fade along a ruled page as a glossy bead sweeps across the line.',
+      colors: ['#5831ac', '#48346e', '#aa7aff'],
+      params: { flowRate: 1.8, beadSize: 1.55, strokeLength: 2.45, threadWidth: 0.55, waveAmp: 0.3, droplets: 19 },
+      parts: {
+        nib: { off: true },
+        feedChannel: { off: true },
+        inkThread: { off: true },
+        inkBead: { size: 0.65 },
+        inkMist: { size: 3, colors: ['#52269e', '#452285', '#8947cf', '#9862dd'] },
+      },
+      scale: 1.25,
+      speed: 1.55,
+      glow: 0.35,
+      shake: 0,
     },
     drySketch: {
       about: 'A compact pocket-pen stroke with a tiny bead, flat baseline and no loose ink droplets.',

@@ -221,6 +221,16 @@ export default defineEffect({
       params: { size: 1.75, streaks: 36, reach: 3.1, motes: 40, ringWidth: 1.6, swirl: -1.5 },
       shake: 2, volume: 1.3,
     },
+    iceRing: {
+      about: 'A single ring of ice-blue light expands and fades with a few glints of frost.',
+      colors: ['#299dff', '#1755ce', '#83e8ff', '#e1fcff'], speed: 0.95, glow: 1.3, shake: 0, volume: 0,
+      shapes: { mote: 'diamond' },
+      params: { reach: 2.85, ringWidth: 0.9, size: 1.9, motes: 8, streaks: 8, swirl: 0 },
+      parts: {
+        sphere: { off: true }, floorRing: { off: true }, light: { off: true },
+        streaks: { size: 0.85 }, motes: { size: 1.05 },
+      },
+    },
     whiteStreak: {
       about: 'A single white streak cuts inward through a swelling pool of blue and violet light.',
       colors: ['#2332e6', '#b017ff', '#458aff', '#1444bb'], density: 0.25, speed: 0.75, shake: 0,

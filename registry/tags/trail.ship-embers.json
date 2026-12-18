@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.ship-embers",
   "src": {
-    "effects/trail/ship-embers.ts": "4c79016c11dfb8318dc022b82364e4b148f206c00a3f89bd609ff5c3825eeace"
+    "effects/trail/ship-embers.ts": "d2b276d49a82f4dd689d7fbbbbca8ec805a3348afd7f8997aafff6b33f83e9aa"
   },
   "kind": "spray",
   "kind2": "trail",
@@ -93,6 +93,17 @@
         "c": [
           "heavy burning fragments",
           "furnace spark fan"
+        ]
+      },
+      "submarineSilt": {
+        "e": [
+          "glowing silt trail behind submarine",
+          "submarine sediment wake",
+          "bioluminescent underwater dust trail"
+        ],
+        "c": [
+          "glowing propeller wash",
+          "underwater sediment plume"
         ]
       }
     },

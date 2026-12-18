@@ -237,6 +237,15 @@ export default defineEffect({
     logSparks: { default: 16, min: 0, max: 36, about: 'Total data sparks kicked up across the logged steps; 0 for none.' },
   },
   variants: {
+    snowTracks: {
+      about: 'Blue shadows mark each step in the snow and fade away behind the walker.',
+      colors: ['#7fa6c9', '#cde4f3', '#eaf8ff', '#53769a'],
+      blend: 'normal',
+      glow: 0,
+      speed: 0.68,
+      params: { trailReach: 4.1, printSize: 1.18, printSpacing: 0.98, strideWidth: 0.56, glowHold: 0.56, logSparks: 20 },
+      parts: { tileGrid: { off: true }, ledgerTrace: { off: true }, stepPulse: { off: true }, stepLight: { off: true }, logMotes: { size: 0.62 } },
+    },
     duneTracks: {
       about: 'Soft ochre footprints fade one by one across sand.',
       colors: ['#a78356', '#ad8758', '#805f40', '#795738'],

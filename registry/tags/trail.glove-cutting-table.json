@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.glove-cutting-table",
   "src": {
-    "effects/trail/glove-cutting-table.ts": "587dd3a66ecb6b0e50873fae8d95aff1e5556f4b48ec0e83a46c0e031d9a0c2b"
+    "effects/trail/glove-cutting-table.ts": "f806c9541244fa1b553aed0fe4c80f38cb089906fd51b5ef34ea6957b8715e3a"
   },
   "kind": "trace",
   "kind2": null,
@@ -143,6 +143,17 @@
           "sketch paper pencil smudge",
           "dark graphite powder trail",
           "smeared lead dust swipe"
+        ]
+      },
+      "pencilLine": {
+        "e": [
+          "pencil lines drawing on paper",
+          "graphite pencil stroke",
+          "sketch a curved line"
+        ],
+        "c": [
+          "pencil sketch",
+          "paper drawing"
         ]
       }
     },

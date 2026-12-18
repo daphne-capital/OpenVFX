@@ -340,7 +340,7 @@ export default defineEffect({
   center: [0, 0.38],
   extentMax: 3.85,
   elemental: true,
-  kind: 'trace',
+  kind: 'grains',
   objects: [],
   params: {
     length: { default: 3.6, min: 2.0, max: 5.2, about: 'Length of the powder line along +x in units when no target is given.' },
@@ -370,6 +370,13 @@ export default defineEffect({
       colors: ['#565166', '#2e2a3a', '#8c84a0'],
       params: { width: 0.72, grains: 136, dust: 44, sparkle: 0, curve: 0.12, roughness: 0.94 },
       parts: { dust: { size: 1.2 } },
+    },
+    huskScatter: {
+      about: 'Dark brown husk pieces tumble apart in a fast sideways scatter.',
+      colors: ['#62422e', '#36231b', '#ac794d'],
+      speed: 1.8,
+      params: { length: 3.4, width: 0.82, curve: 0.64, speed: 6.5, grains: 42, dust: 0, sparkle: 0, roughness: 1 },
+      parts: { bed: { off: true }, ridge: { off: true }, grains: { size: 3.8, blend: 'normal' } },
     },
     fineLine: {
       about: 'A crisp, straight, fine-grained powder line laid down swiftly with light dust.',

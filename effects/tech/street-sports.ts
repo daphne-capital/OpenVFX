@@ -145,6 +145,16 @@ export default defineEffect({
       parts: { glint: { size: 0.48 }, rail: { colors: ['#566879', '#8095a7', '#62788b', '#afc0cb'] } },
       params: { length: 2.9, sparks: 66, spread: 0.58, throw: 9.1, lift: 0.24, drop: 9, sparkSize: 0.69, scrape: 0.19, embers: 16 },
     },
+    warmRailGlint: {
+      about: 'A single golden glint slides along a steel rail without throwing sparks.',
+      colors: ['#ffad37', '#ff791f', '#ffc868', '#fff1bc'], speed: 0.7, shake: 0,
+      parts: {
+        sparks: { off: true }, embers: { off: true }, scrape: { off: true },
+        rail: { colors: ['#707987', '#414854', '#434e61', '#929dab'], size: 1.5 },
+        glint: { size: 1.15 },
+      },
+      params: { length: 3, railAngle: 0.08 },
+    },
     downhill: {
       about: 'A fast run down a steep stair rail with a long, hot scrape and a low fan.',
       speed: 1.2, params: { railAngle: -0.55, length: 3, lift: 0.1, scrape: 0.7, throw: 8 },

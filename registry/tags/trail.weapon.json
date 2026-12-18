@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.weapon",
   "src": {
-    "effects/trail/weapon.ts": "aaf22bc42338055c62ed0a3c97de313ab483e6ace69672bba2d46e8f15cf2d97"
+    "effects/trail/weapon.ts": "bb41f48d2191c2aca6c990cbf8f9c5d5f2c0ea84c4555064eab356bdf9deca36"
   },
   "kind": "trail",
   "kind2": null,
@@ -134,6 +134,17 @@
           "incandescent paladin cleave",
           "bright tip star light blade",
           "divine golden spark arc"
+        ]
+      },
+      "auroraStar": {
+        "e": [
+          "star arcs and aurora smear",
+          "curving aurora star trail",
+          "mint and violet star ribbon"
+        ],
+        "c": [
+          "northern lights swoosh",
+          "four point star arc"
         ]
       }
     },

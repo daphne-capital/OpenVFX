@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.windows",
   "src": {
-    "effects/tech/windows.ts": "f1f25a68964bc648aa9f660a27a75edc0f8d1ebf953f1b84289d27b1aedeb4ea"
+    "effects/tech/windows.ts": "7fcbf81ec986b9c3a57eecd5923f655c010e290a88f87f2a8a58edb68516c0f3"
   },
   "kind": "drops",
   "kind2": "trail",
@@ -163,6 +163,17 @@
         "c": [
           "flowing light bands",
           "parallel speed lines"
+        ]
+      },
+      "clearingFog": {
+        "e": [
+          "window fog clears to drops",
+          "condensation on glass",
+          "mist fades revealing water beads"
+        ],
+        "c": [
+          "foggy window",
+          "droplets sliding down glass"
         ]
       }
     },

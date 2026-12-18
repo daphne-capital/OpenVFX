@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.contrail-sunset-fade",
   "src": {
-    "effects/trail/contrail-sunset-fade.ts": "ff6257571f404cbe47b23d7f5906bd21f0d0a19b1e4d63df55be07ffb6ba310f"
+    "effects/trail/contrail-sunset-fade.ts": "7a59296defc81f42b7c30ec04ab1f868a62e3a2983c378e185f9b9b000896bc8"
   },
   "kind": "trail",
   "kind2": "vapour",
@@ -21,13 +21,11 @@
       "ambient"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:look:gpt-6.3-astra",
   "at": "2026-12-16T21:36:07.947Z",
   "passes": 2,
   "note": "contrail, wave, wisps and crystals remain",
-  "flags": [
-    "moving-matter:aircraft"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -124,6 +122,18 @@
           "quiet sky streak no sun",
           "clean thin cloud trail",
           "calm atmospheric ribbon"
+        ]
+      },
+      "projectileStreak": {
+        "e": [
+          "projectile streak fades across sky",
+          "fading tracer round",
+          "golden projectile trail",
+          "shot streaks across sky"
+        ],
+        "c": [
+          "tracer fire",
+          "ranged attack"
         ]
       }
     },

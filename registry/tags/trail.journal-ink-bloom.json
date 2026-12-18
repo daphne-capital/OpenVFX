@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.journal-ink-bloom",
   "src": {
-    "effects/trail/journal-ink-bloom.ts": "297b92eba46e5aa18472ab3814e5bf0923b449460fd70704b00982c5db20104d"
+    "effects/trail/journal-ink-bloom.ts": "19970c482bb72fb7c97e021e63092f1ccf7d3484fe7b6fb1a3a9f5b690445b6a"
   },
   "kind": "trace",
   "kind2": "trail",
@@ -123,6 +123,17 @@
           "minimalist notebook line",
           "droplet free writing",
           "fine flat ink script"
+        ]
+      },
+      "pagePulse": {
+        "e": [
+          "pulsing ink marks along page",
+          "ink dots on ruled paper",
+          "pulsating journal ink"
+        ],
+        "c": [
+          "violet ink spots",
+          "ink bead pulse"
         ]
       }
     },

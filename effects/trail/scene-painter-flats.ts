@@ -282,6 +282,8 @@ export default defineEffect({
   id: 'trail.scene-painter-flats',
   title: 'Scene painter flats',
   category: 'trail',
+  kind: 'creep',
+  objects: ['linenFlat', 'sizingBrush'],
   use: 'Play across a scenery panel, canvas or craft bench when a wide priming brush drags milky hide size across stretched linen and leaves a glossy trail that dries to lamplit chalky matte.',
   find: {
     en: [
@@ -362,6 +364,16 @@ export default defineEffect({
       about: 'Deep night-sky cerulean sizing washed swiftly across a wide scenery flat with sparkling glints.',
       colors: ['#63b8ff', '#283d6e', '#d6f5ff', '#f5ffff'],
       params: { strokeSpeed: 1.55, panelLength: 4.3, lampWarmth: 1.5 },
+    },
+    chalkWhiteDab: {
+      about: 'A thick dab of wet paint loses its sheen and dries chalky white on linen.',
+      colors: ['#fffef9', '#24201d', '#f3f0e9', '#ffffff'],
+      scale: 0.8,
+      params: {
+        panelLength: 2.4, panelHeight: 2.45, sweepWidth: 1.08, gessoThickness: 1.62,
+        strokeSpeed: 1.8, lampWarmth: 0.3, drops: 0, chalkMist: 18,
+      },
+      parts: { sizingBrush: { off: true }, lampGlints: { off: true } },
     },
     dryBrushSketch: {
       about: 'Slim, brisk dry-brush priming pass on a compact panel with lean coat thickness and no droplets or mist.',

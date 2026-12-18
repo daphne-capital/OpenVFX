@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.flow-form-petal-trails",
   "src": {
-    "effects/trail/flow-form-petal-trails.ts": "b8e7f3eafd819a2a639560eed52e0b19e7c171c4a7b38031fe167a2972e58c7d"
+    "effects/trail/flow-form-petal-trails.ts": "8ee664cad76fbe8a45c2c444aeedc3206ddf210053bb12ba3618f8bb3c862e86"
   },
   "kind": "trail",
   "kind2": null,
@@ -128,6 +128,18 @@
           "grand brisk gold sweep",
           "luminous fan dance trail",
           "bright sunlit mist loop"
+        ]
+      },
+      "paleStoneTrail": {
+        "e": [
+          "smooth pale stone trail",
+          "limestone path",
+          "pale flagstone walkway",
+          "polished paving stones"
+        ],
+        "c": [
+          "courtyard paving",
+          "garden footpath"
         ]
       }
     },

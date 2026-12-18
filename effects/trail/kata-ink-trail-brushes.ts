@@ -254,6 +254,8 @@ export default defineEffect({
   id: 'trail.kata-ink-trail-brushes',
   title: 'Kata Ink Trail Brushes',
   category: 'trail',
+  kind: 'trace',
+  objects: ['handBrush', 'bristleStrands'],
   source: 'kata-ink-trail-brushes/sumi-trail-opening-bow',
   use: 'A performer lowers into an opening kata bow and unrolls a calligraphic ribbon of ink from the hands down onto the mat, where it thins and dries. Place it centred on the bowing figure.',
   find: {
@@ -294,6 +296,14 @@ export default defineEffect({
       colors: ['#3fd6a4', '#166b5c', '#f2e07c', '#ebfff8'],
       params: { bowDepth: 1.55, inkFade: 1.0, bristleSplit: 1.25, matPool: 1.5, paperDust: 28 },
       speed: 0.8,
+    },
+    goldBrushDust: {
+      about: 'A golden brush trail tapers into fine strands as flecks of gold dust lift from the stroke.',
+      colors: ['#f4b323', '#b5690b', '#ffdc59', '#fff1aa'],
+      params: { ribbonWidth: 0.36, bowDepth: 0.92, arcSpan: 1.6, bristleSplit: 0.34, inkFade: 0.9, matPool: 1.35, inkDrops: 18, paperDust: 32 },
+      parts: { matWash: { off: true }, inkDrops: { size: 0.48 }, paperDust: { size: 0.76 } },
+      density: 1.5,
+      glow: 0.55,
     },
     sumiWash: {
       about: 'A bold deep-indigo ink wash bow: wide calligraphic ribbons and a broad mat stroke with no floating paper dust.',

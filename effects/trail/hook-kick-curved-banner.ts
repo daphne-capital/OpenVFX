@@ -305,6 +305,8 @@ export default defineEffect({
   id: 'trail.hook-kick-curved-banner',
   title: 'Hook Kick Curved Banner',
   category: 'trail',
+  kind: 'trail',
+  objects: ['courtyard'],
   use: 'A student lifts one leg into a curved martial hook kick across a sunlit flagstone courtyard: a sweeping motion banner and thin warm heel-light band trace the arc and fade as the foot comes down.',
   find: {
     en: ['hook kick', 'kick trail', 'martial arts', 'curved banner', 'heel glow', 'courtyard', 'dawn kick', 'whip arc', 'flagstones', 'sweep'],
@@ -351,6 +353,15 @@ export default defineEffect({
       about: 'A restrained, dust-free technical arc with a narrow heel trace and no slanting sunbeam.',
       params: { bannerWidth: 0.20, heelGlow: 0.75, dustCount: 0, hookCurl: 0.45 },
       parts: { dawnLight: { off: true } },
+    },
+    linkedStrike: {
+      about: 'A turquoise trail and a pink outer streak sweep together into a bright strike flash.',
+      colors: ['#00eacb', '#3265ff', '#20ffff', '#ff287b'],
+      params: { arcReach: 1.53, kickHeight: 1.08, hookCurl: 0.84, bannerWidth: 0.49, heelGlow: 1.85, dustCount: 0 },
+      parts: {
+        dawnLight: { off: true }, courtyard: { off: true },
+        kickBanner: { size: 0.43 }, heelBand: { size: 1.48 }, heelFlash: { size: 0.95 },
+      },
     },
   },
   build(fx) {

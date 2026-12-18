@@ -1,0 +1,14 @@
+{
+  "id": "ice.rolling-snow-wave",
+  "author": "astra-build-4265",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ice/rolling-snow-wave.ts": "8c83054d59f706ca84da3d64f436f43651ee9e57253ff44ffb760c2845cd1700"
+  },
+  "sheet": "e2cbcb1391a58c55a723417b9809ca2ec3cf94876faca8d7f87dba08c2de6821",
+  "at": "2026-12-18T11:01:24.309Z",
+  "history": []
+}

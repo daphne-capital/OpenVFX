@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.globe-gore-gluing",
   "src": {
-    "effects/trail/globe-gore-gluing.ts": "b3a961c250f07c327fb119fd197b174fd7b360d35b1f1c96884b65661c948c90"
+    "effects/trail/globe-gore-gluing.ts": "4f0fcb00764044191bcc3dcf261a4846c50e9054502653599dcb5df5fb821514"
   },
   "kind": "trace",
   "kind2": null,
@@ -129,6 +129,19 @@
           "violet mint magic outline",
           "ethereal floating map petal",
           "phantom glowing grid trace"
+        ]
+      },
+      "graphiteSketch": {
+        "e": [
+          "pencil line with graphite dust",
+          "graphite pencil stroke",
+          "pencil sketch with crumbs",
+          "curved pencil outline"
+        ],
+        "c": [
+          "sketching",
+          "graphite flecks",
+          "hand drawn loop"
         ]
       }
     },

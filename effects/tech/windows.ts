@@ -242,6 +242,18 @@ export default defineEffect({
         swallow: { colors: ['#bce4ff', '#ffffff'] },
       },
     },
+    clearingFog: {
+      about: 'Cool mist clears from a window to reveal water drops slipping down the glass.',
+      colors: ['#85c8e6', '#5885a3', '#adddf2', '#f2fcff'], speed: 0.82, glow: 0.35, volume: 0.25, density: 3,
+      params: { laneCount: 5, raceSpeed: 1.35, fallTime: 1.5, beadSize: 0.08, lensSize: 1.35, trailLength: 0.18, trailWidth: 0.55, paneWidth: 1.3, paneHeight: 2, mist: 30, splash: 0, bend: 0 },
+      parts: {
+        mist: { colors: ['#b3c8d1', '#dcedf4'], size: 10, brightness: 0.52, glow: 0.1 },
+        lens: { brightness: 0.48, glow: 0.12 },
+        pane: { brightness: 0.65 },
+        trails: { brightness: 0.55 },
+        swallow: { off: true },
+      },
+    },
     mergingStripes: {
       about: 'Three stripes race downwards as the left stripe cuts across to join the middle one in a wider band.',
       colors: ['#ff833b', '#597aff', '#18d9e8', '#f4fcff'], glow: 0.18, volume: 0,

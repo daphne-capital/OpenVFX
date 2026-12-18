@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.valve-amplifier-warmup",
   "src": {
-    "effects/tech/valve-amplifier-warmup.ts": "e577a8b7ff32045f6471d8e8eaf23926f09c1185e472e063500aa000ef2639f7"
+    "effects/tech/valve-amplifier-warmup.ts": "1ad6077101b25c81e8fdde358998b10c846edaf3ff0a06f06b54f9f385767549"
   },
   "kind": "glow",
   "kind2": "shimmer",
@@ -144,6 +144,17 @@
         "c": [
           "cyan cockpit light",
           "pulsing navigation lamp"
+        ]
+      },
+      "seatGlow": {
+        "e": [
+          "warm breathing seat glow",
+          "empty chair highlight",
+          "pulsing amber seat marker"
+        ],
+        "c": [
+          "vacant seat",
+          "warm halo"
         ]
       }
     },

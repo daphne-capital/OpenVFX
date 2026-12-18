@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.streaming-braid",
   "src": {
-    "effects/trail/streaming-braid.ts": "c2d73ecb801bebc25ac05cc03ce7f8549a3e7344664eddd254f040cdcaa007f7"
+    "effects/trail/streaming-braid.ts": "507f2ea3e96d146a1dd74524417d7940f2d3e0049f3a16242e8a22a85279352c"
   },
   "kind": "trail",
   "kind2": null,
@@ -95,6 +95,18 @@
           "vehicle tail light wake",
           "narrow fading light streak",
           "glowing red ribbon behind bike"
+        ]
+      },
+      "jumpScarf": {
+        "e": [
+          "flaring cloth trail behind jumper",
+          "fluttering red scarf",
+          "jumping character scarf trail",
+          "rippling fabric streamer"
+        ],
+        "c": [
+          "windblown silk",
+          "trailing sash"
         ]
       }
     },

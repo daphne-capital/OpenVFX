@@ -224,6 +224,8 @@ export default defineEffect({
   id: 'trail.flow-form-petal-trails',
   title: 'Flow Form Petal Trails',
   category: 'trail',
+  kind: 'trail',
+  objects: ['flagstones'],
   use: 'A serene dawn martial form or flowing movement loop: a slow wrist sweeps a wide half-circle above wet courtyard flagstones, leaving a lingering pale mist ribbon, dew glints and drifting quince petals.',
   find: {
     en: [
@@ -312,6 +314,16 @@ export default defineEffect({
       colors: ['#ffe28a', '#594236', '#fff4cc'],
       params: { arcRadius: 1.5, arcSpan: 1.3, ribbonWidth: 1.75, trailLife: 0.92 },
       speed: 1.35,
+    },
+    paleStoneTrail: {
+      about: 'A soft sheen travels along a path of smooth pale limestone slabs.',
+      colors: ['#fff4df', '#dbd6c9', '#fff9ef'],
+      params: { arcRadius: 1.45, arcSpan: 0.68, stoneDepth: 1.35, dewShine: 0.7, trailLife: 0.3, petalRate: 0 },
+      parts: {
+        mistArc: { off: true }, wristFocus: { off: true }, petals: { off: true },
+        dewGlints: { size: 0.7 }, light: { off: true },
+      },
+      glow: 0.1, speed: 0.8, volume: 0,
     },
   },
   build(fx) {

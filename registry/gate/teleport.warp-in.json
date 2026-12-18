@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/teleport/warp-in.ts": "cd790b018f82074f353c48383cc4668b580d2056f3c3985e795f7b29ddc5661d",
+    "effects/teleport/warp-in.ts": "ea8168bd33bdf4dbc70218a76569a92442c436b2c540262e6db005322fee71eb",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
     "shapes/warp-sphere.ts": "e32a898cc310a2252bdeccc8e01c7b3abf93417af7a6ecab93f471ad3e2d5754"
@@ -42,6 +42,7 @@
       "holy",
       "quick",
       "boss",
+      "iceRing",
       "whiteStreak"
     ],
     "variantReach": {
@@ -50,6 +51,7 @@
       "holy": 3.632,
       "quick": 1.722,
       "boss": 4.192,
+      "iceRing": 3.272,
       "whiteStreak": 2.968
     },
     "closest": {

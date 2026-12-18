@@ -1,0 +1,14 @@
+{
+  "id": "energy.hallway-shockwaves",
+  "author": "astra-build-4203",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/energy/hallway-shockwaves.ts": "c3a50855a6a98fb5ce29689a81fd2e29a8859f84216a6645dd3bf17f1a0b1bd3"
+  },
+  "sheet": "cfaae64e0cba18f451b5357c8d04b773e6e313afdedbdc5a3e0630a6e0eb1212",
+  "at": "2026-12-18T10:42:06.534Z",
+  "history": []
+}

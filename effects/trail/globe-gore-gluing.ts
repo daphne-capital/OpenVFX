@@ -334,6 +334,8 @@ export default defineEffect({
   id: 'trail.globe-gore-gluing',
   title: 'Globe Gore Gluing',
   category: 'trail',
+  kind: 'trace',
+  objects: ['template', 'pencilTip'],
   use: 'A brass globe-gore stencil settles onto a sheet, a drafting pencil traces its curved petal edge in one smooth pass, and the template lifts to reveal the tapered gore.',
   find: {
     en: ['globe gore', 'stencil trace', 'brass template', 'pencil outline', 'cartography', 'tapered petal', 'drafting trail', 'map gore'],
@@ -418,6 +420,20 @@ export default defineEffect({
       about: 'A ceremonial gilded celestial gore with wide proportions, tall stencil lift and luminous gold-and-violet palette.',
       colors: ['#ffd24c', '#9d38ff', '#fff7cc'],
       params: { goreLength: 1.75, goreWidth: 0.9, goreTaper: 1.15, stencilLift: 1.15, gridLines: 7 },
+    },
+    graphiteSketch: {
+      about: 'A pencil draws a fine curved loop, shedding flecks of graphite dust along the line.',
+      colors: ['#64666c', '#474950', '#d9b582'],
+      glow: 0,
+      params: { pencilWeight: 0.078, traceSpeed: 0.65, goreTaper: 0.75, goreWidth: 0.86, dustCount: 42 },
+      parts: {
+        template: { off: true },
+        petalReveal: { off: true },
+        closureGlint: { off: true },
+        pencilTip: { colors: ['#87837c', '#504f51', '#edb45c'], size: 0.95 },
+        traceLine: { colors: ['#85868b', '#64656a', '#57585e'] },
+        graphiteDust: { colors: ['#a0a1a5', '#626369', '#818288'], size: 1.4 },
+      },
     },
     ghostTrace: {
       about: 'A spectral violet-and-mint outline trace without the brass stencil plate, revealing the luminous gore petal directly.',

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.street-sports",
   "src": {
-    "effects/tech/street-sports.ts": "151fe2848f46fc45f30b7d688bbae0fcd3777e99f37d823a9624d91d7acd0054"
+    "effects/tech/street-sports.ts": "cb08e9f59346f5a05c1ca9c9bdd3f0b3f301509ce64167603a8aecfefd1e82f2"
   },
   "kind": "spray",
   "kind2": null,
@@ -131,6 +131,17 @@
         "c": [
           "steel wheel on track",
           "rail friction"
+        ]
+      },
+      "warmRailGlint": {
+        "e": [
+          "warm glint sliding along rail",
+          "golden highlight on steel rail",
+          "rail shine without sparks"
+        ],
+        "c": [
+          "sunlight sweeping across metal",
+          "moving star reflection"
         ]
       }
     },

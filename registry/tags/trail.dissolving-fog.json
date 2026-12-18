@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.dissolving-fog",
   "src": {
-    "effects/trail/dissolving-fog.ts": "effe1fd6212f2a20bba2f11edceea732e5226fddef763414c6024e174c457e2d"
+    "effects/trail/dissolving-fog.ts": "5b4e82115c1f5b8bc47923f9d0a295fb847faf0c70073d2fa75b2e2e3ab09140"
   },
   "kind": "fog",
   "kind2": "trail",
@@ -117,6 +117,17 @@
           "quick dash dust curl",
           "agile footstep mist trail",
           "court sidestep dust wake"
+        ]
+      },
+      "waterMist": {
+        "e": [
+          "curling water mist dissolving",
+          "swirling water spray fading",
+          "blue mist curling upward"
+        ],
+        "c": [
+          "waterfall mist",
+          "evaporating spray"
         ]
       }
     },

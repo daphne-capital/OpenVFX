@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.surge-protector-clamp",
   "src": {
-    "effects/tech/surge-protector-clamp.ts": "a1fc92b00de26dfd8a7798913c77e2cfb5e5fe8888da809487fe1c1bc8f9cce1"
+    "effects/tech/surge-protector-clamp.ts": "41504f52cadceba316845ab1586329b71f8e212a3ab51cb500cf9faa3a7563cd"
   },
   "kind": "lamprow",
   "kind2": null,
@@ -138,6 +138,18 @@
         "c": [
           "sequential indicator lights",
           "traveling light pulse"
+        ]
+      },
+      "wallPulse": {
+        "e": [
+          "faint wall glow pulsing",
+          "soft blue wall glow",
+          "pulsing baseboard light",
+          "breathing wall wash"
+        ],
+        "c": [
+          "dim ambient lighting",
+          "soft skirting board glow"
         ]
       }
     },

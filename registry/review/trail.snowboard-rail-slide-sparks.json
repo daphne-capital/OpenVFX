@@ -1,15 +1,15 @@
 {
   "id": "trail.snowboard-rail-slide-sparks",
-  "author": "neon",
+  "author": "astra-build-4283",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/trail/snowboard-rail-slide-sparks.ts": "896620d6d02f1a8a36c9bbf0353a00c509b49db3f5174c8f00783d6eaf82f0d9",
+    "effects/trail/snowboard-rail-slide-sparks.ts": "2baeff63c12274f6fd69ac9aabb74de969df9c693c7b8fff6994fb546353e33a",
     "shapes/trail-snowboard-rail-slide-sparks.ts": "088c808ae73c82f723fd4ee71058fd6a13ec561982266c5e70bca4cb40077aa1"
   },
-  "sheet": "2c0cda5d08f6e2d0753a12c9a18fa7cbc2eb906b5d80d1afd13387aff1a56add",
-  "at": "2026-12-15T07:50:51.348Z",
+  "sheet": "558e1eca813677c688e515f9879bb3ecd5a1cfdb8fd6285171948618cd5ee7c1",
+  "at": "2026-12-18T11:02:05.465Z",
   "history": []
 }

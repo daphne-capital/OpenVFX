@@ -1,15 +1,15 @@
 {
   "id": "trail.contrail-sunset-fade",
-  "author": "neon",
+  "author": "astra-build-4238",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/trail/contrail-sunset-fade.ts": "ff6257571f404cbe47b23d7f5906bd21f0d0a19b1e4d63df55be07ffb6ba310f",
+    "effects/trail/contrail-sunset-fade.ts": "7a59296defc81f42b7c30ec04ab1f868a62e3a2983c378e185f9b9b000896bc8",
     "shapes/trail-contrail-sunset-fade.ts": "a8906a52bc7cd99b035f9e280218f395100f9adb2114a05f4da00d53959b63b2"
   },
-  "sheet": "1f6689e3b1ba7a24458f76df5a4ac69244c5e749a36d5092cf5f8d006cd5e553",
-  "at": "2026-12-15T20:26:40.218Z",
+  "sheet": "002d31a2723d958384fec2a552f8266204e96b30d1617984b7f4c8c780597d80",
+  "at": "2026-12-18T10:47:24.412Z",
   "history": []
 }

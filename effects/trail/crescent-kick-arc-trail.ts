@@ -263,6 +263,8 @@ export default defineEffect({
   id: 'trail.crescent-kick-arc-trail',
   title: 'Crescent Kick Arc Trail',
   category: 'trail',
+  kind: 'trail',
+  objects: [],
   use: 'A sweeping heel drags a curved chalk arc across woven tatami, lifting pale dust into the lamplight before it settles into the grain; place at the pivot and aim along the kick.',
   find: {
     en: [
@@ -354,6 +356,25 @@ export default defineEffect({
       params: { chalkPuff: 0, grainDepth: 1.75, bandWidth: 0.85, moteCount: 24 },
       parts: { chalkDust: { off: true } },
       sounds: { whoosh: 'sweep' },
+    },
+    grassDust: {
+      about: 'A sharp turn on grass kicks up a curved trail of tan dust and green clippings.',
+      colors: ['#69943c', '#385b24', '#a3ba50', '#809c42'],
+      glow: 0,
+      shake: 0,
+      speed: 0.85,
+      params: {
+        scuffLength: 2.2, arcRadius: 1.6, bandWidth: 1.48, grainDepth: 0.55,
+        chalkPuff: 36, moteCount: 26, fadeSpeed: 0.95,
+      },
+      parts: {
+        heelArc: { off: true },
+        heelGlint: { off: true },
+        lamplight: { off: true },
+        chalkDust: { colors: ['#98673c', '#b5996c', '#dbb883'], size: 2.35 },
+        lamplightMotes: { size: 1.85, colors: ['#83a944', '#56742c', '#aac958', '#99bc52'] },
+      },
+      sounds: { sparkle: 'sweep' },
     },
   },
   build(fx) {

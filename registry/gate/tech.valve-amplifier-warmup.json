@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/tech/valve-amplifier-warmup.ts": "e577a8b7ff32045f6471d8e8eaf23926f09c1185e472e063500aa000ef2639f7",
+    "effects/tech/valve-amplifier-warmup.ts": "1ad6077101b25c81e8fdde358998b10c846edaf3ff0a06f06b54f9f385767549",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
     "shapes/tech-valve-amplifier-warmup.ts": "18815f3c2ee6197beb4dcf62a44d59a4fc3eae12dc80ecd797c1124df952f196"
@@ -42,6 +42,7 @@
       "tuningEye",
       "coldPower",
       "spaceshipLights",
+      "seatGlow",
       "consoleGlow"
     ],
     "variantReach": {
@@ -50,6 +51,7 @@
       "tuningEye": 3.242,
       "coldPower": 2.485,
       "spaceshipLights": 2.7,
+      "seatGlow": 2.837,
       "consoleGlow": 3.38
     },
     "closest": {

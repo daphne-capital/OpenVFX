@@ -468,6 +468,15 @@ export default defineEffect({
       params: { standbyDim: 0.15, lampTint: 0.22, lampSize: 1.28, spillRadius: 1.78, bezelWidth: 1.45, heatShimmer: 0, dust: 3 },
       parts: { warmMotes: { size: 0.5 } },
     },
+    seatGlow: {
+      about: 'A pool of warm amber light slowly breathes over an empty seat with a few drifting flecks of gold.',
+      colors: ['#ffab55', '#f68b3e', '#ffce83'],
+      speed: 0.72,
+      glow: 1.4,
+      intensity: 1.35,
+      params: { standbyDim: 0.15, lampSize: 0.78, spillRadius: 1.8, heatShimmer: 0, dust: 2 },
+      parts: { bezel: { off: true }, jewelLamp: { off: true }, warmMotes: { size: 0.6 } },
+    },
     consoleGlow: {
       about: 'An oversized golden-and-violet beacon casting a wide breathing halo with no brass bezel.',
       colors: ['#ffd95e', '#7a3cff', '#fff4b8'],

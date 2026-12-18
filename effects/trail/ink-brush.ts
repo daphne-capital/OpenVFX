@@ -319,6 +319,8 @@ export default defineEffect({
   id: 'trail.ink-brush',
   title: 'Ink brush trail',
   category: 'trail',
+  kind: 'trail',
+  objects: ['brushHead'],
   use: 'A painterly calligraphy brush trail that lays down a thick ragged stroke with sharp-turn ink splatter, holds wet on the canvas, then dries into flecks from the tail; set handle.set("motion", 0) when moving it yourself.',
   find: {
     en: ['ink brush', 'brush stroke', 'calligraphy trail', 'sumi-e', 'painterly trail', 'dry brush', 'ink splatter', 'paint trail'],
@@ -370,6 +372,14 @@ export default defineEffect({
       colors: ['#32c8b4', '#5b4ce8', '#ff7eb6'],
       opacity: 0.85,
       params: { width: 0.82, dryness: 0.2, holdTime: 0.45, splatter: 0, flecks: 16 },
+    },
+    snailTrail: {
+      about: 'A slow snail trail glistens with a silvery stripe that dries into faint specks at the tail.',
+      colors: ['#d7f4df', '#fbffff', '#497f81'],
+      speed: 0.28,
+      opacity: 0.75,
+      params: { width: 0.36, dryness: 0.06, holdTime: 0.58, dryTime: 0.45, bristles: 90, flecks: 0, splatter: 0 },
+      parts: { brushHead: { off: true }, stroke: { size: 0.46 }, bristles: { size: 0.8 } },
     },
   },
   build(fx) {

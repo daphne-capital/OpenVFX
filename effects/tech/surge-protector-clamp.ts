@@ -340,6 +340,18 @@ export default defineEffect({
       params: { glowLevel: 0.45, breathDepth: 0.35, dust: 5 },
       parts: { clampSpecks: { off: true } },
     },
+    wallPulse: {
+      about: 'A faint blue glow slowly brightens and dims across the base of a wall.',
+      colors: ['#526e9c', '#293854', '#749eca'],
+      glow: 1,
+      params: { stripLength: 2.5, stripHeight: 0.38, glowLevel: 1.85, breathDepth: 1, waveLag: 0, dust: 0 },
+      parts: {
+        wallHum: { colors: ['#67b8f5', '#182941', '#243755'] },
+        stripBody: { off: true },
+        clampTrace: { off: true },
+        pinprickGlow: { off: true },
+      },
+    },
     wallDuplex: {
       about: 'A compact two-socket wall duplex outlet for tight corners with a taller faceplate and no drifting dust.',
       params: { socketCount: 2, stripLength: 1.2, stripHeight: 0.68, dust: 0 },

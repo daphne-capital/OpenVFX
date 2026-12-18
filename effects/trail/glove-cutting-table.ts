@@ -358,6 +358,20 @@ export default defineEffect({
       params: { patternSize: 1.2, drawSpeed: 1.7, chalkSize: 0.3, curveArch: 0.65 },
       pitch: 1.2,
     },
+    pencilLine: {
+      about: 'A fine graphite pencil line draws a shallow curve across warm white paper.',
+      colors: ['#f4efdf', '#c2b8a5', '#43454b'],
+      glow: 0,
+      volume: 0,
+      params: { lineWidth: 0.075, drawSpeed: 0.92, curveArch: 0.55, patternSize: 2.15, tableTilt: -0.12, dustCount: 12 },
+      parts: {
+        pattern: { colors: ['#f4f3f0', '#bab8b5', '#d6d5d2'] },
+        chalkLine: { colors: ['#35373c', '#494b50', '#55575c'], size: 0.78 },
+        chalkDust: { colors: ['#595a5f', '#3f4045', '#68696d'], size: 0.18 },
+        chalkTip: { off: true },
+        liftGlint: { off: true },
+      },
+    },
     pencilSmudge: {
       about: 'Dark graphite pencil dust smeared in a soft grey smudge across warm cream paper.',
       colors: ['#efe8d8', '#d8d0c0', '#464952'],

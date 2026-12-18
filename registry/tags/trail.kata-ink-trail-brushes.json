@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.kata-ink-trail-brushes",
   "src": {
-    "effects/trail/kata-ink-trail-brushes.ts": "8c584df42063cba92aab6a2193bcbe99ff5e91eb01793d97ded194a3b3c5ce7d"
+    "effects/trail/kata-ink-trail-brushes.ts": "3158ac4fb4ad37dd9dd21499c26dbd66807c9b0c0418ace7906c4a2d287a99be"
   },
   "kind": "trace",
   "kind2": null,
@@ -119,6 +119,18 @@
           "wide navy brush sweep",
           "broad dark mat pool",
           "dustless sumi ribbon"
+        ]
+      },
+      "goldBrushDust": {
+        "e": [
+          "gold brush trail with dust",
+          "golden brushstroke",
+          "gold dust calligraphy",
+          "gilded ink trail"
+        ],
+        "c": [
+          "brush sweep",
+          "floating gold flecks"
         ]
       }
     },

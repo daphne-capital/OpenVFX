@@ -88,6 +88,17 @@ export default defineEffect({
       params: { drift: 1.6, width: 0.5, curl: 1.42, length: 2.25, count: 15 },
       colors: ['#99e6de', '#4979a4', '#e1fffe'], speed: 1.36,
     },
+    waterMist: {
+      about: 'Blue-green water mist curls upward and dissolves into fine wisps.',
+      params: { length: 1.7, width: 1.08, curl: 1.42, drift: 0.62, count: 38, erosion: 2.35 },
+      colors: ['#97e3ee', '#4594b3', '#dbfffc'],
+      speed: 0.94,
+      parts: {
+        fog: { rotation: 0.08, brightness: 0.78 },
+        wisps: { rotation: 0.4, stretch: [0.9, 1.12], offset: [0.08, 0.12], brightness: 0.74 },
+        shreds: { size: 0.82 },
+      },
+    },
     bog: {
       about: 'A slow bank of pale green swamp fog hangs over the path.',
       params: { width: 1.1, length: 1.52, drift: 0.34, count: 46, erosion: 4 },
