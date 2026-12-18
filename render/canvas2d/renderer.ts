@@ -1,5 +1,6 @@
 // Canvas 2D fallback for games where the bridge cannot acquire WebGL2. The player still owns timing,
 // placement and styling. This renderer reads the same Frame as the shader renderers.
+import { canvasCell } from '../../core/sheet-uniforms.ts';
 import { PICTURE_MARK, reducedLights } from '../../core/frame.ts';
 import type { ClipArea, DrawItem, Frame, LightItem, ShapeItem } from '../../core/frame.ts';
 import { MARK_FLOATS, pictureSize, RIBBON_FLOATS } from '../../core/glsl.ts';
@@ -257,11 +258,13 @@ function tinted(ctx: Ctx, scratch: Ctx, pic: Picture, tint: string): boolean {
   const h = Math.max(1, Math.ceil(pic.region?.[3] ?? size[1]));
   clear(scratch, w, h);
   picture(scratch, pic, 0, 0, w, h);
-  scratch.globalCompositeOperation = 'multiply';
+  scratch.globalCompositeOperation = pic.matter ? 'source-in' : 'multiply';
   scratch.fillStyle = tint;
   scratch.fillRect(0, 0, w, h);
-  scratch.globalCompositeOperation = 'destination-in';
-  picture(scratch, pic, 0, 0, w, h);
+  if (!pic.matter) {
+    scratch.globalCompositeOperation = 'destination-in';
+    picture(scratch, pic, 0, 0, w, h);
+  }
   ctx.drawImage(scratch.canvas, -1, -1, 2, 2);
   return true;
 }
@@ -338,7 +341,9 @@ function canvasRenderer(canvas: HTMLCanvasElement, bloom: boolean) {
           ctx.fillStyle = shade(m, i + 12);
           if (image && item.tex) {
             ctx.imageSmoothingEnabled = (item.art?.pixel ?? frame.style[0]) <= 0.5;
-            const tinting = m[i + 11]! > 0.5;
+            const size = item.tex.grid ? pictureSize(item.tex.image) : null;
+            const pic = size ? canvasCell(item.tex, m[i + 7]!, size) : item.tex;
+            const tinting = pic.matter || m[i + 11]! > 0.5;
             if (pixel) {
               // The tint is multiplied into the picture. Apply its coverage separately, or a
               // transparent tint would leave the original image at full brightness.
@@ -349,8 +354,8 @@ function canvasRenderer(canvas: HTMLCanvasElement, bloom: boolean) {
               if (typeof ctx.filter === 'string') ctx.filter = 'contrast(150%)';
             }
             const drawn = tinting
-              ? tinted(ctx, tint ??= context(), item.tex, ctx.fillStyle)
-              : picture(ctx, item.tex, -1, -1, 2, 2);
+              ? tinted(ctx, tint ??= context(), pic, ctx.fillStyle)
+              : picture(ctx, pic, -1, -1, 2, 2);
             if (drawn) calls++;
           } else if (!image) {
             mark(ctx, m, i, ink, shade);
