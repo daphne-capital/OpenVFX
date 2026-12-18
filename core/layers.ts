@@ -249,6 +249,7 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
   // Soft glows keep fading: they have no edge to ghost.
   const solid = isGlow ? 0 : look.solid;
   const level = flatLevel(solid > 0 ? baseAlpha : 1, false);
+  if (field) particles.instanced = true;
   const packet = field && fieldPacket(field, { index, look, top, vertical, ax, ay, drag, paint, alphaOver,
     period, emit, turns, shape, soft, param, add, outline, solid, level, rotMode, picAspect: pic ? picAspect : 0,
     floor: clock.ground ? null : look.floor });

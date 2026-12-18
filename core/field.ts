@@ -9,6 +9,7 @@ import type { Curve, FieldSpec, Look, Picture } from './types.ts';
 export const FIELD_FLOATS = 4 * (23 + 17 * 2);
 export const FIELD_ALPHA = 12 * 4;
 export const FIELD_ADD = FIELD_ALPHA + 1;
+export const FIELD_PEAK = 80;
 
 interface Settings {
   index: number; look: Look; top: boolean; vertical: boolean; ax: number; ay: number; drag: number;
@@ -21,7 +22,7 @@ interface Settings {
 
 export function fieldPacket(s: FieldSpec, k: Settings) {
   const v = new Float32Array(FIELD_FLOATS);
-  const f = s.from ?? { shape: 'point' };
+  const f: NonNullable<FieldSpec['from']> = s.from ?? { shape: 'point' };
   const o = f.shape === 'line' ? f.from : f.at ?? [0, 0] as const;
   const w = f.shape === 'box' ? f.w : f.shape === 'line' ? f.to[0] - o[0] : 'r' in f ? f.r : 0;
   const h = f.shape === 'box' ? f.h : f.shape === 'line' ? f.to[1] - o[1] : 0;
@@ -51,6 +52,12 @@ export function fieldPacket(s: FieldSpec, k: Settings) {
     const count = Math.min(slots.limit, slots.count);
     if (!count || !(size > 0 && opacity > 0 && fade > 0) || time >= Math.min(stop, k.period === Infinity ? k.emit : Infinity) + last) return;
     const seed = hash(run.seed, k.index);
+    // Reduce steady seamless clocks before converting to float. Opposite ends of a sheet
+    // then use identical sub-frame times even if a long-running layer has a short period.
+    if (run.seamless && Number.isFinite(k.period) && time <= stop) {
+      const loop = k.period * k.turns;
+      if (time >= loop + (s.prewarm === false ? k.period : 0)) time = time % loop + (s.prewarm === false ? loop : 0);
+    }
     v[0] = time; v[1] = Math.min(time, stop);
     v.set([seed & 65535, seed >>> 16, run.seamless ? k.turns : 0, upright === null ? 0 : 1], 4);
     v[FIELD_ADD] = k.add;
@@ -67,7 +74,8 @@ export function fieldPacket(s: FieldSpec, k: Settings) {
       peak = Math.max(peak, a * fade);
       v.set([...rgb, a, at(s.sizeOver, u), at(s.pull?.over, u, 0), 0, 0], 92 + 8 * i);
     }
-    v[80] = k.solid > 0 ? Math.max(1, peak) : peak;
+    v[81] = s.prewarm === false ? 1 : 0;
+    v[FIELD_PEAK] = k.solid > 0 ? Math.max(1, peak) : peak;
     const item = run.frame.stamp<FieldItem>({ kind: 'field', count, data: v, lying: p.lying, floor: p.floor });
     if (picture) item.tex = picture;
     run.frame.items.push(item);

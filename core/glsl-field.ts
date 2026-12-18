@@ -26,7 +26,7 @@ void fieldMark(int id, out vec4 a0, out vec4 a1, out vec4 a2, out vec4 a3, out v
   float cycleF = 0.0;
   if (clockF.z > 0.0) {
     cycleF = floor((clockF.y - birth) / clockF.z);
-    if (cycleF < 0.0 && keyF.z == 0.0) return;
+    if (cycleF < 0.0 && (keyF.z == 0.0 || uField[20].y > 0.0)) return;
     birth += cycleF * clockF.z;
     if (keyF.z > 0.0) cycleF = mod(cycleF, keyF.z);
   } else if (birth > clockF.y) return;

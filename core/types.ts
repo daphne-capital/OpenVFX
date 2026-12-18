@@ -208,6 +208,8 @@ export interface FieldSpec extends Omit<SpritesSpec, 'each' | 'world' | 'wobble'
   color: Role | readonly Role[];
   /** Curl velocity in effect units/s, eddy scale in effect units, scroll in radians/s. */
   flow?: { strength: number; scale?: number; scroll?: number };
+  /** In seamless mode, fill a stream from the previous period. Set false for a baked intro. */
+  prewarm?: boolean;
 }
 
 export interface SpritesSpec extends LayerTiming {

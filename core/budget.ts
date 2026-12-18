@@ -1,7 +1,7 @@
 // Per-player limits. The player keeps its clocks, draw order and handles; only the number of marks an emitter
 // may draw changes. In particular, a quality change never rebuilds an effect or replays a running simulation.
 import { maxOf } from './curve.ts';
-import { FIELD_ADD, FIELD_ALPHA } from './field.ts';
+import { FIELD_ADD, FIELD_ALPHA, FIELD_PEAK } from './field.ts';
 import type { Frame } from './frame.ts';
 import { MARK_FLOATS, RIBBON_FLOATS } from './glsl.ts';
 import { hash } from './rng.ts';
@@ -13,6 +13,8 @@ export class ParticleSlots {
   limit: number;
   candidates: number;
   level = 1;
+  /** A GPU draw submits even the not-yet-born instances, unlike a CPU mark run. */
+  instanced = false;
   schedule?: { period: number; emit: number; window: number; life: number; rate: number };
 
   readonly at: number;
@@ -45,7 +47,7 @@ export class ParticleSlots {
       const hi = Math.min(this.count, 1 + Math.floor((end - at) * this.count / emit));
       cells += Math.max(0, hi - lo);
     }
-    return Math.min(this.candidates, cells);
+    return this.instanced && cells > 0 ? this.candidates : Math.min(this.candidates, cells);
   }
 
   private order?: number[];
@@ -248,7 +250,7 @@ export class Budget {
     let total = 0;
     for (const light of lights) total += light.intensity;
     for (const item of items) {
-      if (item.kind === 'field') total += item.count * item.data[80]! * item.data[FIELD_ALPHA]! * item.data[FIELD_ADD]!;
+      if (item.kind === 'field') total += item.count * item.data[FIELD_PEAK]! * item.data[FIELD_ALPHA]! * item.data[FIELD_ADD]!;
       if (item.kind === 'shape' && item.add > 0) total += item.t[3] * item.add;
     }
     for (let i = 0; i < frame.markCount * MARK_FLOATS; i += MARK_FLOATS) {

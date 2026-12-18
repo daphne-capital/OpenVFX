@@ -33,7 +33,7 @@ export function fieldMarks(item: FieldItem, frame: Frame): void {
     let cycle = 0;
     if (period > 0) {
       cycle = Math.floor((v[1]! - phase) / period);
-      if (cycle < 0 && !turns) continue;
+      if (cycle < 0 && (!turns || v[81])) continue;
     } else if (phase > v[1]!) continue;
     const age = v[0]! - (phase + cycle * period);
     if (turns) cycle = ((cycle % turns) + turns) % turns;

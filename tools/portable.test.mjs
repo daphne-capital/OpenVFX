@@ -97,7 +97,7 @@ describe('the shared shaders of core/glsl.ts', { skip }, () => {
   });
 
   test('every vertex program, and every fragment program with each blend, converts to valid WGSL', () => {
-    assert.equal(shared.length, 12);
+    assert.equal(shared.length, 13);
     assert.deepEqual(shared.filter((p) => !p.ok).map((p) => `${p.name}: ${p.problem.message}`), []);
     for (const p of shared) assert.match(p.wgsl, p.stage === 'vertex' ? /@vertex\s+fn main\(/ : /@fragment\s+fn main\(/, p.name);
   });
@@ -106,6 +106,7 @@ describe('the shared shaders of core/glsl.ts', { skip }, () => {
     const wrote = (wgsl) => new Set([...(/struct VertexOutput \{([^}]*)\}/.exec(wgsl)?.[1] ?? '').matchAll(/@location\((\d+)\) (@interpolate\(flat\) )?\w+: ([\w<>]+)/g)].map((m) => `${m[1]} ${m[2] ? 'flat ' : ''}${m[3]}`));
     const reads = (wgsl) => [...(/@fragment\s+fn main\((.*?)\) ->/s.exec(wgsl)?.[1] ?? '').matchAll(/@location\((\d+)\) (@interpolate\(flat\) )?\w+: ([\w<>]+)/g)].map((m) => `${m[1]} ${m[2] ? 'flat ' : ''}${m[3]}`);
     const vertex = Object.fromEntries(shared.filter((p) => p.stage === 'vertex').map((p) => [p.name, wrote(p.wgsl)]));
+    assert.deepEqual(vertex.fieldVertex, vertex.marksVertex, 'fields share the marks fragment shader');
     assert.ok(vertex.marksVertex.size >= 5 && vertex.ribbonVertex.size >= 4 && vertex.quadVertex.size >= 2, 'the vertex outputs were not read from the WGSL');
     for (const p of shared.filter((x) => x.stage === 'fragment')) {
       const from = p.name.startsWith('marks') ? 'marksVertex' : p.name.startsWith('ribbon') ? 'ribbonVertex' : 'quadVertex';

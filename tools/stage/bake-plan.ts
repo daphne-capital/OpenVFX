@@ -110,6 +110,10 @@ function wrapFx(fx: Fx, def: EffectDef, clock: SheetClock, record: LayerRecord[]
     input: (name, fallback) => fx.input(name, fallback),
     // The wrapped Fx is the core's own Builder for this play, so it answers for the style being baked.
     recoloured: (part) => fx.recoloured(part),
+    field(spec) {
+      record.push(onPartClock(spritesRecord(def, spec), modsOf(spec.name)));
+      fx.field({ ...spec, prewarm: false });
+    },
     sprites(spec) {
       record.push(onPartClock(spritesRecord(def, spec), modsOf(spec.name)));
       fx.sprites(hidePrewarm(spec));
