@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.cloth-ridge-press",
+  "src": {
+    "effects/ambient/cloth-ridge-press.ts": "552ed1a0150570cb4ba812829f813846933f8675487b94f3b651d6ddb52fd574"
+  },
+  "kind": "deform",
+  "kind2": null,
+  "objects": [
+    "ridge"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T23:12:50.842Z",
+  "passes": 1,
+  "note": "Split: ridge supports the deforming fabric, hem and stitches.",
+  "flags": []
+}

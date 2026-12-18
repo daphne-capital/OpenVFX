@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "screen.chromatic-aberration",
+  "src": {
+    "effects/screen/chromatic-aberration.ts": "99b6451aed711323ecf46d1a9e19805bf241b95d2187ca163a488136eb150365"
+  },
+  "kind": "shimmer",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen",
+      "impact"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T23:12:51.075Z",
+  "passes": 1,
+  "note": "Lens warp and split colour fringes affect the screen directly.",
+  "flags": []
+}

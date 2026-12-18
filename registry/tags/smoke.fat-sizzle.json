@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "smoke.fat-sizzle",
+  "src": {
+    "effects/smoke/fat-sizzle.ts": "89343973b856311bdebc942eff9794439fca825ca2c6b32c638ba1ba740c355d"
+  },
+  "kind": "bubbles",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke",
+      "liquid"
+    ],
+    "c": [
+      "water"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T23:12:51.102Z",
+  "passes": 1,
+  "note": "Grease film bubbles away in puffs and spatter.",
+  "flags": []
+}

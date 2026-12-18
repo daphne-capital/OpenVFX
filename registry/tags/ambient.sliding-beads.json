@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "ambient.sliding-beads",
+  "src": {
+    "effects/ambient/sliding-beads.ts": "9826ba2c0c38757fe06848b93245056ca94c95015beb46a02b81d7dc794fd254"
+  },
+  "kind": "hud",
+  "kind2": "jolt",
+  "objects": [
+    "rail"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "reward",
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T23:12:50.889Z",
+  "passes": 1,
+  "note": "Moving tally beads still click together and flash without the rod.",
+  "flags": [],
   "search": {
     "variants": {
       "brightClicks": {

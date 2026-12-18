@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "liquid.clear-milk-swirl",
+  "src": {
+    "effects/liquid/clear-milk-swirl.ts": "159a5dbbdf76e519a11f00ff3801f65e8dd2f1453211017e6b411bd48a73869b"
+  },
+  "kind": "vortex",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid"
+    ],
+    "c": [
+      "water"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T23:12:50.657Z",
+  "passes": 1,
+  "note": "The spiral channel, milk surface and froth are all fluid matter.",
+  "flags": []
+}

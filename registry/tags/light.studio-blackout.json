@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "light.studio-blackout",
+  "src": {
+    "effects/light/studio-blackout.ts": "eea7adfe8e902c30b83e8ec1ea5b886358846f1d9a814b09dc77563a1e8185d7"
+  },
+  "kind": "lamprow",
+  "kind2": "lightcast",
+  "objects": [
+    "truss",
+    "fixtures",
+    "lenses"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "beam"
+    ],
+    "c": [
+      "transition"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T23:12:50.978Z",
+  "passes": 1,
+  "note": "Spotlight shafts and their floor pools extinguish in sequence.",
+  "flags": []
+}

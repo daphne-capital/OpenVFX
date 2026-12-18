@@ -5,7 +5,7 @@
     "effects/nature/hive-return.ts": "c2e1195a5ef5291c3b3879aa10d9a5b849bbcd066bff00307c9b3222ae6b7ab1"
   },
   "kind": "flock",
-  "kind2": "trail",
+  "kind2": null,
   "objects": [
     "hive"
   ],
@@ -15,13 +15,13 @@
       "nature"
     ],
     "c": [
-      "trail"
+      "pickup"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T22:48:45.027Z",
-  "passes": 1,
-  "note": "The returning swarm, slipstreams and pollen converge without the hive.",
+  "at": "2026-12-18T23:12:50.964Z",
+  "passes": 2,
+  "note": "Bees converge with slipstreams and pollen at the original entrance.",
   "flags": [
     "moving-matter:hive"
   ]
