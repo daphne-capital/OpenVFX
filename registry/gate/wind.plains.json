@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/wind/plains.ts": "0706e719545c418b30f244d4b5c7397af74cc3e6233765adb50f81b6641e5456",
+    "effects/wind/plains.ts": "b92eb08def86d841de5a1d93c59aedcf4a7703c73bbc1016648074d9b06f3551",
     "shapes/wind-plains.ts": "4fc1a2495fa5c8ea15db4db85be899d282a807fe26082ede498225ae62b92075"
   },
   "core": "3d8004f42",
@@ -42,6 +42,7 @@
       "lavender",
       "seagrass",
       "grassLightPulse",
+      "grassShockwave",
       "pollen"
     ],
     "variantReach": {
@@ -55,6 +56,7 @@
       "lavender": 5,
       "seagrass": 5,
       "grassLightPulse": 5,
+      "grassShockwave": 5.54,
       "pollen": 5.513
     },
     "closest": {

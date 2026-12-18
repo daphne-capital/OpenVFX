@@ -2,7 +2,7 @@
   "v": 1,
   "id": "wind.plains",
   "src": {
-    "effects/wind/plains.ts": "0706e719545c418b30f244d4b5c7397af74cc3e6233765adb50f81b6641e5456"
+    "effects/wind/plains.ts": "b92eb08def86d841de5a1d93c59aedcf4a7703c73bbc1016648074d9b06f3551"
   },
   "kind": "wave",
   "kind2": "sweep",
@@ -200,6 +200,17 @@
         "c": [
           "grass recovering after a gust",
           "trampled grass springing back"
+        ]
+      },
+      "grassShockwave": {
+        "e": [
+          "shockwave rippling across grass",
+          "blast wave flattening grass",
+          "pressure wave through tall grass"
+        ],
+        "c": [
+          "explosion across a meadow",
+          "shockwave in a field"
         ]
       }
     },

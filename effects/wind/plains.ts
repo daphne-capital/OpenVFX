@@ -175,6 +175,15 @@ export default defineEffect({
       params: { spacing: 13, bladeLength: 0.95, bandWidth: 2.35, stemDensity: 5.4, flatten: 0.5, sway: 0.08, chaff: 2, sheen: 1.55 },
       parts: { sheen: { colors: ['#efffd7'], glow: 1.35 } },
     },
+    grassShockwave: {
+      about: 'A bright shockwave races across still grass, pressing the blades flat and kicking up seeds.',
+      colors: ['#76ce4e', '#23734b', '#afd75a', '#a6faff'], speed: 2.4,
+      params: { spacing: 14, bladeLength: 1.55, stemDensity: 5.8, bandWidth: 1.35, flatten: 1.3, sway: 0, chaff: 36, sheen: 2 },
+      parts: {
+        sheen: { colors: ['#8afaff'], glow: 1.6 },
+        chaff: { colors: ['#baffd4', '#76eaff', '#ffffff'], size: 2.3, density: 2 },
+      },
+    },
     pollen: {
       about: 'Wind flipping green blades to their pale undersides while lifting a thick cloud of golden pollen.',
       colors: ['#48b848', '#2a7a38', '#ffe436', '#e8ffc4'],
