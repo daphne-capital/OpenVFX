@@ -30,6 +30,8 @@ export interface Picture {
   randomStart?: boolean;
   /** Decode a simbake sheet (density, heat, overhead light, density) instead of ordinary colour. */
   matter?: boolean;
+  /** Optional six-way light panels for matter, in the same grid. Ignored without lights and on Canvas 2D. */
+  sixWay?: { image: unknown };
 }
 
 /** How what is drawn is laid over the game's picture. Left out, the theme's own mix of plain and added light is used. */

@@ -59,6 +59,32 @@ test('load each preset once; a missing sheet falls back independently; a play ma
   assert.equal(mergeStyles([{ shapes }, { shapes: { flare: 'star' } }]).pictures.flare, undefined);
 });
 
+test('six-way loading is opt-in, shared by aliases, and falls back to the ordinary sheet', async t => {
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'Image');
+  t.after(() => {
+    if (previous) Object.defineProperty(globalThis, 'Image', previous);
+    else delete globalThis.Image;
+  });
+  const requests = [], errors = [];
+  let width = 128;
+  globalThis.Image = class {
+    async decode() { requests.push(this.src); this.naturalWidth = width; this.naturalHeight = 256; }
+  };
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ preset: 'puff', grid: { columns: 2, rows: 2 }, frames: 4 }));
+  const load = sixWay => loadThemeSheets({ sheets: { puff: 'puff', flare: 'puff' } }, '/s', n => errors.push(n), { sixWay });
+  assert.equal((await load(false)).puff.sixWay, undefined);
+  assert.deepEqual(requests, ['/s/puff.png']);
+  const lit = await load(true);
+  assert.equal(lit.puff, lit.flare);
+  assert.equal(lit.puff.sixWay.image.src, '/s/puff.six.png');
+  assert.equal(requests.length, 3);
+  width = 126;
+  const fallback = await load(true);
+  assert.equal(fallback.puff.image.src, '/s/puff.png');
+  assert.equal(fallback.puff.sixWay, undefined);
+  assert.deepEqual(errors, ['puff.six']);
+});
+
 test('matter uses the styled palette for every colour input on either backdrop', () => {
   const puff = { matter: true, image: {} };
   for (const backdrop of ['dark', 'light']) {

@@ -2,7 +2,7 @@ import type { Picture, Theme, SheetSlot } from '../../core/types.ts';
 
 /** Load installed matter sheets once, before play. Pass the result as Styling.shapes.
  * Missing sheets leave the corresponding marks alone. Supply a reporter to diagnose bad assets. */
-export async function loadThemeSheets(theme: Theme, directory = './vfx/sheets', onError?: (name: string, error: unknown) => void): Promise<Partial<Record<SheetSlot, Picture>>> {
+export async function loadThemeSheets(theme: Theme, directory = './vfx/sheets', onError?: (name: string, error: unknown) => void, options: { sixWay?: boolean } = {}): Promise<Partial<Record<SheetSlot, Picture>>> {
   const pictures: Partial<Record<SheetSlot, Picture>> = {};
   const sheets = theme.sheets;
   if (!sheets) return pictures;
@@ -24,6 +24,21 @@ export async function loadThemeSheets(theme: Theme, directory = './vfx/sheets', 
       // A picture that is not a whole number of cells is some other file: the marks stay.
       if (image.naturalWidth > 0 && image.naturalHeight > 0 && (image.naturalWidth % grid.columns !== 0 || image.naturalHeight % grid.rows !== 0)) throw new Error(`Sheet ${name}: the picture does not fit its ${grid.columns} x ${grid.rows} grid`);
       const picture: Picture = { image, grid, frames, matter: true, fps: 'life', loop: loop === true, randomStart: loop === true };
+      if (options.sixWay) {
+        try {
+          const panel = new Image();
+          panel.crossOrigin = 'anonymous';
+          panel.src = base + '.six.png';
+          await panel.decode();
+          if (panel.naturalWidth !== grid.columns * 64 || panel.naturalHeight !== grid.rows * 128) {
+            throw new Error('Invalid six-way grid for ' + name);
+          }
+          picture.sixWay = { image: panel };
+        } catch (error) {
+          // Losing a companion must not lose the already decoded matter sheet.
+          onError?.(name + '.six', error);
+        }
+      }
       for (const kind of kinds) if (sheets[kind] === name) pictures[kind] = picture;
     } catch (error) {
       onError?.(name, error);

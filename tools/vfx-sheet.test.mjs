@@ -39,7 +39,7 @@ test('named sheets check both hashes before writing and copy only the requested 
   const runtime = JSON.stringify({ sets: { core: { files: [] } } });
   writeFileSync(join(root, 'runtime.json'), runtime);
   const sheets = [];
-  for (const preset of ['rolling-smoke', 'flame']) for (const ext of ['json', 'png']) {
+  for (const preset of ['rolling-smoke', 'flame']) for (const ext of ['json', 'png', 'six.png']) {
     const file = `${preset}.${ext}`;
     const bytes = Buffer.from(ext === 'json' ? JSON.stringify({ preset }) : [137, 80, 78, 71, 0, 255]);
     sheets.push({ path: `sheets/${file}`, bytes: bytes.length, sha256: hash(bytes) });
@@ -56,5 +56,13 @@ test('named sheets check both hashes before writing and copy only the requested 
   writeFileSync(png, clean);
   assert.equal(await add('rolling-smoke'), 0);
   assert.deepEqual(readdirSync(join(root, 'vfx', 'sheets')).sort(), ['rolling-smoke.json', 'rolling-smoke.png']);
+  const lit = () => main(['add', '--sheet', 'rolling-smoke', '--sixway', '--from', root, '--to', root], () => {});
+  const six = join(assets, 'rolling-smoke.six.png');
+  writeFileSync(six, 'broken');
+  await assert.rejects(lit(), /Checksum mismatch/);
+  assert.equal(existsSync(join(root, 'vfx', 'sheets', 'rolling-smoke.six.png')), false);
+  writeFileSync(six, clean);
+  assert.equal(await lit(), 0);
+  assert.deepEqual(readFileSync(join(root, 'vfx', 'sheets', 'rolling-smoke.six.png')), clean);
   assert.equal(await main(['verify', '--to', root], () => {}), 0);
 });
