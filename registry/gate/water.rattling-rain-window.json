@@ -1,0 +1,47 @@
+{
+  "id": "water.rattling-rain-window",
+  "gate": 6,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/water/rattling-rain-window.ts": "90c04ccb2c04dd87a0f41a09aa5f26b38c09cec33443e54b2e0fa820b2927dd2",
+    "shapes/rattling-rain-window.ts": "ea77f0ec83fd817eea78379f420b27e44ad5afa6b49fd2326df12c2c19792bdb"
+  },
+  "core": "f8ffcfc44",
+  "warned": [],
+  "numbers": {
+    "particles": 0,
+    "particlesAtMax": 0,
+    "ribbonVertices": 0,
+    "drawCalls": 4,
+    "reachMax": 2.5,
+    "layers": 4,
+    "kinds": [
+      "shape"
+    ],
+    "sounds": [
+      "hit"
+    ],
+    "parts": [
+      "beads",
+      "frame",
+      "reflection",
+      "streaks"
+    ],
+    "variants": [
+      "drizzle",
+      "squall",
+      "lamplight"
+    ],
+    "variantReach": {
+      "drizzle": 2,
+      "squall": 2,
+      "lamplight": 2
+    },
+    "closest": {
+      "id": "impact.wall-ripple",
+      "similarity": 0.635
+    }
+  },
+  "signature": "v2:AFVVVVVVVQAIqKCSjY6dCAihmn5/f5AICLF8dHl1jAgInGxzd2+PCAiRZmNncIgICI1jZGRsgQg7iIiIiIiIOgBVVVVVVVUACJaGjn9+iwgIm5+GfYOPCAioi3V4d44ICKRvbnhtiggIkWVmbGmLCAiScHdxe4kIO4iIiIiIiDoAVVVVVVVVAAiVlKCQj58ICI2ihod9nAgIlZB5dHmXCAigdHVsd5YICIVpZGZmmQgIgWRlaG6LCDuIiIiIiIg6AFVVVVVVVQAIjn2Uf3+UCAiTjpB9iZgICJGaeH12kwgIoIR0dHWSCAiSaGhkZpkICJBxcnN2mgg7iIiIiIiIOgBVVVVVVVUACJWQoY+PoAgIjpiSfn+cCAiTkHZ2fZYICJmCb31zlAgIhWlqY2qYCAiEb3Fod40IO4iIiIiIiDoAVVVVVVVVAAiWi5iIiJkICJSZg4OAmAgInYx3dXiUCAiecm9xdJIICItuZ29rlggIjnd0dHyRCDuIiIiIiIg6AAAAAAAAAAAAAAAAAAAAAAAAeJCGdQAAAAB6f3ttAAAAAG9rbWgAAAAAio+QigAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABIOAAAAAAAAFBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAxNjQkKlIAACs0GBoURQAANSwUJRBEAAA0DSY8GE0AACQXCyEyRgAAKB8iJDI/AAAAAAAAAAAAAAAAAAAAAAAAUDY+JCI7AABbUj0RMkgAAGxBDCYaUAAAax8SPQpMAABgGSovK1QAAFYnRClIRQAAAAAAAAAAAAAAAAAAAAAAAEk6QDEnMAAATE84ORQyAABaRSQLJDQAAGdBOg1LPwAAVR0QJB9LAABGHh8tOC4AAAAAAAAAAAAAAAAAAAAAAAAvHEEoKD0AADIxPAo3QwAAN0wkNBZCAABCSCwrKUkAAEYhIg0bYQAAOiIgJTJVAAAAAAAAAAAAAAAAAAAAAAAAHRAmFgcsAAAgHjULDDUAACUmDhIoMgAAKSkMHhszAAAnFxcIGDoAAB4fLQsoLgAAAAAAAAAAAAAAAAAAAAAAABwQGhENEQAAHhkbHAcQAAAjGxMDEBAAACQbFhMUEgAAIyINJhAcAAAdCwoJFRIAAAAAAAAAAAAAAAAAAAAAAAAAKSoqKQAAAAB5aFV4AAAAAHkyKWUAAAAAcSAqagAAAACJbW6NAAAAHlxcXFwbAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEREAAAAAAAASDwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+}

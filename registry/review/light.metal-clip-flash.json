@@ -1,0 +1,14 @@
+{
+  "id": "light.metal-clip-flash",
+  "author": "astra-build-4336",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/metal-clip-flash.ts": "a755531cac1f0cb74c89a2eb8359fc051942261f237734e4a5ef9d32edba394d"
+  },
+  "sheet": "7c7e65e2b0f1b85ba1f7321be58389726b71d66f7856301df67d906274abc06d",
+  "at": "2026-12-18T11:26:07.985Z",
+  "history": []
+}

@@ -1,15 +1,15 @@
 {
   "id": "trail.crescent-kick-arc-trail",
-  "author": "astra-build-4230",
+  "author": "astra-build-4318",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/trail/crescent-kick-arc-trail.ts": "8c37e229cd6686561fc3b4c536c1c90744a64a47fe90f82bae4283ef8e850dfb",
+    "effects/trail/crescent-kick-arc-trail.ts": "1ae8bd508bd38212f9e6e57a0521ff218ff4bf377fa79ed0d2fd4ec09f2ceefe",
     "shapes/trail-crescent-kick-arc-trail.ts": "6e5f63312472501146e876a0316328f94ec29230dbe46791f76e2a810062bb81"
   },
   "sheet": "e2efe47e3578999895fa0ae2c0593d8907da6c2c9e08d01f72c8b30e4ff57a62",
-  "at": "2026-12-18T10:45:06.739Z",
+  "at": "2026-12-18T11:12:33.411Z",
   "history": []
 }

@@ -207,7 +207,7 @@ export default defineEffect({
   extent: 2.6,
   extentMax: 4.1,
   elemental: false,
-  kind: 'lamprow',
+  kind: 'hud',
   objects: ['brackets'],
   params: {
     radius: { default: 1.24, min: 0.98, max: 1.72, about: 'Half-width from the frame centre to the brass corners, in units.' },
@@ -235,6 +235,15 @@ export default defineEffect({
       colors: ['#e8b323', '#7d4b0f', '#ff9924'],
       params: { ratio: 0.76, radius: 1.56, flashSize: 0.96, sparks: 0 },
       parts: { halos: { hue: 25 } },
+    },
+    claspGlint: {
+      about: 'A quick pinpoint glint travels around the edges of a compact metal clasp.',
+      colors: ['#8593a2', '#293343', '#e4c182'],
+      scale: 0.58,
+      speed: 1.55,
+      glow: 0.52,
+      params: { radius: 0.98, ratio: 0.75, bracketSize: 0.64, armWidth: 0.52, flashSize: 0.94, step: 0.16, flashDur: 0.27, sparks: 0 },
+      parts: { brackets: { size: 2.12 }, flashes: { size: 1.23 }, halos: { off: true }, rimGleam: { off: true } },
     },
     silvered: {
       about: 'Tall steel-silver corner guards with slim arms and crisp cool gleams.',

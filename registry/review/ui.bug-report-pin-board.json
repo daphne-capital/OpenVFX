@@ -1,16 +1,16 @@
 {
   "id": "ui.bug-report-pin-board",
-  "author": "neon",
+  "author": "astra-build-4343",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ui/bug-report-pin-board.ts": "ef975ba5071e01287e0ef786641d174ea5d21514dc786c65975d37e24fb78bd3",
+    "effects/ui/bug-report-pin-board.ts": "e15533b3e232882ad084a49de5716dcaad7c55d1ecde96efbf2f802b4ccc1f98",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/ui-bug-report-pin-board.ts": "f3bf0d6694b407eb754f788af0d00a37fd9af180d6669447000b54ec8435ad11"
   },
-  "sheet": "6c8c900d45d8909661def8c91e0b60aaa42b8daebd7a2507779c1a02f4bc05eb",
-  "at": "2026-12-15T14:11:39.380Z",
+  "sheet": "a0b56889aaaed14a6b767e06d4ad5d3e760d72856b4094c91724bab7dc7f4f24",
+  "at": "2026-12-18T11:24:30.366Z",
   "history": []
 }

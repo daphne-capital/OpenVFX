@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.flow-form-petal-trails",
   "src": {
-    "effects/trail/flow-form-petal-trails.ts": "8ee664cad76fbe8a45c2c444aeedc3206ddf210053bb12ba3618f8bb3c862e86"
+    "effects/trail/flow-form-petal-trails.ts": "ee675f8236629f226c8263ead7ddf89593fa9e7e0f859562cf4183738e31c815"
   },
   "kind": "trail",
   "kind2": null,
@@ -140,6 +140,13 @@
         "c": [
           "courtyard paving",
           "garden footpath"
+        ]
+      },
+      "wetSlateTrail": {
+        "e": [
+          "wet trail fading on stone",
+          "damp streak on slate",
+          "water sheen crossing flagstones"
         ]
       }
     },

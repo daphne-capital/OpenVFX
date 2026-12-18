@@ -119,6 +119,8 @@ export default defineEffect({
   id: 'transition.cartoon-hole-portable',
   title: 'Cartoon Portable Hole',
   category: 'transition',
+  kind: 'transition',
+  objects: [],
   use: 'Change scenes with a playful cartoon gag: a round black decal hole expands to swallow the screen, signals "covered" for the scene swap, then peels away from a corner like a sticker.',
   find: {
     en: ['portable hole', 'cartoon transition', 'decal peel', 'sticker wipe', 'page curl', 'corner lift', 'gag transition', 'screen transition'],
@@ -192,6 +194,13 @@ export default defineEffect({
       about: 'A sleek minimal peel wipe with a tight curl, no wobble, and the rim hidden for a clean graphic cut.',
       params: { wobble: 0, curlRadius: 0.1, closing: 0.65, edgeShadow: 0.4 },
       parts: { rim: { off: true } },
+    },
+    redFilm: {
+      about: 'A thin red film covers the screen, then peels away from the upper right with a glossy curled edge.',
+      colors: ['#e51023', '#a8081c', '#ffd1c9'],
+      speed: 0.85,
+      params: { hold: 0.07, closing: 0.22, liftAngle: 38, curlRadius: 0.16, wobble: 0, edgeShadow: 0.32, tint: 0 },
+      parts: { hole: { colors: ['#e51023', '#e51023', '#e51023'] }, rim: { off: true } },
     },
   },
   source: 'cartoon-hole-portable/portable-hole-corner-lift',

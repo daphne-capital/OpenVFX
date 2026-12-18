@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ui.bug-report-pin-board",
   "src": {
-    "effects/ui/bug-report-pin-board.ts": "ef975ba5071e01287e0ef786641d174ea5d21514dc786c65975d37e24fb78bd3"
+    "effects/ui/bug-report-pin-board.ts": "e15533b3e232882ad084a49de5716dcaad7c55d1ecde96efbf2f802b4ccc1f98"
   },
   "kind": "debris",
   "kind2": "jolt",
@@ -19,14 +19,11 @@
       "impact"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:astra-build-4343",
   "at": "2026-12-16T21:36:07.642Z",
   "passes": 2,
   "note": "shadow, pin impact, streaks and crumbs remain",
-  "flags": [
-    "moving-matter:bugTicket",
-    "moving-matter:pushPin"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -124,6 +121,17 @@
           "violet swift pin",
           "after hours memo",
           "cool purple note drop"
+        ]
+      },
+      "corkboardFlash": {
+        "e": [
+          "corkboard pushpin white flash",
+          "red thumbtack flash",
+          "pin impact on cork"
+        ],
+        "c": [
+          "notice board tack",
+          "pinboard flash"
         ]
       }
     },

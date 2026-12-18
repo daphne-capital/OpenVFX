@@ -1,15 +1,15 @@
 {
   "id": "ui.checker-tile-flip",
-  "author": "build-d-84",
+  "author": "astra-build-4350",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ui/checker-tile-flip.ts": "288872561fce507fc2800fdf1466658f12db148d5f5d79e6318bdf5e14076b9a",
+    "effects/ui/checker-tile-flip.ts": "f5c705ee9ab24c4bd5065d66d7e403fa206bc3016116d752ad3459098c6bd1c2",
     "shapes/ui-checker-tile-flip.ts": "6c2857b9f39e3bddce25746156f11c36e2640e87ccc97055380c90bf7567e4df"
   },
-  "sheet": "95f75e66cc90e29ec508d928d4d86661bc8cdb618e40eb62e72753edd59eede9",
-  "at": "2026-12-17T05:14:28.556Z",
+  "sheet": "d6c587f4186f70d9c839c0adfb3515e29e2b33569830fddf213c27830fe3aa3e",
+  "at": "2026-12-18T11:25:33.172Z",
   "history": []
 }

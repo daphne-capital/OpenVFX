@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ui.checker-tile-flip",
   "src": {
-    "effects/ui/checker-tile-flip.ts": "288872561fce507fc2800fdf1466658f12db148d5f5d79e6318bdf5e14076b9a"
+    "effects/ui/checker-tile-flip.ts": "f5c705ee9ab24c4bd5065d66d7e403fa206bc3016116d752ad3459098c6bd1c2"
   },
   "kind": "wave",
   "kind2": null,
@@ -146,6 +146,17 @@
           "glowing streak tile flip",
           "bright rotating square tile trails",
           "neon tile wave color streaks"
+        ]
+      },
+      "greyCards": {
+        "e": [
+          "staggered grey card grid",
+          "gray cards flipping in sequence",
+          "monochrome card flip wave"
+        ],
+        "c": [
+          "memory card board",
+          "staggered tile reveal"
         ]
       }
     },

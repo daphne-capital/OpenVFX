@@ -277,6 +277,20 @@ export default defineEffect({
       params: { trailWidth: 0.28, roseHueShift: 0.55, crystals: 0, wisps: 10 },
       parts: { sun: { off: true } },
     },
+    skyRibbons: {
+      about: 'Twin ribbons of green and violet light sweep across the sky and fade from the tail.',
+      colors: ['#a044ff', '#702aff', '#20ff81', '#80ffbc'],
+      speed: 0.55,
+      glow: 1.25,
+      params: { sunAngle: 0.19, rampSpeed: 0.5, trailLength: 3.85, trailWidth: 0.56, wisps: 0, crystals: 13 },
+      parts: {
+        aircraft: { off: true },
+        sun: { off: true },
+        contrail: { off: true },
+        wave: { size: 4.6 },
+        crystals: { size: 0.8 },
+      },
+    },
     projectileStreak: {
       about: 'A golden projectile streak sweeps across the sky and fades from the tail forward.',
       colors: ['#ff8a24', '#7d200b', '#ffdf83', '#fffefa'],

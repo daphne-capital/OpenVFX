@@ -381,6 +381,18 @@ export default defineEffect({
       params: { width: 0.36, dryness: 0.06, holdTime: 0.58, dryTime: 0.45, bristles: 90, flecks: 0, splatter: 0 },
       parts: { brushHead: { off: true }, stroke: { size: 0.46 }, bristles: { size: 0.8 } },
     },
+    metallicPaint: {
+      about: 'Bright flakes shimmer along the edges of a wet metallic gold paint trail as it breaks into specks.',
+      colors: ['#ffe58a', '#804314', '#fff8c2'],
+      params: { width: 0.7, dryness: 0.16, holdTime: 0.46, dryTime: 0.24, bristles: 72, flecks: 82, splatter: 5, flick: 0.7 },
+      parts: {
+        underStroke: { colors: ['#d99222', '#743c0c', '#bf7415'] },
+        stroke: { size: 0.84, colors: ['#fff2a5', '#c6861e', '#fffcee'] },
+        brushHead: { colors: ['#ffda62', '#b06a13', '#fffcee'] },
+        bristles: { size: 0.68 },
+        flecks: { size: 0.88, colors: ['#cf8526', '#ffdb65', '#fffef2'] },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

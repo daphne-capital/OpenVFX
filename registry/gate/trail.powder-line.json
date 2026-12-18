@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/trail/powder-line.ts": "46c3a6c9e1a8379b1662b1a81ae66714b6b816927adfcddb03f3b09546eb6c1f",
+    "effects/trail/powder-line.ts": "de423feb7c84dee558f14dcc27f8b9e6125ec9c9342533ec955e307f136fc0e5",
     "shapes/powder-line.ts": "7aa16a4f1e149400e030cc887e40b32d2df3207dbab1e87bb25d125adecbf482"
   },
-  "core": "f2966018d",
+  "core": "f8ffcfc44",
   "warned": [],
   "numbers": {
     "particles": 74,
@@ -38,6 +38,7 @@
       "coloredTrail",
       "charcoal",
       "huskScatter",
+      "metalShower",
       "fineLine"
     ],
     "variantReach": {
@@ -45,6 +46,7 @@
       "coloredTrail": 2.284,
       "charcoal": 2.284,
       "huskScatter": 2.053,
+      "metalShower": 1.639,
       "fineLine": 2.368
     },
     "closest": {

@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/trail/dissolving-fog.ts": "5b4e82115c1f5b8bc47923f9d0a295fb847faf0c70073d2fa75b2e2e3ab09140",
+    "effects/trail/dissolving-fog.ts": "ea298610518db8a40efd1a98731355f42fffe4e2a6d960936c24f036debbe569",
     "shapes/dissolving-fog.ts": "3edf6bcb34d50012b4504b2d4d4bdfeb7cf3f1c737c524d83c06fa4ed65dfafb"
   },
-  "core": "f2966018d",
+  "core": "f8ffcfc44",
   "warned": [],
   "numbers": {
     "particles": 28,
@@ -35,6 +35,7 @@
       "bog",
       "airflow",
       "intakeVapor",
+      "odorWisp",
       "footwork"
     ],
     "variantReach": {
@@ -44,6 +45,7 @@
       "bog": 1.724,
       "airflow": 3.485,
       "intakeVapor": 1.703,
+      "odorWisp": 3.317,
       "footwork": 2.29
     },
     "closest": {

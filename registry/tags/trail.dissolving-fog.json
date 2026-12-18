@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.dissolving-fog",
   "src": {
-    "effects/trail/dissolving-fog.ts": "5b4e82115c1f5b8bc47923f9d0a295fb847faf0c70073d2fa75b2e2e3ab09140"
+    "effects/trail/dissolving-fog.ts": "ea298610518db8a40efd1a98731355f42fffe4e2a6d960936c24f036debbe569"
   },
   "kind": "fog",
   "kind2": "trail",
@@ -128,6 +128,17 @@
         "c": [
           "waterfall mist",
           "evaporating spray"
+        ]
+      },
+      "odorWisp": {
+        "e": [
+          "faint windblown odor wisp",
+          "scent drifting on the breeze",
+          "thin green smell trail"
+        ],
+        "c": [
+          "wafting stink",
+          "wind carries a scent"
         ]
       }
     },

@@ -1,0 +1,77 @@
+{
+  "v": 1,
+  "id": "impact.ground-pressure-pulses",
+  "search": {
+    "en": {
+      "e": [
+        "successive expanding quake rings",
+        "tremor waves kicking grit",
+        "multiple ground pulse rings",
+        "seismic circles spreading outward",
+        "repeating floor shock rings",
+        "ground ripples in succession"
+      ],
+      "c": [
+        "circular tremor burst",
+        "pulses from epicenter",
+        "rolling ground waves",
+        "dusty shockwave edges",
+        "expanding concentric circles",
+        "repeated stomp ripples",
+        "radial pressure blasts",
+        "ground vibration rings",
+        "outgoing impact waves"
+      ],
+      "l": [
+        "earthquake attack",
+        "area damage ticks",
+        "boss stomp",
+        "seismic hazard",
+        "heavy collapse",
+        "ground pound"
+      ]
+    },
+    "zh": {
+      "e": [
+        "地面连续扩散震波",
+        "多重震荡环扬尘"
+      ],
+      "c": [
+        "震中波纹",
+        "地震冲击圈"
+      ]
+    },
+    "variants": {
+      "aftershock": {
+        "e": [
+          "two spaced amber aftershocks"
+        ],
+        "c": [
+          "delayed rubble tremor",
+          "double collapse wave"
+        ]
+      },
+      "sonar": {
+        "e": [
+          "four quick blue floor pings"
+        ],
+        "c": [
+          "fine sonar circles",
+          "clean scanning ripples"
+        ]
+      },
+      "gravityWell": {
+        "e": [
+          "slow violet gravity ripples"
+        ],
+        "c": [
+          "wide purple pressure bands",
+          "compact gravity distortion"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T11:34:13.063Z",
+    "src": "e23c543bc37f79008e0d84c1c0fa4ddf1302ca2d5e92fea5a0696711c6684e5c"
+  }
+}

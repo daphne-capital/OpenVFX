@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.crescent-kick-arc-trail",
   "src": {
-    "effects/trail/crescent-kick-arc-trail.ts": "8c37e229cd6686561fc3b4c536c1c90744a64a47fe90f82bae4283ef8e850dfb"
+    "effects/trail/crescent-kick-arc-trail.ts": "1ae8bd508bd38212f9e6e57a0521ff218ff4bf377fa79ed0d2fd4ec09f2ceefe"
   },
   "kind": "trail",
   "kind2": null,
@@ -126,6 +126,17 @@
         "c": [
           "grass clippings",
           "curved dirt scuff"
+        ]
+      },
+      "greyDustArc": {
+        "e": [
+          "curved arc of grey dust",
+          "gray dust crescent",
+          "curving powder trail"
+        ],
+        "c": [
+          "dust sweep",
+          "settling dust"
         ]
       }
     },

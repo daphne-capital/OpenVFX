@@ -1,15 +1,15 @@
 {
   "id": "transition.cartoon-hole-portable",
-  "author": "neon",
+  "author": "astra-build-4293",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/transition/cartoon-hole-portable.ts": "1f54372bc4b1a64e7aab7900d2b1a383972af7b66931c8fc00678b8e569f47d1",
+    "effects/transition/cartoon-hole-portable.ts": "e7bb26f4249f43816d6c06513128df8235013c036c673898347a0cf885ce9ec1",
     "shapes/transition-cartoon-hole-portable.ts": "1923ca5c86dbbc95f93f005af08bb7a90685f9d94f33700fac4333ffa581fba0"
   },
-  "sheet": "0274a936e54d7f8010a59efd877afa9b605e4a1805bca140e3b5f34e2d394744",
-  "at": "2026-12-14T23:01:26.123Z",
+  "sheet": "bd98c184cfe14df0231e4e1434c8deb0654ae2401845b5e66bec04126101c7b0",
+  "at": "2026-12-18T11:05:18.351Z",
   "history": []
 }

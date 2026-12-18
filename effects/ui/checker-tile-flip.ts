@@ -241,6 +241,20 @@ export default defineEffect({
       about: 'Only the alternating square tiles turning over: no inset trim, no glints, no sparks and no light.',
       parts: { inlays: { off: true }, glints: { off: true }, sparks: { off: true }, light: { off: true } },
     },
+    greyCards: {
+      about: 'A grid of grey cards flips in a staggered wave from corner to corner.',
+      colors: ['#b4b4b4', '#777777', '#cdcdcd', '#e4e4e4'],
+      speed: 0.8,
+      glow: 0,
+      params: { grid: 4, boardSize: 2.3, gap: 0.11, trim: 0.12, waveAngle: -0.38, stagger: 1, flipSnap: 0.26 },
+      parts: {
+        tiles: { stretch: [0.72, 1] },
+        inlays: { stretch: [0.72, 1] },
+        glints: { off: true },
+        sparks: { off: true },
+        light: { off: true },
+      },
+    },
     streaks: {
       about: 'Bright multi-colored tiles rotating in a brisk three-by-three wave that leaves long glowing color streaks across the grid.',
       colors: ['#ff3b5c', '#00c2ff', '#ffd426', '#ffffff'],

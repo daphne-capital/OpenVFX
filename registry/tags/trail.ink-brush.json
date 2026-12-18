@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.ink-brush",
   "src": {
-    "effects/trail/ink-brush.ts": "d2d6cd673cfd782507a53a287a7a352dc0fd473c17093e093cac02869e0af84a"
+    "effects/trail/ink-brush.ts": "9215a289b8d1032880cea8c37861615bda981f16b6962ed0cfd0cf32b10cfee1"
   },
   "kind": "trail",
   "kind2": null,
@@ -144,6 +144,17 @@
         "c": [
           "wet slime streak",
           "slimy crawling trail"
+        ]
+      },
+      "metallicPaint": {
+        "e": [
+          "shimmering metallic paint trail",
+          "glittering gold brush stroke",
+          "gold flake paint streak"
+        ],
+        "c": [
+          "metallic gold paint",
+          "shimmering brush trail"
         ]
       }
     },

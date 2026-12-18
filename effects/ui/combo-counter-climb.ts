@@ -224,6 +224,8 @@ export default defineEffect({
   id: 'ui.combo-counter-climb',
   title: 'Combo Counter Climb',
   category: 'ui',
+  kind: 'hud',
+  objects: ['housing', 'ratchet'],
   source: 'combo-counter-climb/vernier-odometer-carry',
   use: 'A brass vernier odometer clicks its rightmost drum past nine and carries the notch up the row; play at the HUD combo counter or above a target when a hit streak climbs.',
   find: {
@@ -293,6 +295,15 @@ export default defineEffect({
       colors: ['#a8c5e5', '#34495e', '#4dd8ff'],
       params: { digitCount: 5, carryCascade: 4, vernierTicks: 1.9, rollSpeed: 1.15, sparks: 0 },
       parts: { pulse: { off: true } },
+    },
+    scorePulse: {
+      about: 'Four score digits bounce and flash together as the last digit ticks up.',
+      colors: ['#30ffce', '#05081a', '#ffca48'],
+      params: { digitCount: 4, carryCascade: 1, rollSpeed: 2.2, jolt: 2.1, housingScale: 1.4, vernierTicks: 0.35, sparks: 4 },
+      parts: {
+        housing: { off: true }, ratchet: { off: true }, carryWave: { off: true },
+        pulse: { size: 0.85 }, sparks: { size: 0.5 },
+      },
     },
     jackpotRoll: {
       about: 'Oversized celebratory gold-and-emerald odometer with heavy mechanical jolt and rich bursting sparks.',

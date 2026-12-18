@@ -455,6 +455,22 @@ export default defineEffect({
       volume: 0.65,
       shake: 0,
     },
+    fadingNine: {
+      about: 'Floating blue digits fade down and brighten again as the timer counts from 0:09 to 0:00.',
+      colors: ['#608af5', '#233465', '#9fd5ff', '#edf8ff'],
+      speed: 0.5,
+      params: { startCount: 9, blinkRate: 1.38, timerScale: 1.32, digitGlow: 1.2, sparkCount: 3 },
+      parts: {
+        sparks: { size: 0.6 },
+        bezel: { off: true },
+        progressBar: { off: true },
+        pulseFrame: { off: true },
+        scanTraces: { off: true },
+      },
+      shake: 0,
+      zoom: 0,
+      volume: 0,
+    },
     finalWarning: {
       about: 'Oversized magenta-and-gold overtime warning timer with bold strokes, fast blinks and an intense zero flare.',
       colors: ['#ff2e97', '#2c1942', '#ffe047', '#fff2fa'],
