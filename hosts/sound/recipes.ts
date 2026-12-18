@@ -142,10 +142,22 @@ export class Kit {
     return this.run(src);
   }
 
+  /** One-shots need no looping control source. Schedule the same 8 kHz envelope on the parameter. */
+  private automate(param: AudioParam, fn: Fn, seconds: number): void {
+    const n = Math.max(1, Math.ceil(seconds * CURVE_RATE));
+    const values = new Float32Array(n + 1);
+    for (let i = 0; i <= n; i++) values[i] = fn(seconds * i / n);
+    param.setValueCurveAtTime(values, this.t, seconds);
+  }
+
   /** Set an AudioParam to a constant, or drive it with a line. */
   set(param: AudioParam, v: number | Fn, scale = 1): void {
     if (typeof v === 'number') {
       param.value = v * scale;
+      return;
+    }
+    if (this.mode === 'once') {
+      this.automate(param, (s) => v(s) * scale, this.len);
       return;
     }
     param.value = 0;
@@ -238,6 +250,25 @@ export class Kit {
     return g;
   }
 
+  /** A short strike of band-limited noise. For a swell it marks the passing edge, not the start. */
+  edge(hz: number, level: number, at = 0.002): void {
+    const offset = at * this.motion.timing;
+    const amp = this.keep(this.ctx.createGain());
+    const env = (s: number): number => level * this.motion.edge * strike(s - offset, 0.003, 0.021, 4);
+    if (this.mode === 'repeat') this.set(amp.gain, env);
+    else this.automate(amp.gain, env, offset + 0.022);
+    this.chain(this.noise(), this.filter('bandpass', hz * this.motion.edge, 1.15), amp);
+  }
+
+  /** A delayed resonant return: positive Hz rings, negative Hz selects a band of air instead. */
+  tail(hz: number, level: number, at: number, rise = 0.018): void {
+    if (!this.detail) return;
+    const offset = at * this.motion.timing;
+    const amp = this.amp((s) => level * this.motion.decay * strike(s - offset, rise, this.len - offset, 2.8));
+    if (hz > 0) this.chain(this.osc('sine', hz), amp);
+    else this.chain(this.noise(), this.filter('bandpass', -hz, 1.6), this.filter('lowpass', -hz * 1.8), amp);
+  }
+
   /** Connect nodes in series and the last one into the voice. */
   chain(...nodes: AudioNode[]): void {
     let prev: AudioNode | null = null;
@@ -267,7 +298,10 @@ export const RECIPES: Record<SoundName, Recipe> = {
   hit: {
     len: 0.18, level: 0.43, every: 0.3,
     build(k) {
-      k.chain(k.osc('triangle', (s) => glide(s, 0.06, 240, 62, 1.5)), k.amp((s) => strike(s, 0.008, 0.18, 6)));
+      k.edge(3900, 0.72);
+      k.tail(-730, 0.56, 0.024);
+      if (k.detail) k.chain(k.osc('sine', 820), k.amp((s) => 0.14 * strike(s - 0.012, 0.004, 0.08, 3)));
+      k.chain(k.osc('triangle', (s) => glide(s, 0.06, 240, 105, 1.5)), k.amp((s) => strike(s, 0.008, 0.18, 6)));
       k.chain(k.osc('sine', (s) => glide(s, 0.05, 520, 140, 2)), k.amp((s) => 0.5 * strike(s, 0.008, 0.08, 5)));
       k.chain(k.noise(), k.filter('bandpass', (s) => glide(s, 0.08, 3000, 900), 0.8), k.amp((s) => 0.9 * strike(s, 0.008, 0.12, 8)));
     },
@@ -277,7 +311,10 @@ export const RECIPES: Record<SoundName, Recipe> = {
   heavy: {
     len: 0.5, level: 0.5, every: 0.7,
     build(k) {
-      k.chain(k.osc('sine', (s) => glide(s, 0.25, 150, 38, 1.5)), k.amp((s) => strike(s, 0.008, 0.5, 4)));
+      k.edge(1800, 0.52);
+      k.tail(-410, 0.85, 0.045);
+      if (k.detail) k.chain(k.osc('sine', 385), k.amp((s) => 0.18 * strike(s - 0.018, 0.005, 0.16, 4)));
+      k.chain(k.osc('sine', (s) => glide(s, 0.25, 123, 42, 2.4)), k.amp((s) => k.motion.weight * strike(s, 0.012, 0.5, 3.2)));
       k.chain(k.osc('triangle', (s) => glide(s, 0.12, 330, 80, 1.5)), k.amp((s) => 0.45 * strike(s, 0.008, 0.25, 6)));
       k.chain(k.noise(), k.filter('lowpass', (s) => glide(s, 0.3, 2000, 220, 1.5), 1), k.amp((s) => 0.8 * strike(s, 0.008, 0.4, 6)));
     },
@@ -287,9 +324,11 @@ export const RECIPES: Record<SoundName, Recipe> = {
   explosion: {
     len: 1.7, level: 0.5, every: 2.6,
     build(k) {
-      k.chain(k.osc('sine', (s) => glide(s, 0.6, 110, 30, 1.5)), k.amp((s) => 0.9 * strike(s, 0.01, 1.2, 4)));
+      k.edge(3400, 0.73);
+      k.tail(-360, 1.05, 0.14, 0.09);
+      k.chain(k.osc('sine', (s) => glide(s, 0.6, 94, 32, 2)), k.amp((s) => 0.94 * k.motion.weight * strike(s, 0.016, 1.35, 3.6)));
       k.chain(k.noise(), k.filter('lowpass', (s) => glide(s, 1.2, 2600, 150, 2), 0.8), k.filter('lowpass', (s) => glide(s, 1.2, 3200, 400, 2), 0.5), k.amp((s) => strike(s, 0.008, 1.7, 3.6)));
-      k.chain(k.crackle(220), k.filter('bandpass', 900, 1), k.filter('lowpass', 2000, 0.7), k.amp((s) => 0.5 * strike(s, 0.03, 1.1, 4)));
+      if (k.detail) k.chain(k.crackle(220), k.filter('bandpass', 900, 1), k.filter('lowpass', 2000, 0.7), k.amp((s) => 1.7 * strike(s, 0.055, 1.35, 2.7)));
     },
   },
 
@@ -297,6 +336,8 @@ export const RECIPES: Record<SoundName, Recipe> = {
   zap: {
     len: 0.3, level: 0.69, hold: 0.06,
     build(k) {
+      k.edge(6300, 0.6);
+      k.tail(-1350, 0.42, 0.022);
       const buzz = k.osc('square', (s) => glide(s, 0.3, 140, 90));
       k.chain(buzz, k.filter('highpass', 1500, 0.7), k.trem(60, 0.4), k.amp((s) => 0.6 * strike(s, 0.008, 0.3, 3)));
       k.chain(k.osc('sawtooth', (s) => glide(s, 0.2, 3200, 900, 1.5)), k.filter('highpass', 1200, 0.7), k.amp((s) => 0.4 * strike(s, 0.008, 0.2, 4)));
@@ -309,11 +350,13 @@ export const RECIPES: Record<SoundName, Recipe> = {
   thunder: {
     len: 1.8, level: 1.04, every: 3.4,
     build(k) {
+      k.edge(3000, 0.64);
+      k.tail(-570, 0.42, 0.21, 0.05);
       k.chain(k.noise(), k.filter('bandpass', 1600, 0.7), k.filter('lowpass', 2800, 0.7), k.amp((s) => 0.35 * strike(s, 0.008, 0.3, 7)));
-      k.chain(k.crackle(300), k.filter('bandpass', 1100, 1), k.filter('lowpass', 2200, 0.7), k.amp((s) => 0.4 * strike(s, 0.008, 0.6, 5)));
+      if (k.detail) k.chain(k.crackle(300), k.filter('bandpass', 1100, 1), k.filter('lowpass', 2200, 0.7), k.amp((s) => 0.85 * strike(s, 0.02, 0.6, 4)));
       const roll = (s: number): number => strike(s, 0.06, 1.8, 2.6) * (0.78 + 0.22 * Math.sin(17 * s + 0.6) * Math.sin(5.3 * s + 0.2));
       k.chain(k.noise(), k.filter('lowpass', 280, 0.9), k.filter('lowpass', 420, 0.7), k.amp(roll));
-      k.chain(k.osc('sine', (s) => glide(s, 1.5, 55, 35)), k.amp((s) => 0.5 * strike(s, 0.03, 1.6, 2.5)));
+      k.chain(k.osc('sine', (s) => glide(s, 1.5, 55, 35)), k.amp((s) => 0.5 * k.motion.weight * strike(s, 0.03, 1.6, 2.5)));
     },
   },
 
@@ -321,6 +364,9 @@ export const RECIPES: Record<SoundName, Recipe> = {
   whoosh: {
     len: 0.45, level: 1.04, hold: 0.18,
     build(k) {
+      k.edge(4250, 0.23, 0.145);
+      k.tail(-850, 0.52, 0.13, 0.09);
+      if (k.detail) k.chain(k.noise(), k.filter('bandpass', (s) => glide(s, 0.34, 5500, 1200), 3), k.amp((s) => 0.32 * swell(s, 0.1, 0.12, 0.32)));
       const bp = k.filter('bandpass', (s) => 380 + 1500 * swell(s, 0.18, 0.18, 0.45), 1.4);
       k.wobble(bp.detune, 0.5, 250);
       k.chain(k.noise(), bp, k.filter('lowpass', 2600, 0.7), k.amp((s) => swell(s, 0.17, 0.19, 0.45)));
@@ -332,10 +378,12 @@ export const RECIPES: Record<SoundName, Recipe> = {
   slash: {
     len: 0.24, level: 0.83, every: 0.4,
     build(k) {
+      k.edge(4800, 0.42);
+      k.tail(-1050, 0.4, 0.025);
       k.chain(k.noise(), k.filter('bandpass', (s) => glide(s, 0.16, 7500, 2000, 1.2), 2.2), k.amp((s) => strike(s, 0.012, 0.24, 5)));
       k.chain(k.noise(), k.filter('highpass', 6000, 0.7), k.amp((s) => 0.35 * strike(s, 0.008, 0.1, 5)));
       k.chain(k.osc('sine', 3170), k.amp((s) => 0.1 * strike(s, 0.01, 0.24, 4)));
-      k.chain(k.osc('sine', 4790), k.amp((s) => 0.07 * strike(s, 0.01, 0.2, 4)));
+      if (k.detail) k.chain(k.osc('sine', 4790), k.amp((s) => 0.07 * strike(s, 0.01, 0.2, 4)));
     },
   },
 
@@ -343,6 +391,8 @@ export const RECIPES: Record<SoundName, Recipe> = {
   shoot: {
     len: 0.2, level: 0.63, every: 0.22,
     build(k) {
+      k.edge(3300, 0.42);
+      k.tail(-680, 0.44, 0.038);
       k.chain(k.osc('square', (s) => glide(s, 0.18, 1400, 170, 1.4)), k.filter('lowpass', 5000, 0.7), k.amp((s) => 0.5 * strike(s, 0.008, 0.2, 3.5)));
       k.chain(k.osc('sine', (s) => glide(s, 0.18, 2800, 340, 1.4)), k.amp((s) => 0.35 * strike(s, 0.008, 0.18, 4)));
       k.chain(k.noise(), k.filter('bandpass', 2400, 0.9), k.amp((s) => 0.5 * strike(s, 0.008, 0.06, 4)));
@@ -353,11 +403,13 @@ export const RECIPES: Record<SoundName, Recipe> = {
   coin: {
     len: 0.4, level: 0.32, every: 0.55,
     build(k) {
+      k.edge(6100, 0.42);
+      k.tail(3968, 0.21, 0.074, 0.006);
       const note = (s: number): number => (s < 0.075 ? 987.77 : 1318.51);
       const env = (s: number): number =>
         (s < 0.075 ? ease(s, 0, 0.008) * (1 - (0.25 * s) / 0.075) : 0.75 + 0.25 * ease(s, 0.075, 0.081)) * fall(s, 0.09, 0.4, 3.5);
       k.chain(k.osc('square', note), k.filter('lowpass', 7000, 0.7), k.amp((s) => 0.5 * env(s)));
-      k.chain(k.osc('sine', (s) => note(s) * 2), k.amp((s) => 0.2 * env(s)));
+      if (k.detail) k.chain(k.osc('sine', (s) => note(s) * 2), k.amp((s) => 0.2 * env(s)));
     },
   },
 
@@ -365,6 +417,8 @@ export const RECIPES: Record<SoundName, Recipe> = {
   sparkle: {
     len: 0.7, level: 0.69, every: 0.9,
     build(k) {
+      k.edge(5200, 0.13);
+      k.tail(1174.66, 0.12, 0.055);
       const notes = [1567.98, 1760, 1975.53, 2349.32, 2637.02, 3135.96];
       const step = 0.075;
       const at = (s: number): number => Math.min(notes.length - 1, Math.floor(s / step));
@@ -385,6 +439,8 @@ export const RECIPES: Record<SoundName, Recipe> = {
   heal: {
     len: 1.0, level: 0.46, hold: 0.55,
     build(k) {
+      k.edge(1250, 0.12, 0.03);
+      k.tail(264.2, 0.23, 0.045, 0.12);
       const chord = [523.25, 659.25, 783.99, 1046.5];
       chord.forEach((f, i) => {
         const at = i * 0.09;
@@ -392,7 +448,7 @@ export const RECIPES: Record<SoundName, Recipe> = {
         k.wobble(o.detune, 5.5, 7);
         k.chain(o, k.amp((s) => 0.3 * ease(s, at, at + 0.06) * (1 - ease(s, 0.6, 1))));
       });
-      k.chain(k.osc('triangle', 2093), k.amp((s) => 0.05 * ease(s, 0.27, 0.4) * (1 - ease(s, 0.6, 1))));
+      if (k.detail) k.chain(k.osc('triangle', 2093), k.amp((s) => 0.05 * ease(s, 0.27, 0.4) * (1 - ease(s, 0.6, 1))));
     },
   },
 
@@ -400,6 +456,8 @@ export const RECIPES: Record<SoundName, Recipe> = {
   shield: {
     len: 0.6, level: 0.9, hold: 0.2,
     build(k) {
+      k.edge(3800, 0.24);
+      k.tail(392, 0.17, 0.045);
       const bp = k.filter('bandpass', (s) => 500 + 1500 * swell(s, 0.12, 0.12, 0.6), 4);
       k.osc('sawtooth', 196).connect(bp);
       k.osc('sawtooth', 197.6).connect(bp);
@@ -415,13 +473,15 @@ export const RECIPES: Record<SoundName, Recipe> = {
   portal: {
     len: 1.1, level: 0.61, hold: 0.45,
     build(k) {
+      k.edge(1600, 0.16, 0.12);
+      k.tail(-2600, 0.23, 0.19, 0.15);
       const env = (s: number): number => swell(s, 0.35, 0.6, 1.1);
       const drone = k.osc('sawtooth', 110);
       k.wobble(drone.detune, 0.3, 15);
       const lp = k.filter('lowpass', 700, 1.2);
       k.wobble(lp.detune, 0.7, 300);
       k.chain(drone, lp, k.amp((s) => 0.5 * env(s)));
-      k.chain(k.osc('sine', 55), k.amp((s) => 0.3 * env(s)));
+      k.chain(k.osc('sine', 55), k.amp((s) => 0.3 * k.motion.weight * env(s)));
       for (const way of [1, -1]) {
         const air = k.filter('bandpass', 1200, 4);
         k.wobble(air.detune, 0.45, 700 * way);
@@ -434,10 +494,12 @@ export const RECIPES: Record<SoundName, Recipe> = {
   rain: {
     len: 0.9, level: 1.59, hold: 0.3,
     build(k) {
+      k.edge(2700, 0.12, 0.065);
+      k.tail(-520, 0.35, 0.045, 0.21);
       const env = (s: number): number => swell(s, 0.15, 0.6, 0.9);
       k.chain(k.noise(), k.filter('highpass', 1800, 0.6), k.filter('lowpass', 8000, 0.6), k.amp((s) => 0.18 * env(s)));
       k.chain(k.crackle(60), k.filter('bandpass', 3400, 2.5), k.amp((s) => env(s)));
-      k.chain(k.crackle(35), k.filter('bandpass', 1500, 4), k.amp((s) => 0.8 * env(s)));
+      if (k.detail) k.chain(k.crackle(35), k.filter('bandpass', 1500, 4), k.amp((s) => 0.8 * env(s)));
     },
   },
 
@@ -445,6 +507,8 @@ export const RECIPES: Record<SoundName, Recipe> = {
   rise: {
     len: 0.85, level: 0.68, every: 1.1,
     build(k) {
+      k.edge(3800, 0.19, 0.66);
+      k.tail(-1200, 0.28, 0.37, 0.23);
       const o = k.osc('sawtooth', (s) => glide(s, 0.8, 180, 1150, 0.8));
       k.wobble(o.detune, 7, 12);
       const env = (s: number): number => ease(s, 0, 0.6) * (1 - ease(s, 0.72, 0.85));
@@ -457,6 +521,8 @@ export const RECIPES: Record<SoundName, Recipe> = {
   pop: {
     len: 0.1, level: 0.42, every: 0.3,
     build(k) {
+      k.edge(4200, 0.3);
+      k.tail(1870, 0.21, 0.016, 0.004);
       k.chain(k.osc('sine', (s) => glide(s, 0.03, 380, 1250)), k.amp((s) => strike(s, 0.008, 0.1, 5)));
       k.chain(k.noise(), k.filter('bandpass', 3500, 1.2), k.amp((s) => 0.4 * strike(s, 0.008, 0.04, 4)));
     },
@@ -466,6 +532,8 @@ export const RECIPES: Record<SoundName, Recipe> = {
   charge: {
     len: 0.95, level: 0.7, hold: 0.8,
     build(k) {
+      k.edge(3100, 0.23, 0.05);
+      k.tail(-1250, 0.38, 0.19, 0.4);
       const f = (s: number): number => glide(s, 0.8, 110, 560);
       const lp = k.filter('lowpass', (s) => glide(s, 0.8, 300, 3200), 5);
       k.osc('sawtooth', f).connect(lp);
@@ -480,6 +548,8 @@ export const RECIPES: Record<SoundName, Recipe> = {
   sweep: {
     len: 0.6, level: 1.15, every: 0.8,
     build(k) {
+      k.edge(3600, 0.2, 0.27);
+      k.tail(-850, 0.36, 0.16, 0.13);
       const env = (s: number): number => swell(s, 0.25, 0.32, 0.6);
       k.chain(k.noise(), k.filter('bandpass', (s) => glide(s, 0.55, 220, 4200), 5), k.amp(env));
       k.chain(k.noise(), k.filter('lowpass', (s) => glide(s, 0.55, 300, 2500), 0.7), k.amp((s) => 0.4 * env(s)));
