@@ -1328,6 +1328,7 @@ export function llmsText(data, index, runtime, { js = false, words = 'coin picku
   L.push(`node vfx.mjs add ${answer} --to . --host probe --theme ${index.defaults.theme}`);
   L.push('```');
   L.push('For one page with several effects, run `node vfx.mjs find --each "red explosion" "coin pickup" --code`.', '');
+  L.push('With no install, `GET https://openvfx.ai/api/search?q=red+explosion&q=coin+pickup&format=code` answers several queries in one call (repeat `q`, up to 50). The same search is an MCP server at `https://openvfx.ai/mcp` (tools `find_effects` and `get_effect`; Claude Code: `claude mcp add --transport http openvfx https://openvfx.ai/mcp`).', '');
   L.push('`add` copies the effect (use the id `find` printed) and the runtime it needs into `vfx/`, checking the sha256 of every file. `--host` is how your game draws: see Hosts below.', '');
   L.push('**Plain Node, no browser, no bundler.** Node 22.18 runs the installed TypeScript files as they are. After the `add` line above, save this as `game.mjs` next to `vfx/` and run `node game.mjs`:');
   L.push('```js');
