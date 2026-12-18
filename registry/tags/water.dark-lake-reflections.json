@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.dark-lake-reflections",
   "src": {
-    "effects/water/dark-lake-reflections.ts": "74225c2bc1f18dc832d9a69fb3d9e957d79a1dbd7c93648eef2b08446327d6cc"
+    "effects/water/dark-lake-reflections.ts": "121f5ac412630ab1abedcc6ab0135b769ab97a0fc6441573a237f94ed7d8eb52"
   },
   "kind": "reflect",
   "kind2": null,
@@ -168,6 +168,18 @@
         ],
         "c": [
           "moonlit swell"
+        ]
+      },
+      "starReflections": {
+        "e": [
+          "stars reflecting on dark water",
+          "starlight on lake ripples",
+          "reflected stars on water"
+        ],
+        "c": [
+          "starry lake",
+          "twinkling water reflections",
+          "starlit pond"
         ]
       }
     },

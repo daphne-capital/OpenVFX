@@ -420,6 +420,20 @@ export default defineEffect({
         miniBubbles: { size: 1.95 },
       },
     },
+    soapHoop: {
+      about: 'A giant coral hoop lifts and leaves a trail of shimmering blue and pink soap bubbles.',
+      colors: ['#39ceee', '#465ac9', '#ef6fac'],
+      speed: 0.76,
+      scale: 1.08,
+      params: { bubbleSize: 0.85, blowStrength: 2, wobble: 0.4, miniBubbles: 22, humRings: 0, soapDrops: 0 },
+      parts: {
+        soapDish: { off: true },
+        reedWand: { size: 2.6, colors: ['#ff9578', '#cc4860', '#ffedbe'] },
+        breathFlow: { off: true },
+        humBubble: { size: 0.43 },
+        miniBubbles: { size: 1.65 },
+      },
+    },
     deepTide: {
       about: 'Heavy lagoon-blue capture sphere with a thick viscous membrane, tight reach, buoyant foam bubbles and no hum rings.',
       colors: ['#5ce1ff', '#16457d', '#c7ff8c'],

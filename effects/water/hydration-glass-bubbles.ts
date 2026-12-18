@@ -201,6 +201,8 @@ export default defineEffect({
   id: 'water.hydration-glass-bubbles',
   title: 'Hydration Glass Bubbles',
   category: 'water',
+  kind: 'liquid',
+  objects: ['tumbler'],
   use: 'A plain glass tumbler on a sunlit kitchen counter fills from a smooth tap stream while tiny bubbles cling to the glass and rise to the shimmering surface.',
   find: {
     en: [
@@ -291,6 +293,13 @@ export default defineEffect({
       parts: { dawnLight: { off: true } },
       speed: 1.3,
       volume: 0.7,
+    },
+    pouringLight: {
+      about: 'A beam of golden light fills a glass almost to the rim as sparks glint above the surface.',
+      colors: ['#ffd640', '#382357', '#fff7ad'],
+      glow: 1.45,
+      params: { fillRate: 0.68, fillLevel: 0.92, streamWidth: 1.8, morningGlow: 1.55, bubbleCount: 3, effervescence: 0.65 },
+      speed: 0.85,
     },
   },
   build(fx) {

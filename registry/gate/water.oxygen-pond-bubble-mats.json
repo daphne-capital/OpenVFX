@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/oxygen-pond-bubble-mats.ts": "f257289f1a060b090e92eb3d90c85a6fef10e57fd62bf0ad84b2e4c2ee529d57",
+    "effects/water/oxygen-pond-bubble-mats.ts": "0fa8d11e4c4f1ea12d51bdd1bcb2dfa3cfc42b67204c9f213b271edd692090c2",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
     "shapes/water-oxygen-pond-bubble-mats.ts": "79de59ed065f602f178aedb5e019ee18757dd8d11bd997d8ccfdcb0c0b4c70ef"
   },
-  "core": "6c72e12c",
+  "core": "f8ffcfc44",
   "warned": [],
   "numbers": {
     "particles": 17,
@@ -41,6 +41,7 @@
       "moonlitMere",
       "shallowPuddle",
       "yellowPollenStreaks",
+      "rubbingSlush",
       "channelBubbleBurst"
     ],
     "variantReach": {
@@ -49,6 +50,7 @@
       "moonlitMere": 2.276,
       "shallowPuddle": 1.638,
       "yellowPollenStreaks": 2.775,
+      "rubbingSlush": 2.556,
       "channelBubbleBurst": 3.264
     },
     "closest": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.crater-lake-filling-basin",
   "src": {
-    "effects/water/crater-lake-filling-basin.ts": "ea708c4008d1e568ec331c3192cae75be2124aa8068a6d6898ee6a79c3242a2a"
+    "effects/water/crater-lake-filling-basin.ts": "9c30165a0d60a4c73c93b69aea6e9f5e498163cf69c1c2a00d9dc8436ba377bb"
   },
   "kind": "liquid",
   "kind2": null,
@@ -142,6 +142,17 @@
         "c": [
           "rhythmic rising water",
           "shimmering shallows"
+        ]
+      },
+      "wobblingDisc": {
+        "e": [
+          "wobbling water disc filling up",
+          "water circle filling outward",
+          "wavy blue water disk"
+        ],
+        "c": [
+          "rippling pool",
+          "expanding puddle"
         ]
       }
     },

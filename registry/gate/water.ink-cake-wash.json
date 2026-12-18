@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/ink-cake-wash.ts": "ea287a38bf6ea4f13b6101731cf354267e3fece6b2ead0003caeb1b99ee7eb8a",
+    "effects/water/ink-cake-wash.ts": "4f84104ee6512864f87c106ef2f69730956bee64a08a3b61dbaa6ad9957589b0",
     "shapes/water-ink-cake-wash.ts": "0b23215f9757cd0b5409034c557a5a8eee470026e648589e07737b1b6eedcad5"
   },
-  "core": "f8ffcfc44",
+  "core": "36b9d10d9",
   "warned": [],
   "numbers": {
     "particles": 28,
@@ -40,7 +40,8 @@
       "cinnabarSeal",
       "teaBowl",
       "jadePond",
-      "paleDrift"
+      "paleDrift",
+      "sunlitWash"
     ],
     "variantReach": {
       "sumiMist": 1.736,
@@ -48,7 +49,8 @@
       "cinnabarSeal": 1.736,
       "teaBowl": 1.288,
       "jadePond": 2.24,
-      "paleDrift": 1.736
+      "paleDrift": 1.736,
+      "sunlitWash": 2.307
     },
     "closest": {
       "id": "earth.drying-mud-polygons",

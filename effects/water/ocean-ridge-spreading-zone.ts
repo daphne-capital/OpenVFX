@@ -465,6 +465,19 @@ export default defineEffect({
       shake: 1.8,
       pitch: 0.75,
     },
+    surfaceCrack: {
+      about: 'A thin turquoise crack glows across the water surface between two drifting ripples.',
+      colors: ['#19f5ec', '#095099', '#097bca'],
+      params: {
+        length: 2.15, spread: 0.4, seamBrightness: 1.15, glowPulse: 0.65,
+        waterHaze: 1.35, currentSpeed: 2, bubbles: 0, sparks: 0,
+      },
+      parts: { trench: { off: true }, currents: { size: 1.8 } },
+      glow: 0.55,
+      speed: 0.85,
+      volume: 0,
+      shake: 0,
+    },
     ridgeFirelight: {
       about: 'Orange firelight spreads from the middle of a dark ridge and flickers beneath rising sparks.',
       colors: ['#ff790a', '#351718', '#ea3e08'],

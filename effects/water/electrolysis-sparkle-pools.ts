@@ -297,6 +297,22 @@ export default defineEffect({
       about: 'A small laboratory electrolysis tank: compact basin with brisk four-band ripples and four corner electrodes.',
       params: { poolRadius: 0.9, rippleBands: 4, rippleCalm: 0.22, electrodes: 4 },
     },
+    tankBubbles: {
+      about: 'Glowing turquoise bubbles drift upward through the water of a tank.',
+      colors: ['#19bef4', '#1766ac', '#64ffec'],
+      glow: 1.08,
+      speed: 0.8,
+      scale: 1.7,
+      params: {
+        poolRadius: 0.8, electrodes: 0, bubbles: 21, sparkles: 0,
+        sheenWidth: 0.45, sheenAngle: 1.06, rippleCalm: 0.65, rippleBands: 3,
+      },
+      parts: {
+        pool: { off: true }, ripples: { off: true }, light: { off: true },
+        sheen: { colors: ['#0b3f62', '#0a254d', '#0b596c'] },
+        bubbles: { size: 1.55 },
+      },
+    },
     bandedSheen: {
       about: 'Ripples break a silver reflection into moving bands across deep blue water.',
       colors: ['#168cb2', '#072c54', '#64bed2'],

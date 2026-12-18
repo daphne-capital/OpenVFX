@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.pale-leaves",
   "src": {
-    "effects/water/pale-leaves.ts": "c33e1a779ed83daaec6fcb1cc419b5cb33d61b18ed7a6c3a4ac125396b07691b"
+    "effects/water/pale-leaves.ts": "e213df2a2ec979b55ea22e6554f4652557496b01ae68af615ae0217487ccab74"
   },
   "kind": "strips",
   "kind2": "glints",
@@ -90,6 +90,17 @@
         "c": [
           "narrow deep sea fronds",
           "blue water kelp sway"
+        ]
+      },
+      "moonlitLeaves": {
+        "e": [
+          "moonlight shimmering across leaves",
+          "moonlit foliage",
+          "silver glints on leaf veins"
+        ],
+        "c": [
+          "leaves glimmering at night",
+          "moonlight on swaying leaves"
         ]
       }
     },

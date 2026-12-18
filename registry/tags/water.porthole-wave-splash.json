@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.porthole-wave-splash",
   "src": {
-    "effects/water/porthole-wave-splash.ts": "318b562ddce38c38444745f7fab3f47948ed96387939c3b7d037fbdbc0e9d7e9"
+    "effects/water/porthole-wave-splash.ts": "29534bbeb6ddddc37408a6feb94a43a0e5ff714a7be41bfcbb544273ea7892de"
   },
   "kind": "drops",
   "kind2": "shimmer",
@@ -164,6 +164,17 @@
           "foaming crest blowing mist",
           "ocean spindrift spray plume",
           "sideways wave crest droplets"
+        ]
+      },
+      "underwaterRefraction": {
+        "e": [
+          "underwater refraction wave",
+          "underwater distortion ripple",
+          "submerged light ripple"
+        ],
+        "c": [
+          "underwater shimmer",
+          "water lens distortion"
         ]
       }
     },

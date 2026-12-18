@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/pale-leaves.ts": "c33e1a779ed83daaec6fcb1cc419b5cb33d61b18ed7a6c3a4ac125396b07691b",
+    "effects/water/pale-leaves.ts": "e213df2a2ec979b55ea22e6554f4652557496b01ae68af615ae0217487ccab74",
     "shapes/water-pale-leaves.ts": "9951880750ed63a6fbe957c5871cbed7e8cffd8851fdd10d7b7116ac9d1ac63a"
   },
-  "core": "f2966018d",
+  "core": "36b9d10d9",
   "warned": [],
   "numbers": {
     "particles": 18,
@@ -30,11 +30,13 @@
     ],
     "variants": [
       "paleGlints",
+      "moonlitLeaves",
       "reef",
       "kelp"
     ],
     "variantReach": {
       "paleGlints": 2.523,
+      "moonlitLeaves": 2.338,
       "reef": 2.34,
       "kelp": 2.891
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.aquatic-plant-bubbles",
   "src": {
-    "effects/water/aquatic-plant-bubbles.ts": "cce75a316fc3a911ffea5ff4c684d083d78e1c7f056c6e351d56a2ac5d203c2f"
+    "effects/water/aquatic-plant-bubbles.ts": "66c4fb1cae96cf378ba82e4e680716193d84d305d0f952d73b8e16fc4c422386"
   },
   "kind": "bubbles",
   "kind2": null,
@@ -160,6 +160,17 @@
         "c": [
           "underwater air bubbles",
           "aquarium aerator"
+        ]
+      },
+      "streamChimes": {
+        "e": [
+          "chiming bubbles in stream",
+          "sparkling bubbles drifting downstream",
+          "brook bubbles with golden glints"
+        ],
+        "c": [
+          "bubbles in flowing water",
+          "sparkling creek current"
         ]
       }
     },

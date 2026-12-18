@@ -1,15 +1,15 @@
 {
   "id": "water.propeller-dew-spray",
-  "author": "neon",
+  "author": "astra-build-4625",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/water/propeller-dew-spray.ts": "72f36b087953a7f277a80de546a1d6e3a2d2976a5d86ba4cf313feb1002b18d3",
+    "effects/water/propeller-dew-spray.ts": "4381d427438b402f41ca5611e0479c34e27face56ba8f9d245cfb8ffb263e604",
     "shapes/water-propeller-dew-spray.ts": "bfa30f7aad6794003c009809a724d6ba1678fed23723f3e83b8f2102f47847ba"
   },
-  "sheet": "37764022e73666a3ad39a5d57746f2379e3da76117bd5daa6e602c34e42e9f4c",
-  "at": "2026-12-15T19:53:25.760Z",
+  "sheet": "2e0a477a49e5327d46590a3404a053a4472bc004f5beb2386fe65a0b9f695a81",
+  "at": "2026-12-18T13:23:55.415Z",
   "history": []
 }

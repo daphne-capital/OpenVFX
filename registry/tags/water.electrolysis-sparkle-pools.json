@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.electrolysis-sparkle-pools",
   "src": {
-    "effects/water/electrolysis-sparkle-pools.ts": "c0693d8c82989b0544b630a77c79f6bd028d8f651d4c5a5ee7c8f1f0bf22247d"
+    "effects/water/electrolysis-sparkle-pools.ts": "e4c0d5b1dcb0e98cbf85304fbcbee710084f906051bcc80556460c789dc8f759"
   },
   "kind": "reflect",
   "kind2": null,
@@ -141,6 +141,17 @@
         "c": [
           "banded water reflection",
           "light strips on water"
+        ]
+      },
+      "tankBubbles": {
+        "e": [
+          "rising glowing tank bubbles",
+          "aquarium air bubbles",
+          "turquoise bubbles floating upward"
+        ],
+        "c": [
+          "fish tank aeration",
+          "underwater bubble stream"
         ]
       }
     },

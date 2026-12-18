@@ -377,6 +377,22 @@ export default defineEffect({
         foam: { size: 1.45, glow: 1.5 },
       },
     },
+    underwaterRefraction: {
+      about: 'A broad turquoise wave bends the underwater view as tiny suspended motes drift through its wake.',
+      colors: ['#168dae', '#9ae9ef', '#53e7d8'],
+      stretch: [1.5, 0.6],
+      glow: 0.75,
+      shake: 0,
+      volume: 0.15,
+      lift: 1.6,
+      params: { portholeSize: 1.78, sheetWidth: 1.5, streakSpeed: 0.5, glassBlur: 1.9, rivulets: 8, streaks: 0, droplets: 15, foam: 0 },
+      parts: {
+        porthole: { off: true },
+        slap: { off: true },
+        sheet: { opacity: 0.46 },
+        droplets: { size: 0.68, opacity: 0.76 },
+      },
+    },
     windblownSeaSpray: {
       about: 'A curling ocean wave crest whipping frothy sea spray, foam mist and salt droplets sideways in the wind.',
       colors: ['#9ef0ff', '#2a8fbf', '#ffffff'],

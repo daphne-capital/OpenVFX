@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.bamboo-boat-spray",
   "src": {
-    "effects/water/bamboo-boat-spray.ts": "20dc5d19d09d2107da9fe732287debccbbee4437e941d4a53844f942789b213a"
+    "effects/water/bamboo-boat-spray.ts": "512b5025d8bfc1e02c7a56077e11ca9a3d5d8e0a7622621058ab1bc144745d0d"
   },
   "kind": "spray",
   "kind2": null,
@@ -151,6 +151,17 @@
         "c": [
           "foam blowing off waves",
           "sea mist over open water"
+        ]
+      },
+      "litSeawallSpray": {
+        "e": [
+          "lit wave spray over wall",
+          "backlit seawall splash",
+          "sunlit spray over breakwater"
+        ],
+        "c": [
+          "waves hitting harbor wall",
+          "sea foam in sunlight"
         ]
       }
     },

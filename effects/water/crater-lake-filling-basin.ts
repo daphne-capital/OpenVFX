@@ -470,6 +470,13 @@ export default defineEffect({
       about: 'An early-stage filling crater with low water, broad exposed stepped terraces and brisk inflow ripples.',
       params: { waterLevel: 0.42, terraces: 5, riseSpeed: 3, rippleRate: 1.8, glints: 6 },
     },
+    wobblingDisc: {
+      about: 'A blue disc of water fills from the centre and wobbles as ripples spread to its edge.',
+      colors: ['#168ee0', '#175799', '#81ebff'],
+      speed: 0.5,
+      params: { waterLevel: 0.8, riseSpeed: 3, sheenStrength: 0.6, rippleRate: 1.1, beads: 0, glints: 0 },
+      parts: { basin: { off: true } },
+    },
   },
   build(fx) {
     buildBasin(fx, false);

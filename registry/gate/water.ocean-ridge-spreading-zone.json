@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/ocean-ridge-spreading-zone.ts": "679edf2b2353e070645169d8b459d81b6274d69ba7fc6cad9fe4f1b98785debc",
+    "effects/water/ocean-ridge-spreading-zone.ts": "0bd04eebc2660cb4cf99ace9883594f7dea7a04bbbb166545ca2450a668f0870",
     "shapes/water-ocean-ridge-spreading-zone.ts": "6bc8bff094dd9728e0a5212dd59d744971bcbff5c072bbea410f20e69eac7577"
   },
-  "core": "f8ffcfc44",
+  "core": "36b9d10d9",
   "warned": [],
   "numbers": {
     "particles": 23,
@@ -42,6 +42,7 @@
       "bioluminescent",
       "dormant",
       "wideRift",
+      "surfaceCrack",
       "ridgeFirelight"
     ],
     "variantReach": {
@@ -50,6 +51,7 @@
       "bioluminescent": 2.254,
       "dormant": 1.786,
       "wideRift": 3.13,
+      "surfaceCrack": 2.686,
       "ridgeFirelight": 2.684
     },
     "closest": {

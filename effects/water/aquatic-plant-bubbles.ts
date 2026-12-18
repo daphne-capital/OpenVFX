@@ -673,6 +673,27 @@ export default defineEffect({
         bubbles: { stretch: [0.88, 1], offset: [0, -0.32] },
       },
     },
+    streamChimes: {
+      about: 'Glass-blue bubbles drift downstream through rippling water and burst in little flashes of gold.',
+      colors: ['#56dbea', '#197eb3', '#ffe494', '#fffef4'],
+      speed: 1.22,
+      glow: 1.15,
+      params: { fronds: 4, height: 2.45, bladeWidth: 0.11, sway: 0.9, bubbleRate: 18, bubbleSize: 0.94, riseReach: 1.05, wobble: 0.65 },
+      parts: {
+        seabed: { off: true },
+        pearls: { off: true },
+        plant: {
+          rotation: -1.52, stretch: [0.78, 1.62], offset: [-1.85, 1.46],
+          colors: ['#198bbf', '#165783', '#69dfec', '#c1ffff'],
+        },
+        bubbles: { rotation: -1.52, stretch: [1, 1.06], offset: [-2.04, 1.46] },
+        fizz: { rotation: -1.52, stretch: [0.55, 1.2], offset: [-1.95, 1.46] },
+        pops: {
+          rotation: -1.52, offset: [-2.18, 1.46], size: 4.5,
+          colors: ['#fff2ae', '#ffc34a', '#ffe384', '#fffff5'],
+        },
+      },
+    },
     seaweedWake: {
       about: 'Swaying brown seaweed fronds streaming horizontally through a frothy trail of churning wake bubbles.',
       colors: ['#7d5228', '#361f0d', '#d8f4f8', '#ffffff'],

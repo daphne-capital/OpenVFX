@@ -301,6 +301,19 @@ export default defineEffect({
         inkWisps: { size: 2.6 },
       },
     },
+    sunlitWash: {
+      about: 'A turquoise wash spreads and fades as golden sunlight glints across the water.',
+      colors: ['#ffe699', '#0bb5cf', '#ffb329'],
+      speed: 0.76,
+      glow: 0.85,
+      params: { dishRadius: 2.06, cloudSpread: 1.48, waterClarity: 1, cakeSize: 0.32, curlTwist: 0.55, washOpacity: 0.9, wispCount: 0, glintCount: 22 },
+      parts: {
+        clayDish: { off: true },
+        inkCake: { off: true },
+        inkCurls: { off: true },
+        waterGlints: { colors: ['#ffe698', '#ffab1c', '#fff9ba'], size: 1.8 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

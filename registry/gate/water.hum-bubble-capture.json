@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/hum-bubble-capture.ts": "cdab1c6adf478d79aff72beb3f4647a67ab8751450663914e8f7e27b5151a4af",
+    "effects/water/hum-bubble-capture.ts": "7d4e9335349e7d8887a94d14a5f11bfcb1c29d22488dd76ebf6c0671a23c41c6",
     "shapes/water-hum-bubble-capture.ts": "f1e5018c536d194f07068d263934e34b07b366668d3a1ca46934089a6794846e"
   },
-  "core": "f8ffcfc44",
+  "core": "36b9d10d9",
   "warned": [],
   "numbers": {
     "particles": 12,
@@ -41,6 +41,7 @@
       "prismGale",
       "quietChime",
       "bubbleChorus",
+      "soapHoop",
       "deepTide"
     ],
     "variantReach": {
@@ -48,6 +49,7 @@
       "prismGale": 3.291,
       "quietChime": 2.257,
       "bubbleChorus": 1.658,
+      "soapHoop": 4.754,
       "deepTide": 2.404
     },
     "closest": {

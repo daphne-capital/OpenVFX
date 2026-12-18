@@ -1,0 +1,15 @@
+{
+  "id": "ambient.paste-simmer",
+  "author": "astra-build-4624",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/paste-simmer.ts": "b07b570d04cd5863df824bc3392c679bb4b025cc2e9ed0a44ece08b143f8fe30",
+    "shapes/paste-simmer.ts": "7a0ace18b42846b9a1fd6e7db12dc09094a28e0d421c5421c6fe3b115ab210a8"
+  },
+  "sheet": "eb02e515ef1c4a689981a830d42ad6e1b725ea641460b9e6980fb896591bd669",
+  "at": "2026-12-18T13:28:37.815Z",
+  "history": []
+}

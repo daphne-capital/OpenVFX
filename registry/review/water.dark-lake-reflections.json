@@ -1,15 +1,15 @@
 {
   "id": "water.dark-lake-reflections",
-  "author": "astra-build-4552",
+  "author": "astra-build-4641",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/water/dark-lake-reflections.ts": "74225c2bc1f18dc832d9a69fb3d9e957d79a1dbd7c93648eef2b08446327d6cc",
+    "effects/water/dark-lake-reflections.ts": "121f5ac412630ab1abedcc6ab0135b769ab97a0fc6441573a237f94ed7d8eb52",
     "shapes/water-dark-lake-reflections.ts": "77015c67f84b8d2a6a492de52135be567c50fe0293c1e3a817ee12ac91075c02"
   },
   "sheet": "07c0d3498d2a7b108101de7d6c14dfd3fa30867ed62eb00c97128ec1629a177a",
-  "at": "2026-12-18T12:53:20.516Z",
+  "at": "2026-12-18T13:33:31.190Z",
   "history": []
 }

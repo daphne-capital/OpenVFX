@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/electrolysis-sparkle-pools.ts": "c0693d8c82989b0544b630a77c79f6bd028d8f651d4c5a5ee7c8f1f0bf22247d",
+    "effects/water/electrolysis-sparkle-pools.ts": "e4c0d5b1dcb0e98cbf85304fbcbee710084f906051bcc80556460c789dc8f759",
     "shapes/water-electrolysis-sparkle-pools.ts": "3e2dc380895b3234f9b5096a446e042cc07ae0bf33c70b8f8799fd7736fcce71"
   },
-  "core": "f8ffcfc44",
+  "core": "36b9d10d9",
   "warned": [],
   "numbers": {
     "particles": 19,
@@ -41,6 +41,7 @@
       "nightHush",
       "amberBath",
       "compactTank",
+      "tankBubbles",
       "bandedSheen"
     ],
     "variantReach": {
@@ -49,6 +50,7 @@
       "nightHush": 1.756,
       "amberBath": 1.755,
       "compactTank": 1.164,
+      "tankBubbles": 1.721,
       "bandedSheen": 1.755
     },
     "closest": {

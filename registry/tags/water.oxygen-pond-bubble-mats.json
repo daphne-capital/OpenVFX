@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.oxygen-pond-bubble-mats",
   "src": {
-    "effects/water/oxygen-pond-bubble-mats.ts": "f257289f1a060b090e92eb3d90c85a6fef10e57fd62bf0ad84b2e4c2ee529d57"
+    "effects/water/oxygen-pond-bubble-mats.ts": "0fa8d11e4c4f1ea12d51bdd1bcb2dfa3cfc42b67204c9f213b271edd692090c2"
   },
   "kind": "bubbles",
   "kind2": null,
@@ -153,6 +153,18 @@
           "hydroponic channel bubble burst",
           "water pump ripple bubble burst",
           "fast cyan bubble ring splash"
+        ]
+      },
+      "rubbingSlush": {
+        "e": [
+          "slush patches rubbing on water",
+          "floating patches of wet snow",
+          "slush rafts sliding together"
+        ],
+        "c": [
+          "icy pond surface",
+          "spring thaw",
+          "drifting ice floes"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.ink-cake-wash",
   "src": {
-    "effects/water/ink-cake-wash.ts": "ea287a38bf6ea4f13b6101731cf354267e3fece6b2ead0003caeb1b99ee7eb8a"
+    "effects/water/ink-cake-wash.ts": "4f84104ee6512864f87c106ef2f69730956bee64a08a3b61dbaa6ad9957589b0"
   },
   "kind": "vapour",
   "kind2": null,
@@ -152,6 +152,17 @@
         "c": [
           "underwater mist",
           "cloudy blue water"
+        ]
+      },
+      "sunlitWash": {
+        "e": [
+          "sunlit water wash fade",
+          "golden glints on water",
+          "fading turquoise wash"
+        ],
+        "c": [
+          "sunlight on shallow water",
+          "shimmering pool"
         ]
       }
     },

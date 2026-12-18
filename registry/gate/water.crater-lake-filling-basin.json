@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/crater-lake-filling-basin.ts": "ea708c4008d1e568ec331c3192cae75be2124aa8068a6d6898ee6a79c3242a2a",
+    "effects/water/crater-lake-filling-basin.ts": "9c30165a0d60a4c73c93b69aea6e9f5e498163cf69c1c2a00d9dc8436ba377bb",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
     "shapes/water-crater-lake-filling-basin.ts": "87172c21a4c2f2c14a62e6e4510797ce292e688b5a0100986a2f8b3181d8a76b"
   },
-  "core": "f8ffcfc44",
+  "core": "36b9d10d9",
   "warned": [],
   "numbers": {
     "particles": 17,
@@ -43,7 +43,8 @@
       "emeraldCaldera",
       "sunsetBlush",
       "tidalShimmer",
-      "shallowSeeps"
+      "shallowSeeps",
+      "wobblingDisc"
     ],
     "variantReach": {
       "virelDawn": 1.973,
@@ -51,7 +52,8 @@
       "emeraldCaldera": 1.973,
       "sunsetBlush": 2.631,
       "tidalShimmer": 1.495,
-      "shallowSeeps": 1.973
+      "shallowSeeps": 1.973,
+      "wobblingDisc": 1.973
     },
     "closest": {
       "id": "ice.ice-skylight-ocean-pit",

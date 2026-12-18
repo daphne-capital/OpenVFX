@@ -323,6 +323,22 @@ export default defineEffect({
         dimGlints: { off: true },
       },
     },
+    starReflections: {
+      about: 'Reflected stars twinkle in short silver flecks across the ripples of a dark blue lake.',
+      colors: ['#1c396b', '#090f29', '#456ca5'],
+      speed: 0.48,
+      density: 3,
+      intensity: 1.65,
+      glow: 1.15,
+      params: { lakeWidth: 2.65, lakeHeight: 1.9, blur: 0.18, darkness: 0.88, waveAmp: 0.22, waveFreq: 1, glitter: 1, mist: 0 },
+      parts: {
+        shoreBank: { off: true },
+        darkReflections: { off: true },
+        lakeMist: { off: true },
+        rippleStreaks: { colors: ['#172e50', '#294777', '#325585', '#426293'] },
+        dimGlints: { colors: ['#ceeaff', '#ffffff', '#fff1cb'], size: 0.85 },
+      },
+    },
     brokenMoonlight: {
       about: 'A bright silver moonlight reflection on open dark water that repeatedly breaks apart into rippling horizontal streaks and reforms, without shoreline or mist.',
       colors: ['#9bc0fa', '#0c152e', '#f5faff'],

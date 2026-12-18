@@ -1,15 +1,15 @@
 {
   "id": "water.ink-cake-wash",
-  "author": "astra-build-4591",
+  "author": "astra-build-4655",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/water/ink-cake-wash.ts": "ea287a38bf6ea4f13b6101731cf354267e3fece6b2ead0003caeb1b99ee7eb8a",
+    "effects/water/ink-cake-wash.ts": "4f84104ee6512864f87c106ef2f69730956bee64a08a3b61dbaa6ad9957589b0",
     "shapes/water-ink-cake-wash.ts": "0b23215f9757cd0b5409034c557a5a8eee470026e648589e07737b1b6eedcad5"
   },
   "sheet": "4481ade9e27665620716b396fcf78a23dfd7461065e5d98727893cd424ce87ee",
-  "at": "2026-12-18T13:12:32.277Z",
+  "at": "2026-12-18T13:38:11.079Z",
   "history": []
 }

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.ocean-ridge-spreading-zone",
   "src": {
-    "effects/water/ocean-ridge-spreading-zone.ts": "679edf2b2353e070645169d8b459d81b6274d69ba7fc6cad9fe4f1b98785debc"
+    "effects/water/ocean-ridge-spreading-zone.ts": "0bd04eebc2660cb4cf99ace9883594f7dea7a04bbbb166545ca2450a668f0870"
   },
   "kind": "rim",
   "kind2": "bubbles",
@@ -151,6 +151,17 @@
         "c": [
           "glowing ridgeline",
           "fire spreading across rocks"
+        ]
+      },
+      "surfaceCrack": {
+        "e": [
+          "glowing crack on water surface",
+          "luminous water fissure",
+          "turquoise rift between ripples"
+        ],
+        "c": [
+          "glowing sea surface split",
+          "rippling blue fracture"
         ]
       }
     },

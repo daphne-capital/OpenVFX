@@ -70,8 +70,8 @@ export default defineEffect({
   release: 0.48,
   extent: 2.05,
   extentMax: 3.5,
-  kind: 'glow',
-  objects: ['leaves'],
+  kind: 'strips',
+  objects: [],
   params: {
     length: { default: 2.65, min: 2, max: 3.25, about: 'Length of the tallest leaf in units.' },
     breadth: { default: 0.21, min: 0.14, max: 0.29, about: 'Width of each blade relative to its length.' },
@@ -87,6 +87,13 @@ export default defineEffect({
       colors: ['#368963', '#154659', '#49985d', '#dbfff2'],
       params: { flare: 0.25, sway: 0.035, breadth: 0.26 },
       parts: { bubbles: { off: true }, glints: { colors: ['#eefff5', '#ffffff'] } },
+    },
+    moonlitLeaves: {
+      about: 'Silver moonlight shimmers along the veins of gently swaying blue-green leaves.',
+      colors: ['#19435c', '#12234d', '#196153', '#8eb4dd'],
+      params: { breadth: 0.28, length: 2.35, spread: 1.17, sway: 0.046, flare: 0.175 },
+      parts: { bubbles: { off: true }, glints: { colors: ['#b2d7ff', '#f5f9ff'] } },
+      speed: 0.84,
     },
     reef: {
       about: 'A vigorous coral pink fan streams bubbles in shallow water.',

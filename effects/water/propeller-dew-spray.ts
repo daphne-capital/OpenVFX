@@ -231,6 +231,8 @@ export default defineEffect({
   id: 'water.propeller-dew-spray',
   title: 'Propeller Dew Spray',
   category: 'water',
+  kind: 'spray',
+  objects: ['blades', 'spinner'],
   use: 'Overnight dew beads on a light aircraft spinner cone gather into a spinning rim ring as the propeller turns over and fling off in a bright crown of dawn spray.',
   find: {
     en: [
@@ -327,6 +329,19 @@ export default defineEffect({
       params: { coneRadius: 0.52, dropletCount: 22, spinSpeed: 1.4, crownReach: 0.7, sprayArcs: 2, glints: 8 },
       speed: 1.25,
       volume: 0.7,
+    },
+    tireSpray: {
+      about: 'Fine blue spray curls off a spinning tire in short arcs and falls in scattered drops.',
+      colors: ['#58bdec', '#202731', '#caedff'],
+      params: { coneRadius: 0.92, spinSpeed: 1.85, crownReach: 0.6, sprayArcs: 6, dropletCount: 84, dropletSize: 1.1 },
+      parts: {
+        blades: { off: true },
+        spinner: { colors: ['#0a1019', '#8997a6', '#151a23'] },
+        dewCrown: { off: true },
+        dawnGlint: { off: true },
+      },
+      glow: 0.32,
+      speed: 1.18,
     },
   },
   build(fx) {

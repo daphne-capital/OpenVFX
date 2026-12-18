@@ -1,15 +1,15 @@
 {
   "id": "water.hydration-glass-bubbles",
-  "author": "neon",
+  "author": "astra-build-4616",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/water/hydration-glass-bubbles.ts": "f06a1870a39ea13c995cd7ef69fcdd27b8b824e10f4ceb060b71fe417de72a6a",
+    "effects/water/hydration-glass-bubbles.ts": "6ff96f1c0fd1a70811ec37ea6e3c3e33db0ffd3f61111c2893302de14f16419f",
     "shapes/water-hydration-glass-bubbles.ts": "03a365a54a6971c84f9b56c1ec57d626a6128f93b80e640723609f92f53d1dac"
   },
-  "sheet": "3b08b7d84ebd0f1faf7f83f71f1243856adaddcee6ced8d943ccd210402addd1",
-  "at": "2026-12-15T19:18:50.683Z",
+  "sheet": "3a35ea9b651652070298644f8e0bea8213305ca74832826aafe14e1172592274",
+  "at": "2026-12-18T13:27:02.098Z",
   "history": []
 }

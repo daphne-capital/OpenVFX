@@ -288,6 +288,7 @@ export default defineEffect({
   id: 'water.pedalo-wake-lines',
   title: 'Pedalo wake lines',
   category: 'water',
+  objects: ['paddleWheel', 'hull'],
   source: 'pedalo-wake-lines/pedalo-candy-hull-gloss',
   use: 'A glossy round-nosed leisure pedalo glides across a calm lake, throwing a sliding sky sheen along its curved hull and fanning V-shaped wake lines behind its stern.',
   find: {
@@ -362,6 +363,16 @@ export default defineEffect({
       colors: ['#ff6842', '#5c266e', '#ffe082'],
       params: { glossStrength: 1.7, hullHue: 0.8, sheenSweep: 0.95 },
       parts: { wakeLines: { off: true } },
+    },
+    silverLake: {
+      about: 'Silver lines flash across the lake as bright glints skim the ripples.',
+      colors: ['#bccbdc', '#415b77', '#eef6ff'],
+      speed: 1.65, density: 2.5, glow: 0.7,
+      params: { wakeSpread: 0.5, wakeLines: 3, hullSize: 1.75, sprayRate: 0 },
+      parts: {
+        hull: { off: true }, paddleWheel: { off: true }, skySheen: { off: true },
+        sunGlints: { size: 1.45 },
+      },
     },
   },
   build(fx) {

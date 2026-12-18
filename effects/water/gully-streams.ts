@@ -438,6 +438,19 @@ export default defineEffect({
       colors: ['#b68952', '#5b3e1e', '#e8cda2'],
       params: { meander: 0.46, bankWidth: 0.38, flowSpeed: 1, foam: 0.45, spread: 1.1 },
     },
+    muddyTributary: {
+      about: 'A muddy tributary joins a blue-green stream and carries streaks of silt into the channels below.',
+      colors: ['#a36535', '#2499ad', '#d0a266'],
+      glow: 0.08,
+      params: { reach: 1.74, branches: 6, spread: 0.84, streamWidth: 0.38, meander: 0.25, flowSpeed: 1, foam: 0.55 },
+      parts: {
+        gullies: { off: true },
+        streams: { size: 1.25 },
+        current: { colors: ['#55afb1', '#468781', '#e3be83'], size: 1.05 },
+        foam: { colors: ['#e1c18f', '#a98153', '#f1d5a8'], size: 0.65 },
+        spray: { off: true },
+      },
+    },
     springRills: {
       about: 'Delicate clear hillside rills: narrow sparkling trickles splitting through crisp shallow gullies.',
       colors: ['#7be7ff', '#287a9e', '#dffbff'],

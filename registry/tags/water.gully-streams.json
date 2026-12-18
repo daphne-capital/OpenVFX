@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.gully-streams",
   "src": {
-    "effects/water/gully-streams.ts": "548fd630e9c14b2d960bfb3344ebb7f4cf79005950bb4381da14a5c0c7da387e"
+    "effects/water/gully-streams.ts": "0c9d5fcb07af7038e35c1e07eb4b3e28f719115ddb2f0f4e7d0b18cc5c3e2870"
   },
   "kind": "liquid",
   "kind2": "branch",
@@ -106,6 +106,18 @@
         "c": [
           "ribbons of sea foam",
           "frothy branching currents"
+        ]
+      },
+      "muddyTributary": {
+        "e": [
+          "muddy tributary mixing downstream",
+          "silty stream joins river",
+          "muddy water confluence",
+          "sediment streaks downstream"
+        ],
+        "c": [
+          "river junction",
+          "muddy runoff"
         ]
       }
     },

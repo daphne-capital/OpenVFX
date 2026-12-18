@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.drifting-threads",
   "src": {
-    "effects/water/drifting-threads.ts": "987a8446d7d6e6071ed367b00e9b874b3ac298a755ce8cc5dad455250c5d9e82"
+    "effects/water/drifting-threads.ts": "09041d89e87e91baf41c76498c436d61130fedd76cbc4f1bd9138df5166df345"
   },
   "kind": "trail",
   "kind2": null,
@@ -128,6 +128,17 @@
         ],
         "c": [
           "pink worms among bubbles"
+        ]
+      },
+      "planktonGlow": {
+        "e": [
+          "pale blue bioluminescence in water",
+          "glowing plankton",
+          "luminous blue ocean currents"
+        ],
+        "c": [
+          "underwater glow",
+          "sea sparkle"
         ]
       }
     },
