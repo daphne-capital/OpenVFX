@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.lullaby-sleep-tide",
   "src": {
-    "effects/nature/lullaby-sleep-tide.ts": "64a3eb00036983d94f9344faf3803e9a763b3a27079f84e54a3c64d92e03a0a4"
+    "effects/nature/lullaby-sleep-tide.ts": "baed7b4b264a06f648c50c57c4e3820386579505a63ed3b9a93333ffea900e62"
   },
   "kind": "wave",
   "kind2": "motes",
@@ -148,6 +148,17 @@
         "c": [
           "meadow breeze",
           "swaying grass"
+        ]
+      },
+      "sunlitSeedDrift": {
+        "e": [
+          "sunlit seeds blowing across grass",
+          "golden seeds drifting right",
+          "windblown meadow seeds"
+        ],
+        "c": [
+          "sunny meadow breeze",
+          "swaying green grass"
         ]
       }
     },

@@ -4,11 +4,13 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/screen/shutter-blink-lid-frames.ts": "e230e72554ef6645563f92c1e0a64ce9a4a96517b07c7790bd6d1675fecb9257",
+    "effects/screen/shutter-blink-lid-frames.ts": "3d4d5cb16f1e32254816e6575cfd25b8f8d81eff05c3072d600ffffe5857db37",
     "shapes/screen-shutter-blink-lid-frames.ts": "7967241cbef04313e6a6498e1db01e8929f9d1720d5dc2b764ef33f1e16a02da"
   },
-  "core": "dd695054",
-  "warned": [],
+  "core": "f2966018d",
+  "warned": [
+    "no-kind"
+  ],
   "numbers": {
     "particles": 11,
     "particlesAtMax": 19,
@@ -40,14 +42,16 @@
       "snapshot",
       "cinema",
       "diamond",
-      "clean"
+      "clean",
+      "lidSweep"
     ],
     "variantReach": {
       "brass": 1.726,
       "snapshot": 1.726,
       "cinema": 2.5,
       "diamond": 1.726,
-      "clean": 1.726
+      "clean": 1.726,
+      "lidSweep": 1.882
     },
     "closest": {
       "id": "screen.zoom-burst-radial",

@@ -1,0 +1,15 @@
+{
+  "id": "ambient.folded-cloth-pile-wobble",
+  "author": "astra-build-3507",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/folded-cloth-pile-wobble.ts": "a0ef0c860d7e9d40b5cc1b6ba144d63209a7fdf8560bbbab7f7e2566926a23db",
+    "shapes/folded-linen.ts": "69b20672780cb71f2a921e48b25f58486a841315687ed223b154e30665ab2b34"
+  },
+  "sheet": "64dfbb1c07c25211b0a42f72372c0f5fa6772857d35a51cf4259a8fd7be77cd0",
+  "at": "2026-12-18T05:46:22.697Z",
+  "history": []
+}

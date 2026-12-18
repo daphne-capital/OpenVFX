@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.abyss",
   "src": {
-    "effects/shadow/abyss.ts": "9bc942e9878e2250ccbd04da0f12aa91d77d684beb3eef59e2657b129881f0a9"
+    "effects/shadow/abyss.ts": "88924ab5cf96b6741038439299ef4747d9c6b71711d0091dc01a8e51c9207261"
   },
   "kind": "vapour",
   "kind2": "lightcast",
@@ -132,6 +132,17 @@
           "pure shadow rising smoke",
           "lights-off abyssal vent",
           "stark dark soot column"
+        ]
+      },
+      "tidalShadow": {
+        "e": [
+          "dark underwater shadow swaying",
+          "swaying undersea shadow",
+          "drifting deep sea shadow"
+        ],
+        "c": [
+          "underwater haze",
+          "ocean shadow"
         ]
       }
     },

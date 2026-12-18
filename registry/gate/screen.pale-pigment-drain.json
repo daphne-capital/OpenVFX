@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/screen/pale-pigment-drain.ts": "4421301465b4c0ba19e5589facd1f05ed15842235366149f3c98a1019dc26f27",
+    "effects/screen/pale-pigment-drain.ts": "9efb187f0165337215a1429c413b8e80b95a0cf4d59ecd397032aed10e726af5",
     "shapes/pale-pigment-drain.ts": "c19f6d59ea0d83073d5f3695ee053e673c0b5f044b048bc79a132a6c74ec7884"
   },
-  "core": "6c72e12c",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -33,6 +33,7 @@
       "tide",
       "ink",
       "blueFlash",
+      "hazeInversion",
       "stormWipe"
     ],
     "variantReach": {
@@ -40,6 +41,7 @@
       "tide": 0,
       "ink": 0,
       "blueFlash": 0,
+      "hazeInversion": 0,
       "stormWipe": 0
     },
     "closest": {

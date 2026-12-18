@@ -857,6 +857,23 @@ export default defineEffect({
       gravity: 0.65,
       pitch: 0.92,
     },
+    neonFloorRipple: {
+      about: 'A neon ring expands across the floor as cyan sparks skip outward and fade to magenta.',
+      colors: ['#17efff', '#5951ff', '#ff29d6'],
+      params: { coins: 17, coinSize: 0.11, dropHeight: 2.1, spread: 2.65, bounce: 0.45, sparksPerBounce: 8, sparkHeat: 0.8, embers: 14 },
+      parts: {
+        coins: { size: 0.52, colors: ['#19dbff', '#725bff', '#ff29d6'] },
+        embers: { size: 0.72 },
+        strikeBurst: { size: 2.1 },
+        impactFlashes: { size: 2 },
+        sparks: { size: 1.3, colors: ['#49ffff', '#438cff', '#ff29d6'] },
+      },
+      gravity: 1.35,
+      speed: 0.85,
+      glow: 1.15,
+      shake: 0,
+      volume: 0,
+    },
     candyScatter: {
       about: 'A handful of glossy candy buttons bounce apart and skitter across the floor.',
       colors: ['#ff365f', '#19d6c4', '#ffb92e'],

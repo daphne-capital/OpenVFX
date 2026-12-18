@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/forests.ts": "0117720f95cb1616ef16309295acb42ae541da8c87de072f3e9754319b2493dd",
+    "effects/nature/forests.ts": "6a23a1495db9d2f3b0b21db533c237dc7850eec8c04b50441bf9966b3d0c3642",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/nature-sunflecks.ts": "ce0f19d6e62b599701b6aedaaa9056d9b81eac2098b59d52d948cda940287930"
   },
-  "core": "6c72e12c8",
+  "core": "f2966018d",
   "warned": [],
   "numbers": {
     "particles": 20,
@@ -43,6 +43,7 @@
       "jungle",
       "breezy",
       "still",
+      "moonlitMoss",
       "moonlit"
     ],
     "variantReach": {
@@ -56,6 +57,7 @@
       "jungle": 6.3,
       "breezy": 6.3,
       "still": 6.3,
+      "moonlitMoss": 4.828,
       "moonlit": 6.3
     },
     "closest": {

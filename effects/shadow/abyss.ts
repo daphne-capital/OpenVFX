@@ -17,6 +17,8 @@ export default defineEffect({
   id: 'shadow.abyss',
   title: 'Black smoker',
   category: 'shadow',
+  kind: 'vapour',
+  objects: ['spire'],
   use: 'A deep-sea hydrothermal vent for an underwater or abyss scene: play it at the foot of the chimney on the sea floor, and stop it to let the plume thin away.',
   find: {
     en: ['black smoker', 'hydrothermal vent', 'deep sea vent', 'abyss', 'undersea chimney', 'smoke plume', 'underwater lamp beam', 'seafloor vent', 'ocean floor'],
@@ -60,6 +62,12 @@ export default defineEffect({
     geyser: {
       about: 'A raging vent: a wide, tall, thick column under a steep beam.',
       params: { plumeRise: 5, plumeWidth: 1.5, flow: 2, beamAngle: 50, plumeOpacity: 1 },
+    },
+    tidalShadow: {
+      about: 'A dark blue underwater shadow sways among drifting specks of sea snow.',
+      colors: ['#76bac5', '#061628', '#104458', '#b2e7ed'], speed: 0.52, scale: 1.35, glow: 0,
+      params: { ventHeight: 1.8, plumeRise: 2, plumeWidth: 1.7, plumeOpacity: 0.48, flow: 0.75, jets: 0, flecks: 12 },
+      parts: { plume: { size: 1.25 }, spire: { off: true }, vent: { off: true }, beam: { off: true }, lamp: { off: true } },
     },
     dark: {
       about: 'Lamp off: the beam and the sea snow are gone and only the black plume is left.',

@@ -344,6 +344,15 @@ export default defineEffect({
       colors: ['#ffae38', '#9c361c', '#fff3a8'],
       params: { tunnelSize: 1.95, lensTightness: 1.45, vanishGlow: 1.7, depthLines: 1.5 },
     },
+    whiteRimSolarShutter: {
+      about: 'A white rim frames a sunlit orange portal that snaps shut into a golden slit.',
+      colors: ['#ffae23', '#f65b09', '#ffcc32'],
+      params: { tunnelSize: 2.05, columnSpacing: 0.75, archWidth: 0.78, vanishGlow: 1.25, motes: 24 },
+      parts: {
+        nearArch: { colors: ['#ffffff', '#fff6df'] },
+        depthLines: { off: true },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

@@ -1,0 +1,15 @@
+{
+  "id": "ambient.wool-yarn-fuzz",
+  "author": "astra-build-3536",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/wool-yarn-fuzz.ts": "d4271650d4d65d74a7e98a72b581b0195b6e549301b9655ce7ddda8623562372",
+    "shapes/wool-pile.ts": "56baeb2edb1912b4e482b43f59c0bd7f9a0f6a50cc80f4edb96c8f470cb6c917"
+  },
+  "sheet": "9d42f62862ec7400da7e1b960a59cb581f1109189bf5cde79057ddf354c15eeb",
+  "at": "2026-12-18T05:53:49.314Z",
+  "history": []
+}

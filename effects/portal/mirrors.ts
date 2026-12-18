@@ -166,6 +166,18 @@ export default defineEffect({
         flash: { size: 0.4, brightness: 0.5 },
       },
     },
+    fishNose: {
+      about: 'A fish noses the pond surface, leaving a tiny dimple and widening green ripples.',
+      colors: ['#339887', '#245c55', '#71caba', '#d1f6e9'], glow: 0.22, volume: 0.22,
+      params: { dropSize: 0.6, height: 0.8, spray: 0, rings: 3, ringWidth: 0.88, reach: 1.85, settle: 1.5, lamp: 0.4, waver: 0.35 },
+      parts: {
+        bead: { off: true },
+        reflection: { off: true },
+        lamp: { off: true },
+        flash: { colors: ['#bf8054', '#7a4d38', '#ebae78', '#ffdbad'], blend: 'normal', size: 0.62, stretch: [1.12, 0.82], brightness: 0.95, speed: 0.32 },
+        rings: { stretch: [1.12, 0.68], blend: 'normal' },
+      },
+    },
     gravelPuddle: {
       about: 'An overcast raindrop hitting a gravel puddle: muted wet-stone ripples, fine splash droplets and no mirror lamp.',
       colors: ['#95a4ad', '#6b655c', '#d4dce0'], glow: 0.2, volume: 0.7,

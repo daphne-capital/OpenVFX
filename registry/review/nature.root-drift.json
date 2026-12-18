@@ -1,0 +1,14 @@
+{
+  "id": "nature.root-drift",
+  "author": "astra-build-3513",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/root-drift.ts": "c777e27b3f8def136df378f87445cedad0b3920c73d4a17ab3e52517fb61ef94"
+  },
+  "sheet": "dc73672a258ab6890d34dd6307a979dced83d1198aadbef9485361d74548ad48",
+  "at": "2026-12-18T05:54:53.874Z",
+  "history": []
+}

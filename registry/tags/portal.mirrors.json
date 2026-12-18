@@ -2,7 +2,7 @@
   "v": 1,
   "id": "portal.mirrors",
   "src": {
-    "effects/portal/mirrors.ts": "a83adc3b0c9f9fb3a40f814f0a6f8d04f7e034224d9490eea112534a1f0d23cb"
+    "effects/portal/mirrors.ts": "feab17e653f7e9241681f10dbe0de815db60c1aff3f319470caba630654b96d4"
   },
   "kind": "rings",
   "kind2": "reflect",
@@ -181,6 +181,17 @@
         "c": [
           "wet pavement",
           "streetlight in rain"
+        ]
+      },
+      "fishNose": {
+        "e": [
+          "fish nose ripple on pond",
+          "fish surfacing ripples",
+          "pond surface dimple"
+        ],
+        "c": [
+          "koi sipping water",
+          "fish feeding at surface"
         ]
       }
     },

@@ -169,6 +169,7 @@ export default defineEffect({
   id: 'screen.film-scratch-lines',
   title: 'Film Scratch Lines',
   category: 'screen',
+  objects: ['frame', 'rails'],
   source: 'film-scratch-lines/silver-scratch-rail-drop',
   use: 'An archival film-reel overlay: staggered vertical silver scratch lines drop straight down a dim frame with drifting gate dust until stopped.',
   find: {
@@ -220,6 +221,17 @@ export default defineEffect({
       colors: ['#ff4d6d', '#4a0d1c', '#ffd6e0'],
       params: { scratchCount: 4, fadeSpeed: 0.5, glint: 1.5, vignette: 1.25 },
       speed: 0.8,
+    },
+    moonlitScratch: {
+      about: 'A glint of blue-white moonlight slides down a single pale scratch.',
+      colors: ['#accdff', '#172746', '#e4f4ff'],
+      params: {
+        scratchCount: 1, scratchWidth: 1.45, fadeSpeed: 0.6, glint: 1.8,
+        drift: 0, dustRate: 0, vignette: 0.85, frameScale: 0.8,
+      },
+      glow: 1.3,
+      speed: 0.65,
+      volume: 0,
     },
   },
   build(fx) {

@@ -75,6 +75,15 @@ export default defineEffect({
       params: { strength: 1, pigment: 1, depth: 0.04, ripples: 2, width: 0.2, travel: 0.62 },
       speed: 3,
     },
+    hazeInversion: {
+      about: 'A pale silver haze turns to charcoal from the top of the screen down.',
+      colors: ['#f3f6fa', '#e3eaf0', '#fffef8'],
+      parts: {
+        wash: { colors: '#272c38' },
+        waterline: { off: true },
+      },
+      params: { strength: 0.97, pigment: 0.68, depth: 0.08, ripples: 2, travel: 0.74 },
+    },
     stormWipe: {
       about: 'A stormy grey weather front sweeps downward across the screen as a map wipe.',
       colors: ['#7f858c', '#363b42', '#cbd0d6'],

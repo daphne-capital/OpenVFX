@@ -185,6 +185,7 @@ export default defineEffect({
   id: 'screen.shutter-blink-lid-frames',
   title: 'Shutter Blink Lid Frames',
   category: 'screen',
+  objects: ['blades', 'rim'],
   source: 'shutter-blink-lid-frames/brass-lensbarrel-leaf-close',
   use: 'Curved mechanical shutter leaves swing inward inside a lens barrel to a glowing polygonal pinhole and swing back out, for camera snapshots or blinking lens frames.',
   find: {
@@ -234,6 +235,19 @@ export default defineEffect({
       params: { barrelWidth: 0.6, dust: 0, rimGlow: 0.7 },
       parts: { dust: { off: true } },
       volume: 0.4,
+    },
+    lidSweep: {
+      about: 'Twin white glints sweep over a dark blue iris lid as it closes to a pinprick.',
+      colors: ['#37587c', '#0b162e', '#5691ae'],
+      speed: 0.78,
+      params: { bladeCount: 5, bladeCurve: 0.35, closeSpeed: 0.8, pinhole: 0.05, rimGlow: 1.4, barrelWidth: 1.45, dust: 0 },
+      parts: {
+        blades: { size: 1.09 },
+        sheen: { colors: ['#63ddff', '#acfbff', '#ffffff'], size: 2.2 },
+        rim: { off: true },
+        aperture: { colors: ['#295273', '#123554', '#6ac8ed'], size: 1.09 },
+        light: { off: true },
+      },
     },
   },
   build(fx) {

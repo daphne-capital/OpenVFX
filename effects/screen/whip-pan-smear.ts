@@ -230,6 +230,8 @@ export default defineEffect({
   id: 'screen.whip-pan-smear',
   title: 'Whip Pan Smear',
   category: 'screen',
+  kind: 'transition',
+  objects: [],
   use: 'A hard horizontal camera whip pan: play it across the view on a fast dash, snap cut or sudden turn.',
   find: {
     en: ['whip pan', 'camera smear', 'speed lines', 'motion blur', 'pan bar', 'tripod kick', 'horizontal streak', 'screen whip'],
@@ -298,6 +300,16 @@ export default defineEffect({
       speed: 0.72,
       params: { kickSpeed: 0.65, dragEase: 1.8, bandHeight: 0.8, peelSparks: 10 },
       parts: { panBar: { off: true } },
+    },
+    monoStripWipe: {
+      about: 'Broad horizontal strips of gray, silver and white sweep across the screen in a monochrome wipe.',
+      colors: ['#ffffff', '#646464', '#bcbcbc', '#ffffff'],
+      speed: 0.85,
+      scale: 1.85,
+      intensity: 1.15,
+      glow: 0,
+      params: { kickSpeed: 1.55, barLength: 0.5, dragEase: 1.8, streakCount: 7, smearWidth: 2.2, bandHeight: 1.8, skew: 0, peelSparks: 0 },
+      parts: { panBar: { off: true }, edgePeel: { off: true } },
     },
     retroAction: {
       about: 'A punchy action-film snap pan: fiery amber-red slanted smear bands with strong rolling-shutter skew.',

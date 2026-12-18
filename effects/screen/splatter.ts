@@ -110,6 +110,8 @@ export default defineEffect({
   id: 'screen.splatter',
   title: 'Screen splatter',
   category: 'screen',
+  kind: 'drops',
+  objects: [],
   use: 'Mud, paint, goo or ink splashes across the camera lens when the player is hit or enters messy hazards; play anywhere as a screen overlay.',
   find: {
     en: ['screen splatter', 'splatter', 'mud splash', 'paint splat', 'goo on screen', 'ink blot', 'lens splatter', 'slime screen', 'camera splash'],
@@ -152,6 +154,12 @@ export default defineEffect({
       about: 'Vivid multi-colour arcade paint splashing all at once with crisp droplets and no oozing drips.',
       colors: ['#ff2e93', '#22b8ff', '#ffd633'],
       params: { count: 5, size: 1.05, ragged: 0.95, droplets: 6, drip: 0, slide: 0.06, stagger: 0 },
+    },
+    snow: {
+      about: 'White clumps of snow and loose flecks hit the lens and stick in place without dripping.',
+      colors: ['#fbfdff', '#bfcedb', '#f0f5f9'],
+      params: { count: 6, size: 0.79, edge: 0.69, ragged: 0.43, droplets: 6, drip: 0, slide: 0, stagger: 0.034 },
+      parts: { gloss: { off: true } },
     },
     spatter: {
       about: 'A quick, light spray of three small splatters hugging the far screen rim so gameplay stays clear.',
