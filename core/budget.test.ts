@@ -182,6 +182,21 @@ test('a particle slot pays for a visible mark, not an expired burst or a clipped
   assert.equal(v.frame().markCount, 10);
 });
 
+test('an expired flipbook shape frees the only particle slot', () => {
+  const v = player({ particles: 1 });
+  const sprite = { image: { width: 64, height: 32 }, grid: { columns: 2, rows: 1 } };
+  v.play(probe((fx) => {
+    fx.sprites(grains);
+    fx.shape(glow, { name: 'halo', size: 1, color: 'primary', dur: 0.25 });
+  }), { parts: { halo: { sprite } } });
+  for (const age of [0.25, 0.5, 0.125]) {
+    v.setTime(age);
+    const f = v.frame();
+    assert.equal(f.markCount, 1);
+    assert.equal(!!f.items[0]?.tex, age <= 0.25);
+  }
+});
+
 test('a layer waiting for its start or stop does not take slots away from a visible burst', () => {
   const v = player({ particles: 10 });
   const h = v.play(probe((fx) => {

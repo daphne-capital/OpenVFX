@@ -636,6 +636,7 @@ function shapeLayer(shape: ShapeDef, spec: ShapeSpec, def: EffectDef, look: Look
   const soft = look.mark === 'glow';
   const standAdd = pic ? addOf(look, 0) : add;
   const particles = stand ? new ParticleSlots(1, clock.at + m.delay, clock.stop) : undefined;
+  if (particles && !clock.loop) particles.until = particles.at + (clock.dur + TICK) / m.rate;
   return {
     particles,
     draw(run) {

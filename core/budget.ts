@@ -19,6 +19,8 @@ export class ParticleSlots {
 
   readonly at: number;
   readonly onStop: boolean;
+  /** Last visible age of a finite shape replacement, relative to the same origin as at. */
+  until = Infinity;
 
   constructor(count: number, at = 0, onStop = false) {
     this.at = at;
@@ -205,7 +207,8 @@ export class Budget {
         const p = layer.particles;
         if (!p || !p.count) continue;
         p.reset(level);
-        if (play.age + 1e-9 < p.at + (p.onStop ? play.stopAge : 0)) { p.limit = 0; continue; }
+        const age = play.age - (p.onStop ? play.stopAge : 0);
+        if (age + 1e-9 < p.at || age > p.until) { p.limit = 0; continue; }
         if (p.count === Infinity) sims++;
         else known += p.limit;
         active++;
