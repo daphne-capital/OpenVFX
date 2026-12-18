@@ -140,5 +140,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:31.834Z",
     "src": "4d48198b117fe8853f719c3389317e780ca5ae10664eb953b690e8f3043940b5"
-  }
+  },
+  "learned": [
+    "picture stuttering in repeated slices"
+  ]
 }

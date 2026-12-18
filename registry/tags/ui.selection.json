@@ -21,7 +21,8 @@
   "flags": [],
   "learned": [
     "select",
-    "hover glow"
+    "hover glow",
+    "following hand halo indicator"
   ],
   "search": {
     "en": {

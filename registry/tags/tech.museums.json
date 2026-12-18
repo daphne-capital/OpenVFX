@@ -178,5 +178,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:32.437Z",
     "src": "92c410ae80d96c4dba7b7475c4a9ce58c8e5d0a1c372afdfb3f9b26f5c8c2cfe"
-  }
+  },
+  "learned": [
+    "moving highlight along pane edge"
+  ]
 }

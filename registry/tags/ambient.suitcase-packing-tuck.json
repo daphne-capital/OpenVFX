@@ -127,5 +127,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:30.471Z",
     "src": "49e3858aaef84ccb45440961271013d46c1cb4aad6bd3a512e179c68cc7b5eb1"
-  }
+  },
+  "learned": [
+    "sheet folding into stack"
+  ]
 }

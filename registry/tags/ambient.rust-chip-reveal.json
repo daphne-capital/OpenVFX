@@ -98,5 +98,8 @@
     "by": "look:gpt-6.3-astra",
     "at": "2026-12-18T06:28:16.227Z",
     "src": "9f0c2df8a398f93bc337a89e93604693baf1eada6f0820fc0d92d0d70524ea7c"
-  }
+  },
+  "learned": [
+    "wrench scraping off rust flakes"
+  ]
 }

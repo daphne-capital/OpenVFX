@@ -146,5 +146,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:29.756Z",
     "src": "ad5b503f19e7c10a23f9fbc0fcb2c0024873a06723e94653fe27dd0997598a7e"
-  }
+  },
+  "learned": [
+    "receding mirrored frame copies"
+  ]
 }

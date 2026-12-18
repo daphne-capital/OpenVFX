@@ -144,5 +144,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:32.992Z",
     "src": "1e8c491414b5aabc354fe08f9a7f1f82c13530370d6cc31a8c0a9ff8163412df"
-  }
+  },
+  "learned": [
+    "sequential paper label glow"
+  ]
 }

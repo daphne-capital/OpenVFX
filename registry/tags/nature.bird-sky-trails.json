@@ -139,5 +139,9 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-17T00:19:11.475Z",
     "src": "f38cd961645ee090930f09a775ad520d35d904559eab988895572d6512abf383"
-  }
+  },
+  "learned": [
+    "faint halo around sky trail",
+    "streaking trails merging into flock"
+  ]
 }

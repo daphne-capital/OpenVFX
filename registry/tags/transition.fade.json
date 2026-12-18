@@ -154,6 +154,7 @@
     "src": "b93edeb938c7401e2532618e464db79bc3be0a51fd5b9882e1ab5966ea00439f"
   },
   "learned": [
-    "room fade to dark glow"
+    "room fade to dark glow",
+    "dark screen slowly brightening"
   ]
 }

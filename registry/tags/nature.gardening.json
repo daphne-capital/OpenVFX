@@ -130,5 +130,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:32.284Z",
     "src": "b658326d32a91bdfe2c56a53d86ca66d07d10909e0deda30499cc99097007d2f"
-  }
+  },
+  "learned": [
+    "cracking seed splitting apart"
+  ]
 }

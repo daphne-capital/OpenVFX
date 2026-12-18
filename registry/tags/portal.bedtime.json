@@ -154,5 +154,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:29.756Z",
     "src": "397cef0a9deb0329b979e687eefb115d6a0ddb8d2f31bba6cc69249a1b357ae7"
-  }
+  },
+  "learned": [
+    "sequential amber hallway lights"
+  ]
 }
