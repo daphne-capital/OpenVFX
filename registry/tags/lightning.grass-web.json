@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "lightning.grass-web",
+  "src": {
+    "effects/lightning/grass-web.ts": "f6e3b5a8368e04278ef2832fc757f726b37de846ea9f20a749cdd69ee87aac87"
+  },
+  "kind": "branch",
+  "kind2": "spray",
+  "objects": [
+    "grass"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "lightning",
+      "impact"
+    ],
+    "c": [
+      "nature",
+      "energy"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T07:55:29.784Z",
+  "passes": 1,
+  "note": "Linked lightning forks, contact burst and sparks remain without turf.",
+  "flags": []
+}

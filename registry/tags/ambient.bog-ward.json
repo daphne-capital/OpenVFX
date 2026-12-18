@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.bog-ward",
+  "src": {
+    "effects/ambient/bog-ward.ts": "e4ce65087ae1f646a62c4f46beabbb8882c1c098ec6d0f3e1a05b74c81f6dcb3"
+  },
+  "kind": "fog",
+  "kind2": "glow",
+  "objects": [
+    "stone"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane",
+      "nature"
+    ],
+    "c": [
+      "water",
+      "aura"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T07:55:29.659Z",
+  "passes": 1,
+  "note": "Marsh fog parts around a flare, ripples and wisps.",
+  "flags": []
+}
