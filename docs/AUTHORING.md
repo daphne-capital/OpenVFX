@@ -149,6 +149,7 @@ Call these inside `build(fx)`. Later layers draw on top.
 | `fx.ribbon({...})` | A band along `path(s, u)` whose `head` and `tail` sweep over time: slashes, arcs, beams. |
 | `fx.trail({...})` | A ribbon that follows the effect as it moves. |
 | `fx.shape(def, {...})` | A quad with a small fragment shader from `shapes/`: rings, discs, bursts, or your own. |
+| `fx.mesh({...})` | A batch of solid triangles with a moving material. See [Ground meshes](#ground-meshes). |
 | `fx.text({...})` | A number or word: damage, score, combo. Declare `needs: ['text']`. |
 | `fx.post(def, {...})` | A whole-screen shape: flashes, tints, transitions. A flash must set `flash: true`. |
 | `fx.light({...})` | A short-lived light, shown by hosts that have lighting and skipped by the rest. |
@@ -196,6 +197,44 @@ Details that are easy to get wrong:
   changes nothing, and warns for a sim that ignores it; a fall faked with `dir` and `speed` alone it cannot see, so
   the critic looks for it.
 
+### Ground meshes
+
+```ts
+fx.mesh({ name: 'stones', geometry: 'chunks', count: 14, size: u => 0.16 * (1 - u),
+  speed: 2, lift: 3, gravity: 8, drag: 0.6, spin: 7, variation: 0.4, fallback: 'none' });
+fx.mesh({ name: 'shell', geometry: 'dome', size: u => 2 * (1 - (1-u)**3), erode: u => u,
+  color: 'primary', color2: 'secondary', color3: 'core', rim: 0.7, emissive: 0.6,
+  fallback: { shape: ring, spec: { size: u => 2*u, color: 'primary', alpha: u => 1-u } } });
+```
+
+`name`, `geometry`, `size` and `fallback` are required. Use a plain shape for Canvas 2D (`ring` above is
+from `shapes/basic.ts`), or `'none'` only if the other layers carry the moment. Its own spec supplies the
+fallback's timing and appearance. Every kind takes `count` (default 1, density-scaled, up to 4096), seeded
+`variation` (0..1), and `size` as a constant or curve of normalized layer age. The gate counts each copy's
+vertices against the same 6000-vertex budget as ribbons. Each batch is one draw item.
+
+| Geometry | Size | Vertices per copy |
+| --- | --- | ---: |
+| `shards` | Tumbling wedge radius | 24 |
+| `chunks` | Faceted stone radius | 72 |
+| `dome` | Hemisphere radius | 1056 |
+| `ring3` | Outside torus radius | 1152 |
+| `cracks` | Length of a forked ridge | 96 |
+| `column` | Cylinder height | 192 |
+| `spikes` | Cone height | 42 |
+
+`pos` is `[right, away, height]` in effect units. `radius` places copies around the origin. `rot` turns the
+batch on the ground; `tilt` tips it off the ground (radians). Both and `radius` can be curves. `speed` launches
+outward and `lift` upward in units/s. `gravity` pulls down in units/s²; `spin` is radians/s. Shards and chunks
+start with speed 1, lift 1.5, gravity 4 and spin 6; other meshes start still. The same closed-form drag, wind,
+gravity multiplier and floor bounces as particles apply to flight. Three uses the scene's ground and depth test;
+the flat view looks down 30° before the host projection, in addition to any ground squash. Flat hosts preserve
+layer order rather than writing scene depth.
+
+The material shades `color` against `color2` with a key and up to four of this play's lights (`lights: true`).
+`color3` lights the rim and dissolving edges. `erode` sweeps scrolling noise from intact (0) to gone (1);
+`alpha` controls coverage and `emissive` sends a share to bloom. Use roles, never literal colours.
+
 ## Every effect is fully customisable
 
 Every effect in OpenVFX is required to be fully customisable: a game can change anything about any effect,
@@ -207,7 +246,7 @@ while it runs (`handle.style`) and chain plays (`fx.sequence`, `fx.compose`). `r
 under "Customise any effect". Your file must not defeat them, and must add what only it can give: named parts,
 parameters and variants.
 
-**Name every drawn layer.** Every `sprites`, `ribbon`, `trail`, `shape`, `post`, `text`, `light` and `sim` layer
+**Name every drawn layer.** Every `sprites`, `ribbon`, `trail`, `mesh`, `shape`, `post`, `text`, `light` and `sim` layer
 has a `name`. By that name a game recolours, retones, resizes, fades, dims or thins out a part, starts it later,
 plays it faster, moves, turns or stretches it, lays it over the scene with another blend, draws its particles as
 another mark or its own picture, or switches it off (`Styling.parts`).
@@ -600,7 +639,7 @@ fails when the record is missing or out of date: reviewers and CI use that.
 | Customisable | `parts-named`, `params-enough`, `param-works`, `style-kept`, `tone-kept`, `forces-kept`, `play-equals-game`, `variants-enough`, `variant-valid`, `variant-works`, `restyle-live`, `blend-kept`, `parts-placed`, `pictures-kept`, `clip-kept`, `floor-kept`, `variants-stack`, `vary-holds`, `combo-holds`, `parts-at-ends`, `colours-all-seen`, `recolour-everywhere` (see [Every effect is fully customisable](#every-effect-is-fully-customisable)) |
 | Picture | `draws-in-browser`, `visible-everywhere` (dark, mid and light backgrounds), `reads-small` (96 pixels), `not-blown-out`, `not-a-copy`, `distinct`, `recolour-seen` (a recolour and colour stops change its colour on screen), `transition-clean` (a transition draws next to nothing at its exact first and last moments, in every way a game can play it, in every theme), `flat-fades` (in the flat themes, little half-transparent ghost or checker dither), `mix-holds` (it stays visible under mixed and generated styles and elements), `variants-visible` (each named variant is visible in every theme on dark and light) |
 | Safety | `flash-rate`, `flash-safe`, `reduced-motion`, `reduced-no-flash`, `reduced-visible`, `reduced-keeps-sound` |
-| Cost | `within-budget` (particles, ribbon vertices, draw items, time to build a frame), `render-time` |
+| Cost | `within-budget` (particles, ribbon and mesh vertices, draw items, time to build a frame), `render-time` |
 | Keywords | `kind-known`, `objects-real`, `objects-off-draws` (with `objects: false` it still draws, unless its tags record says `bare: n`), `alias-free`, each only when the field is declared; the warnings `no-kind` (no kind declared) and `disc-hole-zero` (a `disc` shape with `hole` at 0 or left at its default 0 draws an edge at its centre: give it a small negative `hole`, such as `-0.1`) |
 
 Do not tune an effect to the numbers. If a check fails on an effect that looks right, report it: the check may be

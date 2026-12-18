@@ -63,6 +63,8 @@ game stay available to the game.
   every entry in `combos`;
 - a scene warp only where the host hands over the game's picture; elsewhere, what stands in for the warp.
 
+All `fx.mesh` geometries share a single `mesh` program per blend. The Canvas fallback shape does not add a GPU program.
+
 On the twelve effects installed today that is 15 programs in the neon theme and 17 in toon and pixel, plus one warp
 where the host has the picture.
 

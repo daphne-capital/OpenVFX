@@ -288,6 +288,7 @@ An effect's `build(fx)` declares layers. [AUTHORING.md](AUTHORING.md) explains e
 | `fx.sprites` | Particles: a burst or a stream, with motion from speed, gravity, drag, orbit, pull and wobble. |
 | `fx.ribbon` | A band along a path whose head and tail sweep over time. |
 | `fx.trail` | A ribbon that follows the effect as it moves. |
+| `fx.mesh` | Ground-local instance transforms (`core/mesh.ts`), unit triangles (`core/mesh-geometry.ts`) and a shared material (`core/glsl-mesh.ts`). |
 | `fx.shape` | A quad drawn by a small fragment shader from `shapes/`. |
 | `fx.post` | A whole-screen shape: flash, tint, transition, or a warp that bends the picture. |
 | `fx.text` | A number or word. |
