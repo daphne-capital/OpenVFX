@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/reward/coin-spark-rain.ts": "8f40a523f132ca6dace6e1c6ac63afcb4e304aaf8d5e1111be90ebb1dd8ca08a",
+    "effects/reward/coin-spark-rain.ts": "c75883900d34bf6c8079e00db283e6e94c09afee475fb5c0d4e4b8c5889c2a74",
     "shapes/minted-stack.ts": "c3ce6ac9372da426d9bf7a9a50a58427af73676712ab89b426f88e080746450a"
   },
   "core": "f2966018d",

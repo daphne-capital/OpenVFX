@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/heater-pulse.ts": "e89b45728106888be1202900318389c0893fadbff105699982c986aca5b4852e",
+    "effects/light/heater-pulse.ts": "f88aeecac6331ff06a2ddcd935620aec269c0d8c11dcb161440c64cc059dde9f",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "core": "f2966018d",

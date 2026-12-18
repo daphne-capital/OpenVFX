@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/projectile/ember-arrow.ts": "4d58cdb317895983438f4902db3aa2ac2b7da8624e265da75204414cec52bdac"
+    "effects/projectile/ember-arrow.ts": "90b15dae30620279d5d53d8f665fe256d7d3725ff2591e7e8efde15e932b0089"
   },
   "core": "f2966018d",
   "warned": [
