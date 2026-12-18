@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.fruit-bowl-sunlight-sparkle",
   "src": {
-    "effects/light/fruit-bowl-sunlight-sparkle.ts": "bf9ae3a29a536c791c0bcc852aa0379a4f72a65f297a0404ad0161689821f4b0"
+    "effects/light/fruit-bowl-sunlight-sparkle.ts": "1bf7bb68bf36086bdb6ea9dda585dd67232f0f933b76af3ced5512d1c993c516"
   },
   "kind": "rim",
   "kind2": "glints",
@@ -122,6 +122,17 @@
           "bright orange green gleam",
           "lively compact dish shine",
           "vibrant diagonal sun shaft"
+        ]
+      },
+      "orangeSilver": {
+        "e": [
+          "orange light flooding silver bowls",
+          "orange sunlight on silver bowl",
+          "silver bowl orange rim glow"
+        ],
+        "c": [
+          "warm reflections on silverware",
+          "sunlit metal fruit bowl"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.flicker-lamp",
   "src": {
-    "effects/light/flicker-lamp.ts": "69e7aaa271d4b9a572e5b07fdb8a1c64f6ea869c6e0f7b49f9b0a6aaf1c9a719"
+    "effects/light/flicker-lamp.ts": "7e041c4291b38357056f6c58ba973ef658afc95ff5d0a30fc8aebabbf22925a7"
   },
   "kind": "glow",
   "kind2": null,
@@ -137,6 +137,17 @@
           "tiny choked light pool",
           "faint trembling lamp",
           "almost dead light"
+        ]
+      },
+      "blueCorridor": {
+        "e": [
+          "corridor lights dimming blue",
+          "blue hallway lights dimming",
+          "fading blue corridor lamp"
+        ],
+        "c": [
+          "cold blue light flicker",
+          "hallway power dip"
         ]
       }
     },

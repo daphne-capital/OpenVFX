@@ -79,6 +79,12 @@ export default defineEffect({
       params: { arms: 2, reach: 1.6, spin: 1, trail: 1.3, width: 1.15, fade: 0.7, grade: 0.35, sway: 0, dust: 0 },
       parts: { arms: { off: true }, pivot: { off: true } },
     },
+    cloakSwirl: {
+      about: 'A swirling cloak leaves a broad violet light trail with a rippling turquoise hem.',
+      colors: ['#9660ff', '#5138cb', '#56ffed'], scale: 1.55, speed: 1.2, glow: 0.75,
+      params: { arms: 1, reach: 0.85, trail: 1.55, width: 2, fade: 0.5, grade: 0.3, sway: 0.23, dust: 0 },
+      parts: { arms: { off: true }, pivot: { off: true }, fingertips: { size: 1.85 }, hands: { size: 2.5 }, wrists: { size: 1.2 } },
+    },
     mini: {
       about: 'A small dancer: the whole turn at half size, half speed and with fewer specks.',
       scale: 0.7, speed: 0.6, colors: ['#ff4f9a', '#6a2bff', '#ff9d00'], params: { dust: 5 },

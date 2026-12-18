@@ -275,6 +275,8 @@ export default defineEffect({
   id: 'light.flash-cube-pop',
   title: 'Flash Cube Pop',
   category: 'light',
+  kind: 'glow',
+  objects: ['mount', 'cube'],
   use: 'A four-sided camera flash cube sits on a hot shoe, pops with a square flash bloom, rotates a crisp quarter turn leaving a pale rim on its spent edge, and lights the next face; play on snapshots, discoveries or checkpoints.',
   find: {
     en: [
@@ -362,6 +364,18 @@ export default defineEffect({
       about: 'A ruby darkroom safelight flash: crimson-tinted bowls, heavy darkroom shadow contrast and a long lingering edge rim.',
       colors: ['#ff4769', '#3d1024', '#ffb84d'],
       params: { shadowDepth: 0.95, rimHold: 0.95, faceTint: 0.85 },
+    },
+    darkroomTimer: {
+      about: 'A darkroom timer flashes a small red safelight twice, one second apart.',
+      colors: ['#420007', '#260208', '#290003', '#ff3c19'],
+      speed: 0.76,
+      glow: 1.45,
+      params: { turnSpeed: 0.65, cubeSize: 1.15, bloomReach: 0.55, rimHold: 0.15, sparkCount: 0, dustCount: 0 },
+      parts: {
+        mount: { off: true },
+        cube: { off: true },
+        popBloom: { size: 0.8, colors: ['#620009', '#320003', '#eb1009', '#ff3016'] },
+      },
     },
     pocketMini: {
       about: 'A compact toy pocket-camera cube: nimble small scale, tight pop ring and no flying sparks.',

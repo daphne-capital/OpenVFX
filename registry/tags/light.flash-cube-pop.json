@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.flash-cube-pop",
   "src": {
-    "effects/light/flash-cube-pop.ts": "db9017de328bc2cbf0163cbdf222e49a4312b335cc2f8058c0c6a530df7f9e6e"
+    "effects/light/flash-cube-pop.ts": "8fc756ca57f27a5371b958427bcf7b9d1f95706dbe09f3fac23001ac6f58a420"
   },
   "kind": "glow",
   "kind2": null,
@@ -131,6 +131,17 @@
           "giant dusty flashbulb",
           "heavy mechanical cube rotate",
           "backlit dust strobe"
+        ]
+      },
+      "darkroomTimer": {
+        "e": [
+          "darkroom timer light flash",
+          "darkroom timer blink",
+          "red safelight double flash"
+        ],
+        "c": [
+          "exposure timer indicator",
+          "red countdown lamp"
         ]
       }
     },

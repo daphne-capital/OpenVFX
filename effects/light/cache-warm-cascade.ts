@@ -376,6 +376,19 @@ export default defineEffect({
       },
       parts: { tallowFlames: { off: true }, cascadeWave: { off: true }, horizonGlints: { off: true } },
     },
+    steelWallScan: {
+      about: 'A blue-white band of light climbs a wall of steel panels.',
+      colors: ['#93a6b8', '#495969', '#546b81', '#f6ffff'],
+      speed: 0.8,
+      params: {
+        shelfRows: 6, tilesPerRow: 4, rowGap: 1.08, wallWidth: 3.2,
+        frontGlowSpeed: 0.84, tileWarmth: 1.4, motes: 0, sparks: 0,
+      },
+      parts: {
+        tallowFlames: { off: true }, horizonGlints: { off: true },
+        cascadeWave: { colors: ['#20cdff', '#f6ffff'], size: 2 },
+      },
+    },
   },
   source: 'cache-warm-cascade/tallow-stack-first-row',
   build(fx) {

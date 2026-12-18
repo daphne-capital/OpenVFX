@@ -1,0 +1,15 @@
+{
+  "id": "smoke.bubbling-tar",
+  "author": "astra-build-2692",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/smoke/bubbling-tar.ts": "aef63f5b205dafaf372e545cb055f84b99ea58ff650bf69af754de253fd2b046",
+    "shapes/smoke-bubbling-tar.ts": "32f9c3bd0929a66b9b4e6391e4cd902486a8dfcf16c73de997fb14d147c66afd"
+  },
+  "sheet": "7d9bc4d0fd6dc0182f97c7bc545bb9cccb83795950b66afc48075cde2e15c7f8",
+  "at": "2026-12-18T00:05:01.641Z",
+  "history": []
+}

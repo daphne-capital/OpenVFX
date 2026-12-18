@@ -303,6 +303,19 @@ export default defineEffect({
         glassHaze: { brightness: 0.65, saturation: 0.5 },
       },
     },
+    driftingWallLight: {
+      about: 'A diagonal band of cyan light drifts across a violet panelled wall.',
+      colors: ['#ab47ff', '#351667', '#00ffec'],
+      speed: 0.48,
+      glow: 1.3,
+      params: { lampCount: 3, panelTilt: -0.6, glassHaze: 0, dustRate: 0 },
+      parts: {
+        paperLamps: { off: true },
+        reflectedLamps: { off: true },
+        floorSheen: { off: true },
+        mirrorPanels: { brightness: 1.65, saturation: 1.5 },
+      },
+    },
     crystalFlash: {
       about: 'A diagonal flash sweeps across violet crystal panels dotted with icy glints.',
       colors: ['#9745ff', '#341094', '#16faff'],

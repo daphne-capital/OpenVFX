@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.dojo-mirror-wall-reflections",
   "src": {
-    "effects/light/dojo-mirror-wall-reflections.ts": "dc14bba2c8d257a8d0a9e64a32f559c47a472c1c0ce50dd0aef7431c7f725061"
+    "effects/light/dojo-mirror-wall-reflections.ts": "db30e103d765754341b22834a7cbbc967ec2a8d2a41a5b6c918ec22c6388bc02"
   },
   "kind": "reflect",
   "kind2": null,
@@ -176,6 +176,17 @@
         "c": [
           "sparkling purple glass",
           "diagonal mirror glint"
+        ]
+      },
+      "driftingWallLight": {
+        "e": [
+          "drifting colored light on wall",
+          "slow wall light sweep",
+          "blue light crossing wall"
+        ],
+        "c": [
+          "moving glass reflection",
+          "violet wall glow"
         ]
       }
     },

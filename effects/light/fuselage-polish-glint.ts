@@ -306,6 +306,8 @@ export default defineEffect({
   id: 'light.fuselage-polish-glint',
   title: 'Fuselage Polish Glint',
   category: 'light',
+  kind: 'sweep',
+  objects: ['fuselagePanel', 'buffCloth'],
   use: 'A folded cotton cloth buffs long even passes across a curved aluminium aircraft panel, leaving thin bright sheen trails and crisp metal glints; place it for craft polish, repair or gleaming upgrades.',
   find: {
     en: [
@@ -349,6 +351,21 @@ export default defineEffect({
       speed: 1.3,
       params: { strokeLength: 1.85, clothSize: 0.78, polishFlecks: 0 },
       parts: { polishFlecks: { off: true } },
+    },
+    woodPolish: {
+      about: 'A soft cloth spreads a warm honey shine over wood in three overlapping strokes.',
+      colors: ['#cb7333', '#884321', '#ffbb62', '#fff1c9'],
+      speed: 0.74,
+      glow: 0.68,
+      params: {
+        strokeLength: 3.1, clothDrag: 1.8, clothSize: 0.84, sheenGain: 1.65,
+        panelHeight: 1.35, passSpread: 0.56, glintScale: 0.65, polishFlecks: 0,
+      },
+      parts: {
+        fuselagePanel: { colors: ['#995126', '#68351d', '#ae6734'] },
+        sheenPasses: { size: 1.35 },
+        hangarLint: { off: true },
+      },
     },
     cobaltPrototype: {
       about: 'Deep anodized blue-steel experimental fuselage buffed with crisp teal specular passes.',

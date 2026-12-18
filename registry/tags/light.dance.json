@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.dance",
   "src": {
-    "effects/light/dance.ts": "b06437ecedb60448b89d2e72ff43faf7d931fc4bb6c81959748f58971274969f"
+    "effects/light/dance.ts": "a80616e5482ce67709a90a12074612bff7a855d33ef966243bd1e5939bd20812"
   },
   "kind": "trail",
   "kind2": null,
@@ -143,6 +143,17 @@
         "c": [
           "glowing circular streaks",
           "orbiting tapered ribbons"
+        ]
+      },
+      "cloakSwirl": {
+        "e": [
+          "swirling cloak light trail",
+          "spinning cape glow",
+          "trailing cloak hem"
+        ],
+        "c": [
+          "violet cape sweep",
+          "rippling turquoise edge"
         ]
       }
     },

@@ -230,6 +230,8 @@ export default defineEffect({
   id: 'light.flicker-lamp',
   title: 'Flickering light',
   category: 'light',
+  kind: 'glow',
+  objects: ['bulb'],
   use: 'An unreliable failing lamp or dying torch for tension and horror corridors; place at the light fixture or above the floor pool and stop it when the light goes out.',
   find: {
     en: ['flickering light', 'flicker lamp', 'failing lamp', 'dying torch', 'horror light', 'corridor light', 'buzzing fluorescent', 'unstable light', 'dimming lamp'],
@@ -274,6 +276,12 @@ export default defineEffect({
       about: 'A wide dusty streetlamp: broad pool, gentle dips, strong glass caustic ring and plenty of drifting dust motes.',
       colors: ['#ffd98e', '#7d5a2e', '#fff4cc'],
       params: { radius: 2.5, flicker: 0.35, caustic: 1.3, motes: 24, sparks: 4, bulbSize: 0.55 },
+    },
+    blueCorridor: {
+      about: 'A corridor lamp casts a broad pool of blue light that dims slowly before brightening again.',
+      colors: ['#479bff', '#102b93', '#9edaff'],
+      speed: 0.58,
+      params: { radius: 2.2, bulbSize: 0.48, flicker: 0.74, rays: 0, caustic: 0.12, motes: 0, sparks: 0 },
     },
     dying: {
       about: 'A lamp on its last breath: tiny choked pool, weak trembling filament, stripped of glint rays and barely holding on.',

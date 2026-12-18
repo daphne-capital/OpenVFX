@@ -27,6 +27,8 @@ export default defineEffect({
   id: 'light.fashion',
   title: 'Runway spotlight',
   category: 'light',
+  kind: 'lightcast',
+  objects: ['hall', 'gown'],
   use: 'A model walks a runway or stage under one narrow spotlight in a dark hall. Play it at the middle of the walk: the spot follows the model to the end point, the beam opens, and the gown turns to face the crowd.',
   find: {
     en: ['spotlight', 'runway', 'fashion show', 'catwalk', 'stage light', 'spotlight walk', 'model walk', 'gown reveal', 'reveal'],
@@ -68,6 +70,16 @@ export default defineEffect({
     mini: {
       about: 'A small boutique show: a short runway, a small gown and a close hall with a quick walk.',
       scale: 0.6, params: { runway: 3.4, pace: 0.38, glitter: 12, glints: 5, beamHeight: 3.4 },
+    },
+    dressFlare: {
+      about: 'A bright gold dress sweeps across the stage and flares into a wide skirt on a double turn.',
+      colors: ['#978cff', '#343073', '#7169ba', '#fffbee'],
+      parts: {
+        gown: { colors: ['#ffad25', '#ffdf38', '#fffbd2'] },
+        pool: { off: true },
+        glitter: { colors: ['#ffb532', '#ffdf38', '#fffbd2'] },
+      },
+      params: { gownSize: 1.7, runway: 5.6, pace: 0.46, twirl: 2, spotWidth: 1.45, widen: 1.7, dimness: 0.9, glints: 3, glitter: 18 },
     },
     slow: {
       about: 'A slow, dreamy reveal: a long stroll, a wide soft beam and a gown that spins twice.',

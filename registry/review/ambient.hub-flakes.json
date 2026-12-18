@@ -1,0 +1,15 @@
+{
+  "id": "ambient.hub-flakes",
+  "author": "astra-build-2683",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/hub-flakes.ts": "4292b0ac25b78c2ea40c60ecdde27332a895ab3dcd6e989ad6fe06bc77778e1d",
+    "shapes/ambient-hub-flakes.ts": "652c8b0ca8d2b0c65f46ddc3ed372869fe527567002768196977af2fc339c039"
+  },
+  "sheet": "5de26759bbe88f071921c45269a2494e605a3a167e60f15bacb2c0e6bad4f173",
+  "at": "2026-12-18T00:03:55.328Z",
+  "history": []
+}
