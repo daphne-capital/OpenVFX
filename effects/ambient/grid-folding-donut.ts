@@ -11,7 +11,7 @@ function smooth(t: number) {
 // Each thread keeps its coordinates on the sheet. First join the long edges,
 // then curve the tube's axis into a circle, keeping the open arc centred.
 function weave(radius: number, tube: number, columns: number, rows: number, stroke: number,
-  tilt: number, join: number, bank: number, intensity: number, calm: boolean) {
+  tilt: number, join: number, bank: number, intensity: number, calm: boolean, lean: number, twist: number) {
   const nx = Math.round(columns);
   const ny = Math.round(rows);
   const strands = [];
@@ -31,10 +31,11 @@ function weave(radius: number, tube: number, columns: number, rows: number, stro
       const pitch = 0.18 + (tilt - 0.18) * bend;
       ct = Math.cos(pitch);
       st = Math.sin(pitch);
-      const angle = bank * (0.5 + 0.5 * bend);
+      // Each sheet settles at its own slight lean and turns a little more or less as it closes (the seed).
+      const angle = (bank + lean) * (0.5 + 0.5 * bend);
       cb = Math.cos(angle);
       sb = Math.sin(angle);
-      spin = calm ? 0 : 0.42 * smooth((u - join + 0.1) / 0.31);
+      spin = calm ? 0 : 0.42 * twist * smooth((u - join + 0.1) / 0.31);
       const release = smooth((u - 0.8) / 0.16);
       extent = radius * (1 - release) * (0.8 + 0.2 * smooth(u / 0.1));
     }
@@ -109,13 +110,13 @@ export default defineEffect({
   },
   build(fx) {
     const { radius, tube, columns, rows, stroke, tilt, join, bank } = fx.p as Record<'radius' | 'tube' | 'columns' | 'rows' | 'stroke' | 'tilt' | 'join' | 'bank', number>;
-    for (const strand of weave(radius, tube, columns, rows, stroke, tilt, join, bank, fx.intensity, false)) fx.ribbon(strand);
+    for (const strand of weave(radius, tube, columns, rows, stroke, tilt, join, bank, fx.intensity, false, fx.rand.range(-0.1, 0.1), fx.rand.range(0.8, 1.2))) fx.ribbon(strand);
     fx.sound('hit', { at: join * duration, volume: 0.38 });
     fx.signal('joined', join * duration);
   },
   reduced(fx) {
     const { radius, tube, columns, rows, stroke, tilt, join, bank } = fx.p as Record<'radius' | 'tube' | 'columns' | 'rows' | 'stroke' | 'tilt' | 'join' | 'bank', number>;
-    for (const strand of weave(radius, tube, columns, rows, stroke, tilt, join, bank, fx.intensity, true)) fx.ribbon(strand);
+    for (const strand of weave(radius, tube, columns, rows, stroke, tilt, join, bank, fx.intensity, true, fx.rand.range(-0.1, 0.1), 1)) fx.ribbon(strand);
     fx.sound('hit', { at: join * duration, volume: 0.38 });
     fx.signal('joined', join * duration);
   },
