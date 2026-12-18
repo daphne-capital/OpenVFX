@@ -70,7 +70,7 @@ const BITES = [
   ['screen.fx-strobe', ['flash-rate'], []],
   ['screen.fx-warp-bare', ['warp-fallback'], ['uses-extent']],
   ['pickup.fx-text-undeclared', [], ['needs-declared']],
-  ['slash.fx-same-seed', [], ['seed-varies']],
+  ['slash.fx-same-seed', ['seeds'], ['seed-varies']],
   // Its paint function returns a fixed near-white: a colour value with no hex text, which the source rules now read.
   ['impact.fx-white-paint', ['source-rules'], []],
   // The control for scene warps: correct, and its parameter only tunes the warp, so it passes only if the gate
