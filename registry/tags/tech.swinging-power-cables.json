@@ -20,9 +20,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:08.044Z",
-  "passes": 1,
-  "note": "Insulated cords still swing, carrying bright pulses and spraying sparks.",
+  "at": "2026-12-18T02:56:21.077Z",
+  "passes": 2,
+  "note": "Pulses travel along swinging insulated cables as sparks scatter.",
   "flags": [
     "moving-matter:plugs"
   ],

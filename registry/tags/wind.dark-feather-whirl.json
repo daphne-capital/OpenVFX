@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "wind.dark-feather-whirl",
+  "src": {
+    "effects/wind/dark-feather-whirl.ts": "b7ca9165dfc4ec35540b4f523e1692badc9410969e1f525f1774684f9f91322e"
+  },
+  "kind": "vortex",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind",
+      "nature"
+    ],
+    "c": [
+      "arcane",
+      "aura"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:56:20.207Z",
+  "passes": 1,
+  "note": "Flight feathers and down spiral upward along curved gusts.",
+  "flags": []
+}

@@ -5,24 +5,24 @@
     "effects/tech/silver-serpent-exhaust.ts": "89d56b007ffe5fd72f8348dbfae8ac20d077df14097a5a6cc3ba5479b4432796"
   },
   "kind": "vapour",
-  "kind2": "figure",
+  "kind2": "spray",
   "objects": [
     "serpent"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "smoke",
-      "tech"
+      "tech",
+      "smoke"
     ],
     "c": [
       "vehicle"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:04.806Z",
-  "passes": 1,
-  "note": "Repeated jets lead heavier exhaust puffs away from the vent point.",
+  "at": "2026-12-18T02:56:20.941Z",
+  "passes": 2,
+  "note": "Fine jets precede a succession of heavier exhaust puffs.",
   "flags": [
     "moving-matter:serpent"
   ],

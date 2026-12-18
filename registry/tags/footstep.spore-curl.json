@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "footstep.spore-curl",
+  "src": {
+    "effects/footstep/spore-curl.ts": "cecd4b9592614e56291c794442e5f9045f6026c5bd5b0ec928a476ea5b23a78f"
+  },
+  "kind": "trail",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "footstep",
+      "trail",
+      "nature"
+    ],
+    "c": [
+      "arcane"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:56:20.047Z",
+  "passes": 1,
+  "note": "Spiralling spore strings and drifting pollen rise from alternating prints.",
+  "flags": []
+}

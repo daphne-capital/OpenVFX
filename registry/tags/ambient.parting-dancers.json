@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.parting-dancers",
+  "src": {
+    "effects/ambient/parting-dancers.ts": "c0117f9ac4a978850784da4340abade84aea8f66215e4ded303799e0f3238e08"
+  },
+  "kind": "figure",
+  "kind2": "trail",
+  "objects": [
+    "dancers"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "celebration"
+    ],
+    "c": [
+      "trail",
+      "spawn"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:56:19.963Z",
+  "passes": 1,
+  "note": "Silk wakes and footlights remain but no figures perform the dance.",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

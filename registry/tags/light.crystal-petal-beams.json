@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "light.crystal-petal-beams",
+  "src": {
+    "effects/light/crystal-petal-beams.ts": "4ec143bc55830cd5b9b19250ac7cf2d4daa55bae84c4cd620933ea6760bf26d4"
+  },
+  "kind": "lightcast",
+  "kind2": "glints",
+  "objects": [
+    "petals"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "beam",
+      "light",
+      "arcane"
+    ],
+    "c": [
+      "energy"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:56:20.151Z",
+  "passes": 1,
+  "note": "Radial beams radiate through a field of sparkling glints.",
+  "flags": []
+}

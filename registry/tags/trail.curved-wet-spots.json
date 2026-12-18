@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "trail.curved-wet-spots",
+  "src": {
+    "effects/trail/curved-wet-spots.ts": "8be8fcecbf45dbb027919914613118bd7ed5e23d23c3aa6b03be85d998bb7d59"
+  },
+  "kind": "drops",
+  "kind2": "liquid",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail",
+      "water",
+      "liquid"
+    ],
+    "c": [
+      "footstep"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:56:20.226Z",
+  "passes": 1,
+  "note": "Rippling puddles and scattered beads mark a curved route.",
+  "flags": []
+}

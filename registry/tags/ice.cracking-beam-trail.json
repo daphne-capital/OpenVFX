@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ice.cracking-beam-trail",
+  "src": {
+    "effects/ice/cracking-beam-trail.ts": "c237eccb950441bb256c42500b7413dadc1ae039d6d62da2ad7dae1b89692bd9"
+  },
+  "kind": "branch",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "beam",
+      "trail"
+    ],
+    "c": [
+      "destruction"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:56:20.747Z",
+  "passes": 1,
+  "note": "A beam leaves faceted ice, branching cracks and flying splinters.",
+  "flags": []
+}

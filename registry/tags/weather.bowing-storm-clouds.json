@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "weather.bowing-storm-clouds",
+  "src": {
+    "effects/weather/bowing-storm-clouds.ts": "28ab46e2fa4cdc3850d144c8c42a363ebb3ccc2665dac76c8e7422f59210795f"
+  },
+  "kind": "fog",
+  "kind2": "deform",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": [
+      "wind",
+      "smoke"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:56:20.111Z",
+  "passes": 1,
+  "note": "Cloud shelves sag and recover as low scud drifts outward.",
+  "flags": []
+}
