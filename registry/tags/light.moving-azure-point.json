@@ -2,10 +2,10 @@
   "v": 1,
   "id": "light.moving-azure-point",
   "src": {
-    "effects/light/moving-azure-point.ts": "12f946a8a8311580e58b6b0379c1bbe61aef0eb341cec38846827cfba922a5f7"
+    "effects/light/moving-azure-point.ts": "06a12c044cc407009deaba4c0157de6947364669743518a41e512fe3a5246288"
   },
-  "kind": "trail",
-  "kind2": "glow",
+  "kind": "glow",
+  "kind2": "trail",
   "objects": [],
   "bare": "y",
   "cats": {
@@ -18,9 +18,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:08.947Z",
+  "at": "2026-12-18T09:50:26.944Z",
   "passes": 1,
-  "note": "A wandering pinpoint carries a halo and short luminous wake.",
+  "note": "A wandering pinpoint carries a soft halo and short wake.",
   "flags": [],
   "search": {
     "en": {

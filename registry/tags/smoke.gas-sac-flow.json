@@ -2,10 +2,10 @@
   "v": 1,
   "id": "smoke.gas-sac-flow",
   "src": {
-    "effects/smoke/gas-sac-flow.ts": "1fc6d5111dbb0342b8db45550303c96b2764132b0390ee2c9e284d540b968b47"
+    "effects/smoke/gas-sac-flow.ts": "cf04a7d3958e029ecc2c33e233e368df0f1648b39c734d86c8f1c8fe887b4810"
   },
   "kind": "vapour",
-  "kind2": "deform",
+  "kind2": "pathpulse",
   "objects": [
     "membrane"
   ],
@@ -16,14 +16,13 @@
       "nature"
     ],
     "c": [
-      "poison",
-      "energy"
+      "poison"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T07:55:29.746Z",
+  "at": "2026-12-18T09:50:28.118Z",
   "passes": 1,
-  "note": "Split: membrane encloses the sacs; luminous vapour and current remain.",
+  "note": "Split: membrane encloses the sacs; vapour and luminous current remain.",
   "flags": [],
   "search": {
     "en": {

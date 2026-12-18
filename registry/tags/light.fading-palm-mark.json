@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.fading-palm-mark",
   "src": {
-    "effects/light/fading-palm-mark.ts": "5a35ad4c019e2bfe5b8bfa093bf19e7aae30a37cc53f50c8973c4bbe40d05039"
+    "effects/light/fading-palm-mark.ts": "36d72a422f83dda43e81c580214e2eb6c0328eea56c31cb1e6f6bfea1e3b2706"
   },
   "kind": "creep",
   "kind2": "glow",
@@ -11,16 +11,17 @@
   "cats": {
     "y": [
       "light",
-      "signature"
+      "arcane"
     ],
     "c": [
-      "arcane"
+      "signature",
+      "impact"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T05:31:59.472Z",
+  "at": "2026-12-18T09:50:25.817Z",
   "passes": 1,
-  "note": "Glowing palm ridges and their halo slowly wear away.",
+  "note": "A glowing palm imprint erodes until its ridges and afterglow vanish.",
   "flags": [],
   "search": {
     "en": {

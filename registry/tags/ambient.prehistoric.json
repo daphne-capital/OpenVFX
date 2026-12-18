@@ -2,30 +2,27 @@
   "v": 1,
   "id": "ambient.prehistoric",
   "src": {
-    "effects/ambient/prehistoric.ts": "07e425e3c713acf227a608b07370cd843f74d67b4f990e6ece250af3279db924"
+    "effects/ambient/prehistoric.ts": "d88432886a02d64096dcde19d83965546f8e55289a482cb9bf89b8a057b34d95"
   },
-  "kind": "strips",
-  "kind2": null,
+  "kind": "wave",
+  "kind2": "strips",
   "objects": [
-    "giant",
-    "ferns"
+    "giant"
   ],
-  "bare": "c",
+  "bare": "y",
   "cats": {
     "y": [
-      "nature"
+      "nature",
+      "footstep"
     ],
     "c": [
-      "ambient"
+      "wind"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:50:24.587Z",
   "passes": 1,
-  "note": "only drifting spores and dust remain; ferns and giant are the effect",
-  "fixes": [
-    "bare n -> c: little-left"
-  ],
+  "note": "Ferns bow and spring back in sequence, releasing spores and dust.",
   "flags": [],
   "search": {
     "en": {

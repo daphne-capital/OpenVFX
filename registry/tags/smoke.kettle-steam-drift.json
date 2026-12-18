@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "smoke.kettle-steam-drift",
+  "src": {
+    "effects/smoke/kettle-steam-drift.ts": "42de7ec000fc4abf5507a07e9af3f6f34cce96ccef12e54b99b4f9b80ae908bc"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [
+    "kettle"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": [
+      "water",
+      "wind"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:50:28.890Z",
+  "passes": 1,
+  "note": "Steam curls along a bent plume and sheds soft puffs.",
+  "flags": [
+    "moving-matter:kettle"
+  ]
+}

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.haze-halo",
   "src": {
-    "effects/light/haze-halo.ts": "d3fd34dfafd389085a5032d0bdb55dc4ddc60d9fab5cb6fe7265623bc18fec22"
+    "effects/light/haze-halo.ts": "e5725e4337b14a64b2a4de9aa7ebd9e4d66a0853965d04095509b98d5db20628"
   },
   "kind": "glow",
   "kind2": "fog",
@@ -10,19 +10,19 @@
   "bare": "y",
   "cats": {
     "y": [
-      "light",
       "aura",
-      "smoke"
+      "light",
+      "portal"
     ],
     "c": [
-      "portal",
+      "charge",
       "cosmic"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:06.430Z",
+  "at": "2026-12-18T09:50:25.548Z",
   "passes": 1,
-  "note": "A bright halo pulses inside curling dark haze.",
+  "note": "A luminous halo pulses inside curling dark haze.",
   "flags": [],
   "search": {
     "en": {

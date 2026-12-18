@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ice.waterfall-crust",
+  "src": {
+    "effects/ice/waterfall-crust.ts": "5b5dd7012daa6040db9cacf6ebc38a4da2e96a0d8908967e80acb84fb11efa1f"
+  },
+  "kind": "creep",
+  "kind2": "liquid",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "water"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:50:24.653Z",
+  "passes": 1,
+  "note": "Advancing ice seals the narrowing cascade as chips and spray fall.",
+  "flags": []
+}

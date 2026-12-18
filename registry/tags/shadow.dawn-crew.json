@@ -2,10 +2,10 @@
   "v": 1,
   "id": "shadow.dawn-crew",
   "src": {
-    "effects/shadow/dawn-crew.ts": "24b6b7abfba890362cb6a8a4058d8ea7e469935e35340f545711c472379f7802"
+    "effects/shadow/dawn-crew.ts": "ccc08c7d7969a5622ee45af2f9bd347aea80b3c6d6c2999064f9ecbd6bbc2034"
   },
   "kind": "shadow",
-  "kind2": null,
+  "kind2": "sky",
   "objects": [
     "ground",
     "workers"
@@ -16,14 +16,12 @@
       "shadow",
       "light"
     ],
-    "c": [
-      "nature"
-    ]
+    "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:08.856Z",
+  "at": "2026-12-18T09:50:29.079Z",
   "passes": 1,
-  "note": "Split: workers are figures; their shadows shorten under rising light.",
+  "note": "Split: workers are figures; sunrise pulls their shadows inward.",
   "flags": [],
   "search": {
     "en": {

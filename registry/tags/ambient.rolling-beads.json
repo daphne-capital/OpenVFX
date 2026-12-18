@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.rolling-beads",
   "src": {
-    "effects/ambient/rolling-beads.ts": "ce9f8a55c77fd1c1f2d34827aa45aad112c7dbfd21e435c5d87ef900186e3d6f"
+    "effects/ambient/rolling-beads.ts": "d7762e6f743e77ad41b6de0597be04a9bd7efbf9b180ad7905ba72e7b7148129"
   },
   "kind": "debris",
   "kind2": null,
@@ -10,17 +10,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "ui"
+      "ui",
+      "pickup"
     ],
     "c": [
-      "pickup",
       "reward"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:08.217Z",
+  "at": "2026-12-18T09:50:23.777Z",
   "passes": 1,
-  "note": "Rolling beads cluster and settle with contact streaks and reflections.",
+  "note": "Reflective beads roll together, recoil and settle into a cluster.",
   "flags": [],
   "search": {
     "en": {

@@ -2,27 +2,27 @@
   "v": 1,
   "id": "ambient.romanian-traditions",
   "src": {
-    "effects/ambient/romanian-traditions.ts": "c06ddef6110e12042301100060cf4c42fe81b2b93f2ee2adec0401030621d34c"
+    "effects/ambient/romanian-traditions.ts": "7d14b1e7d673f553e9d8e25e9abaa28b46750b3248b1e8c3636eee6daf429f1c"
   },
-  "kind": "wash",
-  "kind2": null,
+  "kind": "sweep",
+  "kind2": "shadow",
   "objects": [
-    "wall",
-    "eaves"
+    "wall"
   ],
-  "bare": "n",
+  "bare": "y",
   "cats": {
     "y": [
-      "light"
+      "light",
+      "shadow"
     ],
     "c": [
       "ambient"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:50:24.288Z",
   "passes": 1,
-  "note": "only the sunrise bloom and dust remain without the wall",
+  "note": "A warm travelling bloom, shortening eave shadow and golden dust remain.",
   "flags": [],
   "search": {
     "en": {

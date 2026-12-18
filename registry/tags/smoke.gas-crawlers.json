@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.gas-crawlers",
   "src": {
-    "effects/smoke/gas-crawlers.ts": "f60d6cd5d216ac39f974ca11db4f7b1d3304b7fe5dd705cfdd189c984b74d0ca"
+    "effects/smoke/gas-crawlers.ts": "569118a3007838a1ac428bd1a04d8fa89ecf0f3162974e621ce103a4cbf0a9f0"
   },
   "kind": "vapour",
   "kind2": "motes",
@@ -14,13 +14,14 @@
       "energy"
     ],
     "c": [
-      "poison"
+      "poison",
+      "fire"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:52.927Z",
+  "at": "2026-12-18T09:50:28.311Z",
   "passes": 1,
-  "note": "Bright specks crawl over rolling gas folds and wisps.",
+  "note": "Light specks crawl over rolling folds of gas.",
   "flags": [],
   "search": {
     "en": {

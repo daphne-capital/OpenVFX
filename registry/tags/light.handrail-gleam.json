@@ -2,10 +2,10 @@
   "v": 1,
   "id": "light.handrail-gleam",
   "src": {
-    "effects/light/handrail-gleam.ts": "71e65a85615b74dc2844e743a828507ceca1a40b70d4abfa4b5d61a64b153162"
+    "effects/light/handrail-gleam.ts": "f32073079f8be3124f1340d320423fb4ded0fc2d9469211e30a11cc7ce9130fa"
   },
   "kind": "pathpulse",
-  "kind2": null,
+  "kind2": "glints",
   "objects": [
     "posts",
     "rail"
@@ -16,13 +16,14 @@
       "light"
     ],
     "c": [
-      "trail"
+      "trail",
+      "ui"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:53.010Z",
+  "at": "2026-12-18T09:50:25.628Z",
   "passes": 1,
-  "note": "A reflected streak and glint climb the curved path.",
+  "note": "A bright reflection and sharp glint climb a curved path.",
   "flags": [],
   "search": {
     "en": {

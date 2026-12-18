@@ -2,26 +2,26 @@
   "v": 1,
   "id": "light.rainbow-ring-shift",
   "src": {
-    "effects/light/rainbow-ring-shift.ts": "9750cf4910854450c61d353613ce4e0602e6baa78ce81d7cecbae21806c9ffce"
+    "effects/light/rainbow-ring-shift.ts": "1ea68fd182dff96fd561cd4ddd121b9d3bff2341b52e36b8c9bda7991cdffce5"
   },
   "kind": "rim",
-  "kind2": "sweep",
+  "kind2": "orbit",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
       "light",
-      "aura",
-      "ui"
+      "ui",
+      "aura"
     ],
     "c": [
       "reward"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:05.073Z",
+  "at": "2026-12-18T09:50:27.630Z",
   "passes": 1,
-  "note": "A continuous spectrum glides around a luminous circular edge.",
+  "note": "Spectrum and bright filament rotate within a soft circular aura.",
   "flags": [],
   "search": {
     "en": {

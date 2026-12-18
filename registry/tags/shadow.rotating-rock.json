@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.rotating-rock",
   "src": {
-    "effects/shadow/rotating-rock.ts": "b9fffcc2556928a5200965e0ffbdb4bbdbd30be6cec41dd16a3e4a992a2a59b2"
+    "effects/shadow/rotating-rock.ts": "739630370d4d7e8c8d04fc982f9c1438393d824faa3fd304e0ee36ae533e79b0"
   },
   "kind": "shadow",
   "kind2": null,
@@ -12,16 +12,15 @@
   "bare": "y",
   "cats": {
     "y": [
-      "shadow"
-    ],
-    "c": [
+      "shadow",
       "earth"
-    ]
+    ],
+    "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:00:53.177Z",
+  "at": "2026-12-18T09:50:28.274Z",
   "passes": 1,
-  "note": "Split: only pass 2 draws stone; rotating shadow and penumbra remain.",
+  "note": "Split: only pass two draws stone; rotating shade and penumbra remain.",
   "flags": [],
   "search": {
     "en": {

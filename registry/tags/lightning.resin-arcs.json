@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "lightning.resin-arcs",
+  "src": {
+    "effects/lightning/resin-arcs.ts": "e72c18d244890d2c1ec6c6ee17b045792358f4590342444c30c6eea02062b48c"
+  },
+  "kind": "branch",
+  "kind2": "spray",
+  "objects": [
+    "resin"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "lightning",
+      "energy"
+    ],
+    "c": [
+      "charge"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T09:50:27.858Z",
+  "passes": 1,
+  "note": "Branching electric arcs travel with a corona and flying sparks.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

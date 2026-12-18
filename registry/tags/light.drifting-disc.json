@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.drifting-disc",
   "src": {
-    "effects/light/drifting-disc.ts": "8069059387ca903eb82113cd934b0ddba15c1a526fb6b078879baf0d2b0cb55a"
+    "effects/light/drifting-disc.ts": "fea50490286edc739b938867865000220f6f671c27a81d8127fb7cbea3dad718"
   },
   "kind": "glow",
   "kind2": null,
@@ -13,13 +13,14 @@
       "light"
     ],
     "c": [
-      "aura"
+      "aura",
+      "cosmic"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T05:31:59.250Z",
+  "at": "2026-12-18T09:50:26.177Z",
   "passes": 1,
-  "note": "One softly rimmed disc drifts and fades with its halo.",
+  "note": "A soft disc drifts past with a thin luminous rim.",
   "flags": [],
   "search": {
     "en": {

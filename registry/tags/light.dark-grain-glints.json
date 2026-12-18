@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.dark-grain-glints",
   "src": {
-    "effects/light/dark-grain-glints.ts": "220b627b69e78cbf236aeb7a7a287d2b344ac12279b97f5016b7443acb8aae95"
+    "effects/light/dark-grain-glints.ts": "71ad1c6033deeefed3b48dfa93e09ac1a99e25531b6ba45124369e4f61c6ea8c"
   },
   "kind": "glints",
   "kind2": null,
@@ -20,9 +20,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:04.419Z",
+  "at": "2026-12-18T09:50:26.221Z",
   "passes": 1,
-  "note": "Split: pass zero draws gravel; reflections and star glints remain.",
+  "note": "Split: pass zero draws gravel; reflected sparkles and sun stars remain.",
   "flags": [],
   "search": {
     "en": {

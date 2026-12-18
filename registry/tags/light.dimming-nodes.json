@@ -2,12 +2,11 @@
   "v": 1,
   "id": "light.dimming-nodes",
   "src": {
-    "effects/light/dimming-nodes.ts": "83fce1189509ee36d37cea43928ab2c8e521f9ffab3c0f33b43dfaa6c198fcae"
+    "effects/light/dimming-nodes.ts": "573eae6fffa714ab46edfb566cb78f3db675da7a4440d224902e32e3913f8363"
   },
   "kind": "lamprow",
   "kind2": null,
   "objects": [
-    "links",
     "sockets"
   ],
   "bare": "y",
@@ -17,13 +16,14 @@
       "tech"
     ],
     "c": [
-      "ui"
+      "ui",
+      "charge"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T02:17:08.744Z",
+  "at": "2026-12-18T09:50:26.130Z",
   "passes": 1,
-  "note": "Luminous discs and their bright cores fade sequentially.",
+  "note": "Linked points of light dim one by one across the route.",
   "flags": [],
   "search": {
     "en": {
