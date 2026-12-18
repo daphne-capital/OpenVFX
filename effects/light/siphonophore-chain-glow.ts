@@ -379,6 +379,20 @@ export default defineEffect({
     },
   },
   variants: {
+    submergedLantern: {
+      about: 'A single sea-green lantern light sways and dims as flecks of plankton drift below it.',
+      colors: ['#289b95', '#215e89', '#ffe392'],
+      speed: 0.35,
+      glow: 1.45,
+      params: { stemLength: 1.1, runSpeed: 1.1, glowWidth: 1.8, trailLength: 0.75, sway: 0.8, plankton: 22, sparks: 0 },
+      parts: {
+        stemChain: { stretch: [0.45, 1], colors: ['#12536a', '#123556', '#399997'] },
+        stemTrail: { off: true },
+        fuseHead: { off: true },
+        floatCrown: { size: 2.45 },
+        plankton: { size: 1.35, colors: ['#72e6d5', '#35a4c6'] },
+      },
+    },
     hangingStrands: {
       about: 'Two strands of pale gold light bend and weave downward as they sway.',
       colors: ['#ffcb67', '#ff8a45', '#fff6bd'],

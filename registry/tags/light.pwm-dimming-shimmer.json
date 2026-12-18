@@ -190,13 +190,18 @@
         "e": [
           "dimming warm glow into dark",
           "warm glow fading to dark",
-          "dimming warm amber glow"
+          "dimming warm amber glow",
+          "warm rhythmic room light",
+          "pulsing amber room glow",
+          "slow breathing ambient light"
         ],
         "c": [
           "soft warm glow dimming",
           "fading amber lantern glow",
           "slowly dimming golden light",
-          "lamp free warm dimming glow"
+          "lamp free warm dimming glow",
+          "cozy interior lighting",
+          "soft dimmer pulse"
         ]
       },
       "emberSheddingLamp": {

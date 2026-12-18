@@ -1,15 +1,15 @@
 {
   "id": "light.stage-circles",
-  "author": "astra-build-1089",
+  "author": "astra-build-2925",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/stage-circles.ts": "32a432343b60e345a4010bf4836f7de3041331346e0ef514685c05bdc5fc9527",
+    "effects/light/stage-circles.ts": "680a8bbbbf150ead36aa385d6847b83d2472093219335dbf3eb708c94471ea4b",
     "shapes/stage-circles.ts": "000ad846a74ef46e64d1f01792571a5044864de330cdbd565c098cbe7612add0"
   },
   "sheet": "cb0627139a7dd824efbc72d61ac14c3db5982c5b40a540e531749c9c0ae649bf",
-  "at": "2026-12-17T05:48:08.756Z",
+  "at": "2026-12-18T01:08:55.738Z",
   "history": []
 }

@@ -172,6 +172,8 @@ export default defineEffect({
   id: 'light.speaker-bass-pool-ripples',
   title: 'Speaker Bass Pool Ripples',
   category: 'light',
+  kind: 'lamprow',
+  objects: ['poolWater', 'copingLedge', 'subCabinets'],
   source: 'speaker-bass-pool-ripples/sub-cabinet-row-wake-glow',
   use: 'A row of squat subwoofer cabinets along a pool coping lights up sequentially on the beat, sending bass ripples and spray across the dusk water.',
   find: {
@@ -244,6 +246,14 @@ export default defineEffect({
       about: 'A compact, calm three-cabinet lounge setup with gentle ripples and minimal water spray.',
       params: { rowWidth: 1.6, cabinetCount: 3, glowStrength: 0.55, rippleReach: 0.65, sprayRate: 4, mistRate: 4 },
       volume: 0.5,
+    },
+    streetlightPools: {
+      about: 'Four amber pools of streetlight shimmer in a row on wet pavement.',
+      colors: ['#ffc35c', '#101218', '#f7c47d'],
+      params: { cabinetCount: 4, rowSpacing: 1.12, glowStrength: 1.8, beatChase: 0, sprayRate: 0, mistRate: 0 },
+      parts: { subCabinets: { off: true }, copingLedge: { off: true }, bassRipples: { off: true } },
+      speed: 0.4,
+      volume: 0,
     },
     acidPool: {
       about: 'Electric lime-and-violet nocturnal rave deck running the beat chase backward across a broad pool.',

@@ -1,0 +1,15 @@
+{
+  "id": "vehicle.cockpit-heat-shimmer",
+  "author": "astra-build-2909",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/vehicle/cockpit-heat-shimmer.ts": "74655ad38f104e128f4cbb3dd5c04e540b9f2e86da7c7e51032c9f31167d2040",
+    "shapes/cockpit-heat-shimmer.ts": "e44219ad4e6686230fa00b0a9cac01616716ae65cd237b7627b3c17d3b6965da"
+  },
+  "sheet": "1f03fb61b14b7ecccd426f560a4ec4cf6c90c31482cbaac196c495c24c6ab767",
+  "at": "2026-12-18T01:10:28.757Z",
+  "history": []
+}

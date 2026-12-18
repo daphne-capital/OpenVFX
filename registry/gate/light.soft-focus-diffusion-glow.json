@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/soft-focus-diffusion-glow.ts": "9ff07d4f6e311303b3963f45b2341f7a260fa26faf5a9813a283f8af97c6aa57",
+    "effects/light/soft-focus-diffusion-glow.ts": "9fefbb67c031643cfaf8e32810ea169705084a3557ac97d021b07c1c55949da3",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/light-soft-focus-diffusion-glow.ts": "2851fb6a02f813b75e5013003833140c278582b5f17aef413d9630f1662ef519",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 28,
@@ -46,6 +46,7 @@
       "linenBulge",
       "warmCrystal",
       "brassLensGreen",
+      "roseGoldThroat",
       "ceilingHalo"
     ],
     "variantReach": {
@@ -59,6 +60,7 @@
       "linenBulge": 1.926,
       "warmCrystal": 1.845,
       "brassLensGreen": 1.842,
+      "roseGoldThroat": 1.071,
       "ceilingHalo": 2.321
     },
     "closest": {

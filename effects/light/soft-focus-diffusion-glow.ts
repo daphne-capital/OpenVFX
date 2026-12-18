@@ -418,6 +418,14 @@ export default defineEffect({
         bleedRing: { size: 1.02, colors: ['#b87c1e', '#6e450c', '#f5c84e'] },
       },
     },
+    roseGoldThroat: {
+      about: 'A small rose-gold glow at the throat swells gently with each breath.',
+      colors: ['#ffa66b', '#fa527f', '#ffd79e'],
+      speed: 0.55,
+      glow: 0.86,
+      params: { bleedRadius: 0.9, bloomWarmth: 1.32, weaveAmount: 0.15, breathDepth: 1.24, motes: 0, glints: 0 },
+      parts: { rays: { off: true }, bleedRing: { off: true } },
+    },
     ceilingHalo: {
       about: 'A steady soft warm-white ceiling light halo diffusing smoothly through a frosted shade.',
       colors: ['#fff2cc', '#e8c882', '#fffbe8'],

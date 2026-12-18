@@ -1,6 +1,6 @@
 {
   "id": "light.pwm-dimming-shimmer",
-  "author": "astra-build-2877",
+  "author": "astra-build-2922",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
@@ -12,6 +12,6 @@
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "bd8ca5793efc27b08d278785360a01b8aedbcede5bcef070bdbc9cc34ee0d87b",
-  "at": "2026-12-18T00:53:29.106Z",
+  "at": "2026-12-18T01:06:38.533Z",
   "history": []
 }

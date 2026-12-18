@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.siphonophore-chain-glow",
   "src": {
-    "effects/light/siphonophore-chain-glow.ts": "87a72feeff3aa928d04bfb7ed032ce4211df651462d43b5ac626682bfec1d234"
+    "effects/light/siphonophore-chain-glow.ts": "acf3ee1e9635a0f9eb1dae4bff32ac1c93da28f8734a62ce48ab6dc21fd149c9"
   },
   "kind": "pathpulse",
   "kind2": "lamprow",
@@ -149,6 +149,17 @@
         ],
         "c": [
           "amber lights turning on"
+        ]
+      },
+      "submergedLantern": {
+        "e": [
+          "dimming underwater lantern light",
+          "fading submerged lantern",
+          "sea green lantern glow"
+        ],
+        "c": [
+          "underwater light fading out",
+          "deep sea lantern"
         ]
       }
     },

@@ -1,15 +1,15 @@
 {
   "id": "light.staff-spin-motion-trails",
-  "author": "build3-143",
+  "author": "astra-build-2924",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/staff-spin-motion-trails.ts": "2bcdacec07f9e3b498fedbbc6f831120810c001f03781793c2d849d463ee7ec5",
+    "effects/light/staff-spin-motion-trails.ts": "08198b01deda5f758e173f9aebde9ccdf7ebe30071222cd6d46139fe0946baf0",
     "shapes/light-staff-spin-motion-trails.ts": "0c828fa52e948e7b7bfeac836b947e8583f9c8f0137ec182a20411f19b96b03c"
   },
   "sheet": "4b794de38340fad3f41458cf211fd3f552b1790e6e54573539e4f771f4708968",
-  "at": "2026-12-17T01:55:47.457Z",
+  "at": "2026-12-18T01:09:31.039Z",
   "history": []
 }

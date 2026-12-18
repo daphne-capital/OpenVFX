@@ -1,0 +1,15 @@
+{
+  "id": "light.cliff-ascent",
+  "author": "astra-build-2883",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/cliff-ascent.ts": "dcc9ea8c32605b643b75d3f55ab3d82c19620e0162712c1d06e0000d7255138d",
+    "shapes/cliff-ascent.ts": "5a270a280e3ba68d71eca6de55382d5d1f887da884ab2ae220437de12d733099"
+  },
+  "sheet": "0de8d7c82af69ef784bcdabfa782551fdb42e70c7d3886645dd5400ba2bf3425",
+  "at": "2026-12-18T01:04:59.849Z",
+  "history": []
+}

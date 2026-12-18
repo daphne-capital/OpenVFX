@@ -254,6 +254,21 @@ export default defineEffect({
       params: { density: 2.75, thickness: 1.45, bloom: 0.9, sparks: 44, nodes: 1.3 },
       parts: { petals: { off: true } },
     },
+    seamDust: {
+      about: 'Fine grains of pale gold dust glow faintly in hairline seams and drift slowly upward.',
+      colors: ['#cead79', '#977353', '#efcf96', '#ffebc5'],
+      blend: 'normal',
+      speed: 0.52,
+      intensity: 0.68,
+      glow: 0.52,
+      volume: 0.12,
+      params: { density: 2.25, thickness: 0.8, bloom: 0.35, speed: 0.8, nodes: 0.24, sparks: 48, petals: 0 },
+      parts: {
+        bloom: { colors: ['#584026', '#352d28', '#735632'] },
+        seams: { colors: ['#463923', '#433326', '#665237', '#756039'] },
+        sparks: { size: 0.72 },
+      },
+    },
     abyssal: {
       about: 'Deep indigo and ultraviolet light seeping slowly from bold seams using normal blend for bright scenes.',
       colors: ['#5a2dff', '#1f0b5e', '#d957ff'],

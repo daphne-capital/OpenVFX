@@ -423,6 +423,28 @@ export default defineEffect({
         hallDust: { offset: [0, 0.28] },
       },
     },
+    woodGrainPulse: {
+      about: 'A band of golden light pulses along dark oak grain and brightens over the paler streaks.',
+      colors: ['#ed9d43', '#59260e', '#ffc66b', '#ffe89c'],
+      speed: 0.78,
+      glow: 0.68,
+      params: {
+        staffLength: 1.02,
+        staffThick: 1.65,
+        grainContrast: 2,
+        sheenWidth: 1.55,
+        glintSpeed: 1.45,
+        wearFlare: 0.6,
+        dustRate: 0,
+      },
+      parts: {
+        hallLamp: { off: true },
+        spinTrails: { off: true },
+        hallDust: { off: true },
+        varnishGlint: { off: true },
+        oakStaff: { offset: [0, 0.32], size: 1.7 },
+      },
+    },
     softStaffTrail: {
       about: 'Calm weathered wooden staff wrapped in a slow, soft pulsing luminous trail and gentle motes.',
       colors: ['#ffe8a3', '#6b5539', '#a8f0c6', '#fffdf2'],

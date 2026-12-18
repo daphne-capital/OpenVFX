@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.pets",
   "src": {
-    "effects/light/pets.ts": "8450c492c4ccb6578e02c7e18bd1f58b9c6e4b525280e31d73389a0e6f6b171a"
+    "effects/light/pets.ts": "093fab4789931ad903d9699f9efcc8a0dc0aeffaf797ac12bbd3d779416d3701"
   },
   "kind": "spray",
   "kind2": null,
@@ -165,6 +165,17 @@
         "c": [
           "dog shampoo lather",
           "rinsing soapy fur"
+        ]
+      },
+      "birdSleet": {
+        "e": [
+          "bird shaking sleet in light",
+          "bird shaking off sleet",
+          "ice shaken from feathers"
+        ],
+        "c": [
+          "backlit sleet spray",
+          "icy feather shiver"
         ]
       }
     },

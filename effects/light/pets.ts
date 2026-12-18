@@ -202,6 +202,19 @@ export default defineEffect({
         mist: { size: 5.2, colors: ['#dbf6ff', '#79bce6'] }, windowLight: { size: 2.25 },
       },
     },
+    birdSleet: {
+      about: 'A bird shakes sleet from its feathers in quick side bursts that glitter in warm light.',
+      colors: ['#77c5ff', '#c9ecff', '#70a7e3', '#e8faff'],
+      scale: 0.95, speed: 1.12,
+      params: {
+        shakes: 4, beat: 0.085, spray: 19, reach: 1.04, arc: 2.4, fall: 1.5,
+        dropSize: 0.86, mist: 0, splashes: 0, light: 1.6, size: 0.5,
+      },
+      parts: {
+        wave: { off: true }, glints: { size: 2, colors: ['#fffce5', '#e6faff'] },
+        windowLight: { size: 3.4, colors: ['#fff0be', '#ffda94'] },
+      },
+    },
     tinyBird: {
       about: 'A tiny bird ruffling wet feathers, scattering a small quick burst of fine sunlit water drops.',
       colors: ['#2ea8e8', '#68d4ff', '#ffd966', '#ffffff'],

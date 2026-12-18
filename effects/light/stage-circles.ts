@@ -76,6 +76,12 @@ export default defineEffect({
       about: 'Four narrow gold and pink circles follow one another across a wide concert stage.',
       colors: ['#ffba37', '#f43174', '#ff9824'], params: { count: 4, lamps: 8, width: 0.05, perspective: 0.43 },
     },
+    watchEcho: {
+      about: 'A fine brass ring expands from a watch face followed by a ghostly green echo.',
+      objects: false, colors: ['#98501b', '#ffc457', '#14cb96', '#fff5cb'],
+      params: { count: 2, perspective: 0.94, width: 0.05, spacing: 0.25, radius: 2.7 },
+      glow: 0.55,
+    },
     overhead: {
       about: 'Two broad circles of light seen from above on an existing floor.',
       objects: false, params: { perspective: 0.94, count: 2, width: 0.14, spacing: 0.26 },
