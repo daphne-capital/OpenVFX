@@ -1,4 +1,4 @@
-import { defineEffect, keys, Rng, TAU } from '../../core/index.ts';
+import { defineEffect, keys, materialShape, Rng, TAU } from '../../core/index.ts';
 import type { Fx, Pen, SimIo, Vec2 } from '../../core/index.ts';
 import { electricArc } from '../../shapes/arc.ts';
 import { disc, glow, ring } from '../../shapes/basic.ts';
@@ -73,9 +73,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
     pos: midPt,
     rot: spanAng,
     size: [halfW, halfH],
-    color: 'core',
-    color2: 'primary',
-    color3: 'secondary',
+    ...materialShape('lightning'),
     glow: soft ? 0.95 : 0.15,
     p: {
       hw: halfW,
@@ -88,7 +86,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
       offset: 0,
       main: 1,
       branch: 0,
-      halo,
+      halo: halo * 0.72,
       glow: 1,
       keep: 1,
     },
@@ -133,9 +131,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
       pos: midPt,
       rot: spanAng,
       size: [halfW, halfH],
-      color: 'core',
-      color2: 'primary',
-      color3: 'secondary',
+      ...materialShape('lightning'),
       glow: soft ? 0.9 : 0.15,
       p: {
         hw: halfW,
