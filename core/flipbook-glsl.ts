@@ -2,7 +2,7 @@
 export const SHEET_FS = `
 uniform vec4 uSheet[13];
 uniform sampler2D uSixWay;
-flat in vec3 vSheetU; flat in vec3 vSheetV;
+flat in vec4 vSheetU; flat in vec3 vSheetV;
 in vec3 vSheetPos;
 flat in vec3 vSheetCenter;
 vec4 sheetSample(vec2 uv, float cell) {
@@ -43,8 +43,8 @@ vec4 sheetPixel(vec2 uv, float cursor) {
     // A low-res voxel can miss the fine turbulent silhouette. Treat it as thin mist.
     vec3 hi = plus.a > 0.0 ? plus.rgb / plus.a : vec3(1.0);
     vec3 lo = minus.a > 0.0 ? minus.rgb / minus.a : vec3(1.0);
-    vec3 x = normalize(vSheetU), y = normalize(vSheetV);
-    vec3 z = normalize(cross(x, y)) * (gl_FrontFacing ? 1.0 : -1.0);
+    vec3 x = normalize(vSheetU.xyz), y = normalize(vSheetV);
+    vec3 z = normalize(cross(x, y)) * vSheetU.w;
     for (int i = 5; i < 13; i += 2) {
       vec4 lamp = uSheet[i];
       if (lamp.w <= 0.0) break;

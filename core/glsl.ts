@@ -238,7 +238,7 @@ export function marksVertex(target: Target, depth = false, field = false): strin
 ${field ? FIELD_INPUT : 'in vec4 a0; in vec4 a1; in vec4 a2; in vec4 a3; in vec4 a4;'}
 uniform vec4 uStyle; // x: art pixel size in device pixels (0 off), w: viewport height in device pixels
 out vec3 vSheetPos; flat out vec3 vSheetCenter;
-flat out vec3 vSheetU; flat out vec3 vSheetV;
+flat out vec4 vSheetU; flat out vec3 vSheetV;
 out vec2 vUV; flat out vec4 vColor; flat out vec4 vA; flat out vec4 vB; out vec3 vfxClipH;
 void main() {${CORNER}${field ? `
   vec4 a0, a1, a2, a3, a4;
@@ -264,7 +264,12 @@ void main() {${CORNER}${field ? `
   }
   vec3 world = a0.xyz + U * corner.x + V * corner.y;
   vSheetPos = world; vSheetCenter = a0.xyz;
-  vSheetU = U; vSheetV = V;
+  vSheetU = vec4(U, 1.0); vSheetV = V;
+  if (a0.w == 12.0) {
+    // Orient the local normal towards the camera, even for a y-down projection.
+    vec4 dn = VFX_VIEWPROJ * vec4(cross(U, V), 0.0);
+    vSheetU.w = dn.z * c.w > dn.w * c.z ? -1.0 : 1.0;
+  }
   gl_Position = VFX_VIEWPROJ * vec4(world, 1.0);
   vfxClipH = vec3(world.xy, 1.0);
   VFX_PULL(world, min(length(U), length(V)))
