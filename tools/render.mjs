@@ -412,7 +412,7 @@ if (import.meta.filename === process.argv[1]) {
       '  --reduced                    the reduced-motion version',
       '  --scene                      over a test picture handed over as the scene image, so warps run',
       '  --hdr n                      through the canvas host\'s light path at strength n, 0 to 2 (1 is the look it was tuned',
-    '                               for): light gathered in a half-float buffer, bloomed and rolled off. Default 0: off',
+    '                               for): light gathered in a half-float buffer, bloomed and rolled off. Default: theme.hdr or 0',
     '  --overlay                    a multiply or screen blend as on a see-through canvas over the page (the overlay',
       '                               host), where it is approximate; default: exact, as an engine draws it',
       '  --param name=value           one declared parameter (a number in its range, min or max); repeatable',

@@ -2,6 +2,31 @@
 
 For a colour sprite sheet give a `Picture` a `grid: { columns: 8, rows: 8 }`. Cells run left to right, top row first, inside `region` if given. `frames` excludes unused cells at the end. `fps: 'life'` (default) goes from first to last over each particle's life; a positive number uses elapsed particle seconds. `loop: true` blends the last cell into the first, otherwise the last holds. `randomStart: true` adds a fixed random cell offset before wrapping or holding. Simulations can supply `age`, `life` and `rand` to `pen.mark`; otherwise playback follows the simulation clock, effect duration and zero offset. Clip masks stay static.
 
+## Cinematic particles
+
+Install `--theme cinematic` by name. The theme works without assets and does not join the `THEMES` list. Its `sheets` field maps `puff` to the puff bake and `flare` to the looping flame bake. To opt in to both, from a checkout with a current registry:
+
+```sh
+node tools/simbake.mjs puff
+node tools/simbake.mjs flame
+node tools/vfx.mjs add explosion.blast --theme cinematic --sheet .work/simbake/puff.json --sheet .work/simbake/flame.json --to ../game
+node tools/render.mjs explosion.blast --theme cinematic --hdr 1 --sheets .work/simbake
+```
+
+Serve the installed `vfx/sheets/` folder unchanged. Load once, not per frame:
+
+```ts
+import { cinematic } from './vfx/themes/cinematic.ts';
+import { mountCanvas, loadThemeSheets } from './vfx/hosts/canvas.ts';
+import { EFFECTS } from './vfx/effects/index.ts';
+
+const shapes = await loadThemeSheets(cinematic, './vfx/sheets', console.warn);
+const host = mountCanvas(canvas, { theme: cinematic, effects: EFFECTS, lights: true });
+host.vfx.play('explosion.blast', { shapes, colors: ['#67efbd', '#173484', '#b0c7fd'] });
+```
+
+For every play, put `styles: { '*': { shapes } }` on the host instead. That style also applies to plays in other themes; a play can replace a picture with a mark, e.g. `shapes: { puff: 'smoke' }`. Missing or invalid assets leave their marks intact. Omit the loader entirely for no requests. The preview command is stricter: `--sheets` requires all named files and enables point lights; omit it to compare the plain marks. `hdr: 0` overrides cinematic’s canvas default of 1.
+
 ## Bake and install
 
 From a checkout, bake one of `fireball`, `plume`, `puff`, `flame`, `wisp`. The default `.work/simbake/` is ignored by Git. No sheets ship by default.

@@ -597,7 +597,7 @@ with `preserveDrawingBuffer` or the effects are drawn in the same task as the ga
 ### Hotter light
 
 Pass `hdr` to `mountCanvas` to draw light through the light path: `mountCanvas(canvas, { theme, effects, hdr: 1 })`.
-It is off by default, and off, every frame is drawn exactly as without it.
+When omitted, the canvas uses its starting theme’s `hdr` (1 for [cinematic](FLIPBOOKS.md#cinematic-particles), otherwise 0). Pass `hdr: 0` to turn it off. Per-play themes do not change the light path for other plays.
 
 - **What it does.** Light is gathered in a linear half-float buffer instead of being added up in 8-bit colour. A
   bolt, a flash or a spark gets a white-hot middle, coloured flanks and a halo. The look is strongest on effects
