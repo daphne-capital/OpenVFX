@@ -377,7 +377,7 @@ describe('in a copy of the tree', () => {
   before(async () => {
     rmSync(root, { recursive: true, force: true });
     const keep = (path) => !/\.test\.(?:ts|mjs)$/.test(path);
-    for (const part of ['core', 'shapes', 'blocks', 'themes', 'elements', 'events', 'hosts', 'render', 'effects', 'package.json', 'docs/OFFLINE.md', 'tools/lib/prebuilt.mjs', 'tools/lib/effects.mjs', 'tools/lib/role-record.mjs', 'tools/vfx.mjs', 'registry/roles']) {
+    for (const part of ['core', 'shapes', 'blocks', 'paths', 'themes', 'elements', 'events', 'hosts', 'render', 'effects', 'package.json', 'docs/OFFLINE.md', 'tools/lib/prebuilt.mjs', 'tools/lib/effects.mjs', 'tools/lib/role-record.mjs', 'tools/vfx.mjs', 'registry/roles']) {
       cpSync(join(ROOT, part), join(root, part), { recursive: true, filter: keep });
     }
     copy = await import(pathToFileURL(join(root, 'tools', 'lib', 'prebuilt.mjs')).href);
@@ -1540,7 +1540,8 @@ describe('a registry published with --js: node tools/registry.mjs --out <dir> --
     // Folder names of letters, digits, _ and - only (no dots: v0, not 0.1.0), so a manifest that pins each file by
     // its sha256 needs one more file ending, js, and nothing else to carry a release with its JavaScript.
     // The shipped simulation sheets are the only pictures: files/sheets/<name>.png, each beside its .json.
-    const odd = tree(out).filter((path) => !/^(?:[\w-]+\/)*[\w.-]+\.(?:json|mjs|ts|txt|js)$/.test(path) && !/^files\/sheets\/[\w-]+\.png$/.test(path));
+    // Raw position textures are allowed only for the four shipped field paths.
+    const odd = tree(out).filter((path) => !/^files\/paths\/(debris|sparks|vortex|fountain)\.bin$/.test(path) && !/^(?:[\w-]+\/)*[\w.-]+\.(?:json|mjs|ts|txt|js)$/.test(path) && !/^files\/sheets\/[\w-]+\.png$/.test(path));
     assert.deepEqual(odd, []);
   });
 

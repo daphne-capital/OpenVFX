@@ -234,8 +234,9 @@ node tools/registry.mjs --out <dir> --js   # the same, plus <dir>/js/ and <dir>/
   `llms.txt` gains the "No build step" section, and every address in that section is a file of the folder. So a
   release never offers files it does not hold.
 - Every path in the folder has plain folder names (letters, digits, `_` and `-`) and ends in `.json`, `.mjs`,
-  `.ts`, `.txt` or `.js`; the only pictures are the shipped simulation sheets, `files/sheets/<name>.png`. A site
-  that pins each file of a release by checksum has to accept the `.js` and `.png` endings.
+  `.ts`, `.txt` or `.js`; the only pictures are the shipped simulation sheets, `files/sheets/<name>.png`. The only raw
+  textures are `files/paths/{debris,sparks,vortex,fountain}.bin`. A site that pins each file by checksum must
+  allow those exact binary paths as well as the `.js` and sheet `.png` files.
 - The server must send a JavaScript content type for `.js`, and `access-control-allow-origin: *` for the folder, or
   no page on another site can import the modules. Because each release rewrites `dist/v0/`, it must not be cached
   as immutable.

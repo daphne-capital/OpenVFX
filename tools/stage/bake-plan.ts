@@ -38,6 +38,7 @@ export interface LayerRecord {
   period?: number;
   /** Sprites: births are spread over this many seconds of each period. */
   emit?: number;
+  path?: import('../../core/field-paths.ts').FieldPathName;
   lifeMax?: number;
   byRate?: boolean;
   /** Posts: the shape name and whether it is a flash or a scene warp. Lights: the colour role and reach. */
@@ -121,7 +122,9 @@ function wrapFx(fx: Fx, def: EffectDef, clock: SheetClock, record: LayerRecord[]
     // The wrapped Fx is the core's own Builder for this play, so it answers for the style being baked.
     recoloured: (part) => fx.recoloured(part),
     field(spec) {
-      record.push(onPartClock(spritesRecord(def, spec), modsOf(spec.name)));
+      const r = spritesRecord(def, spec);
+      if (spec.path) r.path = spec.path;
+      record.push(onPartClock(r, modsOf(spec.name)));
       fx.field({ ...spec, prewarm: false });
     },
     sprites(spec) {

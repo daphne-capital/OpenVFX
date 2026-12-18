@@ -35,6 +35,7 @@ import { resolveParams, resolveStyle, sharedChain, varyOf } from '../core/resolv
 import {
   UPDATE_STEP, artOf, comboPlay, isSheetPicture, partClocks, pictureFiles, playOptions, stageCombo, variantNamesOf, variantsOf, withPictures,
 } from './stage/bake-style.ts';
+import { previewPaths } from './lib/preview-paths.mjs';
 import { openPage } from './lib/browser.mjs';
 import { bundle } from './lib/bundle.mjs';
 import { ROOT, effectFiles, fileOfEffect } from './lib/effects.mjs';
@@ -843,6 +844,9 @@ export async function bakeOne(page, given, o) {
     return { plan, sheet, files: [`${plan.name}.json`], ms: performance.now() - started };
   }
 
+  const records = plan.members ? plan.members.flatMap(m => m.record) : plan.record;
+  const paths = records.filter(r => r.kind !== 'motion').flatMap((r, i) => r.path && (o.layer === undefined || o.layer === i) ? [r.path] : []);
+  if (paths.length) await previewPaths(page, paths);
   // Draw every planned moment into a cell-sized canvas with the origin on the pivot.
   const job = {
     // The play as a game gives it: the style, and the command line's own intensity and params (bake-style.ts).

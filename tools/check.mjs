@@ -21,6 +21,7 @@ import { describeEffect } from '../core/index.ts';
 import { resolveStyle } from '../core/resolve.ts';
 import { THEMES } from '../themes/index.ts';
 import { measure, sampleTimes, seek, stage } from './lib/behave.mjs';
+import { previewPaths } from './lib/preview-paths.mjs';
 import { openPage } from './lib/browser.mjs';
 import { bundle } from './lib/bundle.mjs';
 import { ROOT, effectFiles, fileOfEffect } from './lib/effects.mjs';
@@ -289,6 +290,7 @@ async function measureAll(defs, { software }) {
   const { page, problems, close } = await openPage({ script, software });
   const out = {};
   try {
+    await previewPaths(page);
     const gpu = await page.evaluate(() => window.__stage.gpu());
     for (const def of defs) {
       const cell = cellOf(def);
@@ -368,6 +370,7 @@ async function measureMore(defs, { software }) {
   const lane = async () => {
     const { page, problems, close } = await openPage({ script, software });
     try {
+      await previewPaths(page);
       for (let def = queue.shift(); def; def = queue.shift()) {
         const cell = cellOf(def);
         const dark = darkOf(def);
