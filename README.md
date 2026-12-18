@@ -157,7 +157,7 @@ tools/render.mjs <id> --mix neon~toon@0.5`, `--theme-seed 7` and `--element-seed
 | Part | What it is |
 | --- | --- |
 | Sight | Layers of particles, ribbons, shader shapes and text, drawn in the game's theme. |
-| Timed sound | Named sounds (18 names) at set moments, passed to the game through `on.sound`. `hosts/sound.ts` can play them with no audio files. |
+| Timed sound | 33 named sounds at set moments, passed to the game through `on.sound`. `hosts/sound.ts` can play them with no audio files. |
 | Camera feel | Shake, hit-stop and zoom punch, passed through `on.feel` for the game to apply. `vfx.mjs info` prints them in numbers. |
 | Light (optional) | A short-lived light, shown only by hosts that have lighting. |
 | Reduced motion | With `reducedMotion: true`: no shake or zoom, hit-stop capped at 60 ms, no flashes or scene warps, half the particles. Some effects add their own calmer version. |

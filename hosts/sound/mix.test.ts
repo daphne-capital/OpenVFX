@@ -36,6 +36,19 @@ describe('layered sound expression', () => {
     assert.equal(a.pitch, c.pitch);
   });
 
+  test('effect sound names resolve to recipes and ambient sounds hold like rain', () => {
+    const ambient = ['hum', 'wind', 'fire', 'water'] as const;
+    const cues = ['chime', 'splash', 'click', 'pickup', 'shimmer', 'tick', 'bubble', 'step', 'hiss', 'boom', 'drip'] as const;
+    for (const name of [...ambient, ...cues]) {
+      assert.ok(SOUND_NAMES.includes(name), name);
+      assert.equal(typeof RECIPES[name].build, 'function', name);
+    }
+    for (const name of ambient) {
+      const { hold, len } = RECIPES[name];
+      assert.ok(hold !== undefined && hold > 0 && hold < len, name);
+    }
+  });
+
   test('only the heavy impact family ducks loops; every name still has a loop form', () => {
     assert.deepEqual(SOUND_NAMES.filter(isHeavy), ['heavy', 'explosion', 'thunder']);
     for (const name of SOUND_NAMES) {

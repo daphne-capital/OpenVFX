@@ -861,14 +861,15 @@ Add `--host probe` and the game's own tests can say what each game event draws, 
 
 ## Sound
 
-Effects do not play audio themselves. They fire one of 18 named sounds at set moments through `on.sound`: `hit`,
+Effects do not play audio themselves. They fire one of 33 named sounds at set moments through `on.sound`: `hit`,
 `heavy`, `explosion`, `zap`, `thunder`, `whoosh`, `slash`, `shoot`, `coin`, `sparkle`, `heal`, `shield`, `portal`,
-`rain`, `rise`, `pop`, `charge`, `sweep`. Each event carries the name, pitch, volume, the theme's brightness, whether
+`rain`, `rise`, `pop`, `charge`, `sweep`, `chime`, `pickup`, `shimmer`, `click`, `tick`, `step`, `boom`, `splash`,
+`bubble`, `drip`, `water`, `hum`, `wind`, `hiss`, `fire`. Each event carries the name, pitch, volume, the theme's brightness, whether
 it loops, the playing effect's id and its position. When the game has swapped the sound for its own audio with the
 `sounds` option, the event also carries `asset` (`{ url }` or `{ buffer }`), to play in place of the built-in sound
 `name`. `on.soundStop(id)` ends the looping sounds that effect started.
 
-- **Built-in synthesiser**: `hosts/sound.ts` makes all 18 sounds with the Web Audio API, with no audio files.
+- **Built-in synthesiser**: `hosts/sound.ts` makes all 33 sounds with the Web Audio API, with no audio files.
   `const synth = createSynth()`, pass `on: synth.callbacks` to the player, and call `synth.resume()` from a click or
   key press, because browsers start audio only after a user gesture.
 - **The game's own audio**: implement `on.sound` and `on.soundStop` and play your own files under the same names.
@@ -903,7 +904,7 @@ vary together reproducibly. Scale adds sub and tail; intensity brightens the att
 
 ### Measured levels and cost
 
-`node tools/sound-check.mjs --offline` renders at 48 kHz without real-time audio. Levels below are the loudest
+`node tools/sound-check.mjs --offline` renders all 33 sounds at 48 kHz without real-time audio. The sample below shows the loudest
 50 ms RMS in dBFS at pitch 1, id 1, volume and master 1, limiter off. The default master halves the amplitude.
 Counts include the output gain, modulation sources and room send, not shared nodes. At eight active voices
 (or half the voice budget, if lower), new voices lose optional returns and ornament first. The budgets are

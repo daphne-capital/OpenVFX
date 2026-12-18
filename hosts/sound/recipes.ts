@@ -1,4 +1,4 @@
-// The 18 OpenVFX sounds as recipes for the built-in synthesiser (hosts/sound.ts), and the small kit of Web Audio
+// The OpenVFX sounds as recipes for the built-in synthesiser (hosts/sound.ts), and the small kit of Web Audio
 // nodes they are built from. Kept apart from the synthesiser so each file stays short. Nothing here touches window,
 // document or AudioContext until a recipe is built.
 import { hash01 } from '../../core/rng.ts';
@@ -280,7 +280,7 @@ export class Kit {
   }
 }
 
-// ---------------------------------------------------------------- the 18 sounds
+// ---------------------------------------------------------------- sound recipes
 
 export interface Recipe {
   /** One-shot length in seconds: every envelope reaches exactly 0 by then. */
@@ -554,6 +554,181 @@ export const RECIPES: Record<SoundName, Recipe> = {
       k.chain(k.noise(), k.filter('bandpass', (s) => glide(s, 0.55, 220, 4200), 5), k.amp(env));
       k.chain(k.noise(), k.filter('lowpass', (s) => glide(s, 0.55, 300, 2500), 0.7), k.amp((s) => 0.4 * env(s)));
       k.chain(k.osc('sine', (s) => glide(s, 0.55, 160, 640)), k.amp((s) => 0.18 * env(s)));
+    },
+  },
+
+  // One struck bell: the inharmonic partial dies first, leaving the fundamental ringing.
+  chime: {
+    len: 0.82, level: 0.4, every: 1,
+    build(k) {
+      k.edge(4600, 0.24);
+      k.tail(1320, 0.24, 0.024);
+      k.chain(k.osc('sine', 880), k.amp((s) => 0.85 * strike(s, 0.009, k.len, 3.8)));
+      k.chain(k.osc('sine', 2372), k.amp((s) => 0.4 * strike(s, 0.008, 0.36, 4)));
+    },
+  },
+
+  // Three springy steps up to an octave, the last note held a little longer.
+  pickup: {
+    len: 0.32, level: 0.43, every: 0.46,
+    build(k) {
+      k.edge(3200, 0.28);
+      k.tail(2093, 0.22, 0.13);
+      for (const [at, hz] of [[0, 523], [0.058, 784], [0.116, 1046]] as const) {
+        const t = at * k.motion.timing;
+        k.chain(k.osc('triangle', hz), k.amp((s) => strike(s - t, 0.009, at ? 0.18 : 0.11, 4)));
+      }
+    },
+  },
+
+  // A high chord blooming into a flutter rather than a sequence of struck notes.
+  shimmer: {
+    len: 0.74, level: 0.34, every: 0.88,
+    build(k) {
+      k.edge(6100, 0.14, 0.12);
+      k.tail(-5500, 0.38, 0.08, 0.24);
+      const flutter = k.trem(9, 0.24);
+      for (const hz of [1568, 1976, 2350, 2362]) k.osc('sine', hz).connect(flutter);
+      k.chain(flutter, k.amp((s) => 0.42 * swell(s, 0.16, 0.26, k.len)));
+    },
+  },
+
+  // Switch down and spring back: two dry knocks at different pitches.
+  click: {
+    len: 0.12, level: 0.52, every: 0.25,
+    build(k) {
+      k.edge(3700, 0.64);
+      k.tail(1180, 0.19, 0.029, 0.004);
+      k.chain(k.osc('triangle', 780), k.amp((s) => strike(s, 0.007, 0.045, 5)));
+      k.chain(k.osc('triangle', 460), k.amp((s) => 0.66 * strike(s - 0.026, 0.006, 0.064, 5)));
+    },
+  },
+
+  // A thin, single metal tooth with a short bright ring.
+  tick: {
+    len: 0.105, level: 0.45, every: 0.5,
+    build(k) {
+      k.edge(6600, 0.38);
+      k.tail(4110, 0.23, 0.008, 0.004);
+      k.chain(k.osc('sine', 2680), k.amp((s) => strike(s, 0.008, k.len, 7)));
+    },
+  },
+
+  // Heel first, then a quieter scuff as the sole rolls onto the ground.
+  step: {
+    len: 0.26, level: 0.5, every: 0.44,
+    build(k) {
+      k.edge(1250, 0.54);
+      k.tail(-830, 0.55, 0.076, 0.035);
+      k.chain(k.osc('triangle', (s) => glide(s, 0.085, 148, 74, 2)), k.amp((s) => 0.86 * k.motion.weight * strike(s, 0.011, 0.16, 5)));
+      k.chain(k.noise(), k.filter('bandpass', 1750, 0.95), k.amp((s) => 0.63 * strike(s - 0.053, 0.035, 0.19, 3)));
+    },
+  },
+
+  // A hollow bass drum with a long low resonance and no scattering debris.
+  boom: {
+    len: 0.86, level: 0.5, every: 1,
+    build(k) {
+      k.edge(760, 0.43);
+      k.tail(88, 0.26, 0.086, 0.055);
+      k.chain(k.osc('sine', (s) => glide(s, 0.14, 158, 54, 3)), k.amp((s) => k.motion.weight * strike(s, 0.014, k.len, 3.7)));
+      k.chain(k.osc('sine', 116), k.amp((s) => 0.38 * strike(s, 0.012, 0.32, 4)));
+    },
+  },
+
+  // Water breaking outward: a low slap, a fan of spray and separate flecks falling back.
+  splash: {
+    len: 0.56, level: 0.63, every: 2,
+    build(k) {
+      k.edge(2300, 0.45);
+      k.tail(-960, 0.68, 0.091, 0.12);
+      k.chain(k.noise(), k.filter('lowpass', 940), k.amp((s) => 1.5 * strike(s, 0.014, 0.22, 4)));
+      k.chain(k.noise(), k.filter('bandpass', (s) => glide(s, 0.38, 4800, 1300), 1.1), k.amp((s) => 0.9 * strike(s, 0.054, k.len, 3.8)));
+      k.chain(k.crackle(170), k.filter('bandpass', 3600, 3), k.amp((s) => 1.4 * strike(s - 0.09, 0.09, 0.47, 2)));
+    },
+  },
+
+  // Two round gulps, each rising as it breaks the surface.
+  bubble: {
+    len: 0.29, level: 0.4, every: 0.43,
+    build(k) {
+      k.edge(1680, 0.18, 0.032);
+      k.tail(1060, 0.18, 0.135);
+      k.chain(k.osc('sine', (s) => glide(s, 0.095, 215, 580, 0.68)), k.amp((s) => strike(s, 0.028, 0.14, 2.5)));
+      k.chain(k.osc('sine', (s) => glide(s - 0.112, 0.08, 350, 960)), k.amp((s) => 0.74 * strike(s - 0.112, 0.021, 0.17, 3)));
+    },
+  },
+
+  // One drop into a hollow vessel, with a high ping bending down to the rim tone.
+  drip: {
+    len: 0.24, level: 0.38, every: 0.69,
+    build(k) {
+      k.edge(5100, 0.32);
+      k.tail(720, 0.38, 0.025);
+      k.chain(k.osc('sine', (s) => glide(s, 0.059, 2180, 1020, 2)), k.amp((s) => strike(s, 0.008, k.len, 5.5)));
+    },
+  },
+
+  // Running water: a broad rush with two narrow ripples moving through it.
+  water: {
+    len: 0.86, level: 0.78, hold: 0.29,
+    build(k) {
+      k.edge(2800, 0.15, 0.085);
+      k.tail(-840, 0.48, 0.048, 0.21);
+      const env = (s: number): number => swell(s, 0.12, 0.54, k.len);
+      k.chain(k.noise(), k.filter('bandpass', 2050, 0.8), k.amp((s) => 0.65 * env(s)));
+      for (const [hz, rate] of [[670, 3.7], [1170, 5.3]] as const) {
+        const ripple = k.filter('bandpass', hz, 6);
+        k.wobble(ripple.detune, rate, 520);
+        k.chain(k.noise(), ripple, k.amp(env));
+      }
+    },
+  },
+
+  // A steady motor fundamental with a gently pulsing upper winding.
+  hum: {
+    len: 0.78, level: 0.32, hold: 0.25,
+    build(k) {
+      k.tail(330, 0.17, 0.06, 0.12);
+      const env = (s: number): number => swell(s, 0.105, 0.53, k.len);
+      k.chain(k.osc('sine', 110), k.amp((s) => 0.8 * k.motion.weight * env(s)));
+      k.chain(k.osc('triangle', 220), k.trem(4, 0.22), k.amp((s) => 0.42 * k.motion.edge * env(s)));
+    },
+  },
+
+  // Soft gust with a wandering narrow whistle over a low bed of air.
+  wind: {
+    len: 0.98, level: 0.86, hold: 0.36,
+    build(k) {
+      k.tail(-1050, 0.39, 0.12, 0.23);
+      const env = (s: number): number => swell(s, 0.29, 0.48, k.len);
+      const whistle = k.filter('bandpass', 720, 7);
+      k.wobble(whistle.detune, 0.53, 420);
+      k.chain(k.noise(), k.filter('lowpass', 960), k.amp((s) => env(s)));
+      k.chain(k.noise(), whistle, k.amp((s) => 1.15 * k.motion.edge * env(s)));
+    },
+  },
+
+  // Pressurised air venting: a bright jet that narrows and dies away.
+  hiss: {
+    len: 0.43, level: 0.48, hold: 0.09,
+    build(k) {
+      k.edge(7200, 0.32, 0.016);
+      k.tail(-4700, 0.41, 0.055, 0.06);
+      k.chain(k.noise(), k.filter('highpass', 4200), k.filter('lowpass', (s) => glide(s, k.len, 11300, 5200)),
+        k.amp((s) => swell(s, 0.027, 0.108, k.len)));
+    },
+  },
+
+  // A low fluttering flame with bright, irregular snaps over it.
+  fire: {
+    len: 0.88, level: 0.88, hold: 0.32,
+    build(k) {
+      k.tail(-420, 0.48, 0.08, 0.17);
+      const env = (s: number): number => swell(s, 0.09, 0.55, k.len);
+      k.chain(k.noise(), k.filter('lowpass', 870), k.trem(13, 0.19), k.amp((s) => 1.08 * env(s)));
+      k.chain(k.crackle(95), k.filter('bandpass', 3100, 1.3), k.amp((s) => 1.55 * k.motion.edge * env(s)));
+      if (k.detail) k.chain(k.crackle(34), k.filter('bandpass', 1200, 2), k.amp((s) => 2 * env(s)));
     },
   },
 };

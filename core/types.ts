@@ -34,10 +34,14 @@ export type Space = 'view' | 'ground';
 
 export type SoundName =
   | 'hit' | 'heavy' | 'explosion' | 'zap' | 'thunder' | 'whoosh' | 'slash' | 'shoot' | 'coin' | 'sparkle'
-  | 'heal' | 'shield' | 'portal' | 'rain' | 'rise' | 'pop' | 'charge' | 'sweep';
+  | 'heal' | 'shield' | 'portal' | 'rain' | 'rise' | 'pop' | 'charge' | 'sweep'
+  | 'chime' | 'pickup' | 'shimmer' | 'click' | 'tick' | 'step' | 'boom'
+  | 'splash' | 'bubble' | 'drip' | 'water' | 'hum' | 'wind' | 'hiss' | 'fire';
 export const SOUND_NAMES: readonly SoundName[] = [
   'hit', 'heavy', 'explosion', 'zap', 'thunder', 'whoosh', 'slash', 'shoot', 'coin', 'sparkle',
   'heal', 'shield', 'portal', 'rain', 'rise', 'pop', 'charge', 'sweep',
+  'chime', 'pickup', 'shimmer', 'click', 'tick', 'step', 'boom',
+  'splash', 'bubble', 'drip', 'water', 'hum', 'wind', 'hiss', 'fire',
 ];
 
 // ---------------------------------------------------------------- themes and elements

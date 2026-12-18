@@ -294,7 +294,7 @@ An effect's `build(fx)` declares layers. [AUTHORING.md](AUTHORING.md) explains e
 | `fx.text` | A number or word. |
 | `fx.light` | A short-lived light, for hosts that show lights. |
 | `fx.sim` | Stepped particles, the escape hatch. |
-| `fx.feel`, `fx.sound`, `fx.signal` | Timed events: camera feel, one of 18 named sounds, a named moment such as `covered`. |
+| `fx.feel`, `fx.sound`, `fx.signal` | Timed events: camera feel, one of 33 named sounds, a named moment such as `covered`. |
 | `fx.motion` | Makes the whole effect travel by itself. |
 
 A layer can start at `at`, last `dur`, repeat, start its clock at `stop()` (`when: 'stop'`), and lie in `view` or
