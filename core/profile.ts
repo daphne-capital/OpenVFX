@@ -17,11 +17,12 @@ export function sizeClass(size: Profile['size']): SizeClass {
   return size < 12 ? 'tiny' : size < 32 ? 'small' : size < 80 ? 'normal' : size < 160 ? 'large' : 'huge';
 }
 
-/** Fill only missing player options. Keep the caller's profile intact, including 'auto' for a host that can sample. */
+/** Never override an explicit renderer budget. */
 export function volumeLimit(profile: Profile | undefined, requested?: number): number {
   return requested ?? (profile?.quality === 'low' ? 0 : profile?.quality === 'mid' ? 2 : Infinity);
 }
 
+/** Fill only missing player options. Keep the caller's profile intact, including 'auto' for a host that can sample. */
 export function profileOptions(options: VfxOptions): VfxOptions {
   if (options.profile === undefined) return options;
   if (!options.profile || typeof options.profile !== 'object' || Array.isArray(options.profile)) return { ...options, profile: undefined };

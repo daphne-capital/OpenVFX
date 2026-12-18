@@ -734,7 +734,7 @@ export function pixels(v: Variant, times: number[], cell = 192, only = -1): {
     let items: string[] = [];
     if (only >= 0) {
       const frame = s.host.vfx.frame();
-      items = frame.items.map((it) => (it.kind === 'shape' ? `shape ${it.def.name}${it.screen ? ' (screen)' : ''}` : it.kind === 'text' ? `text "${it.text}"` : `${it.kind} x${it.count}`));
+      items = frame.items.map((it) => (it.kind === 'shape' ? `shape ${it.def.name}${it.screen ? ' (screen)' : ''}` : it.kind === 'text' ? `text "${it.text}"` : it.kind === 'volume' ? `volume ${it.fallback.def.name}` : `${it.kind} x${it.count}`));
       const keep = frame.items[only];
       frame.items.length = 0;
       if (keep) frame.items.push(keep);

@@ -159,6 +159,7 @@ export class Frame {
   ground: [number, number, number] = [0, 0, 1];
 
   begin(): void {
+    if (this.volumeSlots !== undefined) delete this.volumeSlots;
     this.markCount = 0;
     this.vertCount = 0;
     this.items.length = 0;

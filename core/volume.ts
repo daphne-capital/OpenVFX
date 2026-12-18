@@ -53,13 +53,14 @@ export function volumeLayer(spec: VolumeSpec, flat: Layer): Layer {
     if (!density) { f.items.pop(); return; }
     shape.t[3] *= Math.min(1, density);
     const { groundN, groundY, normal } = run.view;
-    const floor = groundN !== normal && (groundN[0] !== normal[0] || groundN[1] !== normal[1] || groundN[2] !== normal[2]);
+    const floor = groundN[0] !== normal[0] || groundN[1] !== normal[1] || groundN[2] !== normal[2];
     if (floor) {
       const p = upright(run, shape.pos, true);
       shape.pos[0] = run.ox + p[0]; shape.pos[1] = run.oy + p[1]; shape.pos[2] = run.oz + p[2];
     }
     // Unsupported styling stays on the fully styled fallback, including clip masks.
     if (!f.volumeSlots || f.clip || f.blend) return;
+    if (shape.clip) delete shape.clip;
     if (f.art) shape.art = f.art; else delete shape.art;
     const depth = Math.hypot(...shape.u) * at(spec.thickness, u, 1);
     if (!(depth > 0)) return;

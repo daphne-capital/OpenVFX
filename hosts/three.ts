@@ -158,7 +158,7 @@ export function mountThree(THREE: ThreeLib, options: ThreeHostOptions): ThreeHos
     renderOrder, depthTest, depthBias, maxLights, lightScale, toneMapped, lights: options.lights === true,
     volumes, softParticles, sceneColor, emissiveGain,
   });
-  const frameOptions = volumes ? { volumes: true } : undefined;
+  const frameOptions = volumes && webgl?.capabilities.isWebGL2 !== false ? { volumes: true } : undefined;
   const game = { ...vfxOptions, sceneImage: !!sceneColor };
   // Effects added later (vfx.add) are warmed as they are added, with the renderer handed over at mount if any.
   const vfx = warmAdded(createVfx({ unit: 1, ...game, yDown: false }),

@@ -883,9 +883,9 @@ class System {
     const f = this.frameData;
     f.begin();
     if (options?.volumes) {
-      const cap = volumeLimit(this.options.profile, this.options.budget?.volumes === undefined ? undefined : this.budget?.volumes);
+      const cap = volumeLimit(this.options.profile, this.budget?.volumes);
       f.volumeSlots = Math.floor(cap * (this.budget?.level ?? 1));
-    } else if (f.volumeSlots !== undefined) delete f.volumeSlots;
+    }
     const gn = this.view.groundN;
     f.ground[0] = gn[0]; f.ground[1] = gn[1]; f.ground[2] = gn[2];
     const theme = this.options.theme;
@@ -918,6 +918,7 @@ class System {
       const marks = f.markCount;
       const verts = f.vertCount;
       const items = f.items.length;
+      const volumeSlots = f.volumeSlots;
       const lights = f.lights.length;
       const last = f.items[items - 1];
       const lastCount = last && (last.kind === 'marks' || last.kind === 'ribbon') ? last.count : 0;
@@ -937,6 +938,7 @@ class System {
         // One broken effect must not blank the others: take back what it drew in this frame, end it, warn once.
         f.blend = null; f.tex = null;
         f.markCount = marks; f.vertCount = verts; f.items.length = items; f.lights.length = lights;
+        if (volumeSlots !== undefined) f.volumeSlots = volumeSlots;
         if (last && (last.kind === 'marks' || last.kind === 'ribbon')) last.count = lastCount;
         this.broke(inst, error);
       }

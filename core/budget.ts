@@ -105,7 +105,7 @@ const limit = (n?: number): number => typeof n === 'number' && Number.isFinite(n
 
 export class Budget {
   readonly effects: number;
-  readonly volumes: number;
+  readonly volumes?: number;
   readonly particles: number;
   private readonly brightness: number;
   private readonly target: number;
@@ -120,7 +120,8 @@ export class Budget {
 
   constructor(options: NonNullable<VfxOptions['budget']>) {
     this.effects = Math.floor(limit(options.effects));
-    this.volumes = Math.floor(limit(options.volumes));
+    const volumes = limit(options.volumes);
+    if (volumes !== Infinity) this.volumes = Math.floor(volumes);
     this.particles = Math.floor(limit(options.particles));
     this.brightness = limit(options.brightness);
     this.target = limit(options.frameMs) || Infinity;
