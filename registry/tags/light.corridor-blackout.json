@@ -103,6 +103,8 @@
     "src": "f45d6a391cefd809f86d24b1b7989f0e0307ce66760a6325f3800c96a07b0ebb"
   },
   "learned": [
-    "corridor lights dimming blue"
+    "corridor lights dimming blue",
+    "glowing cells fading down hall",
+    "corridor lights fading out sequentially"
   ]
 }

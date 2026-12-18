@@ -155,6 +155,7 @@
     "src": "e89f15c8b52866456e32db3d0f00ceb2029609bfe9ec1dac409d3f9e76d35f5f"
   },
   "learned": [
-    "diagonal screen erase wipe"
+    "diagonal screen erase wipe",
+    "vertical wipe changing display image"
   ]
 }
