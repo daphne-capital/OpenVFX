@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { neon } from '../themes/neon.ts';
+import { defineEffect } from './define.ts';
+import { createVfx } from './player.ts';
+import { MARK_FLOATS } from './glsl.ts';
+import { reducedLights } from './frame.ts';
+import { asSheet, canvasCell, SHEET_FLOATS, sheetUniforms } from './sheet-uniforms.ts';
+import type { Picture } from './types.ts';
+
+const effect = defineEffect({
+  id: 'aura.flipbook', title: 'Sheet', category: 'aura', use: 'Exercise sheet marks.',
+  find: { en: ['sheet'], zh: ['序列'] }, events: [], timing: 'once', duration: 2, extent: 4,
+  params: {}, build(fx) {
+    fx.sprites({ name: 'cloud', sprite: 'puff', count: 8, life: 2, size: 1, rot: 0, alphaOver: 1, color: 'primary' });
+  },
+});
+const pic: Picture = { image: { width: 512, height: 512 }, grid: { columns: 4, rows: 2 }, frames: 7, region: [10, 20, 400, 100] };
+function player(picture: Picture) {
+  const vfx = createVfx({ effects: [effect], theme: neon, unit: 1 });
+  vfx.play(effect, { seed: 12, shapes: { puff: picture }, colors: { primary: '#ff0000' } });
+  return (t: number) => { vfx.setTime(t); return vfx.frame(); };
+}
+
+test('fractional playback, crop and aspect are per occupied cell, not per atlas', () => {
+  const f = player(pic)(0.5);
+  assert.equal(f.marks[7], 1.5);
+  assert.equal(Math.abs(f.marks[4]! / f.marks[9]!), 2);
+  assert.deepEqual(canvasCell(f.items[0]!.tex!, 5.5, [512, 512]).region, [110, 70, 100, 50]);
+  assert.equal(player({ ...pic, fps: 10 })(0.675).marks[7], 6);
+  const loop = player({ ...pic, fps: 10, loop: true });
+  assert.equal(loop(0.675).marks[7], 6.75);
+  assert.equal(loop(0.725).marks[7], 0.25);
+});
+
+test('random cells vary per particle and survive backward seeks without consuming randomness', () => {
+  const seek = player({ ...pic, randomStart: true, loop: true, fps: 2 });
+  const cells = (t: number) => {
+    const f = seek(t);
+    return Array.from({ length: f.markCount }, (_, i) => f.marks[i * MARK_FLOATS + 7]!);
+  };
+  const first = cells(0.25);
+  assert.ok(new Set(first).size > 1);
+  assert.deepEqual(cells(0.75), first.map(x => (x + 1) % 7));
+  assert.deepEqual(cells(0.25), first);
+  const plain = player({ image: pic.image })(0.25), animated = seek(0.25);
+  for (let i = 18; i < plain.markCount * MARK_FLOATS; i += MARK_FLOATS) assert.equal(plain.marks[i], animated.marks[i]);
+});
+
+test('matter gets the styled roles, four live lights and no stale state on plain marks', () => {
+  const sheet = player({ ...pic, matter: true })(0.2).items[0]!.tex!;
+  assert.ok(asSheet(sheet));
+  const out = new Float32Array(SHEET_FLOATS);
+  const lights = Array.from({ length: 6 }, (_, x) => ({ x, y: 2, z: 3, r: 1, g: 0, b: 1, radius: 4, intensity: 2 }));
+  reducedLights.add(lights[0]!);
+  sheetUniforms(out, sheet, lights);
+  assert.deepEqual([...out.slice(0, 4)], [4, 2, -7, 1]);
+  assert.deepEqual([...out.slice(8, 11)], [1, 0, 0]);
+  assert.deepEqual([...out.slice(20, 28)], [1, 2, 3, 4, 1, 0, 1, 2]);
+  assert.equal(out[44], 4);
+  sheetUniforms(out, { image: pic.image }, lights);
+  assert.ok(out.every(v => v === 0));
+});

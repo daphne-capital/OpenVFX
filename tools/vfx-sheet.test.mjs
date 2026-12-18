@@ -1,0 +1,32 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { main } from './vfx.mjs';
+
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+test('add checks a local pair before writing, locks both files and verifies binary changes', async t => {
+  const root = mkdtempSync(join(tmpdir(), 'vfx-sheet-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  mkdirSync(join(root, 'files'));
+  const runtime = JSON.stringify({ sets: { core: { files: [] } } });
+  writeFileSync(join(root, 'runtime.json'), runtime);
+  writeFileSync(join(root, 'index.json'), JSON.stringify({ name: 'openvfx', format: 1, runtime: { sha256: hash(runtime) }, effects: [] }));
+  const metadata = JSON.stringify({ preset: 'fireball', grid: { columns: 8, rows: 8 } });
+  const json = join(root, 'fireball.json');
+  writeFileSync(json, metadata);
+  const add = () => main(['add', '--sheet', json, '--from', root, '--to', root], () => {});
+  await assert.rejects(add(), /Missing sheet file/);
+  const bytes = Buffer.from([137, 80, 78, 71, 0, 255]);
+  writeFileSync(join(root, 'fireball.png'), bytes);
+  assert.equal(await add(), 0);
+  const lock = JSON.parse(readFileSync(join(root, 'vfx/vfx.lock.json'), 'utf8'));
+  assert.equal(lock.files['sheets/fireball.png'].sha256, hash(bytes));
+  assert.equal(lock.files['sheets/fireball.json'].sha256, hash(metadata));
+  const verify = () => main(['verify', '--to', root], () => {});
+  assert.equal(await verify(), 0);
+  writeFileSync(join(root, 'vfx/sheets/fireball.png'), 'changed');
+  assert.notEqual(await verify(), 0);
+});
