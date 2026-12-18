@@ -6,11 +6,11 @@
   "scores": null,
   "notes": "",
   "source": {
-    "effects/lightning/arc.ts": "42445f5e644cdc527f55e8905a7417b98fb6b21dfed2349b4040d1d986587bb4",
+    "effects/lightning/arc.ts": "62d144a5b55e047923b6d2015e1e1072b8d768c085fc3ddde533cdb680ef2eb6",
     "shapes/arc.ts": "18d731e42ce61aec2ae9abc7bba11aa4fc4b015c3875d3a06365502370782c0f",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "sheet": "e7957b0cf1cd7465eaa5441aece196e12833c270195f350edf85f1b5b9948169",
-  "at": "2026-12-18T01:37:27.502Z",
+  "sheet": "569ac0f4ec71e89d5533cb7a4e3bb3b8d397b736ffb6176e469e15c34c88189d",
+  "at": "2026-12-18T14:16:04.098Z",
   "history": []
 }

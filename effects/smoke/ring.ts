@@ -1,4 +1,4 @@
-import { clamp01, defineEffect, ease, fade, keys, ramp } from '../../core/index.ts';
+import { clamp01, defineEffect, ease, fade, keys, materialPaint, ramp } from '../../core/index.ts';
 import type { Fx } from '../../core/index.ts';
 import { smokeSwirl, smokeTorus } from '../../shapes/smoke-ring.ts';
 
@@ -61,7 +61,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (fx.p.puff > 0) {
     fx.sprites({
       name: 'puff',
-      sprite: 'puff',
+      sprite: 'puff', sheet: 'puff',
       at: 0,
       count: fx.p.puff * n,
       emit: 0.06,
@@ -72,14 +72,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
       speed: [0.45 * S, 1.4 * S],
       drag: 3.1,
       gravity: -0.55,
-      size: [0.2 * S * P, 0.35 * S * P],
+      size: [0.25 * S * P, 0.45 * S * P],
       sizeOver: pix ? keys([0, 0.45], [0.18, 1], [0.7, 0.72], [1, 0]) : keys([0, 0.38], [0.22, 1], [0.76, 1.18], [1, flat ? 0 : 1.32]),
       rot: [0, 6.28],
       spin: [-1.1, 1.1],
       alpha: flat ? 1 : 0.78,
       alphaOver: flat ? undefined : fade(0.08, 0.5),
-      color: ['core', 'primary', 'secondary'],
-      glow: flat ? 0 : 0.4,
+      color: materialPaint('smoke'),
+      glow: 0,
       world: true,
     });
   }
@@ -87,7 +87,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- 2. Rolling wake trail: soft smoke curls peeled off the trailing outer edge of the torus in world space.
   fx.sprites({
     name: 'trail',
-    sprite: 'puff',
+    sprite: 'puff', sheet: 'puff',
     at: 0.06,
     dur: 1.18,
     rate: (6 + 1.4 * spd) * n,
@@ -99,14 +99,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
     drag: 2.1,
     gravity: -0.62,
     wobble: { amp: 0.08 * Math.max(0.3, wob), freq: 1.5 },
-    size: [0.16 * S * P, 0.29 * S * P],
+    size: [0.21 * S * P, 0.39 * S * P],
     sizeOver: flat ? keys([0, 0.4], [0.2, 1], [0.7, 0.68], [1, 0]) : keys([0, 0.45], [0.24, 1], [1, 1.35]),
     rot: [0, 6.28],
     spin: [-0.9, 0.9],
-    alpha: flat ? 1 : 0.58,
+    alpha: flat ? 1 : 0.74,
     alphaOver: flat ? undefined : fade(0.14, 0.54),
-    color: ['primary', 'secondary'],
-    glow: flat ? 0 : 0.32,
+    color: materialPaint('smoke'),
+    glow: 0,
     world: true,
   });
 
@@ -154,7 +154,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (fx.p.wisps > 0) {
     fx.sprites({
       name: 'wisps',
-      sprite: 'puff',
+      sprite: 'puff', sheet: 'puff',
       at: 0.98,
       dur: 0.48,
       rate: fx.p.wisps * 0.62 * n,
@@ -164,14 +164,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
       drag: 1.9,
       gravity: -0.78,
       wobble: { amp: 0.12 * Math.max(0.35, wob), freq: 1.8 },
-      size: [0.18 * S * P, 0.32 * S * P],
+      size: [0.23 * S * P, 0.4 * S * P],
       sizeOver: flat ? keys([0, 0.4], [0.18, 1], [0.68, 0.65], [1, 0]) : keys([0, 0.45], [0.22, 1], [1, 1.35]),
       rot: [0, 6.28],
       spin: [-1.2, 1.2],
       alpha: flat ? 1 : 0.66,
       alphaOver: flat ? undefined : fade(0.14, 0.54),
-      color: ['core', 'primary', 'secondary'],
-      glow: flat ? 0 : 0.38,
+      color: materialPaint('smoke'),
+      glow: 0,
       world: true,
     });
 

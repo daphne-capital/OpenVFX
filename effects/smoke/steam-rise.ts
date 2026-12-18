@@ -1,4 +1,4 @@
-import { clamp01, defineEffect, ease, fade, keys, pulse, ramp, TAU } from '../../core/index.ts';
+import { clamp01, defineEffect, ease, fade, keys, materialPaint, pulse, ramp, TAU } from '../../core/index.ts';
 import type { Fx, Role } from '../../core/index.ts';
 import { glow as glowShape } from '../../shapes/basic.ts';
 
@@ -69,18 +69,18 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // Max life 1 s divides the 2 s period cleanly so the loop closes seamlessly.
   if (fx.p.puffs > 0) {
     fx.sprites({
-      name: 'puffs', sprite: 'puff', rate: (flat ? 1.35 : 1.4) * fx.p.puffs * k, life: [0.65, 1.0],
+      name: 'puffs', sprite: 'puff', sheet: 'steam', rate: (flat ? 1.35 : 1.4) * fx.p.puffs * k, life: [0.65, 1.0],
       from: { shape: 'box', w: W * 0.78, h: 0.1, at: [0, up * 0.08] },
       dir: up * Math.PI / 2, spread: 0.3, speed: [0.65 * H, 0.95 * H],
       gravity: -puffLift, drag: 1.8,
       wobble: { amp: calm ? 0 : 0.14 * fx.p.curl, freq: 0.75 },
       size: flat
         ? [0.088 * fx.p.thickness * airy, 0.135 * fx.p.thickness * airy]
-        : [0.16 * fx.p.thickness, 0.25 * fx.p.thickness],
+        : [0.21 * fx.p.thickness, 0.34 * fx.p.thickness],
       sizeOver: flat ? keys([0, 0.2], [0.18, 1], [0.65, 1.1], [0.88, 0.4], [1, 0]) : ramp(0.5, 1.7, ease.out),
       alpha: flat ? 1 : 0.46, alphaOver: flat ? 1 : fade(0.2, 0.55),
-      rot: [0, TAU], spin: calm ? 0 : [-0.4, 0.4],
-      color: ['core', 'primary', 'secondary'], glow: softGlow,
+      rot: [-0.25, 0.25], spin: calm ? 0 : [-0.4, 0.4],
+      color: materialPaint('steam'), glow: softGlow,
       close: { size: keys([0, 1], [0.36, 0]) },
     });
   }

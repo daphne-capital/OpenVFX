@@ -1,4 +1,5 @@
-import { bump, defineEffect, ease, fade, fall, keys, ramp } from '../../core/index.ts';
+import { bump, defineEffect, ease, fade, fall, keys, materialPaint, ramp } from '../../core/index.ts';
+import { fireBurst } from '../../blocks/fire.ts';
 import type { Fx, Vec2 } from '../../core/index.ts';
 import { burst, glow, ring } from '../../shapes/basic.ts';
 import { solidRing } from '../../shapes/solid.ts';
@@ -66,7 +67,6 @@ function make(fx: Fx<Param>, calm: boolean): void {
 
   const soft = fx.look.edge > 0.2;
   const flat = fx.look.solid > 0;
-  const P = R / Math.sqrt(fx.look.chunk);
 
   const blinks = scheduleBlinks(blinkEnd, fx.p.blinkRate, calm);
 
@@ -191,7 +191,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
       size: [0.09, 0.14], rot: [0, 6.28],
       sizeOver: flat ? keys([0, 0.7], [0.35, 1], [1, 0]) : bump(0.3),
       alphaOver: flat ? undefined : fade(0.1, 0.4),
-      color: ['core', 'primary', 'accent'],
+      color: materialPaint('embers'),
       glow: flat ? 0 : 1,
     });
     // Spitting sparks arcing out from the short fuse under real gravity & wind.
@@ -205,7 +205,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
       size: [0.06, 0.105], aspect: [2.2, 3.8],
       sizeOver: flat ? keys([0, 0.6], [0.15, 1], [0.72, 0.85], [1, 0]) : keys([0, 0.55], [0.15, 1], [1, 0.2]),
       alphaOver: flat ? undefined : fade(0.05, 0.38),
-      color: ['core', 'accent', 'primary'],
+      color: materialPaint('embers'),
       glow: flat ? 0 : 1,
     });
   }
@@ -247,23 +247,8 @@ function make(fx: Fx<Param>, calm: boolean): void {
     }
   }
 
-  // Compact fireball puffs: hot buoyant billow cooling from core -> primary -> secondary -> dark.
-  const puffLifeMax = Math.min(0.50, blastDur * 0.74);
-  fx.sprites({
-    name: 'blast', sprite: 'puff', at: fuse,
-    count: Math.round(14 * n), emit: calm ? 0.08 : 0.035,
-    life: [puffLifeMax * 0.62, puffLifeMax],
-    from: { shape: 'disc', r: 0.24 * R },
-    speed: calm ? [0.8 * R, 1.8 * R] : [1.3 * R, 3.0 * R],
-    drag: 5.2, gravity: -1.4 * R,
-    size: [0.40 * P, 0.62 * P],
-    sizeOver: flat
-      ? keys([0, 0.48], [0.22, 1.15], [0.74, 0.92], [1, 0])
-      : ramp(0.42, 1.18, ease.outExpo),
-    rot: [0, 6.28],
-    color: ['core', 'primary', 'secondary', 'dark'],
-    alphaOver: flat ? undefined : keys([0, 1], [0.62, 0.88], [1, 0]),
-    glow: flat ? 0 : 0.9,
+  fireBurst(fx, 'blast', {
+    at: fuse, duration: blastDur, radius: fx.p.blastSize * 0.76, rise: 0.26, smoke: 0.65,
   });
 
   // Compact ground shockwave ring: primary outer + accent inner.
@@ -306,7 +291,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
       size: [0.065, 0.105], aspect: calm ? [1.8, 2.8] : [2.4, 4.2],
       sizeOver: flat ? keys([0, 0.85], [0.15, 1], [0.78, 0.85], [1, 0]) : fall(0.38),
       alphaOver: flat ? undefined : fall(0.48),
-      color: ['core', 'accent', 'secondary'],
+      color: materialPaint('embers'),
       glow: flat ? 0 : 1,
     });
   }

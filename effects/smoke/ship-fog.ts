@@ -1,4 +1,4 @@
-import { defineEffect, keys } from '../../core/index.ts';
+import { defineEffect, keys, materialShape, materialPaint } from '../../core/index.ts';
 import type { Fx } from '../../core/index.ts';
 import { ferryBow, ferryLight, harbourFog } from '../../shapes/ship-fog.ts';
 
@@ -30,7 +30,7 @@ function crossing(fx: Fx<Params>, calm: boolean) {
   for (const side of [-1, 1]) {
     for (let i = 0; i < 3; i++) {
       fx.ribbon({
-        name: 'wake', dur, color: ['core', 'primary', 'accent'],
+        name: 'wake', dur, color: materialPaint('water'),
         path: (s, u) => {
           const r = ship(u);
           const curl = Math.sin(9 * s + i - u * (calm ? 2 : 13));
@@ -45,9 +45,9 @@ function crossing(fx: Fx<Params>, calm: boolean) {
   }
   fx.shape(harbourFog, {
     name: 'mist', dur, size: [(u) => 3.25 * k * show(u), (u) => p.height * k * show(u) * 0.92],
-    color: 'primary', color2: 'secondary', color3: 'core',
+    ...materialShape('steam'),
     p: { ...roll, gap: (u) => -0.25 + (p.gap + 0.25) * passage(u) },
-    glow: 0, alpha: flat ? 1 : 0.94,
+    glow: 0, alpha: flat ? 1 : 0.76,
   });
   fx.sound('whoosh', { at: 0.42, pitch: 0.52, volume: 0.48 });
 }

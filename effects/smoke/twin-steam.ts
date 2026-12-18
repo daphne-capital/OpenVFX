@@ -1,4 +1,4 @@
-import { defineEffect, keys } from '../../core/index.ts';
+import { defineEffect, keys, materialShape } from '../../core/index.ts';
 import { twinSteam } from '../../shapes/twin-steam.ts';
 
 function plumes(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], calm: boolean) {
@@ -11,9 +11,12 @@ function plumes(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[0], 
       const name = layer === 0 ? 'plumes' : layer === 1 ? 'folds' : 'wisps';
       fx.shape(twinSteam, {
         name, size: [1.55, reach], pos: [0, reach * 0.85],
-        color: layer === 0 ? 'secondary' : layer === 1 ? 'core' : 'accent',
-        color2: layer === 0 ? 'accent' : layer === 1 ? 'primary' : 'core',
-        color3: layer === 0 ? 'core' : 'accent', glow: 0.04,
+        ...(layer === 2 ? materialShape('steam') : {
+          color: layer === 0 ? 'secondary' : 'core',
+          color2: layer === 0 ? 'accent' : 'primary',
+          color3: layer === 0 ? 'core' : 'accent',
+        }),
+        glow: 0.04,
         p: {
           side, layer, gap: gap / 3.1, lean, width: width * (layer === 2 ? fringe : 1) * weight / 1.55,
           curl: curl / 1.55, twist, billows, phase: flow, drift: calm ? 0.45 : 1, open: 1,

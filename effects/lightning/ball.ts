@@ -1,5 +1,5 @@
-import { bump, clamp01, defineEffect, ease, fade, fall, keys, ramp, TAU } from '../../core/index.ts';
-import type { Fx, Rgb, Role } from '../../core/index.ts';
+import { bump, clamp01, defineEffect, ease, fade, fall, keys, materialPaint, ramp, TAU } from '../../core/index.ts';
+import type { Fx } from '../../core/index.ts';
 import { burst, glow } from '../../shapes/basic.ts';
 import { ballCore, ballShell, ballTendril } from '../../shapes/ball-lightning.ts';
 
@@ -13,8 +13,6 @@ const RELEASE = 0.45;
 const CORE_R = 0.58;
 // Tendril tip radius inside its quad, leaving generous margin for outer glow and sideways kinks.
 const REACH_R = 0.84;
-
-const lum = (c: Rgb): number => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 
 /** Windowed 0..1 progress inside a layer cycle, returning -1 outside [start, end]. */
 function windowProgress(u: number, start: number, end: number): number {
@@ -31,9 +29,6 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const flat = fx.look.solid > 0;
   const pix = fx.look.theme.pixel > 0;
   const soft = fx.look.edge > 0.2;
-
-  const hotCore: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.primary) ? 'core' : 'primary';
-  const hotAccent: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.accent) ? 'core' : 'accent';
 
   const coreQuad = S / CORE_R;
   const tendrilQuad = reach / REACH_R;
@@ -60,7 +55,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     size: coreQuad,
     color: 'primary',
     color2: 'secondary',
-    color3: hotCore,
+    color3: 'core', material: 'lightning',
     glow: soft ? 0.92 : 0,
     alpha: 1,
     p: {
@@ -82,7 +77,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       size: coreQuad * 1.32,
       color: 'accent',
       color2: 'secondary',
-      color3: hotCore,
+      color3: 'core', material: 'lightning',
       glow: soft ? 0.96 : 0,
       alpha: flat ? 1 : clamp01(0.8 + 0.2 * fx.p.crackle),
       p: {
@@ -119,7 +114,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       size: tendrilQuad,
       color: 'primary',
       color2: 'secondary',
-      color3: 'accent',
+      color3: 'accent', material: 'lightning',
       glow: soft ? 0.95 : 0,
       alpha: flat
         ? 1
@@ -169,7 +164,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       aspect: [1.9, 3.1],
       sizeOver: orbSizeOver,
       alphaOver: orbAlphaOver,
-      color: [hotAccent, 'accent'],
+      color: materialPaint('lightning'),
       glow: soft ? 0.95 : 0,
       close: closeSparks,
     });
@@ -194,7 +189,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       aspect: [1.8, 3.0],
       sizeOver: pix ? keys([0, 0.5], [0.2, 1], [0.75, 0.8], [1, 0]) : fall(0.35),
       alphaOver: pix ? undefined : fade(0.06, 0.35),
-      color: [hotCore, 'primary', 'secondary'],
+      color: materialPaint('lightning'),
       glow: soft ? 0.95 : 0,
       close: closeSparks,
     });
@@ -226,7 +221,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       size: burstQuad,
       color: 'primary',
       color2: 'secondary',
-      color3: 'accent',
+      color3: 'accent', material: 'lightning',
       glow: soft ? 1 : 0,
       alpha: flat ? 1 : (u) => (calm ? 0.78 : 1) * keys([0, 0.95], [0.18, 1], [0.58, 0.76], [1, 0])(u),
       p: {
@@ -252,7 +247,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       size: (u) => S * 2.2 * keys([0, 0.3], [0.22, 1], [0.55, 0.75], [1, 0])(u),
       rot: burstAng,
       color: 'accent',
-      color2: hotCore,
+      color2: 'core', material: 'lightning',
       glow: 0,
       alpha: 1,
       p: { radius: 0.9, spikes: 8, sharp: 2.0, inner: 0.32, jitter: 0.45 },
@@ -264,7 +259,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       dur: flashDur,
       size: ramp(S * 1.1, S * 2.5, ease.outCubic),
       color: 'accent',
-      color2: hotCore,
+      color2: 'core', material: 'lightning',
       glow: 1,
       alpha: (u) => (calm ? 0.45 : 0.92) * keys([0, 0.85], [0.22, 1], [1, 0])(u),
       p: { radius: 1, power: 1.5 },
@@ -289,7 +284,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       aspect: [2.0, 3.4],
       sizeOver: keys([0, 0.5], [0.15, 1], [0.68, 0.8], [0.95, 0]),
       alphaOver: pix ? undefined : fall(0.35),
-      color: [hotAccent, 'accent', 'secondary'],
+      color: materialPaint('lightning'),
       glow: soft ? 1 : 0,
     });
   }
