@@ -1,0 +1,14 @@
+{
+  "id": "aura.skater-balance",
+  "author": "astra-build-1916",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/aura/skater-balance.ts": "b638fe1d764c028e1352b101b2818a9d6625b6ec800eec6055543fddb8ee128a"
+  },
+  "sheet": "4b66693cd085ab5b956805810b41634744d409d3d037afcf0545fa02e47fd60e",
+  "at": "2026-12-17T19:39:20.329Z",
+  "history": []
+}

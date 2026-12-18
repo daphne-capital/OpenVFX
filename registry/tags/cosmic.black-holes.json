@@ -2,7 +2,7 @@
   "v": 1,
   "id": "cosmic.black-holes",
   "src": {
-    "effects/cosmic/black-holes.ts": "96e4f00937a4b71fc4f5211b9eb98521aed29ba1f2a4ceab3e2e911ee08d887c"
+    "effects/cosmic/black-holes.ts": "e63329415217af77f989c3321a91f5d196ea40190edbb9577309e5be5f1ca979"
   },
   "kind": "rings",
   "kind2": "shimmer",
@@ -118,6 +118,27 @@
           "subtle dim purple halo",
           "wispy thin light circle",
           "quiet lavender lensing"
+        ]
+      },
+      "greenLock": {
+        "e": [
+          "closing light ring turning green",
+          "blue arcs joining",
+          "green ring of light"
+        ],
+        "c": [
+          "target lock confirmation",
+          "alignment indicator"
+        ]
+      },
+      "vapourLens": {
+        "e": [
+          "thinning vapour ring bending light",
+          "misty ring of bent light",
+          "fading vapor halo"
+        ],
+        "c": [
+          "light arcs dissolving into wisps"
         ]
       }
     },

@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/sand-construct-shedding-grains.ts": "82a7c20543aaddd71cb4925ae9c60caa83b1c6b68147275daff95f8a3e20b71c",
+    "effects/earth/sand-construct-shedding-grains.ts": "3ba9789120ccc855b94eec9331a1da360d40c08ff25d3fb244f5c5ff17b41e7d",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/earth-sand-construct-shedding-grains.ts": "cd38ee231ae86871fa2ccc748320d5bb9f0a5f457794aa62f20009fc6cc16a55",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 34,
@@ -44,7 +44,9 @@
       "colossusStride",
       "dryGrains",
       "looseSoilRoll",
-      "tinySandShake"
+      "tinySandShake",
+      "crumblyFoam",
+      "thinSandSheet"
     ],
     "variantReach": {
       "saharaGold": 1.755,
@@ -53,7 +55,9 @@
       "colossusStride": 2.535,
       "dryGrains": 1.755,
       "looseSoilRoll": 1.431,
-      "tinySandShake": 0.722
+      "tinySandShake": 0.722,
+      "crumblyFoam": 1.009,
+      "thinSandSheet": 1.338
     },
     "closest": {
       "id": "light.ring-light-catchlight-eyes",

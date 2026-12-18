@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.cel-animation-backlight",
   "src": {
-    "effects/light/cel-animation-backlight.ts": "5376153769278c1773e6af7cec1f8ae1f68639f7c6de1d57c2cfede51948db6e"
+    "effects/light/cel-animation-backlight.ts": "f14a1ec99f7a77e27d70215ef0eb74808e822495d1c280b3c3100e055ded0094"
   },
   "kind": "lightcast",
   "kind2": "sweep",
@@ -129,6 +129,28 @@
           "narrow check light",
           "small clean stack",
           "simple desk glow"
+        ]
+      },
+      "glassPulse": {
+        "e": [
+          "pulsing colored light through glass",
+          "pulsing glass backlight",
+          "turquoise light under glass"
+        ],
+        "c": [
+          "glowing frosted glass panel",
+          "pulsing blue lightbox"
+        ]
+      },
+      "gemTableFade": {
+        "e": [
+          "fading gem table glow",
+          "emerald tabletop glow",
+          "glowing glass table"
+        ],
+        "c": [
+          "violet crystal glints",
+          "fading jewel light"
         ]
       }
     },

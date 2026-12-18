@@ -515,6 +515,8 @@ export default defineEffect({
   id: 'debuff.bitter-tea-steam-hex',
   title: 'Bitter Tea Steam Hex',
   category: 'debuff',
+  kind: 'vapour',
+  objects: ['saucer'],
   use: 'A character or cursed prop is afflicted by a bitter tea hex: place it at their feet or under the cup and stop it when the curse lifts.',
   find: {
     en: ['bitter tea', 'tea hex', 'steam hex', 'steam serpent', 'curse', 'hex', 'debuff', 'poison', 'miasma', 'saucer'],
@@ -602,6 +604,14 @@ export default defineEffect({
     compact: {
       about: 'A tight teacup hex for small props or minions: a compact saucer with a short, crisp ribbon and sparse vapour.',
       params: { radius: 0.65, height: 1.35, steamThickness: 0.2, vapourRate: 4, motes: 6 },
+    },
+    vapourRibbon: {
+      about: 'A lone ribbon of silver-blue vapour curls upward and thins away when stopped.',
+      colors: ['#a1bfcd', '#809ba9', '#c6dfe7'],
+      speed: 0.65,
+      glow: 0.24,
+      params: { radius: 0.82, height: 2.85, coilTightness: 1.08, steamThickness: 0.25 },
+      parts: { saucer: { off: true }, ripple: { off: true }, motes: { off: true }, curls: { off: true } },
     },
   },
   build(fx) {

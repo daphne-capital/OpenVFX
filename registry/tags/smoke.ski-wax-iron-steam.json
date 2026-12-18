@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.ski-wax-iron-steam",
   "src": {
-    "effects/smoke/ski-wax-iron-steam.ts": "9cbd5259d2f1c99320efaa1bcd70c4d98a18030cf12d6e6a99725b09aefe8ac6"
+    "effects/smoke/ski-wax-iron-steam.ts": "ee1363ad7028dc2d846e2d7a34d2452ebb4790ec7ef2939fb52dc3d045e566d2"
   },
   "kind": "vapour",
   "kind2": null,
@@ -160,6 +160,28 @@
           "icy blue billowing bench fog",
           "chilled blue surge mist iron",
           "frosted iron cold blue haze"
+        ]
+      },
+      "snuffedWick": {
+        "e": [
+          "extinguishing lamp smoke wisps",
+          "snuffed wick smoke",
+          "thin grey smoke trails"
+        ],
+        "c": [
+          "blown out candle",
+          "oil lamp going out"
+        ]
+      },
+      "goldenPlume": {
+        "e": [
+          "warm golden halo around plume",
+          "golden backlit steam",
+          "amber glow around smoke"
+        ],
+        "c": [
+          "lamp lit vapour",
+          "golden mist in lamplight"
         ]
       }
     },

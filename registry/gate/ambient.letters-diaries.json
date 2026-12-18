@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/letters-diaries.ts": "889b0fa0fcfad0d1c5e5bf21720e1de4399620af663cbc7f11a6dab7cea1e382",
+    "effects/ambient/letters-diaries.ts": "ce1b234007c6868aabba753b7e893b558c14adbbef5b37e99775115c3756ffd8",
     "shapes/ambient-letters-diaries.ts": "90a1ae320473f935898a1015f83f07bc544a4beec7a43e48397fd57ec5bdbb8e"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 6,
@@ -36,6 +36,7 @@
       "scrawl",
       "lowInk",
       "tape",
+      "pulledThread",
       "inkOnly"
     ],
     "variantReach": {
@@ -44,6 +45,7 @@
       "scrawl": 2.793,
       "lowInk": 2.783,
       "tape": 3.483,
+      "pulledThread": 2.6,
       "inkOnly": 1.9
     },
     "closest": {

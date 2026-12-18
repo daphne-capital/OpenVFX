@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.sweets",
   "src": {
-    "effects/ambient/sweets.ts": "c22ce4a27803259b5d7c455dfa1ae94a41abe8da24bca85f663a36ab28078b3f"
+    "effects/ambient/sweets.ts": "07a67b5196bde76367c83a20f471b3e83028f89d980d1444f9b295a9b0e990dd"
   },
   "kind": "jolt",
   "kind2": null,
@@ -134,6 +134,17 @@
           "incandescent glass tubing draw",
           "white hot glass strand",
           "viscous orange glass stretch"
+        ]
+      },
+      "coolingGlass": {
+        "e": [
+          "molten glass stretches and cools",
+          "cooling glass filament",
+          "draw hot glass into thread"
+        ],
+        "c": [
+          "glassworking",
+          "glass blowing"
         ]
       }
     },

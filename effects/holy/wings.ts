@@ -338,6 +338,19 @@ export default defineEffect({
       colors: ['#ffb8d2', '#e06496', '#fff2f7'],
       params: { span: 1.2, beatRate: 3, feathers: 5, shedRate: 4, motes: 8 },
     },
+    tropicalMolt: {
+      about: 'Bright teal and pink feathers sprout in two fans and drift loose as the wings beat.',
+      colors: ['#ff3085', '#00c6ba', '#ffbf32', '#fff065'],
+      glow: 0.72,
+      speed: 0.8,
+      params: { span: 1.85, arch: 1.3, feathers: 6, beatDepth: 0.65, shedRate: 16 },
+      parts: {
+        plumes: { colors: '#ff408a', size: 0.8 },
+        feathers: { size: 2, colors: ['#ff86c6', '#50fff3', '#ffce38', '#fff6a0'] },
+        motes: { off: true },
+        radiance: { off: true },
+      },
+    },
     poised: {
       about: 'Solemn, still wings of light held wide without beating, shedding only a quiet trickle of feathers.',
       params: { beatRate: 0, arch: 1.15, shedRate: 5, motes: 6 },

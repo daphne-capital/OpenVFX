@@ -1,0 +1,15 @@
+{
+  "id": "light.rainbow-camera-lens",
+  "author": "astra-build-2645",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/rainbow-camera-lens.ts": "82e28a9853a9039618d372ae22736f125f404bdd7584ab6958b266b4da156d3f",
+    "shapes/rainbow-camera-lens.ts": "19aa90081ae4eedbe8e7e820b3d1b08d7e54100215223e023b26ab009d28d8eb"
+  },
+  "sheet": "3751987f3a050575db29b94e21b40c2e1a1b066e8ea867fc95689b1e767f467c",
+  "at": "2026-12-17T23:54:16.800Z",
+  "history": []
+}

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.rock-dust-fertiliser-spread",
   "src": {
-    "effects/earth/rock-dust-fertiliser-spread.ts": "48059201cd8cb923752e18c3b8e3bd4e2172e3657506b9eb9b85b01ecfd8bc0a"
+    "effects/earth/rock-dust-fertiliser-spread.ts": "cd94c709068379ba4c8f24e01ec50ef74365bc2b1a5b37e86da628d21b2a2d2b"
   },
   "kind": "grains",
   "kind2": "vapour",
@@ -122,6 +122,29 @@
           "focused thin row spreader",
           "precise narrow powder line",
           "puffless tight grit fan"
+        ]
+      },
+      "whitePowderPuffs": {
+        "e": [
+          "white powder dusting puffs",
+          "talc powder cloud",
+          "fine flour dusting",
+          "white dust puffs"
+        ],
+        "c": [
+          "chalk dust",
+          "powdered sugar dusting"
+        ]
+      },
+      "sweepingFlour": {
+        "e": [
+          "sweeping cloud of flour",
+          "flour dust sweeping sideways",
+          "billowing flour cloud"
+        ],
+        "c": [
+          "white powder drifting",
+          "airborne baking flour"
         ]
       }
     },

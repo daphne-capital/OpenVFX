@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.spinning-splinters",
   "src": {
-    "effects/ice/spinning-splinters.ts": "f658f2cbfa4ad88a0a3d1f019866007b83142c053b468e42112c44562652c52b"
+    "effects/ice/spinning-splinters.ts": "b5f38531401881c30428ac9d65ac0243c438801f541d1cced59331e004ad3079"
   },
   "kind": "orbit",
   "kind2": "debris",
@@ -152,6 +152,28 @@
           "icy flash shard scatter",
           "bright crystal shatter flash",
           "glaring frost shard explosion"
+        ]
+      },
+      "undertowBlades": {
+        "e": [
+          "spinning blades underwater vortex",
+          "underwater blade whirlpool",
+          "whirling blades in water"
+        ],
+        "c": [
+          "turquoise swirling current",
+          "silver blades circling"
+        ]
+      },
+      "underIce": {
+        "e": [
+          "rotating light under clear ice",
+          "turquoise glow beneath ice",
+          "light circling under ice"
+        ],
+        "c": [
+          "glowing ice ring",
+          "frozen halo"
         ]
       }
     },

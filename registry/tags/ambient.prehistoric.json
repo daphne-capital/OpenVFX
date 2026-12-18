@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.prehistoric",
   "src": {
-    "effects/ambient/prehistoric.ts": "bae4310dc9c8f9ffa9d6f5ddbddcc84e197f4a63b8a8399dd58d5bfa3401c664"
+    "effects/ambient/prehistoric.ts": "07e425e3c713acf227a608b07370cd843f74d67b4f990e6ece250af3279db924"
   },
   "kind": "strips",
   "kind2": null,
@@ -173,6 +173,17 @@
           "swaying foliage",
           "windy ferns",
           "gusty fronds"
+        ]
+      },
+      "marshReedWake": {
+        "e": [
+          "parting marsh reeds wake",
+          "reeds bending aside",
+          "marsh grass springing back"
+        ],
+        "c": [
+          "wetland vegetation",
+          "movement through a reed bed"
         ]
       }
     },

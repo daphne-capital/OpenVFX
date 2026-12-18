@@ -1,0 +1,99 @@
+{
+  "v": 1,
+  "id": "light.cloth-fold-glint",
+  "search": {
+    "en": {
+      "e": [
+        "light sweeping across pleats",
+        "fabric sheen sweep",
+        "glossy rippling cloth",
+        "silk swatch shimmer",
+        "light rolling over folds",
+        "satin curtain glint",
+        "shine traveling across fabric",
+        "drape folds lighting up"
+      ],
+      "c": [
+        "silky cloth",
+        "shiny fabric sample",
+        "wavy curtain panel",
+        "billowing satin",
+        "iridescent textile",
+        "cape catching the light",
+        "glossy cloak folds",
+        "hanging silk",
+        "bright vertical pleats",
+        "undulating hem",
+        "neon fabric ripple",
+        "striped cloth wave",
+        "light moving left to right",
+        "shimmering banner",
+        "dress fabric shine"
+      ],
+      "l": [
+        "costume preview",
+        "tailor shop",
+        "cloth pickup",
+        "stage curtain",
+        "royal wardrobe",
+        "luxurious sheen",
+        "fabric selection",
+        "fantasy cloak"
+      ]
+    },
+    "zh": {
+      "e": [
+        "光扫过布料褶皱",
+        "丝绸流光",
+        "缎面波纹反光",
+        "帷幔褶皱高光",
+        "布料逐褶亮起"
+      ],
+      "c": [
+        "披风泛光",
+        "飘动的绸布",
+        "霓虹色布料",
+        "波浪形布边",
+        "发亮的窗帘"
+      ]
+    },
+    "variants": {
+      "drawstring": {
+        "e": [
+          "cord cinching cloth bag folds",
+          "drawstring pouch pulled tight"
+        ],
+        "c": [
+          "gathered fabric purse"
+        ]
+      },
+      "moonSilk": {
+        "e": [
+          "silver sheen on blue silk",
+          "two broad silk folds",
+          "slow moonlit silk shimmer"
+        ],
+        "c": [
+          "moonlight on blue drapes",
+          "wide satin ripples",
+          "soft silver light sweep"
+        ]
+      },
+      "giltPleats": {
+        "e": [
+          "quick glint across fine pleats",
+          "pleated cloth with brocade hem",
+          "narrow flash on tight folds"
+        ],
+        "c": [
+          "ornate fabric border",
+          "closely spaced pleats",
+          "shimmering brocade trim"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T17:43:36.820Z",
+    "src": "40265e26ede1fff5929d6c95d1123d1f30e9d3d8eac67a43d41c955e969bb37b"
+  }
+}

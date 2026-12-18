@@ -37,6 +37,8 @@ export default defineEffect({
   id: 'earth.physics-sandbox',
   title: 'Limp drop test',
   category: 'earth',
+  kind: 'figure',
+  objects: ['ladder', 'torso', 'head', 'arms', 'legs'],
   use: 'A stiff wooden mannequin is let go from a stepladder and collapses into a loose heap. Play it where a physics toy lands a ragdoll, or as a funny fail; place it at the foot of the ladder.',
   find: {
     en: ['ragdoll', 'mannequin drop', 'drop test', 'physics sandbox', 'floppy fall', 'collapse', 'limp body', 'toy game', 'crash test dummy', 'wooden doll'],
@@ -68,6 +70,12 @@ export default defineEffect({
     rag: {
       about: 'A floppy rag doll: very loose joints that swing a long while, no bounce.',
       colors: ['#d9708a', '#6a3d8f', '#ffd36b'], params: { limbSlack: 1.7, stagger: 1.8, bounce: 0, sprawl: 1.4 },
+    },
+    puppetShake: {
+      about: 'A painted puppet hits the floor and its loose limbs shake before settling.',
+      colors: ['#e24636', '#315da6', '#f6a735', '#ffe0a3'], speed: 2.25,
+      parts: { ladder: { off: true } },
+      params: { dropHeight: 0.6, size: 1.5, limbSlack: 1.8, stagger: 1.75, bounce: 1, sprawl: 0.65, tumble: 0, dust: 0 },
     },
     mini: {
       about: 'A small toy figure dropped from a short step, with no dust and no bounce.',

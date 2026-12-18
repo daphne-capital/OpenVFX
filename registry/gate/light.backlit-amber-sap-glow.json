@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/backlit-amber-sap-glow.ts": "67fe9efda0f5633d9eca5c71d1867ffbb59b424e599001da9c7574fc01b70f60",
+    "effects/light/backlit-amber-sap-glow.ts": "246ab020c809a7ac426bbf74109a674a0fb4cc5a1c51a84b562a751902362906",
     "shapes/backlit-amber-sap.ts": "95283adb15fbea1ef5e108a3c8fc1a9f7404e68fe2143bb3e1bda183dbcdc4f9"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 16,
@@ -38,13 +38,15 @@
       "goldenAmber",
       "crimsonMyrrh",
       "emeraldResin",
-      "frostNectar"
+      "frostNectar",
+      "crystalDrip"
     ],
     "variantReach": {
       "goldenAmber": 1.99,
       "crimsonMyrrh": 1.653,
       "emeraldResin": 2.241,
-      "frostNectar": 1.484
+      "frostNectar": 1.484,
+      "crystalDrip": 1.756
     },
     "closest": {
       "id": "light.soft-focus-diffusion-glow",

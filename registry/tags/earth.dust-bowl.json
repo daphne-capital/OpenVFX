@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.dust-bowl",
   "src": {
-    "effects/earth/dust-bowl.ts": "29376db1dc98c0af7104b962fb1c59c80d14884693b1b397226dc011640eb163"
+    "effects/earth/dust-bowl.ts": "f870c0da7ec6b289949b8f3080a36ed69d2c317046d067e127d69eab70ee6fb0"
   },
   "kind": "fog",
   "kind2": "wash",
@@ -131,6 +131,28 @@
           "clean storm wave only",
           "sunless fenceless dust front",
           "plain advancing dust"
+        ]
+      },
+      "clearingHaze": {
+        "e": [
+          "advancing wall of clearing haze",
+          "mist bank sweeping left",
+          "clearing fog front"
+        ],
+        "c": [
+          "haze rolling away",
+          "pale blue mist wall"
+        ]
+      },
+      "rotorWash": {
+        "e": [
+          "soil dust lifting under blades",
+          "rotor wash dust",
+          "drone downwash lifting dirt"
+        ],
+        "c": [
+          "propeller blowing loose soil",
+          "dust under helicopter rotors"
         ]
       }
     },

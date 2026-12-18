@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "light.rising-color-glow",
+  "search": {
+    "variants": {
+      "risingLoops": {
+        "e": [
+          "glowing light loops rising",
+          "floating luminous rings",
+          "ascending neon hoops"
+        ],
+        "c": [
+          "spell release"
+        ]
+      }
+    }
+  }
+}

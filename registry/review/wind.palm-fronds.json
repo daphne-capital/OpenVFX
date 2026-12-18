@@ -1,0 +1,15 @@
+{
+  "id": "wind.palm-fronds",
+  "author": "astra-build-1629",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/wind/palm-fronds.ts": "b21f143f897833158a0baee0346eb5dbd1af742a94d6435715e097da75e8a56d",
+    "shapes/palm-frond.ts": "6a749c859e2af2d9d2a7471b54062260fc69cd1ad9fd8090e7f5286512907c4a"
+  },
+  "sheet": "d18abcee3eebc1461274f4733fd95b64602ad8f880b34d379eb7dda6e5fce9f3",
+  "at": "2026-12-17T17:32:30.174Z",
+  "history": []
+}

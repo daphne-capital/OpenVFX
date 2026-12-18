@@ -1,0 +1,14 @@
+{
+  "id": "earth.sand-grain-burst",
+  "author": "astra-build-1880",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/earth/sand-grain-burst.ts": "d90a5042ba09db83b28fd2ab50724451a50d77e55e47a2be2e4e8bffa0e54108"
+  },
+  "sheet": "7b64bc9a48f1055c03a84e0cbb7f5f75bee66a372fc9bdec7a1572796d4851ed",
+  "at": "2026-12-17T19:13:49.740Z",
+  "history": []
+}

@@ -124,6 +124,30 @@ export default defineEffect({
         embers: { colors: ['#ffffff', '#ffe066', '#ffb833'], size: 1.4, speed: 1.3, stretch: [1.6, 0.7], brightness: 1.3 },
       },
     },
+    rustEmbers: {
+      about: 'Bright embers drift up through the amber beams of a hanging rust-red lantern.',
+      colors: { primary: '#a13816', secondary: '#522111', accent: '#f57b2b', core: '#ffc275' },
+      speed: 0.65,
+      glow: 0.75,
+      density: 1.5,
+      params: { ribs: 8, size: 1.55, paper: 0.15, warmth: 1, reach: 5.5, wedge: 0.28, turn: 0, embers: 18, tassel: 1.15, sway: 0.1 },
+      parts: {
+        string: { colors: ['#d97838'], size: 1.6 },
+        wedges: { brightness: 1.3 },
+        embers: { colors: ['#fff2a8', '#ff912e', '#dc4114'], size: 2, stretch: [1.3, 1.6], speed: 1.5 },
+      },
+    },
+    giltRosette: {
+      about: 'A gold flower ornament turns slowly around a faceted central star.',
+      colors: { primary: '#f6aa12', secondary: '#874306', accent: '#ffac04', core: '#ffdd63' },
+      glow: 0.45,
+      params: { ribs: 12, size: 1.55, paper: 0, warmth: 1, reach: 2.65, wedge: 0.9, turn: 1, embers: 0 },
+      parts: {
+        string: { off: true },
+        tassel: { off: true },
+        wedges: { brightness: 2, colors: ['#ff9e00', '#ffbf0a'] },
+      },
+    },
   },
   build(fx) {
     const R = fx.p.size;

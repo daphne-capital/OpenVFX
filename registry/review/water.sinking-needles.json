@@ -1,0 +1,14 @@
+{
+  "id": "water.sinking-needles",
+  "author": "astra-build-2185",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/sinking-needles.ts": "4e2fd21c7d6790849dd4a40259e4aa971bbda95f3bcf88e206fea7f4e9625ea6"
+  },
+  "sheet": "98d11b259621ad771f31b24dab54c05e1cb0acad10d864a613ace6dff8c53b13",
+  "at": "2026-12-17T21:15:18.686Z",
+  "history": []
+}

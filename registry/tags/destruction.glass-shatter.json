@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.glass-shatter",
   "src": {
-    "effects/destruction/glass-shatter.ts": "aca3fe121f288773f3530c08d3f461168e809c0adb5a5e2cb5b4b012d706c2a0"
+    "effects/destruction/glass-shatter.ts": "7f22294c4da61e2355d36456e2f3a87b9efc0046ac1995653d6a0a4547edd1ce"
   },
   "kind": "debris",
   "kind2": "branch",
@@ -127,6 +127,27 @@
           "subtle background shatter",
           "small quiet glass break",
           "light shard fall"
+        ]
+      },
+      "fallingWax": {
+        "e": [
+          "falling wax shards shattering below",
+          "beeswax fragments breaking on impact",
+          "candle wax shards falling"
+        ],
+        "c": [
+          "wax chips scattering on floor"
+        ]
+      },
+      "floatingGlass": {
+        "e": [
+          "floating glass pieces flickering",
+          "glinting glass shards in midair",
+          "suspended glass fragments"
+        ],
+        "c": [
+          "floating mirror shards",
+          "twinkling crystal chips"
         ]
       }
     },

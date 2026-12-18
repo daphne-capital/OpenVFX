@@ -421,6 +421,19 @@ export default defineEffect({
       params: { beamHeight: 2.55, wispCurl: 1.25, glowSpread: 0.55 },
       parts: { groundGlow: { opacity: 0.55 } },
     },
+    sunlightStar: {
+      about: 'A six-point star of sunlight blooms at the lip of a blue glass bottle.',
+      colors: ['#ffcc45', '#ed9f21', '#ffe474'],
+      speed: 0.76,
+      params: { bottleSize: 1.26, motes: 0, glowSpread: 1.12, pulseDepth: 0.85 },
+      parts: {
+        bottle: { colors: ['#71d6ed', '#235989', '#e1ffff'] },
+        neckFlare: { size: 1.9 },
+        lightBeam: { off: true },
+        wisps: { off: true },
+        groundGlow: { colors: ['#78d1eb', '#206999', '#fff0af'], opacity: 0.36 },
+      },
+    },
     lantern: {
       about: 'Compact warm bedside bottle casting a broad low halo with no stray wisps or motes.',
       scale: 0.88,

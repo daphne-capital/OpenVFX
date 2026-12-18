@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.pulsing-light-circle",
   "src": {
-    "effects/light/pulsing-light-circle.ts": "c55ea5ee1eeb9186687fffe9db786e2c6e1793f1b5934b12d7dbd016033485d8"
+    "effects/light/pulsing-light-circle.ts": "4015123ab94632f047a6d5c38a43e8b8152c64be8af0c651a94de5816d52e6cd"
   },
   "kind": "lamprow",
   "kind2": "rings",
@@ -103,6 +103,17 @@
         "c": [
           "fairground lamp cluster pulse",
           "sequential bulb ring lights"
+        ]
+      },
+      "overlappingHalos": {
+        "e": [
+          "pulsing halos overlapping between dots",
+          "overlapping halos",
+          "pulsating ring of dots"
+        ],
+        "c": [
+          "cyan and violet lights",
+          "glowing dots expanding outward"
         ]
       }
     },

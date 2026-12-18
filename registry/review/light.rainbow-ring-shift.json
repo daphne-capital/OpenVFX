@@ -1,0 +1,15 @@
+{
+  "id": "light.rainbow-ring-shift",
+  "author": "astra-build-2400",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/rainbow-ring-shift.ts": "9750cf4910854450c61d353613ce4e0602e6baa78ce81d7cecbae21806c9ffce",
+    "shapes/rainbow-band.ts": "7fd11293808862baf5fba1559cf0b2d7eced0bb1aa5a1b7125092e0e7590ee38"
+  },
+  "sheet": "ba1215390e90e80d266acc108b574be79dc37745c11f7cc020426f5a23f41ee6",
+  "at": "2026-12-17T22:07:33.004Z",
+  "history": []
+}

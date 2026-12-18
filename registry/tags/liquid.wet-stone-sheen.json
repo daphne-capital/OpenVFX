@@ -1,0 +1,85 @@
+{
+  "v": 1,
+  "id": "liquid.wet-stone-sheen",
+  "search": {
+    "en": {
+      "e": [
+        "rock getting wet and shiny",
+        "water spreading across flagstone",
+        "shimmer on wet rock",
+        "stone darkening in rain",
+        "moving reflection on wet pavement",
+        "glossy wet paving stone",
+        "wet patch spreading on stone"
+      ],
+      "c": [
+        "glistening cobblestone",
+        "water beading on rock",
+        "damp stone slab",
+        "rain soaked pavement",
+        "puddle sheen on ground",
+        "darkening ground patch",
+        "water glint on stone floor",
+        "slick stepping stone",
+        "reflective wet ground",
+        "light streak across rock",
+        "wet rough stone texture"
+      ],
+      "l": [
+        "rainy courtyard",
+        "cave floor moisture",
+        "slippery terrain",
+        "river crossing",
+        "after a shower",
+        "dungeon walkway"
+      ]
+    },
+    "zh": {
+      "e": [
+        "石板遇水变深",
+        "湿石头反光",
+        "石面水渍蔓延"
+      ],
+      "c": [
+        "雨后石板路",
+        "湿滑地面"
+      ]
+    },
+    "variants": {
+      "drying": {
+        "e": [
+          "drying wet stone sheen",
+          "wet rock drying out",
+          "receding damp patch"
+        ],
+        "c": [
+          "evaporating rain on paving",
+          "fading wet surface reflection"
+        ]
+      },
+      "drizzle": {
+        "e": [
+          "fine droplets on pale cobbles",
+          "small wet cobblestone glints"
+        ],
+        "c": [
+          "light rain beads",
+          "speckled damp paving"
+        ]
+      },
+      "polishedSlate": {
+        "e": [
+          "silver gleam across blue slate",
+          "polished slate reflection sweep"
+        ],
+        "c": [
+          "long glossy stone slab",
+          "broad silvery highlight"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T22:26:47.476Z",
+    "src": "8281599f36ffc389253cb3706dcf96e48673166b1caa76743281192406ce41ba"
+  }
+}

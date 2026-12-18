@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/sung-pearl-oyster.ts": "31e5c5f7df5c17683ff619082c9c8140849086b212256eb952409f288f20f16d",
+    "effects/ambient/sung-pearl-oyster.ts": "1e86de813e23e0ad261d805be05490f6dc80f851684dfaf11e791688b24c63f5",
     "shapes/ambient-sung-pearl-oyster.ts": "08544b1054b246a2785ef0491d325e74d03bc27b092b1a19097ee937a151302f",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 16,
@@ -45,6 +45,7 @@
       "coralChorus",
       "sandHollow",
       "washedShells",
+      "darkShellSpread",
       "sandSoundWave"
     ],
     "variantReach": {
@@ -54,6 +55,7 @@
       "coralChorus": 1.547,
       "sandHollow": 2.143,
       "washedShells": 2.145,
+      "darkShellSpread": 2.595,
       "sandSoundWave": 2.198
     },
     "closest": {

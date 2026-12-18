@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.canyons",
   "src": {
-    "effects/earth/canyons.ts": "0040267f4097f722f58a451f4791c9f318e1a36d9ffa323a3366ec8142be42ad"
+    "effects/earth/canyons.ts": "57b55822f1e8fa15bca70e51d662728884ca5fab7557854d238dd1bd15491f14"
   },
   "kind": "sweep",
   "kind2": null,
@@ -176,6 +176,36 @@
           "bright streaks along dark wall",
           "night wall passing light lines",
           "flashing light bands on tiles"
+        ]
+      },
+      "wovenSunset": {
+        "e": [
+          "warm shifting rug stripes",
+          "striped rug in sunlight",
+          "moving amber carpet bands"
+        ],
+        "c": [
+          "warm horizontal stripes"
+        ]
+      },
+      "rockLightSpots": {
+        "e": [
+          "moving light spots rock",
+          "golden spots on stone",
+          "drifting lights over rock"
+        ],
+        "c": [
+          "speckled cave wall"
+        ]
+      },
+      "crimsonBreath": {
+        "e": [
+          "breathing deep crimson rock stripe",
+          "pulsing red rock band",
+          "crimson stripe on slate"
+        ],
+        "c": [
+          "red light on stone"
         ]
       }
     },

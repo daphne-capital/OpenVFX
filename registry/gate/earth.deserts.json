@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/deserts.ts": "1c18e4160ebdd4d7e7c52bdc3d9abb70114aeb52b211b6085b11a2de2feab8da",
+    "effects/earth/deserts.ts": "1bafd0915ee0f2c3159d58ceca1f648f9c88242ccadaae585db7b27b44115e3c",
     "shapes/earth-deserts.ts": "da6a6e69077724af9fb08d8c9b7d93e9f280936ba50dd163b1404498390750fa"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 24,
@@ -38,14 +38,20 @@
       "white",
       "storm",
       "mini",
-      "sunStreaks"
+      "grainStorm",
+      "sunStreaks",
+      "rollingSand",
+      "tidalRipples"
     ],
     "variantReach": {
       "red": 2.38,
       "white": 2.38,
       "storm": 2.38,
       "mini": 2.173,
-      "sunStreaks": 3.508
+      "grainStorm": 2.999,
+      "sunStreaks": 3.508,
+      "rollingSand": 4.365,
+      "tidalRipples": 3.427
     },
     "closest": {
       "id": "tech.battery-post-crust-fizz",

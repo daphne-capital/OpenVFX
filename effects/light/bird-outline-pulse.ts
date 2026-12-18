@@ -390,6 +390,19 @@ export default defineEffect({
       colors: ['#5668c9', '#252c63', '#a694ff'],
       params: { thickness: 1.65, wingArch: -0.15, glow: 0.50, moteCount: 0 },
     },
+    clapEcho: {
+      about: 'A sharp central flash sends three quick pairs of blue light waves out to either side.',
+      colors: ['#49dfff', '#516af5', '#bcfaff'],
+      speed: 1.6,
+      parts: {
+        birdSilhouette: { off: true },
+        birdOutline: { off: true },
+        pulseWave: { off: true },
+        pulseCore: { size: 0.94 },
+        wingSweeps: { size: 2 },
+      },
+      params: { wingSpan: 1.28, wingArch: -0.25, pulseCount: 3, thickness: 1.8, glow: 1.4, moteCount: 0, sparkCount: 0 },
+    },
     underwaterPulse: {
       about: 'Bioluminescent sea-teal underwater outline pulsing slowly with wide aquatic ripples and buoyant rising bubble motes.',
       colors: ['#14d8d0', '#0a4f78', '#6affef'],

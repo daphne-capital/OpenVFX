@@ -164,6 +164,18 @@ export default defineEffect({
       params: { amount: 8, tumble: 4.8, curl: 1, updraft: 1.6, strips: 4, fall: 1.0, paper: 1.45, spread: 1.8 },
       parts: { updraft: { off: true }, glints: { off: true }, light: { off: true }, strip: { size: 1.3 }, confetti: { size: 0.85 } },
     },
+    paperScrap: {
+      about: 'A single pink scrap of paper flutters down toward the grass in a light breeze.',
+      colors: ['#e64178', '#fb6994', '#c92761', '#ff91b5'], glow: 0, density: 0.125, speed: 0.75, wind: 0.5,
+      params: { amount: 8, paper: 1.8, spread: 1, tumble: 2.7, curl: 0.62, fall: 1.95, strips: 0 },
+      parts: { updraft: { off: true }, glints: { off: true }, light: { off: true }, confetti: { size: 3.2 } },
+    },
+    ticketStub: {
+      about: 'A single cream ticket stub flutters down the aisle, tipping from face to edge as it falls.',
+      colors: ['#e3b469', '#af7b42', '#ecc987', '#f7dba1'], glow: 0, density: 0.125, speed: 0.8, wind: 1.1,
+      params: { amount: 8, paper: 1.8, spread: 1, tumble: 2.1, curl: 0.58, fall: 2.5, strips: 0 },
+      parts: { updraft: { off: true }, glints: { off: true }, light: { off: true }, confetti: { size: 2.25 } },
+    },
   },
   build(fx) {
     confetti(fx, false);

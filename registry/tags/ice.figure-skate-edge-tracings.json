@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.figure-skate-edge-tracings",
   "src": {
-    "effects/ice/figure-skate-edge-tracings.ts": "33231782dad1448d9cafa3b95693dd239c236152a1959830ee8e3cd2ad0342b2"
+    "effects/ice/figure-skate-edge-tracings.ts": "ee4ef08b7bfc0fae6e2348f8900b936ba27c1e92d9f5c54341b94b414bacc994"
   },
   "kind": "trace",
   "kind2": null,
@@ -130,6 +130,28 @@
           "wide sweeping spotlight arc",
           "heavy shaved ice burst",
           "bold red edge trail"
+        ]
+      },
+      "chipScatter": {
+        "e": [
+          "ice skate chips scatter",
+          "skate blade ice spray",
+          "skating ice shavings"
+        ],
+        "c": [
+          "skate stop spray",
+          "ice chips flying"
+        ]
+      },
+      "riverSunset": {
+        "e": [
+          "sunset glints on river ice",
+          "golden reflection on ice",
+          "frozen river at dusk"
+        ],
+        "c": [
+          "winter sunset",
+          "evening light on ice"
         ]
       }
     },

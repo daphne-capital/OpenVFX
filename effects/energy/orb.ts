@@ -310,6 +310,12 @@ export default defineEffect({
       params: { rings: 1, ringRadius: 1.75, pulse: 0.4, motes: 0 },
       parts: { arcs: { off: true } },
     },
+    stationRibbon: {
+      about: 'A bright glint travels along a tilted cyan plasma ribbon around a compact station power core.',
+      colors: ['#258cff', '#5221d0', '#12ebfc'],
+      params: { rings: 1, ringRadius: 2.1, ringSpeed: 1, shell: 2.2, pulse: 0.65, motes: 0 },
+      parts: { core: { size: 0.38 }, arcs: { off: true }, glow: { off: true } },
+    },
     mini: {
       about: 'A compact floating power core: half the size with two tight thin rings and a few orbiting motes.',
       params: { radius: 0.42, rings: 2, ringRadius: 1.45, shell: 0.75, motes: 6, arcRate: 3 },

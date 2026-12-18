@@ -166,6 +166,8 @@ export default defineEffect({
   id: 'earth.fossils',
   title: 'Brushed fossil',
   category: 'earth',
+  kind: 'grains',
+  objects: ['matrix', 'bone', 'brush'],
   use: 'A dig site or museum bench: a stiff brush sweeps a fossil rib, lifts a cloud of fine powder that drifts sideways and settles on the rock in soft drifts. Play it on the find; stop it when the brushing is done.',
   find: {
     en: ['fossil', 'paleontology', 'archaeology dig', 'brushing dust', 'excavation', 'bone brush', 'dust cloud', 'museum prep'],
@@ -206,6 +208,31 @@ export default defineEffect({
     scrub: {
       about: 'A fast hard scrub: quick strokes and a big billowing cloud thrown high.',
       params: { strokes: 3, density: 2.2, lift: 1.7, drift: 1.2, settle: 0.6 },
+    },
+    crumbSweep: {
+      about: 'A pale brush gently sweeps golden crumbs aside in low arcs.',
+      colors: ['#f5ce88', '#cd7942', '#bf722c', '#e9a343'], speed: 0.85, scale: 1.25, glow: 0,
+      params: { boneThickness: 0.1, reach: 0.85, density: 0.52, drift: 0.45, lift: 0.7, grainSize: 1.5, settle: 1.9 },
+      parts: { bone: { off: true }, matrix: { off: true }, drifts: { off: true } },
+    },
+    copperPatina: {
+      about: 'A stiff brush sweeps chalky green patina off a curved copper strip.',
+      colors: ['#8dd9be', '#604032', '#47b39c', '#e3f3df'], glow: 0, scale: 1.2,
+      params: { boneLength: 2.7, boneThickness: 0.29, reach: 0.94, density: 2.5, drift: 0.2, lift: 1, grainSize: 1, settle: 1.5 },
+      parts: {
+        matrix: { off: true }, drifts: { off: true },
+        bone: { colors: ['#d47849', '#783620', '#914126', '#ffcb8f'] },
+        brush: { colors: ['#e9d4a6', '#cb8a50', '#98aba6', '#fff1ce'] },
+      },
+    },
+    blushDusting: {
+      about: 'A makeup brush sweeps pale powder through a soft cloud of rosy blush.',
+      colors: ['#f38fa5', '#aa4865', '#ffb39f', '#ffead9'], speed: 0.8, scale: 1.55, glow: 0,
+      params: { boneLength: 1.85, boneThickness: 0.14, reach: 0.56, density: 1.85, drift: 0, lift: 0.94, grainSize: 1.5, settle: 0.58 },
+      parts: {
+        bone: { off: true }, matrix: { off: true }, drifts: { off: true },
+        brush: { colors: ['#ffc4b3', '#cb7290', '#f3ba88', '#fff0df'] },
+      },
     },
     tiny: {
       about: 'A small find, like a tooth or a shell: a short bone, a small brush stroke and fine grains.',

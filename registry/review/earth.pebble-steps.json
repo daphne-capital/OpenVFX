@@ -1,0 +1,15 @@
+{
+  "id": "earth.pebble-steps",
+  "author": "astra-build-1977",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/earth/pebble-steps.ts": "9876871cec20d7bc339b5b31f49461b04a3531b7f20af708c268b1df014229b5",
+    "shapes/pebble-steps.ts": "a98d3345b84cd1bff8ffdddcdd84d008f68bd91dde082c54c172a2f8a5294575"
+  },
+  "sheet": "5a352cffbcbeef43a6f40ea26bf2f6c45397406933e8578a47272377e26598df",
+  "at": "2026-12-17T20:02:58.593Z",
+  "history": []
+}

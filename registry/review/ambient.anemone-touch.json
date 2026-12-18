@@ -1,0 +1,15 @@
+{
+  "id": "ambient.anemone-touch",
+  "author": "astra-build-2418",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/anemone-touch.ts": "ea2fb1ccb9e02bc302899ab8edb3b495224ed365edc996f0ede08cca47a627ce",
+    "shapes/anemone-touch.ts": "df36df50563f513ba7c50155974e16b35c9183870327b845c3d6f0d304509b82"
+  },
+  "sheet": "c14a414830a299a8824d84250842b47efcf05e1ebadcee379e9e01a6b88d967f",
+  "at": "2026-12-17T22:14:45.720Z",
+  "history": []
+}

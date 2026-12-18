@@ -1,0 +1,15 @@
+{
+  "id": "wind.hedge-ripple",
+  "author": "astra-build-2384",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/wind/hedge-ripple.ts": "bdd3216496e6aff8708045cde0899e4a5ea67afd4ee37ac7681ce75719bd0cf4",
+    "shapes/hedge-sprigs.ts": "2ced04cfa712e978d2ba2bb9120d62ffcda5415049d876cfbcb3d0b1f67a8bbf"
+  },
+  "sheet": "856e657d6ea86c52b031362253f329336cd57f025ec302c6cbe356a5a0468e19",
+  "at": "2026-12-17T22:01:57.570Z",
+  "history": []
+}

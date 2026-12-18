@@ -1,0 +1,15 @@
+{
+  "id": "water.muddy-wheel-tracks",
+  "author": "astra-build-1538",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/muddy-wheel-tracks.ts": "23785a2ca76cc338264eec5e78d3a75c987e0368e29100ceb16ab5719e995345",
+    "shapes/wheel-rut.ts": "953ee0c8a94ee652f273550fc132ac3874eb2bcc68d3be92139aa22105c63fa0"
+  },
+  "sheet": "bf887c1bb2959c3305599c41ad5c627e05e6b9cf1767f33876902db2d7ab1873",
+  "at": "2026-12-17T16:59:49.324Z",
+  "history": []
+}

@@ -58,6 +58,15 @@ export default defineEffect({
       about: 'Backlit by a low evening sun: a broad amber shaft, a warm mist and many bright glints.',
       colors: ['#ff9a4d', '#b8482a', '#ffd27a', '#fff3d6'], params: { beam: 2, glints: 26, mist: 20 },
     },
+    goldToRose: {
+      about: 'A fan of golden droplets slows and fades into a soft rose mist.',
+      colors: ['#ff4799', '#ffbf38', '#ffac29', '#ffe684'],
+      params: { sprayAngle: 1.45, reach: 2.1, drops: 84, dropSize: 1.5, mist: 32, glints: 0, linger: 1.35 },
+      parts: {
+        shaft: { off: true }, nozzle: { off: true }, light: { off: true },
+        mist: { size: 1.6, colors: ['#ff57ae', '#ffab68', '#ffac29', '#ffe684'] },
+      },
+    },
     fountain: {
       about: 'Sunlit fountain spray: sparkling water droplets and fine mist flickering with bright glints across a shaft of sunlight.',
       colors: ['#4cd4ff', '#2196d4', '#fff0a6', '#ffffff'],

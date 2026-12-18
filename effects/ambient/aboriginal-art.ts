@@ -159,6 +159,20 @@ export default defineEffect({
       about: 'Cool blue points that gather slowly, as stars settle into a sky chart.',
       colors: ['#4aa3ff', '#1b3a8a', '#cfe8ff'], params: { drift: 1, scatter: 2.3, settle: 1.7 }, speed: 0.85,
     },
+    ceilingDrift: {
+      about: 'Soft blue and lavender dots drift slowly into rows like a night light projected on a ceiling.',
+      colors: { primary: '#829aff', secondary: '#a795ff', accent: '#89dfff', gold: '#95baff' },
+      speed: 0.42, glow: 1.5, intensity: 0.48,
+      params: { columns: 6, spacing: 0.54, dotSize: 0.15, settle: 1.9, scatter: 1.75, drift: 1, twinkle: 0.35 },
+      parts: { dots: { size: 2.1 }, ground: { off: true }, rings: { off: true } },
+    },
+    inkStipple: {
+      about: 'Tiny charcoal dots settle into a close field of still stippling on a light surface.',
+      colors: { primary: '#514d52', secondary: '#706865', accent: '#514d57', gold: '#5e5a60' },
+      blend: 'normal', glow: 0,
+      params: { columns: 9, spacing: 0.44, dotSize: 0.11, settle: 0.6, scatter: 1, drift: 0, twinkle: 0 },
+      parts: { ground: { off: true }, rings: { off: true }, light: { off: true } },
+    },
     glowGrid: {
       about: 'A crisp, steady glowing grid of bright cyan dots that snap quickly into place without rings or haze.',
       colors: ['#00e5ff', '#009dff', '#7cf3ff'], glow: 2.4,

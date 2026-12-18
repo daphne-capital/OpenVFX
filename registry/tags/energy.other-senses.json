@@ -2,7 +2,7 @@
   "v": 1,
   "id": "energy.other-senses",
   "src": {
-    "effects/energy/other-senses.ts": "63f010adf7116660f9d4f6368d3be8fd7170241907b2732e1cfbbaa751dcea70"
+    "effects/energy/other-senses.ts": "467da51ff9e36ce9add0b3194d682c6ed6468fd8f8522fa7c970fd256d304ee4"
   },
   "kind": "rings",
   "kind2": null,
@@ -119,6 +119,16 @@
           "subtle short radar ring",
           "whispered sound check",
           "small nearby sense"
+        ]
+      },
+      "echoStreaks": {
+        "e": [
+          "fading sound echo streaks",
+          "blue sound wave streaks",
+          "fading sonar streaks"
+        ],
+        "c": [
+          "echo rings with light streaks"
         ]
       }
     },

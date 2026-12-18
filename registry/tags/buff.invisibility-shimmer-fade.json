@@ -2,7 +2,7 @@
   "v": 1,
   "id": "buff.invisibility-shimmer-fade",
   "src": {
-    "effects/buff/invisibility-shimmer-fade.ts": "7a11ea512148baccc2d1c004c1ef6694f6789e533d92f1d29e61c7fb9292ecea"
+    "effects/buff/invisibility-shimmer-fade.ts": "626f9455cc25dfe0cabe08ceeba04ed2cc7404ee6796dbe9e1933046ae0ab9f5"
   },
   "kind": "creep",
   "kind2": "shimmer",
@@ -129,6 +129,17 @@
           "fast dodge invisibility",
           "split second vanish",
           "snappy escape cloak"
+        ]
+      },
+      "fadingStrands": {
+        "e": [
+          "faded strand outlines lingering briefly",
+          "two fading wisps",
+          "wavering blue threads"
+        ],
+        "c": [
+          "lingering afterimage",
+          "ghostly ribbon trails"
         ]
       }
     },

@@ -64,6 +64,12 @@ export default defineEffect({
       about: 'Amber rock strata panels unroll in layered slabs.',
       colors: ['#e8941a', '#73350c', '#ffd875'], params: { strata: 1, grid: 4, gap: 0.22, curl: 0.15, angle: 0.24 },
     },
+    blueToMint: {
+      about: 'Blue layers peel back through turquoise to reveal a mint sheet.',
+      colors: ['#2696fa', '#144fd4', '#a3dfff'],
+      parts: { baseSheet: { hue: -49, saturation: 0.91, brightness: 1.3 }, middleSheet: { hue: -25 } },
+      params: { gap: 0.26, curl: 0.1, angle: 0.22, grid: 3, stagger: 0.36, strata: 1 },
+    },
     paperSky: {
       about: 'Pale sky-blue paper sheets peel back in broad curls for a scene transition.',
       colors: ['#68b8f8', '#3478c6', '#f8fbff'],

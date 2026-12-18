@@ -1,0 +1,81 @@
+{
+  "v": 1,
+  "id": "ambient.raindrop-strings",
+  "search": {
+    "en": {
+      "e": [
+        "swaying raindrop curtain",
+        "strings of glinting water drops",
+        "dangling dewdrop strands",
+        "beaded rain fringe",
+        "twinkling teardrops on strings",
+        "swinging water bead curtain"
+      ],
+      "c": [
+        "hanging crystal drops",
+        "dew garland",
+        "swaying bead strands",
+        "sparkly window beads",
+        "drops under eaves",
+        "raindrop mobile",
+        "glittering rain chains",
+        "suspended droplets",
+        "chandelier teardrops",
+        "beads catching light"
+      ],
+      "l": [
+        "rain garden",
+        "enchanted window",
+        "delicate hanging ornament",
+        "dreamy rain",
+        "wet garden decor",
+        "gentle breeze"
+      ]
+    },
+    "zh": {
+      "e": [
+        "摇曳的雨滴珠帘",
+        "闪光水珠串"
+      ],
+      "c": [
+        "屋檐水滴",
+        "露珠挂饰",
+        "水晶帘"
+      ]
+    },
+    "variants": {
+      "rainbowSway": {
+        "e": [
+          "swaying colorful raindrop strings",
+          "swinging rainbow water beads"
+        ],
+        "c": [
+          "multicolored droplet curtain"
+        ]
+      },
+      "icicles": {
+        "e": [
+          "still fringe of icy droplets"
+        ],
+        "c": [
+          "silver blue icicle beads",
+          "frozen eaves",
+          "dense winter rain strands"
+        ]
+      },
+      "amber": {
+        "e": [
+          "three honey drop strands"
+        ],
+        "c": [
+          "amber beads at sunset",
+          "large golden hanging drops",
+          "warm honey curtain"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T21:02:50.434Z",
+    "src": "08e51c56a0764b3bdd59b5725b87ba36f42b6431d0279ebf891e690837d8e42d"
+  }
+}

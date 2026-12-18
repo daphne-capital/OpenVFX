@@ -1,0 +1,15 @@
+{
+  "id": "light.crystal-speck-flare",
+  "author": "astra-build-2630",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/crystal-speck-flare.ts": "beb56de3b851bb66d5363ae34115f5220983e1ab40dd942c232248f95562e8c1",
+    "shapes/crystal-speck-flare.ts": "4b496c00cbe8069b505f24032c30cba951cc9b6701b865d98c1fb16809a05efc"
+  },
+  "sheet": "0b31d762449610e4737eaf21212207ee554b87bad5b6fe18ef30adc3fe3a2e5d",
+  "at": "2026-12-17T23:50:05.130Z",
+  "history": []
+}

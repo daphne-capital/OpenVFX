@@ -1,0 +1,15 @@
+{
+  "id": "smoke.pulsing-mist-ring",
+  "author": "astra-build-1703",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/smoke/pulsing-mist-ring.ts": "9c9570dc5d1ea93613e9a90ea808ace6f97f65e730f9d5faae362c6093bb1df8",
+    "shapes/pulsing-mist-ring.ts": "dc247769a91f298b5f5b8f38a834cdf8e86986a1f50751c7ca06fa75924df47b"
+  },
+  "sheet": "bd8a1b8368d4b56a4c4e8b826c54bb74c23dd27eb6bfd00c89b8ce3c26f5ca99",
+  "at": "2026-12-17T18:02:31.697Z",
+  "history": []
+}

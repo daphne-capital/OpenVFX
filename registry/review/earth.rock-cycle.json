@@ -1,15 +1,15 @@
 {
   "id": "earth.rock-cycle",
-  "author": "build3-265",
+  "author": "astra-build-2204",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/earth/rock-cycle.ts": "5e3e94b9d3a060ea39a2e1b0b34eb6f8b07a8f65a2aea31f10aec61b667fbc36",
+    "effects/earth/rock-cycle.ts": "bbf0e4611423b49974b52a9ee664f65012116f9fdf82be734d9f20bcb8f532c9",
     "shapes/earth-silt.ts": "ff8ebc3ef10a12cdda0162e728252c2e66fa967b6575d76aee95ac2f86edf951"
   },
   "sheet": "80867b67f8ac99f8d87e8a47e2308c3a4c6177cdb0d2d82d7a4bd8d9f47b2058",
-  "at": "2026-12-17T03:12:10.758Z",
+  "at": "2026-12-17T21:09:34.370Z",
   "history": []
 }

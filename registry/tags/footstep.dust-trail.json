@@ -23,6 +23,49 @@
   "note": "no objects; prints, dust puffs and grains remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "alternating dusty footprints",
+        "four running footfalls",
+        "dust puffs behind runner",
+        "vanishing sprint tracks",
+        "rapid footstep dust sequence",
+        "running shoes kicking up dust",
+        "staggered trail of prints"
+      ],
+      "c": [
+        "dusty boot tracks",
+        "footprints fading away",
+        "little clouds at each step",
+        "dirt kicked up running",
+        "left right footsteps",
+        "sprinting across dirt",
+        "grit flying from heels",
+        "short footstep trail",
+        "dash dust particles",
+        "runner leaving tracks"
+      ],
+      "l": [
+        "chase scene",
+        "dry dirt road",
+        "platformer run cycle",
+        "quick getaway",
+        "desert sprint",
+        "speed boost"
+      ]
+    },
+    "zh": {
+      "e": [
+        "跑步扬尘脚印",
+        "交替消失的脚印",
+        "奔跑脚下尘土"
+      ],
+      "c": [
+        "冲刺尘迹",
+        "脚步粒子",
+        "鞋底扬沙"
+      ]
+    },
     "variants": {
       "paleSeeds": {
         "e": [
@@ -32,7 +75,30 @@
         "c": [
           "running through a meadow"
         ]
+      },
+      "sprint": {
+        "e": [
+          "long strides throwing grit",
+          "tall sprint dust clouds"
+        ],
+        "c": [
+          "sprinter kickback",
+          "full speed dust plumes"
+        ]
+      },
+      "trudge": {
+        "e": [
+          "heavy boot powder trail",
+          "short plodding footsteps"
+        ],
+        "c": [
+          "low lingering dust",
+          "wide trudging steps"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T17:15:01.267Z",
+    "src": "44ad0efb65aa374bdccae775a34d340ca469bdc0486172463cac2e1cb375d028"
   }
 }

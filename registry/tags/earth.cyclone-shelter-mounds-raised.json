@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.cyclone-shelter-mounds-raised",
   "src": {
-    "effects/earth/cyclone-shelter-mounds-raised.ts": "2627505e3e7df06cc610b94949a0250c7f24bd529b0d2467d7f97685dfde75d9"
+    "effects/earth/cyclone-shelter-mounds-raised.ts": "e7bb41cc5f2a1e963a3bf7d035b49cdcad7b2d5bc60f2f46d585c1473f6dae05"
   },
   "kind": "debris",
   "kind2": "rings",
@@ -21,13 +21,11 @@
       "destruction"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:astra-build-1860",
   "at": "2026-12-16T21:36:08.460Z",
   "passes": 2,
   "note": "shockwave, dust puffs and clay clods remain",
-  "flags": [
-    "moving-matter:tamper"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -136,6 +134,16 @@
           "soft soil settling",
           "no tamper dirt mound",
           "calm construction finish"
+        ]
+      },
+      "slowWhiteMound": {
+        "e": [
+          "white mound rising slowly",
+          "white hill growing from ground",
+          "pale mound building up"
+        ],
+        "c": [
+          "snowbank rising"
         ]
       }
     },

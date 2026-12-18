@@ -1,0 +1,82 @@
+{
+  "v": 1,
+  "id": "earth.sand-grain-burst",
+  "search": {
+    "en": {
+      "e": [
+        "sand footstep spray",
+        "small puff of sand grains",
+        "sand particles kicked upward",
+        "burst of flying grit",
+        "sand splash underfoot",
+        "sandy landing particle burst"
+      ],
+      "c": [
+        "beach footstep particles",
+        "sand spray on contact",
+        "tiny grains flying apart",
+        "golden grit particles",
+        "grains falling back down",
+        "dune footfall",
+        "low granular splash",
+        "sand scuff",
+        "loose dirt kickup",
+        "sand landing puff",
+        "sprinkle of grit"
+      ],
+      "l": [
+        "desert running",
+        "beach sprint",
+        "jump landing",
+        "dusty footsteps",
+        "ground hit debris"
+      ]
+    },
+    "zh": {
+      "e": [
+        "脚下沙粒飞溅",
+        "小股沙粒扬起",
+        "落地溅沙"
+      ],
+      "c": [
+        "沙地脚步",
+        "细沙散落",
+        "沙滩奔跑"
+      ]
+    },
+    "variants": {
+      "broth": {
+        "e": [
+          "tiny grains bursting in broth",
+          "grains popping in soup"
+        ],
+        "c": [
+          "soup surface ripple"
+        ]
+      },
+      "dune": {
+        "e": [
+          "wide low ochre sand spray",
+          "heel sliding through sand"
+        ],
+        "c": [
+          "sunlit sand skid",
+          "desert brake spray"
+        ]
+      },
+      "gravel": {
+        "e": [
+          "narrow spray of slate chips",
+          "coarse gravel kicked up"
+        ],
+        "c": [
+          "heavy pebble scatter",
+          "gray stone grit"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T21:02:50.399Z",
+    "src": "d90a5042ba09db83b28fd2ab50724451a50d77e55e47a2be2e4e8bffa0e54108"
+  }
+}

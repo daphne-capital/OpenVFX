@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.bokeh-disc-night-city",
   "src": {
-    "effects/light/bokeh-disc-night-city.ts": "91616a763d13f2cef506808a55ccdb8a7a7d1e64fba2907a5b7a6f177097e529"
+    "effects/light/bokeh-disc-night-city.ts": "64e979528cb972537815d25bdbda6e7a45febcba8837e09e6fbc08437a5cb2c1"
   },
   "kind": "glints",
   "kind2": "trail",
@@ -116,6 +116,27 @@
         "c": [
           "dense golden light orbs",
           "cozy evening street blur"
+        ]
+      },
+      "headlightSnow": {
+        "e": [
+          "snowflakes drifting through headlights",
+          "snow in headlights",
+          "night driving snowfall"
+        ],
+        "c": [
+          "winter road at night"
+        ]
+      },
+      "windshieldHeadlights": {
+        "e": [
+          "blurred headlights on windshield",
+          "out of focus headlights",
+          "oncoming headlight bokeh"
+        ],
+        "c": [
+          "night driving through rain",
+          "wet windshield reflections"
         ]
       }
     },

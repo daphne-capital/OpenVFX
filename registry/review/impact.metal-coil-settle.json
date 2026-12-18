@@ -1,0 +1,14 @@
+{
+  "id": "impact.metal-coil-settle",
+  "author": "astra-build-1513",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/impact/metal-coil-settle.ts": "72cecb073a19d0c4bc99d4b1c58e041f8dda1ff88157db8b55a8cb4ab75228ea"
+  },
+  "sheet": "0f4e6372ef704b2fefc5f6d3292cd8c0c3f3a25f3df931058df04cc829b0af4f",
+  "at": "2026-12-17T16:47:44.935Z",
+  "history": []
+}

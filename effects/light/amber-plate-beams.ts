@@ -335,6 +335,16 @@ export default defineEffect({
       shapes: { mote: 'diamond' },
       params: { plates: 3, plateSize: 0.48, beamWidth: 1.25, glints: 1.8, dust: 26 },
     },
+    wideningAmber: {
+      about: 'Close shafts of warm amber light open slowly into a broad golden beam.',
+      colors: ['#ffb339', '#cc601e', '#ffe9a1', '#fff9de'],
+      speed: 0.16,
+      params: {
+        plates: 6, span: 1.5, plateSize: 0.5, beamHeight: 3.1, beamWidth: 1.4,
+        slant: 0, sway: 0.1, glints: 0, dust: 0,
+      },
+      parts: { plates: { off: true }, pools: { off: true } },
+    },
     beamsOnly: {
       about: 'Just the slanting amber light beams, pools, glints and dust with no plates drawn, ready to lay over the game\'s own dishes.',
       params: { beamWidth: 1.12, slant: 14, glints: 1.3, dust: 22 },

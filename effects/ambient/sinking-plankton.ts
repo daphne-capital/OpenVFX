@@ -100,6 +100,12 @@ export default defineEffect({
       about: 'Sparse blue lights fall quickly through still deep water.',
       colors: ['#589eff', '#424ec0', '#97f2ff'], params: { count: 46, sink: 3.24, drift: 0.065, size: 0.15 },
     },
+    amberWarning: {
+      about: 'A brief amber warning flash lights the water as tiny teal and gold flecks sink.',
+      colors: ['#ff7905', '#238799', '#ffb32e'],
+      params: { count: 48, radius: 1.36, size: 0.14, sink: 1.85, drift: 0.14, flash: 1.4, delay: 0.065 },
+      parts: { flash: { size: 1.52 }, cells: { size: 0.39 }, glints: { off: true } },
+    },
     redTide: {
       about: 'A tight patch of amber algae flares up in a turbulent current.',
       colors: ['#ff773d', '#ca2b58', '#ffe487'], params: { radius: 1.35, drift: 0.34, flash: 1.32, delay: 0.07 },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.ember-mirage",
   "src": {
-    "effects/ambient/ember-mirage.ts": "101d0c7fb275bf015d2e3c9a62756f3c5fa8745d2926243f9597887ffea5addc"
+    "effects/ambient/ember-mirage.ts": "5dabc53fb613987576a32412dbd116cfe9f266b592b88cc80145d6e413784557"
   },
   "kind": "motes",
   "kind2": "shimmer",
@@ -114,6 +114,17 @@
           "fragrant green heat haze",
           "warm air rising from cauldron",
           "boiling leaves shimmer mist"
+        ]
+      },
+      "wallHeat": {
+        "e": [
+          "rising heat wobbling wall paint",
+          "heat rippling a painted wall",
+          "wall paint heat distortion"
+        ],
+        "c": [
+          "sun heated plaster shimmer",
+          "heat waves along a wall"
         ]
       }
     },

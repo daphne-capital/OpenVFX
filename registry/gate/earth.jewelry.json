@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/jewelry.ts": "742e97f23ecb8cc6c6b3078fd6595af7dcc20e68748a5e175f2c62b01b751066",
+    "effects/earth/jewelry.ts": "4bd4dc780ef04a989725db52c6f361b30d550d35f5c999e056a2012fd89cdc06",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/earth-gem.ts": "e2a4a58c05ee27d8385056528088aff02e376d0fad3625c2454dbdc8ce209edc"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 7,
@@ -34,14 +34,16 @@
       "mini",
       "steady",
       "blaze",
-      "collarFlash"
+      "collarFlash",
+      "fadingRing"
     ],
     "variantReach": {
       "sapphire": 0.849,
       "mini": 0.471,
       "steady": 0.874,
       "blaze": 1.873,
-      "collarFlash": 0.775
+      "collarFlash": 0.775,
+      "fadingRing": 0.95
     },
     "closest": {
       "id": "light.halation-red-glow",

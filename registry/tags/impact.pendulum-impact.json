@@ -2,7 +2,7 @@
   "v": 1,
   "id": "impact.pendulum-impact",
   "src": {
-    "effects/impact/pendulum-impact.ts": "f2843f6ba471a87565d59fb0a494a148d8c0bb3224b311a7a16bd198df645be9"
+    "effects/impact/pendulum-impact.ts": "39da983b80c74fb356c3cd3979388fdcb84b5bef4a40466f04aba46353eca537"
   },
   "kind": "jolt",
   "kind2": "spray",
@@ -122,6 +122,17 @@
           "magic pendulum glowing sparks",
           "enchanted incense burner hit",
           "luminous purple arc blast"
+        ]
+      },
+      "firelightSwing": {
+        "e": [
+          "swinging pendulum catching firelight",
+          "firelit bronze pendulum",
+          "pendulum reflecting warm light"
+        ],
+        "c": [
+          "clock pendulum in torchlight",
+          "amber glint on swinging weight"
         ]
       }
     },

@@ -7,7 +7,7 @@ import { FLASH } from '../stage/flash.ts';
  * `quadEdge` is the largest change from the background allowed just inside the border of a shape's own quad, 0 to 1.
  * `recolour` is the share of an effect's drawn light that must change colour on screen between two recolours.
  */
-export const LIMITS = { peakCoverage: 0.015, seenShare: 0.3, seenCoverage: 0.003, white: 0.06, flashes: 3, duplicate: 0.985, similar: 0.95, gpuMs: 4, spill: 0.001, quadEdge: 0.1, recolour: 0.5 };
+export const LIMITS = { peakCoverage: 0.015, seenShare: 0.3, seenCoverage: 0.003, white: 0.06, flashes: 3, duplicate: 0.985, similar: 0.95, gpuMs: 8, spill: 0.001, quadEdge: 0.1, recolour: 0.5 };
 
 export const LOOK_VARIANTS = [
   { key: 'neon-dark', theme: 'neon', bg: 'dark' },

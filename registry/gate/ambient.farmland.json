@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/farmland.ts": "3ad88c84dd11ae991b07a13f9a1060e4f6c8adbe32e2ffb2f6c7e29ac87858a9",
+    "effects/ambient/farmland.ts": "7cb8c3b9f1613d63e678b2bf3a7cc700e366b2289e3b76b7341e40cddc92b2b1",
     "shapes/ambient-farmland.ts": "c500aeb788f4bf5aa13d13db98864d812e62e6cf42da816d98fef2f43b697836"
   },
   "core": "6c72e12c8",
@@ -40,6 +40,7 @@
       "storm",
       "barley",
       "moonlit",
+      "moonlitLeaves",
       "sunset",
       "treeline",
       "husks"
@@ -49,6 +50,7 @@
       "storm": 5.422,
       "barley": 5.398,
       "moonlit": 4.223,
+      "moonlitLeaves": 4.588,
       "sunset": 5.398,
       "treeline": 5.387,
       "husks": 6.897

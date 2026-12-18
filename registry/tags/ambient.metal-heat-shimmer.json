@@ -25,6 +25,49 @@
   "note": "heat shimmer, hot edge and glints remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "heat rising off metal",
+        "wavy lines above hot steel",
+        "hot bar air distortion",
+        "heat haze above ingot",
+        "shimmer over metal plate",
+        "radiating heat from iron",
+        "rippling air over steel"
+      ],
+      "c": [
+        "heat squiggles",
+        "thermal distortion",
+        "red hot ingot",
+        "curling heat lines",
+        "hot surface shimmer",
+        "rising thermal waves",
+        "scorching metal bar",
+        "air bending from heat",
+        "overheating platform",
+        "hot plate glow",
+        "heat mirage"
+      ],
+      "l": [
+        "blacksmith workshop",
+        "smelting furnace",
+        "metalworking",
+        "industrial hazard",
+        "weapon forging",
+        "dangerously hot surface"
+      ]
+    },
+    "zh": {
+      "e": [
+        "金属上方热浪",
+        "钢锭散发热气",
+        "高温铁板空气扭曲"
+      ],
+      "c": [
+        "热浪扭曲",
+        "锻造余热"
+      ]
+    },
     "variants": {
       "heatTrail": {
         "e": [
@@ -34,7 +77,30 @@
         "c": [
           "engine heat haze"
         ]
+      },
+      "forge": {
+        "e": [
+          "thick orange ingot heat",
+          "dense heat above forge"
+        ],
+        "c": [
+          "blazing iron billet",
+          "intense smithy heat"
+        ]
+      },
+      "cooling": {
+        "e": [
+          "faint waves over cooling steel",
+          "low tempered steel shimmer"
+        ],
+        "c": [
+          "residual metal heat",
+          "cooling iron strip"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T14:54:21.652Z",
+    "src": "eb5c83aa4ee4b2449dba1d1f7d11293d01d703ff9608a10fe863f9c2bb3f572e"
   }
 }

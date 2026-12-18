@@ -356,6 +356,53 @@ export default defineEffect({
       params: { shelfRows: 3, tilesPerRow: 7, rowGap: 0.52, wallWidth: 4.2, frontGlowSpeed: 1.24, motes: 0, sparks: 0 },
       parts: { cascadeWave: { off: true } },
     },
+    mosaicWall: {
+      about: 'Turquoise mosaic tiles light up one row at a time from the bottom of a stepped wall.',
+      colors: ['#55ffdf', '#0b1832', '#174979'],
+      speed: 0.76,
+      params: {
+        shelfRows: 4, tilesPerRow: 7, rowGap: 0.84, wallWidth: 4.2,
+        frontGlowSpeed: 0.85, tileWarmth: 1.5, motes: 0, sparks: 0,
+      },
+      parts: { tallowFlames: { off: true }, cascadeWave: { off: true }, horizonGlints: { off: true } },
+    },
+    scoreboardFlash: {
+      about: 'Rows of amber scoreboard lamps flash upward to a red strip at the top.',
+      colors: ['#ffbd23', '#0a1528', '#ff431a', '#fffad6'],
+      speed: 1.5,
+      params: {
+        shelfRows: 5, tilesPerRow: 7, rowGap: 0.82, wallWidth: 4.3,
+        frontGlowSpeed: 0.84, tileWarmth: 1.45, motes: 0, sparks: 0,
+      },
+      parts: { tallowFlames: { off: true }, cascadeWave: { off: true }, horizonGlints: { off: true } },
+    },
+    warmWallPulse: {
+      about: 'A pulse of honey-colored light rises up a tiled wall and fades.',
+      colors: ['#eb883d', '#522b21', '#a4552e', '#ffe3a5'],
+      speed: 1.2,
+      glow: 1.8,
+      params: {
+        shelfRows: 6, tilesPerRow: 4, rowGap: 1.2, wallWidth: 3.2,
+        frontGlowSpeed: 0.91, tileWarmth: 1.3, motes: 0, sparks: 0,
+      },
+      parts: {
+        tallowFlames: { off: true }, horizonGlints: { off: true },
+        cascadeWave: { colors: ['#ffad44', '#ffebbb'], size: 2.6 },
+      },
+    },
+    steelWallScan: {
+      about: 'A blue-white band of light climbs a wall of steel panels.',
+      colors: ['#93a6b8', '#495969', '#546b81', '#f6ffff'],
+      speed: 0.8,
+      params: {
+        shelfRows: 6, tilesPerRow: 4, rowGap: 1.08, wallWidth: 3.2,
+        frontGlowSpeed: 0.84, tileWarmth: 1.4, motes: 0, sparks: 0,
+      },
+      parts: {
+        tallowFlames: { off: true }, horizonGlints: { off: true },
+        cascadeWave: { colors: ['#20cdff', '#f6ffff'], size: 2 },
+      },
+    },
   },
   source: 'cache-warm-cascade/tallow-stack-first-row',
   build(fx) {

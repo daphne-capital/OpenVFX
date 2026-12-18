@@ -1,0 +1,15 @@
+{
+  "id": "light.reef-sunrise",
+  "author": "astra-build-2047",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/reef-sunrise.ts": "1c28bb4755d4203279c2543250c7c9d1f486ca155c789b06bfa9e13ef7d3d415",
+    "shapes/reef-sunrise.ts": "62613e26626a3018bd60a09ec7178be5872aa2770c50ab6e2285b4b7ef77251f"
+  },
+  "sheet": "d2eec8ced5670f7db80bc17acee7911889bcccb35f9e6eba5ef08c0f49bdd991",
+  "at": "2026-12-17T20:28:35.060Z",
+  "history": []
+}

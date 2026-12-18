@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.glass-fracture-line",
   "src": {
-    "effects/destruction/glass-fracture-line.ts": "c6491b02ba0235591515ed5d4d55d23262ca97d19ed9a2b90434953f81de095c"
+    "effects/destruction/glass-fracture-line.ts": "1bdbb18d7004e86a8066e48a5f2fdd13480cd1124782323e75885e32d640cc46"
   },
   "kind": "branch",
   "kind2": null,
@@ -153,6 +153,50 @@
           "clear ice caustic net",
           "shimmering frozen light lines",
           "glowing ice light refraction"
+        ]
+      },
+      "powderHairline": {
+        "e": [
+          "hairline crack spreading in powder",
+          "fine split in powder",
+          "crack creeping through flour"
+        ],
+        "c": [
+          "powder surface cracking",
+          "chalky hairline fissure"
+        ]
+      },
+      "paleRoute": {
+        "e": [
+          "pale route line over glass",
+          "silver route trace",
+          "window route overlay"
+        ],
+        "c": [
+          "rail journey montage",
+          "glowing waypoint trail"
+        ]
+      },
+      "gaugeWarning": {
+        "e": [
+          "glowing crack on glass gauge",
+          "amber gauge glass fracture",
+          "glowing hairline glass crack"
+        ],
+        "c": [
+          "charge meter crack warning",
+          "cracked vial warning"
+        ]
+      },
+      "narrowingSeam": {
+        "e": [
+          "bright seam narrowing to hairline",
+          "gold seam thins out",
+          "glow shrinks to fine line"
+        ],
+        "c": [
+          "amber hairline",
+          "receding golden rim"
         ]
       }
     },

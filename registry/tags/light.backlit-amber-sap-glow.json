@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.backlit-amber-sap-glow",
   "src": {
-    "effects/light/backlit-amber-sap-glow.ts": "67fe9efda0f5633d9eca5c71d1867ffbb59b424e599001da9c7574fc01b70f60"
+    "effects/light/backlit-amber-sap-glow.ts": "246ab020c809a7ac426bbf74109a674a0fb4cc5a1c51a84b562a751902362906"
   },
   "kind": "glow",
   "kind2": null,
@@ -128,6 +128,17 @@
         ],
         "l": [
           "glacial grove resource"
+        ]
+      },
+      "crystalDrip": {
+        "e": [
+          "glowing crystal dripping light",
+          "violet gem dripping cyan light",
+          "luminous crystal droplets"
+        ],
+        "c": [
+          "floating amethyst",
+          "magic gem leaking light"
         ]
       }
     },

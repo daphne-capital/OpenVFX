@@ -138,6 +138,21 @@ export default defineEffect({
         },
       },
     },
+    eveningHaze: {
+      about: 'A soft peach haze drifts over a field of wheat in the last light of evening.',
+      colors: ['#d7894e', '#723f42', '#ffcf77', '#ffe3ac'],
+      speed: 0.4,
+      density: 4,
+      intensity: 2.5,
+      params: { field: 0.95, height: 1.05, stalks: 26, gustWidth: 1.6, combAngle: 14, sway: 0.2, chaff: 24 },
+      parts: {
+        hedge: { off: true },
+        gleam: { off: true },
+        stalks: { glow: 0.15 },
+        back: { colors: ['#be7258', '#efa577'], alpha: 0.65 },
+        chaff: { colors: ['#d38353', '#ab5042', '#963d4d'], size: 10, alpha: 0.025, glow: 0.1, offset: [-0.2, 0.22], rotation: -0.14 },
+      },
+    },
     lightTrailStalks: {
       about: 'Tall swaying stalks trailing bright motes and ribbons of light in the breeze.',
       colors: ['#ffe08a', '#355446', '#fff5cc', '#ffffff'],

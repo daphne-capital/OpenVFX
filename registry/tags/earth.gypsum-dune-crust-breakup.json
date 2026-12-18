@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.gypsum-dune-crust-breakup",
   "src": {
-    "effects/earth/gypsum-dune-crust-breakup.ts": "73755178fff4fda5ecd9f8b87a82adbd275ecf9248349942f368629ed2e29ac3"
+    "effects/earth/gypsum-dune-crust-breakup.ts": "23f80840bca791312c59c22a6c559b9bebb2fdf13587ab6fe068638fc89666fb"
   },
   "kind": "branch",
   "kind2": null,
@@ -164,6 +164,17 @@
           "dry topsoil fracture groove",
           "cracked mud furrow line",
           "tilled dirt crust split"
+        ]
+      },
+      "litSaltFault": {
+        "e": [
+          "branching lit crack in salt",
+          "glowing salt crust fissure",
+          "forked golden salt fracture"
+        ],
+        "c": [
+          "luminous mineral veins",
+          "salt pan split"
         ]
       }
     },

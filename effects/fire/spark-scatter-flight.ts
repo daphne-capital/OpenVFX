@@ -259,6 +259,22 @@ export default defineEffect({
       params: { count: 34, reach: 2.5, spread: 2.45, arc: 0.88, streak: 0.8, gravity: 1.2, embers: 22, wakes: 3 },
       speed: 0.72,
     },
+    unwindingGust: {
+      about: 'Bright blue-white air streaks unwind in quick succession and peel away at the tips.',
+      colors: ['#67d7ff', '#c5f6ff', '#7fffea', '#ffffff'],
+      speed: 1.5,
+      glow: 1.3,
+      params: { count: 14, reach: 2.75, spread: 0.48, arc: 1.05, streak: 2.1, wakes: 5, gravity: 7.8, embers: 0 },
+      parts: { flare: { off: true }, sparks: { off: true }, glints: { off: true }, scatter: { size: 0.52 }, wakes: { size: 1.35 } },
+    },
+    planktonScatter: {
+      about: 'Glowing turquoise points scatter through the water and drift apart like disturbed plankton.',
+      colors: ['#48fff0', '#099cd6', '#14e3b7', '#70efff'],
+      speed: 0.38,
+      glow: 1.35,
+      params: { count: 18, reach: 2.35, spread: 2.7, arc: 0.48, streak: 0.55, wakes: 0, gravity: 1, embers: 32 },
+      parts: { flare: { off: true }, sparks: { off: true }, glints: { off: true }, scatter: { size: 0.7 }, embers: { size: 1.22 } },
+    },
   },
   build(fx) {
     make(fx, false);

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "energy.reggae-soundsystem",
   "src": {
-    "effects/energy/reggae-soundsystem.ts": "bc7b3568c32391556e051a265d311b44e9a76eef73215062c136af95273ac8c1"
+    "effects/energy/reggae-soundsystem.ts": "dc43ce31c9fe9245f8da89ddd71014d17c05ec30e9e8cee182c68c9cc60b69f8"
   },
   "kind": "rings",
   "kind2": "jolt",
@@ -22,13 +22,11 @@
       "aura"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:look:claude-sonnet-5-5",
   "at": "2026-12-16T22:23:45.847Z",
   "passes": 2,
   "note": "air pressure rings and jumping dust remain",
-  "flags": [
-    "basic-shape:rim"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -137,6 +135,17 @@
           "ringless speaker standby",
           "clean pulsing cone only",
           "subtle audio idle"
+        ]
+      },
+      "haloRing": {
+        "e": [
+          "bright ring around speaker",
+          "glowing halo speaker",
+          "speaker light ring"
+        ],
+        "c": [
+          "pulsing ring of light",
+          "glowing sound ring"
         ]
       }
     },

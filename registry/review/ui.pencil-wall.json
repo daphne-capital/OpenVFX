@@ -1,0 +1,14 @@
+{
+  "id": "ui.pencil-wall",
+  "author": "astra-build-1643",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ui/pencil-wall.ts": "6d3fd6ec1f72c500690cf63dd1581173ab5cfd88a1e383b978b264312b8e3254"
+  },
+  "sheet": "55c18a4c44e02fb51f9b7110c8c3cdb14bb6be0af055fa15bc6d691101e87986",
+  "at": "2026-12-17T17:36:21.828Z",
+  "history": []
+}

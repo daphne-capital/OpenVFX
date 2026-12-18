@@ -119,6 +119,12 @@ export default defineEffect({
       parts: { sparks: { off: true }, cinders: { off: true }, plume: { off: true }, wisps: { off: true } },
       params: { spread: 2.35, shimmer: 1.6 },
     },
+    wallHeat: {
+      about: 'A broad sheet of rising heat makes the paint on a wall ripple from side to side.',
+      colors: ['#d9bfa1', '#806c60', '#fff4df'], speed: 0.86, intensity: 1.45, stretch: [0.94, 1.32], glow: 0,
+      parts: { sparks: { off: true }, cinders: { off: true }, plume: { off: true }, wisps: { off: true } },
+      params: { spread: 3.7, shimmer: 1.5 },
+    },
     herbalHaze: {
       about: 'Soft green-tinted hot air and sinuous vapor rising gently above boiling herbs.',
       colors: ['#8ed98c', '#4a8559', '#c8f5c4'], speed: 0.86, intensity: 0.88, glow: 0.3,

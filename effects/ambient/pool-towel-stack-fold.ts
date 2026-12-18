@@ -385,6 +385,18 @@ export default defineEffect({
       params: { towelSize: 1.7, stackLayers: 1, cornerCount: 1, foldDepth: 0.35, clothSheen: 2, pullSpeed: 0.55, lint: 0, glints: 0 },
       parts: { settleRing: { off: true }, pullSwish: { off: true }, lint: { off: true }, glints: { off: true } },
     },
+    silverSheetFold: {
+      about: 'A shiny metallic silver sheet folding flat with a bright sweeping chrome sheen and crisp specular glints.',
+      colors: ['#c4cedb', '#525f70', '#eef5ff'],
+      speed: 1.15,
+      glow: 0.65,
+      params: { towelSize: 1.45, stackLayers: 1, cornerCount: 2, foldDepth: 1.15, clothSheen: 1.7, pullSpeed: 1.25, lint: 0, glints: 18 },
+      parts: {
+        lint: { off: true },
+        pullSwish: { colors: ['#ffffff', '#dce6f2', '#9fb0c4'] },
+        settleRing: { colors: ['#e4edf7', '#7b8a9c', '#ffffff'] },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

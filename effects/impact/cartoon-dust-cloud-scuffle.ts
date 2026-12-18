@@ -201,6 +201,8 @@ export default defineEffect({
   id: 'impact.cartoon-dust-cloud-scuffle',
   title: 'Cartoon Dust Cloud Scuffle',
   category: 'impact',
+  kind: 'vapour',
+  objects: [],
   use: 'A playful slapstick collision or tussle breaks out on the ground: place at the characters\' feet where kicked gravel gathers into a bouncing cartoon fight cloud.',
   find: {
     en: ['cartoon dust cloud', 'scuffle', 'fight cloud', 'brawl dust', 'dust ball', 'slapstick', 'gravel kick', 'comic fight', 'tussle'],
@@ -244,6 +246,16 @@ export default defineEffect({
       speed: 1.35,
       params: { pileSize: 0.68, lobes: 5, stomps: 2, stars: 0, gravel: 12, bounce: 0.2 },
       parts: { swirl: { off: true } },
+    },
+    bouncePuffs: {
+      about: 'Small sandy puffs kick out at the contact point as a bouncing object hits the ground.',
+      colors: ['#dfc29b', '#a68160', '#cfaa7d', '#fff0d4'],
+      speed: 1.85, glow: 0, shake: 0,
+      params: { pileSize: 0.9, puffSpin: 0.08, lobes: 5, shade: 0.36, stomps: 2, stars: 0, gravel: 0, bounce: 0.25 },
+      parts: {
+        cloud: { size: 0.8 }, puffs: { size: 1.8 }, scuff: { off: true },
+        bursts: { off: true }, swirl: { off: true }, light: { off: true },
+      },
     },
     chalkPuff: {
       about: 'A bright pale schoolyard chalk cloud tumbling in reverse with light shading and extra floating stars.',

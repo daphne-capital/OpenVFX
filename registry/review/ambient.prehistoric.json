@@ -1,15 +1,15 @@
 {
   "id": "ambient.prehistoric",
-  "author": "build-d-986",
+  "author": "astra-build-1477",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/prehistoric.ts": "bae4310dc9c8f9ffa9d6f5ddbddcc84e197f4a63b8a8399dd58d5bfa3401c664",
+    "effects/ambient/prehistoric.ts": "07e425e3c713acf227a608b07370cd843f74d67b4f990e6ece250af3279db924",
     "shapes/ambient-prehistoric.ts": "c37fe1cf69bcc71cf9e1b866f30b32f589f58b22ff55c3bc6a5e0e6ae4b668d9"
   },
   "sheet": "1f1fcd3c3abb5560346271f123610acd5cbf826980df66c2de306aad73a21e32",
-  "at": "2026-12-17T12:48:10.477Z",
+  "at": "2026-12-17T16:20:20.069Z",
   "history": []
 }

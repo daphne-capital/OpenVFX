@@ -113,6 +113,8 @@ export default defineEffect({
   id: 'fire.forge',
   title: 'Forge',
   category: 'fire',
+  kind: 'spray',
+  objects: ['hammer', 'bar'],
   use: 'A smith strikes a glowing bar: a forge, a smithing minigame, a crafting station. Play it centred on the bar and stop it when the smith puts the hammer down; set `force` live to hit harder or softer.',
   find: {
     en: ['forge', 'smithing', 'hammer', 'blacksmith', 'anvil', 'sparks', 'molten', 'hammering', 'crafting'],
@@ -145,6 +147,17 @@ export default defineEffect({
     cooling: {
       about: 'Cooling steel: a dull red bar and a few small, slow sparks.',
       colors: ['#c8321e', '#6a1410', '#ff9a5a'], params: { heat: 0.55, sparks: 9, force: 0.7, embers: 3 },
+    },
+    coolingScorch: {
+      about: 'A narrow burn mark on steel cools from orange to a dull red between blackened tips.',
+      colors: ['#ff9934', '#e32809', '#ffc669'], speed: 0.5, glow: 0.85,
+      params: { bar: 1.35, heat: 1.5, embers: 0 },
+      parts: {
+        hammer: { off: true }, sparks: { off: true },
+        flash: { stretch: [0.95, 0.11], speed: 0.07, offset: [0, -0.05], colors: ['#ff731e', '#942516', '#e04412', '#ffe593'] },
+        bar: { colors: ['#462228', '#242731', '#842814', '#882211'] },
+        heat: { stretch: [1.45, 0.6], offset: [0, -0.1] },
+      },
     },
     arcane: {
       about: 'A rune-forge: violet-blue metal under a quick, light hammering.',

@@ -32,6 +32,49 @@
     "moving-matter:eyes"
   ],
   "search": {
+    "en": {
+      "e": [
+        "four lantern spirits orbiting",
+        "paper lanterns with blinking eyes",
+        "floating lantern faces in circle",
+        "blue eyed shrine lanterns",
+        "ring of watchful lamps",
+        "lantern guardians circling player",
+        "orbiting tasselled lanterns"
+      ],
+      "c": [
+        "living paper lanterns",
+        "ghost lamps floating around",
+        "lantern spirit patrol",
+        "shrine guardian lights",
+        "lanterns watching you",
+        "tiny lamps with faces",
+        "rotating lantern formation",
+        "protective lantern circle",
+        "bobbing lantern familiars",
+        "spooky festival lights"
+      ],
+      "l": [
+        "haunted shrine",
+        "guardian aura",
+        "spirit festival",
+        "cute ghosts",
+        "magical sentinels",
+        "night procession"
+      ]
+    },
+    "zh": {
+      "e": [
+        "蓝眼灯笼环绕",
+        "四盏灯笼绕圈",
+        "会眨眼的纸灯笼"
+      ],
+      "c": [
+        "灯笼精灵",
+        "守护灯阵",
+        "漂浮灯笼"
+      ]
+    },
     "variants": {
       "eyesInDust": {
         "e": [
@@ -41,7 +84,30 @@
         "c": [
           "haunted room"
         ]
+      },
+      "fireDance": {
+        "e": [
+          "six red lanterns racing",
+          "festival lanterns circling bonfire"
+        ],
+        "c": [
+          "fast lantern dance",
+          "tiny red paper lights"
+        ]
+      },
+      "sentries": {
+        "e": [
+          "two violet lantern guards",
+          "large purple lamps patrolling"
+        ],
+        "c": [
+          "slow paired lantern orbit",
+          "entrance guardian spirits"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T17:15:01.375Z",
+    "src": "e14a85595951d7def43a49521fba92c90540fa585e6de8288788a17890cd1361"
   }
 }

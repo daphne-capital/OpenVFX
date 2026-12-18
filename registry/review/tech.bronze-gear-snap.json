@@ -1,0 +1,16 @@
+{
+  "id": "tech.bronze-gear-snap",
+  "author": "astra-build-2647",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/bronze-gear-snap.ts": "071cdcf776496dcf2d75659dd70657cf3f1387899e2b502307447ff8715517cd",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/gear-casting.ts": "681e0bc38329014720bdffe7d8320595255dda4b3cb478627914c299c5feb5f1"
+  },
+  "sheet": "f9bc4d12df113d80e952e6484190ab37e312f94abcf2aa0ea91ae170d39adcaf",
+  "at": "2026-12-17T23:51:52.132Z",
+  "history": []
+}

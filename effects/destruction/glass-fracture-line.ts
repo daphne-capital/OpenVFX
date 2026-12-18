@@ -143,6 +143,41 @@ export default defineEffect({
         glints: { size: 0.95 },
       },
     },
+    powderHairline: {
+      about: 'A fine dark crack creeps through pale powder with short splits along its chalky rim.',
+      colors: ['#b9b1a4', '#f6f3e9', '#91897e', '#292624'], glow: 0, speed: 0.62, shake: 0, sound: false,
+      params: { length: 1.86, width: 0.077, bend: 0.92, forks: 7, reach: 0.49, travel: 0.38 },
+      parts: {
+        glints: { off: true }, facets: { colors: ['#e3ded2', '#c5bbae', '#faf8f0'] },
+        splits: { colors: ['#756e66', '#e0dacf', '#9f978d', '#504a43'] },
+      },
+    },
+    paleRoute: {
+      about: 'A pale silver route traces across glass with a brief amber glimmer at each waypoint.',
+      colors: ['#d4e5f2', '#536c85', '#dce6ef', '#f4f7fb'], glow: 0.16, speed: 0.48, shake: 0, sound: false,
+      params: { length: 1.92, width: 0.064, bend: 0.84, travel: 0.38, glint: 0.15 },
+      parts: {
+        splits: { off: true }, facets: { off: true },
+        bevel: { size: 1.35 }, edge: { size: 1.85 },
+        glints: { size: 1.25, colors: ['#ffcb62', '#724623', '#ffab45', '#fff3bf'] },
+      },
+    },
+    gaugeWarning: {
+      about: 'A thin amber crack glows across the gauge glass with short forks and bright glints at the bends.',
+      colors: ['#ff731c', '#8a271b', '#ffc340', '#fff9cb'], glow: 1.85, speed: 0.68, shake: 0, sound: false,
+      params: { length: 1.24, width: 0.062, bend: 0.86, forks: 4, reach: 0.59, travel: 0.18, glint: 0.18 },
+      parts: { edge: { size: 1.25 }, facets: { size: 0.85 }, splits: { size: 1.25 } },
+    },
+    narrowingSeam: {
+      about: 'A bright gold seam narrows to an amber hairline as its glowing rim recedes.',
+      colors: ['#ffce52', '#ce5317', '#fff6c5', '#f99120'], glow: 1.35, speed: 0.7, shake: 0, sound: false,
+      params: { bend: 0.4, length: 1.84, travel: 0.12, width: 0.09 },
+      parts: {
+        splits: { off: true }, facets: { off: true }, glints: { off: true },
+        bevel: { stretch: [1, 0.05], speed: 1.7, size: 1.55 },
+        edge: { stretch: [1, 0.05], size: 0.8 },
+      },
+    },
     iceRefraction: {
       about: 'Multiple bright icy refraction lines and specular glints shift across a clear frozen surface.',
       element: 'ice', colors: ['#7cf2ff', '#1e76cc', '#d4faff', '#ffffff'], glow: 2, speed: 0.72, shake: 0, sound: false,

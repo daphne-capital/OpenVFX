@@ -2,7 +2,7 @@
   "v": 1,
   "id": "energy.feedback-squeal-ring-loop",
   "src": {
-    "effects/energy/feedback-squeal-ring-loop.ts": "915d5c0ed4e83acc571b3b4c391e6aa0183eb090f5751d1b65ce99dcdff86e21"
+    "effects/energy/feedback-squeal-ring-loop.ts": "d8b6fc5359c10109156c93ca5f2888468cb41776ef301028f0d61a4516094a26"
   },
   "kind": "rings",
   "kind2": "glow",
@@ -126,6 +126,17 @@
         "c": [
           "filtered audio rings",
           "low gain feedback"
+        ]
+      },
+      "steadyCyanWave": {
+        "e": [
+          "steady cyan energy wave",
+          "looping cyan energy rings",
+          "continuous cyan ripples"
+        ],
+        "c": [
+          "concentric energy waves",
+          "glowing outward ripples"
         ]
       }
     },

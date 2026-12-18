@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/stand-up.ts": "c7219cb0e12a57e02eba10bc04523fcfa786f65c66b7c84e518b1478a38add7f",
+    "effects/ambient/stand-up.ts": "547e4b2f0538d368e059187797d3dae4f2edbae597947ec6cf2ca1f7226d8557",
     "shapes/ambient-spotlight.ts": "cb119ae2853e66400cc1885405094dced61c992eab831a8b50b830007fe8aac1"
   },
-  "core": "dd695054",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 26,
@@ -38,6 +38,7 @@
       "cool",
       "smoky",
       "tight",
+      "warmSway",
       "bare"
     ],
     "variantReach": {
@@ -45,6 +46,7 @@
       "cool": 3.6,
       "smoky": 3.95,
       "tight": 3.6,
+      "warmSway": 1.451,
       "bare": 4.35
     },
     "closest": {

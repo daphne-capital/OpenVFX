@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/destruction/glass-shatter.ts": "aca3fe121f288773f3530c08d3f461168e809c0adb5a5e2cb5b4b012d706c2a0",
+    "effects/destruction/glass-shatter.ts": "7f22294c4da61e2355d36456e2f3a87b9efc0046ac1995653d6a0a4547edd1ce",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/glass.ts": "1d2b127d98f8a8e31387431530b7a351beee09329783f81a1c5b220d97e8b02e"
   },
-  "core": "a2781fb3",
+  "core": "6c72e12c8",
   "warned": [
     "floor-kept"
   ],
@@ -43,6 +43,8 @@
       "stainedGlass",
       "windshield",
       "crystal",
+      "fallingWax",
+      "floatingGlass",
       "quiet"
     ],
     "variantReach": {
@@ -50,6 +52,8 @@
       "stainedGlass": 2.832,
       "windshield": 3.018,
       "crystal": 4.661,
+      "fallingWax": 2.186,
+      "floatingGlass": 2.073,
       "quiet": 2.02
     },
     "closest": {

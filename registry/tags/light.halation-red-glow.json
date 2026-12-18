@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.halation-red-glow",
   "src": {
-    "effects/light/halation-red-glow.ts": "22bd7153685ecbb82d591852f82692dbc285249142651e7d5e477be6d78de1da"
+    "effects/light/halation-red-glow.ts": "06a48984fce421bf4e259fa9029c918cec2ecb38966026ba5332efb94bebc198"
   },
   "kind": "glow",
   "kind2": null,
@@ -156,6 +156,17 @@
           "warm gold halo",
           "golden glow around glass",
           "warm golden prop aura"
+        ]
+      },
+      "paperGlow": {
+        "e": [
+          "soft flickering warm paper glow",
+          "candlelight through paper",
+          "stationary paper lantern glow"
+        ],
+        "c": [
+          "backlit parchment",
+          "warm lampshade flicker"
         ]
       }
     },

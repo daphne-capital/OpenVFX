@@ -5,7 +5,7 @@ export default defineEffect({
   id: 'ice.shell-thaw',
   title: 'Ice melting on a shell',
   category: 'ice',
-  kind: 'drops',
+  kind: 'creep',
   objects: ['shell'],
   use: 'Center on a frozen shell as its snowy crust recedes and meltwater drips off the ridges.',
   find: {
@@ -45,6 +45,14 @@ export default defineEffect({
       params: { depth: .4, bead: .11, radius: 1.95, thaw: 1.58, ribs: 13 },
       colors: ['#36c9d4', '#122362', '#86ffeb', '#f1ffff'],
       speed: .76,
+    },
+    steadyDrip: {
+      about: 'Water drops fall one by one from the pointed edge of melting ice.',
+      params: { radius: 1.48, depth: .31, icicle: .46, thaw: 1.59, drops: 7, bead: .133 },
+      colors: ['#48bdff', '#1c659e', '#89ecff', '#dcfaff'],
+      parts: { shell: { off: true }, drops: { size: 1.5, colors: ['#169bef', '#286bb4', '#42c5ff', '#6fdcff'] } },
+      glow: 0,
+      speed: .56,
     },
   },
   build(fx) {

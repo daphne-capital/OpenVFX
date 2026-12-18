@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/debuff/peeling-mural-paint-hex.ts": "9cbc9eb8b9435497447a56f4c39613af795bab6dc73ada4432299922fe11ad88",
+    "effects/debuff/peeling-mural-paint-hex.ts": "522fb4c2000c90c1b811a92dd3c12d98935fa5926ea9d2ce3d1574b9a4e8f5a6",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/debuff-peeling-mural-paint-hex.ts": "e20a27cb11355459d635e260d4ea4a8b8667c1667ff3b694b539748bc8beccb1",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 30,
@@ -42,14 +42,16 @@
       "hexedOchre",
       "ashFresco",
       "cinnabarBlight",
-      "bareSteel"
+      "bareSteel",
+      "goldOnSteel"
     ],
     "variantReach": {
       "sallowmereLime": 1.957,
       "hexedOchre": 1.957,
       "ashFresco": 1.596,
       "cinnabarBlight": 2.712,
-      "bareSteel": 1.877
+      "bareSteel": 1.877,
+      "goldOnSteel": 1.93
     },
     "closest": {
       "id": "water.smoothie-blend-swirl",

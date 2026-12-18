@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.ice-shelf-heat-pillars",
   "src": {
-    "effects/ice/ice-shelf-heat-pillars.ts": "d43bbb9ef60747331f8e89233e69b795290f2927fd9c2b141e148b84b3a6a8d0"
+    "effects/ice/ice-shelf-heat-pillars.ts": "607aafc8b2db70b51b3066fa0b8dbf2cf7c2b34cb5de81f77bb0711475cd993e"
   },
   "kind": "vapour",
   "kind2": "glow",
@@ -100,12 +100,17 @@
       "magma": {
         "e": [
           "volcanic amber under-ice vents",
-          "five fast magma pillars"
+          "five fast magma pillars",
+          "amber warmth rising on pillars",
+          "rising amber heat columns",
+          "golden thermal plumes"
         ],
         "c": [
           "rising fiery undersea embers",
           "intense molten shelf thaw",
-          "orange geothermal water plumes"
+          "orange geothermal water plumes",
+          "warm orange glow",
+          "embers under ice"
         ]
       },
       "compact": {
@@ -181,6 +186,38 @@
           "dark blue thermal vision",
           "cooling surface downward plumes",
           "cold underwater thermal sink"
+        ]
+      },
+      "underIceWaves": {
+        "e": [
+          "blue waves beneath thick ice",
+          "blue waves under ice",
+          "waves beneath an ice shelf"
+        ],
+        "c": [
+          "subglacial water currents",
+          "ripples under frozen lake"
+        ]
+      },
+      "redUnderlight": {
+        "e": [
+          "reddish glow beneath stretched surface",
+          "red glow under taut sheet"
+        ],
+        "c": [
+          "pulsing red underlight",
+          "thin surface lit from below"
+        ]
+      },
+      "meltSteam": {
+        "e": [
+          "steam rising off melting ice",
+          "steaming ice slab",
+          "vapor rising from ice"
+        ],
+        "c": [
+          "mist above thawing ice",
+          "cold fog over ice"
         ]
       }
     },

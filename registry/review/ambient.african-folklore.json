@@ -1,15 +1,15 @@
 {
   "id": "ambient.african-folklore",
-  "author": "build-d-863",
+  "author": "astra-build-1332",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/african-folklore.ts": "b057addfec3df0cd257a271be569c163a736c85ecb8606490b23f53509412730",
+    "effects/ambient/african-folklore.ts": "e7a9669c4c75e0124df9febe2bdeb4dced5d7a2dd2ba46b43a5eb4588f9ab6a1",
     "shapes/ambient-thread.ts": "a6abb3989d01ebe9fc0bfafce340c7da68cb7691cfa5cc29c74ee032cd67d60c"
   },
   "sheet": "99c1f2fe4ac34d2db6c494d9cd40d855b5e9fdfd0df54023af5f12b7a50af554",
-  "at": "2026-12-17T12:08:27.325Z",
+  "at": "2026-12-17T15:13:22.206Z",
   "history": []
 }

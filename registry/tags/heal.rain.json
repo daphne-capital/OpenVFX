@@ -2,7 +2,7 @@
   "v": 1,
   "id": "heal.rain",
   "src": {
-    "effects/heal/rain.ts": "9fa7e8f30fec1e9f3cf9134d1b41c080e7a8da0f34c43536f51d614d597686d6"
+    "effects/heal/rain.ts": "0e458bdd1cbccc99b76fd7dbccd34b9ef3b36974600a96abcdc66c3ad8dd934a"
   },
   "kind": "drops",
   "kind2": "glints",
@@ -133,6 +133,17 @@
           "vampiric rain spell",
           "dark red life drain rain",
           "scarlet storm floor blooms"
+        ]
+      },
+      "sunlitDrops": {
+        "e": [
+          "raindrops scattering bright light",
+          "sunlit raindrops",
+          "rain splashing golden sparks",
+          "glittering rain shower"
+        ],
+        "c": [
+          "blue drops with bright ripples"
         ]
       }
     },

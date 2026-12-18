@@ -292,6 +292,8 @@ export default defineEffect({
   id: 'impact.board-break-splinter-burst',
   title: 'Board Break Splinter Burst',
   category: 'impact',
+  kind: 'debris',
+  objects: ['rack', 'planks'],
   use: 'Stacked larch planks slide into a steel clamp rack with metallic lock clicks, show a sharp dark seam where the jaws bite, and snap cleanly apart in a burst of flying splinters and sawdust.',
   find: {
     en: ['board break', 'splinter burst', 'plank clamp', 'wood break', 'karate board', 'larch plank', 'dojo break', 'timber snap'],
@@ -354,6 +356,16 @@ export default defineEffect({
       colors: ['#ff5938', '#334155', '#ffbe4f'],
       params: { plankCount: 4, clampTightness: 1.0, splinterCount: 30, crackSize: 1.15, grainContrast: 0.9 },
       parts: { sawdust: { off: true } },
+    },
+    sandScatter: {
+      about: 'A dry board splits, scattering brown wood splinters through a spray of pale sand.',
+      colors: ['#a95929', '#512916', '#d18948', '#ffe4ad'],
+      glow: 0, density: 2, scale: 1.15,
+      params: { plankCount: 1, plankWidth: 1.36, grainContrast: 0.9, splinterCount: 12, splinterSpeed: 5.4 },
+      parts: {
+        rack: { off: true }, clicks: { off: true }, crack: { off: true },
+        sawdust: { colors: ['#e4bf7b', '#bd934e', '#ffe2a7'], size: 1.6 },
+      },
     },
     cleanSplit: {
       about: 'A calm dojo demonstration break: three pale jade-cedar planks splitting smoothly with no clamp click sparks.',

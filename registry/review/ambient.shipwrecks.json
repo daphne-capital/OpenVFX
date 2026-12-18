@@ -1,17 +1,17 @@
 {
   "id": "ambient.shipwrecks",
-  "author": "build-d-631",
+  "author": "astra-build-1489",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/shipwrecks.ts": "4acf5869b2075e8f7edf7cab140f019694b76e355613627347cab7b5480db530",
+    "effects/ambient/shipwrecks.ts": "3c816f51b7124228e1787a9416872b0b97f7d77661decefce79e719203c23b74",
     "shapes/ambient-shipwrecks.ts": "c94da07472d6110db6645f5f18ab0b5a5b55d0c403ccf22e7c2e50b6f73288d4",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "2a25e5c610b823c8988ed472927c596b2ac70ce766e763266f05a9d2eca30103",
-  "at": "2026-12-17T10:18:34.498Z",
+  "at": "2026-12-17T16:26:29.067Z",
   "history": []
 }

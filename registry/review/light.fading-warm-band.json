@@ -1,0 +1,14 @@
+{
+  "id": "light.fading-warm-band",
+  "author": "astra-build-2237",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/fading-warm-band.ts": "b8eb6e7d5736c89a2a804006ff27e8ea8205857977a51cbd7531216134bad04d"
+  },
+  "sheet": "b800ec366bd9870ae3e9747c186ebe0436e5faddb44f7fcaefe7c3d742f54999",
+  "at": "2026-12-17T21:24:28.419Z",
+  "history": []
+}

@@ -17,6 +17,7 @@ export default defineEffect({
   id: 'ambient.french-traditions',
   title: 'Scored loaf',
   category: 'ambient',
+  objects: ['loaf', 'ears', 'blade'],
   use: 'A baker scores a loaf: a blade draws slanted cuts across the crust, each opens into a golden ear and steam rises. Play it over a loaf, a bakery scene or a cooking step.',
   find: {
     en: ['scored loaf', 'bread scoring', 'baguette', 'baker', 'bread ear', 'bakery', 'bread steam', 'crust cuts', 'sourdough'],
@@ -54,6 +55,12 @@ export default defineEffect({
     quiet: {
       about: 'Just the loaf and its ears: no blade, no steam and no crumbs.',
       parts: { blade: { off: true }, steam: { off: true }, crumbs: { off: true } },
+    },
+    softCurd: {
+      about: 'A steel blade scores four parallel lines in soft, milky curd.',
+      colors: ['#f4f3ee', '#868477', '#c6c5b8', '#467ba1'],
+      speed: 0.8, params: { scores: 4, bladeAngle: 60, cutLength: 0.52, loafSize: 1.35, bloom: 0.4, crumbs: 0, steam: 0 },
+      parts: { ears: { off: true } },
     },
   },
   source: 'french-traditions/scored-lattice',

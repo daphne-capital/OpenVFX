@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.folk-horror",
   "src": {
-    "effects/ambient/folk-horror.ts": "d6bbb7e73b26168c9f8aca1496ca6be8e2685db7e1b825a69ef25f5d5ef14691"
+    "effects/ambient/folk-horror.ts": "faa6dca880c47411480730b5bc184ca1a4352cdbdd20ba63ebd4d89a809f012e"
   },
   "kind": "strips",
   "kind2": null,
@@ -182,6 +182,17 @@
         "c": [
           "luminous grass in wind",
           "bioluminescent reeds"
+        ]
+      },
+      "eveningHaze": {
+        "e": [
+          "warm evening haze over field",
+          "sunset mist over wheat",
+          "hazy golden hour meadow"
+        ],
+        "c": [
+          "harvest at dusk",
+          "sunset farmland"
         ]
       }
     },

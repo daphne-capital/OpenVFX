@@ -371,6 +371,7 @@ export default defineEffect({
   id: 'earth.dissonant-fissure-crack',
   title: 'Dissonant Fissure Crack',
   category: 'earth',
+  objects: ['scarp', 'lip'],
   source: 'dissonant-fissure-crack/keening-scarp-lip-buzz',
   use:
     'A jagged stone scarp rift splits open and buzzes in rising jolts, sending sparks skipping along its shivering lips ' +
@@ -472,6 +473,23 @@ export default defineEffect({
       params: { riftLength: 2.35, lipWidth: 1.65, buzzAmp: 1.65, chips: 30, sparks: 32 },
       shake: 1.6,
       parts: { buzzWaves: { size: 1.25 } },
+    },
+    valleySeam: {
+      about: 'A long line of turquoise light winds between stone banks on the valley floor.',
+      colors: ['#ba936c', '#51464a', '#19edcf'],
+      speed: 0.65,
+      glow: 1.15,
+      params: {
+        riftLength: 2.5,
+        lipWidth: 0.65,
+        jaggedness: 0.46,
+        buzzRate: 1,
+        buzzAmp: 0.3,
+        sparkSkip: 0.45,
+        chips: 0,
+        sparks: 0,
+      },
+      parts: { buzzWaves: { off: true }, haze: { off: true } },
     },
   },
   build(fx) {

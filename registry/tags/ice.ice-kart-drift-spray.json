@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.ice-kart-drift-spray",
   "src": {
-    "effects/ice/ice-kart-drift-spray.ts": "47063069563b0a9a6f0682d306a08f09aee2025ddc916bb901c84ba54c2694e1"
+    "effects/ice/ice-kart-drift-spray.ts": "d38127fc32226b0107b4953cdfcccb1e4775898acefb0549f01e316341f061c4"
   },
   "kind": "trace",
   "kind2": "spray",
@@ -128,6 +128,28 @@
           "subtle three row grooves",
           "quiet icy tire lines",
           "minimal smooth track marks"
+        ]
+      },
+      "wetPaving": {
+        "e": [
+          "wet skid mark paving",
+          "wet pavement tire tracks",
+          "curved wet tyre mark"
+        ],
+        "c": [
+          "braking on wet asphalt",
+          "drifting on rainy roads"
+        ]
+      },
+      "brakeScrape": {
+        "e": [
+          "scraping ice dark sparks",
+          "brake shoe scraping ice",
+          "dark sparks on ice"
+        ],
+        "c": [
+          "bobsleigh brake drag trail",
+          "steel sparks and frost"
         ]
       }
     },

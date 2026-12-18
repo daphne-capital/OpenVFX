@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.amber-bottle-rise",
   "src": {
-    "effects/light/amber-bottle-rise.ts": "4cc6637c3278c089f4022dda445681ff026da22f103396ab5b9bfee19a7eaa0a"
+    "effects/light/amber-bottle-rise.ts": "60f8d2215e1c6a45adb533d5d885804df895755719e6e6231d30878cc327757f"
   },
   "kind": "lightcast",
   "kind2": "motes",
@@ -93,6 +93,17 @@
         "c": [
           "compact glowing bottle lamp",
           "low amber pool"
+        ]
+      },
+      "sunlightStar": {
+        "e": [
+          "sunlight star blooming from glass",
+          "sunburst on glass bottle",
+          "golden star at bottle lip"
+        ],
+        "c": [
+          "sunlit glass glint",
+          "six point bottle sparkle"
         ]
       }
     },

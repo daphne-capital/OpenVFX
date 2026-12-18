@@ -2,7 +2,7 @@
   "v": 1,
   "id": "arcane.telepathy-thread-link",
   "src": {
-    "effects/arcane/telepathy-thread-link.ts": "ced2b5246fc8112452ddf8eaa0cba7a59be4ef0810c0ce1b329c9c4979a17926"
+    "effects/arcane/telepathy-thread-link.ts": "bddf59cee8d404b6e2c4e43e5e35eb6b8a94e6bcfa02225abce40b601866f78d"
   },
   "kind": "cord",
   "kind2": "pathpulse",
@@ -137,6 +137,39 @@
           "glowing light strands between branches",
           "luminous nature connection lines",
           "firefly light threads in woods"
+        ]
+      },
+      "nodePulse": {
+        "e": [
+          "pulsing light lines connecting nodes",
+          "glowing lines between nodes",
+          "pulsing node connection"
+        ],
+        "c": [
+          "signals travelling between two nodes",
+          "blue network link"
+        ]
+      },
+      "silverStars": {
+        "e": [
+          "pulsing stars on silver threads",
+          "twinkling stars on strands",
+          "silver star braid"
+        ],
+        "c": [
+          "shimmering constellation link",
+          "starlight tether"
+        ]
+      },
+      "coolingWire": {
+        "e": [
+          "cooling metallic thread pulsing faintly",
+          "faintly pulsing steel wire",
+          "cooling silver filament"
+        ],
+        "c": [
+          "fading heat on metal thread",
+          "amber glints on steel wire"
         ]
       }
     },

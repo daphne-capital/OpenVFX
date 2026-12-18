@@ -368,6 +368,18 @@ export default defineEffect({
       },
       params: { count: 2, birdSize: 0.68, flapRate: 1.8, flightSpan: 2.45, arcHeight: 0.22, trailLength: 0.6, trailWidth: 0.26, dustDensity: 1.65 },
     },
+    crescentFlyby: {
+      about: 'Five pale birds skim in a crescent with short wakes of low, sandy dust.',
+      colors: ['#fff6df', '#95bdc9', '#ffce83'],
+      speed: 0.78,
+      glow: 0.65,
+      parts: {
+        dustTrails: { offset: [0, -0.12], size: 0.65, colors: ['#aa804e', '#745334', '#dfbc81'] },
+        dustPuffs: { offset: [0, -0.16], colors: ['#b68451', '#846343', '#d4ae79'] },
+        dustMotes: { offset: [0, -0.2], size: 0.78, colors: ['#deb277', '#ba8454', '#ffe4a6'] },
+      },
+      params: { count: 5, birdSize: 0.8, flapRate: 2.1, flightSpan: 1.62, arcHeight: 0.14, trailLength: 0.22, trailWidth: 0.2, dustDensity: 0.85 },
+    },
     greenSandTrail: {
       about: 'A standalone fading emerald-green trail sweeping across warm sandy dust puffs with glowing green settling grains.',
       colors: ['#22dd55', '#156e35', '#c4ff9e'],

@@ -1,0 +1,78 @@
+{
+  "v": 1,
+  "id": "projectile.arrow-rain",
+  "search": {
+    "en": {
+      "e": [
+        "arrow shower",
+        "arrows raining from above",
+        "staggered arrow volley",
+        "arrows streaking into ground",
+        "descending broadhead barrage",
+        "arrow storm with impact sparks"
+      ],
+      "c": [
+        "arrow bombardment",
+        "archery area attack",
+        "incoming bow shots",
+        "diagonal arrow strike",
+        "ranger volley skill",
+        "arrows with bright tails",
+        "multiple arrow impacts",
+        "longbow salvo",
+        "arrowhead landing sparks",
+        "sky shot barrage"
+      ],
+      "l": [
+        "castle siege",
+        "ranged aoe",
+        "medieval battlefield",
+        "ambush from above",
+        "archery ultimate",
+        "suppressing fire"
+      ]
+    },
+    "zh": {
+      "e": [
+        "箭雨齐射",
+        "箭矢从天而降"
+      ],
+      "c": [
+        "弓箭范围攻击",
+        "落箭火花"
+      ]
+    },
+    "variants": {
+      "moonsteel": {
+        "e": [
+          "tight silver arrow volley"
+        ],
+        "c": [
+          "heavy broadhead strike",
+          "focused archery barrage"
+        ]
+      },
+      "firestorm": {
+        "e": [
+          "wide flaming arrow shower"
+        ],
+        "c": [
+          "red siege arrows",
+          "long fire trails"
+        ]
+      },
+      "crosswind": {
+        "e": [
+          "leftward slanting arrow volley"
+        ],
+        "c": [
+          "flanking bow attack",
+          "splintering arrow hits"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T23:37:04.325Z",
+    "src": "a76f7f9fda1e396d8661ff9c2c58c0f381cc5f54e528f09de1bd96f845784fd6"
+  }
+}

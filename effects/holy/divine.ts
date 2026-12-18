@@ -136,6 +136,8 @@ export default defineEffect({
   id: 'holy.divine',
   title: 'Halo breath',
   category: 'holy',
+  kind: 'glow',
+  objects: [],
   use: 'A holy, blessed or divine character holds still: a ring of light breathes round them, swelling out from the shoulders and drawing in to a thin bright line round the crown. Play it on the figure and stop it when the blessing ends.',
   find: {
     en: ['halo', 'halo breath', 'holy light', 'divine glow', 'blessed', 'saint', 'angel', 'ring of light', 'radiance', 'breathing glow', 'aura of light'],
@@ -180,6 +182,29 @@ export default defineEffect({
     fervent: {
       about: 'A fast, restless halo with three quick breaths, a tight bright line and a rush of dust, for a frenzied devotion.',
       colors: ['#ff7a2a', '#ff3d6a', '#ffe08a'], params: { breaths: 3, tighten: 0.35, motes: 32, sparkles: 9 }, pitch: 1.3,
+    },
+    twinPulse: {
+      about: 'Two concentric halos of light brighten and draw in together, then swell and soften on each pulse.',
+      colors: ['#ffdd70', '#ffad39', '#fff6bb'], intensity: 2, volume: 0,
+      params: { radius: 1.6, crownHeight: 0.4, breaths: 2, tighten: 0.55, tilt: 0.6, thickness: 1.25, softness: 0.65, glow: 0.4, motes: 0, sparkles: 0 },
+      parts: { halo: { opacity: 0.75 }, line: { size: 1.48, brightness: 1.6 } },
+    },
+    blossomMist: {
+      about: 'A blossom-pink halo pulses through a veil of lilac light as pale flecks float upward.',
+      colors: ['#ff83ac', '#e3599e', '#efbaff'], speed: 0.85, volume: 0,
+      params: { radius: 1.55, crownHeight: 0.5, breaths: 2, tighten: 0.5, tilt: 0.6, thickness: 1.6, softness: 2, glow: 1.9, motes: 32, sparkles: 0 },
+      parts: { line: { off: true }, halo: { opacity: 0.8 }, glow: { size: 1.6 }, motes: { size: 3.4, opacity: 0.42, colors: ['#ffb8cb', '#ff7799', '#ffe5d6'] } },
+    },
+    dockBeacon: {
+      about: 'A sea-green ring of light widens and draws tight once a second to mark a docking spot.',
+      colors: ['#24ffbb', '#02cbcf', '#22d6bd'], intensity: 2, volume: 0,
+      params: { radius: 1.75, crownHeight: 0.4, breaths: 3, tighten: 0.55, tilt: 0.5, thickness: 1.05, softness: 1.15, glow: 0.35, motes: 0, sparkles: 0 },
+      parts: { halo: { opacity: 1.5 }, line: { opacity: 0.7 } },
+    },
+    skyPulse: {
+      about: 'A sky-blue circle of light expands and contracts in a slow, steady rhythm overhead.',
+      colors: ['#71dcff', '#348cff', '#c6f5ff'], speed: 0.8, intensity: 1.6, volume: 0,
+      params: { radius: 2, crownHeight: 0.4, tilt: 0.6, tighten: 0.45, thickness: 0.55, softness: 1.6, glow: 0.4, motes: 0, sparkles: 6 },
     },
   },
   build(fx) {

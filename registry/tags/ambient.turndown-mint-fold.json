@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.turndown-mint-fold",
   "src": {
-    "effects/ambient/turndown-mint-fold.ts": "c2e20228cbcee7a9a571ebd5a9c1465436135f799ff9848b050c25250cb0cfdc"
+    "effects/ambient/turndown-mint-fold.ts": "4bc44bac53c2405a35eadaf1de4055ea1bfa3b63d82273beb69bf10cb3c0ffed"
   },
   "kind": "rings",
   "kind2": null,
@@ -164,6 +164,27 @@
           "soft luminous ripple",
           "warm light pulse ring",
           "gentle radial light"
+        ]
+      },
+      "torchlightRing": {
+        "e": [
+          "expanding ring of warm torchlight",
+          "spreading torchlight circle",
+          "amber ring with embers"
+        ],
+        "c": [
+          "torch lights the ground"
+        ]
+      },
+      "chalkBreeze": {
+        "e": [
+          "soft breeze lifting floor chalk",
+          "chalk dust rising",
+          "wind lifting chalk powder"
+        ],
+        "c": [
+          "fading chalk line",
+          "fine white dust"
         ]
       }
     },

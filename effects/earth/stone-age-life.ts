@@ -9,6 +9,8 @@ export default defineEffect({
   id: 'earth.stone-age-life',
   title: 'Flint strike',
   category: 'earth',
+  kind: 'spray',
+  objects: [],
   use: 'A hammerstone strikes a flint or glassy stone and a flake splits off: knapping, crafting a stone tool, or any hard stone-on-stone blow. Play it at the point of impact; the fracture spreads along +x.',
   find: {
     en: ['flint strike', 'knapping', 'stone age', 'stone tool', 'flake', 'conchoidal fracture', 'hammerstone', 'rock chip', 'obsidian', 'crafting'],
@@ -51,6 +53,12 @@ export default defineEffect({
     ember: {
       about: 'A hot spark struck from pyrite and flint: orange light, a short fan and plenty of glowing chips.',
       colors: ['#ff8a2a', '#c0360f', '#fff0b0'], params: { cone: 0.8, chips: 22, dust: 2 },
+    },
+    dustPulse: {
+      about: 'A pulse of pale stone dust rises from a sharp slate flake as a few chips scatter.',
+      colors: ['#867563', '#dac6a6', '#90a1b2'], glow: 0.1, scale: 1.45, intensity: 1.35,
+      params: { strikeForce: 0.65, flakeSize: 1.5, chips: 5, dust: 14, cone: 1.6 },
+      parts: { strike: { off: true }, ripples: { off: true }, light: { off: true }, dust: { size: 2.1 } },
     },
   },
   build(fx) {

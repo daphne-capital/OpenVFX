@@ -186,6 +186,16 @@ export default defineEffect({
       colors: { primary: '#6fd8ff', secondary: '#2e6bd6', accent: '#d4f6ff', core: '#ffffff' },
       params: { ash: 22, embers: 4, buildup: 0.8 },
     },
+    coolingSpire: {
+      about: 'A narrow spire of lava rises from a glowing vent and cools to dark cinders as it falls.',
+      colors: { primary: '#9f2817', secondary: '#393744', accent: '#ff7125', core: '#ffd378' },
+      speed: 0.72, glow: 0.58,
+      params: { ventWidth: 1.1, buildup: 0.65, height: 7.8, fountain: 36, spread: 0.12, glowSpread: 0.65, ash: 9, embers: 5 },
+      parts: {
+        dust: { off: true }, spray: { off: true }, fountain: { size: 1.6 }, lava: { size: 0.95 },
+        heat: { brightness: 0.4 }, crack: { size: 1.65 },
+      },
+    },
     metalCrack: {
       about: 'A molten glowing crack in hot metal, searing white-gold along the seam with sharp forge sparks and no lava or ash.',
       colors: { primary: '#ff7e0f', secondary: '#a82208', accent: '#ffec85', core: '#ffffff' },

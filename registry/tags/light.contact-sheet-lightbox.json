@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.contact-sheet-lightbox",
   "src": {
-    "effects/light/contact-sheet-lightbox.ts": "120a62ced99bde92df8891ca112b017d0f33e7f2b97744c6416c7222e198958d"
+    "effects/light/contact-sheet-lightbox.ts": "eacb64c7eb92631a2fd1dc275a0e8e4af1ea166c04b89af8e7bb63ae635e7039"
   },
   "kind": "glow",
   "kind2": null,
@@ -121,6 +121,16 @@
           "blank warming panel",
           "no film strip",
           "clean backlit glass"
+        ]
+      },
+      "tableStripes": {
+        "e": [
+          "light stripes warming on table",
+          "golden light table stripes"
+        ],
+        "c": [
+          "amber bands across glass",
+          "light table warming up"
         ]
       }
     },

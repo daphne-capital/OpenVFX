@@ -1,0 +1,14 @@
+{
+  "id": "water.reviving-stream",
+  "author": "astra-build-2636",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/reviving-stream.ts": "a6c5cc20bf6ac07ab26f7dd58a5a9baae84c1e145048a1107cff1260460ebb1a"
+  },
+  "sheet": "d793f8f20c0fd46a26164130b14e5424b48a9121976a0e8dc283903f98662222",
+  "at": "2026-12-17T23:50:22.464Z",
+  "history": []
+}

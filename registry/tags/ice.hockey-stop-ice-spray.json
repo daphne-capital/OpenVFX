@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.hockey-stop-ice-spray",
   "src": {
-    "effects/ice/hockey-stop-ice-spray.ts": "acf4b64a10d7573d6b4c40d67a506e1ceaf98bfc0477a77870988b199685940b"
+    "effects/ice/hockey-stop-ice-spray.ts": "0fee8df2e5136741692b7b4216e1edca11ed1fefbad529c0f9b29fbc8e375236"
   },
   "kind": "spray",
   "kind2": "trail",
@@ -119,6 +119,39 @@
           "thick low ice splatter",
           "choppy worn rink snow",
           "fast dropping wet chunks"
+        ]
+      },
+      "snowTracks": {
+        "e": [
+          "fading twin tracks in snow",
+          "parallel ski tracks",
+          "fading snow trails"
+        ],
+        "c": [
+          "ski grooves in powder",
+          "twin tracks behind skis"
+        ]
+      },
+      "highIceFan": {
+        "e": [
+          "high ice cloud spreading fan",
+          "fan of powdered ice",
+          "high ice spray"
+        ],
+        "c": [
+          "frost plume",
+          "snow cloud burst"
+        ]
+      },
+      "pinkSnowFrost": {
+        "e": [
+          "pink snow fading under frost",
+          "pink snow fading",
+          "frost on pink snow"
+        ],
+        "c": [
+          "rosy snow powder",
+          "lingering frost crystals"
         ]
       }
     },

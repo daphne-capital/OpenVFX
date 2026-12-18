@@ -2,7 +2,7 @@
   "v": 1,
   "id": "debuff.sour-milk-curdle-hex",
   "src": {
-    "effects/debuff/sour-milk-curdle-hex.ts": "ca7a529e71ed6f1a401b1fdb37b7a5cf855383f802116bd0bf65783b85ad0b5c"
+    "effects/debuff/sour-milk-curdle-hex.ts": "f2df0a220408338ceb9cea75e1ae7cbf9397fb3b21d303440af9738753948fac"
   },
   "kind": "glyph",
   "kind2": "vortex",
@@ -127,6 +127,28 @@
         "c": [
           "gentle faint sour tint",
           "small discreet food curse"
+        ]
+      },
+      "milkFoamSpiral": {
+        "e": [
+          "milk foam spirals in pitcher",
+          "swirling milk froth",
+          "foamy milk jug"
+        ],
+        "c": [
+          "frothing fresh milk",
+          "blue stoneware pitcher"
+        ]
+      },
+      "milkBoilOver": {
+        "e": [
+          "boiling milk foam overflowing clay",
+          "milk boiling over",
+          "foaming clay jug"
+        ],
+        "c": [
+          "steaming milk pot",
+          "froth spilling over rim"
         ]
       }
     },

@@ -1,0 +1,85 @@
+{
+  "v": 1,
+  "id": "light.patch-bloom",
+  "search": {
+    "en": {
+      "e": [
+        "glowing smudge fading in",
+        "hazy patch pulsing once",
+        "soft spot brightens then fades",
+        "cloudy glow with bright center",
+        "light welling up in mist",
+        "fuzzy pool of light swelling",
+        "blurred glow fading away"
+      ],
+      "c": [
+        "diffuse light pulse",
+        "small glowing cloud",
+        "soft edged highlight",
+        "misty light spot",
+        "blooming color patch",
+        "fading luminous haze",
+        "irregular halo",
+        "bright core in fog",
+        "gentle glow swell",
+        "fuzzy light blob",
+        "local glow reveal"
+      ],
+      "l": [
+        "hidden item hint",
+        "point of interest",
+        "magic awakening",
+        "subtle attention cue",
+        "ambient radiance",
+        "dreamlike haze",
+        "soft reveal"
+      ]
+    },
+    "zh": {
+      "e": [
+        "朦胧光斑渐亮渐暗",
+        "雾状光团亮起",
+        "柔光斑块渐隐"
+      ],
+      "c": [
+        "微光绽放",
+        "局部光晕",
+        "隐藏物提示"
+      ]
+    },
+    "variants": {
+      "skyFade": {
+        "e": [
+          "bright sky patches fading out",
+          "sky light fading behind clouds"
+        ],
+        "c": [
+          "sunlit clouds dimming"
+        ]
+      },
+      "ember": {
+        "e": [
+          "small coal slowly rekindling",
+          "round amber glow swelling"
+        ],
+        "c": [
+          "embers coming alive",
+          "smoldering orange spot"
+        ]
+      },
+      "violetMist": {
+        "e": [
+          "twin violet smudges glowing",
+          "two purple trail lights"
+        ],
+        "c": [
+          "hidden path in violet mist",
+          "elongated purple glow"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T19:35:29.519Z",
+    "src": "88fd1ed994ee967a813f0266e1f9212d8884a09f0b9d19223f432afe5825d152"
+  }
+}

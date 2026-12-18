@@ -2,7 +2,7 @@
   "v": 1,
   "id": "impact.blade-hit",
   "src": {
-    "effects/impact/blade-hit.ts": "acfe3d7d3f2850badaa483b89a191f5e7baf612aa49bbfca78ac4636f1867fa1"
+    "effects/impact/blade-hit.ts": "b08fcea8c39bb61123a5026bee34b5273a40cb4ad32608b584325f018507715a"
   },
   "kind": "other",
   "kind2": "spray",
@@ -130,6 +130,17 @@
           "violet cyan energy gash",
           "crackling sci fi slash",
           "beam saber hit"
+        ]
+      },
+      "gloveFlash": {
+        "e": [
+          "sharp white flash on glove",
+          "knuckle glint",
+          "boxing glove impact flash"
+        ],
+        "c": [
+          "punch contact sparkle",
+          "white fist glint"
         ]
       }
     },

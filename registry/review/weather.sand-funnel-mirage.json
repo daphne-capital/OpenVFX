@@ -1,0 +1,16 @@
+{
+  "id": "weather.sand-funnel-mirage",
+  "author": "astra-build-2362",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/weather/sand-funnel-mirage.ts": "50b317ef38379bc3f8ca5dec3cf8fa64c5c11a46b0915dbde2cb59043af25f7c",
+    "shapes/sand-funnel-mirage.ts": "43ab94509ba06bd0f00ed272f17ba8931dc850a90385107d91ac2e1324cd2ccd",
+    "shapes/warp.ts": "29c4f3f77c4616ffae88424b7ff749a219c82ab83e55f9e6a7f503d02ba58458"
+  },
+  "sheet": "6b862a78e3772c5c30e0077b50aed451900915c6d568db2bb343fe707527e988",
+  "at": "2026-12-17T22:00:17.795Z",
+  "history": []
+}

@@ -251,6 +251,8 @@ export default defineEffect({
   id: 'light.breakfast-buffet-chafers',
   title: 'Breakfast Buffet Chafers',
   category: 'light',
+  kind: 'lamprow',
+  objects: ['chaferTray', 'heatLamps'],
   use: 'A row of overhead heat lamps warms up one by one over a steel chafing dish until the whole tray shines warm.',
   find: {
     en: ['breakfast buffet', 'chafing dish', 'heat lamps', 'warming tray', 'amber glow', 'hotel buffet', 'steel rim', 'warm up'],
@@ -312,6 +314,17 @@ export default defineEffect({
       speed: 0.72,
       params: { lampRamp: 0.55, glowAmber: 0.7, rimWidth: 0.75, lampCount: 2, steamCount: 0 },
       parts: { tableGlow: { off: true } },
+    },
+    sunriseRim: {
+      about: 'A line of peach-gold sunrise light sweeps across the cool steel rim of a tray.',
+      colors: ['#a7aec3', '#243c59', '#ff8a44', '#fff3cc'],
+      speed: 0.62,
+      params: { lampRamp: 0.48, glowAmber: 0.38, trayWidth: 2.25, rimWidth: 1.2, steamCount: 0, shimmer: 1.35 },
+      parts: {
+        heatLamps: { off: true },
+        tableGlow: { off: true },
+        rimShine: { colors: ['#ff592c', '#ffaf51'] },
+      },
     },
     coldDisplay: {
       about: 'A chilled morning pastry showcase: crisp ice-blue LED rail lamps sliding cleanly across polished silver steel.',

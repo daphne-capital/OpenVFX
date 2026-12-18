@@ -254,6 +254,8 @@ export default defineEffect({
   id: 'light.hearing-test-tone-rings',
   title: 'Hearing Test Tone Rings',
   category: 'light',
+  kind: 'rings',
+  objects: ['hallFloor', 'glassStairs'],
   use: 'A soft tone climbs a staircase of thin glass steps set into an empty hall floor, lighting each rung with an expanding tone ring until the topmost step rings longest before fading.',
   find: {
     en: [
@@ -326,6 +328,17 @@ export default defineEffect({
     },
   },
   variants: {
+    glassRipple: {
+      about: 'A single silver-blue ring of light spreads across the top of a stack of glass plates.',
+      colors: ['#195776', '#081d33', '#98faff'],
+      scale: 1.25,
+      params: {
+        rungCount: 8, riseSpeed: 1.8, glassTint: 0.85, stairHeight: 1.15, stepWidth: 1.4,
+        ringSpread: 1.6, topHold: 1.5, motes: 0,
+      },
+      parts: { hallFloor: { off: true }, toneRibbon: { off: true }, toneRings: { off: true } },
+      volume: 0,
+    },
     amberChime: {
       about: 'Warm low-amber steps climbing toward pale silver-ivory rings, evoking a quiet sunlit acoustic hall.',
       colors: ['#ffb84d', '#c46a22', '#e2f4ff'],

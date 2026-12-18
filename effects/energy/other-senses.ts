@@ -134,6 +134,8 @@ export default defineEffect({
   id: 'energy.other-senses',
   title: 'Echo ping',
   category: 'energy',
+  kind: 'rings',
+  objects: ['ledges'],
   use: 'A bat, a probe or a character senses its surroundings by sound: play it on the one who calls; rings spread across the scene and ledges flare where they strike.',
   find: {
     en: ['echolocation', 'sonar', 'ping', 'echo ping', 'bat sense', 'sound ring', 'radar pulse', 'cave echo', 'scan pulse', 'echo'],
@@ -169,6 +171,15 @@ export default defineEffect({
     deepCave: {
       about: 'A wide, cold, dripping cave: a big ring, many ledges and heavy drops.',
       colors: ['#8fd0ff', '#3b5a9a', '#f0fbff'], params: { reach: 4.4, ledges: 4, drips: 8, echoDecay: 0.8, ringWidth: 1.4 },
+    },
+    echoStreaks: {
+      about: 'A sound pulse spreads in thin blue waves as bright horizontal streaks flash and fade in its wake.',
+      colors: ['#55caff', '#5776dd', '#a4faff'],
+      params: { pulses: 2, reach: 2.8, ringSpeed: 3.2, ringWidth: 0.9, echoGap: 0.18, echoDecay: 0.78, ledges: 4, drips: 0 },
+      parts: {
+        glints: { off: true }, call: { off: true }, ledges: { size: 1.6, stretch: [1.1, 0.34] },
+        ring: { stretch: [1, 0.45] }, echo: { stretch: [1, 0.45] },
+      },
     },
     whisper: {
       about: 'A tiny close ping with one ledge and no drips, for a quiet sense at arm\'s length.',

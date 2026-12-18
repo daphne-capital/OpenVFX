@@ -25,6 +25,52 @@
   "note": "split: figure is performer; shadow and pool remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "bowing silhouette in spotlight",
+        "actor taking a final bow",
+        "stage bow and fade",
+        "bowing person with shadow",
+        "performer fading mid bow",
+        "spotlit farewell bow",
+        "shadow bending with performer"
+      ],
+      "c": [
+        "take a bow",
+        "solo stage bow",
+        "figure bending at waist",
+        "actor thanking audience",
+        "shadow stretching across stage",
+        "person disappearing in spotlight",
+        "bowing emote",
+        "stage light fading out",
+        "performer exit",
+        "theatrical sign off",
+        "pool of stage light"
+      ],
+      "l": [
+        "end of show",
+        "concert finale",
+        "dance recital",
+        "closing credits",
+        "farewell gesture",
+        "theater scene"
+      ]
+    },
+    "zh": {
+      "e": [
+        "聚光灯下鞠躬",
+        "演员鞠躬淡出",
+        "谢幕时的影子",
+        "人影弯腰谢幕"
+      ],
+      "c": [
+        "舞台谢幕",
+        "鞠躬致意",
+        "聚光灯熄灭",
+        "演出结束"
+      ]
+    },
     "variants": {
       "stretch": {
         "e": [
@@ -34,7 +80,30 @@
         "c": [
           "curtain call long shadow"
         ]
+      },
+      "nod": {
+        "e": [
+          "quick bow in amber light",
+          "shallow bow under small spotlight"
+        ],
+        "c": [
+          "brief polite nod",
+          "warm spotlight greeting"
+        ]
+      },
+      "farewell": {
+        "e": [
+          "icy blue bow into darkness",
+          "bowing silhouette without spotlight"
+        ],
+        "c": [
+          "cold blue farewell",
+          "unlit stage exit"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T21:29:56.767Z",
+    "src": "9727662361731037b9888c3f19f4f599e6a37088388af6f019a6780ee584f431"
   }
 }

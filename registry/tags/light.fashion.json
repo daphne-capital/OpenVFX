@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.fashion",
   "src": {
-    "effects/light/fashion.ts": "bc6a8d757e01b5dbf9ee4a451c4a71f690d0ca1ff5003646bdc82facdceb817e"
+    "effects/light/fashion.ts": "f3ba360af50a085df7f7e229bf5ec965e8e7418362c0c03e2943c8ff7a7ca961"
   },
   "kind": "lightcast",
   "kind2": "glints",
@@ -134,6 +134,18 @@
           "romantic slow entrance",
           "gentle luminous stage beam",
           "elegant twirling reveal"
+        ]
+      },
+      "dressFlare": {
+        "e": [
+          "bright dress flaring across stage",
+          "gold gown twirl",
+          "flared skirt on stage",
+          "spinning sequin dress"
+        ],
+        "c": [
+          "runway finale",
+          "ballroom costume reveal"
         ]
       }
     },

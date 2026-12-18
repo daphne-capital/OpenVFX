@@ -1,0 +1,15 @@
+{
+  "id": "light.anamorphic-mirror-face",
+  "author": "astra-build-2417",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/anamorphic-mirror-face.ts": "d2814f8c48623bef7e3b55295c723722e71569689a7218172232eecc31cc3a8c",
+    "shapes/anamorphic-mirror-face.ts": "6188ec678115af2ddf483f59f510865b9b781e2a79f90ac974043ca54180d0e3"
+  },
+  "sheet": "fcd18fd150f2869bcfbc88390d89ab4b00597c6f6325ea5ff45aaa88fd1fbc5f",
+  "at": "2026-12-17T22:13:06.256Z",
+  "history": []
+}

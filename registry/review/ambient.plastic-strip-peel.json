@@ -1,0 +1,15 @@
+{
+  "id": "ambient.plastic-strip-peel",
+  "author": "astra-build-1640",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/plastic-strip-peel.ts": "c9dba57d1efab2ff5173a70b351e9ca6c088a149b22dfd4b31a8a5915f53a3bd",
+    "shapes/strip-peel.ts": "908f458f1481b00c413b410b5e54e0160cd67a7cac8be61feb2df6b6487789e0"
+  },
+  "sheet": "ce8abf08ddd5fd27c68b0126062a8a33e7379615fcbf94de9b25c2c9aed1b637",
+  "at": "2026-12-17T17:34:49.899Z",
+  "history": []
+}

@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/stag-antler-branching-growth.ts": "c893caee5698f9c11c982cf977079a71f6d80eb2d62bac514db6220d173f967e",
+    "effects/ambient/stag-antler-branching-growth.ts": "7a88a2a02a24142561a233e79b76660ba94a6a2ecf7ad9745803ece95935a90d",
     "shapes/ambient-stag-antler-branching-growth.ts": "e50d7bae4f19a731e73c0c64cd8418a92e6387fd73509050abe32556faa46c5b"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 37,
@@ -42,6 +42,7 @@
       "youngSpike",
       "spiritCrown",
       "goldBranchDrawing",
+      "blueSpikes",
       "coralTips"
     ],
     "variantReach": {
@@ -50,6 +51,7 @@
       "youngSpike": 1.56,
       "spiritCrown": 2.353,
       "goldBranchDrawing": 1.97,
+      "blueSpikes": 1.433,
       "coralTips": 1.795
     },
     "closest": {

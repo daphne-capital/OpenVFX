@@ -1,0 +1,15 @@
+{
+  "id": "pickup.hay-wagon",
+  "author": "astra-build-1469",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/pickup/hay-wagon.ts": "4274a9a22ad08277e95aaad90d845015f87bbf18a81b6e1a0dd016a55cf55b0e",
+    "shapes/hay-wagon.ts": "eb7242c35b4aab65609324b123fa1aabcc85eccac1884ea5bd5e00eb3cd36a1a"
+  },
+  "sheet": "58e0c965b25dd2c4277740190c0a2ffaf4a9433312fb1da525e1279d44b6f114",
+  "at": "2026-12-17T16:30:36.015Z",
+  "history": []
+}

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.copper-edged-stones",
   "src": {
-    "effects/earth/copper-edged-stones.ts": "615e3a29ba5737dc65ffc011ba1631e57c0beb89dbf26eeb97082c80a5aa01cd"
+    "effects/earth/copper-edged-stones.ts": "d238ea7aecfb87984b11cc9f0564de8c0c8c7d11a1e5f54ba96c728f6ced9654"
   },
   "kind": "rim",
   "kind2": null,
@@ -95,6 +95,39 @@
         "c": [
           "hammered copper stone edges",
           "sparking heavy masonry"
+        ]
+      },
+      "mineralRim": {
+        "e": [
+          "colored mineral rim on stone",
+          "turquoise rim around rock",
+          "mineral band on stone"
+        ],
+        "c": [
+          "teal edged slate",
+          "green mineral crust"
+        ]
+      },
+      "coolingGold": {
+        "e": [
+          "gold rim darkening to red",
+          "gold edge fading to crimson",
+          "red and gold outline"
+        ],
+        "c": [
+          "faceted glowing rim",
+          "moving gold highlight"
+        ]
+      },
+      "dampMoss": {
+        "e": [
+          "damp green stone dimming",
+          "wet mossy rock sheen",
+          "green stone fading glint"
+        ],
+        "c": [
+          "shaded mossy masonry",
+          "damp cavern rock"
         ]
       }
     },

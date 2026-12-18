@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.trades",
   "src": {
-    "effects/ambient/trades.ts": "eba0b2f7b222aee58afc0984cf17d7d215c13fd53e76abb6c5a4c4fbfbaca1b6"
+    "effects/ambient/trades.ts": "68990ac1e36c17ad6d9f04db74daa01b86f74bbb293d5f05a3eba49644503520"
   },
   "kind": "spray",
   "kind2": "trace",
@@ -137,6 +137,17 @@
           "hot metal seam afterglow",
           "robot weld heat trace",
           "false color thermal weld"
+        ]
+      },
+      "coolingSeam": {
+        "e": [
+          "metal seam gleams then cools",
+          "cooling weld seam",
+          "glint along steel joint"
+        ],
+        "c": [
+          "hot metal cooling",
+          "steel highlight sweep"
         ]
       }
     },

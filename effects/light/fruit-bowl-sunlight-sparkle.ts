@@ -282,6 +282,8 @@ export default defineEffect({
   id: 'light.fruit-bowl-sunlight-sparkle',
   title: 'Fruit Bowl Sunlight Sparkle',
   category: 'light',
+  kind: 'rim',
+  objects: ['tazza'],
   use: 'Morning sunlight sits in a thin glowing band on the lip of a footed tazza fruit bowl, crawling slowly around the rim with a fading trail and kitchen sparkles until stopped.',
   find: {
     en: ['fruit bowl', 'tazza', 'sunlight', 'sparkle', 'morning light', 'rim gleam', 'still life', 'glaze', 'sunbeam', 'glint'],
@@ -335,6 +337,16 @@ export default defineEffect({
       colors: ['#ff8c38', '#8a3418', '#b8f242', '#fffbe0'],
       params: { crawlSpeed: 4, trailArc: 2.8, glintCount: 18, beamAngle: 0.65, bowlSize: 0.82 },
       particleSize: 1.2,
+    },
+    orangeSilver: {
+      about: 'A broad shaft of orange light floods a silver bowl and sweeps a bright reflection around its rim.',
+      colors: ['#ff5308', '#d63c08', '#ff8614', '#ffdc9c'],
+      parts: {
+        tazza: { colors: ['#dce5f1', '#536175', '#ff8426', '#ffffff'] },
+        sunbeam: { size: 1.25, colors: ['#ff5900', '#ec4200', '#ff7800', '#ffc06c'] },
+      },
+      params: { beamGlow: 1.8, beamAngle: 0.16, rimWidth: 1.55, trailArc: 3, crawlSpeed: 1, glintCount: 4, moteRate: 10 },
+      speed: 0.8,
     },
   },
   build(fx) {

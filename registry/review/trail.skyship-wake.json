@@ -1,0 +1,15 @@
+{
+  "id": "trail.skyship-wake",
+  "author": "astra-build-1324",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/trail/skyship-wake.ts": "c7b90846d40b651ff4aeb04e12b27bf3cea6c17bd15478a80832793fa24c9815",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "5f1922d6fba5dc6caf9181d2a2142507c61f033d010c43c417f8b740d33fee6c",
+  "at": "2026-12-17T14:17:38.962Z",
+  "history": []
+}

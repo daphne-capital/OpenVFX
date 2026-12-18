@@ -334,6 +334,15 @@ export default defineEffect({
       params: { flagCount: 7, stepGap: 1.45, climbSpeed: 1.5, dustPuffs: 30 },
       parts: { chimeThread: { off: true } },
     },
+    silverFootpath: {
+      about: 'A silver glow travels along a narrow footpath of five slate flagstones, lighting each stone in turn.',
+      colors: ['#bdcddd', '#8695a6', '#e2eaf5', '#ffffff'],
+      speed: 0.78,
+      scale: 1.22,
+      glow: 1.06,
+      params: { flagCount: 5, stepGap: 1.5, slabWidth: 0.98, glowFade: 1.8, climbSpeed: 0.8, glintCount: 8, dustPuffs: 0 },
+      parts: { chimeThread: { off: true }, chimeRing: { off: true } },
+    },
     mistStairs: {
       about: 'Valley mist rolling slowly up weathered grey stone stairs with lingering fog glow, rising horizontal mist wisps and no chime thread, rings or sparks.',
       colors: ['#c5cdd4', '#565d65', '#e4eaee', '#f5f8fa'],

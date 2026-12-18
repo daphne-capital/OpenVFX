@@ -350,7 +350,7 @@ export default defineEffect({
   extentMax: 3.4,
   elemental: true,
   kind: 'rim',
-  objects: ['stones'],
+  objects: ['chamberShade', 'stones'],
   params: {
     stoneCount: {
       default: 3,
@@ -443,6 +443,52 @@ export default defineEffect({
         facetSharpness: 0.95,
         chamberDim: 0.5,
         sparkRate: 18,
+      },
+    },
+    mineralRim: {
+      about: 'A broad turquoise mineral band traces the uneven edge of a single slate gray stone.',
+      colors: ['#149896', '#a9a5a2', '#6ae6b5', '#def6bf'],
+      speed: 0.55,
+      glow: 0.1,
+      params: { stoneCount: 1, stoneScale: 1.3, rimWidth: 0.15, rimHeat: 0.65, facetSharpness: 0.74 },
+      parts: {
+        chamberShade: { off: true },
+        edgeArcs: { off: true },
+        rimSparks: { off: true },
+        rimLight: { off: true },
+      },
+    },
+    coolingGold: {
+      about: 'A gold highlight sweeps around a faceted rim, darkening to deep red in its wake.',
+      colors: ['#ffbe14', '#610409', '#940008', '#ffdf50'],
+      speed: 0.65,
+      glow: 0.12,
+      params: { stoneCount: 1, stoneScale: 1.28, rimWidth: 0.15, rimHeat: 0.62, facetSharpness: 0.5 },
+      parts: {
+        chamberShade: { off: true },
+        stones: { off: true },
+        edgeArcs: { off: true },
+        rimSparks: { off: true },
+        rimLight: { off: true },
+      },
+    },
+    dampMoss: {
+      about: 'A wet sheen on a moss-green stone slowly dims as the light recedes along its edges.',
+      colors: ['#244836', '#75be80', '#193825', '#cefff3'],
+      speed: 0.65,
+      glow: 0.12,
+      params: {
+        stoneCount: 1,
+        stoneScale: 1.32,
+        chamberDim: 0.9,
+        rimWidth: 0.055,
+        rimHeat: 0.62,
+        facetSharpness: 0.78,
+      },
+      parts: {
+        chamberShade: { colors: ['#16261c', '#0b1c15', '#233e28'] },
+        edgeArcs: { off: true },
+        rimSparks: { off: true },
       },
     },
     forgeBrand: {

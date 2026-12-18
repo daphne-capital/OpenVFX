@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/impact/ground-slam.ts": "8081172f21f5119373215c8f14804d59fbe9365e2f09acbadb7fe0339d12fa58",
+    "effects/impact/ground-slam.ts": "3ed829f3de620824f92048909872540e7cc9cbc34df3316960fedc536282d6ef",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/ground-slam.ts": "b79eaad76ecebec432df806a90ebde709298a0557390c21f0141ef401e169f4a",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "eccdce89",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 50,
@@ -42,14 +42,16 @@
       "magma",
       "frost",
       "holy",
-      "light"
+      "light",
+      "clayFissure"
     ],
     "variantReach": {
       "seismic": 4.975,
       "magma": 3.288,
       "frost": 3.288,
       "holy": 4.188,
-      "light": 2.207
+      "light": 2.207,
+      "clayFissure": 3.563
     },
     "closest": {
       "id": "explosion.blast",

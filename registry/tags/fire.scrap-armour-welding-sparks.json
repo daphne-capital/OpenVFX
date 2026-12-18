@@ -2,7 +2,7 @@
   "v": 1,
   "id": "fire.scrap-armour-welding-sparks",
   "src": {
-    "effects/fire/scrap-armour-welding-sparks.ts": "0a815c37b119f4bfbc02fe948d659cb06a8048f79f4184a436e8faeada0a1a57"
+    "effects/fire/scrap-armour-welding-sparks.ts": "125a67aa5d12cde5c997d13e77781d14c87da87fe27ae7bf894ff6f4f3e35b33"
   },
   "kind": "spray",
   "kind2": "glow",
@@ -127,6 +127,29 @@
           "heavy molten slag",
           "wide plasma seam",
           "scorching cutter sparks"
+        ]
+      },
+      "shinyScraps": {
+        "e": [
+          "tumbling shiny metal scraps",
+          "silver metal scrap shower",
+          "flying steel shards",
+          "shiny metal fragments"
+        ],
+        "c": [
+          "metal debris burst",
+          "scrap metal sparks"
+        ]
+      },
+      "greenBranchSeam": {
+        "e": [
+          "branch seam green flash",
+          "green flash along branch seam",
+          "green seam flare"
+        ],
+        "c": [
+          "glowing branch joint",
+          "forked green light"
         ]
       }
     },

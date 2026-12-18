@@ -1,0 +1,15 @@
+{
+  "id": "arcane.prismatic-scroll",
+  "author": "astra-build-2196",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/arcane/prismatic-scroll.ts": "5e457877efa5ed7c41fb0fbc147aba1aef60c8b6a3769facc78eef2d3edafcb5",
+    "shapes/prismatic-scroll.ts": "4e4b6d57e7c22e820611eb1e6d67f23ca155767c6accfbee74f199951d72d4d2"
+  },
+  "sheet": "f67472537a270555a41385e5c86d5108f6dd815b84c7d75033acc9688732ac02",
+  "at": "2026-12-17T21:13:05.891Z",
+  "history": []
+}

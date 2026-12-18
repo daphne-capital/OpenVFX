@@ -1,0 +1,15 @@
+{
+  "id": "water.silt-cloud",
+  "author": "astra-build-2186",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/silt-cloud.ts": "96571c54e773c098657bca12148a95e9f190ea1c712657f80eadd4a867026690",
+    "shapes/silt-bank.ts": "8044350515690e914f0c709cbbd26279c2f34c9ebd9c98656c83753b9bd53d6c"
+  },
+  "sheet": "61c1c5c98e55ecb281e145079d4cf08026f24b71f9ad984aef585ed858e2db0a",
+  "at": "2026-12-17T21:12:16.130Z",
+  "history": []
+}

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.borescope-blade-glow",
   "src": {
-    "effects/light/borescope-blade-glow.ts": "8c08672c7cbf5d602958a8656fcc3ba9abae3377de70c77616d3d3ef5b2aeb66"
+    "effects/light/borescope-blade-glow.ts": "d9cde4b5b2c940a13146e93a082e1ef8c39d010efee0a4d5e55140d47914ae32"
   },
   "kind": "sweep",
   "kind2": null,
@@ -121,6 +121,17 @@
         "c": [
           "tiny vent fan scan",
           "small engine check"
+        ]
+      },
+      "seismicArc": {
+        "e": [
+          "bright seismic arc fades",
+          "golden quake sweep",
+          "fading amber shock arc"
+        ],
+        "c": [
+          "seismic wave",
+          "glowing crescent"
         ]
       }
     },

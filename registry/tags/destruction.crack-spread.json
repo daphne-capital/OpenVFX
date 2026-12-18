@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.crack-spread",
   "src": {
-    "effects/destruction/crack-spread.ts": "25ad232350dd335c4c722d3a59b74564d51be3903c6bb2d1aa68139b47704b52"
+    "effects/destruction/crack-spread.ts": "072e90280bebe121bc33d9ee3f867853a1f1c7ea38a1713b0e3644c6b477a42b"
   },
   "kind": "branch",
   "kind2": null,
@@ -118,6 +118,39 @@
         "c": [
           "minimal ringless impact mark",
           "first chip fracture star"
+        ]
+      },
+      "skyRift": {
+        "e": [
+          "dark cracks spreading across sky",
+          "black fissures in the sky",
+          "sky splitting apart"
+        ],
+        "c": [
+          "sky rift",
+          "branching dark fractures"
+        ]
+      },
+      "scoredSeams": {
+        "e": [
+          "scored surface lines closing",
+          "score marks sealing shut",
+          "surface cuts closing"
+        ],
+        "c": [
+          "grooves narrowing to hairlines",
+          "radial seams healing"
+        ]
+      },
+      "threadPulse": {
+        "e": [
+          "pulsing radial thread cracks",
+          "pulsing hairline fractures",
+          "glowing radial cracks"
+        ],
+        "c": [
+          "fine branching fissures",
+          "violet crack pulse"
         ]
       }
     },

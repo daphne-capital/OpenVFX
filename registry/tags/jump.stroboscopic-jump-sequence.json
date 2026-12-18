@@ -2,7 +2,7 @@
   "v": 1,
   "id": "jump.stroboscopic-jump-sequence",
   "src": {
-    "effects/jump/stroboscopic-jump-sequence.ts": "c06d10779b24376d1c276c40cb45ca9dc84317e8a7db32485a8a737975ee407f"
+    "effects/jump/stroboscopic-jump-sequence.ts": "aa0a6a1056550a690df874167ecab4f8b770127633333167ec1f0b62b9f92693"
   },
   "kind": "echo",
   "kind2": "trail",
@@ -126,6 +126,17 @@
           "fierce fiery jump echoes",
           "oversized red dash figures",
           "explosive combat vault"
+        ]
+      },
+      "arcingLightTrail": {
+        "e": [
+          "arcing jump light trail",
+          "glowing jump arc",
+          "curved leap trail"
+        ],
+        "c": [
+          "cyan ribbon of light",
+          "sparks at takeoff"
         ]
       }
     },

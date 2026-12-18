@@ -1,0 +1,15 @@
+{
+  "id": "ui.chip-sheen",
+  "author": "astra-build-1957",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ui/chip-sheen.ts": "7a5f4d47837246758173d27964ed0b22b084e8639e90d6f78c0d95b52ad89c6f",
+    "shapes/chip-sheen.ts": "7c81e8371bdcbcc4f7eda4ce6097d5c9afe9c74e08e79dfbc5aebff41ff081a0"
+  },
+  "sheet": "6a8dc97d38e120ba3c6040177bde9b27671923867768892dd2c6ff85983f3cd2",
+  "at": "2026-12-17T19:53:04.831Z",
+  "history": []
+}

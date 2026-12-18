@@ -1,0 +1,15 @@
+{
+  "id": "nature.swaying-frosted-spiderwebs",
+  "author": "astra-build-2048",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/swaying-frosted-spiderwebs.ts": "07839d25b4714e7b0cdc14d08ef9bf46cac1729f0e38b818ada0d756290d451d",
+    "shapes/frosted-silk.ts": "b8e2b9d4a5856009d42c72bbbfbaed03c1903b0b99b125f66c3884ff6244f2b1"
+  },
+  "sheet": "cd45ce7042e7698ecede0923aa61f82379f816eea52da06ced317423edac07b0",
+  "at": "2026-12-17T20:26:00.862Z",
+  "history": []
+}

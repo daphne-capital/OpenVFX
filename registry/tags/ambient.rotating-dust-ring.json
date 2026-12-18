@@ -1,0 +1,81 @@
+{
+  "v": 1,
+  "id": "ambient.rotating-dust-ring",
+  "search": {
+    "en": {
+      "e": [
+        "glitter dust orbit",
+        "rotating ring of motes",
+        "glowing dust circle",
+        "sparkling grains circling",
+        "spinning stardust hoop",
+        "magic dust halo"
+      ],
+      "c": [
+        "circular particle stream",
+        "swirling glitter border",
+        "specks orbiting a point",
+        "motes of light in orbit",
+        "sparkling waypoint ring",
+        "neon particle circle",
+        "rotating magic aura",
+        "shimmering portal rim",
+        "circling fairy dust",
+        "hollow ring of sparks"
+      ],
+      "l": [
+        "active waypoint",
+        "spell focus",
+        "magical target marker",
+        "portal opening",
+        "enchanted item highlight",
+        "cosmic shimmer"
+      ]
+    },
+    "zh": {
+      "e": [
+        "发光尘粒环绕",
+        "旋转星尘环"
+      ],
+      "c": [
+        "粒子光圈",
+        "魔法光环",
+        "传送点标记"
+      ]
+    },
+    "variants": {
+      "festival": {
+        "e": [
+          "rotating illuminated festival ring",
+          "spinning carnival lights"
+        ],
+        "c": [
+          "circle of festive bulbs"
+        ]
+      },
+      "sandstorm": {
+        "e": [
+          "fast spinning sand belt"
+        ],
+        "c": [
+          "ochre dust vortex",
+          "wide desert dust halo",
+          "sand circling shrine"
+        ]
+      },
+      "iceHalo": {
+        "e": [
+          "slow orbiting ice crystals"
+        ],
+        "c": [
+          "small frost ring",
+          "frozen target halo",
+          "spaced icy shards"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T21:02:50.434Z",
+    "src": "0da9e31a36960446d3f62fd95da4a44473813218956f19f77fb29e8278041ea9"
+  }
+}

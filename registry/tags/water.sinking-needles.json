@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.sinking-needles",
+  "search": {
+    "variants": {
+      "sandHaze": {
+        "e": [
+          "underwater sand haze drifting",
+          "suspended sand cloud"
+        ],
+        "c": [
+          "drifting seabed silt"
+        ]
+      }
+    }
+  }
+}

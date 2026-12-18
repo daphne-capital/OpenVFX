@@ -1,0 +1,81 @@
+{
+  "v": 1,
+  "id": "ambient.moth-threads",
+  "search": {
+    "en": {
+      "e": [
+        "moths trailing silk",
+        "glowing moths flying upward",
+        "moths leaving light trails",
+        "silken trails behind moths",
+        "moths weaving through air",
+        "luminous moth flight"
+      ],
+      "c": [
+        "butterflies with glowing tails",
+        "night moth swarm",
+        "little winged lights",
+        "glowing bugs taking flight",
+        "fluttering silk strands",
+        "wispy butterfly trails",
+        "neon insects",
+        "moths drifting skyward",
+        "wavy threads of light",
+        "fairy wings fluttering",
+        "insects with sparkling wakes"
+      ],
+      "l": [
+        "moonlit forest ambience",
+        "enchanted clearing",
+        "fairy garden",
+        "dreamy woodland",
+        "dusk meadow",
+        "spirit grove"
+      ]
+    },
+    "zh": {
+      "e": [
+        "飞蛾拖着光丝",
+        "发光飞蛾向上飞",
+        "丝线般的飞蛾尾迹"
+      ],
+      "c": [
+        "蝴蝶拖尾",
+        "林间发光飞虫",
+        "灵蝶飞舞"
+      ]
+    },
+    "variants": {
+      "petalWake": {
+        "e": [
+          "moths trailing drifting petals",
+          "moths shedding flower petals"
+        ],
+        "c": [
+          "pink moths with petal trails"
+        ]
+      },
+      "moonSilk": {
+        "e": [
+          "three moths trailing silver silk"
+        ],
+        "c": [
+          "long moonlit filaments",
+          "large silver moths"
+        ]
+      },
+      "fireFlock": {
+        "e": [
+          "swarm of tiny golden moths"
+        ],
+        "c": [
+          "moths over fire",
+          "ember colored wings"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T18:22:55.177Z",
+    "src": "c8e1ee5d2035ba7e2f37258f52752cbcfe0635e6b2b1305991b5e4b9bb367be1"
+  }
+}

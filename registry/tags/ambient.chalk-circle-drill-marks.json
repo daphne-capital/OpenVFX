@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.chalk-circle-drill-marks",
   "src": {
-    "effects/ambient/chalk-circle-drill-marks.ts": "f28fe2b97703b842d2e3a8231d8bfcfc1445dbb9779cc8541bee774eb654ee46"
+    "effects/ambient/chalk-circle-drill-marks.ts": "72faff1af50de5027eb490c01229c79a590aaa8c5e6cd4643df8393bb0c948f7"
   },
   "kind": "trace",
   "kind2": "vapour",
@@ -159,6 +159,17 @@
         "c": [
           "rainbow pastel chalk circle",
           "pastel chalk dust ring"
+        ]
+      },
+      "glowingWhiteChalk": {
+        "e": [
+          "glowing white chalk strokes",
+          "luminous white chalk circle",
+          "bright chalk marks"
+        ],
+        "c": [
+          "hand drawn glowing ring",
+          "white chalk dust"
         ]
       }
     },

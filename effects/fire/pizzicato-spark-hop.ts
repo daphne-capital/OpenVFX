@@ -367,6 +367,8 @@ export default defineEffect({
   title: 'Pizzicato Spark Hop',
   source: 'pizzicato-spark-hop/pizzicato-bridge-pin-hop',
   category: 'fire',
+  kind: 'pathpulse',
+  objects: ['bridge'],
   use: 'A musical harp or bardic instrument string is plucked cleanly: place on the bridge or cast point for a blazing spark that arcs over the soundboard in a crisp bounce and fades at the far pin.',
   find: {
     en: [
@@ -466,6 +468,23 @@ export default defineEffect({
       params: { hopHeight: 0.84, arcWidth: 1.25, sparkCount: 8, glintCount: 18, emberCount: 6 },
       speed: 0.8,
       volume: 0.65,
+    },
+    platterSparks: {
+      about: 'Tiny white sparks flicker across a silver platter.',
+      colors: ['#ffffff', '#e2ecf5', '#ffffff'],
+      params: { hopHeight: 0.45, arcWidth: 1.95, stringTwang: 0.15, sparkCount: 10, glintCount: 32, emberCount: 32 },
+      glow: 0.55,
+      parts: {
+        bridge: { colors: ['#66798d', '#aabaca', '#8597a7'], size: 1.12 },
+        hopArc: { off: true },
+        leadSpark: { off: true },
+        pinPings: { off: true },
+        sparks: { size: 0.32 },
+        glints: { size: 0.84 },
+        embers: { size: 0.72 },
+      },
+      shake: 0,
+      volume: 0.35,
     },
     pureArc: {
       about: 'A free-floating pizzicato spark skip with the wooden soundboard bridge hidden for mid-air spell casts.',

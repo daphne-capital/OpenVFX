@@ -203,6 +203,33 @@ export default defineEffect({
         silt: { size: 1.2, blend: 'normal' },
       },
     },
+    moteCurrent: {
+      about: 'Fine blue-green specks swirl upward and drift sideways in an underwater current.',
+      colors: ['#105774', '#1195ad', '#0f82ac', '#3bdfcb'], wind: 3.6, gravity: 3, speed: 0.78, density: 1.9, intensity: 1.3, scale: 1.4,
+      params: { hullSize: 1.1, sinkSpeed: 0.9, bubbles: 30, silt: 0 },
+      parts: {
+        hull: { off: true }, bed: { off: true }, silt: { off: true },
+        glow: { size: 1.25, blend: 'normal' }, bubbles: { size: 1.25, blend: 'normal' },
+      },
+    },
+    settlingMud: {
+      about: 'A brown cloud of underwater mud billows out and settles back toward the seabed.',
+      colors: ['#246179', '#69402a', '#b77b4d', '#c4e7eb'], gravity: -10, speed: 0.7, density: 1.8, intensity: 1.5, glow: 0.25,
+      params: { hullSize: 0.75, sinkSpeed: 2, silt: 44, climb: 2, bubbles: 0 },
+      parts: {
+        hull: { off: true }, bed: { off: true }, glow: { colors: ['#287e8a', '#154965'], alpha: 0.95 },
+        silt: { size: 1.75, blend: 'normal' },
+      },
+    },
+    sandFan: {
+      about: 'Puffs of pale sand fan out from the seabed as small bubbles rise through them.',
+      colors: ['#1c7392', '#ac834e', '#f3d69c', '#c7f5ff'], gravity: 3.5, speed: 1.05, density: 1.65, intensity: 1.35,
+      params: { hullSize: 0.6, sinkSpeed: 2, silt: 44, climb: 2, bubbles: 10 },
+      parts: {
+        hull: { off: true }, bed: { off: true }, glow: { colors: ['#259bb0', '#105677'], alpha: 0.65 },
+        silt: { size: 1.05, blend: 'normal' }, bubbles: { size: 0.75 },
+      },
+    },
   },
   build(fx) {
     settle(fx, false);

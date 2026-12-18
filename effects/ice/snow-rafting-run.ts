@@ -259,6 +259,8 @@ export default defineEffect({
   id: 'ice.snow-rafting-run',
   title: 'Snow Rafting Run',
   category: 'ice',
+  kind: 'trail',
+  objects: ['ramp', 'raft'],
   source: 'snow-rafting-run/raft-chute-gate-drop',
   use: 'An inflatable raft poised on a wooden snow-chute launch ramp drops its gate and shoots forward along +x, carving twin snow tracks and kicking a fan of loose powder behind its stern. Play it at the launch point.',
   find: {
@@ -357,6 +359,25 @@ export default defineEffect({
       colors: ['#ffb838', '#7a3b14', '#7ce8ff'],
       params: { launchPush: 2.4, snowSprayCount: 34, raftScale: 0.85 },
       parts: { ramp: { off: true }, gateSnap: { off: true } },
+    },
+    goldLightFan: {
+      about: 'Golden light fans out through powder above a blue-white sweep of snow.',
+      colors: ['#ffb415', '#d27906', '#ffe46c'],
+      glow: 1.1,
+      speed: 0.8,
+      intensity: 1.5,
+      params: {
+        launchPush: 1.25, snowSprayCount: 32, spraySpread: 1.65, spraySpeed: 6.7,
+        chuteDrop: 0, raftScale: 0.48, wakeWidth: 0.28,
+      },
+      parts: {
+        ramp: { off: true },
+        raft: { off: true },
+        gateSnap: { off: true },
+        wake: { colors: ['#e4faff', '#8ebde2', '#ffffff'], offset: [-0.18, -0.15], stretch: [1.4, 1] },
+        spray: { size: 1.45, rotation: -0.48, brightness: 0.68 },
+        shards: { size: 3.8, rotation: -0.48 },
+      },
     },
   },
   build(fx) {

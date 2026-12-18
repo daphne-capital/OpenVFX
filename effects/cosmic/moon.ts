@@ -104,6 +104,8 @@ export default defineEffect({
   id: 'cosmic.moon',
   title: 'Moonrise',
   category: 'cosmic',
+  kind: 'sky',
+  objects: [],
   use: 'The Moon rises over a tree line at dusk: an orange disc climbing out of the haze and turning pale. Play it on the horizon line of a night scene.',
   find: {
     en: ['moon', 'moonrise', 'rising moon', 'night sky', 'horizon', 'dusk', 'full moon', 'twilight'],
@@ -140,6 +142,23 @@ export default defineEffect({
     bloody: {
       about: 'A blood moon: dark red the whole way up, with thick haze and no stars.',
       colors: { primary: '#d4261f', secondary: '#5c0a0a', accent: '#ff7a5a', core: '#ffc9b0' }, params: { warmth: 1, hazeDensity: 1.8, stars: 0 },
+    },
+    skyFade: {
+      about: 'A pale silver moon fades into a wash of sky blue above a bare horizon.',
+      colors: { primary: '#c4d9e7', secondary: '#9ebed9', accent: '#85b6db', core: '#e0edf4' },
+      params: { discSize: 1.85, riseHeight: 2.6, warmth: 0.1, trees: 0, stars: 0, glowSize: 1.6 },
+      speed: 0.7, glow: 0.6,
+      parts: {
+        ground: { off: true }, haze: { off: true }, moon: { speed: 1.09 },
+        halo: { colors: { accent: '#659bc6', core: '#95bfdf' } },
+      },
+    },
+    greyMoon: {
+      about: 'A faint grey moon disc brightens to pale silver as it rises.',
+      colors: { primary: '#323232', secondary: '#242424', accent: '#858585', core: '#bcbcbc' },
+      params: { discSize: 1.6, riseHeight: 5.2, warmth: 1, trees: 0, stars: 0 },
+      glow: 0.15,
+      parts: { ground: { off: true }, haze: { off: true }, halo: { off: true } },
     },
     small: {
       about: 'A small distant moon over a wide stand of tall pines.',

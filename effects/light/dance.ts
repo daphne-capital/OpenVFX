@@ -26,6 +26,8 @@ export default defineEffect({
   id: 'light.dance',
   title: 'Dance',
   category: 'light',
+  kind: 'trail',
+  objects: [],
   use: 'A character spins or dances and the motion should stay visible. Play it on the dancer and stop it when the dance ends; each arm leaves glowing arcs that hang and fade from the fingertips inward.',
   find: {
     en: ['dance', 'pirouette', 'spin', 'ribbon trail', 'light trails', 'choreography', 'whirl', 'arm trails', 'twirl'],
@@ -70,6 +72,18 @@ export default defineEffect({
     bracelets: {
       about: 'Only the wrists glow: thick bands trailing round a pair of quiet arms.',
       colors: ['#5ff2ff', '#2a7bff', '#d6fbff'], params: { width: 1.7, trail: 1.3, dust: 0 }, parts: { fingertips: { off: true }, hands: { off: true }, arms: { opacity: 0.4 } },
+    },
+    concentricTrails: {
+      about: 'Three concentric light trails rotate around an open center, each with two bright tips and tapering tails.',
+      speed: 0.8, colors: ['#22dcff', '#8754ff', '#8affda'],
+      params: { arms: 2, reach: 1.6, spin: 1, trail: 1.3, width: 1.15, fade: 0.7, grade: 0.35, sway: 0, dust: 0 },
+      parts: { arms: { off: true }, pivot: { off: true } },
+    },
+    cloakSwirl: {
+      about: 'A swirling cloak leaves a broad violet light trail with a rippling turquoise hem.',
+      colors: ['#9660ff', '#5138cb', '#56ffed'], scale: 1.55, speed: 1.2, glow: 0.75,
+      params: { arms: 1, reach: 0.85, trail: 1.55, width: 2, fade: 0.5, grade: 0.3, sway: 0.23, dust: 0 },
+      parts: { arms: { off: true }, pivot: { off: true }, fingertips: { size: 1.85 }, hands: { size: 2.5 }, wrists: { size: 1.2 } },
     },
     mini: {
       about: 'A small dancer: the whole turn at half size, half speed and with fewer specks.',

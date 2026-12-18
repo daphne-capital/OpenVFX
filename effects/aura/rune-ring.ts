@@ -171,6 +171,8 @@ export default defineEffect({
   id: 'aura.rune-ring',
   title: 'Rune circle',
   category: 'aura',
+  kind: 'glyph',
+  objects: [],
   use: 'A character projects a steady aura to nearby allies: a calm counter-turning rune circle lies flat on the floor until stopped.',
   find: {
     en: ['rune circle', 'rune ring', 'aura ring', 'buff aura', 'magic aura', 'floor runes', 'ally aura', 'paladin aura', 'ward ring', 'glyph circle'],
@@ -223,6 +225,13 @@ export default defineEffect({
       params: { speed: 0, sweep: 0, motes: 0, thickness: 0.7 },
       parts: { highlight: { off: true }, wisp: { off: true }, veil: { off: true } },
       volume: 0.4,
+    },
+    pastelGlitter: {
+      about: 'A soft highlight turns slowly around a circle of pink, lilac and mint glitter.',
+      colors: ['#ff91ca', '#b295ff', '#91ffdf'],
+      speed: 0.48, density: 3, intensity: 2, glow: 1.15,
+      params: { band: 0.18, thickness: 0.5, sweep: 1, motes: 24, rise: 0.32 },
+      parts: { runes: { off: true }, rings: { brightness: 0.4 }, veil: { off: true }, wisp: { size: 1.9 } },
     },
     compact: {
       about: 'A small, brisk ring of eight bold runes that fits tightly under a minion or summoned unit.',

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "impact.crayon-snap",
   "src": {
-    "effects/impact/crayon-snap.ts": "1ea17c8fa53cd6c42dcd771e1ced798b356d138ae6cc855953d63ce32013352d"
+    "effects/impact/crayon-snap.ts": "69a3e57ee55e4763d202a4f16a6e679be71555a9e3109cffc253ea23543e259f"
   },
   "kind": "debris",
   "kind2": "spray",
@@ -19,13 +19,11 @@
       "smoke"
     ]
   },
-  "by": "text:text-gemini-2.5-flash-lite",
+  "by": "migrate:text:gpt-6.3-astra",
   "at": "2026-12-17T00:59:20.212Z",
   "passes": 2,
   "note": "pigment powder puff, chips and grains remain",
-  "flags": [
-    "moving-matter:crayon"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -109,6 +107,17 @@
           "long lavender art pastel",
           "slow soft pastel break",
           "purple chalky dust cloud"
+        ]
+      },
+      "chalkOnWood": {
+        "e": [
+          "pale chalk puff on wood",
+          "chalk dust on timber",
+          "white chalk powder puff"
+        ],
+        "c": [
+          "wood flecks",
+          "chalk hits wooden floor"
         ]
       }
     },

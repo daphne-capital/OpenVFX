@@ -133,6 +133,8 @@ export default defineEffect({
   id: 'light.european-carnivals',
   title: 'Carnival plume',
   category: 'light',
+  kind: 'strips',
+  objects: ['band'],
   use: 'A tall feathered plume on a dancer or a hat: it bends forward with each step, springs back, and light runs up its barbs. Play it on the head of the character; it keeps time with a step a second.',
   find: {
     en: ['plume', 'feather plume', 'ostrich feathers', 'carnival hat', 'binche', 'feather sway', 'carnival', 'headdress'],
@@ -174,6 +176,13 @@ export default defineEffect({
     quiet: {
       about: 'A thin, still plume that only shimmers, with no glitter and a small bend, for a distant dancer.',
       params: { swayArc: 8, glitter: 0, featherWidth: 0.7, feathers: 3 }, parts: { tips: { off: true } }, volume: 0.4,
+    },
+    settlingCurl: {
+      about: 'A copper curl bobs forward, springs back and settles with a gentle sway.',
+      colors: ['#ed8847', '#a3432c', '#ffcc79'],
+      params: { plumeLength: 1.9, feathers: 4, featherWidth: 1.55, fan: 0.2, curl: 1, swayArc: 60, steps: 1, glitter: 0 },
+      parts: { band: { off: true }, quills: { off: true }, shimmer: { off: true }, tips: { off: true } },
+      speed: 1.25, glow: 0.2, volume: 0,
     },
     storm: {
       about: 'A dark, windswept plume that snaps hard on every step, lit by cold light.',

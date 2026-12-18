@@ -1,0 +1,14 @@
+{
+  "id": "impact.spinning-spark-column",
+  "author": "astra-build-2001",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/impact/spinning-spark-column.ts": "cf6c112b5416bbf9a249d2f9186d3bbe65f087187760f0390b0d06033c15c250"
+  },
+  "sheet": "6934fbbb1b50dabeb0f535b40c7e29f40b91410aca1e9e3c6bcbcccf4caaf05e",
+  "at": "2026-12-17T20:11:38.508Z",
+  "history": []
+}

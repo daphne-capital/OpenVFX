@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/clay-hand-snap.ts": "16b46cce9b3aa5428b225a39db1acb69b3d6b2dc0ac4cb4851583c2fcd504dc7",
+    "effects/earth/clay-hand-snap.ts": "b11a20735b66c2b6f8fa9aec28d05f72fa0ef660c54d0f3fea2ddaad15a6bb76",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/earth-clay-hand-snap.ts": "c75485c3472b31c15f96f4d6a4d3022d9efbfc31d519bda0abaf031569f93f43"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 61,
@@ -39,13 +39,15 @@
       "fallingDustRing",
       "terracottaHeavy",
       "stonewareSnap",
-      "kilnAsh"
+      "kilnAsh",
+      "incenseAshSnap"
     ],
     "variantReach": {
       "fallingDustRing": 2.276,
       "terracottaHeavy": 3.146,
       "stonewareSnap": 2.33,
-      "kilnAsh": 2.526
+      "kilnAsh": 2.526,
+      "incenseAshSnap": 2.808
     },
     "closest": {
       "id": "ui.unlock",

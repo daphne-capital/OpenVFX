@@ -1,0 +1,14 @@
+{
+  "id": "light.elastic-bands",
+  "author": "astra-build-2023",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/elastic-bands.ts": "cbc2a4eec303bc1e17c6e2136bf19e76802a1e464ec2d3b153c908afe28deaf7"
+  },
+  "sheet": "7c0c187237294d7392e6220fb01b438a40dd14de2fc7e4e3ceb85bf8dd418557",
+  "at": "2026-12-17T20:18:03.398Z",
+  "history": []
+}

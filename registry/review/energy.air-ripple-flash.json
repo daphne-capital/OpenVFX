@@ -1,17 +1,17 @@
 {
   "id": "energy.air-ripple-flash",
-  "author": "build3-131",
+  "author": "astra-build-2123",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/energy/air-ripple-flash.ts": "e40ffe820bf65f98364b38450d6edf41877005c20caf020a45009743e77466bb",
+    "effects/energy/air-ripple-flash.ts": "b45faea236c51251d713823eb1446b0a65881140ca3544fb0b94dc035fd855b3",
     "shapes/air-ripple-flash.ts": "8da1030d6710ccd23386fd1eae0379d7cfdca923377ab1bf889681a05853bad7",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/warp.ts": "29c4f3f77c4616ffae88424b7ff749a219c82ab83e55f9e6a7f503d02ba58458"
   },
   "sheet": "807f47f74c36f4576d8beb2a3837e223ba6a55b180d6daafe00d10b64f0f3949",
-  "at": "2026-12-17T01:48:50.942Z",
+  "at": "2026-12-17T20:47:56.609Z",
   "history": []
 }

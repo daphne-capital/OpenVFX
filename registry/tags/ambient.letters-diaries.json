@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.letters-diaries",
   "src": {
-    "effects/ambient/letters-diaries.ts": "889b0fa0fcfad0d1c5e5bf21720e1de4399620af663cbc7f11a6dab7cea1e382"
+    "effects/ambient/letters-diaries.ts": "ce1b234007c6868aabba753b7e893b558c14adbbef5b37e99775115c3756ffd8"
   },
   "kind": "trace",
   "kind2": null,
@@ -144,6 +144,17 @@
         "c": [
           "long straight ink line",
           "chart recorder pen trace"
+        ]
+      },
+      "pulledThread": {
+        "e": [
+          "bright thread pulled across",
+          "golden thread drawn across",
+          "glistening strand stretching right"
+        ],
+        "c": [
+          "shining string",
+          "gold filament"
         ]
       }
     },

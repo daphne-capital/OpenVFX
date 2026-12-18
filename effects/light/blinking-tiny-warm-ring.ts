@@ -366,6 +366,18 @@ export default defineEffect({
     },
   },
   variants: {
+    orangeDots: {
+      about: 'Eight orange dots blink together in a circle around an empty center.',
+      colors: ['#ff6b00', '#8a3200', '#351000', '#ff7200'],
+      params: { radius: 0.46, thickness: 0.13, blinkRate: 2, duty: 0.4, restGlow: 0.06, glints: 8, embers: 0 },
+      parts: {
+        halo: { off: true },
+        echo: { off: true },
+        ring: { colors: ['#391d13', '#200f08', '#361707', '#502309'] },
+      },
+      glow: 0.2,
+      volume: 0,
+    },
     cellFade: {
       about: 'A tiny green cell light fades between slow pulses.',
       colors: ['#51ff9d', '#00745a', '#14cc86', '#effff8'],
@@ -440,6 +452,15 @@ export default defineEffect({
       },
       density: 2.6,
       glow: 1.3,
+    },
+    towerBeacon: {
+      about: 'A red obstruction light blinks every two seconds to mark a tower for passing aircraft.',
+      colors: ['#ff2518', '#bf0008', '#ff3016', '#ffe6d4'],
+      params: { radius: 0.26, thickness: 0.36, blinkRate: 1, duty: 0.28, restGlow: 0.06, glints: 8, embers: 0 },
+      parts: { echo: { off: true }, ring: { size: 0.48 }, halo: { size: 0.72 }, glints: { size: 0.24 } },
+      intensity: 1.5,
+      glow: 2,
+      volume: 0,
     },
     brassHoleGlint: {
       about: 'A tiny polished brass hole rim catching crisp golden glints of light.',

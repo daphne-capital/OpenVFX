@@ -1,0 +1,14 @@
+{
+  "id": "energy.climbing-recoil-ring",
+  "author": "astra-build-1882",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/energy/climbing-recoil-ring.ts": "7f3a1764bc4231f636363ff56485c86fd98e137ebf4c5068dec0121c7a78fcd5"
+  },
+  "sheet": "f5759a997c7a40b1dc53144c59c48419fa466abdd6db5f6e06245734047c4156",
+  "at": "2026-12-17T19:17:37.127Z",
+  "history": []
+}

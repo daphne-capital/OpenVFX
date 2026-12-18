@@ -8,6 +8,8 @@ export default defineEffect({
   id: 'light.enlightenment',
   title: 'Cabinet drawers opening',
   category: 'light',
+  kind: 'lightcast',
+  objects: ['cabinet', 'trays', 'drawers', 'labels'],
   use: 'A collector\'s cabinet shows its contents: drawers slide open one after another, each tray lit and its brass label glinting. Play it at the middle of the cabinet, for a chest opening, a collection page or a loot reveal.',
   find: {
     en: ['cabinet of curiosity', 'drawers open', 'drawer slide', 'brass label glint', 'collection reveal', 'museum cabinet', 'chest open', 'wunderkammer'],
@@ -46,6 +48,12 @@ export default defineEffect({
     dim: {
       about: 'A dim cellar cabinet: no lamp and no glint, only the dark drawers sliding.',
       params: { lamp: 0, labelGlow: 0, notch: 0.5 }, parts: { lamp: { off: true } },
+    },
+    paperLabels: {
+      about: 'Cream paper labels slide into place and glow in turn from top to bottom.',
+      colors: ['#dec299', '#775038', '#ffc663', '#fff6ce'], glow: 1.5,
+      params: { drawerCount: 4, width: 1.2, height: 1.05, notch: 0.4, slideSpeed: 1, labelGlow: 1.25, lamp: 0, hold: 0.25 },
+      parts: { cabinet: { off: true }, trays: { off: true }, drawers: { size: 1.2 } },
     },
   },
   build(fx) {

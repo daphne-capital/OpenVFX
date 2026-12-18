@@ -1,0 +1,15 @@
+{
+  "id": "shadow.ball-landing",
+  "author": "astra-build-2460",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/shadow/ball-landing.ts": "9bee20711135514e52a0ae36d1a145a4a6f395abe6df786b547a249369e663c9",
+    "shapes/ball-landing.ts": "d819c8bcdce5642befcf8b9447597d740a20661821f8a3b08a85f71f96370fa6"
+  },
+  "sheet": "c6d7aebc6d0f7920ced905dd6b663a43f511c6b575f002987123d213369c9c52",
+  "at": "2026-12-17T22:34:20.006Z",
+  "history": []
+}

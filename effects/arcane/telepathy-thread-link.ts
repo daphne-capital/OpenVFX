@@ -541,6 +541,29 @@ export default defineEffect({
       params: { span: 4.1, arch: -0.22, filamentWidth: 0.1, braids: 1.25, pulseRate: 3, glowBloom: 1.35, ripples: 0, motes: 24 },
       parts: { anchors: { off: true }, pulseBeads: { size: 0.78 } },
     },
+    silverStars: {
+      about: 'Four-pointed stars pulse along three gently waving silver threads.',
+      colors: ['#dce6f7', '#889bb8', '#fff9de'],
+      speed: 0.85,
+      gravity: -0.65,
+      shapes: { mote: 'star', spark: 'star' },
+      params: { span: 4.2, arch: 0.12, filamentWidth: 0.08, braids: 1, pulseRate: 2, glowBloom: 0.75, ripples: 0, motes: 17 },
+      parts: { anchors: { off: true }, pulseBeads: { off: true }, thoughtMotes: { size: 3.6 } },
+    },
+    nodePulse: {
+      about: 'Thin blue light lines pulse between two glowing nodes as bright signals pass in opposite directions.',
+      colors: ['#42eaff', '#246bff', '#96ffda'],
+      params: { span: 3.9, arch: 0, filamentWidth: 0.13, braids: 0.6, pulseRate: 3, glowBloom: 1, ripples: 0, motes: 0 },
+      parts: { anchors: { size: 1.18 }, pulseBeads: { size: 0.95 } },
+    },
+    coolingWire: {
+      about: 'A fine steel thread pulses faintly as the last amber flecks of heat fade along it.',
+      colors: ['#afb8c1', '#4d5968', '#ff994f'],
+      speed: 0.72,
+      glow: 0.55,
+      params: { span: 4.6, arch: -0.15, filamentWidth: 0.16, pulseRate: 1, glowBloom: 0.65, braids: 0, ripples: 0, motes: 0 },
+      parts: { anchors: { off: true }, pulseBeads: { size: 0.52 }, light: { off: true } },
+    },
   },
   build(fx) {
     make(fx, false);

@@ -1,0 +1,83 @@
+{
+  "v": 1,
+  "id": "trail.luggage-afterimages",
+  "search": {
+    "en": {
+      "e": [
+        "rolling suitcase with afterimages",
+        "wheeled bag ghost trail",
+        "suitcase leaving fading outlines",
+        "luggage speeding with echoes",
+        "blurred trolley bag dash",
+        "suitcase duplicates trailing behind"
+      ],
+      "c": [
+        "fast rolling suitcase",
+        "baggage transfer animation",
+        "travel bag speed lines",
+        "tilting wheeled luggage",
+        "suitcase rolling right",
+        "airport luggage in motion",
+        "moving suitcase icon",
+        "ghosted luggage silhouettes",
+        "bag racing across screen",
+        "rolling case extended handle",
+        "suitcase sliding away"
+      ],
+      "l": [
+        "airport rush",
+        "catching a flight",
+        "baggage handling",
+        "travel transition",
+        "luggage collection",
+        "terminal dash"
+      ]
+    },
+    "zh": {
+      "e": [
+        "拉杆箱滚动残影",
+        "行李箱拖出重影",
+        "旅行箱快速滑过"
+      ],
+      "c": [
+        "机场行李转运",
+        "行李箱速度线"
+      ]
+    },
+    "variants": {
+      "express": {
+        "e": [
+          "amber suitcase outline train",
+          "express luggage dash with echoes"
+        ],
+        "c": [
+          "long orange baggage trail",
+          "airport sprint luggage"
+        ]
+      },
+      "carryOn": {
+        "e": [
+          "cabin bag with two echoes",
+          "small suitcase short hop"
+        ],
+        "c": [
+          "compact carry on blur",
+          "closely spaced bag outlines"
+        ]
+      },
+      "freight": {
+        "e": [
+          "upright blue trunk streaks",
+          "heavy luggage gliding on belt"
+        ],
+        "c": [
+          "thick baggage conveyor trails",
+          "large blue travel case"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T23:18:11.876Z",
+    "src": "c69b2893286b4b729820cc5358234ebaa56580c8a845a1a79e1b093ed714ca73"
+  }
+}

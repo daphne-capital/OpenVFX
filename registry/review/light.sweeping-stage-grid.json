@@ -1,0 +1,15 @@
+{
+  "id": "light.sweeping-stage-grid",
+  "author": "astra-build-2064",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/sweeping-stage-grid.ts": "831a6e604ba052ec2d5d343799494f852b0335bbb9bd7e39482f50338f0790b2",
+    "shapes/stage-gobo.ts": "ed0c1b40d22490b854e7b4ca8e4e7bd3c47e314c85dada4c89f2cbb17c376f3d"
+  },
+  "sheet": "ea1eebd4d4e414a020424f7989cbca84255f7af7a9bbda62377534607594b813",
+  "at": "2026-12-17T20:30:05.290Z",
+  "history": []
+}

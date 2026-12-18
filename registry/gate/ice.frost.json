@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/frost.ts": "66cc6298968a57e111d19a3f9c194886494f3ebd5199acbe03fc7267c898aa1f",
+    "effects/ice/frost.ts": "e8952116e1db2a29eaba4deb3bbf4088d5b79f7ad62a3da4ae8187ff00267baa",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/ice-frost.ts": "0b792043abbf9f753ea50e9018155ae2e452fdccf7d5334a7a2c2ff8c9200be3"
   },
@@ -44,6 +44,7 @@
       "toxic",
       "puddle",
       "dawnPuddle",
+      "chalkFinish",
       "rollingMist"
     ],
     "variantReach": {
@@ -53,6 +54,7 @@
       "toxic": 1.975,
       "puddle": 1.85,
       "dawnPuddle": 1.6,
+      "chalkFinish": 2.35,
       "rollingMist": 2.809
     },
     "closest": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.sunrise-training-silhouette",
   "src": {
-    "effects/ambient/sunrise-training-silhouette.ts": "ef775305790021798b9f54044f2910dff7d965072837358248c3452eadffbbd9"
+    "effects/ambient/sunrise-training-silhouette.ts": "48cac8c53249ed698260e587404b89000d0fee0e600d45f85863f8effb45dae0"
   },
   "kind": "motes",
   "kind2": "glow",
@@ -130,6 +130,17 @@
           "green forest sparkles floating",
           "glowing moss dew motes",
           "green nature sparkle cluster"
+        ]
+      },
+      "rainbowDew": {
+        "e": [
+          "sunrise rainbow glints on dew",
+          "rainbow dew at dawn",
+          "prismatic morning dew"
+        ],
+        "c": [
+          "sunrise over sparkling wet grass",
+          "colorful dew glints"
         ]
       }
     },

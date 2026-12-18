@@ -19,6 +19,8 @@ export default defineEffect({
   id: 'holy.thai-khmer',
   title: 'Chofa tip glint',
   category: 'holy',
+  kind: 'sweep',
+  objects: ['finial', 'inlay'],
   use: 'The first sun touches a gilded temple finial and one bright glint runs down its curve and drops off the eave. Place it on the roof corner or the shrine you want to light up, at dawn, on a reveal or on a blessing.',
   find: {
     en: ['chofa', 'temple roof glint', 'gold leaf', 'finial', 'dawn glint', 'sunrise on a roof', 'thai temple', 'khmer temple', 'gilded sparkle', 'shine along a curve'],
@@ -63,6 +65,26 @@ export default defineEffect({
     mini: {
       about: 'A small finial on a shrine or a toy: half the size with a few drops.',
       scale: 0.6, params: { drips: 3, flare: 0.7 },
+    },
+    brimGlint: {
+      about: 'A sharp white star skims the curved edge of a hat brim with a short silver streak behind it.',
+      colors: ['#d3ebff', '#7594b7', '#e6faff', '#ffffff'], glow: 0.85,
+      params: { tipAngle: 42, swoop: 1.4, thickness: 0.84, glintWidth: 0.12, glintLength: 0.21, run: 0.69, afterglow: 0.15 },
+      parts: {
+        finial: { colors: ['#587899', '#243850'], rotation: -0.62 },
+        inlay: { colors: ['#b2d1ea'], size: 0.54, rotation: -0.62 },
+        glint: { size: 1.55, rotation: -0.62 }, sheen: { rotation: -0.62 },
+        sun: { off: true }, flare: { off: true }, drops: { off: true },
+      },
+    },
+    cableSurge: {
+      about: 'A cyan pulse races down a curved blue cable and leaves a short electric glow behind it.',
+      colors: ['#00bcff', '#1262fa', '#59efff', '#e4ffff'],
+      params: { tipAngle: 61, swoop: 1.28, thickness: 0.52, glintWidth: 0.19, glintLength: 0.23, run: 0.98, afterglow: 0.3 },
+      parts: {
+        finial: { colors: ['#638fbd', '#3b6190'] }, inlay: { off: true }, glint: { size: 0.76 },
+        sun: { off: true }, flare: { off: true }, drops: { off: true },
+      },
     },
   },
   source: 'thai-khmer/chofa-tip-glint',

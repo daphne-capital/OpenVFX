@@ -1,15 +1,15 @@
 {
   "id": "light.hearing-test-tone-rings",
-  "author": "neon",
+  "author": "astra-build-2750",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/hearing-test-tone-rings.ts": "fe42cd93cfa9d922e35f7b474d4075b1675165bd5c296e020faa704e3a03a7b8",
+    "effects/light/hearing-test-tone-rings.ts": "5009ba6e08deaf1c5db3fa114d3322bffbbdc71e4392dc5c507f8cde4ad8c19d",
     "shapes/light-hearing-test-tone-rings.ts": "4bc67271bc69ac71604b8bf94bcdbf9929d3a582a7385d9eef4df22fe7183805"
   },
   "sheet": "910a5682b59847f3a627101ad5a21b108172328b93a12eead264d1ad4d281205",
-  "at": "2026-12-15T18:59:36.693Z",
+  "at": "2026-12-18T00:14:51.298Z",
   "history": []
 }

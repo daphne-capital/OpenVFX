@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.bioluminescence",
   "src": {
-    "effects/earth/bioluminescence.ts": "15d027fb771d66818a51a8ae0ae5d8691ffc28cf6cb334aeca4aa909f3ceb0aa"
+    "effects/earth/bioluminescence.ts": "d95907f6d687c6fa2ae3ee4226b8747d4ed7193563a92ed75641ae7faf51fd3e"
   },
   "kind": "trail",
   "kind2": null,
@@ -131,6 +131,17 @@
           "flashless night water trail",
           "serene gentle bow wave",
           "peaceful lagoon ripple"
+        ]
+      },
+      "afterglow": {
+        "e": [
+          "soft lingering light wake",
+          "fading blue wake",
+          "soft glowing water trail"
+        ],
+        "c": [
+          "swimmer in dark water",
+          "boat gliding at night"
         ]
       }
     },

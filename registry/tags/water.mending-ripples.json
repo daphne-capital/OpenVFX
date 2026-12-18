@@ -1,0 +1,83 @@
+{
+  "v": 1,
+  "id": "water.mending-ripples",
+  "search": {
+    "en": {
+      "e": [
+        "water bead closing a scratch",
+        "cut healing with ripples",
+        "droplet tracing a wound shut",
+        "scratch dissolving into water rings",
+        "rippling wound repair",
+        "healing bead crossing a cut"
+      ],
+      "c": [
+        "skin knitting back together",
+        "scratch closing left to right",
+        "red slash fading away",
+        "healing ripple trail",
+        "wound closing animation",
+        "magic water mending skin",
+        "droplet erasing a line",
+        "gash shrinking to nothing",
+        "cut turning into waves",
+        "scar smoothing out",
+        "restorative water bead"
+      ],
+      "l": [
+        "regeneration spell",
+        "injury recovery",
+        "healing touch",
+        "water healer",
+        "health restoration",
+        "magical first aid"
+      ]
+    },
+    "zh": {
+      "e": [
+        "水珠划过伤口愈合",
+        "划痕化成涟漪",
+        "水波修复伤口"
+      ],
+      "c": [
+        "皮肤再生",
+        "伤口逐渐闭合",
+        "水系治疗术"
+      ]
+    },
+    "variants": {
+      "darkWake": {
+        "e": [
+          "dark wake smoothing on water",
+          "dark ripples settling"
+        ],
+        "c": [
+          "water settling after passage"
+        ]
+      },
+      "pinprick": {
+        "e": [
+          "tiny nick healed by drops",
+          "two round drops sealing pinprick"
+        ],
+        "c": [
+          "quick minor cut repair",
+          "small puncture closing"
+        ]
+      },
+      "deepCut": {
+        "e": [
+          "gold ripples healing deep gash",
+          "wide descending cut knitting slowly"
+        ],
+        "c": [
+          "golden wound closure",
+          "slow deep slash repair"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T23:49:36.468Z",
+    "src": "70d1c6ae17e5f1cbfa6391d9c8335b6e5ea69d0266964cc7a8b48b226d4d2154"
+  }
+}

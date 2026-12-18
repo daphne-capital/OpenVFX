@@ -1,0 +1,82 @@
+{
+  "v": 1,
+  "id": "ambient.metal-fog",
+  "search": {
+    "en": {
+      "e": [
+        "mist rising off steel",
+        "metal plate steaming",
+        "fog on chilled metal",
+        "cold vapor above plate",
+        "steel panel giving off mist",
+        "condensation lifting from metal"
+      ],
+      "c": [
+        "vapor off cold surface",
+        "steaming metal slab",
+        "cold plate fumes",
+        "mist curling upward",
+        "puffs above metal platform",
+        "evaporating condensation",
+        "low steam plume",
+        "chilled surface fog",
+        "metal cooling down",
+        "wisp of coolant vapor"
+      ],
+      "l": [
+        "cryogenic platform",
+        "factory floor vent",
+        "freezer opening",
+        "industrial cooling",
+        "cold machinery",
+        "frost trap",
+        "sci fi laboratory"
+      ]
+    },
+    "zh": {
+      "e": [
+        "钢板冒冷气",
+        "金属表面起雾",
+        "铁板雾气升腾"
+      ],
+      "c": [
+        "冷凝水蒸发",
+        "寒气上升"
+      ]
+    },
+    "variants": {
+      "metalSpecks": {
+        "e": [
+          "tiny metal specks lifting off",
+          "floating steel filings"
+        ],
+        "c": [
+          "rising silver dust"
+        ]
+      },
+      "deepFreeze": {
+        "e": [
+          "thick fog on frozen panel"
+        ],
+        "c": [
+          "wide rolling ice mist",
+          "low blanket of vapor",
+          "deep chill fog"
+        ]
+      },
+      "hotBrass": {
+        "e": [
+          "steam off hot brass"
+        ],
+        "c": [
+          "brief hot metal puff",
+          "narrow steaming brass strip",
+          "quick heat wisp"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T19:35:29.682Z",
+    "src": "27e64afb45148514e6f6518b20744f63cd23322131270c62344008b444c45ff4"
+  }
+}

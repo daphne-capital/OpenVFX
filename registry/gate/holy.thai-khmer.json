@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/holy/thai-khmer.ts": "2252646ed7c8c16fed2dff3c2624c45320adbefd1aa73976464a1406c5e4cdf2",
+    "effects/holy/thai-khmer.ts": "06e3c45b74fd4ead786b33cd5dac3acaf7d4a4cb5fae932248699c5adee450e4",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "dd695054",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 9,
@@ -41,14 +41,18 @@
       "khmer",
       "swift",
       "moon",
-      "mini"
+      "mini",
+      "brimGlint",
+      "cableSurge"
     ],
     "variantReach": {
       "jade": 2.1,
       "khmer": 2.1,
       "swift": 2.1,
       "moon": 1.904,
-      "mini": 1.26
+      "mini": 1.26,
+      "brimGlint": 2.415,
+      "cableSurge": 1.793
     },
     "closest": {
       "id": "ambient.ski-rope-tow-line",

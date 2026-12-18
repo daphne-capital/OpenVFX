@@ -2,7 +2,7 @@
   "v": 1,
   "id": "impact.speed-lines-impact-burst",
   "src": {
-    "effects/impact/speed-lines-impact-burst.ts": "f68b2e6db274220353e0506b4b1a4f0ca1ea1f95ff2c9d8ad87df558558ac88b"
+    "effects/impact/speed-lines-impact-burst.ts": "3458605c6192f796e023482ffd851c901c42edb9cae5af9cd0b823fc63f95bd6"
   },
   "kind": "other",
   "kind2": null,
@@ -131,6 +131,17 @@
         "c": [
           "extended hitstop burst",
           "purple slow parry"
+        ]
+      },
+      "whiteFlashArc": {
+        "e": [
+          "white flash and arc line",
+          "white flash with curved line",
+          "white impact arc"
+        ],
+        "c": [
+          "curved parry flash",
+          "crescent hit spark"
         ]
       }
     },

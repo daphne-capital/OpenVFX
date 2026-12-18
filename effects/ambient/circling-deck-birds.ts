@@ -232,6 +232,20 @@ export default defineEffect({
       colors: ['#9b4dff', '#2c1e4a', '#ff5277', '#e0c6ff'],
       params: { count: 7, birdSize: 1.35, bank: 0.68, altitude: 1.7, spray: 0.4, slipstream: 0.6 },
     },
+    paperPond: {
+      about: 'Three ivory origami birds with coral wing folds circle over turquoise ripples.',
+      colors: ['#fff4d7', '#357996', '#ff6451', '#f56b52'],
+      params: {
+        count: 3, altitude: 1.05, orbitRadius: 1.85, birdSize: 1.45, flapRate: 1,
+        bank: 0.65, wetness: 1.8, spray: 0, slipstream: 0,
+      },
+      parts: {
+        deck: { off: true },
+        ripples: { size: 1.12, colors: ['#99edff', '#1d629a', '#59eaff', '#ddfeff'] },
+      },
+      glow: 0.28,
+      speed: 0.72,
+    },
     calmCove: {
       about: 'A small quiet cove: three birds gliding in a tight circle above a narrow glistening deck, with no sea spray.',
       params: { count: 3, orbitRadius: 1.3, altitude: 1.0, flapRate: 2, spray: 0, wetness: 1.2 },

@@ -1,0 +1,15 @@
+{
+  "id": "light.amber-leather-sweep",
+  "author": "astra-build-2222",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/amber-leather-sweep.ts": "b46a78a8caec8ad36c16a09233a36bb8977feeb96ecdf5762ff55e557bbf2c08",
+    "shapes/amber-leather-sweep.ts": "94402349bebb30a6a6d363bed39b388d07efee87525b61254b355cf2164a3d08"
+  },
+  "sheet": "20486f90aa6fbe36a0d3ee0d038ce72ff7ef5f4f7be0ff902ecfc436c437e4e0",
+  "at": "2026-12-17T21:19:37.847Z",
+  "history": []
+}

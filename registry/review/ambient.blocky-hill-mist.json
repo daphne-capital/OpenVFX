@@ -1,15 +1,15 @@
 {
   "id": "ambient.blocky-hill-mist",
-  "author": "build-d-875",
+  "author": "build-d-1004",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/blocky-hill-mist.ts": "d412f0a45244a2502cd2a600bd2b495b0e2e73282ff250c71ac0d511785ff59e",
+    "effects/ambient/blocky-hill-mist.ts": "ed3da189312b1a616aa93cc3bdb2e6e331ad30923ab06f2a9c8b53766c7cc75d",
     "shapes/ambient-blocky-hill-mist.ts": "21e2d4ac4f11e7240621500b2758681606af7d5318ca18f4057cc7637662ca53"
   },
   "sheet": "2a9676783974c66948725c02707c4e836bc41bc5e7835403547b3553aca1051c",
-  "at": "2026-12-17T12:12:34.513Z",
+  "at": "2026-12-17T13:35:24.073Z",
   "history": []
 }

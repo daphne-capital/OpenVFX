@@ -1,0 +1,15 @@
+{
+  "id": "water.bucket-rings",
+  "author": "astra-build-2275",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/bucket-rings.ts": "7de791346c995d85f7451c470ba13ebab3f57ee273147838d9752b97b1367133",
+    "shapes/bucket-rings.ts": "d03a2ce25ca3ef8928ca7b2ba5f5cea657fe39d814eec21ad70255cab8e7d370"
+  },
+  "sheet": "a1d0827b4fe516c82df249272abaf24e63cec2d818bd3dcb48ce9970c90c0591",
+  "at": "2026-12-17T21:33:58.876Z",
+  "history": []
+}

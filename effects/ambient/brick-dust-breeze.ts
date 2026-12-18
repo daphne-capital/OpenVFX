@@ -128,6 +128,20 @@ export default defineEffect({
         powder: { sprite: 'puff', opacity: 0.34, size: 2.55, density: 1.1, offset: [-0.05, 0.02] },
       },
     },
+    sleevePuff: {
+      about: 'A quick puff of yellow dust lifts off a sleeve and scatters into fine golden specks.',
+      colors: ['#f3d91c', '#ac8509', '#fff05c'],
+      speed: 1.46,
+      scale: 0.78,
+      glow: 0.04,
+      params: { span: 1.1, count: 22, grain: 0.092, speed: 1.74, lift: 1.58 },
+      parts: {
+        bricks: { off: true },
+        gust: { off: true },
+        grit: { sprite: 'mote', size: 0.95, opacity: 0.94, rotation: 0.1, speed: 1.22 },
+        powder: { sprite: 'puff', size: 3.2, opacity: 0.26, rotation: 0.26, delay: -0.06 },
+      },
+    },
     roofGrit: {
       about: 'Rippling gusts sweep dark gravel grit and fine dust low across a slate roof.',
       colors: ['#9aa0a8', '#4b5058', '#ddd6c8'],

@@ -1,0 +1,83 @@
+{
+  "v": 1,
+  "id": "fire.shrinking-circle",
+  "search": {
+    "en": {
+      "e": [
+        "shrinking ring of flames",
+        "fire trap closing inward",
+        "golden fire circle tightening",
+        "fiery perimeter collapsing",
+        "flaming ring shrinking to point",
+        "closing circle of yellow fire"
+      ],
+      "c": [
+        "shrinking safe zone",
+        "burning arena boundary",
+        "circular wall of flames",
+        "flickering fire halo",
+        "fire encircling player",
+        "collapsing flame barrier",
+        "ring of fire countdown",
+        "fire closing around target",
+        "yellow flame wreath",
+        "tightening ember circle",
+        "shrinking hazard radius"
+      ],
+      "l": [
+        "battle royale zone",
+        "survival arena",
+        "boss trap",
+        "area denial",
+        "timed fire spell"
+      ]
+    },
+    "zh": {
+      "e": [
+        "黄色火圈收缩",
+        "火焰包围圈缩小",
+        "向内合拢的火环"
+      ],
+      "c": [
+        "安全区缩圈",
+        "火焰陷阱",
+        "燃烧边界"
+      ]
+    },
+    "variants": {
+      "wildfire": {
+        "e": [
+          "fast closing red flame ring",
+          "tall twisting fire trap"
+        ],
+        "c": [
+          "raging flame perimeter",
+          "rapid wildfire collapse"
+        ]
+      },
+      "frost": {
+        "e": [
+          "slowly closing icy blue ring",
+          "thin contracting frost spikes"
+        ],
+        "c": [
+          "sharp frozen boundary",
+          "ice circle trap"
+        ]
+      },
+      "cinders": {
+        "e": [
+          "tight purple flame ring",
+          "emberless violet fire circle"
+        ],
+        "c": [
+          "purple fire closing",
+          "compact magical burn"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T21:02:50.399Z",
+    "src": "53f3d8ad068cc73dc5bdd7e377c94a793e21f868a8142075d252ddfe8cf479e9"
+  }
+}

@@ -12,6 +12,8 @@ export default defineEffect({
   id: 'cosmic.black-holes',
   title: 'Einstein ring',
   category: 'cosmic',
+  kind: 'rings',
+  objects: ['lens'],
   use: 'A far galaxy slides behind a heavy one and its light splits into arcs, closes into a ring and breaks open. Play it over the body that bends the light.',
   find: {
     en: ['einstein ring', 'gravitational lens', 'lensing', 'black hole', 'light ring', 'arcs', 'alignment', 'distant galaxy'],
@@ -35,6 +37,20 @@ export default defineEffect({
     glints: { default: 10, min: 0, max: 20, about: 'How many sparkles flare around the ring as it closes; 0 for none.' },
   },
   variants: {
+    vapourLens: {
+      about: 'Light bends into a pale ring of vapour that thins and drifts apart in two wisps.',
+      colors: { primary: '#89b5c4', secondary: '#506982', accent: '#b6d9dc', core: '#d9edee' },
+      speed: 0.8, glow: 0.55,
+      params: { sourceOffset: 0.025, ringThickness: 0.14, sourceStretch: 1.8, driftAngle: 1.9, halo: 1.07, stars: 0, glints: 0 },
+      parts: { lens: { off: true } },
+    },
+    greenLock: {
+      about: 'Green light spreads along two blue arcs until they close into a bright green ring.',
+      colors: { primary: '#157df5', secondary: '#102e61', accent: '#7eff62', core: '#24ff39' },
+      intensity: 1.3, glow: 1.35,
+      params: { sourceOffset: 0, sourceStretch: 1, ringThickness: 0.23, driftAngle: 0, stars: 0, glints: 0, halo: 0.96 },
+      parts: { lens: { off: true }, halo: { colors: { secondary: '#00ff28', accent: '#7cff50' } } },
+    },
     quasar: {
       about: 'A gold quasar behind the lens: a thin, hot, even ring with a burst of glints.',
       colors: { primary: '#ffb62e', secondary: '#c4521a', accent: '#fff0a8', core: '#fffbe8' },

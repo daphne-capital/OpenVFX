@@ -193,6 +193,8 @@ export default defineEffect({
   id: 'ice.ice-kart-drift-spray',
   title: 'Ice Kart Drift Spray',
   category: 'ice',
+  kind: 'trace',
+  objects: ['track'],
   source: 'ice-kart-drift-spray/ice-kart-stud-bite-grip',
   use: 'A studded rear kart tyre slides across ice, carving parallel dotted frost scratches that refill behind the wheel while throwing ice spray and frost sparks until stopped.',
   find: {
@@ -219,6 +221,26 @@ export default defineEffect({
     biteSparks: { default: 16, min: 0, max: 32, about: 'Sharp frost-bite sparks flicking off the metal studs per second; 0 for none.' },
   },
   variants: {
+    brakeScrape: {
+      about: 'A brake shoe scrapes twin lines into pale ice and kicks dark steel sparks back through the frost.',
+      colors: ['#8dd9f3', '#377ba6', '#edfcff'],
+      glow: 0.18,
+      params: { studCount: 2, scratchLength: 1.75, frostRefillRate: 0.58, trackLength: 3.2, tyreWidth: 0.78, driftCurve: 0, sprayRate: 20, biteSparks: 26 },
+      parts: {
+        sparks: { colors: ['#526781', '#263147', '#1a273b'], size: 1.1, brightness: 0.9 },
+        bite: { size: 0.65 },
+        light: { off: true },
+      },
+    },
+    wetPaving: {
+      about: 'A tyre skids across wet paving, leaving a dark curved tread mark with silvery streaks of reflected light.',
+      colors: ['#586b76', '#172631', '#97b8c6'],
+      glow: 0,
+      speed: 0.65,
+      params: { studCount: 5, scratchLength: 1.8, frostRefillRate: 0.35, trackLength: 3.6, tyreWidth: 0.82, driftCurve: 0.42, sprayRate: 0, biteSparks: 0 },
+      parts: { bite: { off: true }, light: { off: true } },
+      volume: 0.25,
+    },
     glacier: {
       about: 'A crisp alpine ice-rink drift in glacial cyan, frost white and deep cobalt with heavy rooster-tail spray.',
       colors: ['#7ce8ff', '#1f5e9e', '#e8fbff'],

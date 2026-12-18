@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.clay",
   "src": {
-    "effects/earth/clay.ts": "24ffa1c8cf8f3d262f729d887cfe012c6edc6d9e821caa14b6612952c8f39ef1"
+    "effects/earth/clay.ts": "73d07f6ff9361a37fb93ba74203bed2678e45411281c41ead73d030d19da7c52"
   },
   "kind": "deform",
   "kind2": null,
@@ -125,6 +125,50 @@
           "briefly glowing clay seal",
           "warm amber stamped clay",
           "luminous clay token mark"
+        ]
+      },
+      "flourHandprint": {
+        "e": [
+          "fading flour hand print",
+          "flour handprint",
+          "powdery palm print"
+        ],
+        "c": [
+          "white handprint fading away",
+          "hand mark in flour"
+        ]
+      },
+      "dustyStamp": {
+        "e": [
+          "clay stamp impression with dust",
+          "dusty clay palm stamp",
+          "dry terracotta handprint"
+        ],
+        "c": [
+          "dust puff on impact",
+          "pressed clay seal"
+        ]
+      },
+      "paleMudMark": {
+        "e": [
+          "pale mud mark on rock",
+          "light mud handprint",
+          "clay print on stone"
+        ],
+        "c": [
+          "muddy palm on a boulder",
+          "fading silt handprint"
+        ]
+      },
+      "shadedStamp": {
+        "e": [
+          "deepening shade inside stamped clay",
+          "clay stamp inner shadow",
+          "darkening clay handprint"
+        ],
+        "c": [
+          "shadow inside a palm print",
+          "shaded terracotta impression"
         ]
       }
     },

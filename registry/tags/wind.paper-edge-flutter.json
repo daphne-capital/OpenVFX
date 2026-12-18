@@ -28,6 +28,48 @@
   ],
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "loose page edge flapping",
+        "paper corners lifting in breeze",
+        "sheet rippling along free edge",
+        "wind ruffling bound paper",
+        "held page curling and waving",
+        "paper flapping on one side"
+      ],
+      "c": [
+        "rustling paper",
+        "notebook page ripple",
+        "wind catching a page",
+        "waving sheet of paper",
+        "flapping document",
+        "page corner curl",
+        "lined paper moving",
+        "letter blowing in breeze",
+        "loose leaf flutter",
+        "paper bending back and forth"
+      ],
+      "l": [
+        "journal idle animation",
+        "quest letter",
+        "notice board draft",
+        "windy desk",
+        "map reading",
+        "stationery animation"
+      ]
+    },
+    "zh": {
+      "e": [
+        "纸张边缘随风翻动",
+        "纸角被风吹起",
+        "纸页起伏"
+      ],
+      "c": [
+        "纸张卷边",
+        "书页抖动",
+        "信纸飘动"
+      ]
+    },
     "variants": {
       "rollingCylinder": {
         "e": [
@@ -39,7 +81,40 @@
           "rolling paper scroll",
           "paper roller"
         ]
+      },
+      "briskGust": {
+        "e": [
+          "thin sheet whipping rapidly",
+          "tight ripples across wide paper"
+        ],
+        "c": [
+          "bright gust streaks",
+          "paper in strong draft"
+        ]
+      },
+      "heavyFolio": {
+        "e": [
+          "thick parchment curling slowly",
+          "heavy map bending in breeze"
+        ],
+        "c": [
+          "deep page curl",
+          "stiff folio sheet"
+        ]
+      },
+      "compactNote": {
+        "e": [
+          "ticket stub corner flutter",
+          "small note flapping briskly"
+        ],
+        "c": [
+          "tiny paper slip",
+          "waving ticket"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T00:22:38.949Z",
+    "src": "67b1fce4d95618a05be722ee9b92c20672c984e066b34f78ff157af4a09a65e0"
   }
 }

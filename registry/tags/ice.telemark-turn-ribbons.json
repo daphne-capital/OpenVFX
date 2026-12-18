@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.telemark-turn-ribbons",
   "src": {
-    "effects/ice/telemark-turn-ribbons.ts": "562b6f706a6dc9df19f6fee383c473c1c277a418f456128dff71286900e64b2a"
+    "effects/ice/telemark-turn-ribbons.ts": "81dc78c0f0b414610919fc91e71e848567673395020d360c8ae58f15a7058900"
   },
   "kind": "trail",
   "kind2": "spray",
@@ -19,13 +19,11 @@
       "dash"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:astra-build-2363",
   "at": "2026-12-16T21:36:16.434Z",
   "passes": 2,
   "note": "dip bank, shadow trough, carve track, powder spray and snow drift remain",
-  "flags": [
-    "moving-matter:carveSki"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -124,6 +122,17 @@
           "powderless frost berm",
           "crisp drifting flake arc",
           "sleek silver turn trail"
+        ]
+      },
+      "iceDash": {
+        "e": [
+          "fast glowing ice track trail",
+          "glowing ice dash trail",
+          "cyan frost track"
+        ],
+        "c": [
+          "icy speed streak",
+          "frozen skid trail"
         ]
       }
     },

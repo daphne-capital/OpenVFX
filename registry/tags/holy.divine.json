@@ -2,7 +2,7 @@
   "v": 1,
   "id": "holy.divine",
   "src": {
-    "effects/holy/divine.ts": "fc05f77ed56f5b0517e89d198a103a3920288fbb89bf24d985487576467895f4"
+    "effects/holy/divine.ts": "d33548cdd834ecf1dbb5cfee32f9e03bf3cc0d88ac798ad4ec8d9bcf093ddf5d"
   },
   "kind": "glow",
   "kind2": "rim",
@@ -123,6 +123,53 @@
           "intense rapid halo pulse",
           "rushing dust zealous aura",
           "energetic quick glowing ring"
+        ]
+      },
+      "skyPulse": {
+        "e": [
+          "sky circle expanding and contracting",
+          "pulsing sky blue ring",
+          "breathing circle of starlight"
+        ],
+        "c": [
+          "stars around a widening ring"
+        ]
+      },
+      "twinPulse": {
+        "e": [
+          "two synced halos pulsing light",
+          "twin halos pulsing together",
+          "two concentric light rings"
+        ],
+        "c": [
+          "synchronized double halo",
+          "paired rings of light"
+        ]
+      },
+      "blossomMist": {
+        "e": [
+          "foggy blossom halo pulsing",
+          "misty pink halo",
+          "pulsing blossom pink aura",
+          "hazy rose light ring"
+        ],
+        "c": [
+          "spring blessing",
+          "soft floral glow"
+        ]
+      },
+      "dockBeacon": {
+        "e": [
+          "rhythmic light ring on dock",
+          "pulsing dock marker",
+          "sea green docking beacon",
+          "rhythmic expanding light ring",
+          "pulsing ring of light",
+          "expanding and contracting glow ring"
+        ],
+        "c": [
+          "pier landing spot",
+          "harbor mooring guide"
         ]
       }
     },

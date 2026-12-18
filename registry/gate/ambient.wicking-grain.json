@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/wicking-grain.ts": "431840b48bf10001143ab19e4aec661feae948bd579e59097792b600a9ba4032",
+    "effects/ambient/wicking-grain.ts": "c8a30453f72b2ddc74106c47cd74f9feea2f99d4d93748ea00003f44f23e31aa",
     "shapes/wicking-grain.ts": "f02198a1b9f41940a59966993c50997827547918ae9be67f5ad633704fe67055"
   },
   "core": "6c72e12c8",
@@ -30,11 +30,13 @@
       "water"
     ],
     "variants": [
+      "dampLine",
       "lightPulse",
       "flood",
       "sap"
     ],
     "variantReach": {
+      "dampLine": 2.5,
       "lightPulse": 2.2,
       "flood": 2.2,
       "sap": 1.65

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "impact.pellet-dents",
   "src": {
-    "effects/impact/pellet-dents.ts": "bf63238e7066e4f25b53b886eb904372c8a1ee69c41dd1a9197b6e21143ebc05"
+    "effects/impact/pellet-dents.ts": "9a41658367c25f8243163d6935359e5aa3aa7275ec07bc5c0724fc2a2f03b3ee"
   },
   "kind": "deform",
   "kind2": "spray",
@@ -103,6 +103,17 @@
           "skimming pellet trail",
           "brief ricochet scratches",
           "light sweeping hit marks"
+        ]
+      },
+      "rimGleam": {
+        "e": [
+          "metal dent rim gleam",
+          "silver rimmed dents",
+          "steel dent highlights"
+        ],
+        "c": [
+          "shiny pellet marks",
+          "pitted metal surface"
         ]
       }
     },

@@ -146,6 +146,8 @@ export default defineEffect({
   id: 'ambient.suburbs',
   title: 'Sprinkler with rainbow bow',
   category: 'ambient',
+  kind: 'spray',
+  objects: ['head'],
   use: 'A lawn sprinkler turns on a garden: it throws arcs of water that splash on the grass, mist hangs over them and a faint rainbow slides along the fence behind.',
   find: {
     en: ['sprinkler', 'lawn sprinkler', 'garden hose', 'rainbow', 'water spray', 'suburb lawn', 'morning mist', 'irrigation'],
@@ -175,6 +177,15 @@ export default defineEffect({
     rainbow: {
       about: 'A bold full-colour bow and bright jets, for a cheerful morning.',
       colors: ['#ff6a4a', '#ffd23f', '#3fb8ff', '#ffffff'], params: { bowShine: 1, mist: 9, sweep: 180 },
+    },
+    mistArc: {
+      about: 'A rainbow arch sways gently over a bank of pale mist and fades at each turn.',
+      colors: ['#ff563c', '#6770ff', '#c8ff5a', '#ecffff'],
+      scale: 1.2, density: 2, params: { sweep: 64, spin: 1, power: 4.6, mist: 12, bowShine: 1 },
+      parts: {
+        head: { off: true }, spray: { off: true },
+        mist: { size: 3.2, colors: ['#669ebe', '#526e96', '#97bccc', '#718e9f'] },
+      },
     },
     fence: {
       about: 'The bow seen through the gaps of a picket fence, with a thinner jet, for a neighbour\'s garden.',

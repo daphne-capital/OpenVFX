@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.amber-plate-beams",
   "src": {
-    "effects/light/amber-plate-beams.ts": "90d9a5522213859203708d31da9d51e85b3d87c2fad2a5aeaa47cf19077a19d1"
+    "effects/light/amber-plate-beams.ts": "23677cdf534ce9039e183beaf1ae6082bf3475baf184b36cb36047e619fcf5f1"
   },
   "kind": "lightcast",
   "kind2": "glints",
@@ -101,6 +101,16 @@
         "c": [
           "dish overlay light shafts",
           "floating warm light pools"
+        ]
+      },
+      "wideningAmber": {
+        "e": [
+          "warm light beam widening",
+          "golden spotlight opening",
+          "widening amber beam"
+        ],
+        "c": [
+          "warm overhead light spreading"
         ]
       }
     },

@@ -1,0 +1,14 @@
+{
+  "id": "fire.arcing-embers",
+  "author": "astra-build-2435",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/fire/arcing-embers.ts": "16145dfcb721eb4f2ee002d5309111c3441f6c0c2db85305ccf5ff48832b100c"
+  },
+  "sheet": "5a1dbe2294fe0b74af8320ca3efdd9428435fefb361c13bfadfbf946cf4e9af5",
+  "at": "2026-12-17T22:18:45.137Z",
+  "history": []
+}

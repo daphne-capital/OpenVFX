@@ -356,6 +356,20 @@ export default defineEffect({
         frostMotes: { size: 0.52, brightness: 1.15 },
       },
     },
+    blueSpikes: {
+      about: 'Four glowing blue spikes grow in staggered pairs and brighten to ice blue at the tips.',
+      colors: ['#149bff', '#1538ce', '#195aff', '#a4f6ff'],
+      glow: 1.85,
+      params: { tineReach: 1.9, growthSpeed: 0.86, trailGlow: 1.55, tineThickness: 0.24, crownSpread: 0.55, headSize: 0.62, frostMotes: 0 },
+      parts: {
+        stagHead: { off: true },
+        mainBeams: { off: true },
+        crownForks: { off: true },
+        velvetFlakes: { off: true },
+        tipTrails: { off: true },
+        browTines: { size: 1.55 },
+      },
+    },
     coralTips: {
       about: 'Branching reef coral stalks growing upward as their upper forks and tips glow progressively brighter.',
       colors: ['#d95448', '#ff7a66', '#ff9c7a', '#ffd9c4'],

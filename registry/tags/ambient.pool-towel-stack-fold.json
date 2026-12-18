@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.pool-towel-stack-fold",
   "src": {
-    "effects/ambient/pool-towel-stack-fold.ts": "058e84b96ec1fe88a2f24796559a3dc0c3deae9b5b6a2de283666636effa48d1"
+    "effects/ambient/pool-towel-stack-fold.ts": "f02fbd0d3c1e4e289fcac18a9b917f27d427cbe9788303fe4ad29c870e8b222d"
   },
   "kind": "peel",
   "kind2": null,
@@ -157,6 +157,17 @@
           "crimson plum textile gloss",
           "ruby velvet nap sheen",
           "glossy plum fabric sweep"
+        ]
+      },
+      "silverSheetFold": {
+        "e": [
+          "shiny silver sheet folding flat",
+          "silver sheet folding flat",
+          "metallic silver sheet fold"
+        ],
+        "c": [
+          "chrome sheet fold",
+          "foil sheet folding"
         ]
       }
     },

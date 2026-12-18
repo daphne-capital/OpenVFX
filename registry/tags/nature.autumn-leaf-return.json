@@ -1,0 +1,78 @@
+{
+  "v": 1,
+  "id": "nature.autumn-leaf-return",
+  "search": {
+    "en": {
+      "e": [
+        "leaves flying back onto tree",
+        "autumn tree in reverse",
+        "fallen leaves reattaching",
+        "bare tree regaining leaves",
+        "leaf pile rising into branches",
+        "reverse leaf drop"
+      ],
+      "c": [
+        "tree coming back to life",
+        "swirling autumn foliage",
+        "leaves floating upward",
+        "red and yellow leaves",
+        "tree time reversal",
+        "leaves lifting off ground",
+        "leafless tree revival",
+        "autumn canopy filling in",
+        "windblown leaf spiral",
+        "tree regeneration"
+      ],
+      "l": [
+        "forest restoration",
+        "season change",
+        "nature healing spell",
+        "enchanted woodland",
+        "time rewind puzzle",
+        "fall scenery"
+      ]
+    },
+    "zh": {
+      "e": [
+        "落叶飞回树上",
+        "秋叶倒放"
+      ],
+      "c": [
+        "枯树复苏",
+        "树叶上飘"
+      ]
+    },
+    "variants": {
+      "maple": {
+        "e": [
+          "red maple canopy refill"
+        ],
+        "c": [
+          "dense amber foliage",
+          "wide autumn crown"
+        ]
+      },
+      "sapling": {
+        "e": [
+          "sapling gathering green leaves"
+        ],
+        "c": [
+          "quick leaf regrowth",
+          "young tree revival"
+        ]
+      },
+      "moonlit": {
+        "e": [
+          "moonlit silver leaves rising"
+        ],
+        "c": [
+          "slow blue leaf swirl",
+          "nighttime tree magic"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T23:37:04.325Z",
+    "src": "8dba309577b9e17ddcc458a622f94055e57fa62a33d63ac82ed99d5b4fae4a04"
+  }
+}

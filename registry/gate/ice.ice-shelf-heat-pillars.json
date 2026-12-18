@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/ice-shelf-heat-pillars.ts": "d43bbb9ef60747331f8e89233e69b795290f2927fd9c2b141e148b84b3a6a8d0",
+    "effects/ice/ice-shelf-heat-pillars.ts": "607aafc8b2db70b51b3066fa0b8dbf2cf7c2b34cb5de81f77bb0711475cd993e",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/ice-ice-shelf-heat-pillars.ts": "c5ec3ca1613c0408a3a919a0e01e1f505a6d8b746f0ae6aee85ed476557f7f6e"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 24,
@@ -45,6 +45,9 @@
       "meltGlow",
       "bubbleColumn",
       "rustySilt",
+      "underIceWaves",
+      "redUnderlight",
+      "meltSteam",
       "coldThermal"
     ],
     "variantReach": {
@@ -56,6 +59,9 @@
       "meltGlow": 2.226,
       "bubbleColumn": 1.732,
       "rustySilt": 2.385,
+      "underIceWaves": 2.491,
+      "redUnderlight": 3.286,
+      "meltSteam": 1.961,
       "coldThermal": 2.65
     },
     "closest": {

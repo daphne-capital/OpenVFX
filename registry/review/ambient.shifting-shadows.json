@@ -1,0 +1,15 @@
+{
+  "id": "ambient.shifting-shadows",
+  "author": "astra-build-1578",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/shifting-shadows.ts": "03b8d6aba2aecdd21a9d634ba8ba92dd12815a492ccd8883ed32bf7ff6ffc25e",
+    "shapes/frond-shade.ts": "53f625d627d4186456ddb1ab391e8e0554b36f99acb61759574a7157c59b4a9e"
+  },
+  "sheet": "eb526a79878cb945bb77b1493d9fc7d583301d2988fc0e52a33985211f68f906",
+  "at": "2026-12-17T17:17:16.934Z",
+  "history": []
+}

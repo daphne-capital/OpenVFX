@@ -1,0 +1,15 @@
+{
+  "id": "light.spiral-tile-sweep",
+  "author": "astra-build-1924",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/spiral-tile-sweep.ts": "45c9e9c562f63c8dd76fc4342932ba6369c3dee55cbfa427bf4007ccff69208e",
+    "shapes/spiral-paving.ts": "8bca0514ea90776a0fce2568324192f926130dc6103cfe6c01e285135e8008aa"
+  },
+  "sheet": "e23dd423260a39ab49fbe24ad01eac4e4d224b826c5a73e72d2c294b4dc698c3",
+  "at": "2026-12-17T19:42:14.602Z",
+  "history": []
+}

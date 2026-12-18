@@ -1,15 +1,15 @@
 {
   "id": "earth.warm-stone-massage-glow",
-  "author": "neon",
+  "author": "astra-build-2295",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/earth/warm-stone-massage-glow.ts": "324ed9eddef1720001e83c4f4537eae7730ef8b899d14811fd94d65a2f65a7c7",
+    "effects/earth/warm-stone-massage-glow.ts": "00c18d6a940a12cf205c44b1a03d6aba27f607969c2315dd86e983d1fa3b37fb",
     "shapes/earth-warm-stone-massage-glow.ts": "58d93357f689be13796c1adf1f7700df6e03046a35520c19840710f61fa2ff29"
   },
   "sheet": "0b1437eafc1d3850b5722a267a8f3798777a16160b052442ccc831ed83057618",
-  "at": "2026-12-15T19:21:44.381Z",
+  "at": "2026-12-17T21:34:19.128Z",
   "history": []
 }

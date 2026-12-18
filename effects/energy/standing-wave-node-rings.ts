@@ -259,6 +259,8 @@ export default defineEffect({
   id: 'energy.standing-wave-node-rings',
   title: 'Standing Wave Node Rings',
   category: 'energy',
+  kind: 'glow',
+  objects: ['vessel'],
   use: 'A slender glass tonewell on a stone plinth hums with a sung standing wave: luminous antinode bellies pulse inside the bore while glowing harmonic rings stay locked at each still plane until the chant stops.',
   find: {
     en: ['standing wave', 'node rings', 'tonewell', 'harmonic pillar', 'sound magic', 'resonance tube', 'chant column', 'acoustic halo', 'glass resonator'],
@@ -286,6 +288,15 @@ export default defineEffect({
     sparks: { default: 10, min: 0, max: 28, about: 'Fine harmonic chime sparks lifting from the pulsing bellies and crown lip per second; 0 for none.' },
   },
   variants: {
+    plasticInterference: {
+      about: 'Five glossy plastic rings vibrate out of phase, crossing in a tight interference pattern.',
+      colors: ['#4252cc', '#892397', '#ff588f'], speed: 1.85, glow: 0,
+      params: { tubeLength: 1.35, nodeCount: 5, ringRadius: 1.52, humLevel: 2, motes: 0, sparks: 0 },
+      parts: {
+        vessel: { off: true }, baseGlow: { off: true }, light: { off: true }, column: { off: true },
+        nodeRings: { size: 1.32, stretch: [1, 1.5] },
+      },
+    },
     cathedralChoir: {
       about: 'A towering cathedral tonewell: tall resonant glass pipe with five glowing harmonic rings, warm golden-amber bellies and abundant rising dust.',
       colors: ['#ffd466', '#8a4a1c', '#7ae8ff'],

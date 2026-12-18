@@ -69,6 +69,30 @@ export default defineEffect({
       },
       density: 3, speed: 0.7, glow: 1.4,
     },
+    spectralLance: {
+      about: 'A ghostly violet lance skims forward, trailing turquoise bubbles and leaving a ripple where it stops.',
+      colors: ['#7543ef', '#312595', '#55ccff', '#edfaff'],
+      params: { angle: 8, length: 5.4, clarity: 1, dive: 7, slope: 0, glare: 1.15, ring: 1, specks: 2.6 },
+      parts: {
+        cone: { stretch: [1, 0.75] },
+        fleck: { stretch: [1, 0.55] },
+        water: { colors: ['#20baff', '#124698', '#008ba9', '#c6fffa'], stretch: [1, 0.55], brightness: 1.5 },
+        specks: { colors: ['#02b7bf', '#1363cb', '#39ebdc', '#caffff'], size: 2.3, delay: 0.32, speed: 1.28 },
+        ring: { colors: ['#00a7bb', '#2251c4', '#4aeeff', '#dbffff'], stretch: [1, 0.4] },
+      },
+      speed: 1.2, glow: 1.15,
+    },
+    flashlight: {
+      about: 'A pale flashlight beam cutting through murky teal-green water filled with drifting silt and bubbles.',
+      colors: ['#e4f7d4', '#6fa896', '#b8e0c4', '#f8ffec'],
+      params: { angle: 19, length: 5.8, clarity: 0.9, dive: 2, slope: -12, glare: 1.45, specks: 3 },
+      parts: {
+        water: { colors: ['#1b574f', '#0d332e', '#3a7d70', '#6ca89a'], size: 1.5, brightness: 1.9 },
+        ring: { off: true },
+        specks: { size: 1.6, brightness: 1.2 },
+      },
+      density: 1.5, speed: 0.6, glow: 1.2,
+    },
   },
   build(fx) {
     const p = fx.p;

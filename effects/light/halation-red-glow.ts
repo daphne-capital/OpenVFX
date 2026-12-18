@@ -250,6 +250,14 @@ export default defineEffect({
       params: { bulbFlicker: 0.2, fringeWidth: 1.45, coralSaturation: 1.1, haloRadius: 1.75, streaks: 0.5, mist: 10, glints: 7 },
       parts: { bulb: { off: true } },
     },
+    paperGlow: {
+      about: 'A soft cream glow flickers gently in place like candlelight behind thin paper.',
+      colors: ['#fff0bd', '#ffda93', '#934717'],
+      speed: 0.9,
+      glow: 1.25,
+      params: { bulbFlicker: 0.75, fringeWidth: 1.9, coralSaturation: 0.25, haloRadius: 1.5, streaks: 0 },
+      parts: { bulb: { off: true }, mist: { off: true }, glints: { off: true } },
+    },
   },
   build(fx) {
     make(fx, false);

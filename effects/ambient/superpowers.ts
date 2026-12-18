@@ -115,6 +115,12 @@ export default defineEffect({
       colors: ['#1eb8e6', '#0e5a8a', '#63d8f2', '#e6fbff'], speed: 1.35, glow: 1.25,
       params: { trailLength: 5.3, wakeWidth: 1.85, fadeRate: 0.7, lanes: 5, streaks: 28, ghosts: 0, dust: 0, wave: 1 },
     },
+    fishDart: {
+      about: 'A short silver-blue line flicks from side to side behind a darting fish.',
+      colors: ['#59dbed', '#08769e', '#185b87', '#edffff'], speed: 2.5, glow: 0.8,
+      params: { trailLength: 3, wakeWidth: 0.5, fadeRate: 0.55, lanes: 1, streaks: 0, ghosts: 0, dust: 0, wave: 1 },
+      parts: { glint: { size: 2.5 } },
+    },
   },
   build(fx) {
     const P = fx.p;

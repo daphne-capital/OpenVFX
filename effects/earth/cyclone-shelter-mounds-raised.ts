@@ -537,6 +537,8 @@ export default defineEffect({
   id: 'earth.cyclone-shelter-mounds-raised',
   title: 'Rammed Clay Knoll Courses',
   category: 'earth',
+  kind: 'debris',
+  objects: ['mound', 'tamper'],
   source: 'cyclone-shelter-mounds-raised/rammed-clay-knoll-courses',
   use: 'An earthen cyclone shelter mound is built up and tamped course by course on the plain. Place at ground level where the refuge knoll rises and stop when construction finishes.',
   find: {
@@ -645,6 +647,16 @@ export default defineEffect({
       parts: { tamper: { off: true }, dustPuffs: { off: true }, clayClods: { off: true } },
       shake: 0,
       volume: 0.4,
+    },
+    slowWhiteMound: {
+      about: 'A broad white mound rises slowly from the ground in softly shaded layers.',
+      colors: ['#ffffff', '#bfccd9', '#edf4fb', '#ffffff'],
+      speed: 0.1,
+      glow: 0.15,
+      params: { courseCount: 5, courseHeight: 0.23, moundWidth: 3, tampRate: 1, dustPuff: 0, clodCount: 0, settleDepth: 0.25 },
+      parts: { tamper: { off: true }, shockwave: { off: true } },
+      shake: 0,
+      volume: 0,
     },
   },
   build(fx) {

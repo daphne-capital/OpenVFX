@@ -275,6 +275,8 @@ export default defineEffect({
   id: 'ice.snow-trail-marker-poles',
   title: 'Snow Trail Marker Poles',
   category: 'ice',
+  kind: 'lamprow',
+  objects: ['poles', 'snowBank'],
   use: 'A row of brightly capped marker poles lining a groomed snow trail catches the afternoon light, passing a sequential glint from cap to cap in a seamless loop.',
   find: {
     en: [
@@ -369,6 +371,16 @@ export default defineEffect({
       params: { poleCount: 3, poleHeight: 0.95, glintRate: 1, snowDrift: 0, frostGlitter: 0 },
       parts: { trailArc: { off: true } },
       volume: 0.6,
+    },
+    bridgePostGlints: {
+      about: 'Amber glints pulse from cap to cap along a level row of steel bridge posts.',
+      colors: ['#c3d6e3', '#59758c', '#ffac22', '#fff6d6'],
+      params: {
+        poleCount: 5, poleSpacing: 0.82, poleHeight: 0.9, bankSlope: 0,
+        glintRate: 1, capBrightness: 1.55, snowDrift: 0, frostGlitter: 0,
+      },
+      parts: { snowBank: { off: true }, trailArc: { off: true }, capHalos: { size: 0.86 } },
+      volume: 0,
     },
     floatingStakes: {
       about: 'Minimal HUD trail beacons with the snowbank switched off: five cyan-and-magenta poles stepping uphill in open air.',

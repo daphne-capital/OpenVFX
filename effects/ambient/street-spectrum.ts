@@ -78,6 +78,12 @@ export default defineEffect({
       colors: ['#ff38a4', '#48239e', '#9a70ff'], params: { width: 2.25, curl: 0.59, perspective: 0.54 },
       parts: { markings: { off: true } },
     },
+    tighteningBands: {
+      about: 'Wavy turquoise and violet light bands crowd the far edge and draw together on release.',
+      colors: ['#15bfdc', '#46209e', '#9761ff'],
+      params: { width: 4.2, length: 2.4, perspective: 0.65, waves: 5, spread: 0.53, curl: 0.61, speed: 1 },
+      parts: { asphalt: { off: true }, markings: { off: true } },
+    },
     sunGlare: {
       about: 'Blinding pale gold glare sweeps broadly across a sunlit street.',
       colors: ['#fff5bd', '#f0bf5e', '#ffffff'],

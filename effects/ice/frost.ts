@@ -152,6 +152,16 @@ export default defineEffect({
       params: { poolSize: 1, spreadSpeed: 0.8, clarity: 0.75, roughness: 0.35, armLength: 0, seeds: 5, mist: 6, glints: 8, shards: 0 },
       parts: { needle: { off: true }, star: { off: true }, shards: { off: true } },
     },
+    chalkFinish: {
+      about: 'A glossy surface turns matte as a chalky film spreads from the center to the rim.',
+      colors: ['#dadada', '#94999d', '#dadada', '#ffffff'],
+      glow: 0,
+      params: { poolSize: 1.6, spreadSpeed: 0.95, clarity: 0, roughness: 0.7, armLength: 0, seeds: 2, mist: 0, glints: 0, shards: 0 },
+      parts: {
+        needle: { off: true }, shards: { off: true }, light: { off: true },
+        star: { stretch: [1.25, 0.45], offset: [-0.42, 0.58] },
+      },
+    },
     rollingMist: {
       about: 'Thick icy mist rolling and billowing slowly over a dark cold water surface.',
       colors: ['#b8dff5', '#09223d', '#8ec5e6', '#f0f9ff'],

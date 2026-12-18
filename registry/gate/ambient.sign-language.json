@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/sign-language.ts": "a696cafe746983176b7ac0b7fd09651ec645b9cbef50a1241c2510b12c5e2390",
+    "effects/ambient/sign-language.ts": "48faa47b126a0beb9a280c43c2921a86da198bd275e5c32b06d781461afe2611",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "dd695054",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 7,
@@ -36,13 +36,15 @@
       "dusk",
       "frost",
       "brush",
-      "flurry"
+      "flurry",
+      "silverWhip"
     ],
     "variantReach": {
       "dusk": 2.464,
       "frost": 2.464,
       "brush": 2.464,
-      "flurry": 2.275
+      "flurry": 2.275,
+      "silverWhip": 2.487
     },
     "closest": {
       "id": "screen.whip-pan-smear",

@@ -201,6 +201,8 @@ export default defineEffect({
   id: 'debuff.sour-milk-curdle-hex',
   title: 'Sour Milk Curdle Hex',
   category: 'debuff',
+  kind: 'glyph',
+  objects: ['jug'],
   source: 'sour-milk-curdle-hex/brindle-jug-hex-ripple',
   use: 'A glowing hex rune rings a brindled stoneware milk jug, sending widening ripples across the cream inside that twist into a curdled sour eddy with rising vapour and droplets.',
   find: {
@@ -254,6 +256,28 @@ export default defineEffect({
       about: 'A subtle, compact tabletop jug curse with one slow ripple, faint tint, no rising vapour, and quiet audio.',
       params: { jugScale: 0.95, rippleCount: 1, jugTint: 0.45, vapour: 0, curds: 8 },
       volume: 0.45,
+    },
+    milkBoilOver: {
+      about: 'Hot milk foams over the rim of a red clay jug as two wisps of steam rise.',
+      colors: ['#bb542f', '#943b24', '#fff4db', '#ffffff'],
+      glow: 0,
+      scale: 1.22,
+      speed: 1.15,
+      density: 1.8,
+      params: { jugScale: 1.45, jugTint: 0.35, runeGlow: 0, vapour: 0.9, curds: 42, rippleCount: 3, wobbleSpeed: 1.6, eddyTwist: 0.4 },
+      parts: {
+        curds: { colors: ['#fafafa', '#e6e5e4', '#ffffff', '#ffffff'], size: 2.45, offset: [0, -0.16], saturation: 0.08, brightness: 1.35 },
+        vapour: { colors: ['#eaeaea', '#d5d5d5', '#fdfdfd', '#ffffff'], size: 0.85 },
+      },
+    },
+    milkFoamSpiral: {
+      about: 'White milk foam spirals across the mouth of a blue stoneware pitcher.',
+      colors: ['#526c85', '#426780', '#fff9eb', '#ffffff'],
+      glow: 0,
+      scale: 1.28,
+      speed: 0.85,
+      volume: 0.3,
+      params: { jugScale: 2, jugTint: 0.6, runeGlow: 0, vapour: 0, curds: 7, rippleCount: 1, wobbleSpeed: 0.8, eddyTwist: 2 },
     },
   },
   build(fx) {

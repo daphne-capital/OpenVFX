@@ -2,7 +2,7 @@
   "v": 1,
   "id": "energy.air-ripple-flash",
   "src": {
-    "effects/energy/air-ripple-flash.ts": "e40ffe820bf65f98364b38450d6edf41877005c20caf020a45009743e77466bb"
+    "effects/energy/air-ripple-flash.ts": "b45faea236c51251d713823eb1446b0a65881140ca3544fb0b94dc035fd855b3"
   },
   "kind": "rings",
   "kind2": null,
@@ -146,6 +146,28 @@
           "gentle rainbow water ripple",
           "impressionist ring hue ripple",
           "touch pond shimmer rings"
+        ]
+      },
+      "brassWave": {
+        "e": [
+          "brass ring air distortion wave",
+          "expanding brass pressure ring",
+          "brass air ripple"
+        ],
+        "c": [
+          "golden refraction wave",
+          "metallic sonic ring"
+        ]
+      },
+      "claspGlint": {
+        "e": [
+          "metal clasp flash drink ripple",
+          "tray clip glint",
+          "silver flash and drink ripple"
+        ],
+        "c": [
+          "carhop tray",
+          "soda surface ripples"
         ]
       }
     },

@@ -72,6 +72,17 @@ export default defineEffect({
         dust: { size: 1.4, brightness: 1.15 },
       },
     },
+    warmSlide: {
+      about: 'A square of golden light slides across the floor with a soft amber smear behind it.',
+      colors: ['#ffa333', '#ff3905', '#ff5b08', '#ffd783'],
+      speed: 1.35,
+      params: { sillHeight: 0.35, walkSpeed: 1.2, edgeSoftness: 0.18, size: 0.75, bars: 0, lean: 0, dimming: 0.8, dust: 0 },
+      parts: {
+        patch: { stretch: [1, 1.75] },
+        halo: { stretch: [1, 1.24], size: 1.15, delay: 0.22, offset: [-0.3, 0], brightness: 1.2, colors: ['#ff6a13', '#ff4a08', '#ff8414', '#ffae36'] },
+        dust: { off: true }, sun: { off: true },
+      },
+    },
     floorShadow: {
       about: 'A long, skewed dark window shadow creeping slowly across the floor, with no glow or dust.',
       colors: ['#4f5c78', '#252c3d', '#3a445c', '#6e7c99'],
@@ -81,6 +92,13 @@ export default defineEffect({
       stretch: [1.42, 0.5],
       params: { sillHeight: 0.35, walkSpeed: 0.74, edgeSoftness: 0.38, size: 1.12, bars: 0.25, lean: 0.9, dimming: 0.9, dust: 0 },
       parts: { dust: { off: true }, sun: { off: true } },
+    },
+    warmWindowFade: {
+      about: 'Four panes of amber sunlight fade as they climb the wall.',
+      colors: ['#ffae4c', '#d55b22', '#ff8538', '#ffe5ab'],
+      speed: 0.75,
+      params: { sillHeight: 0.55, walkSpeed: 0.6, edgeSoftness: 0.45, size: 1.32, bars: 0.14, lean: 0.18, dimming: 1, dust: 0 },
+      parts: { halo: { brightness: 0.45 }, dust: { off: true }, sun: { off: true } },
     },
   },
   build(fx) {

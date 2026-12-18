@@ -1,0 +1,15 @@
+{
+  "id": "light.pulsing-heartwood",
+  "author": "astra-build-1671",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/pulsing-heartwood.ts": "2e491170f53564cb24406c084298a042854e53e29c05187b3abfbb1a051802a7",
+    "shapes/heartwood.ts": "08de74f9498ef20ab892042a94ede434bc86d6d7917647e092456ca7cbed2e58"
+  },
+  "sheet": "c49371cc7ced551e9f822bc83b56dbd951f9717a3b0f6358aec1bfaba04dc6d0",
+  "at": "2026-12-17T17:53:17.412Z",
+  "history": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ice.drifting-figures",
+  "author": "astra-build-1592",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ice/drifting-figures.ts": "33b325ed3926e7345cc1b72e9083b98eee3d8602070f977a6a7c4d159121f12d",
+    "shapes/drifting-figures.ts": "97eaf26ef1148f03798cb4bd53e1a055c0d9203f0fb85164346a0168f8825fb0"
+  },
+  "sheet": "b1cfd7e58116367504fa968d00da4c617aed959399ccc1b192a696bf22c01723",
+  "at": "2026-12-17T17:20:33.404Z",
+  "history": []
+}

@@ -202,6 +202,8 @@ export default defineEffect({
   id: 'ice.ice-block-cart-melt',
   title: 'Ice Block Cart Melt',
   category: 'ice',
+  kind: 'peel',
+  objects: ['cartIceBlock', 'sawdustCover'],
   use: 'A passing breeze lifts a corner of the sawdust burlap blanket on an ice seller cart, spilling pale sawdust grains and revealing a wet glossy ice face catching lantern light.',
   find: {
     en: ['ice cart', 'ice block', 'sawdust blanket', 'burlap cover', 'lifted corner', 'wet ice gloss', 'market cart', 'melting ice'],
@@ -276,6 +278,19 @@ export default defineEffect({
       about: 'Crisp pale-cyan dawn haul with deep frozen slate planks, high ice gloss, brisk double gusts and extra chill glints.',
       colors: ['#9bf2ff', '#1c3b66', '#d9e8ff'],
       params: { gustRate: 2, blockGloss: 1.75, chillMist: 22, dustDrift: 14 },
+    },
+    dawnGlare: {
+      about: 'Morning glare softens to a pale gold sheen across a bare blue block of ice.',
+      colors: ['#93d7ef', '#365875', '#ffebbf', '#fff6dc'],
+      speed: 0.55,
+      glow: 1.05,
+      params: { cartScale: 1.25, coverLift: 1.35, blockGloss: 1.48, dustDrift: 0, chillMist: 5 },
+      parts: {
+        sawdustCover: { off: true },
+        breezeRibbons: { off: true },
+        light: { colors: ['#ffdaa1'] },
+        chillMist: { colors: ['#fff2c9', '#ffdfae'] },
+      },
     },
     heavyGust: {
       about: 'Strong market wind peeling back a wide corner of a large cart block with bold breeze ribbons and heavy sawdust drift.',

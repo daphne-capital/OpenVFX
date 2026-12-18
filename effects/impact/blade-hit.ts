@@ -196,6 +196,12 @@ export default defineEffect({
       colors: ['#14b8a6', '#0f4c5c', '#e6fffb'], speed: 1.2,
       params: { cutLength: 1.85, cutAngle: 0.12, cutWidth: 0.95, splitGap: 0.85, sparkCount: 14, droplets: 6, sparkSpeed: 7.5, flashSize: 0.82 },
     },
+    gloveFlash: {
+      about: 'A sharp white glint flashes across the knuckles as a glove makes contact.',
+      colors: ['#f4faff', '#bdd8f5', '#ffffff', '#ffffff'], glow: 0.35, shake: 0, hitstop: 0,
+      params: { cutAngle: -0.24, flashSize: 1.38, sparkCount: 0, droplets: 0 },
+      parts: { flash: { speed: 0.6, size: 1.25 }, cut: { off: true }, edges: { off: true }, light: { off: true } },
+    },
     plasma: {
       about: 'An energy-blade slice: a glowing violet-cyan cut that splits wide and sheds crackling sparks without droplets.',
       colors: ['#a855ff', '#38d9ff', '#f0e6ff'], glow: 1.5, jitter: 0.45,

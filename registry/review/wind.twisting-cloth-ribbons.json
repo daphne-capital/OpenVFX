@@ -1,0 +1,14 @@
+{
+  "id": "wind.twisting-cloth-ribbons",
+  "author": "sonnet-build-2157",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/wind/twisting-cloth-ribbons.ts": "3f9d26f98b5f679d913c1164eb07f468d9503514da789d81bad11dd863b587f2"
+  },
+  "sheet": "261ec5d8bab5d45f6e7c2701dd7a4afaebaf79326a86f6f5eda1276a888385ff",
+  "at": "2026-12-17T20:59:59.134Z",
+  "history": []
+}

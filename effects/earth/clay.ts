@@ -126,6 +126,30 @@ export default defineEffect({
         dust: { blend: 'add', colors: ['#ffc845', '#ff8014', '#ffec8f', '#ffffff'], size: 2.3, speed: 1.35, brightness: 1.4 },
       },
     },
+    dustyStamp: {
+      about: 'A palm stamp leaves a deep impression in dry red clay as a puff of pale dust spreads from its rim.',
+      colors: ['#bf5932', '#82371e', '#ee9b60', '#ffdfab'], glow: 0, density: 2,
+      params: { depth: 1.5, rebound: 0.8, ridges: 1, spread: 0.35, size: 1.15, crumbs: 2, dust: 16, lip: 1.7 },
+      parts: { dust: { colors: ['#c67740', '#e99c5a', '#ffc784', '#ffe9ca'], size: 3, speed: 0.55 } },
+    },
+    paleMudMark: {
+      about: 'A thin handprint of pale mud fades on the rock without disturbing the surface.',
+      colors: ['#d9c39c', '#eddab7', '#e7d4b0', '#f8ecd3'], glow: 0, shake: 0, speed: 0.65,
+      params: { depth: 1.15, rebound: 0.75, ridges: 0, size: 1.5, crumbs: 18, dust: 0, lip: 1.7 },
+      parts: { crumbs: { size: 1.8, speed: 0.5 } },
+    },
+    shadedStamp: {
+      about: 'A dark shadow gathers along the inside edge of a palm stamp in red clay as the lip rises.',
+      colors: ['#a04b29', '#723218', '#ec995b', '#ffdab2'], glow: 0, shake: 0, speed: 0.75,
+      params: { depth: 1.45, rebound: 0.8, ridges: 6, spread: 0.25, size: 1.65, crumbs: 0, dust: 0, lip: 2 },
+      parts: { ridges: { size: 0.51, speed: 1.15, colors: ['#6c321e', '#592819', '#763b24', '#924626'] } },
+    },
+    flourHandprint: {
+      about: 'A pale flour handprint slowly fades as a puff of powder drifts away from the palm.',
+      colors: ['#fffbed', '#e2d7c1', '#fffef8', '#ffffff'], glow: 0, shake: 0, speed: 0.8, density: 2,
+      params: { depth: 1.15, rebound: 0.85, ridges: 0, size: 1.45, crumbs: 0, dust: 16, lip: 1.5 },
+      parts: { dust: { size: 3, speed: 0.6, brightness: 1.35 } },
+    },
   },
   build(fx) {
     press(fx, false);

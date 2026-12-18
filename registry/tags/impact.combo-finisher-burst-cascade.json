@@ -2,7 +2,7 @@
   "v": 1,
   "id": "impact.combo-finisher-burst-cascade",
   "src": {
-    "effects/impact/combo-finisher-burst-cascade.ts": "df9a44cbee446cdff4380ab6341b80d39a7863af71d5b4767fc59ed2c31b8535"
+    "effects/impact/combo-finisher-burst-cascade.ts": "8fff35b5f8a32383a378b3ca3510fbc82cb61b86217a526190590c673e7e4b08"
   },
   "kind": "rings",
   "kind2": "spray",
@@ -115,6 +115,28 @@
           "twelve node magic rim",
           "slow glowing rune motes",
           "enchanted bell shockwave"
+        ]
+      },
+      "brassPulse": {
+        "e": [
+          "pulsing brass chime light",
+          "golden bell pulses",
+          "brass chime glow"
+        ],
+        "c": [
+          "two expanding golden rings",
+          "resonant bell shimmer"
+        ]
+      },
+      "rimLightNodes": {
+        "e": [
+          "vibrating bell rim light nodes",
+          "glowing bell rim nodes",
+          "vibrating ring of lights"
+        ],
+        "c": [
+          "eight cyan lights",
+          "rippling blue rim"
         ]
       }
     },

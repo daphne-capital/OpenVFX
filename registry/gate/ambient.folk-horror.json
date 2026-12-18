@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/folk-horror.ts": "d6bbb7e73b26168c9f8aca1496ca6be8e2685db7e1b825a69ef25f5d5ef14691"
+    "effects/ambient/folk-horror.ts": "faa6dca880c47411480730b5bc184ca1a4352cdbdd20ba63ebd4d89a809f012e"
   },
   "core": "6c72e12c8",
   "warned": [],
@@ -38,6 +38,7 @@
       "eveningPoles",
       "reedsParting",
       "sunlitGrainDust",
+      "eveningHaze",
       "lightTrailStalks"
     ],
     "variantReach": {
@@ -49,6 +50,7 @@
       "eveningPoles": 2.943,
       "reedsParting": 2.881,
       "sunlitGrainDust": 2.73,
+      "eveningHaze": 2.207,
       "lightTrailStalks": 3.2
     },
     "closest": {

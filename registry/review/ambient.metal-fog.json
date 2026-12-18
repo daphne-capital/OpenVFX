@@ -1,0 +1,15 @@
+{
+  "id": "ambient.metal-fog",
+  "author": "astra-build-1607",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/metal-fog.ts": "27e64afb45148514e6f6518b20744f63cd23322131270c62344008b444c45ff4",
+    "shapes/chilled-plate.ts": "570ced3a8888607766eb926d3e7ade5680f6364cab232e9ad0fa7ee2503732ba"
+  },
+  "sheet": "38a4226380674696cba46afe267419eab2cf8668e81de26294e2d331c9f3b0b9",
+  "at": "2026-12-17T17:25:59.697Z",
+  "history": []
+}

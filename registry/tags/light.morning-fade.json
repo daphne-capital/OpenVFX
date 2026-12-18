@@ -1,0 +1,83 @@
+{
+  "v": 1,
+  "id": "light.morning-fade",
+  "search": {
+    "en": {
+      "e": [
+        "sunrise rays fading in",
+        "golden morning sunlight overlay",
+        "dawn light filling screen",
+        "morning sun gradually brightening",
+        "daylight streaming from upper left",
+        "warm dawn beams appearing",
+        "screen brightening at sunrise"
+      ],
+      "c": [
+        "angled rays of sunshine",
+        "sunlight fan from corner",
+        "golden hour screen tint",
+        "first light of morning",
+        "warm rays spreading across scene",
+        "daylight fade up",
+        "diagonal golden sunbeams",
+        "sunrise lighting transition",
+        "soft sunlight wash",
+        "full screen god rays"
+      ],
+      "l": [
+        "night to day",
+        "wake up scene",
+        "new day begins",
+        "peaceful morning",
+        "early sunlight",
+        "hopeful reveal",
+        "day cycle transition"
+      ]
+    },
+    "zh": {
+      "e": [
+        "晨光渐亮",
+        "清晨阳光淡入",
+        "金色朝阳斜射"
+      ],
+      "c": [
+        "全屏日光",
+        "昼夜切换"
+      ]
+    },
+    "variants": {
+      "warmGold": {
+        "e": [
+          "warm gold morning light fade",
+          "golden dawn light fade in"
+        ],
+        "c": [
+          "soft golden sunlight"
+        ]
+      },
+      "roseDawn": {
+        "e": [
+          "pink dawn from upper right"
+        ],
+        "c": [
+          "blush sunrise rays",
+          "rosy first light",
+          "pink morning tint"
+        ]
+      },
+      "overcast": {
+        "e": [
+          "diffuse morning light without rays"
+        ],
+        "c": [
+          "cloudy daybreak wash",
+          "pale misty sunrise",
+          "soft overcast daylight"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T22:26:47.497Z",
+    "src": "5410b8677032eff007a896c7ee7cdd9478bda6538597c45e2f5ebe76eac3a223"
+  }
+}

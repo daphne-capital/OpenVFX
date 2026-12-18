@@ -2,7 +2,7 @@
   "v": 1,
   "id": "debuff.fever-heat-shimmer-hex",
   "src": {
-    "effects/debuff/fever-heat-shimmer-hex.ts": "4dde00828d31d394e651adbcaf29d0b1a35d4828a44d5ec77afb8954fe4598e4"
+    "effects/debuff/fever-heat-shimmer-hex.ts": "6aba140213936800fd232349c83a7587d71f269dd754e2f4145f5bdf12c6d85e"
   },
   "kind": "shimmer",
   "kind2": null,
@@ -157,6 +157,17 @@
           "hot metal convection haze",
           "silver amber heat waves",
           "warm engine heat shimmer"
+        ]
+      },
+      "underwaterThermalDrift": {
+        "e": [
+          "underwater heat shimmer drifting",
+          "underwater thermal shimmer",
+          "rising underwater heat ripples"
+        ],
+        "c": [
+          "drifting turquoise waves",
+          "submerged heat haze"
         ]
       }
     },

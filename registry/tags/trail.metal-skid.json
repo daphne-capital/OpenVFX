@@ -28,6 +28,48 @@
     "moving-matter:token"
   ],
   "search": {
+    "en": {
+      "e": [
+        "silver disc with speed lines",
+        "metal puck skidding right",
+        "grey motion streaks behind coin",
+        "metal counter sliding fast",
+        "shiny token leaving streaks",
+        "steel disk skid trail"
+      ],
+      "c": [
+        "coin sliding sideways",
+        "metallic puck movement",
+        "silver lines behind disk",
+        "board piece gliding",
+        "round counter speed lines",
+        "glint crossing moving token",
+        "shiny disc dash",
+        "gray rim streaks",
+        "coin flick animation",
+        "fast horizontal puck",
+        "polished chip sliding"
+      ],
+      "l": [
+        "tabletop game move",
+        "shuffleboard shot",
+        "board game counter",
+        "arcade puck",
+        "chip transfer",
+        "metallic speed effect"
+      ]
+    },
+    "zh": {
+      "e": [
+        "金属圆片滑动拖影",
+        "银色圆盘速度线",
+        "金属筹码向右滑动"
+      ],
+      "c": [
+        "硬币滑行",
+        "棋子移动轨迹"
+      ]
+    },
     "variants": {
       "brightToken": {
         "e": [
@@ -37,7 +79,30 @@
         "c": [
           "sliding game piece"
         ]
+      },
+      "shavings": {
+        "e": [
+          "silver filings behind disc",
+          "metal shavings fan trail"
+        ],
+        "c": [
+          "fast small disk",
+          "fine silver splinters"
+        ]
+      },
+      "heavyPuck": {
+        "e": [
+          "copper puck dragging thick lines",
+          "wide bronze colored puck skid"
+        ],
+        "c": [
+          "heavy broad rimmed disc",
+          "chunky copper streaks"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T23:18:11.876Z",
+    "src": "59c3ba294b676317dc25d8fa53d39e7ed9a68f564aa926ff8d8fe9c683c4ec3d"
   }
 }

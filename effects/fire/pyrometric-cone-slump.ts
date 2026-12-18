@@ -159,6 +159,8 @@ export default defineEffect({
   id: 'fire.pyrometric-cone-slump',
   title: 'Pyrometric Cone Slump',
   category: 'fire',
+  kind: 'glow',
+  objects: ['cones', 'rim'],
   use: 'A pottery kiln firing observed through its peephole: a dark-rimmed opening reveals a steady glowing chamber with three witness cones bowing on a shelf behind wobbling heat haze.',
   find: {
     en: [
@@ -242,6 +244,14 @@ export default defineEffect({
       about: 'A gas-reduction atmosphere: cool blue-violet flame tint, wide port and thick rippling heat haze.',
       colors: ['#4f9cff', '#2d1c7a', '#8cf5ff'],
       params: { apertureSize: 1.35, hazeAmount: 1.85, coneSlump: 0.72, shimmerSpeed: 3, embers: 12 },
+    },
+    orangeHeatShimmer: {
+      about: 'Orange heat waves shimmer above a small glowing ember.',
+      colors: ['#ff7208', '#a93603', '#ff8010'],
+      glow: 2,
+      params: { apertureSize: 1.35, glowBrightness: 0.4, hazeAmount: 2, shimmerSpeed: 3, embers: 0 },
+      parts: { furnace: { size: 0.32 }, cones: { off: true }, rim: { off: true } },
+      volume: 0.25,
     },
     cooling: {
       about: 'A shut-down kiln cooling overnight: dim ember interior, fully slumped cones at rest and no haze or embers.',

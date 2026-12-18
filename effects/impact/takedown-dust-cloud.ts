@@ -244,6 +244,8 @@ export default defineEffect({
   id: 'impact.takedown-dust-cloud',
   title: 'Takedown Dust Cloud',
   category: 'impact',
+  kind: 'deform',
+  objects: [],
   source: 'takedown-dust-cloud/tatami-thud-wave',
   use: 'A heavy grappling takedown hits a padded mat: the foam dips and sends a soft rebound wave outward while chalk dust and grit billow up and settle.',
   find: {
@@ -340,6 +342,15 @@ export default defineEffect({
       colors: ['#32c87a', '#1b6e4a', '#ffe066'],
       params: { waveWidth: 0.24, matGive: 1.45, cloudRadius: 2.05, arcWhip: 1.4 },
       parts: { throwArc: { hue: 45 } },
+    },
+    screenwideRipple: {
+      about: 'A pale blue cloud rolls across the screen in a low ripple and thins to a fine rim.',
+      colors: ['#8ec5db', '#537ca1', '#dbf6ff'],
+      scale: 1.24,
+      speed: 0.8,
+      glow: 0.38,
+      params: { cloudRadius: 2.5, waveWidth: 0.09, matGive: 0.4, fadeSpeed: 0.85, cloudLift: 0.5, puffCount: 0, gritCount: 0 },
+      parts: { throwArc: { off: true }, thudBurst: { off: true } },
     },
     clayRing: {
       about: 'A low earthy clay-arena slam throwing dense terracotta grit and puffs without the cartoon crown collar.',

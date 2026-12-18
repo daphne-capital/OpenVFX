@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.enlightenment",
   "src": {
-    "effects/light/enlightenment.ts": "1e8c491414b5aabc354fe08f9a7f1f82c13530370d6cc31a8c0a9ff8163412df"
+    "effects/light/enlightenment.ts": "b2a1e2cc29b20746099bf13162e0c470c9a5b0a961ba4f2c6dd1fae78205a982"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -128,6 +128,16 @@
           "moody basement drawers",
           "quiet unlit archive",
           "gloomy wood tray slide"
+        ]
+      },
+      "paperLabels": {
+        "e": [
+          "sequential paper label glow",
+          "paper labels lighting in order"
+        ],
+        "c": [
+          "cream tags glint in sequence",
+          "top to bottom label reveal"
         ]
       }
     },

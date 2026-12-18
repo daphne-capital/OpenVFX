@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.breakfast-buffet-chafers",
   "src": {
-    "effects/light/breakfast-buffet-chafers.ts": "c4bf0f242f854ee70d737cc2aa8d43bbfe27e785b06d958572f13108b932aced"
+    "effects/light/breakfast-buffet-chafers.ts": "a4713c6d6cb197a043b6519043a40be83d9ae09222ef0878faedd44182d5ea54"
   },
   "kind": "lamprow",
   "kind2": null,
@@ -119,6 +119,17 @@
         "c": [
           "quick kitchen pass glow",
           "small diner heat lamps"
+        ]
+      },
+      "sunriseRim": {
+        "e": [
+          "sunrise rim light on steel",
+          "dawn glow on metal",
+          "sunlit steel edge"
+        ],
+        "c": [
+          "golden rim reflection",
+          "morning light on tray"
         ]
       }
     },

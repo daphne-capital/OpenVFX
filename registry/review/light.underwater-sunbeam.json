@@ -1,0 +1,15 @@
+{
+  "id": "light.underwater-sunbeam",
+  "author": "astra-build-2187",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/underwater-sunbeam.ts": "559c98e524091ca9039df5467b341d8d45d62668bc52c5180327521a339a2f9f",
+    "shapes/underwater-sunbeam.ts": "86ccacc24c3c66322bcc3bc4b835f9dad035b5b7c836d1bc9642241de5eb16e6"
+  },
+  "sheet": "f7fe4ba5259f38ef2159d898179e15acc13c2df1a42ad26cc8cc2c04ecce2c56",
+  "at": "2026-12-17T21:17:19.420Z",
+  "history": []
+}

@@ -235,6 +235,34 @@ export default defineEffect({
     },
   },
   variants: {
+    ledgeSpill: {
+      about: 'Loose snow rolls over a ledge in soft clumps and breaks into falling grains.',
+      colors: ['#e2f3ff', '#83afd1', '#b2dbf6', '#ffffff'],
+      speed: 0.76,
+      glow: 0.15,
+      params: { fanWidth: 0.62, carveAngle: 0.55, arcHeight: 0.6, dropSpeed: 9, sprayDensity: 1.6, iceChips: 0, edgeGlint: 0 },
+      parts: {
+        sprayFan: { off: true },
+        light: { off: true },
+        edgeGroove: { stretch: [0.8, 0.25], offset: [-0.94, 0.35] },
+        curtainPowder: { size: 2.05, rotation: -0.58, stretch: [0.95, 1.05], offset: [-0.12, 0.19] },
+        crystalSpray: { size: 1.15, rotation: -0.32, stretch: [0.85, 1.48], offset: [0.17, 0.36] },
+      },
+    },
+    slopeSnowfall: {
+      about: 'Fine snow crystals drift down and settle in a soft band of powder along a slope.',
+      colors: ['#daefff', '#81aacf', '#a8d6f8', '#ffffff'],
+      speed: 0.55,
+      glow: 0.22,
+      params: { fanWidth: 1.5, carveAngle: 0, arcHeight: 0.6, dropSpeed: 1.8, sprayDensity: 1.7, iceChips: 0, edgeGlint: 0 },
+      parts: {
+        edgeGroove: { off: true },
+        sprayFan: { off: true },
+        light: { off: true },
+        crystalSpray: { rotation: 2.78, stretch: [1, 0.8], offset: [0, 0.07], size: 1.05 },
+        curtainPowder: { rotation: -0.36, stretch: [1.25, 0.38], offset: [0, -0.4], size: 1.65, speed: 0.9, opacity: 0.85 },
+      },
+    },
     cliffSpindrift: {
       about: 'A gust lifts loose powder from a cliff lip and trails it sideways in a thin veil.',
       colors: ['#ecf8ff', '#79a8cd', '#bce9ff', '#ffffff'],

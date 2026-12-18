@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.snowman-shake",
   "src": {
-    "effects/ice/snowman-shake.ts": "9b25374c1f611af54b0635baf7285095e4c0366aaa32749a5b845d57ffe18dca"
+    "effects/ice/snowman-shake.ts": "ad10bf59e7d20b0a4f0a4660aa84902f0a556f7c7f35b1f663ef14b28dfb3977"
   },
   "kind": "figure",
   "kind2": "spray",
@@ -115,6 +115,28 @@
           "festive crimson scarf snowman",
           "mini winter mascot",
           "seasonal card snow buddy"
+        ]
+      },
+      "featherDust": {
+        "e": [
+          "pale powder off feathers",
+          "shake dust off feathers",
+          "plumage powder shake",
+          "alternating pale dust sprays"
+        ],
+        "c": [
+          "bird preening",
+          "wing dust"
+        ]
+      },
+      "warmPuff": {
+        "e": [
+          "warm puff loosens snow",
+          "warm puff shaking snow loose"
+        ],
+        "c": [
+          "peach puffs under snowflakes",
+          "shake off icy powder"
         ]
       }
     },

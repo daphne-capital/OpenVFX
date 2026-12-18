@@ -1,0 +1,14 @@
+{
+  "id": "ui.scan-line-fade",
+  "author": "astra-build-1461",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ui/scan-line-fade.ts": "dea06cce2efa94ca2bc941014993c33afc852762240476ff94b1c022a8974d74"
+  },
+  "sheet": "0558926a52e0402587635feadaf002e640e84875f0e2e81f0fbb118a130977fb",
+  "at": "2026-12-17T16:18:22.406Z",
+  "history": []
+}

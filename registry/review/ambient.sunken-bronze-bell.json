@@ -1,0 +1,15 @@
+{
+  "id": "ambient.sunken-bronze-bell",
+  "author": "astra-build-2171",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/sunken-bronze-bell.ts": "4d09fa3e2351a79ee954da11ff5d78475a08268e471d683091c9e5a10386afbd",
+    "shapes/sunken-bronze-bell.ts": "658b57d570cf3ab355ce2d970eb05bd82d0ac62844380422967d835d5bdf76e1"
+  },
+  "sheet": "c19a0a494d37f56724ff795d8ebe311758327cc4011a2eaf923df072d91d82d8",
+  "at": "2026-12-17T21:09:56.841Z",
+  "history": []
+}

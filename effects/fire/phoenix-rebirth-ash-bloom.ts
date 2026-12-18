@@ -273,6 +273,8 @@ export default defineEffect({
   id: 'fire.phoenix-rebirth-ash-bloom',
   title: 'Phoenix Rebirth Ash Bloom',
   category: 'fire',
+  kind: 'glow',
+  objects: ['mound'],
   use: 'A smouldering ash mound on a volcanic slope kindles from the centre outward with glowing veins, rising warm grit and heat shimmer until the game stops it.',
   find: {
     en: ['ash bloom', 'cinder heap', 'phoenix ash', 'glowing embers', 'volcanic mound', 'smouldering coals', 'heat shimmer', 'ember veins'],
@@ -365,6 +367,12 @@ export default defineEffect({
       about: 'A wind-fanned cinder mound throwing up a tall column of pale ash grit and triple-pulsing heat haze.',
       colors: ['#ff6830', '#54464e', '#ffd470'],
       params: { breathRate: 3, ashDrift: 1.7, gritRate: 46, heatShimmer: 1.9, glowDepth: 1.5 },
+    },
+    roseBloom: {
+      about: 'A rose-pink glowing bloom of petal-like veins on a dusky mound, with soft sparks drifting upward.',
+      colors: ['#ff4f8b', '#4a2038', '#ffb3d1'],
+      speed: 0.85,
+      params: { veins: 12, glowDepth: 1.5, radius: 1.3, ashDrift: 1.2, heatShimmer: 1.1, emberRate: 20 },
     },
   },
   build(fx) {

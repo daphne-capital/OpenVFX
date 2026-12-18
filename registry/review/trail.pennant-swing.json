@@ -1,0 +1,14 @@
+{
+  "id": "trail.pennant-swing",
+  "author": "astra-build-1407",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/trail/pennant-swing.ts": "0522828a3df3341b5fc2f8844d9bd571f19d4cd13c30c4ca48f03084de1e35aa"
+  },
+  "sheet": "ed8f79142c2e3d49c98f1ceaae3e68bd45e6562e4b34b6c82b95908e54d138a5",
+  "at": "2026-12-17T15:50:45.872Z",
+  "history": []
+}

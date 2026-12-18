@@ -23,6 +23,49 @@
   "note": "radiance, letters, trail, powder and dust are all the effect",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "text turning to dust",
+        "letters tumbling into sparkles",
+        "digits breaking into glitter",
+        "characters falling apart in sequence",
+        "glowing word dissolving downward",
+        "letters dropping one by one",
+        "score crumbling into particles"
+      ],
+      "c": [
+        "dusty text vanish",
+        "disappearing letters",
+        "sparkling text outro",
+        "numbers collapsing into specks",
+        "scattering glyphs",
+        "particle text breakup",
+        "title turning to powder",
+        "word falling apart",
+        "staggered letter drop",
+        "vanishing score popup",
+        "crumbly typography"
+      ],
+      "l": [
+        "magic message",
+        "spell ending",
+        "fading score bonus",
+        "title transition",
+        "farewell caption",
+        "game over lettering"
+      ]
+    },
+    "zh": {
+      "e": [
+        "文字化为粉尘",
+        "字母逐个坠落消散",
+        "数字碎成光点"
+      ],
+      "c": [
+        "文字粒子消失",
+        "标题碎裂"
+      ]
+    },
     "variants": {
       "floating": {
         "e": [
@@ -32,7 +75,30 @@
         "c": [
           "floating magic text"
         ]
+      },
+      "cinders": {
+        "e": [
+          "amber letters scattering embers",
+          "burning text falling fast"
+        ],
+        "c": [
+          "wide cinder spray",
+          "fiery word breakup"
+        ]
+      },
+      "chalk": {
+        "e": [
+          "chalk lettering crumbling to powder",
+          "pale inscription sinking into dust"
+        ],
+        "c": [
+          "fine white text particles",
+          "small chalkboard erasure"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T22:59:32.512Z",
+    "src": "54a7a30966de99aec746f0883b38dd4bfa3340d89c04631f1f9a999977c3c76e"
   }
 }

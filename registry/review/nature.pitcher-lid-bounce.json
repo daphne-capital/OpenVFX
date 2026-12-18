@@ -1,0 +1,15 @@
+{
+  "id": "nature.pitcher-lid-bounce",
+  "author": "astra-build-1739",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/pitcher-lid-bounce.ts": "bcf9738b771f6fde369db5fe44718efa3cac62268147de627d5d6f7e3b09f0d1",
+    "shapes/pitcher-lid-bounce.ts": "6af666b8a19b06d1cfab13230b3101aeaaf1c6503eb20e8e19c7868769b12007"
+  },
+  "sheet": "f64499c5fb00247853693b90740b825e2075339ebb6f3fb3c1603d276fa65901",
+  "at": "2026-12-17T18:14:20.128Z",
+  "history": []
+}

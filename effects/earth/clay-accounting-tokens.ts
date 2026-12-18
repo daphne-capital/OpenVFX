@@ -296,6 +296,8 @@ export default defineEffect({
   id: 'earth.clay-accounting-tokens',
   title: 'Clay Accounting Tokens',
   category: 'earth',
+  kind: 'debris',
+  objects: ['counter', 'tokens'],
   source: 'clay-accounting-tokens/counting-disc-stack-climb',
   use: 'A merchant stacks hand-molded clay counting discs one atop another on a dusty counter, each token clicking into place with incised tally marks and a faint puff of rim dust.',
   find: {
@@ -364,6 +366,28 @@ export default defineEffect({
       params: { stackHeight: 3, discThickness: 0.34, dropGap: 0.26, dustCount: 0, motes: 4 },
       parts: { clickRings: { off: true } },
       speed: 0.8,
+    },
+    coinDropFlash: {
+      about: 'Two thin gold coins drop one at a time, each flashing a bright rim as it lands.',
+      colors: ['#efa51c', '#803604', '#fff3a0'],
+      glow: 0.45,
+      params: {
+        stackHeight: 2, dropGap: 0.26, discRadius: 0.86, discThickness: 0.16,
+        stackWobble: 0, dustCount: 0, motes: 0, stampGlow: 1.5,
+      },
+      parts: { counter: { off: true }, clickRings: { size: 0.77 } },
+      speed: 0.85,
+    },
+    coinStackFlash: {
+      about: 'Bright rings flash up a stack of eight gold coins as each coin lands.',
+      colors: ['#ee9c12', '#702a04', '#fffbd4'],
+      speed: 1.55,
+      glow: 0.37,
+      params: {
+        stackHeight: 8, dropGap: 0.2, discRadius: 0.74, discThickness: 0.2,
+        stackWobble: 0, dustCount: 0, motes: 10, stampGlow: 1.6,
+      },
+      parts: { counter: { off: true }, clickRings: { size: 0.9 } },
     },
     jadeMerchant: {
       about: 'Compact carved jade-green market counters clicking briskly into a neat five-disc stack under warm lamplight.',

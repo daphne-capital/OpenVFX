@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/copper-edged-stones.ts": "615e3a29ba5737dc65ffc011ba1631e57c0beb89dbf26eeb97082c80a5aa01cd",
+    "effects/earth/copper-edged-stones.ts": "d238ea7aecfb87984b11cc9f0564de8c0c8c7d11a1e5f54ba96c728f6ced9654",
     "shapes/copper-edged-stones.ts": "439b89a63048ca991ea14db3a9076ddf6c1a47871aa1988067929a92eb7d02ae"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 12,
@@ -39,12 +39,18 @@
       "spinningHot",
       "chamberDim",
       "verdigrisPatina",
+      "mineralRim",
+      "coolingGold",
+      "dampMoss",
       "forgeBrand"
     ],
     "variantReach": {
       "spinningHot": 2.019,
       "chamberDim": 2.621,
       "verdigrisPatina": 1.863,
+      "mineralRim": 1.746,
+      "coolingGold": 1.719,
+      "dampMoss": 2.769,
       "forgeBrand": 2.165
     },
     "closest": {

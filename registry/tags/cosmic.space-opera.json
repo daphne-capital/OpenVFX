@@ -2,7 +2,7 @@
   "v": 1,
   "id": "cosmic.space-opera",
   "src": {
-    "effects/cosmic/space-opera.ts": "c624fb58f6ae9d862814f88c09fb7bb69590ff88f3eb0a223211d35164b8319a"
+    "effects/cosmic/space-opera.ts": "a736bdba08e5b05b3f8d9b5bb1abb2876bdcd29e3693bbf4da66ee915d5e16ec"
   },
   "kind": "shadow",
   "kind2": "sky",
@@ -119,6 +119,17 @@
           "widely parted binary stars",
           "clean dustless desert flat",
           "lone stake double shadow"
+        ]
+      },
+      "snowFence": {
+        "e": [
+          "shaking fence shadows snow",
+          "trembling fence shadows on snow",
+          "snowy fence post shadows"
+        ],
+        "c": [
+          "winter fence",
+          "blue shadows on snow"
         ]
       }
     },

@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "ice.drifting-figures",
+  "search": {
+    "en": {
+      "e": [
+        "three ghosts on ice",
+        "spirits skating through mist",
+        "ghostly figures crossing ice",
+        "frozen pond ghost procession",
+        "glowing figures on ice floe",
+        "phantoms sliding over ice",
+        "ghost trio on frozen lake"
+      ],
+      "c": [
+        "haunted ice rink",
+        "floating robed spirits",
+        "ghostly ice dancers",
+        "misty lake apparitions",
+        "spectral procession",
+        "gliding white silhouettes",
+        "phantoms with trailing robes",
+        "drifting souls",
+        "frozen lake haunting",
+        "ice floe spirits gliding"
+      ],
+      "l": [
+        "winter dream",
+        "haunted pond",
+        "supernatural encounter",
+        "eerie snow level",
+        "spirit world",
+        "icy wasteland",
+        "ghost story"
+      ]
+    },
+    "zh": {
+      "e": [
+        "冰面上滑行的幽灵",
+        "冰湖上的三道人影",
+        "冰上幽魂列队飘过"
+      ],
+      "c": [
+        "冰湖幻影",
+        "雾中游魂",
+        "幽灵滑冰"
+      ]
+    },
+    "variants": {
+      "paleCloud": {
+        "e": [
+          "soft pale light cloud drifting",
+          "drifting luminous mist"
+        ],
+        "c": [
+          "floating bank of fog"
+        ]
+      },
+      "loneWatcher": {
+        "e": [
+          "single violet spirit on ice",
+          "tall purple robed ghost"
+        ],
+        "c": [
+          "silent lake guardian",
+          "solitary frozen watcher"
+        ]
+      },
+      "procession": {
+        "e": [
+          "five green ghosts skating",
+          "fast spirits with long trails"
+        ],
+        "c": [
+          "emerald ghost parade",
+          "spectral ice floe crossing"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T19:35:29.519Z",
+    "src": "33b325ed3926e7345cc1b72e9083b98eee3d8602070f977a6a7c4d159121f12d"
+  }
+}

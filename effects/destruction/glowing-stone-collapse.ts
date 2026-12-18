@@ -42,6 +42,43 @@ export default defineEffect({
       about: 'A small frozen stone fractures quickly into a spray of fine splinters.',
       colors: ['#59dbff', '#394da0', '#bbfff8'], params: { radius: 1.04, chunks: 32, delay: 0.3, heft: 0.11, seam: 0.023 },
     },
+    heavySnow: {
+      about: 'A slab of packed snow breaks into heavy falling chunks and a spray of powder.',
+      colors: ['#e1f2ff', '#adc9df', '#ffffff', '#f4fbff'],
+      glow: 0, gravity: 1.75,
+      params: { radius: 1.55, gauge: 0.24, delay: 0.3, seam: 0.018, chunks: 24, heft: 0.1, kick: 1.6, sparks: 26 },
+      parts: {
+        stone: { stretch: [1.05, 0.86], brightness: 1.32, colors: ['#e6f7ff', '#d7edff', '#ffffff'] },
+        cracks: { off: true },
+        rubble: { size: 0.65, density: 1.6 },
+        sparks: { size: 3, delay: 0.11, stretch: [1, 0.72], colors: ['#e0f0ff', '#b3d5ee', '#ffffff'] },
+        grit: { size: 1.7, density: 1.5 },
+      },
+    },
+    rainbowBloom: {
+      about: 'Rainbow light spreads through a dark rock and spills outward in glowing motes.',
+      colors: ['#6723ff', '#36334c', '#19aaff', '#49ffed'],
+      speed: 0.78, gravity: 0, glow: 1.1,
+      params: { radius: 1.23, seam: 0.048, delay: 0.55, chunks: 28, heft: 0.17, kick: 2.35, sparks: 38 },
+      parts: {
+        stone: { colors: ['#8279a1', '#342f49', '#cbc0dd'] },
+        rubble: { sprite: 'mote', size: 1.16, glow: 1, blend: 'add', colors: ['#ff3615', '#ff168b', '#ffbf00'] },
+        sparks: { sprite: 'mote', size: 2.05, glow: 1, colors: ['#13faff', '#12ff37', '#e0ff16'] },
+        grit: { size: 3, glow: 1, blend: 'add', colors: ['#583aff', '#00bfff'] },
+      },
+    },
+    stoneBridge: {
+      about: 'Glowing seams split a flat stone bridge deck and its blocks tumble down.',
+      colors: ['#ff822b', '#4d4954', '#ffce64', '#fff6cc'],
+      gravity: 1.65, speed: 0.85, glow: 0.72,
+      params: { gauge: 1, radius: 1.8, seam: 0.027, delay: 0.56, chunks: 18, heft: 0.15, kick: 0.92, sparks: 12 },
+      parts: {
+        stone: { stretch: [1.08, 0.74], colors: ['#a79a88', '#494556', '#eed8aa'] },
+        cracks: { stretch: [1.08, 0.74] },
+        rubble: { sprite: 'shard', colors: ['#b4a694', '#827563', '#494556'] },
+        grit: { colors: ['#a69b8d', '#695f56'] },
+      },
+    },
     metalSwarm: {
       about: 'A steel bar cracks with glowing seams and breaks into a rising luminous swarm.',
       colors: ['#ffbf2e', '#556373', '#ffe373', '#fffbe6'],

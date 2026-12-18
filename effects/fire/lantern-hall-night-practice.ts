@@ -208,6 +208,8 @@ export default defineEffect({
   id: 'fire.lantern-hall-night-practice',
   title: 'Lantern Hall Night Practice',
   category: 'fire',
+  kind: 'lamprow',
+  objects: ['rafters', 'lanterns'],
   source: 'lantern-hall-night-practice/lantern-hall-lamp-row-ignition',
   use: 'Trigger across a practice hall, dojo corridor or night courtyard: paper lanterns hung under timber rafters catch light one after another from entrance to far wall, blooming warmly over the floor.',
   find: {
@@ -297,6 +299,12 @@ export default defineEffect({
       params: { lampCount: 3, igniteGap: 1.6, warmTint: 0.5, bloomSize: 0.8, embers: 6 },
       speed: 0.85,
       volume: 0.6,
+    },
+    puddleGlow: {
+      about: 'Low-hung amber lanterns on a rainy night with wide, soft warm pools spreading across the wet ground below.',
+      colors: ['#ffb347', '#1f2d3d', '#7dd3fc'],
+      params: { lampCount: 5, igniteGap: 1.2, warmTint: 1.3, bloomSize: 1.7, rowWidth: 1.3, hangDrop: 1.4, embers: 4 },
+      speed: 0.9,
     },
     dryPractice: {
       about: 'A clean architectural lantern row check with no embers or ignition thread, showing only rafters, globes and floor pools.',

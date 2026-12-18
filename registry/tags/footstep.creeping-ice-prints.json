@@ -2,7 +2,7 @@
   "v": 1,
   "id": "footstep.creeping-ice-prints",
   "src": {
-    "effects/footstep/creeping-ice-prints.ts": "82701539c6f472d8f55e47ef7b8f2691a5c957c7d15b33bf1982bfb068cea8ec"
+    "effects/footstep/creeping-ice-prints.ts": "7223407d8f4368fc693b303bd1889f44c58db4cba7dcc1858c81d5e4c5a5f8f8"
   },
   "kind": "creep",
   "kind2": null,
@@ -104,6 +104,17 @@
         "c": [
           "overlay ice tracks",
           "compact icy steps"
+        ]
+      },
+      "powderSteps": {
+        "e": [
+          "snow powder puffing from steps",
+          "footsteps kicking up snow",
+          "powder snow footfalls"
+        ],
+        "c": [
+          "walking through fresh snow",
+          "snow puffs around footprints"
         ]
       }
     },

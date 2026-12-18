@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.dawn-yarn-unspooling",
   "src": {
-    "effects/light/dawn-yarn-unspooling.ts": "fc4c2dc5b031870e324e3964388d938148e2288d6a5fb7013a511cf7731cf143"
+    "effects/light/dawn-yarn-unspooling.ts": "7c00d018859b1d7a9ec85b42c12dcc8081157ac9d4804bba973650a49950baac"
   },
   "kind": "trail",
   "kind2": "glow",
@@ -147,6 +147,17 @@
           "pink blue yellow ribbons",
           "pastel gradient ribbon trail",
           "soft rainbow rolling strands"
+        ]
+      },
+      "driftingWool": {
+        "e": [
+          "loose wool fibers drifting",
+          "floating wool fibres",
+          "drifting strands of fleece"
+        ],
+        "c": [
+          "wisps of yarn",
+          "loose threads in air"
         ]
       }
     },

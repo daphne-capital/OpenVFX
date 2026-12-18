@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.frost-seal-stamping",
   "src": {
-    "effects/ice/frost-seal-stamping.ts": "20a1b3ef5fdd1e956150edcdbcda4b27b4123c304ce57274ae80786e66aecb48"
+    "effects/ice/frost-seal-stamping.ts": "8b982cf6fac9436404e0de0b4a4ae6a0b5d9d74de412aa43a064f6e2c73d2a6a"
   },
   "kind": "creep",
   "kind2": "glints",
@@ -118,6 +118,17 @@
           "gentle workshop block lift",
           "minimal no spark imprint",
           "quiet oiled craft stamp"
+        ]
+      },
+      "sugarDip": {
+        "e": [
+          "stamping coloured sugar dips",
+          "pink sugar stamp",
+          "candy stamp with sprinkles"
+        ],
+        "c": [
+          "falling colored sugar crystals",
+          "sweet shop crafting"
         ]
       }
     },

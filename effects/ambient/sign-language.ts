@@ -24,6 +24,8 @@ export default defineEffect({
   id: 'ambient.sign-language',
   title: 'Sign space ribbons',
   category: 'ambient',
+  kind: 'trail',
+  objects: [],
   use: 'A character signs or speaks with their hands: ribbons of light flow through the air in front of them and thin out as they reach the edge of the signing space. Play it at the middle of that space and stop it when they finish.',
   find: {
     en: ['sign language', 'signing', 'deaf culture', 'hand gestures', 'ribbon of light', 'light trail', 'gesture trail', 'conversation', 'speech ribbon'],
@@ -64,6 +66,12 @@ export default defineEffect({
     flurry: {
       about: 'A lively exchange: four hands, fast winding phrases and a cloud of specks, with no outline.',
       params: { hands: 4, flow: 3, thickness: 0.3, trail: 0.3, motes: 28, outline: 0 }, speed: 1.2,
+    },
+    silverWhip: {
+      about: 'A single silver ribbon whips through the air with a white glint along its fold.',
+      colors: ['#9fa9b6', '#505969', '#bfc8d4', '#edf2f8'], speed: 1.75, glow: 0,
+      params: { hands: 1, flow: 1, space: 1.1, thickness: 0.9, trail: 0.49, fade: 0.55, motes: 0, outline: 0 },
+      parts: { hands: { off: true }, light: { off: true } },
     },
   },
   build(fx) {

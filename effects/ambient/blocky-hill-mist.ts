@@ -467,6 +467,22 @@ export default defineEffect({
       glow: 0.95,
       speed: 0.85,
     },
+    seaStoneSteps: {
+      about: 'Grey stone steps rise from a low band of turquoise surf.',
+      colors: ['#827f78', '#3c4046', '#cac7bb', '#e8f0f2'],
+      params: {
+        hillWidth: 4.6, hillHeight: 2.8, blockSteps: 6, emergeHeight: 1.12,
+        mistLevel: 0.28, mistDensity: 1.6, drift: 1.1, puffCount: 0,
+      },
+      parts: {
+        farBlocks: { off: true },
+        backMist: { colors: ['#105b85', '#082e59', '#00749f', '#15c7ce'], stretch: [1.24, 0.36], offset: [0, -0.71] },
+        frontMist: { colors: ['#00588b', '#08476d', '#04b9c2', '#c7ffff'], stretch: [1.16, 0.42], offset: [0, -0.66] },
+        mistWisps: { colors: ['#a4f8ff', '#2a7da3', '#e4ffff', '#ffffff'], stretch: [1, 0.24], offset: [0, -0.71] },
+      },
+      glow: 0.35,
+      speed: 0.82,
+    },
   },
   build(fx) {
     make(fx, false);

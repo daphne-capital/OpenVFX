@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/suburbs.ts": "a9f2586047fc4df27f959ae90f6c9e8187f58ca0086330a37735e4852c370001",
+    "effects/ambient/suburbs.ts": "22794efb7469121fce6af9de81624a21e40b92308fdcffe448bf149555c6b00a",
     "shapes/ambient-sprinkler.ts": "16008e8fb27b9a668092896a8fefc74de4800758f29b6fd0b8fb642e1d6fec7e"
   },
-  "core": "dd695054",
+  "core": "6c72e12c8",
   "warned": [
     "has-event"
   ],
@@ -34,12 +34,14 @@
     ],
     "variants": [
       "rainbow",
+      "mistArc",
       "fence",
       "jet",
       "dribble"
     ],
     "variantReach": {
       "rainbow": 4.025,
+      "mistArc": 4.134,
       "fence": 4.025,
       "jet": 5.211,
       "dribble": 2.43

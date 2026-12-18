@@ -15,7 +15,7 @@ export default defineEffect({
   duration: 0.82,
   extent: 1.85,
   extentMax: 2.4,
-  kind: 'vapour',
+  kind: 'debris',
   objects: ['crayon'],
   params: {
     length: { default: 1.9, min: 1.25, max: 2.45, about: 'Length of the unbroken crayon.' },
@@ -30,6 +30,16 @@ export default defineEffect({
     chalk: {
       about: 'A short chalk stick releases a dense cloud of pale blue powder.',
       colors: ['#9bc7df', '#527596', '#d8edff'], params: { length: 1.4, count: 21, radius: 0.42, chips: 6 },
+    },
+    chalkOnWood: {
+      about: 'A pale chalk puff lifts off wood with a few honey-brown flecks.',
+      colors: ['#e2dfd9', '#bab6af', '#f6f5f1'], speed: 0.86, scale: 1.35,
+      params: { count: 17, radius: 0.4, speed: 3.5, chips: 7 },
+      parts: {
+        crayon: { off: true }, powder: { stretch: [1.22, 0.9] },
+        chips: { colors: ['#ac7043', '#895534', '#ca9053'], stretch: [1.25, 0.62] },
+        grains: { size: 0.72 },
+      },
     },
     stub: {
       about: 'A worn red stub splits into coarse wax crumbs with very little dust.',

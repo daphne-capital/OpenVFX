@@ -1,0 +1,85 @@
+{
+  "v": 1,
+  "id": "impact.sawdust-puff",
+  "search": {
+    "en": {
+      "e": [
+        "small sawdust burst",
+        "sawdust flying off blade",
+        "wood powder puff when cutting",
+        "saw tooth dust spray",
+        "chisel kicking up sawdust",
+        "tiny cloud of wood particles"
+      ],
+      "c": [
+        "sawing particles",
+        "wood chips scattering upward",
+        "fine sawdust spray",
+        "wood shavings popping out",
+        "plank cutting debris",
+        "flecks of timber",
+        "dust from carving wood",
+        "sawdust and splinters",
+        "wood striking particles",
+        "little tan powder cloud",
+        "sawdust dissipating"
+      ],
+      "l": [
+        "carpentry minigame",
+        "lumber mill",
+        "woodworking bench",
+        "crafting feedback",
+        "cutting logs",
+        "wood tool impact"
+      ]
+    },
+    "zh": {
+      "e": [
+        "锯末飞溅",
+        "锯木粉尘团",
+        "凿木扬起木屑"
+      ],
+      "c": [
+        "木粉飘散",
+        "切木板碎屑",
+        "木工刨花"
+      ]
+    },
+    "variants": {
+      "impact": {
+        "e": [
+          "tiny dust puff on impact",
+          "small dust hit",
+          "light impact dust"
+        ],
+        "c": [
+          "dry ground contact",
+          "dusty collision"
+        ]
+      },
+      "sanding": {
+        "e": [
+          "fine pale powder from sandpaper"
+        ],
+        "c": [
+          "slow drifting sawdust haze",
+          "sanding a plank",
+          "soft wood powder veil"
+        ]
+      },
+      "gouge": {
+        "e": [
+          "reddish hardwood chips spraying up"
+        ],
+        "c": [
+          "deep wood gouge",
+          "tight fountain of shavings",
+          "coarse timber flakes"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T21:49:27.978Z",
+    "src": "de987fe90ab7301b04efe3008a8345b84a7969ecea6d5a14c3c51abdc14eaa18"
+  }
+}

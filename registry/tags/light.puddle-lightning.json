@@ -24,6 +24,51 @@
   "note": "puddle, bolt and ripples are all water and lightning",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "puddle mirroring a lightning bolt",
+        "lightning flash in rainwater",
+        "ripples distorting reflected lightning",
+        "zigzag bolt reflection on ground",
+        "storm flash across a puddle",
+        "wet street mirroring lightning",
+        "lightning shimmering in standing water"
+      ],
+      "c": [
+        "rippling thunderbolt reflection",
+        "rain puddle flash",
+        "jagged light on water",
+        "stormy water reflection",
+        "lightning on wet asphalt",
+        "puddle with rain rings",
+        "flash reflected in waves",
+        "electric streak in rainwater",
+        "wet road glimmer",
+        "broken reflection in ripples",
+        "thunder flash on pavement"
+      ],
+      "l": [
+        "rainy alley",
+        "night thunderstorm",
+        "storm ambience",
+        "wet city street",
+        "moody weather",
+        "rain slick ground",
+        "stormy night"
+      ]
+    },
+    "zh": {
+      "e": [
+        "水洼里的闪电倒影",
+        "雨水映出闪电",
+        "波纹扭曲的闪电倒影"
+      ],
+      "c": [
+        "湿路面雷光",
+        "雨夜水洼",
+        "积水反光"
+      ]
+    },
     "variants": {
       "openWater": {
         "e": [
@@ -33,7 +78,30 @@
         "c": [
           "storm over open water"
         ]
+      },
+      "still": {
+        "e": [
+          "thin lightning reflection lingering",
+          "calm water mirroring distant lightning"
+        ],
+        "c": [
+          "still pool afterglow",
+          "slender reflected bolt"
+        ]
+      },
+      "downpour": {
+        "e": [
+          "broad lightning flash in downpour",
+          "windblown rain scattering lightning"
+        ],
+        "c": [
+          "brief storm glare",
+          "driving rain reflection"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T19:35:29.519Z",
+    "src": "90761f78cea46f65d3d7544d8f5d5b559778090cdf27c9aa7d605be59893bf77"
   }
 }

@@ -1,0 +1,81 @@
+{
+  "v": 1,
+  "id": "ambient.silver-breath-specks",
+  "search": {
+    "en": {
+      "e": [
+        "exhaling tiny silver lights",
+        "frosty breath drifting up right",
+        "breath turning into silver sparkles",
+        "cold exhale shedding motes",
+        "puff of sparkling winter breath",
+        "silvery dust blown from mouth"
+      ],
+      "c": [
+        "visible breath in cold air",
+        "single frosty sigh",
+        "sparkling breath puff",
+        "breathing out ice dust",
+        "silver flecks floating upward",
+        "small glitter cloud",
+        "chilly breath plume",
+        "sparkles drifting diagonally",
+        "blowing glistening dust",
+        "winter breath dissipating",
+        "faint silver twinkles"
+      ],
+      "l": [
+        "freezing weather idle",
+        "whispered magic",
+        "snowy mountain air",
+        "cold character idle",
+        "enchanted sigh"
+      ]
+    },
+    "zh": {
+      "e": [
+        "呼出银色光点",
+        "寒气化作银光飘起",
+        "呼气闪光向右上飘"
+      ],
+      "c": [
+        "冬日吐息",
+        "冰晶微粒"
+      ]
+    },
+    "variants": {
+      "fallingTrail": {
+        "e": [
+          "falling silver specks trail",
+          "descending silver dust"
+        ],
+        "c": [
+          "glitter drifting down"
+        ]
+      },
+      "firefly": {
+        "e": [
+          "warm lights drifting from breath",
+          "whisper releasing golden fireflies"
+        ],
+        "c": [
+          "slow floating sparks",
+          "soft glowing whisper"
+        ]
+      },
+      "polarGust": {
+        "e": [
+          "wide blue ice dust exhale",
+          "quick blast of frosty breath"
+        ],
+        "c": [
+          "sudden polar gust",
+          "blue frost spray"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T20:32:38.412Z",
+    "src": "17a72cabfd529109684efb1a1422c422244f77739ad957012374380f96e7caa9"
+  }
+}

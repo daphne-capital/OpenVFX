@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.amber-drop-frost",
   "src": {
-    "effects/ice/amber-drop-frost.ts": "b69bc61e4a8dbdb94e8d818b3cb754ec2a45f1c16300de44a107d4f2e5070aeb"
+    "effects/ice/amber-drop-frost.ts": "9d5aad6771187076e8d0bb1a6d945bc408902205b8267bd4a66c72fb8e915bcd"
   },
   "kind": "creep",
   "kind2": null,
@@ -136,6 +136,17 @@
           "frozen white water droplet",
           "white frost creeping water drop",
           "water bead turning snowy white"
+        ]
+      },
+      "sparkingSap": {
+        "e": [
+          "glowing sap drop sparking",
+          "resin droplet spraying sparks",
+          "amber drop golden sparks"
+        ],
+        "c": [
+          "sparkling honey",
+          "glowing tree sap"
         ]
       }
     },

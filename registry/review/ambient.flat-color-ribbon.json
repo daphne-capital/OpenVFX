@@ -1,0 +1,15 @@
+{
+  "id": "ambient.flat-color-ribbon",
+  "author": "astra-build-2550",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/flat-color-ribbon.ts": "412eb4a5306eda6d3c00b64f15474cb4ea430c154109d0dc3310038617d924f7",
+    "shapes/flat-color-ribbon.ts": "caed64be68a0d23ee59d61232bd40c99cbf5963e97afe67cdeff40a6c20ec859"
+  },
+  "sheet": "deb4b465ad2d60df6f8bd7200ff71690e57d8477adff67688332205bc079fbed",
+  "at": "2026-12-17T23:20:47.839Z",
+  "history": []
+}

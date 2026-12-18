@@ -2,7 +2,7 @@
   "v": 1,
   "id": "energy.orb",
   "src": {
-    "effects/energy/orb.ts": "8cf6303f1681f1dc3ddeb8a43d596358d86a8486139ef8d0f403fc2afb62cde5"
+    "effects/energy/orb.ts": "d48b9e6c5b111bdfe14bbffdc25d84d40a6458c0078a8f8618ac6147cfd4c64e"
   },
   "kind": "glow",
   "kind2": "rings",
@@ -128,6 +128,17 @@
           "small collectible spark orb",
           "compact mana droplet",
           "pocket plasma sphere"
+        ]
+      },
+      "stationRibbon": {
+        "e": [
+          "orbiting station plasma ribbon",
+          "tilted plasma ring",
+          "orbiting energy band"
+        ],
+        "c": [
+          "space station halo",
+          "cyan orbital glint"
         ]
       }
     },

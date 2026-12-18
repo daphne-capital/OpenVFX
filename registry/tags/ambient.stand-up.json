@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.stand-up",
   "src": {
-    "effects/ambient/stand-up.ts": "c7219cb0e12a57e02eba10bc04523fcfa786f65c66b7c84e518b1478a38add7f"
+    "effects/ambient/stand-up.ts": "547e4b2f0538d368e059187797d3dae4f2edbae597947ec6cf2ca1f7226d8557"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -139,6 +139,17 @@
         ],
         "l": [
           "minimal wall highlight"
+        ]
+      },
+      "warmSway": {
+        "e": [
+          "warm light spots on sway",
+          "swaying golden lights",
+          "floating amber light spots"
+        ],
+        "c": [
+          "soft golden motes",
+          "warm drifting bokeh"
         ]
       }
     },

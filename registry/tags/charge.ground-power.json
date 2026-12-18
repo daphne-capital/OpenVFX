@@ -2,7 +2,7 @@
   "v": 1,
   "id": "charge.ground-power",
   "src": {
-    "effects/charge/ground-power.ts": "cc44b9744e7f499f8ec98b4a9489f8ca1e48748d8437580703aae9200f068ffb"
+    "effects/charge/ground-power.ts": "ed038e42b551042c184be0ac627140f99aca19dc4660a378a45d0bc8b16ce648"
   },
   "kind": "debris",
   "kind2": null,
@@ -78,12 +78,17 @@
         "e": [
           "magma crack charge",
           "molten lava rocks",
-          "volcanic heat ripples"
+          "volcanic heat ripples",
+          "rising molten rock glow",
+          "floating lava rocks",
+          "levitating magma chunks"
         ],
         "c": [
           "charred floating chunks",
           "fiery floor fissures",
-          "lava ground powerup"
+          "lava ground powerup",
+          "glowing fissures",
+          "heat shimmer"
         ]
       },
       "seismic": {

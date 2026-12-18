@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.warm-fur-rim",
+  "search": {
+    "variants": {
+      "longShadow": {
+        "e": [
+          "warm rim light long shadow",
+          "low sunset backlight"
+        ],
+        "c": [
+          "cat casting long shadow"
+        ]
+      }
+    }
+  }
+}

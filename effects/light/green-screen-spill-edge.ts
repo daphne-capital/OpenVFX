@@ -295,6 +295,8 @@ export default defineEffect({
   id: 'light.green-screen-spill-edge',
   title: 'Green Screen Spill Edge',
   category: 'light',
+  kind: 'strips',
+  objects: ['cloth', 'batten'],
   use: 'A hanging studio green-screen cyc cloth ripples continuously under a floor fan while overhead rig lamps cast rolling sheen bands and chroma spill light onto the floor until stopped.',
   find: {
     en: ['green screen', 'cyc cloth', 'studio backdrop', 'chroma spill', 'spill edge', 'stage curtain', 'studio lights', 'fan ripple'],
@@ -378,6 +380,16 @@ export default defineEffect({
       speed: 0.76,
       params: { clothWidth: 1.45, windRipple: 0.25, sheenWidth: 0.26, motes: 0, glints: 5 },
       parts: { spill: { off: true } },
+    },
+    greenVioletCurtain: {
+      about: 'Bands of violet light ripple down a floating green curtain.',
+      colors: ['#08ff48', '#5500a1', '#c720ff'],
+      glow: 1.6,
+      params: {
+        clothWidth: 2.9, clothHeight: 2.65, clothSag: 0.16, windRipple: 1.05,
+        rippleCycles: 1, sheenWidth: 0.66, motes: 0, glints: 4,
+      },
+      parts: { batten: { off: true }, spill: { off: true }, sheen: { colors: ['#bc52ff'] } },
     },
     soundstageWide: {
       about: 'A wide teal-and-magenta soundstage backdrop: broad hanging cyc with bright magenta sheen bands and lively rig glints.',

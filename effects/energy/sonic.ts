@@ -207,6 +207,8 @@ export default defineEffect({
   id: 'energy.sonic',
   title: 'Dust halo shout',
   category: 'energy',
+  kind: 'rings',
+  objects: [],
   use: 'A shout, a clap or a sonic burst in a dusty room: a pale ring sweeps through floating motes, which are struck, bounce and settle into slow rings. Play it at the mouth or the source.',
   find: {
     en: ['shout', 'scream', 'sonic', 'sound wave', 'sonic ring', 'dust', 'motes', 'echo', 'clap', 'voice', 'shockwave of sound'],
@@ -245,6 +247,12 @@ export default defineEffect({
     attic: {
       about: 'A warm, thick attic: plenty of heavy golden dust that sags, hangs close and settles into tight, still rings.',
       colors: ['#f0c57a', '#a9712a', '#fff1cf'], params: { dust: 150, weight: 1.3, drift: 0.1, swirl: 0, spacing: 0.5, moteSize: 1.3 },
+    },
+    canopyEcho: {
+      about: 'Two faint green sound rings spread through a few drifting flecks of pollen for a quiet call in the trees.',
+      colors: ['#8ec883', '#63a48b', '#a7d6a3', '#c4ddaf'], intensity: 0.55, glow: 0.18,
+      parts: { shout: { off: true }, glints: { off: true }, wave: { speed: 0.65 }, echo: { speed: 0.65 } },
+      params: { reach: 3.8, loudness: 0.4, sweep: 1, hang: 0.08, dust: 24, rebound: 0, drift: 0.12, weight: 0.1, moteSize: 0.65 },
     },
     spectral: {
       about: 'A cold ghostly cry: sparse pale motes that settle into wide rings and turn slowly.',

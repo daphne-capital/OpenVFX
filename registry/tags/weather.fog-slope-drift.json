@@ -1,0 +1,92 @@
+{
+  "v": 1,
+  "id": "weather.fog-slope-drift",
+  "search": {
+    "en": {
+      "e": [
+        "upslope fog streaming",
+        "windblown mist climbing hillside",
+        "tattered clouds sweeping uphill",
+        "ragged mist on mountain ridge",
+        "fog strips racing uphill",
+        "wind shredded hillside fog",
+        "fog banks climbing incline"
+      ],
+      "c": [
+        "mountain mist in wind",
+        "diagonal fog drift",
+        "wisps skimming a ridge",
+        "low clouds moving uphill",
+        "mist blowing across cliff",
+        "broken banks of vapor",
+        "gusts of mountain fog",
+        "streaky fog loop",
+        "clouds hugging hillside",
+        "wind swept haze"
+      ],
+      "l": [
+        "mountain pass weather",
+        "windswept highlands",
+        "storm approaching ridge",
+        "alpine climb",
+        "eerie hillside",
+        "wind direction cue"
+      ]
+    },
+    "zh": {
+      "e": [
+        "雾气沿坡上升",
+        "风吹山坡碎雾"
+      ],
+      "c": [
+        "山间流雾",
+        "山脊云带"
+      ]
+    },
+    "variants": {
+      "thinMist": {
+        "e": [
+          "thin wisps on gentle slope"
+        ],
+        "c": [
+          "faint uphill haze",
+          "long sparse mist trails",
+          "light hillside breeze"
+        ]
+      },
+      "galeTorn": {
+        "e": [
+          "gale shredding steep slope fog"
+        ],
+        "c": [
+          "thick mist ripped apart",
+          "fast cliffside streamers",
+          "violent mountain gusts"
+        ]
+      },
+      "flashes": {
+        "e": [
+          "quick bright flashes slope",
+          "flashing hillside",
+          "sparkling flashes on hill"
+        ],
+        "c": [
+          "bright flashes"
+        ]
+      },
+      "duskFog": {
+        "e": [
+          "slow violet hillside fog"
+        ],
+        "c": [
+          "dense evening mist",
+          "purple banks at dusk",
+          "lingering mountain haze"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T00:11:34.588Z",
+    "src": "1352c257fa27ef8b83807f93b49b93bab0f42d8b11aac4adeb1aac41ac4ebb20"
+  }
+}

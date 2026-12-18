@@ -253,6 +253,8 @@ export default defineEffect({
   id: 'impact.combo-finisher-burst-cascade',
   title: 'Combo Finisher Burst Cascade',
   category: 'impact',
+  kind: 'rings',
+  objects: ['bellRim'],
   source: 'combo-finisher-burst-cascade/tallybell-first-tap',
   use: 'A resonant tallybell tap triggers a crisp combo finisher cascade of vibrating harmonic rims, escalating impact rings, jumping rim sparks and rising glow motes.',
   find: {
@@ -334,6 +336,29 @@ export default defineEffect({
       about: 'Warm temple brass: a wide golden-amber bell rim, bright ivory sparks and a gentle lift of buoyant motes.',
       colors: ['#ffc845', '#b86814', '#ffe999', '#fffdf0'],
       params: { tapSize: 1.35, rimHarmonics: 8, cascadeWaves: 3, sparkCount: 16, riseMotes: 14 },
+    },
+    brassPulse: {
+      about: 'A bright glint on a brass chime sends two slow pulses of golden light outward.',
+      colors: ['#e5a034', '#ffb52d', '#ffbd32', '#ffdf83'],
+      speed: 0.46,
+      glow: 1.2,
+      params: { tapSize: 1.05, rimHarmonics: 8, cascadeWaves: 2, cascadeReach: 2.25, riseMotes: 0 },
+      parts: {
+        rimSparks: { off: true },
+        strikeGlint: { size: 0.52 },
+        cascadeRings: { delay: 0.1, speed: 0.85 },
+      },
+    },
+    rimLightNodes: {
+      about: 'Eight points of light tremble along a blue bell rim as the chime fades.',
+      colors: ['#467fe0', '#173673', '#64faff', '#fffce7'],
+      params: { tapSize: 1.7, rimHarmonics: 8, riseMotes: 0 },
+      parts: {
+        bellRim: { speed: 0.62, size: 1.32 },
+        strikeGlint: { off: true },
+        cascadeRings: { off: true },
+        rimSparks: { off: true },
+      },
     },
     grandFinisher: {
       about: 'Full combo climax: four wide crimson-gold impact rings, an eight-ray star flash and a dense cascade of sparks.',

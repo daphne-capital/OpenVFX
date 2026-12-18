@@ -2,7 +2,7 @@
   "v": 1,
   "id": "debuff.stitch-popping-quilt-hex",
   "src": {
-    "effects/debuff/stitch-popping-quilt-hex.ts": "bf407cd6e087c52c2d3aab89d8c69b7b966dafb521d63c647f6c5435a984a53d"
+    "effects/debuff/stitch-popping-quilt-hex.ts": "f8facc047f492975e90d607b80e02d31c0114560795730af540abe34aea44bf6"
   },
   "kind": "cord",
   "kind2": "spray",
@@ -156,6 +156,17 @@
           "magic glowing thread on cloth",
           "radiant cloth patch stitches",
           "bright stitched seam glow"
+        ]
+      },
+      "twitchingBatting": {
+        "e": [
+          "twitching quilt batting puffs",
+          "quivering cotton tufts",
+          "quilt stuffing escaping"
+        ],
+        "c": [
+          "fluff from split seam",
+          "wobbling blanket fluff"
         ]
       }
     },

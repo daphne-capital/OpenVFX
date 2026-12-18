@@ -26,6 +26,48 @@
   "note": "shadow, wire and sparks remain without the case",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "wire yanks box lid up",
+        "cable opens supply chest",
+        "case lid pulled by cord",
+        "electric chest pops open",
+        "wire triggered lid release",
+        "sparking cable lifts hatch"
+      ],
+      "c": [
+        "hinged crate opening",
+        "loot box lid flips up",
+        "taut wire release",
+        "supply case unlock",
+        "sparks at box latch",
+        "mechanical chest opening",
+        "lid swinging upright",
+        "neon case opening",
+        "pull cord mechanism",
+        "box casting moving shadow",
+        "spring open container"
+      ],
+      "l": [
+        "reward reveal",
+        "supply drop pickup",
+        "trap activation",
+        "equipment cache",
+        "puzzle unlock",
+        "treasure discovery"
+      ]
+    },
+    "zh": {
+      "e": [
+        "电线拉开箱盖",
+        "拉线开箱冒火花"
+      ],
+      "c": [
+        "补给箱开启",
+        "箱盖弹起",
+        "机关触发"
+      ]
+    },
     "variants": {
       "shadowSweep": {
         "e": [
@@ -35,7 +77,30 @@
         "c": [
           "supply case opens in sunlight"
         ]
+      },
+      "tripwire": {
+        "e": [
+          "red tripwire pops trap open"
+        ],
+        "c": [
+          "quick trap lid release",
+          "thin red trigger wire",
+          "shallow sprung box"
+        ]
+      },
+      "winch": {
+        "e": [
+          "winch lifts hatch halfway"
+        ],
+        "c": [
+          "thick hoist cable",
+          "heavy lid partly open",
+          "industrial hatch pull"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T22:59:32.519Z",
+    "src": "cdb06d78c783b946752cc25b269e3e0ab17ef4a7be503c6749e3b25d4ffe50f9"
   }
 }

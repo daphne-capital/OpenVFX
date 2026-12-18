@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.silt-cloud",
+  "search": {
+    "variants": {
+      "smallSilt": {
+        "e": [
+          "small underwater silt cloud",
+          "tiny seabed sediment puff"
+        ],
+        "c": [
+          "diver fin brushing sand"
+        ]
+      }
+    }
+  }
+}

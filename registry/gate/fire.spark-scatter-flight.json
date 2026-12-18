@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/fire/spark-scatter-flight.ts": "1eaf8947c7df9967acee028b63607e9bacf36a64d29e0abb28522f3c0cf777bf",
+    "effects/fire/spark-scatter-flight.ts": "f86a35bf627c4de47df4016bdd7b4ece314cda9e3342f6286981f63df433982c",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 54,
@@ -39,14 +39,18 @@
       "electricZip",
       "crimsonComet",
       "compactBurst",
-      "starlightDrift"
+      "starlightDrift",
+      "unwindingGust",
+      "planktonScatter"
     ],
     "variantReach": {
       "goldenShower": 2.314,
       "electricZip": 2.374,
       "crimsonComet": 2.66,
       "compactBurst": 2.128,
-      "starlightDrift": 2.313
+      "starlightDrift": 2.313,
+      "unwindingGust": 1.891,
+      "planktonScatter": 1.54
     },
     "closest": {
       "id": "tech.street-sports",

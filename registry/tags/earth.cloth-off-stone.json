@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.cloth-off-stone",
   "src": {
-    "effects/earth/cloth-off-stone.ts": "da5c040227cad0415b38a7890e6fc82a5b2bc59bfcf2b90a1f35ba6298c5b7c5"
+    "effects/earth/cloth-off-stone.ts": "391643968751660c7e28c5af6f3e22900e5a195e7b8028bb97e647921842a577"
   },
   "kind": "peel",
   "kind2": "grains",
@@ -85,12 +85,15 @@
         "e": [
           "falling pale dust from stone",
           "pale dust sifting off stone",
-          "pale dust from weathered stone"
+          "pale dust from weathered stone",
+          "flour crumbs sliding off stone",
+          "flour falling off rock"
         ],
         "c": [
           "stone dust falling",
           "chalky dust off rock",
-          "dust drifting from statue"
+          "dust drifting from statue",
+          "powdery crumbs on stone"
         ]
       },
       "royalShroud": {
@@ -188,6 +191,37 @@
           "claw tip chalk powder falling",
           "pale powdery dust sifting down",
           "white chalk flecks from claws"
+        ]
+      },
+      "wornLinenEdge": {
+        "e": [
+          "worn pale fabric edge",
+          "frayed linen hem"
+        ],
+        "c": [
+          "cloth shedding lint",
+          "loose threads on fabric"
+        ]
+      },
+      "fadingStoneLines": {
+        "e": [
+          "fading pale lines stone",
+          "pale streaks on slate"
+        ],
+        "c": [
+          "lines fading on rock",
+          "chalk trails on stone"
+        ]
+      },
+      "fineDustDrift": {
+        "e": [
+          "fine pale dust drifting off",
+          "pale powder drifting down",
+          "fine dust settling"
+        ],
+        "c": [
+          "chalk dust falling away",
+          "soft dust shedding"
         ]
       }
     },

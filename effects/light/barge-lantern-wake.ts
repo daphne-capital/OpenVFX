@@ -423,6 +423,18 @@ export default defineEffect({
         wakeRipples: { offset: [0, 0.78] },
       },
     },
+    bendingReflection: {
+      about: 'A swaying lantern casts a broken golden reflection that bends across blue water ripples.',
+      colors: ['#ffac43', '#503029', '#fff3ae'],
+      speed: 0.78,
+      params: { hornGlow: 1.35, swayArc: 0.4, paneSlide: 1.45, wakeSpread: 1.12, emberRate: 0 },
+      parts: {
+        lanternAura: { off: true },
+        lantern: { offset: [0, 0.4], size: 0.78 },
+        wakeGlow: { stretch: [1.14, 2.05], offset: [0, 1.1], colors: ['#ffb536', '#154966', '#fff4af'] },
+        wakeRipples: { stretch: [1.5, 1], offset: [0, 0.12], colors: ['#3aa3bc', '#225582', '#98dded'] },
+      },
+    },
     underwaterPearl: {
       about: 'A luminous mother-of-pearl lantern swaying gently underwater with an opalescent halo and rising bubble motes, with surface wakes switched off.',
       colors: ['#d8f6ff', '#1e7694', '#ffccf5'],
@@ -447,6 +459,32 @@ export default defineEffect({
         lanternAura: { offset: [0, -0.63], stretch: [1.3, 0.34] },
         wakeGlow: { offset: [0, 0.78] },
         wakeRipples: { offset: [0, 0.78] },
+      },
+    },
+    swingTrails: {
+      about: 'A swinging amber lantern trails two curved ribbons of gold light from its glowing panes.',
+      colors: ['#ffb446', '#643225', '#fff6bd'],
+      speed: 0.85,
+      glow: 1.2,
+      params: { hornGlow: 1.35, swayRate: 1, swayArc: 0.52, wakeSpread: 1.58, haloReach: 0.55, emberRate: 0 },
+      parts: {
+        wakeGlow: { off: true },
+        lantern: { offset: [0, -0.28] },
+        lanternAura: { offset: [0, -0.1], stretch: [1.8, 0.46], colors: ['#ffb339', '#ff7844', '#ffe8a3'] },
+        wakeRipples: { offset: [0, 1.62], stretch: [1.1, 1.68], colors: ['#ffc450', '#ff712e', '#fff8c4'] },
+      },
+    },
+    whiteWake: {
+      about: 'Two white crests spread into a V behind a boat as ripples roll across the water.',
+      colors: ['#f2fcff', '#6ba6bf', '#ffffff'],
+      glow: 0.12,
+      params: { hornGlow: 0.85, swayRate: 2, swayArc: 0.08, wakeSpread: 1.22, paneSlide: 0.38, emberRate: 0 },
+      parts: {
+        lantern: { off: true },
+        lanternAura: { offset: [0, -0.15], stretch: [1.32, 0.35], colors: ['#4d9cb8', '#196383', '#bbecfa'] },
+        embers: { off: true },
+        wakeGlow: { offset: [0, 0.99], stretch: [0.68, 0.64], colors: ['#82b5ca', '#245a75', '#f2fcff'] },
+        wakeRipples: { offset: [0, 3.15], stretch: [1.05, 3], size: 2.2, colors: ['#ffffff', '#b9e4f3', '#edfaff'] },
       },
     },
     hangingLamp: {

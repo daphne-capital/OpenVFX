@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/performance.ts": "bd76605c8f8deb0c8a974d6c3386ab922bb267d1cc478865da96eebc60acc8b0",
+    "effects/ambient/performance.ts": "7d9f9be523525e931fdfe45ca7b8e10362f612cb13a6f7d5f5b599bb8b157593",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "core": "6c72e12c8",
@@ -40,7 +40,9 @@
       "windblownScraps",
       "glowingStrips",
       "crumblingStrips",
-      "mothPaper"
+      "mothPaper",
+      "paperScrap",
+      "ticketStub"
     ],
     "variantReach": {
       "gala": 2.638,
@@ -50,7 +52,9 @@
       "windblownScraps": 7.143,
       "glowingStrips": 2.551,
       "crumblingStrips": 4.964,
-      "mothPaper": 2.559
+      "mothPaper": 2.559,
+      "paperScrap": 2.52,
+      "ticketStub": 3.116
     },
     "closest": {
       "id": "ambient.crumb-suction",

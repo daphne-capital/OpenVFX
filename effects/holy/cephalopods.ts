@@ -73,6 +73,25 @@ export default defineEffect({
         band: { colors: ['#efffff', '#efffff'] }, spots: { opacity: 0.55 },
       },
     },
+    crimsonBelly: {
+      about: 'A pale fish belly flushes crimson in a wave from head to tail.',
+      colors: ['#be0035', '#689ab0', '#d8ede9', '#fff4dc'],
+      params: { length: 1.72, girth: 0.82, band: 0.5, ripple: 0.8, spots: 9, petals: 8, depth: 1.05, glint: 0.25, flecks: 0, eyeSize: 0.6 },
+      parts: {
+        eye: { offset: [0.8, 0.12], size: 0.85 }, wave: { off: true },
+        band: { colors: ['#cd0032', '#cd0032'], size: 0.66, offset: [-0.09, -0.26] },
+        spots: { colors: ['#bc0030', '#ffe8cc', '#fff1dd', '#ffe2cf'], size: 0.66, offset: [-0.09, -0.26] },
+      },
+    },
+    warmBodyWave: {
+      about: 'A broad orange wave rolls from head to tail, leaving a trail of gold glints on the skin.',
+      colors: ['#ffaf27', '#86334a', '#ff9878', '#ffed88'],
+      params: { length: 1.86, girth: 0.72, band: 0.42, ripple: 0.83, spots: 10, petals: 8, depth: 0.85, glint: 1.1, flecks: 0, eyeSize: 0.65 },
+      parts: {
+        eye: { offset: [0.83, 0.04], size: 0.75 }, wave: { off: true },
+        band: { colors: ['#ff6816', '#ff6816'] }, spots: { opacity: 0.66 },
+      },
+    },
     pigmentDabs: {
       about: 'Dark ink blooms in separate dabs across a patch of warm skin.',
       colors: ['#1b0e14', '#bd714e', '#ffc092', '#2c1017'],

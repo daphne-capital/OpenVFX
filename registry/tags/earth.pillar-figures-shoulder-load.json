@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.pillar-figures-shoulder-load",
   "src": {
-    "effects/earth/pillar-figures-shoulder-load.ts": "bcc367f33f620490f3b87ea3f2cae70003197fabe475dd132671e15eab022f0f"
+    "effects/earth/pillar-figures-shoulder-load.ts": "80ae2991fcc473d1c8f61ca2521f0ad6ebdf5f1957b6c52af00812a70a52c08a"
   },
   "kind": "glints",
   "kind2": "grains",
@@ -133,6 +133,28 @@
           "subtle silent stone guard",
           "minimal shiver temple column",
           "subdued stone figure"
+        ]
+      },
+      "sunlitCarving": {
+        "e": [
+          "sunlight glinting on carved stone",
+          "sunlit stone carving",
+          "sunlight on carved eyes"
+        ],
+        "c": [
+          "limestone statue catching sunlight",
+          "glint across a stone face"
+        ]
+      },
+      "underStone": {
+        "e": [
+          "faint glints pulsing under stone",
+          "dim blue statue eyes",
+          "glimmer beneath stone brow"
+        ],
+        "c": [
+          "sleeping stone guardian",
+          "flickering light under rock"
         ]
       }
     },

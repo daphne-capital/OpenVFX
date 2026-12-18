@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.anti-collision-strobe-pulse",
   "src": {
-    "effects/light/anti-collision-strobe-pulse.ts": "990c8ab8bd54de8ade483b7bfa11ff1a7bb5ca211c7f6b80e0fee5988424274e"
+    "effects/light/anti-collision-strobe-pulse.ts": "9af1852b5ec87d40fbafaac9d1c9dfdad94d1090f3f4e71eb67a62b53e17111e"
   },
   "kind": "glow",
   "kind2": "fog",
@@ -133,6 +133,28 @@
         ],
         "c": [
           "green light beneath thundercloud"
+        ]
+      },
+      "warmFog": {
+        "e": [
+          "warm inner glow in fog",
+          "fog lit from within",
+          "soft amber fog bank"
+        ],
+        "c": [
+          "warm glowing mist",
+          "hazy golden light"
+        ]
+      },
+      "asphaltStrobe": {
+        "e": [
+          "amber strobe pulsing on asphalt",
+          "amber road beacon",
+          "warning flash on pavement"
+        ],
+        "c": [
+          "roadside hazard light",
+          "orange beacon reflection"
         ]
       }
     },

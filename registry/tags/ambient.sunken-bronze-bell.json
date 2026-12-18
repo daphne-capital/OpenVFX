@@ -1,0 +1,79 @@
+{
+  "v": 1,
+  "id": "ambient.sunken-bronze-bell",
+  "search": {
+    "en": {
+      "e": [
+        "bell ringing underwater",
+        "sunken bell releasing bubbles",
+        "water rings around bell",
+        "submerged bell sending ripples",
+        "bronze bell underwater echo",
+        "undersea bell chime"
+      ],
+      "c": [
+        "swinging golden bell",
+        "bell sound waves",
+        "bubbling temple chime",
+        "concentric bell rings",
+        "tolling brass bell",
+        "underwater resonance",
+        "bell with swinging clapper",
+        "air escaping from bell",
+        "rippling water chime",
+        "underwater sound pulse",
+        "drowned church bell"
+      ],
+      "l": [
+        "flooded shrine",
+        "shipwreck signal",
+        "sunken ruins puzzle",
+        "ocean temple",
+        "magical chime",
+        "undersea echo"
+      ]
+    },
+    "zh": {
+      "e": [
+        "水下铜钟敲响",
+        "沉钟泛起涟漪"
+      ],
+      "c": [
+        "钟声波纹",
+        "海底钟声"
+      ]
+    },
+    "variants": {
+      "gritShower": {
+        "e": [
+          "swinging bronze bell shedding grit",
+          "bell shaking loose sand"
+        ],
+        "c": [
+          "dusty tower bell"
+        ]
+      },
+      "deepEcho": {
+        "e": [
+          "verdigris bell with turquoise waves"
+        ],
+        "c": [
+          "slow cavern toll",
+          "wide underwater echo rings"
+        ]
+      },
+      "silverChime": {
+        "e": [
+          "silver chime with bubbling ripples"
+        ],
+        "c": [
+          "little silver bell",
+          "quick narrow water rings"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T21:49:27.992Z",
+    "src": "4d09fa3e2351a79ee954da11ff5d78475a08268e471d683091c9e5a10386afbd"
+  }
+}

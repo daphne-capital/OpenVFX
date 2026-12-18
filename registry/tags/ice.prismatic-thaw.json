@@ -23,6 +23,49 @@
   "note": "no objects; frost, streaks and crystals",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "rainbow bands on thawing ice",
+        "melting patch of iridescent frost",
+        "snowflakes dissolving under rainbow light",
+        "ice puddle with spectrum stripes",
+        "shrinking rainbow frost patch",
+        "sunlight refracting through melting ice"
+      ],
+      "c": [
+        "prism reflections on snow",
+        "wet ice shimmer",
+        "frozen ground melting away",
+        "multicolored ice slick",
+        "snowflake patterned ice patch",
+        "sunlit frost receding",
+        "diagonal rainbow glints",
+        "dissolving ice sheet",
+        "patch of snow disappearing",
+        "melting crystal decal",
+        "rainbow sheen on ice"
+      ],
+      "l": [
+        "spring thaw",
+        "winter sunlight",
+        "ice spell expiring",
+        "slippery terrain",
+        "enchanted snowfield",
+        "spectrum magic"
+      ]
+    },
+    "zh": {
+      "e": [
+        "彩虹光带下的融冰",
+        "七彩霜斑消融",
+        "冰面融化折射彩光"
+      ],
+      "c": [
+        "雪花冰面",
+        "冰层消退",
+        "冰面彩虹反光"
+      ]
+    },
     "variants": {
       "footprint": {
         "e": [
@@ -32,7 +75,30 @@
         "c": [
           "frozen footprint fading"
         ]
+      },
+      "sunbeam": {
+        "e": [
+          "wide sunbeams sweeping frozen puddle"
+        ],
+        "c": [
+          "morning light on ice",
+          "broad bands of sunlight",
+          "sunlit shallow puddle"
+        ]
+      },
+      "blueHour": {
+        "e": [
+          "fine blue streaks across ice"
+        ],
+        "c": [
+          "twilight frost shimmer",
+          "lingering blue ice glints",
+          "cold dusk reflections"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T17:43:36.825Z",
+    "src": "fa09ede441a98f416acf357886f3e4f127d071aa8db18cae6f0bd9356c6692d8"
   }
 }

@@ -1,0 +1,15 @@
+{
+  "id": "light.fading-gold",
+  "author": "astra-build-2232",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/fading-gold.ts": "0de6e5d4162297762f78abd4e160a88bd6262565894af02b548e22a081886493",
+    "shapes/fading-gold.ts": "ca66086a1044b66cf9f7963f75dcfcb4e93948752967d87ca09cf007c132ad50"
+  },
+  "sheet": "4c289b6bb007bc1e255614bd296d5f7c3e4604e5df603bf9cf7543b0f8892e5c",
+  "at": "2026-12-17T21:24:12.505Z",
+  "history": []
+}

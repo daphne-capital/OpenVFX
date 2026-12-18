@@ -1,0 +1,15 @@
+{
+  "id": "ambient.raindrop-strings",
+  "author": "astra-build-1877",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/raindrop-strings.ts": "08e51c56a0764b3bdd59b5725b87ba36f42b6431d0279ebf891e690837d8e42d",
+    "shapes/rain-pendant.ts": "90d7326b09a8be1072f7a0d6b0edc021e3035ed1f75e1f72f09a5939ecb295b8"
+  },
+  "sheet": "86c73b5933ca8e42acb6f5c640473b5d8d16e2b1420e868233fac1d541ba3fda",
+  "at": "2026-12-17T19:19:46.250Z",
+  "history": []
+}

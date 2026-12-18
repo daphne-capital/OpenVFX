@@ -324,6 +324,8 @@ export default defineEffect({
   id: 'fire.scrap-armour-welding-sparks',
   title: 'Scrap Armour Welding Sparks',
   category: 'fire',
+  kind: 'spray',
+  objects: ['weldSeam'],
   use: 'A welder strikes arc tacks along a salvaged hubcap armour patch, blooming sharp arc light at the rim and showering molten sparks across the bench; place at the weld seam.',
   find: {
     en: [
@@ -417,11 +419,28 @@ export default defineEffect({
       params: { tackCount: 4, bloomSize: 0.72, glowFade: 0.92, sparkCount: 56, smokeCount: 22 },
       parts: { shockRing: { off: true } },
     },
+    shinyScraps: {
+      about: 'Bright silver-steel flecks tumbling out in a wide shower of shiny metal scraps with little smoke.',
+      colors: ['#dfe8f0', '#7f93a6', '#ffffff', '#fff2c2'],
+      params: { tackCount: 2, bloomSize: 0.7, glowFade: 0.75, sparkCount: 72, sparkSpeed: 3.6, smokeCount: 2 },
+    },
     coldSolder: {
       about: 'A quiet, smokeless precision spot-weld: compact teal-violet arc pop with minimal sparks, no arc tendrils and fast cooling.',
       colors: ['#3ef0c8', '#5b42e8', '#e6ff6b', '#ffffff'],
       params: { tackCount: 2, bloomSize: 0.75, glowFade: 0.45, sparkCount: 14, sparkSpeed: 3.6, smokeCount: 0 },
       parts: { arcFlashes: { off: true } },
+    },
+    greenBranchSeam: {
+      about: 'A green flash runs along a curved branch seam and sends short forks of light out from the join.',
+      colors: ['#34ed54', '#07883b', '#97ff48', '#caffaa'],
+      speed: 1.5,
+      params: { tackCount: 4, bloomSize: 0.95, glowFade: 0.54, rimRadius: 1.3, smokeCount: 0, arcSpikes: 3 },
+      parts: {
+        shockRing: { off: true },
+        sparks: { off: true },
+        arcBloom: { size: 0.5, delay: 0.08 },
+        arcFlashes: { size: 1.4, delay: 0.08 },
+      },
     },
     plasmaCut: {
       about: 'A scorching magenta-gold plasma tack: wide curved seam glow, heavy falling slag and loud electric pop.',

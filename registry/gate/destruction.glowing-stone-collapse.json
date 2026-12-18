@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/destruction/glowing-stone-collapse.ts": "12a88b74f5b44a16ad5ddbd4536ed7d5264a548db55139dc95b3faefb046b8ba",
+    "effects/destruction/glowing-stone-collapse.ts": "f64b5b36e0137ddd450e9c736ae231fdab8dd95c78446236a0b3608e81a71570",
     "shapes/glowing-stone-collapse.ts": "1e66af7821a974b253d65bed644c52d8f11bfa3bdde2aefa246f222d412be9ab"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 63,
@@ -35,12 +35,18 @@
       "gauge",
       "magma",
       "frost",
+      "heavySnow",
+      "rainbowBloom",
+      "stoneBridge",
       "metalSwarm"
     ],
     "variantReach": {
       "gauge": 1.92,
       "magma": 1.6,
       "frost": 1.26,
+      "heavySnow": 2.164,
+      "rainbowBloom": 1.45,
+      "stoneBridge": 1.944,
       "metalSwarm": 2.287
     },
     "closest": {

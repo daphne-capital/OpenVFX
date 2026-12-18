@@ -214,6 +214,8 @@ export default defineEffect({
   id: 'ice.ice-rink-mirror-sheen',
   title: 'Ice Rink Mirror Sheen',
   category: 'ice',
+  kind: 'creep',
+  objects: ['rinkBase'],
   source: 'ice-rink-mirror-sheen/mirror-rink-warm-film-spread',
   use: 'A thin sheet of warm water spreads outward across bare frosted ice into an unbroken glossy mirror that reflects the overhead lamps and sharpens at its wet rim; play on an ice floor, frost field or arena centre.',
   find: {
@@ -287,6 +289,25 @@ export default defineEffect({
     },
   },
   variants: {
+    yellowGlaze: {
+      about: 'A glossy yellow glaze spreads into an oval as a pale highlight slides across its surface.',
+      colors: ['#ffe000', '#c27600', '#fff49b'],
+      intensity: 1.35,
+      glow: 0.3,
+      params: {
+        filmSpread: 0.45, rinkRadius: 2.35, waterWarmth: 0.32, edgeSharpness: 1.35,
+        lampBars: 2, spreadSpeed: 0.85, sheenStrength: 1.4, steamCount: 0,
+      },
+      parts: { rinkBase: { off: true }, light: { off: true } },
+    },
+    fadingWetSheen: {
+      about: 'A silver glint sweeps across a wet patch and fades with the curved highlights at its edges.',
+      colors: ['#498399', '#314955', '#a2d7e3'],
+      speed: 0.85,
+      glow: 0.85,
+      params: { edgeSharpness: 1.4, spreadSpeed: 0.85, sheenStrength: 0.95, steamCount: 0 },
+      parts: { rinkBase: { off: true }, waterFilm: { off: true }, light: { off: true } },
+    },
     arenaFlood: {
       about: 'A freshly flooded indoor hockey rink: glacier-cyan glaze reflecting four warm gold lamp bars with rising resurfacing steam.',
       colors: ['#32d0ff', '#1b355e', '#ffe082'],

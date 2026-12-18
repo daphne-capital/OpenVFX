@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/cosmic/comets.ts": "f903591afd6ef15318955acb760967906f05f7c49d9627b3d600d21c10664254",
+    "effects/cosmic/comets.ts": "271f7791378f4c61787ad1f7b81ddc085d69872d9d52fa44ca0e1f9780e0dbee",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "dd695054",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 46,
@@ -41,14 +41,18 @@
       "ember",
       "drift",
       "swarm",
-      "bare"
+      "bare",
+      "starThread",
+      "iceFlyby"
     ],
     "variantReach": {
       "ice": 2.427,
       "ember": 3.416,
       "drift": 2.4,
       "swarm": 4.798,
-      "bare": 2.62
+      "bare": 2.62,
+      "starThread": 1.92,
+      "iceFlyby": 3.366
     },
     "closest": {
       "id": "trail.snowboard-rail-slide-sparks",

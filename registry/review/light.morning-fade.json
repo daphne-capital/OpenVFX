@@ -1,0 +1,15 @@
+{
+  "id": "light.morning-fade",
+  "author": "astra-build-2246",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/morning-fade.ts": "5410b8677032eff007a896c7ee7cdd9478bda6538597c45e2f5ebe76eac3a223",
+    "shapes/morning-fade.ts": "ae0596b76dc7b15a657fc142ac16cc513f5a94ffb4c2ecd816f0f761e607c099"
+  },
+  "sheet": "eb1e879dbf63457a37960f972266d97c1a6ac266ae9f5e1ddd0f8a5b882e9573",
+  "at": "2026-12-17T21:24:56.603Z",
+  "history": []
+}

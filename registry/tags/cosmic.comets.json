@@ -2,7 +2,7 @@
   "v": 1,
   "id": "cosmic.comets",
   "src": {
-    "effects/cosmic/comets.ts": "f903591afd6ef15318955acb760967906f05f7c49d9627b3d600d21c10664254"
+    "effects/cosmic/comets.ts": "271f7791378f4c61787ad1f7b81ddc085d69872d9d52fa44ca0e1f9780e0dbee"
   },
   "kind": "trail",
   "kind2": "motes",
@@ -131,6 +131,27 @@
           "dustless comet head",
           "minimal straight space tail",
           "simple glowing nucleus"
+        ]
+      },
+      "iceFlyby": {
+        "e": [
+          "icy grains sweeping past probe",
+          "ice particles passing spacecraft",
+          "space probe dust flyby"
+        ],
+        "c": [
+          "icy debris stream",
+          "glittering ice dust"
+        ]
+      },
+      "starThread": {
+        "e": [
+          "glowing trail connecting stars",
+          "twinkling stars on blue thread"
+        ],
+        "c": [
+          "stars linked by light",
+          "glowing constellation line"
         ]
       }
     },

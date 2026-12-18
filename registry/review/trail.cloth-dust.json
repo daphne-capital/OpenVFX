@@ -1,0 +1,15 @@
+{
+  "id": "trail.cloth-dust",
+  "author": "astra-build-1406",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/trail/cloth-dust.ts": "ca70a9604337c4b4b84ed58f729852af076ede1f94e94a965c1e02e97612a95d",
+    "shapes/wind-cloth.ts": "b6738de629b754b3e2e5a3970dc4bdde8d68da77143b4a2eade9680d83c2e61e"
+  },
+  "sheet": "c28965b174abd4436c362bc984f6ad30128f471c755afb4af95a795036f436b3",
+  "at": "2026-12-17T15:46:45.209Z",
+  "history": []
+}

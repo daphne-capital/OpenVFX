@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "shield.scrape-fan",
+  "search": {
+    "en": {
+      "e": [
+        "shield rim deflection waves",
+        "blade grazing shield edge",
+        "sparks skidding off shield",
+        "shield parry ripple arcs",
+        "shield edge scrape sparks",
+        "arcs spreading from shield",
+        "shield deflecting sideways hit"
+      ],
+      "c": [
+        "shield impact crescents",
+        "ricochet off guard",
+        "deflect slash",
+        "shield block sparks",
+        "parry shockwaves",
+        "grazing blow",
+        "shield clang",
+        "defensive wave burst",
+        "glowing shield outline",
+        "curved impact lines"
+      ],
+      "l": [
+        "perfect guard feedback",
+        "melee defense",
+        "attack blocked",
+        "counter timing",
+        "knight combat",
+        "damage mitigation icon"
+      ]
+    },
+    "zh": {
+      "e": [
+        "擦过盾缘的火花",
+        "盾牌格挡扇形波纹",
+        "盾牌反弹弧光"
+      ],
+      "c": [
+        "招架冲击波",
+        "斜向格挡",
+        "盾击火花"
+      ]
+    },
+    "variants": {
+      "waterFan": {
+        "e": [
+          "water ripples swinging in fan",
+          "swaying fan shaped wake",
+          "swinging water ripple fan"
+        ],
+        "c": [
+          "paddle sweep ripples"
+        ]
+      },
+      "glancing": {
+        "e": [
+          "quick upward shield scrape",
+          "narrow spray over shield"
+        ],
+        "c": [
+          "shallow deflection",
+          "upward parry sparks"
+        ]
+      },
+      "tower": {
+        "e": [
+          "gold shield heavy ripples",
+          "slow broad guard waves"
+        ],
+        "c": [
+          "thick golden arcs",
+          "tower shield impact"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T22:26:47.489Z",
+    "src": "7822f7bb0e8f4aa06bbc3bddeabade418d34e63ec0b3dab9279f2cfc2af310f1"
+  }
+}

@@ -295,6 +295,8 @@ export default defineEffect({
   id: 'smoke.iron-sponge-steam-hiss',
   title: 'Iron Sponge Steam Hiss',
   category: 'smoke',
+  kind: 'vapour',
+  objects: ['sponge'],
   source: 'iron-sponge-steam-hiss/iron-sponge-first-touch',
   use: 'A hot iron tip presses into a damp brass sponge, erupting a sudden billowing steam bank that spreads sideways over the bench with curling wisps and sizzling drops. Place at the contact point.',
   find: {
@@ -339,6 +341,19 @@ export default defineEffect({
       speed: 0.78,
       params: { spongeDamp: 0.55, riseHeight: 2.2, wispCurl: 1.25, steamPuffCount: 10, sizzleDrops: 0 },
       parts: { kissRing: { off: true } },
+    },
+    waterSparkHiss: {
+      about: 'Orange sparks scatter above a blue water ripple as a low puff of steam spreads across the surface.',
+      colors: ['#19baff', '#356688', '#77dcff', '#d4fbff'],
+      glow: 0.7,
+      params: { spongeSize: 0.84, spongeDamp: 1.5, plumeSpread: 1.4, riseHeight: 0.9, steamPuffCount: 16, sizzleDrops: 24, hissTime: 0.68 },
+      parts: {
+        sponge: { off: true },
+        fluxWisps: { off: true },
+        steamDome: { colors: ['#92b5c7', '#52748c'], size: 0.56 },
+        steamPuffs: { colors: ['#c6deec', '#829fb5'], size: 0.92 },
+        sizzleDrops: { colors: ['#ffad32', '#ff3808'], size: 1.35 },
+      },
     },
     quickWipe: {
       about: 'A brisk hot-iron tip wipe: compact, snappy ember-orange kiss with tight bench mist and fast dissipation.',

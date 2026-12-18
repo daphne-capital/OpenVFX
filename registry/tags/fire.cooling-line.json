@@ -23,6 +23,50 @@
   "note": "no objects; entire cooling seam is the effect",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "hot weld turning to slag",
+        "seared line fading to ash",
+        "incandescent cut going dark",
+        "heated edge losing its glow",
+        "fresh weld hardening",
+        "smoking cut with glowing tip"
+      ],
+      "c": [
+        "weld trail with sparks",
+        "cooling metal streak",
+        "smoldering slash mark",
+        "scorch line forming",
+        "molten metal solidifying",
+        "burn line afterglow",
+        "spark at end of cut",
+        "smoky seam",
+        "curved hot metal strip",
+        "heat fading along edge",
+        "charred groove",
+        "torch cut residue"
+      ],
+      "l": [
+        "metal fabrication",
+        "industrial repair",
+        "sword scorch",
+        "forge work",
+        "sci fi breach",
+        "heat damage"
+      ]
+    },
+    "zh": {
+      "e": [
+        "炽热焊缝冷却",
+        "烧痕变灰",
+        "熔融切口凝固"
+      ],
+      "c": [
+        "焊接火星",
+        "发光切痕",
+        "金属余热"
+      ]
+    },
     "variants": {
       "moltenTip": {
         "e": [
@@ -33,6 +77,46 @@
         "c": [
           "glowing heated rod tip",
           "molten metal tip cooling"
+        ]
+      },
+      "laserCut": {
+        "e": [
+          "thin laser score darkening fast"
+        ],
+        "c": [
+          "hairline red burn",
+          "precision laser groove",
+          "brief cutting flash"
+        ]
+      },
+      "weldBead": {
+        "e": [
+          "thick smoky arched weld bead"
+        ],
+        "c": [
+          "sparking slag crust",
+          "heavy orange welding arc",
+          "rough weld deposit"
+        ]
+      },
+      "plasmaScar": {
+        "e": [
+          "downward curved cyan plasma cut"
+        ],
+        "c": [
+          "violet plasma burn",
+          "smoking energy blade scar",
+          "blue flickering slash"
+        ]
+      },
+      "emberCrack": {
+        "e": [
+          "slowly dimming crimson heat fissure"
+        ],
+        "c": [
+          "smoldering red vein",
+          "faintly smoking crack",
+          "persistent ember glow"
         ]
       },
       "goldMetal": {
@@ -46,6 +130,9 @@
           "gold trim glowing"
         ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T17:15:01.199Z",
+    "src": "afb718f197e3fbd1e2c76876523cc380fc3d6ee0c5949e6598076220e37032c5"
   }
 }

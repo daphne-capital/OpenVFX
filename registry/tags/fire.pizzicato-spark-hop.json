@@ -2,7 +2,7 @@
   "v": 1,
   "id": "fire.pizzicato-spark-hop",
   "src": {
-    "effects/fire/pizzicato-spark-hop.ts": "68878db97df6159155debffb6406d77d93d67d9c7e79a135e8c601c5254413f1"
+    "effects/fire/pizzicato-spark-hop.ts": "5d8c4837e29f8441f13a07c58cf5e79e5317806e7fc35bece342d9d0f7165881"
   },
   "kind": "pathpulse",
   "kind2": null,
@@ -126,6 +126,16 @@
           "bridgeless spark jump",
           "airborne glint bounce",
           "clean arc trail"
+        ]
+      },
+      "platterSparks": {
+        "e": [
+          "tiny white sparks on platter",
+          "silver tray sparkles"
+        ],
+        "c": [
+          "scattered white glints",
+          "sparkling serving platter"
         ]
       }
     },

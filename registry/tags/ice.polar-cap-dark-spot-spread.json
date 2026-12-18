@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.polar-cap-dark-spot-spread",
   "src": {
-    "effects/ice/polar-cap-dark-spot-spread.ts": "18f7fc6cac77bc78965f9ef62d23b98e8a5a1e38d2b1eef32957c3471ac422ef"
+    "effects/ice/polar-cap-dark-spot-spread.ts": "e3ef9fdca8e2bf4076b7bfd7f8b7af95df7ef82ee4d32467a87620f42678e670"
   },
   "kind": "creep",
   "kind2": "vapour",
@@ -112,6 +112,50 @@
         "c": [
           "gentle whisper dust drift",
           "subtle minimal cap stain"
+        ]
+      },
+      "dryingStain": {
+        "e": [
+          "drying stain dark rim",
+          "brown stain dark edges",
+          "drying coffee stain"
+        ],
+        "c": [
+          "coffee spill",
+          "pigment rings"
+        ]
+      },
+      "ridgeMist": {
+        "e": [
+          "drifting dark ridge mist",
+          "mist rolling over hills",
+          "dark mountain fog"
+        ],
+        "c": [
+          "windblown hilltop haze",
+          "fog along a ridgeline"
+        ]
+      },
+      "glitteringRimThaw": {
+        "e": [
+          "glittering ice melts off rim",
+          "sparkling frost thaws",
+          "ice melts from edge"
+        ],
+        "c": [
+          "wet rim",
+          "glinting ice crystals"
+        ]
+      },
+      "scrapedIce": {
+        "e": [
+          "dark wet patches scraped ice",
+          "wet spots on scraped ice",
+          "scratched ice meltwater patches"
+        ],
+        "c": [
+          "ice shavings",
+          "dark slushy marks"
         ]
       }
     },

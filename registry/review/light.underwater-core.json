@@ -1,0 +1,15 @@
+{
+  "id": "light.underwater-core",
+  "author": "astra-build-2247",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/underwater-core.ts": "cc19ae754c1df921c27e638a33cb5fbae6ce61fa6a993de2e394f63e4c283a43",
+    "shapes/underwater-core.ts": "963e030e00d6d8606ead74851fb73903eaefb895d21b6302e529d2fba5146b55"
+  },
+  "sheet": "b309b70fbfd0777115ad1c7144e49471e165978dc1777e701693a40849e070c6",
+  "at": "2026-12-17T21:27:30.712Z",
+  "history": []
+}

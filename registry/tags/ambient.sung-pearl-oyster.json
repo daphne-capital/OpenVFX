@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.sung-pearl-oyster",
   "src": {
-    "effects/ambient/sung-pearl-oyster.ts": "31e5c5f7df5c17683ff619082c9c8140849086b212256eb952409f288f20f16d"
+    "effects/ambient/sung-pearl-oyster.ts": "1e86de813e23e0ad261d805be05490f6dc80f851684dfaf11e791688b24c63f5"
   },
   "kind": "rings",
   "kind2": "bubbles",
@@ -160,6 +160,17 @@
           "vibrating sand ripples",
           "resonant wave on desert sand",
           "sonic ripples on beach sand"
+        ]
+      },
+      "darkShellSpread": {
+        "e": [
+          "dark shells spreading over seabed",
+          "black shells growing on sand",
+          "dark shell bed"
+        ],
+        "c": [
+          "seafloor shell patch",
+          "blue black oyster cluster"
         ]
       }
     },

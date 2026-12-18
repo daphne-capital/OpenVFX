@@ -69,6 +69,8 @@ export default defineEffect({
   id: 'explosion.gold-rush',
   title: 'Gravel bar at dawn',
   category: 'explosion',
+  kind: 'liquid',
+  objects: ['bar'],
   use: 'A river drops and a bar of stones bursts into the light: play it centred on the spot where the shoal rises, such as a prospecting claim, a river crossing or a reveal.',
   find: {
     en: ['gravel bar', 'river stones', 'wet pebbles', 'shoal', 'riverbed', 'panning for gold', 'stones drying', 'water recedes', 'pebble burst'],
@@ -107,6 +109,20 @@ export default defineEffect({
     gleam: {
       about: 'Mostly shine: tiny wet pebbles, a swarm of glints and no thrown stones.',
       params: { pebbleSize: 0.6, glintStrength: 2, flung: 0 }, parts: { pebbles: { off: true } },
+    },
+    gravelGust: {
+      about: 'A crosswind sweeps wet slate chips and bright droplets off a low gravel bank.',
+      colors: ['#567e92', '#263744', '#91b2c5', '#e1fbff'], wind: 14, gravity: 0.55, shake: 0, glow: 0.6,
+      params: { radius: 1.45, pebbleSize: 0.78, waterLevel: 0.2, dryRate: 0.4, glintStrength: 1.2, flung: 38, spray: 32 },
+      parts: {
+        surge: { off: true }, glints: { off: true }, silt: { speed: 1.85, size: 0.85 }, bar: { speed: 1.85, size: 0.85 },
+        pebbles: { size: 1.65 }, spray: { size: 1.35, delay: 0.09 },
+      },
+    },
+    rainCobbles: {
+      about: 'Big grey cobbles darkening as water drops spatter and soak into them.',
+      colors: ['#6d7378', '#46505a', '#7f95a6', '#dbe8f0'],
+      params: { pebbleSize: 1.5, waterLevel: 0.2, dryRate: 0.4, glintStrength: 0.5, surge: 0.5, flung: 0, spray: 24 }, parts: { pebbles: { off: true } },
     },
   },
   build(fx) {

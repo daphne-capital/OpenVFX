@@ -226,6 +226,8 @@ export default defineEffect({
   id: 'impact.parry-perfect-ring-flash',
   title: 'Parry Perfect Ring Flash',
   category: 'impact',
+  kind: 'rings',
+  objects: [],
   use: 'Reward a perfectly timed blade or shield parry: place at weapon contact for a sharpening gong ring flash, four-point clash glint and shearing spark fan.',
   find: {
     en: ['parry', 'perfect parry', 'deflect', 'gong ring', 'parry flash', 'guard counter', 'blade clash', 'riposte'],
@@ -317,6 +319,17 @@ export default defineEffect({
       colors: ['#36f5a8', '#0e7a6d', '#c2ffe8'],
       speed: 0.85,
       params: { ringThickness: 0.15, shiver: 1.4, glints: 20, sparks: 8 },
+      parts: { flash: { off: true } },
+    },
+    ghostShieldEcho: {
+      about: 'A pale mint shield flashes at the parry point as a lavender echo ripples out behind its rim.',
+      colors: ['#81f5e4', '#9781ef', '#d1caff'],
+      speed: 0.62,
+      intensity: 0.75,
+      params: {
+        ringRadius: 2.2, ringThickness: 0.095, fadeSpeed: 0.8, shiver: 0.95,
+        starSize: 0.9, tilt: 0, echoScale: 0.76, sparks: 0, glints: 7,
+      },
       parts: { flash: { off: true } },
     },
     snapBlock: {

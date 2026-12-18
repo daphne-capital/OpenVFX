@@ -139,12 +139,17 @@
         "e": [
           "swinging lamp shadow on snow",
           "swaying iron lantern snow shadow",
-          "winter street lantern snowy glow"
+          "winter street lantern snowy glow",
+          "swinging lantern shadow on ice",
+          "lantern shadows across frozen lake",
+          "swaying lamplight on ice"
         ],
         "c": [
           "blue lantern shadows on snow",
           "snowy lane hanging lamp light",
-          "cold winter snowfall lantern pool"
+          "cold winter snowfall lantern pool",
+          "ice rink lantern",
+          "frozen lake light"
         ]
       },
       "warmLanternBloom": {

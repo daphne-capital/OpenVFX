@@ -287,6 +287,20 @@ export default defineEffect({
     sway: { default: 0.14, min: 0.02, max: 0.34, about: 'How far the halo widens and settles with each breath, as a share of its radius.' },
   },
   variants: {
+    solarHalo: {
+      about: 'A broad rainbow ring shimmers slowly around the sun with a warm ripple of light inside it.',
+      colors: ['#ff273f', '#08ecff', '#ffe005', '#fffbda'],
+      speed: 0.5,
+      glow: 1.2,
+      params: { ringRadius: 1.5, haloOpacity: 1, pulsePeriod: 2, spin: 1, starFacets: 8, sparkles: 9, motes: 0, sway: 0.03 },
+      parts: {
+        halo: { size: 1.32 },
+        prism: { colors: ['#ab48ff', '#247cff', '#42ff81', '#ff9d22'] },
+        shimmer: { size: 0.42, colors: ['#ff8220', '#ffcd24', '#fff588'] },
+        light: { colors: ['#ffbf36'] },
+        stars: { size: 0.9 },
+      },
+    },
     rainbowRim: {
       about: 'Tiny rainbow flashes race around a narrow rim to mark a small pickup.',
       colors: ['#ff267a', '#00d8ff', '#ffe527', '#86ff42'],

@@ -56,6 +56,12 @@ export default defineEffect({
     pulse: { default: 0.16, min: 0, max: 1, about: 'Strength of the pulsing light along each line, 0 for none.' },
   },
   variants: {
+    dampLine: {
+      about: 'A bead of moisture creeps upward, drawing a white line behind it.',
+      colors: ['#bbd1db', '#7497a8', '#f8fdff', '#ffffff'],
+      params: { width: 1.75, height: 2.5, fibres: 1, knot: 0.1, soak: 0.75, reach: 1, thickness: 0.075, pulse: 0 },
+      parts: { timber: { off: true }, damp: { off: true } },
+    },
     lightPulse: {
       about: 'A single line of gold pulses up the grain of a magic wooden door.',
       colors: ['#975427', '#39162b', '#ffc631', '#fffac1'],

@@ -1,0 +1,15 @@
+{
+  "id": "ambient.rose-dust-haze",
+  "author": "astra-build-1623",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/rose-dust-haze.ts": "3702406b0f435650b1a90c093f3185e9bbdf4a776ce62b83b8e874e78f1a6a4f",
+    "shapes/rose-dust-haze.ts": "032010f63ef363f1fdfcf2c7577c7523a5dd9f9389b2929995b9bab4ba025c20"
+  },
+  "sheet": "1022f8ed21e1ec549aa89ab852bc3763b67157b2106e2965319500aa37f1c034",
+  "at": "2026-12-17T17:32:36.082Z",
+  "history": []
+}

@@ -327,6 +327,22 @@ export default defineEffect({
         swingArc: { size: 1.8 },
       },
     },
+    steelLatch: {
+      about: 'A silver steel latch snaps shut against a dark plate with a sharp white glint at the catch.',
+      colors: ['#a5a5a5', '#293543', '#e7e7e7'],
+      speed: 1.15,
+      glow: 0.65,
+      params: {
+        openAngle: 1.12,
+        snapForce: 1.5,
+        springBounce: 0.12,
+        toothCount: 3,
+        glintSize: 0.92,
+        buckleSize: 2.05,
+        frostChips: 0,
+        snowDust: 0,
+      },
+    },
   },
   source: 'ski-boot-buckle-clasps/ski-boot-buckle-snap-shut',
   build(fx) {

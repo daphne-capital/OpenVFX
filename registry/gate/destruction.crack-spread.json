@@ -4,13 +4,14 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/destruction/crack-spread.ts": "25ad232350dd335c4c722d3a59b74564d51be3903c6bb2d1aa68139b47704b52",
+    "effects/destruction/crack-spread.ts": "072e90280bebe121bc33d9ee3f867853a1f1c7ea38a1713b0e3644c6b477a42b",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/crack-web.ts": "c59a3e06a127124c2098bc792cbbf29d109b3b60f93824c493a21291f7a60fba"
   },
-  "core": "a2781fb3",
+  "core": "6c72e12c8",
   "warned": [
-    "has-event"
+    "has-event",
+    "forces-kept"
   ],
   "numbers": {
     "particles": 18,
@@ -40,14 +41,20 @@
       "ice",
       "stone",
       "critical",
-      "hairline"
+      "hairline",
+      "scoredSeams",
+      "threadPulse",
+      "skyRift"
     ],
     "variantReach": {
       "glass": 2.143,
       "ice": 2.143,
       "stone": 2.143,
       "critical": 2.857,
-      "hairline": 2.202
+      "hairline": 2.202,
+      "scoredSeams": 2.619,
+      "threadPulse": 2.321,
+      "skyRift": 3.81
     },
     "closest": {
       "id": "ambient.microbes",

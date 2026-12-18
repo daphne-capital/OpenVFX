@@ -219,6 +219,8 @@ export default defineEffect({
   id: 'fire.frost-smudge-pot-orchard-rows',
   title: 'Frost Smudge Pot Orchard Rows',
   category: 'fire',
+  kind: 'flame',
+  objects: ['kettle'],
   source: 'frost-smudge-pot-orchard-rows/paraffin-kettle-ember-bloom',
   use: 'A squat cast-iron orchard smudge pot catches with a low paraffin pilot flame and settles into a warm ember bloom with rising smoke haze and sparks; place along frosty paths or camp rows and stop to snuff out.',
   find: {
@@ -291,6 +293,12 @@ export default defineEffect({
       speed: 0.78,
       params: { flameHeight: 0.62, emberCount: 0, ashDrift: 22, smokeThickness: 0.65 },
       parts: { warmthRing: { off: true } },
+    },
+    copperEmber: {
+      about: 'Copper-toned pot with a small low glow, thin smoke and embers slowly fading into ash.',
+      colors: ['#c8692f', '#5a3320', '#ffb27a'],
+      speed: 0.7,
+      params: { flameHeight: 0.58, emberCount: 14, ashDrift: 20, smokeThickness: 0.5, flickerPulse: 0.4, flameSway: 0.1 },
     },
   },
   build(fx) {

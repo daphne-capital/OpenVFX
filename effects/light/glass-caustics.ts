@@ -451,6 +451,25 @@ export default defineEffect({
       },
       volume: 0.6,
     },
+    amberRimFade: {
+      about: 'An amber highlight sweeps around clear glass and fades away along the rim.',
+      colors: ['#ff9e0d', '#a73d04', '#ffca58'],
+      glow: 0.85,
+      speed: 0.65,
+      params: {
+        arcSpan: 0.88,
+        dispersion: 0.82,
+        glassThickness: 0.72,
+        glints: 0,
+      },
+      parts: {
+        glassBody: { colors: ['#a8c8dc', '#57778e', '#ebf7ff'], opacity: 0.68 },
+        causticCore: { off: true },
+        prismRim: { size: 1.05, brightness: 1.18 },
+        lightArcs: { off: true },
+        glassLight: { off: true },
+      },
+    },
     amberJarBand: {
       about: 'Warm glowing amber light band hugging the inside wall of a tall curved glass jar.',
       colors: ['#ffbf00', '#c25e00', '#f59e0b'],

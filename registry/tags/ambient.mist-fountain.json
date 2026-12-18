@@ -1,0 +1,82 @@
+{
+  "v": 1,
+  "id": "ambient.mist-fountain",
+  "search": {
+    "en": {
+      "e": [
+        "glowing mist jets",
+        "fountain of luminous vapor",
+        "mist spraying in arcs",
+        "pulsing fog geyser",
+        "sparkles rising through spray",
+        "mist fanning over ground fog"
+      ],
+      "c": [
+        "enchanted spring",
+        "steaming fountain",
+        "glittering water spout",
+        "curling vapor plume",
+        "twin arcs of mist",
+        "fountain spray loop",
+        "motes above a spring",
+        "rhythmic steam vent",
+        "shimmering fog pool",
+        "bubbling magical well"
+      ],
+      "l": [
+        "hot springs",
+        "healing fountain",
+        "cavern ambience",
+        "fairy pool",
+        "mana source",
+        "tranquil garden"
+      ]
+    },
+    "zh": {
+      "e": [
+        "发光雾泉",
+        "粒子喷雾泉",
+        "脉动雾气喷泉"
+      ],
+      "c": [
+        "魔法泉眼",
+        "水雾光点"
+      ]
+    },
+    "variants": {
+      "mist": {
+        "e": [
+          "mist",
+          "low drifting ambient mist",
+          "ground fog bank"
+        ],
+        "c": [
+          "rolling haze"
+        ]
+      },
+      "moonSpring": {
+        "e": [
+          "blue spring with floating pearls",
+          "tall moonlit mist jet"
+        ],
+        "c": [
+          "luminous cave spring",
+          "rising blue orbs"
+        ]
+      },
+      "pollen": {
+        "e": [
+          "short golden pollen fountain",
+          "dense fan of pollen"
+        ],
+        "c": [
+          "pollen puff over moss",
+          "golden flower dust"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T19:35:29.578Z",
+    "src": "228ac37c2bd70e8ee78e6953aa540903d0765a913a5d04ccb3a71d2e2c6bbe90"
+  }
+}

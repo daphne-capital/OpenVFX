@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.amber-rim-light-over-water",
   "src": {
-    "effects/light/amber-rim-light-over-water.ts": "417a068fb857b3d09652cfc4b84e9afc7a59f37fa8eef7f34f3519fa5efc9aa7"
+    "effects/light/amber-rim-light-over-water.ts": "c6a9634483b29b3d1670e799f75f5ac0ac2cff2f3727f822bc411b7da2d84f42"
   },
   "kind": "reflect",
   "kind2": "rim",
@@ -205,6 +205,17 @@
           "soft light on clay pot",
           "low ochre terracotta rim light",
           "muted earthen vessel rim"
+        ]
+      },
+      "lanternWaves": {
+        "e": [
+          "warm lantern waves over water",
+          "floating lantern reflections",
+          "lantern light on ripples"
+        ],
+        "c": [
+          "golden waves at night",
+          "warm lights over water"
         ]
       }
     },

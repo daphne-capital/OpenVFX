@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.bird-outline-pulse",
   "src": {
-    "effects/light/bird-outline-pulse.ts": "d9ab166bef96dda36c31cfc984fcf317d5b9c852fc3cff8ca3cd17450ac41d30"
+    "effects/light/bird-outline-pulse.ts": "26025cfeedc99744505767d41107e21a2372c1e4ad435b98188c15362bed8da4"
   },
   "kind": "rim",
   "kind2": null,
@@ -153,6 +153,17 @@
           "aquatic ripple outline glow",
           "submerged teal pulse echo",
           "ocean spirit outline bubbles"
+        ]
+      },
+      "clapEcho": {
+        "e": [
+          "clapping light wave echo pulse",
+          "hand clap light echo",
+          "twin blue pulse waves"
+        ],
+        "c": [
+          "rhythmic flash",
+          "sound wave burst"
         ]
       }
     },

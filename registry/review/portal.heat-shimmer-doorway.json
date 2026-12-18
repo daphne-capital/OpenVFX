@@ -1,0 +1,15 @@
+{
+  "id": "portal.heat-shimmer-doorway",
+  "author": "astra-build-1476",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/portal/heat-shimmer-doorway.ts": "b8f454ac86f161018fada56363651247e7de59f4ff594e82869af98f95bd28f0",
+    "shapes/heat-shimmer-doorway.ts": "0e1930d3914069d9c2364ed0fa0f9969a96c471218363373d004d039fae09775"
+  },
+  "sheet": "2da833d542e00313d6ffad23078bc1206f3b0e33d7e2708c89473bfcbe20fad2",
+  "at": "2026-12-17T16:32:16.935Z",
+  "history": []
+}

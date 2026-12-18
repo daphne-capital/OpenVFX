@@ -1,0 +1,15 @@
+{
+  "id": "light.rain-blurred-paper-lamp",
+  "author": "astra-build-1743",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/rain-blurred-paper-lamp.ts": "99b7ec6e835aec9748312af0a37cba302e2f72a3a578557e29507c30a33f7b04",
+    "shapes/rain-blurred-paper-lamp.ts": "0f31b9fe36b2ce283e3308fa605fe23747a263d07bb6f4746423c24d5e389cc1"
+  },
+  "sheet": "4a84594fdbdb5076cf5d215663845f5a0634816030ae70facab12ea65c6bf1f9",
+  "at": "2026-12-17T18:21:12.489Z",
+  "history": []
+}

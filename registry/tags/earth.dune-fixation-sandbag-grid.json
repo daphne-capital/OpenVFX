@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.dune-fixation-sandbag-grid",
   "src": {
-    "effects/earth/dune-fixation-sandbag-grid.ts": "ac57833c88eee47a0cb3d0a5658cdb2048355ea8b1bc6cef6fd4b05790aed7a9"
+    "effects/earth/dune-fixation-sandbag-grid.ts": "5a2fa10ea3e978e5e34a3bcba8ae8dafa8e5ed49c833ed6a4e721d5320a65eb2"
   },
   "kind": "peel",
   "kind2": null,
@@ -123,6 +123,17 @@
           "dustless fine lattice",
           "compact high tech matting",
           "clean synthetic ground net"
+        ]
+      },
+      "floatingStemGrid": {
+        "e": [
+          "floating woven stem grid",
+          "suspended reed lattice",
+          "woven green stem mesh"
+        ],
+        "c": [
+          "straw ties",
+          "rippled checkerboard"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "impact.parry-perfect-ring-flash",
   "src": {
-    "effects/impact/parry-perfect-ring-flash.ts": "1998dbaf46f69a34a1b65b2ee1b2c89830173f1690578a4c8e2b7a07d4780037"
+    "effects/impact/parry-perfect-ring-flash.ts": "e27dbe22123554a0a61ba3e17b2e1e0cc719d4a2f69ff2c07ece2dae2c603fca"
   },
   "kind": "rings",
   "kind2": "glints",
@@ -125,6 +125,17 @@
           "brisk single ring guard",
           "quick crisp clash star",
           "minimal fast block"
+        ]
+      },
+      "ghostShieldEcho": {
+        "e": [
+          "ghostly shield parry echo",
+          "spectral shield deflection",
+          "phantom guard ripple"
+        ],
+        "c": [
+          "mint and lavender rings",
+          "spirit shield block"
         ]
       }
     },

@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/turndown-mint-fold.ts": "c2e20228cbcee7a9a571ebd5a9c1465436135f799ff9848b050c25250cb0cfdc",
+    "effects/ambient/turndown-mint-fold.ts": "4bc44bac53c2405a35eadaf1de4055ea1bfa3b63d82273beb69bf10cb3c0ffed",
     "shapes/ambient-turndown-mint-fold.ts": "2973c5779ccc223d0600820c0694a585fbe0c39ec32a791ddd04143961f8aadf",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 32,
@@ -44,7 +44,9 @@
       "briskTrolley",
       "pureRipple",
       "snowRipples",
-      "softLightCircle"
+      "torchlightRing",
+      "softLightCircle",
+      "chalkBreeze"
     ],
     "variantReach": {
       "grandSuite": 2.961,
@@ -53,7 +55,9 @@
       "briskTrolley": 1.711,
       "pureRipple": 2.5,
       "snowRipples": 2.632,
-      "softLightCircle": 2.5
+      "torchlightRing": 2.763,
+      "softLightCircle": 2.5,
+      "chalkBreeze": 1.454
     },
     "closest": {
       "id": "energy.continuity-buzzer-ring",

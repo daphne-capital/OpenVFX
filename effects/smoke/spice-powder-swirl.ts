@@ -135,6 +135,13 @@ export default defineEffect({
       params: { columnHeight: 2.1, count: 103, spin: 1.2, pour: 0.52 },
       speed: 0.8,
     },
+    greenSmoke: {
+      about: 'A soft spiral of green smoke rises and thins into wisps.',
+      colors: ['#57df75', '#32bf69', '#bdff98'],
+      parts: { grains: { off: true }, flakes: { off: true }, dust: { size: 1.48 } },
+      params: { columnHeight: 3, radius: 0.72, spin: 2.1, count: 205, grainSize: 0.08, turbulence: 0.2, pour: 0.84 },
+      speed: 0.65,
+    },
   },
   build(fx) { swirl(fx, false); },
   reduced(fx) { swirl(fx, true); },

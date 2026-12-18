@@ -1,0 +1,81 @@
+{
+  "v": 1,
+  "id": "earth.slope-flakes",
+  "search": {
+    "en": {
+      "e": [
+        "thin stone plates peeling away",
+        "rock layers breaking off slope",
+        "flakes falling from cliff face",
+        "slope shedding stone chips",
+        "rock splinters sliding downhill",
+        "stone surface peeling in sheets"
+      ],
+      "c": [
+        "crumbling rock ledge",
+        "shale chips breaking loose",
+        "flaking cliff edge",
+        "small rockfall on slope",
+        "stone shards tumbling down",
+        "layered rock splitting",
+        "loose plates of shale",
+        "eroding rocky bank",
+        "cliff shedding debris",
+        "slivers of stone falling",
+        "chips popping off rock"
+      ],
+      "l": [
+        "unstable mountain path",
+        "landslide warning",
+        "brittle terrain",
+        "climbing hazard",
+        "quarry debris"
+      ]
+    },
+    "zh": {
+      "e": [
+        "山坡岩片剥落",
+        "薄石片从岩壁脱落",
+        "岩层碎片沿坡滑落"
+      ],
+      "c": [
+        "边坡碎石",
+        "岩壁崩落"
+      ]
+    },
+    "variants": {
+      "greenWater": {
+        "e": [
+          "green flakes peeling into water",
+          "green chips falling into water"
+        ],
+        "c": [
+          "flaking riverbank"
+        ]
+      },
+      "sandstone": {
+        "e": [
+          "wide sandstone slabs breaking loose",
+          "ochre plates peeling in succession"
+        ],
+        "c": [
+          "shallow ledge collapse",
+          "rapid sandstone breakaway"
+        ]
+      },
+      "slate": {
+        "e": [
+          "silver slate splinters sliding slowly",
+          "steep slate slope shedding slivers"
+        ],
+        "c": [
+          "fine grey rock shards",
+          "slow trickle of slate"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T20:32:38.412Z",
+    "src": "c1cadb250ac2c32ec27371836344ddb88802a99d5721dff6486e776dd2586b05"
+  }
+}

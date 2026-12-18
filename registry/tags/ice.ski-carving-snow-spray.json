@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.ski-carving-snow-spray",
   "src": {
-    "effects/ice/ski-carving-snow-spray.ts": "254ad50356603a95dee521f1ae8912e912acb871a8f43c5b8f32822f33bba31f"
+    "effects/ice/ski-carving-snow-spray.ts": "4e2fea77a68d4d88dc91ece304c6e72b0cb42ea4bcdd1976d1d9fdbda6dc88d9"
   },
   "kind": "spray",
   "kind2": null,
@@ -135,6 +135,27 @@
         ],
         "c": [
           "backlit powder spray"
+        ]
+      },
+      "slopeSnowfall": {
+        "e": [
+          "settling snow crystals slope",
+          "snow settling on hillside"
+        ],
+        "c": [
+          "flakes drifting onto powder",
+          "fine snowfall on incline"
+        ]
+      },
+      "ledgeSpill": {
+        "e": [
+          "snow rolling off edge",
+          "snow spilling over ledge",
+          "snow tumbling off roof"
+        ],
+        "c": [
+          "falling clumps of powder",
+          "snow sliding off cliff"
         ]
       }
     },

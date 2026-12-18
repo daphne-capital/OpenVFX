@@ -1,0 +1,15 @@
+{
+  "id": "nature.cracking-moss",
+  "author": "astra-build-1843",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/cracking-moss.ts": "11d73951fca0696487925471857d79801a2133b214a963bc1a489f9f4190975a",
+    "shapes/cracking-moss.ts": "d28277b16789c113025e8b049fb9d2af4c34827ca3d91ede8fbcd3472e106b12"
+  },
+  "sheet": "7a34a02747e70e8599d44ea41e466950982901d1efedd6023b6cd9d1f6b0e579",
+  "at": "2026-12-17T18:57:42.830Z",
+  "history": []
+}

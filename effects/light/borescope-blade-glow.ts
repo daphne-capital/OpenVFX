@@ -199,6 +199,8 @@ export default defineEffect({
   id: 'light.borescope-blade-glow',
   title: 'Borescope Blade Glow',
   category: 'light',
+  kind: 'sweep',
+  objects: ['turbineCasing', 'fibreProbe'],
   use: 'Play for an engine inspection, optical scanner or mechanical probe loop: a glowing white fibre probe turns inside a dark turbine casing, sweeping a bright halo and fading arc across the blades.',
   find: {
     en: ['borescope', 'fibre probe', 'turbine casing', 'blade glow', 'halo sweep', 'bright arc', 'inspection light', 'compressor'],
@@ -286,6 +288,19 @@ export default defineEffect({
       params: { casingRadius: 0.85, bladeCount: 6, haloRadius: 0.75, dustRate: 6, glintRate: 4 },
       volume: 0.6,
       pitch: 1.2,
+    },
+    seismicArc: {
+      about: 'A bright golden seismic arc sweeps through flecks of grit and fades to an amber tail.',
+      colors: ['#ffdc64', '#a54a24', '#fa5a12', '#ffffff'],
+      glow: 1.5,
+      intensity: 1.25,
+      params: { casingRadius: 1.22, arcLength: 1.65, rimTint: 1.75, dustRate: 12, glintRate: 0 },
+      parts: {
+        turbineCasing: { off: true },
+        fibreProbe: { off: true },
+        probeHalo: { off: true },
+        dustGlitter: { size: 1.45 },
+      },
     },
   },
   build(fx) {

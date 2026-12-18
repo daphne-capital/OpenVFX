@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.shell-thaw",
   "src": {
-    "effects/ice/shell-thaw.ts": "0bbddc373d9e0a53bf5c1725662ac2c566f6bef6c2899079fc95dbf91ab35460"
+    "effects/ice/shell-thaw.ts": "9eff82b95a0b3f3d95d6d6b98018887e9c553a7e5f0e30947d6c0e1f8774308b"
   },
   "kind": "creep",
   "kind2": "drops",
@@ -25,6 +25,49 @@
   "note": "split: shell is object; frost and drops remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "frozen seashell melting free",
+        "snow sliding off scallop shell",
+        "thawing fan shaped seashell",
+        "meltwater running down shell ridges",
+        "icy coating receding from shell",
+        "scallop revealed beneath frost"
+      ],
+      "c": [
+        "snow capped seashell",
+        "shell with dripping icicles",
+        "defrost a clam shell",
+        "ice crust melting upward",
+        "droplets on a scallop",
+        "water dripping off ridges",
+        "icy beach collectible",
+        "fan shell reveal",
+        "frosted shell pickup",
+        "snow melting off object",
+        "expose ridged shell"
+      ],
+      "l": [
+        "winter beach",
+        "frozen ocean treasure",
+        "coastal puzzle",
+        "seaside collectible",
+        "arctic shoreline",
+        "underwater loot"
+      ]
+    },
+    "zh": {
+      "e": [
+        "扇贝壳上的冰融化",
+        "冰雪消退露出贝壳",
+        "贝壳解冻滴水"
+      ],
+      "c": [
+        "冰封贝壳",
+        "扇贝水珠",
+        "积雪融化"
+      ]
+    },
     "variants": {
       "drumShell": {
         "e": [
@@ -34,7 +77,40 @@
         "c": [
           "meltwater on drum"
         ]
+      },
+      "pearl": {
+        "e": [
+          "pink scallop shedding pearl frost"
+        ],
+        "c": [
+          "tiny shell quick thaw",
+          "thin pearly ice film",
+          "rosy seashell reveal"
+        ]
+      },
+      "glacier": {
+        "e": [
+          "thick blue shell ice dripping"
+        ],
+        "c": [
+          "slow glacial melt",
+          "oversized meltwater drops",
+          "heavy ice coating"
+        ]
+      },
+      "steadyDrip": {
+        "e": [
+          "steady water drops from ice",
+          "dripping icicles",
+          "meltwater dripping steadily"
+        ],
+        "c": [
+          "ice melting drop by drop"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T17:43:36.825Z",
+    "src": "0bbddc373d9e0a53bf5c1725662ac2c566f6bef6c2899079fc95dbf91ab35460"
   }
 }

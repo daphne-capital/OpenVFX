@@ -1,0 +1,83 @@
+{
+  "v": 1,
+  "id": "wind.hedge-ripple",
+  "search": {
+    "en": {
+      "e": [
+        "wave moving along hedge",
+        "wind shaking a hedgerow",
+        "leaves rippling left to right",
+        "gust sweeping over bushes",
+        "shrubs bending in sequence",
+        "hedge leaves flutter in waves"
+      ],
+      "c": [
+        "rustling hedge",
+        "bush shaking animation",
+        "wind through leaves",
+        "rippling shrub line",
+        "leafy border swaying",
+        "passing gust in foliage",
+        "trembling bushes",
+        "plants bending then springing back",
+        "wind streak over greenery",
+        "leaves shaken loose"
+      ],
+      "l": [
+        "garden breeze",
+        "hedge maze",
+        "movement in undergrowth",
+        "stealth in bushes",
+        "wind direction cue",
+        "outdoor foliage"
+      ]
+    },
+    "zh": {
+      "e": [
+        "阵风掠过树篱",
+        "灌木丛波浪起伏",
+        "树篱从左到右摇动"
+      ],
+      "c": [
+        "灌木沙沙作响",
+        "叶片颤动",
+        "草木随风摆动"
+      ]
+    },
+    "variants": {
+      "boxwood": {
+        "e": [
+          "dense boxwood swaying gently",
+          "light breeze across thick hedge"
+        ],
+        "c": [
+          "garden border rustle",
+          "subtle leaf movement"
+        ]
+      },
+      "autumn": {
+        "e": [
+          "copper leaves torn from hedge",
+          "autumn shrubs shedding leaves"
+        ],
+        "c": [
+          "fall wind gust",
+          "scattered orange foliage"
+        ]
+      },
+      "slipstream": {
+        "e": [
+          "silver wake flattening frosted hedge",
+          "icy hedge bending fast"
+        ],
+        "c": [
+          "passing rush of air",
+          "winter foliage ripple"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T00:22:38.949Z",
+    "src": "bdd3216496e6aff8708045cde0899e4a5ea67afd4ee37ac7681ce75719bd0cf4"
+  }
+}

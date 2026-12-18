@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.performance",
   "src": {
-    "effects/ambient/performance.ts": "bd76605c8f8deb0c8a974d6c3386ab922bb267d1cc478865da96eebc60acc8b0"
+    "effects/ambient/performance.ts": "7d9f9be523525e931fdfe45ca7b8e10362f612cb13a6f7d5f5b599bb8b157593"
   },
   "kind": "spray",
   "kind2": "motes",
@@ -175,6 +175,28 @@
         "c": [
           "loose parchment paper",
           "paper fluttering in air"
+        ]
+      },
+      "paperScrap": {
+        "e": [
+          "paper scrap fluttering to grass",
+          "single pink confetti flake",
+          "one falling paper scrap"
+        ],
+        "c": [
+          "drifting paper",
+          "fluttering pink confetti"
+        ]
+      },
+      "ticketStub": {
+        "e": [
+          "paper stub fluttering down aisle",
+          "falling ticket stub",
+          "single fluttering paper ticket"
+        ],
+        "c": [
+          "theater aisle",
+          "dropped admission ticket"
         ]
       }
     },

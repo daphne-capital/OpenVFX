@@ -429,6 +429,18 @@ export default defineEffect({
       params: { strandCount: 1, unwindSpeed: 0.88, strandWidth: 0.18, slopeDrop: 0.45, drapeWave: 0.38, dewCount: 0, fluffSparks: 0 },
       parts: { hillGlow: { off: true }, crestRing: { off: true }, skeinBall: { off: true } },
     },
+    driftingWool: {
+      about: 'Fine cream wool strands trail across the air as loose flecks drift up and away.',
+      colors: ['#bf936d', '#785647', '#f5dfbe'],
+      speed: 0.48,
+      glow: 0.24,
+      scale: 1.38,
+      params: { strandCount: 5, strandWidth: 0.085, drapeWave: 0.27, unwindSpeed: 0.86, skeinSize: 0.58, slopeDrop: 0.5, dewCount: 18, fluffSparks: 30 },
+      parts: {
+        hillGlow: { off: true }, crestRing: { off: true }, skeinBall: { off: true },
+        yarnSparks: { size: 0.68 }, dewBeads: { size: 0.78 },
+      },
+    },
     pastelRibbons: {
       about: 'Five wide candy-pastel pink, sky-blue, and butter-yellow ribbons rolling in lively wavy arcs without the skein or hillside.',
       colors: ['#ff88d4', '#6edaff', '#ffe57f'],

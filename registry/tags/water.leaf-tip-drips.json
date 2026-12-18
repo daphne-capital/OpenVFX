@@ -1,0 +1,83 @@
+{
+  "v": 1,
+  "id": "water.leaf-tip-drips",
+  "search": {
+    "en": {
+      "e": [
+        "three leaves dripping rainwater",
+        "beads swelling on leaf tips",
+        "wet sprig shedding droplets",
+        "multiple leaves dripping in turn",
+        "rain hanging from leaf points",
+        "drops detaching from a sprig"
+      ],
+      "c": [
+        "dripping leafy branch",
+        "rainwater running off plants",
+        "dew beading on foliage",
+        "water pearls under leaves",
+        "staggered falling raindrops",
+        "drips from the canopy",
+        "wet leaves after rain",
+        "droplets clinging to tips",
+        "plant shedding water",
+        "dew laden twig",
+        "rain trickling off greenery"
+      ],
+      "l": [
+        "rainforest understory",
+        "garden after rain",
+        "humid forest",
+        "morning foliage",
+        "jungle canopy",
+        "woodland drizzle"
+      ]
+    },
+    "zh": {
+      "e": [
+        "三片叶子轮流滴水",
+        "叶尖水珠凝聚坠落",
+        "枝叶上的雨滴落下"
+      ],
+      "c": [
+        "树冠滴雨",
+        "叶片挂露",
+        "雨后枝叶"
+      ]
+    },
+    "variants": {
+      "umbrella": {
+        "e": [
+          "water drops falling from umbrella",
+          "rain dripping off umbrella"
+        ],
+        "c": [
+          "wet umbrella after rain"
+        ]
+      },
+      "dew": {
+        "e": [
+          "three heavy hanging dew pearls",
+          "green sprig with large dewdrops"
+        ],
+        "c": [
+          "plump morning dew",
+          "small damp sprig"
+        ]
+      },
+      "downpour": {
+        "e": [
+          "fine rain off long leaves",
+          "fast runoff from low foliage"
+        ],
+        "c": [
+          "squall drenched plant",
+          "rapid leaf dribble"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T23:49:36.468Z",
+    "src": "803e756efdb184acd3aabb63bab1f1a34d3015a531d43b442e9410a7ee0a9897"
+  }
+}

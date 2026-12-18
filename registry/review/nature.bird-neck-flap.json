@@ -1,0 +1,15 @@
+{
+  "id": "nature.bird-neck-flap",
+  "author": "astra-build-2466",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/bird-neck-flap.ts": "163e1edc8589d442ea7ac05dce58b24f7d43f75c9802d737195344b6bcc47717",
+    "shapes/bird-neck-flap.ts": "4fb56832c7d4b11aaa5a1c24e8069fdb2f5298c708eea1b345361dca47d29fbe"
+  },
+  "sheet": "2e94b9e23abf2159f91c7ed4baaec3bd6b414c24dd8e4e88794a154fe7687aa4",
+  "at": "2026-12-17T22:35:19.619Z",
+  "history": []
+}

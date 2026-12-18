@@ -387,6 +387,31 @@ export default defineEffect({
         glints: { size: 0.9 },
       },
     },
+    fallingGlitterBurst: {
+      about: 'A burst of silver and pale gold sparks spreads out and falls in a glittering shower.',
+      colors: ['#ffd36b', '#9fcfff', '#fff2cb'],
+      speed: 0.72,
+      scale: 1.3,
+      glow: 0.82,
+      params: {
+        glitterBurst: 50,
+        springHeight: 1.6,
+        spinSpeed: 0.55,
+        fanSpread: 2.3,
+        scatterReach: 0.45,
+        matRing: 0.55,
+        grainSize: 0.92,
+      },
+      parts: {
+        matPush: { off: true },
+        heelFan: { off: true },
+        spinArc: { off: true },
+        glitterFan: { size: 0.82 },
+        glitterScatter: { size: 0.95, colors: ['#fff1bd', '#ffcd67', '#c6eaff'] },
+        glints: { size: 0.85 },
+        light: { off: true },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

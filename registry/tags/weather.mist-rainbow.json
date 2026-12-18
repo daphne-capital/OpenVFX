@@ -1,0 +1,82 @@
+{
+  "v": 1,
+  "id": "weather.mist-rainbow",
+  "search": {
+    "en": {
+      "e": [
+        "rainbow over drifting mist",
+        "pastel bow above spray",
+        "misty rainbow fading in",
+        "rainbow arc in fog",
+        "soft spectrum over water vapor",
+        "rainbow appearing above falls",
+        "fading rainbow over low cloud"
+      ],
+      "c": [
+        "rainbow after rain",
+        "rainbow and clouds",
+        "delicate multicolor arch",
+        "sunlight through water droplets",
+        "pastel rainbow reveal",
+        "foggy rainbow glow",
+        "rainbow slowly disappearing",
+        "billowing mist under arc",
+        "prismatic waterfall haze",
+        "short lived rainbow"
+      ],
+      "l": [
+        "storm clearing",
+        "enchanted meadow",
+        "peaceful waterfall",
+        "spring weather",
+        "hopeful sky",
+        "sun shower"
+      ]
+    },
+    "zh": {
+      "e": [
+        "薄雾中的彩虹",
+        "水雾上方彩虹浮现"
+      ],
+      "c": [
+        "瀑布彩虹",
+        "雨后彩虹渐隐"
+      ]
+    },
+    "variants": {
+      "mistPulse": {
+        "e": [
+          "faint pale mist pulse",
+          "soft fog puff",
+          "pale mist billow"
+        ],
+        "c": [
+          "faint fog pulse"
+        ]
+      },
+      "highSpray": {
+        "e": [
+          "tall narrow waterfall rainbow"
+        ],
+        "c": [
+          "high arch over churning spray",
+          "fast curling waterfall mist",
+          "steep rainbow at falls"
+        ]
+      },
+      "moonbow": {
+        "e": [
+          "silver moonbow in lilac mist"
+        ],
+        "c": [
+          "low lunar rainbow",
+          "lingering arc in moonlight",
+          "thin lavender night fog"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T00:11:34.588Z",
+    "src": "1a594f2b6fef71d00035406262fb7b368273a0b7c81505d9aeb478882049d698"
+  }
+}

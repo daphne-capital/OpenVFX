@@ -171,6 +171,8 @@ export default defineEffect({
   id: 'ice.frost-seal-stamping',
   title: 'Frost Seal Stamping',
   category: 'ice',
+  kind: 'creep',
+  objects: ['stampFace'],
   source: 'frost-seal-stamping/pearwood-stamp-face-glint',
   use: 'A carved pearwood frost-seal stamp lifts off its tray, filling its rosette grooves with silver frost and glints before settling freshly oiled; play for ice crafting or seal imprints.',
   find: {
@@ -234,6 +236,17 @@ export default defineEffect({
       colors: ['#38d9ff', '#16459e', '#e0fbff'],
       speed: 1.25,
       params: { stampSize: 1.28, haloReach: 2.15, rosetteArms: 4, glintCount: 28, frostDust: 0 },
+    },
+    sugarDip: {
+      about: 'A pink flower stamp lifts from a sugar dip and scatters bright grains of lemon, berry and mint.',
+      colors: ['#ff759e', '#ab305c', '#ffedab'],
+      glow: 0.08, density: 2, speed: 1.18,
+      params: { grainDepth: 0.25, stampSize: 0.86, rosetteArms: 5, liftTilt: 0.35, glintCount: 5, frostDust: 44, rimSparkle: 18 },
+      parts: {
+        frostHalo: { off: true }, rimeSheen: { off: true }, light: { off: true },
+        rimeDust: { colors: ['#ff3777', '#29dabb', '#ffca29'], size: 1.2, offset: [0, -0.41] },
+        rimSparks: { colors: ['#ff4789', '#ffdf67', '#40e7cc'], size: 0.82 },
+      },
     },
     oiledPocket: {
       about: 'Compact workshop pocket stamp lifting gently with subtle grain, calm sheen and no rim sparks.',

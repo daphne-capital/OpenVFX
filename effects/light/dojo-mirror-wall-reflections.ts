@@ -303,6 +303,46 @@ export default defineEffect({
         glassHaze: { brightness: 0.65, saturation: 0.5 },
       },
     },
+    driftingWallLight: {
+      about: 'A diagonal band of cyan light drifts across a violet panelled wall.',
+      colors: ['#ab47ff', '#351667', '#00ffec'],
+      speed: 0.48,
+      glow: 1.3,
+      params: { lampCount: 3, panelTilt: -0.6, glassHaze: 0, dustRate: 0 },
+      parts: {
+        paperLamps: { off: true },
+        reflectedLamps: { off: true },
+        floorSheen: { off: true },
+        mirrorPanels: { brightness: 1.65, saturation: 1.5 },
+      },
+    },
+    eveningWallTint: {
+      about: 'Soft peach and amber evening light spreads across a panelled wall.',
+      colors: ['#ff832f', '#cf4920', '#ffb658'],
+      speed: 0.42,
+      glow: 0.65,
+      params: { wallWidth: 2.6, lampCount: 3, panelTilt: 0.18, glassHaze: 0.35, dustRate: 0 },
+      parts: {
+        paperLamps: { off: true },
+        reflectedLamps: { off: true },
+        floorSheen: { off: true },
+        mirrorPanels: { brightness: 1.15 },
+      },
+    },
+    crystalFlash: {
+      about: 'A diagonal flash sweeps across violet crystal panels dotted with icy glints.',
+      colors: ['#9745ff', '#341094', '#16faff'],
+      speed: 2.5,
+      glow: 1.35,
+      params: { lampCount: 6, glassHaze: 0, panelTilt: 1, dustRate: 26 },
+      parts: {
+        paperLamps: { off: true },
+        reflectedLamps: { off: true },
+        floorSheen: { off: true },
+        mirrorPanels: { brightness: 1.8, saturation: 1.8 },
+        dustMotes: { stretch: [0.85, 1.2], size: 1.3, offset: [0, -0.08], brightness: 1.25, colors: ['#e0ffff', '#13faff', '#dd63ff'] },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

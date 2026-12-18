@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.shimmer-bubbles",
+  "search": {
+    "variants": {
+      "goldShimmer": {
+        "e": [
+          "rising gold shimmer bubbles",
+          "sparkling golden bubbles"
+        ],
+        "c": [
+          "gold bubbles floating upward"
+        ]
+      }
+    }
+  }
+}

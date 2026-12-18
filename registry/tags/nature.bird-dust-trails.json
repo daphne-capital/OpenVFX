@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.bird-dust-trails",
   "src": {
-    "effects/nature/bird-dust-trails.ts": "3614d49d73144985cc158f6bdcf0637dc96a420143316ec52ee128f0370266c0"
+    "effects/nature/bird-dust-trails.ts": "68efb05560e51f99babb638a7f1e30b32e3de6492f68d0681064cb1d7889a42a"
   },
   "kind": "trail",
   "kind2": "flock",
@@ -164,6 +164,16 @@
           "green streak kicking up sand",
           "moss green fading sand track",
           "standalone green dust wake"
+        ]
+      },
+      "crescentFlyby": {
+        "e": [
+          "crescent formation trailing low dust",
+          "crescent flock with dust trails"
+        ],
+        "c": [
+          "low flying birds",
+          "sandy bird wakes"
         ]
       }
     },

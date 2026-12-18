@@ -457,6 +457,8 @@ export default defineEffect({
   id: 'charge.ground-power',
   title: 'Power gather',
   category: 'charge',
+  kind: 'debris',
+  objects: [],
   use: 'A character draws raw power up from the earth before a big move: rocks and pebbles lift off the floor around them over glowing cracks, then drop and bounce when stopped. Place it at their feet.',
   find: {
     en: ['power gather', 'ground charge', 'floating rocks', 'levitating debris', 'earth charge', 'power up', 'anime charge', 'telekinesis', 'rumble'],

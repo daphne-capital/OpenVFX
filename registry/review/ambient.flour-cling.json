@@ -1,0 +1,15 @@
+{
+  "id": "ambient.flour-cling",
+  "author": "astra-build-1376",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/flour-cling.ts": "6de0c50dcfabacfc5bebf1eef11a909444a4c3d84febf961f1966dba1d050f91",
+    "shapes/flour-cling.ts": "2f7179380dbe5e1e058fcf88f821c2c26bdbb1f951566956e9b6ed093a3db536"
+  },
+  "sheet": "21b30d2baaf1f4484cb029163e49345faa2ec3fd82fe48623c75ad9d54d5b5ba",
+  "at": "2026-12-17T15:31:24.089Z",
+  "history": []
+}

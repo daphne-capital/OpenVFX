@@ -1,0 +1,15 @@
+{
+  "id": "light.woven-stripes",
+  "author": "astra-build-2643",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/woven-stripes.ts": "b789c2a49dcdfd291f5cf45f57b814e92c1e38fd7e9b41d133a6277938bfb3ce",
+    "shapes/woven-pick.ts": "d1ac9a1f5c4acbf866f149d2b0d66a706d45875c52150223c298baddbdfcad10"
+  },
+  "sheet": "2d8a9ca623bf6707ca06f9b96b35f2da5f96750f597888b349ac64bf674720dc",
+  "at": "2026-12-17T23:51:56.032Z",
+  "history": []
+}

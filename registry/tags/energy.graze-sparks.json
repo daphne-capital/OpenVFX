@@ -2,7 +2,7 @@
   "v": 1,
   "id": "energy.graze-sparks",
   "src": {
-    "effects/energy/graze-sparks.ts": "268e23cc4ca8ae442356e9d6aa27ac826b51e2beb0556b3939c05fdc7d25ebb5"
+    "effects/energy/graze-sparks.ts": "aff52d667ff96ef4b8fa32b4004ed81c1620f3bc5cd9e4a890b63e3f1813b082"
   },
   "kind": "spray",
   "kind2": "trail",
@@ -124,6 +124,17 @@
         "c": [
           "large hull sparks",
           "thick artillery skim"
+        ]
+      },
+      "concreteCrawl": {
+        "e": [
+          "sparks crawling along concrete edge",
+          "sparks creeping along curb",
+          "concrete ledge scrape sparks"
+        ],
+        "c": [
+          "low amber friction sparks",
+          "slow sparks skimming pavement"
         ]
       }
     },

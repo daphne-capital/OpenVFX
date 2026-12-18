@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.deserts",
   "src": {
-    "effects/earth/deserts.ts": "1c18e4160ebdd4d7e7c52bdc3d9abb70114aeb52b211b6085b11a2de2feab8da"
+    "effects/earth/deserts.ts": "1bafd0915ee0f2c3159d58ceca1f648f9c88242ccadaae585db7b27b44115e3c"
   },
   "kind": "grains",
   "kind2": null,
@@ -134,6 +134,36 @@
           "golden light streaks sand ridge",
           "sunlight streaks across smooth ridge",
           "smooth sand ridge sun glint"
+        ]
+      },
+      "grainStorm": {
+        "e": [
+          "shifting grainy storm pattern",
+          "swirling sandstorm",
+          "windblown dust cloud",
+          "drifting sand grains"
+        ]
+      },
+      "tidalRipples": {
+        "e": [
+          "underwater sand ridges shifting",
+          "seabed sand ripples",
+          "submerged dune"
+        ],
+        "c": [
+          "current sweeping sand",
+          "drifting silt"
+        ]
+      },
+      "rollingSand": {
+        "e": [
+          "windblown sand ripples rolling",
+          "wind ripples in sand",
+          "rolling sand ridges"
+        ],
+        "c": [
+          "sand blowing uphill",
+          "rippling desert slope"
         ]
       }
     },

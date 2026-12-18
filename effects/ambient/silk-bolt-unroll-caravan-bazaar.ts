@@ -301,6 +301,8 @@ export default defineEffect({
   id: 'ambient.silk-bolt-unroll-caravan-bazaar',
   title: 'Selvedge tongue peels free',
   category: 'ambient',
+  kind: 'peel',
+  objects: ['tableLip', 'silkBolt'],
   source: 'silk-bolt-unroll-caravan-bazaar/selvedge-tongue-peels-free',
   use: 'The loose selvedge tongue of a wrapped silk bolt lifts from its wooden core, glides with a soft sheen over the lip of a bazaar counter and drapes down while the bolt begins to turn; place on a stall, cloth table or merchant reveal.',
   find: {
@@ -383,6 +385,21 @@ export default defineEffect({
       params: { unrollSpeed: 0.65, sheenStrength: 0.45, dustMotes: 0 },
       parts: { motes: { off: true } },
       volume: 0.55,
+    },
+    paperRoll: {
+      about: 'A roll of ivory paper unwinds across a wooden table and curls just over the edge.',
+      colors: ['#f6f4ee', '#eae7df', '#c6c1b6'],
+      glow: 0,
+      params: {
+        unrollSpeed: 0.8, sheenStrength: 0.25, clothWidth: 0.67, boltSize: 0.67,
+        spanReach: 2.28, drapeDepth: 0.45, rippleAmp: 0.2, dustMotes: 0,
+      },
+      parts: {
+        tableLip: { colors: ['#af7650', '#62402c', '#ce9764'] },
+        silkBolt: { colors: ['#f4f1e9', '#8e6449', '#fffdf5'] },
+        sheen: { off: true },
+      },
+      volume: 0.25,
     },
     ribbonSwish: {
       about: 'A slender silk sash whipped swiftly over a compact counter lip with a light rustle.',

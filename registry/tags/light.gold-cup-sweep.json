@@ -26,6 +26,50 @@
   "note": "split: cup is the trophy; sheen, glints and static remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "gold trophy shine pass",
+        "diagonal glint across trophy",
+        "sparkling gold victory cup",
+        "star emblem trophy gleam",
+        "golden cup rim sparkle",
+        "light streak over prize cup",
+        "shiny first place trophy"
+      ],
+      "c": [
+        "trophy pop up",
+        "golden trophy icon",
+        "two handled award cup",
+        "champion cup reveal",
+        "victory trophy animation",
+        "polished gold award",
+        "trophy with a star",
+        "tournament win sparkle",
+        "cup highlight swipe",
+        "achievement trophy glint",
+        "sparkle on gold rim"
+      ],
+      "l": [
+        "first place reward",
+        "match won",
+        "championship results",
+        "achievement unlocked",
+        "podium celebration",
+        "victory screen"
+      ]
+    },
+    "zh": {
+      "e": [
+        "金奖杯扫光",
+        "星标奖杯闪亮",
+        "奖杯边缘闪光"
+      ],
+      "c": [
+        "夺冠奖杯",
+        "金杯弹出",
+        "胜利界面"
+      ]
+    },
     "variants": {
       "staticReveal": {
         "e": [
@@ -35,7 +79,30 @@
         "c": [
           "glitch trophy reveal"
         ]
+      },
+      "silver": {
+        "e": [
+          "wide silver trophy glint",
+          "second place cup reverse sweep"
+        ],
+        "c": [
+          "runner up award",
+          "silver prize shine"
+        ]
+      },
+      "miniature": {
+        "e": [
+          "tiny trophy quick gleam",
+          "small milestone cup pop"
+        ],
+        "c": [
+          "mini award icon",
+          "brief achievement flash"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T18:22:55.107Z",
+    "src": "86d40c2b579824d87adb3f18902c58c04cf07aabb446f6ae283ecf8a500aac0d"
   }
 }

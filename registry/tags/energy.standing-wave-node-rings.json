@@ -2,7 +2,7 @@
   "v": 1,
   "id": "energy.standing-wave-node-rings",
   "src": {
-    "effects/energy/standing-wave-node-rings.ts": "cfeb01594715024ecf5cb8d34b6edb4bec6f41d2a46d528b24e0f82b2037edf6"
+    "effects/energy/standing-wave-node-rings.ts": "c02e40e514ae5e430fbea08b9e991a8be6f524c23ae2ae6e1942ab07034adc31"
   },
   "kind": "glow",
   "kind2": "rings",
@@ -118,6 +118,17 @@
           "clean calm green glass well",
           "small quiet acoustic lamp",
           "no particle jade pillar"
+        ]
+      },
+      "plasticInterference": {
+        "e": [
+          "vibrating plastic interference waves",
+          "overlapping plastic wave rings",
+          "wobbling pink interference bands"
+        ],
+        "c": [
+          "plastic resonance",
+          "wave interference"
         ]
       }
     },

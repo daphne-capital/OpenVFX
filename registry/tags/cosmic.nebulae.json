@@ -2,7 +2,7 @@
   "v": 1,
   "id": "cosmic.nebulae",
   "src": {
-    "effects/cosmic/nebulae.ts": "43c1c2e4520bd6bccdd49c31ec6e4c4965a0476b6e758b8510b8ed7c047048c8"
+    "effects/cosmic/nebulae.ts": "97763dacebfeb850e1be0a68bda05c747d2e7bb2ea7b75d3b203f2f518f54c90"
   },
   "kind": "vapour",
   "kind2": null,
@@ -116,6 +116,17 @@
           "sickly glowing green spire",
           "corrosive alien vapor tower",
           "poisonous space cloud"
+        ]
+      },
+      "peelingVeils": {
+        "e": [
+          "peeling gas layers fading",
+          "gas sheets peeling away",
+          "fading layers of nebula gas"
+        ],
+        "c": [
+          "turquoise gas cloud shedding wisps",
+          "eroding blue gas pillar"
         ]
       }
     },

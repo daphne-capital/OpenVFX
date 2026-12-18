@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.barge-lantern-wake",
   "src": {
-    "effects/light/barge-lantern-wake.ts": "ef343c0cdb90666e9328053909d8209843439e7ebc6bf9317dc9be6d79ebb8f5"
+    "effects/light/barge-lantern-wake.ts": "7fb66edbe743c9aac365fc045a5506ce7948b14ea760de83eefe2506e8fef3cf"
   },
   "kind": "glow",
   "kind2": "rings",
@@ -163,6 +163,39 @@
         "c": [
           "swinging oil lamp",
           "hanging iron lantern"
+        ]
+      },
+      "swingTrails": {
+        "e": [
+          "swaying lanterns leaving light curves",
+          "swinging lantern light trails",
+          "golden lantern arcs"
+        ],
+        "c": [
+          "curved light ribbons",
+          "swaying hanging lamp"
+        ]
+      },
+      "bendingReflection": {
+        "e": [
+          "lantern reflection bending on water",
+          "rippling lantern reflection",
+          "swaying lantern over water"
+        ],
+        "c": [
+          "golden light on ripples",
+          "wavering lamplight on water"
+        ]
+      },
+      "whiteWake": {
+        "e": [
+          "white wake trailing on water",
+          "white boat wake",
+          "trailing white ripples"
+        ],
+        "c": [
+          "wake behind a boat",
+          "spreading stern waves"
         ]
       }
     },

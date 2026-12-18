@@ -231,6 +231,17 @@ export default defineEffect({
       },
       volume: 0.7, pitch: 1.25,
     },
+    muddySilt: {
+      about: 'A cloud of brown silt billows from the pond bed and thins into drifting grains beneath the water surface.',
+      colors: ['#588c91', '#9f693e', '#a2c5bf'], speed: 0.7, glow: 0, volume: 0,
+      params: { bubbles: 2, size: 0.5, depth: 1.8, rise: 1.8, spread: 0.7, spray: 0, silt: 24, seep: 16, width: 3.5, shimmer: 0 },
+      parts: {
+        silt: { size: 3.6, stretch: [1.2, 1.38], offset: [0, 0.26] },
+        seep: { colors: ['#805430', '#a47a4a', '#bf905b'], size: 0.75, offset: [0, 0.18] },
+        surface: { colors: ['#528f94', '#45767e', '#83aca6'] },
+        bubbles: { size: 0.55 }, ripples: { off: true },
+      },
+    },
   },
   build(fx) {
     pond(fx, false);

@@ -301,6 +301,8 @@ export default defineEffect({
   id: 'earth.dune-fixation-sandbag-grid',
   title: 'Dune fixation sandbag grid',
   category: 'earth',
+  kind: 'peel',
+  objects: ['checkerMesh', 'sandbags', 'meshRoll'],
   use: 'A roll of woven straw mesh unspools across a bare dune crest, unfurling checkerboard squares and pinning each row flat with sandbags.',
   find: {
     en: [
@@ -381,6 +383,13 @@ export default defineEffect({
       about: 'A fast, wide emergency fortification strip slapped down with heavy sandbags and light dust.',
       speed: 1.3,
       params: { rollSpeed: 1.65, stripLength: 4.5, stripWidth: 1.95, sandbagSize: 1.45, dust: 6 },
+    },
+    floatingStemGrid: {
+      about: 'A loose grid of woven green stems with straw ties hangs unsupported in soft ripples.',
+      colors: ['#84ad45', '#386a49', '#e5b855', '#fffcd3'],
+      speed: 0.78,
+      params: { meshTension: 0.1, stripLength: 3.5, stripWidth: 2.3, panelSize: 0.9, rollSpeed: 1.25, dust: 0, grains: 0 },
+      parts: { meshRoll: { off: true }, sandbags: { off: true }, tensionSeam: { off: true }, pinGlints: { off: true } },
     },
     fineLattice: {
       about: 'A compact, tightly woven synthetic blue-and-gold mesh strip laid cleanly with no sand puffs.',

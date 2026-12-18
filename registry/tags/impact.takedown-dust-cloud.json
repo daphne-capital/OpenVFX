@@ -2,7 +2,7 @@
   "v": 1,
   "id": "impact.takedown-dust-cloud",
   "src": {
-    "effects/impact/takedown-dust-cloud.ts": "1dfa4b728c47937f75b8d7f37bbbeba9ee9bcba0a3d957c7b09f00496cf15071"
+    "effects/impact/takedown-dust-cloud.ts": "3f4d42db7abc6c17763058124bb9b9eae69330b9268369a9c4272d5a7be38cac"
   },
   "kind": "deform",
   "kind2": "vapour",
@@ -127,6 +127,17 @@
         "c": [
           "dirt ring impact",
           "muddy wrestling thud"
+        ]
+      },
+      "screenwideRipple": {
+        "e": [
+          "screenwide ripple cloud thinning",
+          "expanding cloud ring",
+          "wide fading mist ripple"
+        ],
+        "c": [
+          "blue dust wave",
+          "cloud thinning at edges"
         ]
       }
     },

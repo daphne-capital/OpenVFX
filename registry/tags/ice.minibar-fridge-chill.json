@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.minibar-fridge-chill",
   "src": {
-    "effects/ice/minibar-fridge-chill.ts": "cc7dd1c67117ee9b4cd4a2f6ec6098d4e103db1bd68441c3d46eda20b62cc943"
+    "effects/ice/minibar-fridge-chill.ts": "24a1d7dbcdebf6126dd9f8a5997ea07893fdd969db1225ca0f5c3e25ef61183a"
   },
   "kind": "lightcast",
   "kind2": "fog",
@@ -121,6 +121,33 @@
         "c": [
           "mist free mini fridge spill",
           "tiny dorm cooler glow"
+        ]
+      },
+      "lightsOutMist": {
+        "e": [
+          "lights out lingering cold mist",
+          "lingering cold floor fog",
+          "slow blue frost mist",
+          "cold floor fog creeping",
+          "ground hugging cold mist",
+          "creeping floor fog"
+        ],
+        "c": [
+          "blackout",
+          "dark room",
+          "low fog spreading across floor",
+          "chilled vapor drifting along ground"
+        ]
+      },
+      "underDoorFog": {
+        "e": [
+          "fog creeping under door",
+          "mist seeping beneath door",
+          "floor fog from doorway"
+        ],
+        "c": [
+          "low drifting mist",
+          "cold vapor across floor"
         ]
       }
     },

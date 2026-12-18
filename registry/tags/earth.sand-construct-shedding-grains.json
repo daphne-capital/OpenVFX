@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.sand-construct-shedding-grains",
   "src": {
-    "effects/earth/sand-construct-shedding-grains.ts": "82a7c20543aaddd71cb4925ae9c60caa83b1c6b68147275daff95f8a3e20b71c"
+    "effects/earth/sand-construct-shedding-grains.ts": "3ba9789120ccc855b94eec9331a1da360d40c08ff25d3fb244f5c5ff17b41e7d"
   },
   "kind": "grains",
   "kind2": null,
@@ -158,6 +158,28 @@
           "subtle loose sand dust",
           "light falling sand grit",
           "dislodged fine sand grains"
+        ]
+      },
+      "thinSandSheet": {
+        "e": [
+          "thin sand sheet pouring down",
+          "falling sand curtain",
+          "fine sand pouring vertically"
+        ],
+        "c": [
+          "sand waterfall",
+          "hourglass sand stream"
+        ]
+      },
+      "crumblyFoam": {
+        "e": [
+          "crumbly foam shedding clumps",
+          "falling foam chunks",
+          "foam crumbs breaking off"
+        ],
+        "c": [
+          "soft white clumps",
+          "crumbling foam edge"
         ]
       }
     },

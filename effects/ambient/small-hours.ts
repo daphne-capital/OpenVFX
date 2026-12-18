@@ -120,6 +120,13 @@ export default defineEffect({
       about: 'A thin sliver of light with no floor tiles or dust, for a door barely open.',
       params: { doorGap: 0.1, fanOut: 0.15, motes: 0 }, parts: { tiles: { off: true } },
     },
+    foldingFlare: {
+      about: 'A wedge of amber light fans out, flares gold at its wide end and folds back to a point.',
+      colors: ['#ff9328', '#ed4010', '#ffbf42', '#fff6ca'],
+      speed: 1.8, intensity: 1.25, glow: 1.3,
+      params: { doorGap: 0.1, fanOut: 0.42, floorReach: 3.4, openTime: 1.65, motes: 0, warmth: 0.9 },
+      parts: { tiles: { off: true }, doorway: { off: true }, warmth: { stretch: [1, 3.2] } },
+    },
     hallwaySlice: {
       about: 'A narrow, cold pale-blue slice of hallway light with no tiles or warm pool that recedes as the door shuts.',
       colors: ['#5e7d9e', '#9cbcd8', '#cfe3f4', '#eef6fc'],

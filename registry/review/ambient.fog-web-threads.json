@@ -1,0 +1,16 @@
+{
+  "id": "ambient.fog-web-threads",
+  "author": "sonnet-build-2119",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/fog-web-threads.ts": "a2ff9225122f010af62ee127b866e0f23eeb3f98c7f52a7fe00027717d71bca6",
+    "shapes/fog-web-threads.ts": "c31cd6e0ccee7b9be0564723e0daa2d855fbece287d76c2dea55e21a07f98577",
+    "shapes/leaf-fog-reveal.ts": "4fd22df764354cfaa485147a11085f168a2655a537c4cd73f158d0280e914cf7"
+  },
+  "sheet": "77444c58912341403cb8e9512ab6f9fd53892b22f95ebac564915b501ae6df6a",
+  "at": "2026-12-17T20:47:02.151Z",
+  "history": []
+}

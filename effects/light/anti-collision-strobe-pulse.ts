@@ -304,6 +304,26 @@ export default defineEffect({
       params: { flashCount: 2, flashSoftness: 1.38, cloudWidth: 4.2, cloudThickness: 0.6, bloomRadius: 1.55, flareReach: 1.55, mistRate: 9 },
       parts: { cumulusDeck: { offset: [0, -0.32], stretch: [1, 0.62] } },
     },
+    warmFog: {
+      about: 'A bank of low fog glows softly from within with warm amber light.',
+      colors: ['#c59160', '#ffca91', '#dca16a', '#ffeac0'],
+      glow: 1.8,
+      params: { flashCount: 1, flashSoftness: 1.85, cloudThickness: 0.7, cloudWidth: 4.5, baseGlow: 0.85, bloomRadius: 1.4, mistRate: 0 },
+      parts: { strobeCore: { off: true }, undersideBloom: { off: true }, strobeLight: { off: true }, cumulusDeck: { offset: [0, -0.25], stretch: [1, 0.65] } },
+      speed: 0.5,
+      volume: 0,
+    },
+    asphaltStrobe: {
+      about: 'An amber warning strobe casts a low oval of light across dark asphalt with each flash.',
+      colors: ['#ed770b', '#303138', '#ffad15', '#ffdf78'],
+      params: { flashCount: 2, flashSoftness: 0.86, cloudThickness: 0.55, cloudWidth: 4.4, bloomRadius: 1.58, flareReach: 0.78, baseGlow: 0.13, mistRate: 0 },
+      parts: {
+        cumulusDeck: { offset: [0, -0.46], stretch: [1.07, 0.36] },
+        undersideBloom: { offset: [0, -0.42], stretch: [1.08, 0.2] },
+        strobeCore: { offset: [0, 0.05], size: 0.88 },
+      },
+      volume: 0,
+    },
     greenStormGlow: {
       about: 'A broad green glow swells beneath a dark storm cloud and fades to a soft emerald rim.',
       colors: ['#39ee82', '#24374b', '#15b668', '#aeff89'],

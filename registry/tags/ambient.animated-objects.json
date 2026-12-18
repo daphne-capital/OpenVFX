@@ -80,12 +80,17 @@
       "kettle": {
         "e": [
           "steaming copper kettle",
-          "fast hopping brass pot"
+          "fast hopping brass pot",
+          "steaming pot lid bouncing",
+          "rattling kettle lid",
+          "teapot lid popping up"
         ],
         "c": [
           "heavy steam clouds",
           "low quick kettle bounce",
-          "boiling stovetop kettle"
+          "boiling stovetop kettle",
+          "boiling kettle",
+          "puffs of steam"
         ]
       },
       "lazy": {

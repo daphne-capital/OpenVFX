@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "water.swaying-pouch-droplets",
+  "search": {
+    "variants": {
+      "fabric": {
+        "e": [
+          "water droplets on fabric",
+          "rain beading on cloth",
+          "water beads on textile"
+        ],
+        "c": [
+          "wet fabric"
+        ]
+      }
+    }
+  }
+}

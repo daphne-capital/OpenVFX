@@ -1,0 +1,15 @@
+{
+  "id": "fire.campfire-rewind",
+  "author": "astra-build-1755",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/fire/campfire-rewind.ts": "7c3dc3f85dac8e428008af3443acbc1351afda86693df7b5fb94a51256e85e61",
+    "shapes/campfire-rewind.ts": "70a0756af1f34ab03fbe7f9aab69c350f0dca1f93bc15392155557e42400ccc5"
+  },
+  "sheet": "0546d6b27b669858b987555c204698dad95e9e49c1a30e96c27f96ca9ccb7a32",
+  "at": "2026-12-17T18:29:44.747Z",
+  "history": []
+}

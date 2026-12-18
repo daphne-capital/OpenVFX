@@ -23,6 +23,52 @@
   "note": "veil, wake and rings are all fullscreen overlay",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "expanding grayscale rings",
+        "ripples on grey background",
+        "monochrome echo circles",
+        "silver rings spreading outward",
+        "greyout with pulsing rings",
+        "fainting screen ripples",
+        "concentric metallic waves"
+      ],
+      "c": [
+        "screen turning gray",
+        "outward ripple pulses",
+        "echo wave overlay",
+        "successive circular waves",
+        "embossed silver circles",
+        "rings radiating from center",
+        "full screen ripple fade",
+        "loss of consciousness",
+        "passing out transition",
+        "vision fading to grey",
+        "pulsating bullseye"
+      ],
+      "l": [
+        "dazed vision",
+        "concussion effect",
+        "stun recovery",
+        "underwater sound wave",
+        "hypnotic circles",
+        "dream transition"
+      ]
+    },
+    "zh": {
+      "e": [
+        "灰屏同心圆扩散",
+        "灰色回声波纹",
+        "晕倒时的扩散圆环",
+        "银色圆环渐隐"
+      ],
+      "c": [
+        "失去意识",
+        "视野变灰",
+        "多重环形波",
+        "全屏涟漪"
+      ]
+    },
     "variants": {
       "slowMetal": {
         "e": [
@@ -32,7 +78,30 @@
         "c": [
           "silver circles fade out"
         ]
+      },
+      "sonar": {
+        "e": [
+          "fast turquoise sonar rings",
+          "thin teal ocean pulses"
+        ],
+        "c": [
+          "submarine ping",
+          "underwater echo scan"
+        ]
+      },
+      "sunrise": {
+        "e": [
+          "rose and gold double ripple",
+          "two soft dawn rings"
+        ],
+        "c": [
+          "pastel sunrise pulse",
+          "translucent pink sky waves"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T21:29:56.767Z",
+    "src": "2f670b277249030a785b1f197e148e1553cb94f67b3535360231b8b7961ab0b3"
   }
 }

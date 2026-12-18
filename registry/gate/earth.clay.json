@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/clay.ts": "24ffa1c8cf8f3d262f729d887cfe012c6edc6d9e821caa14b6612952c8f39ef1",
+    "effects/earth/clay.ts": "73d07f6ff9361a37fb93ba74203bed2678e45411281c41ead73d030d19da7c52",
     "shapes/earth-clay.ts": "0cb07c2df280fcd9332c9ed99249ed0e8299fdc6b5d533a05bc540e8ee6caa90"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 18,
@@ -34,14 +34,22 @@
       "wax",
       "deep",
       "petite",
-      "glowStamp"
+      "glowStamp",
+      "dustyStamp",
+      "paleMudMark",
+      "shadedStamp",
+      "flourHandprint"
     ],
     "variantReach": {
       "mud": 3,
       "wax": 3,
       "deep": 4.2,
       "petite": 2.55,
-      "glowStamp": 3.3
+      "glowStamp": 3.3,
+      "dustyStamp": 3.45,
+      "paleMudMark": 4.495,
+      "shadedStamp": 4.943,
+      "flourHandprint": 4.343
     },
     "closest": {
       "id": "poison.corrode",

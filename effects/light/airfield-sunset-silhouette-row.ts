@@ -327,6 +327,8 @@ export default defineEffect({
   id: 'light.airfield-sunset-silhouette-row',
   title: 'Airfield Sunset Silhouette Row',
   category: 'light',
+  kind: 'rim',
+  objects: ['sunsetSky', 'airfieldStrip', 'planes'],
   use: 'A row of parked small propeller planes tied down on a grass strip at sunset: a thin rim light creeps along each cowling and lingers on the last plane as the others go dark.',
   find: {
     en: ['airfield', 'sunset', 'propeller planes', 'silhouette', 'rim light', 'cowling', 'dusk', 'grass strip', 'hangar', 'aviation'],
@@ -368,6 +370,17 @@ export default defineEffect({
       about: 'Cool pale-rose and lavender first light from the opposite horizon across two widely spaced planes with soft motes.',
       colors: ['#ffa6c9', '#3a4266', '#8ce0ff', '#ffffff'],
       params: { planeCount: 2, rowSpacing: 1.2, sunAngle: -0.68, sunHeight: 0.65, planeScale: 1.22, moteRate: 16 },
+    },
+    meadowSunset: {
+      about: 'A low amber sun casts a warm band of light across open grass as pollen drifts past.',
+      colors: ['#ff933d', '#833d4b', '#ffdf83', '#fff6d1'],
+      params: { sunHeight: 0.18, sunAngle: -0.48, rimLightStrength: 1.45, glintRate: 0, moteRate: 7 },
+      parts: {
+        planes: { off: true },
+        rimRays: { off: true },
+        airfieldStrip: { colors: ['#e6ae45', '#455827', '#ffe786'], stretch: [1, 4.5], offset: [0, 1.85] },
+      },
+      speed: 0.68,
     },
     hangarQuiet: {
       about: 'A restrained twilight silhouette row with faint rim glow and no sunset sky glow or sparkling glints.',

@@ -257,6 +257,8 @@ export default defineEffect({
   id: 'impact.sesame-press-drip',
   title: 'Sesame Press Drip',
   category: 'impact',
+  kind: 'rings',
+  objects: ['pressRim', 'wedge', 'mallet'],
   use: 'A wooden mallet strikes an ash wedge set into a stacked sesame seed cake, sending ripples outward across the mash surface to the wooden rim and squeezing out oil drips. Play it at the impact spot.',
   find: {
     en: ['sesame press', 'oil press', 'ash wedge', 'wooden mallet', 'mash ripple', 'wedge knock', 'seed cake', 'oil drip'],
@@ -333,6 +335,16 @@ export default defineEffect({
       scale: 0.65,
       speed: 1.3,
       params: { pressRadius: 1, wedgeSize: 0.8, oilDrips: 6, chips: 4 },
+    },
+    wallKnock: {
+      about: 'A sharp knock on a wall sends a single split ring outward from the point of impact.',
+      colors: ['#936448', '#ce9b63', '#e7c399'],
+      speed: 1.25,
+      params: { knockForce: 1.6, pressRadius: 1.85, swingSpeed: 1.65, oilDrips: 0, chips: 0 },
+      parts: {
+        pressRim: { off: true }, wedge: { off: true }, mallet: { off: true },
+        ripples: { colors: ['#936448', '#ce9b63', '#e7c399'], size: 1.5 },
+      },
     },
   },
   build(fx) {

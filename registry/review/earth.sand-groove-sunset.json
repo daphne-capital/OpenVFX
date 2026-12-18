@@ -1,0 +1,15 @@
+{
+  "id": "earth.sand-groove-sunset",
+  "author": "astra-build-1841",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/earth/sand-groove-sunset.ts": "9f5ba362be8fadf516873ee260478dfa1e1b22f6affc224b38e53a1795599d34",
+    "shapes/sand-groove-sunset.ts": "ee1161da7a885b9c81d35e47d1dc14d72b4af1e2bc96d2074d82448a65a3dc23"
+  },
+  "sheet": "7187219343391b9558aa345712a8e82ac27b58360419777f101d4f88d5bc1dd0",
+  "at": "2026-12-17T18:59:45.690Z",
+  "history": []
+}

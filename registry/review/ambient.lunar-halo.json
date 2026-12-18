@@ -1,0 +1,15 @@
+{
+  "id": "ambient.lunar-halo",
+  "author": "astra-build-1613",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/lunar-halo.ts": "81738ae7cd35bed1791a5d38c73093a1c81e05d8e67063216c3fc7f9986cc0b3",
+    "shapes/lunar-halo.ts": "d3a9a17b2139c5f0c651a606854fc845e59a9ef92c5d73d520e042bc917cff93"
+  },
+  "sheet": "4ea02448e7096f9255756bdcec87208907851d0c2cec0800b486d04a470d0633",
+  "at": "2026-12-17T17:24:30.873Z",
+  "history": []
+}

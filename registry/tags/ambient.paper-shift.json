@@ -1,0 +1,83 @@
+{
+  "v": 1,
+  "id": "ambient.paper-shift",
+  "search": {
+    "en": {
+      "e": [
+        "lined paper turning blue",
+        "dye creeping up paper",
+        "pink note turns blue",
+        "ink spreading up page",
+        "notebook sheet color transition",
+        "paper absorbing blue dye"
+      ],
+      "c": [
+        "stained loose leaf paper",
+        "color wash on note",
+        "ink bleed on stationery",
+        "soaking lined sheet",
+        "paper stain spreading",
+        "dog eared note",
+        "ruled notebook page",
+        "punched paper icon",
+        "blue ink creeping upward",
+        "page tint wipe"
+      ],
+      "l": [
+        "journal update",
+        "quest note reveal",
+        "diary entry",
+        "color change puzzle",
+        "school stationery",
+        "magic letter",
+        "document status change"
+      ]
+    },
+    "zh": {
+      "e": [
+        "粉色纸张变蓝",
+        "墨水沿纸上渗",
+        "横线纸染色"
+      ],
+      "c": [
+        "纸页变色",
+        "墨迹晕染"
+      ]
+    },
+    "variants": {
+      "litmus": {
+        "e": [
+          "red litmus turning blue"
+        ],
+        "c": [
+          "ph test strip",
+          "unlined indicator paper",
+          "alkaline color test"
+        ]
+      },
+      "sepia": {
+        "e": [
+          "notebook page aging to sepia"
+        ],
+        "c": [
+          "amber paper stain",
+          "antique cream paper",
+          "yellowing journal leaf"
+        ]
+      },
+      "mint": {
+        "e": [
+          "lilac note turning mint"
+        ],
+        "c": [
+          "mint green paper wash",
+          "folded pastel memo",
+          "quick green ink stain"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T19:35:29.682Z",
+    "src": "e18263a95a81ba0ade2532c6543d46aa3690074ef28c6d3a541f6572f54afdf2"
+  }
+}

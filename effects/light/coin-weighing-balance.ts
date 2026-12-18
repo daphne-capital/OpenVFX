@@ -257,6 +257,8 @@ export default defineEffect({
   id: 'light.coin-weighing-balance',
   title: 'Coin Weighing Balance',
   category: 'light',
+  kind: 'glow',
+  objects: ['flagstones', 'arches', 'lamps'],
   source: 'coin-weighing-balance/tessul-lamp-arch-glow',
   use: 'Oil lamps hang beneath the stone arches of a dusk rest-house courtyard, pooling warm flickering light onto the flagstones until the arched bays glow like a row of small suns.',
   find: {
@@ -326,6 +328,16 @@ export default defineEffect({
       colors: ['#f08a6c', '#452b36', '#ffd9c2'],
       params: { lampCount: 2, archHeight: 0.82, flickerDepth: 0.25, embers: 0, motes: 8 },
       parts: { sunHalos: { off: true } },
+    },
+    brickAfterglow: {
+      about: 'Two pools of amber light fade across rows of red brick paving.',
+      colors: ['#ff8738', '#783123', '#ffca78'],
+      params: {
+        lampCount: 2, arcadeWidth: 1.9, archHeight: 0.72, poolReach: 1.25,
+        warmTint: 0.92, flickerDepth: 1.1, embers: 0, motes: 0,
+      },
+      parts: { arches: { off: true }, lamps: { off: true }, sunHalos: { off: true } },
+      speed: 0.4,
     },
   },
   build(fx) {

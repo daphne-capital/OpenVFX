@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.rock-cycle",
   "src": {
-    "effects/earth/rock-cycle.ts": "5e3e94b9d3a060ea39a2e1b0b34eb6f8b07a8f65a2aea31f10aec61b667fbc36"
+    "effects/earth/rock-cycle.ts": "bbf0e4611423b49974b52a9ee664f65012116f9fdf82be734d9f20bcb8f532c9"
   },
   "kind": "grains",
   "kind2": "rings",
@@ -147,6 +147,51 @@
           "falling sugar crystal dust",
           "bright white sparkling specks",
           "fine salt sprinkle sparkle"
+        ]
+      },
+      "dustVeil": {
+        "e": [
+          "falling grain dust veil",
+          "fine dust falling",
+          "golden grain curtain"
+        ],
+        "c": [
+          "grain elevator dust",
+          "wheat dust settling"
+        ]
+      },
+      "metalDust": {
+        "e": [
+          "falling metal dust column",
+          "steel powder falling",
+          "stream of iron filings",
+          "silver dust raining down"
+        ],
+        "c": [
+          "metal shavings",
+          "falling metallic particles"
+        ]
+      },
+      "gildedSlate": {
+        "e": [
+          "glittering dust settling on rocks",
+          "gold dust on slate",
+          "sparkling dust on stone"
+        ],
+        "c": [
+          "glints falling onto a ledge",
+          "gold flecks over bedrock"
+        ]
+      },
+      "pinkBrine": {
+        "e": [
+          "layered pink salt water bands",
+          "pink brine layers",
+          "pink salt deposits"
+        ],
+        "c": [
+          "shallow salt lake",
+          "settling salt crystals"
         ]
       }
     },

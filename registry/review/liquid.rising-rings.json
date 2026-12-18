@@ -1,0 +1,15 @@
+{
+  "id": "liquid.rising-rings",
+  "author": "astra-build-1783",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/liquid/rising-rings.ts": "7696ad720ca6465f39c84ce1c3a7d95660df0945366eba8aafffe6fa36c4c026",
+    "shapes/rising-rings.ts": "b1cc19d133209f83994a2e766ed8f0b305a609fdf8602add1ddbccded06453c4"
+  },
+  "sheet": "a728e8856786b7f4dc983268747c3d0894baab7b749c9f1239d22932867faded",
+  "at": "2026-12-17T18:41:34.824Z",
+  "history": []
+}

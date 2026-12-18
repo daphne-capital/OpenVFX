@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.sinking-cloud",
   "src": {
-    "effects/ambient/sinking-cloud.ts": "629291f23d356687d4cb27759a543a96c33fd2120ff437eed216be84d2caaa1e"
+    "effects/ambient/sinking-cloud.ts": "026163840b409c616d0c2c21f53173f984beaa060d8f19e250d565bd8e39a46a"
   },
   "kind": "vapour",
   "kind2": "motes",
@@ -113,6 +113,39 @@
           "desert cloud sand streaks",
           "hanging grit curtain from cloud",
           "vertical sand falling from cloud"
+        ]
+      },
+      "fogCurtain": {
+        "e": [
+          "fog curtain dropping down",
+          "descending curtain of mist",
+          "falling sheet of fog"
+        ],
+        "c": [
+          "wall of grey mist",
+          "fog pouring down"
+        ]
+      },
+      "gildedFlecks": {
+        "e": [
+          "gilded flecks drifting down",
+          "falling gold leaf",
+          "drifting gold flakes"
+        ],
+        "c": [
+          "golden dust",
+          "amber glints"
+        ]
+      },
+      "swayingMist": {
+        "e": [
+          "hazy mist column swaying",
+          "swaying pillar of fog",
+          "narrow drifting mist plume"
+        ],
+        "c": [
+          "soft silver haze",
+          "wavering vapor column"
         ]
       }
     },

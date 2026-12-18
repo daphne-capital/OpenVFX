@@ -1,0 +1,15 @@
+{
+  "id": "light.lantern-warmup",
+  "author": "astra-build-2698",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/lantern-warmup.ts": "62042a476d3575025903c955dfa117e82e836c1933ff9c93649cafeaead6ba4b",
+    "shapes/lantern-warmup.ts": "08e9aacfc782579f4ebbb48685514a5b1e2e342b4780be9e1a685f9b29157353"
+  },
+  "sheet": "776e9c6211191942617bbb57ee4b912541a06eaf65cd49812a06064adebc6c88",
+  "at": "2026-12-18T00:07:26.511Z",
+  "history": []
+}

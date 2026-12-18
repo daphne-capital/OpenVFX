@@ -150,6 +150,31 @@ export default defineEffect({
         spider: { off: true },
       },
     },
+    electricBlueRope: {
+      about: 'Two electric blue strands twist into a rope with cyan sparks shimmering at the crossings.',
+      colors: ['#1044ff', '#0b3d91', '#008aff', '#32bcff'],
+      glow: 1.3,
+      speed: 1.25,
+      params: { length: 3.8, drop: 0.6, coil: 1.8, spin: 3, width: 1.8, glow: 1.5, sway: 0.9, glint: 1.6, motes: 22, spider: 0 },
+      parts: {
+        glints: { colors: ['#86eeff', '#0b3d91', '#008aff', '#b4faff'] },
+        rafter: { off: true },
+        spider: { off: true },
+      },
+    },
+    dewyFenceThreads: {
+      about: 'Two fine silk threads sway beneath a wooden fence rail with beads of dew glinting where they cross.',
+      colors: ['#8dc6cf', '#795239', '#c3e8e9', '#f3ffff'],
+      speed: 0.75,
+      params: { length: 2.8, drop: 0.6, coil: 0.8, spin: 0, width: 0.65, glow: 0.3, sway: 2, glint: 1.4, motes: 0, spider: 0 },
+      parts: {
+        thread: { stretch: [1.45, 1] },
+        glints: { stretch: [1.45, 1] },
+        spider: { off: true },
+        motes: { off: true },
+        rafter: { colors: ['#976a46', '#67452f', '#cfa87a', '#ffe7bf'], stretch: [1.85, 1.2], offset: [0, -0.18] },
+      },
+    },
   },
   source: 'african-folklore/thread-paid-out',
   build(fx) {

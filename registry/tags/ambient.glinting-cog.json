@@ -27,7 +27,70 @@
   "note": "cog glint and fleck remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "spinning cogwheel",
+        "shiny gear turning",
+        "gear with moving glint",
+        "rotating spoked cog",
+        "sparkle on gear teeth",
+        "metal cog animation",
+        "turning gear icon"
+      ],
+      "c": [
+        "gear wheel",
+        "cog",
+        "spinning machine part",
+        "working gear mechanism",
+        "clockwork spinner",
+        "revolving sprocket",
+        "shining metal teeth",
+        "rotating axle marker",
+        "mechanical loading icon",
+        "gear rim highlight",
+        "moving clock parts"
+      ],
+      "l": [
+        "steampunk machinery",
+        "clock tower puzzle",
+        "factory floor",
+        "settings button",
+        "machine objective",
+        "mechanical contraption"
+      ]
+    },
+    "zh": {
+      "e": [
+        "旋转的金属齿轮",
+        "齿轮反光",
+        "闪亮的齿轮图标"
+      ],
+      "c": [
+        "机械转轮",
+        "钟表齿轮"
+      ]
+    },
     "variants": {
+      "brass": {
+        "e": [
+          "slender brass watch gear",
+          "fine gold watch cog"
+        ],
+        "c": [
+          "delicate clock mechanism",
+          "thin spoked gear"
+        ]
+      },
+      "iron": {
+        "e": [
+          "slow iron drive gear",
+          "heavy iron cogwheel"
+        ],
+        "c": [
+          "industrial drive wheel",
+          "slow turning machinery"
+        ]
+      },
       "eyeGlint": {
         "e": [
           "tiny eye glint slow turn",
@@ -37,6 +100,9 @@
           "robot iris reflection"
         ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T14:54:21.652Z",
+    "src": "ee3df814a5a4a0a736eb2643fd678b5fed7ab72a086c3c88fc3c0e2c131fb177"
   }
 }

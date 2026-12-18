@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.radiation",
   "src": {
-    "effects/ambient/radiation.ts": "e610c2e95199a272f756ccab9c412daa853678e3df68bd0b631d985a0bcf9200"
+    "effects/ambient/radiation.ts": "7b2c2f417f295969cf74f2999d4137f5a39fa320acaa2bf9d1dde28b1bed209e"
   },
   "kind": "trail",
   "kind2": "rings",
@@ -127,6 +127,28 @@
           "wisp trail in mist",
           "amber glow in haze",
           "light trail through fog"
+        ]
+      },
+      "flashlight": {
+        "e": [
+          "murky underwater flashlight",
+          "underwater flashlight beam",
+          "diver flashlight"
+        ],
+        "c": [
+          "murky water light beam",
+          "deep sea torch"
+        ]
+      },
+      "spectralLance": {
+        "e": [
+          "spectral lance with water trail",
+          "ghostly spear trailing bubbles",
+          "violet lance with watery wake"
+        ],
+        "c": [
+          "magic water projectile",
+          "ethereal bolt with ripple"
         ]
       }
     },

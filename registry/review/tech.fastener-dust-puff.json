@@ -1,0 +1,15 @@
+{
+  "id": "tech.fastener-dust-puff",
+  "author": "astra-build-2154",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/fastener-dust-puff.ts": "a2c6b8e452747c706347cb3ca45cd7c7117705efbb83de727fff360e52e259c0",
+    "shapes/fastener-seat.ts": "cdaa6d022dc41ac70c758f0dc035d3da3fd7fc73d9001991d0d1e3161bf249c0"
+  },
+  "sheet": "42503c11e72e517a17e4ffa9a3f04de6c8fe2c9e49de71c49de6934886b039ee",
+  "at": "2026-12-17T21:01:21.123Z",
+  "history": []
+}

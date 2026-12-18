@@ -22,6 +22,48 @@
   "note": "spill, pool and reflection are all lamplight",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "floor spotlight turning amber",
+        "white stage light warming up",
+        "oval light fading on floorboards",
+        "floor glow shifting to gold",
+        "amber spotlight on wooden floor",
+        "stage light pool warming"
+      ],
+      "c": [
+        "soft circle on floor",
+        "lamplight across wooden boards",
+        "golden light patch",
+        "spotlight fading away",
+        "warm oval of light",
+        "floorboards under spotlight",
+        "stage lamp dimming",
+        "yellow glow underfoot",
+        "soft edged floor illumination",
+        "light warming then fading"
+      ],
+      "l": [
+        "theater lighting cue",
+        "solo performance",
+        "curtain call",
+        "cozy interior",
+        "stage entrance",
+        "character reveal",
+        "end of scene"
+      ]
+    },
+    "zh": {
+      "e": [
+        "舞台地面光斑变暖",
+        "白色聚光变金黄",
+        "木地板上的暖光"
+      ],
+      "c": [
+        "舞台灯渐暗",
+        "椭圆光斑"
+      ]
+    },
     "variants": {
       "fadeOut": {
         "e": [
@@ -31,7 +73,30 @@
         "c": [
           "stage lamp going dark"
         ]
+      },
+      "moonlight": {
+        "e": [
+          "wide moonlight patch on floor"
+        ],
+        "c": [
+          "cool blue room spill",
+          "pale nighttime floor light",
+          "soft moonlit boards"
+        ]
+      },
+      "footlight": {
+        "e": [
+          "pink footlight along stage edge"
+        ],
+        "c": [
+          "narrow blush spotlight",
+          "rosy stage lip",
+          "thin pink floor glow"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T19:35:29.551Z",
+    "src": "ffdfe37f57c71471827d5c85ba933d46e22267eddbc606c1685871adb8d6a5da"
   }
 }

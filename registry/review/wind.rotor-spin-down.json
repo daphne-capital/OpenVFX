@@ -1,0 +1,15 @@
+{
+  "id": "wind.rotor-spin-down",
+  "author": "astra-build-1985",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/wind/rotor-spin-down.ts": "76dbfd157fc14f50d6de15573d67e44ba8d136b2ef115db95f46e33b118a4859",
+    "shapes/swept-rotor.ts": "e71ede118150f8706b1be99399eb9fdedb5ee6bae8a63f293e54f74a93ff93c4"
+  },
+  "sheet": "b2712dd35d8492beef67111b7cecd82b971ab8720cba4adc3fec989ff6975af2",
+  "at": "2026-12-17T20:05:37.798Z",
+  "history": []
+}

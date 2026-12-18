@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.amber-camp-lights-on-snow",
   "src": {
-    "effects/light/amber-camp-lights-on-snow.ts": "4e398762427dc2fbdd10eb92b87350770e063e63dddb73af4a6a0a351d434b3e"
+    "effects/light/amber-camp-lights-on-snow.ts": "65d0d60a5520709eaf8527eb2e3d3b8a74caf1aacdb1486a1804beb4ddf52f92"
   },
   "kind": "lamprow",
   "kind2": "motes",
@@ -139,6 +139,50 @@
           "emerald snowbank glow",
           "polar green snow light",
           "arctic glow on drifted snow"
+        ]
+      },
+      "icingLights": {
+        "e": [
+          "flickering warm lights on icing",
+          "warm lights on frosting",
+          "twinkling lights on icing"
+        ],
+        "c": [
+          "cake frosting glow",
+          "vanilla icing lights"
+        ]
+      },
+      "fogLanterns": {
+        "e": [
+          "flickering lantern light in fog",
+          "lanterns flickering in mist",
+          "foggy lantern glow"
+        ],
+        "c": [
+          "amber lights in haze",
+          "misty path lamps"
+        ]
+      },
+      "underSnowDots": {
+        "e": [
+          "warm dots glow under snow",
+          "amber lights beneath snow",
+          "glowing dots under snowfall"
+        ],
+        "c": [
+          "snow covered lights",
+          "winter ground glow"
+        ]
+      },
+      "glowingSnowSteam": {
+        "e": [
+          "glowing steam over snow",
+          "blue vapor above snow",
+          "luminous snow mist"
+        ],
+        "c": [
+          "icy ground fog",
+          "steaming snowbank"
         ]
       }
     },

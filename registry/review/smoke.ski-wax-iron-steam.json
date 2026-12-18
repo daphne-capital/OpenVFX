@@ -1,16 +1,16 @@
 {
   "id": "smoke.ski-wax-iron-steam",
-  "author": "build-d-799",
+  "author": "astra-build-1363",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/smoke/ski-wax-iron-steam.ts": "9cbd5259d2f1c99320efaa1bcd70c4d98a18030cf12d6e6a99725b09aefe8ac6",
+    "effects/smoke/ski-wax-iron-steam.ts": "ee1363ad7028dc2d846e2d7a34d2452ebb4790ec7ef2939fb52dc3d045e566d2",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/smoke-ski-wax-iron-steam.ts": "9f94efbc320880508e3cbd565468b20eff672bc7572566673075b6936cf36b40"
   },
   "sheet": "aa36dc2186052a8077f77b1c81fa8058bfdec2c96e97a549b76ea2b385c58e0a",
-  "at": "2026-12-17T11:39:44.440Z",
+  "at": "2026-12-17T15:07:50.369Z",
   "history": []
 }

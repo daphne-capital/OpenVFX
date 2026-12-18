@@ -2,7 +2,7 @@
   "v": 1,
   "id": "cosmic.moon",
   "src": {
-    "effects/cosmic/moon.ts": "fc41d67185123665fc83e8e6d8882d2839acfc0a65b8bb221c50a0b38dd75c42"
+    "effects/cosmic/moon.ts": "80789d6ea0a971d3d89020283751da8169b28039abfa93f96051ed348f6fc220"
   },
   "kind": "sky",
   "kind2": null,
@@ -119,6 +119,28 @@
           "faraway full moon",
           "tall forest silhouette",
           "subtle night moon"
+        ]
+      },
+      "skyFade": {
+        "e": [
+          "pale moon dissolving into sky",
+          "fading full moon",
+          "silver moon fading away"
+        ],
+        "c": [
+          "moon disappearing at dawn",
+          "moonlight fading into blue"
+        ]
+      },
+      "greyMoon": {
+        "e": [
+          "faint grey moon disc brightening",
+          "dim gray moon brightens",
+          "silver moonrise"
+        ],
+        "c": [
+          "pale lunar disc",
+          "moon rising without stars"
         ]
       }
     },

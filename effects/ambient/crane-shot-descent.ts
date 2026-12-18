@@ -325,6 +325,8 @@ export default defineEffect({
   id: 'ambient.crane-shot-descent',
   title: 'Crane Shot Descent',
   category: 'ambient',
+  kind: 'trail',
+  objects: ['pivotHinge', 'jibArm'],
   use: 'A camera crane jib swings smoothly on a gleaming brass pivot hinge across a film set, tracing a warm luminous light ribbon behind its descending gimbal tip.',
   find: {
     en: ['crane shot', 'camera jib', 'brass pivot hinge', 'jib arm sweep', 'film set crane', 'cinema boom trail', 'gimbal descent'],
@@ -371,6 +373,20 @@ export default defineEffect({
     stageRig: {
       about: 'Wide overhead theatrical gantry rig with long jib reach, broad warm trail and rich floating stage dust.',
       params: { armLength: 1.9, pivotGlow: 1.4, trailWidth: 1.6, dustMotes: 26 },
+    },
+    brassFanPivot: {
+      about: 'A four-point glint turns across the brass pivot of a small standing fan.',
+      colors: ['#c18a32', '#693912', '#ffe094'],
+      scale: 1.65,
+      glow: 0.45,
+      params: { armLength: 0.8, pivotGlow: 0.52, sweepArc: 1.75, glints: 6, dustMotes: 0 },
+      parts: {
+        pivotHinge: { size: 1.9 },
+        jibArm: { off: true },
+        cameraBeam: { off: true },
+        tipTrail: { off: true },
+        light: { off: true },
+      },
     },
     tabletopJib: {
       about: 'Compact macro studio jib with short arm, gentle dip and quiet minimal sound.',

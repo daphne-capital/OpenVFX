@@ -2,7 +2,7 @@
   "v": 1,
   "id": "fire.spark-scatter-flight",
   "src": {
-    "effects/fire/spark-scatter-flight.ts": "1eaf8947c7df9967acee028b63607e9bacf36a64d29e0abb28522f3c0cf777bf"
+    "effects/fire/spark-scatter-flight.ts": "f86a35bf627c4de47df4016bdd7b4ece314cda9e3342f6286981f63df433982c"
   },
   "kind": "spray",
   "kind2": null,
@@ -103,6 +103,28 @@
         "c": [
           "slow sparkling motes",
           "low gravity glitter"
+        ]
+      },
+      "planktonScatter": {
+        "e": [
+          "glowing points scattering in water",
+          "underwater glowing particle scatter",
+          "bioluminescent plankton drifting apart",
+          "scattered turquoise underwater lights"
+        ],
+        "c": [
+          "disturbed luminous plankton"
+        ]
+      },
+      "unwindingGust": {
+        "e": [
+          "bright air streaks unwinding fast",
+          "unfurling wind streaks",
+          "quick curling gust"
+        ],
+        "c": [
+          "arcing white wind trails",
+          "blue air ribbons"
         ]
       }
     },

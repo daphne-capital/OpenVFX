@@ -62,6 +62,12 @@ export default defineEffect({
       params: { radius: 1.8, crackSpacing: 1.4, crackSpeed: 0.93, crackWidth: 0.8, rimeGlow: 0.65, soilTone: 0.1, glints: 38, chill: 0 },
       parts: { front: { off: true }, chips: { off: true }, glints: { size: 2.5 } },
     },
+    dockRime: {
+      about: 'A thin crust of salt-white ice spreads over the dock boards and glints along fine seams.',
+      colors: ['#83cbe7', '#b3dbec', '#e4fbff', '#ffffff'],
+      params: { radius: 1.45, crackSpacing: 0.48, crackSpeed: 0.8, soilTone: 0.28, crackWidth: 0.5, rimeGlow: 0.78, glints: 26, chill: 0 },
+      parts: { front: { off: true }, chips: { off: true }, light: { off: true }, glints: { size: 2.2 } },
+    },
     iceThaw: {
       about: 'A warm sunlit thaw ring expands across pale ice, melting it into glistening water with rising vapor.',
       colors: ['#8ee4ff', '#275f73', '#ffd88a', '#fff6dc'],

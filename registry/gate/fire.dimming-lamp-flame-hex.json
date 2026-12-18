@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/fire/dimming-lamp-flame-hex.ts": "309effa1030979583be68660b89895c30427b50f58be52d07777083355489b45",
+    "effects/fire/dimming-lamp-flame-hex.ts": "1614ff97b823cf54b0bdfdacc0854d42805ecea17ccbaae5cd672d34b769be49",
     "shapes/fire-dimming-lamp-flame-hex.ts": "1ac73c1504b61c13c0d4a1fa8513ca6b82839628cd7e3a5c54e6b6220b313e43"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 19,
@@ -41,7 +41,8 @@
       "hearthAmber",
       "dyingVioletWick",
       "quietSconce",
-      "keeperLantern"
+      "keeperLantern",
+      "swayingSootFlame"
     ],
     "variantReach": {
       "dawnLantern": 1.873,
@@ -49,7 +50,8 @@
       "hearthAmber": 1.602,
       "dyingVioletWick": 1.706,
       "quietSconce": 1.109,
-      "keeperLantern": 2.186
+      "keeperLantern": 2.186,
+      "swayingSootFlame": 1.733
     },
     "closest": {
       "id": "fire.biochar-kiln-soil-carts",

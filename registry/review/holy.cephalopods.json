@@ -1,17 +1,17 @@
 {
   "id": "holy.cephalopods",
-  "author": "astra-build-89",
+  "author": "astra-build-2257",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/holy/cephalopods.ts": "5bbd5db35b2fbd3a153cd40808980fe47531c9c0bdeaeaec9a5ff50b0066bd5d",
+    "effects/holy/cephalopods.ts": "606f6ebe06b26921a2037c2c505d797fa70ce1c33aa4184a393131770cba63d5",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/holy-cephalopod.ts": "e5ae3ea4078501c9a507820f1bc8ed431cec2b60e4335379293b7535c5431149",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "8a544696e44844e789752e671bd1dd9a2e46953828d136d86d4896d274bc2397",
-  "at": "2026-12-17T01:50:35.982Z",
+  "at": "2026-12-17T21:24:04.166Z",
   "history": []
 }

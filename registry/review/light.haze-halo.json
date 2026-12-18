@@ -1,0 +1,15 @@
+{
+  "id": "light.haze-halo",
+  "author": "astra-build-1674",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/haze-halo.ts": "d3fd34dfafd389085a5032d0bdb55dc4ddc60d9fab5cb6fe7265623bc18fec22",
+    "shapes/haze-halo.ts": "9535118ad62ecdd6424b7722e2ecdfa4462fc951ecb4c9f111c71d2a3d295336"
+  },
+  "sheet": "b0582e58934d69782b04b936c07c1a07e4dcffc2cffbcc28f4d1ef4179040841",
+  "at": "2026-12-17T17:51:09.195Z",
+  "history": []
+}

@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/energy/graze-sparks.ts": "268e23cc4ca8ae442356e9d6aa27ac826b51e2beb0556b3939c05fdc7d25ebb5",
+    "effects/energy/graze-sparks.ts": "aff52d667ff96ef4b8fa32b4004ed81c1620f3bc5cd9e4a890b63e3f1813b082",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "a2781fb3",
+  "core": "6c72e12c8",
   "warned": [
     "has-event"
   ],
@@ -41,6 +41,7 @@
       "whisper",
       "plasma",
       "razor",
+      "concreteCrawl",
       "heavy"
     ],
     "variantReach": {
@@ -48,6 +49,7 @@
       "whisper": 0.958,
       "plasma": 1.05,
       "razor": 1.344,
+      "concreteCrawl": 1.197,
       "heavy": 1.33
     },
     "closest": {

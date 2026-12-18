@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.ambient-color-spill-glow",
   "src": {
-    "effects/light/ambient-color-spill-glow.ts": "5f7ed8ebb7bfaf14b1f3c0dc50815c779440879773bad6963bb93b8f05bdf353"
+    "effects/light/ambient-color-spill-glow.ts": "bcc76c96ca7126c889c36f565b63ec0e8b592699091055becb99d2ac1129c701"
   },
   "kind": "glow",
   "kind2": null,
@@ -121,6 +121,28 @@
           "calm breathing core light",
           "gentle bioluminescent chest glow",
           "slow pulsing badge light"
+        ]
+      },
+      "tableZone": {
+        "e": [
+          "soft colored table zone glow",
+          "turquoise tabletop play zone",
+          "soft oval zone highlight"
+        ],
+        "c": [
+          "tabletop area glow",
+          "colored play area light"
+        ]
+      },
+      "sleeveSmears": {
+        "e": [
+          "colored light smears on sleeve",
+          "cyan and pink reflections",
+          "neon spill on fabric"
+        ],
+        "c": [
+          "sleeve highlights",
+          "reflected light on clothing"
         ]
       }
     },

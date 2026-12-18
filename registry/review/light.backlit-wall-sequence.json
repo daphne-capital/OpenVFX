@@ -1,0 +1,15 @@
+{
+  "id": "light.backlit-wall-sequence",
+  "author": "astra-build-2600",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/backlit-wall-sequence.ts": "ae217ce4fdf0d17034b60ab17f7778706f011dcedead2b42aa48ad766eae871f",
+    "shapes/backlit-wall-sequence.ts": "dbbc9ba35447fba1b7b431485950731372412ea18d34cda728f028d455890865"
+  },
+  "sheet": "3090774d0a777c469a3b80966fb92523a44760329165cec46c2a731deca9895b",
+  "at": "2026-12-17T23:42:07.963Z",
+  "history": []
+}

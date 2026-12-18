@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.stag-antler-branching-growth",
   "src": {
-    "effects/ambient/stag-antler-branching-growth.ts": "c893caee5698f9c11c982cf977079a71f6d80eb2d62bac514db6220d173f967e"
+    "effects/ambient/stag-antler-branching-growth.ts": "7a88a2a02a24142561a233e79b76660ba94a6a2ecf7ad9745803ece95935a90d"
   },
   "kind": "growth",
   "kind2": "branch",
@@ -151,6 +151,17 @@
           "luminous coral growth",
           "reef branch accretion",
           "bioluminescent coral tips"
+        ]
+      },
+      "blueSpikes": {
+        "e": [
+          "glowing blue spikes growing",
+          "rising blue spikes",
+          "curved blue spikes"
+        ],
+        "c": [
+          "four luminous spikes",
+          "ice blue tips"
         ]
       }
     },

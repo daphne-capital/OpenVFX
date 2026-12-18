@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.lantern-warmup",
+  "search": {
+    "variants": {
+      "goldCircle": {
+        "e": [
+          "glowing lantern casts gold circle",
+          "lantern circle of light"
+        ],
+        "c": [
+          "round pool of lamplight"
+        ]
+      }
+    }
+  }
+}

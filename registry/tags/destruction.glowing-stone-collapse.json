@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.glowing-stone-collapse",
   "src": {
-    "effects/destruction/glowing-stone-collapse.ts": "12a88b74f5b44a16ad5ddbd4536ed7d5264a548db55139dc95b3faefb046b8ba"
+    "effects/destruction/glowing-stone-collapse.ts": "f64b5b36e0137ddd450e9c736ae231fdab8dd95c78446236a0b3608e81a71570"
   },
   "kind": "debris",
   "kind2": null,
@@ -94,6 +94,39 @@
           "steel dissolving into luminous sparks",
           "glowing nanite swarm from metal",
           "metal dissolving into light swarm"
+        ]
+      },
+      "rainbowBloom": {
+        "e": [
+          "rainbow glow spreading from rock",
+          "rainbow light from stone",
+          "rock releasing rainbow sparks"
+        ],
+        "c": [
+          "multicolored glowing cracks",
+          "prismatic boulder burst"
+        ]
+      },
+      "heavySnow": {
+        "e": [
+          "heavy snow breaking into chunks",
+          "packed snow slab breaking apart",
+          "crumbling snow chunks"
+        ],
+        "c": [
+          "roof snow breaking on impact",
+          "falling clumps of snow"
+        ]
+      },
+      "stoneBridge": {
+        "e": [
+          "glowing stone bridge falling apart",
+          "collapsing stone bridge",
+          "crumbling bridge deck"
+        ],
+        "c": [
+          "glowing cracks across stone span",
+          "falling masonry"
         ]
       }
     },

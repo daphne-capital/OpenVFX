@@ -485,6 +485,8 @@ export default defineEffect({
   id: 'light.camera-lucida-prism',
   title: 'Camera Lucida Prism',
   category: 'light',
+  kind: 'lightcast',
+  objects: ['glassWedge'],
   source: 'camera-lucida-prism/lucida-wedge-rim-split',
   use: 'An optical prism or guiding beam bends light sideways onto a surface while splitting a chromatic fringe along its lower rim; play while aiming, inspecting, or projecting an overlay and stop when lifted.',
   find: {
@@ -586,6 +588,20 @@ export default defineEffect({
       params: { wedgeSize: 1.3, wedgeTilt: 0.65, beamWidth: 1.55, beamReach: 1.25, rimWidth: 1.4, sweepSpeed: 3, dustRate: 22 },
       volume: 1.15,
       pitch: 0.85,
+    },
+    faintGlassRim: {
+      about: 'A faint blue pulse catches the lower edge of a clear glass wedge.',
+      colors: ['#aac5d2', '#8196aa', '#d2e8f0'],
+      intensity: 0.4,
+      glow: 0.4,
+      params: { wedgeTilt: 0.08, wedgeSize: 1.2, rimWidth: 0.35, dustRate: 0, glintRate: 0 },
+      parts: {
+        windowBeam: { off: true },
+        bentBeam: { off: true },
+        paperPool: { off: true },
+        glassWedge: { brightness: 0.25 },
+        rimFringe: { brightness: 0.38 },
+      },
     },
     moonlight: {
       about: 'Slow, cool silver-indigo moonlight sliding through a compact wedge with an extra-bright paper pool.',

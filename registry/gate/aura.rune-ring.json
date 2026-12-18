@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/aura/rune-ring.ts": "b530a367561136b8758a53926c220edf03574e77755c61669daaeeb06bbddf85",
+    "effects/aura/rune-ring.ts": "a3b0d9f2c65ce6db015c4c25e4fcbc1d9b356dbe8b024cf4da5d0fcfae148bc4",
     "shapes/aura-rune-ring.ts": "f9522890323736240c3e7ea845216aac5dee6bda6031dc5cd2fce059d2259cf6",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "eccdce89",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 6,
@@ -39,6 +39,7 @@
       "curse",
       "arcane",
       "still",
+      "pastelGlitter",
       "compact"
     ],
     "variantReach": {
@@ -46,6 +47,7 @@
       "curse": 1.638,
       "arcane": 2.898,
       "still": 1.638,
+      "pastelGlitter": 1.638,
       "compact": 0.945
     },
     "closest": {

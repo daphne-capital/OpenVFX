@@ -90,6 +90,18 @@ export default defineEffect({
         powder: { colors: ['#e8f2fa', '#a8bfd1', '#ffffff'] },
       },
     },
+    ashOnSnow: {
+      about: 'Fine grey ash falls onto a growing snowbank and coats its crest in charcoal dust.',
+      colors: ['#d3d6da', '#979fa8', '#68696c'],
+      glow: 0,
+      speed: 0.82,
+      params: { radius: 2.08, depth: 1.32, pace: 0.58, crust: 0.26, rounding: 0.62, flakes: 205, flakeSize: 0.12 },
+      parts: {
+        flakes: { off: true },
+        powder: { size: 1.14, colors: ['#858381', '#525153', '#bab9b7'] },
+        drifts: { colors: ['#e3e6ea', '#a7b0ba', '#f5f6f8'] },
+      },
+    },
     dirtPile: {
       about: 'Falling earth grains and dust build a lumpy brown dirt pile with flanking ridges.',
       colors: ['#7d5b3d', '#3e2b1b', '#b2906d'],
@@ -98,6 +110,43 @@ export default defineEffect({
       parts: {
         flakes: { off: true },
         powder: { colors: ['#a8825c', '#63462b', '#d4b38e'] },
+      },
+    },
+    greySediment: {
+      about: 'Fine grey sediment settles in layers as a mound rises from the ground.',
+      colors: ['#888782', '#555551', '#aaa9a4'],
+      glow: 0,
+      params: { radius: 1.95, depth: 1.72, pace: 0.86, crust: 0.21, rounding: 0.34, flakes: 160, flakeSize: 0.068 },
+      parts: {
+        flakes: { off: true },
+        powder: { stretch: [0.68, 1], colors: ['#777672', '#53534f', '#999893'] },
+        drifts: { colors: ['#72716e', '#484845', '#92918d'] },
+      },
+    },
+    frostCrystals: {
+      about: 'Blue-white frost crystals sparkle across a deep bank of snow.',
+      colors: ['#6ba8d8', '#416caa', '#daefff'],
+      glow: 0.88,
+      params: { radius: 1.96, depth: 2.08, pace: 0.44, crust: 0.24, rounding: 0.38, flakes: 135, flakeSize: 0.16 },
+      parts: {
+        flakes: {
+          delay: 1.12, speed: 1.28, stretch: [0.61, 0.38], size: 1.95,
+          blend: 'add', colors: ['#edffff', '#79bcff', '#ffffff'],
+        },
+        powder: { off: true },
+      },
+    },
+    springThaw: {
+      about: 'Two low snowdrifts shrink away to reveal a strip of green ground.',
+      colors: ['#e1f2ff', '#92bbd6', '#ffffff'],
+      glow: 0,
+      speed: 0.72,
+      params: { radius: 2.12, depth: 1.55, pace: 0.44, rounding: 0.65, crust: 0.32, flakes: 78 },
+      parts: {
+        flakes: { speed: 1.55 },
+        powder: { off: true },
+        snowbank: { stretch: [1, 0.28], colors: ['#5caa38', '#357129', '#a0d654'] },
+        drifts: { speed: 1.48, stretch: [1.08, 1.25] },
       },
     },
     sparklingMelt: {

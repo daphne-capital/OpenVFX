@@ -1,0 +1,14 @@
+{
+  "id": "ambient.reed-waves",
+  "author": "astra-build-1959",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/reed-waves.ts": "de8b42c3bfdc8d01723561a31223369938da3a3cf52a594dac85f1a4e4b53ee2"
+  },
+  "sheet": "9089b33753db08670d21fc4a087b6ffb3661a9fe5dd131867caf83d4c923ed4a",
+  "at": "2026-12-17T20:00:07.379Z",
+  "history": []
+}

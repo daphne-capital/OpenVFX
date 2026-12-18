@@ -1,0 +1,15 @@
+{
+  "id": "ambient.leather-ring",
+  "author": "astra-build-1825",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/leather-ring.ts": "f767002b2db297cf4276b2fd902a41f4ec72323836c0c3a09afca49346ffd3ff",
+    "shapes/leather-band.ts": "42d92d72b2d5e60116647463e5f56dbbc87b135cfaa069bc2de6e73a97370c00"
+  },
+  "sheet": "02e98ecf423e9961829a7296d9efaad5461052ffbf9f812b653f3c3f2c081714",
+  "at": "2026-12-17T18:54:54.590Z",
+  "history": []
+}

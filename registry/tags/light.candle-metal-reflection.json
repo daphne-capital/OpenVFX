@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.candle-metal-reflection",
   "src": {
-    "effects/light/candle-metal-reflection.ts": "8fa02eb91633f10c23b6b9b05e7f4f411379799fb9ae3b02c434165aabeffa3d"
+    "effects/light/candle-metal-reflection.ts": "f470d8e47ddf2e0251188104af1884564d6b9d696dbd2bcab6df25637840fd17"
   },
   "kind": "reflect",
   "kind2": null,
@@ -130,6 +130,16 @@
           "transparent metal glare",
           "sprite overlay candlelight",
           "bare curved rim echo"
+        ]
+      },
+      "curvedMirrorWobble": {
+        "e": [
+          "curved mirror reflection wobble",
+          "wobbling mirror highlights",
+          "swaying silver mirror reflection"
+        ],
+        "c": [
+          "curved chrome shimmer"
         ]
       }
     },

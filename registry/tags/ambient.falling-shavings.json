@@ -23,6 +23,46 @@
   "note": "no objects; falling splinters, curls and chips remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "wood curls dropping into heap",
+        "planing shavings piling up",
+        "falling spiral wood chips",
+        "wood ribbons tumbling down",
+        "curly shavings settling",
+        "wood plane debris falling"
+      ],
+      "c": [
+        "woodworking scraps",
+        "pile of wood chips",
+        "wood flakes raining down",
+        "rolled wood strips",
+        "shavings under workbench",
+        "carving debris",
+        "wood turnings",
+        "spiral chips accumulating",
+        "carpentry waste",
+        "wood peelings"
+      ],
+      "l": [
+        "carpenter workshop",
+        "crafting station",
+        "whittling",
+        "lumber mill",
+        "cutting boards",
+        "woodshop floor"
+      ]
+    },
+    "zh": {
+      "e": [
+        "刨花飘落成堆",
+        "卷曲木屑落下"
+      ],
+      "c": [
+        "木工刨花",
+        "木屑堆积"
+      ]
+    },
     "variants": {
       "metal": {
         "e": [
@@ -32,7 +72,28 @@
         "c": [
           "sparkling metal swarf"
         ]
+      },
+      "cedar": {
+        "e": [
+          "slow falling cedar curls"
+        ],
+        "c": [
+          "broad coppery shavings",
+          "reddish wood strips"
+        ]
+      },
+      "sawdust": {
+        "e": [
+          "fine sawdust scattering wide"
+        ],
+        "c": [
+          "pale saw cut debris",
+          "tiny wood specks"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T13:47:48.227Z",
+    "src": "71ce7a9656a84a258d346c2e2f30f86a5fb42264f50b455eced0791ea9a57ed6"
   }
 }

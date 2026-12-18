@@ -252,6 +252,8 @@ export default defineEffect({
   id: 'debuff.ash-sigil-fade-wash',
   title: 'Ash Sigil Fade Wash',
   category: 'debuff',
+  kind: 'glyph',
+  objects: [],
   use: 'A glowing curse knot traces itself through pale ash with warm fading ember veins, then lifts and dissolves into drifting ash motes. Play it on a cursed or cleansed target.',
   find: {
     en: ['ash sigil', 'curse knot', 'vell knot', 'hex mark', 'curse lift', 'debuff sigil', 'ember rune', 'ash fade', 'curse dissolve'],
@@ -292,6 +294,12 @@ export default defineEffect({
       about: 'A dramatic curse-breaking lift: a wide five-lobed violet-amber knot that rises high and dissolves into a thick ash cloud.',
       colors: ['#c078ff', '#4b3366', '#ff8a3d', '#ffe8b8'],
       params: { radius: 1.65, lobes: 5, lift: 1.45, ashSpill: 50, emberVeins: 28 },
+    },
+    copperStamp: {
+      about: 'Fine grooves in a copper rosette glow gold and fade to a faint impression.',
+      colors: ['#8a3919', '#143b39', '#ff9b32', '#fff1b8'],
+      params: { radius: 1.65, lobes: 6, strokeWidth: 0.95, traceSpeed: 1.8, lift: 0.25, ashSpill: 0, emberVeins: 0, ashWash: 1.25 },
+      parts: { traceRibbon: { off: true } },
     },
     quickSeal: {
       about: 'A compact, rapid hex mark: a tight two-lobed knot with a fast snap trace and brief low lift.',

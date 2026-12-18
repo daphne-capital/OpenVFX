@@ -23,6 +23,47 @@
   "note": "troughs, crests and reflections are all water ripples",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "rainbow water rings",
+        "prismatic raindrop waves",
+        "multicolor ripple circles",
+        "neon pond rings",
+        "iridescent drop impact",
+        "expanding rings of reflected light",
+        "shimmering concentric ripples"
+      ],
+      "c": [
+        "water drop rings",
+        "pink and blue ripples",
+        "oval waves spreading outward",
+        "fading surface rings",
+        "puddle ripple burst",
+        "pebble hitting water",
+        "glowing circular waves",
+        "raindrop on a lake",
+        "reflective wave crests",
+        "water touch ripple"
+      ],
+      "l": [
+        "enchanted pool",
+        "fishing bite cue",
+        "tap feedback",
+        "night rain",
+        "sonar pulse",
+        "dreamy lake"
+      ]
+    },
+    "zh": {
+      "e": [
+        "彩虹水波纹",
+        "七彩同心涟漪"
+      ],
+      "c": [
+        "雨滴水圈",
+        "发光波纹扩散"
+      ]
+    },
     "variants": {
       "smallCircles": {
         "e": [
@@ -32,7 +73,30 @@
         "c": [
           "little pond ripples"
         ]
+      },
+      "sunset": {
+        "e": [
+          "copper lake ripples at dusk"
+        ],
+        "c": [
+          "slow sunset waves",
+          "long amber reflections",
+          "evening water glint"
+        ]
+      },
+      "roughPond": {
+        "e": [
+          "broken ripples from heavy drop"
+        ],
+        "c": [
+          "choppy rain rings",
+          "windblown pond waves",
+          "closely spaced wavelets"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T00:11:34.580Z",
+    "src": "65cbf6b75e78dfeba47a236c2ffb14422df15abf4d91aabf4f43c7f42349a14f"
   }
 }

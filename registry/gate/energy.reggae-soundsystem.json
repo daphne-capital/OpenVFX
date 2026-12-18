@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/energy/reggae-soundsystem.ts": "bc7b3568c32391556e051a265d311b44e9a76eef73215062c136af95273ac8c1",
+    "effects/energy/reggae-soundsystem.ts": "dc43ce31c9fe9245f8da89ddd71014d17c05ec30e9e8cee182c68c9cc60b69f8",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/energy-reggae-soundsystem.ts": "9f55b675c3605b12eb5058903e24735c60c8cdbb35c16f7240fac7ba2f740d13"
   },
-  "core": "a2781fb3",
+  "core": "6c72e12c8",
   "warned": [
     "forces-kept"
   ],
@@ -37,6 +37,7 @@
       "tweeter",
       "greenGoldRed",
       "wall",
+      "haloRing",
       "hush"
     ],
     "variantReach": {
@@ -44,6 +45,7 @@
       "tweeter": 2.31,
       "greenGoldRed": 3.66,
       "wall": 4.21,
+      "haloRing": 3,
       "hush": 1.611
     },
     "closest": {

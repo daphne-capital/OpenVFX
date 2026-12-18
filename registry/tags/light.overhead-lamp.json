@@ -1,0 +1,85 @@
+{
+  "v": 1,
+  "id": "light.overhead-lamp",
+  "search": {
+    "en": {
+      "e": [
+        "hanging lamp blinks twice",
+        "pendant bulb double dropout",
+        "overhead beam cuts out twice",
+        "ceiling bulb flickers then steadies",
+        "shaded lamp blinking off",
+        "pendant light double blink",
+        "hanging lamp beam sputter"
+      ],
+      "c": [
+        "flickering ceiling bulb",
+        "lamp with cone of light",
+        "pendant light going dark",
+        "intermittent overhead spotlight",
+        "bulb losing power",
+        "hanging lampshade glow",
+        "light pool blinking out",
+        "unsteady ceiling lamp",
+        "bulb coming back on",
+        "dangling light fixture",
+        "lamp shining onto floor"
+      ],
+      "l": [
+        "power surge",
+        "creepy basement",
+        "lights going out",
+        "haunted room",
+        "warehouse lighting",
+        "electrical fault",
+        "horror lighting cue"
+      ]
+    },
+    "zh": {
+      "e": [
+        "吊灯闪两下",
+        "顶灯忽灭两次后恢复",
+        "吊灯光柱闪烁"
+      ],
+      "c": [
+        "灯泡接触不良",
+        "地面光斑闪动",
+        "灯罩下的光束"
+      ]
+    },
+    "variants": {
+      "brightBloom": {
+        "e": [
+          "bright overhead lamp bloom",
+          "steady glowing ceiling light"
+        ],
+        "c": [
+          "warm pendant light halo"
+        ]
+      },
+      "interrogation": {
+        "e": [
+          "cold interrogation lamp cone",
+          "narrow beam under metal shade"
+        ],
+        "c": [
+          "harsh overhead spot",
+          "single chair lighting"
+        ]
+      },
+      "pilotLight": {
+        "e": [
+          "small amber passage lamp",
+          "short amber pool of light"
+        ],
+        "c": [
+          "cramped corridor lighting",
+          "tiny hanging fixture"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T19:35:29.519Z",
+    "src": "4a7921930e38a5102da84abfbc7641fe36ec90dae1f11c7f4c7008861bac333a"
+  }
+}

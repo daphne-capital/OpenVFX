@@ -1,0 +1,15 @@
+{
+  "id": "ambient.rolling-beads",
+  "author": "astra-build-1806",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/rolling-beads.ts": "ce9f8a55c77fd1c1f2d34827aa45aad112c7dbfd21e435c5d87ef900186e3d6f",
+    "shapes/rolling-bead.ts": "36982fbfc2b225ef0d2fdb5927dd3c4997c3fdf536d41f2600089ac9b9713950"
+  },
+  "sheet": "9d51e2dfb3025ed6e704cac29963e46545ee0a410a418901d73a7dfa9c4366cf",
+  "at": "2026-12-17T18:43:28.613Z",
+  "history": []
+}

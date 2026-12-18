@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.tundra",
   "src": {
-    "effects/ambient/tundra.ts": "715904f1aea02edf97520f84d1951e3f0c6f823dd06f777999f25003f90ac996"
+    "effects/ambient/tundra.ts": "0a1852fa0fed3cdb1fbcb8d5fe0d22be019ab8faf0b8387373e00f1bd3193a7a"
   },
   "kind": "creep",
   "kind2": "branch",
@@ -143,6 +143,17 @@
           "morning frost melt circle",
           "ice melting puddle spread",
           "sunlit ice defrost ring"
+        ]
+      },
+      "dockRime": {
+        "e": [
+          "icy crust on dock",
+          "frost on pier boards",
+          "ice coating wooden planks"
+        ],
+        "c": [
+          "frozen boardwalk",
+          "slippery deck"
         ]
       }
     },

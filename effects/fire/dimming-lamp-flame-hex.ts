@@ -288,6 +288,11 @@ export default defineEffect({
       about: 'Tall watchman storm lantern with broad brass belly, bold creeping rings, high smoke plume and abundant flecks.',
       params: { lampSize: 1.68, brassTarnish: 1.5, smokeCurl: 1.6, tarnishFlakes: 20 },
     },
+    swayingSootFlame: {
+      about: 'A warm oil flame sways under a swaying wick smoke ribbon while dark soot wisps rise steadily from the chimney.',
+      colors: ['#ff9e3d', '#4a2a14', '#ffd27a'],
+      params: { smokeCurl: 1.75, sootMotes: 30, flameHeight: 1.2, brassTarnish: 0.5, tarnishFlakes: 3 },
+    },
   },
   build(fx) {
     make(fx, false);

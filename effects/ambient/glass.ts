@@ -96,12 +96,35 @@ export default defineEffect({
       colors: ['#ff8a1f', '#ffd27a', '#b83a0a', '#fff1c2'], parts: { pipe: { off: true }, furnace: { off: true } },
       params: { gatherSize: 0.7, sag: 1.2, dripSpeed: 0.6, glowLevel: 0.8, embers: 0, drips: 1, swirl: 0 }, speed: 0.8,
     },
+    dripSpark: {
+      about: 'A bead of molten glass stretches into a bright orange drip as gold sparks fly up around it.',
+      colors: ['#ff681c', '#ffbb32', '#f3410c', '#fff4be'],
+      parts: {
+        pipe: { off: true }, furnace: { off: true },
+        embers: { size: 1.2, offset: [0, 0.39], delay: 0.28, speed: 1.08 }, drips: { size: 2.1 },
+      },
+      params: { gatherSize: 0.76, sag: 1.2, dripSpeed: 1.9, glowLevel: 0.8, embers: 17, drips: 3, swirl: 0.25 }, speed: 1.35,
+    },
+    coolingDrips: {
+      about: 'White-hot glass stretches and sheds a string of molten beads as it cools to deep amber.',
+      colors: ['#913419', '#f88c32', '#74271b', '#fff4bb'],
+      parts: { pipe: { off: true }, furnace: { off: true }, drips: { size: 1.9 } },
+      params: { gatherSize: 0.8, sag: 1.1, dripSpeed: 2, glowLevel: 0.45, embers: 0, drips: 3, swirl: 0.3, spin: 0.75 },
+      speed: 0.7, scale: 1.15, glow: 0.55,
+    },
     coolingMatte: {
       about: 'A gather of glowing molten glass that dims and cools into a dull, matte charcoal-amber finish.',
       colors: ['#5c4c46', '#2e2a2c', '#3d3738', '#ffb338'],
       parts: { pipe: { off: true }, furnace: { off: true }, haze: { off: true } },
       params: { gatherSize: 1.05, sag: 0.65, dripSpeed: 0.8, glowLevel: 0.4, embers: 3, drips: 0, swirl: 0.35 },
       glow: 0.35, speed: 0.85,
+    },
+    fadingGlow: {
+      about: 'A bead of hot glass cools from pale gold to deep red as its amber glow fades.',
+      colors: ['#58130c', '#ef641b', '#a72c12', '#ffe496'],
+      parts: { pipe: { off: true }, furnace: { off: true }, haze: { size: 1.45 } },
+      params: { gatherSize: 1.25, sag: 0.3, dripSpeed: 0.5, glowLevel: 0.4, embers: 0, drips: 0, swirl: 0, spin: 0.5 },
+      speed: 0.7, volume: 0,
     },
   },
   build(fx) {

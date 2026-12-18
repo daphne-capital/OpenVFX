@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.volcanoes",
   "src": {
-    "effects/ambient/volcanoes.ts": "2800fb5e49a65ce3b6b21951c838edd12898822efb5482d8f695b1f1c548ebf3"
+    "effects/ambient/volcanoes.ts": "49069b5e0f96473086899ee6ed06a93251492dd4361f677b2bdb9f215e61ca7b"
   },
   "kind": "spray",
   "kind2": "vapour",
@@ -136,6 +136,17 @@
           "heated steel fissure forge sparks",
           "searing metal split glowing core",
           "smoldering iron crack ember glow"
+        ]
+      },
+      "coolingSpire": {
+        "e": [
+          "cooling lava vent spire",
+          "narrow magma jet",
+          "cooling lava fountain"
+        ],
+        "c": [
+          "glowing volcanic fissure",
+          "falling cinders"
         ]
       }
     },

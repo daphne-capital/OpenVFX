@@ -1,16 +1,16 @@
 {
   "id": "earth.canyons",
-  "author": "build-d-178",
+  "author": "astra-build-1302",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/earth/canyons.ts": "0040267f4097f722f58a451f4791c9f318e1a36d9ffa323a3366ec8142be42ad",
+    "effects/earth/canyons.ts": "57b55822f1e8fa15bca70e51d662728884ca5fab7557854d238dd1bd15491f14",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/earth-canyons.ts": "52756830756ab0cc7a48d8512a645dcf292a0780c57b5304d2cb697abd7bc551"
   },
   "sheet": "62754fb7127b10c8de6fac469a66d83c43a351876865e2a0eca51d0e9a160cef",
-  "at": "2026-12-17T06:31:45.743Z",
+  "at": "2026-12-17T13:54:30.085Z",
   "history": []
 }

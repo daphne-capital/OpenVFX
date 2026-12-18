@@ -2,7 +2,7 @@
   "v": 1,
   "id": "impact.critical-hit",
   "src": {
-    "effects/impact/critical-hit.ts": "7e356f2f6caf3cf2c745d5766c3d41a1f6036c0f5166f7be3d5c8d871c5774d0"
+    "effects/impact/critical-hit.ts": "09cdc62d0df457323f26bc974b028a83d8df46ee402bd465c113b38dc5e54bfe"
   },
   "kind": "glints",
   "kind2": null,
@@ -124,6 +124,14 @@
           "ringless quick crit spark",
           "clean understated hit flash",
           "light multi hit glint"
+        ]
+      },
+      "fishScaleGlint": {
+        "e": [
+          "sharp white glint across fish",
+          "fish scale glint",
+          "white flash on fish scales",
+          "silver fish flank reflection"
         ]
       }
     },

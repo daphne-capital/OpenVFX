@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.accumulating-snow-pile",
   "src": {
-    "effects/ice/accumulating-snow-pile.ts": "b9c39e98e92fa011c9a653de4d76e5e149559fdba0ae1552ee2c07963f79a6b4"
+    "effects/ice/accumulating-snow-pile.ts": "50e9f505897a838a6cfa70aec00c711576cf26e0bef49da030cab202a0215353"
   },
   "kind": "grains",
   "kind2": "motes",
@@ -144,6 +144,50 @@
           "falling sparkly snowflakes",
           "melting winter snow glow",
           "glinting snowflakes turning droplets"
+        ]
+      },
+      "frostCrystals": {
+        "e": [
+          "frost crystals sparkling in snow",
+          "glittering snowbank",
+          "ice crystals glinting in snow"
+        ],
+        "c": [
+          "sparkling snow",
+          "frost shimmer"
+        ]
+      },
+      "ashOnSnow": {
+        "e": [
+          "grey ash piling into snow",
+          "ash settling on snow",
+          "gray ash covering snowdrifts"
+        ],
+        "c": [
+          "soot dusting a snowbank",
+          "falling ash on snow"
+        ]
+      },
+      "greySediment": {
+        "e": [
+          "grey sediment mound rising",
+          "gray silt pile growing",
+          "sediment building up in layers"
+        ],
+        "c": [
+          "fine grey grains settling",
+          "heap of grey sand"
+        ]
+      },
+      "springThaw": {
+        "e": [
+          "receding snow revealing green ground",
+          "spring snowmelt",
+          "snow melting off grass"
+        ],
+        "c": [
+          "shrinking white drifts",
+          "green hillside emerging"
         ]
       }
     },

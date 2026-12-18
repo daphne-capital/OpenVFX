@@ -1,0 +1,15 @@
+{
+  "id": "ui.blinking-line-clear",
+  "author": "astra-remote-65-3",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ui/blinking-line-clear.ts": "06400859018b6cb932ff16eb238a1cebc45b2f6ff2b8a8d234c67a9cea6aceac",
+    "shapes/clearing-row.ts": "66c8dbf54a367abaccb0db69d30f7cfc7874ec3a9357cd177baea8ec140bcbe9"
+  },
+  "sheet": "69cc3507a3eb82b304a3f9ba53581c9bc855412ff76ce2eca6ab01c470435554",
+  "at": "2026-12-17T22:58:54.680Z",
+  "history": []
+}

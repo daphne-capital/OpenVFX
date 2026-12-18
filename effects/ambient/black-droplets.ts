@@ -506,6 +506,18 @@ export default defineEffect({
         glints: { colors: ['#fff5cc', '#ffd269', '#ffffff'], size: 0.55 },
       },
     },
+    bathDropletShadow: {
+      about: 'Soft blue-grey droplet shadows drift slowly downward over a bath surface supplied by the scene.',
+      speed: 0.32,
+      params: { count: 0.4, dropletSize: 1.24, drift: 0.28, buoyancy: -0.55, beamAngle: 0, beamStrength: 0 },
+      parts: {
+        lightField: { off: true },
+        beads: { colors: ['#577981', '#577981', '#486d74'] },
+        droplets: { off: true },
+        fineDroplets: { colors: ['#577981', '#486d74', '#63868b'] },
+        glints: { off: true },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

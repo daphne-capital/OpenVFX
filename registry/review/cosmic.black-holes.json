@@ -1,16 +1,16 @@
 {
   "id": "cosmic.black-holes",
-  "author": "sonnet-159",
+  "author": "astra-build-1797",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/cosmic/black-holes.ts": "96e4f00937a4b71fc4f5211b9eb98521aed29ba1f2a4ceab3e2e911ee08d887c",
+    "effects/cosmic/black-holes.ts": "e63329415217af77f989c3321a91f5d196ea40190edbb9577309e5be5f1ca979",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/cosmic-lens.ts": "9541822f3d238507d5a407eee816da6074d10b28e3cb288d4875e56a294f5cd5"
   },
   "sheet": "8490a9747d662072924f1dd493a35771b68252af0379b13cc82a5ea7736779d4",
-  "at": "2026-12-15T19:23:20.413Z",
+  "at": "2026-12-17T18:34:21.285Z",
   "history": []
 }

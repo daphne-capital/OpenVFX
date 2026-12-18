@@ -1,17 +1,17 @@
 {
   "id": "smoke.iron-sponge-steam-hiss",
-  "author": "neon",
+  "author": "astra-build-1361",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/smoke/iron-sponge-steam-hiss.ts": "56f640b427d99c99ec8d65b1372885a6c57242d8527a1e1d59ec5becfff46509",
+    "effects/smoke/iron-sponge-steam-hiss.ts": "200bab302e75c541ad400217ba7b222ca4e1c1f4dbd7902920b4861cfcd39195",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/smoke-iron-sponge-steam-hiss.ts": "70d359c4b23b539d431c0c13ae1d9cbceb682fe9ed8ab62a2b1ed52a02ad8ee6",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "b8f42b8f3af0664ec40f1a188f601b21915726e255418a6d29b51240a0293f9c",
-  "at": "2026-12-15T03:40:04.914Z",
+  "at": "2026-12-17T15:03:28.379Z",
   "history": []
 }

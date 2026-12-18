@@ -2,7 +2,7 @@
   "v": 1,
   "id": "holy.himalayan",
   "src": {
-    "effects/holy/himalayan.ts": "826b2339509e7e358b08944eea0d9d605725c898afd17e31b5b2bb0c696d8e03"
+    "effects/holy/himalayan.ts": "5dcc38628618a913bea30f5c28057aacee60a68f0b1a2208b59716dc60473a6a"
   },
   "kind": "strips",
   "kind2": null,
@@ -136,6 +136,27 @@
           "steady morning breeze",
           "amber pink cloth line",
           "early dawn pennants"
+        ]
+      },
+      "passGust": {
+        "e": [
+          "gusting mountain pass streaks",
+          "alpine wind streaks",
+          "gusts of blowing snow"
+        ],
+        "c": [
+          "snow swept across a ridge"
+        ]
+      },
+      "looseFibers": {
+        "e": [
+          "fluttering loose cloth fibers",
+          "windblown linen threads",
+          "loose fabric fibres"
+        ],
+        "c": [
+          "fraying cloth",
+          "threads drifting in wind"
         ]
       }
     },

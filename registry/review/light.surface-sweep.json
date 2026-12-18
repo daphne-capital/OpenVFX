@@ -1,0 +1,15 @@
+{
+  "id": "light.surface-sweep",
+  "author": "astra-build-1945",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/surface-sweep.ts": "dd97e9c1133759b4b41cd6737afd7aa957b639c2de4698e8547eafc5abe233f8",
+    "shapes/surface-sweep.ts": "a96219af5696209053194be476e612c3bd30cc660a4d41364b2a12d0889decb4"
+  },
+  "sheet": "9d93149de43c7e82633455e8f70e36e36e2f626d773a393cd080abb5e4d4e227",
+  "at": "2026-12-17T19:49:33.923Z",
+  "history": []
+}

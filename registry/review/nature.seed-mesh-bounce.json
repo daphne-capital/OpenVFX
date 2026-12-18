@@ -1,0 +1,14 @@
+{
+  "id": "nature.seed-mesh-bounce",
+  "author": "astra-build-2583",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/seed-mesh-bounce.ts": "144046604947ce1a5204c8385804801867d9157f28222badb78c5ee0407a71bd"
+  },
+  "sheet": "5475be6625b93dbd3b155ab492a1f1af24668ed19902c08ac42a68a071d8c08f",
+  "at": "2026-12-17T23:34:14.610Z",
+  "history": []
+}

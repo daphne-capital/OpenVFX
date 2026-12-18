@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.underground",
   "src": {
-    "effects/earth/underground.ts": "148c2f061e1bc49ff4939fd5ac7d701464845e0bbbba67176a22b73138e373cc"
+    "effects/earth/underground.ts": "ea1e24eef61fc69fd23767f81643338a5296a8ba7ace8428894886817c94a190"
   },
   "kind": "other",
   "kind2": null,
@@ -134,6 +134,17 @@
           "neat scientific cutaway",
           "tidy strata column",
           "no debris bore"
+        ]
+      },
+      "wetSlate": {
+        "e": [
+          "rock layers glistening with moisture",
+          "wet slate layers",
+          "glistening rock core"
+        ],
+        "c": [
+          "damp stone bands",
+          "water sheen on strata"
         ]
       }
     },

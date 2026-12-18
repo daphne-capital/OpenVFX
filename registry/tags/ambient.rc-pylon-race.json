@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.rc-pylon-race",
   "src": {
-    "effects/ambient/rc-pylon-race.ts": "42cc5f5c54d63ed296f5568377a852b0dd4acf85740da5ffe52360591c0b013d"
+    "effects/ambient/rc-pylon-race.ts": "8e5e5f32fd17ab4803ad42929779cf43875a51f7610b99fe2b301b7760cb2228"
   },
   "kind": "sweep",
   "kind2": "creep",
@@ -127,6 +127,29 @@
           "crisp morning frost mist",
           "cold breath haze",
           "winter sunbeam dust motes"
+        ]
+      },
+      "gleamingWipeStreak": {
+        "e": [
+          "gleaming wipe streak on surface",
+          "gleaming surface wipe streak",
+          "glossy surface wipe sheen"
+        ],
+        "c": [
+          "specular highlight sweep",
+          "clean surface glint",
+          "polished chrome shimmer"
+        ]
+      },
+      "silverLidShimmer": {
+        "e": [
+          "shimmering reflection on metal lid",
+          "silver lid shimmer",
+          "toolbox lid glint"
+        ],
+        "c": [
+          "light sweeping across steel",
+          "polished metal reflection"
         ]
       }
     },

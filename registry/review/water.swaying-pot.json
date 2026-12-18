@@ -1,0 +1,15 @@
+{
+  "id": "water.swaying-pot",
+  "author": "astra-build-2062",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/swaying-pot.ts": "887329ac1e61ea3b3269f043b4704dbc4ce25d8b90d6ee7ccddcc5b91465ae58",
+    "shapes/swaying-pot.ts": "37f261b2e582168a3e0502b18c1721fc94a2ab0639885cffa893946f81e8e2ba"
+  },
+  "sheet": "ad99d5ea1f12ddcf54b780f823b432fb6c7d832110fd88637fbbe05b8a4926bd",
+  "at": "2026-12-17T20:33:17.204Z",
+  "history": []
+}

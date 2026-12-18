@@ -2,7 +2,7 @@
   "v": 1,
   "id": "impact.board-break-splinter-burst",
   "src": {
-    "effects/impact/board-break-splinter-burst.ts": "25a677670354d0c06b66050566fa9c5ccf5946ed802fd1b2d4f821bf4db09608"
+    "effects/impact/board-break-splinter-burst.ts": "75e3983f05da7f5a16845964f83ecd54add26dfa3b76055d718856c362850d10"
   },
   "kind": "debris",
   "kind2": "spray",
@@ -20,16 +20,14 @@
       "earth"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:astra-build-2412",
   "at": "2026-12-16T21:36:16.134Z",
   "passes": 2,
   "note": "clamp sparks, crack flash, flying splinters and sawdust remain",
   "fixes": [
     "bare y -> c: little-left"
   ],
-  "flags": [
-    "moving-matter:planks"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -127,6 +125,17 @@
           "sparkless dojo wood break",
           "pale jade timber snap",
           "clean exhibition split"
+        ]
+      },
+      "sandScatter": {
+        "e": [
+          "wood splinters scatter on sand",
+          "wood chips in sand",
+          "sandy plank break"
+        ],
+        "c": [
+          "driftwood splinters",
+          "sandy wood debris"
         ]
       }
     },

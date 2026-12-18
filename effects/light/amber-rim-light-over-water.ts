@@ -448,6 +448,19 @@ export default defineEffect({
       },
       pitch: 0.82,
     },
+    lanternWaves: {
+      about: 'Warm lantern lights drift above dark water as bands of reflected gold roll across the waves.',
+      colors: ['#ff852c', '#102642', '#ffda78'],
+      speed: 0.65,
+      glow: 0.92,
+      params: { span: 3.65, crestArch: 0.36, rimThickness: 0.7, waveFreq: 1.28, shimmer: 1.08, glintRate: 5, mistRate: 8 },
+      parts: {
+        rimCrest: { stretch: [0.92, 0.36], brightness: 0.72, colors: ['#ff9e43', '#102642', '#ffda78'] },
+        rimHalo: { off: true },
+        mistMotes: { size: 2.25, stretch: [1.12, 1.25], offset: [0, 0.22], colors: ['#ffe393', '#ec4916', '#ff962b'] },
+        rippleBands: { colors: ['#ffda84', '#e65a18', '#ff9b30'] },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

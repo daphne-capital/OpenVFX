@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.coin-weighing-balance",
   "src": {
-    "effects/light/coin-weighing-balance.ts": "99543ec1e8e3a22803fc3031f57e66979fd74531845076dfca20586a9ee15521"
+    "effects/light/coin-weighing-balance.ts": "5a29826d7cf9051ab9c715e8e054f2be80a9874903ae2688afd2e8b643281344"
   },
   "kind": "glow",
   "kind2": null,
@@ -130,6 +130,17 @@
           "soft twilight lamps",
           "calm quiet bays",
           "gentle stone glow"
+        ]
+      },
+      "brickAfterglow": {
+        "e": [
+          "fading warm light on bricks",
+          "amber glow on brickwork",
+          "flickering light on brick paving"
+        ],
+        "c": [
+          "lamplight on masonry",
+          "brick courtyard at dusk"
         ]
       }
     },

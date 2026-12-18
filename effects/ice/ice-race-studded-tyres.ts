@@ -236,6 +236,8 @@ export default defineEffect({
   id: 'ice.ice-race-studded-tyres',
   title: 'Ice Race Studded Tyres',
   category: 'ice',
+  kind: 'spray',
+  objects: ['stud'],
   source: 'ice-race-studded-tyres/carbide-stud-first-bite',
   use: 'A tungsten carbide tyre stud bites into packed snow, cracking open a jagged ice crater and throwing up a fan of pale ice chips and frost spray that settles within half a second. Place at the tyre contact point.',
   find: {
@@ -301,6 +303,17 @@ export default defineEffect({
       speed: 1.25,
       shake: 0.4,
       params: { biteDepth: 0.32, craterSize: 0.85, powderCount: 24, chipCount: 8, sprayHeight: 0.8 },
+    },
+    metalChipFan: {
+      about: 'A tight amber flash throws a wide fan of tumbling steel chips into the air.',
+      colors: ['#465164', '#303943', '#a0aab4', '#fff6de'],
+      glow: 0,
+      params: { craterSize: 0.7, chipCount: 26, sprayHeight: 1.48, fanSpread: 2.4, powderCount: 0 },
+      parts: {
+        stud: { off: true }, crater: { off: true }, roosterFan: { off: true },
+        crackFlash: { size: 0.62, colors: ['#bc7024', '#773d17', '#ffae38', '#fff6c4'] },
+        chips: { size: 1.16 },
+      },
     },
     rallyLaunch: {
       about: 'A full-throttle studded rally launch: oversized stud, wide high-speed ice fan and strong impact punch.',

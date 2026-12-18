@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.melting-frost-ring",
   "src": {
-    "effects/ice/melting-frost-ring.ts": "6eb875d6400a1ee9e528dd133a3d7d7b4fc95749dccaee482105267981f5d144"
+    "effects/ice/melting-frost-ring.ts": "e92c844e914c18fd2af9a978c74b42d4edfe7edea506c4009a56e84440d95371"
   },
   "kind": "creep",
   "kind2": null,
@@ -25,6 +25,49 @@
   "note": "water beads and thawing frost remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "ice seal melting off metal",
+        "spiky frost ring thawing",
+        "frozen iron plate defrosting",
+        "ice wreath melting into droplets",
+        "circular frost clearing from steel",
+        "thaw an icy mechanism"
+      ],
+      "c": [
+        "ring of ice crystals",
+        "frozen lock melting",
+        "ice spikes shrinking away",
+        "frost receding on metal",
+        "water beads on iron",
+        "icy seal release",
+        "frozen panel clearing",
+        "ring of meltwater",
+        "defrost a metal hatch",
+        "ice rim breaking up",
+        "metal revealed under frost"
+      ],
+      "l": [
+        "unfreeze a switch",
+        "winter puzzle",
+        "door seal removed",
+        "cold spell wearing off",
+        "machine reactivation",
+        "ice enchantment dispelled"
+      ]
+    },
+    "zh": {
+      "e": [
+        "铁板冰环融化",
+        "冰封机关解冻",
+        "环形冰霜化成水珠"
+      ],
+      "c": [
+        "融冰解封",
+        "金属表面除霜",
+        "冰刺消退"
+      ]
+    },
     "variants": {
       "whiteFlower": {
         "e": [
@@ -34,7 +77,40 @@
         "c": [
           "melting frozen petals"
         ]
+      },
+      "blackIce": {
+        "e": [
+          "thick blue ice melting slowly"
+        ],
+        "c": [
+          "dark ice with heavy drops",
+          "deep blue frozen seal",
+          "slow black ice thaw"
+        ]
+      },
+      "flashThaw": {
+        "e": [
+          "thin frost bursting into beads"
+        ],
+        "c": [
+          "instant defrost spray",
+          "fine meltwater mist",
+          "rapid crust melt"
+        ]
+      },
+      "shrinkingIceCircles": {
+        "e": [
+          "shrinking circles on frozen ice",
+          "shrinking blue ice circles",
+          "frost ring into shrinking beads"
+        ],
+        "c": [
+          "frozen ground thaw"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T17:43:36.825Z",
+    "src": "6eb875d6400a1ee9e528dd133a3d7d7b4fc95749dccaee482105267981f5d144"
   }
 }

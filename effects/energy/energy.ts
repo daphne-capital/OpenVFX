@@ -126,6 +126,12 @@ export default defineEffect({
       params: { blades: 2, sweep: 0, bladeLength: 0.65, field: 3.2, dusk: 1.7, needle: 1.75, penumbra: 0.9, pollen: 0 },
       parts: { tower: { off: true }, rotor: { off: true }, hedge: { off: true }, sun: { off: true } },
     },
+    tiltingGrassShadow: {
+      about: 'Long thin shadows slowly tilt and swing across a green patch of grass, with no tower in sight.',
+      colors: ['#8fbf4a', '#4f7f3a', '#d4e88a', '#fff6c0'], glow: 0,
+      params: { blades: 2, sweep: 1, bladeLength: 1.2, field: 3, dusk: 1.5, needle: 0.7, penumbra: 0.8, pollen: 0 },
+      parts: { tower: { off: true }, rotor: { off: true }, hedge: { off: true }, sun: { off: true } },
+    },
     frost: {
       about: 'A cold, pale field under a slow rotor: icy blue, two blades, no pollen.',
       colors: ['#9fd8ff', '#3d6fa8', '#d6f1ff', '#ffffff'], params: { sweep: 1, blades: 2, pollen: 0, penumbra: 1.2 },

@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/amber-bottle-rise.ts": "4cc6637c3278c089f4022dda445681ff026da22f103396ab5b9bfee19a7eaa0a",
+    "effects/light/amber-bottle-rise.ts": "60f8d2215e1c6a45adb533d5d885804df895755719e6e6231d30878cc327757f",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/light-amber-bottle-rise.ts": "fa491c6301e7f41eb18d2c651a504ac6fb018a6d88cf39278ca743059a7ad01d"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 23,
@@ -42,12 +42,14 @@
       "sunfire",
       "elixir",
       "spirit",
+      "sunlightStar",
       "lantern"
     ],
     "variantReach": {
       "sunfire": 3.221,
       "elixir": 2.247,
       "spirit": 2.746,
+      "sunlightStar": 2.34,
       "lantern": 2.081
     },
     "closest": {

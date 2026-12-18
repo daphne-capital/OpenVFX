@@ -6,6 +6,8 @@ export default defineEffect({
   id: 'energy.feedback-squeal-ring-loop',
   title: 'Feedback Squeal Ring Loop',
   category: 'energy',
+  kind: 'rings',
+  objects: ['micCapsule'],
   source: 'feedback-squeal-ring-loop/squeal-mic-capsule-lens',
   use:
     'Play on a microphone, sonic emitter, or amplifier while acoustic feedback is active; the capsule grille brightens and loops squeal rings until stopped.',
@@ -97,6 +99,13 @@ export default defineEffect({
       about: 'Emerald-amber notched monitor check with subdued gain, large capsule focus and steady sparks.',
       colors: ['#18a86b', '#0d4d38', '#f0b429', '#fff8d6'],
       params: { capsuleGain: 0.5, lensBloom: 0.45, shimmer: 0.35, pickupRadius: 0.82, capsuleSize: 1.32, motes: 6, sparks: 24 },
+    },
+    steadyCyanWave: {
+      about: 'Smooth cyan energy waves spread outward in a steady loop of luminous concentric rings.',
+      colors: ['#00cde4', '#00afc4', '#45f6ff', '#cbffff'],
+      speed: 0.65,
+      params: { pickupRadius: 1.18, ringCount: 4, shimmer: 0.25, capsuleGain: 1.2, lensBloom: 1.2, motes: 0, sparks: 0 },
+      parts: { micCapsule: { off: true }, feedbackArcs: { off: true }, capsuleLight: { off: true } },
     },
   },
   build(fx) {

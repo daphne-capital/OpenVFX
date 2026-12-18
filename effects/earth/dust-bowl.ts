@@ -124,6 +124,8 @@ export default defineEffect({
   id: 'earth.dust-bowl',
   title: 'Dust storm',
   category: 'earth',
+  kind: 'fog',
+  objects: ['fence'],
   use: 'A black blizzard of soil rolls in across open farmland: a tall brown wall swallows the fence posts, the sun dims to copper and the sky goes dark. Play it across the horizon as a weather event or a cutscene.',
   find: {
     en: ['dust storm', 'dust bowl', 'sandstorm', 'haboob', 'dust wall', 'black blizzard', 'drought', 'farm disaster'],
@@ -160,6 +162,18 @@ export default defineEffect({
     haze: {
       about: 'A low, pale, thin veil of dust that barely darkens the sky, for the start of a drought.',
       colors: ['#c9b48a', '#8a7650', '#e8d6a8', '#fff4d6'], params: { wallHeight: 1.7, skyDarkness: 0.25, billow: 0.4, grit: 10, thickness: 2.4 },
+    },
+    clearingHaze: {
+      about: 'A wall of pale blue haze sweeps left, leaving clear air behind it.',
+      colors: ['#a0bdca', '#69899f', '#dfedf2', '#f8ffff'], shake: 0, scale: 1.5,
+      params: { wallHeight: 4.8, thickness: 6, rollSpeed: 1, lean: 0.08, billow: 0.55, skyDarkness: 0, posts: 0, grit: 0, dust: 0 },
+      parts: { sun: { off: true }, light: { off: true } },
+    },
+    rotorWash: {
+      about: 'Rotor wash lifts loose brown soil into low drifting puffs with streaks of grit beneath the blades.',
+      colors: ['#966b44', '#a17a57', '#d3ad7e', '#e4c398'], speed: 1.7, density: 1.8, shake: 0, glow: 0,
+      params: { wallHeight: 1.6, thickness: 2.4, billow: 0.75, lean: 0.28, rollSpeed: 1, skyDarkness: 0, posts: 0, dust: 24, grit: 12 },
+      parts: { sun: { off: true }, light: { off: true }, wall: { size: 0.65 }, dust: { size: 1.45 } },
     },
     gale: {
       about: 'A fast, ragged, heavily leaning wall flinging a storm of grit, for a violent storm.',

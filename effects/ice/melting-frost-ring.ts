@@ -15,7 +15,7 @@ export default defineEffect({
   duration: 2.2,
   extent: 1.6,
   extentMax: 2.1,
-  kind: 'rings',
+  kind: 'creep',
   objects: ['iron'],
   elemental: true,
   params: {
@@ -28,6 +28,12 @@ export default defineEffect({
     petal: { default: 0, min: 0, max: 1, about: 'Rounded petal length before thawing, 0 for a plain ring.' },
   },
   variants: {
+    shrinkingIceCircles: {
+      about: 'A frost rim splits into blue circles that shrink in place on frozen ground.',
+      colors: { primary: '#62ccf4', secondary: '#185ca8', accent: '#94e6ff', core: '#ffffff' },
+      parts: { iron: { off: true } },
+      speed: 0.6, params: { radius: 1.9, points: 32, width: 0.08, drops: 8, beadSize: 0.12, thaw: 0.2 },
+    },
     whiteFlower: {
       about: 'White petals melt outwards into a frost ring for a winter blossom spell.',
       parts: { iron: { off: true } },

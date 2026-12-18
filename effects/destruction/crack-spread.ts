@@ -422,6 +422,33 @@ export default defineEffect({
       params: { damage: 0.62, size: 1.85, branches: 8, width: 0.85, jagged: 0.85, forks: 1.7, rings: 0, chips: 1 },
       volume: 0.65,
     },
+    scoredSeams: {
+      about: 'Straight scores across a surface narrow and seal when the effect stops.',
+      colors: ['#b39e84', '#b0a593', '#645442', '#392e27'],
+      blend: 'normal',
+      glow: 0,
+      speed: 0.75,
+      volume: 0,
+      params: { damage: 0.94, size: 2.2, branches: 6, width: 1.85, jagged: 0.15, forks: 0, rings: 0, chips: 0 },
+      parts: { glow: { off: true }, impact: { off: true } },
+    },
+    threadPulse: {
+      about: 'Fine cracks radiate from a single point and pulse with a soft violet glow.',
+      colors: ['#492994', '#594293', '#ffabfc', '#fcf1ff'],
+      glow: 1.25,
+      speed: 1.2,
+      params: { damage: 1, size: 1.95, branches: 10, width: 0.45, jagged: 0.9, forks: 0.52, rings: 0, chips: 0 },
+      parts: { impact: { off: true } },
+    },
+    skyRift: {
+      about: 'Dark fissures fork slowly across a bright sky without a flash or falling debris.',
+      colors: ['#30294e', '#262041', '#211d37', '#0b0916'],
+      blend: 'normal',
+      glow: 0,
+      speed: 0.46,
+      params: { damage: 1, size: 3.2, branches: 5, width: 1.05, jagged: 1.85, forks: 1.65, rings: 0, chips: 0 },
+      parts: { glow: { off: true }, impact: { off: true } },
+    },
   },
   build(fx) {
     make(fx, false);

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.bending-glow-line",
   "src": {
-    "effects/light/bending-glow-line.ts": "26e0a7f8701a7150a6f40918009cefa645a8d00d1f65500aa2fa534154c3620c"
+    "effects/light/bending-glow-line.ts": "1610eeee8e928a9ce55877712771526f2a619ff28363e3aa40ed68fca4aa6819"
   },
   "kind": "trace",
   "kind2": null,
@@ -126,6 +126,28 @@
           "splitting light fracture flash",
           "glowing shell fissure lines",
           "forked luminous crack streak"
+        ]
+      },
+      "riverCurrent": {
+        "e": [
+          "curving pale trail on river",
+          "river current",
+          "winding river trail"
+        ],
+        "c": [
+          "pale wake on water",
+          "blue green river bend"
+        ]
+      },
+      "scrollSeal": {
+        "e": [
+          "pale light sealing scroll edge",
+          "golden scroll seam",
+          "ivory light sealing parchment"
+        ],
+        "c": [
+          "glowing page edge",
+          "thin gold sealing line"
         ]
       }
     },

@@ -1,0 +1,14 @@
+{
+  "id": "nature.autumn-leaf-return",
+  "author": "astra-build-2446",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/autumn-leaf-return.ts": "8dba309577b9e17ddcc458a622f94055e57fa62a33d63ac82ed99d5b4fae4a04"
+  },
+  "sheet": "da8239e1b164cc3f83fa6fa7122cdd53c7b4e41a72e2dc16a67ace4cb10cb700",
+  "at": "2026-12-17T22:22:46.603Z",
+  "history": []
+}

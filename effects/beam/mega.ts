@@ -289,6 +289,7 @@ export default defineEffect({
   id: 'beam.mega',
   title: 'Giant beam',
   category: 'beam',
+  objects: [],
   use: 'An ultimate energy beam fires along +x after a wind-up, tearing up dust below before thinning away; place it on the caster and point it toward the target.',
   find: {
     en: ['giant beam', 'mega beam', 'ultimate beam', 'hyper beam', 'super beam', 'energy cannon', 'charge beam', 'finisher beam'],
@@ -316,6 +317,13 @@ export default defineEffect({
       about: 'A blazing solar cannon: golden-orange plasma with wide roaring ripples and dense glowing embers.',
       colors: ['#ff9a1f', '#cc2a00', '#fff066'],
       params: { width: 3.6, ripple: 1.35, rings: 5, motes: 44 },
+    },
+    solarWake: {
+      about: 'Golden shock rings race along a streak of solar plasma and leave a trail of drifting embers.',
+      colors: ['#ff7419', '#cc230b', '#ffdb4c'],
+      density: 1.5,
+      params: { windup: 0.3, duration: 1.25, width: 2.5, length: 10.5, ripple: 1.55, rings: 4, dust: 0, motes: 54 },
+      parts: { muzzle: { off: true }, motes: { size: 2.2 } },
     },
     void: {
       about: 'A dark abyssal beam: deep violet energy with smooth edges, heavy magenta shock rings and no floor dust.',

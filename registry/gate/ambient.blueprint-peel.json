@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/blueprint-peel.ts": "ddab9fdc2fe2cba9962bc7e517473ce0e8c00443eb7cb01ee1fde15e636a24d5",
+    "effects/ambient/blueprint-peel.ts": "cbf9e1a5d24e3366cbebcb724f09855917b95b9d04cb1b833edc3c4d5445d60f",
     "shapes/blueprint-peel.ts": "06d7c50ccd174a108d6f17499cacd8724759b5856a9af9aadc1e5dcc73dcf402"
   },
   "core": "6c72e12c8",
@@ -32,6 +32,7 @@
       "cyanotype",
       "quickStudy",
       "amberRock",
+      "blueToMint",
       "paperSky"
     ],
     "variantReach": {
@@ -39,6 +40,7 @@
       "cyanotype": 1.882,
       "quickStudy": 1.501,
       "amberRock": 2.097,
+      "blueToMint": 2.163,
       "paperSky": 3.282
     },
     "closest": {

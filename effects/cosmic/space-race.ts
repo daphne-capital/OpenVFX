@@ -90,6 +90,8 @@ export default defineEffect({
   id: 'cosmic.space-race',
   title: 'Flip-board digits',
   category: 'cosmic',
+  kind: 'hud',
+  objects: ['board'],
   use: 'A split-flap board clacks through a row of digits and stops on zero, one plate after another, then holds under warm light. Place it at the centre of the board.',
   find: {
     en: ['flip board', 'split flap', 'countdown', 'flip clock', 'departure board', 'digits', 'scoreboard', 'odometer', 'ticker', 'number counter'],
@@ -130,6 +132,12 @@ export default defineEffect({
     slow: {
       about: 'A slow, deliberate clack with wide gaps, one plate at a time.',
       params: { flipSpeed: 7, stagger: 0.4, firstStop: 1.2, plateGap: 0.14 }, pitch: 0.85,
+    },
+    scoreChase: {
+      about: 'Bright cyan scoreboard digits flip to zero from left to right with a flash of gold sparks under each one.',
+      colors: ['#102944', '#06121e', '#ffba32', '#65faff'], glow: 1.5,
+      parts: { clacks: { size: 2 } },
+      params: { digits: 6, plateSize: 0.5, plateGap: 0.045, bold: 1.45, flipSpeed: 15, firstStop: 0.5, stagger: 0.27, light: 0.4, clacks: 10, board: 1.3 },
     },
     bare: {
       about: 'Just the plates and digits, with no board, light or specks, to lay over a panel you already have.',

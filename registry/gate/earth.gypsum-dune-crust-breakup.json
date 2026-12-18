@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/gypsum-dune-crust-breakup.ts": "73755178fff4fda5ecd9f8b87a82adbd275ecf9248349942f368629ed2e29ac3",
+    "effects/earth/gypsum-dune-crust-breakup.ts": "23f80840bca791312c59c22a6c559b9bebb2fdf13587ab6fe068638fc89666fb",
     "shapes/earth-gypsum-dune-crust-breakup.ts": "5e7f292b275c03939180ff4e56a73055d3c6696aea2b8e1e40b4e5b430a9dbdd"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 41,
@@ -43,6 +43,7 @@
       "jade",
       "shoreCrust",
       "saltFlake",
+      "litSaltFault",
       "soilFurrow"
     ],
     "variantReach": {
@@ -53,6 +54,7 @@
       "jade": 2.36,
       "shoreCrust": 2.537,
       "saltFlake": 2.077,
+      "litSaltFault": 2.596,
       "soilFurrow": 2.676
     },
     "closest": {

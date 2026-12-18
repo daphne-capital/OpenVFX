@@ -1,16 +1,16 @@
 {
   "id": "ambient.romanian-traditions",
-  "author": "build-d-602",
+  "author": "build-d-1001",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/romanian-traditions.ts": "6a8a87a554bd83e036ccad008323a9016c454f54415c67c1cc08fed7aeb934ac",
+    "effects/ambient/romanian-traditions.ts": "c06ddef6110e12042301100060cf4c42fe81b2b93f2ee2adec0401030621d34c",
     "shapes/ambient-ochre-wall.ts": "e7dfa7eb284697b34a0358c55b607104a420a9d158d8703e69857d3bff83692e",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "e2e81c62fad0274d12af32eee4db473bad328c98c658cc42f76982a3930e0a26",
-  "at": "2026-12-17T10:07:30.554Z",
+  "at": "2026-12-17T12:53:07.043Z",
   "history": []
 }

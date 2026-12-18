@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.circling-deck-birds",
   "src": {
-    "effects/ambient/circling-deck-birds.ts": "ee0f22f01734be8469ac6721ef833aefd222929c97c7c61fc1a5cd943dddf15f"
+    "effects/ambient/circling-deck-birds.ts": "ab6b682e314cb302199083b4d80369f5a3214b21e5551a3ba082591ace63ebf5"
   },
   "kind": "flock",
   "kind2": null,
@@ -131,6 +131,16 @@
           "tight circle birds",
           "narrow glistening dock",
           "peaceful inlet flock"
+        ]
+      },
+      "paperPond": {
+        "e": [
+          "origami birds flying over water",
+          "paper birds over ripples",
+          "folded paper flock"
+        ],
+        "c": [
+          "birds circling a pond"
         ]
       }
     },

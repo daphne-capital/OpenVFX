@@ -1,0 +1,15 @@
+{
+  "id": "trail.swaying-sand",
+  "author": "astra-build-2049",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/trail/swaying-sand.ts": "9286c1dfede4d0469bf617f66725e028916d9298d60eeb020e49b338dd611639",
+    "shapes/sand-furrow.ts": "7cf57fd084e4805d3995fc91a6c1ae57e55f2224565ef23fa7751199af32b075"
+  },
+  "sheet": "5ca9644950f094dc3069834a584ed445f22069f368780a44e8ea484898ebe323",
+  "at": "2026-12-17T20:24:46.630Z",
+  "history": []
+}

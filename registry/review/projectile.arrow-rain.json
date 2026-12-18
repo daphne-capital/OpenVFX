@@ -1,0 +1,14 @@
+{
+  "id": "projectile.arrow-rain",
+  "author": "astra-build-2438",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/projectile/arrow-rain.ts": "a76f7f9fda1e396d8661ff9c2c58c0f381cc5f54e528f09de1bd96f845784fd6"
+  },
+  "sheet": "97499fa9b2f32ed5450b73fa3391b99608a7e3b9968ca1a36225f975de23c6af",
+  "at": "2026-12-17T22:20:02.825Z",
+  "history": []
+}

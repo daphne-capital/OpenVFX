@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shield.shields",
   "src": {
-    "effects/shield/shields.ts": "f42ed6daca3b38be10d7b7ed716ce62f395db9e0eec7cb23af599acf84d83472"
+    "effects/shield/shields.ts": "d68b9781edf9b96f632f244a7547abcb43e0fd1d60af71403439c866467a1bd4"
   },
   "kind": "wave",
   "kind2": null,
@@ -76,11 +76,15 @@
       "hive": {
         "e": [
           "amber tiny cell honeycomb",
-          "large golden hive dual wave"
+          "large golden hive dual wave",
+          "grid cells lighting outward",
+          "expanding honeycomb light rings"
         ],
         "c": [
           "fine yellow hex wall",
-          "busy amber forcefield pulse"
+          "busy amber forcefield pulse",
+          "hex cells lighting from center",
+          "amber grid ripple"
         ]
       },
       "heavy": {
@@ -111,6 +115,16 @@
         "c": [
           "subtle standby forcefield",
           "dim narrow pulse mesh"
+        ]
+      },
+      "hexSelection": {
+        "e": [
+          "glowing hex grid selection",
+          "hex tile selection highlight"
+        ],
+        "c": [
+          "pulsing cyan hexagons",
+          "selected hex and neighbors"
         ]
       }
     },

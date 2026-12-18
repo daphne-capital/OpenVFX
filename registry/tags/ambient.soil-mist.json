@@ -173,7 +173,10 @@
           "low blue mist over cobbles",
           "blue mist over cobbles",
           "low blue cobble mist",
-          "blue fog over cobblestones"
+          "blue fog over cobblestones",
+          "ground mist over pavement",
+          "low fog over paving stones",
+          "mist on cobbled pavement"
         ],
         "c": [
           "dusk blue stone yard mist",
@@ -200,12 +203,15 @@
           "grey mist rolling over water",
           "grey fog over lake water",
           "rolling mist over water",
-          "lake fog bank"
+          "lake fog bank",
+          "silver mist over dark water",
+          "silvery lake mist"
         ],
         "c": [
           "grey mist over lake shore",
           "fog rolling over water",
-          "low mist over dark water"
+          "low mist over dark water",
+          "silver fog on water"
         ]
       },
       "shiveringGreyFog": {

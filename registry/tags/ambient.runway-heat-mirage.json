@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.runway-heat-mirage",
   "src": {
-    "effects/ambient/runway-heat-mirage.ts": "4ca007a6f6d0bd1bcce87e8f0972bcd0527e286893902ba970a54b8f7c22b928"
+    "effects/ambient/runway-heat-mirage.ts": "8f7f13b714a50f88676ed225533f78413e6de9871521b67d6b157a35815c0fe7"
   },
   "kind": "shimmer",
   "kind2": "reflect",
@@ -132,6 +132,28 @@
           "rippling thermal boundary line",
           "wavy heat haze curtain",
           "glowing orange heat wall"
+        ]
+      },
+      "copperTrack": {
+        "e": [
+          "copper heat wave along track",
+          "copper heat ripples",
+          "racetrack heat shimmer"
+        ],
+        "c": [
+          "hot asphalt",
+          "sun baked racing strip"
+        ]
+      },
+      "warmSpray": {
+        "e": [
+          "warm water spray heat haze",
+          "heated water spray",
+          "heat shimmer over spray"
+        ],
+        "c": [
+          "steaming fountain",
+          "hot spring mist"
         ]
       }
     },

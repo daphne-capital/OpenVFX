@@ -1,0 +1,15 @@
+{
+  "id": "shadow.beaded-lace",
+  "author": "astra-build-2067",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/shadow/beaded-lace.ts": "8f127a97cd0bb0c874e6a3c1433e26bb83f1f026bd3221ea3d7febd9525021ab",
+    "shapes/beaded-lace.ts": "a5656210f19205c944e66f96e4ce2904e256ef09b7fd3ffc6f59cabc1d97104f"
+  },
+  "sheet": "6c768b7e4bdbe48ebca0222056a919bd2940baefcac5441a8d29687c813254a1",
+  "at": "2026-12-17T20:33:04.909Z",
+  "history": []
+}

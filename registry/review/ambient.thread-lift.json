@@ -1,0 +1,15 @@
+{
+  "id": "ambient.thread-lift",
+  "author": "astra-build-1424",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/thread-lift.ts": "c67aa252060de7d86fb0ebb4ec6cd757d0a088159563dbf54d854591daf36c24",
+    "shapes/thread-lift.ts": "ce5d6764b9716711f25c28dc7e9662720e9a0b4f7ba3ba44248b1e2d5e4b7ef9"
+  },
+  "sheet": "ba53dea49f36c444a86839a16a5f7a8c2262ec40344b029f1bd9165f039a0a27",
+  "at": "2026-12-17T16:02:10.489Z",
+  "history": []
+}

@@ -253,6 +253,8 @@ export default defineEffect({
   id: 'impact.ground-slam',
   title: 'Ground slam',
   category: 'impact',
+  kind: 'rings',
+  objects: [],
   use: 'A hammer, fist or heavy body smashes into the floor: play it at the point of impact.',
   find: {
     en: ['ground slam', 'slam', 'earth shatter', 'crater', 'floor cracks', 'heavy strike', 'smash', 'stomp', 'seismic impact'],
@@ -302,6 +304,12 @@ export default defineEffect({
       about: 'A brisk fist smash or heavy stomp: a compact crack star with fewer rocks, faster timing and lighter camera shake.',
       speed: 1.35, shake: 0.5,
       params: { radius: 1.1, cracks: 5, debris: 10, dust: 10, sparks: 8 },
+    },
+    clayFissure: {
+      about: 'A small impact lights a thin branching fissure in dry clay that cools to a red-brown seam.',
+      colors: ['#f47539', '#79321e', '#ffc174'], glow: 0.35, shake: 0.2,
+      params: { radius: 2.65, cracks: 4, crackWidth: 0.5, debris: 4, bounce: 0.14, dust: 0, sparks: 0 },
+      parts: { impact: { size: 0.24 }, shockRing: { off: true }, rocks: { size: 0.65, colors: ['#bb5b37', '#843722', '#db8654'] } },
     },
   },
   build(fx) {

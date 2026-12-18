@@ -1,0 +1,14 @@
+{
+  "id": "lightning.line-spike",
+  "author": "astra-build-1870",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/lightning/line-spike.ts": "5a613eb48f9eeff0ce3eb211ff2897e453101a25764afabdbf9551d87b89bb2e"
+  },
+  "sheet": "76044c1fe6938b0010938b92a3edc6ac0309ca94c379a720991708abdbeba8de",
+  "at": "2026-12-17T19:10:35.914Z",
+  "history": []
+}

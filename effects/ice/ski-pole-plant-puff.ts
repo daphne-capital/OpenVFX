@@ -186,6 +186,8 @@ export default defineEffect({
   id: 'ice.ski-pole-plant-puff',
   title: 'Ski Pole Plant Puff',
   category: 'ice',
+  kind: 'deform',
+  objects: ['pole'],
   use: 'A ski pole tip stabs into packed snow, pressing a round basket crater that sends thin compression ridges, powder puffs and sparkling ice crystals across the drift.',
   find: {
     en: ['ski pole', 'snow puff', 'pole plant', 'snow crater', 'powder burst', 'winter ski', 'ice crust', 'snow dent', 'ski basket'],
@@ -230,6 +232,24 @@ export default defineEffect({
       about: 'A late-afternoon alpenglow piste plant: warm sunset-amber snow lip, deep violet bowl shadows and gentle ridges.',
       colors: ['#ffb37a', '#59337a', '#ffe399'], speed: 0.9,
       params: { craterRadius: 1.4, craterDepth: 1.35, ringCount: 3, puffCount: 16, glints: 12 },
+    },
+    fadingSnowRings: {
+      about: 'White rings spread from a shallow dent in the snow and slowly fade into the powder.',
+      colors: ['#f2f9ff', '#90abc6', '#ffffff'], speed: 0.72, glow: 0.35,
+      parts: {
+        pole: { off: true }, light: { off: true },
+        crater: { colors: ['#c1d6eb', '#91abc4', '#e6f4ff'], speed: 1.5 },
+      },
+      params: { craterRadius: 0.7, craterDepth: 0.45, ringCount: 2, ridgeSpread: 1.78, biteSpeed: 2, puffCount: 7, crystals: 0, glints: 0 },
+    },
+    bouncePuff: {
+      about: 'A quick puff of snow kicks up at the bounce point and sheds a few falling ice grains.',
+      colors: ['#d4edff', '#769cc3', '#f5fbff'], speed: 1.35, glow: 0.22,
+      parts: {
+        pole: { off: true }, crater: { off: true }, ridges: { off: true }, light: { off: true },
+        puff: { size: 2.1 }, crystals: { size: 1.65 },
+      },
+      params: { biteSpeed: 2, craterRadius: 0.68, ridgeSpread: 2.12, puffCount: 28, crystals: 18, glints: 0 },
     },
   },
   build(fx) {

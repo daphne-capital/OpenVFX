@@ -1,0 +1,15 @@
+{
+  "id": "light.strobing-color-wheel",
+  "author": "astra-build-2042",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/strobing-color-wheel.ts": "5e8f617ff12a1ed1a3ed954a65d84160c780cc93f4c48b99f29fef7a191f96c3",
+    "shapes/prism-rotor.ts": "5624af15160a9f1525067955a04c84e3f90cf2d2bf0f57ad1099e010e20e5b85"
+  },
+  "sheet": "1077aef82bc6d82ad187eab7603fb9e9961963515836e515ee8634c3bb0021d1",
+  "at": "2026-12-17T20:24:06.215Z",
+  "history": []
+}

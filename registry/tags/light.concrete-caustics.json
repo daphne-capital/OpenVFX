@@ -1,0 +1,83 @@
+{
+  "v": 1,
+  "id": "light.concrete-caustics",
+  "search": {
+    "en": {
+      "e": [
+        "water caustics on concrete",
+        "pool reflections dancing on wall",
+        "water shimmer on canal wall",
+        "wavy sunlight on concrete slab",
+        "ripples reflected on seawall",
+        "moving pool light on cement"
+      ],
+      "c": [
+        "dancing water reflections",
+        "swirling caustic pattern",
+        "light bouncing off water",
+        "poolside wall shimmer",
+        "liquid light loops",
+        "reflections under a bridge",
+        "wavy bands of sunlight",
+        "harbor wall reflections",
+        "water ripple projection",
+        "caustics on rough stone",
+        "rippling light lattice"
+      ],
+      "l": [
+        "swimming pool scene",
+        "canal embankment",
+        "waterfront lighting",
+        "dockside ambience",
+        "underwater texture loop",
+        "sunny marina"
+      ]
+    },
+    "zh": {
+      "e": [
+        "混凝土墙面水光",
+        "泳池墙上晃动的波光",
+        "堤岸水面反光"
+      ],
+      "c": [
+        "水波焦散",
+        "波光投影",
+        "水面反射光纹"
+      ]
+    },
+    "variants": {
+      "lightStreaks": {
+        "e": [
+          "wobbling light streaks on concrete",
+          "wavering pool light bands"
+        ],
+        "c": [
+          "sunlight on a quay"
+        ]
+      },
+      "deepPool": {
+        "e": [
+          "slow turquoise pool caustics"
+        ],
+        "c": [
+          "large drifting light loops",
+          "deep water wall shimmer",
+          "blue green pool glow"
+        ]
+      },
+      "sunNet": {
+        "e": [
+          "fine golden caustics overlay"
+        ],
+        "c": [
+          "sunlit water mesh",
+          "gold reflection net",
+          "light ripples without wall"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T21:49:27.978Z",
+    "src": "3cab029aaee150024208650f5f4c0571b28c3b40708d13908a81f8b027982e57"
+  }
+}

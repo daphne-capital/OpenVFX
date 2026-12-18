@@ -2,7 +2,7 @@
   "v": 1,
   "id": "arcane.raised-hands-sparks",
   "src": {
-    "effects/arcane/raised-hands-sparks.ts": "977371729523143dd6fa4f68aeceb5a8a185ba61bd0f765af3f2a842bf8d97b7"
+    "effects/arcane/raised-hands-sparks.ts": "2f232e4c8f138d172b2e35161eb307b8e52b4500f7a4ace8a6f2bc10f20a1f6a"
   },
   "kind": "spray",
   "kind2": null,
@@ -20,13 +20,11 @@
       "holy"
     ]
   },
-  "by": "text:gemini-3-flash",
+  "by": "migrate:astra-build-1642",
   "at": "2026-12-17T00:18:30.615Z",
   "passes": 2,
   "note": "spark bloom, ribbons, arcing sparks, and glints remain",
-  "flags": [
-    "moving-matter:hands"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -134,6 +132,17 @@
           "subtle casting pop",
           "lightweight palm sparkle",
           "clean minimal magic cast"
+        ]
+      },
+      "muzzleBloom": {
+        "e": [
+          "glowing flower blooming from barrel",
+          "flower muzzle flash",
+          "spore muzzle bloom"
+        ],
+        "c": [
+          "coral petals",
+          "golden pollen burst"
         ]
       }
     },

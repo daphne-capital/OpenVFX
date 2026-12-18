@@ -1,0 +1,14 @@
+{
+  "id": "text.rising-lines",
+  "author": "astra-build-1802",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/text/rising-lines.ts": "a203475c9191ceaf3d48ed25ee78a8cf99e059b21b8cca4584b16ca4d28a9484"
+  },
+  "sheet": "0c000226df880ec04bb3ee8dfe5f8a745fc8a9c9e51380d045397c1484faac99",
+  "at": "2026-12-17T18:44:54.745Z",
+  "history": []
+}

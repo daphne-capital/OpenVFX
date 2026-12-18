@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/blinking-road-arrows.ts": "d6dfe70d8adff362baedbfe0f242818578a6e1f24875a5313ac470f006d34d90",
+    "effects/light/blinking-road-arrows.ts": "e157ecb19ebc81c80f26d248fa1d5e52ea16bf96b9eaeace0a6e4d097fa70de5",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/light-blinking-road-arrows.ts": "6d3b0098fdb4003bfdba110e543e9a9c0ae96981d0d662f7e32c6c567f22913a"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 15,
@@ -39,12 +39,14 @@
       "highwayDetour",
       "workZoneRed",
       "expressGreen",
+      "lobbyChase",
       "compactBarricade"
     ],
     "variantReach": {
       "highwayDetour": 2.415,
       "workZoneRed": 2.17,
       "expressGreen": 2.17,
+      "lobbyChase": 2.331,
       "compactBarricade": 1.294
     },
     "closest": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.ice-rink-mirror-sheen",
   "src": {
-    "effects/ice/ice-rink-mirror-sheen.ts": "0acf38bfef29a6d8ccccf2384f29818746e0d256e1c276519e8b3e3a80c4bd2f"
+    "effects/ice/ice-rink-mirror-sheen.ts": "de85875b9a286402cae570d2077b7ca161942ce783ca817bbe9581dd82646615"
   },
   "kind": "creep",
   "kind2": "reflect",
@@ -128,6 +128,28 @@
           "five bright lamp reflections",
           "bold green indigo glaze",
           "vast glossy ice floor"
+        ]
+      },
+      "fadingWetSheen": {
+        "e": [
+          "fading wet sheen",
+          "wet surface glint",
+          "puddle reflection fading away"
+        ],
+        "c": [
+          "slick floor shine",
+          "water gloss"
+        ]
+      },
+      "yellowGlaze": {
+        "e": [
+          "glossy yellow glaze spreading oval",
+          "yellow glaze spreading outward",
+          "shiny yellow oval"
+        ],
+        "c": [
+          "golden syrup puddle",
+          "wet golden sheen"
         ]
       }
     },

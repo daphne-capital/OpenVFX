@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "water.stone-step-slap",
+  "search": {
+    "variants": {
+      "sinkingSteps": {
+        "e": [
+          "stone steps sinking under water",
+          "submerging stone staircase"
+        ],
+        "c": [
+          "flood covers the stairs",
+          "steps disappear beneath waves"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "v": 1,
+  "id": "water.rising-tube",
+  "search": {
+    "en": {
+      "e": [
+        "graduated cylinder filling up",
+        "bubbles in filling tube",
+        "water climbing glass gauge",
+        "vertical liquid fill meter",
+        "measuring tube filling with bubbles",
+        "rising fluid in sight glass",
+        "water tank gauge animation"
+      ],
+      "c": [
+        "test tube filling",
+        "bubbling liquid column",
+        "glass vial refill",
+        "cylinder with volume markings",
+        "wavy fluid level",
+        "water pump gauge",
+        "transparent tank filling",
+        "rising air bubbles",
+        "reservoir fill indicator",
+        "animated liquid progress bar"
+      ],
+      "l": [
+        "lab experiment",
+        "potion crafting",
+        "machine startup",
+        "coolant refill",
+        "chemistry puzzle",
+        "energy meter"
+      ]
+    },
+    "zh": {
+      "e": [
+        "量筒注水",
+        "玻璃管水位上升"
+      ],
+      "c": [
+        "冒泡液位计",
+        "液体进度条"
+      ]
+    },
+    "variants": {
+      "lightOrbs": {
+        "e": [
+          "rising light orbs in tubes",
+          "glowing spheres rising in cylinders"
+        ],
+        "c": [
+          "energy tubes charging"
+        ]
+      },
+      "hollowColumn": {
+        "e": [
+          "hollow water column rising up",
+          "rising hollow water cylinder"
+        ],
+        "c": [
+          "ring of water rising"
+        ]
+      },
+      "slowSample": {
+        "e": [
+          "thin sample tube filling halfway"
+        ],
+        "c": [
+          "slow laboratory measurement",
+          "large bubbles in vial",
+          "half full test tube"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T00:11:34.580Z",
+    "src": "669980250b393c4c39b1ee17314bcdc62163e5c7be8c9feda0cc70061189dd7f"
+  }
+}
