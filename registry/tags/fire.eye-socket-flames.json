@@ -24,5 +24,78 @@
   "at": "2026-12-18T05:31:59.084Z",
   "passes": 1,
   "note": "Paired flames throw flickering shadows and shed cinders.",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "skull with flaming eyes",
+        "fire pouring from eye sockets",
+        "skeleton eyes on fire",
+        "flickering skull gaze",
+        "twin flames inside skull",
+        "haunted skull eye glow"
+      ],
+      "c": [
+        "fiery skull icon",
+        "blazing eye holes",
+        "soul fire eyes",
+        "angry skeleton face",
+        "skull staring with fire",
+        "cursed skull",
+        "flame pupils",
+        "ghostly burning eyes",
+        "undead face glow",
+        "skull with rising wisps"
+      ],
+      "l": [
+        "necromancer curse",
+        "boss rage indicator",
+        "death mark",
+        "demonic warning",
+        "dark fantasy enemy"
+      ]
+    },
+    "zh": {
+      "e": [
+        "骷髅眼窝冒火",
+        "双眼燃烧的骷髅"
+      ],
+      "c": [
+        "亡灵鬼火",
+        "骷髅诅咒"
+      ]
+    },
+    "variants": {
+      "infernal": {
+        "e": [
+          "tall orange skull eye flames"
+        ],
+        "c": [
+          "enraged hellfire gaze",
+          "long shadows under eyes"
+        ]
+      },
+      "witchfire": {
+        "e": [
+          "green wisps from skull eyes"
+        ],
+        "c": [
+          "spectral green stare",
+          "twisting witch flames"
+        ]
+      },
+      "embers": {
+        "e": [
+          "crimson coals in eye sockets"
+        ],
+        "c": [
+          "dim smoldering skull",
+          "dormant red gaze"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T05:32:01.114Z",
+    "src": "e61741a2f195b44e10227c8838a5488d60721f01ed1d8d52166e039e16a1a3b1"
+  }
 }

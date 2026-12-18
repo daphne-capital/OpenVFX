@@ -30,6 +30,48 @@
     "moving-matter:body"
   ],
   "search": {
+    "en": {
+      "e": [
+        "bird leaving two light trails",
+        "swallow drawing glowing lines",
+        "twin contrails from wingtips",
+        "bird with trailing wing streaks",
+        "wingbeats traced in light",
+        "light ribbons behind a swallow"
+      ],
+      "c": [
+        "gliding bird of light",
+        "paired wing streamers",
+        "fork tailed bird flyby",
+        "curved flight streaks",
+        "wingtip afterglow",
+        "bright swallow swoop",
+        "wavy parallel trails",
+        "luminous wings in motion",
+        "bird flying right",
+        "tracing a bird flight path"
+      ],
+      "l": [
+        "sky guide",
+        "landmark flyover",
+        "spirit bird",
+        "gentle aerial flourish",
+        "enchanted wildlife",
+        "wind magic"
+      ]
+    },
+    "zh": {
+      "e": [
+        "燕子双翼拖光",
+        "鸟翼尖端的两道光痕",
+        "飞鸟划出发光轨迹"
+      ],
+      "c": [
+        "光鸟掠过",
+        "双翼流光",
+        "燕子飞行轨迹"
+      ]
+    },
     "variants": {
       "spiralDive": {
         "e": [
@@ -39,7 +81,30 @@
         "c": [
           "circling birds"
         ]
+      },
+      "sunsetPair": {
+        "e": [
+          "two swallows trailing amber ribbons"
+        ],
+        "c": [
+          "low flying bird pair",
+          "long golden wing streamers",
+          "sunset tandem glide"
+        ]
+      },
+      "swift": {
+        "e": [
+          "darting swift with violet trails"
+        ],
+        "c": [
+          "steep single bird swoop",
+          "short purple wing streaks",
+          "tiny swift flypast"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T05:32:01.089Z",
+    "src": "2c0b1a686234a0a5ffb2691480bf88d2326dcff38b2d9c64bfbb51b197606832"
   }
 }
