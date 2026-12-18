@@ -22,5 +22,79 @@
   "at": "2026-12-18T02:56:20.226Z",
   "passes": 1,
   "note": "Rippling puddles and scattered beads mark a curved route.",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "water spots around a bend",
+        "curving puddle trail",
+        "drips tracing a turn",
+        "dotted arc of water",
+        "wet splats following a curve",
+        "water drops rounding corner"
+      ],
+      "c": [
+        "dripping character tracks",
+        "little pools in sequence",
+        "wet dots on ground",
+        "trail of water splashes",
+        "curved liquid tracks",
+        "puddles fading behind player",
+        "scattered wet patches",
+        "drips marking a path",
+        "glossy droplet trail",
+        "water stains in line"
+      ],
+      "l": [
+        "tracking a swimmer",
+        "leaky container",
+        "after rain",
+        "follow the trail",
+        "wet floor clue",
+        "water movement"
+      ]
+    },
+    "zh": {
+      "e": [
+        "弧形水滴轨迹",
+        "拐弯处一串水渍"
+      ],
+      "c": [
+        "滴水痕迹",
+        "地面小水洼"
+      ]
+    },
+    "variants": {
+      "drizzle": {
+        "e": [
+          "fine rain beads shallow arc"
+        ],
+        "c": [
+          "quick tiny droplet scatter",
+          "gentle curved drizzle"
+        ]
+      },
+      "spill": {
+        "e": [
+          "slow wide bucket splats"
+        ],
+        "c": [
+          "sloshing water spill",
+          "few large puddles"
+        ]
+      },
+      "hairpin": {
+        "e": [
+          "hooked turquoise puddle trail"
+        ],
+        "c": [
+          "sharp wet turn",
+          "tight bend of pools"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T03:57:12.631Z",
+    "src": "8be8fcecbf45dbb027919914613118bd7ed5e23d23c3aa6b03be85d998bb7d59"
+  }
 }

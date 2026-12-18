@@ -21,5 +21,79 @@
   "at": "2026-12-18T02:56:20.101Z",
   "passes": 1,
   "note": "Only the wire's shadow crosses the opening spectrum and fringe.",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "rainbow crossed by wire",
+        "moving shadow across rainbow",
+        "black line cutting spectrum",
+        "rainbow arc with cable shadow",
+        "thread shadow on prism light",
+        "rainbow with diagonal dark gap"
+      ],
+      "c": [
+        "split rainbow arch",
+        "projected rainbow bands",
+        "sliding stripe of shadow",
+        "partially blocked rainbow",
+        "prismatic arc opening",
+        "shadow crossing colored light",
+        "rainbow with a notch",
+        "thin line across light",
+        "spectrum arch fading",
+        "interrupted rainbow glow"
+      ],
+      "l": [
+        "optical illusion",
+        "refraction puzzle",
+        "sunlight projection",
+        "color dispersion",
+        "sky rainbow",
+        "light obstruction"
+      ]
+    },
+    "zh": {
+      "e": [
+        "彩虹上的电线影子",
+        "暗线划过彩虹"
+      ],
+      "c": [
+        "彩色光弧",
+        "光谱被遮挡"
+      ]
+    },
+    "variants": {
+      "highNoon": {
+        "e": [
+          "broad rainbow vertical shadow"
+        ],
+        "c": [
+          "still noon silhouette",
+          "bright wide spectrum"
+        ]
+      },
+      "moonbow": {
+        "e": [
+          "moonbow with thick shadow"
+        ],
+        "c": [
+          "cool narrow rainbow",
+          "moonlit spectral bands"
+        ]
+      },
+      "sunCatch": {
+        "e": [
+          "brief rainbow thread shadow"
+        ],
+        "c": [
+          "small prism glint",
+          "fast thin shadow"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T03:57:12.631Z",
+    "src": "6d7432bcc642dd65dc465904727f60f6b720eb2d5483a23d0089f042823bf89c"
+  }
 }
