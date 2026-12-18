@@ -408,6 +408,14 @@ export default defineEffect({
       params: { stemLength: 2.25, runSpeed: 0.77, glowWidth: 1.15, segmentGap: 1.55, trailLength: 0.75, sway: 1.2, plankton: 0, sparks: 0 },
       parts: { floatCrown: { off: true }, fuseHead: { off: true }, stemTrail: { off: true } },
     },
+    pearlGlints: {
+      about: 'A swaying strand of silver beads catches pale glints one bead at a time.',
+      colors: ['#aec9df', '#879ab7', '#fff6dd'],
+      speed: 0.4,
+      glow: 0.2,
+      params: { stemLength: 2.35, runSpeed: 0.77, glowWidth: 0.72, segmentGap: 0.95, trailLength: 0.72, sway: 1.32, plankton: 0, sparks: 0 },
+      parts: { floatCrown: { off: true }, fuseHead: { off: true }, stemTrail: { off: true } },
+    },
     cablePulse: {
       about: 'A pale silver pulse travels down a taut cable and leaves a short streak of light.',
       colors: ['#a2d6ef', '#29476d', '#eefaff'],

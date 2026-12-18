@@ -1,0 +1,15 @@
+{
+  "id": "ambient.cold-morning-air-shimmer",
+  "author": "astra-build-2930",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/cold-morning-air-shimmer.ts": "4e67b3cf91125f08b3694568c127e6367c4e59c72290edf990d50e0c21ce6e96",
+    "shapes/cold-morning-air-shimmer.ts": "889285520d17888eaed00996f4f2d322bff0e96f8a3a24665e9ce0af8ab5e634"
+  },
+  "sheet": "65bbba2b55cdd9cc1514359089173126d33c781d4d821521c59194583d888255",
+  "at": "2026-12-18T01:16:44.253Z",
+  "history": []
+}

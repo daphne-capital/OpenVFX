@@ -259,6 +259,8 @@ export default defineEffect({
   id: 'light.storyteller-lamp-circle',
   title: 'Storyteller lamp circle',
   category: 'light',
+  kind: 'glow',
+  objects: ['listenerFaces', 'centerLamp'],
   use: 'Play around a campfire, courtyard brazier or gathering spot to show warm light from a low lamp resting on a seated ring of listeners whose faces brighten and brow shadows deepen during each pause.',
   find: {
     en: [
@@ -346,6 +348,20 @@ export default defineEffect({
       colors: ['#e6c56c', '#4a4e5c', '#fff3c4'],
       params: { circleRadius: 1.4, pauseDepth: 0.35, motes: 0, sparks: 0 },
       parts: { lampMotes: { off: true }, emberAsh: { off: true } },
+    },
+    eveningMist: {
+      about: 'A slow ring of blue-grey mist curls around a lone amber oil lamp at dusk.',
+      colors: ['#ffb65c', '#6b4036', '#ffe1aa', '#fff5d8'],
+      speed: 0.38,
+      glow: 1.55,
+      density: 3,
+      params: { circleRadius: 2.1, lampSize: 1.3, rimSoftness: 1.85, pauseDepth: 0.3, motes: 32, sparks: 0 },
+      parts: {
+        listenerFaces: { off: true },
+        hearthPool: { off: true },
+        taleArcs: { colors: ['#263748', '#49575d'], size: 0.75 },
+        lampMotes: { colors: ['#364749', '#202e42'], size: 8.5 },
+      },
     },
   },
   source: 'storyteller-lamp-circle/lamp-lit-listener-faces',

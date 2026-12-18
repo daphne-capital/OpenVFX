@@ -165,13 +165,16 @@
           "soft warm glow from crystal",
           "warm crystal glow",
           "soft amber crystal light",
-          "salt lamp warm glow"
+          "salt lamp warm glow",
+          "glowing solar edge halo",
+          "golden sun rim"
         ],
         "c": [
           "warm glowing crystal aura",
           "peach amber crystal radiance",
           "cozy warm gem light",
-          "gentle crystal halo pulse"
+          "gentle crystal halo pulse",
+          "soft solar corona"
         ]
       },
       "brassLensGreen": {

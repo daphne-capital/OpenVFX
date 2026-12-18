@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.vaporwave",
   "src": {
-    "effects/light/vaporwave.ts": "f4211ee53fe2653a82f7871730330d38e8e474bc88073d4114819591b460b315"
+    "effects/light/vaporwave.ts": "b9bdb13d37add0e515c440c2c78e88b1a86b4a68fbff4fdcc9bf77aeb679a4da"
   },
   "kind": "lamprow",
   "kind2": "sweep",
@@ -129,6 +129,17 @@
           "cyan led light bar",
           "emergency floor strip glow",
           "stage light bar turning on"
+        ]
+      },
+      "firstLight": {
+        "e": [
+          "faint light above dark horizon",
+          "dim horizon glow",
+          "lavender light on skyline"
+        ],
+        "c": [
+          "first light before dawn",
+          "distant twilight glow"
         ]
       }
     },

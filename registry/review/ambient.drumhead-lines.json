@@ -1,0 +1,15 @@
+{
+  "id": "ambient.drumhead-lines",
+  "author": "astra-build-2940",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/drumhead-lines.ts": "91ec85baab56ab6b25f2e7aa0d77e164ef5dfe3a0597a3444475b3453b130abc",
+    "shapes/drumhead-lines.ts": "771181c73759cb68d002a83dc9f073a137b2da7637d3e9632aaac76f7d0b27b1"
+  },
+  "sheet": "659bfbf432d6c10ab41d41021cbe5a926bb4522d9fc441cecaa60fb430f9b592",
+  "at": "2026-12-18T01:19:29.741Z",
+  "history": []
+}

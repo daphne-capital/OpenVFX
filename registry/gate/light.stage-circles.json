@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/stage-circles.ts": "680a8bbbbf150ead36aa385d6847b83d2472093219335dbf3eb708c94471ea4b",
+    "effects/light/stage-circles.ts": "70103ed326faa7d7e96b8dfea7800d7040a4dcbeb4c492f50a441da6ae0d6e60",
     "shapes/stage-circles.ts": "000ad846a74ef46e64d1f01792571a5044864de330cdbd565c098cbe7612add0"
   },
   "core": "6c72e12c8",
@@ -32,12 +32,14 @@
       "steel",
       "encore",
       "watchEcho",
+      "cratePulse",
       "overhead"
     ],
     "variantReach": {
       "steel": 3.1,
       "encore": 3.1,
       "watchEcho": 2.7,
+      "cratePulse": 3.6,
       "overhead": 3.1
     },
     "closest": {

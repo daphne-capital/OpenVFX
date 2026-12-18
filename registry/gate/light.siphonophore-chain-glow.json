@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/siphonophore-chain-glow.ts": "acf3ee1e9635a0f9eb1dae4bff32ac1c93da28f8734a62ce48ab6dc21fd149c9",
+    "effects/light/siphonophore-chain-glow.ts": "7e56307435322a7114a4387e0af7c9bcef1aef315ad127f3186d87e24677adcd",
     "shapes/light-siphonophore-chain-glow.ts": "7941eb416804b878ab482d2812e66f32460e74def48111c6814eef65a01f2750"
   },
   "core": "6c72e12c8",
@@ -38,6 +38,7 @@
       "submergedLantern",
       "hangingStrands",
       "lanternString",
+      "pearlGlints",
       "cablePulse",
       "abyssalBlue",
       "crimsonFuse",
@@ -48,6 +49,7 @@
       "submergedLantern": 2.485,
       "hangingStrands": 2.95,
       "lanternString": 2.655,
+      "pearlGlints": 2.773,
       "cablePulse": 2.714,
       "abyssalBlue": 2.088,
       "crimsonFuse": 2.596,

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.siphonophore-chain-glow",
   "src": {
-    "effects/light/siphonophore-chain-glow.ts": "acf3ee1e9635a0f9eb1dae4bff32ac1c93da28f8734a62ce48ab6dc21fd149c9"
+    "effects/light/siphonophore-chain-glow.ts": "7e56307435322a7114a4387e0af7c9bcef1aef315ad127f3186d87e24677adcd"
   },
   "kind": "pathpulse",
   "kind2": "lamprow",
@@ -160,6 +160,17 @@
         "c": [
           "underwater light fading out",
           "deep sea lantern"
+        ]
+      },
+      "pearlGlints": {
+        "e": [
+          "swaying beads catching pale glints",
+          "shimmering string of pearls",
+          "silver beads swaying"
+        ],
+        "c": [
+          "pale glints",
+          "hanging bead strand"
         ]
       }
     },

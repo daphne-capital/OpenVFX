@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.storyteller-lamp-circle",
   "src": {
-    "effects/light/storyteller-lamp-circle.ts": "edeb8adc836a28357d69107397ecc14621f47f3ddd5bbb5e959bd3c2b469e43b"
+    "effects/light/storyteller-lamp-circle.ts": "7f0880337740ab7bfafe3904a7dac3949652c70773abd10517927bf34f054fc4"
   },
   "kind": "glow",
   "kind2": null,
@@ -116,6 +116,18 @@
           "ten listener calm ring",
           "gentle pause lamp glow",
           "sparkless quiet circle"
+        ]
+      },
+      "eveningMist": {
+        "e": [
+          "damp evening lamp mist ring",
+          "mist around an oil lamp",
+          "lamplight in dusk fog",
+          "foggy lantern halo"
+        ],
+        "c": [
+          "cool haze",
+          "warm light in mist"
         ]
       }
     },

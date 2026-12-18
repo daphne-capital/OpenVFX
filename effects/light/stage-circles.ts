@@ -82,6 +82,12 @@ export default defineEffect({
       params: { count: 2, perspective: 0.94, width: 0.05, spacing: 0.25, radius: 2.7 },
       glow: 0.55,
     },
+    cratePulse: {
+      about: 'A single gold ring of light spreads across the ground from the base of an existing crate.',
+      objects: false, colors: ['#ffad29', '#ff7621', '#ffdb68', '#fff9dc'],
+      params: { count: 1, radius: 3.6, perspective: 0.56, width: 0.085 },
+      speed: 1.5, glow: 0.9,
+    },
     overhead: {
       about: 'Two broad circles of light seen from above on an existing floor.',
       objects: false, params: { perspective: 0.94, count: 2, width: 0.14, spacing: 0.26 },

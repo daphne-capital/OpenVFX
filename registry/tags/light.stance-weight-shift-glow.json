@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.stance-weight-shift-glow",
   "src": {
-    "effects/light/stance-weight-shift-glow.ts": "81c76837bfdc311c2b88ab94817b59c220c64dbf4e9aade950e74da8ca3af9de"
+    "effects/light/stance-weight-shift-glow.ts": "216e51aa52800ac442ed0a488b88c1b181b7ae19ab78147cff4940f21f3bfd41"
   },
   "kind": "rings",
   "kind2": null,
@@ -117,6 +117,17 @@
           "quiet dustless step",
           "soft stealth footprint",
           "minimal stance mark"
+        ]
+      },
+      "pressedClay": {
+        "e": [
+          "pressed clay pattern catching light",
+          "stamped terracotta pattern",
+          "sunlit clay grooves"
+        ],
+        "c": [
+          "pottery stamp shimmer",
+          "damp clay impression"
         ]
       }
     },

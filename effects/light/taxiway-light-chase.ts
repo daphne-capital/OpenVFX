@@ -339,6 +339,19 @@ export default defineEffect<TaxiParams>({
     },
   },
   variants: {
+    overheadCables: {
+      about: 'Two bright overhead cables draw together as they recede into the distance.',
+      colors: ['#8fdcff', '#488ed1', '#b0f4ff', '#f6ffff'],
+      params: { runLength: 3.55, laneWidth: 1.85, perspective: 0.85, lineGlow: 1.25, stepDelay: 0.4, mistMotes: 0, pairCount: 4, lampBrightness: 0.45 },
+      parts: {
+        tarmac: { off: true },
+        pools: { off: true },
+        lamps: { rotation: -Math.PI / 2, colors: ['#28517b', '#172f55', '#46739a', '#85bbdb'] },
+        flares: { off: true },
+        edgeLines: { rotation: -Math.PI / 2 },
+      },
+      glow: 1.25,
+    },
     amberSteps: {
       about: 'Dim amber lights mark both edges of a short flight of steps, one pair at a time.',
       colors: ['#cc7113', '#5f2804', '#e38d23', '#ffb84b'],
