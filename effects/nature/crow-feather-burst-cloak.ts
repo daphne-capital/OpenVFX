@@ -329,6 +329,20 @@ export default defineEffect({
         burstFeathers: { off: true },
       },
     },
+    featherGlint: {
+      about: 'Gold glints spread across a fan of teal bird feathers as it opens.',
+      colors: ['#137886', '#112c53', '#50cabb'],
+      speed: 0.84,
+      glow: 1.1,
+      params: { sleeveWidth: 1.2, burstForce: 1.32, fanSpread: 1.88, driftCount: 0, sheenGlints: 28 },
+      parts: {
+        sleeveFlare: { off: true },
+        windRibbons: { off: true },
+        burstFeathers: { off: true },
+        plumeFan: { size: 1.35, speed: 0.75 },
+        sheenGlints: { colors: ['#ffd36d'], size: 0.78 },
+      },
+    },
     cuffFlick: {
       about: 'Compact rogue sleeve snap: slender cuff, modest plume scatter, tight fan and quiet air with no sheen sparks.',
       colors: ['#5c46b8', '#2a2240', '#b48cff'],

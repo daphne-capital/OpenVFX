@@ -1,0 +1,15 @@
+{
+  "id": "light.fading-palm-mark",
+  "author": "astra-build-3329",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/fading-palm-mark.ts": "5a35ad4c019e2bfe5b8bfa093bf19e7aae30a37cc53f50c8973c4bbe40d05039",
+    "shapes/fading-palm-mark.ts": "cee2a17a5a9d8e310194f4e2bda455769fe6f33d6a4ea6df233ccff4ca66b524"
+  },
+  "sheet": "6042e791a129c7f1e4d890d6a73e6989f4a8c942a453e9765f5e97a5da364fa2",
+  "at": "2026-12-18T04:22:30.745Z",
+  "history": []
+}

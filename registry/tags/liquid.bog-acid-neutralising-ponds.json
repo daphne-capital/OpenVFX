@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.bog-acid-neutralising-ponds",
   "src": {
-    "effects/liquid/bog-acid-neutralising-ponds.ts": "5e3e522eb31d737b063f400e97a374e12e38deef2442561dbbb6e820abc3d3c1"
+    "effects/liquid/bog-acid-neutralising-ponds.ts": "51bdb76fd0bbfdcdb4eff2dc7991f11d7de89c790afb545bba0053e3688b11c2"
   },
   "kind": "liquid",
   "kind2": null,
@@ -181,6 +181,17 @@
         "c": [
           "purple water rinse",
           "dye dilution"
+        ]
+      },
+      "brownSiltCloud": {
+        "e": [
+          "brown silt cloud in water",
+          "stirred up river sediment",
+          "underwater mud plume"
+        ],
+        "c": [
+          "fine sediment settling",
+          "murky pond water"
         ]
       }
     },

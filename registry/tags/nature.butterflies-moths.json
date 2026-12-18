@@ -96,12 +96,17 @@
       "moth": {
         "e": [
           "dusty brown moth",
-          "ribbed moth wings"
+          "ribbed moth wings",
+          "moth shedding pale wing dust",
+          "moth wing powder",
+          "falling moth scales"
         ],
         "c": [
           "falling moth dust",
           "nocturnal brown wings",
-          "still muted wings"
+          "still muted wings",
+          "dust falling from wings",
+          "powdery brown wings"
         ]
       },
       "monarch": {

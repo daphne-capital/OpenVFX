@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.lengthening-field-shadows",
   "src": {
-    "effects/nature/lengthening-field-shadows.ts": "9f803c3bbc86c636af748d7bdd663438f2105550121d6939e0b10ae6b5c0dee9"
+    "effects/nature/lengthening-field-shadows.ts": "0b287ab8986e67934f4323f4952d9c3c30b66ab35b98a802a2fdc4b7c8b32784"
   },
   "kind": "shadow",
   "kind2": null,
@@ -95,6 +95,17 @@
         "c": [
           "winter sunlight",
           "tall fir silhouettes"
+        ]
+      },
+      "grassShade": {
+        "e": [
+          "darkening grass shadow gradient",
+          "shade deepens across grass",
+          "soft meadow shadow"
+        ],
+        "c": [
+          "cloud shade over grassland",
+          "fading daylight on lawn"
         ]
       }
     },

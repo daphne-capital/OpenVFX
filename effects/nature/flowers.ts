@@ -66,6 +66,17 @@ export default defineEffect({
       params: { flowerSize: 1.55, petalCount: 8, spiral: 0.7854, innerSize: 1, petalWidth: 0.29, spin: 0.4, bloomTime: 1.2, breathe: 0, pollen: 0 },
       parts: { sepals: { off: true }, heart: { size: 0.35 }, aura: { size: 1.3 } },
     },
+    clockworkBloom: {
+      about: 'Six steel petals turn open around a glowing cyan hub and fold shut when stopped.',
+      colors: ['#42ddff', '#163152', '#58faff'],
+      glow: 1.6,
+      params: { flowerSize: 1.6, petalCount: 6, sepalCount: 6, spiral: 1.0472, spin: 1.0472, petalWidth: 0.27, innerSize: 1, sepalHold: 0, bloomTime: 1.6, breathe: 0, pollen: 0 },
+      parts: {
+        petals: { colors: ['#819cb8', '#142441', '#b9f8ff'] },
+        sepals: { colors: ['#247899', '#163d5d', '#36dfff'], size: 0.85 },
+        heart: { size: 1.65 },
+      },
+    },
     bareBloom: {
       about: 'Only the petals: no sepals, no heart, no glow, no pollen.',
       parts: { sepals: { off: true }, heart: { off: true }, aura: { off: true }, pollen: { off: true } },

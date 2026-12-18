@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/forests.ts": "f3f3ad38661a2915fc26fb930b2f60947aed8b2359460da56e329c55db5dec0e",
+    "effects/nature/forests.ts": "9667cdc557ac6a8953d33110c0c07a194e1e181ec24336a97772651e4f27d7ee",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/nature-sunflecks.ts": "ce0f19d6e62b599701b6aedaaa9056d9b81eac2098b59d52d948cda940287930"
   },
@@ -33,6 +33,7 @@
       "trunks"
     ],
     "variants": [
+      "sunlitPlanks",
       "benchShade",
       "blossomLight",
       "swayingStripes",
@@ -43,6 +44,7 @@
       "moonlit"
     ],
     "variantReach": {
+      "sunlitPlanks": 6.711,
       "benchShade": 6.82,
       "blossomLight": 6.3,
       "swayingStripes": 6.796,

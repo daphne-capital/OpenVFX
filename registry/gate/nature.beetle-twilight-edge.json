@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/beetle-twilight-edge.ts": "ac1afe17f9e3514e7ecd2669326f77c686c9a95daf6d8005a4bebbf27dbd163c",
+    "effects/nature/beetle-twilight-edge.ts": "2b820cb6a1b76773a4ddbaa48ededeae85bd8204d0f22a339425036da812f5fb",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/beetle-twilight-edge.ts": "f0cd053343851f2418d48c0cbae73398898f7927188319e694ccd68522f3451d"
   },
@@ -40,6 +40,7 @@
       "emeraldScarab",
       "capEdgeShimmer",
       "whiteWingSnap",
+      "paneEdgeGlint",
       "quietSilhouette"
     ],
     "variantReach": {
@@ -48,6 +49,7 @@
       "emeraldScarab": 2.487,
       "capEdgeShimmer": 2.924,
       "whiteWingSnap": 3.287,
+      "paneEdgeGlint": 2.891,
       "quietSilhouette": 2.043
     },
     "closest": {

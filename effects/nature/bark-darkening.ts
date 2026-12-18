@@ -205,6 +205,13 @@ export default defineEffect({
         fissures: { colors: ['#592619', '#8e3318', '#b95c27'] },
       },
     },
+    greenEdgePatches: {
+      about: 'Mottled green patches spread up from the lower edge in an uneven band.',
+      colors: ['#166237', '#36dc66', '#88f96b'],
+      stretch: [1.28, 0.46],
+      params: { width: 0.84, ridges: 6.5, darkness: 0.72, creepTime: 1.76, edgeNoise: 0.32, patchiness: 0.95, flakes: 0 },
+      parts: { trunk: { off: true }, stain: { brightness: 1.28 }, fissures: { off: true }, sheen: { off: true } },
+    },
     beamShine: {
       about: 'Slender timber beam with a warm glossy shine along the wood grain as dark soot creeps over the surface.',
       colors: ['#c99357', '#2b1c12', '#6e472b'],

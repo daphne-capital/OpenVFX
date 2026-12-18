@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.flowers",
   "src": {
-    "effects/nature/flowers.ts": "e2227786a5b4a7418815b6e073e089ab757c3c827d1bc59f4ed54e815a7a8ff8"
+    "effects/nature/flowers.ts": "037761c38adec1c5c85f9d842e269baab18c1a25ddd90ca070c013283ca94da5"
   },
   "kind": "growth",
   "kind2": null,
@@ -142,6 +142,17 @@
         "c": [
           "luminous petals folding shut",
           "violet flower shrinking to speck"
+        ]
+      },
+      "clockworkBloom": {
+        "e": [
+          "glowing mechanical flower opens closes",
+          "clockwork flower",
+          "steel petals glowing hub"
+        ],
+        "c": [
+          "robotic blossom",
+          "spinning cyan iris"
         ]
       }
     },

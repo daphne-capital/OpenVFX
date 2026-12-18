@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/kingfisher-dive.ts": "d616d06f1363bba509a84f7b28d008ec8df47ad97cdea166e6bf30ea9398e468",
+    "effects/nature/kingfisher-dive.ts": "000c4ea72336a11f5077975941dfdb18e392b821e33fb51fd7e12fd7ab269e2a",
     "shapes/kingfisher-dive.ts": "aa512e3f3bc16fb6309242e6fc65fb6fd102144ba6ed51aafffb311929ef29c7"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 32,
@@ -35,12 +35,14 @@
     "variants": [
       "blueBird",
       "skim",
-      "highDive"
+      "highDive",
+      "takeoffRipples"
     ],
     "variantReach": {
       "blueBird": 2.87,
       "skim": 2.395,
-      "highDive": 3.207
+      "highDive": 3.207,
+      "takeoffRipples": 2.417
     },
     "closest": {
       "id": "light.dawn-yarn-unspooling",

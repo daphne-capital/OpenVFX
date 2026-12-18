@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.ink",
   "src": {
-    "effects/liquid/ink.ts": "8838471201f68ba8470d21fe249ce1c04dd415f28386e857feed86cfedcaac80"
+    "effects/liquid/ink.ts": "6724da9df3f9af660aa3cc7f3797c258c6f4ade6ed82da6c1f8730d6f7bf1fc5"
   },
   "kind": "rings",
   "kind2": "vapour",
@@ -184,6 +184,17 @@
         ],
         "c": [
           "watercolor pigment pushed outward"
+        ]
+      },
+      "bowlTremor": {
+        "e": [
+          "liquid trembling in small bowl",
+          "water quivering in bowl",
+          "shivering water surface"
+        ],
+        "c": [
+          "tiny ripples in cup",
+          "vibration on still water"
         ]
       }
     },

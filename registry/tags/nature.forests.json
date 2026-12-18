@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.forests",
   "src": {
-    "effects/nature/forests.ts": "f3f3ad38661a2915fc26fb930b2f60947aed8b2359460da56e329c55db5dec0e"
+    "effects/nature/forests.ts": "9667cdc557ac6a8953d33110c0c07a194e1e181ec24336a97772651e4f27d7ee"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -163,6 +163,17 @@
         "c": [
           "park bench under trees",
           "shade on wooden decking"
+        ]
+      },
+      "sunlitPlanks": {
+        "e": [
+          "wobbling sunlight patches on wood",
+          "dappled sunlight on floorboards",
+          "swaying sunflecks on planks"
+        ],
+        "c": [
+          "moving light on wooden deck",
+          "leaf filtered sunlight on wood"
         ]
       }
     },

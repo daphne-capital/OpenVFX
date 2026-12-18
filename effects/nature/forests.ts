@@ -114,6 +114,12 @@ export default defineEffect({
     leaves: { default: 0.7, min: 0, max: 2.5, about: 'Leaves turning down through the light per second; 0 for none.' },
   },
   variants: {
+    sunlitPlanks: {
+      about: 'Patches of golden sunlight wobble across the floorboards when placed on a wooden floor.',
+      colors: ['#ffe19a', '#d2904c', '#fff8d8', '#ffca76'], glow: 0.18,
+      params: { area: 8.4, spacing: 1.68, size: 0.63, slide: 0.59, sway: 3, flutter: 0.38, gap: 3, trunk: 0.12, pinch: 0.52, shade: 0.52, leaves: 0, motes: 0 },
+      parts: { flecks: { stretch: [1.08, 0.8], rotation: -0.18 }, trunks: { stretch: [1.08, 0.8], rotation: -0.18 } },
+    },
     benchShade: {
       about: 'A patch of dappled leaf shade sways slowly over the surface beneath it.',
       colors: ['#867360', '#99816b', '#655647', '#796c5c'], glow: 0, speed: 0.8,

@@ -420,6 +420,21 @@ export default defineEffect({
         ripples: { size: 1.56, colors: ['#72bfd9', '#448da6', '#b4e6f5', '#edffff'] },
       },
     },
+    brownSiltCloud: {
+      about: 'A cloud of brown silt billows through the water and sheds fine grains as it settles.',
+      colors: ['#885f40', '#664933', '#98734e', '#d9ac78'],
+      speed: 0.6,
+      glow: 0.06,
+      shake: 0,
+      params: { slurryThickness: 0.78, pourRate: 0.54, cloudSpread: 2.25, swirlTurns: 0.48, foamCount: 32, splashDrops: 0, flocCount: 40 },
+      parts: {
+        pourStream: { off: true },
+        light: { off: true },
+        ripples: { size: 1.02, colors: ['#537c82', '#385a61', '#658f94', '#96baba'] },
+        foamPuffs: { size: 3.1, colors: ['#92643e', '#61432b', '#a3754c', '#c19668'] },
+        floc: { size: 0.72, colors: ['#7a4e2a', '#bc9269', '#a97748', '#dfba89'] },
+      },
+    },
     liquidMetalBasin: {
       about: 'Liquid metal spreads across the bottom of a basin in a silver pool with dark swirls and a rippling rim.',
       colors: ['#d1d3d5', '#28292d', '#888b91', '#fafbff'],

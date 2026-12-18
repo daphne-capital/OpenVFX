@@ -99,6 +99,15 @@ export default defineEffect({
       colors: ['#128fb9', '#082e6a', '#22d5ae', '#bbffff'], speed: 0.72,
       params: { height: 1.78, count: 37, bend: 0.85, width: 0.11, drawTime: 0.56, gleam: 0.77 },
     },
+    meadowShade: {
+      about: 'A broad shadow sweeps from left to right across a strip of sunlit grass.',
+      colors: ['#93c638', '#689532', '#b7d956'], glow: 0, speed: 0.55, intensity: 1.55,
+      params: { span: 7.4, height: 1.26, count: 48, bend: 0.58, drawTime: 0.58, width: 0.23 },
+      parts: {
+        glint: { off: true }, stripe: { off: true },
+        border: { size: 2.4, colors: ['#133732', '#214836', '#163f35'] },
+      },
+    },
     blueLights: {
       about: 'A row of blue lights comes on from left to right.',
       params: { width: 0.23, span: 6.4 }, glow: 1.6,

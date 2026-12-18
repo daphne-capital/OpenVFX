@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/grass-light-line.ts": "110e1a5aa23f3ad12c118e0d620c989e7e0e3d253a66241b06e27badd7de7a91",
+    "effects/nature/grass-light-line.ts": "a908abfa9642e8f7961b1f48be81a82a3cf3b01f9be041cfd5dd59200934c714",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/grass-light-line.ts": "d6ccf672504377f987d02c1073cc3047f0c5ba4bd981637cdc21709038b5b96c"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -36,6 +36,7 @@
       "dew",
       "beacon",
       "seagrass",
+      "meadowShade",
       "blueLights"
     ],
     "variantReach": {
@@ -43,6 +44,7 @@
       "dew": 3.983,
       "beacon": 3.358,
       "seagrass": 4.362,
+      "meadowShade": 3.996,
       "blueLights": 3.2
     },
     "closest": {

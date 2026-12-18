@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.wingtip-trails",
+  "search": {
+    "variants": {
+      "spiralDive": {
+        "e": [
+          "birds spiraling down with trails",
+          "descending flock light trails"
+        ],
+        "c": [
+          "circling birds"
+        ]
+      }
+    }
+  }
+}

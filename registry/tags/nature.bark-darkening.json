@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.bark-darkening",
   "src": {
-    "effects/nature/bark-darkening.ts": "67d3bd7d5fb1acdd5dcc0bb1a0e0b71cdc9ff40834a88bded3cd7abcbc89d2c9"
+    "effects/nature/bark-darkening.ts": "6cb795ea492f9dc068a15eff1b430e289897017e2536851e34dfad12fc88040a"
   },
   "kind": "creep",
   "kind2": null,
@@ -126,6 +126,17 @@
         "c": [
           "rusty wood grain",
           "orange corrosion spreading"
+        ]
+      },
+      "greenEdgePatches": {
+        "e": [
+          "spreading green edge patches",
+          "green patches creeping upward",
+          "mottled green edge growth"
+        ],
+        "c": [
+          "moss spreading along an edge",
+          "green stain spreading from below"
         ]
       }
     },
