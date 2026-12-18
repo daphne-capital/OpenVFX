@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "shadow.pond-branches",
+  "src": {
+    "effects/shadow/pond-branches.ts": "7c7aa8cb8df87330860f91e10b69daad11e8a7096ff094ed581c36c07d342d03"
+  },
+  "kind": "shadow",
+  "kind2": "reflect",
+  "objects": [
+    "pool"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "water",
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T22:48:44.988Z",
+  "passes": 1,
+  "note": "Branch and swallow shadows sway across the remaining ripple highlights.",
+  "flags": [],
   "search": {
     "variants": {
       "reedShadows": {
