@@ -125,7 +125,7 @@ export default defineEffect({
   id: 'nature.butterflies-moths',
   title: 'Butterfly wings',
   category: 'nature',
-  kind: 'figure',
+  kind: 'sweep',
   objects: ['wings', 'body'],
   use: 'Butterfly or moth wings spread over a character, a flower or a spot of the map, held while the magic or the creature is there; a band of coloured light rolls over the scales row by row. Stop it when it leaves.',
   find: {
@@ -170,6 +170,12 @@ export default defineEffect({
     rainbow: {
       about: 'Every scale a different colour, with three bands of light rolling at once and wings beating fast, for a magical swarm.',
       colors: ['#ff3d9a', '#3de1ff', '#ffe83d'], params: { hueSpread: 1.5, rolls: 3, flaps: 4, scaleTilt: 2, glints: 10 }, speed: 1.2,
+    },
+    muralWings: {
+      about: 'Wide violet and pink wings stay painted flat on a wall as a turquoise glow sweeps out to the tips.',
+      colors: ['#6631ff', '#14cabb', '#ff2888'], glow: 1.25, speed: 0.65,
+      params: { span: 1.35, rows: 7, ridgeDepth: 0.7, hueSpread: 1.2, scaleTilt: 0.85, flap: 0, hindSize: 1.1, dust: 0, glints: 0 },
+      parts: { body: { off: true }, sheen: { brightness: 0.68 } },
     },
     mini: {
       about: 'A small pair of wings with bold scales and hardly any dust, to ride a shoulder, a flower or a cursor.',

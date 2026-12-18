@@ -64,7 +64,7 @@ export default defineEffect({
   extentMax: 3.2,
   elemental: true,
   kind: 'creep',
-  objects: ['substrate'],
+  objects: [],
   params: {
     radius: { default: 2.1, min: 1.3, max: 3.1, about: 'Half width of the growing patch in world units.' },
     tufts: { default: 7, min: 4, max: 12, about: 'Number of leafy cushions across one radius.' },
@@ -87,6 +87,18 @@ export default defineEffect({
       params: { channel: 2, tufts: 11, spreadTime: 1.95, spores: 16 },
       colors: ['#42ee6d','#165232','#c1ff71'],
       parts: { substrate: { colors: ['#778898','#dacebc'] } },
+    },
+    coinVerdigris: {
+      about: 'Green tarnish spreads from the center of a copper coin, leaving a narrow copper rim.',
+      params: { channel: 0, radius: 1.95, tufts: 12, spreadTime: 1.15, roughness: 0.06, rim: 0.045 },
+      colors: ['#479878','#286758','#63a58d'],
+      glow: 0,
+      parts: {
+        substrate: { colors: ['#d2793c','#ffd589'] },
+        tufts: { size: 0.88, delay: 0.76, speed: 1.57 },
+        growingEdge: { off: true },
+        spores: { off: true },
+      },
     },
     moonGarden: {
       about: 'Large silvery blue cushions spread quickly and scatter a cloud of pollen.',

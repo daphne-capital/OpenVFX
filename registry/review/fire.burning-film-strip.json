@@ -1,0 +1,15 @@
+{
+  "id": "fire.burning-film-strip",
+  "author": "astra-build-3381",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/fire/burning-film-strip.ts": "79c0909ebf823d5992e69d627f946fb58dd62bc97c931a97b00da41745abc530",
+    "shapes/fire-burning-film-strip.ts": "734f0b4f4762a896a4560632f585374e66989523c280560c653c261068e7e83a"
+  },
+  "sheet": "97d24ce5f83cf165519d3a0ed27bad9b1cb007f962969add04f42f3cf1b6aff6",
+  "at": "2026-12-18T04:53:28.299Z",
+  "history": []
+}

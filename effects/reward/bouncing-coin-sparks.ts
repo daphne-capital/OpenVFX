@@ -857,6 +857,15 @@ export default defineEffect({
       gravity: 0.65,
       pitch: 0.92,
     },
+    candyScatter: {
+      about: 'A handful of glossy candy buttons bounce apart and skitter across the floor.',
+      colors: ['#ff365f', '#19d6c4', '#ffb92e'],
+      params: { coins: 16, coinSize: 0.25, dropHeight: 1.18, spread: 2.34, bounce: 0.59, embers: 0 },
+      parts: { strikeBurst: { off: true }, sparks: { off: true }, impactFlashes: { off: true } },
+      glow: 0.15,
+      shake: 0,
+      volume: 0,
+    },
   },
   build(fx) {
     make(fx, false);

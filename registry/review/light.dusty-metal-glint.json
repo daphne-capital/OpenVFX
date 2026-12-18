@@ -1,0 +1,15 @@
+{
+  "id": "light.dusty-metal-glint",
+  "author": "astra-build-3279",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/dusty-metal-glint.ts": "e5b09e62b8de3a317005033e45ce5e9bcdcab7283ec82c76c44e53a6f9b2a25f",
+    "shapes/dusty-metal-glint.ts": "3e68b3220e7bacf194a4062ef038c19a0d217b2502c4f85b540af08a506220a3"
+  },
+  "sheet": "7c170410e400800f86181588ec099ea0e54593967e4443349a6f43ea4cffdbee",
+  "at": "2026-12-18T03:55:20.079Z",
+  "history": []
+}

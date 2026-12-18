@@ -402,6 +402,21 @@ export default defineEffect({
       stretch: [1.28, 0.62],
       params: { shellSize: 1.36, shellWidth: 0.68, thickness: 0.16, rimSpan: 0.48, lightAngle: -1.1, traceSpeed: 0.92, glints: 0, motes: 0 },
     },
+    whiteWingSnap: {
+      about: 'A brief white flash sweeps along the curved edge of a wing placed beneath it.',
+      objects: false,
+      colors: ['#e1e9f3', '#34476b', '#7186a3', '#ffffff'],
+      speed: 4,
+      stretch: [1.42, 0.71],
+      params: { shellSize: 1.38, shellWidth: 0.58, thickness: 0.18, rimSpan: 0.36, lightAngle: -1.1, traceSpeed: 1.75, glints: 0, motes: 0 },
+    },
+    paneEdgeGlint: {
+      about: 'A cool white highlight slides down the vertical edge of a glass pane placed beneath it.',
+      objects: false,
+      colors: ['#297dbe', '#12396e', '#64c8ff', '#f8ffff'],
+      stretch: [0.39, 1.05],
+      params: { shellSize: 1.55, shellWidth: 0.38, thickness: 0.19, rimSpan: 0.34, lightAngle: -0.1, traceSpeed: 0.95, glints: 0, motes: 0 },
+    },
     quietSilhouette: {
       about: 'A hushed dusk silhouette with a slim violet-rose rim catch and no floating glints or motes.',
       colors: ['#c46bff', '#2a1d3d', '#ffb3d9', '#fff0f7'],

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "screen.colour-drain",
   "src": {
-    "effects/screen/colour-drain.ts": "24dd8594cf230a3cc4b2f0ae8ed2ade003ba33a4e015f723c5c8b773128fce98"
+    "effects/screen/colour-drain.ts": "0fbe69c762706eff1291bc20ed5a284f17df929a470117ec9822215d8d19e2d6"
   },
   "kind": "wash",
   "kind2": null,
@@ -100,11 +100,17 @@
         "e": [
           "icy frostbite veil",
           "glacial blue chill",
-          "freezing mist creep"
+          "freezing mist creep",
+          "freezing blue mist draining color",
+          "icy fog drains colour",
+          "blue frost mist"
         ],
         "c": [
           "cold hypothermia fade",
-          "frozen screen wash"
+          "frozen screen wash",
+          "cold blue fade",
+          "frost creeping in from edges",
+          "hypothermia screen"
         ]
       },
       "stark": {

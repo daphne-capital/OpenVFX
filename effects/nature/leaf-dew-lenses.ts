@@ -72,7 +72,7 @@ export default defineEffect({
   timing: 'once',
   duration,
   extent: 2.12,
-  kind: 'drops',
+  kind: 'shimmer',
   objects: ['leaf'],
   params: {
     count: { default: 5, min: 2, max: 8, about: 'How many drops condense on the blade.' },
@@ -88,6 +88,12 @@ export default defineEffect({
       about: 'Bright stars travel across a broad green leaf covered in tiny morning drops.',
       colors: ['#77c94a', '#13544b', '#d2f882', '#fffceb'],
       params: { shine: 1.4, count: 8, breadth: 1.19, radius: 0.86 },
+    },
+    roseDawn: {
+      about: 'White stars glint across pink beads of morning dew on a rose-tinted leaf.',
+      colors: ['#ff83b1', '#93274e', '#ffb7d4', '#ffffff'],
+      parts: { glints: { blend: 'add', saturation: 0.1, brightness: 1.8 } },
+      speed: 0.88, params: { count: 6, tilt: 0.32, radius: 1.06, shine: 1.16, ripen: 0.31 },
     },
     macro: {
       about: 'Two large, slow beads bend the veins of a nearly horizontal blade.',

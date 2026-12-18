@@ -114,6 +114,30 @@ export default defineEffect({
     leaves: { default: 0.7, min: 0, max: 2.5, about: 'Leaves turning down through the light per second; 0 for none.' },
   },
   variants: {
+    fenceSunlight: {
+      about: 'Slanting bands of golden sunlight fall across the boards when placed over a fence.',
+      colors: ['#ffca47', '#efa829', '#ffefac', '#ffc455'], glow: 0.32, speed: 0.65,
+      params: { area: 10, spacing: 1.32, size: 0.8, slide: 0.055, sway: 1, flutter: 0.045, gap: 3, trunk: 0.23, pinch: 0.14, shade: 0.6, leaves: 0, motes: 0 },
+      parts: { pool: { off: true }, flecks: { stretch: [0.4, 1.53], rotation: -0.82 }, trunks: { stretch: [0.61, 1.22] } },
+    },
+    sunlitPlanks: {
+      about: 'Patches of golden sunlight wobble across the floorboards when placed on a wooden floor.',
+      colors: ['#ffe19a', '#d2904c', '#fff8d8', '#ffca76'], glow: 0.18,
+      params: { area: 8.4, spacing: 1.68, size: 0.63, slide: 0.59, sway: 3, flutter: 0.38, gap: 3, trunk: 0.12, pinch: 0.52, shade: 0.52, leaves: 0, motes: 0 },
+      parts: { flecks: { stretch: [1.08, 0.8], rotation: -0.18 }, trunks: { stretch: [1.08, 0.8], rotation: -0.18 } },
+    },
+    doorwayLeafShadow: {
+      about: 'A small cluster of long leaf shadows sways across a doorway threshold.',
+      colors: ['#554f4c', '#615b56', '#39363a', '#484446'], glow: 0, speed: 0.84,
+      params: { area: 4.2, spacing: 1.84, size: 0.74, slide: 0.38, sway: 1, flutter: 0.06, gap: 9, trunk: 0.12, pinch: 0.6, leaves: 0, motes: 0 },
+      parts: { trunks: { off: true }, pool: { off: true }, flecks: { stretch: [0.7, 1.92], rotation: -0.48 } },
+    },
+    benchShade: {
+      about: 'A patch of dappled leaf shade sways slowly over the surface beneath it.',
+      colors: ['#867360', '#99816b', '#655647', '#796c5c'], glow: 0, speed: 0.8,
+      params: { area: 6.8, spacing: 1.25, size: 0.4, slide: 0.5, sway: 1, flutter: 0.14, gap: 9, trunk: 0.12, pinch: 0.6, leaves: 0, motes: 0 },
+      parts: { trunks: { off: true }, pool: { off: true }, flecks: { stretch: [1.4, 0.65], rotation: 0.12 } },
+    },
     blossomLight: {
       about: 'Peach and gold sunlight dapples the ground as pink petals tumble through it.',
       colors: ['#ffcd77', '#ee9945', '#fff4bb', '#ffb997'], speed: 0.85,

@@ -163,6 +163,8 @@ export default defineEffect({
   id: 'screen.colour-drain',
   title: 'Colour drain',
   category: 'screen',
+  kind: 'wash',
+  objects: [],
   use: 'The world loses its colour when the player falls: a sombre desaturating wash creeps in from the edges under a dark vignette, holds while keeping the scene visible, then clears from the centre.',
   find: {
     en: ['colour drain', 'color drain', 'desaturate', 'greyscale', 'death screen', 'game over', 'sombre wash', 'vignette', 'fade colour'],

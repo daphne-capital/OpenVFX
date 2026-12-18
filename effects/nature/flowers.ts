@@ -10,6 +10,8 @@ export default defineEffect({
   id: 'nature.flowers',
   title: 'Flowers, Blossoms and Gardens',
   category: 'nature',
+  kind: 'growth',
+  objects: [],
   use: 'A rosebud that unclenches into a bloom: sepals peel back one at a time and pale petals push out in a spiral. Place it on a plant or a patch of ground; stop() folds it shut again.',
   find: {
     en: ['rosebud', 'flower bloom', 'blossom opening', 'petals unfold', 'flower opening', 'bud unclench', 'time-lapse flower', 'garden', 'rose'],
@@ -56,6 +58,35 @@ export default defineEffect({
       about: 'A pale moon flower with a glowing heart and a haze of pollen.',
       colors: ['#bcd4ff', '#5a63e8', '#f4f0ff'],
       params: { pollen: 24, breathe: 0.8, petalCount: 8, flowerSize: 1.6 },
+    },
+    violetSky: {
+      about: 'A violet starburst of petals shrinks to a speck when stopped.',
+      colors: ['#a552ff', '#5224bd', '#c9dcff'],
+      glow: 1.4,
+      params: { flowerSize: 1.55, petalCount: 8, spiral: 0.7854, innerSize: 1, petalWidth: 0.29, spin: 0.4, bloomTime: 1.2, breathe: 0, pollen: 0 },
+      parts: { sepals: { off: true }, heart: { size: 0.35 }, aura: { size: 1.3 } },
+    },
+    clockworkBloom: {
+      about: 'Six steel petals turn open around a glowing cyan hub and fold shut when stopped.',
+      colors: ['#42ddff', '#163152', '#58faff'],
+      glow: 1.6,
+      params: { flowerSize: 1.6, petalCount: 6, sepalCount: 6, spiral: 1.0472, spin: 1.0472, petalWidth: 0.27, innerSize: 1, sepalHold: 0, bloomTime: 1.6, breathe: 0, pollen: 0 },
+      parts: {
+        petals: { colors: ['#819cb8', '#142441', '#b9f8ff'] },
+        sepals: { colors: ['#247899', '#163d5d', '#36dfff'], size: 0.85 },
+        heart: { size: 1.65 },
+      },
+    },
+    waterLily: {
+      about: 'A pink water lily unfolds above green leaves in a widening pool of blue light.',
+      colors: ['#00b9ef', '#00568c', '#83efff'],
+      params: { flowerSize: 1.05, petalCount: 8, sepalCount: 5, spiral: 0.7854, petalWidth: 0.39, innerSize: 0.94, spin: 0.26, sepalHold: 0.15, bloomTime: 2.8, breathe: 0.3, pollen: 0 },
+      parts: {
+        petals: { colors: ['#ffa9cd', '#ca367e', '#fff6f2'] },
+        sepals: { colors: ['#258b70', '#0e5b51', '#79da99'], size: 1.48 },
+        aura: { size: 1.52 },
+        heart: { colors: ['#ffbf37', '#f08a2b', '#ffe876'], size: 1.1 },
+      },
     },
     bareBloom: {
       about: 'Only the petals: no sepals, no heart, no glow, no pollen.',

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.bird-sky-trails",
   "src": {
-    "effects/nature/bird-sky-trails.ts": "f38cd961645ee090930f09a775ad520d35d904559eab988895572d6512abf383"
+    "effects/nature/bird-sky-trails.ts": "1337587e1546ab59ad8cb20876a57c003f1be03c5b9ebc60f9cdae66e4eba0da"
   },
   "kind": "trail",
   "kind2": null,
@@ -20,13 +20,11 @@
       "ambient"
     ]
   },
-  "by": "text:gemini-3-flash",
+  "by": "migrate:look:gpt-6.3-astra",
   "at": "2026-12-17T00:18:30.488Z",
   "passes": 2,
   "note": "sky trails, wake streams, wisps, feathers, and glints remain",
-  "flags": [
-    "moving-matter:birds"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -123,6 +121,18 @@
           "ghostly gliding flock",
           "spectral cyan purple birds",
           "haunting mist flight ribbons"
+        ]
+      },
+      "faintSkyHalo": {
+        "e": [
+          "faint halo around sky trail",
+          "soft blue contrail glow",
+          "halo around vapor trail",
+          "glowing twin contrails"
+        ],
+        "c": [
+          "ice crystal glow",
+          "high altitude vapor trails"
         ]
       }
     },

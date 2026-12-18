@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.healing-herb-garden-growth",
   "src": {
-    "effects/nature/healing-herb-garden-growth.ts": "e390a0300a0affd537975829eafb3c1b41f8312f2ca9231d45b9211ea2b7e5ee"
+    "effects/nature/healing-herb-garden-growth.ts": "35d717afc70eb73b789e8f1a0f87c44be0dd8b31c3f303403ea4dbdb84e154d4"
   },
   "kind": "growth",
   "kind2": null,
@@ -20,13 +20,11 @@
       "light"
     ]
   },
-  "by": "text:gemini-3-flash",
+  "by": "migrate:look:gpt-6.3-astra",
   "at": "2026-12-16T21:36:52.382Z",
   "passes": 2,
   "note": "sunbeam, pale root, crumb specks and glints remain",
-  "flags": [
-    "moving-matter:thymeSeed"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -136,6 +134,17 @@
           "rapid bursting herb",
           "bold red seed",
           "strong deep rooting"
+        ]
+      },
+      "looseRootSoil": {
+        "e": [
+          "damp soil loosening from roots",
+          "wet earth crumbling off roots",
+          "soil falling from roots"
+        ],
+        "c": [
+          "loose soil",
+          "exposed roots"
         ]
       }
     },

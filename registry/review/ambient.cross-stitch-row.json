@@ -1,0 +1,15 @@
+{
+  "id": "ambient.cross-stitch-row",
+  "author": "astra-build-3282",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/cross-stitch-row.ts": "d89dc14304b589daa93ff2d0b7735039c0c49aa8646871204bc662896a3a2f1a",
+    "shapes/cross-stitch.ts": "626b2cfed4bb4710999c3af5c6f0a895d956fb7b465ad8960b01c67b8a046fd0"
+  },
+  "sheet": "1154fc4012b1682b84e6cd533270624a2f2b41315034161455b2c520c8cb2f12",
+  "at": "2026-12-18T03:58:10.007Z",
+  "history": []
+}

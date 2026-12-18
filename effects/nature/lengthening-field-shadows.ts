@@ -69,6 +69,12 @@ export default defineEffect({
     sunset: { default: 0.7, min: 0.39, max: 0.83, about: 'Fraction of the play spent lowering the sun.' },
   },
   variants: {
+    grassShade: {
+      about: 'A soft gradient of shade darkens a patch of sunlit grass.',
+      colors: ['#8ac442', '#103d34', '#dbea77'],
+      params: { density: 16, sunset: 0.66 },
+      parts: { pines: { off: true }, shadows: { off: true } },
+    },
     darkAsh: {
       about: 'Long black shadows stretch over rippled charcoal ash and scattered embers.',
       colors: ['#746c70', '#403c50', '#ff8852'],

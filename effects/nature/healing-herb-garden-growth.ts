@@ -333,6 +333,8 @@ export default defineEffect({
   id: 'nature.healing-herb-garden-growth',
   title: 'Healing Herb Garden Growth',
   category: 'nature',
+  kind: 'growth',
+  objects: ['soilBed', 'thymeSeed'],
   source: 'healing-herb-garden-growth/thyme-seed-coat-split',
   use: 'A herb seed in damp soil swells with water, splits along its seam, and sends down a pale root under warm overhead light; play when planting, germinating, or restoring life.',
   find: {
@@ -439,6 +441,19 @@ export default defineEffect({
       params: { crackSpeed: 1.75, rootLength: 1.5, swellSize: 1.25, moundWidth: 1.3, crumbCount: 28 },
       volume: 1.15,
       shake: 1.4,
+    },
+    looseRootSoil: {
+      about: 'Damp crumbs of earth tumble away as pale branching roots emerge from a wet clod.',
+      colors: ['#9a5e37', '#68412a', '#d1b588'],
+      params: { crackSpeed: 1.55, soilSheen: 1.1, moundWidth: 0.7, rootLength: 1.24, crumbCount: 32, moteCount: 0 },
+      parts: {
+        sunBeam: { off: true },
+        thymeSeed: { off: true },
+        soilBed: { size: 0.65 },
+        crumbSpecks: { size: 2, colors: ['#865634', '#b67b51', '#70472b', '#573621'] },
+      },
+      glow: 0.16,
+      volume: 0.3,
     },
   },
   build(fx) {

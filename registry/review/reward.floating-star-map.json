@@ -1,0 +1,15 @@
+{
+  "id": "reward.floating-star-map",
+  "author": "astra-build-3469",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/reward/floating-star-map.ts": "d83409a01c51ac0d6b7892b72681ef5fcd9d9c58b06fd968b37c22d6977103a9",
+    "shapes/floating-star-map.ts": "9ce8b989b9b56a06da061171004261400a02eb158144f0e4723622258989f357"
+  },
+  "sheet": "a1889ffe1ee62eb8926fc35797e0591a55d645493fea5f9ac5d7650c9def9330",
+  "at": "2026-12-18T05:27:11.461Z",
+  "history": []
+}

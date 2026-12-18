@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.grass-light-line",
   "src": {
-    "effects/nature/grass-light-line.ts": "110e1a5aa23f3ad12c118e0d620c989e7e0e3d253a66241b06e27badd7de7a91"
+    "effects/nature/grass-light-line.ts": "300cdc498280780c79bd3449504385dd153d7b62742b66c093531bec7b94aa95"
   },
   "kind": "trace",
   "kind2": null,
@@ -129,6 +129,28 @@
         ],
         "c": [
           "blue runway lights"
+        ]
+      },
+      "meadowShade": {
+        "e": [
+          "broad shade sweeping across grass",
+          "shadow passing over grass",
+          "shade crossing a meadow"
+        ],
+        "c": [
+          "cloud shadow on turf",
+          "lawn darkens left to right"
+        ]
+      },
+      "streetLights": {
+        "e": [
+          "line of glowing street lights",
+          "distant amber streetlights",
+          "row of street lamps"
+        ],
+        "c": [
+          "roadside lights at dusk",
+          "distant city lights"
         ]
       }
     },

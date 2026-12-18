@@ -1,15 +1,15 @@
 {
   "id": "nature.bee-flight",
-  "author": "astra-build-3185",
+  "author": "astra-build-3245",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/nature/bee-flight.ts": "c66bcfa41bdf0b15e4fbe02aec0819758e9ad43b2a684e330b61f3a3f44096d9",
+    "effects/nature/bee-flight.ts": "bc22846d2fc0218ff081803a9d8a146855e9e7d632e4802f264ac6ffbe62b20c",
     "shapes/bee-flight.ts": "82f3a6ca627ef8074389c90254ceb7defdccc64c08ea1b9c0bedc4eb36f73567"
   },
   "sheet": "d2d8776772f6fae2cd057a099e32298ded45dedfd71a37617c5df5d790578ab2",
-  "at": "2026-12-18T02:51:23.477Z",
+  "at": "2026-12-18T03:27:30.362Z",
   "history": []
 }

@@ -263,7 +263,7 @@ export default defineEffect({
   extent: EXTENT,
   needs: ['scene-image'],
   elemental: true,
-  kind: 'shimmer',
+  kind: 'wash',
   objects: [],
   params: {
     vignette: {
@@ -310,6 +310,13 @@ export default defineEffect({
       colors: ['#38f5ff', '#0b2f66', '#b8ffff'],
       params: { vignette: 0.44, clearRadius: 0.64, ripples: 2, rippleWidth: 1.5, trails: 3, trailLength: 0.88, chromatic: 0.75 },
       speed: 1.35,
+    },
+    heartbeat: {
+      about: 'A crimson screen tint pulses outward with each slow heartbeat, leaving the centre clear.',
+      colors: ['#e71c30', '#790317', '#f53a42'],
+      params: { vignette: 0.86, clearRadius: 0.33, ripples: 1, rippleWidth: 1.55, trails: 0, chromatic: 0, motes: 0 },
+      speed: 1.3,
+      shake: 0,
     },
     noir: {
       about: 'Moody crimson-slate cinema slowdown: deep vignette framing and heavy drifting dust with no bullet trails.',

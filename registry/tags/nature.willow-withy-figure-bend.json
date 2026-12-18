@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.willow-withy-figure-bend",
   "src": {
-    "effects/nature/willow-withy-figure-bend.ts": "12f5990004afb7f767b2e8d3b078c1e9500f596258a96330a71e2e39c457ba00"
+    "effects/nature/willow-withy-figure-bend.ts": "b772eae5243cc4de1633ee491de762308660e0b4cd412bb8cf23048c229a50ec"
   },
   "kind": "growth",
   "kind2": null,
@@ -117,6 +117,17 @@
           "clean tight wicker bundle",
           "compact simple shoot trio",
           "sparse bare sapling stems"
+        ]
+      },
+      "vineBrush": {
+        "e": [
+          "vine brushing fluttering leaves",
+          "tendrils sweeping through foliage",
+          "vine rustling leaves"
+        ],
+        "c": [
+          "climbing vine",
+          "fluttering green leaves"
         ]
       }
     },

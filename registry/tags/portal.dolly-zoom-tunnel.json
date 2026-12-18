@@ -2,7 +2,7 @@
   "v": 1,
   "id": "portal.dolly-zoom-tunnel",
   "src": {
-    "effects/portal/dolly-zoom-tunnel.ts": "ad5b503f19e7c10a23f9fbc0fcb2c0024873a06723e94653fe27dd0997598a7e"
+    "effects/portal/dolly-zoom-tunnel.ts": "6d0c4d5259edbd0a6349e462f73478e70c3f6daffdd898d1746b809fc53e05c4"
   },
   "kind": "other",
   "kind2": "transition",
@@ -118,6 +118,17 @@
           "amber sunbeam gateway",
           "radiant gold portal slit",
           "converging solar rays"
+        ]
+      },
+      "infinityMirror": {
+        "e": [
+          "infinite receding mirror tunnel",
+          "infinity mirror arches",
+          "endless reflected corridor"
+        ],
+        "c": [
+          "repeating teal arches",
+          "silver mirror portal"
         ]
       }
     },

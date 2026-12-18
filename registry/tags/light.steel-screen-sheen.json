@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "light.steel-screen-sheen",
+  "src": {
+    "effects/light/steel-screen-sheen.ts": "d2397df601959d90e8551bd380b361f73feb2d31c6d09e40102e3f724c14660f"
+  },
+  "kind": "sweep",
+  "kind2": "glints",
+  "objects": [
+    "screen"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T05:31:59.681Z",
+  "passes": 1,
+  "note": "Split: pass 0 draws mesh; remaining passes highlight wires and crossings.",
+  "flags": []
+}

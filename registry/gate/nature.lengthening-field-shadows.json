@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/lengthening-field-shadows.ts": "9f803c3bbc86c636af748d7bdd663438f2105550121d6939e0b10ae6b5c0dee9",
+    "effects/nature/lengthening-field-shadows.ts": "0b287ab8986e67934f4323f4952d9c3c30b66ab35b98a802a2fdc4b7c8b32784",
     "shapes/lengthening-field-shadows.ts": "569c8591edf4efd563f7377b184de95822b910ae08a224bded9138c32b1ab3eb"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -28,11 +28,13 @@
       "shadows"
     ],
     "variants": [
+      "grassShade",
       "darkAsh",
       "harvest",
       "snow"
     ],
     "variantReach": {
+      "grassShade": 2.5,
       "darkAsh": 2.5,
       "harvest": 2.5,
       "snow": 2.5

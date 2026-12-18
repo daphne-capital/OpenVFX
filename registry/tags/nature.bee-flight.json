@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.bee-flight",
   "src": {
-    "effects/nature/bee-flight.ts": "c66bcfa41bdf0b15e4fbe02aec0819758e9ad43b2a684e330b61f3a3f44096d9"
+    "effects/nature/bee-flight.ts": "bc22846d2fc0218ff081803a9d8a146855e9e7d632e4802f264ac6ffbe62b20c"
   },
   "kind": "trail",
   "kind2": null,
@@ -131,6 +131,18 @@
         "c": [
           "curved streak of light",
           "looping sparkle trail"
+        ]
+      },
+      "fadingRibbon": {
+        "e": [
+          "glowing path ribbon fading",
+          "fading light ribbon",
+          "figure eight glow trail",
+          "tapered mint light streak"
+        ],
+        "c": [
+          "curved energy trail",
+          "looping magic path"
         ]
       }
     },

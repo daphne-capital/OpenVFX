@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.forests",
   "src": {
-    "effects/nature/forests.ts": "173b32eba8ae95d3b8a737acc8224e4dde4f61a92e3e61b4c8469364cdbf0d99"
+    "effects/nature/forests.ts": "0117720f95cb1616ef16309295acb42ae541da8c87de072f3e9754319b2493dd"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -152,6 +152,50 @@
         "c": [
           "golden floor light",
           "swaying sunlight"
+        ]
+      },
+      "benchShade": {
+        "e": [
+          "drifting leaf shadows on wood",
+          "swaying leaf shadows",
+          "dappled bench shade"
+        ],
+        "c": [
+          "park bench under trees",
+          "shade on wooden decking"
+        ]
+      },
+      "sunlitPlanks": {
+        "e": [
+          "wobbling sunlight patches on wood",
+          "dappled sunlight on floorboards",
+          "swaying sunflecks on planks"
+        ],
+        "c": [
+          "moving light on wooden deck",
+          "leaf filtered sunlight on wood"
+        ]
+      },
+      "doorwayLeafShadow": {
+        "e": [
+          "swaying leaf shadow at doorway",
+          "leaf shadows across threshold",
+          "hanging leaves casting shadows"
+        ],
+        "c": [
+          "doorway shade",
+          "swaying foliage"
+        ]
+      },
+      "fenceSunlight": {
+        "e": [
+          "gold sunlight stripes on fence",
+          "sunlit fence boards",
+          "slanted golden light bands"
+        ],
+        "c": [
+          "sunlight across wooden slats",
+          "striped afternoon sunlight"
         ]
       }
     },

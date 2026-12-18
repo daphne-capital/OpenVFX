@@ -101,6 +101,12 @@ export default defineEffect({
       about: 'A tall silver sapling raises slender leaves slowly for a woodland blessing.',
       colors: ['#a1edd2', '#417d91', '#d0ffe9'], params: { height: 2.88, thickness: 0.1, breadth: 0.28, opening: 0.56 },
     },
+    sunward: {
+      about: 'Broad green leaves unfurl one by one toward the sunlight, their tips catching gold.',
+      colors: ['#84d843', '#207344', '#c4e84c'], speed: 0.84, glow: 1.25,
+      parts: { crown: { colors: ['#ffda54', '#dbcc38', '#fff395'] } },
+      params: { height: 2.36, bend: 1.65, thickness: 0.14, length: 1.21, breadth: 0.52, spread: 0.9, opening: 0.56 },
+    },
     ember: {
       about: 'A curled red sprout snaps upright for a quick revival.',
       colors: ['#ff622e', '#912756', '#ffd661'], speed: 1.3, params: { opening: 0.32, bend: 2.8, spread: 0.75 },

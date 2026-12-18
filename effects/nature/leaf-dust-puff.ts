@@ -339,6 +339,14 @@ export default defineEffect({
       speed: 0.88,
       pitch: 1.35,
     },
+    ventCrumbs: {
+      about: 'A short puff of pale dust carries toasted crumbs up and out from a vent opening.',
+      colors: ['#c58c50', '#7e4725', '#f3d39b'],
+      params: { leafSize: 0.55, puffCount: 26, puffSize: 1.6, dustSpread: 0.7, crumbCount: 18, gravity: 1.4 },
+      parts: { leaf: { off: true }, dustRing: { off: true }, crumbs: { size: 1.45 }, motes: { size: 0.65 } },
+      glow: 0,
+      speed: 1.12,
+    },
   },
   build(fx) {
     make(fx, false);

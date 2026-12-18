@@ -431,6 +431,18 @@ export default defineEffect({
     feathers: { default: 10, min: 0, max: 24, about: 'Loose feathers drifting downward from the passing flock; 0 for none.' },
   },
   variants: {
+    faintSkyHalo: {
+      about: 'A faint blue halo surrounds two slender white contrails as they drift across the sky.',
+      colors: ['#5088ba', '#355984', '#87b9db', '#faffff'],
+      speed: 0.82,
+      glow: 0.95,
+      params: { birds: 2, trailLength: 0.88, trailWidth: 0.2, span: 4.35, arc: 0.48, feathers: 0, wisps: 0 },
+      parts: {
+        birds: { off: true },
+        glints: { off: true },
+        wakeStreams: { colors: ['#b4ddfc', '#c7e9ff', '#ecf9ff', '#ffffff'], size: 0.52 },
+      },
+    },
     dawnSwallows: {
       about: 'A brisk sunrise flock of seven agile swallows sweeping high with long rose-gold sky ribbons.',
       colors: ['#ff8a5b', '#6b4c9a', '#ffe07d', '#fff7e6'],

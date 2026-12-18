@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.butterflies-moths",
   "src": {
-    "effects/nature/butterflies-moths.ts": "26361396041d2b97af95345a30f62a6560ebcf9bdef168354ac18fffe8411df3"
+    "effects/nature/butterflies-moths.ts": "e035808806643763e5e2b493bfd2871408bafbe07c342f6a988af3e155649810"
   },
   "kind": "sweep",
   "kind2": null,
@@ -22,13 +22,11 @@
       "heal"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:look:gpt-6.3-astra",
   "at": "2026-12-16T22:23:45.901Z",
   "passes": 2,
   "note": "split: sheen is p.mode=1 light sweep; halo, glints, dust remain",
-  "flags": [
-    "basic-shape:body"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -98,12 +96,17 @@
       "moth": {
         "e": [
           "dusty brown moth",
-          "ribbed moth wings"
+          "ribbed moth wings",
+          "moth shedding pale wing dust",
+          "moth wing powder",
+          "falling moth scales"
         ],
         "c": [
           "falling moth dust",
           "nocturnal brown wings",
-          "still muted wings"
+          "still muted wings",
+          "dust falling from wings",
+          "powdery brown wings"
         ]
       },
       "monarch": {
@@ -137,6 +140,18 @@
           "small shoulder wings",
           "petite insect flap",
           "compact wing icon"
+        ]
+      },
+      "muralWings": {
+        "e": [
+          "glowing wall mural wings",
+          "neon butterfly wing mural",
+          "painted moth wings",
+          "glowing wing graffiti"
+        ],
+        "c": [
+          "street art wings",
+          "butterfly photo backdrop"
         ]
       }
     },

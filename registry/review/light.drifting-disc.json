@@ -1,0 +1,15 @@
+{
+  "id": "light.drifting-disc",
+  "author": "astra-build-3326",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/drifting-disc.ts": "8069059387ca903eb82113cd934b0ddba15c1a526fb6b078879baf0d2b0cb55a",
+    "shapes/drifting-disc.ts": "72ac56d5365de81bfdc6bfe72d9311e4956ef6261de45d3b4e324aa4abc381eb"
+  },
+  "sheet": "89bac960289b2f56716b691b2b3aa086ef63de4b1aa80e3e297a54533680a4cd",
+  "at": "2026-12-18T04:21:30.132Z",
+  "history": []
+}

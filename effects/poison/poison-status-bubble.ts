@@ -264,6 +264,8 @@ export default defineEffect({
   id: 'poison.poison-status-bubble',
   title: 'Poison Status Bubble',
   category: 'poison',
+  kind: 'bubbles',
+  objects: [],
   use: 'Small glossy bubbles bob up from a character\'s shoulder into a slow orbiting halo above the head, wobble, turn paler, and pop into tiny sprays of mint specks. Play it on a poisoned or debuffed character and stop it when cured.',
   find: {
     en: ['poison bubble', 'status bubble', 'bubble halo', 'poison debuff', 'toxic bubbles', 'venom status', 'tadpole halo', 'mint pop'],
@@ -306,6 +308,14 @@ export default defineEffect({
       colors: ['#b04aff', '#481b78', '#8cff3b', '#e8d6ff'],
       speed: 0.72,
       params: { bubbleCount: 3, bubbleSize: 0.48, ringRadius: 1.1, riseSpeed: 0.65, bubbleTint: 1.3 },
+    },
+    dimmingGold: {
+      about: 'Golden bubbles rise and dim to deep amber before they pop.',
+      colors: ['#ffdc42', '#b86608', '#ffbd21', '#542905'],
+      speed: 0.8,
+      glow: 0.55,
+      params: { bubbleCount: 3, bubbleSize: 0.35, ringRadius: 0.92, riseSpeed: 1.45, bubbleTint: 1, wobble: 0.35, mintSpecks: 0, drips: 0 },
+      parts: { haloRing: { off: true }, miniBubbles: { off: true }, light: { off: true } },
     },
     drowsyMist: {
       about: 'A dreamy pastel sleep-bubble crown: two slow-drifting sky-blue bubbles with no pop specks or drips.',

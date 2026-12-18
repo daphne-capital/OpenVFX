@@ -97,6 +97,18 @@ export default defineEffect({
       params: { dropSize: 0.7, spread: 3.1, bloomSpeed: 0.68, rings: 1, wobble: 0, feather: 0, threads: 0, splash: 0, water: 0, halo: 0 },
       parts: { drop: { off: true }, ring: { off: false } },
     },
+    bowlTremor: {
+      about: 'Seen from above, five close ripples make the water in a small bowl quiver.',
+      colors: ['#e0fcff', '#90deef', '#185e78', '#ecfdff'], glow: 0, scale: 0.78, speed: 2.1,
+      params: { dropSize: 0.65, spread: 1.7, bloomSpeed: 0.78, rings: 5, wobble: 0.24, feather: 0, threads: 0, splash: 0, water: 1, halo: 1 },
+      parts: { drop: { off: true }, ring: { size: 0.96 }, halo: { size: 0.91, colors: ['#a65638', '#c67b52'] } },
+    },
+    clearDrop: {
+      about: 'A clear water drop pushes magenta pigment outward into a single ring with an open center.',
+      colors: ['#a0e0f0', '#66bbdb', '#e3fcff', '#ffffff'], glow: 0,
+      params: { dropSize: 0.85, spread: 2.65, bloomSpeed: 0.61, rings: 1, wobble: 0.17, feather: 0.25, threads: 0, splash: 0, water: 0, halo: 0 },
+      parts: { drop: { off: false, size: 1.5 }, ring: { off: false, colors: ['#c42470', '#731545', '#f15378'] } },
+    },
   },
   build(fx) {
     const P = fx.p;

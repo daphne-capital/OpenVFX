@@ -1,0 +1,15 @@
+{
+  "id": "pickup.floating-box-ring",
+  "author": "astra-build-3456",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/pickup/floating-box-ring.ts": "2b7f505d70da76c66033570b116cea7faac0af4dc6a5863ada93d568986c3b3d",
+    "shapes/floating-box-ring.ts": "7c5048060eb82b056f05db4e49efc170092ecf5b3e6d0f96878cac710c6f6de1"
+  },
+  "sheet": "2dc01181f282d9f65ee5407c8b568a9a355ac52ac13efb6165b545d8ae8acc8e",
+  "at": "2026-12-18T05:22:48.781Z",
+  "history": []
+}

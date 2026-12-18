@@ -155,6 +155,17 @@ export default defineEffect({
         flash: { size: 0.55 },
       },
     },
+    puddleReflection: {
+      about: 'A raindrop breaks a streetlight reflection in a puddle into wavering arcs that settle back together.',
+      colors: ['#78abc6', '#ffc177', '#ffe4a9', '#f2faff'], glow: 0.32, volume: 0.6,
+      params: { dropSize: 0.75, height: 1.45, spray: 4, rings: 4, ringWidth: 0.65, reach: 1.7, settle: 1.35, lampAngle: 105, lamp: 1.35, waver: 1.85 },
+      parts: {
+        bead: { colors: ['#78abc6', '#abd9ed', '#d4edfa', '#f2faff'], stretch: [0.8, 1.45] },
+        lamp: { offset: [-0.03, -0.68], stretch: [0.56, 1.55] },
+        rings: { stretch: [1.12, 0.64] },
+        flash: { size: 0.4, brightness: 0.5 },
+      },
+    },
     gravelPuddle: {
       about: 'An overcast raindrop hitting a gravel puddle: muted wet-stone ripples, fine splash droplets and no mirror lamp.',
       colors: ['#95a4ad', '#6b655c', '#d4dce0'], glow: 0.2, volume: 0.7,

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.savanna",
   "src": {
-    "effects/nature/savanna.ts": "a70010b95bf4d0360e34d0b357fd618a4e076ddea6bb873aa3ea68e5bcee248f"
+    "effects/nature/savanna.ts": "e829e284543b44d7f434afdedcdc65cfe8fdd68b815fc304467dc682bc7f89ab"
   },
   "kind": "sky",
   "kind2": "rim",
@@ -130,6 +130,17 @@
           "slender tilted tree",
           "tiny sun horizon",
           "little plains sapling"
+        ]
+      },
+      "redRim": {
+        "e": [
+          "red rim light on tree",
+          "red backlit acacia",
+          "red edged tree silhouette"
+        ],
+        "c": [
+          "crimson outline on branches",
+          "red canopy glow"
         ]
       }
     },

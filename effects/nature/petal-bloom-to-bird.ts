@@ -329,6 +329,17 @@ export default defineEffect({
     },
   },
   variants: {
+    greenToViolet: {
+      about: 'Seven emerald feathers turn violet as they curl inward into a narrow fan.',
+      colors: ['#24d966', '#43168c', '#943aff'],
+      glow: 0.16,
+      speed: 0.74,
+      params: {
+        hingeCount: 7, foldSpeed: 0.6, veinDepth: 0.8, curlStrength: 1.8,
+        bloomSize: 1.8, shedPetals: 0, pollenCount: 0,
+      },
+      parts: { bloomRing: { off: true }, creaseArcs: { off: true }, bird: { off: true } },
+    },
     quillFan: {
       about: 'Seven silver quills fan out and fold into the swept wings of a blue swallow.',
       colors: ['#477ba7', '#172d51', '#a7d5ec'],

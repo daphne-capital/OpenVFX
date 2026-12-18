@@ -100,12 +100,17 @@
       "cursed": {
         "e": [
           "cursed green chest",
-          "haunted emerald treasure"
+          "haunted emerald treasure",
+          "five light rays opening",
+          "five beams fan out",
+          "green rays spreading upward"
         ],
         "c": [
           "eerie dark loot",
           "spooky mimic glow",
-          "sinister jade rays"
+          "sinister jade rays",
+          "five shafts of light",
+          "emerald light fan"
         ]
       },
       "small": {

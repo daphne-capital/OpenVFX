@@ -98,6 +98,8 @@ export default defineEffect({
   id: 'nature.treehouses',
   title: 'Rope ladder',
   category: 'nature',
+  kind: 'cord',
+  objects: ['ropes', 'rungs', 'coil'],
   use: 'A treehouse hatch lets go of a coiled rope ladder: it unrolls down the trunk, rung by rung, and its end lands in the grass. Place it on the hatch; the ladder hangs straight down from there, then is hauled back up.',
   find: {
     en: ['rope ladder', 'ladder unrolls', 'treehouse ladder', 'drop ladder', 'hatch', 'climb', 'rope'],
@@ -126,6 +128,12 @@ export default defineEffect({
     rickety: { about: 'A weathered ladder: a few far-apart rungs on thin, swinging ropes in faded browns.', colors: ['#8a6a43', '#4a3724', '#c9b27c'], params: { spacing: 0.9, thick: 0.035, sway: 1, flecks: 16 } },
     sturdy: { about: 'A solid rope ladder of thick ropes, wide and steady, with a heavy landing.', params: { thick: 0.085, width: 1.3, sway: 0.2, dust: 22 }, scale: 1.1 },
     frost: { about: 'An icy ladder: pale blue ropes and rungs that land without any dust.', colors: ['#bfe9ff', '#5a9bd6', '#ffffff'], params: { sway: 0.3 }, parts: { dust: { off: true } } },
+    sandDrop: {
+      about: 'A coil of hemp rope pays out both ends, kicking up sand as they land.',
+      colors: ['#bc8142', '#704526', '#edc47b', '#fff0bc'],
+      params: { width: 0.6, thick: 0.075, coil: 0.68, unroll: 0.4, sway: 0.5, dust: 22, flecks: 0 },
+      parts: { rungs: { off: true }, dust: { size: 1.55 } },
+    },
   },
   source: 'treehouses/rope-ladder-unrolls',
   build(fx) {

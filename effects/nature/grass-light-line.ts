@@ -99,6 +99,34 @@ export default defineEffect({
       colors: ['#128fb9', '#082e6a', '#22d5ae', '#bbffff'], speed: 0.72,
       params: { height: 1.78, count: 37, bend: 0.85, width: 0.11, drawTime: 0.56, gleam: 0.77 },
     },
+    meadowShade: {
+      about: 'A broad shadow sweeps from left to right across a strip of sunlit grass.',
+      colors: ['#93c638', '#689532', '#b7d956'], glow: 0, speed: 0.55, intensity: 1.55,
+      params: { span: 7.4, height: 1.26, count: 48, bend: 0.58, drawTime: 0.58, width: 0.23 },
+      parts: {
+        glint: { off: true }, stripe: { off: true },
+        border: { size: 2.4, colors: ['#133732', '#214836', '#163f35'] },
+      },
+    },
+    streetLights: {
+      about: 'A distant row of amber streetlights switches on along the road at dusk.',
+      params: { span: 7.2, width: 0.23, drawTime: 0.27 }, speed: 0.6, glow: 1.65, intensity: 1.7,
+      parts: {
+        grass: { off: true }, glint: { off: true },
+        border: { size: 1.55, colors: [
+          { at: 0.06, color: '#010102' }, { at: 0.125, color: '#ff9129' }, { at: 0.19, color: '#010102' },
+          { at: 0.31, color: '#010102' }, { at: 0.375, color: '#ff9129' }, { at: 0.44, color: '#010102' },
+          { at: 0.56, color: '#010102' }, { at: 0.625, color: '#ff9129' }, { at: 0.69, color: '#010102' },
+          { at: 0.81, color: '#010102' }, { at: 0.875, color: '#ff9129' }, { at: 0.94, color: '#010102' },
+        ] },
+        stripe: { colors: [
+          { at: 0.06, color: '#010102' }, { at: 0.125, color: '#fff5bc' }, { at: 0.19, color: '#010102' },
+          { at: 0.31, color: '#010102' }, { at: 0.375, color: '#fff5bc' }, { at: 0.44, color: '#010102' },
+          { at: 0.56, color: '#010102' }, { at: 0.625, color: '#fff5bc' }, { at: 0.69, color: '#010102' },
+          { at: 0.81, color: '#010102' }, { at: 0.875, color: '#fff5bc' }, { at: 0.94, color: '#010102' },
+        ] },
+      },
+    },
     blueLights: {
       about: 'A row of blue lights comes on from left to right.',
       params: { width: 0.23, span: 6.4 }, glow: 1.6,

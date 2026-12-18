@@ -2,7 +2,7 @@
   "v": 1,
   "id": "screen.bullet-time",
   "src": {
-    "effects/screen/bullet-time.ts": "8fa847ba508bacd0fecfa3c1e8fe750cefce88513f770344909983ae390375cd"
+    "effects/screen/bullet-time.ts": "9478d3730f0bf39564f263a014912e4cb89bbdfb62888df3306577262cc9026a"
   },
   "kind": "wash",
   "kind2": "shimmer",
@@ -128,6 +128,18 @@
         "c": [
           "minimal aim vignette",
           "steady sniper breath"
+        ]
+      },
+      "heartbeat": {
+        "e": [
+          "slow motion heartbeat screen tint",
+          "slow heartbeat vignette",
+          "pulsing red screen edges",
+          "crimson slow motion pulse"
+        ],
+        "c": [
+          "low health slow motion",
+          "last breath heartbeat"
         ]
       }
     },

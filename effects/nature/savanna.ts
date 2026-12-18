@@ -94,6 +94,8 @@ export default defineEffect({
   id: 'nature.savanna',
   title: 'Savanna dusk crown',
   category: 'nature',
+  kind: 'sky',
+  objects: ['crown'],
   use: 'A flat-topped acacia stands as a black silhouette while a low sun sinks behind it and its edges melt into a glowing orange rim; place it at the middle of the scene it sets, and stop it when dusk ends.',
   find: {
     en: ['acacia', 'savanna sunset', 'tree silhouette', 'dusk', 'sunset', 'rim light', 'african plains', 'golden hour', 'backlit tree'],
@@ -137,6 +139,12 @@ export default defineEffect({
     twilight: {
       about: 'A slow violet-pink dusk: the sun takes ten seconds to sink and the canopy is wide and heavy.',
       colors: ['#ff7ab8', '#6a2c9c', '#ffe6a0'], params: { sinkTime: 10, crownWidth: 2.4, thickness: 1.4, sunAngle: 55 },
+    },
+    redRim: {
+      about: 'A red rim light traces the trunk and ragged canopy of a dark acacia against a clear sky.',
+      colors: ['#ff1020', '#180e1b', '#cd0012', '#ff3023'],
+      params: { rim: 0.85, ragged: 0.65, sunAngle: 20, sinkTime: 2.5 },
+      parts: { sun: { off: true }, haze: { off: true }, motes: { off: true }, glints: { off: true } },
     },
     sapling: {
       about: 'A small slim tree with a leaning trunk and a tiny sun, for a distant or young acacia.',

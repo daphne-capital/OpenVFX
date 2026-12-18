@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/portal/bedtime.ts": "7aa5459e0228b143b382695926931e5bd9f4a007eb4cfb29b11cc6a6776ddb74",
+    "effects/portal/bedtime.ts": "00ef5a279ce0fc87017e794fe44d2bf7d282aa45a5ed953b0b6ceecef91c527a",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/portal-bedtime.ts": "1b84781d2cb434359db0cf2c58c40a661c52d508cdc15942abf229012f762ec3"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [
     "disc-hole-zero"
   ],
@@ -34,6 +34,7 @@
       "strip"
     ],
     "variants": [
+      "amberHall",
       "paleMotes",
       "icyHall",
       "nightlight",
@@ -42,6 +43,7 @@
       "ember"
     ],
     "variantReach": {
+      "amberHall": 2.32,
       "paleMotes": 2.55,
       "icyHall": 4.62,
       "nightlight": 4.15,

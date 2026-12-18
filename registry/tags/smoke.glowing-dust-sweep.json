@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "smoke.glowing-dust-sweep",
+  "src": {
+    "effects/smoke/glowing-dust-sweep.ts": "c9dbb49864f7a99f2332d8f10d8a2b62d316eb9204b1010e4a75e050102d9abc"
+  },
+  "kind": "vapour",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke",
+      "dash"
+    ],
+    "c": [
+      "footstep",
+      "wind"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T05:31:59.911Z",
+  "passes": 1,
+  "note": "Low rolling dust puffs carry scattered grit and luminous motes.",
+  "flags": []
+}

@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/flowers.ts": "40555aed20ddaeb7554326206c04c3cc33b5ac3e82146c74cedaf2178c2165b2",
+    "effects/nature/flowers.ts": "ce79909fd029abaab85542bea7facc7e6e2fbaa0775f8109378bcff424f35625",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/nature-bloom.ts": "60ba6155f629cd228f622f045a4b0834d5c0fa98107014900fa330f3c7668758"
   },
-  "core": "dd695054",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 12,
@@ -37,6 +37,9 @@
       "daisy",
       "timelapse",
       "nightbloom",
+      "violetSky",
+      "clockworkBloom",
+      "waterLily",
       "bareBloom"
     ],
     "variantReach": {
@@ -44,6 +47,9 @@
       "daisy": 1.889,
       "timelapse": 1.444,
       "nightbloom": 1.778,
+      "violetSky": 2.239,
+      "clockworkBloom": 1.778,
+      "waterLily": 1.773,
       "bareBloom": 1.444
     },
     "closest": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.spreading-moss",
   "src": {
-    "effects/nature/spreading-moss.ts": "b42c153fe61af5a475e15f612073bc4839c6faed2d2e595a705ca59946958cc3"
+    "effects/nature/spreading-moss.ts": "dda60fd6cdc376b48f4ec31b3979235286cfcbc6eebf5d3336575f3379ec41a9"
   },
   "kind": "creep",
   "kind2": null,
@@ -92,6 +92,18 @@
         "c": [
           "large blue moss cushions",
           "silvery pollen cloud"
+        ]
+      },
+      "coinVerdigris": {
+        "e": [
+          "spreading green tarnish on coin",
+          "copper coin turning green",
+          "verdigris spreading across copper",
+          "green patina on coin"
+        ],
+        "c": [
+          "oxidizing metal",
+          "copper corrosion"
         ]
       }
     },

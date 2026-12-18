@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.bark-darkening",
   "src": {
-    "effects/nature/bark-darkening.ts": "12e3de5e4e32e1632354b3cae3a293325f24df40a85ece80d59fc49a41a1254d"
+    "effects/nature/bark-darkening.ts": "6cb795ea492f9dc068a15eff1b430e289897017e2536851e34dfad12fc88040a"
   },
   "kind": "creep",
   "kind2": null,
@@ -115,6 +115,28 @@
         "c": [
           "weathered wood",
           "grey stain on bark"
+        ]
+      },
+      "rustSpread": {
+        "e": [
+          "rust spreading across wood",
+          "rust stain on timber",
+          "rust creeping up bark"
+        ],
+        "c": [
+          "rusty wood grain",
+          "orange corrosion spreading"
+        ]
+      },
+      "greenEdgePatches": {
+        "e": [
+          "spreading green edge patches",
+          "green patches creeping upward",
+          "mottled green edge growth"
+        ],
+        "c": [
+          "moss spreading along an edge",
+          "green stain spreading from below"
         ]
       }
     },

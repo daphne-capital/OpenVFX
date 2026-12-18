@@ -1,0 +1,15 @@
+{
+  "id": "ambient.butterfly-dust",
+  "author": "astra-build-3358",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/butterfly-dust.ts": "82bf282f590a018f6773f761680cb45d9b445c1ac5222650d83d3210735f997c",
+    "shapes/dust-butterfly.ts": "55f5a3ae1e2e34ba20a50fad1c0a31f90969f4f6355218ff0174a85bd7bffe96"
+  },
+  "sheet": "df3feb09b4880b9630ac1d83c6bf81745291b10df9f04924bf4d1724f2e6b06f",
+  "at": "2026-12-18T04:40:32.260Z",
+  "history": []
+}

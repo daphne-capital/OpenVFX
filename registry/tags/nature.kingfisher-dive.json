@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.kingfisher-dive",
   "src": {
-    "effects/nature/kingfisher-dive.ts": "d616d06f1363bba509a84f7b28d008ec8df47ad97cdea166e6bf30ea9398e468"
+    "effects/nature/kingfisher-dive.ts": "000c4ea72336a11f5077975941dfdb18e392b821e33fb51fd7e12fd7ab269e2a"
   },
   "kind": "drops",
   "kind2": "rings",
@@ -20,13 +20,11 @@
       "liquid"
     ]
   },
-  "by": "text:gemini-3.1-flash-lite",
+  "by": "migrate:look:gpt-6.3-astra",
   "at": "2026-12-17T00:07:18.290Z",
   "passes": 2,
   "note": "water ripples, splash crown and spray remain",
-  "flags": [
-    "moving-matter:bird"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -111,6 +109,17 @@
           "steep plunge water column",
           "high altitude bird strike",
           "vertical spray plume"
+        ]
+      },
+      "takeoffRipples": {
+        "e": [
+          "water ripples from bird takeoff",
+          "bird liftoff ripple rings",
+          "waterfowl takeoff wake"
+        ],
+        "c": [
+          "concentric pond ripples",
+          "small droplets over water"
         ]
       }
     },

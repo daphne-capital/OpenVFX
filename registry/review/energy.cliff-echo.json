@@ -1,0 +1,14 @@
+{
+  "id": "energy.cliff-echo",
+  "author": "astra-build-3318",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/energy/cliff-echo.ts": "a41c7ccf72276f728f5b74bc592a8244a7897cfabc2b970d56feef5e601cf4b7"
+  },
+  "sheet": "dedf81f7c3f33a3d177a7ff67aa68495f9eff5ac9d7df4082668cfa29bd2882d",
+  "at": "2026-12-18T04:19:04.287Z",
+  "history": []
+}
