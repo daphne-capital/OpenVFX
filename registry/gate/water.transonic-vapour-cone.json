@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/transonic-vapour-cone.ts": "6c9b3bbab776d4b6b66830d89c34cab34f83a0b77f5117ff421eb904eebbb832",
+    "effects/water/transonic-vapour-cone.ts": "decb1f49bba02885175c6b6ff595312ed7a7bd4d9ed7877fa91e7ace7445da01",
     "shapes/water-transonic-vapour-cone.ts": "7b74d9b5af18ce25b1d37ef5b393ade66bba943c430c366e8002c952aaa74a77"
   },
-  "core": "f2966018d",
+  "core": "e7e13f670",
   "warned": [],
   "numbers": {
     "particles": 14,
@@ -40,6 +40,8 @@
       "narrowStrip",
       "stillSalt",
       "icebergBlue",
+      "pavingStonePuddle",
+      "shiftingSkyPuddle",
       "redSkyCircle"
     ],
     "variantReach": {
@@ -49,6 +51,8 @@
       "narrowStrip": 1.301,
       "stillSalt": 2.568,
       "icebergBlue": 2.648,
+      "pavingStonePuddle": 2.335,
+      "shiftingSkyPuddle": 2.442,
       "redSkyCircle": 2.964
     },
     "closest": {

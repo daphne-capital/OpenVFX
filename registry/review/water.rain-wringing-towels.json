@@ -1,15 +1,15 @@
 {
   "id": "water.rain-wringing-towels",
-  "author": "neon",
+  "author": "astra-build-4775",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/water/rain-wringing-towels.ts": "2c9b27ee802b9059929a37bf922df04df6a78ea15d8d495089dd552e94de6a31",
+    "effects/water/rain-wringing-towels.ts": "196fe510e8910b3918aa12324f4e92e83e2ea7435787d7f4775ba96a66010e44",
     "shapes/water-rain-wringing-towels.ts": "090a7af3b14fafbeb023b93ddab1865fa6c40ea4e7313036f9535f9ca5762388"
   },
   "sheet": "a4ba981f54e10e10a1c2289a8e6234872161367b294af072ea54afe58ea0f321",
-  "at": "2026-12-15T12:55:37.134Z",
+  "at": "2026-12-18T14:20:04.395Z",
   "history": []
 }

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "wind.air-cannon",
   "src": {
-    "effects/wind/air-cannon.ts": "1a5d00894db75b2b2700e73e36732ab9bae45108905cff257cf94c0a2efa0a42"
+    "effects/wind/air-cannon.ts": "235852b23b1104347914365984cfd4b102d534d3b045f0f5b20672c643956c57"
   },
   "kind": "rings",
   "kind2": "spray",
@@ -123,6 +123,18 @@
           "turbulent impact shake shot",
           "massive tempest wind wave",
           "colossal storm cannon hoop"
+        ]
+      },
+      "bowPressure": {
+        "e": [
+          "compressed ripples ahead of craft",
+          "aircraft bow wave",
+          "nose compression waves",
+          "leading pressure ripples"
+        ],
+        "c": [
+          "air piling up ahead",
+          "pressure waves in front"
         ]
       }
     },

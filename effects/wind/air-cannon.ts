@@ -251,6 +251,8 @@ export default defineEffect({
   id: 'wind.air-cannon',
   title: 'Air cannon',
   category: 'wind',
+  kind: 'rings',
+  objects: [],
   use: 'A compressed blast of air fired forward along +x: a tight rippling ring expands as it travels, peeling streaks and kicking up dust before bursting into air lines at range or on contact.',
   find: {
     en: ['air cannon', 'wind blast', 'air blast', 'pressure ring', 'sonic ring', 'wind projectile', 'air shot', 'compressed air'],
@@ -298,6 +300,12 @@ export default defineEffect({
       about: 'A heavy storm-front blast: oversized turbulent teal-and-amber air ring with strong impact shake.',
       colors: ['#38d9c0', '#20557a', '#ffbe55'], shake: 1.6,
       params: { ringSize: 1.38, growth: 0.88, ripple: 1.3, dust: 48, burst: 32 },
+    },
+    bowPressure: {
+      about: 'Closely spaced blue pressure ripples sweep ahead of a craft and peel back along its sides.',
+      colors: ['#78d7fa', '#2866ac', '#75bedc'], glow: 0.8, shake: 0,
+      params: { ringSize: 1.45, range: 4.2, speed: 7.8, growth: 0.25, ripple: 0.85, streaks: 8, dust: 0 },
+      parts: { muzzle: { off: true }, burst: { off: true }, light: { off: true } },
     },
   },
   build(fx) {

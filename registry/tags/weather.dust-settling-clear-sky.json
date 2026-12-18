@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.dust-settling-clear-sky",
   "src": {
-    "effects/weather/dust-settling-clear-sky.ts": "f3630855f0b324de043a75cfffa070f2ac4eb19d7f950d946f64cfefd603be20"
+    "effects/weather/dust-settling-clear-sky.ts": "4fcf4785e8fd4e993872b0ef00ddcd83c20914af194275db0b63b055fe8f2f30"
   },
   "kind": "fog",
   "kind2": "lightcast",
@@ -175,6 +175,29 @@
           "luminous sky mist fading",
           "pale gold blue sky patches",
           "bright cloud patches vanishing"
+        ]
+      },
+      "partingMist": {
+        "e": [
+          "mist parting to show sky",
+          "fog revealing blue sky",
+          "morning mist clearing"
+        ],
+        "c": [
+          "mist parting",
+          "fog lifting",
+          "sky clearing"
+        ]
+      },
+      "paleLightDome": {
+        "e": [
+          "pale light dome fading haze",
+          "glowing dome in mist",
+          "pearly light fading into fog"
+        ],
+        "c": [
+          "misty hemisphere",
+          "hazy light arch"
         ]
       }
     },

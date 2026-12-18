@@ -152,6 +152,16 @@ export default defineEffect({
       about: 'A small pocket of ground, for a flower bed or a pot, with its own few drops.',
       scale: 0.5, params: { drops: 6, plate: 0.6 },
     },
+    powderSoak: {
+      about: 'Wet spots slowly darken a bed of pale powder and merge as moisture seeps through the grains.',
+      colors: ['#fff4da', '#493522', '#fff8e9', '#fffbef'],
+      scale: 0.55,
+      params: { drops: 6, area: 12, spread: 0.95, pace: 1.9, grow: 1.5, darkness: 0.98, rim: 0, cracks: 0, plate: 0.5, splash: 0, dust: 0 },
+      parts: {
+        ground: { colors: ['#fff4da', '#fff4da', '#fff8e9'], brightness: 1.6 },
+        impact: { off: true },
+      },
+    },
     wetTarmac: {
       about: 'Expanding raindrop rings rippling across dark, crack-free wet tarmac with subtle cool sky sheen and fine spray.',
       colors: { primary: '#2d343e', secondary: '#141b24', accent: '#78a5cc', core: '#e6f4ff' },

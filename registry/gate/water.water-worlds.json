@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/water-worlds.ts": "8cb18b5c08113012146217adf9813631e6da32ffca083d105ee324fe5257f99f",
+    "effects/water/water-worlds.ts": "8733589f3b1e7dfb89c73bf5eacb3fab1c753de9400934f6eb4f81b18a39228c",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/water-planet.ts": "b6bf1d58a09a534ac0fc4549180df4d55bfc00ab8a4e5b5d943e28ef88b72c94"
   },
-  "core": "dd695054",
+  "core": "e7e13f670",
   "warned": [
     "events-fit"
   ],
@@ -38,6 +38,7 @@
       "stormy",
       "calm",
       "lava",
+      "crustRipple",
       "moon",
       "ringed"
     ],
@@ -45,6 +46,7 @@
       "stormy": 2.25,
       "calm": 2.25,
       "lava": 2.25,
+      "crustRipple": 2.25,
       "moon": 1.35,
       "ringed": 3.15
     },

@@ -132,6 +132,8 @@ export default defineEffect({
   id: 'water.ripples',
   title: 'Ripples',
   category: 'water',
+  kind: 'rings',
+  objects: [],
   use: 'Calm rings spreading across a water surface from rain or a bobbing object: play it on the water floor and stop it when the surface stills.',
   find: {
     en: ['ripples', 'water ripples', 'rain ripples', 'pond rings', 'water rings', 'puddle ripples', 'concentric ripples', 'water surface'],
@@ -217,6 +219,23 @@ export default defineEffect({
       speed: 0.65,
       glow: 1.4,
       params: { rate: 3, thickness: 1.9, echoes: 1.7, glints: 1.5 },
+    },
+    stretchedPlastic: {
+      about: 'Pearly ripples spread in quick succession across taut plastic film.',
+      colors: ['#c6c0d8', '#66898f', '#fff9ec'],
+      speed: 1.65,
+      glow: 0,
+      volume: 0,
+      params: { area: 0.19, rate: 3, ringSize: 1.8, ringLife: 1.4, thickness: 1.24, echoes: 0.95, highlight: 2, glints: 0 },
+      parts: { light: { off: true } },
+    },
+    luminousCrossings: {
+      about: 'Wide turquoise rings brighten where their expanding crests overlap.',
+      colors: ['#23badb', '#3558ae', '#bcfff4'],
+      glow: 1.65,
+      speed: 0.85,
+      volume: 0,
+      params: { area: 1.02, rate: 4, ringSize: 1.7, ringLife: 1.8, thickness: 1.65, echoes: 0, highlight: 0.6, glints: 0 },
     },
     stillPond: {
       about: 'Quiet, sparse, wide delicate rings on calm water with no surface glints.',

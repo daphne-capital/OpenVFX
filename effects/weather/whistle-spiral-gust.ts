@@ -294,6 +294,8 @@ export default defineEffect({
   id: 'weather.whistle-spiral-gust',
   title: 'Whistle Spiral Gust',
   category: 'weather',
+  kind: 'vortex',
+  objects: ['reed', 'blade'],
   source: 'whistle-spiral-gust/quillpipe-reed-shaving',
   use: 'A curved blade drags down a green whistle reed, peeling pale lamplight curls that drift toward the bench while the final curl spins off the notched mouthpiece into a rising spiral gust.',
   find: {
@@ -385,6 +387,21 @@ export default defineEffect({
       colors: ['#d4e6ff', '#4b5a7d', '#98b4ff', '#ffffff'],
       params: { reedLength: 1.9, shavingCurl: 0.48, reedGloss: 1.72, gustRadius: 0.72, glints: 18 },
       parts: { chips: { off: true } },
+    },
+    fallingWoodCurl: {
+      about: 'Two honey-colored wood shavings spin down one after the other with a few flecks of sawdust.',
+      colors: ['#bd7034', '#673415', '#db9649', '#ffe1a3'],
+      speed: 0.78,
+      scale: 1.6,
+      glow: 0,
+      params: { shavingCount: 2, shavingCurl: 1.08, reedLength: 0.9, reedGloss: 1.6, chips: 5, glints: 0 },
+      parts: {
+        shavings: { size: 2.1 },
+        reed: { off: true },
+        blade: { off: true },
+        gust: { off: true },
+        light: { off: true },
+      },
     },
     pocketReed: {
       about: 'Quick compact field-whistle trim: small scale, brisk tempo, chunky two-curl shave and minimal glints.',

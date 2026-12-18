@@ -434,6 +434,20 @@ export default defineEffect({
       },
       params: { tintSpread: 1.9, rippleWidth: 0.24, droplets: 0, motes: 0 },
     },
+    shiftingRipples: {
+      about: 'A turquoise ripple flashes across blue water and fades to a rose rim as it spreads.',
+      colors: ['#159ebd', '#103975', '#64dbff'],
+      glow: 0.48,
+      speed: 0.92,
+      parts: {
+        testStrip: { off: true },
+        matchGlint: { off: true },
+        reagentMotes: { off: true },
+        poolSurface: { brightness: 0.68 },
+        tintRipple: { colors: ['#02ffd0', '#00faff', '#f22063'] },
+      },
+      params: { tintSpread: 2.05, rippleWidth: 0.09, droplets: 5, dipDepth: 0.32, motes: 0 },
+    },
     spreadingColorDisc: {
       about: 'A thin iridescent colour disc spreading smoothly across water with no test strip.',
       colors: ['#32e8c0', '#7e3ff2', '#ff64b0'],

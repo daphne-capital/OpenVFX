@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.hail",
   "src": {
-    "effects/weather/hail.ts": "f32b6258f9aa19ac442802af255df9cdafc48ae3a2d5655b25767504e0acc481"
+    "effects/weather/hail.ts": "67e11896188ac15cb1b8127a235d6818369f134f73c1efcfcc9ad03b9877461b"
   },
   "kind": "drops",
   "kind2": "spray",
@@ -143,6 +143,17 @@
           "glittering evening ice crystals",
           "violet amber winter sparkles",
           "shimmering twilight sleet glints"
+        ]
+      },
+      "amberSleet": {
+        "e": [
+          "falling sleet catching amber light",
+          "sleet under golden streetlights",
+          "amber lit ice pellets"
+        ],
+        "c": [
+          "winter street at dusk",
+          "frozen rain in lamplight"
         ]
       }
     },

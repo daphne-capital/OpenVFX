@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.aquatic-plant-bubbles",
   "src": {
-    "effects/water/aquatic-plant-bubbles.ts": "66c4fb1cae96cf378ba82e4e680716193d84d305d0f952d73b8e16fc4c422386"
+    "effects/water/aquatic-plant-bubbles.ts": "054fc3f8136f48074ca342e57609dbd84d8160a8f26d6c8fa6c9763958ae8c68"
   },
   "kind": "bubbles",
   "kind2": null,
@@ -171,6 +171,29 @@
         "c": [
           "bubbles in flowing water",
           "sparkling creek current"
+        ]
+      },
+      "sparklingWine": {
+        "e": [
+          "tiny wine bubbles rising",
+          "sparkling wine bubbles",
+          "champagne fizz",
+          "rising champagne bubbles"
+        ],
+        "c": [
+          "wine effervescence",
+          "champagne bubble trails"
+        ]
+      },
+      "kelpShadows": {
+        "e": [
+          "swaying underwater kelp shadows",
+          "seaweed silhouettes",
+          "dark swaying kelp"
+        ],
+        "c": [
+          "underwater plant shadows",
+          "kelp forest"
         ]
       }
     },

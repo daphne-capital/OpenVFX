@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.crater-lake-filling-basin",
   "src": {
-    "effects/water/crater-lake-filling-basin.ts": "9c30165a0d60a4c73c93b69aea6e9f5e498163cf69c1c2a00d9dc8436ba377bb"
+    "effects/water/crater-lake-filling-basin.ts": "fbc5869f39c11d44c2e2caafd6d0ebf5f5eabc2767417226b8a2d4e325d398e8"
   },
   "kind": "liquid",
   "kind2": null,
@@ -153,6 +153,17 @@
         "c": [
           "rippling pool",
           "expanding puddle"
+        ]
+      },
+      "dustInfill": {
+        "e": [
+          "dust slowly filling crater slope",
+          "dust settling in crater",
+          "ochre dust filling basin"
+        ],
+        "c": [
+          "crater dust",
+          "dusty slope"
         ]
       }
     },

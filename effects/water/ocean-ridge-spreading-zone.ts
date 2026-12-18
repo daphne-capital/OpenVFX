@@ -478,6 +478,23 @@ export default defineEffect({
       volume: 0,
       shake: 0,
     },
+    mudRidges: {
+      about: 'A slow current washes over brown mud ridges as small bubbles rise from the furrow between them.',
+      colors: ['#4b9caa', '#388594', '#72c9cb'],
+      params: {
+        length: 2.45, spread: 1.15, ridgeSteps: 3, seamBrightness: 0.4, glowPulse: 0,
+        waterHaze: 1.1, currentSpeed: 1, bubbles: 10, sparks: 0,
+      },
+      parts: {
+        trench: { colors: ['#925e36', '#805639', '#b79269'] },
+        waterHaze: { size: 1.15 },
+        seam: { off: true }, light: { off: true }, currents: { size: 0.8 },
+      },
+      glow: 0,
+      speed: 0.6,
+      volume: 0,
+      shake: 0,
+    },
     ridgeFirelight: {
       about: 'Orange firelight spreads from the middle of a dark ridge and flickers beneath rising sparks.',
       colors: ['#ff790a', '#351718', '#ea3e08'],

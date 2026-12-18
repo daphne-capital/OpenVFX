@@ -143,6 +143,8 @@ export default defineEffect({
   id: 'water.water-worlds',
   title: 'Planet swell ring',
   category: 'water',
+  kind: 'orbit',
+  objects: ['planet'],
   use: 'An ocean world seen from space: a swell leaves a distant storm and circles the whole globe as a bright ring, dimming every lap. Play it centred on the planet.',
   find: {
     en: ['ocean planet', 'water world', 'global swell', 'tidal wave ring', 'planet storm', 'wave ring', 'sea planet', 'tsunami globe'],
@@ -178,6 +180,12 @@ export default defineEffect({
     lava: {
       about: 'An ocean of molten rock with glowing rings of fire circling it.',
       colors: ['#ff6a1a', '#4a0a00', '#ffd27a'], params: { crest: 1.3, flashes: 5, rings: 5 },
+    },
+    crustRipple: {
+      about: 'A bright amber ripple spreads across a still planet’s dark crust, trailed by thin red echoes.',
+      colors: ['#ff941c', '#e93b12', '#ffb234', '#fff4b8'], glow: 1.4,
+      parts: { planet: { colors: ['#49393c', '#17131f', '#a94d2a'] }, storm: { off: true } },
+      params: { spin: 0, laps: 1, rings: 5, lag: 0.059, crest: 0.6, flashes: 0, stormAngle: 35, sun: 95 },
     },
     moon: {
       about: 'A small, pale ice moon with one sharp ring and a faint echo, and no storm.',

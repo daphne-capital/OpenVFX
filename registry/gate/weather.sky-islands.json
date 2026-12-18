@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/weather/sky-islands.ts": "cce6726f76263abcfabb1c562eaf4f8c835ce15d1671833adb630712ccbe0426",
+    "effects/weather/sky-islands.ts": "cd6cbb3da85944db9e635a488257fc7f6a41b3061f027217aea1a69bda2a392c",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/weather-sheet.ts": "d7eb671209e7cccb8d0847a92261b4f60275829c1104599566618c74cd4bc51a"
   },
-  "core": "6c72e12c",
+  "core": "e7e13f670",
   "warned": [],
   "numbers": {
     "particles": 36,
@@ -35,6 +35,7 @@
     ],
     "variants": [
       "torrent",
+      "muddySurge",
       "trickle",
       "lava",
       "frozen",
@@ -43,6 +44,7 @@
     ],
     "variantReach": {
       "torrent": 4.704,
+      "muddySurge": 4.594,
       "trickle": 4.69,
       "lava": 4.76,
       "frozen": 3.85,

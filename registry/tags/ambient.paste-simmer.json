@@ -1,0 +1,82 @@
+{
+  "v": 1,
+  "id": "ambient.paste-simmer",
+  "search": {
+    "en": {
+      "e": [
+        "steaming paste bubbles",
+        "thick liquid blisters popping",
+        "slow bubbling goo pool",
+        "simmering sauce steam puffs",
+        "sticky puddle bubbling",
+        "paste vents little clouds"
+      ],
+      "c": [
+        "bubbling sludge",
+        "steam from bursting bubbles",
+        "sauce gently boiling",
+        "thick soup simmer",
+        "bubbling mud pool",
+        "hot goo plops",
+        "starchy liquid boil",
+        "little steam vents",
+        "surface bubbles collapsing",
+        "bubbling slurry loop"
+      ],
+      "l": [
+        "cooking station",
+        "simmering cauldron",
+        "geothermal pool",
+        "potion brewing",
+        "hot swamp"
+      ]
+    },
+    "zh": {
+      "e": [
+        "浓浆冒泡喷汽",
+        "黏稠液体慢慢沸腾",
+        "糊状物气泡破裂"
+      ],
+      "c": [
+        "酱汁翻滚",
+        "泥浆冒热气",
+        "煮粥"
+      ]
+    },
+    "variants": {
+      "porridge": {
+        "e": [
+          "slow steaming oatmeal bubbles"
+        ],
+        "c": [
+          "cream colored blisters",
+          "soft breakfast steam",
+          "thick oats simmer"
+        ]
+      },
+      "hotSauce": {
+        "e": [
+          "red sauce boils and spits"
+        ],
+        "c": [
+          "rapid tiny bubbles",
+          "spicy sauce splatter",
+          "many little steam jets"
+        ]
+      },
+      "mudPot": {
+        "e": [
+          "gray clay pool puffing"
+        ],
+        "c": [
+          "low mud steam",
+          "wide bubbling clay bed",
+          "splashless simmer"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T14:43:42.773Z",
+    "src": "b07b570d04cd5863df824bc3392c679bb4b025cc2e9ed0a44ece08b143f8fe30"
+  }
+}

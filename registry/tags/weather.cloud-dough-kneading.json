@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.cloud-dough-kneading",
   "src": {
-    "effects/weather/cloud-dough-kneading.ts": "e26a29b29dff73209eb1537222217425ee4251688c7b8807d0788bf3f851cb98"
+    "effects/weather/cloud-dough-kneading.ts": "ae708ddeafe0a716d01bca90a20822b5704d492bda5f55a2aafbbf852c80a6c4"
   },
   "kind": "deform",
   "kind2": "vapour",
@@ -130,6 +130,18 @@
           "light flour dusting",
           "fast mini dough press",
           "small fluffy roll"
+        ]
+      },
+      "cookingSteam": {
+        "e": [
+          "sudden white cooking vapor cloud",
+          "pot lid steam burst",
+          "white kitchen steam",
+          "billowing cooking steam"
+        ],
+        "c": [
+          "hot pot",
+          "boiling water"
         ]
       }
     },

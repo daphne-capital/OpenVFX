@@ -1,15 +1,15 @@
 {
   "id": "water.rain-garden-street-swales",
-  "author": "neon",
+  "author": "astra-build-4668",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/water/rain-garden-street-swales.ts": "50809c6d08bca96c194f7c442c4555fad65dccbe5cafed98650165f8089732ec",
+    "effects/water/rain-garden-street-swales.ts": "e8c28d210c33d91986b74d42396542f665ffcf14b07f6ec40d1564dad49f8b2e",
     "shapes/water-rain-garden-street-swales.ts": "f4d039889f26081e8448a52b94e60401c0f9f22b2a3c1db98937c482d645db83"
   },
-  "sheet": "bcfdf3e254bcf9ae5ca3b731c99e40337245d3f44d4befef3273a27c60b4663c",
-  "at": "2026-12-15T13:52:14.034Z",
+  "sheet": "c798d9e4d18b37d6a66f5320792ec3159d08143394fd528732d82c4403a8b4b9",
+  "at": "2026-12-18T13:42:01.132Z",
   "history": []
 }

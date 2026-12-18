@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/weather/matte-painting-reveal.ts": "d2a2e509869dc8cfeb3a17e0325872acf10afa1f229de1374e033010f32343e2",
+    "effects/weather/matte-painting-reveal.ts": "493ebf6fb1b95831aa6e73df97ceebaf905a6ae1c14f085e2248fa63de011a68",
     "shapes/weather-matte-painting-reveal.ts": "6de6ee0a4fcb91260af3ab4a24e701cca1b5e2394ed6ab4f2660f03b992114c7"
   },
-  "core": "6c72e12c",
+  "core": "e7e13f670",
   "warned": [],
   "numbers": {
     "particles": 25,
@@ -40,6 +40,7 @@
       "stormFront",
       "stageSketch",
       "dreamMist",
+      "amberMistLift",
       "fadingSeam"
     ],
     "variantReach": {
@@ -47,6 +48,7 @@
       "stormFront": 2.079,
       "stageSketch": 1.512,
       "dreamMist": 2.646,
+      "amberMistLift": 2.769,
       "fadingSeam": 3.333
     },
     "closest": {

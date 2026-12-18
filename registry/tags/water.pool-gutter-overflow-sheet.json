@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.pool-gutter-overflow-sheet",
   "src": {
-    "effects/water/pool-gutter-overflow-sheet.ts": "41ec381b38a49f42b13a1282f1f7f5ed616ee05bee6d4f75b32fb0e310c4a205"
+    "effects/water/pool-gutter-overflow-sheet.ts": "88d88e4b21d19ed0289052de5576d7d4fc5c5b5504b1418b4a08e159f01e3da0"
   },
   "kind": "liquid",
   "kind2": null,
@@ -128,6 +128,17 @@
         ],
         "l": [
           "nighttime spa terrace"
+        ]
+      },
+      "capSuds": {
+        "e": [
+          "white suds spilling over cap",
+          "foam dripping from cap",
+          "soapy bubbles overflowing rim"
+        ],
+        "c": [
+          "soap suds",
+          "frothy overflow"
         ]
       }
     },

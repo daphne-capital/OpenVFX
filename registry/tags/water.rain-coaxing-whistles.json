@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.rain-coaxing-whistles",
   "src": {
-    "effects/water/rain-coaxing-whistles.ts": "483668483a870421c82a7fe5b0d86bf4d9885b0c06f888ebd7622fc17641b971"
+    "effects/water/rain-coaxing-whistles.ts": "fe80e04badfb30308c97c9d78ff845e2ae052beb943f48d67b6fe4fee0260e5f"
   },
   "kind": "drops",
   "kind2": null,
@@ -143,6 +143,28 @@
           "pale vortex rings ascending",
           "stacked mist rings fading",
           "breaking air ring puffs"
+        ]
+      },
+      "risingClayDust": {
+        "e": [
+          "clay dust puff rising",
+          "terracotta dust cloud",
+          "red earth dust puff"
+        ],
+        "c": [
+          "pottery workshop",
+          "dry clay crumbling"
+        ]
+      },
+      "singingSilk": {
+        "e": [
+          "singing creates swirling silk",
+          "silk ribbons from song",
+          "musical ribbons spiral upward"
+        ],
+        "c": [
+          "singing spell",
+          "swirling silk ribbons"
         ]
       }
     },

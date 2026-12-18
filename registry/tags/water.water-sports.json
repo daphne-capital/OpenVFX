@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.water-sports",
   "src": {
-    "effects/water/water-sports.ts": "2542fccfae7264d3fb7be118799767cdcf17a9b615e5d5e3a7d42667efc643ba"
+    "effects/water/water-sports.ts": "2e109075d7e9c4b65afba82329e35674a71d425a55c2c39eaa3973ab2f1b9a51"
   },
   "kind": "other",
   "kind2": "spray",
@@ -127,6 +127,17 @@
           "lagging dramatic wave curl",
           "frozen moment tube ride",
           "dreamy slow surf tunnel"
+        ]
+      },
+      "mistySurf": {
+        "e": [
+          "smooth misty ocean surf",
+          "sea mist under curling wave",
+          "slow blue green swell"
+        ],
+        "c": [
+          "soft breaking wave",
+          "hazy ocean surf"
         ]
       }
     },

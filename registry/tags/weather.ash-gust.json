@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.ash-gust",
   "src": {
-    "effects/weather/ash-gust.ts": "8979d7c14242beebb2bd92f9d326938fd46f8cf2d3ae0aea78742fcf7dbac7d9"
+    "effects/weather/ash-gust.ts": "ebcfe67e49f8b97a6f206578e0481d188e677e39f69be42f69036442fa3cd343"
   },
   "kind": "vapour",
   "kind2": "debris",
@@ -121,6 +121,29 @@
           "green leaf breeze curl",
           "swirling foliage wind gust",
           "mint leaf spiral drift"
+        ]
+      },
+      "foilBreeze": {
+        "e": [
+          "colorful foil lifting in breeze",
+          "windblown foil confetti",
+          "fluttering metallic flakes"
+        ],
+        "c": [
+          "foil scraps in the air",
+          "confetti updraft"
+        ]
+      },
+      "looseHay": {
+        "e": [
+          "loose hay scattering in wind",
+          "windblown straw",
+          "gust lifting dry hay",
+          "scattered straw in breeze"
+        ],
+        "c": [
+          "blowing chaff",
+          "wind scattering dry grass"
         ]
       }
     },

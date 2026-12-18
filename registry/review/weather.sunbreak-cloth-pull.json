@@ -1,15 +1,15 @@
 {
   "id": "weather.sunbreak-cloth-pull",
-  "author": "build-d-207",
+  "author": "astra-build-4930",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/weather/sunbreak-cloth-pull.ts": "45aea46636a8c5fa0080894d4caccaf58aaec7e6b4fe66d2735968581c305ff0",
+    "effects/weather/sunbreak-cloth-pull.ts": "098a6c5c9501b7a60b36a07fed72cdff71a4dd3937008c82eda46d8f7706afb2",
     "shapes/weather-sunbreak-cloth-pull.ts": "3d682348017e88d4b1191a49cf5c6f1b4ddc966387457451c886188c85ab628c"
   },
-  "sheet": "09a15b977fca0b0e147544645ef0c44c3b45901120e2863736e140ff6a42a1ff",
-  "at": "2026-12-17T06:49:17.674Z",
+  "sheet": "2d35270fd4ee716514f0e3cb7af061e96eb50ff67f3098d1a61846a8cb1d7a18",
+  "at": "2026-12-18T15:05:52.905Z",
   "history": []
 }

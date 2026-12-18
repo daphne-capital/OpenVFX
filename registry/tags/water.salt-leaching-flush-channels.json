@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.salt-leaching-flush-channels",
   "src": {
-    "effects/water/salt-leaching-flush-channels.ts": "aa4aa4720818f641bd0abfcbcc89f495349fc38ed8d4ae85c9a16b53af03e820"
+    "effects/water/salt-leaching-flush-channels.ts": "72b54281505325b1dcd00cca78cb96ab74657b7ddcb67abe78e20dca06d7258f"
   },
   "kind": "creep",
   "kind2": null,
@@ -128,6 +128,39 @@
           "caravan tracks across salt pan",
           "night wagon tracks cracked salt",
           "pale silvery wheel ruts dust"
+        ]
+      },
+      "waterRampSheen": {
+        "e": [
+          "moving sheen across water ramp",
+          "water ramp glint sweep",
+          "shimmering water slide"
+        ],
+        "c": [
+          "sweeping water reflection",
+          "glossy water film"
+        ]
+      },
+      "whiteSaltRim": {
+        "e": [
+          "white salt crust rim",
+          "salt crusted water edge",
+          "brine channel salt rim"
+        ],
+        "c": [
+          "white salt deposits",
+          "cracked mineral border"
+        ]
+      },
+      "creepingMineralCrust": {
+        "e": [
+          "creeping pale mineral crust",
+          "spreading chalky deposit",
+          "salt crust growing"
+        ],
+        "c": [
+          "mineral buildup",
+          "efflorescence"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.storm-glass-flasks",
   "src": {
-    "effects/weather/storm-glass-flasks.ts": "7e0b2ca5a971f1ab29e12eb02ac53c392bc7b347640e3e34e6bdd718378d758c"
+    "effects/weather/storm-glass-flasks.ts": "1398aacadcda7e276c2836bb3848d58002ad5c03846217c6170b9d28ee46170a"
   },
   "kind": "growth",
   "kind2": "branch",
@@ -140,6 +140,17 @@
           "smoked glass ember jar",
           "captured orange embers in flask",
           "burning ash motes inside glass"
+        ]
+      },
+      "honeyCrystalHalo": {
+        "e": [
+          "crystal halo inside honey",
+          "honey crystal ring",
+          "crystals in golden honey"
+        ],
+        "c": [
+          "amber flask halo",
+          "glowing ring in syrup"
         ]
       }
     },

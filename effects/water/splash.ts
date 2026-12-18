@@ -156,6 +156,8 @@ export default defineEffect({
   id: 'water.splash',
   title: 'Splash',
   category: 'water',
+  kind: 'spray',
+  objects: [],
   use: 'Something falls or plunges into water: a flared crown jumps up, a central rebound column pops up and falls back, droplets arc out into tiny surface rings, two ripples spread and foam lingers. Place at the entry point on the water surface.',
   find: {
     en: ['water splash', 'splash', 'plunge', 'water drop', 'dive', 'puddle splash', 'water impact', 'liquid splash'],
@@ -190,6 +192,13 @@ export default defineEffect({
       about: 'A tiny crisp plop from a skipped stone: small compact crown, slender tall rebound bead, few droplets and no lingering foam.',
       params: { size: 0.65, droplets: 8, crownHeight: 0.65, columnHeight: 1.55, rippleReach: 1.3, foam: 0 },
       parts: { foam: { off: true } },
+    },
+    riverFlick: {
+      about: 'A light flick sends blue-green droplets arcing back into the river, leaving small rings where they land.',
+      colors: ['#197b99', '#14557a', '#5dded4'],
+      scale: 1.65, speed: 1.16, shake: 0, glow: 0.9,
+      params: { size: 0.96, droplets: 13, crownHeight: 0.5, columnHeight: 0.5, spraySpread: 1.45, foam: 0 },
+      parts: { crown: { off: true }, column: { off: true }, ripples: { off: true }, droplets: { size: 1.55 } },
     },
     acid: {
       about: 'A sizzling toxic acid splash in bright lime and dark bile green with heavy bubbling foam.',

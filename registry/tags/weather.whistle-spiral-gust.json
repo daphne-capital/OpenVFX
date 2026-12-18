@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.whistle-spiral-gust",
   "src": {
-    "effects/weather/whistle-spiral-gust.ts": "51d14624006718786a27f4eb3802872a9ae0ff1728eddaffcf816bf0c7e1d2d1"
+    "effects/weather/whistle-spiral-gust.ts": "cde853291c49f230527883a1f4e9d3747aa9f9af433dfdcf2136d35ff459e4d7"
   },
   "kind": "vortex",
   "kind2": "peel",
@@ -20,13 +20,11 @@
       "nature"
     ]
   },
-  "by": "text:claude-haiku-5-5",
+  "by": "migrate:astra-build-4932",
   "at": "2026-12-16T04:13:47.163Z",
   "passes": 2,
   "note": "shavings, gust and chips remain; no reed or blade",
-  "flags": [
-    "moving-matter:blade"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -120,6 +118,18 @@
           "small brisk two curl",
           "miniature pocket pipe gust",
           "fast travel reed craft"
+        ]
+      },
+      "fallingWoodCurl": {
+        "e": [
+          "spinning wood curl falling",
+          "falling wood shavings",
+          "curling wood chips",
+          "whittling curls"
+        ],
+        "c": [
+          "woodworking debris",
+          "planer shavings"
         ]
       }
     },

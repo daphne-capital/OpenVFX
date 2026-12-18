@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.gully-streams",
   "src": {
-    "effects/water/gully-streams.ts": "0c9d5fcb07af7038e35c1e07eb4b3e28f719115ddb2f0f4e7d0b18cc5c3e2870"
+    "effects/water/gully-streams.ts": "b1354ccc81b75b97d33f19590a7d1ec6b0222ef917b2a99370e5a2d02637f7e6"
   },
   "kind": "liquid",
   "kind2": "branch",
@@ -118,6 +118,28 @@
         "c": [
           "river junction",
           "muddy runoff"
+        ]
+      },
+      "muddyBankLeak": {
+        "e": [
+          "muddy water leaking through bank",
+          "silty embankment seepage",
+          "brown water trickling downhill"
+        ],
+        "c": [
+          "leaking levee",
+          "earthen dam seepage"
+        ]
+      },
+      "splitSlopeBeads": {
+        "e": [
+          "particles splitting down two slopes",
+          "beads fork downhill",
+          "particles divide around ridge"
+        ],
+        "c": [
+          "glowing beads",
+          "forked particle stream"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.monsoon",
   "src": {
-    "effects/weather/monsoon.ts": "e0106b4c56dddbf6a58060d0dd5a1a1aac53a8e657b8b9802c7b435c94638a47"
+    "effects/weather/monsoon.ts": "8eab4aae3cc8213bde6f1e672d8a64096f83068779d9314c837fec1435ac95f9"
   },
   "kind": "creep",
   "kind2": "drops",
@@ -145,6 +145,17 @@
           "raindrops hitting wet road",
           "puddle rings in rain",
           "wet tarmac rain splashes"
+        ]
+      },
+      "powderSoak": {
+        "e": [
+          "wet darkening spread through powder",
+          "moisture soaking into powder",
+          "damp patches in flour"
+        ],
+        "c": [
+          "wet powder",
+          "powder absorbs water"
         ]
       }
     },

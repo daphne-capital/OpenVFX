@@ -11,6 +11,8 @@ export default defineEffect({
   id: 'weather.weather-magic',
   title: 'Weather Magic and Storm Calling',
   category: 'weather',
+  kind: 'drops',
+  objects: ['bowl'],
   use: 'A caller conjures rain from a bowl: mist swirls up from its rim, drops tumble in and fill it, and the surface rings under the first rain. Play it at the bowl, as the spell begins.',
   find: {
     en: ['rain bowl', 'storm calling', 'weather magic', 'summon rain', 'rain spell', 'rain ritual', 'bowl of water', 'conjure rain', 'rain dance'],
@@ -42,6 +44,16 @@ export default defineEffect({
     mist: {
       about: 'A pale morning mist: the bowl breathes out thick fog and takes only a few slow drops, with no rain.',
       colors: ['#e8f4ff', '#a8cfe8', '#ffffff'], params: { mist: 40, drops: 8, rain: 0, fill: 0.55, ripple: 0.02, rise: 1.4 },
+    },
+    shelfMist: {
+      about: 'Pale wisps rise slowly along the edge of a shelf or ledge and thin into the air.',
+      colors: ['#c4d9e3', '#a4bbc9', '#dfebef', '#f3f7f7'], speed: 0.7, glow: 0, particleSize: 2.5, density: 3.5,
+      params: { width: 1.9, mist: 40, rain: 0, rise: 1.5 },
+      parts: {
+        bowl: { off: true }, water: { off: true }, rings: { off: true }, drops: { off: true }, light: { off: true },
+        mist: { opacity: 0.36 },
+      },
+      sounds: { pop: false, rain: false, whoosh: false },
     },
     blessing: {
       about: 'A golden blessing: warm light drops fill a brimming bowl and a soft, wide shimmer rings the water.',

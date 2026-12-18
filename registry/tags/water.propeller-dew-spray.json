@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.propeller-dew-spray",
   "src": {
-    "effects/water/propeller-dew-spray.ts": "4381d427438b402f41ca5611e0479c34e27face56ba8f9d245cfb8ffb263e604"
+    "effects/water/propeller-dew-spray.ts": "31135e500dfadbbbba9a6c3ff433babed853ad1b484e47e7cfe423a61afd9d3d"
   },
   "kind": "spray",
   "kind2": null,
@@ -132,6 +132,17 @@
         "c": [
           "driving through a puddle",
           "wet road spray"
+        ]
+      },
+      "fuelSpray": {
+        "e": [
+          "fuel spray glittering droplets",
+          "sparkling gasoline mist",
+          "amber fuel splatter"
+        ],
+        "c": [
+          "fuel leak",
+          "gasoline splash"
         ]
       }
     },

@@ -207,6 +207,8 @@ export default defineEffect({
   id: 'water.waterbed-wobble-ripples',
   title: 'Waterbed Wobble Ripples',
   category: 'water',
+  kind: 'rings',
+  objects: ['bedFrame', 'vinylSurface'],
   source: 'waterbed-wobble-ripples/waterbed-sit-edge-rings',
   use: 'A glossy framed waterbed dips in a slow crescent along its front edge, rolling concentric wave rings outward to bounce softly off the headboard before flattening out.',
   find: {
@@ -246,6 +248,34 @@ export default defineEffect({
       colors: ['#0d9488', '#3f6212', '#d97706'],
       speed: 0.9,
       params: { bedWidth: 1.45, ringSpacing: 0.62, settleTime: 0.42, sheenGlints: 0 },
+    },
+    glossyWax: {
+      about: 'Slow ripples carry glossy ivory highlights across a pool of melted beeswax.',
+      colors: ['#edb356', '#c17e30', '#ffe8ac', '#fffbed'],
+      speed: 0.88,
+      glow: 0.08,
+      params: {
+        bedWidth: 2.22, bedDepth: 1.75, ringSpacing: 0.36, settleTime: 0.92,
+        dipDepth: 0.48, bounceStrength: 0.3, wobbleSpeed: 0.65, sheenGlints: 4,
+      },
+      parts: {
+        bedFrame: { off: true }, crescentDip: { off: true }, bounceCrests: { off: true },
+        lampGlow: { off: true }, glintBeads: { size: 0.48 },
+      },
+    },
+    greenWaterSheen: {
+      about: 'Mint highlights flicker across close ripples on a broad patch of emerald water.',
+      colors: ['#04643b', '#034832', '#38ec79', '#d5ffde'],
+      speed: 1.32,
+      glow: 0.24,
+      params: {
+        bedWidth: 2.42, bedDepth: 1.18, ringSpacing: 0.27, settleTime: 0.92,
+        dipDepth: 0.45, bounceStrength: 0.3, wobbleSpeed: 0.76, sheenGlints: 34,
+      },
+      parts: {
+        bedFrame: { off: true }, crescentDip: { off: true }, bounceCrests: { off: true },
+        lampGlow: { off: true }, glintBeads: { size: 0.58 },
+      },
     },
     retroLamp: {
       about: 'Vivid sunset-magenta bedside lamp reflections over brisk, tightly packed rings and extra glint specks.',

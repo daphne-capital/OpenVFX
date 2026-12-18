@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/gully-streams.ts": "0c9d5fcb07af7038e35c1e07eb4b3e28f719115ddb2f0f4e7d0b18cc5c3e2870",
+    "effects/water/gully-streams.ts": "b1354ccc81b75b97d33f19590a7d1ec6b0222ef917b2a99370e5a2d02637f7e6",
     "shapes/water-gully-streams.ts": "a12d67fc1a931f9b61287aca5a083943f6b642da2db29a5741dab4fe8478dcfa"
   },
-  "core": "36b9d10d9",
+  "core": "e7e13f670",
   "warned": [],
   "numbers": {
     "particles": 15,
@@ -34,7 +34,9 @@
     "variants": [
       "flashFlood",
       "muddyRunoff",
+      "muddyBankLeak",
       "muddyTributary",
+      "splitSlopeBeads",
       "springRills",
       "lavaFissures",
       "braidedFoam"
@@ -42,7 +44,9 @@
     "variantReach": {
       "flashFlood": 1.914,
       "muddyRunoff": 1.925,
+      "muddyBankLeak": 1.504,
       "muddyTributary": 1.671,
+      "splitSlopeBeads": 1.711,
       "springRills": 1.638,
       "lavaFissures": 1.912,
       "braidedFoam": 1.8

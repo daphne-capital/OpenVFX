@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.matte-painting-reveal",
   "src": {
-    "effects/weather/matte-painting-reveal.ts": "d2a2e509869dc8cfeb3a17e0325872acf10afa1f229de1374e033010f32343e2"
+    "effects/weather/matte-painting-reveal.ts": "493ebf6fb1b95831aa6e73df97ceebaf905a6ae1c14f085e2248fa63de011a68"
   },
   "kind": "fog",
   "kind2": "rim",
@@ -131,6 +131,17 @@
           "glowing stitch line fading",
           "amber seam glow fade",
           "horizontal glowing seam trace"
+        ]
+      },
+      "amberMistLift": {
+        "e": [
+          "amber mist lifting off line",
+          "golden fog rising from line",
+          "amber haze above glowing seam"
+        ],
+        "c": [
+          "rising orange mist",
+          "golden horizon fog"
         ]
       }
     },

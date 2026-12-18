@@ -330,6 +330,23 @@ export default defineEffect({
       speed: 1.25,
       volume: 0.7,
     },
+    fuelSpray: {
+      about: 'A burst of fine amber fuel droplets glitters as it spreads and falls.',
+      colors: ['#f5a331', '#b5712c', '#ffe78b'],
+      params: {
+        coneRadius: 0.45, spinSpeed: 0.5, crownReach: 1.4, sprayArcs: 0,
+        dropletCount: 84, dropletSize: 1.04, glints: 19,
+      },
+      parts: {
+        blades: { off: true },
+        spinner: { off: true },
+        dewCrown: { off: true },
+        dawnGlint: { size: 1.55 },
+      },
+      scale: 1.25,
+      speed: 1.2,
+      shake: 0,
+    },
     tireSpray: {
       about: 'Fine blue spray curls off a spinning tire in short arcs and falls in scattered drops.',
       colors: ['#58bdec', '#202731', '#caedff'],

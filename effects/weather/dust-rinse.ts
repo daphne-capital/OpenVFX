@@ -74,6 +74,13 @@ export default defineEffect({
       parts: { drops: { off: true }, dust: { blend: 'normal' } }, volume: 0,
       gravity: 0, speed: 0.7,
     },
+    meltwaterGrooves: {
+      about: 'Blue beads of meltwater run down narrow vertical grooves in a layer of frost.',
+      colors: ['#24afdf', '#659bb8', '#d6f6ff'],
+      params: { count: 5, bead: 0.85, run: 0.78, bend: 0.1, grit: 0.65 },
+      parts: { motes: { off: true }, dust: { blend: 'normal' } },
+      speed: 0.75, volume: 0,
+    },
     chalkWash: {
       about: 'Raindrops streak straight down and rinse powdery pastel chalk marks away.',
       colors: ['#9ad8f8', '#f6f3ea', '#f5c2cd'],

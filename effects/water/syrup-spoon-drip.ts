@@ -360,6 +360,8 @@ export default defineEffect({
   id: 'water.syrup-spoon-drip',
   title: 'Syrup Spoon Drip',
   category: 'water',
+  kind: 'drops',
+  objects: ['spoon'],
   use: 'Play over a kitchen bench, alchemy pot or cozy cooking moment while thick amber syrup swells on a steel measuring spoon rim and releases glossy heavy drops.',
   find: {
     en: ['syrup spoon drip', 'honey drip', 'measuring spoon bead', 'viscous drop', 'amber syrup', 'kitchen pouring'],
@@ -400,6 +402,32 @@ export default defineEffect({
       speed: 1.25,
       params: { dripInterval: 0.68, glossStrength: 1.7, sprayDrops: 0 },
       parts: { dripSpray: { off: true } },
+    },
+    stickySnap: {
+      about: 'A glossy amber bead stretches beneath the spoon lip and snaps back without dripping away.',
+      colors: ['#eb8816', '#92501e', '#ffdf75', '#fff3cd'],
+      params: { beadSize: 1.55, dripInterval: 1.16, wobble: 1.7, glossStrength: 1.35, threadStretch: 0.5, sprayDrops: 0 },
+      glow: 0.42,
+      parts: {
+        spoon: { colors: ['#9daab8', '#dd7912', '#fff0bf'] },
+        syrupBead: { size: 1.12 },
+        fallingDrop: { off: true },
+        dropGlint: { off: true },
+        dripSpray: { off: true },
+      },
+    },
+    curvedWaterDrips: {
+      about: 'A blue bead wobbles and breaks into smaller water drops that fan out and curve downward.',
+      colors: ['#086ac5', '#123c80', '#24b6ef', '#b4f2ff'],
+      scale: 1.65,
+      glow: 0.15,
+      params: { beadSize: 0.9, dripInterval: 1.1, wobble: 2, glossStrength: 1.15, threadStretch: 0.65, fallDistance: 0.95, sprayDrops: 11 },
+      parts: {
+        spoon: { off: true },
+        dropGlint: { off: true },
+        fallingDrop: { off: true },
+        dripSpray: { size: 1.35 },
+      },
     },
     bareDrop: {
       about: 'Just the swelling translucent syrup bead and falling drop without the measuring spoon, for hanging drips on any ledge.',

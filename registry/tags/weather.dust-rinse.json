@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.dust-rinse",
   "src": {
-    "effects/weather/dust-rinse.ts": "74bb5292070b40e642f78915ba91ee5ad6e7b70f621769a56a251a2d62566522"
+    "effects/weather/dust-rinse.ts": "bcc63c48fbf86c0eaae1c8257b2fa5138662666df3ac5df85c34802f41cb2de9"
   },
   "kind": "drops",
   "kind2": "creep",
@@ -117,6 +117,17 @@
           "raindrops running through chalk",
           "pastel chalk rinse",
           "chalk tally rain runoff"
+        ]
+      },
+      "meltwaterGrooves": {
+        "e": [
+          "meltwater running down grooves",
+          "snowmelt trickling down channels",
+          "water tracks through frost"
+        ],
+        "c": [
+          "thawing frost",
+          "icy rivulets"
         ]
       }
     },

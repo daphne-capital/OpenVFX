@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/rain-coaxing-whistles.ts": "483668483a870421c82a7fe5b0d86bf4d9885b0c06f888ebd7622fc17641b971",
+    "effects/water/rain-coaxing-whistles.ts": "fe80e04badfb30308c97c9d78ff845e2ae052beb943f48d67b6fe4fee0260e5f",
     "shapes/water-rain-coaxing-whistles.ts": "39e403c997b43a1661cad846cd901b554a88e5e3e5df354dd005fe3a315c2835"
   },
-  "core": "6c72e12c",
+  "core": "e7e13f670",
   "warned": [],
   "numbers": {
     "particles": 36,
@@ -41,7 +41,9 @@
       "indigoOcarina",
       "quietWheel",
       "fairgroundFlute",
-      "risingAirRings"
+      "risingAirRings",
+      "singingSilk",
+      "risingClayDust"
     ],
     "variantReach": {
       "celadonKiln": 2.552,
@@ -49,7 +51,9 @@
       "indigoOcarina": 2.552,
       "quietWheel": 2.037,
       "fairgroundFlute": 2.547,
-      "risingAirRings": 2.025
+      "risingAirRings": 2.025,
+      "singingSilk": 2.087,
+      "risingClayDust": 1.124
     },
     "closest": {
       "id": "tech.walkie-talkie-squelch",

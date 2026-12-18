@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/weather/dust-rinse.ts": "74bb5292070b40e642f78915ba91ee5ad6e7b70f621769a56a251a2d62566522",
+    "effects/weather/dust-rinse.ts": "bcc63c48fbf86c0eaae1c8257b2fa5138662666df3ac5df85c34802f41cb2de9",
     "shapes/dust-rinse.ts": "6bf2243f003d0134f2cedcf454eb4b1f1c584198511f2d7c70d3726da303a038"
   },
-  "core": "6c72e12c",
+  "core": "e7e13f670",
   "warned": [],
   "numbers": {
     "particles": 43,
@@ -32,12 +32,14 @@
       "downpour",
       "desert",
       "sunlight",
+      "meltwaterGrooves",
       "chalkWash"
     ],
     "variantReach": {
       "downpour": 3.2,
       "desert": 3.2,
       "sunlight": 3.2,
+      "meltwaterGrooves": 3.2,
       "chalkWash": 3.1
     },
     "closest": {

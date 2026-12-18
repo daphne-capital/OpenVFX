@@ -333,6 +333,38 @@ export default defineEffect({
         glazeDust: { size: 0.55 },
       },
     },
+    singingSilk: {
+      about: 'A sung note sends two silk ribbons spiralling upward through ripples of sound.',
+      colors: ['#fa5285', '#66319e', '#aa83ed'],
+      scale: 1.45,
+      speed: 0.68,
+      glow: 0.32,
+      params: {
+        throatWidth: 1.72, glazeShine: 1.85, notePitch: 0.78, noteHeight: 1.95,
+        jarScale: 0.85, dustCount: 10, drizzleCount: 0, mistPuffs: 0,
+      },
+      parts: {
+        whistleJar: { off: true },
+        noteRibbon: { size: 3.25 },
+        noteHalo: { size: 0.63 },
+        glazeDust: { size: 0.65 },
+      },
+    },
+    risingClayDust: {
+      about: 'A soft puff of red clay dust rises and disperses into pale terracotta wisps.',
+      colors: ['#bb603d', '#e9ac78', '#91442f'],
+      scale: 1.85,
+      speed: 0.88,
+      glow: 0,
+      params: { jarScale: 0.82, mistPuffs: 22, dustCount: 20, drizzleCount: 0, throatWidth: 1.65 },
+      parts: {
+        whistleJar: { off: true },
+        noteRibbon: { off: true },
+        noteHalo: { off: true },
+        rimMist: { size: 1.55 },
+        glazeDust: { size: 0.32 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

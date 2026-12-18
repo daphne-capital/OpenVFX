@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/weather/monsoon.ts": "e0106b4c56dddbf6a58060d0dd5a1a1aac53a8e657b8b9802c7b435c94638a47",
+    "effects/weather/monsoon.ts": "8eab4aae3cc8213bde6f1e672d8a64096f83068779d9314c837fec1435ac95f9",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/weather-wetfield.ts": "d63ebb3090d2bc3f3373ed2b11a7c6e9331117eb398edaca12166426ea9e7799"
   },
-  "core": "6c72e12c",
+  "core": "e7e13f670",
   "warned": [],
   "numbers": {
     "particles": 38,
@@ -37,6 +37,7 @@
       "parched",
       "toxic",
       "mini",
+      "powderSoak",
       "wetTarmac"
     ],
     "variantReach": {
@@ -45,6 +46,7 @@
       "parched": 3.321,
       "toxic": 3.321,
       "mini": 1.844,
+      "powderSoak": 3.3,
       "wetTarmac": 3.5
     },
     "closest": {

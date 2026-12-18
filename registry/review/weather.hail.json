@@ -1,14 +1,14 @@
 {
   "id": "weather.hail",
-  "author": "build-d-155",
+  "author": "astra-build-4875",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/weather/hail.ts": "f32b6258f9aa19ac442802af255df9cdafc48ae3a2d5655b25767504e0acc481"
+    "effects/weather/hail.ts": "67e11896188ac15cb1b8127a235d6818369f134f73c1efcfcc9ad03b9877461b"
   },
   "sheet": "17c279cf9246d64fb4b2de81409cf3fc56c778fcae21fb4e6c18f9f459d535b5",
-  "at": "2026-12-18T08:00:45.049Z",
+  "at": "2026-12-18T14:48:40.145Z",
   "history": []
 }

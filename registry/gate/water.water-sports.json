@@ -4,12 +4,14 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/water-sports.ts": "2542fccfae7264d3fb7be118799767cdcf17a9b615e5d5e3a7d42667efc643ba",
+    "effects/water/water-sports.ts": "2e109075d7e9c4b65afba82329e35674a71d425a55c2c39eaa3973ab2f1b9a51",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/water-barrel.ts": "0a84d248586b393bad3c1847cc22a1006f881256220d6311a61f004773e8a67d"
   },
-  "core": "dd695054",
-  "warned": [],
+  "core": "e7e13f670",
+  "warned": [
+    "no-kind"
+  ],
   "numbers": {
     "particles": 30,
     "particlesAtMax": 80,
@@ -40,14 +42,16 @@
       "sunset",
       "storm",
       "mini",
-      "slow"
+      "slow",
+      "mistySurf"
     ],
     "variantReach": {
       "glassy": 1.778,
       "sunset": 2.39,
       "storm": 2.374,
       "mini": 1.421,
-      "slow": 2.39
+      "slow": 2.39,
+      "mistySurf": 2.621
     },
     "closest": {
       "id": "water.abyssal-city-dome-lights",

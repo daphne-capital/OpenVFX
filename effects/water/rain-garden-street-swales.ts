@@ -274,6 +274,8 @@ export default defineEffect({
   id: 'water.rain-garden-street-swales',
   title: 'Rain garden street swale',
   category: 'water',
+  kind: 'liquid',
+  objects: ['kerbBasin', 'bankReeds'],
   source: 'rain-garden-street-swales/kerbside-swale-bowl-fill',
   use: 'A shallow kerbside rain-garden swale catches a glossy sheet of street runoff, filling row by row up to the lip and holding steady while the shower lasts.',
   find: {

@@ -1,6 +1,6 @@
 {
   "id": "water.raindrop-lens-smear",
-  "author": "build-d-762",
+  "author": "astra-build-4705",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
@@ -11,6 +11,6 @@
     "shapes/water-raindrop-lens-smear.ts": "f96d5ade8cf2342134fe6f8b0e127f49f7a3a2477622538aeb7f1b47d9e8e90a"
   },
   "sheet": "5af400eb4498d4c71de3e3b1547e16ae5b595ea3834ca3f124b84d206e72ef6a",
-  "at": "2026-12-17T11:16:38.105Z",
+  "at": "2026-12-18T13:54:52.073Z",
   "history": []
 }

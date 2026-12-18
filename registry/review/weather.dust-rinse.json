@@ -1,15 +1,15 @@
 {
   "id": "weather.dust-rinse",
-  "author": "build-d-153",
+  "author": "astra-build-4827",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/weather/dust-rinse.ts": "74bb5292070b40e642f78915ba91ee5ad6e7b70f621769a56a251a2d62566522",
+    "effects/weather/dust-rinse.ts": "bcc63c48fbf86c0eaae1c8257b2fa5138662666df3ac5df85c34802f41cb2de9",
     "shapes/dust-rinse.ts": "6bf2243f003d0134f2cedcf454eb4b1f1c584198511f2d7c70d3726da303a038"
   },
-  "sheet": "3c6212949992c3bf8ad6ecda0fc6050aa3b4af1e398a0470f6942553740f9d43",
-  "at": "2026-12-17T06:08:21.353Z",
+  "sheet": "6e6654c62e1ec84745107ea0927c3d2d27426d7badf16079c3d979a43f8df25c",
+  "at": "2026-12-18T14:35:13.733Z",
   "history": []
 }

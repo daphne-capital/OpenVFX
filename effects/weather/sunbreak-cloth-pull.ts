@@ -347,6 +347,21 @@ export default defineEffect({
       params: { tearLength: 1.4, goldWidth: 1.25, frayCount: 0, moteCount: 0 },
       parts: { valleyPool: { off: true }, frayShreds: { off: true }, sunMotes: { off: true } },
     },
+    sheetFlicker: {
+      about: 'Fine golden sunbeams flicker through a fluttering gap in pale linen sheets.',
+      colors: ['#ffca71', '#c4c1b8', '#fff4d5'],
+      speed: 1.42,
+      glow: 0.48,
+      params: { tearLength: 1.08, ripSpeed: 0.72, goldWidth: 0.52, veilWidth: 1.9, shaftReach: 2.15, rayCount: 4, frayCount: 0, moteCount: 28 },
+      parts: {
+        valleyPool: { off: true },
+        frayShreds: { off: true },
+        cloudVeil: { stretch: [1.34, 1.14], saturation: 0.45 },
+        sunShafts: { brightness: 0.96, stretch: [1.48, 1.1] },
+        ripThreads: { size: 0.44, brightness: 0.64 },
+        sunMotes: { size: 1.12 },
+      },
+    },
     clearingSmoke: {
       about: 'Warm hazy sunbeams widening slowly through a parting bank of charcoal smoke and drifting ash motes.',
       colors: ['#f7bf65', '#5a5552', '#ffdc9e'],

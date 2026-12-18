@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/weather/hail.ts": "f32b6258f9aa19ac442802af255df9cdafc48ae3a2d5655b25767504e0acc481"
+    "effects/weather/hail.ts": "67e11896188ac15cb1b8127a235d6818369f134f73c1efcfcc9ad03b9877461b"
   },
-  "core": "f2966018d",
+  "core": "e7e13f670",
   "warned": [],
   "numbers": {
     "particles": 249,
@@ -38,6 +38,7 @@
       "flurries",
       "brimstone",
       "crystal",
+      "amberSleet",
       "duskSparkles"
     ],
     "variantReach": {
@@ -46,6 +47,7 @@
       "flurries": 3.994,
       "brimstone": 4.005,
       "crystal": 4.009,
+      "amberSleet": 3.856,
       "duskSparkles": 4.014
     },
     "closest": {

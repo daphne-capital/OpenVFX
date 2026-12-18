@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.rain-wringing-towels",
   "src": {
-    "effects/water/rain-wringing-towels.ts": "2c9b27ee802b9059929a37bf922df04df6a78ea15d8d495089dd552e94de6a31"
+    "effects/water/rain-wringing-towels.ts": "196fe510e8910b3918aa12324f4e92e83e2ea7435787d7f4775ba96a66010e44"
   },
   "kind": "drops",
   "kind2": null,
@@ -21,13 +21,11 @@
       "liquid"
     ]
   },
-  "by": "text:claude-haiku-5-5",
+  "by": "migrate:astra-build-4726",
   "at": "2026-12-16T04:13:46.998Z",
   "passes": 2,
   "note": "rain, puddle and mist remain; no towel or line",
-  "flags": [
-    "moving-matter:clothesline"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -123,6 +121,28 @@
           "brisk cold drops small pool",
           "frosty winter fabric sheen",
           "chilly crisp snowmelt towel"
+        ]
+      },
+      "paleSkyLine": {
+        "e": [
+          "clothesline against pale sky",
+          "sheet drying on clothesline",
+          "laundry swaying in breeze"
+        ],
+        "c": [
+          "blue linen sheet",
+          "clothes pegs"
+        ]
+      },
+      "fadingWetSheen": {
+        "e": [
+          "wet fabric sheen fading",
+          "damp cloth losing its shine",
+          "wet hem glint fading"
+        ],
+        "c": [
+          "damp indigo fabric",
+          "silver sheen on cloth"
         ]
       }
     },
