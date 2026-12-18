@@ -1,6 +1,5 @@
 // Replaces only the five mark attributes. Projection, pixel snapping, depth, shading and light stay marks'.
 import { FIELD_FLOATS } from './field.ts';
-
 import { FLIGHT, PATH_INPUT, PATH_MOTION, PROJECT_AXIS } from './glsl-flight.ts';
 
 function fieldInput(spatial: boolean): string {

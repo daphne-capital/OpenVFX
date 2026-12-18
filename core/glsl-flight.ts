@@ -32,6 +32,7 @@ export const FLIGHT = `
   } else if (shapeF.x == 8.0) {
     startF += (ab - 0.5) * originF.zw; z += (fieldRand(seed,14u) - 0.5)*volume.w;
   }
+  float startZ = z;
   vel = dir3.xy * speed;
   float dz = age, gz = 0.5 * age * age, decayZ = 1.0;
   if (normalF.z * age > 0.001) {
@@ -60,7 +61,7 @@ export const PATH_MOTION = `
     vec2 bias = vec2(uField[17].w, uField[18].w + (1.0-uField[19].w)*4.0);
     posF = startF + point.xy + bias*g + drift;
     speedF = tangent.xy + bias*d;
-    z = volume.z + point.z + forceF.z*(fieldRand(seed,12u)-0.5);
+    z = startZ + point.z;
     vz = tangent.z;
   }
   if (normalF.w != 0.0) {

@@ -1,4 +1,5 @@
 // The field vertex shader and the Canvas fallback read the same small array of vec4s. No particle storage.
+import { FIELD_PATH_NAMES } from './field-paths.ts';
 import type { ParticleSlots } from './budget.ts';
 import { at, maxOf, pick, TAU } from './curve.ts';
 import type { FieldItem, Place } from './frame.ts';
@@ -63,7 +64,8 @@ export function fieldPacket(s: FieldSpec, k: Settings) {
     v.set([s.tilt ?? 0, (s.gravityZ ?? 0) * k.look.gravity, Math.max(0, s.dragZ ?? k.drag), s.flow?.z ?? 0], 84);
     v[88] = s.pathScale ?? 1;
     v[89] = s.tilt !== undefined ? 1 : 0;
-    v[90] = 1;
+    // Nonzero selects the spatial program. Distinguish identically sized path sets in frame digests.
+    v[90] = s.path ? FIELD_PATH_NAMES.indexOf(s.path) + 2 : 1;
   }
   const rgb: [number, number, number] = [0, 0, 0];
   const last = Math.min(maxOf(s.life), k.period);
@@ -95,7 +97,7 @@ export function fieldPacket(s: FieldSpec, k: Settings) {
     if (spatial) {
       v[63] = path?.particles ?? 0; v[67] = path?.takes ?? 0;
       v[71] = k.look.wind; v[75] = k.look.lift; v[79] = k.look.gravity;
-      v[91] = !world && !p.lying && run.view.normal[2] === 1 ? 1 : 0;
+      v[91] = !world && run.view.normal[2] === 1 ? 1 : 0;
     }
     // Sample live curves once per layer, never per particle. Keep a conservative brightness bound.
     let peak = 0;

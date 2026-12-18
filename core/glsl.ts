@@ -243,7 +243,7 @@ void main() {${CORNER}${field ? `
   vec4 a0, a1, a2, a3, a4;
   fieldMark(gl_InstanceID, a0, a1, a2, a3, a4);
   if (a3.w <= 0.003) { gl_Position = vec4(2.0,2.0,2.0,1.0); return; }` : ''}
-  ${spatial && target === 'gl2' ? `if (uField[22].w > 0.0 && uViewProj[2][2] == -1.0 && uViewProj[2][3] == 0.0) a0.z = uField[14].z;
+  ${field && spatial && target === 'gl2' ? `if (uField[22].w > 0.0 && uViewProj[2][2] == -1.0 && uViewProj[2][3] == 0.0) a0.z = uField[14].z;
   ` : ''}vUV = corner;
   vColor = a3;
   vA = vec4(a0.w, a1.w, a2.w, a4.x);

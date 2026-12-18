@@ -297,7 +297,9 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
       const endO = END.o;
       // A floor-based 3D view keeps the cloud fixed as the camera orbits. In a screen
       // view the normal is the depth axis, as for ordinary sprites.
-      const world = spatial && !clock.ground && run.view.groundN[1] === 1 && run.view.groundY[2] === -1;
+      const world = spatial && !clock.ground && (run.view.groundN[0] !== run.view.normal[0]
+        || run.view.groundN[1] !== run.view.normal[1] || run.view.groundN[2] !== run.view.normal[2]
+        || run.view.groundY[2] === -1);
       const pl = placed(run, world || clock.ground, spec.flat === true, m);
       const frame = run.frame;
       const upright = pic?.upright === true ? uprightRot(pl, run.view) : null;

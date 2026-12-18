@@ -61,6 +61,7 @@ export function fieldMarks(item: FieldItem, frame: Frame): void {
     const theta = v[20]! + bearing * v[22]! + (rand(5) - 0.5) * v[21]!;
     const speed = range(18, 6);
     let vx = speed * Math.cos(theta), vy = speed * Math.sin(theta), z = v[26]! * (rand(12) - 0.5), vz = 0;
+    let startZ = z;
     if (v[90]) {
       const tilt = v[84]!, ct = Math.cos(tilt), st = Math.sin(tilt);
       z += v[82]!; vx *= ct; vy *= ct; vz = speed * st;
@@ -79,6 +80,7 @@ export function fieldMarks(item: FieldItem, frame: Frame): void {
       } else if (shape === 8) {
         x0 += (a - 0.5) * v[10]!; y0 += (b - 0.5) * v[11]!; z += (rand(14) - 0.5) * v[83]!;
       }
+      startZ = z;
       const dragZ = v[86]!, dampZ = dragZ * age > 0.001, decayZ = dampZ ? Math.exp(-dragZ * age) : 1;
       const dz = dampZ ? (1 - decayZ) / dragZ : age, gz = dampZ ? (age - dz) / dragZ : age * age / 2;
       z += vz * dz + v[85]! * gz; vz = vz * decayZ + v[85]! * dz;
@@ -117,7 +119,7 @@ export function fieldMarks(item: FieldItem, frame: Frame): void {
       const bias = v[75]! + (1 - v[79]!) * 4;
       x = x0 + c * sign * point(0) - s * point(2) + v[71]! * g + driftX;
       y = y0 + point(1) + bias * g + driftY;
-      z = v[82]! + s * sign * point(0) + c * point(2) + v[26]! * (rand(12) - 0.5);
+      z = startZ + s * sign * point(0) + c * point(2);
       sx = c * sign * tangent(0) - s * tangent(2) + v[71]! * d; sy = tangent(1) + bias * d;
       vz = s * sign * tangent(0) + c * tangent(2);
     }
@@ -142,13 +144,13 @@ export function fieldMarks(item: FieldItem, frame: Frame): void {
       const weight = fade ** v[50]!;
       radius *= Math.sqrt(weight); alpha /= weight;
     }
-    let radial = Math.atan2(y, x);
+    let radial = 0;
     if (v[90] && v[54]) {
       const a = v[54] === 1 ? sx : x, b = v[54] === 1 ? sy : y, c = v[54] === 1 ? vz : z;
       const dx = p.bxx * a + p.byx * b + p.bnx * c, dy = p.bxy * a + p.byy * b + p.bny * c, dz = p.bxz * a + p.byz * b + p.bnz * c;
       sx = dx * p.fxx + dy * p.fxy + dz * p.fxz; sy = dx * p.fyx + dy * p.fyy + dz * p.fyz;
       radial = Math.atan2(sy, sx);
-    }
+    } else if (v[54] === 2) radial = Math.atan2(y, x);
     const rot = v[7] ? v[55]! : v[54] === 1 ? Math.atan2(sy, sx) : v[54] === 2 ? radial : range(40, 10) + age * range(42, 11);
     frame.mark(p, x, y, z, radius, range(38, 9), rot, v[44]!,
       sample(0), sample(1), sample(2), alpha, v[45]!, v[46]!, v[49]!, v[47]!, rand(13), u);
