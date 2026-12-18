@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.alien-tech",
   "src": {
-    "effects/tech/alien-tech.ts": "a06cecdba680c5a9dba6aaf03ba5b4fd5a59e7b4364fc32ed8c90c0b27ba559f"
+    "effects/tech/alien-tech.ts": "1cbef40350f469bd1dc77b1bf51c574e1e95a5f8af9d99f9b6bda8b4c3c533c1"
   },
   "kind": "sweep",
   "kind2": null,
@@ -129,6 +129,18 @@
           "inactive muted monolith",
           "faint outline pillar",
           "quiet sleeping relic"
+        ]
+      },
+      "giantStandingStone": {
+        "e": [
+          "giant stone standing up",
+          "giant standing stone",
+          "upright stone monolith",
+          "massive grey obelisk"
+        ],
+        "c": [
+          "menhir",
+          "megalith"
         ]
       }
     },

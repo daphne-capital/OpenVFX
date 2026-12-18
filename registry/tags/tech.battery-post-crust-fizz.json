@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.battery-post-crust-fizz",
   "src": {
-    "effects/tech/battery-post-crust-fizz.ts": "e28b06aa15c8b8dae5456096f05298c02cd67675721fa8de88220db6d28a3bfc"
+    "effects/tech/battery-post-crust-fizz.ts": "b072b891a2a82a59961a5ccb4d19ed1692b41887e02f3023c93d99bcc5ed962a"
   },
   "kind": "creep",
   "kind2": "bubbles",
@@ -118,6 +118,17 @@
           "baking soda fizz clean",
           "energetic wash bubbles",
           "terminal descaling froth"
+        ]
+      },
+      "whiteFoamRing": {
+        "e": [
+          "white foam rings around posts",
+          "froth around battery terminals",
+          "bubbling foam collar"
+        ],
+        "c": [
+          "white froth",
+          "foam ring"
         ]
       }
     },

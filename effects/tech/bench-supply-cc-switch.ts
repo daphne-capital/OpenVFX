@@ -243,6 +243,8 @@ export default defineEffect({
   id: 'tech.bench-supply-cc-switch',
   title: 'Bench Supply Limit Switch',
   category: 'tech',
+  kind: 'hud',
+  objects: [],
   source: 'bench-supply-cc-switch/seven-segment-flicker-shutter',
   use: 'A bench power supply indicator flickers cleanly as constant-current limiting trips, pulsing LED bars, relay spark ticks and an active status halo until released.',
   find: {
@@ -322,6 +324,13 @@ export default defineEffect({
       colors: ['#2ef2ff', '#1b63c9', '#b8ff6b'],
       params: { barCount: 8, barWidth: 0.75, segmentGap: 0.16, haloWidth: 1.3, flickerDepth: 0.75 },
       parts: { halo: { hue: -18 } },
+    },
+    chargeMeter: {
+      about: 'Twin meters charge in glowing steps while sparks fade from gold through cyan to blue.',
+      colors: { primary: '#3c58ff', secondary: '#15399c', accent: '#00cfff', core: '#ffea54' },
+      params: { barCount: 8, barWidth: 1.8, refreshRate: 1, haloWidth: 0.7, sparks: 18 },
+      parts: { segments: { off: true }, tripRing: { off: true }, sparks: { size: 1.25 } },
+      speed: 0.65, glow: 0.75, shake: 0,
     },
   },
   build(fx) {

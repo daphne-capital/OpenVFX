@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.bench-supply-cc-switch",
   "src": {
-    "effects/tech/bench-supply-cc-switch.ts": "f6de84f5b81e8de2848f97608e4434faccfa2ea691f9f0491c8641aa0182639b"
+    "effects/tech/bench-supply-cc-switch.ts": "19d1462ddad256d9951231f0c8cc785d2e6ff56524057f697cc77f517cd1e893"
   },
   "kind": "hud",
   "kind2": null,
@@ -127,6 +127,17 @@
           "oscilloscope digital halo",
           "glowing teal lab display",
           "fine precision cyan gauge"
+        ]
+      },
+      "chargeMeter": {
+        "e": [
+          "charging gradient meter spark",
+          "twin led charge bars",
+          "power gauge with gradient sparks"
+        ],
+        "c": [
+          "charging indicator",
+          "energy meter"
         ]
       }
     },
