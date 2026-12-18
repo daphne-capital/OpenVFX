@@ -1,5 +1,6 @@
 // OpenVFX core: the effect contract, the player and the helpers effect files are written with.
 export * from './types.ts';
+export * from './field-paths.ts';
 export * from './context.ts';
 export { MATERIALS, materialPaint, materialShape } from './materials.ts';
 export type { Material } from './materials.ts';

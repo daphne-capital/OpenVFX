@@ -234,9 +234,10 @@ node tools/registry.mjs --out <dir> --js   # the same, plus <dir>/js/ and <dir>/
   `llms.txt` gains the "No build step" section, and every address in that section is a file of the folder. So a
   release never offers files it does not hold.
 - Every path in the folder has plain folder names (letters, digits, `_` and `-`) and ends in `.json`, `.mjs`,
-  `.ts`, `.txt` or `.js`; the only pictures are the shipped simulation sheets, `files/sheets/<name>.png` and
-  the optional `files/sheets/<name>.six.png` directional-light panels. A site
-  that pins each file of a release by checksum has to accept the `.js` and `.png` endings.
+  `.ts`, `.txt` or `.js`. The only binary files are the shipped simulation sheets `files/sheets/<name>.png`,
+  their optional `files/sheets/<name>.six.png` lighting panels and the four position textures
+  `files/paths/{debris,sparks,vortex,fountain}.bin`. A checksum-pinned site needs only these binary paths
+  alongside the text files. Volume densities are JSON in `files/sheets/volumes/`.
 - The server must send a JavaScript content type for `.js`, and `access-control-allow-origin: *` for the folder, or
   no page on another site can import the modules. Because each release rewrites `dist/v0/`, it must not be cached
   as immutable.

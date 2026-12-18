@@ -21,7 +21,7 @@ import { TOGETHER_LEVEL, togetherWays } from './wide.mjs';
 import { comboHolds, varyHolds } from './takes.mjs';
 import { variantChecks } from './variants.mjs';
 
-import { fieldPoints } from './field.mjs';
+import { fieldPaths, fieldPoints } from './field.mjs';
 import { meshBoxes } from './mesh.mjs';
 
 const MARK = 20;
@@ -94,7 +94,7 @@ export function stage(def, o = {}) {
   // `audio` keeps looping-sound starts and stops in the order they happened, so a start after the last stop is seen.
   const log = { warnings: [], feel: [], sounds: [], signals: [], soundStops: 0, audio: [] };
   const vfx = createVfx({
-    theme: o.theme ?? theme('neon'), element: o.element ?? null, effects: [def], seed: 7, unit: 1, yDown: false,
+    fieldPaths, theme: o.theme ?? theme('neon'), element: o.element ?? null, effects: [def], seed: 7, unit: 1, yDown: false,
     density: o.density ?? 1, reducedMotion: o.reduced === true, flashSafe: o.flashSafe !== false, backdrop: o.backdrop ?? 'dark',
     // With a scene image the frame holds the effect's warps; without one, their fallbacks. Both are checked.
     sceneImage: o.scene === true,

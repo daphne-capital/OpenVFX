@@ -5,6 +5,7 @@
 // the play would be drawn over a game's picture. A job may name a combo (VfxOptions.combos) in place of an effect:
 // the stage then plays it with vfx.play(name), stepping the player 240 times a second so its chains move on as in a
 // game, and draws every effect of it into the one canvas.
+import { fieldPaths, loadPaths } from './field-paths.ts';
 import type { LightItem } from '../../core/frame.ts';
 import { resolveStyle } from '../../core/resolve.ts';
 import type { Combo, EffectDef, Handle, Theme } from '../../core/types.ts';
@@ -135,7 +136,7 @@ function openCombo(job: BakeJob & { combo: { name: string; combo: SheetCombo } }
   const units = job.gameUnit ? { game: job.gameUnit, host: job.unit } : null;
   const combo: Combo = stageCombo(job.combo.combo, image, units, !job.stepped);
   const host = mountCanvas(canvas, {
-    theme: look, element, effects: wrapped, combos: { [job.combo.name]: combo }, seed: 7, unit: job.unit, density: 1,
+    fieldPaths, theme: look, element, effects: wrapped, combos: { [job.combo.name]: combo }, seed: 7, unit: job.unit, density: 1,
     reducedMotion: false, pixelRatio: 1, flashSafe: false, backdrop: job.backdrop, lights: job.lights,
   });
   host.resize(job.size, job.size, 1);
@@ -180,7 +181,7 @@ export function open(job: BakeJob): number {
   const parts = partClocks(st);
   if (parts) clock.parts = parts;
   const host = mountCanvas(canvas, {
-    theme: look, element, effects: [wrapped], seed: 7, unit: job.unit, density: 1, reducedMotion: false, pixelRatio: 1,
+    fieldPaths, theme: look, element, effects: [wrapped], seed: 7, unit: job.unit, density: 1, reducedMotion: false, pixelRatio: 1,
     flashSafe: false, backdrop: job.backdrop, lights: job.lights,
   });
   host.resize(job.size, job.size, 1);
@@ -307,7 +308,7 @@ function frameWithLights(id: number, t: number) {
   return { pixels, lights: session(id).lights };
 }
 
-const api = { open, frame, frameWithLights, close, gpu, effects: () => EFFECTS.map((e) => e.id) };
+const api = { loadPaths, open, frame, frameWithLights, close, gpu, effects: () => EFFECTS.map((e) => e.id) };
 
 declare global {
   interface Window { __bake: typeof api }

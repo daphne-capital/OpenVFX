@@ -1,8 +1,10 @@
 // Replaces only the five mark attributes. Projection, pixel snapping, depth, shading and light stay marks'.
 import { FIELD_FLOATS } from './field.ts';
+import { FLIGHT, PATH_INPUT, PATH_MOTION, PROJECT_AXIS } from './glsl-flight.ts';
 
-export const FIELD_INPUT = `
-uniform vec4 uField[${FIELD_FLOATS / 4}];
+function fieldInput(spatial: boolean): string {
+  return `
+uniform vec4 uField[${FIELD_FLOATS / 4}];${spatial ? PATH_INPUT : ''}
 float fieldRand(uint seed, uint lane) {
   uint h = seed + lane * 2654435761u;
   h = (h ^ (h >> 16u)) * 2246822507u;
@@ -52,7 +54,7 @@ void fieldMark(int id, out vec4 a0, out vec4 a1, out vec4 a2, out vec4 a3, out v
   } else if (shapeF.x == 4.0) startF += (ab - 0.5) * originF.zw;
   else if (shapeF.x == 5.0) startF += ab.x * originF.zw;
   float theta = cone.x + bearing * cone.z + (fieldRand(seed,5u) - 0.5) * cone.y;
-  vec2 vel = fieldDir(theta) * mix(launch.z, launch.w, fieldRand(seed,6u));
+  vec2 vel = fieldDir(theta) * mix(launch.z, launch.w, fieldRand(seed,6u));${spatial ? FLIGHT : ''}
   vec2 acc = forceF.xy + shapeF.w * fieldDir(cone.z > 0.0 ? bearing : theta);
   float d = age, g = 0.5 * age * age, decay = 1.0;
   if (cone.w * age > 0.001) {
@@ -70,7 +72,7 @@ void fieldMark(int id, out vec4 a0, out vec4 a1, out vec4 a2, out vec4 a3, out v
       if (j == 2) speedF += forceV;
     }
   }
-  vec2 posF = startF + travel + drift;
+  vec2 posF = startF + travel + drift;${spatial ? PATH_MOTION : ''}
   vec4 orbitF = uField[8];
   float orbit = mix(orbitF.x,orbitF.y,fieldRand(seed,7u));
   if (orbit != 0.0) {
@@ -91,15 +93,19 @@ void fieldMark(int id, out vec4 a0, out vec4 a1, out vec4 a2, out vec4 a3, out v
   }
   if (alphaF <= 0.003 || radius <= 0.0) return;
   float aspectF = mix(sizes.z,sizes.w,fieldRand(seed,9u));
-  vec2 axis = endF.z == 1.0 ? speedF : posF;
+  vec2 axis = endF.z == 1.0 ? speedF : posF;${spatial ? PROJECT_AXIS : ''}
   float rot = mix(spinF.x,spinF.y,fieldRand(seed,10u)) + age*mix(spinF.z,spinF.w,fieldRand(seed,11u));
   vec2 facing = keyF.w > 0.0 ? fieldDir(endF.w) : endF.z == 0.0 ? fieldDir(rot) : dot(axis,axis) > 0.0 ? normalize(axis) : vec2(1.0,0.0);
   vec4 baseF = uField[14];
   vec3 fx = uField[18].xyz, fy = uField[19].xyz;
-  float z = forceF.z * (fieldRand(seed,12u) - 0.5);
+  ${spatial ? '' : 'float z = forceF.z * (fieldRand(seed,12u) - 0.5);'}
   a0 = vec4(baseF.xyz + baseF.w * (uField[15].xyz*posF.x + uField[16].xyz*posF.y + uField[17].xyz*z), artF.x);
   a1 = vec4((fx*facing.x + fy*facing.y)*radius*baseF.w*aspectF,artF.y);
   a2 = vec4((fy*facing.x - fx*facing.y)*radius*baseF.w,artF.z);
   a3 = vec4(paintF.rgb,alphaF);
   a4 = vec4(styleF.y,artF.w,fieldRand(seed,13u),u);
 }`;
+}
+
+export const FIELD_INPUT = fieldInput(false);
+export const SPATIAL_INPUT = fieldInput(true);

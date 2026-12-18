@@ -7,6 +7,7 @@ import { dirname, join, posix } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, effectFiles, effectIndexSource } from './effects.mjs';
 import { readKinds } from './kinds.mjs';
+import { FIELD_PATH_NAMES } from '../../core/field-paths.ts';
 import { shipped } from './simbake-presets.mjs';
 import { readRoles } from './role-record.mjs';
 import { prebuiltBase } from './prebuilt.mjs';
@@ -435,6 +436,7 @@ export async function collect() {
       extent: def.extent, extentMax: def.extentMax ?? def.extent, center: def.center ? [...def.center] : [0, 0], elemental: def.elemental === true, needs: [...(def.needs ?? [])],
       params: Object.fromEntries(Object.entries(def.params).map(([n, p]) => [n, { default: p.default, min: p.min, max: p.max, about: p.about }])),
       source: def.source ?? null,
+      ...(summary.fieldPaths ? { fieldPaths: summary.fieldPaths } : {}),
       ...(summary.sheetSlots ? { sheetSlots: summary.sheetSlots } : {}),
       layers: summary.kinds, layerCount: summary.layers.length, parts, unnamedLayers,
       ...(roles ? { roles } : {}), ...(undecided?.length ? { undecided } : {}),
@@ -472,6 +474,7 @@ function compact(record) {
     layers: record.layers, parts: record.parts.map((p) => p.name), variants: record.variants.map((v) => ({ name: v.name, about: v.about })), sounds: [...new Set(record.sounds.map((s) => s.name))],
     feel: record.feel.length > 0, flash: record.flashes > 0, warp: record.warps > 0,
     kind: record.kind, objects: record.objects, aliases: record.aliases, quality: record.quality, fit: record.fit,
+    ...(record.fieldPaths ? { fieldPaths: record.fieldPaths } : {}),
     ...(record.aliasVariants ? { aliasVariants: record.aliasVariants } : {}),
     ...(record.roles ? { roles: record.roles } : {}), ...(record.undecided ? { undecided: record.undecided } : {}),
     verified: record.verified, files: record.files.map((f) => f.path), hash: record.hash,
@@ -558,6 +561,7 @@ export async function buildRegistry({ js = false } = {}) {
     sheets: Object.keys(shipped).flatMap(name => ['json', 'png', 'six.png'].map(ext => fileInfo(`sheets/${name}.${ext}`))),
     volumes: ['rolling-smoke', 'plume'].map(name => `sheets/volumes/${name}.json`)
       .filter(path => existsSync(join(ROOT, path))).map(fileInfo),
+    fieldPaths: FIELD_PATH_NAMES.flatMap(name => ['json', 'bin'].map(ext => fileInfo(`paths/${name}.${ext}`))),
     // What every effect takes (Styling) and every named part takes (PartStyle), so `vfx info` lists them as they are.
     customise: customiseOptions(),
     runtime: { path: 'runtime.json', sha256: sha256(runtimeText) },

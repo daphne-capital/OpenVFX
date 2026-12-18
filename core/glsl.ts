@@ -225,17 +225,17 @@ float vfxClip() {
 
 // ---------------------------------------------------------------- marks (instanced sprites)
 
-import { FIELD_INPUT } from './glsl-field.ts';
+import { FIELD_INPUT, SPATIAL_INPUT } from './glsl-field.ts';
 
-export function fieldVertex(target: Target, depth = false): string {
-  return marksVertex(target, depth, true);
+export function fieldVertex(target: Target, depth = false, spatial = false): string {
+  return marksVertex(target, depth, true, spatial);
 }
 
 export const meshShader = { header, COMMON_FS, emit };
 
-export function marksVertex(target: Target, depth = false, field = false): string {
+export function marksVertex(target: Target, depth = false, field = false, spatial = false): string {
   return `${header(target, 'vs', depth)}
-${field ? FIELD_INPUT : 'in vec4 a0; in vec4 a1; in vec4 a2; in vec4 a3; in vec4 a4;'}
+${field ? (spatial ? SPATIAL_INPUT : FIELD_INPUT) : 'in vec4 a0; in vec4 a1; in vec4 a2; in vec4 a3; in vec4 a4;'}
 uniform vec4 uStyle; // x: art pixel size in device pixels (0 off), w: viewport height in device pixels
 out vec3 vSheetPos; flat out vec3 vSheetCenter;
 flat out vec4 vSheetU; flat out vec3 vSheetV;
@@ -244,7 +244,8 @@ void main() {${CORNER}${field ? `
   vec4 a0, a1, a2, a3, a4;
   fieldMark(gl_InstanceID, a0, a1, a2, a3, a4);
   if (a3.w <= 0.003) { gl_Position = vec4(2.0,2.0,2.0,1.0); return; }` : ''}
-  vUV = corner;
+  ${field && spatial && target === 'gl2' ? `if (uField[22].w > 0.0 && uViewProj[2][2] == -1.0 && uViewProj[2][3] == 0.0) a0.z = uField[14].z;
+  ` : ''}vUV = corner;
   vColor = a3;
   vA = vec4(a0.w, a1.w, a2.w, a4.x);
   vB = a4;
@@ -550,6 +551,7 @@ export type ProgramBlend = 'multiply' | 'screen';
  * can need comes from programsOf in core/describe.ts; a renderer builds them before the first play with its warm().
  */
 export interface ProgramUse {
+  spatial?: boolean;
   kind: 'marks' | 'field' | 'ribbon' | 'text' | 'shape' | 'mesh';
   /** The shape, for kind 'shape'. With `warp` set it is drawn only by a renderer that is handed the game's picture. */
   shape?: ShapeDef;
@@ -585,7 +587,7 @@ export interface WarmReport {
  * one. Two uses with the same key are the same program in a renderer.
  */
 export function programKey(use: ProgramUse): string {
-  const base = use.kind === 'shape' && use.shape ? shapeKey(use.shape) : use.kind;
+  const base = use.kind === 'shape' && use.shape ? shapeKey(use.shape) : use.kind === 'field' && use.spatial ? 'field3' : use.kind;
   const define = use.kind === 'shape' && use.shape?.warp ? null : blendDefine(use.blend);
   return define === null ? base : `${base}|${define}`;
 }

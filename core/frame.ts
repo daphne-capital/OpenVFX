@@ -67,7 +67,7 @@ export interface TextItem extends Standing, Styled {
   rgba: [number, number, number, number];
 }
 /** A draw-sized packet, independent of particle count. See field.ts for the uniform layout. */
-export interface FieldItem extends Standing, Styled { kind: 'field'; count: number; data: Float32Array }
+export interface FieldItem extends Standing, Styled { kind: 'field'; count: number; data: Float32Array; path?: import('./field-paths.ts').FieldPath }
 export type { MeshItem } from './mesh.ts';
 export type { VolumeItem } from './volume.ts';
 export type DrawItem = import('./volume.ts').VolumeItem | import('./mesh.ts').MeshItem | MarksItem | RibbonItem | ShapeItem | TextItem | FieldItem;

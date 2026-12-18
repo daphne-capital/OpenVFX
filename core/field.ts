@@ -1,4 +1,5 @@
 // The field vertex shader and the Canvas fallback read the same small array of vec4s. No particle storage.
+import { FIELD_PATH_NAMES } from './field-paths.ts';
 import type { ParticleSlots } from './budget.ts';
 import { at, maxOf, pick, TAU } from './curve.ts';
 import type { FieldItem, Place } from './frame.ts';
@@ -10,6 +11,11 @@ export const FIELD_FLOATS = 4 * (23 + 17 * 2);
 export const FIELD_ALPHA = 12 * 4;
 export const FIELD_ADD = FIELD_ALPHA + 1;
 export const FIELD_PEAK = 80;
+
+/** Select a distinct vertex program; old packets and their shader need no path uniforms. */
+export function spatialField(s: FieldSpec): boolean {
+  return !!s.from3d || !!s.path || s.tilt !== undefined || s.gravityZ !== undefined || s.dragZ !== undefined || s.flow?.z !== undefined;
+}
 
 interface Settings {
   index: number; look: Look; top: boolean; vertical: boolean; ax: number; ay: number; drag: number;
@@ -45,10 +51,26 @@ export function fieldPacket(s: FieldSpec, k: Settings) {
     0, k.add, k.solid, k.look.chunk, // 12 alpha, light share, theme
     0, 0, k.rotMode === 'velocity' ? 1 : k.rotMode === 'radial' ? 2 : 0, 0, // 13 fade, size, turn, upright
   ]);
+  // Vec4s 20.zw, 21, 22 and the spare w lanes of the basis are reserved for 3D.
+  const spatial = spatialField(s);
+  if (spatial) {
+    const a = s.from3d;
+    if (a) {
+      const [x, y, z] = a.at ?? [0, 0, 0];
+      v.set([x, y, a.shape === 'box' ? a.w : a.r, a.shape === 'sphere' ? 0 : a.h], 8);
+      v[12] = a.shape === 'sphere' ? 6 : a.shape === 'cone' ? 7 : 8;
+      v[82] = z; v[83] = a.shape === 'box' ? a.d : 0;
+    }
+    v.set([s.tilt ?? 0, (s.gravityZ ?? 0) * k.look.gravity, Math.max(0, s.dragZ ?? k.drag), s.flow?.z ?? 0], 84);
+    v[88] = s.pathScale ?? 1;
+    v[89] = s.tilt !== undefined ? 1 : 0;
+    // Nonzero selects the spatial program. Distinguish identically sized path sets in frame digests.
+    v[90] = s.path ? FIELD_PATH_NAMES.indexOf(s.path) + 2 : 1;
+  }
   const rgb: [number, number, number] = [0, 0, 0];
   const last = Math.min(maxOf(s.life), k.period);
   return (run: Run, p: Place, slots: ParticleSlots, time: number, stop: number, fade: number,
-    size: number, opacity: number, upright: number | null, picture: Picture | null) => {
+    size: number, opacity: number, upright: number | null, picture: Picture | null, world = false) => {
     const count = Math.min(slots.limit, slots.count);
     if (!count || !(size > 0 && opacity > 0 && fade > 0) || time >= Math.min(stop, k.period === Infinity ? k.emit : Infinity) + last) return;
     // Between the bursts of a repeating field nothing is alive: submit nothing, so nothing is counted or drawn.
@@ -67,6 +89,16 @@ export function fieldPacket(s: FieldSpec, k: Settings) {
     v[52] = fade; v[53] = size * k.level.size; v[55] = upright ?? 0;
     v.set([p.ox, p.oy, p.oz, p.s, p.bxx, p.bxy, p.bxz, 0, p.byx, p.byy, p.byz, 0,
       p.bnx, p.bny, p.bnz, 0, p.fxx, p.fxy, p.fxz, 0, p.fyx, p.fyy, p.fyz, 0], 56);
+    if (world) {
+      // The floor's axes are X, -Z, Y. Remap positions, never billboard axes.
+      v.set([p.bnx, p.bny, p.bnz, 0, -p.byx, -p.byy, -p.byz], 64);
+    }
+    const path = s.path && run.fieldPaths?.[s.path];
+    if (spatial) {
+      v[63] = path?.particles ?? 0; v[67] = path?.takes ?? 0;
+      v[71] = k.look.wind; v[75] = k.look.lift; v[79] = k.look.gravity;
+      v[91] = !world && run.view.normal[2] === 1 ? 1 : 0;
+    }
     // Sample live curves once per layer, never per particle. Keep a conservative brightness bound.
     let peak = 0;
     for (let i = 0; i <= 16; i++) {
@@ -79,6 +111,7 @@ export function fieldPacket(s: FieldSpec, k: Settings) {
     v[81] = s.prewarm === false ? 1 : 0;
     v[FIELD_PEAK] = k.solid > 0 ? Math.max(1, peak) : peak;
     const item = run.frame.stamp<FieldItem>({ kind: 'field', count, data: v, lying: p.lying, floor: p.floor });
+    if (path) item.path = path;
     if (picture) item.tex = picture;
     run.frame.items.push(item);
   };

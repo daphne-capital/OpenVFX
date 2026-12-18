@@ -3,6 +3,7 @@
 // A shader program is built the first time something is drawn with it, which holds that frame up; warm() builds the
 // programs a game's effects can need ahead of their first play, off the page's thread where the browser can, and
 // draw() then gives each one its first, empty draw, which is where a driver finishes its own share (docs/WARM-UP.md).
+import type { FieldPath } from '../../core/field-paths.ts';
 import { meshAttributes, meshFragment, meshVertex } from '../../core/glsl-mesh.ts';
 import { meshBuffers } from './mesh.ts';
 import type { Art, ClipArea, DrawItem, Frame, ShapeItem, TextItem } from '../../core/frame.ts';
@@ -160,7 +161,7 @@ function recipe(use: ProgramUse): Recipe {
   if (use.kind === 'mesh') return [meshVertex('gl2'), withDefine(meshFragment('gl2'), d), meshAttributes];
   if (use.kind === 'ribbon') return [ribbonVertex('gl2'), withDefine(ribbonFragment('gl2'), d), RIBBON_ATTRIBS];
   if (use.kind === 'text') return [quadVertex('gl2'), withDefine(textFragment('gl2'), d), NO_ATTRIBS];
-  if (use.kind === 'field') return [fieldVertex('gl2'), withDefine(marksFragment('gl2'), d), NO_ATTRIBS];
+  if (use.kind === 'field') return [fieldVertex('gl2', false, use.spatial), withDefine(marksFragment('gl2'), d), NO_ATTRIBS];
   return [marksVertex('gl2'), withDefine(marksFragment('gl2'), d), MARK_ATTRIBS];
 }
 
@@ -490,6 +491,30 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
   let savedUnit1: WebGLTexture | null | undefined;
   let savedSheetUnit: WebGLTexture | null | undefined;
   let savedSheetSampler: WebGLSampler | null = null;
+  let savedPathSampler: WebGLSampler | null = null;
+  let savedPath: WebGLTexture | null | undefined;
+  const paths = new Map<FieldPath, WebGLTexture>();
+  const bindPath = (path: FieldPath, isolate?: boolean): void => {
+    gl.activeTexture(gl.TEXTURE3);
+    if (isolate && savedPath === undefined) {
+      savedPath = gl.getParameter(gl.TEXTURE_BINDING_2D);
+      savedPathSampler = gl.getParameter(gl.SAMPLER_BINDING);
+      gl.bindSampler(3, null);
+    }
+    let texture = paths.get(path);
+    if (!texture) {
+      texture = gl.createTexture()!;
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+      const flip = gl.getParameter(gl.UNPACK_FLIP_Y_WEBGL), premul = gl.getParameter(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 0); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, 0);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, path.samples, path.particles * path.takes, 0, gl.RGBA, gl.UNSIGNED_BYTE, path.bytes);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, flip); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, premul);
+      paths.set(path, texture);
+    } else gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.activeTexture(gl.TEXTURE0);
+  };
 
   /**
    * What an item needs besides its art style: its blend factors (its program was built for its blend), its clip area
@@ -931,7 +956,7 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     blendNow = 0;
-    savedUnit1 = savedSheetUnit = undefined;
+    savedUnit1 = savedSheetUnit = savedPath = undefined;
     gl.disable(gl.DEPTH_TEST);
     gl.disable(gl.CULL_FACE);
     gl.disable(gl.SCISSOR_TEST);
@@ -970,6 +995,12 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
         gl.bindSampler(2, savedSheetSampler);
         gl.activeTexture(gl.TEXTURE0);
       }
+      if (savedPath !== undefined) {
+        gl.activeTexture(gl.TEXTURE3);
+        gl.bindTexture(gl.TEXTURE_2D, savedPath);
+        gl.bindSampler(3, savedPathSampler);
+        gl.activeTexture(gl.TEXTURE0);
+      }
       if (savedUnit1 !== undefined) {
         gl.activeTexture(gl.TEXTURE1);
         gl.bindTexture(gl.TEXTURE_2D, savedUnit1);
@@ -994,7 +1025,8 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
       // A multiply or a screen blend works on the picture under it: it is no light, and it hides none.
       if (lightPass === 2 && blendOf(item) !== 0) continue;
       if (item.kind === 'marks' || item.kind === 'field') {
-        const p = compile({ kind: item.kind, blend: item.blend });
+        const spatial = item.kind === 'field' && !!item.data[90];
+        const p = compile({ kind: item.kind, blend: item.blend, spatial });
         if (!p) continue;
         // Picture marks: their item's picture on unit 0. One still loading draws nothing until it has loaded.
         const picture = item.tex ? pictureTexture(item.tex) : null;
@@ -1024,9 +1056,15 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
           gl.uniform4fv(loc(p, 'uSheet[0]'), sheet);
         }
         if (item.kind === 'field') {
+          if (spatial) {
+            if (item.path) bindPath(item.path, o.isolate);
+            gl.uniform1i(loc(p, 'uPath'), item.path ? 3 : 0);
+          }
           gl.uniform4fv(loc(p, 'uField[0]'), item.data);
           gl.bindVertexArray(quadVao);
           gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, item.count);
+          if (item.path) gl.uniform1i(loc(p, 'uPath'), 0);
+          if (item.tex && sheet[3] === 2) gl.uniform1i(loc(p, 'uSixWay'), 0);
           p.drawn = true;
           calls += 1;
           continue;
@@ -1097,6 +1135,8 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
       pending.clear();
       for (const p of programs.values()) if (p) gl.deleteProgram(p.program);
       for (const t of texts.values()) gl.deleteTexture(t.texture);
+      for (const texture of paths.values()) gl.deleteTexture(texture);
+      paths.clear();
       for (const t of pictures.values()) gl.deleteTexture(t.texture);
       pictures.clear();
       programs.clear();

@@ -20,7 +20,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = resolve(import.meta.dirname, '..');
 export const SAMPLES = 12;
 export const THEME_IDS = ['neon', 'toon', 'pixel'];
-export const EXPORT_DIRS = ['core', 'render', 'shapes', 'blocks', 'themes', 'elements', 'events', 'effects'];
+export const EXPORT_DIRS = ['core', 'render', 'shapes', 'blocks', 'paths', 'sheets', 'themes', 'elements', 'events', 'effects'];
 const HEADER = `# openvfx digest v1 samples=${SAMPLES} seed=1 themes=${THEME_IDS.join(',')}`;
 const MARK = 20;
 const VERT = 12;
@@ -38,6 +38,9 @@ export function frameDigest(frame, h = createHash('sha1')) {
       h.update(Buffer.from(Float32Array.from([...item.pos, ...item.u, ...item.v, ...item.t]).buffer));
       h.update(f32(item.p, item.p.length));
       h.update(f32(item.c, item.c.length));
+    } else if (item.kind === 'field') {
+      h.update(`field:${item.count}`);
+      h.update(f32(item.data, item.data.length));
     } else if (item.kind === 'mesh') {
       h.update(`mesh:${item.geometry}:${item.colors}:${item.alpha}:${item.add}:${item.rim}:${item.erode}:${item.age}:${item.seed}:${item.firstLight}:${item.lightCount}`);
       h.update(f32(item.instances, item.instances.length));

@@ -3,6 +3,7 @@
 // a game's effects can need (programsOf), which a host hands its renderer to build before the first play.
 import { backdropOf } from './backdrop.ts';
 import { effectsById } from './define.ts';
+import { spatialField } from './field.ts';
 import { programKey } from './glsl.ts';
 import type { ProgramBlend, ProgramUse } from './glsl.ts';
 import { Builder } from './layers.ts';
@@ -19,6 +20,7 @@ import type {
 export interface EffectSummary {
   /** Optional shipped picture names in first-use order; absent for ordinary layers. */
   sheetSlots?: NonNullable<LayerUse['sheet']>[];
+  fieldPaths?: NonNullable<LayerUse['path']>[];
   layers: LayerUse[];
   /** Layer kinds used, each once, in first-use order. */
   kinds: LayerUse['kind'][];
@@ -73,7 +75,10 @@ export function describeEffect(def: EffectDef, theme: Theme, o: DescribeOptions 
   for (const use of layers) if (use.name !== undefined && !parts.includes(use.name)) parts.push(use.name);
   const sheetSlots = new Set<NonNullable<LayerUse['sheet']>>();
   for (const layer of layers) if (layer.sheet) sheetSlots.add(layer.sheet);
+  const fieldPaths = new Set<NonNullable<LayerUse['path']>>();
+  for (const layer of layers) if (layer.path) fieldPaths.add(layer.path);
   return {
+    ...(fieldPaths.size ? { fieldPaths: [...fieldPaths] } : {}),
     ...(sheetSlots.size ? { sheetSlots: [...sheetSlots] } : {}),
     layers,
     kinds,
@@ -141,11 +146,12 @@ class Probe extends Builder {
   }
 
   /** Note the program of a layer of part `name`, in the blend its part is drawn with (as Builder gives it its look). */
-  private note(kind: ProgramUse['kind'], name: string | undefined, shape?: ShapeDef, screen = false): void {
+  private note(kind: ProgramUse['kind'], name: string | undefined, shape?: ShapeDef, screen = false, spatial = false): void {
     const part = name !== undefined && this.restyled && Object.hasOwn(this.restyled, name) ? this.restyled[name] : undefined;
     if (part?.off) return;
     const use: ProgramUse = shape ? { kind, shape } : { kind };
     if (screen) use.screen = true;
+    if (spatial) use.spatial = true;
     if (kind === 'text') {
       const font = this.look.theme.font;
       use.font = { family: font.family, weight: font.weight, outline: font.outline };
@@ -156,7 +162,7 @@ class Probe extends Builder {
     this.found.push(use);
   }
 
-  override field(spec: import('./types.ts').FieldSpec): void { this.note('field', spec.name); super.field(spec); }
+  override field(spec: import('./types.ts').FieldSpec): void { this.note('field', spec.name, undefined, false, spatialField(spec)); super.field(spec); }
   override sprites(spec: SpritesSpec): void { this.note('marks', spec.name); super.sprites(spec); }
   override sim<S>(spec: SimSpec<S>): void { this.note('marks', spec.name); super.sim(spec); }
   override ribbon(spec: RibbonSpec): void { this.note('ribbon', spec.name); super.ribbon(spec); }

@@ -1,5 +1,7 @@
 // Runs inside headless Chrome for the factory tools: renders any effect at any time, composes contact sheets and
 // measures what was drawn (coverage, white share, brightness swings, a small signature, render time).
+import { fieldPaths, loadPaths } from './field-paths.ts';
+import { describeEffect } from '../../core/describe.ts';
 import { EFFECTS } from '../../effects/index.ts';
 import { ELEMENTS } from '../../elements/index.ts';
 import { loadThemeSheets, mountCanvas } from '../../hosts/canvas.ts';
@@ -185,7 +187,7 @@ export function session(v: Variant, cell: number, screen = false, room = 1.08, e
     : inBuffer ? `${blends.join('+')}: exact, as in an engine` : `${blends.join('+')}: overlay, approximate`;
   // Only the effect drawn is installed, so the host's warm-up builds its programs and not the whole library's.
   const host = mountCanvas(canvas, {
-    theme, element, effects: [def], seed: 7, unit, density: v.density ?? 1, groundSquash: v.squash ?? 1,
+    fieldPaths, theme, element, effects: [def], seed: 7, unit, density: v.density ?? 1, groundSquash: v.squash ?? 1,
     // The run-time flash limiter is off: the gate and the pictures judge the effect as written. An effect that
     // flashes too often must fail here, not be rescued by a limiter that exists for many effects playing at once.
     reducedMotion: v.reduced === true, pixelRatio: 1, flashSafe: false, backdrop: v.bg === 'light' ? 'light' : 'dark',
@@ -767,6 +769,8 @@ const api = {
   elements: () => ELEMENTS.map((e) => e.id),
   sheet,
   loadSheets,
+  loadPaths,
+  pathNames: () => [...new Set(EFFECTS.flatMap(def => describeEffect(def, THEMES[0]!).fieldPaths ?? []))],
   measure,
   timing,
   warps,

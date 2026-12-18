@@ -38,7 +38,7 @@ export function stage(ctx, cup, source, id, gate = false) {
     const target = join(dir, cup.file);
     mkdirSync(dirname(target), { recursive: true });
     writeFileSync(target, source);
-    for (const name of ['core', 'themes', 'elements', 'events', 'shapes', 'blocks', 'sheets', 'render', 'hosts', 'catalog', 'kinds', 'registry', 'node_modules']) {
+    for (const name of ['core', 'themes', 'elements', 'events', 'shapes', 'blocks', 'paths', 'sheets', 'render', 'hosts', 'catalog', 'kinds', 'registry', 'node_modules']) {
       const from = join(ctx.root, name);
       if (existsSync(from)) symlinkSync(from, join(dir, name), 'junction');
     }

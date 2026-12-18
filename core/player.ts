@@ -41,6 +41,7 @@ interface Built {
 }
 
 class Inst implements Run, Handle {
+  get fieldPaths(): VfxOptions['fieldPaths'] { return this.sys.options.fieldPaths; }
   readonly id: number;
   readonly def: EffectDef;
   look!: Look;
