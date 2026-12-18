@@ -126,6 +126,9 @@ vec4 shape(vec2 uv) {
 
   // Rich grounded shadow near the floor crack, sunlit chiseled stone across the upper face.
   vec3 stone = mix(c1, c0, clamp(0.14 + 0.68 * shade + 0.22 * hNorm, 0.0, 1.0));
+  // Broad sun-facing planes catch the same light as the chiselled crest.
+  float sun = smoothstep(0.36, 0.84, shade) * (0.42 + 0.43 * hNorm);
+  stone = mix(stone, c2, sun);
   stone *= 0.66 + 0.34 * smoothstep(0.0, 0.36, hNorm);
 
   // Crisp bright bevelled ledge highlight along the jagged upper rock crest.
