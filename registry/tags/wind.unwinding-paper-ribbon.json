@@ -2,6 +2,48 @@
   "v": 1,
   "id": "wind.unwinding-paper-ribbon",
   "search": {
+    "en": {
+      "e": [
+        "coiled streamer rolling out",
+        "paper ribbon uncurling sideways",
+        "party horn tongue unrolling",
+        "spiral paper tail straightening",
+        "paper coil unfurls into waves",
+        "curly gift ribbon unwinding"
+      ],
+      "c": [
+        "paper blowout",
+        "party whistle extending",
+        "streamer shooting out",
+        "loose ribbon uncoiling",
+        "wavy paper tail",
+        "curled ribbon opening",
+        "paper streamer flutter",
+        "birthday noisemaker",
+        "ribbon stretching out",
+        "gift wrap streamer"
+      ],
+      "l": [
+        "party favor",
+        "birthday celebration",
+        "present opening",
+        "festive flourish",
+        "prize reveal",
+        "celebration decoration"
+      ]
+    },
+    "zh": {
+      "e": [
+        "卷曲纸带展开",
+        "派对吹卷伸长",
+        "螺旋彩带舒展"
+      ],
+      "c": [
+        "礼物卷带",
+        "纸带飘动",
+        "生日吹哨"
+      ]
+    },
     "variants": {
       "softBreath": {
         "e": [
@@ -11,7 +53,30 @@
         "c": [
           "breeze through paper strips"
         ]
+      },
+      "partyBlower": {
+        "e": [
+          "party blowout snapping straight",
+          "tight paper coil shoots out"
+        ],
+        "c": [
+          "quick party horn puff",
+          "springy paper tongue"
+        ]
+      },
+      "twinTails": {
+        "e": [
+          "two gift ribbons unrolling slowly",
+          "twin streamers in deep waves"
+        ],
+        "c": [
+          "long paired ribbon tails",
+          "rolling gift wrap curls"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-18T00:22:38.945Z",
+    "src": "bb9e36e8ba242ee654dd21af24fe47fa8a9dfe879df37f26095b3ae2a194d3e8"
   }
 }
