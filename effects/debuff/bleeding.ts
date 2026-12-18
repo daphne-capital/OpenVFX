@@ -564,6 +564,7 @@ export default defineEffect({
   id: 'debuff.bleeding',
   title: 'Bleeding',
   category: 'debuff',
+  kind: 'drops', objects: [],
   use: 'A character is bleeding and losing health over time: rhythmic arterial spurts jump off the body into floor splats while single drops fall between beats. Play at the character\'s feet and stop when the bleed ends.',
   find: {
     en: ['bleeding', 'bleed', 'blood', 'hemorrhage', 'laceration', 'bleed debuff', 'damage over time', 'dot', 'wound', 'blood spurt', 'blood drip'],
@@ -595,8 +596,8 @@ export default defineEffect({
       shake: 1.8,
     },
     trickle: {
-      about: 'A shallow wound: slow, gentle spurts with few small drops, light weeping drips and no body pulse.',
-      params: { spurtRate: 0.85, droplets: 3, force: 0.55, dripRate: 2.5, dropSize: 0.72, splatSize: 0.65, pulse: 0 },
+      about: 'A shallow wound: slow, gentle spurts, distinct beads dripping into lingering spots and no body pulse.',
+      params: { spurtRate: 0.85, droplets: 4, force: 0.55, dripRate: 4, dropSize: 1.55, splatSize: 1.5, splatLife: 1.3, pulse: 0 },
       parts: { pulse: { off: true } },
       volume: 0.6,
     },
