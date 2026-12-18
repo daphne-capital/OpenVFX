@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "lightning.floor-flash",
+  "src": {
+    "effects/lightning/floor-flash.ts": "e6211bd934fe2c85ce6197f77593c101708856296c6ee4d4cf132c8dd9fb6b19"
+  },
+  "kind": "branch",
+  "kind2": "reflect",
+  "objects": [
+    "tiles"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "lightning",
+      "light"
+    ],
+    "c": [
+      "weather"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:52.302Z",
+  "passes": 1,
+  "note": "Forked lightning flashes with a ground reflection.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

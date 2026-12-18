@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "tech.bronze-gear-snap",
+  "src": {
+    "effects/tech/bronze-gear-snap.ts": "071cdcf776496dcf2d75659dd70657cf3f1387899e2b502307447ff8715517cd"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [
+    "hub"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": [
+      "impact",
+      "spawn"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:50.171Z",
+  "passes": 1,
+  "note": "Split: hub anchors the mechanism; toothed segments assemble amid sparks.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

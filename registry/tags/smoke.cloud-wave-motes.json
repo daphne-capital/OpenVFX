@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "smoke.cloud-wave-motes",
+  "src": {
+    "effects/smoke/cloud-wave-motes.ts": "06e9f2eac840fb4de7f30eb33b3b33f21e009d9d424e90ccb366c2a6dbe91acf"
+  },
+  "kind": "fog",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke",
+      "wind"
+    ],
+    "c": [
+      "weather"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:47.705Z",
+  "passes": 1,
+  "note": "A curling cloud bank carries drifting dust and glowing motes.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

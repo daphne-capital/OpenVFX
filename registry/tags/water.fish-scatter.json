@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "water.fish-scatter",
+  "src": {
+    "effects/water/fish-scatter.ts": "32e20a518df8ac9d1a4a11896346216a201b5000d051d53a887d62782e310887"
+  },
+  "kind": "spray",
+  "kind2": "flock",
+  "objects": [
+    "fish"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "nature"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:53.080Z",
+  "passes": 1,
+  "note": "Waves, curved splash lips and flying spray remain without leaping fish.",
+  "flags": [
+    "moving-matter:fish"
+  ],
   "search": {
     "en": {
       "e": [

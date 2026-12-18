@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "ambient.wool-sheet-curl",
+  "src": {
+    "effects/ambient/wool-sheet-curl.ts": "19270583734ff5ce2272f09fddbfb44a9b257ecc2222e892bc9c52cfbb67e42f"
+  },
+  "kind": "peel",
+  "kind2": null,
+  "objects": [
+    "blanket",
+    "roll"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "pickup"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:50.813Z",
+  "passes": 1,
+  "note": "Split: blanket and roll are fabric; gleam alone cannot show curling.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

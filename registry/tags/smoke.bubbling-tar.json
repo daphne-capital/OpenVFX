@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "smoke.bubbling-tar",
+  "src": {
+    "effects/smoke/bubbling-tar.ts": "aef63f5b205dafaf372e545cb055f84b99ea58ff650bf69af754de253fd2b046"
+  },
+  "kind": "bubbles",
+  "kind2": "vapour",
+  "objects": [
+    "pool"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke",
+      "liquid"
+    ],
+    "c": [
+      "poison"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:51.857Z",
+  "passes": 1,
+  "note": "Oily blisters burst beneath three curling smoke plumes.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

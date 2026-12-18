@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "wind.sail-ripples",
+  "src": {
+    "effects/wind/sail-ripples.ts": "fe87e71b240dc2de7cc2c6e57e1c90612e134837ad71bf1aef9031fc0de7f740"
+  },
+  "kind": "rings",
+  "kind2": "deform",
+  "objects": [
+    "boat",
+    "sails"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind",
+      "water",
+      "vehicle"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:49.434Z",
+  "passes": 1,
+  "note": "Paired wake arcs expand across drifting wind-driven wavelets.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

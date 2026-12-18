@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "light.winding-lights",
+  "src": {
+    "effects/light/winding-lights.ts": "59c474539168aab32b043e53c082570372836157259e68733a8ebce5452a064b"
+  },
+  "kind": "lamprow",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "trail"
+    ],
+    "c": [
+      "ui"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:49.030Z",
+  "passes": 1,
+  "note": "Pearls fade sequentially along a winding luminous filament.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

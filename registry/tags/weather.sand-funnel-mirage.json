@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "weather.sand-funnel-mirage",
+  "src": {
+    "effects/weather/sand-funnel-mirage.ts": "50b317ef38379bc3f8ca5dec3cf8fa64c5c11a46b0915dbde2cb59043af25f7c"
+  },
+  "kind": "vortex",
+  "kind2": "shimmer",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather",
+      "wind",
+      "earth"
+    ],
+    "c": [
+      "screen"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:49.362Z",
+  "passes": 1,
+  "note": "Sand spirals collapse beneath rippling heat distortion and drifting grit.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

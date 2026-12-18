@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "shadow.mirror-lift",
+  "src": {
+    "effects/shadow/mirror-lift.ts": "416c1576507ce8e9b887bbf5b5346dc648999f796621f875ed23a7030c24f415"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "glass",
+    "frame"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "arcane"
+    ],
+    "c": [
+      "summon"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:53.162Z",
+  "passes": 1,
+  "note": "Stretching shadows peel free and float away with trailing tails.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

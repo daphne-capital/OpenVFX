@@ -1,6 +1,32 @@
 {
   "v": 1,
   "id": "light.shard-panel-ricochet",
+  "src": {
+    "effects/light/shard-panel-ricochet.ts": "b21d70eeadfe93c7ef207fa727924bcad4ac68cc777e595c3abb7b6eba88e73d"
+  },
+  "kind": "trail",
+  "kind2": "glints",
+  "objects": [
+    "panels"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "projectile",
+      "trail",
+      "light"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:50.288Z",
+  "passes": 1,
+  "note": "A ricocheting splinter trails light, scattering chips at each flash.",
+  "flags": [
+    "moving-matter:panels"
+  ],
   "search": {
     "en": {
       "e": [

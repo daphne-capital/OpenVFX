@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "water.reviving-stream",
+  "src": {
+    "effects/water/reviving-stream.ts": "a6c5cc20bf6ac07ab26f7dd58a5a9baae84c1e145048a1107cff1260460ebb1a"
+  },
+  "kind": "liquid",
+  "kind2": "rings",
+  "objects": [
+    "plant"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "nature",
+      "heal"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:50.329Z",
+  "passes": 1,
+  "note": "A bright stream pours down, throwing spray and spreading ripples.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

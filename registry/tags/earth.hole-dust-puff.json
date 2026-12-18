@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "earth.hole-dust-puff",
+  "src": {
+    "effects/earth/hole-dust-puff.ts": "9f09f38089adfa31c7c6c600d7137e30843a05c8ea8f1a48a83c3ca4fc969b9b"
+  },
+  "kind": "vapour",
+  "kind2": "spray",
+  "objects": [
+    "hole"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth",
+      "impact"
+    ],
+    "c": [
+      "smoke"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:50.067Z",
+  "passes": 1,
+  "note": "A dust ring spreads beneath rising puffs and falling grains.",
+  "flags": [
+    "basic-shape:hole"
+  ],
   "search": {
     "en": {
       "e": [

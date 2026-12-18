@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "light.bronze-stair-lamps",
+  "src": {
+    "effects/light/bronze-stair-lamps.ts": "e76f574c4f7f69b158025394ca39cc2c4d1b750da0a7603d40666c531cbfb549"
+  },
+  "kind": "lamprow",
+  "kind2": "glow",
+  "objects": [
+    "stairs",
+    "lamps"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "fire"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:50.315Z",
+  "passes": 1,
+  "note": "Split: stairs and lantern housings support cascading wick lights, halos and glints.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

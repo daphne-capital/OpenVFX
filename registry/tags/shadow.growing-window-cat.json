@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "shadow.growing-window-cat",
+  "src": {
+    "effects/shadow/growing-window-cat.ts": "ccbce813222cab01f6061d3707f9b514b96d699b99d8c282f56416769ae37a04"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "glass",
+    "frame"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": [
+      "nature",
+      "spawn"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:52.196Z",
+  "passes": 1,
+  "note": "The projected cat silhouette grows, curls its tail and tilts its head.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

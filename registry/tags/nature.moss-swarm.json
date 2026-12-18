@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "nature.moss-swarm",
+  "src": {
+    "effects/nature/moss-swarm.ts": "40ebf6a460e7caccecf9a0b9518791e8e97f566c6c468899afea47bb963c3e90"
+  },
+  "kind": "flock",
+  "kind2": "strips",
+  "objects": [
+    "bough",
+    "moss"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:51.930Z",
+  "passes": 1,
+  "note": "Gnats still swarm and dart through the empty space.",
+  "flags": [
+    "moving-matter:moss"
+  ],
   "search": {
     "en": {
       "e": [

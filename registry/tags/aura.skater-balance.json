@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "aura.skater-balance",
+  "src": {
+    "effects/aura/skater-balance.ts": "b638fe1d764c028e1352b101b2818a9d6625b6ec800eec6055543fddb8ee128a"
+  },
+  "kind": "jolt",
+  "kind2": "orbit",
+  "objects": [
+    "skater"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "aura",
+      "light"
+    ],
+    "c": [
+      "ice",
+      "trail"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:50.611Z",
+  "passes": 1,
+  "note": "A tilted light ring wobbles and steadies above a crescent mark.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

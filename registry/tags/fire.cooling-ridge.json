@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "fire.cooling-ridge",
+  "src": {
+    "effects/fire/cooling-ridge.ts": "fac1ee4ff963bf0e60f30e8ed690e859edd65366b9906175cffd3d924cfde86e"
+  },
+  "kind": "rings",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire",
+      "impact",
+      "earth"
+    ],
+    "c": [
+      "explosion"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:52.707Z",
+  "passes": 1,
+  "note": "An expanding molten ring sheds sparks, cools and breaks apart.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

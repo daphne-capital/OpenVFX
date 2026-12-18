@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "reward.wooden-box-chime",
+  "src": {
+    "effects/reward/wooden-box-chime.ts": "a16331dc34f80f38595480b8c0dffebe545c6e4e31b73e1382b20aef3f747122"
+  },
+  "kind": "glints",
+  "kind2": "rings",
+  "objects": [
+    "shadow",
+    "boxes"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "reward",
+      "light"
+    ],
+    "c": [
+      "pickup",
+      "celebration"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:49.093Z",
+  "passes": 1,
+  "note": "Paired sound arcs radiate from both sides with timed glints.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

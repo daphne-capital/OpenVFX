@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "shadow.rock-holds",
+  "src": {
+    "effects/shadow/rock-holds.ts": "bbee091bbcea285672ec90524536b457840f0e6fa57d3770313fefc5f9ac4ca4"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "holds",
+    "mounts"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": [
+      "earth"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:53.128Z",
+  "passes": 1,
+  "note": "Split: holds and mounts are hardware; only cast silhouettes retract.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "ambient.hedge-fireflies",
+  "src": {
+    "effects/ambient/hedge-fireflies.ts": "50d6b10cacbb6810ba581c43c0a423a4f68973fa0dbe24eaf4ad42cb24de81ba"
+  },
+  "kind": "flock",
+  "kind2": "motes",
+  "objects": [
+    "hedge"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:46.757Z",
+  "passes": 1,
+  "note": "Two flights of blinking fireflies retain their soft halos.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

@@ -1,6 +1,32 @@
 {
   "v": 1,
   "id": "dash.charging-beast-sparks",
+  "src": {
+    "effects/dash/charging-beast-sparks.ts": "2e5dccabeb1a2e53af7e9b2561d8d4a58a4c033a1266671f028f067cd0b807e6"
+  },
+  "kind": "spray",
+  "kind2": "trail",
+  "objects": [
+    "bull"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "dash",
+      "trail",
+      "footstep"
+    ],
+    "c": [
+      "fire"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:51.580Z",
+  "passes": 1,
+  "note": "Spark jets and loose cinders punctuate a rushing slipstream.",
+  "flags": [
+    "moving-matter:bull"
+  ],
   "search": {
     "en": {
       "e": [

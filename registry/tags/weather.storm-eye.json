@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "weather.storm-eye",
+  "src": {
+    "effects/weather/storm-eye.ts": "c1d6da47a5275e5780fa9a5ee922ba98ca1dc9e2270f6d747e7f8342bcb22bd9"
+  },
+  "kind": "vortex",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather",
+      "wind"
+    ],
+    "c": [
+      "smoke"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:53.358Z",
+  "passes": 1,
+  "note": "Cloud arms and wind streaks spiral around a clear eye.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

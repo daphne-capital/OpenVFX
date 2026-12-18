@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "cosmic.star-core-shell",
+  "src": {
+    "effects/cosmic/star-core-shell.ts": "9fef7e0d6fcd6c3afd22ae065de0cb976d39b128f19157f612cac36563997b68"
+  },
+  "kind": "glow",
+  "kind2": "sky",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "cosmic",
+      "light"
+    ],
+    "c": [
+      "aura"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:48.694Z",
+  "passes": 1,
+  "note": "The stellar disc pulses through a thin gaseous veil.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "light.lantern-warmup",
+  "src": {
+    "effects/light/lantern-warmup.ts": "62042a476d3575025903c955dfa117e82e836c1933ff9c93649cafeaead6ba4b"
+  },
+  "kind": "glow",
+  "kind2": "flame",
+  "objects": [
+    "glass",
+    "frame"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "fire"
+    ],
+    "c": [
+      "aura"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:51.838Z",
+  "passes": 1,
+  "note": "The wick flame grows and a warm halo spreads outward.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

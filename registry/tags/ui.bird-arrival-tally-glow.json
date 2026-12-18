@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "ui.bird-arrival-tally-glow",
+  "src": {
+    "effects/ui/bird-arrival-tally-glow.ts": "44d2a04c72e1852426c01ca46ed595de45464b10376d5381475d9189f71a4333"
+  },
+  "kind": "hud",
+  "kind2": "glow",
+  "objects": [
+    "bird"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "reward"
+    ],
+    "c": [
+      "celebration"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:52.941Z",
+  "passes": 1,
+  "note": "The fifth tally stroke lights up with a halo and glints.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

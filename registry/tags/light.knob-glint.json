@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "light.knob-glint",
+  "src": {
+    "effects/light/knob-glint.ts": "42103d561c232ac9b1dce483f16cfc4ba90e3038a02313cdd7a07cdc3f70a25a"
+  },
+  "kind": "glints",
+  "kind2": "sweep",
+  "objects": [
+    "knob"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "ui"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:51.672Z",
+  "passes": 1,
+  "note": "A glint circles alongside a sweeping reflection.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

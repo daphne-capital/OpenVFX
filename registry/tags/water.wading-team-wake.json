@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "water.wading-team-wake",
+  "src": {
+    "effects/water/wading-team-wake.ts": "ae0685b794f9609e9b81c77ef2bdcb481dbd180336dfc7e03f88546aba9033a1"
+  },
+  "kind": "rings",
+  "kind2": "reflect",
+  "objects": [
+    "waders"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "footstep",
+      "trail"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:52.017Z",
+  "passes": 1,
+  "note": "Overlapping wakes settle behind broken reflections and glossy streaks.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "ambient.rose-dust-haze",
+  "src": {
+    "effects/ambient/rose-dust-haze.ts": "3702406b0f435650b1a90c093f3185e9bbdf4a776ce62b83b8e874e78f1a6a4f"
+  },
+  "kind": "fog",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": [
+      "weather",
+      "light"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:47.329Z",
+  "passes": 1,
+  "note": "Sunlit haze and drifting dust flecks remain, with optional reflections.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

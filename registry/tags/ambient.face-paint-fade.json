@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "ambient.face-paint-fade",
+  "src": {
+    "effects/ambient/face-paint-fade.ts": "ab91c3d9b619fa9e7f5867dcf1bd47f3e26f6caf06d8a9e61f295ab1d50f7269"
+  },
+  "kind": "wash",
+  "kind2": null,
+  "objects": [
+    "portrait",
+    "features"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "debuff",
+      "status"
+    ],
+    "c": [
+      "death"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:47.412Z",
+  "passes": 1,
+  "note": "Split: pigment pass retains fading brushwork without the facial features.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

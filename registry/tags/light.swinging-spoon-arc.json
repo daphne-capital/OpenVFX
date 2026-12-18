@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "light.swinging-spoon-arc",
+  "src": {
+    "effects/light/swinging-spoon-arc.ts": "eef1ed761cb5ca8f6a75501dd57a01b5192ab6d6b4f2086ed98a3987f05875d6"
+  },
+  "kind": "trail",
+  "kind2": "glints",
+  "objects": [
+    "pendulum"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail",
+      "light"
+    ],
+    "c": [
+      "slash"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:50.085Z",
+  "passes": 1,
+  "note": "Outgoing and returning light arcs overlap with scattered glints.",
+  "flags": [
+    "moving-matter:pendulum"
+  ],
   "search": {
     "en": {
       "e": [

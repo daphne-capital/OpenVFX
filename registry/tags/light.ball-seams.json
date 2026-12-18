@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "light.ball-seams",
+  "src": {
+    "effects/light/ball-seams.ts": "0c1675c1e9ff56918c2fc96c4c51f17064764fb6f36d031a4876ee3a18ebb1a8"
+  },
+  "kind": "pathpulse",
+  "kind2": "rim",
+  "objects": [
+    "ball",
+    "seams"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "charge"
+    ],
+    "c": [
+      "projectile",
+      "energy"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:52.274Z",
+  "passes": 1,
+  "note": "Split: ball and physical seams leave rim light and moving tracers.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

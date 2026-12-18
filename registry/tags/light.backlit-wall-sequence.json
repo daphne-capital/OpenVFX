@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "light.backlit-wall-sequence",
+  "src": {
+    "effects/light/backlit-wall-sequence.ts": "ae217ce4fdf0d17034b60ab17f7778706f011dcedead2b42aa48ad766eae871f"
+  },
+  "kind": "lamprow",
+  "kind2": "rim",
+  "objects": [
+    "tiles",
+    "plaques"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "tech",
+      "ui"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:52.989Z",
+  "passes": 1,
+  "note": "Split: tiles and plaques are scenery; sequential spill and rims remain.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

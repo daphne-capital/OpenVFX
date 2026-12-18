@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.cold-morning-air-shimmer",
+  "src": {
+    "effects/ambient/cold-morning-air-shimmer.ts": "4e67b3cf91125f08b3694568c127e6367c4e59c72290edf990d50e0c21ce6e96"
+  },
+  "kind": "fog",
+  "kind2": "glints",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather",
+      "ice",
+      "light"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:46.965Z",
+  "passes": 1,
+  "note": "Drifting mist and suspended ice crystals catch intermittent glints.",
+  "flags": []
+}

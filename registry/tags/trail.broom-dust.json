@@ -1,6 +1,32 @@
 {
   "v": 1,
   "id": "trail.broom-dust",
+  "src": {
+    "effects/trail/broom-dust.ts": "42724e7b1b2acf269274abbda7bb6c02845421aa9addd2fb749a5bed63cf8713"
+  },
+  "kind": "vapour",
+  "kind2": "motes",
+  "objects": [
+    "broom"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail",
+      "earth"
+    ],
+    "c": [
+      "smoke",
+      "wind"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:50.215Z",
+  "passes": 1,
+  "note": "Low powder clouds and loose grit drift along the sweep.",
+  "flags": [
+    "moving-matter:broom"
+  ],
   "search": {
     "en": {
       "e": [

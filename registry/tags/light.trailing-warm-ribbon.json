@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "light.trailing-warm-ribbon",
+  "src": {
+    "effects/light/trailing-warm-ribbon.ts": "3c38a94f6b790a913d26d08669278edaa6ff87bc219a07959a720a2a85cae945"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail",
+      "light"
+    ],
+    "c": [
+      "projectile",
+      "energy"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:51.119Z",
+  "passes": 1,
+  "note": "A glowing head sheds embers along a fading ribbon.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

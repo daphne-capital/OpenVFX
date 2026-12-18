@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "wind.snow-route-pennants",
+  "src": {
+    "effects/wind/snow-route-pennants.ts": "da3e2c7afc28f68dfbaaf5481fa311c56a8287d4d860210e46e278b5f6bc523a"
+  },
+  "kind": "strips",
+  "kind2": "motes",
+  "objects": [
+    "stakes",
+    "snowbank"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind",
+      "weather",
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:49.122Z",
+  "passes": 1,
+  "note": "Forked pennants flutter in staggered gusts amid powder and crystals.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

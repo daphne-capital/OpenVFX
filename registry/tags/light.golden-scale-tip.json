@@ -1,6 +1,33 @@
 {
   "v": 1,
   "id": "light.golden-scale-tip",
+  "src": {
+    "effects/light/golden-scale-tip.ts": "6aaef879146333fd06ad1230cf0799f4ff6b2e1520c219c020ef20c23f53f2e0"
+  },
+  "kind": "lightcast",
+  "kind2": "jolt",
+  "objects": [
+    "stand",
+    "pans",
+    "coins",
+    "crossbar"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "reward",
+      "light",
+      "beam"
+    ],
+    "c": [
+      "holy"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:52.550Z",
+  "passes": 1,
+  "note": "A golden shaft of light and scattered glints remain.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

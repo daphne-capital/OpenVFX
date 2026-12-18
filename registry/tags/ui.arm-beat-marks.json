@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "ui.arm-beat-marks",
+  "src": {
+    "effects/ui/arm-beat-marks.ts": "b7831fbd3c6a631392e327c24e86db326c1740a92c4c8f3ad56fff8c8a5523e4"
+  },
+  "kind": "hud",
+  "kind2": "trace",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "impact",
+      "trail"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:48.792Z",
+  "passes": 1,
+  "note": "Paired fans of accent strokes snap outward and fade.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

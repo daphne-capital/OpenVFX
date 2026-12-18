@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "light.window-tremor",
+  "src": {
+    "effects/light/window-tremor.ts": "9d3d74f87ad36602733416e7511847b202c7fcbe8d2652eb1322263741344ce2"
+  },
+  "kind": "jolt",
+  "kind2": "rings",
+  "objects": [
+    "window"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "aura"
+    ],
+    "c": [
+      "impact",
+      "status"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-18T02:00:51.999Z",
+  "passes": 1,
+  "note": "A tilted halo trembles above a sequence of small ringing flashes.",
+  "flags": [],
   "search": {
     "en": {
       "e": [
