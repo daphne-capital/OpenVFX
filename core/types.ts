@@ -225,6 +225,12 @@ export interface SpritesSpec extends LayerTiming {
   sizeOver?: Curve;
   /** Length over width; with rot 'velocity' this makes streaks. */
   aspect?: Range;
+  /**
+   * Point along the particle's projected motion and multiply length by 1 + amount × speed, up to max (default 5).
+   * Speed is in projected effect units per effect second, before camera or emitter movement. Off in reduced motion.
+   * A number is shorthand for { amount }. Set vx/vy in each if it supplies a different path.
+   */
+  velocityStretch?: number | { amount: number; max?: number };
   rot?: 'velocity' | 'radial' | Range;
   spin?: Range;
   color: Paint;
@@ -286,6 +292,14 @@ export interface ShapeDef {
    * Warps are drawn with fx.post only, and only by hosts that hand over their picture (VfxOptions.sceneImage).
    */
   warp?: boolean;
+  /** Average 2..16 samples from the original pixel to the warp offset. Default 1 (offset only). */
+  taps?: number;
+  /** Centre the taps about the original pixel, spanning -offset to +offset. */
+  symmetric?: boolean;
+  /** Multiply the warp offset separately for red, green and blue. Zero stays put; negative reverses. */
+  channels?: readonly [number, number, number];
+  /** Screen response that always counts against the flash limiter, even if PostSpec.flash is omitted. */
+  flash?: boolean;
   /** The parameter that is its thickness, which a flat theme (Theme.solid) thins as the layer fades. Default: the one
    * named `width`, when it has one. With '' or a name it does not have, the whole shape shrinks instead. */
   thin?: string;

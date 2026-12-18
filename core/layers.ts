@@ -206,7 +206,12 @@ const PARTICLE: Particle = {
   size: 1, aspect: 1, rot: 0, alpha: 1, rgb: [1, 1, 1], glow: 0,
 };
 
+import { noiseSlope, pullSlope, stretchMark } from './velocity-stretch.ts';
+
 function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: number, density: number, m: Mods, top: boolean): Layer {
+  const stretch = spec.velocityStretch;
+  const amount = typeof stretch === 'number' ? stretch : stretch?.amount ?? 0;
+  const cap = typeof stretch === 'object' ? stretch.max ?? 5 : 5;
   const clock = clockOf(spec, def);
   // One of the game's own pictures in place of the mark, when it gave one (Styling.shapes, PartStyle.sprite). It turns
   // the way the mark it replaces turns.
@@ -266,6 +271,7 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
       const pl = placed(run, clock.ground, spec.flat === true, m);
       const frame = run.frame;
       const upright = pic?.upright === true ? uprightRot(pl, run.view) : null;
+      const stretching = amount > 0 && cap > 1 && Number.isFinite(cap) && !run.reduced && !pic;
       const texBefore = frame.tex;
       if (pic) frame.tex = pic;
       const finite = period !== Infinity;
@@ -351,8 +357,14 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
           const w = age * spec.wobble.freq;
           x += spec.wobble.amp * noise1(w + pr[0] * 97, 11);
           y += spec.wobble.amp * noise1(w + pr[1] * 97, 23);
+          if (stretching) {
+            const scale = spec.wobble.amp * spec.wobble.freq;
+            vxNow += scale * noiseSlope(w + pr[0] * 97, 11);
+            vyNow += scale * noiseSlope(w + pr[1] * 97, 23);
+          }
         }
-        const orbit = spec.orbit === undefined ? 0 : pick(spec.orbit, RNG.next(), 0) * age;
+        const omega = spec.orbit === undefined ? 0 : pick(spec.orbit, RNG.next(), 0);
+        const orbit = omega * age;
         if (orbit !== 0) {
           const c = Math.cos(orbit);
           const s = Math.sin(orbit);
@@ -363,8 +375,17 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
           vyNow = vxNow * s + vyNow * c;
           vxNow = tvx;
         }
+        if (stretching && omega !== 0) {
+          vxNow -= omega * y;
+          vyNow += omega * x;
+        }
         if (spec.pull) {
           const t = at(spec.pull.over, u, 0);
+          if (stretching) {
+            const slope = pullSlope(spec.pull.over, u, life);
+            vxNow = (1 - t) * vxNow + (spec.pull.to[0] - x) * slope;
+            vyNow = (1 - t) * vyNow + (spec.pull.to[1] - y) * slope;
+          }
           x = lerp(x, spec.pull.to[0], t);
           y = lerp(y, spec.pull.to[1], t);
         }
@@ -391,6 +412,7 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
         p.rgb[0] = RGB[0]; p.rgb[1] = RGB[1]; p.rgb[2] = RGB[2];
         p.glow = add;
         if (spec.each) spec.each(p);
+        if (stretching) stretchMark(p, pl, run.view, m.rate, amount, cap);
         // An alpha `each` lowered (the soft edge of an area, a flicker) is a fade like the fade over life.
         const eachFade = spec.each && p.alpha < baseAlpha * lifeFade ? Math.max(0, p.alpha) / (baseAlpha * lifeFade) : 1;
         // What the game asked for stands whatever `each` wrote: its blend, and its floor under a particle that started above it.
@@ -850,6 +872,7 @@ export class Builder implements Fx {
   }
   shape(def: ShapeDef, spec: ShapeSpec): void {
     // A warp on fx.shape would be drawn by some hosts and silently skipped by the rest, with nothing in its place.
+    if (def.flash) throw new Error(`Flash "${def.name}" must use fx.post so the flash limiter can count it`);
     if (def.warp) throw new Error(`shape "${def.name}" is a warp: draw it with fx.post(shape, { anchored: true, fallback }), not fx.shape`);
     this.uses.push({ kind: 'shape', name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start', ground: spec.space === 'ground', shape: def.name, ...(spec.p ? { p: spec.p } : {}) });
     const part = this.part(spec.name, spec.color, spec.color2, spec.color3);
@@ -859,6 +882,8 @@ export class Builder implements Fx {
     this.layers.push(part && !again ? dressed(shapeLayer(def, spec, this.def, part.look, this.layers.length, part.mods), part.look) : OFF);
   }
   post(def: ShapeDef, spec: PostSpec): void {
+    if (spec.fallback && spec.fallback !== 'none' && spec.fallback.shape.flash) throw new Error('A flash cannot be a warp fallback');
+    if (def.flash) spec = { ...spec, flash: true };
     // Styling.flash dims every full-screen flash, and at 0 leaves them out like a part switched off.
     const dim = spec.flash ? this.flash : 1;
     const named = dim > 0 ? this.part(spec.name, spec.color ?? 'primary', spec.color2, spec.color3) : null;

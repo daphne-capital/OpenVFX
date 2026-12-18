@@ -459,11 +459,14 @@ void main() {
 }`;
 }
 
+import { warpRead, warpSampling } from './warp-sampling.ts';
+
 /**
  * Warp: redraws the scene image shifted by warp(uv). Hosts without that image use the declared fallback.
  * warp() returns how far to look, as a share of the screen's height on both axes, so a round warp stays round.
  */
 export function warpFragment(def: ShapeDef, target: Target = 'gl2'): string {
+  const [sampling, sample] = warpRead(def);
   return `${header(target, 'fs')}
 ${COMMON_FS}${SHAPE_HEAD}
 uniform sampler2D uScene; ${target === 'three' ? 'uniform vec4 uContactViewport;' : 'uniform vec2 uViewport;'}
@@ -482,12 +485,11 @@ void main() {
   if (far < 0.0002) discard;
   // Pixel themes: a bend of under half an art pixel would move only a few blocks here and there, as broken dashes.
   if (uStyle.x > 1.0 && far * uViewport.y < 0.5 * uStyle.x) discard;
-  if (far > 0.25) off *= 0.25 / far;
-  ${target === 'three' ? `// Render-target samples are already linear, including any HDR light.
-  pc_fragColor = texture(uScene, clamp(st + off * vec2(uViewport.y / uViewport.x, 1.0), 0.0, 1.0));
+  ${sampling || 'if (far > 0.25) off *= 0.25 / far;\n  '}${target === 'three' ? `// Render-target samples are already linear, including any HDR light.
+  pc_fragColor = ${sample};
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
-  pc_fragColor = vec4(pc_fragColor.rgb * keep, keep);` : 'vfxFrag = vec4(texture(uScene, clamp(st + off * vec2(uViewport.y / uViewport.x, 1.0), 0.0, 1.0)).rgb * keep, keep);'}
+  pc_fragColor = vec4(pc_fragColor.rgb * keep, keep);` : `vfxFrag = vec4(${sample}.rgb * keep, keep);`}
 }`;
 }
 
@@ -514,7 +516,7 @@ void main() {
 
 /** Stable key for a shape program. */
 export function shapeKey(def: ShapeDef): string {
-  return `${def.warp ? 'warp' : 'shape'}:${def.name}`;
+  return def.warp ? `warp:${def.name}${warpSampling(def)}` : `shape:${def.name}`;
 }
 
 /** A blend that has a program of its own (see BLEND): every other blend is drawn by the usual one. */
