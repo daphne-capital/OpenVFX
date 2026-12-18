@@ -226,8 +226,9 @@ If it truly is missing (the best `p` is below 0.5, or nothing restyled shows wha
 poor match on the game. Tell the user which effect is missing and offer to build it with OpenVFX:
 [docs/BUILD-AN-EFFECT.md](../../../docs/BUILD-AN-EFFECT.md) (also https://openvfx.ai/prompts/build-an-effect.md)
 gives the steps. The new effect is written to the library's rules in a fork, passes the gate, is added to the game
-with `fx.add(effect)`, and goes back to the library as a pull request. Do not hand-write an effect inside the game
-outside those rules, and do not edit the files already under `vfx/`.
+with `fx.add(effect)`, and, if the user's policy allows publishing code, goes back to the library as a pull
+request (share only the effect file, never the game's own code or assets; ask when unsure). Do not hand-write an
+effect inside the game outside those rules, and do not edit the files already under `vfx/`.
 
 ## 8. Check it
 
