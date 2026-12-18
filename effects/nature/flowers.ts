@@ -10,6 +10,8 @@ export default defineEffect({
   id: 'nature.flowers',
   title: 'Flowers, Blossoms and Gardens',
   category: 'nature',
+  kind: 'growth',
+  objects: [],
   use: 'A rosebud that unclenches into a bloom: sepals peel back one at a time and pale petals push out in a spiral. Place it on a plant or a patch of ground; stop() folds it shut again.',
   find: {
     en: ['rosebud', 'flower bloom', 'blossom opening', 'petals unfold', 'flower opening', 'bud unclench', 'time-lapse flower', 'garden', 'rose'],
@@ -56,6 +58,13 @@ export default defineEffect({
       about: 'A pale moon flower with a glowing heart and a haze of pollen.',
       colors: ['#bcd4ff', '#5a63e8', '#f4f0ff'],
       params: { pollen: 24, breathe: 0.8, petalCount: 8, flowerSize: 1.6 },
+    },
+    violetSky: {
+      about: 'A violet starburst of petals shrinks to a speck when stopped.',
+      colors: ['#a552ff', '#5224bd', '#c9dcff'],
+      glow: 1.4,
+      params: { flowerSize: 1.55, petalCount: 8, spiral: 0.7854, innerSize: 1, petalWidth: 0.29, spin: 0.4, bloomTime: 1.2, breathe: 0, pollen: 0 },
+      parts: { sepals: { off: true }, heart: { size: 0.35 }, aura: { size: 1.3 } },
     },
     bareBloom: {
       about: 'Only the petals: no sepals, no heart, no glow, no pollen.',

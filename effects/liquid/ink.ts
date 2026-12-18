@@ -97,6 +97,12 @@ export default defineEffect({
       params: { dropSize: 0.7, spread: 3.1, bloomSpeed: 0.68, rings: 1, wobble: 0, feather: 0, threads: 0, splash: 0, water: 0, halo: 0 },
       parts: { drop: { off: true }, ring: { off: false } },
     },
+    clearDrop: {
+      about: 'A clear water drop pushes magenta pigment outward into a single ring with an open center.',
+      colors: ['#a0e0f0', '#66bbdb', '#e3fcff', '#ffffff'], glow: 0,
+      params: { dropSize: 0.85, spread: 2.65, bloomSpeed: 0.61, rings: 1, wobble: 0.17, feather: 0.25, threads: 0, splash: 0, water: 0, halo: 0 },
+      parts: { drop: { off: false, size: 1.5 }, ring: { off: false, colors: ['#c42470', '#731545', '#f15378'] } },
+    },
   },
   build(fx) {
     const P = fx.p;

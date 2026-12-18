@@ -195,6 +195,16 @@ export default defineEffect({
         fissures: { colors: ['#292c30', '#484d52', '#7e8388'] },
       },
     },
+    rustSpread: {
+      about: 'Mottled orange rust spreads along the grain of pale wood and leaves deep red-brown streaks.',
+      colors: ['#bca782', '#c54816', '#6b2816'],
+      params: { width: 0.8, ridges: 8, darkness: 0.9, creepTime: 1.64, edgeNoise: 0.27, patchiness: 0.93, flakes: 4 },
+      parts: {
+        stain: { colors: ['#d34814', '#f88a30', '#a03213'], brightness: 1.18 },
+        sheen: { colors: ['#f1e4cf', '#b39873', '#c6ae8a'], brightness: 0.8 },
+        fissures: { colors: ['#592619', '#8e3318', '#b95c27'] },
+      },
+    },
     beamShine: {
       about: 'Slender timber beam with a warm glossy shine along the wood grain as dark soot creeps over the surface.',
       colors: ['#c99357', '#2b1c12', '#6e472b'],

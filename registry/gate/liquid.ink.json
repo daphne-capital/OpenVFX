@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/liquid/ink.ts": "65e84cfbc0d59dbe9ffc6e469fb3effb40979389235c5fa35e0db2cdfd39a22f",
+    "effects/liquid/ink.ts": "8838471201f68ba8470d21fe249ce1c04dd415f28386e857feed86cfedcaac80",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/liquid-ink.ts": "0d7aa230f48025f8d60162d0217795c8fcce57f3ae6f2753dd4560fb6a358e40"
   },
@@ -42,7 +42,8 @@
       "leatherDye",
       "brownStream",
       "waterRings",
-      "latchRing"
+      "latchRing",
+      "clearDrop"
     ],
     "variantReach": {
       "crimson": 4,
@@ -53,7 +54,8 @@
       "leatherDye": 3.637,
       "brownStream": 5.191,
       "waterRings": 3.487,
-      "latchRing": 3.074
+      "latchRing": 3.074,
+      "clearDrop": 3.692
     },
     "closest": {
       "id": "ambient.barbecue-grilling",

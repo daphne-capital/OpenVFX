@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/fox-tail-bloom.ts": "671d44330b097258ea193d76128b5057c1f5c7ee8a95a1dfa155463cfc237bda",
+    "effects/nature/fox-tail-bloom.ts": "396d35999a48f2b63acc556a82adf8079909acadeccabc94e809b03804770e20",
     "shapes/nature-fox-tail-bloom.ts": "08dd14134fc4e87859ceff2ba7c3970cc0acea99dd32bb5b2543cbd4ade9c9b6"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 24,
@@ -42,6 +42,7 @@
       "compactBud",
       "spiritLantern",
       "duskShadow",
+      "jadeGrab",
       "tailSweep"
     ],
     "variantReach": {
@@ -50,6 +51,7 @@
       "compactBud": 1.572,
       "spiritLantern": 2.294,
       "duskShadow": 2.115,
+      "jadeGrab": 1.556,
       "tailSweep": 2.569
     },
     "closest": {

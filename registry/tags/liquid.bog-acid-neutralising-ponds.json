@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.bog-acid-neutralising-ponds",
   "src": {
-    "effects/liquid/bog-acid-neutralising-ponds.ts": "544c4742fa38d1540120677f85a1ac6d947067336c773832deda9a9c7c5ad6c9"
+    "effects/liquid/bog-acid-neutralising-ponds.ts": "5e3e522eb31d737b063f400e97a374e12e38deef2442561dbbb6e820abc3d3c1"
   },
   "kind": "liquid",
   "kind2": null,
@@ -170,6 +170,17 @@
         "c": [
           "fresh water inflow",
           "pale blue eddies"
+        ]
+      },
+      "dyeRinse": {
+        "e": [
+          "colored stream turning clear",
+          "dye washing out of water",
+          "violet stream fading to clear"
+        ],
+        "c": [
+          "purple water rinse",
+          "dye dilution"
         ]
       }
     },

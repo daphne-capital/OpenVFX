@@ -1,0 +1,15 @@
+{
+  "id": "earth.river-stone-dust",
+  "author": "astra-build-3258",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/earth/river-stone-dust.ts": "8a107ee37227e98b54ae2bc29f1088fe0badd4557edbdd3acec22786baa23411",
+    "shapes/river-cobble.ts": "a45c416365cfe1c84458e8e53607f9671e62d179d6770608a3755f4071c0c8cd"
+  },
+  "sheet": "3938ea10aea72c52ac8aec3174521c43c60935818010e2bb587439192dc84c38",
+  "at": "2026-12-18T03:42:52.231Z",
+  "history": []
+}

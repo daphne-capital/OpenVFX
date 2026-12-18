@@ -234,6 +234,8 @@ export default defineEffect({
   id: 'nature.crow-feather-burst-cloak',
   title: 'Crow Feather Burst Cloak',
   category: 'nature',
+  kind: 'spray',
+  objects: ['sleeveFlare'],
   source: 'crow-feather-burst-cloak/crow-cloak-sleeve-burst',
   use: 'Play on a spell-caster or shapeshifter during a dodge, cloak flourish or crow-form cast: a flaring sleeve releases a wide fanning cloud of glossy feathers with slow late drifters.',
   find: {
@@ -313,6 +315,19 @@ export default defineEffect({
       colors: ['#ff4422', '#8f1b24', '#ffd046'],
       speed: 1.25,
       params: { burstForce: 1.4, fanSpread: 0.92, driftCount: 0, sheenGlints: 28, featherCount: 34 },
+    },
+    glowingTips: {
+      about: 'Violet feathers fan open with glowing turquoise tips for a crest flourish.',
+      colors: ['#5532bd', '#251654', '#67ffed'],
+      speed: 1.05,
+      glow: 2,
+      params: { burstForce: 1.55, fanSpread: 2.4, driftCount: 0, sheenGlints: 0 },
+      parts: {
+        plumeFan: { size: 1.25, speed: 0.6 },
+        sleeveFlare: { off: true },
+        windRibbons: { off: true },
+        burstFeathers: { off: true },
+      },
     },
     cuffFlick: {
       about: 'Compact rogue sleeve snap: slender cuff, modest plume scatter, tight fan and quiet air with no sheen sparks.',

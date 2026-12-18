@@ -114,6 +114,12 @@ export default defineEffect({
     leaves: { default: 0.7, min: 0, max: 2.5, about: 'Leaves turning down through the light per second; 0 for none.' },
   },
   variants: {
+    benchShade: {
+      about: 'A patch of dappled leaf shade sways slowly over the surface beneath it.',
+      colors: ['#867360', '#99816b', '#655647', '#796c5c'], glow: 0, speed: 0.8,
+      params: { area: 6.8, spacing: 1.25, size: 0.4, slide: 0.5, sway: 1, flutter: 0.14, gap: 9, trunk: 0.12, pinch: 0.6, leaves: 0, motes: 0 },
+      parts: { trunks: { off: true }, pool: { off: true }, flecks: { stretch: [1.4, 0.65], rotation: 0.12 } },
+    },
     blossomLight: {
       about: 'Peach and gold sunlight dapples the ground as pink petals tumble through it.',
       colors: ['#ffcd77', '#ee9945', '#fff4bb', '#ffb997'], speed: 0.85,

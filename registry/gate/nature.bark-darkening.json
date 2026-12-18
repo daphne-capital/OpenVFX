@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/bark-darkening.ts": "12e3de5e4e32e1632354b3cae3a293325f24df40a85ece80d59fc49a41a1254d",
+    "effects/nature/bark-darkening.ts": "67d3bd7d5fb1acdd5dcc0bb1a0e0b71cdc9ff40834a88bded3cd7abcbc89d2c9",
     "shapes/bark-darkening.ts": "7f7a98e390007c1a7e7a7ba649da515730228d36cc477cd0aca05fccdd3fc12e"
   },
   "core": "6c72e12c8",
@@ -39,6 +39,7 @@
       "charred",
       "overlay",
       "scratchGrey",
+      "rustSpread",
       "beamShine"
     ],
     "variantReach": {
@@ -47,6 +48,7 @@
       "charred": 1.713,
       "overlay": 1.713,
       "scratchGrey": 1.713,
+      "rustSpread": 1.713,
       "beamShine": 2.022
     },
     "closest": {

@@ -1,16 +1,16 @@
 {
   "id": "nature.forests",
-  "author": "astra-build-65",
+  "author": "astra-build-3285",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/nature/forests.ts": "173b32eba8ae95d3b8a737acc8224e4dde4f61a92e3e61b4c8469364cdbf0d99",
+    "effects/nature/forests.ts": "f3f3ad38661a2915fc26fb930b2f60947aed8b2359460da56e329c55db5dec0e",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/nature-sunflecks.ts": "ce0f19d6e62b599701b6aedaaa9056d9b81eac2098b59d52d948cda940287930"
   },
   "sheet": "10a3617da29424f57ddb891239e9a994fb0126f6677ae87175c3b5ec4f07ac22",
-  "at": "2026-12-17T01:15:36.146Z",
+  "at": "2026-12-18T03:51:57.824Z",
   "history": []
 }

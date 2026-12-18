@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.flowers",
   "src": {
-    "effects/nature/flowers.ts": "40555aed20ddaeb7554326206c04c3cc33b5ac3e82146c74cedaf2178c2165b2"
+    "effects/nature/flowers.ts": "e2227786a5b4a7418815b6e073e089ab757c3c827d1bc59f4ed54e815a7a8ff8"
   },
   "kind": "growth",
   "kind2": null,
@@ -131,6 +131,17 @@
           "clean simple blossom",
           "flat graphic petals",
           "unadorned flower head"
+        ]
+      },
+      "violetSky": {
+        "e": [
+          "shrinking violet sky bloom",
+          "violet sky bloom shrinking down",
+          "purple starburst closing inward"
+        ],
+        "c": [
+          "luminous petals folding shut",
+          "violet flower shrinking to speck"
         ]
       }
     },

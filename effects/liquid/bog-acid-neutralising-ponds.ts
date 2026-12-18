@@ -406,6 +406,20 @@ export default defineEffect({
         light: { off: true },
       },
     },
+    dyeRinse: {
+      about: 'A violet stream loses its dye as it pours into clear water and sends out pale ripples.',
+      colors: ['#83b9e9', '#479dcc', '#dcffff', '#af0ce5'],
+      speed: 0.72,
+      glow: 0.08,
+      shake: 0,
+      params: { slurryThickness: 1.54, pourRate: 0.55, cloudSpread: 1.04, streamSplits: 1, swirlTurns: 0.3, foamCount: 0, splashDrops: 6, flocCount: 0 },
+      parts: {
+        slurryCloud: { off: true },
+        light: { off: true },
+        splashDrops: { colors: ['#84d6f2', '#469cbc', '#cefbff', '#f0ffff'] },
+        ripples: { size: 1.56, colors: ['#72bfd9', '#448da6', '#b4e6f5', '#edffff'] },
+      },
+    },
     liquidMetalBasin: {
       about: 'Liquid metal spreads across the bottom of a basin in a silver pool with dark swirls and a rippling rim.',
       colors: ['#d1d3d5', '#28292d', '#888b91', '#fafbff'],

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.crow-feather-burst-cloak",
   "src": {
-    "effects/nature/crow-feather-burst-cloak.ts": "841c25699058cfd5d218caf8d85b274da305687e4d51bb141a1eb9c755db0f9c"
+    "effects/nature/crow-feather-burst-cloak.ts": "0856aa6d87720b9ef2f67e2d06b156c14bf909ea7ec7116f4824c455889871e6"
   },
   "kind": "spray",
   "kind2": null,
@@ -119,6 +119,17 @@
           "rogue wrist snap",
           "tight feather fan",
           "quiet plume puff"
+        ]
+      },
+      "glowingTips": {
+        "e": [
+          "fanning glowing feather tips",
+          "luminous plume fan",
+          "turquoise tipped feather crest"
+        ],
+        "c": [
+          "bird crest opening",
+          "magical plumage flourish"
         ]
       }
     },

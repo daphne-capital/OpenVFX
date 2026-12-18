@@ -1,0 +1,15 @@
+{
+  "id": "nature.dry-gate-leaves",
+  "author": "astra-build-3263",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/dry-gate-leaves.ts": "87e29efe1859b21c8a9c7a257da9b66d88feb95bf52024f76fb0f870d687058f",
+    "shapes/dry-gate-leaves.ts": "3a1f56f2c25e4344867808e55a20b8e314bf2a421fed8326f63dd1b4696d0192"
+  },
+  "sheet": "67eb6a3c25eb275330caf33b6ebabde1013296b59cbc2990bb6da2bb1db863c5",
+  "at": "2026-12-18T03:54:26.774Z",
+  "history": []
+}

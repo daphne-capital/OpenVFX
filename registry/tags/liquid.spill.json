@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.spill",
   "src": {
-    "effects/liquid/spill.ts": "101a7b1cbb183c908faa0dc073ded2e947c0d63bdb039dad31c0ced1d40972ec"
+    "effects/liquid/spill.ts": "f2b1b821da39a888959814f7d02eb868a6d89ca81b85e471fe15baebb0b9dec9"
   },
   "kind": "liquid",
   "kind2": null,
@@ -150,6 +150,17 @@
         "c": [
           "wet stone floor",
           "slow inky pool"
+        ]
+      },
+      "dryingDrop": {
+        "e": [
+          "glossy droplet shrinking drying sheen",
+          "single shrinking water drop",
+          "drying glossy droplet"
+        ],
+        "c": [
+          "water bead drying up",
+          "wet glint fading away"
         ]
       }
     },

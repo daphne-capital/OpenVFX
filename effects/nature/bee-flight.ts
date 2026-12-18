@@ -363,6 +363,14 @@ export default defineEffect({
       params: { beeSize: 0.6, flightSpan: 1.62, flightHeight: 0.9, trailLength: 0.9, trailWidth: 0.4, dashes: 0, pollen: 24, bob: 0 },
       parts: { beeBody: { off: true }, beeWings: { off: true }, pollen: { size: 0.68 } },
     },
+    fadingRibbon: {
+      about: 'A glowing mint ribbon sweeps along a figure eight and fades to a thin indigo tail.',
+      colors: ['#069fae', '#4123b8', '#8dffda', '#eefff7'],
+      speed: 0.64,
+      glow: 1.3,
+      params: { flightSpan: 1.8, flightHeight: 0.86, trailLength: 0.92, trailWidth: 0.42, dashes: 0, pollen: 0, bob: 0 },
+      parts: { beeBody: { off: true }, beeWings: { off: true }, light: { off: true } },
+    },
   },
   build(fx) {
     make(fx, false);

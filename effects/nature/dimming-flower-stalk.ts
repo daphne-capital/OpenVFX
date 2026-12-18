@@ -387,6 +387,15 @@ export default defineEffect({
       pitch: 1.25,
       params: { height: 1.70, bend: 1.2, thickness: 0.13, blossomSize: 0.56, petals: 3, haloSize: 0.72, shed: 4, spores: 10 },
     },
+    hangingBloom: {
+      about: 'A glowing pink blossom hangs from a slender arching stem and showers petals below.',
+      colors: ['#ff92d2', '#ed739e', '#ffdc87', '#fff6de'],
+      speed: 0.78,
+      glow: 1.6,
+      intensity: 1.35,
+      parts: { leaves: { off: true }, petals: { size: 2 } },
+      params: { height: 2.32, bend: 2.5, thickness: 0.12, blossomSize: 0.82, petals: 6, haloSize: 1.08, dimSpan: 0.43, shed: 24, spores: 0 },
+    },
     amberFade: {
       about: 'A standalone amber glow cooling smoothly into deep red ember with faint fading motes.',
       colors: ['#ff2814', '#850a0a', '#e82a10', '#ffc400'],

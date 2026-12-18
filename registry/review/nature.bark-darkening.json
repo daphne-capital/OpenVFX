@@ -1,15 +1,15 @@
 {
   "id": "nature.bark-darkening",
-  "author": "astra-build-3211",
+  "author": "astra-build-3274",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/nature/bark-darkening.ts": "12e3de5e4e32e1632354b3cae3a293325f24df40a85ece80d59fc49a41a1254d",
+    "effects/nature/bark-darkening.ts": "67d3bd7d5fb1acdd5dcc0bb1a0e0b71cdc9ff40834a88bded3cd7abcbc89d2c9",
     "shapes/bark-darkening.ts": "7f7a98e390007c1a7e7a7ba649da515730228d36cc477cd0aca05fccdd3fc12e"
   },
   "sheet": "a6747df29ed92fefefba72694e04362dc616b1283248e7d538e265f7e13a6a5f",
-  "at": "2026-12-18T02:55:48.736Z",
+  "at": "2026-12-18T03:44:46.054Z",
   "history": []
 }

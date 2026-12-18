@@ -1,0 +1,15 @@
+{
+  "id": "reward.sleeve-spill",
+  "author": "astra-build-3257",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/reward/sleeve-spill.ts": "335408493e2f235e5e371f978a69e899e69546912fe60392022486ef849e2e19",
+    "shapes/trick-sleeve.ts": "0c99f871557a2885d0cc9efa8a6ac229fb112753b1fd4c37d21c9d2e7c0715cf"
+  },
+  "sheet": "bf5ea2fd5c57cceba90dd437e98f3b236494bbee1bf734611cb9e31b450bf5e6",
+  "at": "2026-12-18T03:41:08.747Z",
+  "history": []
+}
