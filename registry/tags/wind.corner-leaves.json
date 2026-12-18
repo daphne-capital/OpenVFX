@@ -2,7 +2,7 @@
   "v": 1,
   "id": "wind.corner-leaves",
   "src": {
-    "effects/wind/corner-leaves.ts": "645dd27666b5d707d9ae554ed541a8a070682d81e420aef6c2007db534869165"
+    "effects/wind/corner-leaves.ts": "3c27aca1bd7034066758a9724ecc90c78ceb8b9e161c2e9cfe401fae3579d65a"
   },
   "kind": "motes",
   "kind2": null,
@@ -132,6 +132,18 @@
           "glinting debris in wind eddy",
           "shimmering flakes caught in swirl",
           "sparkling flecks in air eddy"
+        ]
+      },
+      "cornerDust": {
+        "e": [
+          "swirling dust around wall corner",
+          "corner dust eddy",
+          "dust blowing into corner",
+          "dust curling up wall"
+        ],
+        "c": [
+          "windblown floor dust",
+          "swirling grit"
         ]
       }
     },

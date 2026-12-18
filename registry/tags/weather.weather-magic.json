@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.weather-magic",
   "src": {
-    "effects/weather/weather-magic.ts": "acc1faef5397afd5f0b22a15746cdc26456cddc9230dcfa198e1916fb251bd26"
+    "effects/weather/weather-magic.ts": "d85a0e8b301eaf27fa63314fab186677cafa31a64dad9144468438c88bbb83ea"
   },
   "kind": "drops",
   "kind2": "rings",
@@ -153,6 +153,17 @@
           "sea fog",
           "mist rising from water",
           "harbour haze"
+        ]
+      },
+      "rainbowFalls": {
+        "e": [
+          "rainbow mist rising from waterfall",
+          "prismatic waterfall spray",
+          "rainbow in waterfall mist"
+        ],
+        "c": [
+          "colorful spray above a pool",
+          "falling water with rising mist"
         ]
       }
     },

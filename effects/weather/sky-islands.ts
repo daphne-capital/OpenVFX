@@ -86,6 +86,17 @@ export default defineEffect({
       },
       gravity: 0.12, density: 1.65, speed: 0.68, glow: 0.35,
     },
+    windTornSpray: {
+      about: 'A crosswind pulls a burst of water droplets into thin trailing wisps of spray.',
+      colors: ['#80cce0', '#489aba', '#c2edf6', '#f4feff'],
+      params: { width: 0.55, height: 3, spray: 3, drops: 2.3, mist: 0 },
+      parts: {
+        ledge: { off: true }, sheet: { off: true }, mist: { off: true },
+        spray: { size: 1.8, stretch: [2.3, 0.46], rotation: 0.16, offset: [-1.45, 0.25] },
+        drops: { size: 1.85, stretch: [1.1, 0.59], rotation: 0.1, offset: [-1.5, -0.08] },
+      },
+      wind: 6.2, gravity: 0.06, density: 1.6, glow: 0.32,
+    },
     mistSpill: {
       about: 'Soft pale mist pouring slowly over a dark ledge into a wide pooling fog bank with no water sheet or droplets.',
       colors: ['#b8cddc', '#849eb2', '#d8e6f0', '#eef5fa'],

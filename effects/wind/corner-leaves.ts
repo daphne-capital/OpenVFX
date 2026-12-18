@@ -648,6 +648,20 @@ export default defineEffect({
         gusts: { colors: ['#a6a095', '#78736a', '#cfc9bc'], brightness: 0.65 },
       },
     },
+    cornerDust: {
+      about: 'A low gust sweeps tan dust across the floor and curls it up the wall in a tight corner eddy.',
+      colors: ['#b89672', '#907258', '#d2ae82', '#e3c8a2'],
+      glow: 0.08,
+      density: 2,
+      params: { pileSize: 0, windSpeed: 1.26, eddyHeight: 1.08, gustWidth: 0.85, span: 2.35, dust: 2.2 },
+      parts: {
+        corner: { colors: ['#aba9a7', '#858183', '#d2cabc'], brightness: 1.25 },
+        blowingLeaves: { off: true },
+        leafPile: { off: true },
+        eddyLeaves: { off: true },
+        dust: { size: 0.86 },
+      },
+    },
     glintEddy: {
       about: 'Small metallic mica flakes tumbling and flashing bright glints as they circle in a swirling wind eddy.',
       colors: ['#96b0ca', '#495b70', '#f5e6ba', '#ffffff'],

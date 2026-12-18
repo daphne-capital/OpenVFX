@@ -311,6 +311,17 @@ export default defineEffect({
       colors: ['#7c9cc2', '#4c617a', '#b8d0eb'],
       params: { darkness: 0.2, flicker: 0, sag: 0.4, virga: 0, underlight: 0.8, wisps: 6 },
     },
+    mammatus: {
+      about: 'Dark rounded pouches hang beneath a slowly rolling bank of slate clouds.',
+      colors: ['#8292a9', '#48566c', '#b2bfd3'],
+      params: { coverage: 1.05, darkness: 0.58, flicker: 0, sag: 1.4, drift: 1, wisps: 0, underlight: 0.85, virga: 0 },
+      glow: 0, speed: 0.45,
+      parts: {
+        clouds: { rotation: Math.PI, stretch: [1, 1.55], offset: [0, 5.45] },
+        tendrils: { off: true },
+        light: { off: true },
+      },
+    },
     driftingStripe: {
       about: 'A narrow charcoal stripe of cloud drifts across the sky.',
       colors: ['#657184', '#394558', '#8595ab'],

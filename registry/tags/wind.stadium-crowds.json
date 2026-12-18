@@ -2,7 +2,7 @@
   "v": 1,
   "id": "wind.stadium-crowds",
   "src": {
-    "effects/wind/stadium-crowds.ts": "c7d73626adfcf13c44de75ec92b63bf65b2a270081e1d20fea942a94dbe9e336"
+    "effects/wind/stadium-crowds.ts": "5eac4d29b62f79e92e91eda9bef5a4f08f03ea8d974f418f41fbaabd94148723"
   },
   "kind": "wave",
   "kind2": null,
@@ -133,6 +133,17 @@
           "no confetti audience",
           "simple bleacher ripple",
           "minimalist spectator wave"
+        ]
+      },
+      "shakerDrop": {
+        "e": [
+          "stadium crowd lowering bright shakers",
+          "fans lowering colorful rattles",
+          "shaker wave in stands"
+        ],
+        "c": [
+          "stadium fans waving shakers",
+          "arena crowd lowering noisemakers"
         ]
       }
     },

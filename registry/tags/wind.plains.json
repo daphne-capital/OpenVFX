@@ -2,7 +2,7 @@
   "v": 1,
   "id": "wind.plains",
   "src": {
-    "effects/wind/plains.ts": "7e169c1548ca901f3c4bd2653ad34636beac3a8baff35015389b419904212822"
+    "effects/wind/plains.ts": "bb0d8ba1b37fed30089f177f635fe8a00079378924e435e80bf4bea339a69b8b"
   },
   "kind": "wave",
   "kind2": "sweep",
@@ -153,6 +153,18 @@
           "golden pollen wind",
           "pollen drifting over grass",
           "flipping grass blades breeze"
+        ]
+      },
+      "seagrass": {
+        "e": [
+          "underwater grass current wave",
+          "seagrass swaying in currents",
+          "rippling ocean grass"
+        ],
+        "c": [
+          "underwater meadow",
+          "seaweed sway",
+          "ocean current"
         ]
       }
     },

@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/wind/corner-leaves.ts": "645dd27666b5d707d9ae554ed541a8a070682d81e420aef6c2007db534869165",
+    "effects/wind/corner-leaves.ts": "3c27aca1bd7034066758a9724ecc90c78ceb8b9e161c2e9cfe401fae3579d65a",
     "shapes/corner-wall.ts": "0515fb407ad8719fbfc4a7b31d8d9bfce3141617a50e375c45e605ba167e0cd8"
   },
-  "core": "6c72e12c",
+  "core": "e7e13f670",
   "warned": [],
   "numbers": {
     "particles": 79,
@@ -42,6 +42,7 @@
       "bareWall",
       "dusk",
       "scraps",
+      "cornerDust",
       "glintEddy"
     ],
     "variantReach": {
@@ -51,6 +52,7 @@
       "bareWall": 2.304,
       "dusk": 2.304,
       "scraps": 2.46,
+      "cornerDust": 1.984,
       "glintEddy": 1.752
     },
     "closest": {

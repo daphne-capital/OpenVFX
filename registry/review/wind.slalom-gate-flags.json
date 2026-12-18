@@ -1,15 +1,15 @@
 {
   "id": "wind.slalom-gate-flags",
-  "author": "neon",
+  "author": "astra-build-5028",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/wind/slalom-gate-flags.ts": "228365c80e4fd8b7142cb2e8e949cbc7ef3c2dd25b0266a485684a635d89d965",
+    "effects/wind/slalom-gate-flags.ts": "2725ae7edf03f52f4883f18e99e33fc49b6831d2549fac0d2ad2d2495e3b5d40",
     "shapes/wind-slalom-gate-flags.ts": "98f4154d3e780625daa719308bf383b9f37fcdb0f99e227164931fc0f850b748"
   },
-  "sheet": "da281afebdf3dcc888b57beb0c95ade73ec5e33d5a64bd93e7bdd19397df4765",
-  "at": "2026-12-15T10:41:57.149Z",
+  "sheet": "6e4daf9bdfa0880e0021300f96ea2d521bcd86e7267529705778c2e546a4ecfd",
+  "at": "2026-12-18T15:50:25.741Z",
   "history": []
 }

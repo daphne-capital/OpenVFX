@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/weather/sand-ridges.ts": "22a42f85b3bb83d166d4b9ddf69335bd0ae3069f2e401d46b667d5fabc47836e"
+    "effects/weather/sand-ridges.ts": "4f1ad2a55c38d2dd0dcf2e6b564a40bb25724eb07b1a192c5ab7db5989914486"
   },
-  "core": "e7e13f670",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 88,
@@ -35,6 +35,7 @@
       "sunset",
       "snowdrift",
       "snowShadow",
+      "ironSift",
       "wetSand"
     ],
     "variantReach": {
@@ -43,6 +44,7 @@
       "sunset": 3.633,
       "snowdrift": 4.221,
       "snowShadow": 3,
+      "ironSift": 4.569,
       "wetSand": 3
     },
     "closest": {

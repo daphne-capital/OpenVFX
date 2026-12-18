@@ -2,7 +2,7 @@
   "v": 1,
   "id": "wind.urban-fantasy",
   "src": {
-    "effects/wind/urban-fantasy.ts": "aab470eaeb1266d81355994bb78485fcf0f1b5983eb43ebc08595a19c8658652"
+    "effects/wind/urban-fantasy.ts": "1a893a8140b2e3b2e56d0bb41cd5f65649bf8b0f68e45c55cf894602d42f3112"
   },
   "kind": "lamprow",
   "kind2": "wave",
@@ -174,6 +174,17 @@
           "sequential lantern line glow",
           "silver threads connecting glowing lamps",
           "keel lantern line lighting up"
+        ]
+      },
+      "moonlitLanterns": {
+        "e": [
+          "moonlight and lanterns over rows",
+          "moonlit market stalls",
+          "amber lanterns blue reflections"
+        ],
+        "c": [
+          "lanterns on water",
+          "moonlit night market"
         ]
       }
     },

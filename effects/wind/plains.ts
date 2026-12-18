@@ -150,6 +150,15 @@ export default defineEffect({
         chaff: { colors: ['#ff88fa', '#d46bff', '#ffe8ff'], size: 1.7, density: 1.6, glow: 1.2 },
       },
     },
+    seagrass: {
+      about: 'A slow underwater current bends long teal seagrass in a rolling wave.',
+      colors: ['#26cfa0', '#087692', '#38dfbc', '#52dad9'], speed: 0.48,
+      params: { spacing: 6.5, bladeLength: 2.2, bandWidth: 2.4, stemDensity: 4.8, flatten: 0.74, sway: 1.35, chaff: 24, sheen: 1.15 },
+      parts: {
+        soil: { off: true },
+        chaff: { colors: ['#53cbeb', '#8feaff', '#d5ffff'], size: 1.9 },
+      },
+    },
     pollen: {
       about: 'Wind flipping green blades to their pale undersides while lifting a thick cloud of golden pollen.',
       colors: ['#48b848', '#2a7a38', '#ffe436', '#e8ffc4'],

@@ -1,16 +1,16 @@
 {
   "id": "weather.strategy",
-  "author": "astra-build-4949",
+  "author": "astra-build-5008",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/weather/strategy.ts": "362065801b830d847170b302c20a06265ea39790faf425e7a3f3c8d49b3137d9",
+    "effects/weather/strategy.ts": "2ad24c8ba7d1212885b4e335d72f38e01bb8ab4cb3c4b4809118a1681880677a",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/weather-strategy.ts": "49de30dc74938fbafa3128db85d771b5dfafdba6160d30730fb4159b363f8e76"
   },
   "sheet": "02add6ff1455fd475b0aa2ac6663d83a58f27c45a254d1d29a51404de1e2b4f5",
-  "at": "2026-12-18T15:13:58.215Z",
+  "at": "2026-12-18T15:37:27.606Z",
   "history": []
 }

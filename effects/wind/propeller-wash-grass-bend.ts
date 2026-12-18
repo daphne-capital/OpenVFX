@@ -260,6 +260,8 @@ export default defineEffect({
   id: 'wind.propeller-wash-grass-bend',
   title: 'Propeller Wash Grass Bend',
   category: 'wind',
+  kind: 'orbit',
+  objects: ['hub', 'blurDisc'],
   use: 'A two-blade aircraft propeller blurs into a steady pale translucent cruising disc with sunlight sliding across its rim and slipstream wash streaming past until engine cut.',
   find: {
     en: [
@@ -351,6 +353,23 @@ export default defineEffect({
       params: { spinRate: 4, blurLength: 1.6, sunGlint: 1.5, dustRate: 0 },
       parts: { washMotes: { off: true } },
       pitch: 1.2,
+    },
+    grassCutter: {
+      about: 'A spinning steel blade flicks curls of fresh grass and loose clippings from its tips.',
+      colors: ['#7798b2', '#364c56', '#96df38'],
+      glow: 0.18,
+      density: 1.35,
+      params: {
+        spinRate: 3, blurLength: 0.35, discOpacity: 1.4, hubSize: 0.7,
+        washStrength: 1.8, dustRate: 40, sunGlint: 1.55,
+      },
+      parts: {
+        blurDisc: { size: 0.82 },
+        sunLight: { off: true },
+        sunRim: { colors: ['#32952b', '#c5ef45', '#75c83b'], size: 1.65 },
+        slipstream: { colors: ['#74c738', '#409124', '#bcf450'] },
+        washMotes: { colors: ['#6ab72c', '#338a28', '#c1ed47'], size: 1.25 },
+      },
     },
     compactProp: {
       about: 'A smaller ultralight propeller disc with tighter radius, bold central hub and quiet hum.',

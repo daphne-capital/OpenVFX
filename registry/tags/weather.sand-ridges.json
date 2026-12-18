@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.sand-ridges",
   "src": {
-    "effects/weather/sand-ridges.ts": "22a42f85b3bb83d166d4b9ddf69335bd0ae3069f2e401d46b667d5fabc47836e"
+    "effects/weather/sand-ridges.ts": "4f1ad2a55c38d2dd0dcf2e6b564a40bb25724eb07b1a192c5ab7db5989914486"
   },
   "kind": "grains",
   "kind2": null,
@@ -131,6 +131,17 @@
         "c": [
           "sand ripples at low tide",
           "damp beach sand"
+        ]
+      },
+      "ironSift": {
+        "e": [
+          "sand sifting over iron",
+          "fine sand on iron",
+          "sand drifting across metal"
+        ],
+        "c": [
+          "windblown grit on steel",
+          "sand over metal ridges"
         ]
       }
     },

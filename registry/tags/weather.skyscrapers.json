@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.skyscrapers",
   "src": {
-    "effects/weather/skyscrapers.ts": "510d11d4a405fe87ff8605a5aaae4379bbb7cd37ceff0d6099b22d9e3ead24ee"
+    "effects/weather/skyscrapers.ts": "153ab393d25e8730f048af5dbac173c046681cd67f0b3173d924accea75402df"
   },
   "kind": "sweep",
   "kind2": "glints",
@@ -165,6 +165,18 @@
           "golden beacon sweep",
           "dockside lights",
           "port light band"
+        ]
+      },
+      "satellitePanel": {
+        "e": [
+          "satellite panel sun flash sweep",
+          "solar array glint",
+          "sunlight across solar cells",
+          "spacecraft solar panel reflection"
+        ],
+        "c": [
+          "diagonal flash across blue cells",
+          "photovoltaic panel glare"
         ]
       }
     },

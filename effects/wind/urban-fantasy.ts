@@ -97,7 +97,7 @@ export default defineEffect({
   title: 'Lamp stalls wake',
   category: 'wind',
   kind: 'lamprow',
-  objects: ['stalls', 'lamps'],
+  objects: ['lamps', 'stalls'],
   use: 'A gust of wind wakes a night market under a bridge: shutters rattle up and lamps flare in turn. Play it at the middle of the row of stalls, on the street.',
   find: {
     en: ['night market', 'lamp stalls', 'shutters rattle', 'gust of wind', 'street lamps', 'market wakes', 'bazaar', 'puddle reflection', 'urban fantasy'],
@@ -167,6 +167,18 @@ export default defineEffect({
       shake: 0,
       params: { stalls: 7, spacing: 1.6, height: 2.0, sweep: 0.75, wake: 0.36, linger: 0.16, flare: 1.6, puddle: 0.9, street: 0.15, rattle: 1.6, gust: 0, debris: 0, rain: 0 },
       parts: { lamps: { glow: 1.5 }, reflections: {} },
+    },
+    moonlitLanterns: {
+      about: 'Amber lanterns light from the middle out over a row of moonlit stalls and their silver-blue reflections.',
+      colors: ['#89afff', '#1e2d64', '#b6d9ff', '#e6f5ff'],
+      speed: 0.68,
+      shake: 0,
+      params: { stalls: 7, spacing: 1.6, height: 2.35, order: 1, sweep: 0.7, wake: 0.58, linger: 0.3, flare: 1.35, puddle: 2.35, street: 0.85, rattle: 0.18, gust: 0, debris: 0, rain: 5 },
+      parts: {
+        lamps: { colors: ['#fff1b8', '#ff982d'], stretch: [1, 0.8], offset: [0, 0.77] },
+        stalls: { colors: ['#daefff', '#365699', '#7baaff'], brightness: 1.35 },
+        reflections: { colors: ['#a4dbff', '#3758ca', '#478dff'], offset: [0, 0.32], glow: 1.2 },
+      },
     },
     silverThreadLamps: {
       about: 'A line of lanterns lighting up sequentially as shimmering silver threads weave across the row.',

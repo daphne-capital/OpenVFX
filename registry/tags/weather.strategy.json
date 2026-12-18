@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.strategy",
   "src": {
-    "effects/weather/strategy.ts": "362065801b830d847170b302c20a06265ea39790faf425e7a3f3c8d49b3137d9"
+    "effects/weather/strategy.ts": "2ad24c8ba7d1212885b4e335d72f38e01bb8ab4cb3c4b4809118a1681880677a"
   },
   "kind": "fog",
   "kind2": null,
@@ -143,6 +143,17 @@
         "c": [
           "soft shadow opening",
           "parting gloom"
+        ]
+      },
+      "fadingMapTrail": {
+        "e": [
+          "fading light trail map",
+          "glowing map route",
+          "sparkling path across map"
+        ],
+        "c": [
+          "fading scout trail",
+          "map exploration sparks"
         ]
       }
     },

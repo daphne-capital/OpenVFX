@@ -2,7 +2,7 @@
   "v": 1,
   "id": "wind.propeller-wash-grass-bend",
   "src": {
-    "effects/wind/propeller-wash-grass-bend.ts": "7454a9a4f10cb38ea26b9a75ec6776c3ce8009ca2e8851877fbdb627832d3f65"
+    "effects/wind/propeller-wash-grass-bend.ts": "9e24939bdbc2e907f330873836c0722a5dd78c7ad4c4afe2c02b8b672827cd5a"
   },
   "kind": "orbit",
   "kind2": null,
@@ -119,6 +119,17 @@
           "compact plane rotor",
           "bold central spinner",
           "tiny model propeller"
+        ]
+      },
+      "grassCutter": {
+        "e": [
+          "spinning blade flicking grass curls",
+          "mower blade throwing clippings",
+          "grass trimmer"
+        ],
+        "c": [
+          "cutting grass",
+          "lawn mowing"
         ]
       }
     },

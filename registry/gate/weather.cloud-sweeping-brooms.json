@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/weather/cloud-sweeping-brooms.ts": "2f89f09db74c084ed9c54cd9d00065f271f4d3c41b3698ab060c21272b379e4b",
+    "effects/weather/cloud-sweeping-brooms.ts": "22cbe57c09b6ac39dc624b87160ca5d9d45c48c0dafe67d0541204e6a3ca33fb",
     "shapes/weather-cloud-sweeping-brooms.ts": "5df65179474b88ac9ca7cfc69df8e8f9fbbf432da340c20cb81b4eae2e5f0387"
   },
-  "core": "e7e13f670",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 11,
@@ -43,6 +43,7 @@
       "frayedStraw",
       "debrisSweep",
       "dustSweep",
+      "sawdustArc",
       "moonlightMist"
     ],
     "variantReach": {
@@ -53,6 +54,7 @@
       "frayedStraw": 2.266,
       "debrisSweep": 1.604,
       "dustSweep": 2.763,
+      "sawdustArc": 2.793,
       "moonlightMist": 2.277
     },
     "closest": {

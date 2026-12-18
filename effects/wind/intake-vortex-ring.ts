@@ -153,6 +153,8 @@ export default defineEffect({
   id: 'wind.intake-vortex-ring',
   title: 'Intake Vortex Ring',
   category: 'wind',
+  kind: 'vortex',
+  objects: ['apron', 'intake'],
   use: 'An engine spools up on a humid dawn apron: a thin white thread curls up from the wet concrete and tightens into a standing condensation funnel feeding the spinning intake lip.',
   find: {
     en: [
@@ -237,6 +239,19 @@ export default defineEffect({
       about: 'A small auxiliary turbine intake with six wide blades and a tight crisp condensation funnel.',
       params: { intakeScale: 0.68, vaneCount: 6, funnelWidth: 0.8, apronRipple: 0.65 },
       volume: 0.7, pitch: 1.3,
+    },
+    ignitionSparks: {
+      about: 'Orange sparks rise through white vapor as the engine intake spins up.',
+      colors: ['#e1edf6', '#273647', '#ffffff'],
+      params: { spinRate: 1.65, funnelWidth: 0.85, humidityLevel: 1.15, mistCount: 26, vaneCount: 8 },
+      parts: {
+        apron: { off: true },
+        coils: { opacity: 0.26 },
+        funnel: { opacity: 0.79 },
+        intake: { colors: ['#9cabb9', '#202d39', '#e0ecf4'] },
+        mist: { colors: ['#ff6410', '#e53b08', '#ff981c'], size: 1.4, offset: [0, 0.82] },
+      },
+      density: 1.6,
     },
   },
   build(fx) {

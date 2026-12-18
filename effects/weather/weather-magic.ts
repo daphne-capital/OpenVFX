@@ -65,6 +65,26 @@ export default defineEffect({
       },
       sounds: { pop: false, rain: false, whoosh: false },
     },
+    rainbowFalls: {
+      about: 'Rainbow mist rises from the rippling pool beneath a narrow waterfall.',
+      colors: ['#58bce7', '#287ba8', '#81e5ff', '#efffff'], glow: 0.35, particleSize: 2.6, density: 4,
+      params: { width: 1.55, mist: 40, drops: 60, rain: 70, rise: 1.45, fill: 1, spread: 1.1 },
+      parts: {
+        bowl: { off: true }, water: { off: true }, light: { off: true },
+        drops: { stretch: [0.47, 1.75], offset: [0, -1.35], opacity: 0.65 },
+        rain: { stretch: [0.34, 1.14], offset: [0, -0.66], opacity: 0.49 },
+        rings: { opacity: 0.7 },
+        mist: {
+          delay: 0.33, speed: 1.28, opacity: 0.78, stretch: [1, 1.4],
+          colors: [
+            { at: 0, color: '#9645ff' }, { at: 0.22, color: '#397bff' }, { at: 0.35, color: '#00dcdc' },
+            { at: 0.47, color: '#5ae877' }, { at: 0.59, color: '#ffe239' }, { at: 0.71, color: '#ff8334' },
+            { at: 0.85, color: '#ff4d81' }, { at: 1, color: '#ffc5dc' },
+          ],
+        },
+      },
+      sounds: { pop: false, whoosh: false },
+    },
     blessing: {
       about: 'A golden blessing: warm light drops fill a brimming bowl and a soft, wide shimmer rings the water.',
       colors: ['#ffd23f', '#ff9f1c', '#fff3b0'], particleSize: 1.3, params: { drops: 50, rain: 12, fill: 1, spread: 1.3 }, parts: { mist: { opacity: 0.6 } },

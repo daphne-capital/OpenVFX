@@ -2,7 +2,7 @@
   "v": 1,
   "id": "wind.intake-vortex-ring",
   "src": {
-    "effects/wind/intake-vortex-ring.ts": "c4c2e382709d74b6f019d1576e4bdbf15fcf4d3f88b3bac70e0a4b0b32c301f6"
+    "effects/wind/intake-vortex-ring.ts": "c7f78c6fa708a11a51606aa36a3fde286f38b4d1a8610783b39c8ae58a56cac2"
   },
   "kind": "vortex",
   "kind2": null,
@@ -129,6 +129,17 @@
           "mini engine vortex",
           "six blade fan funnel",
           "tight crisp air suction"
+        ]
+      },
+      "ignitionSparks": {
+        "e": [
+          "engine spark and white vapor",
+          "turbine ignition sparks",
+          "jet intake steam and sparks"
+        ],
+        "c": [
+          "orange sparks",
+          "white vapor"
         ]
       }
     },

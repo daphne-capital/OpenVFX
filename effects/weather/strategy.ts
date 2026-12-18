@@ -94,6 +94,12 @@ export default defineEffect({
       parts: { land: { off: true }, scout: { off: true }, rim: { off: true } },
       speed: 0.7,
     },
+    fadingMapTrail: {
+      about: 'A golden point crosses a midnight map, leaving a trail of pale sparks that fades over the contours.',
+      colors: ['#ffb634', '#091431', '#52abc7'],
+      params: { radius: 0.6, softness: 0.6, memory: 0.58, darkness: 0.96, reach: 1.5, heading: 22, patch: 1.27, terrain: 5, sprinkle: 8 },
+      parts: { rim: { off: true }, scout: { size: 1.35 }, motes: { size: 2.5 } },
+    },
   },
   build(fx) {
     const flat = fx.look.solid > 0;

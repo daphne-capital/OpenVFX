@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/weather/skyscrapers.ts": "510d11d4a405fe87ff8605a5aaae4379bbb7cd37ceff0d6099b22d9e3ead24ee",
+    "effects/weather/skyscrapers.ts": "153ab393d25e8730f048af5dbac173c046681cd67f0b3173d924accea75402df",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/weather-glasstower.ts": "befabf3d261472ad758a80a65b399ae8cd4b92ed40e415271e9ff89dcbf7fa3a"
   },
-  "core": "e7e13f670",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 7,
@@ -44,7 +44,8 @@
       "scan",
       "solarTint",
       "harbourSweep",
-      "lightsOut"
+      "lightsOut",
+      "satellitePanel"
     ],
     "variantReach": {
       "dusk": 3.375,
@@ -54,7 +55,8 @@
       "scan": 2.85,
       "solarTint": 2.773,
       "harbourSweep": 2.285,
-      "lightsOut": 1.596
+      "lightsOut": 1.596,
+      "satellitePanel": 2.688
     },
     "closest": {
       "id": "ice.snowman-shake",

@@ -83,6 +83,13 @@ export default defineEffect({
       params: { floors: 6, cols: 5, height: 1.5, span: 1, bandWidth: 5, tilt: 0, pace: 0.6, sheen: 0, glints: 0, flecks: 0 },
       parts: { sun: { off: true }, glow: { off: true }, light: { off: true } },
     },
+    satellitePanel: {
+      about: 'A sharp flash of sunlight sweeps diagonally across the blue cells of a satellite solar panel.',
+      colors: ['#ffce72', '#102d78', '#6484ab', '#fffefa'],
+      speed: 1.5,
+      params: { floors: 14, cols: 6, span: 0.98, height: 2.15, bandWidth: 1.6, tilt: 1.5, pace: 0.8, flare: 1.5, sheen: 0, glints: 1, flecks: 0 },
+      parts: { sun: { size: 0.85 }, glow: { off: true }, light: { off: true } },
+    },
   },
   build(fx) {
     const rows = Math.round(fx.p.floors);

@@ -1,15 +1,15 @@
 {
   "id": "weather.storm-clouds",
-  "author": "astra-build-4981",
+  "author": "astra-build-5007",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/weather/storm-clouds.ts": "340785a916d5bc536676064e69847d5a5e5d5f93de52237181fc4b8eef896757",
+    "effects/weather/storm-clouds.ts": "f269f458a839e3368f996d4c7c7176010ed46b670cb8507ea19416bf8e2d5283",
     "shapes/storm-clouds.ts": "9df4a751c99eb950aa1f970009e25953f5db0adf49cb8e99176e1d8df8994e85"
   },
   "sheet": "5581a92ab984573e501d2fa777484dccb92606566051eadeaf044262ff70c3e8",
-  "at": "2026-12-18T15:26:03.441Z",
+  "at": "2026-12-18T15:39:48.777Z",
   "history": []
 }

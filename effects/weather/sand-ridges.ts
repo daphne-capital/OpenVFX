@@ -101,6 +101,15 @@ export default defineEffect({
     sunset: { about: 'Low evening light throws long shadows below steep dune faces.', hue: -28, params: { shade: 1.42, height: 1.4, curl: 0.65 } },
     snowdrift: { about: 'Cold wind blows powdery snow and white spindrift plumes off frosty ridges.', colors: ['#eef6ff', '#8ea8c7', '#ffffff'], params: { height: 0.85, shade: 0.9, drift: 1.24, grains: 66, grainSize: 0.08, length: 1.5, curl: 0.85 } },
     snowShadow: { about: 'Deep blue shadows carve steep wind-sculpted snow drifts under light spindrift.', colors: ['#f2f7ff', '#4b6f9e', '#ffffff'], parts: { shadows: { colors: '#395a88' } }, params: { height: 1.38, shade: 1.42, drift: 0.68, grains: 24, grainSize: 0.055, length: 0.78, curl: 0.58 } },
+    ironSift: {
+      about: 'Fine sand sifts over the silver edges of dark iron ridges.',
+      colors: ['#64717c', '#202833', '#ecf5ff'], speed: 0.72, density: 2, scale: 1.2,
+      parts: {
+        streamers: { off: true }, sand: { colors: ['#f2b555', '#b06a2f', '#ffda91'] },
+        crests: { size: 0.58 }, slopes: { size: 1.8 }, shadows: { size: 1.32 },
+      },
+      params: { height: 0.5, shade: 1.22, drift: 1, grains: 72, grainSize: 0.055, curl: 0.45 },
+    },
     wetSand: {
       about: 'Low ridges of wet sand shift slowly as a silvery sheen ripples along their crests.',
       colors: ['#987453', '#443d38', '#cbdcde'], speed: 0.72,

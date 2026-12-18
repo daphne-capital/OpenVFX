@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/wind/plains.ts": "7e169c1548ca901f3c4bd2653ad34636beac3a8baff35015389b419904212822",
+    "effects/wind/plains.ts": "bb0d8ba1b37fed30089f177f635fe8a00079378924e435e80bf4bea339a69b8b",
     "shapes/wind-plains.ts": "4fc1a2495fa5c8ea15db4db85be899d282a807fe26082ede498225ae62b92075"
   },
-  "core": "6c72e12c",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 6,
@@ -38,6 +38,7 @@
       "autumn",
       "meadow",
       "lavender",
+      "seagrass",
       "pollen"
     ],
     "variantReach": {
@@ -47,6 +48,7 @@
       "autumn": 5,
       "meadow": 5,
       "lavender": 5,
+      "seagrass": 5,
       "pollen": 5.513
     },
     "closest": {

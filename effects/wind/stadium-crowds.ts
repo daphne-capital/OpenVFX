@@ -249,6 +249,8 @@ export default defineEffect({
   id: 'wind.stadium-crowds',
   title: 'Stadium crowd wave',
   category: 'wind',
+  kind: 'wave',
+  objects: ['stands'],
   use: 'A stadium crowd does the wave: one section stands and throws its arms up, then the motion runs round the bowl section by section. Place it on the middle of the arena.',
   find: {
     en: ['stadium wave', 'crowd wave', 'mexican wave', 'stadium crowd', 'fans cheering', 'arena crowd', 'stands', 'audience', 'ripple'],
@@ -290,6 +292,16 @@ export default defineEffect({
     smallClub: {
       about: 'A small ground: a handful of sections and rows, with a quick wave and little confetti.',
       params: { radius: 2.8, sections: 8, tiers: 2, speed: 1.2, cheer: 2, flashes: 3 },
+    },
+    shakerDrop: {
+      about: 'Stadium fans shake bright yellow and pink shakers overhead, then lower them section by section.',
+      colors: ['#fbff38', '#ff82bc', '#17254a', '#6385ac'],
+      params: { sections: 8, tiers: 2, squash: 0.76, armHeight: 0.58, hold: 0.28, sway: 1.15, waves: 2, speed: 2.4 },
+      parts: {
+        stands: { colors: ['#345891', '#17315c', '#263f70', '#7b9ad1'] },
+        fans: { colors: ['#4a91ce', '#7764c7', '#233456', '#c1d8ff'], size: 1.25 },
+        arms: { size: 1.65 }, flashes: { off: true }, cheer: { off: true },
+      },
     },
     bare: {
       about: 'Only the crowd and the wave: no camera flashes and no confetti.',

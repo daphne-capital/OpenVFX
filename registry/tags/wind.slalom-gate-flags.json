@@ -2,7 +2,7 @@
   "v": 1,
   "id": "wind.slalom-gate-flags",
   "src": {
-    "effects/wind/slalom-gate-flags.ts": "228365c80e4fd8b7142cb2e8e949cbc7ef3c2dd25b0266a485684a635d89d965"
+    "effects/wind/slalom-gate-flags.ts": "2725ae7edf03f52f4883f18e99e33fc49b6831d2549fac0d2ad2d2495e3b5d40"
   },
   "kind": "strips",
   "kind2": null,
@@ -133,6 +133,17 @@
           "gentle sagging banner",
           "compact ski pole",
           "quiet clear air"
+        ]
+      },
+      "snappingRibbons": {
+        "e": [
+          "bright ribbons snapping in wind",
+          "colorful streamers whipping in gusts",
+          "fluttering pink ribbon"
+        ],
+        "c": [
+          "windswept streamers",
+          "rippling fabric strips"
         ]
       }
     },

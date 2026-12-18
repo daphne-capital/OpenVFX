@@ -225,6 +225,8 @@ export default defineEffect({
   id: 'wind.slalom-gate-flags',
   title: 'Slalom Gate Flags',
   category: 'wind',
+  kind: 'strips',
+  objects: ['pole', 'flag'],
   source: 'slalom-gate-flags/slalom-red-gate-flag-flutter',
   use: 'An alpine slalom gate flag snaps and ripples in a cold crosswind while shedding snow flecks, then sags calmly toward its snow-anchored pole between gusts; place at the foot of a course gate.',
   find: {
@@ -274,6 +276,13 @@ export default defineEffect({
       colors: ['#f97316', '#334155', '#facc15', '#fffbeb'],
       speed: 1.35,
       params: { windGust: 1.9, flagRipple: 1.85, snapCycles: 6, gustRibbons: 1.8, snow: 44 },
+    },
+    snappingRibbons: {
+      about: 'A bright pink streamer snaps in a gust between two sweeping ribbons of turquoise and gold.',
+      colors: ['#ff246e', '#00e7de', '#ffaf16', '#fff779'],
+      speed: 1.55,
+      params: { flagWidth: 1.5, flagRipple: 1.9, windGust: 1.8, flagStiffness: 0.65, snapCycles: 5, gustRibbons: 2, snow: 0 },
+      parts: { pole: { off: true }, flag: { stretch: [1.18, 0.36], offset: [-0.08, 1.16] }, gusts: { size: 2.6 } },
     },
     calmLull: {
       about: 'A quiet, low-wind practice gate hanging softly on a compact pole with gentle draft lines and no blowing snow.',
