@@ -35,6 +35,7 @@ uniform mat4 boxToWorld, worldToBox;
 uniform vec4 paint[3], lights[8], clockSeed, recipe;
 uniform highp sampler3D grain, baked;
 uniform vec4 sampleFrames;
+uniform int marchSteps;
 float voxel(vec3 p, float i) {
   vec3 tile = vec3(mod(i,4.),mod(floor(i/4.),4.),floor(i/16.));
   vec3 uv = clamp(p*.5+.5, .5/vec3(32,32,24), 1.-.5/vec3(32,32,24));
@@ -65,9 +66,9 @@ void main() {
   vec2 span = interval(p,d);
   result = vec4(0.);
   if(span.y <= span.x) return;
-  float ds = (span.y-span.x)/28.;
+  float ds = (span.y-span.x)/float(marchSteps);
   p += (span.x + .5*ds)*d;
-  for(int i=0;i<28;i++,p+=ds*d){
+  for(int i=0;i<marchSteps;i++,p+=ds*d){
     float den = densityAt(p);
     if(den<.003) continue;
     float sky = transmittance(p,vec3(-.08,.16,.04));

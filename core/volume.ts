@@ -50,7 +50,7 @@ export function matterVolume(spec: ShapeSpec, fallback: ShapeDef, reduced: boole
   const material = spec.material ?? (sheet === 'plume' || sheet === 'rolling-smoke' || sheet === 'puff' ? 'smoke'
     : sheet === 'fireball' || sheet === 'flame' ? 'fire' : sheet === 'steam' || sheet === 'wisp' ? 'steam' : undefined);
   if (material !== 'fire' && material !== 'smoke' && material !== 'steam') return;
-  const base = { name: spec.name ?? fallback.name, fallback, material, size: spec.size };
+  const base: VolumeSpec = { name: spec.name ?? fallback.name, fallback, material, size: spec.size };
   const flow = spec.p?.speed ?? .7 * (reduced ? .48 : 1);
   if (material === 'fire') return { ...base, thickness: .85, density: 1.4, turbulence: spec.p?.turbulence ?? .92, flow: .8 };
   if (material === 'steam') return { ...base, thickness: .3, density: .7, turbulence: spec.p?.curl ?? .32, flow };

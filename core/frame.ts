@@ -139,6 +139,8 @@ export class Frame {
   declare flatParticles?: boolean;
   declare skipPaths?: boolean;
   declare lazyPaths?: boolean;
+  declare deferSpatial?: boolean;
+  declare needsSpatial?: boolean;
   marks = new Float32Array(MARK_FLOATS * 1024);
   markCount = 0;
   /** Final ceiling even if a callback replaces an emitter after the frame was budgeted. */
@@ -168,6 +170,8 @@ export class Frame {
   begin(): void {
     if (this.volumeSlots !== undefined) delete this.volumeSlots;
     if (this.volumeQuality) delete this.volumeQuality;
+    if (this.deferSpatial) delete this.deferSpatial;
+    if (this.needsSpatial) delete this.needsSpatial;
     if (this.lazyPaths) delete this.lazyPaths;
     if (this.skipPaths) delete this.skipPaths;
     if (this.flatParticles) delete this.flatParticles;

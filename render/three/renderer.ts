@@ -38,6 +38,8 @@ export type ThreeLib = Pick<typeof T,
 export interface ThreeRendererOptions {
   /** Automatic ray marching unless disabled. Direct players also request frame(..., false, { volumes: true }). */
   volumes?: boolean | 'auto' | import('./volume-cache.ts').VolumeOptions;
+  /** Host scheduler for progressive volume warm-up; direct renderers may supply their own. */
+  progressive?: { webgl?: T.WebGLRenderer; admit(): boolean };
   /** renderOrder of the first draw item; item i of a frame gets base + i, which keeps the painter's order. Default 0. */
   renderOrder?: number;
   /** Test effects against the scene's depth, so scene objects in front hide them. Default true. Screen overlays never test. */
@@ -911,7 +913,7 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
       const obj = item.kind === 'marks' || item.kind === 'field' ? drawMarks(frame, item, camera)
         : item.kind === 'ribbon' ? drawRibbon(frame, item, camera)
         : item.kind === 'mesh' ? drawSolid(frame, item, camera)
-        : item.kind === 'volume' ? (options.volumes !== false ? (volumes ??= volumePass(THREE, group, options, gain))?.draw(frame, item) : null)
+        : item.kind === 'volume' ? (options.volumes !== false ? (volumes ??= volumePass(THREE, group, options, gain))?.draw(frame, item, camera) : null)
           ?? (item.sheet ? drawMarks(frame, item.sheet, camera) : drawShape(frame, item.fallback, camera))
         : item.kind === 'shape' ? drawShape(frame, item, camera)
         : drawText(frame, item, camera);

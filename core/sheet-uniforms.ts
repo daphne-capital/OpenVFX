@@ -30,7 +30,7 @@ export function sheetUniforms(out: Float32Array, pic: Picture, lights: readonly 
   out.set(accent, 12);
   out.set(core, 16);
   const panel = frame?.sheetLightLimit === 0 ? null : sheet.sixWay;
-  const cap = Math.min(MAX_SHEET_LIGHTS, frame?.sheetLightLimit || 4);
+  const cap = Math.max(1, Math.min(MAX_SHEET_LIGHTS, Math.floor(frame?.sheetLightLimit || 4)));
   const end = 20 + cap * 8;
   const scene = panel && frame?.sheetLights;
   let i = 20;
@@ -38,9 +38,8 @@ export function sheetUniforms(out: Float32Array, pic: Picture, lights: readonly 
     const l = j < lights.length ? lights[j]! : scene![j - lights.length]!;
     if (reducedLights.has(l) || !(l.radius > 0 && l.intensity > 0)) continue;
     // No sorting or allocation on the common path. Replace the last weakest point on overflow.
-    let slot = i;
     if (i === end) {
-      slot = 20;
+      let slot = 20;
       for (let k = 28; k < end; k += 8) if (out[k + 7]! <= out[slot + 7]!) slot = k;
       if (Math.fround(l.intensity) <= out[slot + 7]!) continue;
       out.copyWithin(slot, slot + 8, end);

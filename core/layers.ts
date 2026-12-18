@@ -2,7 +2,7 @@
 // run's age and seed, which is what makes effects seekable, testable and bakeable.
 import { sheetOf, sheetTime } from './flipbook.ts';
 import { ParticleSlots, spriteSchedule } from './budget.ts';
-import { at, clamp01, fall, lerp, pick, TAU } from './curve.ts';
+import { at, clamp01, fall, lerp, maxOf, pick, TAU } from './curve.ts';
 import type { Place, ShapeItem, TextItem } from './frame.ts';
 import { Frame, reducedLights } from './frame.ts';
 import { addOf, bounced, dressed, FLAT, flatFade, flatLevel, flatShape, FLIGHT, markShape, modsOf, NO_MODS, pictureMark, pictureOf, placed, SPRITE_SHAPES, uprightRot } from './part.ts';
@@ -304,13 +304,16 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
       const endO = END.o;
       // A floor-based 3D view keeps the cloud fixed as the camera orbits. In a screen
       // view the normal is the depth axis, as for ordinary sprites.
-      const world = spatial && !run.frame.flatParticles && !clock.ground && (run.view.groundN[0] !== run.view.normal[0]
+      const pending = run.frame.deferSpatial && spatial && (field || track) && particles.limit > 0
+        && lt < Math.min(stopLt, period === Infinity ? emit : Infinity) + maxOf(spec.life);
+      if (pending) run.frame.needsSpatial = true;
+      const world = spatial && !pending && !run.frame.flatParticles && !clock.ground && (run.view.groundN[0] !== run.view.normal[0]
         || run.view.groundN[1] !== run.view.normal[1] || run.view.groundN[2] !== run.view.normal[2]
         || run.view.groundY[2] === -1);
       const pl = placed(run, world || clock.ground, spec.flat === true, m);
       const frame = run.frame;
       const upright = pic?.upright === true ? uprightRot(pl, run.view) : null;
-      if (packet && (!track || ((world || run.frame.lazyPaths) && !run.frame.skipPaths) || (!run.frame.skipPaths && track.path && run.fieldPaths?.[track.path]))) {
+      if (packet && (!track || (!pending && !run.frame.skipPaths && (world || run.frame.lazyPaths || (track.path && run.fieldPaths?.[track.path]))))) {
         packet(run, pl, particles, lt, stopLt, endA * (clock.loop ? run.rise : 1), endS, endO, upright, pic, world);
         return;
       }

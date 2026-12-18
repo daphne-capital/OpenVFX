@@ -27,6 +27,19 @@ export async function decodeVolume(json: unknown) {
   return { pixels, frames: v.frames, loop: v.loop };
 }
 
+const decoded = new Map<string, ReturnType<typeof decodeVolume>>();
+function sharedVolume(url: string) {
+  let data = decoded.get(url);
+  if (!data) {
+    data = fetch(url).then(async response => {
+      if (!response.ok) throw new Error(`Volume request failed (${response.status})`);
+      return decodeVolume(await response.json());
+    });
+    decoded.set(url, data);
+  }
+  return data;
+}
+
 type Sequence = { texture: T.Data3DTexture; frames: number; loop: boolean };
 
 export function volumeCache(three: ThreeLib & VolumeLib, options: VolumeOptions) {
@@ -34,9 +47,7 @@ export function volumeCache(three: ThreeLib & VolumeLib, options: VolumeOptions)
   const cache = new Map<string, Sequence | null>();
   async function load(name: string, url: string) {
     try {
-      const response = await fetch(url, { signal: pending.signal });
-      if (!response.ok) throw new Error(`Volume request failed (${response.status})`);
-      const { pixels, frames, loop } = await decodeVolume(await response.json());
+      const { pixels, frames, loop } = await sharedVolume(url);
       if (pending.signal.aborted) return;
       // Four x four tiles, then a second slab: even the minimum 256-voxel WebGL2 limit is sufficient.
       const atlas = new Uint8Array(128 * 128 * 24 * Math.ceil(frames / 16));

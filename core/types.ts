@@ -223,7 +223,7 @@ export type FieldOrigin3 = (
 
 /** Instanced, seekable particles. As sprites, but no per-particle callbacks or motion history.
  * Life curves and colour ramps are sampled at 17 evenly spaced ages. Use rate for a continuous stream. */
-export interface FieldSpec extends Omit<SpritesSpec, 'each' | 'world' | 'wobble' | 'color' | 'velocityStretch' | 'sheet'> {
+export interface FieldSpec extends Omit<SpritesSpec, 'each' | 'world' | 'wobble' | 'color' | 'velocityStretch' | 'sheet' | 'flight'> {
   color: Role | readonly Role[];
   /** Curl velocity in effect units/s, eddy scale in effect units, scroll in radians/s. */
   flow?: { strength: number; scale?: number; scroll?: number; z?: number };

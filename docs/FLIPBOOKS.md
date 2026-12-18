@@ -75,6 +75,8 @@ const host = mountCanvas(canvas, { theme, effects: EFFECTS, lights: true, sheetL
 host.vfx.play('fire.crust-blister-burst', { x: 120, y: 90, shapes });
 ```
 
+With [host quality](INTEGRATIONS.md#rendering-quality) set to Balanced or High and lights enabled, or Best, the host requests each installed sheet’s companion on first use. The `sixWay` switch overrides that choice. Use `loadThemeSheets` without its explicit eager `sixWay` option for lazy companions. The loader remembers the base URL by image identity. Missing panels leave radial shading in place; custom pictures never cause guessed network requests.
+
 Authors use the ordinary `fx.shape` or `fx.sprites` option `sheet: 'fireball'` and `fx.light`. The
 existing `describeEffect(def, theme).sheetSlots` lists the assets to load. Each sheet is still a budgeted
 picture mark. Both renderers use the frame's effect lights first, then any `sheetLights` supplied by the game

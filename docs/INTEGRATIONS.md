@@ -688,6 +688,25 @@ lights. An effect without lights casts none. Pass `light: 0` on a play to turn i
 Reduced motion turns off the extra lighting. With the default `flashSafe` setting, lights that cover a large
 part of the screen are dimmed together. The player's limit on full-screen flashes still applies.
 
+## Rendering quality
+
+`mountThree` and `mountCanvas` accept `quality`. Read or set `host.quality` while playing; read `host.qualityLevel` for the current numeric level. The Canvas 2D bridge accepts the same names; its CPU fallback ignores GPU features. Only three.js draws boxes. The gallery uses Auto unless the visitor picks a different setting.
+
+| Quality | Six-way panels | Spatial particles / paths | Volume ceiling | Sheet lights | Extra bytes¹ | Steady ms¹ |
+| --- | --- | --- | --- | --- | --- | --- |
+| `lite` | off | flat / off | 0 | 4 radial | 0 | 1.9 / 2.1 / 2.0 |
+| `balanced` | with lights | on / on | 0 | 4 | 0 / 0 / 589,954 | 1.7 / 2.0 / 2.0 |
+| `high` | with lights | on / on | 3, half resolution | 8 | 106,305 / 106,305 / 696,259 | 2.7 / 2.4 / 2.7 |
+| `best` | on | on / on | 16 safety limit, full resolution | 14 | as High | 3.5 / 4.5 / 5.5 |
+| `auto` (default) | adapts | adapts | 0–3 | up to 8 | 0 up to High | 2.9 / 2.9 / 3.0 |
+
+¹ Example, not a guarantee: orange backlit cloud / time bomb / crust blister burst, in that order, 1280×720 three.js on Radeon 8060S via ANGLE D3D11. Median draw with a GPU readback after ordinary shaders were primed. No base pictures installed in these runs. Initial shader work can cost much more than the median: a twelve-effect Lite → Best switch peaked at 23.4 ms. For picture sheets, add the [companion sizes](FLIPBOOKS.md); paths require the named JSON and binary pair, and volumes may request `rolling-smoke.json` (106,305 bytes) or `plume.json` (171,768). No effect media is requested at mount. Missing files keep the ordinary drawing or analytic flight. Use the existing `warm` option and `host.warmed` for ordinary programs, or explicitly load pictures or paths before play.
+
+- Individual options win: `sixWay`, `particles3d` and `paths` are booleans; a string for `paths` replaces the default `./vfx/paths` directory. `volumes` accepts `'auto'`, a boolean or [sequence options](VOLUMES.md). `budget.sheetLights` (0–14) and `budget.volumes` limit the work. The separate `sheetLights` array supplies scene lights. No preset automatically loads base pictures.
+- `governor: false` uses the selected profile without sampling; a number 0–10 pins a level. Explicit presets do not adapt unless given `governor: true`. Direct players, gate captures and bakes do not depend on wall time. The default shared meter samples once per page paint; the first participating host supplies `budget.frameMs` (default 20). Use `sharedGovernor: false` for an independent loop. Set `host.paused = true` to suspend drawing. Supply the game's `webgl` renderer to three.js for canvas visibility, size and asynchronous compilation.
+- Auto starts flat. A connected canvas under 200 CSS pixels on its shorter side stays flat. A low profile tops out at level 4, mid at 8 (two boxes), high at 9. Without a profile, memory, hardware threads and touch support lower the ceiling on smaller devices. Level 10 is never selected automatically. An exponential mean (weight 1/8) above 105% of target for six frames lowers one level; below 90% for 45 frames raises one. Failed raises back off. Changes to admission keep running plays' boxes until the play ends, subject to hard limits. Hidden canvases skip drawing; a shared page spends its box and sheet-light allowance across visible Auto players.
+- Levels 0/1/2/3 allow 25/50/75/100% of field particles with flat shading. Levels 4/5/6 enable 2/4/8 directional lights. Levels 7/8/9 add 1/3/3 boxes with 14/20/28 ray steps at quarter/third/half resolution. Level 10 allows 16 boxes at 28 steps, full resolution, and 14 lights. Particle counts still respect the game's budget.
+
 ## three.js
 
 `hosts/three.ts`. `mountThree(THREE, { scene, camera, theme, effects, events })` adds the effects to the game's own

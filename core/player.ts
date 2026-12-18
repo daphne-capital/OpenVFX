@@ -98,7 +98,7 @@ class Inst implements Run, Handle {
   /** Distance toward the viewer, set each frame; farther effects are drawn first. */
   depth = 0;
   reduced = false;
-  lights: boolean;
+  get lights(): boolean { return this.sys.options.lights === true; }
   sceneImage: boolean;
   frame: Frame;
   view: View;
@@ -148,7 +148,6 @@ class Inst implements Run, Handle {
     const attack = def.attack ?? 0.2;
     this.attack = Number.isFinite(attack) ? Math.min(attack, MAX_FADE) : 0.2;
     this.onSignal = o.onSignal ?? null;
-    this.lights = sys.options.lights === true;
     this.sceneImage = sys.options.sceneImage === true;
     this.frame = sys.frameData;
     this.view = sys.view;
@@ -886,14 +885,17 @@ class System {
     if (view) this.view = view;
     const f = this.frameData;
     f.begin();
+    if (this.options.lights && this.options.sheetLights) f.sheetLights = this.options.sheetLights;
+    else if (f.sheetLights) delete f.sheetLights;
     const lamps = Math.min(this.budget?.sheetLights ?? 14, options?.sheetLightLimit ?? (this.options.budget?.sheetLights === undefined ? 4 : 14));
     if (lamps !== 4) f.sheetLightLimit = lamps;
     else if (f.sheetLightLimit !== undefined) delete f.sheetLightLimit;
     if (options?.volumes) {
       const cap = volumeLimit(this.options.profile, this.budget?.volumes);
-      f.volumeSlots = Math.floor(cap * (this.budget?.level ?? 1));
+      f.volumeSlots = Math.min(options.volumeCeiling ?? Infinity, Math.floor(cap * (this.budget?.level ?? 1)));
       if (options.volumeQuality) f.volumeQuality = options.volumeQuality;
     }
+    if (options?.deferSpatial) f.deferSpatial = true;
     if (options?.lazyPaths) f.lazyPaths = true;
     if (options?.skipPaths) f.skipPaths = true;
     if (options?.flatParticles) f.flatParticles = true;
@@ -936,7 +938,7 @@ class System {
       const lastCount = last && (last.kind === 'marks' || last.kind === 'ribbon') ? last.count : 0;
       try {
         if (volumeSlots !== undefined && options?.volumeCap !== undefined) {
-          const cap = inst.volumeCap ??= options.volumeCap;
+          const cap = inst.volumeCap = Math.max(inst.volumeCap ?? 0, options.volumeCap);
           f.volumeSlots = Math.max(0, Math.min(maxVolumes, cap) - (maxVolumes - volumeSlots));
         }
         const offered = f.volumeSlots ?? 0;
@@ -996,7 +998,9 @@ export interface FrameOptions {
   flatParticles?: boolean;
   skipPaths?: boolean;
   lazyPaths?: boolean;
+  deferSpatial?: boolean;
   volumeCap?: number;
+  volumeCeiling?: number;
   volumeQuality?: readonly [number, number];
   sheetLightLimit?: number;
   /** Brightness of the scene behind an automatic play, in host coordinates. */

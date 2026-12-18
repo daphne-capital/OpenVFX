@@ -137,6 +137,7 @@ function openCombo(job: BakeJob & { combo: { name: string; combo: SheetCombo } }
   const units = job.gameUnit ? { game: job.gameUnit, host: job.unit } : null;
   const combo: Combo = stageCombo(job.combo.combo, image, units, !job.stepped);
   const host = mountCanvas(canvas, {
+    governor: 10,
     budget: { sheetLights: MAX_SHEET_LIGHTS }, fieldPaths, theme: look, element, effects: wrapped, combos: { [job.combo.name]: combo }, seed: 7, unit: job.unit, density: 1,
     reducedMotion: false, pixelRatio: 1, flashSafe: false, backdrop: job.backdrop, lights: job.lights,
   });
@@ -182,6 +183,7 @@ export function open(job: BakeJob): number {
   const parts = partClocks(st);
   if (parts) clock.parts = parts;
   const host = mountCanvas(canvas, {
+    governor: 10,
     budget: { sheetLights: MAX_SHEET_LIGHTS }, fieldPaths, theme: look, element, effects: [wrapped], seed: 7, unit: job.unit, density: 1, reducedMotion: false, pixelRatio: 1,
     flashSafe: false, backdrop: job.backdrop, lights: job.lights,
   });
