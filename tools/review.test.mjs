@@ -35,6 +35,8 @@ async function scratch() {
   rmSync(root, { recursive: true, force: true });
   cpSync(join(ROOT, 'tools', 'review.mjs'), join(root, 'tools', 'review.mjs'));
   cpSync(join(ROOT, 'tools', 'lib'), join(root, 'tools', 'lib'), { recursive: true, filter: (src) => !/\.test\.mjs$/.test(src) });
+  // tools/lib reads the list of part roles from the core.
+  cpSync(join(ROOT, 'core', 'context.ts'), join(root, 'core', 'context.ts'));
   writeFileSync(join(root, 'tools', 'render.mjs'), [
     '// Stand-in for tools/render.mjs in tools/review.test.mjs: the real parseArgs, and a small file instead of a sheet.',
     "import { mkdirSync, writeFileSync } from 'node:fs';",

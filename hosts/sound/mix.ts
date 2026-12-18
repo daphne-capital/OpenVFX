@@ -1,4 +1,4 @@
-import { Rng, hash, hash01 } from '../../core/rng.ts';
+import { hash, hash01 } from '../../core/rng.ts';
 import type { SoundName } from '../../core/types.ts';
 
 /** Additional information available to a host at play time, before sound events are sent. */
@@ -33,32 +33,43 @@ export function isHeavy(name: SoundName): boolean {
   return name === 'heavy' || name === 'explosion' || name === 'thunder';
 }
 
-/** Short mono room. The impulse is a tapped delay line followed by progressively darker scattered returns.
- * One convolver per synth, not per voice. Explicit energy scaling avoids browser-dependent IR normalisation. */
-export function roomReturn(ctx: BaseAudioContext, bus: AudioNode): ConvolverNode {
-  const sr = ctx.sampleRate;
-  const impulse = ctx.createBuffer(1, Math.ceil(sr * 0.18), sr);
-  const d = impulse.getChannelData(0);
-  const random = new Rng(0xca7e);
-  let low = 0;
-  let bass = 0;
+/** Short mono room: four early reflections, then three damped echoes that scatter and darken as they decay.
+ * Built from delay lines, not a ConvolverNode: a convolver's output differed between two offline renders of one
+ * clip, and the same clip must sound the same twice. One room per synth, not per voice. */
+export function roomReturn(ctx: BaseAudioContext, bus: AudioNode): { input: AudioNode; dispose(): void } {
+  const nodes: AudioNode[] = [];
+  const make = <T extends AudioNode>(node: T): T => { nodes.push(node); return node; };
+  const input = make(ctx.createGain());
+  for (const [time, gain] of [[0.009, 0.57], [0.0163, -0.41], [0.0271, 0.32], [0.038, 0.23]] as const) {
+    const tap = make(ctx.createDelay(0.05));
+    tap.delayTime.value = time;
+    const level = make(ctx.createGain());
+    level.gain.value = gain;
+    input.connect(tap).connect(level).connect(bus);
+  }
+  // The tail falls as exp(-40 t) and loses its top with each pass. Its total energy is fixed here, so the level
+  // does not depend on how a browser would normalise an impulse.
+  const tail = make(ctx.createBiquadFilter());
+  tail.type = 'highpass';
+  tail.frequency.value = 230;
+  tail.connect(bus);
+  const echoes = [[0.0297, 1], [0.0371, -1], [0.0437, 1]] as const;
   let energy = 0;
-  for (let i = Math.round(sr * 0.021); i < d.length; i++) {
-    const t = i / sr - 0.021;
-    low += (1 - Math.exp(-2 * Math.PI * 4500 * Math.exp(-12 * t) / sr)) * (random.next() * 2 - 1 - low);
-    bass += (1 - Math.exp(-2 * Math.PI * 230 / sr)) * (low - bass);
-    const v = (low - bass) * Math.min(1, t * 150) * Math.exp(-40 * t);
-    d[i] = v;
-    energy += v * v;
+  for (const [time] of echoes) energy += 1 / (1 - Math.exp(-80 * time));
+  const level = 0.36 / Math.sqrt(energy);
+  for (const [time, sign] of echoes) {
+    const delay = make(ctx.createDelay(0.1));
+    delay.delayTime.value = time;
+    const damp = make(ctx.createBiquadFilter());
+    damp.type = 'lowpass';
+    damp.frequency.value = 3600;
+    const back = make(ctx.createGain());
+    back.gain.value = Math.exp(-40 * time);
+    const send = make(ctx.createGain());
+    send.gain.value = sign * level;
+    input.connect(delay);
+    delay.connect(damp).connect(back).connect(delay);
+    delay.connect(send).connect(tail);
   }
-  const trim = 0.36 / Math.sqrt(energy);
-  for (let i = 0; i < d.length; i++) d[i] = (d[i] ?? 0) * trim;
-  for (const [delay, gain] of [[0.009, 0.57], [0.0163, -0.41], [0.0271, 0.32], [0.038, 0.23]] as const) {
-    d[Math.round(sr * delay)] = gain;
-  }
-  const room = ctx.createConvolver();
-  room.normalize = false;
-  room.buffer = impulse;
-  room.connect(bus);
-  return room;
+  return { input, dispose() { for (const node of nodes) node.disconnect(); } };
 }
