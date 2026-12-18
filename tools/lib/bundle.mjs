@@ -4,13 +4,15 @@ import { build } from 'esbuild';
 import { join } from 'node:path';
 import { ROOT, selectedEffectFiles, effectIndexSource, writeEffectIndex } from './effects.mjs';
 
-export async function bundle(entry, { minify = false, format = 'iife', globalName, only } = {}) {
-  if (!only) writeEffectIndex();
-  const plugins = only
+export async function bundle(entry, { minify = false, format = 'iife', globalName, only, blockSamples = false } = {}) {
+  if (!only && !blockSamples) writeEffectIndex();
+  const plugins = only || blockSamples
     ? [{
         name: 'effect-subset',
         setup(b) {
-          b.onResolve({ filter: /effects[\\/]index\.ts$/ }, () => ({ path: join(ROOT, 'effects', 'index.ts'), namespace: 'subset' }));
+          b.onResolve({ filter: /effects[\\/]index\.ts$/ }, () => blockSamples
+            ? { path: join(ROOT, 'tools', 'stage', 'blocks.ts') }
+            : { path: join(ROOT, 'effects', 'index.ts'), namespace: 'subset' });
           b.onLoad({ filter: /.*/, namespace: 'subset' }, () => ({
             contents: effectIndexSource(selectedEffectFiles(only), { root: ROOT }),
             resolveDir: join(ROOT, 'effects'),
