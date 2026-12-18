@@ -1,4 +1,4 @@
-import { randomInt, randomUUID } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 import { copyFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { accepted, folder, hash, manifest, sheet, tournaments } from '../hero-state.mjs';
@@ -9,13 +9,18 @@ export function makeBatch(ctx, pairs) {
   const id = randomUUID();
   const dir = join(folder(ctx), 'blind', id);
   mkdirSync(dir, { recursive: true });
-  const key = pairs.map(pair => randomInt(2) ? [...pair].reverse() : [...pair]);
+  const seed = randomUUID();
+  const key = pairs.map((pair, i) => {
+    // Canonical order makes the draw replayable from the batch alone.
+    const sorted = [...pair].sort();
+    return parseInt(hash(`${seed}:${i}`)[0], 16) & 1 ? sorted.reverse() : sorted;
+  });
   const views = key.map((pair, i) => pair.map((candidate, j) => {
     const path = join(dir, `${i + 1}-${j ? 'right' : 'left'}.look.jpg`);
     copyFileSync(sheet(ctx, candidate), path);
     return path;
   }));
-  return { id, key, views };
+  return { id, seed, key, views };
 }
 
 function authors(ctx, batch) {

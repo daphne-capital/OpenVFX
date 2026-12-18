@@ -6,7 +6,7 @@ import { base, change, effect, file, fixture } from './fixtures/hero.mjs';
 import { run } from './hero.mjs';
 import { choosePairs, forecast, rate } from './lib/hero-rating.mjs';
 import { fail, next } from './work/commands.mjs';
-import { picture, stage } from './work/hero-state.mjs';
+import { hash, picture, stage } from './work/hero-state.mjs';
 import { readJson, writeJsonAtomic } from './work/state.mjs';
 
 test('hero sheets keep the original center even when a draft moves it', async t => {
@@ -70,6 +70,18 @@ test('ratings tolerate cycles, reduce uncertainty and forecast under stated assu
   assert.equal(rate(two, wins).settled, true);
   assert.equal(forecast(two, wins), 0);
   assert.deepEqual(choosePairs(two, wins), []);
+});
+
+test('the private batch seed replays every duel side without reaching the judge', async t => {
+  const { ctx, batch, ids } = await fixture(t, 3);
+  const { id, seed, key } = await batch();
+  assert.ok(seed);
+  assert.ok(!JSON.stringify(readJson(ctx.paths.job('duel', id))).includes(seed));
+  const replay = choosePairs(ids, []).map((pair, i) => {
+    pair.sort();
+    return '13579bdf'.includes(hash(`${seed}:${i}`)[0]) ? pair.reverse() : pair;
+  });
+  assert.deepEqual(key, replay);
 });
 
 test('coordinator validates requests and ranks accepted answers according to the blind key', async t => {
