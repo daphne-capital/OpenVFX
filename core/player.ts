@@ -253,6 +253,7 @@ class Inst implements Run, Handle {
         if (from && to) Object.assign(to, from);
       }
     }
+    this.sys.budget?.replace(this.layers, built.layers);
     this.adopt(built);
     if (this.flashClocks.length > 0) this.sys.limiter.catchUp(this);
   }

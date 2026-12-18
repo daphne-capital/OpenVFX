@@ -83,6 +83,18 @@ test('one-shots keep priority over loops and ambient plays regardless of draw or
   assert.deepEqual(counts(tiny.frame()), [0, 0, 1]);
 });
 
+test('a mid-frame restyle keeps the prepared field allocation', () => {
+  const v = player({ particles: 3 });
+  let target: Handle;
+  v.play(probe((fx) => fx.sprites({ ...grains, count: 1, each() { target.style({ density: 2 }); } })));
+  target = v.play(probe((fx) => fx.field(grains)));
+  for (let i = 0; i < 2; i++) {
+    const f = v.frame();
+    assert.equal(f.markCount, 1);
+    assert.equal(f.items.find((item) => item.kind === 'field')?.count, 2);
+  }
+});
+
 test('short hits displace the oldest fires at capacity, never another hit', (t) => {
   for (const fire of [pillar, flame]) {
     const v = createVfx({ theme: neon, effects: [fire, spark], budget: { effects: 3 } });

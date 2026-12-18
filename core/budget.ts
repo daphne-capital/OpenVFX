@@ -26,6 +26,11 @@ export class ParticleSlots {
     this.count = this.candidates = this.limit = count;
   }
 
+  reset(level: number): void {
+    this.level = level;
+    this.candidates = this.limit = this.count ? Math.max(1, Math.round(this.count * level)) : 0;
+  }
+
   /** Estimate active birth cells, not the whole burst. Life is bounded by one period, so at most two
    * emission windows overlap. Do not evaluate user curves or callbacks a second time to predict clipping. */
   demand(play: Play): number {
@@ -177,6 +182,17 @@ export class Budget {
     }
   }
 
+  /** A draw callback may restyle a later play after prepare. Keep its reservations until the next split. */
+  replace(previous: Play['layers'], layers: Play['layers']): void {
+    if (this.particles === Infinity && this.target === Infinity) return;
+    for (let i = 0; i < layers.length; i++) {
+      const p = layers[i]?.particles;
+      if (!p) continue;
+      p.reset(this.level);
+      if (this.particles !== Infinity) p.limit = Math.min(p.limit, previous[i]?.particles?.limit ?? 0);
+    }
+  }
+
   /** Split the available slots before drawing, independently of camera depth, art style and layer batching. */
   prepare(plays: readonly Play[]): void {
     if (this.particles === Infinity && this.target === Infinity) return;
@@ -188,8 +204,7 @@ export class Budget {
       for (const layer of play.layers) {
         const p = layer.particles;
         if (!p || !p.count) continue;
-        p.level = level;
-        p.candidates = p.limit = Math.max(1, Math.round(p.count * level));
+        p.reset(level);
         if (play.age + 1e-9 < p.at + (p.onStop ? play.stopAge : 0)) { p.limit = 0; continue; }
         if (p.count === Infinity) sims++;
         else known += p.limit;
