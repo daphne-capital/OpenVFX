@@ -24,8 +24,8 @@ export const orbCrown = defineShape({
     d = min(d, tongue(q, 0.49, 0.42, p_height*(1.36+beat*cos(2.0*a)), 0.28, a+1.0));
     d = min(d, tongue(q, 0.78, 0.31, p_height*(0.87+beat*cos(a)), 0.19, a+3.0));
     float heat = -d + 0.08*sin(7.0*q.y-a+4.0*q.x);
-    vec3 col = mix(c0,c1,smoothstep(0.045,0.16,heat));
-    col = mix(col,c2,smoothstep(0.17,0.29,heat));
+    vec3 col = mix(c2,c1,smoothstep(0.045,0.16,heat));
+    col = mix(col,c0,smoothstep(0.17,0.29,heat));
     return vec4(inked(col,d/2.85),fillw(d/2.85,0.32));
   }`,
 });
@@ -42,8 +42,8 @@ export const orbMantle = defineShape({
     vec2 v = vec2(q.x*cos(a)-q.y*sin(a),q.y*cos(a)+q.x*sin(a));
     float curl = (2.0*v.x*v.y + 0.24*v.x)*0.24;
     float heat = 1.0-r + curl + 0.05*sin(7.0*v.x-3.0*v.y);
-    vec3 col = mix(c0,c1,smoothstep(0.06,0.16,heat));
-    col = mix(col,c2,smoothstep(0.33,0.43,heat));
+    vec3 col = mix(c2,c1,smoothstep(0.06,0.16,heat));
+    col = mix(col,c0,smoothstep(0.33,0.43,heat));
     return vec4(inked(col,d/1.12),fill(d/1.12));
   }`,
 });

@@ -1,4 +1,4 @@
-import { defineEffect, keys } from '../../core/index.ts';
+import { defineEffect, keys, materialPaint } from '../../core/index.ts';
 import { orbCrown, orbKernel, orbMantle } from '../../shapes/flame-orb.ts';
 
 export default defineEffect({
@@ -35,24 +35,24 @@ export default defineEffect({
     const breath = (u: number) => r * (1 + 0.032 * Math.sin(phase(u)));
     const close = { size: keys([0, 1], [0.13, 1.05], [0.61, 0.18], [0.76, 0]) };
     fx.sprites({
-      name: 'embers', sprite: 'spark', rate: embers * fx.intensity, life: [0.38, 0.5],
+      name: 'embers', sprite: 'spark', sheet: 'ember', rate: embers * fx.intensity, life: [0.38, 0.5],
       dir: Math.PI / 2, spread: 3.1, speed: [2.9 * r, 4.1 * r], gravity: -buoyancy,
-      size: [0.067, 0.105], aspect: [1.25, 1.85], sizeOver: keys([0, 0.36], [0.68, 1], [1, 0]),
-      color: ['accent', 'primary', 'secondary'], glow: 0.8, close: { size: keys([0, 1], [0.32, 0]) },
+      size: [0.078, 0.125], aspect: [1.25, 1.85], sizeOver: keys([0, 0.36], [0.42, 1], [0.78, 0.92], [1, 0]),
+      color: materialPaint('embers'), glow: 0.8, close: { size: keys([0, 1], [0.32, 0]) },
     });
     fx.shape(orbCrown, {
       name: 'flames', size: u => 2.85 * breath(u), close,
-      color: 'secondary', color2: 'primary', color3: 'accent', glow: 0.34,
+      material: 'fire', color: 'accent', color2: 'primary', color3: 'secondary', glow: 0.34,
       p: { height, curl, phase, motion: 1 },
     });
     fx.shape(orbMantle, {
       name: 'sphere', size: u => 1.12 * breath(u), close,
-      color: 'secondary', color2: 'primary', color3: 'accent', glow: 0.22,
+      material: 'fire', color: 'accent', color2: 'primary', color3: 'secondary', glow: 0.09,
       p: { twist, phase: u => phase(u) * 0.5 },
     });
     fx.shape(orbKernel, {
       name: 'heart', size: u => heart * 1.6 * r * (1 - 0.08 * Math.sin(phase(u))), close,
-      color: fx.recoloured('heart', true) ? 'primary' : 'core', color2: 'accent', glow: 0.26,
+      material: 'fire', color: fx.recoloured('heart', true) ? 'primary' : 'core', color2: 'accent', glow: 0.16,
       p: { phase },
     });
     fx.sound('fire' as Parameters<typeof fx.sound>[0], { loop: true });
