@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/level-streaming-rings.ts": "e200ec6ec95f74038f525c8ffc078666b6cdbed509176c618bf005cc762dd136",
+    "effects/light/level-streaming-rings.ts": "c805fe40884f8855b514a591ad2c62c7632d98f3ef50c3980b95be64e8bddaa2",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/light-level-streaming-rings.ts": "d36544c27719992176c68279e2d342fc95a941a8b3ed7bfcac7f564e57d85c82",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
@@ -43,6 +43,7 @@
       "quietHearth",
       "shadowReveal",
       "warmRipples",
+      "warmRoofLights",
       "wideHorizon"
     ],
     "variantReach": {
@@ -52,6 +53,7 @@
       "quietHearth": 2.344,
       "shadowReveal": 3.516,
       "warmRipples": 3.594,
+      "warmRoofLights": 2.643,
       "wideHorizon": 4.453
     },
     "closest": {

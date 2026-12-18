@@ -160,6 +160,16 @@ export default defineEffect({
       about: 'A wide, thick-rimmed holder with a big steady flame and a broad warm halo, for a lamp that lights a room.',
       params: { radius: 1.4, wallThickness: 1.6, flameSize: 1.15, wickDepth: 0.5, flicker: 0.4, pulses: 1, halo: 1.8 }, pitch: 0.85,
     },
+    uvWax: {
+      about: 'Under ultraviolet light, a violet pool glows inside a thick rim of cooling wax.',
+      colors: ['#5b12df', '#9d87d5', '#9a84ff', '#dbf7ff'], speed: 0.58, glow: 0.32,
+      params: { radius: 1.22, poolWidth: 1, wallThickness: 1.7, waxOpacity: 0.85, pulses: 1, laps: 0, halo: 1.8, embers: 0 },
+      parts: {
+        flame: { off: true },
+        pool: { size: 1.32 },
+        crescent: { size: 1.08, colors: ['#6852eb', '#9790ff', '#31fbff', '#ffffff'] },
+      },
+    },
     amberTin: {
       about: 'A golden swirl turns through melted amber wax in a thin silver tin.',
       colors: ['#9e4105', '#c0cbd5', '#d87b0a', '#ffc958'], speed: 0.72, glow: 0.15,

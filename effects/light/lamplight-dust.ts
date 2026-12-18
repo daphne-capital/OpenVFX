@@ -610,6 +610,27 @@ export default defineEffect({
         glints: { colors: ['#ff6441', '#ff2414', '#ffb18a'], size: 0.8 },
       },
     },
+    midnightLantern: {
+      about: 'A golden lantern casts a midnight-blue beam that drifts from side to side through sparse glints of dust.',
+      colors: ['#537cd9', '#253479', '#a0ccff', '#ffe1a1'],
+      speed: 0.72,
+      params: {
+        beamSpread: 1.12,
+        height: 3.8,
+        cloudDensity: 0,
+        moteDensity: 0.32,
+        dustSize: 0.68,
+        fallSpeed: 0.06,
+        drift: 0.87,
+        flicker: 0.28,
+        sway: 0.23,
+      },
+      parts: {
+        lampGlow: { colors: ['#ffab42', '#ffda84', '#fff2bf'], size: 1.22 },
+        motes: { off: true },
+        glints: { colors: ['#ffc66b', '#ffab42', '#ffeeba'], size: 1.2 },
+      },
+    },
     thinVaporCurls: {
       about: 'Thin, wispy curls of pale vapor drifting and swirling slowly inside a warm cone of lamplight.',
       colors: ['#e8c78e', '#786246', '#f7f5f0', '#d8e4ec'],

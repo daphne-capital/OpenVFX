@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.optics",
   "src": {
-    "effects/light/optics.ts": "8bf7dd48dc6521722bf4c02bd5871cbacbb4ea580be8d6177fda100de213a1a5"
+    "effects/light/optics.ts": "bf4e8ea360d5daea20a0f274a5d2b880722d652b11fe3401971123a0f51ddcb9"
   },
   "kind": "shadow",
   "kind2": null,
@@ -152,6 +152,16 @@
         ],
         "c": [
           "lifting object shadow"
+        ]
+      },
+      "treeBase": {
+        "e": [
+          "soft shadow around tree base",
+          "shade under tree trunk",
+          "tree root contact shadow"
+        ],
+        "c": [
+          "soft oval ground shadow"
         ]
       }
     },

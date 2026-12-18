@@ -79,6 +79,14 @@ export default defineEffect({
       colors: ['#5bffd3', '#217889', '#a4ff84', '#defff2'], speed: 1.45,
       params: { depth: 0.36, dust: 0, radius: 2.5, breadth: 0.04, tiles: 8 },
     },
+    sensorSweep: {
+      about: 'A broad green pulse spreads from the centre of a sensor face with a softer trailing rim.',
+      colors: ['#30ff65', '#078543', '#0ade4d', '#baffb9'],
+      speed: 1.25,
+      stretch: [0.86, 1.78],
+      parts: { room: { off: true }, dust: { off: true }, echo: { alpha: 0.58, glow: 0.7 } },
+      params: { rise: 0, dust: 0, radius: 3, breadth: 0.12, depth: 0.46, pace: 0.9, lag: 0.23 },
+    },
     innerPulse: {
       about: 'A soft pale white pulse expands gently from the centre without the chamber or dust.',
       colors: ['#f2f6ff', '#c9d4e8', '#e2ebff', '#ffffff'],

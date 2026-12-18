@@ -1,0 +1,15 @@
+{
+  "id": "ambient.chalkboard-line",
+  "author": "astra-build-2801",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/chalkboard-line.ts": "e2dfacf8fde56f07e46a99dcced6b75a2ffd9a8ce3f165fc79d1c1b3f63d9140",
+    "shapes/chalkboard-line.ts": "0739e6eeb5d3ecd879d355a4f1764a10e793bb9556e8e656a3577e873ec096b0"
+  },
+  "sheet": "8d85e35ab8b97f4dc90af0659be67ff8ef9df0756c714ab667b238933c649cb1",
+  "at": "2026-12-18T00:36:35.037Z",
+  "history": []
+}

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.hearing-test-tone-rings",
   "src": {
-    "effects/light/hearing-test-tone-rings.ts": "003628e751bf6ac8612fbe25d795fe7807f7645866b71a14a64940f7f2da9914"
+    "effects/light/hearing-test-tone-rings.ts": "fe2e361cf175e696d21a9f3f00add98f155db980a630f59b778f4cff2f6833d7"
   },
   "kind": "rings",
   "kind2": "lamprow",
@@ -141,6 +141,18 @@
         "c": [
           "illuminated staircase",
           "ascending path lights"
+        ]
+      },
+      "scoreLadder": {
+        "e": [
+          "lit marker climbing score ladder",
+          "gold marker climbing blue rungs",
+          "score ladder",
+          "rising score indicator"
+        ],
+        "c": [
+          "rank up",
+          "score tally"
         ]
       }
     },

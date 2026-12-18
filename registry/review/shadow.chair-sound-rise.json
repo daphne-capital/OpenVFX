@@ -1,0 +1,16 @@
+{
+  "id": "shadow.chair-sound-rise",
+  "author": "astra-build-2787",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/shadow/chair-sound-rise.ts": "5da350c07672301d2e9163b7d22830de787f51a7dd7131b6cacc8c9c3918ef69",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/chair-cast.ts": "93730b2c003829dc2f315844e0d11e03cf90fa25f9778059aeb9a2e4e9c6cc94"
+  },
+  "sheet": "5e1fac105f351d4fb21dcf75c34ff3bd41571e0858b252474b42ac20d1b7f05a",
+  "at": "2026-12-18T00:36:35.227Z",
+  "history": []
+}

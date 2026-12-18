@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.light-shows",
   "src": {
-    "effects/light/light-shows.ts": "075a939d8fffd413b8a524859f66c6f6fabe263f597b7368b6b8872d382be8b6"
+    "effects/light/light-shows.ts": "724be91426883f164abd0b713a25d4b95c4e9dfaf124c7d2e234c2fa71288f10"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -130,6 +130,16 @@
         "c": [
           "golden fabric folds",
           "curved fan of gold"
+        ]
+      },
+      "faintJointFan": {
+        "e": [
+          "faint joint light fan",
+          "dim blue fan of rays"
+        ],
+        "c": [
+          "soft light from a hinge",
+          "five faint beams"
         ]
       }
     },

@@ -155,6 +155,8 @@ export default defineEffect({
   id: 'light.mood-ring-hue-shift',
   title: 'Mood Ring Hue Shift',
   category: 'light',
+  kind: 'sweep',
+  objects: ['band', 'stone'],
   use: 'A bevelled mood ring and its domed oval cabochon slowly roll through a thermotropic colour sweep from a palm-warmed edge before settling back; play on enchantments, mood shifts or jewel pickups.',
   find: {
     en: [
@@ -248,6 +250,12 @@ export default defineEffect({
       about: 'A cool heavy sterling signet band with a modest stone, crisp shimmer and no drifting motes.',
       colors: ['#9ec8ff', '#3a5580', '#70ffd4'],
       params: { bandWidth: 0.34, stoneSize: 0.62, moteCount: 0 },
+    },
+    amberHeat: {
+      about: 'A wave of amber heat sweeps around a broad blue ring, leaving cool blue in its wake.',
+      colors: ['#1046e5', '#249eff', '#ffad12'],
+      parts: { stone: { off: true } },
+      params: { bandWidth: 0.36, sweepSpeed: 0.78, sheenStrength: 0.9, glintCount: 0, moteCount: 0 },
     },
     petiteCharm: {
       about: 'A delicate compact mood ring charm with a slender band and gentle sparkle.',

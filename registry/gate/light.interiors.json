@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/interiors.ts": "8812d238cf5c8414ddb2ccc04146080b174d529c3489cb1d6a112bae7632a427",
+    "effects/light/interiors.ts": "b80463f6105be4dd3b23d4dc93ab7d2c0fe5aead94d347c466ff9e59738793f8",
     "shapes/light-interiors.ts": "8990f8aafdb1563c47dd25efd94f483a5e71a48abc837b04a6b9de2e63ed3c2c"
   },
   "core": "6c72e12c8",
@@ -40,6 +40,7 @@
       "warmSlide",
       "floorShadow",
       "snowSunbeam",
+      "slidingPanes",
       "warmWindowFade"
     ],
     "variantReach": {
@@ -52,6 +53,7 @@
       "warmSlide": 4.42,
       "floorShadow": 5.212,
       "snowSunbeam": 4.816,
+      "slidingPanes": 4.09,
       "warmWindowFade": 3.802
     },
     "closest": {

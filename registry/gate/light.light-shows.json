@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/light-shows.ts": "075a939d8fffd413b8a524859f66c6f6fabe263f597b7368b6b8872d382be8b6",
+    "effects/light/light-shows.ts": "724be91426883f164abd0b713a25d4b95c4e9dfaf124c7d2e234c2fa71288f10",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "core": "6c72e12c8",
@@ -38,6 +38,7 @@
       "sheaf",
       "mini",
       "goldenSilk",
+      "faintJointFan",
       "cathedral"
     ],
     "variantReach": {
@@ -45,6 +46,7 @@
       "sheaf": 4.537,
       "mini": 2.937,
       "goldenSilk": 2.551,
+      "faintJointFan": 3.383,
       "cathedral": 4.788
     },
     "closest": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.pale-room-wave",
   "src": {
-    "effects/light/pale-room-wave.ts": "13bae86ff716d9badb611c655346026869612e3d14e98d8b42353cef74fe6d9e"
+    "effects/light/pale-room-wave.ts": "33bf595a3e74367f15b8e92cabc3959d8756b0ccc596967e2d920e2dd93e73d9"
   },
   "kind": "rings",
   "kind2": null,
@@ -137,6 +137,17 @@
         "c": [
           "soft rising light in chamber",
           "dim room rising glow"
+        ]
+      },
+      "sensorSweep": {
+        "e": [
+          "green light spreading across sensor",
+          "green sensor scan pulse",
+          "expanding green light ring"
+        ],
+        "c": [
+          "sensor activation glow",
+          "green scanner sweep"
         ]
       }
     },

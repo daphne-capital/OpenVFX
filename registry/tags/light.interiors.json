@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.interiors",
   "src": {
-    "effects/light/interiors.ts": "8812d238cf5c8414ddb2ccc04146080b174d529c3489cb1d6a112bae7632a427"
+    "effects/light/interiors.ts": "b80463f6105be4dd3b23d4dc93ab7d2c0fe5aead94d347c466ff9e59738793f8"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -199,6 +199,17 @@
         ],
         "c": [
           "sunlight glinting on snow crystals"
+        ]
+      },
+      "slidingPanes": {
+        "e": [
+          "sliding coloured translucent light panes",
+          "overlapping cyan and violet panes",
+          "sliding colored light panels"
+        ],
+        "c": [
+          "moving translucent rectangles",
+          "tinted glass light"
         ]
       }
     },

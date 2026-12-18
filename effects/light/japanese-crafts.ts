@@ -223,6 +223,12 @@ export default defineEffect({
       about: 'A fine hairline crack, straight and thin, with a barely-there glint.',
       params: { jagged: 0.1, seamWidth: 0.5, lacquer: 0.4, branches: 0, goldDensity: 6, shimmer: 1 },
     },
+    glazeCracks: {
+      about: 'Fine branching cracks spread across the pale celadon glaze of a ceramic bowl.',
+      colors: ['#d5e6dc', '#76958e', '#a6c9bb', '#f6f4df'], glow: 0,
+      params: { length: 1.17, jagged: 0.78, seamWidth: 0.5, lacquer: 0.4, branches: 3, goldDensity: 0, shimmer: 0 },
+      parts: { lacquer: { size: 0.57 }, gold: { off: true }, glint: { off: true }, light: { off: true } },
+    },
     seamSeal: {
       about: 'A thin line of ice-blue light seals a dark seam from one end to the other.',
       colors: ['#bef6ff', '#415a79', '#74dfff', '#f4ffff'],

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.japanese-crafts",
   "src": {
-    "effects/light/japanese-crafts.ts": "2414239c0ddfa097a720319f4809351897fdffc14ee994bb2a11164bc2cf799f"
+    "effects/light/japanese-crafts.ts": "de7bfe5a5bcc529d9b14a1962aebe5c4d5bf8fcea8029105e3ea192e623be059"
   },
   "kind": "trace",
   "kind2": "glints",
@@ -145,6 +145,18 @@
         ],
         "c": [
           "repair beam"
+        ]
+      },
+      "glazeCracks": {
+        "e": [
+          "fine ceramic glaze cracks",
+          "hairline cracks in porcelain",
+          "cracked celadon glaze",
+          "branching pottery cracks"
+        ],
+        "c": [
+          "glaze crazing",
+          "crackle glaze"
         ]
       }
     },

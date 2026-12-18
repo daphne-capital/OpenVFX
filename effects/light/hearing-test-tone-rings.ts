@@ -328,6 +328,22 @@ export default defineEffect({
     },
   },
   variants: {
+    scoreLadder: {
+      about: 'A gold marker climbs a blue score ladder one rung at a time and flashes at the top.',
+      colors: ['#179adb', '#154387', '#43dcff'],
+      speed: 0.82,
+      glow: 1.2,
+      params: {
+        rungCount: 5, riseSpeed: 0.78, glassTint: 1.35, stairHeight: 2.15, stepWidth: 0.9,
+        ringSpread: 0.5, topHold: 1.25, motes: 0,
+      },
+      parts: {
+        hallFloor: { off: true }, toneRibbon: { off: true },
+        toneRings: { size: 0.36, colors: ['#ff8500', '#ff9d08', '#ffc12e'] },
+        topCrest: { size: 0.4, colors: ['#ff8500', '#ff9d08', '#ffc12e'] },
+      },
+      volume: 0,
+    },
     lowStairLights: {
       about: 'A soft amber glow climbs the edges of five shallow steps in a dim stairwell.',
       colors: ['#ed9140', '#352324', '#ffda94'],

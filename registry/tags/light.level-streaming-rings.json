@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.level-streaming-rings",
   "src": {
-    "effects/light/level-streaming-rings.ts": "e200ec6ec95f74038f525c8ffc078666b6cdbed509176c618bf005cc762dd136"
+    "effects/light/level-streaming-rings.ts": "c805fe40884f8855b514a591ad2c62c7632d98f3ef50c3980b95be64e8bddaa2"
   },
   "kind": "rings",
   "kind2": "glow",
@@ -154,6 +154,17 @@
         "c": [
           "radiating glow",
           "concentric waves of light"
+        ]
+      },
+      "warmRoofLights": {
+        "e": [
+          "dark building roof warm lights",
+          "amber windows under dark roofs",
+          "village windows lighting up"
+        ],
+        "c": [
+          "nighttime cottages",
+          "warm house lights"
         ]
       }
     },

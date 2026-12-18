@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.mood-ring-hue-shift",
   "src": {
-    "effects/light/mood-ring-hue-shift.ts": "715aea7e4474fb9da0d29f0403accc5c2dec79c7ca4872310fa709e427402161"
+    "effects/light/mood-ring-hue-shift.ts": "87d05a8a39fd66bab0674c3c4df529e5e9a0438cdbef92216f6b0d391696626a"
   },
   "kind": "sweep",
   "kind2": null,
@@ -129,6 +129,17 @@
           "dainty thin band",
           "small gentle sparkle",
           "miniature gem trinket"
+        ]
+      },
+      "amberHeat": {
+        "e": [
+          "shifting blue to amber heat",
+          "blue to amber gradient",
+          "thermal ring shimmer"
+        ],
+        "c": [
+          "heat sweeping around ring",
+          "blue ring warming to amber"
         ]
       }
     },

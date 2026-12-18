@@ -61,6 +61,12 @@ export default defineEffect({
       params: { beams: 16, fan: 0.6, width: 0.22, reach: 3, fold: 0.65, haze: 0, glints: 0, hold: 0.75 },
       parts: { beams: { size: 1.85 }, rig: { off: true }, haze: { off: true } },
     },
+    faintJointFan: {
+      about: 'Five faint blue rays fan out from a small glowing joint.',
+      colors: ['#506d85', '#425d74', '#658a9f'], glow: 0.15, intensity: 0.4,
+      params: { beams: 5, fan: 1.35, reach: 4.4, width: 0.14, fold: 0, haze: 0, glints: 0, hold: 1.3 },
+      parts: { rig: { size: 0.6 }, haze: { off: true }, light: { off: true } },
+    },
     cathedral: {
       about: 'A slow warm shaft of light fanning out wide and folding deeply, with a thick haze.',
       colors: ['#ffd27a', '#ff9d3d', '#fff2d0'], speed: 0.8, params: { beams: 9, fan: 1.7, fold: 0.9, width: 0.18, haze: 40, hold: 1.4 },

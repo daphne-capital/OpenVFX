@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/lamplight-dust.ts": "f8bbb9ee3b1d9e33f18d4e640be3c142f623e9d5e4cb0a659ee99f3bd1308b33",
+    "effects/light/lamplight-dust.ts": "aead3470b9150e1a01c42ba566763135af63ba8ab3685bf3f6c187bd93731004",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/light-lamplight-dust.ts": "aa7c9466632cd3699ec0a3cd5db9f3b3390366c248d6179e70c15c0935d47c66"
   },
@@ -40,6 +40,7 @@
       "atticCloud",
       "faintSparksUnderDust",
       "redLaserMotes",
+      "midnightLantern",
       "thinVaporCurls"
     ],
     "variantReach": {
@@ -49,6 +50,7 @@
       "atticCloud": 2.826,
       "faintSparksUnderDust": 2.084,
       "redLaserMotes": 2.626,
+      "midnightLantern": 2.341,
       "thinVaporCurls": 2.375
     },
     "closest": {

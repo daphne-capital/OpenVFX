@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.heat",
   "src": {
-    "effects/light/heat.ts": "b2a740e16de9a4e16e6b575ae13f2fc485ac233fbd7405d9d1e9745e3ad5f92a"
+    "effects/light/heat.ts": "fe22fcc0b6fbebb4b6ba99851c602a4a1a241a3517e7773f717655011b3b1c3d"
   },
   "kind": "glow",
   "kind2": "flame",
@@ -143,6 +143,17 @@
         "c": [
           "golden wax pool",
           "wax melt warmer"
+        ]
+      },
+      "uvWax": {
+        "e": [
+          "uv light on cooling wax",
+          "wax under blacklight",
+          "ultraviolet wax glow"
+        ],
+        "c": [
+          "fluorescent wax pool",
+          "violet glow on wax"
         ]
       }
     },

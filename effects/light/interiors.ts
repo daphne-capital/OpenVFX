@@ -106,6 +106,19 @@ export default defineEffect({
         sun: { off: true },
       },
     },
+    slidingPanes: {
+      about: 'A translucent cyan pane slides over a trailing sheet of violet light.',
+      colors: ['#21daef', '#963fff', '#153864', '#71ffec'],
+      speed: 1.15,
+      glow: 0.18,
+      intensity: 0.75,
+      params: { sillHeight: 0.35, walkSpeed: 1.15, edgeSoftness: 0.02, size: 1.28, bars: 0, lean: 0, dimming: 0.12, dust: 0 },
+      parts: {
+        patch: { stretch: [0.88, 1.35], brightness: 0.62 },
+        halo: { stretch: [0.69, 1.05], delay: 0.2, offset: [-0.72, 0.24], brightness: 1.08, colors: ['#af36ff', '#aa27ff', '#f334ff', '#cb59ff'] },
+        dust: { off: true }, sun: { off: true },
+      },
+    },
     warmWindowFade: {
       about: 'Four panes of amber sunlight fade as they climb the wall.',
       colors: ['#ffae4c', '#d55b22', '#ff8538', '#ffe5ab'],
