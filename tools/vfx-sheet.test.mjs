@@ -58,3 +58,27 @@ test('named sheets check both hashes before writing and copy only the requested 
   assert.deepEqual(readdirSync(join(root, 'vfx', 'sheets')).sort(), ['rolling-smoke.json', 'rolling-smoke.png']);
   assert.equal(await main(['verify', '--to', root], () => {}), 0);
 });
+
+test('field paths install just the named pair and reject unknown names and bad hashes', async t => {
+  const root = mkdtempSync(join(tmpdir(), 'vfx-path-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const dir = join(root, 'files', 'paths');
+  mkdirSync(dir, { recursive: true });
+  const runtime = JSON.stringify({ sets: { core: { files: [] } } });
+  writeFileSync(join(root, 'runtime.json'), runtime);
+  const fieldPaths = ['debris.json', 'debris.bin', 'extra.bin'].map(file => {
+    const bytes = Buffer.from(file);
+    writeFileSync(join(dir, file), bytes);
+    return { path: `paths/${file}`, sha256: hash(bytes), bytes: bytes.length };
+  });
+  writeFileSync(join(root, 'index.json'), JSON.stringify({ name: 'openvfx', format: 1, runtime: { sha256: hash(runtime) }, effects: [], fieldPaths }));
+  const add = name => main(['add', '--path', name, '--to', root, '--from', root], () => {});
+  await assert.rejects(add('extra'), /No shipped field path/);
+  writeFileSync(join(dir, 'debris.bin'), 'broken');
+  await assert.rejects(add('debris'), /Checksum mismatch/);
+  assert.equal(existsSync(join(root, 'vfx')), false);
+  writeFileSync(join(dir, 'debris.bin'), 'debris.bin');
+  assert.equal(await add('debris'), 0);
+  assert.deepEqual(readdirSync(join(root, 'vfx', 'paths')).sort(), ['debris.bin', 'debris.json']);
+  assert.equal(await main(['verify', '--to', root], () => {}), 0);
+});
