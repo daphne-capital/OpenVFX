@@ -1,16 +1,23 @@
 {
   "id": "shadow.sky-blocking-silhouettes",
   "author": "astra-build-2476",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "verdict": "approve",
+  "reviewer": "astra-critic2-24",
+  "scores": {
+    "reads": 4,
+    "timing": 4,
+    "style": 4,
+    "distinct": 4,
+    "complete": 4,
+    "customisable": 4
+  },
+  "notes": "The near wings remain clear across the sun at 96 px. Staggered groups exit before the sky closes cleanly. Toon keeps fine tips while pixel simplifies distant birds. The layered flock differs from the lone moon crossing and amber strand. The 0.82 s whoosh marks the incoming group and reduced motion keeps it in view. In neon dark from 0.96 to 2.21 s add now gives fine bright wing rims, cyan #3cf0ff alone retains dark wings even at 1.38–1.76 s, and the combined settings, part overrides, eclipse/dusk stack and extent 4.2 extremes remain legible.",
   "source": {
     "effects/shadow/sky-blocking-silhouettes.ts": "d705558c877a08c5efab30504f8d29e93144f85b9d487d0e2d6d32ecdb0a6f32",
     "shapes/sky-blocking-silhouettes.ts": "57852a2fdfaffc4582823a18ab59d7c8320479bcdf9d5f54f8d0a2dbd13c4fe1"
   },
   "sheet": "af412f06732aeefc0dc1779944e94d0eb6757598fa3a2c8708730d0e57e5338c",
-  "at": "2026-12-19T05:48:53.376Z",
+  "at": "2026-12-19T08:04:46.215Z",
   "history": [
     {
       "id": "shadow.sky-blocking-silhouettes",
