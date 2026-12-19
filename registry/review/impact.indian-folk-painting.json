@@ -1,22 +1,37 @@
 {
   "id": "impact.indian-folk-painting",
   "author": "sonnet-146",
-  "verdict": "reject",
-  "reviewer": "astra-critic-24",
-  "scores": {
-    "reads": 4,
-    "timing": 4,
-    "style": 2,
-    "distinct": 4,
-    "complete": 4,
-    "customisable": 4
-  },
-  "notes": "The double trace closes in stages with timed corner pops; bold, fine and swift change the stroke or timing, and brush and dot recolours isolate correctly. Neon on dark shows a black pinhole in the white brush at 0.20 s and in all four bright dots at 0.85–1.07 s, especially at dotSize=2. Give both brush and dots a slightly negative disc hole so each painted spot has a solid centre.",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
   "source": {
-    "effects/impact/indian-folk-painting.ts": "8070d53cee723a7bfdaac8c26862073a60b011c2e25924bcef3bdc667725f1cf",
+    "effects/impact/indian-folk-painting.ts": "4190bc70a74e9aa1416b538cd14242713a4b1b5c3db57ce9a9468fe1b42bf989",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "sheet": "9c07a6bac2b8a2938301b1706046ab720ca375633f6b6956fe6b09c083f9af1e",
-  "at": "2026-12-19T05:13:14.373Z",
-  "history": []
+  "sheet": "1e79d52f3a9b871f75d7283ba63690ea736c279387cb3bc3ae82da2736aad500",
+  "at": "2026-12-19T05:39:51.851Z",
+  "history": [
+    {
+      "id": "impact.indian-folk-painting",
+      "author": "sonnet-146",
+      "verdict": "reject",
+      "reviewer": "astra-critic-24",
+      "scores": {
+        "reads": 4,
+        "timing": 4,
+        "style": 2,
+        "distinct": 4,
+        "complete": 4,
+        "customisable": 4
+      },
+      "notes": "The double trace closes in stages with timed corner pops; bold, fine and swift change the stroke or timing, and brush and dot recolours isolate correctly. Neon on dark shows a black pinhole in the white brush at 0.20 s and in all four bright dots at 0.85–1.07 s, especially at dotSize=2. Give both brush and dots a slightly negative disc hole so each painted spot has a solid centre.",
+      "source": {
+        "effects/impact/indian-folk-painting.ts": "8070d53cee723a7bfdaac8c26862073a60b011c2e25924bcef3bdc667725f1cf",
+        "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+      },
+      "sheet": "9c07a6bac2b8a2938301b1706046ab720ca375633f6b6956fe6b09c083f9af1e",
+      "at": "2026-12-19T05:13:14.373Z"
+    }
+  ]
 }

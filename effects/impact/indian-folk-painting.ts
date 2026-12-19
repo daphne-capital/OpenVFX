@@ -132,7 +132,7 @@ export default defineEffect({
     // The brush's tip rides the inner line's head: a bright point, so it stays on the path in any wind.
     fx.shape(disc, {
       name: 'brush', at: t0, dur: D, pos: (u) => inner.at(u), size: 0.26 * fx.p.lineWidth * k * Math.max(1, 0.6 * fx.look.chunk),
-      color: 'core', color2: 'core', alpha: (u) => (u < 0.95 ? 1 : 0), glow: 1, p: { radius: 0.7, bloom: 0.8 },
+      color: 'core', color2: 'core', alpha: (u) => (u < 0.95 ? 1 : 0), glow: 1, p: { radius: 0.7, hole: -0.35, bloom: 0.8 },
     });
 
     // At each bend, a dot blooms between the two strokes just as the outer one passes, and flicks off a few flecks.
@@ -149,7 +149,7 @@ export default defineEffect({
           const t = u * dur;
           return dot * (0.5 + 0.9 * ease.outBack(clamp01(t / 0.18))) * stand(start + t);
         },
-        p: { radius: 0.8, bloom: 0.6 },
+        p: { radius: 0.8, hole: -0.35, bloom: 0.6 },
       });
       fx.sound('pop', { at: start, volume: 0.35, pitch: 0.9 + 0.1 * i });
       if (fx.p.flecks >= 1) {
