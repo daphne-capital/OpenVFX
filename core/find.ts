@@ -137,11 +137,12 @@ const phraseOf = (text: unknown): string => String(text ?? '').toLowerCase().tri
 // Only explicitly selected locales use these tokens. Keep words(), including its English stem callers,
 // and CJK_RUN unchanged: they also determine default posting caps, ties, style options and link sizes.
 const LOCAL_STOP: Readonly<Record<string, readonly string[]>> = {
-  es: ['a', 'al', 'con', 'de', 'del', 'el', 'en', 'la', 'las', 'los', 'para', 'por', 'un', 'una', 'y'],
-  pt: ['a', 'as', 'com', 'da', 'das', 'de', 'do', 'dos', 'e', 'em', 'na', 'no', 'o', 'os', 'para', 'um', 'uma'],
-  fr: ['a', 'au', 'aux', 'avec', 'd', 'de', 'des', 'du', 'en', 'et', 'l', 'la', 'le', 'les', 'pour', 'un', 'une'],
-  de: ['am', 'an', 'auf', 'aus', 'das', 'dem', 'den', 'der', 'des', 'die', 'ein', 'eine', 'im', 'in', 'mit', 'und', 'von', 'zu', 'zum'],
-  ru: [], ar: [], ja: [], ko: [],
+  es: ['que', 'se', 'efecto', 'a', 'al', 'con', 'de', 'del', 'el', 'en', 'la', 'las', 'los', 'para', 'por', 'un', 'una', 'y'],
+  pt: ['se', 'ao', 'aos', 'efeito', 'por', 'ate', 'nas', 'que', 'numa', 'a', 'as', 'com', 'da', 'das', 'de', 'do', 'dos', 'e', 'em', 'na', 'no', 'o', 'os', 'para', 'um', 'uma'],
+  fr: ['qui', 'se', 'dans', 's', 'effet', 'a', 'au', 'aux', 'avec', 'd', 'de', 'des', 'du', 'en', 'et', 'l', 'la', 'le', 'les', 'pour', 'un', 'une'],
+  de: ['sich', 'einem', 'einer', 'beim', 'wird', 'eines', 'vom', 'werden', 'effekt', 'am', 'an', 'auf', 'aus', 'das', 'dem', 'den', 'der', 'des', 'die', 'ein', 'eine', 'im', 'in', 'mit', 'und', 'von', 'zu', 'zum'],
+  ru: ['в', 'от', 'по', 'и', 'с', 'из', 'при', 'со', 'эффект'], ar: ['من', 'في', 'مع', 'عند', 'عن'],
+  ja: [], ko: ['이펙트', '효과'],
 };
 const LOCAL_RUNS: Readonly<Record<string, RegExp>> = {
   ja: new RegExp(`[${CJK.slice(1, -1)}\\u3040-\\u30ff\\u31f0-\\u31ff]+`, 'g'),
@@ -157,11 +158,12 @@ export function localWords(text: string, locale: string): string[] {
   const lang = phraseLanguage(locale);
   if (!lang) return [];
   const p = text.normalize('NFKC').toLowerCase();
-  if (lang === 'ru') return p.replace(/\u0451/g, '\u0435').match(/[\p{Script=Cyrillic}0-9]+/gu) ?? [];
-  if (lang === 'ar') return p.replace(/[\p{M}\u0640]/gu, '').match(/[\p{Script=Arabic}0-9]+/gu) ?? [];
+  const keep = (w: string) => !LOCAL_STOP[lang]!.includes(w);
+  if (lang === 'ru') return (p.replace(/\u0451/g, '\u0435').match(/[\p{Script=Cyrillic}0-9]+/gu) ?? []).filter(keep);
+  if (lang === 'ar') return (p.replace(/[\p{M}\u0640]/gu, '').match(/[\p{Script=Arabic}0-9]+/gu) ?? []).filter(keep);
   const runs = LOCAL_RUNS[lang];
-  if (runs) return p.match(runs) ?? [];
-  return words(p.replace(/\u00df/g, 'ss').replace(/\u0153/g, 'oe')).filter((w) => !LOCAL_STOP[lang]!.includes(w));
+  if (runs) return (p.match(runs) ?? []).filter(keep);
+  return words(p.replace(/\u00df/g, 'ss').replace(/\u0153/g, 'oe')).filter(keep);
 }
 
 // ---------------------------------------------------------------- rows
@@ -283,7 +285,10 @@ export function effectKeys(row: FindRow): Map<string, number> {
       put(keys, `${ns}=${parts.join(' ')}`, phrase === phrases[0] ? 22 : 20);
       for (const word of parts) {
         if (LOCAL_RUNS[lang]) putZh(keys, word, ns);
-        else put(keys, ns + word, 8);
+        else {
+          put(keys, ns + word, 8);
+          if (word.length >= 3) put(keys, ns + '~' + formOf(word, lang), 8);
+        }
       }
     }
   }
@@ -645,8 +650,58 @@ function localPlan(query: string, locale?: string): Plan | undefined {
   const parts = localWords(query, lang);
   if (!parts.length) return;
   const ns = `${lang}:`;
-  const tokens = [...new Set(parts)].map((token) => ({ token, alts: LOCAL_RUNS[lang] ? runAlts(token, ns) : [{ key: ns + token, factor: 1, group: 'a' as const }] }));
+  const tokens = [...new Set(parts)].map((token) => ({ token, alts: localAlts(token, lang) }));
   return { ns, phrase: parts.join(' '), all: [], tokens };
+}
+
+// Secondary keys only: a literal name always keeps its original posting and weight.
+function formOf(w: string, lang: string): string {
+  if (lang === 'ar') return w.replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+  if (w.length < 4) return w;
+  if (lang === 'ru') return w.replace(/(?<=.{3})(?:иями|ами|ями|ого|его|ому|ему|ая|яя|ое|ее|ие|ые|ий|ый|ой|ую|юю|ах|ях|ов|ев|ей|ом|ем|ам|ям|ым|им|ых|их|а|я|ы|и|е|у|ю|о|ь)$/u, '');
+  if (lang === 'de') return w.replace(/(?<=.{3})(?:en|er|e|n|s)$/, '');
+  if (lang === 'fr') return w.replace(/(?<!e)aux$/, 'al').replace(/[sx]$/, '').replace(/(?<=.{3})e$/, '');
+  if (lang === 'pt') w = w.replace(/(?:oes|aes)$/, 'ao');
+  if (lang === 'es' || lang === 'pt') return w.replace(/(?<=[lnrsz])es$|s$/, '').replace(/(?<=.{3})[ao]$/, '');
+  return w;
+}
+
+function localAlts(word: string, lang: string): Alt[] {
+  const ns = `${lang}:`;
+  if (LOCAL_RUNS[lang]) return runAlts(word, ns);
+  const alts: Alt[] = [{ key: ns + word, factor: 1, group: 'a' }];
+  if (word.length >= 3) alts.push({ key: `${ns}~${formOf(word, lang)}`, factor: 0.94, group: 'a' });
+  return alts;
+}
+
+/** Use an affix or a compound only when the resulting words are in the vocabulary. */
+function wordParts(word: string, lang: string, map: Map<string, string[]>): string[] {
+  if (map.has(word)) return [word];
+  if (lang === 'ja') return segments(word, map);
+  if (lang === 'ko') {
+    const base = word.replace(/(?:으로|은|는|이|가|을|를|의|에|로|와|과|도)$/, '');
+    if (map.has(base)) return [base];
+    if (map.get(base + '색')?.some((w) => Object.hasOwn(COLOR_WORDS, w))) return [base + '색'];
+  }
+  if (lang === 'ar') {
+    const normalized = formOf(word, lang);
+    for (const prefix of ['ال', 'وال', 'فال', 'بال', 'كال', 'لل', 'و', 'ف', 'ب', 'ل', 'ك']) {
+      if (!normalized.startsWith(prefix)) continue;
+      const base = normalized.slice(prefix.length);
+      if (map.has(base) || map.has('~' + base)) return [base];
+    }
+  }
+  if (lang === 'de') {
+    for (let i = word.length - 3; i >= 3; i--) {
+      const right = word.slice(i);
+      if (!map.has(right)) continue;
+      const left = word.slice(0, i);
+      for (const base of [left, left.replace(/[ns]$/, ''), left.replace(/en$/, '')]) {
+        if (map.has(base)) return [base, right];
+      }
+    }
+  }
+  return [word];
 }
 
 // Prepare the inverted vocabulary once per dictionary object, including for cached split files.
@@ -658,7 +713,7 @@ function vocabulary(dict: Dictionary, lang: string): Map<string, string[]> {
   for (const [foreign, english] of Object.entries(dict)) {
     const key = localWords(foreign, lang).join(' ');
     if (!key) continue;
-    map.set(key, [...new Set([...(map.get(key) ?? []), ...english])]);
+    for (const k of [key, '~' + formOf(key, lang)]) map.set(k, [...new Set([...(map.get(k) ?? []), ...english])]);
   }
   prepared.set(dict, map);
   return map;
@@ -677,18 +732,30 @@ function segments(word: string, map: Map<string, string[]>): string[] {
   return out.length ? out : [word];
 }
 
-function translate(p: Plan, dict: Dictionary | undefined, themes: readonly string[]): Plan {
-  if (!p.ns || !dict) return p;
-  const lang = p.ns.slice(0, -1);
+function dictionaryGroups(phrase: string, lang: string, dict: Dictionary) {
   const map = vocabulary(dict, lang);
-  const parts = p.phrase.split(' ').flatMap((w) => lang === 'ja' && !map.has(w) ? segments(w, map) : [w]);
+  const parts = phrase.split(' ').flatMap((w) => wordParts(w, lang, map));
   const groups: { word: string; english: string[] }[] = [];
   for (let i = 0; i < parts.length; i++) {
     let word = parts[i]!;
     const pair = `${word} ${parts[i + 1] ?? ''}`;
     if (map.has(pair)) { word = pair; i++; }
-    groups.push({ word, english: map.get(word) ?? [] });
+    groups.push({ word, english: map.get(word) ?? map.get('~' + formOf(word, lang)) ?? [] });
   }
+  return groups;
+}
+
+/** Words without an English alternative, for diagnosing gaps in translated search. */
+export function unmappedWords(query: string, lang: string, dict?: Dictionary): string[] {
+  const parts = localWords(query, lang);
+  if (!dict || !parts.length) return parts;
+  return dictionaryGroups(parts.join(' '), lang, dict).filter((g) => !g.english.length).map((g) => g.word);
+}
+
+function translate(p: Plan, dict: Dictionary | undefined, themes: readonly string[]): Plan {
+  if (!p.ns || !dict) return p;
+  const lang = p.ns.slice(0, -1);
+  const groups = dictionaryGroups(p.phrase, lang, dict);
   if (!groups.some((g) => g.english.length)) return p;
   const modifier = (w: string) => manner(w) || Object.hasOwn(COLOR_WORDS, w) || themes.includes(THEME_ALIASES[w] ?? w);
   const subjects = groups.filter((g) => !g.english.some(modifier));
@@ -698,7 +765,7 @@ function translate(p: Plan, dict: Dictionary | undefined, themes: readonly strin
     return style ? [style] : english;
   });
   const tokens = search.map(({ word, english }) => {
-    const alts: Alt[] = word.split(' ').flatMap((w): Alt[] => LOCAL_RUNS[lang] ? runAlts(w, p.ns!) : [{ key: p.ns + w, factor: 1, group: 'a' }]);
+    const alts: Alt[] = word.split(' ').flatMap((w) => localAlts(w, lang));
     for (const w of english) for (const alt of altsOf(w)) {
       if (!alt.prefix) alts.push({ ...alt, factor: alt.factor * 0.78, group: 's' });
     }
@@ -728,12 +795,11 @@ function rescueFor(query: string, o: FindOptions, p: Plan, out: Match[]) {
   if (p.ns || o.lang !== undefined || o.limit === 0) return;
   const best = out.reduce((v, m) => Math.max(v, m.p), 0);
   if (best >= WEAK_P) return;
-  if (/^sin$/i.test(query.trim())) return; // An English noun and a Spanish preposition, not a subject.
   const langs = /^[\p{Script=Han}\s]+$/u.test(query) ? ['ja'] : /\p{Script=Latin}/u.test(query) ? ['es', 'pt', 'fr', 'de'] : [];
   const plans = langs.map((code) => localPlan(query, code)).filter((plan): plan is Plan => !!plan);
   // A weak answer can still cover every word (for example, a low-prior English link).
   // Only an exact translation may displace that evidence, not incidental words from a longer phrase.
-  const covered = out.some((m) => m.kind !== 'kind' && m.matched >= p.tokens.length);
+  const covered = /^[a-z]{1,3}$/i.test(query.trim()) || out.some((m) => m.kind !== 'kind' && m.matched >= p.tokens.length);
   if (plans.length) return { plans, best: covered ? Infinity : best };
 }
 
@@ -832,7 +898,8 @@ export function score(p: Plan, lookup: Lookup, effects = Infinity, priors: Prior
   }
   // The whole query is this one's id, title, find phrase or link keyword: it matches every word as a title word
   // would, even where a common word's list was capped, and gains the phrase's weight.
-  const exact = [...(lookup.get(exactKey(p)) ?? []), ...(p.core ? lookup.get(`${p.ns ?? ''}=${p.core}`) ?? [] : [])];
+  const literal = lookup.get(exactKey(p)) ?? [];
+  const exact = [...literal, ...(p.core && !(p.ns && literal.length) ? lookup.get(`${p.ns ?? ''}=${p.core}`) ?? [] : [])];
   const whole = new Map<number, number>();
   for (let i = 0; i + 1 < exact.length; i += 2) {
     const ord = exact[i] as number;

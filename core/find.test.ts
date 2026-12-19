@@ -375,6 +375,49 @@ describe('core/find', () => {
     assert.deepEqual(await findIndexed('ударная волна', store), hits);
   });
 
+  test('dictionary alternatives carry style options and load only the selected dictionary', async () => {
+    const data = [{ id: 'sky.star', title: 'Star' }, { id: 'blast.wave', title: 'Explosion', elemental: true }];
+    const input = { dictionaries: {
+      es: { estallido: ['explosion'], roja: ['red'], grande: ['big'], helada: ['icy'] },
+      fr: { détonation: ['explosion'], rouge: ['red'] },
+    } };
+    const files = splitIndex(buildIndex(data, input), { registry: 'dict', themes, elements: ['ice'] });
+    const calls: string[] = [];
+    const store = { manifest: JSON.parse(files.get('manifest.json')!), get: async (path: string) => { calls.push(path); return JSON.parse(files.get(path)!); } };
+    await findIndexed('explosion', store);
+    assert.equal(calls.some((p) => p.startsWith('dict/')), false);
+    const q = 'estallido roja grande';
+    const hits = rank(data, q, { input, lang: 'es', elements: ['ice'] });
+    assert.equal(hits[0]?.effect, 'blast.wave');
+    assert.deepEqual(hits[0]?.options, { colors: ['#ff3030'], scale: 1.5 });
+    assert.deepEqual(await findIndexed(q, store, { lang: 'es' }), hits);
+    assert.deepEqual(calls.filter((p) => p.startsWith('dict/')), [`dict/es.${store.manifest.dict.es}.json`]);
+    assert.equal(rank(data, 'estallido helada', { input, lang: 'es', elements: ['ice'] })[0]?.options.element, 'ice');
+  });
+
+  test('dictionary word forms, compounds, particles and Japanese segments reach English tokens', () => {
+    const data = [{ id: 'sky.ring', title: 'Ring' }, { id: 'sky.light', title: 'Light' }];
+    const cases: [string, string, string, string][] = [
+      ['es', 'anillo', 'anillos', 'ring'], ['es', 'luminoso', 'luminosas', 'light'],
+      ['pt', 'clarão', 'clarões', 'light'], ['pt', 'luz', 'luzes', 'light'],
+      ['fr', 'signal', 'signaux', 'light'], ['fr', 'anneau', 'anneaux', 'ring'],
+      ['de', 'licht', 'lichter', 'light'], ['de', 'leuchte', 'leuchten', 'light'],
+      ['ru', 'кольцо', 'кольцами', 'ring'], ['ru', 'свет', 'светом', 'light'],
+      ['ar', 'إضاءة', 'والاضاءه', 'light'], ['ar', 'حلقة', 'بالحلقة', 'ring'],
+      ['ko', '빛', '빛으로', 'light'], ['ko', '고리', '고리는', 'ring'],
+      ['ja', '光', '光の', 'light'], ['ja', 'リング', 'リングが', 'ring'],
+    ];
+    for (const [lang, key, q, english] of cases) {
+      const input = { dictionaries: { [lang]: { [key]: [english] } } };
+      const hit = rank(data, q, { lang, input })[0];
+      assert.equal(hit?.effect, `sky.${english}`, q);
+      assert.equal(hit?.lang, lang, q);
+    }
+    const input = { dictionaries: { de: { schockwelle: ['shockwave'], ring: ['ring'] }, ko: { 빨간색: ['red'], 빛: ['light'] } } };
+    assert.equal(rank(data, 'schockwellenring', { lang: 'de', input })[0]?.effect, 'sky.ring');
+    assert.deepEqual(rank(data, '빨간 빛', { lang: 'ko', input })[0]?.options.colors, ['#ff3030']);
+  });
+
   test('blocked terms are never indexed', () => {
     const blocked = buildIndex(rows, { links, block: ['suanpan', 'ash storm'] });
     assert.equal(blocked.postings.has('suanpan'), false);
