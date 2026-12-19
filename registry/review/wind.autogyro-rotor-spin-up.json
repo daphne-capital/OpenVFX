@@ -1,15 +1,22 @@
 {
   "id": "wind.autogyro-rotor-spin-up",
   "author": "neon",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "verdict": "reject",
+  "reviewer": "astra-critic-20",
+  "scores": {
+    "reads": 4,
+    "timing": 2,
+    "style": 3,
+    "distinct": 5,
+    "complete": 4,
+    "customisable": 4
+  },
+  "notes": "Twin blades broaden convincingly into a lit rim. Cyan, grey, separate disc and smear tints and the stacked greyGold + threeBlade look work. With stop at 4 s, toon/light at 4.214–4.309 s and pixel/light at 4.183–4.34 s show the disc shrinking away from the rotorMast and leaving the tip arcs at the old radius; the mast floats a clear gap below the hub. Scale the mast offset and arc placement about the hub with the disc, or retire them before it contracts.",
   "source": {
     "effects/wind/autogyro-rotor-spin-up.ts": "4bff38dab68f32d429befd176d80f377c30ed5aeba3b954eb603d671d5ddd396",
     "shapes/wind-autogyro-rotor-spin-up.ts": "e9a437f4ba5136da09f5b56a1920c507f1246263e9ffceb7a7169eb901575a7c"
   },
   "sheet": "39ada46166dbe3485957eda11fd6612ed9de9352fb9e723c34bfd24fd1b2ee8f",
-  "at": "2026-12-15T20:24:44.050Z",
+  "at": "2026-12-19T04:18:57.306Z",
   "history": []
 }
