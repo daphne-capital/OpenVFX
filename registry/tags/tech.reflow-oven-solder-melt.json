@@ -140,5 +140,8 @@
     "by": "look:gemini-3.1-pro",
     "at": "2026-12-16T21:38:31.579Z",
     "src": "3d212b7f6c493c79a3bea247b468dc958fd5f1bdbdbe3ebb04ce34fad2735f89"
-  }
+  },
+  "learned": [
+    "tiny highlights on solder joints"
+  ]
 }
