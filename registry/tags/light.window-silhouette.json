@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "light.window-silhouette",
+  "src": {
+    "effects/light/window-silhouette.ts": "06082a493a0a5756fe766de44fd7361f1bc4847df653858233ea9265081380ae"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "glass",
+    "blind",
+    "frame"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:35:53.094Z",
+  "passes": 1,
+  "note": "A walking shadow crosses the opening without window fittings.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

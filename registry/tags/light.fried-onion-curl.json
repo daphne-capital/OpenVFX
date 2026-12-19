@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "light.fried-onion-curl",
+  "src": {
+    "effects/light/fried-onion-curl.ts": "a1b54e8fdf90b91b9e38fe26ab258d4d66985aedd6e5fde8d5ed324f2e73184f"
+  },
+  "kind": "rim",
+  "kind2": "glints",
+  "objects": [
+    "onion"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "signature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:35:53.150Z",
+  "passes": 1,
+  "note": "Split: the onion is food; oily highlights and curling glints remain.",
+  "flags": [
+    "split-shape:onion:fried-onion-curl#onionCurl"
+  ],
   "search": {
     "en": {
       "e": [

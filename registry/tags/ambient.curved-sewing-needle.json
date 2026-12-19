@@ -1,6 +1,32 @@
 {
   "v": 1,
   "id": "ambient.curved-sewing-needle",
+  "src": {
+    "effects/ambient/curved-sewing-needle.ts": "77f262619d76b78a967f38f6f2a969b075d2f683358328fd07f392c044ddde53"
+  },
+  "kind": "cord",
+  "kind2": "trace",
+  "objects": [
+    "needle",
+    "fabric"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "signature"
+    ],
+    "c": [
+      "trail"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:35:53.262Z",
+  "passes": 1,
+  "note": "A loose thread loop tightens along the row of stitches.",
+  "flags": [
+    "moving-matter:needle",
+    "moving-matter:fabric"
+  ],
   "search": {
     "en": {
       "e": [

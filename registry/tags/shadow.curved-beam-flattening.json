@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "shadow.curved-beam-flattening",
+  "src": {
+    "effects/shadow/curved-beam-flattening.ts": "9789345bfc9e63834aa8eccf140f6206112afdba595954f49ca35c94782a93a9"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "beam",
+    "bevel",
+    "bands"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:35:53.125Z",
+  "passes": 1,
+  "note": "Bowed shadow and penumbra flatten between two fixed endpoints.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

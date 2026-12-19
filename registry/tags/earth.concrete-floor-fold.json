@@ -1,6 +1,26 @@
 {
   "v": 1,
   "id": "earth.concrete-floor-fold",
+  "src": {
+    "effects/earth/concrete-floor-fold.ts": "3f3b3258ebe23c11b8d1dd5a485f183fa41be88fc788a2280b7a2a2b1475202b"
+  },
+  "kind": "deform",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth",
+      "impact",
+      "destruction"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:35:53.068Z",
+  "passes": 1,
+  "note": "Slabs form the buckling surface, tossing chips and dust.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

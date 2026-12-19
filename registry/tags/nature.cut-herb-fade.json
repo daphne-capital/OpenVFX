@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "nature.cut-herb-fade",
+  "src": {
+    "effects/nature/cut-herb-fade.ts": "eb1344c59e34fbf37277b6fac1a5fdc502434a8b11c5e13612b9fee1ff733734"
+  },
+  "kind": "debris",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "destruction"
+    ],
+    "c": [
+      "slash"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:35:53.104Z",
+  "passes": 1,
+  "note": "Cut stems and tips separate and fade alongside herb shreds.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

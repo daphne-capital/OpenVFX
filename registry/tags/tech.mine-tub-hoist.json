@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "tech.mine-tub-hoist",
+  "src": {
+    "effects/tech/mine-tub-hoist.ts": "7322f16ae41bcac1262caa17efd73083458ca56506d419da2f9b27462b8bb70d"
+  },
+  "kind": "glints",
+  "kind2": "cord",
+  "objects": [
+    "ore",
+    "tub"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech",
+      "light"
+    ],
+    "c": [
+      "reward",
+      "pickup"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:35:52.344Z",
+  "passes": 1,
+  "note": "Cable and sling rise with twinkling stars tracking the load.",
+  "flags": [],
   "learned": [
     "swinging hook lifts rock basket"
   ]

@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "light.breathing-fur-glow",
+  "src": {
+    "effects/light/breathing-fur-glow.ts": "e08e526c9f75fd7247bdba7ec5689c4d104242d98a7efb3fdff2ca786e544e8f"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [
+    "coat"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "aura"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:35:52.920Z",
+  "passes": 1,
+  "note": "Split: coat is fur; pulsing underlight and tip highlights remain.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

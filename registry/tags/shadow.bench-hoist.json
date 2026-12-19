@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "shadow.bench-hoist",
+  "src": {
+    "effects/shadow/bench-hoist.ts": "cebd8fae73726400de64a6bc696eaca300b6341ccb7d09e41d4fa440d6469a92"
+  },
+  "kind": "shadow",
+  "kind2": "cord",
+  "objects": [
+    "trestle",
+    "planks",
+    "crank"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:35:52.993Z",
+  "passes": 1,
+  "note": "The retracting chain and its shortening, swaying projection remain.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

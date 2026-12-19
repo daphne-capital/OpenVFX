@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "shadow.sunset-ribbed-column",
+  "src": {
+    "effects/shadow/sunset-ribbed-column.ts": "da9fd18e7d36310981301521973b9ebe688086d8bac534a0e594f5e0f4e94399"
+  },
+  "kind": "sky",
+  "kind2": "reflect",
+  "objects": [
+    "column"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "water",
+      "nature"
+    ],
+    "c": [
+      "shadow"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:35:53.116Z",
+  "passes": 1,
+  "note": "The sinking sun and shifting light on water remain.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

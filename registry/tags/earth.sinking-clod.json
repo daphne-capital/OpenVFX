@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "earth.sinking-clod",
+  "src": {
+    "effects/earth/sinking-clod.ts": "90c62673b625d8449e52b54fd511c61b149f7bb45892e70c06cde9e966be6a27"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": [
+      "nature",
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:35:52.942Z",
+  "passes": 1,
+  "note": "The sinking clod is the moving debris, shedding crumbs and grit.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

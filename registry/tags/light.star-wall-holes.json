@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "light.star-wall-holes",
+  "src": {
+    "effects/light/star-wall-holes.ts": "3514d5aeceab86b67f1a4cf473b4aff851b4ecc5d2bfa98682e550971f805b55"
+  },
+  "kind": "lightcast",
+  "kind2": null,
+  "objects": [
+    "wall"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "beam"
+    ],
+    "c": [
+      "arcane"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:35:52.766Z",
+  "passes": 1,
+  "note": "Bright star openings cast rays through drifting dust.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

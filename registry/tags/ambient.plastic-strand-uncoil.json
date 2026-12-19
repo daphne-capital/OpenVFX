@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "ambient.plastic-strand-uncoil",
+  "src": {
+    "effects/ambient/plastic-strand-uncoil.ts": "d1d916acc0afc014f8d485f2adfd37b9bd54aeaa314bbb90ddcb3a1fd1c36f04"
+  },
+  "kind": "cord",
+  "kind2": null,
+  "objects": [
+    "sand"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "signature"
+    ],
+    "c": [
+      "earth",
+      "trail"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:35:52.853Z",
+  "passes": 1,
+  "note": "Glossy filament springs open and scatters grit without the sand patch.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

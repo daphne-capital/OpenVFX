@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "nature.ants-to-white-flower",
+  "src": {
+    "effects/nature/ants-to-white-flower.ts": "f18480b1c56e4f9565174bc18fe2f317b4e8a67f7ce1201597d325c8cd84ce41"
+  },
+  "kind": "flock",
+  "kind2": null,
+  "objects": [
+    "petals",
+    "pollen"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "trail"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:35:53.046Z",
+  "passes": 1,
+  "note": "Ants still march in single file along a winding route.",
+  "flags": [
+    "moving-matter:petals"
+  ],
   "search": {
     "en": {
       "e": [

@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "ambient.block-fog-wake",
+  "src": {
+    "effects/ambient/block-fog-wake.ts": "0d001d6b3831bec943b16094811f0be23ea971d3d4acfa57b14161370bdce5b9"
+  },
+  "kind": "fog",
+  "kind2": null,
+  "objects": [
+    "block"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather",
+      "wind"
+    ],
+    "c": [
+      "smoke",
+      "trail"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:35:52.818Z",
+  "passes": 1,
+  "note": "The mist parts into rolling curls and closes behind the gap.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

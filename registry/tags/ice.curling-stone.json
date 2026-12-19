@@ -1,6 +1,33 @@
 {
   "v": 1,
   "id": "ice.curling-stone",
+  "src": {
+    "effects/ice/curling-stone.ts": "76bfe8af5d37f837db34e8f6e1c90bb90c916b7feb5d0c8b18f2c68bcca3488a"
+  },
+  "kind": "trail",
+  "kind2": "spray",
+  "objects": [
+    "granite",
+    "handle"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "trail"
+    ],
+    "c": [
+      "projectile"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:35:53.080Z",
+  "passes": 1,
+  "note": "Twin curling tracks and scattered ice grains taper to a stop.",
+  "flags": [
+    "moving-matter:granite",
+    "moving-matter:handle"
+  ],
   "search": {
     "en": {
       "e": [

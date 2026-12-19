@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "smoke.gas-crescent",
+  "src": {
+    "effects/smoke/gas-crescent.ts": "ee2427796c314b6d0733bade23576305dd181b3c3fdfe0e3ef8922d41841b295"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke",
+      "poison"
+    ],
+    "c": [
+      "wind",
+      "explosion"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:35:52.953Z",
+  "passes": 1,
+  "note": "Rolling gas billows expand in an arc with trailing wisps.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

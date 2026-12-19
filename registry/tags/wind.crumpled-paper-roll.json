@@ -5,7 +5,7 @@
     "effects/wind/crumpled-paper-roll.ts": "7e4b1e7d1614f894288144e68cdd85d47912c232919166aec1dc8196a5d82bee"
   },
   "kind": "vapour",
-  "kind2": "trail",
+  "kind2": "debris",
   "objects": [
     "paper"
   ],
@@ -17,13 +17,14 @@
       "earth"
     ],
     "c": [
+      "smoke",
       "footstep"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T01:05:25.417Z",
-  "passes": 1,
-  "note": "Successive low dust puffs and grit mark the rolling path.",
+  "at": "2026-12-19T01:35:52.654Z",
+  "passes": 2,
+  "note": "Dust tufts and loose grit linger at successive scuff marks.",
   "flags": [
     "moving-matter:paper"
   ],

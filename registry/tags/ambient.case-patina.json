@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "ambient.case-patina",
+  "src": {
+    "effects/ambient/case-patina.ts": "af5eb11d6eb3ac434900c405b552acd4a55eceaab2bcbbcd7a758544e192e4d2"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [
+    "shell",
+    "straps",
+    "hardware"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "signature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:35:52.932Z",
+  "passes": 1,
+  "note": "Split: only the spreading patina remains without the luggage components.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

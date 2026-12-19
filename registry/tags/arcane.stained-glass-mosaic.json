@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "arcane.stained-glass-mosaic",
+  "src": {
+    "effects/arcane/stained-glass-mosaic.ts": "e70e8e72da82423d72baba8c3a9737918d6ccc61aa15de82e8ef4d0585b2ea44"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane"
+    ],
+    "c": [
+      "holy",
+      "reward"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:35:52.247Z",
+  "passes": 1,
+  "note": "Rotating glass pieces assemble into the rosette and border.",
+  "flags": []
+}
