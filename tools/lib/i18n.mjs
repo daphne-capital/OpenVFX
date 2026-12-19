@@ -26,7 +26,7 @@ export function phraseFiles(dir) {
   return files;
 }
 
-function validate(phrases, lang, blocked) {
+export function validate(phrases, lang, blocked) {
   if (!Array.isArray(phrases) || !phrases.length || phrases.length > 8) return 'expected 1 to 8 phrases';
   const script = scripts[lang] ?? /\p{Script=Latin}/u;
   const seen = new Set();

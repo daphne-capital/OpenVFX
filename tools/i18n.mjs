@@ -1,27 +1,49 @@
 #!/usr/bin/env node
-// Import, validate or count the per-effect phrases in keywords/i18n/phrases/.
+// Import, validate and measure per-language search data.
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { ROOT } from './lib/effects.mjs';
 import { importPhrases, phraseLanguages, readPhrases } from './lib/i18n.mjs';
+import { benchmarkRows, importBenchmark, importDictionaries, measureBench, readDictionaries } from './lib/dictionaries.mjs';
 
-const usage = 'Usage: node tools/i18n.mjs import <dir> | check | report';
-try {
+const usage = 'Usage: node tools/i18n.mjs import <dir> | import-dict <dir> | import-bench <dir> | check | report | bench';
+async function run() {
   const [command, dir, extra] = process.argv.slice(2);
-  if (extra || (command === 'import' ? !dir : dir || !['check', 'report'].includes(command))) throw new Error(usage);
+  const imports = { import: importPhrases, 'import-dict': importDictionaries, 'import-bench': importBenchmark };
+  if (extra || (Object.hasOwn(imports, command) ? !dir : dir || !['check', 'report', 'bench'].includes(command))) throw new Error(usage);
+  if (command === 'bench') {
+    const { readInputs } = await import('./lib/keywords.mjs');
+    const { rank } = await import('../core/find.ts');
+    const { ELEMENTS } = await import('../elements/index.ts');
+    const { rows, themes, input } = await readInputs();
+    const opts = { input, themes, elements: ELEMENTS.map((e) => e.id), prefix: false, limit: 3 };
+    const results = await measureBench(benchmarkRows(ROOT), (q, lang) => rank(rows, q, { ...opts, lang }));
+    console.log('Language  Queries  explicit @1/@3  automatic @1/@3');
+    for (const [lang, { count, scores }] of Object.entries(results)) {
+      const pct = scores.map((n) => `${(100 * n / count).toFixed(1)}%`);
+      console.log(`${lang}  ${count}  ${pct[0]}/${pct[1]}  ${pct[2]}/${pct[3]}`);
+    }
+    return;
+  }
+  if (dir) {
+    console.log(`${imports[command](ROOT, resolve(dir))} files updated`);
+    if (command === 'import-bench') return;
+  }
   const { effects, aliases } = JSON.parse(readFileSync(join(ROOT, 'registry/index.json'), 'utf8'));
-  if (command === 'import') console.log(`${importPhrases(ROOT, resolve(dir))} category files updated`);
   const warnings = [];
   const phrases = readPhrases(ROOT, effects, aliases, warnings);
+  const dictionaries = readDictionaries(ROOT);
   for (const warning of warnings) console.warn(`warning: ${warning}`);
   if (command === 'report') {
     const served = effects.filter((row) => row.quality !== 0);
     for (const lang of phraseLanguages) {
       const found = served.map(({ id }) => phrases.get(id)?.[lang]).filter(Boolean);
-      console.log(`${lang}: ${found.length}/${served.length} effects, ${found.reduce((n, a) => n + a.length, 0)} phrases, ${served.length - found.length} missing`);
+      console.log(`${lang}: ${found.length}/${served.length} effects, ${found.reduce((n, a) => n + a.length, 0)} phrases, ${served.length - found.length} missing, ${Object.keys(dictionaries[lang] ?? {}).length} dictionary entries`);
     }
-  } else console.log(`OK: ${phrases.size} effects, ${warnings.length} warnings`);
-} catch (error) {
+  } else console.log(`OK: ${phrases.size} effects, ${Object.keys(dictionaries).length} dictionaries, ${warnings.length} warnings`);
+}
+try { await run(); }
+catch (error) {
   console.error(error.message);
   process.exitCode = 1;
 }
