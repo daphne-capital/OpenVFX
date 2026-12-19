@@ -1,16 +1,23 @@
 {
   "id": "shadow.sleep-paralysis-shadow-veil",
   "author": "astra-build-3636",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "verdict": "approve",
+  "reviewer": "astra-critic2-25",
+  "scores": {
+    "reads": 3,
+    "timing": 4,
+    "style": 4,
+    "distinct": 4,
+    "complete": 4,
+    "customisable": 4
+  },
+  "notes": "Toon/mid and pixel/dark now show a dim corner with a narrow lit rim, though the pool is subtle on dark. The loop breathes smoothly and pixel/light contracts around one corner at 4.26–4.30 s without a ghost. The upright and pool distinguish it from the splitter and free steam. Quiet loop and stop cues fit; reduced motion calms the dust. With gapVeil off at 0.81–3.08 s no upright seam floats; isolated recolours, stacked variants and all maxima at extent 3.9 hold together.",
   "source": {
     "effects/shadow/sleep-paralysis-shadow-veil.ts": "3be21ca5f3c8d16015ff9fc50aa27e76d16f5b255b90678bbd65dfed20743942",
     "shapes/shadow-sleep-paralysis-shadow-veil.ts": "6697d34b45cf48a102e0bc76fda6b3ca5b61d3f889a8af61b39dfa1e79057da5"
   },
   "sheet": "ddbfcb47bdd08158d95b3ce7931b6d959edf0134b2df6e5271bf7500d107a0df",
-  "at": "2026-12-19T05:44:14.936Z",
+  "at": "2026-12-19T07:34:37.637Z",
   "history": [
     {
       "id": "shadow.sleep-paralysis-shadow-veil",
