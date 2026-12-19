@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "weather.cloud-dome-breach",
+  "src": {
+    "effects/weather/cloud-dome-breach.ts": "484df1e264a4c08143b3715c5444a82e7880a4a15d995aedffcf61e44e5d05b6"
+  },
+  "kind": "vapour",
+  "kind2": "rim",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather",
+      "shield"
+    ],
+    "c": [
+      "destruction",
+      "light"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T09:11:22.861Z",
+  "passes": 1,
+  "note": "Billowing cloud, opening barrier rim and ejected sparks are effect matter.",
+  "flags": []
+}

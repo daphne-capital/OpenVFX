@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "water.banister-fish",
+  "src": {
+    "effects/water/banister-fish.ts": "3d9dc7d785a5a7a2931458ae15b1febd1d74ba1747b43587561c8158a8535089"
+  },
+  "kind": "flock",
+  "kind2": "trail",
+  "objects": [
+    "stairs",
+    "rail"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "nature",
+      "trail"
+    ],
+    "c": [
+      "ui"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T09:11:22.954Z",
+  "passes": 1,
+  "note": "The swimming school spirals upward with wakes and bubbles.",
+  "flags": []
+}

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.wall-paint-gloss",
+  "src": {
+    "effects/ambient/wall-paint-gloss.ts": "edb8edeb455c0566371869387f352dd056a0ff63435bd8ac2db5205f016136e0"
+  },
+  "kind": "creep",
+  "kind2": "reflect",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "liquid"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T09:11:22.819Z",
+  "passes": 1,
+  "note": "Paint cures to a sheen; window is reflected light, not scenery.",
+  "flags": []
+}

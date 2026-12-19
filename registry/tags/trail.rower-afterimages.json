@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "trail.rower-afterimages",
+  "src": {
+    "effects/trail/rower-afterimages.ts": "6dfcd102396dca4e58fda7e19091dee6e30095bef79fcfacfc121e2d0647f218"
+  },
+  "kind": "echo",
+  "kind2": null,
+  "objects": [
+    "shell",
+    "crew"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail"
+    ],
+    "c": [
+      "water",
+      "vehicle"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T09:11:23.128Z",
+  "passes": 1,
+  "note": "Split: crew rides the boat; echoes preserve fading stroke poses.",
+  "flags": [
+    "split-shape:crew:scull-pair#scullPair"
+  ]
+}

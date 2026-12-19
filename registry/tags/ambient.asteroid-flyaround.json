@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.asteroid-flyaround",
+  "src": {
+    "effects/ambient/asteroid-flyaround.ts": "2c31125f6bc8a0d7da993a1abb212b15c133084d502d07886ccfea54c493aa3e"
+  },
+  "kind": "orbit",
+  "kind2": null,
+  "objects": [
+    "stars",
+    "beacons",
+    "asteroid"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "cosmic"
+    ],
+    "c": [
+      "earth"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T09:11:22.750Z",
+  "passes": 1,
+  "note": "Orbit is conveyed entirely by the rotating rock and sky scenery.",
+  "flags": []
+}

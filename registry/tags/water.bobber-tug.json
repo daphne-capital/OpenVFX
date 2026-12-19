@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "water.bobber-tug",
+  "src": {
+    "effects/water/bobber-tug.ts": "893942ec4dea157b4f2d8ffe2f326c28560c8a9f6f988aac1ceb4fbe6a999290"
+  },
+  "kind": "cord",
+  "kind2": "rings",
+  "objects": [
+    "float"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T09:11:22.902Z",
+  "passes": 1,
+  "note": "Fishing line tightens and ripples spread along the waterline.",
+  "flags": [
+    "moving-matter:float"
+  ]
+}

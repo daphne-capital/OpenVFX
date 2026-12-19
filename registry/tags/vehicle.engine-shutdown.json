@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "vehicle.engine-shutdown",
+  "src": {
+    "effects/vehicle/engine-shutdown.ts": "79cd55f85a7c5e62d6d147f6ab63deca449dbb3a6b7470d8094f46bc162ff15b"
+  },
+  "kind": "vapour",
+  "kind2": "lightcast",
+  "objects": [
+    "car"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "vehicle",
+      "smoke",
+      "light"
+    ],
+    "c": [
+      "beam"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T09:11:23.204Z",
+  "passes": 1,
+  "note": "Exhaust wisps dissipate as projected beams and headlight glows fade.",
+  "flags": []
+}

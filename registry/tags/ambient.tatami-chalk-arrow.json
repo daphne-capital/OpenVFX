@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.tatami-chalk-arrow",
+  "src": {
+    "effects/ambient/tatami-chalk-arrow.ts": "d79f1731860e6e923f6158cc72d576f396c1d8afec68811bb9410a8eea4de655"
+  },
+  "kind": "trace",
+  "kind2": "glyph",
+  "objects": [
+    "tatami"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "footstep"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T09:11:23.148Z",
+  "passes": 1,
+  "note": "A chalk arrow draws itself with smudges and powder bursts.",
+  "flags": []
+}

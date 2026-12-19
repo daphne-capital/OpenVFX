@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "light.cane-grooves",
+  "src": {
+    "effects/light/cane-grooves.ts": "87f8efc0fac3bc3ed1d93fa8a6a485c7b08f3a3bbb788558c7aee0557b1fe7ff"
+  },
+  "kind": "pathpulse",
+  "kind2": "glints",
+  "objects": [
+    "cane"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "arcane"
+    ],
+    "c": [
+      "charge"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T09:11:22.700Z",
+  "passes": 1,
+  "note": "Split: pass zero draws cane; illuminated grooves and glints remain.",
+  "flags": []
+}

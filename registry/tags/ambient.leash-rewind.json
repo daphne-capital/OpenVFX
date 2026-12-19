@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "ambient.leash-rewind",
+  "src": {
+    "effects/ambient/leash-rewind.ts": "21b37a8914da214f1a3845bcebf1aaae58d87d61f0a739ec53d40dbd4f47aa5f"
+  },
+  "kind": "cord",
+  "kind2": null,
+  "objects": [
+    "grip",
+    "reel",
+    "clasp"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T09:11:22.795Z",
+  "passes": 1,
+  "note": "Loose lead retracts into a growing coil with a click accent.",
+  "flags": [
+    "moving-matter:grip",
+    "moving-matter:reel",
+    "moving-matter:clasp"
+  ]
+}
