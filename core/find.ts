@@ -372,6 +372,7 @@ export const titleSize = (title: string): number => Math.max(1, words(title).fil
  * `effectOrder`, links effects.. in `linkOrder`. Links naming an effect that is not in `rows` are left out.
  */
 export interface FindIndex {
+  hints?: LanguageHints;
   dictionaries?: Dictionaries;
   /** Only graded effects. Kept outside the effect and link pages. */
   fit?: FitTable;
@@ -504,7 +505,8 @@ export function buildIndex(rows: readonly FindRow[], input: IndexInput = {}): Fi
   }
   const graded = sorted.filter((r) => r.fit);
   const fit = graded.length ? Object.fromEntries(graded.map((r) => [r.id, r.fit!])) : undefined;
-  return { ...(input.dictionaries ? { dictionaries: input.dictionaries } : {}), effects: entries, links, kinds, postings, aliases, priors: { ...PRIORS, ...input.priors }, dropped, ...(fit ? { fit } : {}) };
+  const hints = languageHints(sorted, input.dictionaries);
+  return { ...(Object.keys(hints).length ? { hints } : {}), ...(input.dictionaries ? { dictionaries: input.dictionaries } : {}), effects: entries, links, kinds, postings, aliases, priors: { ...PRIORS, ...input.priors }, dropped, ...(fit ? { fit } : {}) };
 }
 
 /**
@@ -783,42 +785,84 @@ function scriptLanguage(query: string): string | undefined {
   return undefined;
 }
 
-// Explicit and distinct-script queries try their own phrases before standard search.
-function* searchStages(query: string, standard: Plan, lang?: string): Generator<Plan[]> {
-  const preferred = localPlan(query, lang ?? scriptLanguage(query));
-  if (preferred) yield [preferred];
-  yield [standard];
+// Only languages with overlapping scripts need membership tests. Each filter uses four
+// double-hashed probes into a printable six-bits-per-character bitmap (JSON and browser safe).
+const LATIN_LANGS = ['es', 'pt', 'fr', 'de'];
+const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+type LanguageHints = Record<string, string>;
+function probes(word: string, length: number): number[] {
+  const h = fnv1a(word);
+  const step = (fnv1a(word, 0x9e3779b9) | 1) >>> 0;
+  return [0, 1, 2, 3].map((i) => (h + i * step) % length);
 }
-
-/** Use the highest returned p, just like the CLI, not the first candidate's quality-weighted order. */
-function rescueFor(query: string, o: FindOptions, p: Plan, out: Match[]) {
-  if (p.ns || o.lang !== undefined || o.limit === 0) return;
-  const best = out.reduce((v, m) => Math.max(v, m.p), 0);
-  if (best >= WEAK_P) return;
-  const langs = /^[\p{Script=Han}\s]+$/u.test(query) ? ['ja'] : /\p{Script=Latin}/u.test(query) ? ['es', 'pt', 'fr', 'de'] : [];
-  const plans = langs.map((code) => localPlan(query, code)).filter((plan): plan is Plan => !!plan);
-  // A weak answer can still cover every word (for example, a low-prior English link).
-  // Only an exact translation may displace that evidence, not incidental words from a longer phrase.
-  const covered = /^[a-z]{1,3}$/i.test(query.trim()) || out.some((m) => m.kind !== 'kind' && m.matched >= p.tokens.length);
-  if (plans.length) return { plans, best: covered ? Infinity : best };
-}
-
-/** Compare the leading answer of each namespace, retaining the first language on a tie. */
-function scoreStage(plans: Plan[], lookup: Lookup, effects: number, priors: Priors, rescueBest?: number): { p: Plan; top: Scored[] } | undefined {
-  let winner: { p: Plan; top: Scored[] } | undefined;
-  for (const p of plans) {
-    if (!p.tokens.length) continue;
-    const top = score(p, lookup, effects, priors);
-    const next = top[0];
-    const best = winner?.top[0];
-    if (!next) continue;
-    if (rescueBest !== undefined && !next.exact &&
-      (next.matched < p.tokens.length || priors.own * ownFit(next.score, p.tokens.length) ** 2 <= rescueBest)) continue;
-    if (!best || (Number(next.exact) - Number(best.exact) || next.matched - best.matched || next.score - best.score) > 0) {
-      winner = { p, top };
+function languageHints(rows: readonly FindRow[], dictionaries?: Dictionaries): LanguageHints {
+  const hints: LanguageHints = {};
+  for (const lang of [...LATIN_LANGS, 'ja']) {
+    const tokens = new Set<string>();
+    const short = new Set<string>();
+    const add = (phrase: string): void => {
+      for (const word of localWords(phrase, lang)) {
+        if (lang === 'ja' && !/^\p{Script=Han}+$/u.test(word)) continue;
+        tokens.add(formOf(word, lang));
+      }
+    };
+    for (const row of rows) for (const phrase of row.find?.[lang] ?? []) {
+      add(phrase);
+      if (lang !== 'ja') {
+        const literal = localWords(phrase, lang).join(' ');
+        if (literal && literal.length <= 3) short.add(literal);
+      }
     }
+    if (short.size) hints[lang + 'Short'] = [...short].sort().join(' ');
+    for (const key of Object.keys(dictionaries?.[lang] ?? {})) add(key);
+    if (!tokens.size) continue;
+    for (const word of LOCAL_STOP[lang]!) tokens.add(formOf(word, lang));
+    const bits = new Uint8Array(Math.max(64, Math.ceil(tokens.size * 7 / 6)));
+    for (const word of tokens) for (const at of probes(word, bits.length * 6)) bits[Math.floor(at / 6)]! |= 1 << (at % 6);
+    hints[lang] = Array.from(bits, (b) => ALPHABET[b]).join('');
   }
-  return winner;
+  return hints;
+}
+function knows(hints: LanguageHints, lang: string, word: string): boolean {
+  const bits = hints[lang];
+  return !!bits && (LOCAL_STOP[lang]!.includes(word) || probes(formOf(word, lang), bits.length * 6).every((at) =>
+    (ALPHABET.indexOf(bits[Math.floor(at / 6)]!) & (1 << (at % 6))) !== 0));
+}
+
+/** The standard plan already fetched these keys. Do not request a separate English vocabulary. */
+function uncertain(query: string, standard: Plan, lookup: Lookup) {
+  if (/^[a-z0-9-]+\.[a-z0-9-]+$/i.test(query.trim())) return;
+  const han = /^[\p{Script=Han}\s]+$/u.test(query);
+  if (!han && !/\p{Script=Latin}/u.test(query)) return;
+  const tokens = han ? standard.tokens.map((t) => t.token) : words(query.replace(/ß/g, 'ss').replace(/œ/g, 'oe'));
+  if (lookup.get(exactKey(standard))) return;
+  const content = new Set(standard.tokens.map((t) => t.token));
+  const known = (word: string) => han ? !!lookup.get(`Z:${word}`) || !!lookup.get(`z:${word}`) :
+    !content.has(word) || !!lookup.get(stem(word)) || STOP_WORDS.has(word);
+  const accented = !han && /[^\x00-\x7f]/.test(query.replace(/[^\p{Script=Latin}]/gu, ''));
+  const count = tokens.filter(known).length;
+  if (!tokens.length || (count === tokens.length && !accented)) return;
+  // A folded English spelling is not evidence for an accent in a longer phrase.
+  // Single terms can themselves be primary keys in a legacy translation table.
+  return { tokens, han, count: accented && tokens.length > 1 ? Math.min(count, tokens.length - 1) : count };
+}
+function identify(hints: LanguageHints, check: NonNullable<ReturnType<typeof uncertain>>): string | undefined {
+  let high = check.count;
+  let best: string | undefined;
+  for (const lang of check.han ? ['ja'] : LATIN_LANGS) {
+    const hits = check.tokens.filter((word) => knows(hints, lang, word)).length;
+    if (hits > high) { high = hits; best = lang; }
+  }
+  // A short Latin abbreviation may be a standard prefix. Don't infer from a
+  // single such token unless it is a whole localized phrase.
+  if (best && !check.han && check.tokens.length === 1 && check.tokens[0]!.length <= 3 &&
+      !hints[best + 'Short']?.split(' ').includes(check.tokens[0]!)) return;
+  return best;
+}
+
+function searchPlans(query: string, standard: Plan, lang?: string): Plan[] {
+  const preferred = localPlan(query, lang);
+  return preferred ? [preferred, standard] : [standard];
 }
 
 const exactKey = (p: Plan): string => `${p.ns ?? ''}=${p.phrase}`;
@@ -1185,11 +1229,10 @@ export function rank(rows: readonly FindRow[], query: string, o: RankOptions = {
   const n = index.effects.length;
   const themes = o.themes ?? [];
   const elements = o.elements ?? [];
-  const translated = (p: Plan) => p.ns ? translate(p, index.dictionaries?.[p.ns.slice(0, -1)], themes) : p;
-  let winner: ReturnType<typeof scoreStage>;
-  for (const plans of searchStages(query, standard, o.lang)) {
-    winner = scoreStage(plans.map(translated), use, n, index.priors);
-    if (winner) break;
+  let lang = o.lang ?? scriptLanguage(query);
+  if (lang === undefined && index.hints) {
+    const check = uncertain(query, standard, use);
+    if (check) lang = identify(index.hints, check);
   }
   const results = (p: Plan, top: Scored[]): Match[] => {
     const { out, full, add } = answers(o, index.fit);
@@ -1206,12 +1249,12 @@ export function rank(rows: readonly FindRow[], query: string, o: RankOptions = {
     }
     return out;
   };
-  const { p, top } = winner ?? { p: standard, top: [] };
-  const out = results(p, top);
-  const rescue = rescueFor(query, o, p, out);
-  if (!rescue) return out;
-  const better = scoreStage(rescue.plans.map(translated), use, n, index.priors, rescue.best);
-  return better ? results(better.p, better.top) : out;
+  for (const raw of searchPlans(query, standard, lang)) {
+    const p = raw.ns ? translate(raw, index.dictionaries?.[raw.ns.slice(0, -1)], themes) : raw;
+    const top = p.tokens.length ? score(p, use, n, index.priors) : [];
+    if (top.length || !p.ns) return results(p, top);
+  }
+  return [];
 }
 
 // ---------------------------------------------------------------- the split index
@@ -1224,6 +1267,7 @@ export const TABLE = 256;
 
 /** manifest.json of a split keyword index (registry/k/v1/). */
 export interface FindManifest {
+  hints?: string;
   /** Optional language -> content hash. Old v1 indexes have no dictionary files. */
   dict?: Record<string, string>;
   format: number;
@@ -1333,7 +1377,11 @@ export function splitIndex(index: FindIndex, o: { registry: string; themes: read
     dict[lang] = hash;
     out.set(`dict/${lang}.${hash}.json`, text);
   }
+  const hintText = index.hints && JSON.stringify(index.hints);
+  const hints = hintText && hex8(fnv1a(hintText));
+  if (hints && hintText) out.set(`dict/id.${hints}.json`, hintText);
   const body = {
+    ...(hints ? { hints } : {}),
     ...(Object.keys(dict).length ? { dict } : {}),
     effects: index.effects.length, links: index.links.length, buckets, page, themes: [...o.themes], elements: [...o.elements], cap: LINK_CAP,
     priors: index.priors, kinds: index.kinds.map((k): FindManifest['kinds'][number] =>
@@ -1396,31 +1444,23 @@ export async function findIndexed(query: string, store: FindStore, o: FindOption
     return got;
   };
   const effectAt = async (ord: number): Promise<EffectEntry> => fromEffectRow((await page('e', pageOf(ord, m.page)))[ord % m.page] as EffectPageRow);
-  let winner: ReturnType<typeof scoreStage>;
   const buckets = new Map<number, Record<string, number[]>>();
   const lookup: Lookup = { get(key) {
     const bucket = buckets.get(bucketOf(key, m.buckets));
     return bucket && Object.hasOwn(bucket, key) ? bucket[key] : undefined;
   } };
-  const fetchPlans = async (raw: Plan[]): Promise<Plan[]> => {
-    const plans = await Promise.all(raw.map(async (p) => {
-      if (!p.ns) return p;
-      const lang = p.ns.slice(0, -1);
-      const hash = m.dict?.[lang];
-      if (!hash || !/^[0-9a-f]{8}$/.test(hash)) return p;
-      const dict = await store.get(`dict/${lang}.${hash}.json`) as Dictionary;
-      return translate(p, dict, m.themes);
-    }));
-    const wanted = new Set(plans.filter((p) => p.tokens.length).flatMap(keysOf).map((k) => bucketOf(k, m.buckets)));
+  const fetchKeys = async (keys: string[]): Promise<void> => {
+    const wanted = new Set(keys.map((k) => bucketOf(k, m.buckets)));
     await Promise.all([...wanted].filter((n) => !buckets.has(n)).map(async (n) => {
       const path = await pathIn(store, 't', n);
       buckets.set(n, await store.get(path) as Record<string, number[]>);
     }));
-    return plans;
   };
-  for (const plans of searchStages(query, standard, o.lang)) {
-    winner = scoreStage(await fetchPlans(plans), lookup, m.effects, m.priors);
-    if (winner) break;
+  let lang = o.lang ?? scriptLanguage(query);
+  if (lang === undefined && m.hints && /^[0-9a-f]{8}$/.test(m.hints)) {
+    if (standard.tokens.length) await fetchKeys(keysOf(standard));
+    const check = uncertain(query, standard, lookup);
+    if (check) lang = identify(await store.get(`dict/id.${m.hints}.json`) as LanguageHints, check);
   }
   const fit = o.profile ? await readFit(store) : undefined;
   const results = async (p: Plan, top: Scored[]): Promise<Match[]> => {
@@ -1448,12 +1488,19 @@ export async function findIndexed(query: string, store: FindStore, o: FindOption
     }
     return out;
   };
-  const { p, top } = winner ?? { p: standard, top: [] };
-  const out = await results(p, top);
-  const rescue = rescueFor(query, o, p, out);
-  if (!rescue) return out;
-  const better = scoreStage(await fetchPlans(rescue.plans), lookup, m.effects, m.priors, rescue.best);
-  return better ? results(better.p, better.top) : out;
+  for (let p of searchPlans(query, standard, lang)) {
+    if (p.ns) {
+      const code = p.ns.slice(0, -1);
+      const hash = m.dict?.[code];
+      if (hash && /^[0-9a-f]{8}$/.test(hash)) {
+        p = translate(p, await store.get(`dict/${code}.${hash}.json`) as Dictionary, m.themes);
+      }
+    }
+    if (p.tokens.length) await fetchKeys(keysOf(p));
+    const top = p.tokens.length ? score(p, lookup, m.effects, m.priors) : [];
+    if (top.length || !p.ns) return results(p, top);
+  }
+  return [];
 }
 
 /** A live id for an id that may be an earlier one, by a manifest's alias table. */

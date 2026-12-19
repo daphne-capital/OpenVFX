@@ -763,7 +763,8 @@ function buildIndex(rows, input = {}) {
   }
   const graded = sorted.filter((r) => r.fit);
   const fit = graded.length ? Object.fromEntries(graded.map((r) => [r.id, r.fit])) : void 0;
-  return { ...input.dictionaries ? { dictionaries: input.dictionaries } : {}, effects: entries, links, kinds, postings, aliases, priors: { ...PRIORS, ...input.priors }, dropped, ...fit ? { fit } : {} };
+  const hints = languageHints(sorted, input.dictionaries);
+  return { ...Object.keys(hints).length ? { hints } : {}, ...input.dictionaries ? { dictionaries: input.dictionaries } : {}, effects: entries, links, kinds, postings, aliases, priors: { ...PRIORS, ...input.priors }, dropped, ...fit ? { fit } : {} };
 }
 function addTranslations(postings, tables, blocked, cap) {
   const put2 = (key, found) => {
@@ -994,34 +995,74 @@ function scriptLanguage(query) {
   if (/[\p{Script=Hiragana}\p{Script=Katakana}]/u.test(query)) return "ja";
   return void 0;
 }
-function* searchStages(query, standard, lang) {
-  const preferred = localPlan(query, lang ?? scriptLanguage(query));
-  if (preferred) yield [preferred];
-  yield [standard];
+const LATIN_LANGS = ["es", "pt", "fr", "de"];
+const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+function probes(word, length) {
+  const h = fnv1a(word);
+  const step = (fnv1a(word, 2654435769) | 1) >>> 0;
+  return [0, 1, 2, 3].map((i) => (h + i * step) % length);
 }
-function rescueFor(query, o, p, out) {
-  if (p.ns || o.lang !== void 0 || o.limit === 0) return;
-  const best = out.reduce((v, m) => Math.max(v, m.p), 0);
-  if (best >= WEAK_P) return;
-  const langs = /^[\p{Script=Han}\s]+$/u.test(query) ? ["ja"] : /\p{Script=Latin}/u.test(query) ? ["es", "pt", "fr", "de"] : [];
-  const plans = langs.map((code) => localPlan(query, code)).filter((plan2) => !!plan2);
-  const covered = /^[a-z]{1,3}$/i.test(query.trim()) || out.some((m) => m.kind !== "kind" && m.matched >= p.tokens.length);
-  if (plans.length) return { plans, best: covered ? Infinity : best };
+function languageHints(rows, dictionaries) {
+  const hints = {};
+  for (const lang of [...LATIN_LANGS, "ja"]) {
+    const tokens = /* @__PURE__ */ new Set();
+    const short = /* @__PURE__ */ new Set();
+    const add = (phrase) => {
+      for (const word of localWords(phrase, lang)) {
+        if (lang === "ja" && !/^\p{Script=Han}+$/u.test(word)) continue;
+        tokens.add(formOf(word, lang));
+      }
+    };
+    for (const row of rows) for (const phrase of row.find?.[lang] ?? []) {
+      add(phrase);
+      if (lang !== "ja") {
+        const literal = localWords(phrase, lang).join(" ");
+        if (literal && literal.length <= 3) short.add(literal);
+      }
+    }
+    if (short.size) hints[lang + "Short"] = [...short].sort().join(" ");
+    for (const key of Object.keys(dictionaries?.[lang] ?? {})) add(key);
+    if (!tokens.size) continue;
+    for (const word of LOCAL_STOP[lang]) tokens.add(formOf(word, lang));
+    const bits = new Uint8Array(Math.max(64, Math.ceil(tokens.size * 7 / 6)));
+    for (const word of tokens) for (const at of probes(word, bits.length * 6)) bits[Math.floor(at / 6)] |= 1 << at % 6;
+    hints[lang] = Array.from(bits, (b) => ALPHABET[b]).join("");
+  }
+  return hints;
 }
-function scoreStage(plans, lookup, effects, priors, rescueBest) {
-  let winner;
-  for (const p of plans) {
-    if (!p.tokens.length) continue;
-    const top = score(p, lookup, effects, priors);
-    const next = top[0];
-    const best = winner?.top[0];
-    if (!next) continue;
-    if (rescueBest !== void 0 && !next.exact && (next.matched < p.tokens.length || priors.own * ownFit(next.score, p.tokens.length) ** 2 <= rescueBest)) continue;
-    if (!best || (Number(next.exact) - Number(best.exact) || next.matched - best.matched || next.score - best.score) > 0) {
-      winner = { p, top };
+function knows(hints, lang, word) {
+  const bits = hints[lang];
+  return !!bits && (LOCAL_STOP[lang].includes(word) || probes(formOf(word, lang), bits.length * 6).every((at) => (ALPHABET.indexOf(bits[Math.floor(at / 6)]) & 1 << at % 6) !== 0));
+}
+function uncertain(query, standard, lookup) {
+  if (/^[a-z0-9-]+\.[a-z0-9-]+$/i.test(query.trim())) return;
+  const han = /^[\p{Script=Han}\s]+$/u.test(query);
+  if (!han && !/\p{Script=Latin}/u.test(query)) return;
+  const tokens = han ? standard.tokens.map((t) => t.token) : words(query.replace(/ß/g, "ss").replace(/œ/g, "oe"));
+  if (lookup.get(exactKey(standard))) return;
+  const content = new Set(standard.tokens.map((t) => t.token));
+  const known = (word) => han ? !!lookup.get(`Z:${word}`) || !!lookup.get(`z:${word}`) : !content.has(word) || !!lookup.get(stem(word)) || STOP_WORDS.has(word);
+  const accented = !han && /[^\x00-\x7f]/.test(query.replace(/[^\p{Script=Latin}]/gu, ""));
+  const count = tokens.filter(known).length;
+  if (!tokens.length || count === tokens.length && !accented) return;
+  return { tokens, han, count: accented && tokens.length > 1 ? Math.min(count, tokens.length - 1) : count };
+}
+function identify(hints, check) {
+  let high = check.count;
+  let best;
+  for (const lang of check.han ? ["ja"] : LATIN_LANGS) {
+    const hits = check.tokens.filter((word) => knows(hints, lang, word)).length;
+    if (hits > high) {
+      high = hits;
+      best = lang;
     }
   }
-  return winner;
+  if (best && !check.han && check.tokens.length === 1 && check.tokens[0].length <= 3 && !hints[best + "Short"]?.split(" ").includes(check.tokens[0])) return;
+  return best;
+}
+function searchPlans(query, standard, lang) {
+  const preferred = localPlan(query, lang);
+  return preferred ? [preferred, standard] : [standard];
 }
 const exactKey = (p) => `${p.ns ?? ""}=${p.phrase}`;
 function keysOf(p) {
@@ -1313,33 +1354,32 @@ function rank(rows, query, o = {}) {
   const n = index.effects.length;
   const themes = o.themes ?? [];
   const elements = o.elements ?? [];
-  const translated = (p2) => p2.ns ? translate(p2, index.dictionaries?.[p2.ns.slice(0, -1)], themes) : p2;
-  let winner;
-  for (const plans of searchStages(query, standard, o.lang)) {
-    winner = scoreStage(plans.map(translated), use, n, index.priors);
-    if (winner) break;
+  let lang = o.lang ?? scriptLanguage(query);
+  if (lang === void 0 && index.hints) {
+    const check = uncertain(query, standard, use);
+    if (check) lang = identify(index.hints, check);
   }
-  const results = (p2, top2) => {
-    const { out: out2, full, add } = answers(o, index.fit);
+  const results = (p, top) => {
+    const { out, full, add } = answers(o, index.fit);
     const matchAt = (s) => {
       const link = s.ord >= n ? index.links[s.ord - n] : void 0;
-      return matchOf(s, p2, index.priors, (link ? link.e : [s.ord]).map((ord) => index.effects[ord]), link, themes, elements);
+      return matchOf(s, p, index.priors, (link ? link.e : [s.ord]).map((ord) => index.effects[ord]), link, themes, elements);
     };
-    const first = top2[0] && matchAt(top2[0]);
-    const near = top2[0]?.preserved ? null : fallback(p2, index.kinds, first);
-    if (near) add(kindMatch(p2, near, index.effects[near.kind.lead], index.priors, themes, elements), top2[0]?.order ?? 0);
-    for (const s of top2) {
+    const first = top[0] && matchAt(top[0]);
+    const near = top[0]?.preserved ? null : fallback(p, index.kinds, first);
+    if (near) add(kindMatch(p, near, index.effects[near.kind.lead], index.priors, themes, elements), top[0]?.order ?? 0);
+    for (const s of top) {
       if (full(s)) break;
-      add(s === top2[0] ? first : matchAt(s), s.order);
+      add(s === top[0] ? first : matchAt(s), s.order);
     }
-    return out2;
+    return out;
   };
-  const { p, top } = winner ?? { p: standard, top: [] };
-  const out = results(p, top);
-  const rescue = rescueFor(query, o, p, out);
-  if (!rescue) return out;
-  const better = scoreStage(rescue.plans.map(translated), use, n, index.priors, rescue.best);
-  return better ? results(better.p, better.top) : out;
+  for (const raw of searchPlans(query, standard, lang)) {
+    const p = raw.ns ? translate(raw, index.dictionaries?.[raw.ns.slice(0, -1)], themes) : raw;
+    const top = p.tokens.length ? score(p, use, n, index.priors) : [];
+    if (top.length || !p.ns) return results(p, top);
+  }
+  return [];
 }
 const INLINE_HASHES = 512;
 const TABLE = 256;
@@ -1400,7 +1440,11 @@ function splitIndex(index, o) {
     dict[lang] = hash;
     out.set(`dict/${lang}.${hash}.json`, text2);
   }
+  const hintText = index.hints && JSON.stringify(index.hints);
+  const hints = hintText && hex8(fnv1a(hintText));
+  if (hints && hintText) out.set(`dict/id.${hints}.json`, hintText);
   const body = {
+    ...hints ? { hints } : {},
     ...Object.keys(dict).length ? { dict } : {},
     effects: index.effects.length,
     links: index.links.length,
@@ -1462,63 +1506,62 @@ async function findIndexed(query, store, o = {}) {
     return got;
   };
   const effectAt = async (ord) => fromEffectRow((await page("e", pageOf(ord, m.page)))[ord % m.page]);
-  let winner;
   const buckets = /* @__PURE__ */ new Map();
   const lookup = { get(key) {
     const bucket = buckets.get(bucketOf(key, m.buckets));
     return bucket && Object.hasOwn(bucket, key) ? bucket[key] : void 0;
   } };
-  const fetchPlans = async (raw) => {
-    const plans = await Promise.all(raw.map(async (p2) => {
-      if (!p2.ns) return p2;
-      const lang = p2.ns.slice(0, -1);
-      const hash = m.dict?.[lang];
-      if (!hash || !/^[0-9a-f]{8}$/.test(hash)) return p2;
-      const dict = await store.get(`dict/${lang}.${hash}.json`);
-      return translate(p2, dict, m.themes);
-    }));
-    const wanted = new Set(plans.filter((p2) => p2.tokens.length).flatMap(keysOf).map((k) => bucketOf(k, m.buckets)));
+  const fetchKeys = async (keys) => {
+    const wanted = new Set(keys.map((k) => bucketOf(k, m.buckets)));
     await Promise.all([...wanted].filter((n) => !buckets.has(n)).map(async (n) => {
       const path = await pathIn(store, "t", n);
       buckets.set(n, await store.get(path));
     }));
-    return plans;
   };
-  for (const plans of searchStages(query, standard, o.lang)) {
-    winner = scoreStage(await fetchPlans(plans), lookup, m.effects, m.priors);
-    if (winner) break;
+  let lang = o.lang ?? scriptLanguage(query);
+  if (lang === void 0 && m.hints && /^[0-9a-f]{8}$/.test(m.hints)) {
+    if (standard.tokens.length) await fetchKeys(keysOf(standard));
+    const check = uncertain(query, standard, lookup);
+    if (check) lang = identify(await store.get(`dict/id.${m.hints}.json`), check);
   }
   const fit = o.profile ? await readFit(store) : void 0;
-  const results = async (p2, top2) => {
+  const results = async (p, top) => {
     const matchAt = async (s) => {
-      if (s.ord < m.effects) return matchOf(s, p2, m.priors, [await effectAt(s.ord)], void 0, m.themes, m.elements);
+      if (s.ord < m.effects) return matchOf(s, p, m.priors, [await effectAt(s.ord)], void 0, m.themes, m.elements);
       const n = s.ord - m.effects;
       const link = fromLinkRow((await page("l", pageOf(n, m.page)))[n % m.page]);
-      return matchOf(s, p2, m.priors, await Promise.all(link.e.map(effectAt)), link, m.themes, m.elements);
+      return matchOf(s, p, m.priors, await Promise.all(link.e.map(effectAt)), link, m.themes, m.elements);
     };
     const limit = o.limit ?? 10;
-    const { out: out2, add, full } = answers(o, fit);
+    const { out, add, full } = answers(o, fit);
     const compose = async (first) => {
       const kinds = (m.kinds ?? []).map(([id, lead, w, modes]) => ({ id, lead, words: w, modes }));
-      const near = top2[0]?.preserved ? null : fallback(p2, kinds, first);
-      if (near) add(kindMatch(p2, near, await effectAt(near.kind.lead), m.priors, m.themes, m.elements), top2[0]?.order ?? 0);
+      const near = top[0]?.preserved ? null : fallback(p, kinds, first);
+      if (near) add(kindMatch(p, near, await effectAt(near.kind.lead), m.priors, m.themes, m.elements), top[0]?.order ?? 0);
     };
-    if (!top2.length) await compose();
-    for (let i = 0; i < top2.length && !full(top2[i]); ) {
-      const batch = top2.slice(i, i + Math.max(1, limit - out2.length) + 2);
+    if (!top.length) await compose();
+    for (let i = 0; i < top.length && !full(top[i]); ) {
+      const batch = top.slice(i, i + Math.max(1, limit - out.length) + 2);
       const matches = await Promise.all(batch.map(matchAt));
       if (i === 0) await compose(matches[0]);
       i += batch.length;
       matches.forEach((match, j) => add(match, batch[j].order));
     }
-    return out2;
+    return out;
   };
-  const { p, top } = winner ?? { p: standard, top: [] };
-  const out = await results(p, top);
-  const rescue = rescueFor(query, o, p, out);
-  if (!rescue) return out;
-  const better = scoreStage(await fetchPlans(rescue.plans), lookup, m.effects, m.priors, rescue.best);
-  return better ? results(better.p, better.top) : out;
+  for (let p of searchPlans(query, standard, lang)) {
+    if (p.ns) {
+      const code = p.ns.slice(0, -1);
+      const hash = m.dict?.[code];
+      if (hash && /^[0-9a-f]{8}$/.test(hash)) {
+        p = translate(p, await store.get(`dict/${code}.${hash}.json`), m.themes);
+      }
+    }
+    if (p.tokens.length) await fetchKeys(keysOf(p));
+    const top = p.tokens.length ? score(p, lookup, m.effects, m.priors) : [];
+    if (top.length || !p.ns) return results(p, top);
+  }
+  return [];
 }
 const liveId = (id, aliases) => aliases && Object.hasOwn(aliases, id) ? aliases[id] : id;
 function targetOffset(rotation) {
