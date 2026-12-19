@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/bending-glow-line.ts": "1610eeee8e928a9ce55877712771526f2a619ff28363e3aa40ed68fca4aa6819"
+    "effects/light/bending-glow-line.ts": "fbb244c4bddaf70f2fe8dc630b7c226966010b1b47c8e3e11814863bd6cf1440"
   },
-  "core": "6c72e12c8",
+  "core": "20e2d05da",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -35,6 +35,7 @@
       "airDrift",
       "meetingTrails",
       "scrollSeal",
+      "fishingTug",
       "crackingLines"
     ],
     "variantReach": {
@@ -46,6 +47,7 @@
       "airDrift": 2.15,
       "meetingTrails": 2.115,
       "scrollSeal": 2.4,
+      "fishingTug": 2.255,
       "crackingLines": 1.932
     },
     "closest": {

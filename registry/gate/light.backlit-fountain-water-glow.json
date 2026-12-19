@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/backlit-fountain-water-glow.ts": "dc9c5a403cf119397a103d4726bd1325525845794e42eb190826772575c20044",
+    "effects/light/backlit-fountain-water-glow.ts": "2ab828292a1b99a5f49bd15c98a166854bafd7887061cabde0f1ad7f3d74311b",
     "shapes/backlit-fountain-water.ts": "b51396acbfc4f9bbc262471982b091abd1cd04a255967168028e489f20ed28c7"
   },
-  "core": "6c72e12c",
+  "core": "20e2d05da",
   "warned": [],
   "numbers": {
     "particles": 37,
@@ -40,6 +40,7 @@
       "moonlitCourtyard",
       "prismSunburst",
       "waterOnly",
+      "liquidMoonlight",
       "compactGarden"
     ],
     "variantReach": {
@@ -47,6 +48,7 @@
       "moonlitCourtyard": 1.865,
       "prismSunburst": 2.425,
       "waterOnly": 2.05,
+      "liquidMoonlight": 1.696,
       "compactGarden": 1.26
     },
     "closest": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "impact.snow-ink-stamp",
   "src": {
-    "effects/impact/snow-ink-stamp.ts": "1b78a2cfd289314d2a3cacea3dfe261d17b0034127f39be127a3bda11f4ffb5e"
+    "effects/impact/snow-ink-stamp.ts": "4309a8fd91079b8ef1001255e0e0927c090a633437f867c5494cbe882032dfd4"
   },
   "kind": "branch",
   "kind2": "glyph",
@@ -104,6 +104,17 @@
         "c": [
           "ink drying on paper",
           "sepia rubber stamp"
+        ]
+      },
+      "dryInk": {
+        "e": [
+          "dry ink cracking around mushroom",
+          "cracked dried ink",
+          "splitting ink blot"
+        ],
+        "c": [
+          "cracks around mushroom stem",
+          "fractured black pigment"
         ]
       }
     },

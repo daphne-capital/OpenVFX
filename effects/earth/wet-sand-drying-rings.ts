@@ -46,7 +46,7 @@ export default defineEffect({
   },
   events: ['water.splash'],
   timing: 'once', duration, extent: 2.5, extentMax: 3.4,
-  kind: 'rings', objects: ['sand'],
+  kind: 'creep', objects: ['sand'],
   params: {
     radius: { default: 2.5, min: 1.5, max: 3.4, about: 'Half span of the sandy hollow.' },
     depth: { default: 0.68, min: 0.43, max: 0.96, about: 'Front to back depth relative to the span.' },
@@ -60,6 +60,11 @@ export default defineEffect({
     shimmer: {
       about: 'Sunlight shimmers across wet beach sand that stays glossy as the tide pauses.',
       colors: ['#dba669', '#70503d', '#8bd6df', '#fffae1'], params: { drying: 0.08, gloss: 1.4, drift: 5, depth: 0.52 },
+    },
+    sunGlints: {
+      about: 'Small golden flecks of sunlight sparkle across a film of water on wet sand.',
+      colors: ['#e6b872', '#75543b', '#ffe390', '#fffffa'],
+      params: { radius: 2.85, depth: 0.7, grain: 74, gloss: 0.45, drift: 6, drying: 0.08, bands: 2 },
     },
     saltFlats: {
       about: 'Close pale crusts settle across a broad shallow salt pan.',
