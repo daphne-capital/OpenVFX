@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "liquid.chocolate-flood",
+  "src": {
+    "effects/liquid/chocolate-flood.ts": "41d59b8eee2e88d59add381bd6c5b310c99ce4b2840ae0b41221bb3fe5fa0140"
+  },
+  "kind": "liquid",
+  "kind2": null,
+  "objects": [
+    "rocks"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid"
+    ],
+    "c": [
+      "water"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T10:17:59.860Z",
+  "passes": 1,
+  "note": "A thick cascade spreads into a pool with scattered splashes.",
+  "flags": []
+}

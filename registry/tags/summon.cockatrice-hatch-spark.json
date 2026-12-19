@@ -14,17 +14,18 @@
   "cats": {
     "y": [
       "summon",
-      "spawn"
+      "spawn",
+      "fire"
     ],
     "c": [
-      "fire",
-      "smoke"
+      "smoke",
+      "arcane"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T09:43:28.744Z",
-  "passes": 1,
-  "note": "Glowing cracks, heat shimmer and curling steam precede a spark burst.",
+  "at": "2026-12-19T10:17:59.723Z",
+  "passes": 2,
+  "note": "Heat shimmer, curling steam, luminous fissures and hatching sparks remain.",
   "flags": [
     "moving-matter:egg"
   ],

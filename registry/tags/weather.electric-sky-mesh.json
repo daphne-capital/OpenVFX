@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "weather.electric-sky-mesh",
+  "src": {
+    "effects/weather/electric-sky-mesh.ts": "c1e106f1903714d72f448c1b245ae327a5a90939de64cc0671b980d78af0b0f8"
+  },
+  "kind": "branch",
+  "kind2": "glints",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "lightning",
+      "weather",
+      "energy"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T10:17:59.974Z",
+  "passes": 1,
+  "note": "Flickering electric strands form a net with flashing junctions.",
+  "flags": []
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ui.parchment-clouds",
+  "src": {
+    "effects/ui/parchment-clouds.ts": "6d0e09cd9f63864a54a751647e76e27a00b43fc15102875dd4bdc885bfdd7e32"
+  },
+  "kind": "trace",
+  "kind2": "glyph",
+  "objects": [
+    "parchment"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "reward"
+    ],
+    "c": [
+      "signature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T10:17:59.944Z",
+  "passes": 1,
+  "note": "The curling cloud crest and two ornamental flourishes still draw in.",
+  "flags": []
+}

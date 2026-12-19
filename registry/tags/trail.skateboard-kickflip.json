@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "trail.skateboard-kickflip",
+  "src": {
+    "effects/trail/skateboard-kickflip.ts": "4a70fffbb0d72d481cf2e00b793fe94d39484a341e9e12b2c545e1ad31e0f673"
+  },
+  "kind": "trail",
+  "kind2": "spray",
+  "objects": [
+    "board"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail",
+      "jump",
+      "vehicle"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T10:17:59.869Z",
+  "passes": 1,
+  "note": "Paired wheel streaks arc upward from takeoff sparks toward a glint.",
+  "flags": [
+    "moving-matter:board"
+  ]
+}
