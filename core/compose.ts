@@ -2,7 +2,8 @@
 // blast, then the burning it leaves); `compose` plays several at once. Both are built on play and cue alone, so they
 // work with a player from createVfx and with any host's.
 import { restyled, sharedChain } from './resolve.ts';
-import type { Combo, EffectDef, Handle, PlayOptions, Step, Styling } from './types.ts';
+import { hash } from './rng.ts';
+import type { Combo, EffectDef, Handle, PlayOptions, Repeat, Step, Styling } from './types.ts';
 
 /** Anything that plays effects: a player from createVfx, or a host's. */
 export interface Plays {
@@ -31,7 +32,12 @@ export function claimSurface(o: ContactOptions): boolean {
 export class Group implements Handle {
   protected readonly members: Handle[];
 
-  constructor(members: Handle[] = []) { this.members = members; }
+  private readonly offsets?: readonly (readonly [number, number])[];
+
+  constructor(members: Handle[] = [], offsets?: readonly (readonly [number, number])[]) {
+    this.members = members;
+    this.offsets = offsets;
+  }
   /** Steps of a sequence that have not started yet. */
   waiting = 0;
   /** stop() or kill() was called: nothing more starts. */
@@ -59,7 +65,10 @@ export class Group implements Handle {
   moveTo(x: number, y: number, z = 0): void {
     if (!num(x) || !num(y)) return;
     this.place = [x, y, num(z) ? z : 0];
-    for (const m of this.members) m.moveTo(x, y, z);
+    for (let i = 0; i < this.members.length; i++) {
+      const d = this.offsets?.[i];
+      this.members[i]?.moveTo(d ? x + d[0] : x, d ? y + d[1] : y, z);
+    }
   }
 
   aim(x: number, y: number, z = 0): void {
@@ -204,6 +213,39 @@ export class Groups {
 
   end(): void {
     for (const g of this.live.splice(0)) g.kill();
+  }
+
+  /** One row of ordinary plays. Only the admitted copies count towards the group's single completion. */
+  repeat(o: PlayOptions, spec: Required<Repeat>, seed: number, start: (copy: PlayOptions, placement: { row: Handle; lag: number }) => Handle): Handle {
+    const members: Handle[] = [];
+    const offsets: [number, number][] = [];
+    const row = new Group(members, offsets);
+    let left = spec.count;
+    const end = (): void => { if (--left === 0 && typeof o.onEnd === 'function') o.onEnd(); };
+    // As for a surface companion, sample the game once per update, even after the first copy has ended.
+    let follow = typeof o.follow === 'function' ? o.follow : undefined;
+    let at: ReturnType<NonNullable<PlayOptions['follow']>>;
+    for (let i = 0; i < spec.count; i++) {
+      const dx = i * spec.offset[0]; const dy = i * spec.offset[1];
+      const index = members.length;
+      const copy: PlayOptions = {
+        ...o, x: (num(o.x) ? o.x : 0) + dx, y: (num(o.y) ? o.y : 0) + dy,
+        seed: i === 0 ? seed : hash(seed, i), onEnd: end,
+      };
+      if (follow) copy.follow = () => {
+        if (!follow) return null;
+        if (members.findIndex(m => m.alive) === index) {
+          try { at = follow.call(o); }
+          catch (error) { follow = undefined; throw error; }
+        }
+        return at && [at[0] + dx, at[1] + dy, at[2]];
+      };
+      const h = start(copy, { row, lag: i * spec.delay });
+      if (!h.alive) { left--; continue; }
+      members.push(h);
+      offsets.push([dx, dy]);
+    }
+    return members.length ? this.keep(row) : DEAD;
   }
 
   /**
