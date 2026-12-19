@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.americana",
   "src": {
-    "effects/ambient/americana.ts": "280d6a7f1345f75809c2db6dddf5dc6d4ee13c7ac38d78792288d7b07f42aa15"
+    "effects/ambient/americana.ts": "21aa9e7fb80437010052bf1365f9c4fcb27bb31f31f0e2178b2b2930ed51c8b4"
   },
   "kind": "lamprow",
   "kind2": "glow",
@@ -133,6 +133,18 @@
           "night market neon sign",
           "stuttering shop letters",
           "street stall glow sign"
+        ]
+      },
+      "motelLightsOut": {
+        "e": [
+          "motel sign letters extinguish sequentially",
+          "neon letters go dark sequentially",
+          "motel sign shutting off",
+          "neon sign lights out"
+        ],
+        "c": [
+          "one letter at a time",
+          "right to left shutdown"
         ]
       }
     },

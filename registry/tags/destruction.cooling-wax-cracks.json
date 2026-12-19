@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.cooling-wax-cracks",
   "src": {
-    "effects/destruction/cooling-wax-cracks.ts": "15e109c1a70b260ca0ffd06b39f1371a06fecbfd4bb09d7157639e72916ce928"
+    "effects/destruction/cooling-wax-cracks.ts": "c4886bb330ad50a8c885050c9f14925c6d3bac438c5d908090115b94d1708bc9"
   },
   "kind": "branch",
   "kind2": null,
@@ -101,6 +101,18 @@
         "c": [
           "wine bottle wax seal",
           "red wax bottle cap"
+        ]
+      },
+      "coolingTar": {
+        "e": [
+          "cooling tar dulls and cracks",
+          "black tar losing its shine",
+          "bitumen hardens and splits",
+          "cracking tar puddle"
+        ],
+        "c": [
+          "asphalt cooling",
+          "pitch setting"
         ]
       }
     },

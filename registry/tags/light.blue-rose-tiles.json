@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.blue-rose-tiles",
   "src": {
-    "effects/light/blue-rose-tiles.ts": "05f62f92988716755471b6fe97220ea711b61c9439bf7326a1c77ba9789a9491"
+    "effects/light/blue-rose-tiles.ts": "0ffa5b0e98f9394cf73617d7b01f88ccebfdd12a23d69375476f967c01cf60e1"
   },
   "kind": "sweep",
   "kind2": "glints",
@@ -91,6 +91,18 @@
         "c": [
           "fast red petal glints",
           "gilded palace tiles"
+        ]
+      },
+      "brassInlay": {
+        "e": [
+          "brass floor patterns glow softly",
+          "softly glowing brass inlay",
+          "warm brass floor rosettes",
+          "golden floral tile glow"
+        ],
+        "c": [
+          "gilded ballroom tiles",
+          "metallic floral paving"
         ]
       }
     },

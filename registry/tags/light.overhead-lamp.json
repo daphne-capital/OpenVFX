@@ -131,6 +131,7 @@
     "flickering bulb above empty workbench",
     "flickering lamplight on dinner table",
     "replacement beacon bulb flickers on",
-    "bare bulb flickers to life"
+    "bare bulb flickers to life",
+    "steady overhead bench light falloff"
   ]
 }

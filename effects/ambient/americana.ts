@@ -48,6 +48,12 @@ export default defineEffect({
       about: 'A slow motel sign in sickly green and amber: wide spread, a deep puddle and a heavy hum.',
       colors: ['#7dff5a', '#ffb02e', '#e8ff9c', '#fffbe0'], params: { tubes: 8, strikeDelay: 0.26, glowSpread: 1.5, hum: 1, reflection: 1 },
     },
+    motelLightsOut: {
+      about: 'Five neon letters on a motel sign go dark one by one from right to left.',
+      reverse: true,
+      colors: ['#ff493c', '#43e9cd', '#ffa552', '#fff3dc'],
+      params: { tubes: 5, strikeDelay: 0.28, spacing: 1.15, size: 1.12, flicker: 0, hum: 0, sparks: 0, glowSpread: 0.85, reflection: 0.35 },
+    },
     dim: {
       about: 'A tired sign with thinner tubes, little glow and a faint reflection, still stuttering.',
       params: { tubeWidth: 0.8, glowSpread: 0.5, reflection: 0.3, flicker: 1, sparks: 0 }, parts: { pool: { off: true } },

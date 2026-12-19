@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.blinking-tiny-warm-ring",
   "src": {
-    "effects/light/blinking-tiny-warm-ring.ts": "ec6eecc1fd1e430ff6f6e3811d2193414dd8a638ca0e04eeb694dc7c763009c7"
+    "effects/light/blinking-tiny-warm-ring.ts": "766285214f6173ca73c03ad8c82531ccb25faed780fda0e06ee24356e52ee5c9"
   },
   "kind": "rings",
   "kind2": "glow",
@@ -194,6 +194,17 @@
         ],
         "c": [
           "circular warning indicator"
+        ]
+      },
+      "cornerFlash": {
+        "e": [
+          "white corner flash every second",
+          "upper right flashing light",
+          "white corner blink"
+        ],
+        "c": [
+          "one second interval",
+          "corner indicator"
         ]
       }
     },

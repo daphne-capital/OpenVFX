@@ -71,6 +71,12 @@ export default defineEffect({
       parts: { mist: { off: true }, threads: { colors: ['#53cc83', '#266949', '#6cb244', '#76ce45'] } },
       params: { cells: 4.4, width: 0.016, billow: 0.66, curl: 0.48, growth: 0.56, drift: 1.55 },
     },
+    glassNet: {
+      about: 'Glass threads weave outward into a clear net with white glints at the joins.',
+      colors: ['#82d3ed', '#38749a', '#295e9b', '#ffffff'], glow: 0.24, speed: 0.85,
+      parts: { mist: { off: true } },
+      params: { cells: 4.1, width: 0.016, billow: 0.55, curl: 0.45, growth: 0.54, drift: 0.22 },
+    },
     silverWall: {
       about: 'A broad silver web rises through blue water to form an underwater barrier.',
       colors: ['#daeafa', '#256487', '#81bad4', '#f7ffff'], stretch: [1.35, 1],

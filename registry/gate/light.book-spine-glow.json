@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/book-spine-glow.ts": "464916e3b0c8aa66fe49fb2e40d91641debab0ceb96456dce7734b25b5b1c9fe",
+    "effects/light/book-spine-glow.ts": "2bbf56b7e5393070d7d353304af0fc9c83945e298d23db6efb3e45ff68796f1b",
     "shapes/book-spine-glow.ts": "fd3a398db612b9735186c5745f9dd4fb8ada386efa6ed00a62d4392ce5610752"
   },
-  "core": "3d8004f42",
+  "core": "20e2d05da",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -31,12 +31,14 @@
     "variants": [
       "candlelit",
       "moonlit",
-      "secretDoor"
+      "secretDoor",
+      "doorSeam"
     ],
     "variantReach": {
       "candlelit": 2.34,
       "moonlit": 2.46,
-      "secretDoor": 2
+      "secretDoor": 2,
+      "doorSeam": 2.55
     },
     "closest": {
       "id": "water.carved-stone-runoff",

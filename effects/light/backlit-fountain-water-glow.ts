@@ -286,7 +286,7 @@ export default defineEffect({
   id: 'light.backlit-fountain-water-glow',
   title: 'Backlit Fountain Water Glow',
   category: 'light',
-  kind: 'glow',
+  kind: 'lightcast',
   objects: ['fountain'],
   use: 'A tiered courtyard fountain backlit by a glowing halo and fanning beams illuminating its arcing jets, cascading water veil and mist; place at the basin centre.',
   find: {
@@ -376,6 +376,18 @@ export default defineEffect({
       colors: ['#7ce8ff', '#2168b5', '#fff4b8'],
       parts: { fountain: { off: true } },
       params: { glowSpread: 1.2, mistRate: 24 },
+    },
+    liquidMoonlight: {
+      about: 'Twin streams of liquid moonlight arc into a shimmering blue pool.',
+      colors: ['#88b4ff', '#526cc9', '#d5e7ff', '#fafcff'],
+      speed: 0.72,
+      parts: {
+        fountain: { off: true },
+        backlight: { off: true },
+        waterVeil: { colors: ['#537fd2', '#101d47', '#132457'] },
+        waterJets: { size: 1.6 },
+      },
+      params: { fountainScale: 1.12, jetCount: 2, jetHeight: 1.06, jetSpread: 0.77, sprayRate: 3, mistRate: 16 },
     },
     compactGarden: {
       about: 'Small, brisk courtyard fountain glow with low tight arcs and crisp light spray for compact scenes.',

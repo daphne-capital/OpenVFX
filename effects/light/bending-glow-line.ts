@@ -123,6 +123,17 @@ export default defineEffect({
         thread: { stretch: [1, 0.05], size: 0.84, delay: 0.035 },
       },
     },
+    fishingTug: {
+      about: 'A slack fishing line snaps into a bright turquoise thread when a fish bites.',
+      colors: { primary: '#619598', secondary: '#00cdb2', core: '#ecfff1' },
+      speed: 1.4, glow: 1.2, scale: 0.82,
+      params: { length: 5.5, width: 0.115, bend: 0.57, turns: 0.62, drawTime: 0.23, drift: 4.2, bloom: 2.45 },
+      parts: {
+        edge: { speed: 2.3, size: 0.66, rotation: 3.1416, offset: [0, -0.11] },
+        halo: { delay: 0.335, speed: 1.45, rotation: 0.22, offset: [0, 0.36], stretch: [1, 0.025] },
+        thread: { delay: 0.335, speed: 1.45, rotation: 0.22, offset: [0, 0.36], stretch: [1, 0.025] },
+      },
+    },
     crackingLines: {
       about: 'Two thin bright light lines split apart from a shared fracture point like hairline cracks flashing open.',
       colors: ['#2ebbff', '#1b6dd6', '#58d0ff'],

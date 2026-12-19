@@ -10,7 +10,7 @@ export default defineEffect({
     en: ['faint light between closed spines', 'light leaking between books', 'glowing bookshelf gap', 'secret library book', 'enchanted book spines'],
     zh: ['合拢的书脊间透出微光', '书架缝隙漏光', '发光的书脊', '图书馆暗门', '魔法藏书'],
   },
-  kind: 'glow', objects: ['bindings'], elemental: true,
+  kind: 'rim', objects: ['bindings'], elemental: true,
   events: ['objective'],
   timing: 'loop', duration: 4, release: 0.6, extent: 2, extentMax: 2.55,
   params: {
@@ -29,6 +29,10 @@ export default defineEffect({
       colors: ['#71b8fd', '#403580', '#afa4ef', '#f3fcff'], params: { width: 1.43, height: 2.46, gap: 0.022, length: 0.81, beats: 1, spread: 0.19 } },
     secretDoor: { about: 'A widening band of green light and close-set glints mark the hidden latch.',
       colors: ['#59e6ba', '#354d70', '#9ae47e', '#f7ffcc'], params: { gap: 0.063, spread: 0.5, count: 6, beats: 4 }, speed: 0.8 },
+    doorSeam: { about: 'A dull orange line pulses along the joint between two closed door panels.',
+      colors: ['#ac481a', '#632b17', '#c75a20', '#d67633'], glow: 0.35,
+      params: { width: 1.45, height: 2.55, gap: 0.029, length: 0.83, spread: 0.14, beats: 2 },
+      parts: { bindings: { off: true }, glints: { off: true } } },
   },
   build(fx) {
     const { width, height, gap, length, spread, beats, count } = fx.p as Record<'width' | 'height' | 'gap' | 'length' | 'spread' | 'beats' | 'count', number>;

@@ -56,6 +56,12 @@ export default defineEffect({
       about: 'A fine grid of pale porcelain flowers glistens under a broad window reflection.',
       colors: ['#e6faff', '#355b9a', '#80c3d4', '#ffffff'], params: { tiles: 5, seam: 0.026, angle: -0.88, band: 0.35, curl: -0.64 },
     },
+    brassInlay: {
+      about: 'Brass rosettes set into a dark floor glow softly as warm light passes over them.',
+      colors: ['#e2b564', '#48351e', '#ffe5ad', '#f4d492'], speed: 0.5, glow: 1.1,
+      parts: { glints: { off: true }, reflection: { brightness: 0.48 } },
+      params: { tiles: 4, seam: 0.025, bloom: 0.8, curl: 0.28, band: 0.39, passes: 1 },
+    },
     ruby: {
       about: 'Ruby petals and gilded rims sparkle in quick succession on a palace floor.',
       colors: ['#f53567', '#521b55', '#ffbe68', '#fff7c9'], params: { passes: 3, gleam: 0.43, bloom: 0.64, curl: 1.2, angle: 1.15 },

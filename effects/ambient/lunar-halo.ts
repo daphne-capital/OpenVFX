@@ -78,6 +78,18 @@ export default defineEffect({
       colors: ['#ffb154', '#88433e', '#ffda96', '#fff2be'],
       params: { moonSize: 0.57, width: 0.078, haze: 0.84, depth: 0.26, tilt: -0.22 },
     },
+    smogSun: {
+      about: 'A dim sun barely shows through a slow drift of dense orange smog.',
+      colors: ['#e77a35', '#a94c22', '#f59946', '#ffbd73'],
+      glow: 0,
+      speed: 0.38,
+      params: { radius: 2.05, moonSize: 0.44, haze: 0.94, depth: 0.28, tilt: 0.075, shadow: 0, drift: 0.16 },
+      parts: {
+        halo: { off: true },
+        moon: { colors: ['#ff9e4c', '#ffa250'], opacity: 0.24 },
+        haze: { size: 0.71, opacity: 1.45 },
+      },
+    },
     frost: {
       about: 'A small white moon hangs in a narrow blue halo above wispy winter clouds.',
       colors: ['#9cc7ef', '#496cbb', '#bfd4ff', '#f6ffff'],

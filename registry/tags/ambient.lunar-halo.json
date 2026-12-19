@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.lunar-halo",
   "src": {
-    "effects/ambient/lunar-halo.ts": "157324b8fed38b27961d7e94d6316d6a3f6dd16ac23a5081b5b0449e83111391"
+    "effects/ambient/lunar-halo.ts": "73ae07b3445d46e8ebc8ecef411af130b80fa15ca7c2a53e848874ab98160f22"
   },
   "kind": "sky",
   "kind2": "fog",
@@ -107,6 +107,17 @@
         "c": [
           "shadow halo",
           "cloud ring"
+        ]
+      },
+      "smogSun": {
+        "e": [
+          "dim sun behind orange smog",
+          "sun through polluted air",
+          "faint sun in smoky haze"
+        ],
+        "c": [
+          "orange smog",
+          "muted solar disk"
         ]
       }
     },

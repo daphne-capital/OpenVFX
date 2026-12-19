@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.canids",
   "src": {
-    "effects/ambient/canids.ts": "c93fc7732499e0a1fb5d4fc84a854e536de024320e9780eb973cad7f7d94169a"
+    "effects/ambient/canids.ts": "461090dd54bee401ab5ff3d2e7aefff1c1a1a9cd9aea8e5230a089b6d6608325"
   },
   "kind": "rings",
   "kind2": "motes",
@@ -152,6 +152,18 @@
         "c": [
           "reflective metal contours",
           "silver moonlight on steel"
+        ]
+      },
+      "swallowEcho": {
+        "e": [
+          "wolf swallowing silver sound waves",
+          "wolf absorbing echoes",
+          "reverse wolf howl"
+        ],
+        "c": [
+          "silver waves shrinking toward muzzle",
+          "inward sound rings",
+          "wolf swallowing sound"
         ]
       }
     },

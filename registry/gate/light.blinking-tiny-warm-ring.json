@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/blinking-tiny-warm-ring.ts": "ec6eecc1fd1e430ff6f6e3811d2193414dd8a638ca0e04eeb694dc7c763009c7",
+    "effects/light/blinking-tiny-warm-ring.ts": "766285214f6173ca73c03ad8c82531ccb25faed780fda0e06ee24356e52ee5c9",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/blinking-tiny-warm-ring.ts": "0a8a863462d0e1657ed56215e9de8fffa949dfe24dcb29d59aee74e8577cf08b",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "6c72e12c8",
+  "core": "20e2d05da",
   "warned": [],
   "numbers": {
     "particles": 5,
@@ -35,6 +35,7 @@
       "ring"
     ],
     "variants": [
+      "cornerFlash",
       "orangeDots",
       "cellFade",
       "whitePops",
@@ -48,6 +49,7 @@
       "brassHoleGlint"
     ],
     "variantReach": {
+      "cornerFlash": 0.992,
       "orangeDots": 0.881,
       "cellFade": 0.435,
       "whitePops": 0.568,

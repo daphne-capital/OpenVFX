@@ -84,6 +84,13 @@ export default defineEffect({
       params: { wolfSize: 1.28, moonSize: 1.26, snow: 3, flurry: 0 },
       parts: { howl: { off: true } },
     },
+    swallowEcho: {
+      about: 'A wolf swallows silver waves of sound as they shrink into its raised muzzle.',
+      reverse: true,
+      colors: ['#ccd6e3', '#405777', '#8495ac', '#fbfdff'],
+      params: { wolfSize: 1.06, rings: 4, pitch: 0.72, range: 2.05, ringSpeed: 1.12, snow: 0, flurry: 1 },
+      parts: { moon: { off: true } },
+    },
   },
   build(fx) {
     const s = fx.p.wolfSize * SCALE;

@@ -23,6 +23,15 @@ export default defineEffect({
     offset: { default: 0.047, min: 0.02, max: 0.18, about: 'Cast shadow distance as a fraction of the seal radius.' },
   },
   variants: {
+    dryInk: {
+      about: 'Fine cracks fork through dried ink around a dark spot for a mushroom stem.',
+      colors: { core: '#242431', accent: '#373747', secondary: '#282836', primary: '#282835' },
+      parts: {
+        powder: { off: true }, shadow: { off: true },
+        cracks: { colors: { secondary: '#c5b499', accent: '#756d67' } },
+      },
+      params: { seal: 0.31, cracks: 9, gap: 0.042, spread: 0.44 }, speed: 0.78,
+    },
     dryingSepia: {
       about: 'A round seal lands in dark wet ink and dries to a warm sepia brown.',
       colors: { secondary: '#531c1b', primary: '#74271e', dark: '#894016' },
