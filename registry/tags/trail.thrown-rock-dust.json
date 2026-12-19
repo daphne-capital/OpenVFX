@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "trail.thrown-rock-dust",
+  "src": {
+    "effects/trail/thrown-rock-dust.ts": "2ad8f9648acee092856ed5392afc091f852fe76cbe7d541b734fff173d43b684"
+  },
+  "kind": "trail",
+  "kind2": "vapour",
+  "objects": [
+    "stone"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail",
+      "earth",
+      "projectile"
+    ],
+    "c": [
+      "smoke"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T06:43:49.034Z",
+  "passes": 1,
+  "note": "An arcing powder wake curls and sheds falling grit.",
+  "flags": [
+    "moving-matter:stone"
+  ]
+}

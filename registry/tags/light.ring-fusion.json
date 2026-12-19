@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "light.ring-fusion",
+  "src": {
+    "effects/light/ring-fusion.ts": "48760ba1b2b11110c500445ce20f331257ebfc0585c90ae1a5af0beafc35b95c"
+  },
+  "kind": "rings",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "energy"
+    ],
+    "c": [
+      "charge",
+      "celebration"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T06:43:49.140Z",
+  "passes": 1,
+  "note": "Two luminous loops fuse as sparks fan from their seam.",
+  "flags": []
+}

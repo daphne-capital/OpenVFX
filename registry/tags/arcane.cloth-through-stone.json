@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "arcane.cloth-through-stone",
+  "src": {
+    "effects/arcane/cloth-through-stone.ts": "866e90ce510b7e52c9d92f27e4f85c055b725487112095ac364451668745ec96"
+  },
+  "kind": "echo",
+  "kind2": "strips",
+  "objects": [
+    "stone",
+    "cloth"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane",
+      "trail"
+    ],
+    "c": [
+      "teleport"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T06:43:48.978Z",
+  "passes": 1,
+  "note": "Split: cloth is physical; translucent copies and crossing flares remain.",
+  "flags": [
+    "split-shape:cloth:cloth-through-stone#passingVeil"
+  ]
+}
