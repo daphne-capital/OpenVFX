@@ -146,6 +146,7 @@
     "src": "cc709478e6fd81c1f031b6bc9ad153e7161bc9fcb924e6e5e384c9f9558e03fd"
   },
   "learned": [
-    "glowing telemetry line drop"
+    "glowing telemetry line drop",
+    "scrolling blue pressure graph"
   ]
 }
