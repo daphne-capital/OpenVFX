@@ -104,6 +104,7 @@
     "src": "47f5bda4114da22804745ac16231b7f8bb5758a71435d7a5dd6a9a6d690ff83a"
   },
   "learned": [
-    "row of discs flipping sequentially"
+    "row of discs flipping sequentially",
+    "tokens flipping with glowing lines"
   ]
 }

@@ -101,6 +101,7 @@
     "src": "f9eaba381e1bf7192c52a6d00a0273d3c53b127b8dc2d9c543c27322ea919d47"
   },
   "learned": [
-    "transform jolt and sway"
+    "transform jolt and sway",
+    "low screen shake fading out"
   ]
 }

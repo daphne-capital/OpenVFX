@@ -105,6 +105,7 @@
   "learned": [
     "corridor lights dimming blue",
     "glowing cells fading down hall",
-    "corridor lights fading out sequentially"
+    "corridor lights fading out sequentially",
+    "tunnel lights dimming in order"
   ]
 }

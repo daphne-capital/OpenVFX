@@ -22,7 +22,8 @@
   "note": "creeping dark edges and dimming remain with no object",
   "flags": [],
   "learned": [
-    "dark edges"
+    "dark edges",
+    "faint oval glow dark vignette"
   ],
   "search": {
     "en": {

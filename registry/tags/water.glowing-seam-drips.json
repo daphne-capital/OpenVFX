@@ -105,6 +105,7 @@
     "src": "cdbc430fb27323bf35d4903fa8c6bc7deb922c8a7d9ce87e2621f49b04bdaefe"
   },
   "learned": [
-    "glowing drops dripping on tiles"
+    "glowing drops dripping on tiles",
+    "shrinking glowing edge drops"
   ]
 }

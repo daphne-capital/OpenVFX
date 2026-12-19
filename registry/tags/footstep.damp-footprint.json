@@ -3,7 +3,9 @@
   "id": "footstep.damp-footprint",
   "learned": [
     "wet prints appearing on stairs",
-    "shiny wet footprints drying out"
+    "shiny wet footprints drying out",
+    "draining water dimple print",
+    "fading wet cobble footsteps"
   ],
   "search": {
     "en": {

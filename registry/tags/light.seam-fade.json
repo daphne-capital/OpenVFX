@@ -104,6 +104,7 @@
   },
   "learned": [
     "thin light line closes seam",
-    "joint line flashing then darkening"
+    "joint line flashing then darkening",
+    "rough surface smoothing with glow"
   ]
 }

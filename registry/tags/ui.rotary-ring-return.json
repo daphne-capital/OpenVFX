@@ -98,6 +98,7 @@
     "src": "23118b0c73de994aed3d4c341da5a0b4ff26b93df4a9fb30b2c132b6252f1c76"
   },
   "learned": [
-    "progress circle bounce back"
+    "progress circle bounce back",
+    "jerky wheel snapping back"
   ]
 }

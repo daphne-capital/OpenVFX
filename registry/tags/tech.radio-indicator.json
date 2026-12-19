@@ -133,6 +133,9 @@
   },
   "learned": [
     "green blinking light on wall",
-    "blinking green belt light"
+    "blinking green belt light",
+    "soft light indicator flashes fades",
+    "indicator light dimming on disconnect",
+    "softly blooming bicycle flash"
   ]
 }

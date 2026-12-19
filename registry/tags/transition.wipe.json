@@ -156,6 +156,8 @@
   },
   "learned": [
     "diagonal screen erase wipe",
-    "vertical wipe changing display image"
+    "vertical wipe changing display image",
+    "upward black wipe transition",
+    "diagram wiping in from left"
   ]
 }

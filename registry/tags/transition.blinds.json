@@ -137,6 +137,7 @@
     "src": "d8c56694cec3e0b9b5680fe0330841c122f7d69f7b1b9db1798e82a2f4e35df5"
   },
   "learned": [
-    "monochrome horizontal strip screen wipe"
+    "monochrome horizontal strip screen wipe",
+    "folding light bars shutting sequentially"
   ]
 }

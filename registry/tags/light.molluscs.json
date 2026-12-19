@@ -144,5 +144,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:39.905Z",
     "src": "7320e36d0fcea392dfd8ed277864a14148dd392d3b3fe8deb53469d0df776355"
-  }
+  },
+  "learned": [
+    "slow shifting thin wall layer"
+  ]
 }

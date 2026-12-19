@@ -136,6 +136,7 @@
     "src": "152daa3baff8b02c4b7fcad3bab1a02e51d6e182be005e834a96f7813953edd5"
   },
   "learned": [
-    "widening light circle darkening edges"
+    "widening light circle darkening edges",
+    "spreading dark ring from latch"
   ]
 }
