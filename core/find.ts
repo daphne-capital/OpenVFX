@@ -506,7 +506,17 @@ export function buildIndex(rows: readonly FindRow[], input: IndexInput = {}): Fi
   const graded = sorted.filter((r) => r.fit);
   const fit = graded.length ? Object.fromEntries(graded.map((r) => [r.id, r.fit!])) : undefined;
   const hints = languageHints(sorted, input.dictionaries);
-  return { ...(Object.keys(hints).length ? { hints } : {}), ...(input.dictionaries ? { dictionaries: input.dictionaries } : {}), effects: entries, links, kinds, postings, aliases, priors: { ...PRIORS, ...input.priors }, dropped, ...(fit ? { fit } : {}) };
+  // A stored Japanese run can be a segment in a longer query. Keep it distinct
+  // from [] (an explicit stop) and never modify the caller's dictionary.
+  let dictionaries = input.dictionaries;
+  if (dictionaries?.ja) {
+    const ja: Record<string, readonly string[]> = { ...dictionaries.ja };
+    for (const row of sorted) for (const phrase of row.find?.ja ?? []) {
+      for (const run of localWords(phrase, 'ja')) ja[run] ??= [''];
+    }
+    dictionaries = { ...dictionaries, ja };
+  }
+  return { ...(Object.keys(hints).length ? { hints } : {}), ...(dictionaries ? { dictionaries } : {}), effects: entries, links, kinds, postings, aliases, priors: { ...PRIORS, ...input.priors }, dropped, ...(fit ? { fit } : {}) };
 }
 
 /**
@@ -715,34 +725,45 @@ function vocabulary(dict: Dictionary, lang: string): Map<string, string[]> {
   for (const [foreign, english] of Object.entries(dict)) {
     const key = localWords(foreign, lang).join(' ');
     if (!key) continue;
-    for (const k of [key, '~' + formOf(key, lang)]) map.set(k, [...new Set([...(map.get(k) ?? []), ...english])]);
+    const keys = [key];
+    if (!LOCAL_RUNS[lang] && !key.includes(' ') && english.length) keys.push('~' + formOf(key, lang));
+    for (const k of keys) {
+      if (!english.length || !map.has(k)) map.set(k, [...english]);
+      else if (map.get(k)!.length) map.set(k, [...new Set([...map.get(k)!, ...english])]);
+    }
   }
   prepared.set(dict, map);
   return map;
 }
 
-/** Split undelimited Japanese text longest-first; skip unknown characters without losing the next word. */
+/** Longest match first. Retain contiguous unknown spans rather than dropping characters. */
 function segments(word: string, map: Map<string, string[]>): string[] {
   const out: string[] = [];
+  let unknown = 0;
   for (let at = 0; at < word.length;) {
-    let end = Math.min(at + 16, word.length);
+    let end = Math.min(at + 32, word.length);
     while (end > at && !map.has(word.slice(at, end))) end--;
     if (end === at) { at++; continue; }
+    if (unknown < at) out.push(word.slice(unknown, at));
     out.push(word.slice(at, end));
-    at = end;
+    unknown = at = end;
   }
-  return out.length ? out : [word];
+  if (unknown < word.length) out.push(word.slice(unknown));
+  return out;
 }
 
-function dictionaryGroups(phrase: string, lang: string, dict: Dictionary) {
-  const map = vocabulary(dict, lang);
-  const parts = phrase.split(' ').flatMap((w) => wordParts(w, lang, map));
+function dictionaryGroups(phrase: string, lang: string, map: Map<string, string[]>) {
+  const parts = phrase.split(' ');
   const groups: { word: string; english: string[] }[] = [];
   for (let i = 0; i < parts.length; i++) {
-    let word = parts[i]!;
-    const pair = `${word} ${parts[i + 1] ?? ''}`;
-    if (map.has(pair)) { word = pair; i++; }
-    groups.push({ word, english: map.get(word) ?? map.get('~' + formOf(word, lang)) ?? [] });
+    const pair = parts[i] + ' ' + (parts[i + 1] ?? '');
+    const words = map.has(pair) ? [pair] : wordParts(parts[i]!, lang, map);
+    if (words[0] === pair) i++;
+    for (const word of words) {
+      const english = map.get(word) ?? map.get('~' + formOf(word, lang));
+      if (english?.length === 0) continue;
+      groups.push({ word, english: english?.filter(Boolean) ?? [] });
+    }
   }
   return groups;
 }
@@ -751,14 +772,14 @@ function dictionaryGroups(phrase: string, lang: string, dict: Dictionary) {
 export function unmappedWords(query: string, lang: string, dict?: Dictionary): string[] {
   const parts = localWords(query, lang);
   if (!dict || !parts.length) return parts;
-  return dictionaryGroups(parts.join(' '), lang, dict).filter((g) => !g.english.length).map((g) => g.word);
+  return dictionaryGroups(parts.join(' '), lang, vocabulary(dict, lang)).filter((g) => !g.english.length).map((g) => g.word);
 }
 
-function translate(p: Plan, dict: Dictionary | undefined, themes: readonly string[]): Plan {
+function translate(p: Plan, dict: Map<string, string[]> | undefined, themes: readonly string[]): Plan {
   if (!p.ns || !dict) return p;
   const lang = p.ns.slice(0, -1);
   const groups = dictionaryGroups(p.phrase, lang, dict);
-  if (!groups.some((g) => g.english.length)) return p;
+  if (!groups.length) return { ...p, tokens: [] };
   const modifier = (w: string) => manner(w) || Object.hasOwn(COLOR_WORDS, w) || themes.includes(THEME_ALIASES[w] ?? w);
   const subjects = groups.filter((g) => !g.english.some(modifier));
   const search = subjects.length ? subjects : groups;
@@ -769,7 +790,7 @@ function translate(p: Plan, dict: Dictionary | undefined, themes: readonly strin
   const tokens = search.map(({ word, english }) => {
     const alts: Alt[] = word.split(' ').flatMap((w) => localAlts(w, lang));
     for (const w of english) for (const alt of altsOf(w)) {
-      if (!alt.prefix) alts.push({ ...alt, factor: alt.factor * 0.78, group: 's' });
+      if (!alt.prefix) alts.push({ ...alt, factor: alt.factor * 0.98, group: 's' });
     }
     return { token: english[0] ?? word, alts };
   });
@@ -1250,7 +1271,9 @@ export function rank(rows: readonly FindRow[], query: string, o: RankOptions = {
     return out;
   };
   for (const raw of searchPlans(query, standard, lang)) {
-    const p = raw.ns ? translate(raw, index.dictionaries?.[raw.ns.slice(0, -1)], themes) : raw;
+    const code = raw.ns?.slice(0, -1);
+    const dict = code && index.dictionaries?.[code];
+    const p = code && dict ? translate(raw, vocabulary(dict, code), themes) : raw;
     const top = p.tokens.length ? score(p, use, n, index.priors) : [];
     if (top.length || !p.ns) return results(p, top);
   }
@@ -1493,7 +1516,7 @@ export async function findIndexed(query: string, store: FindStore, o: FindOption
       const code = p.ns.slice(0, -1);
       const hash = m.dict?.[code];
       if (hash && /^[0-9a-f]{8}$/.test(hash)) {
-        p = translate(p, await store.get(`dict/${code}.${hash}.json`) as Dictionary, m.themes);
+        p = translate(p, vocabulary(await store.get(`dict/${code}.${hash}.json`) as Dictionary, code), m.themes);
       }
     }
     if (p.tokens.length) await fetchKeys(keysOf(p));

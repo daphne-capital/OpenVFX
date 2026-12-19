@@ -17,12 +17,13 @@ async function run() {
   if ((extra && command !== 'import-dict') || (command === 'bench' ? dir && dir !== '--misses' : Object.hasOwn(imports, command) ? !dir : dir || !['check', 'report'].includes(command))) throw new Error(usage);
   if (command === 'bench') {
     const { readInputs } = await import('./lib/keywords.mjs');
-    const { rank, unmappedWords } = await import('../core/find.ts');
+    const { rank, unmappedWords, memoryIndex } = await import('../core/find.ts');
     const { ELEMENTS } = await import('../elements/index.ts');
     const { rows, themes, input } = await readInputs();
     const opts = { input, themes, elements: ELEMENTS.map((e) => e.id), prefix: false, limit: 3 };
+    const { index } = memoryIndex(rows, input);
     const results = await measureBench(benchmarkRows(ROOT, set), (q, lang) => rank(rows, q, { ...opts, lang }),
-      (q, lang) => unmappedWords(q, lang, input.dictionaries[lang]));
+      (q, lang) => unmappedWords(q, lang, index.dictionaries?.[lang]));
     console.log('Language  Queries  explicit @1/@3  automatic @1/@3');
     for (const [lang, { count, scores }] of Object.entries(results)) {
       const pct = scores.map((n) => `${(100 * n / count).toFixed(1)}%`);
