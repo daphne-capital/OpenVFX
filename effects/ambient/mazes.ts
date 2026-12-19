@@ -18,6 +18,8 @@ export default defineEffect({
   id: 'ambient.mazes',
   title: 'Hedge maze at dawn',
   category: 'ambient',
+  kind: 'shadow',
+  objects: ['ground', 'hedges', 'topiary'],
   use: 'A hedge maze seen from above in low morning light, its walls throwing long shadows toward the middle. Play it on a map, a puzzle board or a goal area, and stop it when the maze is solved.',
   find: {
     en: ['hedge maze', 'labyrinth', 'maze', 'topiary', 'garden maze', 'dawn shadows', 'puzzle board', 'maze goal'],
@@ -54,6 +56,18 @@ export default defineEffect({
     grand: {
       about: 'A grand palace maze: a big, wide pattern of many corridors with a large topiary.',
       params: { size: 3.2, cells: 9, topiary: 1.4, hedge: 0.2, shadow: 0.8 },
+    },
+    sunrisePath: {
+      about: 'Long hedge shadows draw back at sunrise, revealing golden gravel paths through a small garden.',
+      speed: 0.55, glow: 0.35,
+      parts: {
+        ground: { colors: ['#ffe6a3', '#ff993d', '#ffc156', '#fff1cf'] },
+        hedges: { colors: ['#0c402b', '#247341', '#155f3a', '#74aa47'] },
+        shadows: { colors: ['#101635', '#101635', '#101635'] },
+        topiary: { colors: ['#2f6043', '#83a845', '#316439', '#f0cf69'] },
+        sun: { off: true },
+      },
+      params: { cells: 6, paths: 0.65, layout: 7, hedge: 0.39, shadow: 0.36, topiary: 0.55, sway: 0.15, dew: 5 },
     },
     open: {
       about: 'A simple garden: wide open paths and short soft shadows, with no dew.',

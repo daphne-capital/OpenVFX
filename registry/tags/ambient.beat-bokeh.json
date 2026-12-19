@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.beat-bokeh",
   "src": {
-    "effects/ambient/beat-bokeh.ts": "31a1e2783a8308a790ec1dcbb9b4e1e17d794fe46d59bb799d6d1d297c9b63ae"
+    "effects/ambient/beat-bokeh.ts": "fae92ec8d18f2d97f551fe543f01bd7fa99f104ae82c7460a6866f5f9bbc867a"
   },
   "kind": "glow",
   "kind2": null,
@@ -91,6 +91,17 @@
         "c": [
           "stage edge glow dots",
           "small lights along floor"
+        ]
+      },
+      "seaMist": {
+        "e": [
+          "drifting bokeh in sea mist",
+          "defocused lights in coastal fog",
+          "floating seafoam light discs"
+        ],
+        "c": [
+          "misty harbor lights",
+          "hazy blue bokeh"
         ]
       }
     },

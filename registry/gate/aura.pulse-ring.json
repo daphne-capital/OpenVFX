@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/aura/pulse-ring.ts": "1e0cfbe26cc517ed92c1d3e1d34d470404e2c74d2bb9c95ca8beb79a13312637",
+    "effects/aura/pulse-ring.ts": "f8fedaaa6fe7e120a552c937847fc97592ded4b8dab422bed86d51a6cd75ce6a",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/pulse-ring.ts": "7b8b620dc80d3089b47ed5c0eda1f8ea3ea93ef81e3e6e9494af81553a12dd9c"
   },
-  "core": "3d8004f42",
+  "core": "20e2d05da",
   "warned": [],
   "numbers": {
     "particles": 10,
@@ -42,6 +42,7 @@
       "compact",
       "alertZone",
       "tokenBase",
+      "territoryCapture",
       "pinkSpill"
     ],
     "variantReach": {
@@ -52,6 +53,7 @@
       "compact": 1.166,
       "alertZone": 2.138,
       "tokenBase": 1.231,
+      "territoryCapture": 2.268,
       "pinkSpill": 2.313
     },
     "closest": {

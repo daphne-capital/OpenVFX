@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/hillside-mist.ts": "289d361951daeecbd844898212b878643f693a4fdcf20a68cc7f8ec7023b5156",
+    "effects/ambient/hillside-mist.ts": "d0cc6b6da2f8e7790fd68f34caa2dcd0b8567bdf81540a78b45c4c844a0a0b69",
     "shapes/ambient-hillside-mist.ts": "f1e874267665ad89be0caebfdc2dd254dac40e58f3e844c2900b09c939021afa"
   },
-  "core": "3d8004f42",
+  "core": "20e2d05da",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -29,11 +29,13 @@
       "valleyFog"
     ],
     "variants": [
+      "cliffFog",
       "riseAndFall",
       "lowCloud",
       "sunset"
     ],
     "variantReach": {
+      "cliffFog": 3.05,
       "riseAndFall": 3.8,
       "lowCloud": 3.8,
       "sunset": 3.8

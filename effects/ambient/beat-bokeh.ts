@@ -41,6 +41,12 @@ export default defineEffect({
       about: 'Large soft pools of blue and peach breathe slowly behind a duet.',
       colors: ['#35d6ff', '#616bfc', '#ffa67d'], params: { count: 9, beats: 2, blur: 0.24, radius: 0.9, punch: 0.3 },
     },
+    seaMist: {
+      about: 'Defocused blue and seafoam lights drift through a pale coastal haze.',
+      colors: ['#73bfda', '#92ead9', '#deeff7'], speed: 0.32, glow: 0.85,
+      params: { count: 15, spread: 2.15, radius: 0.8, beats: 2, punch: 0.16, drift: 0.36, blur: 0.24 },
+      parts: { nearLights: { size: 1.85, opacity: 0.22 }, middleLights: { opacity: 0.72 } },
+    },
     footlights: {
       about: 'A shallow ribbon of smaller stage lights leaves the space above the stage clear.',
       stretch: [1.2, 0.5], params: { radius: 0.55, spread: 3.1, drift: 0.06, count: 14 },

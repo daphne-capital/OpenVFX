@@ -31,6 +31,9 @@ export default defineEffect({
     trampledGrass: { about: 'A worn strip of yellow-green grass fades away from the oldest step to the newest.',
       colors: ['#919448', '#787e3f', '#a5a857'], parts: { prints: { off: true }, moss: { size: 1.62 } },
       params: { count: 6, stride: 0.81, stance: 0.17, grain: 10, walk: 0.62, hold: 0.46, flecks: 5 } },
+    wetRiverbed: { about: 'Wet hoofprints darken the river stones one by one and slowly dry away.',
+      colors: ['#68757b', '#12232d', '#a5c4ce'], parts: { moss: { size: 0.88 }, flecks: { off: true } },
+      params: { stride: 1.12, radius: 0.65, wall: 0.31, grain: 5, walk: 0.86, hold: 0.65 } },
   },
   build(fx) {
     const { count, stride, stance, radius, wall, grain, walk, hold, flecks } = fx.p as Record<

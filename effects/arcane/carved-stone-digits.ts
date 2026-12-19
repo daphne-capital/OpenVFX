@@ -36,6 +36,10 @@ export default defineEffect({
       colors: ['#3ce698', '#184040', '#c6ff9e', '#f5ffee'], params: { reverse: 1, wear: 0.18, morph: 0.22, stroke: 0.09, count: 4 } },
     quickSeal: { about: 'A compact purple seal cuts quickly through three heavy numbers.',
       colors: ['#de83ff', '#443373', '#ffb0d4', '#fff6ea'], speed: 1.36, params: { radius: 1.5, morph: 0.09, stroke: 0.136, span: 0.88 } },
+    chalkDust: { about: 'White chalk numbers shed a spray of fine dust as each stroke bends into the next digit.',
+      colors: ['#f4f4e9', '#d7e0df', '#e4ebe8', '#fffef8'], glow: 0, density: 4,
+      params: { stroke: 0.114, bevel: 0.24, count: 21, morph: 0.22 },
+      parts: { tablet: { off: true }, carving: { off: true }, chips: { size: 0.62 } } },
   },
   build(fx) {
     const { radius, span, stroke, bevel, wear, morph, count, reverse } = fx.p as

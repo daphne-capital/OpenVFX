@@ -2,7 +2,7 @@
   "v": 1,
   "id": "footstep.moss-hoofprints",
   "src": {
-    "effects/footstep/moss-hoofprints.ts": "2e2fd3b529ec711cef0da2997cfc695688520b7b4738764a08b43195f3e4d8eb"
+    "effects/footstep/moss-hoofprints.ts": "77254beb86d5b2c8c02a5a10ce163008536aa17a25dce5512be4690aabfee31e"
   },
   "kind": "creep",
   "kind2": "deform",
@@ -103,6 +103,17 @@
         "c": [
           "trampled meadow",
           "fading tracks in turf"
+        ]
+      },
+      "wetRiverbed": {
+        "e": [
+          "hoofprints darkening rocky riverbed",
+          "wet hoofprints on river stones",
+          "damp horseshoe tracks on rocks"
+        ],
+        "c": [
+          "horse crossing shallow stream",
+          "wet tracks on gravel"
         ]
       }
     },

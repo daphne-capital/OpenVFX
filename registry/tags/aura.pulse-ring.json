@@ -2,7 +2,7 @@
   "v": 1,
   "id": "aura.pulse-ring",
   "src": {
-    "effects/aura/pulse-ring.ts": "1e0cfbe26cc517ed92c1d3e1d34d470404e2c74d2bb9c95ca8beb79a13312637"
+    "effects/aura/pulse-ring.ts": "f8fedaaa6fe7e120a552c937847fc97592ded4b8dab422bed86d51a6cd75ce6a"
   },
   "kind": "rings",
   "kind2": null,
@@ -170,6 +170,17 @@
         "c": [
           "breathing blue token marker",
           "board piece highlight"
+        ]
+      },
+      "territoryCapture": {
+        "e": [
+          "territory border capture pulse",
+          "capture point perimeter flash",
+          "zone control boundary pulse"
+        ],
+        "c": [
+          "objective secured",
+          "claimed territory marker"
         ]
       }
     },

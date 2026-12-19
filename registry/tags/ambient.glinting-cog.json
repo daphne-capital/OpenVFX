@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.glinting-cog",
   "src": {
-    "effects/ambient/glinting-cog.ts": "ee3df814a5a4a0a736eb2643fd678b5fed7ab72a086c3c88fc3c0e2c131fb177"
+    "effects/ambient/glinting-cog.ts": "02281687dcf7ecc9b06a167ab0c18dea821d69da7a50fab4e476f3e79a25530f"
   },
   "kind": "orbit",
   "kind2": "glints",
@@ -98,6 +98,17 @@
         ],
         "c": [
           "robot iris reflection"
+        ]
+      },
+      "oilSlick": {
+        "e": [
+          "oily reflections on turning gears",
+          "iridescent cog teeth",
+          "oil sheen on gear"
+        ],
+        "c": [
+          "greased machinery",
+          "oil slick reflections"
         ]
       }
     },

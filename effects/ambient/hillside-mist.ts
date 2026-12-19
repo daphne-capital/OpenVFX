@@ -29,6 +29,12 @@ export default defineEffect({
     returnFlow: { default: 0.08, min: 0, max: 1, about: 'How much fog settles back onto the hill, with 0 for no return.' },
   },
   variants: {
+    cliffFog: {
+      about: 'Pale fog slides down steep slate ridges and settles against the rock.',
+      colors: ['#48525b', '#20242c', '#a5b8c4', '#edf5f8'],
+      params: { span: 2.8, relief: 1.28, count: 8, rise: 0.44, drift: -0.13, thickness: 1.37, roll: 0.32, returnFlow: 0 },
+      reverse: true, speed: 0.92,
+    },
     riseAndFall: {
       about: 'Fog rises over the hill and sinks back into the valley in a slow cycle.',
       colors: ['#7fa9bd', '#30465d', '#aacdd4', '#effaff'],

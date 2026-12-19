@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.mazes",
   "src": {
-    "effects/ambient/mazes.ts": "676bb3436f5e4d4c59fb25255a8ec8610c20c27c6dbf4837edd5a522d0374b11"
+    "effects/ambient/mazes.ts": "385996cbe5514d7e3862a454515fc66ba3acae7e747a70aef9b2f697eb383a9e"
   },
   "kind": "shadow",
   "kind2": null,
@@ -127,6 +127,17 @@
         ],
         "l": [
           "starter courtyard puzzle"
+        ]
+      },
+      "sunrisePath": {
+        "e": [
+          "sunrise gradually reveals garden path",
+          "sunlight spreads along garden paths",
+          "receding hedge shadows at dawn"
+        ],
+        "c": [
+          "morning light on gravel paths",
+          "sunrise in a hedge maze"
         ]
       }
     },

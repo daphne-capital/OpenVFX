@@ -415,6 +415,15 @@ export default defineEffect({
       parts: { ring: { off: true }, light: { off: true } },
       volume: 0,
     },
+    territoryCapture: {
+      about: 'A blue capture zone pulses turquoise along its fixed border between eight bright markers.',
+      colors: ['#9affdf', '#184ab6', '#a0faff'],
+      glow: 1.6,
+      reverse: true,
+      params: { radius: 1.75, disc: 2, ticks: 8, flash: 0, sparks: 0 },
+      parts: { ring: { off: true }, light: { off: true } },
+      volume: 0,
+    },
     pinkSpill: {
       about: 'Spilled pink drink ripples: concentric strawberry-pink rings expanding across the floor with splashing droplets and no aura rim.',
       colors: ['#ff4fa8', '#d41778', '#ff85c4', '#ff70ba'],

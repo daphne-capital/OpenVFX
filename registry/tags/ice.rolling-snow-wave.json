@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.rolling-snow-wave",
   "src": {
-    "effects/ice/rolling-snow-wave.ts": "8c83054d59f706ca84da3d64f436f43651ee9e57253ff44ffb760c2845cd1700"
+    "effects/ice/rolling-snow-wave.ts": "0dfd8c1877e376cb9313fd893c89724d05f91aaaea11412a7cc5c20e5cb18840"
   },
   "kind": "grains",
   "kind2": "deform",
@@ -88,6 +88,17 @@
         "c": [
           "quick powder flick",
           "light landing flurry"
+        ]
+      },
+      "sugarRipples": {
+        "e": [
+          "slow waves across sugary snow",
+          "low ripples over granular snow",
+          "fine snow grains drifting"
+        ],
+        "c": [
+          "gentle powder swell",
+          "rippling snowbank"
         ]
       }
     },
