@@ -2,7 +2,7 @@
   "v": 1,
   "id": "fire.salamander-flame-lizard",
   "src": {
-    "effects/fire/salamander-flame-lizard.ts": "f94b561b49ba4ef24ae84f020db98dc6f7ede9f9c9f6193cb61057ccc3d3fad2"
+    "effects/fire/salamander-flame-lizard.ts": "61b03415ef9df5bab308d0765bc1eeb39e00604543abd1540ac8ff7667210b9a"
   },
   "kind": "flame",
   "kind2": "shimmer",
@@ -131,6 +131,17 @@
           "huge ember lizard",
           "heavy volcanic ash",
           "billowing lava shimmer"
+        ]
+      },
+      "baskingHaze": {
+        "e": [
+          "warm haze around lizard",
+          "basking lizard heat shimmer",
+          "golden salamander heat waves"
+        ],
+        "c": [
+          "sunbathing reptile",
+          "warm desert air"
         ]
       }
     },

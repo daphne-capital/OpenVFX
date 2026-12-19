@@ -41,6 +41,15 @@ export default defineEffect({
       colors: { primary: '#ffdfac', secondary: '#b98c76', accent: '#9c5e3e', core: '#50291e' },
       params: { count: 8, grain: 0.33, spread: 0.23, flutter: 0.03, settle: 0.61 },
     },
+    soilInWeave: {
+      about: 'Crumbs of dry soil catch in the weave of a light canvas cloth.',
+      colors: { primary: '#fff0dc', secondary: '#bdaba2', accent: '#78665d', core: '#823418' },
+      params: { count: 12, grain: 0.32, spread: 0.45, settle: 0.38, folds: 2.1, flutter: 0.04, hem: 0.095 },
+      parts: {
+        dustPrint: { off: true },
+        specks: { colors: { primary: '#a43c20' }, blend: 'multiply', brightness: 0.55, saturation: 1.25 },
+      },
+    },
     dustySteel: {
       about: 'Fine tan dust sticks to the ridges and grooves of a corrugated steel sheet.',
       colors: { primary: '#c2d1dc', secondary: '#152639', accent: '#738493', core: '#ffdda1' },

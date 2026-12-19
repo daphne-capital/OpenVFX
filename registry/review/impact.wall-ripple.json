@@ -1,15 +1,15 @@
 {
   "id": "impact.wall-ripple",
-  "author": "astra-build-2213",
+  "author": "astra-build-6420",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/impact/wall-ripple.ts": "e9a5af7c7789772ba6b77c62ef74d39d5a72ae570e2271ddc521b7e2e7db5899",
+    "effects/impact/wall-ripple.ts": "b26cf5e13e758e3c557cae38845b1a4030c220a5371868c1d6855b2d6d03be0d",
     "shapes/wall-relief.ts": "b76f3b4cecf08446b3513142f9de38539f0636d941a4974fde19701b7d8bb747"
   },
   "sheet": "976dc51b10c404a2248ec7f544896e73bb320800951b40c3af8cee457776a24c",
-  "at": "2026-12-18T07:28:53.820Z",
+  "at": "2026-12-19T04:46:27.033Z",
   "history": []
 }

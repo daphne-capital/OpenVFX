@@ -250,7 +250,7 @@ export default defineEffect({
   extent: 1.85,
   extentMax: 2.85,
   center: [0, -0.82],
-  kind: 'grains',
+  kind: 'branch',
   objects: ['ceiling'],
   params: {
     span: {
@@ -340,6 +340,25 @@ export default defineEffect({
         dustSize: 0.78,
         chunkCount: 0,
         fallSpeed: 0.72,
+      },
+    },
+    rafterDust: {
+      about: 'A thunderclap shakes a veil of fine dust loose along the rafters.',
+      colors: ['#bca68a', '#847561', '#e1d5bf', '#ae9e88'],
+      glow: 0.1,
+      intensity: 1.25,
+      parts: {
+        ceiling: { off: true },
+        cracks: { off: true },
+        dustCloud: { size: 0.63 },
+        dustStream: { size: 0.72 },
+      },
+      params: {
+        span: 1.8,
+        dustCount: 1.35,
+        dustSize: 0.68,
+        chunkCount: 0,
+        fallSpeed: 0.7,
       },
     },
     bareCrack: {

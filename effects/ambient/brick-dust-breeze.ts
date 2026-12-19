@@ -61,7 +61,7 @@ export default defineEffect({
   },
   events: ['dash'],
   timing: 'once', duration: 1.9, center: [0.38, 0.44], extent: 2.18, extentMax: 3.1,
-  kind: 'motes', objects: ['bricks'],
+  kind: 'grains', objects: ['bricks'],
   params: {
     span: { default: 1.52, min: 1.1, max: 1.9, about: 'Half the length of the brick ledge.' },
     count: { default: 19, min: 8, max: 36, about: 'Number of loose grains caught by each gust.' },
@@ -140,6 +140,19 @@ export default defineEffect({
         gust: { off: true },
         grit: { size: 0.95, opacity: 0.94, rotation: 0.1, speed: 1.22 },
         powder: { size: 3.2, opacity: 0.26, rotation: 0.26, delay: -0.06 },
+      },
+    },
+    clayUpdraft: {
+      about: 'Warm air lifts fine red clay dust into a slowly rising plume.',
+      colors: ['#c46840', '#91452f', '#f4ad72'],
+      speed: 0.72,
+      glow: 0.04,
+      params: { span: 1.16, count: 32, grain: 0.078, speed: 1.6, lift: 1.88 },
+      parts: {
+        bricks: { off: true },
+        gust: { off: true },
+        grit: { size: 0.8, opacity: 0.9, rotation: 1.03, offset: [0.36, 0.12] },
+        powder: { size: 1.95, opacity: 0.26, density: 1.18, rotation: 1.17, offset: [0.36, 0.14], delay: -0.06 },
       },
     },
     roofGrit: {

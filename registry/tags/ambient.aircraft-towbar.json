@@ -1,0 +1,110 @@
+{
+  "v": 1,
+  "id": "ambient.aircraft-towbar",
+  "src": {
+    "effects/ambient/aircraft-towbar.ts": "73e457d7af2a4716aefd8475a8ab714e6bc56322db13174a3b16a6b8793770b6"
+  },
+  "kind": "jolt",
+  "kind2": null,
+  "objects": [
+    "noseGear",
+    "bumper",
+    "shaft",
+    "collar",
+    "hitches"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "vehicle",
+      "tech"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T04:36:21.690Z",
+  "passes": 1,
+  "note": "Only brief tension strokes remain, not the swinging tow assembly.",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": [
+    "basic-shape:hitches"
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "aircraft tow bar",
+        "nosewheel towing linkage",
+        "plane towbar pivots straight",
+        "airport tug drawbar tension",
+        "pushback bar lining up",
+        "nose gear towing arm"
+      ],
+      "c": [
+        "striped towing pole",
+        "drawbar taking up slack",
+        "plane pushback start",
+        "tow coupling pulls tight",
+        "airport tractor hitch",
+        "front wheels under tow",
+        "towing arm swinging level",
+        "towbar joint pivot",
+        "airliner tug connection",
+        "tow hitch jolt"
+      ],
+      "l": [
+        "airport ramp operations",
+        "ground crew simulator",
+        "hangar move",
+        "gate departure",
+        "runway apron",
+        "mechanical linkage"
+      ]
+    },
+    "zh": {
+      "e": [
+        "飞机牵引杆拉直",
+        "前轮拖杆摆正"
+      ],
+      "c": [
+        "飞机推出",
+        "牵引车挂钩"
+      ]
+    },
+    "variants": {
+      "heavy": {
+        "e": [
+          "heavy jet tow coupling"
+        ],
+        "c": [
+          "oversized nose wheels",
+          "slow thick towbar"
+        ]
+      },
+      "compact": {
+        "e": [
+          "short light aircraft towbar"
+        ],
+        "c": [
+          "quick tractor hookup",
+          "slim apron hitch"
+        ]
+      },
+      "wideTurn": {
+        "e": [
+          "long towbar sweeping straight"
+        ],
+        "c": [
+          "striped drawbar turn",
+          "sharp towing pivot"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-19T04:55:08.937Z",
+    "src": "73e457d7af2a4716aefd8475a8ab714e6bc56322db13174a3b16a6b8793770b6"
+  }
+}

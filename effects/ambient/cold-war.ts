@@ -140,6 +140,17 @@ export default defineEffect<Params>({
       },
       parts: { hills: { off: true }, fence: { off: true }, seam: { off: true } },
     },
+    workshop: {
+      about: 'Overhead workshop lights switch on one by one and stay lit above a row of work bays.',
+      colors: ['#d2ecff', '#556878', '#fff5d9'],
+      stretch: [1, 1.14],
+      glow: 0.85,
+      params: {
+        length: 10, spacing: 2, postHeight: 2.4, lightAngle: 0, beamSpread: 0.55,
+        hills: 0, switchOn: 2.4, brightness: 1.4, flicker: 0, pool: 1.4, dust: 4,
+      },
+      parts: { hills: { off: true }, fence: { off: true }, seam: { off: true } },
+    },
     lampLine: {
       about: 'A glowing line unspooling across the frame with small warm lamps lighting up one by one along it.',
       colors: ['#e88a1a', '#7a3508', '#ffbd4a'],

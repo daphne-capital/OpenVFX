@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "weather.sand-headlights",
+  "search": {
+    "variants": {
+      "snowfall": {
+        "e": [
+          "headlights through falling snow",
+          "snowflakes in high beams"
+        ],
+        "c": [
+          "driving through a snowstorm",
+          "headlamps in a blizzard"
+        ]
+      }
+    }
+  }
+}

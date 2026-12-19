@@ -146,5 +146,8 @@
     "by": "look:gemini-2.5-pro",
     "at": "2026-12-16T21:38:30.447Z",
     "src": "6e967b96c581e6a3ebbd3a253a052f8530c65a9d1dcfe0ff378fe7084b69314c"
-  }
+  },
+  "learned": [
+    "candles ignite around table sequentially"
+  ]
 }

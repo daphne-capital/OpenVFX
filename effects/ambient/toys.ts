@@ -150,6 +150,7 @@ export default defineEffect({
   id: 'ambient.toys',
   title: 'Spinning tin top',
   category: 'ambient',
+  objects: ['boards', 'top'],
   use: 'A tin top spins on a wooden floor in a nursery or toy shop scene. Play it where the tip touches the boards and stop it when the toy is knocked over or put away.',
   find: {
     en: ['spinning top', 'tin top', 'toy top', 'wobbling top', 'toy', 'nursery', 'playthings', 'precession', 'retro toy', 'spinning toy'],
@@ -191,6 +192,12 @@ export default defineEffect({
     candy: {
       about: 'A bright candy-striped top spinning fast with a spray of sparks, for a toy-box or fair scene.',
       colors: ['#ff4d8d', '#37c8ff', '#ffe14d'], params: { stripes: 5, spinRate: 5, sparks: 14, ringReach: 1.3 },
+    },
+    yellowRose: {
+      about: 'Yellow and rose bands blend along the rim as the tin top spins.',
+      colors: ['#ffdf19', '#b52b56', '#ff3979'],
+      params: { size: 1.5, spinRate: 3.5, stripes: 6, wobbleAngle: 12, tinGloss: 0.65, sparks: 0, dust: 2 },
+      parts: { ring: { opacity: 0.45 } },
     },
     mini: {
       about: 'A tiny top for a shelf or table, with a quiet hum.',

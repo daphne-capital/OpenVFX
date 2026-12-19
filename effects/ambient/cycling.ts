@@ -87,6 +87,16 @@ export default defineEffect({
       params: { radius: 1.2, spokes: 10, spokeWidth: 2, smear: 1.6, strobe: 6, twist: 3, glints: 0 },
       parts: { lamp: { off: true }, shadow: { off: true }, glints: { off: true } },
     },
+    wagonSpray: {
+      about: 'A spinning wagon wheel with thick wooden spokes flings blue droplets from its rim.',
+      colors: ['#da8946', '#814221', '#c97637', '#e39a51'], speed: 1.35, glow: 0.18, intensity: 1.6, density: 3,
+      params: { radius: 1.15, spokes: 8, spokeWidth: 2.2, twist: 2, strobe: 6, smear: 0.35, glints: 30, shadow: 1 },
+      parts: {
+        lamp: { off: true },
+        shadow: { offset: [-0.368, 0.322], delay: 0.167, rotation: 0.131, colors: ['#bd7138', '#bd7138'] },
+        glints: { colors: ['#188ac9', '#2674a2', '#56c9ff', '#c2f5ff'], size: 1.4, glow: 0.35 },
+      },
+    },
     overheadLamp: {
       about: 'A warm overhead ceiling lamp fixture flickering twice per cycle with a soft amber halo.',
       colors: ['#f59e0b', '#6b4212', '#fbbf24', '#fff6d6'], glow: 1.05,

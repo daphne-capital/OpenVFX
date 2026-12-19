@@ -6,9 +6,7 @@
   },
   "kind": "orbit",
   "kind2": "motes",
-  "objects": [
-    "wheels"
-  ],
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
@@ -16,17 +14,14 @@
       "tech"
     ],
     "c": [
-      "arcane",
-      "earth"
+      "arcane"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T03:24:13.120Z",
-  "passes": 1,
-  "note": "Dust, grit and curved wakes continue orbiting the centre.",
-  "flags": [
-    "moving-matter:wheels"
-  ],
+  "at": "2026-12-19T04:36:21.365Z",
+  "passes": 2,
+  "note": "Flywheels form the orbit itself, trailing wakes through dust and grit.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

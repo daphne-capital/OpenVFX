@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.cycling",
   "src": {
-    "effects/ambient/cycling.ts": "d15fdbeb6abc6e574d7d08ae6012b715dd601690b7c59e181d811b343f60af95"
+    "effects/ambient/cycling.ts": "8eff4a8d6dcb6dbb73b3c7fc9fb7ccd5e8b4c0ca8f4eb9ec90da1f2dac5cb7fa"
   },
   "kind": "orbit",
   "kind2": "shadow",
@@ -150,6 +150,17 @@
           "double flicker lamp",
           "recessed ceiling lamp"
         ]
+      },
+      "wagonSpray": {
+        "e": [
+          "spinning wagon wheel spraying water",
+          "wet wooden wheel",
+          "wagon wheel splash"
+        ],
+        "c": [
+          "water flying off spokes",
+          "cart wheel through puddle"
+        ]
       }
     },
     "by": "look:gemini-3-pro",
@@ -157,6 +168,7 @@
     "src": "f2a0983f7935c63a4e2ef6100ef14a7224674b86719609e83c38f6a2c888d079"
   },
   "learned": [
-    "spinning brake spokes catch lanternlight"
+    "spinning brake spokes catch lanternlight",
+    "spinning bike rim orange trail"
   ]
 }

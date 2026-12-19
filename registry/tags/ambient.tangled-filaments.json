@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.tangled-filaments",
   "src": {
-    "effects/ambient/tangled-filaments.ts": "eff58c44632b53eeeebd1f1402ecae1b3d22a0144c458f0b2eb64acadc1aaf32"
+    "effects/ambient/tangled-filaments.ts": "4e6134312282c37633b6032c50b5b8b63b47e356ff242a4e46e24e32a1c3a121"
   },
   "kind": "cord",
   "kind2": null,
@@ -97,6 +97,28 @@
         "c": [
           "airy silk curtain",
           "delicate blue fibers"
+        ]
+      },
+      "gatherLight": {
+        "e": [
+          "glowing fibers gathering together",
+          "luminous threads pulling together",
+          "light strands forming a bundle"
+        ],
+        "c": [
+          "converging light filaments",
+          "glowing fiber bundle"
+        ]
+      },
+      "pullRibbons": {
+        "e": [
+          "tangled ribbons pulling straight",
+          "crossed ribbons pulled taut",
+          "ribbons untangle into parallel bands"
+        ],
+        "c": [
+          "ribbons under tension",
+          "straightening tangled strips"
         ]
       }
     },

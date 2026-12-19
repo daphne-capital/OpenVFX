@@ -62,6 +62,12 @@ export default defineEffect({
     boot: { default: 0, min: 0, max: 1, about: 'Shape the frost from an open patch at 0 into a boot tread at 1.' },
   },
   variants: {
+    diffractionDrift: {
+      about: 'Parallel lines of light split into rainbow bands and drift across the ground.',
+      speed: 0.7,
+      params: { radius: 3.3, depth: 0.94, streaks: 3.2, width: 0.42, slant: -0.55, delay: 0.37 },
+      parts: { frost: { size: 0.36, colors: ['#37265a', '#201842', '#906bbe'] }, crystals: { off: true } },
+    },
     footprint: {
       about: 'A single icy bootprint dissolves from toe to heel after a step.',
       params: { boot: 1, depth: 1, delay: 0.28, slant: 0.12 },

@@ -14,7 +14,7 @@ export default defineEffect({
   timing: 'once',
   duration: 1.6,
   extent: 1.72,
-  kind: 'branch',
+  kind: 'rim',
   objects: ['leather'],
   params: {
     gap: { default: 0.103, min: 0.055, max: 0.16, about: 'Half the open split width relative to the patch.' },
@@ -26,6 +26,13 @@ export default defineEffect({
     count: { default: 16, min: 6, max: 32, about: 'Number of flecks shed as the seam seals.' },
   },
   variants: {
+    emberCut: {
+      about: 'A curved cut glows amber as it closes in dark chestnut leather.',
+      colors: ['#b66335', '#ffb337', '#ffdf73'],
+      parts: { leather: { colors: ['#783a22', '#4e2417', '#d49958'] }, flecks: { off: true } },
+      params: { gap: 0.055, bend: 0.105, reach: 0.18, sealTime: 1.08, grain: 36, stitches: 13 },
+      intensity: 1.15, glow: 2, speed: 0.75,
+    },
     wall: {
       about: 'Seal a wall crack into a thin line on a slab of grey plaster.',
       params: { stitches: 0, grain: 8, bend: 0.19, gap: 0.14, sealTime: 1.08 },

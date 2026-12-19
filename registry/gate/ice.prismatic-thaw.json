@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/prismatic-thaw.ts": "fa09ede441a98f416acf357886f3e4f127d071aa8db18cae6f0bd9356c6692d8",
+    "effects/ice/prismatic-thaw.ts": "ac814407a12f68b3440885591bfb6460d07952cb6084e72c55afb0ebf11df449",
     "shapes/prismatic-thaw.ts": "2c205b78436c234ad77c93ab660def61236c0a0d88e5a3ea6f78191e9d8bb98a"
   },
-  "core": "6c72e12c8",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -29,11 +29,13 @@
       "streaks"
     ],
     "variants": [
+      "diffractionDrift",
       "footprint",
       "sunbeam",
       "blueHour"
     ],
     "variantReach": {
+      "diffractionDrift": 3.3,
       "footprint": 2.6,
       "sunbeam": 2.6,
       "blueHour": 2.6

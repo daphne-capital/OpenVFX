@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.balcony-shadows",
   "src": {
-    "effects/light/balcony-shadows.ts": "0db89ada4a664c620501625986a637c289684e40b11cc1d2cae8a085d23d5236"
+    "effects/light/balcony-shadows.ts": "c6acb923e3de7f5c6177dc17042926665dea502c30ae31689060dc61c5d68939"
   },
   "kind": "shadow",
   "kind2": "lightcast",
@@ -97,6 +97,17 @@
         "c": [
           "rapid neon light fans",
           "final chorus lights"
+        ]
+      },
+      "screenGlints": {
+        "e": [
+          "screen glints blooming in crowd",
+          "audience phone screens lighting up",
+          "scattered concert phone lights"
+        ],
+        "c": [
+          "glowing phones",
+          "crowd screen glints"
         ]
       }
     },

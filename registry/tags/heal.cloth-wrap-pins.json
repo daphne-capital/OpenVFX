@@ -2,7 +2,7 @@
   "v": 1,
   "id": "heal.cloth-wrap-pins",
   "src": {
-    "effects/heal/cloth-wrap-pins.ts": "39432310bcd03050736782c87a14b3eb2c7109e0a4bc6db2ab3abe79fea7c5b4"
+    "effects/heal/cloth-wrap-pins.ts": "68ccb267a54a4b0fd3de5edf90a6cb9b9e33af0000b627da3e48c0c3f3cdaee5"
   },
   "kind": "glints",
   "kind2": "jolt",
@@ -97,6 +97,17 @@
         "c": [
           "slow silk fastening",
           "purple wrap golden glints"
+        ]
+      },
+      "bananaLeaf": {
+        "e": [
+          "pins tighten banana leaf wrap",
+          "pin banana leaf parcel",
+          "fasten folded green leaves"
+        ],
+        "c": [
+          "leaf wrapped package",
+          "pinning a parcel closed"
         ]
       }
     },

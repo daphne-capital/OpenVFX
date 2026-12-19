@@ -282,6 +282,7 @@ export default defineEffect({
   id: 'fire.afterburner-flame-ring',
   title: 'Afterburner Flame Ring',
   category: 'fire',
+  objects: ['jetNozzle'],
   source: 'afterburner-flame-ring/saltmere-crest-ring-pass',
   use: 'A jet afterburner lights off with Mach shock diamonds and opens a luminous flame ring behind the tail that holds, then fractures into glowing orange threads drifting downward. Point it along the exhaust direction (+x).',
   find: {
@@ -374,6 +375,20 @@ export default defineEffect({
       about: 'A pure supersonic shock-diamond test burn with no breaking ember threads or ignition collar.',
       params: { threadCount: 0, coreBrightness: 1.45, flameLength: 1.4, holdTime: 1.35 },
       parts: { lightoffRing: { off: true }, flameThreads: { off: true } },
+    },
+    nozzleRim: {
+      about: 'A blue ignition flash lights the fixed rim of a jet exhaust nozzle.',
+      colors: ['#3063a1', '#1f2c41', '#78edff', '#f2fcff'],
+      params: { nozzleSize: 1.45, flameLength: 0.6, ringDiameter: 0.65, holdTime: 1.5, threadCount: 0 },
+      parts: {
+        jetNozzle: { size: 1.13 },
+        lightoffRing: { size: 0.49 },
+        shockPlume: { off: true },
+        flameRing: { off: true },
+        flameThreads: { off: true },
+      },
+      shake: 0,
+      volume: 0.35,
     },
   },
   build(fx) {

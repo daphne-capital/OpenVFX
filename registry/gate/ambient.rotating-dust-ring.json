@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/rotating-dust-ring.ts": "f7f1f88be7021e8521b440b766421fc734605b84f54dd4f7f6942dd6f4947baf",
+    "effects/ambient/rotating-dust-ring.ts": "b72f6faaaaa407cba33cfa43f5ff01609431184fe39dfb5cb32b1c8284ac13cb",
     "shapes/dust-orbit.ts": "07716c2a4c3c1ba274e5626422a0c9d44c49f1413ca743f2899c386df0a70e4c"
   },
-  "core": "f2966018d",
+  "core": "3d8004f42",
   "warned": [
     "has-event"
   ],
@@ -32,11 +32,13 @@
     "variants": [
       "festival",
       "sandstorm",
+      "planetaryBands",
       "iceHalo"
     ],
     "variantReach": {
       "festival": 1.932,
       "sandstorm": 2.102,
+      "planetaryBands": 2.108,
       "iceHalo": 1.505
     },
     "closest": {

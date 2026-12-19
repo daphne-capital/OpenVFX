@@ -4,7 +4,7 @@
   "src": {
     "effects/light/mirror-crease-gleam.ts": "0118d1a17a7c2dae933e2730421ee73768352f7aee298061e262e363cd9d8bdb"
   },
-  "kind": "rim",
+  "kind": "pathpulse",
   "kind2": "glints",
   "objects": [
     "mirror",
@@ -14,17 +14,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "light",
-      "portal"
+      "light"
     ],
     "c": [
+      "portal",
       "teleport"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T02:20:50.596Z",
-  "passes": 1,
-  "note": "Split: paper and reflection depict planes; crease flashes and glints remain.",
+  "at": "2026-12-19T04:36:21.474Z",
+  "passes": 2,
+  "note": "Split: paper and reflection depict glider; crease flashes and contact glints remain.",
   "flags": [
     "split-shape:reflection:mirror-crease-gleam#pleatedWing",
     "split-shape:paper:mirror-crease-gleam#pleatedWing"

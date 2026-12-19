@@ -72,6 +72,13 @@ export default defineEffect({
       params: { spin: 2, specks: 90, speckSize: 1.35 },
       parts: { ball: { off: true }, beam: { off: true }, halo: { off: true }, glints: { off: true }, specks: { sprite: 'glow' } },
     },
+    wallSpectrum: {
+      about: 'Fine rainbow speckles shimmer in place across a rough wall without a visible light source.',
+      colors: ['#00baff', '#ff146e', '#ffdf08', '#7528ff'],
+      speed: 0.45, density: 1.8, glow: 0.55,
+      params: { spin: 0, specks: 150, speckSize: 1, spread: 0.95, glints: 0 },
+      parts: { ball: { off: true }, beam: { off: true }, halo: { off: true }, light: { off: true } },
+    },
     ceilingPools: {
       about: 'Broad pools of cool light circle across the ceiling above a dance floor.',
       colors: ['#84ceff', '#8584ed', '#b2ffed', '#fff6d6'],

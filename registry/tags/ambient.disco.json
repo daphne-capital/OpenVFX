@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.disco",
   "src": {
-    "effects/ambient/disco.ts": "c108942dc92037e6f30042a9613449e735b6076503c5ddd011e9a1d32d77f48e"
+    "effects/ambient/disco.ts": "308ef1f144a38a35705dfbd9a7fe0e11c6e7460d90749c974b374192b132427d"
   },
   "kind": "glints",
   "kind2": null,
@@ -154,6 +154,18 @@
         "c": [
           "dance floor lighting",
           "club ceiling reflections"
+        ]
+      },
+      "wallSpectrum": {
+        "e": [
+          "rainbow speckles on rough wall",
+          "prism flecks on plaster",
+          "shimmering multicolored light spots",
+          "rainbow wall reflections"
+        ],
+        "c": [
+          "sun catcher",
+          "scattered spectrum"
         ]
       }
     },

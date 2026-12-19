@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/cold-war.ts": "d3c1c0eb5a69c38ca609fc82d36fc6b983dec05479d1f21b9b093e4767595b00",
+    "effects/ambient/cold-war.ts": "8962522d5507a519c7fdf82451b1499cd40016f8e567dae6dfcb4a1554c46c45",
     "shapes/ambient-cold-war.ts": "22c1fb1e68671b4491185ccc616ffd3f5be7d03ff8bae22d373ee0ae78daca07"
   },
-  "core": "6c72e12c8",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 20,
@@ -41,6 +41,7 @@
       "tall",
       "searchlight",
       "tarmac",
+      "workshop",
       "lampLine"
     ],
     "variantReach": {
@@ -50,6 +51,7 @@
       "tall": 6.2,
       "searchlight": 6.2,
       "tarmac": 5.357,
+      "workshop": 6.2,
       "lampLine": 9.24
     },
     "closest": {

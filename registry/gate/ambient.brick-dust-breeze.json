@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/brick-dust-breeze.ts": "a54d3a3717e2600e20ac35861daf44a3ec6224663c642123bb2c21c367102d81",
+    "effects/ambient/brick-dust-breeze.ts": "e326ecb5b78b19fd59ded3f40bfb8e3781565a5df3c71a427f5f530e61a57602",
     "shapes/brick-dust-breeze.ts": "d310ba909fb8fdd006b771f55b465d381fbe1775bfd9e8935b0497b70ac7043a"
   },
-  "core": "f2966018d",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 91,
@@ -39,6 +39,7 @@
       "balustradeDust",
       "whitePowderPuffs",
       "sleevePuff",
+      "clayUpdraft",
       "roofGrit"
     ],
     "variantReach": {
@@ -50,6 +51,7 @@
       "balustradeDust": 2.381,
       "whitePowderPuffs": 2.493,
       "sleevePuff": 1.02,
+      "clayUpdraft": 2.001,
       "roofGrit": 2.702
     },
     "closest": {

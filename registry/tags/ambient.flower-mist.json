@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.flower-mist",
   "src": {
-    "effects/ambient/flower-mist.ts": "63f7fb87e660be78e2816a0fd96893b6eb75466dc2226fa8c11a8ef92abcef06"
+    "effects/ambient/flower-mist.ts": "90022ba2016468519f675259cfd9ffab6b5e334319e8209cc5ced4b0b96c9a22"
   },
   "kind": "fog",
   "kind2": null,
@@ -96,6 +96,17 @@
         "c": [
           "many petaled gold flowers",
           "misty autumn flowerbed"
+        ]
+      },
+      "hayMist": {
+        "e": [
+          "golden mist rising from hay",
+          "amber fog over straw",
+          "hay releasing golden haze"
+        ],
+        "c": [
+          "dry hay",
+          "floating chaff"
         ]
       }
     },
