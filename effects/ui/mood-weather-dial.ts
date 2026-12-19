@@ -170,22 +170,23 @@ function make(fx: Fx<Params>, calm: boolean): void {
     taper: (s) => Math.sin(s * Math.PI * 0.85) ** 0.7,
     color: ['secondary', 'accent', 'core'],
     alpha: soft ? 0.96 : 1,
-    glow: soft ? 0.82 : 0,
+    glow: soft ? 0.32 : 0,
     segments: 20,
     close: { size: keys([0, 1], [0.35, 0]), alpha: keys([0, 1], [0.35, 0]) },
   });
 
   // 4. Faceted pointer needle: pivots cleanly around the dial hub from stop to stop.
-  const ptrLen = (0.84 * (1 - bezelWidth * 0.55));
+  // Keep the entire needle inside the medallions, including the pulse at the widest bezel.
+  const faceQuad = dialQuad * (1 - bezelWidth);
   fx.shape(moodDialPointer, {
     name: 'pointer',
-    size: dialQuad,
+    size: faceQuad * 0.54,
     rot: pointerAngle,
     color: 'accent',
     color2: 'core',
     color3: brass,
     glow: soft ? 0.22 : 0,
-    p: { len: ptrLen, pulse: pulseAt, solid: flat ? 1 : 0 },
+    p: { len: 0.48, pulse: pulseAt, solid: flat ? 1 : 0 },
     close: pointerClose,
   });
 

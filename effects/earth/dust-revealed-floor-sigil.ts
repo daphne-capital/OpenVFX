@@ -94,7 +94,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
     color: 'primary',
     color2: 'core',
     color3: 'accent',
-    glow: soft ? 0.74 : 0.2,
+    // Powder covers the wood even in luminous styles; additive film washes out the cuts.
+    glow: soft ? 0.1 : 0.2,
     p: {
       settle: settleCurve,
       fineness,

@@ -38,7 +38,8 @@ function make(fx: Fx<Param>, calm: boolean): void {
   const lightSoft = soft && fx.look.backdrop === 'light';
   const snowCore: Role = lightSoft ? 'accent' : 'core';
 
-  // Lamps count left-to-right up to GO_AT, hold green for `hold`, then go dark before gantry closes cleanly.
+  // The first lamp starts lit. Reserve the last socket for the launch cue.
+  const lampStep = (GO_AT * 0.94) / (lamps - 0.85);
   const lampsOffAt = GO_AT + hold;
   const gantryDur = Math.min(DURATION - 0.06, lampsOffAt + 0.18);
 
@@ -53,7 +54,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
     p: {
       count: lamps,
       gap,
-      progress: (u) => Math.min(1, (u * gantryDur) / (GO_AT * 0.94)),
+      progress: (u) => (u * gantryDur) / lampStep,
       go: (u) => (u * gantryDur >= GO_AT ? 1 : 0),
       dark: (u) => (u * gantryDur >= lampsOffAt ? 1 : 0),
       open: gantryOpen,
@@ -159,9 +160,14 @@ function make(fx: Fx<Param>, calm: boolean): void {
     radius: W * 2.4,
   });
   fx.feel(calm ? { hitstop: 0 } : { at: GO_AT, shake: 0.14, zoom: 0.02 });
-  fx.sound('pop', { at: 0.08, volume: 0.38, pitch: 0.92 });
-  fx.sound('pop', { at: 0.24, volume: 0.42, pitch: 1.04 });
-  fx.sound('pop', { at: 0.39, volume: 0.46, pitch: 1.16 });
+  // Stepped styles show the midpoint of each frame, but audio runs on the unstepped clock.
+  const fps = fx.look.theme.fps;
+  for (let i = 0; i < lamps - 1; i++) {
+    const onset = i * lampStep;
+    const at = fps > 0 ? Math.ceil(onset * fps - 0.5) / fps : onset;
+    const rise = i / (lamps - 2);
+    fx.sound('pop', { at, volume: 0.38 + 0.08 * rise, pitch: 0.92 + 0.24 * rise });
+  }
   fx.sound('sparkle', { at: GO_AT, volume: 0.58, pitch: 1.38 });
   fx.sound('whoosh', { at: GO_AT + 0.01, volume: 0.72, pitch: 0.95 });
 }
@@ -170,6 +176,7 @@ export default defineEffect({
   id: 'vehicle.snowmobile-race-ruts',
   title: 'Snowmobile Race Ruts',
   category: 'vehicle',
+  kind: 'lamprow',
   source: 'snowmobile-race-ruts/snowmobile-start-gate-lamp-count',
   use: 'A snowmobile race starting gate counts down its row of overhead lamps from left to right and kicks up a fan of pale snow across the packed ruts on green: play on the starting line.',
   find: {

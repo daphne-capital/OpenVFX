@@ -53,7 +53,7 @@ const LAYOUTS: Record<number, readonly CobbleLayout[]> = {
   ],
 };
 
-/** Solid shrink-close over the release so flat & soft themes vanish cleanly together by e = 0.58. */
+/** Soft light swells briefly before fading with the stop motes. */
 function closeScale(e: number): number {
   if (e < 0.1) return 1 + 0.04 * ease.out(e / 0.1);
   if (e >= 0.58) return 0;
@@ -82,17 +82,14 @@ function buildStones(fx: Fx<StoneParams>, calm: boolean): void {
     (lx * sinR + ly * cosR) * scale,
   ];
 
-  const poolClose = {
-    size: (e: number) => (closeScale(e) < 0.24 ? 0 : closeScale(e)),
-    alpha: soft ? keys([0, 1], [0.4, 1], [0.56, 0]) : 1,
+  // A single size envelope keeps the intermediate drawings in stepped styles.
+  const solidClose = { size: (e: number) => (1 - e) ** 2 * (1 + 1.5 * e) };
+  const cobbleClose = flat ? solidClose : {
+    size: closeScale,
+    alpha: keys([0, 1], [0.4, 1], [0.56, 0]),
     p: { scale: keys([0, 1], [0.46, 0.95], [0.56, 0]) },
   };
-  const cobbleClose = {
-    size: (e: number) => (closeScale(e) < 0.24 ? 0 : closeScale(e)),
-    alpha: soft ? keys([0, 1], [0.4, 1], [0.56, 0]) : 1,
-    p: { scale: keys([0, 1], [0.46, 0.95], [0.56, 0]) },
-  };
-  const waveClose = {
+  const waveClose = flat ? solidClose : {
     size: closeScale,
     alpha: keys([0, 1], [0.42, 0]),
     p: { width: keys([0, 1], [0.45, 0]) },
@@ -130,7 +127,7 @@ function buildStones(fx: Fx<StoneParams>, calm: boolean): void {
       color3: hot('sunPool'),
       glow: 0.1,
       p: poolParams,
-      close: poolClose,
+      close: cobbleClose,
     });
     for (let i = 0; i < stones.length; i += 1) {
       const s = stones[i]!;
@@ -173,7 +170,7 @@ function buildStones(fx: Fx<StoneParams>, calm: boolean): void {
     color3: hot('sunPool'),
     glow: soft ? 0.55 : 0.1,
     p: poolParams,
-    close: poolClose,
+    close: cobbleClose,
   });
 
   // 2. Concentric golden warmth rings radiating gently outward from the sun-soaked basalt.

@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/gravity.ts": "592550f661ac09cc1a0b0f11ed75c3d96d0fc16c0e471bc50b89a4ad6ef3b367",
+    "effects/ambient/gravity.ts": "e3ebe2a22cd502563f34a887007f0c561799e7d816e3679bf377face77f757e6",
     "shapes/ambient-tea-sphere.ts": "09e2ca3aaba5d358565dc687ac03dfaa0409059346292faac4a11ad8e7348f72",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "6c72e12c",
+  "core": "436f0093d",
   "warned": [],
   "numbers": {
     "particles": 29,
@@ -50,7 +50,7 @@
       "mini": 1.146,
       "still": 2.083,
       "churning": 2.083,
-      "vapor": 2.708
+      "vapor": 1.751
     },
     "closest": {
       "id": "ice.numb-fingers-frost-hex",

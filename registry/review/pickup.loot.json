@@ -1,16 +1,23 @@
 {
   "id": "pickup.loot",
   "author": "sonnet-02",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "verdict": "reject",
+  "reviewer": "astra-critic-21",
+  "scores": {
+    "reads": 3,
+    "timing": 4,
+    "style": 2,
+    "distinct": 5,
+    "complete": 3,
+    "customisable": 3
+  },
+  "notes": "In default neon/dark at 0.05 and 0.18 s a background stripe separates the entire closed lid from the box; at 0.28–0.85 s its right pivot floats above the rim, also visible in toon/mid with clicks and glints off. Seat the lid against the rim and keep the pivot connected through the ratchet; recolours and spill toggles work and the combined maxima fit extent 5.6.",
   "source": {
     "effects/pickup/loot.ts": "632863df3ee71ddef9be2f9ffd3b18e0acf69d4e41cf67c7569f09ec81d64fce",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/pickup-chest.ts": "fcec74dc8e413ded2dd56b9b3a2832934d8663fa5736bae64773bbfc152cb01a"
   },
   "sheet": "d0726c6bace24e7f77bb873e6abf52a86265e24a902b4802b05a9981943e9bfb",
-  "at": "2026-12-15T21:56:13.094Z",
+  "at": "2026-12-19T06:00:49.663Z",
   "history": []
 }

@@ -35,25 +35,23 @@ function autogyroRotor(fx: Fx<Param>, calm: boolean): void {
   const discClose = flat
     ? { size: keys([0, 1], [0.16, 1.04], [0.54, 0], [1, 0]) }
     : { size: keys([0, 1], [0.16, 1.04], [0.54, 0], [1, 0]), alpha: keys([0, 1], [0.30, 0.85], [0.54, 0], [1, 0]) };
-  const mastClose = flat
-    ? { size: keys([0, 1], [0.20, 1], [0.58, 0], [1, 0]) }
-    : { size: keys([0, 1], [0.20, 1], [0.58, 0], [1, 0]), alpha: keys([0, 1], [0.34, 0.8], [0.58, 0], [1, 0]) };
-  const ribbonClose = flat
-    ? { size: keys([0, 1], [0.44, 0], [1, 0]), alpha: keys([0, 1], [0.44, 1], [0.45, 0], [1, 0]) }
-    : { size: keys([0, 1], [0.44, 0], [1, 0]), alpha: keys([0, 1], [0.44, 0], [1, 0]) };
+  // Ribbon closing only thins the stroke; retire rim accents before the disc pulls inward.
+  const rimSize = keys([0, 1], [0.16, 0]);
+  const rimClose = { size: rimSize, alpha: flat ? keys([0, 1], [0.15, 1], [0.16, 0]) : rimSize };
 
-  // 1a. Lower vertical autogyro rotor mast pylon standing clearly beneath the tilted rotor disc.
+  // Draw the pylon below the pivot inside a hub-centred quad so its offset contracts too.
+  const mastDrop = (fx.p.rotorRadius * tilt * 0.62 + 0.26) / 0.68;
   fx.shape(rotorHub, {
     name: 'rotorMast',
-    pos: [0, discY - R * tilt * 0.62 - 0.26 * k],
-    size: [0.46 * k * 1.26, 0.68 * k * 1.26],
+    pos: [0, discY],
+    size: [0.46 * k * 1.26, (mastDrop + 1) * 0.68 * k],
     color: 'secondary',
     color2: 'primary',
     color3: 'accent',
     alpha: 1,
     glow: 0.36,
-    close: mastClose,
-    p: { part: -1, spin: calm ? 0.3 : rampRate, bloom: 0.45 },
+    close: discClose,
+    p: { part: -1, drop: mastDrop, spin: calm ? 0.3 : rampRate, bloom: 0.45 },
   });
 
   // 2. Tilted 3/4 shimmering grey-gold rotor motion-blur disc building smoothly over T.
@@ -101,14 +99,14 @@ function autogyroRotor(fx: Fx<Param>, calm: boolean): void {
   // 1b. Central machined teetering hub spinner cap seated cleanly ON TOP of the blade roots.
   fx.shape(rotorHub, {
     name: 'rotorMast',
-    pos: [0, discY + 0.02 * k],
+    pos: [0, discY],
     size: [0.44 * k * 1.26, 0.36 * k * 1.26],
     color: 'secondary',
     color2: 'primary',
     color3: 'accent',
     alpha: 1,
     glow: 0.48,
-    close: mastClose,
+    close: discClose,
     p: { part: 1, spin: calm ? 0.3 : rampRate, bloom: 0.50 },
   });
 
@@ -131,7 +129,7 @@ function autogyroRotor(fx: Fx<Param>, calm: boolean): void {
       alpha: 0.92,
       glow: 0.90,
       segments: 20,
-      close: ribbonClose,
+      close: rimClose,
     });
   }
 
@@ -164,7 +162,7 @@ function autogyroRotor(fx: Fx<Param>, calm: boolean): void {
         spin: calm ? [-0.5, 0.5] : [-2.5, 2.5],
         color: ['core', 'accent', 'primary'],
         glow: 0.95,
-        close: { size: keys([0, 1], [0.30, 0], [1, 0]) },
+        close: rimClose,
       });
     }
   }
@@ -192,15 +190,16 @@ function autogyroRotor(fx: Fx<Param>, calm: boolean): void {
       close: { size: keys([0, 1], [0.28, 0], [1, 0]) },
     });
 
-    // Clean spin-down air gust burst on stop(), finishing cleanly by 0.36 s (well inside 0.65 s release).
+    // The last gust comes from below the blades, not from the receding tip track.
+    const gustY = discY - R * tilt * 0.72;
     fx.sprites({
       name: 'downwashDust',
       when: 'stop',
       at: 0.02,
       sprite: 'puff',
       count: Math.max(4, fx.p.washRate * 0.45) * n,
-      life: [0.20, 0.34],
-      from: { shape: 'line', from: [-R * 0.82, discY], to: [R * 0.82, discY] },
+      life: [0.12, 0.18],
+      from: { shape: 'line', from: [-R * 0.52, gustY], to: [R * 0.52, gustY] },
       dir: -Math.PI / 2,
       spread: 2.6,
       speed: calm ? [0.35 * k, 0.9 * k] : [0.8 * k, 1.9 * k],

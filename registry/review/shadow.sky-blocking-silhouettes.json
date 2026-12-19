@@ -1,22 +1,37 @@
 {
   "id": "shadow.sky-blocking-silhouettes",
   "author": "astra-build-2476",
-  "verdict": "reject",
-  "reviewer": "astra-critic-71",
-  "scores": {
-    "reads": 4,
-    "timing": 4,
-    "style": 4,
-    "distinct": 5,
-    "complete": 4,
-    "customisable": 2
-  },
-  "notes": "Default birds read clearly against the sun. The three depths cross in sequence and the sky contracts cleanly. Toon and pixel retain distinct wing shapes. The crossing flock differs from the darkening strand and window figure. The 0.82 s whoosh catches the entrance and reduced motion keeps the flock in view. At 0.96–2.21 s in neon/dark with blend add the entire flock disappears, leaving only sky; colors #3cf0ff also erases the wings against the cyan sky, especially at 1.38–1.76 s. Preserve wing contrast with a palette-relative value offset or rim and cut the wing shapes out of the sky before additive compositing. The dusk/eclipse stack and parameter extremes remain legible.",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
   "source": {
-    "effects/shadow/sky-blocking-silhouettes.ts": "0db803a7bd7dbe856af7898e7ae89440de250dbb4164e0dec7fc61f67900c210",
-    "shapes/sky-blocking-silhouettes.ts": "a49b7d6270d67fc5b5edb716f9007546354b010c2a2fcecdb42af13bb818a06e"
+    "effects/shadow/sky-blocking-silhouettes.ts": "d705558c877a08c5efab30504f8d29e93144f85b9d487d0e2d6d32ecdb0a6f32",
+    "shapes/sky-blocking-silhouettes.ts": "57852a2fdfaffc4582823a18ab59d7c8320479bcdf9d5f54f8d0a2dbd13c4fe1"
   },
   "sheet": "af412f06732aeefc0dc1779944e94d0eb6757598fa3a2c8708730d0e57e5338c",
-  "at": "2026-12-19T04:16:58.085Z",
-  "history": []
+  "at": "2026-12-19T05:48:53.376Z",
+  "history": [
+    {
+      "id": "shadow.sky-blocking-silhouettes",
+      "author": "astra-build-2476",
+      "verdict": "reject",
+      "reviewer": "astra-critic-71",
+      "scores": {
+        "reads": 4,
+        "timing": 4,
+        "style": 4,
+        "distinct": 5,
+        "complete": 4,
+        "customisable": 2
+      },
+      "notes": "Default birds read clearly against the sun. The three depths cross in sequence and the sky contracts cleanly. Toon and pixel retain distinct wing shapes. The crossing flock differs from the darkening strand and window figure. The 0.82 s whoosh catches the entrance and reduced motion keeps the flock in view. At 0.96–2.21 s in neon/dark with blend add the entire flock disappears, leaving only sky; colors #3cf0ff also erases the wings against the cyan sky, especially at 1.38–1.76 s. Preserve wing contrast with a palette-relative value offset or rim and cut the wing shapes out of the sky before additive compositing. The dusk/eclipse stack and parameter extremes remain legible.",
+      "source": {
+        "effects/shadow/sky-blocking-silhouettes.ts": "0db803a7bd7dbe856af7898e7ae89440de250dbb4164e0dec7fc61f67900c210",
+        "shapes/sky-blocking-silhouettes.ts": "a49b7d6270d67fc5b5edb716f9007546354b010c2a2fcecdb42af13bb818a06e"
+      },
+      "sheet": "af412f06732aeefc0dc1779944e94d0eb6757598fa3a2c8708730d0e57e5338c",
+      "at": "2026-12-19T04:16:58.085Z"
+    }
+  ]
 }

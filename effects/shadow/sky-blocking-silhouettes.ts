@@ -41,14 +41,16 @@ function crossing(fx: Fx, calm: boolean) {
   const size = radius * Math.sqrt(fx.intensity);
   const open = keys([0, 0], [0.14, 1], [0.83, 1], [0.97, 0]);
   const crossingSize = keys([0, 0], [0.14, 1], [0.8, 1], [0.87, 0]);
+  // Additive wings cannot darken the sky. Reserve light for their backlit edges.
+  const additive = fx.look.blend === 'add';
   fx.shape(skyBreak, {
     name: 'sky', size: u => size * open(u), color: 'primary', color2: 'secondary', color3: 'accent', glow: 0,
-    p: { sun, drift: u => (calm ? 0.25 : 1.7) * u },
+    p: { sun, drift: u => (calm ? 0.25 : 1.7) * u, exposure: additive ? 0.55 : 1 },
   });
   for (const rank of [2, 1, 0]) {
     const name = ['nearWings', 'flock', 'farWings'][rank];
     const total = Math.floor((Math.round(count) + 2 - rank) / 3);
-    const tone = fx.recoloured(name) ? 1 : 0.012 + 0.065 * rank;
+    const tone = fx.recoloured(name, true) ? 1 : (fx.recoloured(name) ? 0.23 : 0.012) + 0.065 * rank;
     for (let i = 0; i < total; i++) {
       const a = fx.rand.range(0, 1);
       const b = fx.rand.range(0, 1);
@@ -72,7 +74,7 @@ function crossing(fx: Fx, calm: boolean) {
           return [x * travel, y * travel];
         },
         rot: u => bank + 0.32 * Math.sin(4 * pass(u) + 5 * a),
-        p: { beat, tone },
+        p: { beat, tone, rim: additive ? 0.12 + 0.045 * rank : 0 },
       });
     }
   }

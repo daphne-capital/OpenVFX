@@ -6,6 +6,7 @@ type Params = 'height' | 'radius' | 'towerWidth' | 'bands' | 'bandWidth' | 'pitc
 
 /** Two seconds: a whole number of drawings in every stepped theme (30 at 15 fps, 24 at 12 fps), so loops never stutter. */
 const PERIOD = 2;
+const ATTACK = 0.16;
 /** Seconds the blizzard takes to unwind and scatter cleanly after stop(). */
 const RELEASE = 0.75;
 /** Vertical fraction of the tower quad occupied by the tower silhouette (leaves margin for ink and glow). */
@@ -39,7 +40,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   const closeRibbon = { size: keys([0, 1], [0.58, 0]), alpha: keys([0, 1], [0.59, 1], [0.62, 0]) };
   const closeSprite = { size: keys([0, 1], [0.32, 0]) };
-  const closeTower = { size: keys([0, 1], [0.28, 0.85], [0.56, 0]) };
+  const closeTower = {
+    p: { scale: keys([0, 1], [0.28, 0.85], [0.56, 0]) },
+    alpha: keys([0.54, 1], [0.56, 0]),
+  };
 
   const backPaints: readonly (readonly Role[])[] = [
     ['secondary', 'primary', 'secondary'],
@@ -116,17 +120,33 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- 3. Central frost-dusted watchtower (declared in objects so games can hide it with objects: false)
   const towerQuadHH = (H * 0.5) / TOWER_FILL;
   const towerQuadHW = towerW / 0.46;
-  fx.shape(frostTower, {
+  const tower = {
     name: 'tower',
-    pos: [0, H * 0.5],
-    size: [towerQuadHW, towerQuadHH],
     color: 'primary',
     color2: 'secondary',
     color3: 'accent',
     glow: 0.35,
-    alpha: 1,
-    p: { halfW: 0.46, phase, calm: calm ? 1 : 0 },
     close: closeTower,
+  } as const;
+  const masonry = { halfW: 0.46, phase, calm: calm ? 1 : 0 };
+  // Start the repeating layer at full height. Offset its shimmer to keep the same clock as the storm.
+  fx.shape(frostTower, {
+    ...tower,
+    at: ATTACK,
+    pos: [0, H * 0.5],
+    size: [towerQuadHW, towerQuadHH],
+    p: { ...masonry, phase: phase + ATTACK / PERIOD },
+  });
+  // A one-time rise lets the centre follow the growing shaft, even on the first stepped drawing.
+  const grow = (u: number) => Math.sqrt(ease.smooth(u));
+  fx.shape(frostTower, {
+    ...tower,
+    loop: false,
+    dur: ATTACK,
+    pos: u => [0, H * 0.5 * grow(u)],
+    size: [u => towerQuadHW * grow(u), u => towerQuadHH * grow(u)],
+    alpha: u => u < 1 ? 1 : 0,
+    p: { ...masonry, phase: u => phase + u * (ATTACK / PERIOD - 1) },
   });
 
   // ---- 4. Front helical blizzard bands sweeping across the front of the tower
@@ -359,7 +379,7 @@ export default defineEffect({
   timing: 'loop',
   duration: PERIOD,
   release: RELEASE,
-  attack: 0.16,
+  attack: ATTACK,
   extent: 3.3,
   center: [0, 2.2],
   extentMax: 5.8,

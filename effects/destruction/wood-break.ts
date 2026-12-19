@@ -124,7 +124,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
         p.vx += io.wind * dt;
         p.vy -= g * dt;
         const air = Math.exp(-(hasFloor ? dragAir : 3.4) * dt);
-        p.vx *= air;
+        // Broadside drag grows with lateral speed: fast boards launch wide but lose speed before the slide.
+        p.vx *= air / (1 + 0.46 * Math.abs(p.vx) * dt);
         p.vy *= hasFloor ? Math.exp(-0.45 * dt) : air;
         p.x += p.vx * dt;
         p.y += p.vy * dt;
@@ -309,9 +310,9 @@ export default defineEffect({
   events: ['break.wood'],
   timing: 'once',
   duration: DURATION,
-  extent: 2.5,
-  // At combined max params (size 1.7, force 1.55, spread 4.4, bounce 0.65), planks and splinters settle around ~4.4 units.
-  extentMax: 4.8,
+  // Include the outer ends of rotating boards through the rebound and slide, not just their centres.
+  extent: 3.1,
+  extentMax: 5.6,
   source: 'beat-em-ups/crate-splinter-burst',
   params: {
     pieces: { default: 6, min: 4, max: 12, about: 'Number of long wood plank pieces that split outward; rounded to a whole number.' },

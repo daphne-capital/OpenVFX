@@ -39,7 +39,7 @@ export default defineEffect({
     },
     silk: {
       about: 'A few long silvery threads trail across dark polished wood in slow motion.',
-      colors: ['#a085a9', '#75588b', '#aadbf5', '#fffaff'],
+      colors: ['#a085a9', '#75588b', '#629bc4', '#ebf8ff'],
       params: { count: 5, width: 0.043, length: 1.08, spread: 0.35, sweep: 0.8 }, speed: 0.8,
     },
   },
@@ -50,7 +50,9 @@ export default defineEffect({
     const knot = -0.22 + fx.rand.range(0, 1) * 0.28;
     const phase = fx.rand.range(0, 1) * tau;
     const weight = fx.look.theme.pixel > 0 ? 1.5 : 1;
-    const fiberWeight = fx.look.theme.pixel > 0 ? 1 + 0.018 / width : 1;
+    const fleckWidth = width + (fx.look.theme.pixel > 0 ? 0.018 : 0);
+    // Keep a continuous thread through each bend, even for fine silk.
+    const strand = 0.072 + width * 1.08;
     const peak = (s: number) => Math.sin(Math.PI * s);
     const grow = (t: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
     const envelope = (u: number) => grow(u * 4) * grow((1 - u) * 2.5);
@@ -103,17 +105,20 @@ export default defineEffect({
       const at = 0.08 + sweep * pos;
       const dur = (1.66 - at) * (0.78 + fx.rand.range(0, 1) * 0.22);
       for (let j = 0; j < 2; j++) {
-        const len = reach * (1 - j * 0.32);
+        const len = reach * (1 - j * (0.38 + 0.16 * Math.sin(angle)));
+        const lift = (j ? -0.52 - 0.18 * Math.cos(angle) : 1) * (bend * 1.22 + dir * strand * 0.48);
         fx.ribbon({
-          name: 'fibers', at, dur, segments: 7,
+          name: 'fibers', at, dur, segments: j ? 7 : 9,
           path(s, u) {
-            const sway = Math.sin(tau * u + angle + 3 * s);
-            const arch = Math.sin(s * (4.6 + j) + 0.6 * sway);
-            return [k * (span * x + len * (s + 0.12 * Math.sin(tau * s) - 0.1 * s * sway)),
-              k * (y + bend * s * (1.04 + arch + 0.42 * sway - j * 1.18))];
+            // Leave the root together, bow apart and turn back into a loose hook at the tip.
+            const sway = Math.sin(tau * u + angle + j);
+            const arch = Math.sin(s * (3.45 + 0.48 * sway + 0.35 * j));
+            const run = s * (1.2 - 0.24 * s ** 3) + 0.08 * peak(s) * Math.cos(angle);
+            return [k * (span * x + len * run),
+              k * (y + lift * (arch + s * (0.28 + 0.32 * Math.sin(angle + j) + 0.18 * sway)))];
           },
-          width: u => k * width * fiberWeight * envelope(u) * (1 - j * 0.36),
-          taper: s => Math.sqrt(1 - s) * (0.86 + 0.25 * Math.sin(s * 6)),
+          width: u => k * strand * envelope(u) * (1 - j * 0.22),
+          taper: s => Math.sqrt(1 - s ** 3) * (1.12 - 0.32 * s),
           head: u => grow(3.6 * u), tail: u => grow((u - 0.7) / 0.3),
           color: j ? 'accent' : ['accent', 'accent', 'core'], glow: 0.16,
         });
@@ -127,7 +132,7 @@ export default defineEffect({
             return [k * (span * x + t * reach + streak),
               k * (y + (bend * t + dir * streak * 0.27) * (1.6 - j * 2.5))];
           },
-          width: u => k * width * fiberWeight * 1.65 * peak(u), taper: peak,
+          width: u => k * fleckWidth * 1.65 * peak(u), taper: peak,
           head: 1, tail: 0, color: ['accent', 'core', 'core'], glow: 0.72,
         });
       }
