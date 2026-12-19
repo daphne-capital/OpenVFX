@@ -2,13 +2,12 @@
   "v": 1,
   "id": "destruction.cooling-wax-cracks",
   "src": {
-    "effects/destruction/cooling-wax-cracks.ts": "82f338a7ef56d220c01938fd63fd30ca90d8f960153c5820fb529c8f1281a893"
+    "effects/destruction/cooling-wax-cracks.ts": "15e109c1a70b260ca0ffd06b39f1371a06fecbfd4bb09d7157639e72916ce928"
   },
   "kind": "branch",
   "kind2": null,
   "objects": [
-    "wax",
-    "stopper"
+    "wax"
   ],
   "bare": "y",
   "cats": {
@@ -17,7 +16,7 @@
     ],
     "c": []
   },
-  "by": "text:gpt-6.3-astra",
+  "by": "migrate:astra-build-6919",
   "at": "2026-12-19T04:36:21.335Z",
   "passes": 1,
   "note": "Split: wax and stopper are substrates; fading sheen and branching cracks remain.",
@@ -91,6 +90,17 @@
         "c": [
           "deep burgundy fissures",
           "rapidly fracturing seal"
+        ]
+      },
+      "corkSeal": {
+        "e": [
+          "wax hardening around bottle cork",
+          "sealing wax sets on cork",
+          "cooling wax on stopper"
+        ],
+        "c": [
+          "wine bottle wax seal",
+          "red wax bottle cap"
         ]
       }
     },

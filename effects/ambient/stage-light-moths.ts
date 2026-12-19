@@ -103,6 +103,12 @@ export default defineEffect({
       about: 'A narrow blue follow spot swings past a few large moths on a quiet stage.',
       colors: ['#64cfff', '#5352b8', '#ffbc86'], params: { count: 4, span: 0.32, spread: 0.56, swing: 0.67, reach: 2.48 },
     },
+    mothShadow: {
+      about: 'Dark moth silhouettes briefly cut across a narrow shaft of warm light.',
+      colors: ['#fff1bc', '#ffc873', '#fff8de'], scale: 1.12,
+      params: { count: 3, radius: 1.08, span: 0.33, beats: 8, lantern: 0.72, reach: 2.1, spread: 0.64, swing: 0.06, dip: 0 },
+      parts: { moths: { colors: ['#090712', '#0e0b18', '#06050d', '#141120'], size: 1.55 } },
+    },
     amberSwarm: {
       about: 'A dense cloud of small moths darts around a steady amber floodlight.',
       colors: ['#ffb13b', '#a94838', '#ffdf93'], params: { count: 12, span: 0.2, beats: 19, spread: 1.32, dip: 0 }, speed: 1.25,

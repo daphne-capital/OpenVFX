@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.metal-heat-shimmer",
   "src": {
-    "effects/ambient/metal-heat-shimmer.ts": "eb5c83aa4ee4b2449dba1d1f7d11293d01d703ff9608a10fe863f9c2bb3f572e"
+    "effects/ambient/metal-heat-shimmer.ts": "b41d3d47aa336d7f68415b06ceb21c3b6a22bcbfba8b4b22d089c67129f0b8fc"
   },
   "kind": "shimmer",
   "kind2": null,
@@ -96,6 +96,17 @@
         "c": [
           "residual metal heat",
           "cooling iron strip"
+        ]
+      },
+      "penTip": {
+        "e": [
+          "heat ripples around pen tip",
+          "hot nib shimmer",
+          "heat waves above stylus"
+        ],
+        "c": [
+          "heated pen nib",
+          "fine heat ripples"
         ]
       }
     },

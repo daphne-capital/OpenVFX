@@ -105,6 +105,13 @@ export default defineEffect({
       params: { span: 0.56, height: 3.2, count: 3, strength: 1.6, curl: 1.9, cycles: 3 },
       parts: { bar: { off: true }, hotEdge: { off: true } },
     },
+    penTip: {
+      about: 'Two fine heat ripples rise on either side of a hot pen tip.',
+      colors: ['#ff842b', '#c84320', '#ffdc90'],
+      glow: 0.92,
+      params: { span: 0.55, height: 2.05, count: 2, strength: 0.88, curl: 1.65, cycles: 3, thickness: 0.11 },
+      parts: { bar: { off: true }, hotEdge: { off: true } },
+    },
     forge: {
       about: 'A thick orange billet sends dense waves up from a working forge.',
       colors: ['#ff7617', '#981e15', '#ffd977'],
