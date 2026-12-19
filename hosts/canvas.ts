@@ -160,7 +160,7 @@ export function mountCanvas(canvas: HTMLCanvasElement | OffscreenCanvas, options
     if (host.paused || !visible.visible) return;
     vfx.update(dt);
     host.render();
-  });
+  }, options.sharedGovernor !== false);
   const host: CanvasHost = {
     vfx, renderer, gl, canvas, warmed,
     paused: false,

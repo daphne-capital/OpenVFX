@@ -201,7 +201,7 @@ const PLAY_KEYS: Record<keyof PlayOptions, true> = {
 /** An event's binding also names its effect (Binding.effect): its own key, not a misspelt option. */
 const BINDING_KEYS: Readonly<Record<string, true>> = { ...PLAY_KEYS, effect: true };
 const PART_KEYS: Record<keyof PartStyle, true> = {
-  off: true, colors: true, size: true, opacity: true, glow: true, density: true, hue: true, saturation: true, brightness: true,
+  off: true, volumetric: true, colors: true, size: true, opacity: true, glow: true, density: true, hue: true, saturation: true, brightness: true,
   delay: true, speed: true, offset: true, rotation: true, stretch: true, sprite: true, blend: true,
 };
 /** Names people reach for that are spelt otherwise here. */

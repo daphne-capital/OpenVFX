@@ -357,7 +357,7 @@ export interface ShapeDef {
 
 export interface ShapeSpec extends LayerTiming {
   /** Keep the ordinary shape or sheet even on a ray-marching host. */
-  volume?: false;
+  volumetric?: false;
   /** Draw this picture from Styling.shapes when available; the procedural layer is its fallback. */
   sheet?: SheetSlot;
   /** The colour order of this layer. Set automatically by materialPaint or materialShape. */
@@ -636,7 +636,7 @@ export interface Variant extends Styling {
 /** Changes to one named part of an effect (a layer's `name`). */
 export interface PartStyle {
   /** Disable ray marching for every shape in this part. */
-  volume?: false;
+  volumetric?: false;
   /** Leave the part out. */
   off?: boolean;
   /** Recolour only this part, as `Styling.colors`. */

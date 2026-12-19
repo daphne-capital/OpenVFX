@@ -6,7 +6,7 @@ import { createVfx } from '../core/player.ts';
 import type { Vfx } from '../core/player.ts';
 import { mergeStyles } from '../core/style.ts';
 import type { EffectDef, Element, Handle, HostCallbacks, Styling } from '../core/types.ts';
-import { EFFECTS } from '../effects/index.ts';
+import { EFFECTS, fullEffect } from './catalogue.ts';
 import { ELEMENTS } from '../elements/index.ts';
 import { BINDINGS } from '../events/bindings.ts';
 import { EVENTS } from '../events/vocabulary.ts';
@@ -39,15 +39,28 @@ const make = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''
   return node;
 };
 
-const scriptUrl = (document.currentScript as HTMLScriptElement | null)?.src;
+const scriptUrl = document.querySelector<HTMLScriptElement>('script[src*="gallery.js"]')?.src;
 const pathDirectory = scriptUrl ? new URL('registry/files/paths', scriptUrl).href : undefined;
 let quality: Quality = 'auto';
 let bridge: Canvas2dBridge | null = null;
 let bridgeFailed = false;
+// Do not contend with initial layout and compositing for the GPU process. All visible players
+// share this one yield; a browser without paint timing still gets a full paint opportunity.
+let firstPaint: Promise<void> | undefined;
+function beforeBridge(): Promise<void> {
+  return firstPaint ??= new Promise<void>(resolve => {
+    const idle = () => {
+      if (typeof requestIdleCallback === 'function') requestIdleCallback(() => resolve(), { timeout: 120 });
+      else setTimeout(resolve, 0);
+    };
+    if (performance.getEntriesByName('first-contentful-paint').length) idle();
+    else requestAnimationFrame(() => requestAnimationFrame(idle));
+  });
+}
 const getBridge = (): Canvas2dBridge | null => {
   if (!bridge && !bridgeFailed) {
     try {
-      bridge = createCanvas2dBridge({ quality, pathDirectory, warm: false });
+      bridge = createCanvas2dBridge({ quality, pathDirectory });
     } catch {
       bridgeFailed = true;
     }
@@ -119,6 +132,7 @@ class Runner {
   def: EffectDef;
   vfx: Vfx | null = null;
   handle: Handle | null = null;
+  ready = false;
   visible = false;
   hovered = false;
   seed = 1;
@@ -167,11 +181,11 @@ class Runner {
     return delay + (cyclic(this.def) ? Math.max(this.def.duration * 2, 2.4) + (this.def.release ?? 0.3) : this.def.duration) / rate;
   }
 
-  /** Match the canvas to its box and make a fresh player. Returns false when the canvas has no size yet. */
-  rebuild(): boolean {
+  /** Match the canvas to its box and make a fresh player. Returns null when the canvas has no size yet. */
+  rebuild(): Vfx | null {
     const w = this.canvas.clientWidth;
     const h = this.canvas.clientHeight;
-    if (w < 8 || h < 8) return false;
+    if (w < 8 || h < 8) return null;
     this.w = w;
     this.h = h;
     this.ratio = Math.min(2, window.devicePixelRatio || 1);
@@ -200,7 +214,7 @@ class Runner {
       reducedMotion: state.reduced, backdrop: state.backdrop === 'light' ? 'light' : 'dark', groundSquash: 0.45, on,
     });
     this.restart();
-    return true;
+    return this.vfx;
   }
 
   /** Restart at a point, or by default so the effect's own centre sits in the middle of the canvas. */
@@ -291,6 +305,10 @@ class Runner {
 // ---------------------------------------------------------------- the wall
 
 const runners: Runner[] = [];
+const byId = new Map(EFFECTS.map(def => [def.id, def]));
+const visible = new Set<Runner>();
+const waiting = new Set<Runner>();
+const prepared = new Set<Runner>();
 const byCanvas = new WeakMap<EventTarget, Runner>();
 const cards = new Map<string, HTMLElement>();
 const watcher = typeof IntersectionObserver === 'function'
@@ -299,14 +317,36 @@ const watcher = typeof IntersectionObserver === 'function'
         const runner = byCanvas.get(entry.target);
         if (!runner) continue;
         runner.visible = entry.isIntersecting;
-        if (runner.visible && !runner.vfx) still(runner);
+        if (runner.visible) {
+          visible.add(runner);
+          if (!runner.vfx) waiting.add(runner);
+        } else {
+          visible.delete(runner); waiting.delete(runner); prepared.delete(runner);
+          runner.vfx?.clear(); runner.vfx = null; runner.ready = false;
+        }
       }
     })
   : null;
 
+// Never compile or draw a wall of cards in an intersection callback. Start one visible player
+// per paint; its first draw waits for the shared bridge's nonblocking program warm-up.
+async function prepare(runner: Runner) {
+  try {
+    runner.def = await fullEffect(runner.def);
+    if (!runner.visible || runner.vfx) return;
+    const player = runner.rebuild();
+    if (!player) return;
+    await beforeBridge();
+    if (!runner.visible || runner.vfx !== player) return;
+    await getBridge()?.warm(player);
+    if (runner.visible && runner.vfx === player) prepared.add(runner);
+  } catch { /* A missing chunk leaves the card's permanent details link available. */ }
+}
+
 /** Show a representative moment, for the first paint and for viewers who prefer no motion. */
 function still(runner: Runner): void {
-  if (!runner.rebuild()) return;
+  if (!runner.vfx && !runner.rebuild()) return;
+  runner.ready = true;
   runner.seek(cyclic(runner.def) ? runner.def.duration * 1.3 : runner.def.duration * 0.3);
   runner.draw();
 }
@@ -353,14 +393,14 @@ function hydrateCard(card: HTMLElement, def: EffectDef): void {
   if (maybe('insp') && card.hasAttribute('data-inspect')) {
     card.addEventListener('click', (e) => {
       if ((e.target as HTMLElement | null)?.closest('a')) return;
-      openCardModal(def);
+      void fullEffect(def).then(openCardModal).catch(() => { location.href = effectHref(def); });
     });
   }
   runners.push(runner);
   byCanvas.set(canvas, runner);
   cards.set(def.id, card);
   if (watcher) watcher.observe(canvas);
-  else runner.visible = true;
+  else { runner.visible = true; visible.add(runner); waiting.add(runner); }
 }
 
 function buildWall(): void {
@@ -368,7 +408,6 @@ function buildWall(): void {
   if (!wall) return;
   const existing = wall.querySelectorAll<HTMLElement>('[data-effect]');
   if (existing.length > 0) {
-    const byId = new Map(EFFECTS.map(def => [def.id, def]));
     for (const card of existing) {
       const id = card.getAttribute('data-effect');
       const def = id && byId.get(id);
@@ -405,15 +444,15 @@ function filter(): void {
   const activeGenre = state.genre ? GENRES.find((g) => g.id === state.genre) ?? null : null;
   let shown = 0;
   for (const [id, card] of cards) {
-    const def = EFFECTS.find((d) => d.id === id);
+    const def = byId.get(id);
     if (!def) continue;
     const matchGenre = !activeGenre || genreMatchesCategory(activeGenre, def.category);
     const matchCat = !state.category || def.category === state.category;
     const matchTiming = !state.timing || def.timing === state.timing;
-    const hay = [def.id, def.title, def.use, def.category, def.timing, ...def.find.en, ...def.find.zh, ...def.events].join(' ').toLowerCase();
+    const hay = words.length ? [def.id, def.title, def.use, def.category, def.timing, ...def.find.en, ...def.find.zh, ...def.events].join(' ').toLowerCase() : '';
     const matchQuery = words.every((word) => hay.includes(word));
     const match = matchGenre && matchCat && matchTiming && matchQuery;
-    card.hidden = !match;
+    if (card.hidden === match) card.hidden = !match;
     if (match) shown += 1;
   }
   const empty = document.querySelector<HTMLElement>('.empty');
@@ -529,9 +568,9 @@ function syncSegments(): void {
 
 function applyState(): void {
   document.documentElement.style.setProperty('--effect-accent', state.theme.roles.primary);
-  for (const runner of runners) {
-    if (runner.visible && runner.vfx) still(runner);
-    else if (!runner.visible) { runner.vfx?.clear(); runner.vfx = null; }
+  for (const runner of visible) {
+    runner.vfx?.clear(); runner.vfx = null; runner.ready = false;
+    prepared.delete(runner); waiting.add(runner);
   }
   if (inspected) {
     renderSamples(inspected.def);
@@ -540,7 +579,7 @@ function applyState(): void {
       inspected.style = toStyling(customFor(inspected.def), inspected.def, offer ?? offerOf(inspected.def, state.theme, elementFor(inspected.def)), gameSetting());
       renderCode();
     }
-    inspected.rebuild();
+    void prepareInspector(inspected);
   }
 }
 
@@ -845,7 +884,12 @@ function openInspector(def: EffectDef, inline = false): void {
     if (playHead) playHead.hidden = knobs.childElementCount === 0;
     knobs.hidden = knobs.childElementCount === 0;
   }
-  if (maybe('cust')) showPanel(def);
+  if (inline) {
+    offer = offerOf(def, state.theme, elementFor(def));
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (inspected === runner && maybe('cust')) showPanel(def);
+    }));
+  } else if (maybe('cust')) showPanel(def);
   runner.style = toStyling(customFor(def), def, offer ?? offerOf(def, state.theme, elementFor(def)), gameSetting());
   renderCode();
   const copyNote = maybe('copy-note');
@@ -859,13 +903,21 @@ function openInspector(def: EffectDef, inline = false): void {
   if (stopBtn) stopBtn.hidden = !cyclic(def);
   scrubbing = false;
   const side = maybe('insp-side');
-  if (side) side.scrollTop = 0;
+  if (!inline && side) side.scrollTop = 0;
   const body = maybe('insp-body');
-  if (body) body.scrollTop = 0;
-  requestAnimationFrame(() => {
-    runner.rebuild();
-    runner.draw();
-  });
+  if (!inline && body) body.scrollTop = 0;
+  requestAnimationFrame(() => { void prepareInspector(runner); });
+}
+
+async function prepareInspector(runner: Runner): Promise<void> {
+  if (runner !== inspected) return;
+  runner.ready = false;
+  const player = runner.rebuild();
+  if (!player) return;
+  await beforeBridge();
+  if (runner !== inspected || runner.vfx !== player) return;
+  try { await getBridge()?.warm(player); } catch { /* draw can still use the CPU fallback */ }
+  if (runner === inspected && runner.vfx === player) runner.ready = true;
 }
 
 function closeInspector(fromPopState = false): void {
@@ -896,7 +948,9 @@ function route(): void {
   if (!dialog) return;
   const name = location.hash.slice(1);
   const def = EFFECTS.find((d) => hash(d) === name);
-  if (def) openInspector(def);
+  if (def) void fullEffect(def).then(loaded => {
+    if (location.hash.slice(1) === name) openInspector(loaded);
+  }).catch(() => { location.href = effectHref(def); });
   else if (dialog.open) closeInspector(true);
 }
 
@@ -968,9 +1022,11 @@ function fillStatic(): void {
     '// it does nothing and warns once',
   ].join('\n'));
   // The part named in the sample is read from the effects, so the sample never names a part that is not there.
+  if (!maybe('code-style') || maybe('code-style')?.textContent?.trim()) return;
   const preferred = [...EFFECTS].sort((a, b) => Number(b.id === 'explosion.blast') - Number(a.id === 'explosion.blast'));
   let sample = { id: 'explosion.blast', part: '' };
   for (const def of preferred) {
+    if (!def.build) continue;
     const part = describeEffect(def, state.theme).layers.find((l) => l.name !== undefined)?.name;
     if (part) {
       sample = { id: def.id, part };
@@ -1052,10 +1108,13 @@ function wireExtras(): void {
         row.hidden = !ok;
         if (ok) shown += 1;
       }
+      for (const batch of scope.querySelectorAll<HTMLElement>('.cap-batch')) {
+        batch.hidden = !batch.querySelector('[data-filter-row]:not([hidden])');
+      }
       if (out) out.textContent = `${shown} of ${rows.length}`;
     };
     input.addEventListener('input', update);
-    update();
+    if (input.value) update();
   }
   // Interactive Style x Element quick-pickers on individual effect pages
   for (const btn of document.querySelectorAll<HTMLElement>('[data-pick-theme], [data-pick-element]')) {
@@ -1207,12 +1266,12 @@ function start(): void {
   // Inline effect detail page: open the workbench immediately without a modal.
   const pageEffect = main?.getAttribute('data-effect-page');
   if (pageEffect) {
-    const def = EFFECTS.find((d) => d.id === pageEffect);
-    if (def) {
+    const entry = byId.get(pageEffect);
+    if (entry) void Promise.all([fullEffect(entry), beforeBridge()]).then(([def]) => {
       const variant = def.aliasVariants && new URLSearchParams(location.search).get('variant');
       if (variant && def.variants && Object.hasOwn(def.variants, variant)) customFor(def).variant = variant;
       openInspector(def, true);
-    }
+    }).catch(() => { maybe('stage')?.setAttribute('aria-label', 'Preview unavailable'); });
   } else {
     window.addEventListener('hashchange', route);
     route();
@@ -1224,22 +1283,26 @@ function start(): void {
     resizeTimer = window.setTimeout(applyState, 150);
   });
 
-  if (runners.length === 0 && !inspected && !dialog) return;
+  if (runners.length === 0 && !pageEffect && !dialog) return;
 
   let last = performance.now();
   const tick = (now: number): void => {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     if (inspected) {
-      if (!scrubbing && inspected.vfx) {
+      if (!scrubbing && inspected.ready && inspected.vfx) {
         inspected.step(dt);
         inspected.draw();
         if (scrub) scrub.value = String(Math.round((Math.min(inspected.clock, inspected.length) / inspected.length) * 1000));
         if (scrubOut) scrubOut.textContent = `${Math.min(inspected.clock, inspected.length).toFixed(2)} s`;
       }
     } else {
-      for (const runner of runners) {
-        if (!runner.visible || !runner.vfx || runner.canvas.clientWidth === 0) continue;
+      const next = waiting.values().next().value;
+      if (next) { waiting.delete(next); void prepare(next); }
+      const first = prepared.values().next().value;
+      if (first) { prepared.delete(first); still(first); }
+      for (const runner of visible) {
+        if (runner === first || !runner.ready || !runner.vfx || runner.canvas.clientWidth === 0) continue;
         if (!prefersReduced || runner.hovered) {
           runner.step(dt);
           runner.draw();

@@ -942,7 +942,9 @@ class System {
           f.volumeSlots = Math.max(0, Math.min(maxVolumes, cap) - (maxVolumes - volumeSlots));
         }
         const offered = f.volumeSlots ?? 0;
+        if (offered) f.volumeStart = items;
         for (const layer of inst.layers) layer.draw(inst);
+        if (offered) delete f.volumeStart;
         if (volumeSlots !== undefined) f.volumeSlots = volumeSlots - (offered - (f.volumeSlots ?? 0));
         // Shapes and text of a play drawn in its own art style or clipped carry that; marks and ribbons took it as
         // they were added. A shape or text is one object for the life of its layer, so a clip taken away is taken off.
@@ -958,7 +960,7 @@ class System {
         // One broken effect must not blank the others: take back what it drew in this frame, end it, warn once.
         f.blend = null; f.tex = null;
         f.markCount = marks; f.vertCount = verts; f.items.length = items; f.lights.length = lights;
-        if (volumeSlots !== undefined) f.volumeSlots = volumeSlots;
+        if (volumeSlots !== undefined) { f.volumeSlots = volumeSlots; delete f.volumeStart; }
         if (last && (last.kind === 'marks' || last.kind === 'ribbon')) last.count = lastCount;
         this.broke(inst, error);
       }

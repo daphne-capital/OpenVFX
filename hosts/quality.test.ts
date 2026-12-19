@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { Frame } from '../core/frame.ts';
 import { FIELD_FLOATS } from '../core/field.ts';
 import { liveAssets } from './lib/live-assets.ts';
+import { frameClock } from './lib/clock.ts';
 import { hostQuality } from './lib/quality.ts';
 
 test('presets, pins and individual switches select the intended work', () => {
@@ -47,6 +48,29 @@ test('one page samples once, shares allowances and leaves small previews flat', 
   assert.equal(a.level, 9); assert.equal(b.level, 9); assert.equal(small.level, 3);
   a.spend(2, 6); assert.deepEqual(b.grant(3, 8), [1, 2]);
   assert.ok(a.upload()); assert.ok(!b.upload());
+});
+
+test('two hosts share one meter; stopping both leaves no frame scheduled; restarting one schedules exactly one', t => {
+  const frames = new Map<number, FrameRequestCallback>();
+  let next = 0;
+  for (const key of ['requestAnimationFrame', 'cancelAnimationFrame'] as const) {
+    const before = Object.getOwnPropertyDescriptor(globalThis, key);
+    t.after(() => { if (before) Object.defineProperty(globalThis, key, before); else Reflect.deleteProperty(globalThis, key); });
+  }
+  globalThis.requestAnimationFrame = cb => { frames.set(++next, cb); return next; };
+  globalThis.cancelAnimationFrame = id => { frames.delete(id); };
+  const a = hostQuality({}), b = hostQuality({});
+  const one = frameClock(() => { a.sample(); a.spend(2, 0); }, true);
+  const two = frameClock(() => { b.sample(); assert.equal(b.grant(3, 0)[0], 1); }, true);
+  const stopA = one.start(), stopB = two.start();
+  assert.equal(frames.size, 1);
+  const tick = frames.get(next)!;
+  frames.delete(next); tick(4000);
+  assert.equal(frames.size, 1);
+  stopA(); assert.equal(frames.size, 1);
+  stopB(); assert.equal(frames.size, 0);
+  one.start(); one.start(); assert.equal(frames.size, 1);
+  one.dispose(); two.dispose(); assert.equal(frames.size, 0);
 });
 
 test('lite fetches nothing; live fields share one failed pair and keep the analytic fallback', async t => {

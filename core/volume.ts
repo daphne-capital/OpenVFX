@@ -24,6 +24,9 @@ export interface VolumeSpec extends Omit<ShapeSpec, 'space' | 'sheet' | 'color'>
 export interface VolumeItem extends Styled, Standing {
   kind: 'volume';
   fallback: ShapeItem;
+  /** Automatic layers retain their authored shader. Explicit volumes use the independent density ramp. */
+  promoted?: Material;
+  name?: string;
   /** A loaded matter sheet is the visible fallback instead of the procedural shape. */
   sheet?: MarksItem;
   /** Local unit box to world: three half axes, then the centre. */
@@ -45,9 +48,11 @@ function upright(run: Run, v: Vec3, offset: boolean): Vec3 {
 
 /** Only upright matter shapes participate. A sheet declares a recipe even without a picture. */
 export function matterVolume(spec: ShapeSpec, fallback: ShapeDef, reduced: boolean): VolumeSpec | undefined {
-  if (spec.volume === false || spec.space === 'ground') return;
+  if (spec.volumetric === false || spec.space === 'ground') return;
+  // A flash can borrow the fire palette without becoming burning matter.
+  if (['core', 'glow', 'burst', 'disc', 'ring', 'shockfront'].includes(fallback.name)) return;
   const sheet = spec.sheet;
-  const material = spec.material ?? (sheet === 'plume' || sheet === 'rolling-smoke' || sheet === 'puff' ? 'smoke'
+  const material = spec.material ?? (sheet === 'plume' || sheet === 'rolling-smoke' || sheet === 'puff' || (!sheet && fallback.name === 'smoke-bank') ? 'smoke'
     : sheet === 'fireball' || sheet === 'flame' ? 'fire' : sheet === 'steam' || sheet === 'wisp' ? 'steam' : undefined);
   if (material !== 'fire' && material !== 'smoke' && material !== 'steam') return;
   const base: VolumeSpec = { name: spec.name ?? fallback.name, fallback, material, size: spec.size };
@@ -64,7 +69,19 @@ export function volumeLayer(spec: VolumeSpec, flat: Layer, generic?: ShapeItem):
     const f = run.frame, index = f.items.length;
     flat.draw(run);
     const drawn = f.items[index];
-    const eligible = f.volumeSlots && !f.clip && !f.blend && !run.look.theme.pixel && !run.look.solid;
+    // Keep the largest visible cross sections of this play. Never displace explicit volumes,
+    // earlier plays or equally sized layers, and never reorder the fallback draws.
+    let replace = -1;
+    if (generic && !f.volumeSlots && f.volumeStart !== undefined && drawn?.kind === 'shape') {
+      let area = Math.hypot(...drawn.u) * Math.hypot(...drawn.v);
+      for (let i = index - 1; i >= f.volumeStart; i--) {
+        const other = f.items[i];
+        if (other?.kind !== 'volume' || !other.promoted) continue;
+        const size = Math.hypot(...other.fallback.u) * Math.hypot(...other.fallback.v);
+        if (size < area) { area = size; replace = i; }
+      }
+    }
+    const eligible = (f.volumeSlots || replace >= 0) && !f.clip && !f.blend && !run.look.theme.pixel && !run.look.solid;
     if (generic && !eligible) return;
     const sheet = generic && drawn?.kind === 'marks' && drawn.tex?.matter ? drawn : undefined;
     const shape = sheet ? generic : drawn;
@@ -88,7 +105,7 @@ export function volumeLayer(spec: VolumeSpec, flat: Layer, generic?: ShapeItem):
       shape.pos[0] = run.ox + p[0]; shape.pos[1] = run.oy + p[1]; shape.pos[2] = run.oz + p[2];
     }
     // Unsupported styling stays on the fully styled fallback, including clip masks.
-    if (!eligible || !f.volumeSlots) return;
+    if (!eligible || f.volumeSlots === undefined) return;
     box ??= new Float32Array(16);
     if (shape.clip) delete shape.clip;
     if (f.art) shape.art = f.art; else delete shape.art;
@@ -102,8 +119,12 @@ export function volumeLayer(spec: VolumeSpec, flat: Layer, generic?: ShapeItem):
       box.set([run.ox + p[0], run.oy + p[1], run.oz + p[2]], 12);
     } else box.set(shape.pos, 12);
     box[15] = 1;
-    f.volumeSlots--;
+    if (replace >= 0) {
+      const other = f.items[replace] as VolumeItem;
+      f.items[replace] = other.sheet ?? other.fallback;
+    } else f.volumeSlots--;
     f.items[index] = f.stamp<VolumeItem>({ kind: 'volume', fallback: shape, sheet, box, density,
+      ...(generic ? { promoted: spec.material, name: spec.name } : {}),
       turbulence: at(spec.turbulence, u, 1), flow: at(spec.flow, u, 0.45) + run.look.lift, sequence: spec.sequence });
   } };
 }

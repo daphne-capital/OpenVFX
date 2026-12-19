@@ -214,6 +214,9 @@ export function mountThree(THREE: ThreeLib, options: ThreeHostOptions): ThreeHos
       const [remaining, lamps] = quality.grant(quality.adaptive ? 3 : count, quality.lights);
       const volumeCap = Math.min(remaining, count);
       const enabled = !quality.initial && capable && volumes !== false && (forced || options.profile?.quality !== 'low' || quality.preset !== 'auto');
+      // Local shadow rays use the effect's lights even if no scene PointLights were requested.
+      vfx.options.lights = options.lights || options.sixWay === true || quality.preset === 'best'
+        || (options.lights !== false && enabled && volumeCap > 0);
       viewFromCamera(host.camera, view, ground, squash);
       const paths = !!THREE.DataTexture && quality.paths;
       const frame = vfx.frame(view, false, { volumes: enabled && remaining > 0 && (volumeCap > 0 || (quality.adaptive && short >= 200)),
