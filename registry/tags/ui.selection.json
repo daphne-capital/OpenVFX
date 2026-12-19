@@ -22,7 +22,8 @@
   "learned": [
     "select",
     "hover glow",
-    "following hand halo indicator"
+    "following hand halo indicator",
+    "turn indicator circling players"
   ],
   "search": {
     "en": {

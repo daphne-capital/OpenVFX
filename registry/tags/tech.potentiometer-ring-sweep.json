@@ -165,6 +165,7 @@
     "src": "988ce0738620ce6c6125c0144539e010a92bc31081f96b438c9ddfd46b893451"
   },
   "learned": [
-    "glowing heat gauge needle"
+    "glowing heat gauge needle",
+    "volume knob leaves light trail"
   ]
 }

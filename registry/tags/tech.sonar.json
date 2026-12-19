@@ -138,6 +138,7 @@
   },
   "learned": [
     "scanning indicator leaves marks",
-    "fading ship trails on radar"
+    "fading ship trails on radar",
+    "robot range arc contact flash"
   ]
 }

@@ -161,5 +161,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:29.774Z",
     "src": "27c9f14eae3af7f805629cf11635c54237f694d7bf45a19e8bc3e6bd3aad3586"
-  }
+  },
+  "learned": [
+    "handwritten name appears on paper"
+  ]
 }
