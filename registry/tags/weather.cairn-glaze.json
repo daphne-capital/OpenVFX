@@ -13,17 +13,17 @@
   "cats": {
     "y": [
       "weather",
-      "ice"
+      "ice",
+      "water"
     ],
     "c": [
-      "water",
       "earth"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T10:49:35.932Z",
-  "passes": 1,
-  "note": "Split: stones are scenery; falling rain and spreading glaze remain.",
+  "at": "2026-12-19T11:15:09.500Z",
+  "passes": 2,
+  "note": "Split: rocks are scenery; freezing drops and spreading glaze remain.",
   "flags": [
     "split-shape:rocks:cairn-glaze#cairnGlaze"
   ],

@@ -5,7 +5,7 @@
     "effects/trail/skateboard-kickflip.ts": "4a70fffbb0d72d481cf2e00b793fe94d39484a341e9e12b2c545e1ad31e0f673"
   },
   "kind": "trail",
-  "kind2": "spray",
+  "kind2": "jolt",
   "objects": [
     "board"
   ],
@@ -17,13 +17,13 @@
       "vehicle"
     ],
     "c": [
-      "impact"
+      "dash"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T10:17:59.869Z",
-  "passes": 1,
-  "note": "Paired wheel streaks arc upward from takeoff sparks toward a glint.",
+  "at": "2026-12-19T11:15:09.397Z",
+  "passes": 2,
+  "note": "Wheel streaks trace the flip between launch sparks and nose glint.",
   "flags": [
     "moving-matter:board"
   ],

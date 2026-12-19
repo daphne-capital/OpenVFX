@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "celebration.star-confetti",
+  "src": {
+    "effects/celebration/star-confetti.ts": "d1f0e6bef252151ea1bee2d2dd826187e774c09fabd8955a02cff9d01bc5b385"
+  },
+  "kind": "motes",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "celebration",
+      "reward"
+    ],
+    "c": [
+      "pickup"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T11:15:09.295Z",
+  "passes": 1,
+  "note": "Three depth layers of paper stars flutter down.",
+  "flags": []
+}

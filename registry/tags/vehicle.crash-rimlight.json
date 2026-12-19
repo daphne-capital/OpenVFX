@@ -21,9 +21,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T10:17:59.964Z",
-  "passes": 1,
-  "note": "Split: car draws bodywork; rimLight traces edges alongside flying fragments.",
+  "at": "2026-12-19T11:15:09.308Z",
+  "passes": 2,
+  "note": "Split: car is solid; travelling rim, flash and chips remain.",
   "flags": [
     "split-shape:car:crash-rimlight#crashProfile"
   ],
