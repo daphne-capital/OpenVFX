@@ -199,9 +199,16 @@ export default defineEffect({
     },
     vapor: {
       about: 'A pale, soft cloud of water vapor floating weightless, with loose specks drifting off and no hard ripples.',
-      colors: ['#cfe8f5', '#8fb8d0', '#ffffff', '#f2fbff'],
-      params: { radius: 1.3, wobble: 1.2, rippleSpeed: 0.5, rippleRings: 1, bubbles: 1, bubbleSize: 0.5, droplets: 14, shade: 0.3, tapSpacing: 3 },
-      parts: { taps: { off: true } },
+      colors: ['#cfe8f5', '#8fb8d0', '#c2e0f2', '#f2fbff'],
+      params: { radius: 1.2, bubbles: 5, bubbleSize: 1.8, droplets: 10 },
+      sounds: { pop: false },
+      parts: {
+        sphere: { off: true }, ripples: { off: true }, taps: { off: true }, pop: { off: true },
+        // Keep the seeded drift paths, but replace each bubble with a diffuse puff.
+        halo: { off: true },
+        bubbles: { sprite: 'glow', size: 2.45, stretch: [1.08, 0.94], glow: 0.15 },
+        droplets: { stretch: [1.04, 0.65], opacity: 0.8 },
+      },
     },
   },
   build(fx) {
