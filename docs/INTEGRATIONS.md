@@ -694,18 +694,18 @@ part of the screen are dimmed together. The player's limit on full-screen flashe
 
 | Quality | Six-way panels | Spatial particles / paths | Volume ceiling | Sheet lights | Asset bytes¹ | Steady ms¹ |
 | --- | --- | --- | --- | --- | --- | --- |
-| `lite` | off | flat / off | 0 | 4 radial effect lights | 214,393 | 4.7 |
-| `balanced` | with lights | on / on | 0 | 4 | 374,718 | 4.5 |
-| `high` | with lights | on / on | 3, half resolution | 8 | 481,023 | 6.7 |
-| `best` | on | on / on | 16 safety limit, full resolution | 14 | 481,023 | 9.3 |
-| `auto` (default) | adapts | adapts | 0–3 | up to 8 | 374,718 | 5.9 |
+| `lite` | off | flat / off | 0 | 4 radial effect lights | 214,393 | 3.1 |
+| `balanced` | with lights | on / on | 0 | 4 | 374,718 | 4.3 |
+| `high` | with lights | on / on | 3, half resolution | 8 | 481,023 | 6.8 |
+| `best` | on | on / on | 16 safety limit, full resolution | 14 | 481,023 | 8.8 |
+| `auto` (default) | adapts | adapts | 0–3 | up to 8 | 374,718 | 4.0 |
 
-¹ Example, not a guarantee: [three overlapping rolling-smoke sheets](VOLUMES.md#compare-quality-levels) with two moving points and opaque depth, 1280×720 on Radeon 8060S via ANGLE D3D11. Asset totals include the installed base sheet, with a directional companion from Balanced and one shared density file at High and Best. Auto drew no volumes in this run. Cold first draws took 58–65 ms with warming disabled. A procedural shape alone does not fetch a density. No preset automatically installs base sheets. Missing assets keep the ordinary drawing or analytic flight. Use `warm` and `host.warmed` for ordinary programs, or explicitly load pictures or paths before play.
+¹ Example, not a guarantee: [three overlapping rolling-smoke sheets](VOLUMES.md#compare-quality-levels) with two moving points and opaque depth, 1280×720 on Radeon 8060S via ANGLE D3D11. Asset totals include the installed base sheet, with a directional companion from Balanced and one shared density file at High and Best. Auto drew no volumes in this run. Cold first draws took 40–68.5 ms with warming disabled. A procedural shape alone does not fetch a density. No preset automatically installs base sheets. Missing assets keep the ordinary drawing or analytic flight. Use `warm` and `host.warmed` for ordinary programs, or explicitly load pictures or paths before play.
 
 - Individual options win: `sixWay`, `particles3d` and `paths` are booleans; a string for `paths` replaces the default `./vfx/paths` directory. `volumes` accepts `'auto'`, a boolean or [sequence options](VOLUMES.md). `budget.sheetLights` (0–14) and `budget.volumes` limit the work. The separate `sheetLights` array supplies scene lights. No preset automatically loads base pictures.
 - `governor: false` uses the selected profile without sampling; a number 0–10 pins a level. Explicit presets do not adapt unless given `governor: true`. Direct players, gate captures and bakes do not depend on wall time. The default shared meter samples once per page paint; the first participating host supplies `budget.frameMs` (default 20). Use `sharedGovernor: false` for an independent loop. Set `host.paused = true` to suspend drawing. Supply the game's `webgl` renderer to three.js for canvas visibility, size and asynchronous compilation.
 - Auto starts flat. A connected canvas under 200 CSS pixels on its shorter side stays flat. A low profile tops out at level 4, mid at 8 (two boxes), high at 9. Without a profile, memory, hardware threads and touch support lower the ceiling on smaller devices. Level 10 is never selected automatically. An exponential mean (weight 1/8) above 105% of target for six frames lowers one level; below 90% for 45 frames raises one. Failed raises back off. Changes to admission keep running plays' boxes until the play ends, subject to hard limits. Hidden canvases skip drawing; a shared page spends its box and sheet-light allowance across visible Auto players.
-- Levels 0/1/2/3 allow 25/50/75/100% of field particles with flat shading. Levels 4/5/6 enable 2/4/8 directional lights. Levels 7/8/9 add 1/3/3 boxes with 14/20/28 ray steps at quarter/third/half resolution. Level 10 allows 16 boxes at 28 steps, full resolution, and 14 lights. Particle counts still respect the game's budget.
+- Levels 0/1/2/3 allow 25/50/75/100% of field particles with flat shading. Levels 4/5/6 enable 2/4/8 directional lights. Levels 7/8/9 add 1/3/3 boxes with 14/20/28 ray steps at quarter/third/half resolution. Level 10 allows 16 boxes at 40 steps, full resolution, and 14 lights. Particle counts still respect the game's budget.
 
 ## three.js
 
