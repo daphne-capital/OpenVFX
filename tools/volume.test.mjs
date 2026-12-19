@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { VOLUME_SHEETS } from '../core/volume.ts';
-import { decodeVolume } from '../render/three/volume-cache.ts';
+import { decodeVolume, skyField } from '../render/three/volume-cache.ts';
 import { createVfx } from '../core/player.ts';
 import { cinematic } from '../themes/cinematic.ts';
 import { billow } from '../shapes/matter.ts';
@@ -13,6 +13,21 @@ import { optionsFrom } from './bake.mjs';
 import { describePortable, portableSchema } from './lib/portable-effect.mjs';
 import { validate } from './lib/sheet.mjs';
 import { main } from './vfx.mjs';
+
+test('volume sky sweep casts down and right without bleeding into neighbouring frames', () => {
+  const frame = 32 * 32 * 24, pixels = new Uint8Array(frame * 2);
+  const at = (x, y, z) => (z * 32 + y) * 32 + x;
+  pixels[at(15, 30, 10)] = 255;
+  pixels[at(31, 30, 1)] = 255;
+  const sky = skyField(pixels);
+  assert.equal(sky[at(15, 30, 10)], 255);
+  assert.ok(sky[at(15, 29, 10)] < sky[at(16, 29, 10)]);
+  assert.ok(sky[at(16, 29, 10)] < 255);
+  assert.ok(sky[at(15, 29, 11)] < 255);
+  assert.equal(sky[at(14, 29, 10)], 255);
+  assert.equal(sky[at(0, 29, 2)], 255);
+  assert.ok(sky.subarray(frame).every(v => v === 255));
+});
 
 test('shipped densities cover the matter inventory and match sheet playback', async () => {
   const directory = join(import.meta.dirname, '../sheets');

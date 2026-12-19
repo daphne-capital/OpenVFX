@@ -8,7 +8,7 @@ import type { Picture } from '../../core/types.ts';
 import { volumeCache } from './volume-cache.ts';
 import { vertex, march, composite } from './volume-shader.ts';
 
-export type VolumeLib = Pick<typeof T, 'WebGLRenderTarget' | 'Data3DTexture' | 'RedFormat' | 'RepeatWrapping' | 'Scene'>;
+export type VolumeLib = Pick<typeof T, 'WebGLRenderTarget' | 'Data3DTexture' | 'RedFormat' | 'RepeatWrapping' | 'Scene'> & Partial<Pick<typeof T, 'RGFormat'>>;
 
 /** No GPU objects until the first admitted layer. A partial three namespace can always draw its fallback. */
 export function volumePass(lib: ThreeLib, group: T.Group, options: ThreeRendererOptions, gain: number,
@@ -18,11 +18,18 @@ export function volumePass(lib: ThreeLib, group: T.Group, options: ThreeRenderer
   const sequences = volumeCache(three, typeof options.volumes === 'object' ? options.volumes : {
     sequences: Object.fromEntries(VOLUME_SHEETS.map(name => [name, `./vfx/sheets/volumes/${name}.json`])),
   });
-  const bytes = new Uint8Array(32 ** 3);
+  // Pack three offset copies for a single trilinear displacement lookup. Red
+  // retains the original sequence used by explicitly authored volumes.
+  const bytes = new Uint8Array(4 * 32 ** 3);
   let seed = 197;
-  for (let i = 0; i < bytes.length; i++) bytes[i] = (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) >>> 24;
+  for (let i = 0; i < bytes.length; i += 4) bytes[i] = (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) >>> 24;
+  for (let i = 0; i < 32 ** 3; i++) {
+    const x = i & 31, y = i >> 5 & 31, z = i >> 10;
+    const at = (d: number) => 4 * (((z+d & 31) * 32 + (y+d & 31)) * 32 + (x+d & 31));
+    bytes[4*i+1] = bytes[at(11)]!;
+    bytes[4*i+2] = bytes[at(-7)]!;
+  }
   const grain = new three.Data3DTexture(bytes, 32, 32, 32);
-  grain.format = three.RedFormat;
   grain.minFilter = grain.magFilter = three.LinearFilter;
   grain.wrapS = grain.wrapT = grain.wrapR = three.RepeatWrapping;
   grain.needsUpdate = true;

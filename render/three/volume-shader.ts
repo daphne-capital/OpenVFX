@@ -36,17 +36,17 @@ const grid = `
 uniform bool automatic;
 uniform highp sampler3D baked;
 uniform vec4 sampleFrames;
-float voxel(vec3 p, float i) {
+vec2 voxel(vec3 p, float i) {
   vec3 tile = vec3(mod(i,4.),mod(floor(i/4.),4.),floor(i/16.));
   vec3 uv = clamp(p*.5+.5, .5/vec3(32,32,24), 1.-.5/vec3(32,32,24));
-  return textureLod(baked, (tile+uv)/vec3(4.,4.,sampleFrames.w), 0.).r;
+  return textureLod(baked, (tile+uv)/vec3(4.,4.,sampleFrames.w), 0.).rg;
 }
 // The sheet baker projects from solver z=0; local positive Z faces the camera.
-float massAt(vec3 p) {
+vec2 fieldAt(vec3 p) {
   p.z = -p.z;
-  float m = mix(voxel(p,sampleFrames.x),voxel(p,sampleFrames.y),sampleFrames.z);
-  float edge = 1.-max(abs(p.x),max(abs(p.y),abs(p.z)));
-  return max(0.,m-.007)*smoothstep(0.,.09,edge);
+  vec2 m = mix(voxel(p,sampleFrames.x),voxel(p,sampleFrames.y),sampleFrames.z);
+  vec3 edge = smoothstep(vec3(0.),vec3(.14,.14,.12),1.-abs(p));
+  return vec2(m.r*edge.x*edge.y*edge.z,m.g);
 }`;
 
 export const march = `${rays}${grid}
@@ -64,7 +64,7 @@ float densityAt(vec3 p) {
     float angle = clockSeed.z * 6.283185;
     float c=cos(angle), s=sin(angle);
     p.xz = mat2(c,s,-s,c)*p.xz;
-    float mass = mix(voxel(p,sampleFrames.x),voxel(p,sampleFrames.y),sampleFrames.z);
+    float mass = mix(voxel(p,sampleFrames.x),voxel(p,sampleFrames.y),sampleFrames.z).r;
     return mass * smoothstep(0.,.12,edge) * max(0.,1.+recipe.y*(n-.5)) * 3.5;
   }
   float body = .42 - dot(p,p) + (n - .5) * recipe.y * 1.02;
@@ -82,20 +82,35 @@ void main() {
   result = vec4(0.);
   if(span.y <= span.x) return;
   if (automatic) {
-    // Integrate optical depth on both sides of the first opaque surface. Store
-    // the visible centroid along the ray and the visible share of the column.
+    // Stratify with a fixed screen-space offset (no frame-dependent sparkle).
+    uvec2 pixel = uvec2(gl_FragCoord.xy);
+    uint cell = (pixel.x*1499u+pixel.y*7919u) ^ (pixel.x*pixel.y*379u);
+    float jitter = .3+.4*float(cell & 1023u)/1024.;
     float stepSize = (exitBox-span.x)/float(marchSteps);
     float stop = (span.y-span.x)/stepSize;
-    float total = 0., visible = 0., moment = 0.;
-    p += (span.x + .5*stepSize)*d;
+    float total = 0., visible = 0., moment = 0., sky = 0.;
+    vec3 drift = vec3(clockSeed.z*32.,-clockSeed.x*recipe.z*5.,clockSeed.z*71.);
+    p += (span.x + jitter*stepSize)*d;
     for (int i=0;i<marchSteps;i++,p+=stepSize*d) {
-      float tau = massAt(p)*stepSize*11.;
+      // Warp the low-frequency billows before sampling both mass and sky.
+      // Fade displacement at the box boundary so its faces never cut the noise.
+      vec3 q = p*8.+drift;
+      vec3 bend = textureLod(grain,q/32.,0.).rgb-.5;
+      vec2 field = fieldAt(p + .145*bend*smoothstep(vec3(0.),vec3(.16),1.-abs(p)));
+      if (field.r < .004) continue;
+      float fine = noiseAt(q*2.76+bend)-.5;
+      float edge = 1.-smoothstep(.04,.44,field.r);
+      float detail = (bend.x*1.95+fine*1.28)*edge;
+      float tau = max(0.,field.r*(1.+detail)-.022)*stepSize*19.;
       total += tau;
       float a = (1.-visible)*(1.-exp(-tau*clamp(stop-float(i),0.,1.)));
       visible += a;
-      moment += a*(float(i)+.5)/float(marchSteps);
+      sky += a*clamp(field.g+.22*detail,0.,1.);
+      moment += a*(float(i)+jitter)/float(marchSteps);
     }
-    result = vec4(moment/max(.0001,visible), visible/max(.0001,1.-exp(-total)), min(total,1.), visible);
+    // Filter moments premultiplied: empty neighbours must not pull the centre
+    // towards the face of the box. Green is the whole column before clipping.
+    result = vec4(moment, 1.-exp(-total), sky, visible);
     return;
   }
   float ds = (span.y-span.x)/float(marchSteps);
@@ -138,13 +153,36 @@ float volumeShadow(vec3 delta) {
   vec3 path = mat3(worldToBox)*delta;
   vec3 h = path*min(.25,.18/max(length(path),.001));
   float tau = 0.;
-  for (int i=1; i<=4; i++) tau += massAt(site+float(i)*h);
-  return mix(.24,.9,smoothstep(.12,.82,sideView))*exp(-tau*length(h)*6.);
+  for (int i=1; i<=4; i++) tau += fieldAt(site+float(i)*h).r;
+  return exp(-tau*length(h)*12.);
 }
 layout(location=0) out vec4 pc_fragColor;
 #define gl_FragColor pc_fragColor
 uniform sampler2D image;
 uniform vec3 opacityAddGain;
+vec4 columnAt(float stop, float exitBox) {
+#ifdef WITH_DEPTH
+  ivec2 size = textureSize(image,0);
+  if (any(lessThan(size,textureSize(sceneZ,0)))) {
+    vec2 texel = uvScreen*vec2(size)-.5, f = fract(texel);
+    vec4 sum = vec4(0.);
+    float weight = 0.;
+    for(int i=0;i<4;i++) {
+      ivec2 tap = ivec2(i%2,i/2);
+      ivec2 at = clamp(ivec2(floor(texel))+tap,ivec2(0),size-1);
+      vec2 uv = (vec2(at)+.5)/vec2(size);
+      // Compare depths along the same ray in box units, not non-linear device Z.
+      float dz = min(exitBox,length(pointAt(textureLod(sceneZ,uv,0.).r)-pointAt(0.)))-stop;
+      vec2 w = mix(1.-f,f,vec2(tap));
+      float k = w.x*w.y/(1.+2500.*dz*dz);
+      sum += texelFetch(image,at,0)*k;
+      weight += k;
+    }
+    return sum/max(weight,1.e-12);
+  }
+#endif
+  return textureLod(image,uvScreen,0.);
+}
 void main(){
   vec3 p,d;
   float exitBox;
@@ -152,12 +190,10 @@ void main(){
   if(span.y<=span.x) discard;
   vec4 clip = boxToClip*vec4(p+d*span.x,1.);
   gl_FragDepth = clamp(.5+.5*clip.z/clip.w,0.,1.);
-  vec4 v = texture(image,uvScreen);
+  vec4 v = columnAt(span.y,exitBox);
   if (automatic) {
-    // Keep the front projection's fine coverage and heat. As the camera moves
-    // around the box, sample the actual visible fold and use integrated opacity.
-    float side = smoothstep(.12,.75,sideView);
-    float mid = mix(span.x,exitBox,v.r);
+    float side = smoothstep(.16,.74,sideView);
+    float mid = mix(span.x,exitBox,clamp(v.r/max(.001,v.a),0.,1.));
     site = p+d*mid;
     // The billboard can be pitched relative to world up, even at zero yaw.
     // Reproject its original mark for the head-on view rather than stretching
@@ -168,21 +204,20 @@ void main(){
     float front = abs(denom)>1e-10 ? -dot(normal,o)/denom : mid;
     vec3 hit = o+dir*front;
     vec2 flatUV = vec2(dot(hit,markU)/dot(markU,markU),dot(hit,markV)/dot(markV,markV));
-    vec2 uv = side >= 1. ? site.xy : mix(flatUV,site.xy,side);
+    // A single sheet coordinate, never a centroid projection. Fade its coverage
+    // only where the simulated cloud can support it as the orbit progresses.
     vSheetPos = (boxToWorld*vec4(site,1.)).xyz;
     vSheetCenter = boxToWorld[3].xyz;
     vSheetU = vec4(boxToWorld[0].xyz,1.);
     vSheetV = boxToWorld[1].xyz;
     foldAngle = side;
-    foldMass = v.a;
-    vec4 paint = sheetPixel(uv,cursor);
-    if (max(abs(uv.x),abs(uv.y))>1.) paint=vec4(0.);
-    float share = v.g;
-    if (span.y >= exitBox) share = 1.;
-    else share = mix(smoothstep(-.07,.07,span.y-front),share,smoothstep(0.,.035,v.b));
-    // No disconnected slivers from the front image outside a grazing ray's column.
-    float support = mix(1.,smoothstep(0.,.08,v.b),smoothstep(.1,.6,side));
-    float a = mix(paint.a*share*support, v.a*(.66+.44*paint.a), side);
+    foldSky = v.b/max(.001,v.a);
+    vec4 paint = sheetPixel(flatUV,cursor);
+    if (max(abs(flatUV.x),abs(flatUV.y))>1.) paint=vec4(0.);
+    float share = span.y >= exitBox ? 1. : mix(smoothstep(-.07,.07,span.y-front),
+      v.a/max(.001,v.g),smoothstep(0.,.035,v.g));
+    float support = mix(1.,smoothstep(0.,.12,v.g),smoothstep(0.,.55,side));
+    float a = mix(paint.a*share*support, v.a, side);
     v = vec4(foldColor*tint*a,a);
   }
   if(v.a<.001) discard;

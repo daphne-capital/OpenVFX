@@ -40,6 +40,30 @@ function sharedVolume(url: string) {
   return data;
 }
 
+/** Sweep the baker's high left key down each frame once. A row reads only the
+ * previous row, bilinearly offset along the light ray. Never cross a tile. */
+export function skyField(pixels: Uint8Array) {
+  const sky = new Uint8Array(pixels.length);
+  const depth = new Float32Array(32 * 24 * 2);
+  const dx = .65 / 1.8, dz = .43 / 1.8;
+  for (let start = 0; start < pixels.length; start += 32 * 32 * 24) {
+    depth.fill(0);
+    for (let y = 31; y >= 0; y--) {
+      const row = (y & 1) * 768, prev = 768 - row;
+      for (let z = 0; z < 24; z++) for (let x = 0; x < 32; x++) {
+        const i = z * 32 + x, j = prev + i;
+        const far = depth[j]! * (1-dx) + (x ? depth[j-1]! * dx : 0);
+        const near = z ? depth[j-32]! * (1-dx) + (x ? depth[j-33]! * dx : 0) : 0;
+        const at = start + (z * 32 + y) * 32 + x;
+        const tau = far * (1-dz) + near * dz;
+        depth[row+i] = tau + pixels[at]! / 255;
+        sky[at] = Math.round(255 * Math.exp(-1.65 * tau));
+      }
+    }
+  }
+  return sky;
+}
+
 type Sequence = { texture: T.Data3DTexture; frames: number; loop: boolean };
 
 export function volumeCache(three: ThreeLib & VolumeLib, options: VolumeOptions) {
@@ -50,15 +74,21 @@ export function volumeCache(three: ThreeLib & VolumeLib, options: VolumeOptions)
       const { pixels, frames, loop } = await sharedVolume(url);
       if (pending.signal.aborted) return;
       // Four x four tiles, then additional slabs: even the minimum 256-voxel WebGL2 limit is sufficient.
-      const atlas = new Uint8Array(128 * 128 * 24 * Math.ceil(frames / 16));
+      const sky = skyField(pixels);
+      // A trimmed namespace can omit RGFormat; keep the texture's default RGBA then.
+      const stride = three.RGFormat ? 2 : 4;
+      const atlas = new Uint8Array(stride * 128 * 128 * 24 * Math.ceil(frames / 16));
       let offset = 0;
       for (let i = 0; i < frames; i++) for (let z = 0; z < 24; z++) for (let y = 0; y < 32; y++) {
         const row = (z + 24 * (i >> 4)) * 128 + (i >> 2 & 3) * 32 + y;
-        atlas.set(pixels.subarray(offset, offset + 32), row * 128 + (i & 3) * 32);
-        offset += 32;
+        let dest = stride * (row * 128 + (i & 3) * 32);
+        for (let x = 0; x < 32; x++, dest += stride, offset++) {
+          atlas[dest] = pixels[offset]!;
+          atlas[dest+1] = sky[offset]!;
+        }
       }
       const texture = new three.Data3DTexture(atlas, 128, 128, 24 * Math.ceil(frames / 16));
-      texture.format = three.RedFormat;
+      if (three.RGFormat) texture.format = three.RGFormat;
       texture.minFilter = texture.magFilter = three.LinearFilter;
       texture.needsUpdate = true;
       cache.set(name, { texture, frames, loop });
