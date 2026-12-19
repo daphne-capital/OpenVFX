@@ -108,17 +108,30 @@ export function benchmarkRows(root) {
   return result;
 }
 
-export async function measureBench(data, search) {
+export async function measureBench(data, search, unknown = () => []) {
   const result = {};
+  const english = new Set();
   for (const [lang, queries] of Object.entries(data)) {
     const scores = [0, 0, 0, 0];
-    for (const { q, y } of queries) for (const [i, code] of [lang, undefined].entries()) {
-      const hits = await search(q, code);
-      const at = hits.slice(0, 3).findIndex((m) => y.includes(m.effect));
-      if (at === 0) scores[2 * i]++;
-      if (at !== -1) scores[2 * i + 1]++;
+    const misses = [];
+    for (const { n, q, y } of queries) {
+      let explicit = false;
+      for (const [i, code] of [lang, undefined].entries()) {
+        const hits = await search(q, code);
+        const at = hits.slice(0, 3).findIndex((m) => y.includes(m.effect));
+        if (at === 0) scores[2 * i]++;
+        if (at !== -1) scores[2 * i + 1]++;
+        if (i === 0) {
+          explicit = at !== -1;
+          if (lang === 'en' && explicit) english.add(n);
+        } else if (lang !== 'en' && at === -1 && english.has(n)) {
+          const gaps = unknown(q, lang);
+          const reason = explicit ? 'language selection' : gaps.length ? 'unmapped tokens' : 'ranking or ambiguous translation';
+          misses.push({ n, q, reason, gaps, first: hits[0]?.effect, language: hits[0]?.lang ?? 'standard' });
+        }
+      }
     }
-    result[lang] = { count: queries.length, scores };
+    result[lang] = { count: queries.length, scores, misses };
   }
   return result;
 }

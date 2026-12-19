@@ -110,7 +110,9 @@ OpenVFX.play(host.vfx, 'red explosion', { x: 320, y: 180 });
   with `p` at least 0.5, Han-only queries also try Japanese, and Latin queries try Spanish, Portuguese, French
   and German. A translated hit reports its language in `match.lang`. Pass `{ lang: document.documentElement.lang }` to `find` or as the fourth
   argument of `play` to prefer the page language; `en` and `zh` force standard search. See
-  [Other languages](KEYWORDS.md#other-languages) for the exact matching order.
+  [Other languages](KEYWORDS.md#other-languages) for the exact matching order. Dictionaries load on demand;
+  `await OpenVFX.find('explosión roja grande', { lang: 'es' })` can use English keyword matches with the same
+  red and size options as `big red explosion`. Passing the language avoids trying multiple Latin dictionaries.
 - `OpenVFX.load(id)` adds one effect's script and resolves with its definition (an earlier id loads the live one). It adds each script once however
   often it is asked for, and answers from `OpenVFX.EFFECTS` for an effect already there (with `openvfx.all.js`).
 - The index is fetched from `k/v1/` beside the runtime's registry, the scripts from the runtime's own folder. Pass

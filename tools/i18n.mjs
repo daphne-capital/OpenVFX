@@ -6,22 +6,30 @@ import { ROOT } from './lib/effects.mjs';
 import { importPhrases, phraseLanguages, readPhrases } from './lib/i18n.mjs';
 import { benchmarkRows, importBenchmark, importDictionaries, measureBench, readDictionaries } from './lib/dictionaries.mjs';
 
-const usage = 'Usage: node tools/i18n.mjs import <dir> | import-dict <dir> | import-bench <dir> | check | report | bench';
+const usage = 'Usage: node tools/i18n.mjs import <dir> | import-dict <dir> | import-bench <dir> | check | report | bench [--misses]';
 async function run() {
   const [command, dir, extra] = process.argv.slice(2);
   const imports = { import: importPhrases, 'import-dict': importDictionaries, 'import-bench': importBenchmark };
-  if (extra || (Object.hasOwn(imports, command) ? !dir : dir || !['check', 'report', 'bench'].includes(command))) throw new Error(usage);
+  if (extra || (command === 'bench' ? dir && dir !== '--misses' : Object.hasOwn(imports, command) ? !dir : dir || !['check', 'report'].includes(command))) throw new Error(usage);
   if (command === 'bench') {
     const { readInputs } = await import('./lib/keywords.mjs');
-    const { rank } = await import('../core/find.ts');
+    const { rank, unmappedWords } = await import('../core/find.ts');
     const { ELEMENTS } = await import('../elements/index.ts');
     const { rows, themes, input } = await readInputs();
     const opts = { input, themes, elements: ELEMENTS.map((e) => e.id), prefix: false, limit: 3 };
-    const results = await measureBench(benchmarkRows(ROOT), (q, lang) => rank(rows, q, { ...opts, lang }));
+    const results = await measureBench(benchmarkRows(ROOT), (q, lang) => rank(rows, q, { ...opts, lang }),
+      (q, lang) => unmappedWords(q, lang, input.dictionaries[lang]));
     console.log('Language  Queries  explicit @1/@3  automatic @1/@3');
     for (const [lang, { count, scores }] of Object.entries(results)) {
       const pct = scores.map((n) => `${(100 * n / count).toFixed(1)}%`);
       console.log(`${lang}  ${count}  ${pct[0]}/${pct[1]}  ${pct[2]}/${pct[3]}`);
+    }
+    if (dir === '--misses') for (const [lang, { misses }] of Object.entries(results)) {
+      if (!misses.length) continue;
+      console.log(`${lang}: ${misses.length} automatic top-3 misses where English hit`);
+      for (const { q, reason, gaps, first, language } of misses.slice(0, 15)) {
+        console.log(`  ${q} -> ${first} (${language}); ${reason}${gaps.length ? ': ' + gaps.join(', ') : ''}`);
+      }
     }
     return;
   }

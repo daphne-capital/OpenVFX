@@ -4,6 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
+import { benchmarkRows, importBenchmark, importDictionaries, measureBench, readDictionaries } from './dictionaries.mjs';
 import { importPhrases, readPhrases } from './i18n.mjs';
 import { inputsHash, readInputs } from './keywords.mjs';
 
@@ -21,6 +22,33 @@ function fixture(t) {
   const chunk = (effects) => write('in/es/chunk-00.json', { v: 1, lang: 'es', chunk: '00', effects });
   return { root, rows, aliases, chunk, write, load: () => importPhrases(root, join(root, 'in')) };
 }
+
+test('dictionary import inverts shared words deterministically and rejects malformed entries', (t) => {
+  const { root, write } = fixture(t);
+  const put = (words) => write('dict/es/part-0.json', { v: 1, lang: 'es', part: 0, words });
+  const load = () => importDictionaries(root, join(root, 'dict'));
+  put({ wave: ['onda'], shockwave: ['onda', 'onda expansiva'] });
+  assert.equal(load(), 1);
+  assert.equal(load(), 0);
+  assert.deepEqual(readDictionaries(root).es.onda, ['shockwave', 'wave']);
+  for (const values of [[''], ['Onda'], ['onda muy grande'], ['雨'], ['a', 'b', 'c', 'd', 'e']]) {
+    put({ wave: values });
+    assert.throws(load, /part-0/);
+  }
+  assert.deepEqual(readDictionaries(root).es.onda, ['shockwave', 'wave']);
+});
+
+test('translated bench keeps English grades separate and reports automatic misses', async (t) => {
+  const { root, write } = fixture(t);
+  write('bench/sample.json', { queries: [{ n: 1, q: 'rain', y: ['weather.rain'] }] });
+  write('bench/out-es.json', { lang: 'es', queries: { 1: 'lluvia' } });
+  assert.equal(importBenchmark(root, join(root, 'bench')), 2);
+  const result = await measureBench(benchmarkRows(root), (q, lang) =>
+    q === 'rain' || lang === 'es' ? [{ effect: 'weather.rain' }] : [{ effect: 'weather.fog' }]);
+  assert.deepEqual(result.en.scores, [1, 1, 1, 1]);
+  assert.deepEqual(result.es.scores, [1, 1, 0, 0]);
+  assert.equal(result.es.misses[0].reason, 'language selection');
+});
 
 test('imports are stable, preserve other ids and refresh aliased keyword rows', async (t) => {
   const { root, rows, aliases, chunk, load } = fixture(t);

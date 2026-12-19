@@ -153,14 +153,56 @@ node vfx.mjs find "lluvia de ceniza" --lang es --code
   (for example `de:gift`), then standard search. `en`, `zh`, unsupported languages and literal effect ids use
   standard search directly.
 
-A per-effect translation hit sets `match.lang` (also in `vfx.mjs find --json`) and does not apply English styling:
-Spanish `red` does not tint the effect red. Standard results have no `lang` field. Split search reads only the
-buckets needed at each stage; ordinary English matches require no additional requests.
+A translated hit sets `match.lang` (also in `vfx.mjs find --json`). Standard results have no `lang` field.
+Translated tokens use their dictionary meanings, not English lookalikes: Spanish `red` does not request red,
+but `explosión roja grande` requests red and `scale: 1.5`. For Latin words of three letters or fewer on their
+own, automatic rescue requires an exact phrase. Split search reads only the buckets needed at each stage;
+strong standard matches require no dictionary requests.
 
 Latin words lose accents and common articles and prepositions. Russian folds `ё` to `е`; Arabic ignores vowel
 marks and tatweel. Japanese and Korean match runs and substrings like Chinese, including kana and Hangul. Whole
 runs are indexed at any length; all substrings are indexed up to a run length of 12. Registry rows expose the
 phrases as `find.<lang>`. The split index stores their weighted keys, not a second copy of the text on effect pages.
+
+### Dictionaries and word forms
+
+When a language is selected, its dictionary adds English alternatives to the subject words at reduced weight.
+They reach the same effects, links, kinds and variant names as English tokens. Exact translated names and
+phrases have priority. Colours, size, speed, materials, elements and themes use the ordinary play-option rules.
+For in-memory search pass `input.dictionaries` to `rank` or `buildIndex` as `{ es: { roja: ['red'] }, ... }`.
+The split index pins each dictionary by hash in `manifest.dict` and loads `dict/<lang>.<hash>.json` only for
+languages being considered. Old indexes without dictionaries still work. Pass a language to avoid fetching
+several dictionaries on a weak Latin query.
+
+Literal words remain searchable alongside alternate forms. Spanish, Portuguese and French recognize common
+plural and gender endings. German folds umlauts and matches inflections and compounds whose two parts are
+known. Russian recognizes common case endings. Arabic folds letter variants and tries prefixes and the article
+only with a known base. Korean similarly checks particles. Japanese tries longest dictionary segments in runs.
+These are small spelling rules, not a general translator.
+
+```sh
+node tools/i18n.mjs import-dict <dir>
+node tools/i18n.mjs check
+node tools/i18n.mjs report
+node tools/keywords.mjs
+```
+
+Supply `<dir>/<lang>/part-0.json` through `part-5.json`, each shaped like
+`{ "v": 1, "lang": "es", "part": 0, "words": { "red": ["rojo", "roja"] } }`.
+Use up to four lowercase translations per English word, each one or two words in the target script. An empty
+list supplies no mapping. Import the complete set of parts together: import replaces each supplied language
+with the sorted inverse map `keywords/i18n/dict/<lang>.json`. Multiple English alternatives are allowed.
+This does not change `keywords/i18n/es.json` or the default word tables.
+
+### Measuring translated queries
+
+`node tools/i18n.mjs bench` reports acceptable effects at rank one and in the first three, both with and without
+`lang`, using the same graded effect ids for every language. Add `--misses` for up to 15 automatic misses per
+language where English hit, including unmapped tokens and the selected language. These diagnostics identify
+possible causes, not new grades. The fixtures are isolated from the English benchmark under `keywords/bench/i18n/`.
+To replace them, `node tools/i18n.mjs import-bench <dir>` reads `sample.json` with
+`{ "queries": [{ "n": 1, "q": "rain", "y": ["weather.rain"] }] }` and `out-<lang>.json` files with
+`{ "lang": "es", "queries": { "1": "lluvia" } }`.
 
 ### Importing phrases
 
