@@ -70,6 +70,13 @@ export default defineEffect({
       parts: { baseSheet: { hue: -49, saturation: 0.91, brightness: 1.3 }, middleSheet: { hue: -25 } },
       params: { gap: 0.26, curl: 0.1, angle: 0.22, grid: 3, stagger: 0.36, strata: 1 },
     },
+    glowingOre: {
+      about: 'Three sheets of ore with luminous green and blue veins curl away in succession.',
+      colors: ['#0aff91', '#032339', '#ecff96'],
+      parts: { middleSheet: { hue: 31 }, baseSheet: { hue: 63, brightness: 1.14 } },
+      params: { strata: 1, grid: 5, gap: 0.29, curl: 0.15, angle: 0.48, stagger: 0.24 },
+      speed: 0.88,
+    },
     paperSky: {
       about: 'Pale sky-blue paper sheets peel back in broad curls for a scene transition.',
       colors: ['#68b8f8', '#3478c6', '#f8fbff'],

@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/weather/fog.ts": "93b2fc057a7fe08bda5a9e7bb3ce2c8b0051b24294c6354c0f797f9c4eb3bf97",
+    "effects/weather/fog.ts": "60cabc65655ca99534c3d1fba2b4960799234459989f5ded35b67bae7688ea70",
     "shapes/fog.ts": "3822f7fa545819f88e9fd83a2ceb12d32925ef750bfb2e4ce9409e85bf545801"
   },
-  "core": "e7e13f670",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 21,
@@ -36,6 +36,7 @@
       "swamp",
       "coastal",
       "morning",
+      "sunBreaks",
       "lowCloudHaze",
       "abyss"
     ],
@@ -44,6 +45,7 @@
       "swamp": 5.25,
       "coastal": 8,
       "morning": 5.25,
+      "sunBreaks": 5.25,
       "lowCloudHaze": 5.25,
       "abyss": 5.25
     },

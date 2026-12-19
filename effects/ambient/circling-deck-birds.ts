@@ -246,6 +246,17 @@ export default defineEffect({
       glow: 0.28,
       speed: 0.72,
     },
+    rooftopMagpies: {
+      about: 'Black-and-white magpies bank in a high circle above the roofline of your scene.',
+      colors: ['#101724', '#234052', '#ffffff', '#f4fcff'],
+      params: {
+        count: 4, orbitRadius: 2.3, altitude: 1.5, birdSize: 1.22, flapRate: 5,
+        bank: 0.68, spray: 0, slipstream: 0.18,
+      },
+      parts: { deck: { off: true }, ripples: { off: true } },
+      glow: 0.06,
+      speed: 0.86,
+    },
     calmCove: {
       about: 'A small quiet cove: three birds gliding in a tight circle above a narrow glistening deck, with no sea spray.',
       params: { count: 3, orbitRadius: 1.3, altitude: 1.0, flapRate: 2, spray: 0, wetness: 1.2 },

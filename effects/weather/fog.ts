@@ -234,6 +234,13 @@ export default defineEffect({
       colors: ['#ffe2a8', '#c98e5b', '#fff6dc'],
       params: { density: 0.55, height: 3.2, parting: 0.74, drift: 1, wisps: 0, far: 0.6 },
     },
+    sunBreaks: {
+      about: 'Patches of golden sunlight show through as the cool fog parts in rolling folds.',
+      colors: ['#ffc34f', '#738eac', '#b6d2e4'],
+      speed: 0.48,
+      glow: 1.4,
+      params: { height: 5.2, density: 1.45, parting: 0.9, billow: 2.15, far: 1.12, wisps: 0 },
+    },
     lowCloudHaze: {
       about: 'A dim slate haze hangs over low banks of slowly rolling grey clouds.',
       colors: ['#647080', '#333c49', '#9faab4'],

@@ -1,15 +1,15 @@
 {
   "id": "weather.fog",
-  "author": "astra-build-4837",
+  "author": "astra-build-6755",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/weather/fog.ts": "93b2fc057a7fe08bda5a9e7bb3ce2c8b0051b24294c6354c0f797f9c4eb3bf97",
+    "effects/weather/fog.ts": "60cabc65655ca99534c3d1fba2b4960799234459989f5ded35b67bae7688ea70",
     "shapes/fog.ts": "3822f7fa545819f88e9fd83a2ceb12d32925ef750bfb2e4ce9409e85bf545801"
   },
   "sheet": "4611621961ec490e1749ec188208169710955771c03384425ad9c1ff7c8f538e",
-  "at": "2026-12-18T14:38:49.882Z",
+  "at": "2026-12-19T06:29:30.923Z",
   "history": []
 }

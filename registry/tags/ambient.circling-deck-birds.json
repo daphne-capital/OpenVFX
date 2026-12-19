@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.circling-deck-birds",
   "src": {
-    "effects/ambient/circling-deck-birds.ts": "ab6b682e314cb302199083b4d80369f5a3214b21e5551a3ba082591ace63ebf5"
+    "effects/ambient/circling-deck-birds.ts": "b0cfe93a760fc11210515e14d9abe2e48b620263a4d8beac64ac555f59a5f602"
   },
   "kind": "flock",
   "kind2": null,
@@ -141,6 +141,17 @@
         ],
         "c": [
           "birds circling a pond"
+        ]
+      },
+      "rooftopMagpies": {
+        "e": [
+          "magpies circling above rooftops",
+          "black and white birds circling",
+          "magpies wheeling overhead"
+        ],
+        "c": [
+          "rooftop bird flock",
+          "birds banking above houses"
         ]
       }
     },
