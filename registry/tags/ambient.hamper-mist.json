@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.hamper-mist",
+  "src": {
+    "effects/ambient/hamper-mist.ts": "8ddbc8a24df9958d02aada18b257e6838417d43b2393a351c79c27fd3dd52be5"
+  },
+  "kind": "fog",
+  "kind2": "vapour",
+  "objects": [
+    "hamper"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": [
+      "ice",
+      "water"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T11:28:10.669Z",
+  "passes": 1,
+  "note": "Damp mist rolls over an edge and pools below in wisps.",
+  "flags": []
+}

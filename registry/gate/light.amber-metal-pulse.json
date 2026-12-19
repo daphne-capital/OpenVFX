@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/amber-metal-pulse.ts": "bbd6e6a9fa25ef75c44f1fece26618d180d73ce2f756b5d23331fb3556df66c8",
+    "effects/light/amber-metal-pulse.ts": "8baf03a95c0b0fcf2d8392f9820484dbbb634e21b4e3cb85a605ef20435ee461",
     "shapes/light-amber-metal-pulse.ts": "c959ad483b8338fe08dc09fd3d876576b6c75fa55c7d910c316cd210ead948d9"
   },
-  "core": "6c72e12c",
+  "core": "20e2d05da",
   "warned": [],
   "numbers": {
     "particles": 10,
@@ -39,6 +39,7 @@
       "forgeEmber",
       "crimsonAlarm",
       "titaniumStandby",
+      "moltenTinGlint",
       "bareReflection"
     ],
     "variantReach": {
@@ -46,6 +47,7 @@
       "forgeEmber": 1.896,
       "crimsonAlarm": 1.798,
       "titaniumStandby": 1.611,
+      "moltenTinGlint": 1.578,
       "bareReflection": 1.55
     },
     "closest": {

@@ -395,6 +395,19 @@ export default defineEffect({
       colors: ['#4be8ff', '#314459', '#9ef5ff', '#f0fdff'],
       params: { pulseRate: 1, sheenSpread: 1.45, coreSize: 0.34, restGlow: 0.58, glintRate: 6 },
     },
+    moltenTinGlint: {
+      about: 'A narrow silver glint pulses in place over your molten tin surface.',
+      colors: ['#b4bcc3', '#525c68', '#778695', '#fffdf5'],
+      params: { plateWidth: 2.45, plateHeight: 1.1, sheenSpread: 1.45, restGlow: 0.23, glintRate: 5 },
+      parts: {
+        metalPlate: { off: true },
+        pulseCore: { off: true },
+        pulseRing: { off: true },
+        light: { off: true },
+        glints: { size: 0.55 },
+      },
+      glow: 0.72,
+    },
     bareReflection: {
       about: 'Warm amber pulse, anisotropic sheen and reflection wave alone with the metal plate hidden for your own art.',
       colors: ['#ffbe33', '#995214', '#ffe680', '#fff9e0'],

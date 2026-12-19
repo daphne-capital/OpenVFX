@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ui.earnings-slide",
+  "src": {
+    "effects/ui/earnings-slide.ts": "8cb8cd66258b2a7e5884a5fd800f6bd954d73b648754d34d5f3eab3fe0ae2455"
+  },
+  "kind": "hud",
+  "kind2": "echo",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "reward",
+      "text"
+    ],
+    "c": [
+      "pickup"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T11:28:10.614Z",
+  "passes": 1,
+  "note": "Payout panel, currency icon and blurred amount slide into focus.",
+  "flags": []
+}

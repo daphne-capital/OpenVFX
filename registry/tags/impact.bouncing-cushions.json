@@ -2,7 +2,7 @@
   "v": 1,
   "id": "impact.bouncing-cushions",
   "src": {
-    "effects/impact/bouncing-cushions.ts": "ee6867b7f7c6d3cd1ff6d2b3cb9f748615de2e057774bfa5f01ea0a3fb6eb527"
+    "effects/impact/bouncing-cushions.ts": "29a2a89625d7311a241c50d8ffbf00743fa698197c743168b8ecaa5dfb0153b3"
   },
   "kind": "jolt",
   "kind2": null,
@@ -90,6 +90,17 @@
         "c": [
           "slow cushion recovery",
           "seat padding spring back"
+        ]
+      },
+      "neonPiping": {
+        "e": [
+          "padding rebounds with glowing outline",
+          "bouncing cushion with neon trim",
+          "cyan piping on springy padding"
+        ],
+        "c": [
+          "neon cushion bounce",
+          "glowing pad rebound"
         ]
       }
     },

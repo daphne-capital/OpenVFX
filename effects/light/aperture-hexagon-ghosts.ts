@@ -255,6 +255,8 @@ export default defineEffect({
   id: 'light.aperture-hexagon-ghosts',
   title: 'Aperture Hexagon Ghosts',
   category: 'light',
+  kind: 'echo',
+  objects: ['lamp'],
   source: 'aperture-hexagon-ghosts/diaphragm-ghost-stair',
   use: 'A reactive diagonal staircase of polygonal lens-aperture ghosts descending from a corner light source, dimming and sinking toward the far corner as brightness drops. Place over the focal point or streetlamp glare axis.',
   find: {
@@ -321,6 +323,14 @@ export default defineEffect({
       colors: ['#4be8a8', '#336b73', '#ff70b8', '#ffffff'],
       params: { blades: 5, stepGap: 0.38, ghostSize: 0.84, ringHollow: 0.65, dustRate: 0 },
       parts: { axisStreak: { off: true } },
+    },
+    flankedHex: {
+      about: 'A single bright hexagon slides back and forth along a thin flare with two tiny glints on either side.',
+      colors: ['#fff6c4', '#c5faff', '#51dfff', '#ffffff'],
+      speed: 1.35,
+      glow: 1.4,
+      params: { axisAngle: 0, stepGap: 0.85, ghostFade: 0.15, ghostSize: 1.1, sourceBrightness: 1.6, ringHollow: 0.35, dustRate: 0 },
+      parts: { lamp: { off: true }, nearGhosts: { size: 0.15 }, farGhosts: { size: 0.32 } },
     },
     dimmedPassing: {
       about: 'A softly dimmed corner lamp as traffic passes: steep falloff, compact subtle ghosts and no far stairs.',

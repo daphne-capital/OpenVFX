@@ -138,6 +138,7 @@
   "learned": [
     "wall mosaic tiles lighting sequentially",
     "colorful tiles appearing diagonally",
-    "roof tiles turn grey sequentially"
+    "roof tiles turn grey sequentially",
+    "sparkle wave across uncovered mosaic"
   ]
 }

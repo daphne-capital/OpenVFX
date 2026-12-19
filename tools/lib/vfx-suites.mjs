@@ -772,8 +772,8 @@ function registerCustomisingTests(shard) {
       const out = join(game, 'customise.mjs');
       writeFileSync(out, result.outputFiles[0].text);
       const mod = await import(pathToFileURL(out).href);
-      // What each line starts by the first update: a play one (an onEnd plays later), a sequence its first step, a
-      // group every step.
+      // What each line starts by the first update: a play one (an onEnd plays later), or every copy when it asks for
+      // a `repeat` (a later copy has started too: it is only drawn later); a sequence its first step, a group every step.
       // A combo by name or through an event bound to it: every step together, or the first of a chain.
       const sys = new Function(/theme: (\w+)/.exec(ex.options)[1], 'EFFECTS', 'BINDINGS', `return (${ex.options});`)({}, [], {});
       const combos = sys.combos ?? {};
@@ -784,7 +784,7 @@ function registerCustomisingTests(shard) {
         const cue = /^fx\.cue\('([^']+)'/.exec(l);
         if (cue) return of(sys.events?.[cue[1]]?.effect ?? '');
         const play = /^(\{ )?(const \w+ = )?fx\.play\('([^']+)'/.exec(l);
-        if (play) return of(play[3]);
+        if (play) return of(play[3]) * Number(/\brepeat: (?:\{ count: )?(\d+)/.exec(l)?.[1] ?? 1);
         return /^fx\.sequence\(/.test(l) ? 1 : 0;
       };
       const expected = [...ex.code, ...infoLines, ...docPlays].reduce((n, l) => n + starts(l), 0);

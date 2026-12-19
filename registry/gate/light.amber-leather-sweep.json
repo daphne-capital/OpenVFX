@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/amber-leather-sweep.ts": "5f1aca9f7052bf9e70ce74283b6a07e236d58ffd4a539af5710a71b31da21768",
+    "effects/light/amber-leather-sweep.ts": "eb5c4fb7d02609779fac5da3d33bc1eb8555401f009fee91e5cc76ed8fed8551",
     "shapes/amber-leather-sweep.ts": "94402349bebb30a6a6d363bed39b388d07efee87525b61254b355cf2164a3d08"
   },
-  "core": "f2966018d",
+  "core": "20e2d05da",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -29,11 +29,13 @@
       "stitches"
     ],
     "variants": [
+      "prismShield",
       "coolToAmber",
       "oxblood",
       "moonlit"
     ],
     "variantReach": {
+      "prismShield": 2.207,
       "coolToAmber": 2.207,
       "oxblood": 2.207,
       "moonlit": 2.207

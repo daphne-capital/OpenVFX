@@ -99,6 +99,7 @@
     "src": "683ba50d6190a916209677888b3c11d9d7fff4eb6e55d042ee3f5524e21adc3a"
   },
   "learned": [
-    "wooden boards blocking water flow"
+    "wooden boards blocking water flow",
+    "glowing water trickle slowing down"
   ]
 }
