@@ -164,6 +164,7 @@
     "src": "7d6cb0489bbeb14d678627524255885c88bb3634712ea727fcc298b3d5879ac5"
   },
   "learned": [
-    "widening light circle darkening edges"
+    "widening light circle darkening edges",
+    "oval vignette closing around bridge"
   ]
 }
