@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/lunar-halo.ts": "157324b8fed38b27961d7e94d6316d6a3f6dd16ac23a5081b5b0449e83111391",
+    "effects/ambient/lunar-halo.ts": "73ae07b3445d46e8ebc8ecef411af130b80fa15ca7c2a53e848874ab98160f22",
     "shapes/lunar-halo.ts": "d3a9a17b2139c5f0c651a606854fc845e59a9ef92c5d73d520e042bc917cff93"
   },
-  "core": "3d8004f42",
+  "core": "20e2d05da",
   "warned": [
     "has-event"
   ],
@@ -33,12 +33,14 @@
       "cloudShadow",
       "lunarShadow",
       "harvest",
+      "smogSun",
       "frost"
     ],
     "variantReach": {
       "cloudShadow": 2.304,
       "lunarShadow": 2.388,
       "harvest": 2.388,
+      "smogSun": 2.096,
       "frost": 1.97
     },
     "closest": {

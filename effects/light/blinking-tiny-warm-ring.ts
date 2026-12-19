@@ -366,6 +366,20 @@ export default defineEffect({
     },
   },
   variants: {
+    cornerFlash: {
+      about: 'A single white light flashes in the upper right corner once a second.',
+      colors: ['#ffffff', '#8993a3', '#ffffff', '#ffffff'],
+      params: { radius: 0.23, thickness: 0.36, blinkRate: 2, duty: 0.24, restGlow: 0.06, glints: 8, embers: 0 },
+      parts: {
+        halo: { offset: [0.56, 0.56], size: 0.88 },
+        echo: { off: true },
+        ring: { offset: [0.56, 0.56], size: 0.48 },
+        glints: { offset: [0.56, 0.56], size: 0.24 },
+      },
+      intensity: 1.6,
+      glow: 2,
+      volume: 0,
+    },
     orangeDots: {
       about: 'Eight orange dots blink together in a circle around an empty center.',
       colors: ['#ff6b00', '#8a3200', '#351000', '#ff7200'],

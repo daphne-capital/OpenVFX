@@ -1,15 +1,15 @@
 {
   "id": "destruction.cooling-wax-cracks",
-  "author": "astra-build-6919",
+  "author": "astra-build-7843",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/destruction/cooling-wax-cracks.ts": "15e109c1a70b260ca0ffd06b39f1371a06fecbfd4bb09d7157639e72916ce928",
+    "effects/destruction/cooling-wax-cracks.ts": "c4886bb330ad50a8c885050c9f14925c6d3bac438c5d908090115b94d1708bc9",
     "shapes/wax-fracture.ts": "6185aacaaaedd9cceebdfe51310e7f1f256664c66eaaa66bdef7c2e5a9b7dde5"
   },
   "sheet": "9d69f81c8f2ba6a352bec399de3476a0ccc03cdf7dccbf7f4422add18c7bd5ae",
-  "at": "2026-12-19T07:15:24.033Z",
+  "at": "2026-12-19T11:49:28.441Z",
   "history": []
 }
