@@ -20,8 +20,13 @@ export const wardrobeVeil = defineShape({
     breath: 1,
     solid: 0,
     phase: 0,
+    reach: 1,
+    shade: 1,
   },
   glsl: `vec4 shape(vec2 uv) {
+  vec2 corner = vec2(-0.39 - 0.055 * p_density, -0.65);
+  uv = corner + (uv - corner) / max(p_reach, 0.001);
+  if (max(abs(uv.x), abs(uv.y)) > 1.0 || p_reach <= 0.0) return vec4(0.0);
   float ph = U * 6.2831853 * p_drift + p_phase * 6.2831853;
   // Exact periodic breath (0 at U=0 and U=1, 1 at U=0.5) so loops close seamlessly.
   float br = 0.5 - 0.5 * cos(U * 6.2831853);
@@ -51,7 +56,10 @@ export const wardrobeVeil = defineShape({
 
   // Vertical silk-like mist folds inside the shadow, strictly periodic in U.
   float fold = 0.5 + 0.5 * sin(uv.x * 9.0 + uv.y * 2.8 + ph + sin(uv.y * 4.5 - ph) * 0.65);
-  float recess = smoothstep(rightEdge, leftWall, uv.x);
+  float recess = 1.0 - smoothstep(leftWall, rightEdge, uv.x);
+  // Deep occlusion in the recess; only the open lip catches room light.
+  vec3 shadow = mix(c0, c1, recess) * mix(0.21 + 0.08 * fold, 0.06, recess);
+  shadow += c2 * (0.035 + 0.055 * fold) * (1.0 - recess);
 
   if (p_solid > 0.5) {
     // Flat themes (toon/pixel): organic billowing graphic veil with deep recess shade and soft accent highlight rim.
@@ -60,8 +68,8 @@ export const wardrobeVeil = defineShape({
     float deepMask = innerFold * step(0.42, recess + 0.25 * baseFlare);
     float rimWidth = 0.058 + 0.032 * p_softness;
     float rimMask = clamp(outer - fill(d + rimWidth), 0.0, 1.0) * smoothstep(-0.18, 0.12, uv.x - leftWall);
-    vec3 col = mix(c0, c1, deepMask);
-    col = mix(col, c2, rimMask * 0.9);
+    vec3 col = mix(mix(c0, c1, deepMask), shadow * (1.0 - 0.36 * deepMask), p_shade);
+    col = mix(col, c2, rimMask * 0.56);
     return vec4(inked(col, d), outer);
   }
 
@@ -74,11 +82,11 @@ export const wardrobeVeil = defineShape({
   float rimGlow = exp(-pow((d + 0.02) / (0.075 + 0.065 * p_softness), 2.0))
     * smoothstep(leftWall - 0.04, leftWall + 0.3, uv.x) * smoothstep(-0.62, -0.28, uv.y);
 
-  float grain = vnoise(vec2(uv.x * 3.8 + sin(ph) * 0.35, uv.y * 3.0 + cos(ph) * 0.35) + SEED * 7.0);
+  float grain = vnoise(vec2(uv.x * 3.8 + sin(ph) * 0.35, uv.y * 3.0 + cos(ph) * 0.35) + PLAY * 7.0);
   float veilA = clamp(bodyA * (0.58 + 0.42 * grain) * (0.56 + 0.32 * p_density) * (0.42 + 0.58 * topFade), 0.0, 0.94);
 
-  vec3 col = mix(c0, c1, clamp(recess * 0.72 + baseFlare * 0.3, 0.0, 1.0));
-  col = mix(col, c2, clamp(rimGlow * 0.7 + fold * 0.24 * (1.0 - coreA), 0.0, 1.0));
+  vec3 col = mix(mix(c0, c1, recess), shadow * (1.0 - 0.24 * baseFlare), p_shade);
+  col = mix(col, c2, clamp(rimGlow * 0.56 + fold * 0.10 * (1.0 - coreA), 0.0, 1.0));
   float a = clamp(max(veilA, rimGlow * 0.5 * clamp(p_density, 0.4, 1.3)) * quadSafe, 0.0, 0.94);
   return vec4(col, a);
 }`,
@@ -101,8 +109,14 @@ export const skirtingPool = defineShape({
     breath: 1,
     solid: 0,
     phase: 0,
+    reach: 1,
+    shade: 1,
+    seam: 0,
   },
   glsl: `vec4 shape(vec2 uv) {
+  vec2 corner = vec2(-0.65, -0.43);
+  uv = corner + (uv - corner) / max(p_reach, 0.001);
+  if (max(abs(uv.x), abs(uv.y)) > 1.0 || p_reach <= 0.0) return vec4(0.0);
   float ph = U * 6.2831853 * p_drift + p_phase * 6.2831853;
   float br = 0.5 - 0.5 * cos(U * 6.2831853);
   float swell = 1.0 + 0.08 * p_breath * (br - 0.5);
@@ -122,12 +136,22 @@ export const skirtingPool = defineShape({
   float dy = max(uv.y - topY, botY - uv.y);
   float d = length(max(vec2(dx, dy), vec2(0.0))) + min(max(dx, dy), 0.0) - 0.11 * (0.35 + 0.65 * (1.0 - along));
 
+  if (p_seam > 0.5) {
+    float taper = smoothstep(0.12, 0.38, along) * (1.0 - smoothstep(0.68, 0.96, along));
+    float lip = topY + 0.11 * (1.0 - 0.65 * along);
+    float line = stroke(uv.y - lip, (0.055 + 0.025 * p_softness) * taper);
+    vec3 glint = mix(c0, c1, along);
+    glint = mix(glint, c2, 0.38 * br * taper);
+    return vec4(glint * 0.72, line * (p_solid > 0.5 ? step(0.18, taper) : taper * 0.72));
+  }
+  vec3 shadow = mix(c1, c0, along) * (0.085 + 0.14 * along);
   if (p_solid > 0.5) {
     float outer = fill(d);
     float inner = fill(d + 0.075 + 0.025 * p_softness);
     float topRim = clamp(outer - inner, 0.0, 1.0) * smoothstep(-0.24, 0.04, uv.y);
-    vec3 col = mix(c0, c1, inner * (1.0 - 0.58 * along));
-    col = mix(col, c2, topRim * 0.9);
+    vec3 col = mix(mix(c0, c1, inner * (1.0 - 0.58 * along)),
+      shadow * (1.0 - 0.3 * inner) + 0.065 * c2 * inner, p_shade);
+    col = mix(col, c2, topRim * 0.43);
     return vec4(inked(col, d), outer);
   }
 
@@ -139,10 +163,10 @@ export const skirtingPool = defineShape({
   float tipFade = smoothstep(1.0, 0.58, along);
   float topLip = exp(-pow((uv.y - topY) / (0.075 + 0.065 * p_softness), 2.0))
     * smoothstep(-0.68, -0.38, uv.x) * smoothstep(0.74, 0.28, uv.x);
-  float n = vnoise(vec2(uv.x * 3.8 - sin(ph) * 0.4, uv.y * 4.5 + cos(ph) * 0.3) + SEED * 11.0);
+  float n = vnoise(vec2(uv.x * 3.8 - sin(ph) * 0.4, uv.y * 4.5 + cos(ph) * 0.3) + PLAY * 11.0);
   float a = clamp((poolA * (0.56 + 0.44 * n) * (0.56 + 0.32 * p_density) * (0.38 + 0.62 * tipFade) + topLip * 0.36) * quadSafe, 0.0, 0.94);
-  vec3 col = mix(c0, c1, innerA * (0.85 - 0.45 * along));
-  col = mix(col, c2, clamp(topLip * 0.72, 0.0, 1.0));
+  vec3 col = mix(mix(c0, c1, innerA * (0.85 - 0.45 * along)), shadow * (1.0 - 0.3 * innerA), p_shade);
+  col = mix(col, c2, clamp(topLip * 0.38, 0.0, 1.0));
   return vec4(col, a);
 }`,
 });
