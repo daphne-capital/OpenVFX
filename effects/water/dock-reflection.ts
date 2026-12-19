@@ -11,8 +11,12 @@ function waterfront(fx: Parameters<Parameters<typeof defineEffect>[0]['build']>[
     bend, waves, depth, height, piles: Math.round(piles), weight, sun,
     motion: calm ? 0.25 : 1,
   };
-  fx.shape(dockReflection, { ...common, name: 'sun', color: 'primary', color2: 'accent', color3: 'core', p: { ...water, layer: 0 } });
-  fx.shape(dockReflection, { ...common, name: 'water', color: 'primary', color2: 'secondary', color3: 'accent', p: { ...water, layer: 1 } });
+  const sunlight = {
+    ...common, name: 'sun', color: fx.recoloured('sun', true) ? 'primary' : 'accent', color2: 'core',
+  } as const;
+  fx.shape(dockReflection, { ...sunlight, p: { ...water, layer: 0 } });
+  fx.shape(dockReflection, { ...common, name: 'water', color: 'primary', color2: 'secondary', p: { ...water, layer: 1 } });
+  fx.shape(dockReflection, { ...sunlight, p: { ...water, layer: 5 } });
   fx.shape(dockReflection, { ...common, name: 'dock', color: 'secondary', color2: 'primary', color3: 'core', p: { ...water, layer: 2 } });
   fx.shape(dockReflection, { ...common, name: 'reflection', color: 'secondary', color2: 'primary', color3: 'accent', p: { ...water, layer: 3 } });
   fx.shape(dockReflection, { ...common, name: 'crests', color: 'primary', color2: 'core', p: { ...water, layer: 4 } });

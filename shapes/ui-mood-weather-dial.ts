@@ -202,8 +202,10 @@ vec4 shape(vec2 uv) {
   // Equal-turn icon stops and detent sockets around the dial (2..6 stops).
   int count = int(clamp(floor(p_detents + 0.5), 2.0, 6.0));
   float stepAng = TURN / float(count);
-  float iconRingR = innerR * 0.62;
+  float iconRingR = innerR * 0.655;
   float iconScale = innerR * mix(0.26, 0.175, clamp((float(count) - 3.0) / 3.0, 0.0, 1.0));
+  // A light backdrop can make core the darkest role. Use the brighter metal or gleam for the inset.
+  vec3 gleam = mix(c2, c0, smoothstep(-0.08, 0.08, length(c0) - length(c2)));
   float notchR = R - bezW * 0.5;
   float notchSize = max(bezW * 0.28, 0.85 * px);
 
@@ -226,13 +228,14 @@ vec4 shape(vec2 uv) {
 
       // Active stop circular medallion halo behind the weather icon.
       vec2 iPos = dir * iconRingR;
-      float badgeR = iconScale * (1.36 + 0.16 * p_pulse * sel);
+      float badgeR = iconScale * (1.22 + 0.07 * p_pulse * sel);
       float dBadge = length(uv - iPos) - badgeR;
-      float badgeFill = fillw(dBadge, 0.18) * inFace;
-      float badgeRing = stroke(dBadge, max(0.016, 0.75 * PIXEL)) * inFace;
-      float badgeHalo = (1.0 - S) * EDGE * halo(max(dBadge, 0.0), iconScale * 0.72) * inFace * sel;
-      vec3 badgeCol = mix(c1 * 0.55, mix(c1 * 0.92, c2, 0.34 * p_pulse), sel);
-      col = mix(col, badgeCol, badgeFill * (0.48 + 0.42 * lit));
+      float badgeFill = fillw(dBadge, 0.12) * inFace;
+      float badgeRing = stroke(dBadge, max(0.016 + 0.018 * lit, 0.75 * PIXEL)) * inFace;
+      // Light the perimeter, not the symbol: the enamel behind the active glyph stays dark at peak pulse.
+      float badgeHalo = (1.0 - S) * EDGE * halo(abs(dBadge), iconScale * 0.42) * inFace * sel;
+      vec3 badgeCol = mix(c1 * 0.55, c1 * 0.16, sel);
+      col = mix(col, badgeCol, badgeFill * (0.48 + 0.52 * sel));
       col = mix(col, mix(c1, c2, 0.48 * sel), badgeRing * (0.55 + 0.45 * sel));
       col = mix(col, mix(c1, c2, 0.55), clamp(badgeHalo * 0.5 * clamp(p_glow, 0.2, 2.0), 0.0, 0.75));
 
@@ -248,8 +251,22 @@ vec4 shape(vec2 uv) {
         dIcon = sdRainIcon(lp);
       }
       float dIconUv = dIcon * iconScale;
-      float iconFill = fillw(dIconUv, 0.12) * inFace;
-      vec3 iconCol = mix(mix(c1, c2, 0.18), mix(c1, c2, 0.82), lit);
+      // At three art pixels across, preserve the rays, flat cloud base and separated drops on the art grid.
+      if (PIXEL > iconScale * 0.38 && PIXEL < innerR * 0.22) {
+        vec2 cell = floor((uv - iPos) / max(PIXEL, 0.0001) + 0.5);
+        vec2 q = abs(cell);
+        if (kind == 0) {
+          dIconUv = (q.x + q.y - 1.5) * PIXEL;
+        } else if (kind == 1) {
+          dIconUv = min(max(q.x - 1.5, q.y - 0.5), length(cell - vec2(0.0, 1.0)) - 0.5) * PIXEL;
+        } else {
+          dIconUv = (min(length(cell - vec2(0.0, 1.0)), length(vec2(q.x, cell.y) - vec2(1.0, -1.0))) - 0.5) * PIXEL;
+        }
+      }
+      float outline = fillw(dIconUv - max(iconScale * 0.12, 0.55 * PIXEL), 0.05) * sel * inFace;
+      col = mix(col, c1 * 0.05, outline);
+      float iconFill = fillw(dIconUv, 0.05) * inFace;
+      vec3 iconCol = mix(mix(c1, c2, 0.18), gleam * (1.0 + 0.26 * lit), sel);
       col = mix(col, iconCol, iconFill);
     }
   }

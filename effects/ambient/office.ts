@@ -1,4 +1,4 @@
-import { defineEffect, ease, keys, ramp } from '../../core/index.ts';
+import { defineEffect, ease, keys, ramp, Rng } from '../../core/index.ts';
 import type { Fx, Role } from '../../core/index.ts';
 import { ring } from '../../shapes/basic.ts';
 import { solidRing } from '../../shapes/solid.ts';
@@ -135,9 +135,86 @@ function make(fx: Fx<Params>): void {
       rot: [-0.9, 0.9], spin: [-5, 5], sizeOver: shrink, color: role, glow: 0, wobble: { amp: 0.08, freq: 3 },
     });
   };
-  paper('core', 0.55);
-  paper(tint, 0.25);
-  paper('accent', 0.2);
+  // A soft mark feathers almost to its centre. Tile smaller, overlapping marks in the sheet's
+  // own axes so the interior stays solid and only a narrow margin softens as the paper turns.
+  const loosePaper = (name: 'sheets' | 'drift', count: number) => {
+    const fanOut = name === 'sheets';
+    const drag = fanOut ? 1.2 : 1.8;
+    const start = fanOut ? FAN_AT : DRIFT_AT;
+    const seed = fx.rand.int(0x7fffffff);
+    const spawn = (rng: Rng) => {
+      const angle = fanOut ? -slope + rng.range(-0.5, 0.5) * fx.p.fanSpread : rng.range(-0.45, 0.25);
+      const speed = fanOut ? fx.p.throwSpeed * rng.range(0.55, 1) : rng.range(1, 2.6);
+      return {
+        birth: rng.next() * (fanOut ? 0.4 : 0.45),
+        life: fanOut ? rng.range(0.7, 1.05) : rng.range(0.8, 1.2),
+        x: fanOut ? W * rng.range(-0.5, 0.5) : rng.range(-0.1, 1.1),
+        y: fanOut ? H * 0.85 + rng.range(-0.2, 0.2) : rng.range(0.25, 0.55),
+        vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+        rot: fanOut ? rng.range(-0.9, 0.9) : rng.range(-0.6, 0.6),
+        spin: fanOut ? rng.range(-5, 5) : rng.range(-2, 2),
+        size: rng.range(0.19, 0.27) * sheet / Math.sqrt(chunk), aspect: rng.range(1.25, 1.45),
+        phase: rng.angle(),
+      };
+    };
+    type Page = ReturnType<typeof spawn>;
+    fx.sim<Page[]>({
+      name, at: start,
+      init: () => [],
+      step(state, dt, t, _rng, io) {
+        if (!state.length) {
+          const rng = new Rng(seed);
+          for (let i = 0; i < Math.round(count * io.density); i++) state.push(spawn(rng));
+        }
+        const decay = Math.exp(-drag * dt);
+        state.forEach(page => {
+          if (t < page.birth || t > page.birth + page.life) return;
+          page.vx = (page.vx + io.wind * dt) * decay;
+          page.vy = (page.vy + (fx.look.lift - (fanOut ? 3 : 1.6) * io.gravity) * dt) * decay;
+          page.x += page.vx * dt;
+          const y = page.y + page.vy * dt;
+          if (io.floor && page.y >= io.floor.y && y < io.floor.y) {
+            page.y = io.floor.y;
+            page.vy *= -io.floor.bounce;
+            page.vx *= 1 - io.floor.friction;
+          } else page.y = y;
+        });
+      },
+      draw(state, pen, t) {
+        state.forEach((page, i) => {
+          const age = t - page.birth;
+          const life = Math.min(page.life, GONE_TO - start - page.birth);
+          if (age < 0 || age >= life) return;
+          const flutter = Math.sin(page.phase + age * (fanOut ? 19 : 14));
+          const rot = page.rot + page.spin * age + 0.14 * flutter;
+          const c = Math.cos(rot), s = Math.sin(rot);
+          const size = page.size * shrink(age / life);
+          const height = size * (0.76 + 0.2 * flutter);
+          const width = size * page.aspect;
+          const color = i % 5 < 3 ? 'core' : fanOut ? (i % 5 === 3 ? tint : 'accent') : wood;
+          const edge = color === 'core' ? wood : 'core';
+          for (const side of [-1, 1]) {
+            const dy = side * height * chunk * 0.52;
+            pen.mark({ sprite: 'square', x: page.x - s * dy, y: page.y + c * dy,
+              rot, size: height * 0.24, aspect: 5 * width / height, color: edge, glow: 0 });
+          }
+          for (let row = -1; row <= 1; row++) {
+            for (let col = -1; col <= 1; col++) {
+              const dx = col * width * chunk * 0.32, dy = row * height * chunk * 0.32;
+              pen.mark({ sprite: 'square', x: page.x + c * dx - s * dy, y: page.y + s * dx + c * dy,
+                rot, size: height * 0.62, aspect: width / height, color, glow: 0 });
+            }
+          }
+        });
+      },
+    });
+  };
+  if (soft) loosePaper('sheets', fan);
+  else {
+    paper('core', 0.55);
+    paper(tint, 0.25);
+    paper('accent', 0.2);
+  }
 
   // ---- sheets slipping loose as the pile gives way, drifting low across the desk
   const drift = fx.p.driftSheets * k;
@@ -148,8 +225,11 @@ function make(fx: Fx<Params>): void {
       size: sizeOf, aspect: [1.25, 1.45], rot: [-0.6, 0.6], spin: [-2, 2], sizeOver: shrink, color: role, glow: 0, wobble: { amp: 0.12, freq: 2.2 },
     });
   };
-  drifting('core', 0.6);
-  drifting('secondary', 0.4);
+  if (soft) loosePaper('drift', drift);
+  else {
+    drifting('core', 0.6);
+    drifting('secondary', 0.4);
+  }
 
   // ---- dust raised along the desk when it lands
   fx.sprites({
@@ -171,7 +251,6 @@ function make(fx: Fx<Params>): void {
       alpha: keys([0, 0], [0.12, 0.5], [1, 0]), p: { radius: ramp(0.15, 0.9, ease.outCubic), width: ramp(0.1, 0.02, ease.out), bloom: 0.5 },
     });
   }
-  void soft;
 
   fx.feel({ at: THUD_AT, shake: 0.1 });
   fx.sound('whoosh', { at: FAN_AT - 0.04, volume: 0.45, pitch: 1.3 });

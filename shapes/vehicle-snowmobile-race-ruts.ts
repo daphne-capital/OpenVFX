@@ -32,7 +32,8 @@ export const startGateLamps = defineShape({
   float bestGo = 0.0;
   float bestLampD = 10.0;
   float lampGlow = 0.0;
-  float litCount = p_progress * (n - 0.85);
+  // Progress is in lamp intervals; each whole step is a countdown pop.
+  float litCount = p_progress;
 
   for (int i = 0; i < 6; i += 1) {
     float fi = float(i);
@@ -41,7 +42,9 @@ export const startGateLamps = defineShape({
       float ld = length(q - vec2(lx, 0.0)) - lampR;
       bestLampD = min(bestLampD, ld);
       float isLast = step(n - 1.5, fi);
-      float lit = (1.0 - p_dark) * (isLast > 0.5 ? p_go : smoothstep(fi - 0.15, fi + 0.15, litCount));
+      float countdown = step(fi, litCount);
+      if (EDGE >= 0.2) countdown *= 0.5 + 0.5 * smoothstep(fi, fi + 0.15, litCount);
+      float lit = (1.0 - p_dark) * (isLast > 0.5 ? p_go : countdown);
       float inLens = smoothstep(0.025, -0.025, ld);
       if (inLens > 0.01) {
         bestLit = max(bestLit, lit * inLens);

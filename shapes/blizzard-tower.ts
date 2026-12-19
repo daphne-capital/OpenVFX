@@ -7,7 +7,11 @@ export const frostTower = defineShape({
   name: 'frost-tower',
   about:
     'A tapered stone watchtower with a plinth, crenellated battlements, a steep snow-capped conical spire and glowing arched windows.',
+  // Keep the quad stationary: the flat-theme attack and the release scale the masonry about its foot.
+  thin: 'rise',
   params: {
+    rise: 1,
+    scale: 1,
     /** Half-width of the main tower shaft in quad uv units. */
     halfW: 0.46,
     /** Constant per-play phase offset, 0..1. */
@@ -15,8 +19,10 @@ export const frostTower = defineShape({
     /** 0 for active storm shimmer, 1 for calm reduced motion. */
     calm: 0,
   },
-  glsl: `vec4 shape(vec2 uv) {
+  glsl: `vec4 shape(vec2 point) {
   float yFoot = -0.84;
+  vec2 foot = vec2(0.0, yFoot);
+  vec2 uv = foot + (point - foot) / max(0.0001, sqrt(p_rise) * p_scale);
   float yTip = 0.84;
   float span = yTip - yFoot;
   float h = (uv.y - yFoot) / span;

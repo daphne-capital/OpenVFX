@@ -11,14 +11,17 @@ import { defineShape } from '../core/define.ts';
 export const rotorHub = defineShape({
   name: 'wind-autogyro-rotor-hub',
   about: 'An autogyro vertical rotor mast pylon (part < 0) or central spinning teetering hub cap (part > 0).',
-  params: { part: -1, spin: 1, bloom: 0.45 },
+  params: { part: -1, drop: 0, spin: 1, bloom: 0.45 },
   thin: '',
   glsl: `vec4 shape(vec2 uv) {
-  vec2 q = vec2(uv.x * ASPECT, uv.y) * 1.26;
   float isCap = step(0.0, p_part);
+  float span = mix(p_drop + 1.0, 1.26, isCap);
+  vec2 q = vec2(uv.x * ASPECT, uv.y) * span;
+  q.y += p_drop;
 
-  // Lower vertical rotor mast pylon, swash collar and diagonal bracing struts (part < 0).
-  vec2 mD = abs(vec2(q.x, q.y + 0.08)) - vec2(0.15, 0.62) + vec2(0.04);
+  // Keep the foot and collar at the projected drop but run the shaft up to the pivot.
+  float halfHeight = (p_drop + 0.70) * 0.5;
+  vec2 mD = abs(vec2(q.x, q.y + 0.70 - halfHeight)) - vec2(0.15, halfHeight) + vec2(0.04);
   float dMast = length(max(mD, 0.0)) + min(max(mD.x, mD.y), 0.0) - 0.04;
 
   vec2 cD = abs(vec2(q.x, q.y - 0.16)) - vec2(0.28, 0.09) + vec2(0.03);

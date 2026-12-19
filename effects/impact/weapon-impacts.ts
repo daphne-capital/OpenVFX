@@ -4,11 +4,14 @@ import { defineEffect, fall, keys, lerp } from '../../core/index.ts';
 const DUR = 1.2;
 /** Seconds the crescent hangs at full length between the end of the swing and the start of its thinning. */
 const HANG = 0.1;
+const TURN = 2 * Math.PI;
 
 export default defineEffect({
   id: 'impact.weapon-impacts',
   title: 'Wide sweep ribbon',
   category: 'impact',
+  kind: 'trail',
+  objects: [],
   use: 'A heavy two-handed weapon sweeps through the air. Place it on the attacker and point it the way they face; a pale crescent hangs in front, then thins away from its tip to a faint shimmer.',
   find: {
     en: ['wide sweep', 'crescent', 'two-handed swing', 'heavy swing', 'sword sweep', 'weapon wake', 'hanging slash', 'air cut'],
@@ -21,9 +24,9 @@ export default defineEffect({
   extentMax: 3.6,
   elemental: true,
   params: {
-    arcWidth: { default: 2.9, min: 1.4, max: 4.6, about: 'Angle the swing covers, in radians: 1.4 a short chop, 4.6 nearly all the way round.' },
+    arcWidth: { default: 2.9, min: 1.4, max: TURN, about: 'Angle the swing covers in radians, from a short chop to a full turn at 2π.' },
     reach: { default: 1.8, min: 1.1, max: 3.2, about: 'Radius of the crescent in units, from the wielder to the blade.' },
-    thickness: { default: 0.75, min: 0.3, max: 1.3, about: 'Width of the crescent at its middle, in units; the horns at its ends always stay sharp.' },
+    thickness: { default: 0.75, min: 0.3, max: 1.3, about: 'Width at the middle in units; sharp tips on open sweeps meet in a narrow band on a full turn.' },
     bladeSpeed: { default: 1, min: 0.6, max: 2.2, about: 'How fast the blade crosses the arc: 0.6 a ponderous sweep, 2.2 a snap.' },
     fadeLength: { default: 0.5, min: 0.2, max: 0.7, about: 'Seconds the crescent takes to thin away from its tip once the swing is done.' },
     shimmer: { default: 30, min: 6, max: 60, about: 'How many motes of light hang where the blade passed, for a swing of the default angle and reach.' },
@@ -35,7 +38,7 @@ export default defineEffect({
     flash: { about: 'A fast, thin slice that is gone almost at once, with only a few motes.', params: { arcWidth: 2.2, thickness: 0.35, bladeSpeed: 2.2, fadeLength: 0.25, shimmer: 8 } },
     ember: { about: 'A glowing orange sweep that leaves a rich cloud of embers.', colors: ['#ff8a2a', '#c8321a', '#ffd9a0', '#ff5a1a'], params: { shimmer: 56, drift: 1.2 } },
     frost: { about: 'A cold blue crescent whose shimmer hangs perfectly still.', colors: ['#9fdcff', '#4a8dff', '#ffffff', '#6fe8ff'], params: { drift: 0, shimmer: 44 }, parts: { haze: { off: true } } },
-    reaper: { about: 'A full circle of pale violet light, as if swung round the wielder.', colors: ['#d4c2ff', '#6a3dff', '#ffffff', '#b04dff'], params: { arcWidth: 4.6, reach: 2.2, bladeSpeed: 0.8 } },
+    reaper: { about: 'A full circle of pale violet light, as if swung round the wielder.', colors: ['#d4c2ff', '#6a3dff', '#ffffff', '#b04dff'], params: { arcWidth: TURN, reach: 2.2, bladeSpeed: 0.8 } },
   },
   source: 'weapon-impacts/wide-sweep-ribbon',
   build(fx) {
@@ -50,8 +53,12 @@ export default defineEffect({
     
     // The outer rim of every part sits on one circle of the swing's radius and the body grows inward from it, as a
     // crescent does: its width is carried by the path (the radius is pulled in by half the band's width at each point).
-    /** The crescent: broadest at its middle, horns at both ends. */
-    const horns = (s: number): number => Math.sin(Math.PI * s) ** 0.8;
+    // A closed path needs matching nonzero widths and a smooth tangent where its ends meet.
+    const closed = arcWidth === TURN;
+    const horns = (s: number): number => closed
+      ? 0.42 + 0.58 * Math.sin(Math.PI * s) ** 2
+      : Math.sin(Math.PI * s) ** 0.8;
+    const segments = closed ? 72 : 36;
     /** A path round the swing whose outer edge sits `gap` units inside the rim, for a band of `wide` at (s, u). */
     const arc = (wide: (u: number) => number, gap: number) => (s: number, u: number): [number, number] => {
       const a = lerp(a0, a1, s);
@@ -69,15 +76,15 @@ export default defineEffect({
     const edgeW = width(thickness * 0.14);
     fx.ribbon({
       name: 'haze', dur: total, path: arc(hazeW, 0.03), head, tail: 0, width: hazeW, taper: horns,
-      color: ['accent', 'secondary'], alpha: fall(0.6), glow: 0.8, segments: 36,
+      color: closed ? ['accent', 'secondary', 'accent'] : ['accent', 'secondary'], alpha: fall(0.6), glow: 0.8, segments,
     });
     fx.ribbon({
       name: 'crescent', dur: total, path: arc(bodyW, 0.02), head, tail: 0, width: bodyW, taper: horns,
-      color: ['secondary', 'primary', 'core'], alpha: 1, glow: 0.8, segments: 36,
+      color: closed ? ['primary', 'secondary', 'primary', 'core', 'primary'] : ['secondary', 'primary', 'core'], alpha: 1, glow: 0.8, segments,
     });
     fx.ribbon({
       name: 'edge', dur: total, path: arc(edgeW, 0), head, tail: 0, width: edgeW, taper: horns,
-      color: ['primary', 'core', 'core'], alpha: 1, glow: 1, segments: 36,
+      color: closed ? ['primary', 'core', 'primary'] : ['primary', 'core', 'core'], alpha: 1, glow: 1, segments,
     });
 
     // Shimmer: motes of light left along the path once the blade has passed. They come out as the crescent thins.

@@ -31,17 +31,22 @@ vec4 shape(vec2 uv) {
   float rim = 0.91 - depth*depth*0.58 + 0.031*slope + 0.014*sin(49.0*depth+t);
   float edge = max(abs(x)-rim, depth-0.82 + 0.018*sin(x*22.0+t) + 0.13*x*x);
   float lake = max(-surface, edge);
-  float gleam = abs(x-0.24 + p_bend*slope*reach) - p_sun*(0.94-depth*0.65);
   if (p_layer < 0.5) {
     float sky = max(length(uv-vec2(0.24,0.34))-p_sun,-uv.y);
-    vec3 disc = mix(c1,c2,smoothstep(0.12,0.72,uv.y));
+    vec3 disc = mix(c0,c1,smoothstep(0.12,0.72,uv.y));
     return vec4(inked(disc,sky*2.5),fillw(sky,0.25));
   }
+  float bands = 0.5+0.5*swell;
   if (p_layer < 1.5) {
-    float bands = 0.5+0.5*swell;
     vec3 basin = mix(c1*0.56,c0,0.28+0.48*bands-0.2*depth);
-    basin = mix(basin,c2,(1.0-smoothstep(-0.05,0.02,gleam))*(0.45+0.36*bands));
     return vec4(inked(basin,lake*3.0),fillw(lake,0.18));
+  }
+  // Sunlight is a separate pass between water and timber, clipped to the same waves.
+  if (p_layer > 4.5) {
+    float gleam = abs(x-0.24 + p_bend*slope*reach) - p_sun*(0.94-depth*0.65);
+    float mask = fillw(max(gleam,lake),0.18);
+    if (EDGE < 0.2) return vec4(c0*(0.67+0.33*bands),mask);
+    return vec4(c0,mask*(0.45+0.36*bands));
   }
   if (p_layer < 3.5) {
     bool wet = p_layer > 2.5;
@@ -65,10 +70,12 @@ vec4 shape(vec2 uv) {
     float cord = max(abs(q.y-h-0.124+0.34*abs(curve)*(1.0-abs(curve)))-0.011,abs(q.x+0.04)-0.64);
     float d = min(min(deck,min(cap,post)),min(beam,cord));
     float lip = max(abs(q.y-h-0.034)-0.014,abs(q.x+0.07)-0.78);
-    float side = max(post,p_weight-0.017-dx*sign(0.24-q.x+dx));
+    float face = dx*sign(0.24-q.x+dx);
+    float side = max(post,0.42*p_weight-face);
     float shine = min(max(lip,-post), max(cap,top+0.017-q.y));
-    vec3 wood = mix(c0,c1,0.34+0.16*q.y)*(wet ? 0.24 : 0.27);
-    wood = mix(wood,c1,fillw(side,0.03)*(wet ? 0.18 : 0.65));
+    vec3 wood = mix(c0,c1,0.34+0.16*q.y)*(wet ? 0.24 : 0.38);
+    vec3 edgeLight = wet ? c1 : mix(c1,c2,0.24);
+    wood = mix(wood,edgeLight,fillw(side,0.03)*(wet ? 0.18 : 0.72));
     wood = mix(wood,c2,fillw(shine,0.03)*(wet ? 0.28 : 0.85));
     d = max(d,wet ? lake : surface);
     return vec4(inked(wood,4.0*d),fillw(d,0.07));

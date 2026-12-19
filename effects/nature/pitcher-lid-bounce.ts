@@ -10,15 +10,24 @@ function play(fx: Fx, calm: boolean) {
   const { span, depth, flex, radius, height, spring, spray, breadth } = fx.p as Record<
     'span' | 'depth' | 'flex' | 'radius' | 'height' | 'spring' | 'spray' | 'breadth', number
   >;
-  const first = 0.42;
+  // Flight time scales with inverse sqrt(gravity); the hinge itself keeps its spring rate.
+  const gravity = fx.look.gravity;
+  const flight = gravity > 0 ? 1 / Math.sqrt(gravity) : 1;
+  const fallTime = 0.42;
+  const first = gravity > 0 ? fallTime * flight : Infinity;
   const launch = first + 0.12;
-  const next = launch + spring;
+  const rebound = spring * flight;
+  const hop = 0.3 * flight;
+  const next = launch + rebound;
+  const beadLife = (t: number) => smooth((1.42 - t) / 0.2);
+  const firstHit = beadLife(first);
+  const nextHit = 0.54 * beadLife(next);
   const motion = calm ? 0.32 : 1;
   const scale = (u: number) => 2 * smooth(0.36 + u * 10) * smooth((0.97 - u) * 5.2);
   const swing = (t: number) => t <= 0 ? 0 : Math.sin(t * Math.PI / 0.15) * Math.exp(-6.7 * t);
   const angle = (u: number) => {
     const t = u * duration;
-    return 0.255 - motion * flex * (swing(t - first) + 0.54 * swing(t - next));
+    return 0.255 - motion * flex * (firstHit * swing(t - first) + nextHit * swing(t - next));
   };
   // The bead follows the upper face of the rotating blade through compression and release.
   const contact = (u: number, x: number) => {
@@ -28,14 +37,18 @@ function play(fx: Fx, calm: boolean) {
     return -0.385 + (x + 0.78) * Math.tan(a) + y / Math.cos(a);
   };
   const drift = 0.18 * motion;
-  const travel = (t: number) => drift * clamp((t - launch) / spring) + 0.09 * motion * clamp((t - next) / 0.3);
+  const travel = (t: number) => drift * clamp((t - launch) / rebound) + 0.09 * motion * clamp((t - next) / hop);
   const arc = (v: number) => 4 * clamp(v) * (1 - clamp(v));
   const bottom = (u: number) => {
     const t = u * duration;
-    if (t < first) return contact(u, 0) + motion * 1.1 * (1 - (t / first) ** 2);
+    if (t < first) {
+      // A bead that never lands evaporates in place, not down toward the shrinking pitcher.
+      const retreat = firstHit ? 0 : radius * (1 + 0.29 * motion) * (1 - beadLife(t));
+      return contact(u, 0) + motion * 1.1 * (1 - gravity * (t / fallTime) ** 2) + retreat;
+    }
     if (t < launch) return contact(u, 0);
     const start = t < next ? launch : next;
-    const end = t < next ? next : next + 0.3;
+    const end = t < next ? next : next + hop;
     const v = clamp((t - start) / (end - start));
     const y0 = contact(start / duration, travel(start));
     const y1 = contact(end / duration, travel(end));
@@ -51,27 +64,32 @@ function play(fx: Fx, calm: boolean) {
     p: { turn: angle, span, depth },
   });
   fx.shape(pitcherBead, {
-    name: 'raindrop', dur: duration, size: u => 2 * smooth((0.97 - u) * 5.2), color: 'primary', color2: 'secondary', color3: 'core',
+    name: 'raindrop', dur: duration, size: u => u * duration >= 1.42 ? 0 : firstHit ? 2 * smooth((0.97 - u) * 5.2) : 2, color: 'primary', color2: 'secondary', color3: 'core',
     p: {
       horizontal: u => travel(u * duration), bottom,
-      radius: u => radius * (1 - 0.18 * smooth((u * duration - first) / 0.14)) * smooth((1.42 - u * duration) / 0.2),
+      radius: u => radius * (1 - 0.18 * smooth((u * duration - first) / 0.14)) * beadLife(u * duration),
       aspect: u => {
         const t = u * duration;
         const squeeze = (at: number) => Math.exp(-(((t - at) / 0.056) ** 2));
         return 1 + motion * (0.29 * smooth((first - t) / 0.09) - 0.49 * squeeze(first + 0.046)
-          + 0.28 * squeeze(launch + 0.05) - 0.36 * squeeze(next + 0.02) - 0.26 * squeeze(next + 0.3));
+          + 0.28 * squeeze(launch + 0.05) - 0.36 * squeeze(next + 0.02) - 0.26 * squeeze(next + hop));
       },
       point: u => 0.65 * smooth((first - u * duration) / 0.1),
     },
   });
   for (const [at, strength] of [[first, 1], [next, 0.55]] as const) {
-    for (const side of [-1, 1]) fx.sprites({
-      name: 'splash', at, sprite: 'mote', count: spray * strength * fx.intensity * 0.5,
-      dir: Math.PI / 2 + side * 0.92, spread: 0.68, speed: [2.5 * strength * motion, 5.2 * strength * motion],
-      gravity: 12 * motion, life: [0.2, 0.36], size: [0.041, 0.069], sizeOver: fall(0.46),
-      color: ['core', 'primary', 'accent'], glow: 0.32,
-    });
-    fx.sound('hit', { at, volume: 0.29 * strength, pitch: 1.55 / Math.sqrt(strength) });
+    const impact = strength * beadLife(at);
+    if (impact > 0) {
+      const x = travel(at);
+      for (const side of [-1, 1]) fx.sprites({
+        name: 'splash', at, sprite: 'mote', count: spray * impact * fx.intensity * 0.5,
+        from: { shape: 'point', at: [x, contact(at / duration, x)] },
+        dir: Math.PI / 2 + side * 0.92, spread: 0.68, speed: [2.5 * strength * motion, 5.2 * strength * motion],
+        gravity: 12 * motion, life: [0.2, 0.36], size: [0.041, 0.069], sizeOver: fall(0.46),
+        color: ['core', 'primary', 'accent'], glow: 0.32,
+      });
+      fx.sound('hit', { at, volume: 0.29 * impact, pitch: 1.55 / Math.sqrt(strength) });
+    }
   }
 }
 

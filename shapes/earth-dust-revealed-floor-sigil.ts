@@ -124,7 +124,7 @@ vec4 shape(vec2 uv) {
   // ---- Original geometric floor sigil hidden in the boards & uncovered by the settled dust!
   // Spacious, crisp occult geometry so every stroke reads clearly in neon, toon, AND chunky pixel art.
   float r = length(q);
-  float sw = max(0.026, PIXEL * 0.95);
+  float sw = max(0.026, PIXEL * 0.60);
   float dRingOut = abs(r - 0.56) - sw;
   float dRingIn = abs(r - 0.20) - sw * 0.85;
   // Inscribed diamond lattice connecting the four cardinal points on the outer ring.
@@ -140,7 +140,14 @@ vec4 shape(vec2 uv) {
 
   float dSigil = min(min(min(dRingOut, dRingIn), dDia), min(dCross, dPins));
   float reveal = smoothstep(0.16, 0.88, st);
-  float sigilCov = fillw(dSigil * sc, EDGE < 0.2 ? 0.11 : 0.24) * filmCov * reveal;
+  // Centre the inward feather on the cut. Snapped art pixels already have hard edges.
+  float cut = dSigil * sc;
+  float aa = PIXEL > 0.0 ? 0.0 : max(fwidth(cut) * 0.75 + 0.0005, EDGE * 0.012);
+  float line = fillw(cut - aa, 0.10);
+  float lip = fillw(cut - aa - 0.026 * sc, 0.10);
+  // The centre of the eye is a smooth pool of powder, not another strip of wood grain.
+  float eye = 1.0 - smoothstep(0.14, 0.20, r);
+  float bed = max(eye, halo(max(dSigil, 0.0), 0.13)) * reveal;
 
   // Low raking lamp beam skimming diagonally across the dusted boards, picking out every seam & groove!
   float diag = q.x * 0.82 + q.y * 0.57;
@@ -156,19 +163,20 @@ vec4 shape(vec2 uv) {
   vec3 filmCol = c0 * grainClump;
   filmCol = mix(filmCol, c2, clamp(seamCatch * 0.82, 0.0, 0.92));
   vec3 sigilCol = mix(c2, c1, clamp(0.08 + 0.26 * rakeCov, 0.0, 0.44));
-  vec3 col = mix(filmCol, sigilCol, clamp(sigilCov * (0.90 + 0.10 * min(sg, 1.5)), 0.0, 0.98));
-  col = mix(col, mix(c2, c1, 0.35), clamp(rakeCov * 0.46 * (0.4 + 0.6 * st), 0.0, 0.74));
-
+  vec3 powder = mix(filmCol, c0 * 0.9, bed);
+  powder = mix(powder, mix(c2, c1, 0.35), rakeCov * 0.40);
+  vec3 recess = c2 * 0.18;
+  vec3 inlay = sigilCol * (0.70 + 0.42 * sg);
+  vec3 carved = mix(recess, inlay, line);
+  vec3 surface = mix(powder, carved, lip * reveal);
   float borderGuard = 1.0 - smoothstep(0.86, 0.96, max(abs(uv.x), abs(uv.y)));
   if (EDGE > 0.2) {
-    float sigHalo = EDGE * 0.52 * min(sg, 1.5) * reveal * halo(max(dSigil * sc, 0.0), 0.085 * sc) * filmCov;
-    float baseA = filmCov * (0.28 + 0.18 * st + 0.52 * max(sigilCov, seamCatch * 0.82));
-    float a = max(baseA, sigHalo) * borderGuard;
-    return vec4(col, clamp(a, 0.0, 0.96));
+    float a = filmCov * mix(0.28 + 0.18 * st + 0.22 * seamCatch, 1.0, max(bed, lip * reveal));
+    return vec4(surface, a * borderGuard);
   }
   // On flat/toon/pixel themes: crisp opaque powder speckles letting the wood planks breathe + bold carved sigil & seams!
   float flatDust = filmCov * step(mix(0.62, 0.42, finNorm), dustTex + st * 0.26);
-  float flatMask = max(sigilCov, max(seamCatch, flatDust));
-  return vec4(col, flatMask * borderGuard);
+  float flatMask = max(filmCov * step(0.35, bed), max(seamCatch, flatDust));
+  return vec4(surface, flatMask * borderGuard);
 }`,
 });

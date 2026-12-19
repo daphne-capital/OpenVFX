@@ -1,4 +1,4 @@
-import { defineEffect, ease, fade, keys, lerp, pulse, TAU } from '../../core/index.ts';
+import { defineEffect, ease, fade, keys, pulse, TAU } from '../../core/index.ts';
 import type { Fx, Role } from '../../core/index.ts';
 import { skirtingPool, wardrobeVeil } from '../../shapes/shadow-sleep-paralysis-shadow-veil.ts';
 
@@ -19,14 +19,6 @@ const OPEN = 0.35;
 /** Calm release duration in seconds after stop(), long enough for the veil to dissolve quietly back into the corner. */
 const RELEASE = 0.6;
 
-/** Flat-theme shrink curve over release (0 at stop, 1 at end), cutting cleanly so no tiny ink needle lingers. */
-function flatClose(finish = 0.65): (e: number) => number {
-  return (e) => {
-    const k = Math.max(0, 1 - ease.in(Math.min(1, e / finish)));
-    return k < 0.42 ? 0 : k;
-  };
-}
-
 /** Shared builder for full and reduced motion (`calm`: holds drift still, removes sway, keeps calm breath). */
 function make(fx: Fx<Param>, calm: boolean): void {
   const { veilDensity, edgeSoftness, gapHeight, skirtingSpread, breathDepth, wisps, motes } = fx.p;
@@ -44,18 +36,12 @@ function make(fx: Fx<Param>, calm: boolean): void {
   const W = skirtingSpread * k;
   const breathe = pulse(1);
 
-  // Soft themes dissolve smoothly into thin night air; flat themes shrink cleanly together without ghosts or dithering.
-  const flatEnd = flatClose(0.65);
-  const veilClose = flat
-    ? { size: flatEnd }
-    : { size: keys([0, 1], [0.74, 0.86]), alpha: keys([0, 1], [0.46, 0.36], [0.74, 0]) };
-  const poolClose = flat
-    ? { size: flatEnd }
-    : { size: keys([0, 1], [0.7, 0.84]), alpha: keys([0, 1], [0.44, 0.34], [0.7, 0]) };
-  // Ribbons emit zero-width triangles unless alpha drops to 0 once thinned out, so pair flat size cutoff with alpha 0.
-  const seamClose = flat
-    ? { size: flatEnd, alpha: (e: number): number => (flatEnd(e) > 0 ? 1 : 0) }
-    : poolClose;
+  // Contract in local coordinates around the same physical floor corner, not the quad centres.
+  const retract = (e: number): number => 1 - ease.smooth(Math.min(1, e / 0.84));
+  const cornerClose = {
+    p: { reach: retract },
+    alpha: flat ? (e: number) => (retract(e) > 0 ? 1 : 0) : retract,
+  };
 
   // Hot highlight helper: over a light backdrop or when a part is recoloured on its own, use the part's colour role.
   const hotFor = (part: string, fallback: Role): Role =>
@@ -75,7 +61,9 @@ function make(fx: Fx<Param>, calm: boolean): void {
     softness: edgeSoftness,
     breath: breathDepth,
     solid: flat ? 1 : 0,
+    shade: fx.recoloured('gapVeil') ? 0 : 1,
     phase: basePhase,
+    reach: 1,
   };
   const openGrow = (u: number): number => 0.4 + 0.6 * ease.outCubic(u);
   const openAlpha = (u: number): number => (u < 1 ? (flat ? 1 : 0.22 + 0.78 * ease.out(u)) : 0);
@@ -84,14 +72,14 @@ function make(fx: Fx<Param>, calm: boolean): void {
     name: 'gapVeil',
     loop: false,
     dur: OPEN,
-    pos: (u) => [gapX, floorY + 0.65 * veilH * openGrow(u)],
-    size: [(u) => veilW * openGrow(u), (u) => veilH * openGrow(u)],
+    pos: veilPos,
+    size: [veilW, veilH],
     color: 'primary',
     color2: 'secondary',
     color3: 'accent',
     alpha: openAlpha,
-    glow: soft ? 0.34 : 0,
-    p: { ...veilParams, drift: 0 },
+    glow: 0,
+    p: { ...veilParams, reach: openGrow, drift: 0 },
   });
   fx.shape(wardrobeVeil, {
     name: 'gapVeil',
@@ -102,9 +90,9 @@ function make(fx: Fx<Param>, calm: boolean): void {
     color2: 'secondary',
     color3: 'accent',
     alpha: 1,
-    glow: soft ? 0.34 : 0,
+    glow: 0,
     p: veilParams,
-    close: veilClose,
+    close: cornerClose,
   });
 
   // ---- 2. Low skirting-board haze pool (`skirtingPool`): flush along `floorY` and tucked cleanly into `veilLeftX`
@@ -120,21 +108,23 @@ function make(fx: Fx<Param>, calm: boolean): void {
     softness: edgeSoftness,
     breath: breathDepth,
     solid: flat ? 1 : 0,
+    shade: fx.recoloured('skirtingPool') ? 0 : 1,
     phase: (basePhase + 0.31) % 1,
+    reach: 1,
   };
 
   fx.shape(skirtingPool, {
     name: 'skirtingPool',
     loop: false,
     dur: OPEN,
-    pos: (u) => [veilLeftX + 0.65 * poolW * openGrow(u), floorY + 0.43 * poolH * openGrow(u)],
-    size: [(u) => poolW * openGrow(u), (u) => poolH * openGrow(u)],
+    pos: poolPos,
+    size: [poolW, poolH],
     color: 'secondary',
     color2: 'primary',
     color3: 'accent',
     alpha: openAlpha,
-    glow: soft ? 0.3 : 0,
-    p: { ...poolParams, drift: 0 },
+    glow: 0,
+    p: { ...poolParams, reach: openGrow, drift: 0 },
   });
   fx.shape(skirtingPool, {
     name: 'skirtingPool',
@@ -145,85 +135,25 @@ function make(fx: Fx<Param>, calm: boolean): void {
     color2: 'primary',
     color3: 'accent',
     alpha: 1,
-    glow: soft ? 0.3 : 0,
+    glow: 0,
     p: poolParams,
-    close: poolClose,
+    close: cornerClose,
   });
 
-  // ---- 3. Quiet light-edge seams (`driftSeam`): soft curving mist highlights kissing the outer wardrobe lip and
-  // the tapered upper skirting border where the veil meets the room's ordinary night light.
-  const seamBaseW = (flat ? 0.07 : 0.1) * (0.75 + 0.28 * edgeSoftness) * k;
-  const seamColor: Role | readonly Role[] = flat ? 'accent' : ['secondary', 'accent', hotFor('driftSeam', 'accent')];
-  const seamAlpha = flat ? 1 : (u: number) => 0.36 + 0.16 * breathe(u);
-  const seamWidth = (u: number): number => seamBaseW * (0.85 + 0.2 * breathDepth * breathe(u));
-  const seamOpenWidth = (u: number): number => (u < 1 ? seamBaseW * 0.85 * ease.out(u) : 0);
-
-  // Curved vertical mist rim hugging the billowing right side of the wardrobe gap.
-  const vertPath = (standing: boolean) => (s: number, u: number): [number, number] => {
-    const ph = standing ? u * TAU * drift + basePhase * TAU : basePhase * TAU;
-    const baseFlare = (1 - s) ** 2;
-    const topRound = Math.max(0, (s - 0.55) / 0.45);
-    const xLip = gapX + veilW * (0.1 + 0.095 * veilDensity + 0.22 * baseFlare - 0.14 * topRound + 0.09);
-    const sway = (0.04 + 0.024 * edgeSoftness) * Math.sin(s * Math.PI * 2.5 + ph);
-    const y = lerp(floorY + 0.16 * H, floorY + 1.15 * veilH, s);
-    return [xLip + sway, y];
-  };
-  fx.ribbon({
-    name: 'driftSeam',
-    loop: false,
-    dur: OPEN,
-    path: vertPath(false),
-    width: seamOpenWidth,
-    taper: (s) => Math.sin(s * Math.PI),
-    color: seamColor,
-    alpha: flat ? 1 : (u) => (u < 1 ? 0.36 * ease.out(u) : 0),
-    glow: soft ? 0.4 : 0,
-    segments: 20,
+  // The upright rim belongs to gapVeil itself. The separate drift seam follows the
+  // rippling floor lip, using its exact contour and pivot through opening and release.
+  const seam = {
+    name: 'driftSeam', pos: poolPos, size: [poolW, poolH] as const,
+    color: 'secondary', color2: 'accent', color3: hotFor('driftSeam', 'accent'),
+    glow: soft ? 0.24 : 0,
+  } as const;
+  fx.shape(skirtingPool, {
+    ...seam, loop: false, dur: OPEN, alpha: openAlpha,
+    p: { ...poolParams, seam: 1, reach: openGrow, drift: 0 },
   });
-  fx.ribbon({
-    name: 'driftSeam',
-    at: OPEN,
-    path: vertPath(true),
-    width: seamWidth,
-    taper: (s) => Math.sin(s * Math.PI),
-    color: seamColor,
-    alpha: seamAlpha,
-    glow: soft ? 0.4 : 0,
-    segments: 20,
-    close: seamClose,
-  });
-
-  // Low horizontal mist edge grazing the tapered upper lip of the skirting-board haze.
-  const skirtPath = (standing: boolean) => (s: number, u: number): [number, number] => {
-    const ph = standing ? u * TAU * drift + basePhase * TAU : basePhase * TAU;
-    const x = lerp(gapX + 0.02 * W, poolCenterX + 0.62 * poolW, s);
-    const wedgeY = (1 - s) ** 0.85 * poolH * 0.36;
-    const ripple = (0.02 + 0.018 * edgeSoftness) * Math.sin(s * Math.PI * 3 - ph);
-    return [x, floorY + 0.24 * poolH + wedgeY + ripple];
-  };
-  fx.ribbon({
-    name: 'driftSeam',
-    loop: false,
-    dur: OPEN,
-    path: skirtPath(false),
-    width: (u) => seamOpenWidth(u) * 0.88,
-    taper: (s) => Math.sin(s * Math.PI),
-    color: seamColor,
-    alpha: flat ? 1 : (u) => (u < 1 ? 0.34 * ease.out(u) : 0),
-    glow: soft ? 0.36 : 0,
-    segments: 20,
-  });
-  fx.ribbon({
-    name: 'driftSeam',
-    at: OPEN,
-    path: skirtPath(true),
-    width: (u) => seamWidth(u) * 0.88,
-    taper: (s) => Math.sin(s * Math.PI),
-    color: seamColor,
-    alpha: seamAlpha,
-    glow: soft ? 0.36 : 0,
-    segments: 20,
-    close: seamClose,
+  fx.shape(skirtingPool, {
+    ...seam, at: OPEN, close: cornerClose,
+    p: { ...poolParams, seam: 1 },
   });
 
   // ---- 4. Low haze wisps (`hazeWisps`): quiet mist puffs curling lazily along the skirting board from the gap
@@ -237,6 +167,12 @@ function make(fx: Fx<Param>, calm: boolean): void {
     const wispAlpha = flat ? fade(0, 0) : fade(0.22, 0.38);
     const wispClose = { size: keys([0, 1], [0.35, 0]) };
     const wispColor: Role | readonly Role[] = flat ? 'secondary' : ['primary', 'secondary', 'secondary'];
+
+    const shadeWisp = (p: { rgb: [number, number, number] }): void => {
+      p.rgb[0] *= 0.24;
+      p.rgb[1] *= 0.24;
+      p.rgb[2] *= 0.24;
+    };
 
     // Opening whisper of haze spreading along the skirting line.
     fx.sprites({
@@ -257,9 +193,10 @@ function make(fx: Fx<Param>, calm: boolean): void {
       rot: pixel ? 0 : [0, TAU],
       spin: calm || pixel ? 0 : [-0.35, 0.35],
       color: wispColor,
+      each: fx.recoloured('hazeWisps') ? undefined : shadeWisp,
       alpha: flat ? 1 : 0.6 * Math.min(1.25, 0.65 + 0.35 * veilDensity),
       alphaOver: wispAlpha,
-      glow: soft ? 0.26 : 0,
+      glow: 0,
     });
 
     // Standing continuous low mist stream hugging the skirting board.
@@ -273,16 +210,17 @@ function make(fx: Fx<Param>, calm: boolean): void {
       spread: 1.35,
       speed: calm ? [0.16, 0.38] : [0.32, 0.72],
       drag: 1.4,
-      gravity: 1.05,
+      gravity: 0.68,
       size: [0.18 * wispScale, 0.32 * wispScale],
       sizeOver: wispSizeOver,
       rot: pixel ? 0 : [0, TAU],
       spin: calm || pixel ? 0 : [-0.4, 0.4],
       wobble: calm ? undefined : { amp: 0.035, freq: 0.75 },
       color: wispColor,
+      each: fx.recoloured('hazeWisps') ? undefined : shadeWisp,
       alpha: flat ? 1 : 0.56 * Math.min(1.25, 0.65 + 0.35 * veilDensity),
       alphaOver: wispAlpha,
-      glow: soft ? 0.26 : 0,
+      glow: 0,
       close: wispClose,
     });
   }
