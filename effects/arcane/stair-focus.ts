@@ -18,7 +18,7 @@ export default defineEffect({
   },
   events: ['spell.cast'],
   timing: 'once', duration, extent: 3.2, extentMax: 4.3,
-  kind: 'sweep', objects: ['stairs'], elemental: true,
+  kind: 'wave', objects: ['stairs'], elemental: true,
   params: {
     count: { default: 6, min: 4, max: 8, about: 'Number of steps that resolve in sequence.' },
     width: { default: 2.45, min: 1.65, max: 3, about: 'Width across the front of each tread.' },
@@ -32,6 +32,12 @@ export default defineEffect({
     shrine: { about: 'Four broad amber steps resolve quickly at a shrine entrance.', params: { count: 4, width: 3, sweep: 0.72, rise: 0.45 }, colors: ['#ffc35e', '#983d34', '#fff5a5'] },
     skyway: { about: 'A narrow flight of eight icy steps climbs slowly into the sky.', params: { count: 8, width: 1.72, rise: 0.49, run: 0.33, sweep: 1.46 }, colors: ['#56d5ff', '#454abd', '#bcfff8'], speed: 0.85 },
     mirage: { about: 'A violet stairway emerges from deep haze without the star glints.', params: { blur: 0.38, run: 0.55, rise: 0.29, settle: 0.46 }, parts: { glint: { off: true } }, colors: ['#c587ff', '#743ccd', '#ffb3df'] },
+    undercurrent: {
+      about: 'Turquoise light wells up beneath the dark treads of a submerged staircase.',
+      colors: ['#021538', '#28ffed', '#035291'], glow: 2.6, intensity: 2, speed: 0.78,
+      params: { count: 6, width: 2.9, rise: 0.41, run: 0.42, blur: 0.35, sweep: 1.36, settle: 0.48 },
+      parts: { glint: { off: true }, edge: { off: true } },
+    },
   },
   build(fx) {
     const { count, width, run, rise, blur, sweep, settle } = fx.p as Record<'count' | 'width' | 'run' | 'rise' | 'blur' | 'sweep' | 'settle', number>;

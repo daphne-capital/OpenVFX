@@ -30,6 +30,12 @@ export default defineEffect({
     quickRub: { about: 'A short, tilted scrub clears one small correction.', params: { reach: 1.35, pad: 0.64, slant: -0.28, tracks: 5, linger: 0.62 } },
     blueGhost: { about: 'Old blue marker leaves a broad, stubborn stain on a light board.', colors: ['#32649b', '#152d68', '#527cb5'], params: { ink: 1.17, pad: 1.22, linger: 1 }, speed: 0.76 },
     longSwipe: { about: 'A long, narrow wipe curves down at both ends and leaves fine lines.', params: { reach: 2.6, pad: 0.65, bow: -0.46, tracks: 11, slant: 0.02 } },
+    thumbStreak: {
+      about: 'A thumb leaves a narrow streak of ground spice that fades on a pestle.',
+      colors: ['#be602c', '#74351f', '#dfac6c'], scale: 0.78,
+      params: { reach: 2.54, pad: 0.58, bow: 0.24, slant: 0.22, tracks: 4, ink: 1.19, linger: 1 },
+      parts: { writing: { off: true }, grooves: { off: true } },
+    },
   },
   build(fx) {
     const { reach, pad, tracks, bow, slant, ink, linger } = fx.p as Record<

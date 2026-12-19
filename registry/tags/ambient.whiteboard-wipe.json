@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.whiteboard-wipe",
   "src": {
-    "effects/ambient/whiteboard-wipe.ts": "be86edd4bd25cb91959fc7593a87a6ef85043791dc1f0d14953402bf31a617ba"
+    "effects/ambient/whiteboard-wipe.ts": "e632b1868fb15ebd02a5978d6c4456baf9bb534b6f89e198019e78c92cfc3c4b"
   },
   "kind": "sweep",
   "kind2": "creep",
@@ -91,6 +91,17 @@
         "c": [
           "thin arched wipe",
           "fine lines dipping at ends"
+        ]
+      },
+      "thumbStreak": {
+        "e": [
+          "thumb leaves fading pestle streak",
+          "thumb swipe on pestle",
+          "fading spice smear"
+        ],
+        "c": [
+          "thumb leaves a narrow streak",
+          "ground spice residue"
         ]
       }
     },

@@ -38,6 +38,15 @@ export default defineEffect({
       colors: ['#ff7697', '#a22562', '#ffd5a8'], speed: 0.79, params: { fillLevel: -0.48, pressure: 0.28, height: 0.84, turn: 0.34, count: 7, speed: 4.9 },
       parts: { pulse: { off: true } },
     },
+    haloLift: {
+      about: 'A golden halo opens above the violet flask as its crystal stopper rises.',
+      colors: ['#ae88ff', '#492492', '#ffdf72'], speed: 0.55, glow: 1.85,
+      params: { pressure: 0.21, height: 1.67, turn: 0.32 },
+      parts: {
+        pulse: { size: 1.24, colors: ['#fff5ac', '#ffbd49', '#fffde4'] },
+        pop: { off: true }, sparks: { off: true }, glints: { off: true },
+      },
+    },
   },
   build(fx) {
     const { bottleSize, fillLevel, pressure, height, turn, count, spread, speed } = fx.p as Record<

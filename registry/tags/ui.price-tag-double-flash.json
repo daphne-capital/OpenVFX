@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ui.price-tag-double-flash",
+  "search": {
+    "variants": {
+      "bellHalo": {
+        "e": [
+          "red bell halo flashes twice",
+          "double notification bell pulse"
+        ],
+        "c": [
+          "bell alert ring"
+        ]
+      }
+    }
+  }
+}

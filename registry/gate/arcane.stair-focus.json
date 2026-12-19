@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/arcane/stair-focus.ts": "a2ac639fd6f2267188a3e1234bedfb14ceeb501e2a1407b08b407b92437d9494",
+    "effects/arcane/stair-focus.ts": "5164cd7692a70c6cf18c0ab020d9b77baf61855d834f37037039a5574cc10a2d",
     "shapes/stair-focus.ts": "680253c24208c3b33c356ee493fadbfd0eeb80fcaf9affc3352b40955ecdf475"
   },
   "core": "3d8004f42",
@@ -30,12 +30,14 @@
     "variants": [
       "shrine",
       "skyway",
-      "mirage"
+      "mirage",
+      "undercurrent"
     ],
     "variantReach": {
       "shrine": 2.885,
       "skyway": 3.829,
-      "mirage": 3.521
+      "mirage": 3.521,
+      "undercurrent": 3.305
     },
     "closest": {
       "id": "light.stadium-focus",

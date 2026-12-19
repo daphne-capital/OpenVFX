@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ui.hourly-dial-flare",
   "src": {
-    "effects/ui/hourly-dial-flare.ts": "d4f0c179869bb28db8668cfc053d84166beee73232a002b757bdaebb862cf244"
+    "effects/ui/hourly-dial-flare.ts": "f52b89f7fca160bd43729b449131be72002f8c2ccfa6f398f00a7575eea17d45"
   },
   "kind": "hud",
   "kind2": "rings",
@@ -89,6 +89,17 @@
         "c": [
           "open sun timer",
           "fan of hour rays"
+        ]
+      },
+      "temperatureWarning": {
+        "e": [
+          "temperature dials flash amber",
+          "flashing amber temperature gauge",
+          "overheat warning dial"
+        ],
+        "c": [
+          "red needle amber rim",
+          "dashboard heat alert"
         ]
       }
     },
