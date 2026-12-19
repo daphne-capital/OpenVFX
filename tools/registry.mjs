@@ -12,6 +12,8 @@
 //                                         --js the folder holds no JavaScript and llms.txt mentions none.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 import { ROOT, writeEffectIndex } from './lib/effects.mjs';
 import { checkFit } from './lib/fit.mjs';
 import { PLAIN_DIR, writePlain } from './lib/plain.mjs';
@@ -141,8 +143,13 @@ export async function publish(out, { js = false } = {}) {
   writeAtomic(join(target, 'vfx.mjs'), readFileSync(join(ROOT, 'tools', 'vfx.mjs')));
   count += 1;
   // The keyword index (k/v1/) from the records just written, the judged links and any compiled candidates.
-  const { buildKeywords } = await import('./lib/keywords.mjs');
-  const keywords = await buildKeywords({ registry: target });
+  // The publisher retains the imported effects and generated registry for its caller.
+  // Collect temporary postings and dictionary strings more often in a separate heap,
+  // then release it before building the JS mirror. Leave the maximum heap unchanged.
+  const { stdout } = await promisify(execFile)(process.execPath, [
+    '--heap-growing-percent=15', join(ROOT, 'tools', 'keywords.mjs'), '--registry', target, '--json',
+  ], { windowsHide: true, maxBuffer: 16 * 1024 * 1024 });
+  const keywords = JSON.parse(stdout);
   count += keywords.changed ? keywords.written + 1 : 0;
   const gate = join(ROOT, 'registry', 'gate');
   if (existsSync(gate)) {
