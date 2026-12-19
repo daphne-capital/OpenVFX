@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.zipper-close",
+  "src": {
+    "effects/ambient/zipper-close.ts": "90d2498b73ee624d72a47cd565f8f6d2cc649bcc334132304e6c11f6521e2fb2"
+  },
+  "kind": "deform",
+  "kind2": "wave",
+  "objects": [
+    "cloth",
+    "tape",
+    "teeth",
+    "slider"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": [
+      "signature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T04:36:21.765Z",
+  "passes": 1,
+  "note": "Fabric and fastener components account for the entire closing motion.",
+  "flags": []
+}

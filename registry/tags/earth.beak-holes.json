@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "earth.beak-holes",
+  "src": {
+    "effects/earth/beak-holes.ts": "e63767412b814123c81e507c847d14f110f66f78459bc892a65d8980486975d9"
+  },
+  "kind": "deform",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth",
+      "nature"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T04:36:21.774Z",
+  "passes": 1,
+  "note": "Mud punctures, raised lips and displaced clods settle without a bird.",
+  "flags": []
+}

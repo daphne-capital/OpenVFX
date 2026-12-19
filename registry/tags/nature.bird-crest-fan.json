@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "nature.bird-crest-fan",
+  "src": {
+    "effects/nature/bird-crest-fan.ts": "c005c0fa885f79ec76449758ec9d9e298f54e7475da3b0cd9d7abd5c633a08ec"
+  },
+  "kind": "figure",
+  "kind2": null,
+  "objects": [
+    "head"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "status"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T04:36:21.284Z",
+  "passes": 1,
+  "note": "Plumes and coverts fan open above a supplied bird sprite.",
+  "flags": []
+}

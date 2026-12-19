@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "nature.flock-wingrise",
+  "src": {
+    "effects/nature/flock-wingrise.ts": "546fde419c59a8cd830182c91741596789a9611476d7688885f40e2e50933822"
+  },
+  "kind": "flock",
+  "kind2": "figure",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "summon"
+    ],
+    "c": [
+      "arcane",
+      "celebration"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T04:36:21.379Z",
+  "passes": 1,
+  "note": "The flock itself forms the breast, tail, crest and lifting wings.",
+  "flags": []
+}

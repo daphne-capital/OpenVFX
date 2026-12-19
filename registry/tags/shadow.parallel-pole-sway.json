@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "shadow.parallel-pole-sway",
+  "src": {
+    "effects/shadow/parallel-pole-sway.ts": "d7c536e906a1e94f9eccf4d99e407234ba492fb38c42cbe9f7be9ace245c91e2"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "ground",
+    "footings"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": [
+      "wind",
+      "light"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T04:36:21.508Z",
+  "passes": 1,
+  "note": "Split: ground and footings are scenery; shadows and penumbra swing together.",
+  "flags": [],
   "search": {
     "variants": {
       "underwater": {

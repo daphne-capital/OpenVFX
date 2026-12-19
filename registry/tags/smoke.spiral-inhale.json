@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "smoke.spiral-inhale",
+  "src": {
+    "effects/smoke/spiral-inhale.ts": "845f936adb9bb0305dbf2a54809ecae8beec7ccf43a12da6aaa892539bd0838a"
+  },
+  "kind": "vapour",
+  "kind2": "vortex",
+  "objects": [
+    "profile"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke",
+      "wind"
+    ],
+    "c": [
+      "ice",
+      "arcane"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T04:36:21.617Z",
+  "passes": 1,
+  "note": "Shrinking billows spiral inward along curling filaments without the face.",
+  "flags": []
+}

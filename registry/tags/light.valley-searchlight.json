@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "light.valley-searchlight",
+  "src": {
+    "effects/light/valley-searchlight.ts": "ab53e9600b8f6b063310fb108d639d235f349da6ad7d4241bbd4d92c50da2bd9"
+  },
+  "kind": "lightcast",
+  "kind2": null,
+  "objects": [
+    "valley"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "beam"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T04:36:21.422Z",
+  "passes": 1,
+  "note": "Projected beam, moving footprint and source glint remain without the terrain.",
+  "flags": [],
   "search": {
     "variants": {
       "whiteSheets": {

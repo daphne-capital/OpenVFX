@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "fire.ash-swept-embers",
+  "src": {
+    "effects/fire/ash-swept-embers.ts": "619fd65f5e5661b25ca5abb3678f0c19b7945385d4622727f0a65a0e609501b9"
+  },
+  "kind": "grains",
+  "kind2": "spray",
+  "objects": [
+    "coals"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire",
+      "wind"
+    ],
+    "c": [
+      "smoke"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T04:36:21.516Z",
+  "passes": 1,
+  "note": "A retreating ash layer releases airborne flakes and sparks.",
+  "flags": []
+}

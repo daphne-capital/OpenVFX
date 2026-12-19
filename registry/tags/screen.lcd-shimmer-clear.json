@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "screen.lcd-shimmer-clear",
+  "src": {
+    "effects/screen/lcd-shimmer-clear.ts": "94b984c6dbc9ee0d80b9518c680f6a2d63e83355c256d7ebfd0d9ae7ec8ab776"
+  },
+  "kind": "transition",
+  "kind2": "sweep",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen",
+      "transition",
+      "tech"
+    ],
+    "c": [
+      "ui"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T04:36:21.681Z",
+  "passes": 1,
+  "note": "Full screen subpixel grid, shimmering bands and glints clear together.",
+  "flags": []
+}

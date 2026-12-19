@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "text.clay-wax-lock",
+  "src": {
+    "effects/text/clay-wax-lock.ts": "c3ec16bc709f32507fa8511e9d5fcd83e9c9335789a6291b97c4bb9ffc694012"
+  },
+  "kind": "glyph",
+  "kind2": "deform",
+  "objects": [
+    "wax"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "text"
+    ],
+    "c": [
+      "ui",
+      "reward"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T04:36:21.649Z",
+  "passes": 1,
+  "note": "Clay glyphs press into matching letter sockets and scatter beads.",
+  "flags": []
+}

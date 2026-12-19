@@ -5,23 +5,22 @@
     "effects/nature/reed-nest.ts": "af6b205ac2eec4034efc1652c587d5b97cc47b089df77578134940bd0bd01402"
   },
   "kind": "strips",
-  "kind2": "motes",
+  "kind2": "jolt",
   "objects": [
     "nest"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "nature"
-    ],
-    "c": [
+      "nature",
       "wind"
-    ]
+    ],
+    "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T03:24:12.884Z",
-  "passes": 1,
-  "note": "Flexible reeds and leaves sway beneath the sun with drifting pollen.",
+  "at": "2026-12-19T04:36:21.232Z",
+  "passes": 2,
+  "note": "Flexible reed ribbons, leaves and cattails sway amid drifting pollen.",
   "flags": [
     "moving-matter:nest"
   ],

@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "impact.balloon-basket-bump",
+  "src": {
+    "effects/impact/balloon-basket-bump.ts": "556d8fbad6b699b5994e836908818ded1ebe816e6741c3e57d20d22cd9f4bca9"
+  },
+  "kind": "jolt",
+  "kind2": "spray",
+  "objects": [
+    "ropes",
+    "balloons",
+    "baskets"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "impact",
+      "vehicle"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T04:36:21.485Z",
+  "passes": 1,
+  "note": "Contact burst and flying flecks remain without balloon envelopes, rigging or baskets.",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": []
+}

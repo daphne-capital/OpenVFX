@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "nature.cell-engulf",
+  "src": {
+    "effects/nature/cell-engulf.ts": "ce4df290af05c73866d42dafc48a483fc0039214da7b6d82267a11e223f93c40"
+  },
+  "kind": "deform",
+  "kind2": null,
+  "objects": [
+    "target"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "shield"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T04:36:21.500Z",
+  "passes": 1,
+  "note": "Vesicle-lined membrane curls around a supplied target and seals shut.",
+  "flags": []
+}

@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "ice.rope-rime",
+  "src": {
+    "effects/ice/rope-rime.ts": "77fe4671ea3b0ef12dcf7ac95fa4dd59c070b79b8345f0a804dd77b44765b185"
+  },
+  "kind": "creep",
+  "kind2": "growth",
+  "objects": [
+    "rope"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": [
+      "weather"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T04:36:21.586Z",
+  "passes": 1,
+  "note": "Split: rope is substrate; rime, growing crystals and their shadows remain.",
+  "flags": [],
   "search": {
     "variants": {
       "edgeShadow": {

@@ -15,14 +15,13 @@
       "destruction"
     ],
     "c": [
-      "wind",
-      "trail"
+      "wind"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T02:20:50.645Z",
-  "passes": 1,
-  "note": "Drawn strands whip past a caught loop and shed fibers.",
+  "at": "2026-12-19T04:36:21.448Z",
+  "passes": 2,
+  "note": "A caught yarn loop stretches while loose threads whip and shed fibres.",
   "flags": [
     "moving-matter:cloth"
   ],

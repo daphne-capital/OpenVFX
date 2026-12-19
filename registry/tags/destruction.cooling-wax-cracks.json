@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "destruction.cooling-wax-cracks",
+  "src": {
+    "effects/destruction/cooling-wax-cracks.ts": "82f338a7ef56d220c01938fd63fd30ca90d8f960153c5820fb529c8f1281a893"
+  },
+  "kind": "branch",
+  "kind2": null,
+  "objects": [
+    "wax",
+    "stopper"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "destruction"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T04:36:21.335Z",
+  "passes": 1,
+  "note": "Split: wax and stopper are substrates; fading sheen and branching cracks remain.",
+  "flags": [],
   "search": {
     "variants": {
       "offCork": {

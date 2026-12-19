@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "ice.snowflake-thaw",
+  "src": {
+    "effects/ice/snowflake-thaw.ts": "6b06d1b154ab781cef33b375a5f4d4b556f859df1d04db920636c4b2d40147d5"
+  },
+  "kind": "bubbles",
+  "kind2": "drops",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "water"
+    ],
+    "c": [
+      "liquid",
+      "arcane"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T04:36:21.355Z",
+  "passes": 1,
+  "note": "Snow crystals melt into drops inside intact bubble films.",
+  "flags": [],
   "search": {
     "variants": {
       "glowingCircle": {

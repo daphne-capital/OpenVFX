@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "cosmic.sunward-cannonball",
+  "src": {
+    "effects/cosmic/sunward-cannonball.ts": "a1ad59a089af460095a77b85451ddf9341582bf5f262dc88094f4f53e7d1ec50"
+  },
+  "kind": "sky",
+  "kind2": "trail",
+  "objects": [
+    "cannonball"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "cosmic",
+      "projectile"
+    ],
+    "c": [
+      "light",
+      "trail"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T04:36:21.558Z",
+  "passes": 1,
+  "note": "A rising wake meets a flaring solar disc, rays and sparks.",
+  "flags": []
+}

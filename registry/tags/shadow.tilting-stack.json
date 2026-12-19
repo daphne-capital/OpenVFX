@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "shadow.tilting-stack",
+  "src": {
+    "effects/shadow/tilting-stack.ts": "6ad41b0972af3059d0cb650419487866b426c6345e396d0211b7c54182d8da68"
+  },
+  "kind": "shadow",
+  "kind2": "jolt",
+  "objects": [
+    "books"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T04:36:21.538Z",
+  "passes": 1,
+  "note": "Split: books are props; rocking cast shadow and contact shading remain.",
+  "flags": [
+    "split-shape:books:tilting-stack#bookPile"
+  ]
+}

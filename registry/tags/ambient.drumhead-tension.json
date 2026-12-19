@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "ambient.drumhead-tension",
+  "src": {
+    "effects/ambient/drumhead-tension.ts": "76c8236a0a2d461c7019bb603ec58f0c90cca3be35b92b020e899c314a368f20"
+  },
+  "kind": "deform",
+  "kind2": null,
+  "objects": [
+    "shell",
+    "keys"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": [
+      "signature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T04:36:21.749Z",
+  "passes": 1,
+  "note": "The wrinkled membrane tightens and takes on a smooth sheen.",
+  "flags": [],
   "search": {
     "variants": {
       "smoothingGlow": {

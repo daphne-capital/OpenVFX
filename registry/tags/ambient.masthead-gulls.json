@@ -1,6 +1,32 @@
 {
   "v": 1,
   "id": "ambient.masthead-gulls",
+  "src": {
+    "effects/ambient/masthead-gulls.ts": "a7387432e8a9a92ff3b43b22e37d36878f4062d05e521098ce30a4e88fd4050c"
+  },
+  "kind": "flock",
+  "kind2": "figure",
+  "objects": [
+    "masts",
+    "pennants"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "vehicle"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T04:36:21.728Z",
+  "passes": 1,
+  "note": "Gulls still circle, brake and fold their wings in sequence.",
+  "flags": [
+    "moving-matter:masts",
+    "moving-matter:pennants"
+  ],
   "learned": [
     "circling seagulls land on masts"
   ]

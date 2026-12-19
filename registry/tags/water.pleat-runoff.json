@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "water.pleat-runoff",
+  "src": {
+    "effects/water/pleat-runoff.ts": "b31ac93ed6435f9e2486115cb89f60595e9cfc315458cf7b9bb9d071d5649ac6"
+  },
+  "kind": "drops",
+  "kind2": "trail",
+  "objects": [
+    "pleats"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "liquid"
+    ],
+    "c": [
+      "weather"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T04:36:21.782Z",
+  "passes": 1,
+  "note": "Sliding water beads leave curved wet tracks without the cloth.",
+  "flags": []
+}
