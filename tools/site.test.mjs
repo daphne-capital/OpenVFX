@@ -91,6 +91,9 @@ describe('multi-page SEO & matrix structure', () => {
       assert.ok(html.includes(`data-effect="${e.record.id}"`), `home SSR card for ${e.record.id}`);
       assert.ok(html.includes(`href="effects/${e.record.id.replace('.', '/')}/"`), `home links to ${e.record.id}`);
     }
+    const stylesheet = html.indexOf('<link rel="stylesheet"');
+    assert.ok(stylesheet >= 0 && stylesheet < html.indexOf('<script type="application/ld+json">'),
+      'the browser discovers CSS before the full catalogue JSON-LD');
     assert.ok(html.includes('id="code-setup">import'), 'home pre-renders setup code');
     assert.ok(html.includes('id="coverage"'), 'home pre-renders coverage table');
     assert.ok(html.includes('data-filter-genre="action-rpg"'), 'home pre-renders genre filters');

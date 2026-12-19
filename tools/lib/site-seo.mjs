@@ -569,6 +569,8 @@ function buildHtmlDocument({
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preload" href="${rootRel}${cssHref}" as="style">
+<link rel="stylesheet" href="${rootRel}${cssHref}">
 <title>${fullTitle}</title>
 <meta name="description" content="${esc(cleanDesc)}">
 ${kwMeta}<meta name="robots" content="${robots}">
@@ -588,9 +590,7 @@ ${ogLocaleTags(lang)}
 <meta name="twitter:description" content="${esc(cleanDesc)}">
 <meta name="twitter:image" content="${ogImage}">
 <link rel="canonical" href="${canonicalUrl}">
-${hreflangs}${altMd}${altJson}${altLlms}${ld}<link rel="preload" href="${rootRel}${cssHref}" as="style">
-<link rel="stylesheet" href="${rootRel}${cssHref}">
-${headEnd(chrome, rootRel)}${chromeCss}</head>
+${hreflangs}${altMd}${altJson}${altLlms}${ld}${headEnd(chrome, rootRel)}${chromeCss}</head>
 <body${bodyClass}>
 ${chrome?.header ? `${chrome.header}\n` : ''}${content}
 ${scriptTag}</body>
