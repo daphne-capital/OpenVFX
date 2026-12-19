@@ -602,6 +602,8 @@ export interface Plan {
   ns?: string;
   /** Translated subjects can use standard kinds as well as postings. */
   translated?: boolean;
+  /** Use standard phrase keys for the English reading, retaining the source language on answers. */
+  gloss?: boolean;
   /** The phrase without its colour and art-style words ("pixel red explosion" -> "explosion"), when that differs. */
   core?: string;
   /** All the query's latin words, for the style. */
@@ -802,6 +804,23 @@ function translate(p: Plan, dict: Map<string, string[]> | undefined, themes: rea
   return { ...p, translated: true, all, tokens, ...(core !== p.phrase ? { core } : {}) };
 }
 
+/** A literal translated phrase keeps its own ranking. For Spanish and Portuguese,
+ * read other queries as English, attaching senses to a single subject token. */
+function glossPlan(raw: Plan, map: Map<string, string[]>, themes: readonly string[], lookup: Lookup): Plan | undefined {
+  const code = raw.ns!.slice(0, -1);
+  if ((code === 'es' || code === 'pt') && !lookup.get(exactKey(raw))) {
+    const groups = dictionaryGroups(raw.phrase, code, map).filter((g) => g.english.length);
+    const english = plan(groups.map((g) => g.english[0]).join(' '), themes);
+    if (english.tokens.length) {
+      for (const token of english.tokens) for (const g of groups) {
+        if (g.english[0] !== token.token) continue;
+        for (const w of g.english.slice(1)) token.alts.push(...altsOf(w));
+      }
+      return { ...english, ns: raw.ns!, translated: true, gloss: true };
+    }
+  }
+}
+
 function scriptLanguage(query: string): string | undefined {
   if (/\p{Script=Cyrillic}/u.test(query)) return 'ru';
   if (/\p{Script=Arabic}/u.test(query)) return 'ar';
@@ -981,11 +1000,11 @@ function searchPlans(query: string, standard: Plan, lang: string | undefined, de
   return preferred ? [preferred, standard] : [standard];
 }
 
-const exactKey = (p: Plan): string => `${p.ns ?? ''}=${p.phrase}`;
+const exactKey = (p: Plan, phrase = p.phrase): string => `${p.gloss ? '' : p.ns ?? ''}=${phrase}`;
 
 /** Every key a plan reads (prefix scans aside): what a split index must fetch the buckets of. */
 export function keysOf(p: Plan): string[] {
-  const keys = new Set<string>([exactKey(p), ...(p.core ? [`${p.ns ?? ''}=${p.core}`] : [])]);
+  const keys = new Set<string>([exactKey(p), ...(p.core ? [exactKey(p, p.core)] : [])]);
   for (const t of p.tokens) for (const a of t.alts) if (!a.prefix) keys.add(a.key);
   return [...keys];
 }
@@ -1060,7 +1079,7 @@ export function score(p: Plan, lookup: Lookup, effects = Infinity, priors: Prior
   // The whole query is this one's id, title, find phrase or link keyword: it matches every word as a title word
   // would, even where a common word's list was capped, and gains the phrase's weight.
   const literal = lookup.get(exactKey(p)) ?? [];
-  const exact = [...literal, ...(p.core && !(p.ns && literal.length) ? lookup.get(`${p.ns ?? ''}=${p.core}`) ?? [] : [])];
+  const exact = [...literal, ...(p.core && !(p.ns && !p.gloss && literal.length) ? lookup.get(exactKey(p, p.core)) ?? [] : [])];
   const whole = new Map<number, number>();
   for (let i = 0; i + 1 < exact.length; i += 2) {
     const ord = exact[i] as number;
@@ -1364,6 +1383,7 @@ export function rank(rows: readonly FindRow[], query: string, o: RankOptions = {
     return out;
   };
   const choices: Candidate[] = [];
+  const glosses = new Map<string, Plan>();
   if (check?.covered && !check.styles.size) {
     const out = results(standard, score(standard, use, n, index.priors));
     const hit = candidate('en', out, false);
@@ -1375,14 +1395,22 @@ export function rank(rows: readonly FindRow[], query: string, o: RankOptions = {
     if (!raw.ns && choices[0]?.code === 'en') continue;
     const code = raw.ns?.slice(0, -1);
     const dict = code && index.dictionaries?.[code];
-    const p = code && dict ? translate(raw, vocabulary(dict, code), themes) : raw;
-    const top = p.tokens.length ? score(p, use, n, index.priors) : [];
-    if (!top.length && p.ns) continue;
+    const map = code && dict ? vocabulary(dict, code) : undefined;
+    const gloss = map && glossPlan(raw, map, themes, use);
+    if (gloss && code) glosses.set(code, gloss);
+    const p = gloss && (!decision || decision.codes.length === 1) ? gloss : map ? translate(raw, map, themes) : raw;
+    const top = p.tokens.length ? score(p, p.gloss ? { get: use.get } : use, n, index.priors) : [];
+    if (!top.length && p.ns && !p.gloss) continue;
     const out = results(p, top);
     if (!decision) return out;
-    choices.push(candidate(code ?? 'en', out, !!use.get(exactKey(p))));
+    choices.push(candidate(code ?? 'en', out, !p.gloss && !!use.get(exactKey(p))));
   }
-  if (decision && choices.length) return choose(decision, choices);
+  if (decision && choices.length) {
+    const chosen = choose(decision, choices);
+    const gloss = decision.codes.length > 1 && glosses.get(chosen[0]?.lang ?? '');
+    if (gloss) return results(gloss, score(gloss, { get: use.get }, n, index.priors));
+    return chosen;
+  }
   return results(standard, score(standard, use, n, index.priors));
 }
 
@@ -1586,7 +1614,7 @@ function unpackList(text: string): number[] {
   }
   return list;
 }
-type Slice = { words: Record<string, string[]>; keys: Record<string, string> };
+type Slice = { words: Record<string, string[]>; keys: Record<string, string>; senses?: Record<string, string> };
 const slicePath = (lang: string, hash: string, n?: number) => `dict/${lang}${n === undefined ? '' : '/' + n}.${hash}.json`;
 function sliceOf(lang: string, key: string, count: number, map: Map<string, string[]>): number {
   // A pair belongs with its first word. Accented spellings and inflections share a slice.
@@ -1616,9 +1644,21 @@ function splitDictionaries(index: FindIndex, out: Map<string, string>): Record<s
   for (const lang of ['en', ...languages]) {
     const entries = byLang.get(lang) ?? [];
     const map = lang === 'en' ? new Map<string, string[]>() : vocabulary(index.dictionaries![lang]!, lang);
-    const n = Math.min(lang === 'ja' ? 2048 : 1024, Math.max(1, Math.ceil((entries.length + map.size) / 48)));
+    const bundle = lang === 'es' || lang === 'pt';
+    const n = Math.min(lang === 'ja' || bundle ? 2048 : 1024, Math.max(1, Math.ceil((entries.length + map.size) / (bundle ? 24 : 48))));
     const slices: Slice[] = Array.from({ length: n }, () => ({ words: Object.create(null), keys: Object.create(null) }));
-    for (const [key, words] of map) slices[sliceOf(lang, key, n, map)]!.words[key] = words;
+    // Store a token's English postings alongside its vocabulary entry. The reader
+    // needs no per-sense requests, even when one entry has many interpretations.
+    if (bundle) for (const slice of slices) slice.senses = Object.create(null);
+    for (const [key, words] of map) {
+      const slice = slices[sliceOf(lang, key, n, map)]!;
+      slice.words[key] = words;
+      if (slice.senses) for (const word of words) for (const alt of altsOf(word)) {
+        if (alt.prefix || Object.hasOwn(slice.senses, alt.key)) continue;
+        const list = index.postings.get(alt.key);
+        if (list) slice.senses[alt.key] = packList(list);
+      }
+    }
     for (const [key, list] of entries) slices[sliceOf(lang, key, n, map)]!.keys[key] = packList(list);
     const hashes = slices.map((slice, i) => {
       const text = JSON.stringify(slice);
@@ -1635,10 +1675,11 @@ function splitDictionaries(index: FindIndex, out: Map<string, string>): Record<s
 }
 
 /** Fetch vocabulary first, then only the postings the translated plan actually reads. */
-async function translatedPlan(store: FindStore, raw: Plan, tables: Record<string, string>): Promise<{ p: Plan; lookup: Lookup }> {
+async function translatedPlan(store: FindStore, raw: Plan, tables: Record<string, string>): Promise<{ p: Plan; lookup: Lookup; gloss?: Plan }> {
   const lang = raw.ns!.slice(0, -1);
   const cache = new Map<string, Promise<string[]>>();
   const loaded = new Set<string>();
+  let bundled = false;
   const map = new Map<string, string[]>();
   const postings = new Map<string, number[]>();
   const lookup: Lookup = { get: (key) => postings.get(key) };
@@ -1658,6 +1699,10 @@ async function translatedPlan(store: FindStore, raw: Plan, tables: Record<string
       if (loaded.has(path)) return;
       loaded.add(path);
       const slice = await store.get(path) as Slice;
+      if (slice.senses) {
+        bundled = true;
+        for (const [k, v] of Object.entries(slice.senses)) postings.set(k, unpackList(v));
+      }
       for (const [k, v] of Object.entries(slice.words)) map.set(k, v);
       for (const [k, v] of Object.entries(slice.keys)) postings.set(code === 'en' ? k : raw.ns! + k, unpackList(v));
     }));
@@ -1687,10 +1732,11 @@ async function translatedPlan(store: FindStore, raw: Plan, tables: Record<string
     await load(lang, right);
   }
   const p = translate(raw, map, store.manifest.themes);
+  const gloss = bundled && glossPlan(raw, map, store.manifest.themes, lookup);
   const keys = keysOf(p);
   await Promise.all([load(lang, keys.filter((k) => k.startsWith(raw.ns!)).map((k) => k.slice(3))),
-    load('en', keys.filter((k) => !k.startsWith(raw.ns!)))]);
-  return { p, lookup };
+    bundled ? undefined : load('en', keys.filter((k) => !k.startsWith(raw.ns!)))]);
+  return { p, lookup, ...(gloss ? { gloss } : {}) };
 }
 
 /** Old stores need not serve grades. Only failure of this optional read is neutral. */
@@ -1775,6 +1821,12 @@ export async function findIndexed(query: string, store: FindStore, o: FindOption
     }
     if (check) decision = identify(await store.get(`dict/id.${m.hints}.json`) as LanguageHints, check);
   }
+  const glosses = new Map<string, { p: Plan; lookup: Lookup }>();
+  const glossResults = async (p: Plan, local: Lookup) => {
+    await fetchKeys(keysOf(p).filter((k) => k.startsWith('=')));
+    const use: Lookup = { get: (k) => k.startsWith('=') ? lookup.get(k) : local.get(k) };
+    return results(p, score(p, use, m.effects, m.priors));
+  };
   for (let p of searchPlans(query, standard, lang, decision)) {
     if (!p.ns && choices[0]?.code === 'en') continue;
     let use = lookup;
@@ -1784,6 +1836,10 @@ export async function findIndexed(query: string, store: FindStore, o: FindOption
         const local = await translatedPlan(store, p, m.slices);
         p = local.p;
         use = local.lookup;
+        if (local.gloss) {
+          if (!decision || decision.codes.length === 1) return glossResults(local.gloss, use);
+          glosses.set(code, { p: local.gloss, lookup: use });
+        }
       } else {
         const hash = m.dict?.[code];
         if (hash && /^[0-9a-f]{8}$/.test(hash)) {
@@ -1793,12 +1849,16 @@ export async function findIndexed(query: string, store: FindStore, o: FindOption
     }
     if (p.tokens.length && use === lookup) await fetchKeys(keysOf(p));
     const top = p.tokens.length ? score(p, use, m.effects, m.priors) : [];
-    if (!top.length && p.ns) continue;
+    if (!top.length && p.ns && !p.gloss) continue;
     const out = await results(p, top);
     if (!decision) return out;
-    choices.push(candidate(p.ns?.slice(0, -1) ?? 'en', out, !!use.get(exactKey(p))));
+    choices.push(candidate(p.ns?.slice(0, -1) ?? 'en', out, !p.gloss && !!use.get(exactKey(p))));
   }
-  if (decision && choices.length) return choose(decision, choices);
+  if (decision && choices.length) {
+    const chosen = choose(decision, choices);
+    const gloss = glosses.get(chosen[0]?.lang ?? '');
+    return gloss ? glossResults(gloss.p, gloss.lookup) : chosen;
+  }
   return results(standard, score(standard, lookup, m.effects, m.priors));
 }
 
