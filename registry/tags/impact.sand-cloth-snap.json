@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "impact.sand-cloth-snap",
+  "search": {
+    "variants": {
+      "airTrail": {
+        "e": [
+          "taut air trail snapping apart",
+          "split wind streak"
+        ],
+        "c": [
+          "wind trail breaks in two"
+        ]
+      }
+    }
+  }
+}

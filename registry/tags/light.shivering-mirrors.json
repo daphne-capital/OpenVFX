@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.shivering-mirrors",
+  "search": {
+    "variants": {
+      "brightBeads": {
+        "e": [
+          "three mirrors reflecting bright beads",
+          "glowing beads in three mirrors"
+        ],
+        "c": [
+          "mirror puzzle lights"
+        ]
+      }
+    }
+  }
+}

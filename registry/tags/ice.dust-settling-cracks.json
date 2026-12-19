@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.dust-settling-cracks",
   "src": {
-    "effects/ice/dust-settling-cracks.ts": "3dc929a6d8785d6f7691f95f45f017643a4a5725ffe3376f434ae52ee128874c"
+    "effects/ice/dust-settling-cracks.ts": "02be0e0d879aa0800bd2adf12bc4d8764e4e0a9af810d3f7fda6502c99053059"
   },
   "kind": "grains",
   "kind2": "branch",
@@ -95,6 +95,17 @@
           "deep glacial forks",
           "sparse frozen grains",
           "old ice sheet cracks"
+        ]
+      },
+      "boneKnit": {
+        "e": [
+          "tissue filling hairline bone crack",
+          "bone fracture knitting together",
+          "pink tissue healing bone"
+        ],
+        "c": [
+          "bone repair",
+          "fracture healing"
         ]
       }
     },

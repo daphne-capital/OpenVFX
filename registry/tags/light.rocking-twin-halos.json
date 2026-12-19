@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "light.rocking-twin-halos",
+  "search": {
+    "variants": {
+      "vibratingBase": {
+        "e": [
+          "glowing outline circles vibrating base",
+          "halos orbit a trembling disc"
+        ],
+        "c": [
+          "rings around shaking light"
+        ]
+      },
+      "swellingFill": {
+        "e": [
+          "filled circle swelling inside outline",
+          "disc pulses inside ring"
+        ],
+        "c": [
+          "circle filling a border"
+        ]
+      }
+    }
+  }
+}

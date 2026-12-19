@@ -227,6 +227,8 @@ export default defineEffect({
   id: 'ambient.citrus-peel-spiral',
   title: 'Citrus Peel Spiral',
   category: 'ambient',
+  kind: 'peel',
+  objects: ['citrusFruit', 'paringBlade'],
   source: 'citrus-peel-spiral/bitter-orange-spiral-first-cut',
   use: 'A short paring blade carves a groove around a bitter orange, lifting an unbroken ribbon of peel that curls tighter as it grows while fine zest oil mists off the cut line.',
   find: {
@@ -266,6 +268,19 @@ export default defineEffect({
       colors: ['#dc2626', '#4c1d95', '#f59e0b'],
       speed: 0.82,
       params: { fruitSize: 1.32, peelWidth: 0.33, curlTightness: 0.6, oilSpray: 0 },
+    },
+    yuzuLantern: {
+      about: 'A soft circle of dimpled yuzu rind glows gold and fades away.',
+      colors: ['#ffb72d', '#df9b29', '#ffc34d', '#f3aa2a'],
+      glow: 1.85,
+      speed: 0.82,
+      params: { fruitSize: 1.3, bladeSpeed: 0.55, grooveDepth: 0.4, oilSpray: 0, spiralReach: 0.75 },
+      parts: {
+        citrusFruit: { offset: [0.49, -0.16], stretch: [1, 1.08] },
+        paringBlade: { off: true },
+        peelRibbon: { off: true },
+        cutGlint: { off: true },
+      },
     },
     limeTwist: {
       about: 'A small emerald lime peeled into a long slender cocktail twist with a compact knife and no mist fan.',

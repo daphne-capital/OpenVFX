@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "wind.torn-fabric-edge",
+  "search": {
+    "variants": {
+      "tornPaper": {
+        "e": [
+          "wind fluttering torn paper edges",
+          "ragged paper flapping in wind"
+        ],
+        "c": [
+          "windblown ripped parchment"
+        ]
+      }
+    }
+  }
+}

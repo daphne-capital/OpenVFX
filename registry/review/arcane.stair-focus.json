@@ -1,0 +1,15 @@
+{
+  "id": "arcane.stair-focus",
+  "author": "astra-build-5882",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/arcane/stair-focus.ts": "a2ac639fd6f2267188a3e1234bedfb14ceeb501e2a1407b08b407b92437d9494",
+    "shapes/stair-focus.ts": "680253c24208c3b33c356ee493fadbfd0eeb80fcaf9affc3352b40955ecdf475"
+  },
+  "sheet": "0aeebcbe879ba554b7e74a22b1f133bff2a24adf1e9d9dc75f83630039f37331",
+  "at": "2026-12-19T01:58:52.863Z",
+  "history": []
+}

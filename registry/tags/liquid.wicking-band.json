@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "liquid.wicking-band",
+  "search": {
+    "variants": {
+      "crustRing": {
+        "e": [
+          "widening wet ring on crust",
+          "expanding damp boundary"
+        ],
+        "c": [
+          "water soaking into dry crust"
+        ]
+      }
+    }
+  }
+}

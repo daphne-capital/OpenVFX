@@ -2,7 +2,7 @@
   "v": 1,
   "id": "arcane.prismatic-scroll",
   "src": {
-    "effects/arcane/prismatic-scroll.ts": "ef09d49e3d117cdbbb1940dff49728672a43ed233d26fc57d0a6a81a0f61571a"
+    "effects/arcane/prismatic-scroll.ts": "58c3f81fa4e42f6db1d0d655a073e3b5d4ee17ca3c0afdda98d5929c1789e22c"
   },
   "kind": "peel",
   "kind2": "wash",
@@ -97,6 +97,17 @@
         "c": [
           "narrow blue parchment",
           "frost spell unlock"
+        ]
+      },
+      "hiddenScroll": {
+        "e": [
+          "cyan glowing hidden scroll border",
+          "glowing scroll edges",
+          "invisible parchment cyan outline"
+        ],
+        "c": [
+          "ghost scroll",
+          "magic parchment border"
         ]
       }
     },

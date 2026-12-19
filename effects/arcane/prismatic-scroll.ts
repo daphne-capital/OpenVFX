@@ -56,7 +56,7 @@ export default defineEffect({
   },
   events: ['pickup.coin'],
   timing: 'once', duration, extent: 2.4, extentMax: 2.4,
-  kind: 'glow', objects: ['parchment', 'rollers', 'inscription'],
+  kind: 'peel', objects: ['parchment', 'rollers'],
   elemental: true,
   params: {
     width: { default: 0.49, min: 0.38, max: 0.63, about: 'Half width of the parchment between the spindle caps.' },
@@ -72,6 +72,12 @@ export default defineEffect({
     turns: { default: 0.88, min: 0.3, max: 1.75, about: 'Revolutions made by the circling lights.' },
   },
   variants: {
+    hiddenScroll: {
+      about: 'Cyan glints circle the two glowing rolled edges of an otherwise invisible scroll.',
+      parts: { parchment: { off: true }, inscription: { off: true } },
+      colors: ['#00bcd9', '#006e92', '#00faff', '#49ffff'],
+      params: { width: 0.49, length: 0.61, roll: 0.082, unroll: 0.32, count: 4, radius: 0.64, spark: 0.03, turns: 0.42 },
+    },
     circlingLights: {
       about: 'Use the orbit of color-shifting lights alone to encircle a target.',
       parts: { parchment: { off: true }, rollers: { off: true }, inscription: { off: true } },

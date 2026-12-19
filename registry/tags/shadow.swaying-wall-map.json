@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "shadow.swaying-wall-map",
+  "search": {
+    "variants": {
+      "chair": {
+        "e": [
+          "swaying chair shadow on wall",
+          "rocking chair silhouette"
+        ],
+        "c": [
+          "moving furniture shadow"
+        ]
+      }
+    }
+  }
+}

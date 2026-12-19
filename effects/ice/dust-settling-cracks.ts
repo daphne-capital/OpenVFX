@@ -48,6 +48,17 @@ export default defineEffect({
     hairline: { about: 'A shallow, fast split catches bright silver powder under a passing footstep.', speed: 1.32, colors: ['#46adf5', '#4056b0', '#92edff'], params: { reach: 1.89, width: 0.095, depth: 0.5, count: 9, grainSize: 0.054, height: 0.48, buildup: 0.084 } },
     snowdrift: { about: 'Heavy, slow powder buries the lips of a wide break in packed snow.', speed: 0.78, params: { count: 14, grainSize: 0.064, fallTime: 0.76, buildup: 0.136, width: 0.17 } },
     permafrost: { about: 'Deep blue forks spread across an old ice sheet and catch a few coarse crystals.', colors: ['#53caff', '#28439a', '#a4ffed'], params: { reach: 2.08, depth: 1.13, count: 5, height: 0.57, grainSize: 0.07 } },
+    boneKnit: {
+      about: 'Pink islands of new tissue swell along a hairline fracture between ivory bone edges.',
+      colors: ['#f4dec0', '#732d37', '#ec7981'], speed: 0.74, glow: 0.08,
+      params: { reach: 1.59, depth: 0.46, width: 0.085, fallTime: 0.48, buildup: 0.078 },
+      parts: {
+        dust: { off: true },
+        cracks: { speed: 1.18 },
+        lip: { size: 1.8, colors: ['#fff1d1', '#edcfac', '#ffefd6'] },
+        drifts: { colors: ['#a93d52', '#ed777e', '#ffae99'] },
+      },
+    },
   },
   build(fx) {
     const { reach, depth, width, count, grainSize, height, fallTime, buildup } = fx.p as Record<

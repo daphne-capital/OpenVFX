@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.citrus-peel-spiral",
   "src": {
-    "effects/ambient/citrus-peel-spiral.ts": "b62f84639f32e5a06a04206c44191ce7e8fb8e4fee38b280425eaa0a68195f5a"
+    "effects/ambient/citrus-peel-spiral.ts": "77983ef53fe558a582b97f47482264f9c7170fbaf2199b278345b2436e485954"
   },
   "kind": "peel",
   "kind2": null,
@@ -116,6 +116,18 @@
           "cocktail lime garnish",
           "small green citrus curl",
           "thin lime ribbon"
+        ]
+      },
+      "yuzuLantern": {
+        "e": [
+          "glowing citrus skin soft circle",
+          "soft glowing orange rind",
+          "dimpled yuzu lantern",
+          "golden citrus orb"
+        ],
+        "c": [
+          "fruit glow",
+          "textured orange circle"
         ]
       }
     },

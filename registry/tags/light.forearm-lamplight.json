@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.forearm-lamplight",
+  "search": {
+    "variants": {
+      "upBothArms": {
+        "e": [
+          "warm glow spreading up arms",
+          "warmth climbing from both wrists"
+        ],
+        "c": [
+          "gold light up both forearms"
+        ]
+      }
+    }
+  }
+}

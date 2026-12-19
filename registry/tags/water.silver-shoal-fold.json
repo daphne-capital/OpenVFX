@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.silver-shoal-fold",
+  "search": {
+    "variants": {
+      "passingShadow": {
+        "e": [
+          "shadow passing over fish school",
+          "ray shadow crossing shoal"
+        ],
+        "c": [
+          "fish under moving shadow"
+        ]
+      }
+    }
+  }
+}

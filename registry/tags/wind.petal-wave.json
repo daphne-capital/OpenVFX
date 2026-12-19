@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "wind.petal-wave",
+  "search": {
+    "variants": {
+      "spottedPetal": {
+        "e": [
+          "tiny yellow dots on petal",
+          "pollen speckled flower petal"
+        ],
+        "c": [
+          "spotted pink petal"
+        ]
+      }
+    }
+  }
+}
