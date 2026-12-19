@@ -11,7 +11,7 @@ export default defineEffect({
     zh: ['印章周围积雪开裂', '雪花印记', '雪地盖章', '积雪裂纹'],
   },
   events: ['hit.heavy'], timing: 'once', duration: 1.32, extent: 2.14, extentMax: 2.76,
-  kind: 'branch', objects: ['snow', 'print', 'shadow'],
+  kind: 'branch', objects: ['snow'],
   params: {
     radius: { default: 2, min: 1.45, max: 2.45, about: 'Half-span of the patch of snow in units.' },
     seal: { default: 0.37, min: 0.27, max: 0.48, about: 'Radius of the stamp relative to the patch.' },
@@ -23,6 +23,12 @@ export default defineEffect({
     offset: { default: 0.047, min: 0.02, max: 0.18, about: 'Cast shadow distance as a fraction of the seal radius.' },
   },
   variants: {
+    dryingSepia: {
+      about: 'A round seal lands in dark wet ink and dries to a warm sepia brown.',
+      colors: { secondary: '#531c1b', primary: '#74271e', dark: '#894016' },
+      parts: { snow: { off: true }, cracks: { off: true }, powder: { off: true }, print: { speed: 2.15 } },
+      params: { radius: 2.4, seal: 0.48, weight: 1.18, offset: 0.02 }, speed: 0.76,
+    },
     redInk: {
       about: 'A large red rubber stamp with a dark offset shadow on the surface beneath.',
       colors: { secondary: '#de172d', primary: '#971229', dark: '#351825' },

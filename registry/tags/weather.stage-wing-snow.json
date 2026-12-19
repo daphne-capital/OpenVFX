@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "weather.stage-wing-snow",
+  "search": {
+    "variants": {
+      "fence": {
+        "e": [
+          "snow piling on fence",
+          "snow accumulating on fence rails"
+        ],
+        "c": [
+          "snow capped wooden fence",
+          "snowy fence posts"
+        ]
+      }
+    }
+  }
+}

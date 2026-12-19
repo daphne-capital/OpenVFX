@@ -101,6 +101,12 @@ export default defineEffect({
       colors: ['#cc8256', '#6b3841', '#f5bc7b'],
       parts: { dust: { off: true }, cushions: { size: 1.25 } },
     },
+    neonPiping: {
+      about: 'Bright cyan piping traces a dark seat pad as it flattens and springs back up.',
+      colors: ['#102454', '#1065ae', '#9bffff'],
+      params: { pair: 0, width: 1.15, loft: 0.62, squash: 0.7, bounce: 0.38 },
+      parts: { cushions: { size: 1.15 }, dust: { off: true }, shadow: { off: true } },
+    },
     attic: {
       about: 'Old flat pillows bounce low and scatter a heavy cloud of dust.',
       params: { puffs: 9, dustSize: 0.35, throw: 5, loft: 0.46, bounce: 0.57 },

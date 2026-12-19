@@ -57,6 +57,15 @@ export default defineEffect({
     cooling: { default: 0, min: 0, max: 1, about: 'Initial cool tint before warming to gold, with 0 for none.' },
   },
   variants: {
+    prismShield: {
+      about: 'A glint shifts from mint to gold against a cyan and rose sheen as it sweeps across a shield face.',
+      parts: {
+        leather: { off: true }, stitches: { off: true },
+        glint: { colors: { primary: '#57ff98', gold: '#ffb42a', core: '#fffadb' } },
+      },
+      colors: { primary: '#00ceff', gold: '#ee27cb', core: '#b994ff' },
+      params: { cooling: 1, height: 0.68, slope: 0.38, width: 0.51, crossing: 0.81, grain: 36 },
+    },
     coolToAmber: {
       about: 'A bare icy blue band turns amber as it passes over an existing item.',
       parts: { leather: { off: true }, stitches: { off: true } },

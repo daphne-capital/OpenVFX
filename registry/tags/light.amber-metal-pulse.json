@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.amber-metal-pulse",
   "src": {
-    "effects/light/amber-metal-pulse.ts": "bbd6e6a9fa25ef75c44f1fece26618d180d73ce2f756b5d23331fb3556df66c8"
+    "effects/light/amber-metal-pulse.ts": "8baf03a95c0b0fcf2d8392f9820484dbbb634e21b4e3cb85a605ef20435ee461"
   },
   "kind": "glow",
   "kind2": null,
@@ -135,6 +135,18 @@
           "standalone amber sheen",
           "surface highlight overlay",
           "bare metallic glow"
+        ]
+      },
+      "moltenTinGlint": {
+        "e": [
+          "pulsing glint on molten tin",
+          "liquid tin highlight",
+          "pulsing silver reflection",
+          "molten metal glint"
+        ],
+        "c": [
+          "liquid metal",
+          "silver shimmer"
         ]
       }
     },
