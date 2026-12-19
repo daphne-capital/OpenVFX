@@ -5,9 +5,9 @@
   "looked": true,
   "source": {
     "effects/dash/running-pose-lineup.ts": "6ae3af50e62e184659f5dd1916b94c56ffc90fdc25883ce62abf64b36a74fd83",
-    "shapes/stride-print.ts": "e2a03c163070ed43614ac3b0aabaebb5be6048a71fbfaa50350d24365858fde9"
+    "shapes/stride-print.ts": "b7a06a980ccc7feb168cf7b20b7b9b98f23321a3c60681e319f3e475440a681b"
   },
-  "core": "f2966018d",
+  "core": "436f0093d",
   "warned": [],
   "numbers": {
     "particles": 0,
