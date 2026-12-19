@@ -126,5 +126,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T22:23:47.743Z",
     "src": "93844f0948e86ab8e38a0ac0c3790afe714a2e3c6fdc93113ff23ea1fb481d71"
-  }
+  },
+  "learned": [
+    "glowing arrow showing punch direction"
+  ]
 }
