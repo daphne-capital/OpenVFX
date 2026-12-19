@@ -75,8 +75,8 @@ export default defineEffect({
     zh: ['圆形钟盘整点闪光', '时钟报时', '整点光芒', '指针时钟', '时间流逝'],
   },
   events: ['objective'], timing: 'loop', duration: 12, release: 0.5,
-  extent: 2.25, extentMax: 3.1, kind: 'glow',
-  objects: ['enamel', 'dial', 'hourHand', 'minuteHand', 'pivot'],
+  extent: 2.25, extentMax: 3.1, kind: 'hud',
+  objects: [],
   params: {
     radius: { default: 1.45, min: 1, max: 1.85, about: 'Size of the round clock and its surrounding light.' },
     bezel: { default: 0.068, min: 0.034, max: 0.1, about: 'Thickness of the outer metal band.' },
@@ -95,6 +95,12 @@ export default defineEffect({
     sundial: { about: 'An open clock with long spokes and a bright fan for a daylight timer.',
       parts: { enamel: { off: true }, echo: { off: true } }, params: { indices: 0.22, rays: 7, hand: 0.66 },
       colors: ['#ffad41', '#bd5639', '#ffe97c'] },
+    temperatureWarning: { about: 'A single needle sweeps a dark temperature gauge as the rim flashes amber.',
+      colors: ['#754327', '#131c24', '#ffac09'], speed: 1.25,
+      parts: { minuteHand: { off: true }, flare: { off: true },
+        hourHand: { colors: ['#d1370c', '#ef671a', '#ff5416'] },
+        echo: { size: 0.87, colors: ['#ff9100', '#ffbd29', '#ffbf20'] } },
+      params: { bezel: 0.1, indices: 0.19, hand: 0.67, linger: 0.58, startHour: 2 } },
   },
   build: clock(false), reduced: clock(true),
 });

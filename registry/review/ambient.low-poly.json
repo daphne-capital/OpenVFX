@@ -1,16 +1,16 @@
 {
   "id": "ambient.low-poly",
-  "author": "build-d-957",
+  "author": "astra-build-7103",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/low-poly.ts": "6836bc0f5612eed3676d54713663dcb7c9a8efe320260c434536b4617598d581",
+    "effects/ambient/low-poly.ts": "1832b29a918553af1c91676421dc41cb7c293ca01eb83b0dfdeddb46923c938f",
     "shapes/ambient-low-poly.ts": "e1a961e32e25430a42e573f016cc7efc74e9ae9ed473f6932a34028ee0dafd77",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "5b76f2733b888f008182177f0225f54b0a9c3fbe1ded666d4b01b03f2680c227",
-  "at": "2026-12-17T12:39:52.997Z",
+  "at": "2026-12-19T08:14:52.571Z",
   "history": []
 }

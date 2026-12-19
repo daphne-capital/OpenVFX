@@ -55,7 +55,7 @@ export default defineEffect({
   },
   events: ['hit.heavy'],
   timing: 'once', duration: 2, extent: 1.55, extentMax: 1.8,
-  kind: 'sweep', objects: [],
+  kind: 'cord', objects: [],
   params: {
     count: { default: 4, min: 3, max: 6, about: 'Number of overlapping turns around the bundle.' },
     radius: { default: 0.55, min: 0.38, max: 0.64, about: 'Radius of the paper once it grips the bundle.' },
@@ -69,6 +69,11 @@ export default defineEffect({
     kraft: { about: 'Broad brown packing paper wraps a squat parcel in three turns.', colors: ['#d7a263', '#70432c', '#f5cc91'], params: { count: 3, height: 0.8, radius: 0.62, depth: 0.11 } },
     talisman: { about: 'Narrow red and ivory wards close quickly around a slender target.', colors: ['#f8e8c6', '#9c2540', '#e64b35'], params: { count: 6, radius: 0.4, height: 1.21, windingTime: 0.58 }, speed: 1.18 },
     tissue: { about: 'Loose pastel tissue curls slowly into a deeply overlapping wrap.', colors: ['#c5dcfc', '#866db8', '#f3bbd7'], params: { slack: 0.28, overlap: 0.74, depth: 0.19, windingTime: 0.74 }, speed: 0.78 },
+    wristRibbon: {
+      about: 'Blush and soft mint ribbon curl in loose turns around the wrist.',
+      colors: ['#ffafca', '#ddc5fa', '#8ce6ce'], speed: 0.82, scale: 0.8,
+      params: { count: 4, radius: 0.57, height: 0.74, overlap: 0.13, slack: 0.29, depth: 0.2, windingTime: 0.75 },
+    },
   },
   build: winding(false),
   reduced: winding(true),

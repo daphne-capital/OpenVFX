@@ -2,7 +2,7 @@
   "v": 1,
   "id": "fire.cooling-line",
   "src": {
-    "effects/fire/cooling-line.ts": "afb718f197e3fbd1e2c76876523cc380fc3d6ee0c5949e6598076220e37032c5"
+    "effects/fire/cooling-line.ts": "e2262897f4191ff43983473e3c91f9c020aefa23564c3648b4989725584df5f1"
   },
   "kind": "rim",
   "kind2": null,
@@ -129,6 +129,19 @@
           "gilded metal glow",
           "gold trim glowing"
         ]
+      },
+      "razorHairline": {
+        "e": [
+          "razor leaves glowing hairline",
+          "thin luminous blade trace",
+          "glowing razor cut",
+          "fine blue cut line"
+        ],
+        "c": [
+          "hairline slash",
+          "razor score",
+          "silver blade trail"
+        ]
       }
     },
     "by": "look:gpt-6.3-astra",
@@ -137,6 +150,7 @@
   },
   "learned": [
     "glowing ember seam sparks",
-    "razor leaves glowing hairline"
+    "razor leaves glowing hairline",
+    "red hot cable cooling down"
   ]
 }

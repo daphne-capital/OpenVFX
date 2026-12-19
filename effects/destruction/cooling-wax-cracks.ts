@@ -31,6 +31,13 @@ export default defineEffect({
     offCork: { about: 'A red cap cracks and sheds flakes to expose the end of a cork stopper.',
       params: { cork: 1, gap: 0.041, forks: 5, onset: 0.15, cooling: 0.43 },
       colors: ['#ed2733', '#790e22', '#ff9b55'], parts: { stopper: { colors: ['#d29555', '#63391e', '#ffdda0'] } } },
+    corkSeal: { about: 'Glossy red wax loses its shine as it hardens around a bottle cork.',
+      speed: 0.95, params: { cork: 1, ripple: 0.044, onset: 0.38, cooling: 0.46, gap: 0.014, forks: 2 },
+      colors: ['#aa0c20', '#42091b', '#ff7944'], parts: {
+        stopper: { speed: 1.16, size: 0.94, colors: ['#dca263', '#704024', '#ffe0a1'] },
+        wax: { stretch: [1, 1.1] }, sheen: { stretch: [1, 1.1] },
+        cracks: { off: true }, flakes: { off: true },
+      } },
     hairline: { about: 'A smooth, small seal cools slowly before two fine splits creep across it.',
       speed: 0.78, params: { radius: 1.12, ripple: 0.021, forks: 2, gap: 0.015, onset: 0.36, cooling: 0.69 } },
     blackCherry: { about: 'Dark cherry wax sets abruptly into a web of deep fissures.',

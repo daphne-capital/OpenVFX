@@ -103,6 +103,7 @@
     "src": "3d585c7e1578278147d728cfac99203a527c8ae4ca859f2e2885f1dfb0bba978"
   },
   "learned": [
-    "streetlight pops on and widens"
+    "streetlight pops on and widens",
+    "diffuse lantern light on wall"
   ]
 }

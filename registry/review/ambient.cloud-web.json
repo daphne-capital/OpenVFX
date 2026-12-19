@@ -1,15 +1,15 @@
 {
   "id": "ambient.cloud-web",
-  "author": "astra-build-2110",
+  "author": "astra-build-7006",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/cloud-web.ts": "8bd60c6912d817f758eea54253e4c7187c1432d3530225f55182aeb411345f76",
+    "effects/ambient/cloud-web.ts": "263b847477d8f630d39c27cebdc24726905dc8e4dda10bd58753ad5b9e88f683",
     "shapes/cloud-web.ts": "aec88d5e303510c80b9318bc5e060727ead6f9e157ca937110ddd0e2a539ee4e"
   },
-  "sheet": "9de6bb95df23eb917e65ce41f7468fe7ca5ff7de5ae99ce283634551dd743938",
-  "at": "2026-12-17T20:49:39.708Z",
+  "sheet": "6f7785ab8d50c2561ec44e7f4aac28f8cafa67c4bd8d0010d7edee94717a2f30",
+  "at": "2026-12-19T07:46:11.294Z",
   "history": []
 }

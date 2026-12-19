@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.glowing-stone-collapse",
   "src": {
-    "effects/destruction/glowing-stone-collapse.ts": "84cf20b7e46aa92f6f5b585f247288d7ce90b44fd85f93552355ba096670f5e1"
+    "effects/destruction/glowing-stone-collapse.ts": "e3273b318b8af75fef1c03c4b22d734c02b0c5b9b747418c342afab946d1d471"
   },
   "kind": "debris",
   "kind2": "branch",
@@ -128,6 +128,17 @@
         "c": [
           "glowing cracks across stone span",
           "falling masonry"
+        ]
+      },
+      "stripedGel": {
+        "e": [
+          "glowing fractures through striped gel",
+          "pink cracks in blue jelly",
+          "translucent gel splitting into strips"
+        ],
+        "c": [
+          "striped jelly",
+          "luminous fissures"
         ]
       }
     },

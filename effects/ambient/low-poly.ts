@@ -65,6 +65,11 @@ export default defineEffect({
       about: 'Sharpening dark shadows sweeping across earthy dirt ridges in high-contrast brown and ochre tones.',
       colors: ['#c8925a', '#2b1a10', '#8c5832', '#e8cfa8'], params: { facets: 10, ridgeHeight: 0.58, duty: 0.42, shade: 0.95, farRange: 0.5, sun: 0, sunAngle: 0.9, glints: 0 }, parts: { glints: { off: true } }, speed: 0.9,
     },
+    lunarTerminator: {
+      about: 'A charcoal shadow sweeps across low silver lunar ridges under a sunless sky.',
+      colors: ['#d8d9d7', '#595f6e', '#91959e', '#faf9f5'], speed: 0.55,
+      params: { facets: 14, ridgeHeight: 0.54, sunAngle: 0.23, duty: 0.72, shade: 0.52, farRange: 0, sun: 0, glints: 0 },
+    },
   },
   build(fx) {
     const P = fx.p;

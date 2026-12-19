@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.hide-glue-pot-simmer",
   "src": {
-    "effects/ambient/hide-glue-pot-simmer.ts": "d0766e7d3c2b04a74965a1ec288a486ffdca62fcac3962bde8fcbf6c4b89029c"
+    "effects/ambient/hide-glue-pot-simmer.ts": "f89f15f572f463b6bba55c93be112782017e340f1b6e58c501cf660eef3d6aee"
   },
   "kind": "vapour",
   "kind2": "bubbles",
@@ -22,14 +22,11 @@
       "liquid"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:look:gpt-6.3-astra",
   "at": "2026-12-16T21:36:09.963Z",
   "passes": 2,
   "note": "simmer bubbles, rising steam and burner embers remain",
-  "flags": [
-    "moving-matter:jacket",
-    "moving-matter:innerPot"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -126,6 +123,17 @@
           "quiet small workshop pot",
           "background prop boiler",
           "tiny clean glue kettle"
+        ]
+      },
+      "cloudyKettle": {
+        "e": [
+          "heated kettle water turning cloudy",
+          "water clouds as it heats",
+          "milky water in kettle"
+        ],
+        "c": [
+          "cloudy hot water",
+          "water whitening over flame"
         ]
       }
     },

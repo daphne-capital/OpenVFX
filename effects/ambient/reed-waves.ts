@@ -116,6 +116,18 @@ export default defineEffect({
       colors: ['#73d6ed', '#485294', '#d9eeff'], speed: 0.73,
       params: { span: 2.03, waves: 2, reeds: 0.83, curl: 0.12, pollen: 8 },
     },
+    yellowPollen: {
+      about: 'Bending cattails release a cloud of yellow pollen from their seed heads.',
+      colors: ['#9bb83e', '#37663a', '#bd7728'], density: 3,
+      params: { reeds: 1.08, pollen: 38 },
+      parts: {
+        waves: { off: true },
+        pollen: {
+          colors: ['#ffce16', '#fba30c', '#ffda24', '#ffcf12'], size: 3.8, opacity: 0.3,
+          offset: [0, 1.02], stretch: [1.85, 1.05],
+        },
+      },
+    },
     wildRushes: {
       about: 'High green rushes shed a thick cloud of pollen in a curling gust.',
       colors: ['#88cb50', '#236854', '#ffce56'],

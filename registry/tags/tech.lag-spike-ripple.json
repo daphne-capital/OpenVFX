@@ -142,6 +142,7 @@
     "src": "4d48198b117fe8853f719c3389317e780ca5ae10664eb953b690e8f3043940b5"
   },
   "learned": [
-    "picture stuttering in repeated slices"
+    "picture stuttering in repeated slices",
+    "video freezes then stutters back"
   ]
 }

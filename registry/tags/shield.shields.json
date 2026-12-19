@@ -133,6 +133,7 @@
     "src": "f42ed6daca3b38be10d7b7ed716ce62f395db9e0eec7cb23af599acf84d83472"
   },
   "learned": [
-    "hexagonal net lighting sequentially"
+    "hexagonal net lighting sequentially",
+    "hex grid lights from center"
   ]
 }

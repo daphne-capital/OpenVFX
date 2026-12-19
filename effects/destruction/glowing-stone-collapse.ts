@@ -79,6 +79,18 @@ export default defineEffect({
         grit: { colors: ['#a69b8d', '#695f56'] },
       },
     },
+    stripedGel: {
+      about: 'Glowing pink fractures ripple through a translucent blue gel slab and split it into wavy stripes.',
+      colors: ['#ff2684', '#187bc1', '#ffb064', '#fff4dd'],
+      speed: 0.82, gravity: 0.28, glow: 0.72, stretch: [0.95, 2.15],
+      params: { gauge: 1, radius: 1.72, seam: 0.023, delay: 0.61, chunks: 12, kick: 0.85 },
+      parts: {
+        stone: { opacity: 0.76, colors: ['#49fff1', '#3523b5', '#a4ffff'] },
+        rubble: { off: true },
+        sparks: { off: true },
+        grit: { size: 2.65, colors: ['#36e9ff', '#fd66be'] },
+      },
+    },
     metalSwarm: {
       about: 'A steel bar cracks with glowing seams and breaks into a rising luminous swarm.',
       colors: ['#ffbf2e', '#556373', '#ffe373', '#fffbe6'],

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "arcane.stair-focus",
   "src": {
-    "effects/arcane/stair-focus.ts": "a2ac639fd6f2267188a3e1234bedfb14ceeb501e2a1407b08b407b92437d9494"
+    "effects/arcane/stair-focus.ts": "5164cd7692a70c6cf18c0ab020d9b77baf61855d834f37037039a5574cc10a2d"
   },
   "kind": "wave",
   "kind2": "rim",
@@ -90,6 +90,17 @@
         "c": [
           "misty violet ascent",
           "soft glintless staircase"
+        ]
+      },
+      "undercurrent": {
+        "e": [
+          "underwater stairs glow from below",
+          "submerged steps lit from beneath",
+          "turquoise light under stairs"
+        ],
+        "c": [
+          "underwater staircase",
+          "underlit steps"
         ]
       }
     },

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "fire.bamboo-spark-pop",
+  "src": {
+    "effects/fire/bamboo-spark-pop.ts": "445401a23dafd37719064637b03fe3a1a10006bfc7f157da85fba93323d89ced"
+  },
+  "kind": "spray",
+  "kind2": "flame",
+  "objects": [
+    "bamboo"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire",
+      "explosion"
+    ],
+    "c": [
+      "destruction"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T08:51:42.861Z",
+  "passes": 1,
+  "note": "Small flames burst into opposing spark jets, splinters and cinders.",
+  "flags": []
+}

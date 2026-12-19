@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/death/cloak-ribbons-dissolve.ts": "6a5c9f3b09b28b42b6adbde567290ce290ec64f275391478475e9a06cd738c61",
+    "effects/death/cloak-ribbons-dissolve.ts": "42b1e7a473b8e29ea796d5716c1bc14c7b140abfb5d915a0d05b237c0df3ba82",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/cloak-dissolve-veil.ts": "566cbf6aaa0d73857356823893b10e962cdf1d3f17bcbc1025ad0ca77e10cde2",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "6c72e12c",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 35,
@@ -43,6 +43,7 @@
       "phantomShroud",
       "emberMantle",
       "silkVanish",
+      "smokeCurtain",
       "royalBanner"
     ],
     "variantReach": {
@@ -50,6 +51,7 @@
       "phantomShroud": 2.784,
       "emberMantle": 2.727,
       "silkVanish": 1.523,
+      "smokeCurtain": 1.32,
       "royalBanner": 2.867
     },
     "closest": {

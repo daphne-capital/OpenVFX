@@ -101,6 +101,8 @@
     "src": "9bee20711135514e52a0ae36d1a145a4a6f395abe6df786b547a249369e663c9"
   },
   "learned": [
-    "ball shadow stretching on court"
+    "ball shadow stretching on court",
+    "shadow shrinks under falling stone",
+    "tray shadow sharpens then softens"
   ]
 }

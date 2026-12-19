@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.sinking-straw",
   "src": {
-    "effects/earth/sinking-straw.ts": "baf5a9926c3c45fd996c8847b2a01a91f8e4fd471053f5073441f8610cdf1be2"
+    "effects/earth/sinking-straw.ts": "3ced503d6863c4cfd98d4f3ec1f1f7f881d75536f11934db9912b727385729b2"
   },
   "kind": "vapour",
   "kind2": "spray",
@@ -93,6 +93,17 @@
           "dry stubble debris",
           "faint chaff haze",
           "small spray of stalk fragments"
+        ]
+      },
+      "muddyTumble": {
+        "e": [
+          "straw tumbling across mud",
+          "hay rolling through mud",
+          "stalks flipping over wet soil"
+        ],
+        "c": [
+          "muddy straw",
+          "tumbling sheaf"
         ]
       }
     },

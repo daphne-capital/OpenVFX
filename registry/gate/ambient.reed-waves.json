@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/reed-waves.ts": "3c198aad6a684b5f85ab5af21230b68ffc2288beb16c22c4c8db6e67664a48e2"
+    "effects/ambient/reed-waves.ts": "c58f9a164eab1d6d1a600af2591d264c67458ba84fcbd5b67211ca36dc28611c"
   },
-  "core": "f2966018d",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 18,
@@ -30,11 +30,13 @@
     "variants": [
       "milestone",
       "moonpool",
+      "yellowPollen",
       "wildRushes"
     ],
     "variantReach": {
       "milestone": 1.713,
       "moonpool": 2.03,
+      "yellowPollen": 2.602,
       "wildRushes": 1.452
     },
     "closest": {

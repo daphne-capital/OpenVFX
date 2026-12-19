@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/fire/cooling-line.ts": "afb718f197e3fbd1e2c76876523cc380fc3d6ee0c5949e6598076220e37032c5",
+    "effects/fire/cooling-line.ts": "e2262897f4191ff43983473e3c91f9c020aefa23564c3648b4989725584df5f1",
     "shapes/cooling-line.ts": "d3e91586936004bc658dcbee40fe1648a69320a127a082773314d78cf3668420"
   },
-  "core": "6c72e12c8",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 22,
@@ -37,6 +37,7 @@
     "variants": [
       "moltenTip",
       "laserCut",
+      "razorHairline",
       "weldBead",
       "plasmaScar",
       "emberCrack",
@@ -45,6 +46,7 @@
     "variantReach": {
       "moltenTip": 2.033,
       "laserCut": 2.674,
+      "razorHairline": 2.56,
       "weldBead": 2.62,
       "plasmaScar": 2.491,
       "emberCrack": 2.26,

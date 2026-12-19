@@ -450,6 +450,15 @@ export default defineEffect({
       params: { damage: 0.85, size: 2.3, branches: 6, width: 2.2, jagged: 1.95, forks: 1.3, rings: 0, chips: 1.9 },
       parts: { glow: { size: 1.4 }, impact: { size: 1.8 }, chips: { size: 0.72 } },
     },
+    flintWaves: {
+      about: 'Jagged rings crack outward through flint in successive waves, scattering small stone flakes.',
+      colors: ['#57585b', '#696961', '#a29885', '#a6a39b'],
+      blend: 'normal',
+      glow: 0,
+      speed: 0.52,
+      params: { damage: 0.96, size: 2.45, branches: 12, width: 0.75, jagged: 1.85, forks: 0, rings: 1.12, chips: 1.4 },
+      parts: { branches: { size: 0.34 }, glow: { off: true }, impact: { off: true } },
+    },
     skyRift: {
       about: 'Dark fissures fork slowly across a bright sky without a flash or falling debris.',
       colors: ['#30294e', '#262041', '#211d37', '#0b0916'],

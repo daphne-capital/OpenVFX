@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ui/hourly-dial-flare.ts": "d4f0c179869bb28db8668cfc053d84166beee73232a002b757bdaebb862cf244",
+    "effects/ui/hourly-dial-flare.ts": "f52b89f7fca160bd43729b449131be72002f8c2ccfa6f398f00a7575eea17d45",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/hourly-dial-flare.ts": "5a19735770a66973739ca535ea970e2c7cbf3dc937ed52ae9648cb5c3081706b"
   },
-  "core": "f8ffcfc44",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -35,12 +35,14 @@
     "variants": [
       "midnight",
       "pocketWatch",
-      "sundial"
+      "sundial",
+      "temperatureWarning"
     ],
     "variantReach": {
       "midnight": 2.496,
       "pocketWatch": 1.847,
-      "sundial": 2.463
+      "sundial": 2.463,
+      "temperatureWarning": 1.867
     },
     "closest": {
       "id": "water.stone-runes",

@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/cloud-web.ts": "8bd60c6912d817f758eea54253e4c7187c1432d3530225f55182aeb411345f76",
+    "effects/ambient/cloud-web.ts": "263b847477d8f630d39c27cebdc24726905dc8e4dda10bd58753ad5b9e88f683",
     "shapes/cloud-web.ts": "aec88d5e303510c80b9318bc5e060727ead6f9e157ca937110ddd0e2a539ee4e"
   },
-  "core": "6c72e12c8",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -28,11 +28,13 @@
       "threads"
     ],
     "variants": [
+      "fireflyMesh",
       "silverWall",
       "cirrus",
       "emberLace"
     ],
     "variantReach": {
+      "fireflyMesh": 2.5,
       "silverWall": 3.375,
       "cirrus": 3.875,
       "emberLace": 1.9

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.leaf-tip-drips",
   "src": {
-    "effects/water/leaf-tip-drips.ts": "c808a4d67eedf76c9b79dacd5b639a56889e4c15e7099c5bc546b166460c7c16"
+    "effects/water/leaf-tip-drips.ts": "29d14fe3b9b2b7181f97d2b40c1fa562f103c99b67b11ceaed9ccfd4e87c0f95"
   },
   "kind": "drops",
   "kind2": null,
@@ -20,13 +20,11 @@
       "liquid"
     ]
   },
-  "by": "text:gpt-6.3-astra",
+  "by": "migrate:astra-build-7162",
   "at": "2026-12-18T09:50:23.456Z",
   "passes": 2,
   "note": "Beads swell, pinch free and fall with fine spray.",
-  "flags": [
-    "moving-matter:canopy"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -100,6 +98,17 @@
           "squall drenched plant",
           "rapid leaf dribble"
         ]
+      },
+      "risingDew": {
+        "e": [
+          "droplets rise from leaf underside",
+          "dew floats up from leaves",
+          "upward water drops beneath foliage"
+        ],
+        "c": [
+          "reverse gravity leaf drips",
+          "floating dewdrops"
+        ]
       }
     },
     "by": "look:gpt-6.3-astra",
@@ -110,6 +119,7 @@
     "raindrops dripping off canvas edge",
     "rain beads on umbrellas",
     "wet leaves shaking off raindrops",
-    "quivering dewdrop falls from reed"
+    "quivering dewdrop falls from reed",
+    "swaying mangrove leaves scatter droplets"
   ]
 }

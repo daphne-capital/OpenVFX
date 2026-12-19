@@ -1,16 +1,16 @@
 {
   "id": "fire.flame-flare-embers",
-  "author": "build-d-262",
+  "author": "astra-build-6981",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/fire/flame-flare-embers.ts": "8c90f8a7ba04e18cd29ccaea4936c4362786ad0f62a7ac001b242cffc2373475",
+    "effects/fire/flame-flare-embers.ts": "4341bfe0299388956cb685418e46b7069a69fbc073c7bcd5443b9df94aacc410",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/flame-flare.ts": "91bb42aae3c29541de3cd1dd70b195ce338775e3bdf835c21fab682824370b6d"
   },
-  "sheet": "3537c7eaee15757b37b797de65018fc05eb1739c7241009d7ccc168335a7e3a4",
-  "at": "2026-12-17T07:27:11.731Z",
+  "sheet": "a2d4c4c4d733120c6912a8093c8b27a33efef66e6fbda1c89811c39a9c573f2c",
+  "at": "2026-12-19T07:35:22.937Z",
   "history": []
 }

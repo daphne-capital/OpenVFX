@@ -1,0 +1,15 @@
+{
+  "id": "ambient.leash-rewind",
+  "author": "astra-build-7093",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/leash-rewind.ts": "21b37a8914da214f1a3845bcebf1aaae58d87d61f0a739ec53d40dbd4f47aa5f",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "02551ade201b272b3c7e1fc97a34ab548afb4f12b6cf44a3aa2bd91e3d56b459",
+  "at": "2026-12-19T08:18:52.966Z",
+  "history": []
+}

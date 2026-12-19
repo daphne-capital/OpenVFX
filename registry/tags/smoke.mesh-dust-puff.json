@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "smoke.mesh-dust-puff",
+  "src": {
+    "effects/smoke/mesh-dust-puff.ts": "c1099864bd1f3dcd5b0c7833370d5cccaf97f8ccde11da89ab3fbb224ea6d753"
+  },
+  "kind": "vapour",
+  "kind2": "motes",
+  "objects": [
+    "mesh"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke",
+      "earth"
+    ],
+    "c": [
+      "wind"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T08:51:42.718Z",
+  "passes": 1,
+  "note": "Powder jets expand above a low puff with trailing grains.",
+  "flags": [
+    "moving-matter:mesh"
+  ]
+}

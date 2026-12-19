@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.low-poly",
   "src": {
-    "effects/ambient/low-poly.ts": "6836bc0f5612eed3676d54713663dcb7c9a8efe320260c434536b4617598d581"
+    "effects/ambient/low-poly.ts": "1832b29a918553af1c91676421dc41cb7c293ca01eb83b0dfdeddb46923c938f"
   },
   "kind": "sweep",
   "kind2": null,
@@ -151,6 +151,17 @@
           "darkening earth ridges",
           "earthen ridge shadow sweep"
         ]
+      },
+      "lunarTerminator": {
+        "e": [
+          "shadow sweeps across lunar ridges",
+          "moon terrain shadow sweep",
+          "lunar terminator crossing mountains"
+        ],
+        "c": [
+          "silver ridges falling into darkness",
+          "moon surface moving shadows"
+        ]
       }
     },
     "by": "look:gemini-3-pro",
@@ -158,6 +169,8 @@
     "src": "0c73383b808e4f5f694a5aca2cbab9bb7dfe803172bf57cf5075ce1acaaffb51"
   },
   "learned": [
-    "orange sunrise on rocky slope"
+    "orange sunrise on rocky slope",
+    "shadow sweeps across lunar ridges",
+    "seasonal sun path over ridge"
   ]
 }

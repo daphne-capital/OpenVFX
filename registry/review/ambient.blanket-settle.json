@@ -1,0 +1,15 @@
+{
+  "id": "ambient.blanket-settle",
+  "author": "astra-build-6842",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/blanket-settle.ts": "fffdd45bf2c23b2c8e49fd839565f0921ae610cb4fc7b327a4825a1e1e8ff531",
+    "shapes/ambient-blanket-settle.ts": "bc8605b6123cec98e207755f54f136fd9d504c1c759f1f395bd5076606f844ac"
+  },
+  "sheet": "f2a5e40097016c8966db441f90f1facf90d917386bed7006537843333bed4e41",
+  "at": "2026-12-19T07:00:23.432Z",
+  "history": []
+}

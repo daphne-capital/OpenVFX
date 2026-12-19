@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.cloud-web",
   "src": {
-    "effects/ambient/cloud-web.ts": "8bd60c6912d817f758eea54253e4c7187c1432d3530225f55182aeb411345f76"
+    "effects/ambient/cloud-web.ts": "263b847477d8f630d39c27cebdc24726905dc8e4dda10bd58753ad5b9e88f683"
   },
   "kind": "branch",
   "kind2": "fog",
@@ -100,6 +100,17 @@
           "quick curling fire wisps",
           "smoldering campfire haze"
         ]
+      },
+      "fireflyMesh": {
+        "e": [
+          "fireflies weaving a glowing mesh",
+          "firefly light net",
+          "golden lights on green web"
+        ],
+        "c": [
+          "luminous mesh",
+          "glowing green lattice"
+        ]
       }
     },
     "by": "look:gpt-6.3-astra",
@@ -107,6 +118,7 @@
     "src": "8bd60c6912d817f758eea54253e4c7187c1432d3530225f55182aeb411345f76"
   },
   "learned": [
-    "thin cloud web growing"
+    "thin cloud web growing",
+    "pearly cloud forming above mountains"
   ]
 }

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.sun-rings",
   "src": {
-    "effects/ambient/sun-rings.ts": "22c37bb27605b50c815e0be394b6cfa2b14927be8de3e9978fe34020d944aae0"
+    "effects/ambient/sun-rings.ts": "ae76320de61886f154e2c3b878f3ad24159efea0e5f8e4ca28dccccbad0816f8"
   },
   "kind": "rings",
   "kind2": "sky",
@@ -95,6 +95,17 @@
           "compact purple star beacon",
           "tight stellar pulses",
           "deep space signal"
+        ]
+      },
+      "icyWindow": {
+        "e": [
+          "halo widening around icy window",
+          "frosted porthole expanding halo",
+          "cold light around round window"
+        ],
+        "c": [
+          "frozen glass rim",
+          "expanding ice blue ring"
         ]
       }
     },

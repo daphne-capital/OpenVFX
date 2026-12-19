@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/canids.ts": "6284b555dedd77a47f05ed5179d90006f8c05f3348a70332b779c7b0db2ecb29",
+    "effects/ambient/canids.ts": "c93fc7732499e0a1fb5d4fc84a854e536de024320e9780eb973cad7f7d94169a",
     "shapes/ambient-canid.ts": "27aa0b4f3f22c60e01d42728adfcaa2bba5d30c84f7e958d1975a45524995316",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "6c72e12c8",
+  "core": "3d8004f42",
   "warned": [
     "disc-hole-zero"
   ],
@@ -43,7 +43,8 @@
       "pup",
       "aurora",
       "clear",
-      "silhouette"
+      "silhouette",
+      "moonlitSteel"
     ],
     "variantReach": {
       "blizzard": 3.01,
@@ -51,7 +52,8 @@
       "pup": 3.197,
       "aurora": 3.362,
       "clear": 3.01,
-      "silhouette": 3.538
+      "silhouette": 3.538,
+      "moonlitSteel": 3.468
     },
     "closest": {
       "id": "ambient.coiled-spring-toy-stair-walk",

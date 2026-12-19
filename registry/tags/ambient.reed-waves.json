@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.reed-waves",
   "src": {
-    "effects/ambient/reed-waves.ts": "3c198aad6a684b5f85ab5af21230b68ffc2288beb16c22c4c8db6e67664a48e2"
+    "effects/ambient/reed-waves.ts": "c58f9a164eab1d6d1a600af2591d264c67458ba84fcbd5b67211ca36dc28611c"
   },
   "kind": "sweep",
   "kind2": "motes",
@@ -95,6 +95,17 @@
           "dense pollen swirl",
           "windswept marsh plants"
         ]
+      },
+      "yellowPollen": {
+        "e": [
+          "bending reeds release yellow clouds",
+          "cattails shedding yellow pollen",
+          "golden pollen cloud above reeds"
+        ],
+        "c": [
+          "marsh grass in bloom",
+          "wetland pollen drift"
+        ]
       }
     },
     "by": "look:gpt-6.3-astra",
@@ -108,6 +119,7 @@
     "warm rim light on reeds",
     "shivering reeds blue wave",
     "swaying reed pods with motes",
-    "sunlight moves across reeds"
+    "sunlight moves across reeds",
+    "bending reeds release yellow clouds"
   ]
 }

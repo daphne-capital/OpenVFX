@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.crack-spread",
   "src": {
-    "effects/destruction/crack-spread.ts": "63af235d14adeb9739bed5c1090eb3cd7910ac9f3b1c99464e2f5ae2ddfd866b"
+    "effects/destruction/crack-spread.ts": "04ab66ad0f51b765ad24d617bad4b6b0a76a357552e91b819ac2896fbf4d8b1a"
   },
   "kind": "branch",
   "kind2": null,
@@ -163,6 +163,17 @@
           "smoky streaks around flue",
           "charcoal branches on masonry"
         ]
+      },
+      "flintWaves": {
+        "e": [
+          "flint cracks in concentric waves",
+          "concentric stone fractures",
+          "flint fracture rings"
+        ],
+        "c": [
+          "rock cracking in waves",
+          "concentric cracks spreading outward"
+        ]
       }
     },
     "by": "look:gemini-3-pro",
@@ -176,6 +187,7 @@
     "shaking black stone wall splits",
     "ice fractures spreading across fabric",
     "tremor splits ice in bursts",
-    "flint cracks in concentric waves"
+    "flint cracks in concentric waves",
+    "river rock cracks underfoot"
   ]
 }

@@ -147,6 +147,7 @@
   },
   "learned": [
     "glowing telemetry line drop",
-    "scrolling blue pressure graph"
+    "scrolling blue pressure graph",
+    "tide chart curve draws itself"
   ]
 }

@@ -137,6 +137,7 @@
   },
   "learned": [
     "widening light circle darkening edges",
-    "spreading dark ring from latch"
+    "spreading dark ring from latch",
+    "speckled dark halo spreads outward"
   ]
 }

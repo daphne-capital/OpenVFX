@@ -37,6 +37,13 @@ export default defineEffect({
     glints: { default: 10, min: 0, max: 20, about: 'How many sparkles flare around the ring as it closes; 0 for none.' },
   },
   variants: {
+    lyreSoundhole: {
+      about: 'Two fine strands of golden light bend around the rim of a lyre soundhole and meet in a circle.',
+      colors: { primary: '#e6801e', secondary: '#723412', accent: '#ffc655', core: '#ffcf65' },
+      speed: 1.3, glow: 0.5,
+      params: { lensMass: 1.2, sourceOffset: 0.085, ringThickness: 0.17, sourceStretch: 2.4, driftAngle: 1.35, stars: 0, glints: 0 },
+      parts: { lens: { off: true }, halo: { off: true } },
+    },
     vapourLens: {
       about: 'Light bends into a pale ring of vapour that thins and drifts apart in two wisps.',
       colors: { primary: '#89b5c4', secondary: '#506982', accent: '#b6d9dc', core: '#d9edee' },

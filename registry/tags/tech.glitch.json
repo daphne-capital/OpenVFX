@@ -147,6 +147,7 @@
     "src": "5c94f1b356ee2789a721713ab08ce01012fe4618cceec1ec4e2b9f7be5f34798"
   },
   "learned": [
-    "color fringe"
+    "color fringe",
+    "diagonal static burst and shake"
   ]
 }

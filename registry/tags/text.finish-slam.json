@@ -136,5 +136,8 @@
     "by": "look:gemini-2.5-pro",
     "at": "2026-12-16T21:38:31.390Z",
     "src": "7c8eb6a5f3694f3d20b840a203a24367e18fa86308a9a53ed900869c26206fa9"
-  }
+  },
+  "learned": [
+    "final move tally stamped onscreen"
+  ]
 }

@@ -127,11 +127,14 @@
         "e": [
           "green flakes falling onto plate",
           "sprinkle chopped herbs",
-          "parsley flakes on dish"
+          "parsley flakes on dish",
+          "chopped herbs raining onto rice",
+          "falling herbs over rice"
         ],
         "c": [
           "herb garnish",
-          "plating food"
+          "plating food",
+          "rice bowl garnish"
         ]
       }
     },
