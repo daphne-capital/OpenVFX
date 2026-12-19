@@ -130,5 +130,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:32.698Z",
     "src": "c930fbd412d031ef51d206e566b792f505c9cc24b082979c7248bfe271f44cf1"
-  }
+  },
+  "learned": [
+    "coarse static from spreading ring"
+  ]
 }

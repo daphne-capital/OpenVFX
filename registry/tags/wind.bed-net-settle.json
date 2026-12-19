@@ -24,5 +24,8 @@
   "flags": [
     "moving-matter:bed",
     "moving-matter:hoop"
+  ],
+  "learned": [
+    "sleeping net swings gently"
   ]
 }

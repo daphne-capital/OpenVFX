@@ -160,5 +160,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:31.256Z",
     "src": "c4d0c1bdee5cb0b368ad5fcbe05b7ad10c433117f9a41d984e3db3ec9b2ea4a9"
-  }
+  },
+  "learned": [
+    "peeling sticky note edge"
+  ]
 }

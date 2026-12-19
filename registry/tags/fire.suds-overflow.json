@@ -26,5 +26,8 @@
   "note": "Burning foam surges over the edge, shedding bubbles and cinders.",
   "flags": [
     "moving-matter:rim"
+  ],
+  "learned": [
+    "metallic froth spilling over bowl"
   ]
 }

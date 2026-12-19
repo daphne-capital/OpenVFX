@@ -150,6 +150,7 @@
     "src": "a0a66795c9c7b941aeaab84e37ffb66354d40d9fec460b86597437fab9129ec1"
   },
   "learned": [
-    "selected outline"
+    "selected outline",
+    "glowing outline moving between bars"
   ]
 }

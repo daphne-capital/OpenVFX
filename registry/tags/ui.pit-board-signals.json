@@ -148,5 +148,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:32.530Z",
     "src": "4c8dde24fcdde92b63eea369af5b22ca57342837edb937e4c22261a419f1b2dc"
-  }
+  },
+  "learned": [
+    "chalk tiles flipping row"
+  ]
 }

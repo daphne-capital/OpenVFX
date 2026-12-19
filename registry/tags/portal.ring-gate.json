@@ -136,5 +136,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:40.090Z",
     "src": "54a26913c9545ba7b7edcae8d7f73171fd6264ba15c65a57cc2811ce161d8440"
-  }
+  },
+  "learned": [
+    "rotating gate light arc"
+  ]
 }

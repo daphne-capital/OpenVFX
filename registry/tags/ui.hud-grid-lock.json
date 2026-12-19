@@ -97,6 +97,7 @@
     "src": "eb0e5db2ca0a5c659369d3c18288544e40da973f21812695fd2ba1caa7fd3840"
   },
   "learned": [
-    "fading crosshair touch array"
+    "fading crosshair touch array",
+    "hud ticks locking into grid"
   ]
 }
