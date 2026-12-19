@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "light.gecko-grip",
+  "src": {
+    "effects/light/gecko-grip.ts": "c0120d974dc887e37f521006d4297b3dc0ed5bafbe5d0c7cc51e169fa79d9f93"
+  },
+  "kind": "glow",
+  "kind2": "figure",
+  "objects": [
+    "foot",
+    "pads"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "light",
+      "footstep",
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T11:54:00.569Z",
+  "passes": 1,
+  "note": "Split: foot and pads are anatomy; spill and reflection remain.",
+  "flags": []
+}

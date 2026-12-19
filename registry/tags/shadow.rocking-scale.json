@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "shadow.rocking-scale",
+  "src": {
+    "effects/shadow/rocking-scale.ts": "d053d342cb5c360ec54d7865e5879ababb514a67bfe045db99919923bae8094e"
+  },
+  "kind": "shadow",
+  "kind2": "jolt",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T11:54:00.872Z",
+  "passes": 1,
+  "note": "Only projected light and rocking scale shadows appear, no physical balance.",
+  "flags": []
+}

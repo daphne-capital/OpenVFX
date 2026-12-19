@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "smoke.ghost-hat-rise",
+  "src": {
+    "effects/smoke/ghost-hat-rise.ts": "2b6eee9344a0558779dc407b07377e8b08b69e9ea8897347d488da859a9e7f91"
+  },
+  "kind": "vapour",
+  "kind2": "motes",
+  "objects": [
+    "hats"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke",
+      "arcane"
+    ],
+    "c": [
+      "summon"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T11:54:00.270Z",
+  "passes": 1,
+  "note": "Paired rising wisps and drifting stardust remain without hats.",
+  "flags": [
+    "moving-matter:hats"
+  ]
+}

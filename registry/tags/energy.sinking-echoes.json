@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "energy.sinking-echoes",
+  "src": {
+    "effects/energy/sinking-echoes.ts": "8b8182d7e4be1913bf07c1fe00aa165fddee11595f209d625ea25d7853ed7818"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [
+    "ground"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy",
+      "earth"
+    ],
+    "c": [
+      "footstep",
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T11:54:00.686Z",
+  "passes": 1,
+  "note": "Echo rings descend and fade alongside flecks of grit.",
+  "flags": []
+}

@@ -5,7 +5,7 @@
     "effects/fire/pepper-sear.ts": "13877fd5e16bc69dcbc4fcbef9dcb39e2872e15cd78a48d0a8b6654db708a10a"
   },
   "kind": "spray",
-  "kind2": "rings",
+  "kind2": "creep",
   "objects": [
     "peppers"
   ],
@@ -20,9 +20,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T10:49:35.774Z",
-  "passes": 1,
-  "note": "Crackling oil rings spit sparks and airborne droplets.",
+  "at": "2026-12-19T11:54:00.708Z",
+  "passes": 2,
+  "note": "Hot oil rings spit sparks and droplets without the chillies.",
   "flags": [
     "moving-matter:peppers"
   ],

@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "light.belly-gem",
+  "src": {
+    "effects/light/belly-gem.ts": "adef95331ee83612bd676f6af988f50344a2bb2eacb89b01fb5d1b42b13dc6a3"
+  },
+  "kind": "glow",
+  "kind2": "glints",
+  "objects": [
+    "belly",
+    "gem"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "pickup",
+      "reward",
+      "aura"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T11:54:00.618Z",
+  "passes": 1,
+  "note": "Pulsing rays and a moving glint remain without creature or jewel.",
+  "flags": []
+}

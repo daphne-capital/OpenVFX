@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "portal.gateway-floor-fold",
+  "src": {
+    "effects/portal/gateway-floor-fold.ts": "da7e9154e517cbce9c70df22a9d7bbe075bdbee92646ac38b757416f89f2c67a"
+  },
+  "kind": "peel",
+  "kind2": "rim",
+  "objects": [
+    "socket",
+    "hinges",
+    "arch"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "portal"
+    ],
+    "c": [
+      "tech",
+      "arcane"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T11:54:00.456Z",
+  "passes": 1,
+  "note": "Seal, inlay and contact lines may still suggest the hinged fold.",
+  "flags": []
+}

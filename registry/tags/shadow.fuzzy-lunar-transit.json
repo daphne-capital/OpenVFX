@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "shadow.fuzzy-lunar-transit",
+  "src": {
+    "effects/shadow/fuzzy-lunar-transit.ts": "3419a24ee31b67f5fc7a0a14d22a472e2bec82223fb0da07180dfdbe5df36d32"
+  },
+  "kind": "shadow",
+  "kind2": "sky",
+  "objects": [
+    "moon"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "cosmic"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T11:54:00.838Z",
+  "passes": 1,
+  "note": "A diffuse moving spot crosses the remaining halo.",
+  "flags": []
+}

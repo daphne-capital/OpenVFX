@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "shadow.ghost-wolves",
+  "src": {
+    "effects/shadow/ghost-wolves.ts": "6db816814e51994b157e16040f28ba0d4430cc25a3e3570d2ac2946f09d5f7bf"
+  },
+  "kind": "shadow",
+  "kind2": "figure",
+  "objects": [
+    "wolves"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "summon"
+    ],
+    "c": [
+      "arcane"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T11:54:00.438Z",
+  "passes": 1,
+  "note": "Split: wolves are figures; projected silhouettes run through mist and wisps.",
+  "flags": [
+    "split-shape:wolves:shadow-ghost-wolves#ghostWolf"
+  ]
+}
