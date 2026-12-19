@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.fence-snow-shake",
   "src": {
-    "effects/ice/fence-snow-shake.ts": "8e665109a44a15d89f83c4fb86ee73edcfb88a49e799798bf0f16b4c2408e376"
+    "effects/ice/fence-snow-shake.ts": "3021bd3fed5b8bc15b34c6768be2126025853716e0f83d574b2e3983a0ef28f9"
   },
   "kind": "spray",
   "kind2": "jolt",
@@ -93,6 +93,17 @@
         "c": [
           "small snowy fence twitch",
           "light snow dusting"
+        ]
+      },
+      "roofSlide": {
+        "e": [
+          "roof snow tumbling past window",
+          "snow sliding off roof",
+          "snow clumps falling from eaves"
+        ],
+        "c": [
+          "packed snow breaking loose",
+          "sudden roof snow slide"
         ]
       }
     },

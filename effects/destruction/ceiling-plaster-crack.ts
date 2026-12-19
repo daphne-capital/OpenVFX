@@ -361,6 +361,24 @@ export default defineEffect({
         fallSpeed: 0.7,
       },
     },
+    roofUpkeep: {
+      about: 'Mint and gold motes drift down from the roof edge during routine upkeep.',
+      colors: ['#72dbb0', '#356565', '#ffcb60', '#fff0ad'],
+      speed: 0.82,
+      glow: 0.65,
+      parts: {
+        cracks: { off: true },
+        dustCloud: { off: true },
+      },
+      params: {
+        span: 1.45,
+        jagged: 0.35,
+        dustCount: 0.5,
+        dustSize: 0.91,
+        chunkCount: 0,
+        fallSpeed: 0.94,
+      },
+    },
     bareCrack: {
       about: 'Ceiling cracks and falling plaster dust without the ceiling slab, ready to place over custom ceiling art.',
       colors: ['#6aa4e8', '#3c6294', '#c9e2ff'],

@@ -15,7 +15,7 @@ export default defineEffect({
   },
   events: ['hit.heavy'],
   timing: 'once', duration, extent: 2.25, extentMax: 2.85,
-  kind: 'deform', objects: ['fence'],
+  kind: 'spray', objects: ['fence'],
   params: {
     span: { default: 2.1, min: 1.55, max: 2.65, about: 'Half span of the loaded fence in world units.' },
     timber: { default: 0.64, min: 0, max: 1, about: 'Weight of the planks, or 0 for a single suspended wire.' },
@@ -41,6 +41,12 @@ export default defineEffect({
       about: 'A short garden fence gives a light shiver and sheds a dusting of snow.',
       params: { span: 1.6, timber: 0.26, depth: 0.06, bend: 0.115, count: 28, toss: 0.55 },
       speed: 1.25, parts: { fence: { colors: ['#4a9b88', '#214d56', '#9ad0ae'] } },
+    },
+    roofSlide: {
+      about: 'Packed snow breaks loose from an eave and tumbles past the window in one sudden shower.',
+      params: { timber: 0, span: 2.2, depth: 0.14, bend: 0.09, frequency: 2.25, count: 60, toss: 0.48 },
+      colors: { primary: '#4277a5', accent: '#77add2', core: '#c3dfef' },
+      speed: 1.18, parts: { fence: { off: true }, clumps: { size: 1.8 }, powder: { size: 0.55 } },
     },
   },
   build(fx) {

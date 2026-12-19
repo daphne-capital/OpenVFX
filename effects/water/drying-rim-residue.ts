@@ -1,0 +1,51 @@
+import { clamp01, defineEffect, ease } from '../../core/index.ts';
+import { rimCoat } from '../../shapes/drying-rim-residue.ts';
+
+const duration = 3;
+type Control = 'radius' | 'depth' | 'band' | 'dryTime' | 'count' | 'run' | 'grain';
+
+export default defineEffect({
+  id: 'water.drying-rim-residue',
+  title: 'Amber residue drying around a rim',
+  category: 'water',
+  use: 'Centre on the mouth of a cup or vial after pouring so the wet glaze retreats into a crust along the lip.',
+  find: {
+    en: ['amber residue drying around rim', 'syrup crust on cup lip', 'dried honey drips', 'sticky bottle mouth', 'resin tide mark', 'evaporating potion stain'],
+    zh: ['杯口琥珀色残液干涸', '瓶口糖浆结痂', '蜂蜜干痕', '杯沿挂液', '药水残渍'],
+  },
+  events: ['water.splash'],
+  timing: 'once', duration, extent: 1.8, extentMax: 2.45,
+  kind: 'liquid', objects: ['rim'],
+  params: {
+    radius: { default: 1.36, min: 0.85, max: 1.86, about: 'Distance from the centre to the rolled lip in units.' },
+    depth: { default: 0.53, min: 0.32, max: 0.81, about: 'Apparent depth of the opening relative to its width.' },
+    band: { default: 0.15, min: 0.10, max: 0.22, about: 'Thickness of syrup caught around the rim.' },
+    dryTime: { default: 0.55, min: 0.31, max: 0.66, about: 'Fraction of the play spent losing the wet shine.' },
+    count: { default: 5, min: 2, max: 8, about: 'Number of runs clinging to the near edge.' },
+    run: { default: 0.21, min: 0.09, max: 0.28, about: 'Length of the longest attached drip relative to the opening.' },
+    grain: { default: 1, min: 0.25, max: 1.65, about: 'Coarseness of the broken edge left by evaporation.' },
+  },
+  variants: {
+    molasses: { about: 'Heavy dark syrup leaves broad streaks on a low jar.', colors: ['#d27429', '#552109', '#ffbf58'], params: { band: 0.22, depth: 0.35, run: 0.28, dryTime: 0.66, count: 4 } },
+    salt: { about: 'A fine white mineral scale dries quickly around a wide opening.', colors: ['#e8f9ff', '#5e839e', '#c2d4ea'], params: { grain: 1.65, run: 0.09, dryTime: 0.32, depth: 0.79, band: 0.11 } },
+    cordial: { about: 'Many small red droplets cling to a narrow bottle neck.', colors: ['#ce254b', '#570d2a', '#ff9678'], params: { count: 8, radius: 0.94, run: 0.16, grain: 0.4 } },
+  },
+  build(fx) {
+    const { radius, depth, band, dryTime, count, run, grain } = fx.p as Record<Control, number>;
+    const phase = fx.rand.range(0.1, 9.9);
+    const box = radius / 0.77 * Math.sqrt(fx.intensity);
+    const dry = (u: number) => clamp01((u - 0.105) / dryTime);
+    const open = (u: number) => ease.smooth(clamp01(u / 0.12)) * (1 - ease.smooth(clamp01((u - 0.78) / 0.18)));
+    const size = (u: number) => box * Math.min(1, 3 * open(u));
+    const coat = { phase, dry, band, depth, run, count: Math.round(count), grain, open };
+    const film = { size, dur: duration, glow: 0 };
+    fx.shape(rimCoat, { ...film, name: 'rim', color: 'secondary', color2: 'primary', color3: 'accent', p: { ...coat, layer: 0 } });
+    for (const [name, layer] of [['crust', 1], ['syrup', 2], ['runs', 4]] as const) {
+      const tinted = fx.recoloured(name);
+      fx.shape(rimCoat, { ...film, name, color: tinted ? 'primary' : 'gold', color2: 'secondary', color3: 'accent',
+        p: { ...coat, layer, tint: tinted ? 1 : 0 } });
+    }
+    fx.shape(rimCoat, { ...film, name: 'reflections', color: 'core', p: { ...coat, layer: 3 } });
+    fx.sound('pop', { at: 0.09, volume: 0.23 });
+  },
+});

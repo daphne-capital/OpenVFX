@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.ceiling-plaster-crack",
   "src": {
-    "effects/destruction/ceiling-plaster-crack.ts": "81ed49cc1e20bd493e2a72afb4511abec1dbc4a95138006474640d9255b78e11"
+    "effects/destruction/ceiling-plaster-crack.ts": "d4d7b972dce44086003a182c68ff6b13f7c8a0eeb4caaed6a17a309ec991d555"
   },
   "kind": "branch",
   "kind2": "debris",
@@ -112,6 +112,17 @@
         "c": [
           "attic dust shower",
           "tremor shakes rafters"
+        ]
+      },
+      "roofUpkeep": {
+        "e": [
+          "upkeep particles falling from roof",
+          "roof maintenance motes",
+          "building upkeep particle shower"
+        ],
+        "c": [
+          "gold particles under eaves",
+          "roof repair sparkles"
         ]
       }
     },

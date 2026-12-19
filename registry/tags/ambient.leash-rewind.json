@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.leash-rewind",
   "src": {
-    "effects/ambient/leash-rewind.ts": "21b37a8914da214f1a3845bcebf1aaae58d87d61f0a739ec53d40dbd4f47aa5f"
+    "effects/ambient/leash-rewind.ts": "21188692a78c554a838cbb73914c09af5c97e47990a504d2499dea6e602bd151"
   },
   "kind": "cord",
   "kind2": null,
@@ -20,15 +20,11 @@
       "nature"
     ]
   },
-  "by": "text:gpt-6.3-astra",
+  "by": "migrate:astra-build-7357",
   "at": "2026-12-19T09:43:28.841Z",
   "passes": 2,
   "note": "The slack lead winds into a growing coil and clicks shut.",
-  "flags": [
-    "moving-matter:grip",
-    "moving-matter:reel",
-    "moving-matter:clasp"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -96,6 +92,17 @@
         "c": [
           "heavy retractable strap",
           "oversized leash clasp"
+        ]
+      },
+      "vineSnap": {
+        "e": [
+          "vine snaps back and coils",
+          "tendril curls into spiral",
+          "stretched vine recoils"
+        ],
+        "c": [
+          "green vine",
+          "curling tendril"
         ]
       }
     },
