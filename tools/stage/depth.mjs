@@ -125,6 +125,27 @@ function metrics(a, b, base, other, w, h, mirror = false) {
   return { rgb: mean(delta), okLab: mean(color), gradient: sharp.map(mean), pixels: n };
 }
 
+// Measure each image on its own support. Compare adjacent columns on the same
+// covered rows so a change in silhouette height is not itself a luminance jump.
+function detail(im, base, w, h) {
+  const covered = p => Math.max(...[0, 1, 2].map(c => Math.abs(im[p+c]-base[p+c]))) >= 5;
+  const lum = p => .2126*im[p] + .7152*im[p+1] + .0722*im[p+2];
+  let n = 0, sum = 0, squares = 0, jump = 0, column = 0;
+  for (let x = 1; x < w-1; x++) {
+    let diff = 0, rows = 0;
+    for (let y = 1; y < h-1; y++) {
+      const p = (y*w+x)*4;
+      if (!covered(p)) continue;
+      const l = lum(p);
+      n++; sum += l; squares += l*l;
+      if (covered(p-4)) { diff += l-lum(p-4); rows++; }
+    }
+    if (rows && Math.abs(diff/rows) > jump) { jump = Math.abs(diff/rows); column = x; }
+  }
+  if (!n) throw new Error('Empty capture');
+  return { contrast: +Math.sqrt(Math.max(0, squares/n-(sum/n)**2)).toFixed(3), jump: +jump.toFixed(3), column };
+}
+
 export async function picture(job) {
   const i = Math.min(job, 3), strip = job === 4, presets = job === 5;
   const w = strip ? 295 : 336, h = strip ? 255 : 284;
@@ -160,9 +181,16 @@ export async function picture(job) {
     const compare = (a, b, j) => metrics(a, b, base[j], base[j], w, h);
     const report = { theme: theme.id, volumes };
     if (presets) report.adjacent = data.slice(1).map((r, k) => r.map((f, j) => compare(data[k][j], f, j).rgb));
-    else if (strip) report.lights = data.map(r => r.slice(1).map((f, j) => compare(r[j], f, j).rgb));
-    else {
+    else if (strip) {
+      report.lights = data.map(r => r.slice(1).map((f, j) => compare(r[j], f, j).rgb));
+      report.bestContrast = data[1].map((im, j) => detail(im, base[j], w, h).contrast);
+      report.contrast14over1 = +(report.bestContrast[3]/report.bestContrast[1]).toFixed(4);
+    } else {
       report.comparison = cols.map((_, j) => compare(data[0][j], data[1][j], j));
+      report.sides = [0, 2].map(j => {
+        const [lite, best] = report.comparison[j].gradient;
+        return { angle: cols[j], bestOverLite: +(best/lite).toFixed(4), ...detail(data[1][j], base[j], w, h) };
+      });
       report.mirror = data.map(r => metrics(r[0], r[2], base[0], base[2], w, h, true).rgb);
     }
     log.push(report);
