@@ -1,0 +1,80 @@
+{
+  "v": 1,
+  "id": "light.window-silhouette",
+  "search": {
+    "en": {
+      "e": [
+        "moving window silhouette",
+        "someone walks past window",
+        "shadow crossing bright window",
+        "person passing behind pane",
+        "backlit window walker",
+        "figure moving behind window"
+      ],
+      "c": [
+        "lit window with person",
+        "passing human shadow",
+        "movement behind glass",
+        "silhouette in glowing frame",
+        "someone inside the house",
+        "window shadow walking right",
+        "dark profile walking",
+        "figure in upstairs window",
+        "glimpse of a stranger",
+        "room light silhouette"
+      ],
+      "l": [
+        "haunted house clue",
+        "nighttime surveillance",
+        "stealth patrol hint",
+        "occupied room",
+        "eerie passerby",
+        "mystery scene"
+      ]
+    },
+    "zh": {
+      "e": [
+        "人影从亮窗前走过",
+        "窗内人影掠过",
+        "玻璃后走动的剪影"
+      ],
+      "c": [
+        "窗户黑影",
+        "屋内有人",
+        "逆光人影"
+      ]
+    },
+    "variants": {
+      "prowler": {
+        "e": [
+          "hunched shadow slipping past window"
+        ],
+        "c": [
+          "quick skulking figure",
+          "narrow window intruder"
+        ]
+      },
+      "manor": {
+        "e": [
+          "broad silhouette in amber window"
+        ],
+        "c": [
+          "long picture window pacing",
+          "mansion window shadow"
+        ]
+      },
+      "frost": {
+        "e": [
+          "slender shadow behind icy glass"
+        ],
+        "c": [
+          "blue window visitor",
+          "frosted pane silhouette"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-19T00:13:15.451Z",
+    "src": "06082a493a0a5756fe766de44fd7361f1bc4847df653858233ea9265081380ae"
+  }
+}
