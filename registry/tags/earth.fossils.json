@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.fossils",
   "src": {
-    "effects/earth/fossils.ts": "f1c04f3f343ee0f63c7ad35e1003abdba4d360530b610dc94446c55d7b293f96"
+    "effects/earth/fossils.ts": "fcaccd5f49b5872fd02c4c3c408906abba8bdc278cfa9c79c49ee1526bf0f7d2"
   },
   "kind": "grains",
   "kind2": "vapour",
@@ -164,6 +164,17 @@
         "c": [
           "soft rosy powder cloud",
           "dusting cheeks with powder"
+        ]
+      },
+      "plasterDusting": {
+        "e": [
+          "brushing plaster powder off statue",
+          "dusting a plaster sculpture",
+          "brush away plaster dust"
+        ],
+        "c": [
+          "statue restoration",
+          "fine white powder"
         ]
       }
     },

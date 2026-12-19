@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.strip-light-moths",
+  "search": {
+    "variants": {
+      "lampTrails": {
+        "e": [
+          "moths trailing light around lamp",
+          "moths leaving luminous trails"
+        ],
+        "c": [
+          "glowing insect trails around bulb"
+        ]
+      }
+    }
+  }
+}

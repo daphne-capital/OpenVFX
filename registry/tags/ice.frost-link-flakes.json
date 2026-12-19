@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.frost-link-flakes",
   "src": {
-    "effects/ice/frost-link-flakes.ts": "ac0104ec70f73da72fa0605069bad6c671ee18631dfeb19aebff1ab6cb641722"
+    "effects/ice/frost-link-flakes.ts": "1193cf7e4e2f55895e2ffda6ad8b9966638d836ca95aa1232049a3d93dc318df"
   },
   "kind": "motes",
   "kind2": null,
@@ -139,6 +139,18 @@
         "c": [
           "dripping metal links",
           "orange water beads"
+        ]
+      },
+      "chainThaw": {
+        "e": [
+          "ice melting down hanging chains",
+          "meltwater dripping from chains",
+          "thawing frozen chain links",
+          "icy chain dripping water"
+        ],
+        "c": [
+          "melting frost",
+          "water droplets"
         ]
       }
     },

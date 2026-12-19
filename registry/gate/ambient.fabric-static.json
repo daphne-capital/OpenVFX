@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/fabric-static.ts": "6343aacb5ee331e9438ab8d344fe966da91bbb4ada52b672523ebc06602cdcf6",
+    "effects/ambient/fabric-static.ts": "a356112a134c941d5123cd27af0d3474925e30184d1fd50b8de6d0a99b20f06d",
     "shapes/fabric-static.ts": "4d263630af5c8fd2fd4223a87dd7099b5e9154a74726dbb965644d84db58045d"
   },
-  "core": "f2966018d",
+  "core": "20e2d05da",
   "warned": [],
   "numbers": {
     "particles": 30,
@@ -32,11 +32,13 @@
     ],
     "variants": [
       "shimmer",
+      "silkClimb",
       "jumpingSand",
       "wool"
     ],
     "variantReach": {
       "shimmer": 1.95,
+      "silkClimb": 2.3,
       "jumpingSand": 1.973,
       "wool": 1.95
     },

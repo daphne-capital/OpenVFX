@@ -104,6 +104,15 @@ export default defineEffect({
       about: 'A bright ripple of fine violet sparks skims closely woven silk.',
       colors: ['#8757ea', '#402174', '#62faff'], params: { shine: 0.93, threads: 23, count: 24, linger: 0.25, bend: 0.24 },
     },
+    silkClimb: {
+      about: 'Shimmering pearl zigzags climb a sleeve of finely woven blue silk.',
+      colors: ['#698eed', '#30215f', '#a2fff5'], speed: 0.76,
+      parts: {
+        cloth: { rotation: Math.PI / 2 }, arcs: { rotation: Math.PI / 2 },
+        flecks: { off: true }, contacts: { rotation: Math.PI / 2, size: 0.46 },
+      },
+      params: { span: 2.3, threads: 24, bend: 0.09, shine: 0.69, count: 16, gap: 0.31, weight: 0.055, linger: 0.27 },
+    },
     jumpingSand: {
       about: 'Amber grains hop above a sandy surface as short static arcs strike between them.',
       particleSize: 1.8,

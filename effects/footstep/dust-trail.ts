@@ -81,6 +81,13 @@ export default defineEffect({
     linger: { default: 0.35, min: 0.24, max: 0.42, about: 'Seconds each cloud takes to disperse.' },
   },
   variants: {
+    flourFootprints: {
+      about: 'Pale flour prints alternate heel to toe and fade behind each fresh step.',
+      colors: ['#e4d9c6', '#fff8e7', '#f7edda', '#fffdf5'],
+      speed: 0.72, glow: 0,
+      params: { stride: 0.48, stance: 0.14, drift: 0.48, grains: 8, grainSize: 0.028, linger: 0.42 },
+      parts: { prints: { size: 1.32 }, dust: { off: true }, grains: { size: 0.62 } },
+    },
     paleSeeds: {
       about: 'Cream seeds flutter up from the prints of a runner crossing a dry meadow.',
       colors: ['#d7b57e', '#a08055', '#fff0be', '#ffffed'],
