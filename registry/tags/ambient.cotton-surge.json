@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.cotton-surge",
+  "src": {
+    "effects/ambient/cotton-surge.ts": "db654b091d91248cbed019f3641e4c60cf309d469024388b2ed4835cdcb4209a"
+  },
+  "kind": "deform",
+  "kind2": "pathpulse",
+  "objects": [
+    "sleeve",
+    "hems"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": [
+      "wind"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T08:34:13.860Z",
+  "passes": 1,
+  "note": "Cotton tuft moves alone; the travelling fabric bulge is lost.",
+  "flags": []
+}

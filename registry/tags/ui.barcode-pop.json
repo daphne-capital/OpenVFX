@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ui.barcode-pop",
+  "src": {
+    "effects/ui/barcode-pop.ts": "69f753783d5085cddf953f98106a30215f8a6b00e26b58156a7b4f634e14e231"
+  },
+  "kind": "glyph",
+  "kind2": "wave",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "tech"
+    ],
+    "c": [
+      "text",
+      "pickup"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T08:34:13.659Z",
+  "passes": 1,
+  "note": "Guard bars, stripes and digits rise sequentially.",
+  "flags": []
+}
