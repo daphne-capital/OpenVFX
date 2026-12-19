@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.barbecue-grilling",
   "src": {
-    "effects/ambient/barbecue-grilling.ts": "a37c5a6baf7972061b0df6be3a52ee4174cd2f183f87092b879f9c92fecfa61b"
+    "effects/ambient/barbecue-grilling.ts": "adffb28f8ca6babf77c710bbe6b495359db5d50580b8c5a6f9314dcdaefdafa7"
   },
   "kind": "vapour",
   "kind2": null,
@@ -109,6 +109,17 @@
           "toxic green fume ring",
           "alchemy pot steam",
           "acidic magical mist"
+        ]
+      },
+      "grilledCitrus": {
+        "e": [
+          "thin smoke from grilled citrus",
+          "grilled lemon wisps",
+          "smoke rising from charred lime"
+        ],
+        "c": [
+          "citrus smoke",
+          "grilling fruit"
         ]
       }
     },

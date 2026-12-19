@@ -129,6 +129,15 @@ export default defineEffect({
       about: 'One thin, pale halo with barely any heat or embers, for a clean, quiet smoke.',
       colors: ['#bfe4ff', '#e8f4ff', '#ffffff'], params: { rings: 1, thickness: 0.6, warmth: 0.2, embers: 0, smoke: 0.5 },
     },
+    grilledCitrus: {
+      about: 'Thin lemon-tinted smoke lifts from a slice of citrus on the grill without sparks or a smoke ring.',
+      colors: ['#f4d463', '#fff2bf', '#c4ccd0'], glow: 0.1, speed: 0.85, lift: 2, density: 1.9,
+      params: { radius: 0.6, smoke: 2.25, curl: 0.35, warmth: 0.28, embers: 0 },
+      parts: {
+        halo: { off: true }, wisps: { off: true }, heat: { colors: ['#ffb432'], size: 0.82 },
+        smoke: { size: 1.15, opacity: 0.32, stretch: [0.6, 1.35] },
+      },
+    },
     cauldron: {
       about: 'A wide, loose, quickly curling ring in poison green, for a witch brew instead of a roast.',
       colors: ['#7dff3a', '#1f8f2a', '#d6ff9a'], params: { radius: 1.6, wobble: 0.1, curl: 2, gap: 0.45 }, speed: 1.3,

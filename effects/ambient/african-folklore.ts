@@ -162,6 +162,24 @@ export default defineEffect({
         spider: { off: true },
       },
     },
+    dustyCobweb: {
+      about: 'Loose strands of cobweb sway gently and shed fine grey dust between the silk loops.',
+      colors: ['#787875', '#454548', '#a8a8a6', '#d4d4d1'],
+      speed: 0.8,
+      glow: 0.55,
+      density: 1.55,
+      params: { length: 3, drop: 0.6, coil: 0.8, spin: 0, width: 0.95, glow: 0.65, sway: 2, glint: 0.5, motes: 30, spider: 0 },
+      parts: {
+        spider: { off: true },
+        rafter: { off: true },
+        glints: { off: true },
+        thread: { stretch: [1.8, 1] },
+        motes: {
+          colors: ['#999999', '#626262', '#bbbbbb', '#d0d0d0'],
+          rotation: Math.PI, offset: [0, -2.75], stretch: [0.58, 1.08], size: 1.85, speed: 1.5,
+        },
+      },
+    },
     dewyFenceThreads: {
       about: 'Two fine silk threads sway beneath a wooden fence rail with beads of dew glinting where they cross.',
       colors: ['#8dc6cf', '#795239', '#c3e8e9', '#f3ffff'],

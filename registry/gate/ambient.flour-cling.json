@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/flour-cling.ts": "6de0c50dcfabacfc5bebf1eef11a909444a4c3d84febf961f1966dba1d050f91",
+    "effects/ambient/flour-cling.ts": "7370f3b671ab6f7da635b0af5460380e4f8f46b5e037373fb8214dbcf4251fe9",
     "shapes/flour-cling.ts": "2f7179380dbe5e1e058fcf88f821c2c26bdbb1f951566956e9b6ed093a3db536"
   },
-  "core": "6c72e12c8",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -30,12 +30,14 @@
     "variants": [
       "paleSpecks",
       "bakersApron",
-      "cocoa"
+      "cocoa",
+      "dustySteel"
     ],
     "variantReach": {
       "paleSpecks": 1.628,
       "bakersApron": 1.628,
-      "cocoa": 1.628
+      "cocoa": 1.628,
+      "dustySteel": 1.628
     },
     "closest": {
       "id": "trail.glove-cutting-table",

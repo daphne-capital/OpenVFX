@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.african-folklore",
   "src": {
-    "effects/ambient/african-folklore.ts": "e7a9669c4c75e0124df9febe2bdeb4dced5d7a2dd2ba46b43a5eb4588f9ab6a1"
+    "effects/ambient/african-folklore.ts": "a68a7b78a5f2a8d22406a35f351348fdd99df64179dbdf39f1f0aab11b665c21"
   },
   "kind": "cord",
   "kind2": null,
@@ -179,6 +179,17 @@
         ],
         "c": [
           "morning dew on swaying threads"
+        ]
+      },
+      "dustyCobweb": {
+        "e": [
+          "swaying cobwebs dropping grey dust",
+          "dust falling from spiderwebs",
+          "dusty hanging spider silk"
+        ],
+        "c": [
+          "abandoned attic cobwebs",
+          "dusty rafters"
         ]
       }
     },

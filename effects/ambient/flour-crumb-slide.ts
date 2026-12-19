@@ -29,6 +29,12 @@ export default defineEffect({
     dusting: { about: 'A fine veil of sifted flour drifts close to the stone.', params: { count: 30, grain: 0.059, throw: 0.86, fall: 5.5, stagger: 0.42 }, colors: ['#bbaca3', '#504859', '#ecd7b1', '#fff7df'] },
     dough: { about: 'A few heavy dough crumbs tumble from a thick kneading slab.', params: { count: 9, grain: 0.12, depth: 0.61, slide: 0.84, fall: 11.2 }, parts: { crumbs: { colors: '#e9b566' }, powder: { off: true } } },
     sweep: { about: 'A brisk sweep scatters a wide stream off a thin shelf.', params: { width: 2.48, depth: 0.3, slide: 0.44, stagger: 0.11, throw: 2.34 }, speed: 1.22 },
+    ledgeFrost: {
+      about: 'A pale crust of frost thickens along a stone ledge and slides off in clumps.',
+      colors: ['#577590', '#243849', '#a5ddf4', '#eefaff'], speed: 0.46, intensity: 1.95,
+      parts: { powder: { size: 1.35, colors: ['#c9ecff', '#84c4ef', '#e6fcff', '#ffffff'] } },
+      params: { count: 30, grain: 0.114, width: 1.45, depth: 0.29, slide: 0.8, stagger: 0.12, throw: 0.88, fall: 9.8 },
+    },
   },
   build(fx) {
     const { count, grain, width, depth, slide, stagger, throw: speed, fall } = fx.p as Record<Controls, number>;

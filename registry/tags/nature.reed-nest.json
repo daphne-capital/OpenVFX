@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "nature.reed-nest",
+  "search": {
+    "variants": {
+      "dusk": {
+        "e": [
+          "swaying reeds at dusk",
+          "cattails against setting sun"
+        ],
+        "c": [
+          "sunset marsh breeze",
+          "evening reed bed"
+        ]
+      }
+    }
+  }
+}

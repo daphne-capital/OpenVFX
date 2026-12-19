@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/african-folklore.ts": "e7a9669c4c75e0124df9febe2bdeb4dced5d7a2dd2ba46b43a5eb4588f9ab6a1",
+    "effects/ambient/african-folklore.ts": "a68a7b78a5f2a8d22406a35f351348fdd99df64179dbdf39f1f0aab11b665c21",
     "shapes/ambient-thread.ts": "a6abb3989d01ebe9fc0bfafce340c7da68cb7691cfa5cc29c74ee032cd67d60c"
   },
-  "core": "6c72e12c8",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 10,
@@ -39,6 +39,7 @@
       "risingLight",
       "glowingRopeGrip",
       "electricBlueRope",
+      "dustyCobweb",
       "dewyFenceThreads"
     ],
     "variantReach": {
@@ -50,6 +51,7 @@
       "risingLight": 2.6,
       "glowingRopeGrip": 2.45,
       "electricBlueRope": 2.45,
+      "dustyCobweb": 2.45,
       "dewyFenceThreads": 2.45
     },
     "closest": {

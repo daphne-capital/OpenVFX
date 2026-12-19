@@ -14,7 +14,7 @@ export default defineEffect({
   timing: 'once',
   duration: 2,
   extent: 1.6,
-  kind: 'grains',
+  kind: 'motes',
   objects: ['cloth'],
   params: {
     count: { default: 13, min: 8, max: 20, about: 'Number of speck sites across half the swatch.' },
@@ -40,6 +40,15 @@ export default defineEffect({
       about: 'A narrow streak of coarse cocoa crumbs sticks to a light tea towel.',
       colors: { primary: '#ffdfac', secondary: '#b98c76', accent: '#9c5e3e', core: '#50291e' },
       params: { count: 8, grain: 0.33, spread: 0.23, flutter: 0.03, settle: 0.61 },
+    },
+    dustySteel: {
+      about: 'Fine tan dust sticks to the ridges and grooves of a corrugated steel sheet.',
+      colors: { primary: '#c2d1dc', secondary: '#152639', accent: '#738493', core: '#ffdda1' },
+      params: { count: 20, grain: 0.15, spread: 0.47, settle: 0.42, folds: 4.5, flutter: 0.02, hem: 0.045 },
+      parts: {
+        dustPrint: { colors: { core: '#b28759', accent: '#ae7846' } },
+        specks: { colors: { primary: '#e8b26a' } },
+      },
     },
   },
   build(fx) {
