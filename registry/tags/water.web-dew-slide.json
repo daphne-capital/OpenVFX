@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "water.web-dew-slide",
+  "src": {
+    "effects/water/web-dew-slide.ts": "0e77edd51488c5541b5c8c8ff40f9ba109faabbe7617ebdbd89a77fbc566f2a6"
+  },
+  "kind": "drops",
+  "kind2": "glints",
+  "objects": [
+    "surface"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "nature"
+    ],
+    "c": [
+      "light",
+      "liquid"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T07:18:01.749Z",
+  "passes": 1,
+  "note": "Dew lenses slide and sparkle, leaving thin wet trails.",
+  "flags": [],
   "search": {
     "variants": {
       "tiles": {

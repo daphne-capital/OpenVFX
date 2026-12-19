@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.fading-face-echo",
+  "src": {
+    "effects/ambient/fading-face-echo.ts": "eee4e33f6432f92005b556282509b12156dbca38b07e9b64e095a0dd72421b0f"
+  },
+  "kind": "echo",
+  "kind2": "motes",
+  "objects": [
+    "face"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane",
+      "trail"
+    ],
+    "c": [
+      "death",
+      "transition"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T07:18:01.602Z",
+  "passes": 1,
+  "note": "Split: face is the portrait; smaller ghost copies and flecks remain.",
+  "flags": []
+}

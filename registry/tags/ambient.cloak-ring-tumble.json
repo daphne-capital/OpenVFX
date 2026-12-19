@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.cloak-ring-tumble",
+  "src": {
+    "effects/ambient/cloak-ring-tumble.ts": "a4af48e63a943997c12cad2c80a830751be03fa0926406a2604067ca111f3ea9"
+  },
+  "kind": "debris",
+  "kind2": "strips",
+  "objects": [
+    "cloak"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "pickup",
+      "reward"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T07:18:01.650Z",
+  "passes": 1,
+  "note": "The hoop is the tumbling piece; its moving contact shadow remains.",
+  "flags": [
+    "moving-matter:cloak"
+  ]
+}
