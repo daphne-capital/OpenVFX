@@ -126,5 +126,8 @@
     "by": "look:gemini-2.5-pro",
     "at": "2026-12-16T21:38:31.469Z",
     "src": "4aa78e3f04236e563f6d7177588bb4016d17c2e5d20fd1febeac8c31e0286ea9"
-  }
+  },
+  "learned": [
+    "mana meter segments going dark"
+  ]
 }

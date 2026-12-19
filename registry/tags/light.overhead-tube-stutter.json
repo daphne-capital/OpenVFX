@@ -107,6 +107,7 @@
     "src": "109539581780d37b1598ce35b0a1de3f80814b06af609b0b69f74fac0e438777"
   },
   "learned": [
-    "overhead tube lights stuttering"
+    "overhead tube lights stuttering",
+    "workshop lights switching on sequentially"
   ]
 }

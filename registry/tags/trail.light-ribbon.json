@@ -149,6 +149,7 @@
     "glowing slider leaving fading trail",
     "short light trail down corridor",
     "fading light track behind wheels",
-    "fading light trail down slope"
+    "fading light trail down slope",
+    "faint light trail circling walls"
   ]
 }
