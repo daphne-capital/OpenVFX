@@ -1,12 +1,19 @@
 {
   "name": "openvfx",
-  "owner": { "name": "open-era" },
+  "owner": {
+    "name": "open-era"
+  },
   "description": "OpenVFX: ready-made game visual effects for AI coding agents.",
   "plugins": [
     {
       "name": "openvfx",
-      "source": "./",
-      "description": "Skills to use OpenVFX effects in a game, to author a new effect, and to judge one."
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/open-era/OpenVFX.git",
+        "path": "plugins/claude",
+        "ref": "main"
+      },
+      "description": "Find ready-made 2D and 3D game effects by description and add them to your game."
     }
   ]
 }

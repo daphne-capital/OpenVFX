@@ -1,0 +1,20 @@
+{
+  "name": "openvfx",
+  "description": "Find ready-made 2D and 3D game effects by description and add them to your game.",
+  "author": {
+    "name": "open-era",
+    "url": "https://github.com/open-era"
+  },
+  "homepage": "https://openvfx.ai/",
+  "repository": "https://github.com/open-era/OpenVFX",
+  "license": "Zlib",
+  "mcpServers": "./.mcp.json",
+  "keywords": [
+    "vfx",
+    "gamedev",
+    "2d",
+    "3d",
+    "particles"
+  ],
+  "version": "1.0.0"
+}

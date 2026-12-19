@@ -1,0 +1,11 @@
+{
+  "name": "openvfx",
+  "version": "1.0.0",
+  "mcpServers": {
+    "openvfx": {
+      "type": "http",
+      "url": "https://openvfx.ai/mcp"
+    }
+  },
+  "contextFileName": "plugins/gemini/context.md"
+}

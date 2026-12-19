@@ -154,8 +154,8 @@ up several effects in one call: the answer lists each script to load once, then 
 
 `https://openvfx.ai/mcp` is the same search as a remote MCP server (Streamable HTTP, no sign-in), with the tools
 `find_effects` (many descriptions in one call) and `get_effect` (one effect's parameters, variants and parts).
-Claude Code: `claude mcp add --transport http openvfx https://openvfx.ai/mcp`. The Claude Code plugin in this
-repository connects it automatically (`.mcp.json`).
+The [Claude Code plugin](../plugins/README.md#claude-code) connects to this server automatically.
+See the [install guide](../plugins/README.md) for other clients and manual setup.
 
 ## The fetch tool
 
