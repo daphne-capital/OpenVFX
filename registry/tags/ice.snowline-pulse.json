@@ -26,6 +26,48 @@
   "note": "A radiant seam pulses with echoes, crystals and drifting powder.",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "light pulsing across snowbank",
+        "snow ridge lighting up",
+        "flashing line in snow",
+        "pulsating snowy route marker",
+        "glowing pulse along snowline",
+        "icy ridge with rhythmic glow"
+      ],
+      "c": [
+        "illuminated snow path",
+        "horizontal frost ripple",
+        "icy checkpoint line",
+        "sparkling snow ridge",
+        "snowflake lined marker",
+        "flashing frozen border",
+        "snow trail signal",
+        "shimmering ice strip",
+        "frosty ground indicator",
+        "snowbank with floating crystals"
+      ],
+      "l": [
+        "winter waypoint",
+        "ski route guide",
+        "frozen level objective",
+        "path highlight",
+        "checkpoint beacon",
+        "arctic navigation"
+      ]
+    },
+    "zh": {
+      "e": [
+        "雪线上脉动的光",
+        "积雪边缘亮起光波",
+        "雪地路线闪光标记"
+      ],
+      "c": [
+        "雪地指引线",
+        "冰雪路标",
+        "冰晶光带"
+      ]
+    },
     "variants": {
       "soundWaves": {
         "e": [
@@ -46,8 +88,20 @@
           "thaw trail",
           "melting snow groove"
         ]
+      },
+      "frostSignal": {
+        "e": [
+          "single pulse between ice crystals"
+        ],
+        "c": [
+          "thick short frost flash",
+          "crystal flanked signal"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-19T04:36:22.353Z",
+    "src": "edb7f92e4cc7a15e3f6a0c5ff1628f277353d4418438f86389446d23744146dc"
   },
   "learned": [
     "glints traveling along frozen snowdrift"
