@@ -155,6 +155,19 @@ export default defineEffect({
         powder: { size: 1.95, opacity: 0.26, density: 1.18, rotation: 1.17, offset: [0.36, 0.14], delay: -0.06 },
       },
     },
+    craterDrift: {
+      about: 'A column of sandy dust rises from a crater and bends to the right in the wind.',
+      colors: ['#b88c64', '#77543e', '#e4c599'],
+      speed: 0.78,
+      glow: 0.04,
+      params: { span: 1.1, count: 34, grain: 0.108, speed: 2.2, lift: 0.65 },
+      parts: {
+        bricks: { off: true },
+        gust: { off: true },
+        grit: { size: 1.42, opacity: 0.66, rotation: 1.12, offset: [0.24, -0.28] },
+        powder: { size: 2.95, opacity: 0.24, rotation: 0.12, offset: [0.49, 0.41], delay: 0.24, speed: 1.16 },
+      },
+    },
     roofGrit: {
       about: 'Rippling gusts sweep dark gravel grit and fine dust low across a slate roof.',
       colors: ['#9aa0a8', '#4b5058', '#ddd6c8'],

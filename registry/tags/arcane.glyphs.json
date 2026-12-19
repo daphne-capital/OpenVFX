@@ -2,7 +2,7 @@
   "v": 1,
   "id": "arcane.glyphs",
   "src": {
-    "effects/arcane/glyphs.ts": "ac5aa44520dc0eb98bc53ffc1f45854997a269ee8d4738a10590fb2e482db9d9"
+    "effects/arcane/glyphs.ts": "9d20b448b19ce95b2040e08720ce2fb9e83b79a9cabcf7d1397d064899084abf"
   },
   "kind": "drops",
   "kind2": null,
@@ -156,6 +156,18 @@
           "chalky whitewash drips clouding",
           "milky drops diffusing downward",
           "trowel rinse lime drips"
+        ]
+      },
+      "climbingPaint": {
+        "e": [
+          "paint runs up wall",
+          "paint dripping upwards",
+          "reverse paint drips",
+          "wet paint climbing wall"
+        ],
+        "c": [
+          "blue paint streaks",
+          "anti-gravity paint"
         ]
       }
     },

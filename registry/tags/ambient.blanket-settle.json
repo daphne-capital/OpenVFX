@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.blanket-settle",
   "src": {
-    "effects/ambient/blanket-settle.ts": "fffdd45bf2c23b2c8e49fd839565f0921ae610cb4fc7b327a4825a1e1e8ff531"
+    "effects/ambient/blanket-settle.ts": "a5f47822550c3570e83ac7f3571195313b0572b144b3d105142f8ef965d310b6"
   },
   "kind": "strips",
   "kind2": "jolt",
@@ -20,15 +20,11 @@
       "wind"
     ]
   },
-  "by": "text:gpt-6.3-astra",
+  "by": "migrate:astra-build-7226",
   "at": "2026-12-19T09:11:22.657Z",
   "passes": 2,
   "note": "Every layer belongs to the swinging blanket; nothing independent remains.",
-  "flags": [
-    "moving-matter:weave",
-    "moving-matter:binding",
-    "moving-matter:tassels"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -97,6 +93,17 @@
         "c": [
           "plain blanket hem",
           "brief fabric wobble"
+        ]
+      },
+      "squareSail": {
+        "e": [
+          "sail gradually stops swinging",
+          "square sail sways to rest",
+          "canvas sail settling"
+        ],
+        "c": [
+          "slack sail",
+          "swinging sailcloth"
         ]
       }
     },

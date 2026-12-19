@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.snowline-pulse",
   "src": {
-    "effects/ice/snowline-pulse.ts": "edb7f92e4cc7a15e3f6a0c5ff1628f277353d4418438f86389446d23744146dc"
+    "effects/ice/snowline-pulse.ts": "ae3654f1928ada4115ab5830653b1e9584f1bf1bcca9c7013c7e6cb4a22b553b"
   },
   "kind": "pathpulse",
   "kind2": "rim",
@@ -96,6 +96,17 @@
         "c": [
           "thick short frost flash",
           "crystal flanked signal"
+        ]
+      },
+      "frozenSawdust": {
+        "e": [
+          "light pulse through frozen sawdust",
+          "glowing frozen wood dust",
+          "icy sawdust light sweep"
+        ],
+        "c": [
+          "frozen sawdust",
+          "frosted wood shavings"
         ]
       }
     },

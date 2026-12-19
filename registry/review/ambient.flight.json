@@ -1,15 +1,15 @@
 {
   "id": "ambient.flight",
-  "author": "build-d-397",
+  "author": "astra-build-7279",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/flight.ts": "9a8cdba62c4d95ee223a0a1353266484c448c8036dd19fc1829413aab9a86cca",
+    "effects/ambient/flight.ts": "4f4b505bfd6afa021ed9906a8302687e515fa19290b1efb1b5a8aff133fd9cab",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "sheet": "e211c293c185f32d02cecdb746c9496d607c755b5b72e7604004f8dcb6605ca8",
-  "at": "2026-12-17T08:16:40.670Z",
+  "sheet": "bdec98ff03dca3f89a527675a64ab4341bff8af208bcdc11b93297e36483d166",
+  "at": "2026-12-19T09:09:08.276Z",
   "history": []
 }

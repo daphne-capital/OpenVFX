@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "impact.piano-key-flash",
+  "search": {
+    "variants": {
+      "slowFade": {
+        "e": [
+          "glowing piano keys fading slowly",
+          "lingering piano key glow"
+        ],
+        "c": [
+          "soft keyboard afterglow"
+        ]
+      }
+    }
+  }
+}

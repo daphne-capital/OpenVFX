@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "water.paddle-eddy",
+  "search": {
+    "variants": {
+      "dye": {
+        "e": [
+          "paddle swirling dye",
+          "oar stirring colored water"
+        ],
+        "c": [
+          "swirling pigment",
+          "ink eddy"
+        ]
+      }
+    }
+  }
+}

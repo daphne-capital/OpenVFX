@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "smoke.gas-pinch",
+  "search": {
+    "variants": {
+      "poleFeed": {
+        "e": [
+          "glowing gas stream to pole",
+          "luminous jet feeding pole"
+        ],
+        "c": [
+          "plasma flowing into a rod"
+        ]
+      }
+    }
+  }
+}

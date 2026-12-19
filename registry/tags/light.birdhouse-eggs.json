@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.birdhouse-eggs",
+  "search": {
+    "variants": {
+      "morningLight": {
+        "e": [
+          "morning light sliding over eggs",
+          "dawn glint on eggshells"
+        ],
+        "c": [
+          "sunlight sweeps across bird eggs"
+        ]
+      }
+    }
+  }
+}

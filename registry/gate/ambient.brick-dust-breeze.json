@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/brick-dust-breeze.ts": "e326ecb5b78b19fd59ded3f40bfb8e3781565a5df3c71a427f5f530e61a57602",
+    "effects/ambient/brick-dust-breeze.ts": "767a8a996634ae520b21dfd5b17b7a768125b08e69a7211f2850ff71788aac61",
     "shapes/brick-dust-breeze.ts": "d310ba909fb8fdd006b771f55b465d381fbe1775bfd9e8935b0497b70ac7043a"
   },
   "core": "3d8004f42",
@@ -40,6 +40,7 @@
       "whitePowderPuffs",
       "sleevePuff",
       "clayUpdraft",
+      "craterDrift",
       "roofGrit"
     ],
     "variantReach": {
@@ -52,6 +53,7 @@
       "whitePowderPuffs": 2.493,
       "sleevePuff": 1.02,
       "clayUpdraft": 2.001,
+      "craterDrift": 2.526,
       "roofGrit": 2.702
     },
     "closest": {

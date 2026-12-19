@@ -1,15 +1,15 @@
 {
   "id": "ice.snowline-pulse",
-  "author": "astra-build-6152",
+  "author": "astra-build-7224",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ice/snowline-pulse.ts": "edb7f92e4cc7a15e3f6a0c5ff1628f277353d4418438f86389446d23744146dc",
+    "effects/ice/snowline-pulse.ts": "ae3654f1928ada4115ab5830653b1e9584f1bf1bcca9c7013c7e6cb4a22b553b",
     "shapes/snowline-pulse.ts": "20ad3b4b77a915b8190e7c83d44db7b5aa753ec277a4c0f2227dde7e973a26a5"
   },
   "sheet": "8ad3ebfe2d0bb5451a9b0db9d48564eb533844c638f4510599d09cd221b608b7",
-  "at": "2026-12-19T03:23:43.202Z",
+  "at": "2026-12-19T08:52:24.054Z",
   "history": []
 }

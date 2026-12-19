@@ -68,6 +68,12 @@ export default defineEffect({
       about: 'A single faint line of pale blue ice specks streaming behind a lone probe, with bright glints and no sheet.',
       colors: ['#9fd8ff', '#5aa8e8', '#e6f6ff', '#ffffff'], params: { spacing: 0, lineWidth: 0.5, density: 30, sheet: 0, glints: 9, drift: 0.3, waver: 0.4 }, parts: { sheet: { off: true } },
     },
+    hydrofoil: {
+      about: 'Twin streaks of pale aqua vapor hug a hydrofoil and glint in the spray.',
+      colors: ['#56dce9', '#20899f', '#e0fffa', '#ffffff'], speed: 1.6,
+      params: { trail: 6.5, spacing: 0.46, lineWidth: 0.74, drift: 0.3, spread: 0.5, waver: 0.65, density: 24, sheet: 7, glints: 9 },
+      parts: { sheet: { size: 0.46 }, crystals: { size: 0.65 }, glints: { size: 1.65 }, sunlight: { off: true } },
+    },
   },
   build(fx) {
     const n = fx.intensity;

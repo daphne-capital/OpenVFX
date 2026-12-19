@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.flight",
   "src": {
-    "effects/ambient/flight.ts": "9a8cdba62c4d95ee223a0a1353266484c448c8036dd19fc1829413aab9a86cca"
+    "effects/ambient/flight.ts": "4f4b505bfd6afa021ed9906a8302687e515fa19290b1efb1b5a8aff133fd9cab"
   },
   "kind": "trail",
   "kind2": null,
@@ -140,6 +140,18 @@
         "c": [
           "space probe icy trail",
           "thin icy line with glints"
+        ]
+      },
+      "hydrofoil": {
+        "e": [
+          "gleaming vapor streaks along hydrofoil",
+          "hydrofoil mist trails",
+          "glistening foil spray",
+          "twin water vapor streaks"
+        ],
+        "c": [
+          "thin shimmering wake",
+          "hydrofoil speed boost"
         ]
       }
     },

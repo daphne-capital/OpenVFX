@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.dome-cracks",
   "src": {
-    "effects/ice/dome-cracks.ts": "348b94e1c0bd6f09a2c4f7e112bfe715a03b58d143391efe2692b3bb5a8a19c2"
+    "effects/ice/dome-cracks.ts": "30796bbb0f5abb76d15542ed7aedf66c5fc718bd073fca32b7ab6d1dbf433909"
   },
   "kind": "branch",
   "kind2": "spray",
@@ -96,6 +96,17 @@
           "dark glacial barrier",
           "wide frosty shield",
           "heavy rime coating"
+        ]
+      },
+      "sparklingShield": {
+        "e": [
+          "sparkling ice shield dome",
+          "glittering frost barrier",
+          "shimmering ice dome"
+        ],
+        "c": [
+          "icy protective bubble",
+          "glinting frozen shield"
         ]
       }
     },

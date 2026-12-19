@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/dome-cracks.ts": "348b94e1c0bd6f09a2c4f7e112bfe715a03b58d143391efe2692b3bb5a8a19c2",
+    "effects/ice/dome-cracks.ts": "30796bbb0f5abb76d15542ed7aedf66c5fc718bd073fca32b7ab6d1dbf433909",
     "shapes/ice-vault.ts": "46a4af3d632f76bf825834899ea5ed49cc29a2535f5d0952ff359f2851cf1411"
   },
-  "core": "f2966018d",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 10,
@@ -33,12 +33,14 @@
     "variants": [
       "hairline",
       "crushed",
-      "permafrost"
+      "permafrost",
+      "sparklingShield"
     ],
     "variantReach": {
       "hairline": 2.2,
       "crushed": 2.2,
-      "permafrost": 2.86
+      "permafrost": 2.86,
+      "sparklingShield": 2.2
     },
     "closest": {
       "id": "ambient.aerial-survey-grid-lines",
