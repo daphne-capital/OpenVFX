@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "light.bolt-rim-arcs",
+  "src": {
+    "effects/light/bolt-rim-arcs.ts": "1380226b7b71cd3f3870c9014258f75bb8c7dd29011a1f9072d3207ed142f483"
+  },
+  "kind": "rim",
+  "kind2": "glints",
+  "objects": [
+    "bolt"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "tech",
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T03:24:13.025Z",
+  "passes": 1,
+  "note": "Sweeping crescents, sharp glints and sparks remain around the rim.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

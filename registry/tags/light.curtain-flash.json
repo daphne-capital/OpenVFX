@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "light.curtain-flash",
+  "src": {
+    "effects/light/curtain-flash.ts": "92f75d0d61ed3c9e8f637df94191cf318568debf00e0e10e1362dbc5b09a5e3a"
+  },
+  "kind": "rim",
+  "kind2": "shadow",
+  "objects": [
+    "curtain"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "shadow"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T03:24:12.732Z",
+  "passes": 1,
+  "note": "Split: only layer zero draws drapery; backlight and flashing outline remain.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

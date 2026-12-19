@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "light.screen-lit-face",
+  "src": {
+    "effects/light/screen-lit-face.ts": "3012e563d4d3be85ad75e80a2e63d2e9fcd71be6300d412808592ce68aed9ea7"
+  },
+  "kind": "lightcast",
+  "kind2": "glow",
+  "objects": [
+    "face",
+    "display"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T03:24:13.231Z",
+  "passes": 1,
+  "note": "Upward light spill and small glass reflections remain.",
+  "flags": [],
   "search": {
     "variants": {
       "frozenStatic": {

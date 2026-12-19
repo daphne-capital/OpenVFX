@@ -1,9 +1,28 @@
 {
   "v": 1,
   "id": "earth.mesh-ash-slide",
-  "learned": [
-    "grey grit streaming off mesh"
+  "src": {
+    "effects/earth/mesh-ash-slide.ts": "499f77cc779705cb303cf2aba28f031ffd66057842992b872e5e2650ee18e3e3"
+  },
+  "kind": "grains",
+  "kind2": null,
+  "objects": [
+    "mesh"
   ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": [
+      "destruction"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T03:24:12.942Z",
+  "passes": 1,
+  "note": "Simulated ash flakes and fines slide together then spill downward.",
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -78,5 +97,8 @@
     "by": "look:gpt-6.3-astra",
     "at": "2026-12-19T03:00:10.858Z",
     "src": "499f77cc779705cb303cf2aba28f031ffd66057842992b872e5e2650ee18e3e3"
-  }
+  },
+  "learned": [
+    "grey grit streaming off mesh"
+  ]
 }

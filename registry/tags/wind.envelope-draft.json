@@ -5,7 +5,7 @@
     "effects/wind/envelope-draft.ts": "f3887126d729a0dc8cf4cf1c42208417e36062be661f965955491a69037a8dbf"
   },
   "kind": "trail",
-  "kind2": "debris",
+  "kind2": null,
   "objects": [
     "letters",
     "smallMail"
@@ -13,17 +13,16 @@
   "bare": "c",
   "cats": {
     "y": [
-      "wind",
-      "trail"
+      "wind"
     ],
     "c": [
-      "ui"
+      "trail"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T01:35:52.638Z",
-  "passes": 1,
-  "note": "Three thin wind ribbons lift and sweep across the draft.",
+  "at": "2026-12-19T03:24:12.799Z",
+  "passes": 2,
+  "note": "Three lifting wind streaks trace the cross breeze.",
   "fixes": [
     "bare y -> c: little-left"
   ],

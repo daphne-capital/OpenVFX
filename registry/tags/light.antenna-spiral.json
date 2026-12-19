@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "light.antenna-spiral",
+  "src": {
+    "effects/light/antenna-spiral.ts": "e0da2f4ce8940b75fc86545604bfed5f8b72436b4ca9245f1e1e9158509a9865"
+  },
+  "kind": "pathpulse",
+  "kind2": "rings",
+  "objects": [
+    "antenna"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "tech"
+    ],
+    "c": [
+      "energy",
+      "status"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T03:24:12.968Z",
+  "passes": 1,
+  "note": "Light pulses along the helix beneath a radiating beacon glow.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

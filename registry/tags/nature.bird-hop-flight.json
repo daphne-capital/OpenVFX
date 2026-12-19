@@ -1,6 +1,33 @@
 {
   "v": 1,
   "id": "nature.bird-hop-flight",
+  "src": {
+    "effects/nature/bird-hop-flight.ts": "1eccd4952584bcf55186d976fec949c89e21e38232dc857fe824f748fbfb71f1"
+  },
+  "kind": "figure",
+  "kind2": null,
+  "objects": [
+    "wings",
+    "bird"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "nature",
+      "jump"
+    ],
+    "c": [
+      "footstep"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T03:24:13.163Z",
+  "passes": 1,
+  "note": "Only contact shadow and dust remain, with no flying figure.",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": [],
   "learned": [
     "small bird flitting between perches"
   ]

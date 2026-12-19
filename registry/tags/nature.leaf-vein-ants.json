@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "nature.leaf-vein-ants",
+  "src": {
+    "effects/nature/leaf-vein-ants.ts": "ff6e91952a5c0e7d89c814114d8f687828cffd45e738acfd0e1d595a67b2e586"
+  },
+  "kind": "flock",
+  "kind2": null,
+  "objects": [
+    "blade",
+    "veins"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "trail"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T03:24:13.074Z",
+  "passes": 1,
+  "note": "Workers and scouts remain as a branching procession of ants.",
+  "flags": []
+}

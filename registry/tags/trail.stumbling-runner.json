@@ -16,14 +16,13 @@
       "footstep"
     ],
     "c": [
-      "dash",
-      "impact"
+      "dash"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T01:35:52.530Z",
-  "passes": 1,
-  "note": "Split: runner is the figure; fading exposures and scuff sparks remain.",
+  "at": "2026-12-19T03:24:12.749Z",
+  "passes": 2,
+  "note": "Split: runner is the figure; fading copies and scuff sparks remain.",
   "flags": [
     "split-shape:runner:stumble-pose#stumblePose"
   ],

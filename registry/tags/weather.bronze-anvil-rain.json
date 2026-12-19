@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "weather.bronze-anvil-rain",
+  "src": {
+    "effects/weather/bronze-anvil-rain.ts": "17d17be605cc6ee847a90d3129b46604fac180607b539102ea05d715093f1895"
+  },
+  "kind": "drops",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather",
+      "water"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T03:24:12.926Z",
+  "passes": 1,
+  "note": "Rolling cloud, falling rain, mist and ground spatter are weather matter.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

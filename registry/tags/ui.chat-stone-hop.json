@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "ui.chat-stone-hop",
+  "src": {
+    "effects/ui/chat-stone-hop.ts": "9b9cbc77bddc4e6bf6e54162b37690065ae0be49ffba2718e99dc8927e994be1"
+  },
+  "kind": "hud",
+  "kind2": "jolt",
+  "objects": [
+    "stones"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "jump",
+      "text"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T03:24:13.005Z",
+  "passes": 1,
+  "note": "Message and reply indicators hop in sequence with landing ripples.",
+  "flags": [],
   "search": {
     "en": {
       "e": [
