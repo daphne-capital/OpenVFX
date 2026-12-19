@@ -34,6 +34,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // Pump lamp glows green (`good`) unrecoloured; when the play or part is recoloured, roles follow cleanly.
   const lampRole: Role = fx.recoloured('pumpLamp', true) ? 'primary' : 'good';
+  const lampTrim: Role = fx.recoloured('pumpLamp') ? 'accent' : lampRole;
 
   // Deck geometry sitting around the water surface origin (0, 0).
   const deckHalfW = 0.62 * span + 0.28;
@@ -94,7 +95,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     dur: DURATION * 0.94,
     size: (u) => lampSize * lampScale(u),
     color: lampRole,
-    color2: 'accent',
+    color2: lampTrim,
     color3: 'core',
     glow: 0.95,
     alpha: flat ? 1 : keys([0, 0.5], [0.05, 1], [0.76, 1], [0.92, 0]),
@@ -113,7 +114,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       at: 0.02,
       dur: Math.max(0.28, 0.44 / Math.sqrt(rampSpeed)),
       size: lampSize * 1.85,
-      color: 'accent',
+      color: lampTrim,
       color2: lampRole,
       color3: 'secondary',
       glow: 0,
@@ -129,7 +130,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       at: 0.02,
       dur: Math.max(0.28, 0.46 / Math.sqrt(rampSpeed)),
       size: lampSize * 2.1,
-      color: 'accent',
+      color: lampTrim,
       color2: lampRole,
       color3: 'secondary',
       glow: 0.9,
