@@ -151,6 +151,7 @@
   },
   "learned": [
     "selected outline",
-    "glowing outline moving between bars"
+    "glowing outline moving between bars",
+    "start button glow"
   ]
 }

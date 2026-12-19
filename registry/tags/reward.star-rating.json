@@ -140,6 +140,7 @@
     "src": "8408c583923719e62b6dae857891798c5bc1828976d335aa7aa1b5160e8692f2"
   },
   "learned": [
-    "darkening empty rating sockets"
+    "darkening empty rating sockets",
+    "bonus stars at level end"
   ]
 }

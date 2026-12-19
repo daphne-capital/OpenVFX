@@ -99,6 +99,7 @@
     "low light camera noise pulses",
     "pulsing grey static on screen",
     "shifting white snowfield static",
-    "static wipes away revealing waveform"
+    "static wipes away revealing waveform",
+    "static when ghost gets close"
   ]
 }

@@ -97,6 +97,7 @@
     "src": "e2eea6500bcabdfdc99175f4d4ac3c5b83bffddc3b3d9b74b14f736272cc6a73"
   },
   "learned": [
-    "retracting ink line echo"
+    "retracting ink line echo",
+    "inky wall shadow afterimage"
   ]
 }
