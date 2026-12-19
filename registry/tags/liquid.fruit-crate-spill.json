@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "liquid.fruit-crate-spill",
+  "src": {
+    "effects/liquid/fruit-crate-spill.ts": "0e5ac7c71751403e973b1b69a569b24f7b12a1328a27034874b673df0c70440e"
+  },
+  "kind": "debris",
+  "kind2": "reflect",
+  "objects": [
+    "crate"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "liquid"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T10:49:35.752Z",
+  "passes": 1,
+  "note": "Simulated apples tumble and bob in flowing water behind foam streamers.",
+  "flags": [
+    "moving-matter:crate"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "status.shiver-to-warmth",
+  "src": {
+    "effects/status/shiver-to-warmth.ts": "9bbee14142e7084df73630811654cb3fa8d6c3cc802536763359ac757b20528d"
+  },
+  "kind": "jolt",
+  "kind2": "glyph",
+  "objects": [
+    "person"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "status",
+      "heal"
+    ],
+    "c": [
+      "ice",
+      "buff"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T10:49:36.043Z",
+  "passes": 1,
+  "note": "Frost and shiver lines give way to heat and heart.",
+  "flags": []
+}

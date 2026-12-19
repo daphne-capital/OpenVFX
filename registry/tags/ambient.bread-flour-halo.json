@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.bread-flour-halo",
+  "src": {
+    "effects/ambient/bread-flour-halo.ts": "07c37b2e7a7d665203c41a81ee8fc5fa183507bde324f03d407604fc5dad69e1"
+  },
+  "kind": "grains",
+  "kind2": null,
+  "objects": [
+    "loaf"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": [
+      "pickup",
+      "reward"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T10:49:35.854Z",
+  "passes": 1,
+  "note": "Sifted powder settles into a ring without the loaf.",
+  "flags": []
+}

@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.fog-lift-gates",
+  "src": {
+    "effects/ambient/fog-lift-gates.ts": "3fde735c22dc0eb0eba130c5757a2e03542dcdc0b13871b363c957679c72b78b"
+  },
+  "kind": "fog",
+  "kind2": null,
+  "objects": [
+    "gates",
+    "pillars"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather",
+      "ambient"
+    ],
+    "c": [
+      "portal",
+      "spawn"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T10:49:35.884Z",
+  "passes": 1,
+  "note": "A curling fog bank lifts and clears.",
+  "flags": []
+}

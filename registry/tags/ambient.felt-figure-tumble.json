@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "ambient.felt-figure-tumble",
+  "src": {
+    "effects/ambient/felt-figure-tumble.ts": "5f9c3e2a911eda202a60737458fd5e6b806e51d7358624ff6136347f71ace913"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [
+    "table",
+    "figures",
+    "playmates"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "spawn",
+      "reward"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T10:49:35.425Z",
+  "passes": 1,
+  "note": "Only detached landing shadows remain without the tabletop and plush toys.",
+  "flags": [
+    "moving-matter:figures",
+    "moving-matter:playmates"
+  ]
+}

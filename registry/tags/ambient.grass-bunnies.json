@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.grass-bunnies",
+  "src": {
+    "effects/ambient/grass-bunnies.ts": "5366aad47db2661094ad958b9740f428438a357e0b375e525fad9add5ddd0600"
+  },
+  "kind": "figure",
+  "kind2": null,
+  "objects": [
+    "bank",
+    "rabbit",
+    "kit",
+    "grass"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T10:49:35.524Z",
+  "passes": 1,
+  "note": "Both animals and surrounding meadow scenery account for every layer.",
+  "flags": []
+}

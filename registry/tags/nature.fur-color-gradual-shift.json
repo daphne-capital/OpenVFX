@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "nature.fur-color-gradual-shift",
+  "src": {
+    "effects/nature/fur-color-gradual-shift.ts": "c75db29fc2a337d85e9d7548cf33fc763fe02f217858c2bc697cb3447ec49310"
+  },
+  "kind": "sweep",
+  "kind2": "wash",
+  "objects": [
+    "undercoat",
+    "guardHairs"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "status",
+      "buff"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T10:49:35.923Z",
+  "passes": 1,
+  "note": "Split: fur layers form tail; sheen alone may lose color change.",
+  "flags": []
+}

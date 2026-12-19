@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.paper-street",
+  "src": {
+    "effects/ambient/paper-street.ts": "e3516188213ed0eb070b5a00aa9c3548a322ae3939a8d98b38a1c7039e9a45d7"
+  },
+  "kind": "deform",
+  "kind2": "peel",
+  "objects": [
+    "houses",
+    "paper",
+    "markings"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "transition"
+    ],
+    "c": [
+      "destruction",
+      "ui"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T10:49:36.071Z",
+  "passes": 1,
+  "note": "Split: street and markings are scenery; only crease lines remain.",
+  "flags": []
+}

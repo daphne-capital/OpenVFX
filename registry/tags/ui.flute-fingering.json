@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "ui.flute-fingering",
+  "src": {
+    "effects/ui/flute-fingering.ts": "59cedb726109bd1e76c18097ac434fd65d388a9faed2fac01920dfdf1ddf00b5"
+  },
+  "kind": "hud",
+  "kind2": "lamprow",
+  "objects": [
+    "flute",
+    "holes"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "text"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T10:49:35.463Z",
+  "passes": 1,
+  "note": "Fingering prompts, touch rings and floating musical notes remain.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

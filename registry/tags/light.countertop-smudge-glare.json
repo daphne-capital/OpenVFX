@@ -1,6 +1,26 @@
 {
   "v": 1,
   "id": "light.countertop-smudge-glare",
+  "src": {
+    "effects/light/countertop-smudge-glare.ts": "5a249131e2bfc103398c0dabe6b6916962a93e609ff538321ddaa0e8c2fbc243"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T10:49:35.418Z",
+  "passes": 1,
+  "note": "Sliding glare reveals greasy tracks without drawing the counter itself.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

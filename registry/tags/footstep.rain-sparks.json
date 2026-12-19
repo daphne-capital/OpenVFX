@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "footstep.rain-sparks",
+  "src": {
+    "effects/footstep/rain-sparks.ts": "8ad62ebe58726a5d41384c38aeba8c1b3c9dcbb116208b0a36a09121ed703e29"
+  },
+  "kind": "spray",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "footstep",
+      "water",
+      "impact"
+    ],
+    "c": [
+      "weather",
+      "lightning"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T10:49:36.059Z",
+  "passes": 1,
+  "note": "Tread is an imprint; sparks, droplets and ripples surround it.",
+  "flags": []
+}

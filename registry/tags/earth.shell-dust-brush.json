@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "earth.shell-dust-brush",
+  "src": {
+    "effects/earth/shell-dust-brush.ts": "6d2523006e0f5e06e86aa48396694e45795415560b6ea0334889cad79d917426"
+  },
+  "kind": "creep",
+  "kind2": "spray",
+  "objects": [
+    "shell",
+    "brush"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": [
+      "nature",
+      "pickup"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T10:49:35.962Z",
+  "passes": 1,
+  "note": "A receding powder coating releases grit and dust puffs.",
+  "flags": []
+}

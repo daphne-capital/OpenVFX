@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "liquid.flower-print",
+  "src": {
+    "effects/liquid/flower-print.ts": "9870a192070dc6a04ba51e433344fe7803d424eb820873c5d17592304a6b4ce1"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [
+    "paper"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid",
+      "nature"
+    ],
+    "c": [
+      "signature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T10:49:35.504Z",
+  "passes": 1,
+  "note": "Wet petal imprint, spreading edges and pollen centre remain.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

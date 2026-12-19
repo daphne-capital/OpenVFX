@@ -1,6 +1,34 @@
 {
   "v": 1,
   "id": "wind.net-tape-flutter",
+  "src": {
+    "effects/wind/net-tape-flutter.ts": "f3c373dfb5d2833e0fef6889d692349d230027d11ad94077cfffd5c0413ecf4b"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [
+    "mesh",
+    "posts",
+    "binding"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T10:49:35.609Z",
+  "passes": 1,
+  "note": "The rippling top tape remains without supporting net hardware.",
+  "flags": [
+    "moving-matter:mesh",
+    "moving-matter:posts",
+    "moving-matter:binding"
+  ],
   "search": {
     "en": {
       "e": [

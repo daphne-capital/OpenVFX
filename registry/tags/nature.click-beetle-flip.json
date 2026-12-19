@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "nature.click-beetle-flip",
+  "src": {
+    "effects/nature/click-beetle-flip.ts": "abf0223fc01e7befd690efee43a63c5176f1735f982f96315daf5e5bf2a9b274"
+  },
+  "kind": "figure",
+  "kind2": "jolt",
+  "objects": [
+    "beetle"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "jump"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T10:49:35.658Z",
+  "passes": 1,
+  "note": "Snap arcs, scattered grit and a landing shadow mark the jump.",
+  "flags": []
+}

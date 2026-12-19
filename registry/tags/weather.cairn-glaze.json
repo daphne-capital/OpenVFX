@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "weather.cairn-glaze",
+  "src": {
+    "effects/weather/cairn-glaze.ts": "f20fac4272843e7406fb18600bc685da54618b85ed10d5a0caa9c37e381ce073"
+  },
+  "kind": "creep",
+  "kind2": "drops",
+  "objects": [
+    "rocks"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather",
+      "ice"
+    ],
+    "c": [
+      "water",
+      "earth"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T10:49:35.932Z",
+  "passes": 1,
+  "note": "Split: stones are scenery; falling rain and spreading glaze remain.",
+  "flags": [
+    "split-shape:rocks:cairn-glaze#cairnGlaze"
+  ]
+}

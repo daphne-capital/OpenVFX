@@ -1,6 +1,26 @@
 {
   "v": 1,
   "id": "nature.fox-fur-breath",
+  "src": {
+    "effects/nature/fox-fur-breath.ts": "d59a5e8eb679e8a4d662d58cc7d3f2e7879175869d6f58d1e7d02a01e2bb9c5c"
+  },
+  "kind": "deform",
+  "kind2": null,
+  "objects": [
+    "fox"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T10:49:35.404Z",
+  "passes": 1,
+  "note": "Split: fox layers depict animal; breathing fur and flecks remain.",
+  "flags": [],
   "search": {
     "en": {
       "e": [
