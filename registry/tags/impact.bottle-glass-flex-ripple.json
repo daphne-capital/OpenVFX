@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "impact.bottle-glass-flex-ripple",
+  "src": {
+    "effects/impact/bottle-glass-flex-ripple.ts": "f763aed5a94c2482620ca50f71f7e8530367515cdc04de3443826ece6b02fbb8"
+  },
+  "kind": "deform",
+  "kind2": null,
+  "objects": [
+    "glass"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T03:46:21.630Z",
+  "passes": 1,
+  "note": "Split: reflections and ridge remain; flex may require the glass silhouette.",
+  "flags": []
+}

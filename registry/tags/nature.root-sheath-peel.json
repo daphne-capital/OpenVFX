@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "nature.root-sheath-peel",
+  "src": {
+    "effects/nature/root-sheath-peel.ts": "8fe9b9b96964ce8c86d5516a38698450c3babad11040cef2f3b91b9683e47059"
+  },
+  "kind": "peel",
+  "kind2": null,
+  "objects": [
+    "rootlets",
+    "root"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "earth"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T03:46:21.490Z",
+  "passes": 1,
+  "note": "Spiral sheath and seam unwind without the underlying taproot.",
+  "flags": [],
   "search": {
     "variants": {
       "windingRoots": {

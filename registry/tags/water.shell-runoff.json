@@ -1,6 +1,32 @@
 {
   "v": 1,
   "id": "water.shell-runoff",
+  "src": {
+    "effects/water/shell-runoff.ts": "7eebb35d0514da5792cc0301c432f5ee835015a5617b7dcd1d5f35c21727348b"
+  },
+  "kind": "drops",
+  "kind2": null,
+  "objects": [
+    "shell"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "water",
+      "liquid"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T03:46:21.794Z",
+  "passes": 1,
+  "note": "A sliding bead leaves a wet streak before dripping free.",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": [],
   "search": {
     "variants": {
       "droplets": {

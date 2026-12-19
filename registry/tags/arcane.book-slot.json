@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "arcane.book-slot",
+  "src": {
+    "effects/arcane/book-slot.ts": "e83a6443689ded4214bd54e0bce38304f7c8d1dde416cdba252487dfa6288d90"
+  },
+  "kind": "glow",
+  "kind2": "spray",
+  "objects": [
+    "socket",
+    "book"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane",
+      "light"
+    ],
+    "c": [
+      "ui",
+      "portal"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T03:46:21.711Z",
+  "passes": 1,
+  "note": "Radiance and a line of scattered flare particles remain.",
+  "flags": []
+}

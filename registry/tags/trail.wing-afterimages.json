@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "trail.wing-afterimages",
+  "src": {
+    "effects/trail/wing-afterimages.ts": "727d05f43440b701bb90bb6c710e288f79cbc5b00c18e7e81e8156283fbbbeab"
+  },
+  "kind": "echo",
+  "kind2": null,
+  "objects": [
+    "wings"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail",
+      "jump"
+    ],
+    "c": [
+      "holy",
+      "dash"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T03:46:21.645Z",
+  "passes": 1,
+  "note": "Split: leading wings beat; traces and fading wing copies remain.",
+  "flags": [
+    "split-shape:wings:wing-print#wingPrint"
+  ]
+}

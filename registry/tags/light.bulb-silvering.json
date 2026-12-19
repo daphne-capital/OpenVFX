@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "light.bulb-silvering",
+  "src": {
+    "effects/light/bulb-silvering.ts": "e6b8d9a77212fc9b1764fc13a17ac1ae792a77f61b960f778364712a70ded5df"
+  },
+  "kind": "creep",
+  "kind2": "sweep",
+  "objects": [
+    "glass"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T03:46:21.730Z",
+  "passes": 1,
+  "note": "Split: glass is substrate; advancing mirror film, flash and reflections remain.",
+  "flags": [],
   "search": {
     "variants": {
       "glassImprint": {
