@@ -347,6 +347,11 @@ export function inputsHash(root = ROOT, findSource = '', registry = join(root, '
 /** The files a manifest names (paths inside the index folder), reading its hash tables from `dir`. */
 function namedBy(dir, manifest, find) {
   const out = new Set();
+  for (const [lang, hash] of Object.entries(manifest.slices ?? {})) {
+    const table = `dict/${lang}.${hash}.json`;
+    out.add(table);
+    if (existsSync(join(dir, table))) readJson(join(dir, table)).forEach((h, n) => out.add(`dict/${lang}/${n}.${h}.json`));
+  }
   if (manifest.hints) out.add(`dict/id.${manifest.hints}.json`);
   for (const [lang, hash] of Object.entries(manifest.dict ?? {})) out.add(`dict/${lang}.${hash}.json`);
   for (const [group, hashes] of Object.entries(manifest.files ?? {})) hashes.forEach((h, n) => out.add(find.filePath(group, n, h)));

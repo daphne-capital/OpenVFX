@@ -27,7 +27,7 @@ import type { ContextFit, Fit, Profile } from './context.ts';
 /** Search can name a theme alongside the player's context, without importing a theme object. */
 export type SearchProfile = Profile & { theme?: string };
 export interface FindOptions {
-  /** Prefer this language. Omit to detect distinct scripts and rescue unmatched Latin words. */
+  /** Prefer this language. Omit to detect scripts and compare vocabulary coverage. */
   lang?: string;
   limit?: number;
   /** Only an explicit profile enables fit ranking. An empty one checks the theme of each play. */
@@ -40,7 +40,7 @@ type FitTable = Readonly<Record<string, SearchFit>>;
 
 /** Version of the search keys and the split index layout. Keep v1 readable: exact phrase weights are still ordinary numeric postings. */
 export const FIND_FORMAT = 1;
-/** The CLI and automatic translation rescue share the threshold in keywords/required.json. */
+/** The CLI strong-match threshold in keywords/required.json. */
 export const WEAK_P = 0.5;
 
 /** Words players and agents use that the effects' own phrases may not. */
@@ -788,7 +788,10 @@ function translate(p: Plan, dict: Map<string, string[]> | undefined, themes: rea
     return style ? [style] : english;
   });
   const tokens = search.map(({ word, english }) => {
-    const alts: Alt[] = word.split(' ').flatMap((w) => localAlts(w, lang));
+    // A mapped run is already segmented: use its whole-run and substring
+    // postings without splitting the segment into still smaller fragments.
+    const alts: Alt[] = word.split(' ').flatMap((w) =>
+      LOCAL_RUNS[lang] && english.length ? localAlts(w, lang).slice(0, 2) : localAlts(w, lang));
     for (const w of english) for (const alt of altsOf(w)) {
       if (!alt.prefix) alts.push({ ...alt, factor: alt.factor * 0.98, group: 's' });
     }
@@ -824,7 +827,7 @@ function languageHints(rows: readonly FindRow[], dictionaries?: Dictionaries): L
     const add = (phrase: string): void => {
       for (const word of localWords(phrase, lang)) {
         if (lang === 'ja' && !/^\p{Script=Han}+$/u.test(word)) continue;
-        tokens.add(formOf(word, lang));
+        tokens.add(word);
       }
     };
     for (const row of rows) for (const phrase of row.find?.[lang] ?? []) {
@@ -846,7 +849,7 @@ function languageHints(rows: readonly FindRow[], dictionaries?: Dictionaries): L
 }
 function knows(hints: LanguageHints, lang: string, word: string): boolean {
   const bits = hints[lang];
-  return !!bits && (LOCAL_STOP[lang]!.includes(word) || probes(formOf(word, lang), bits.length * 6).every((at) =>
+  return !!bits && (LOCAL_STOP[lang]!.includes(word) || probes(word, bits.length * 6).every((at) =>
     (ALPHABET.indexOf(bits[Math.floor(at / 6)]!) & (1 << (at % 6))) !== 0));
 }
 
@@ -871,7 +874,13 @@ function identify(hints: LanguageHints, check: NonNullable<ReturnType<typeof unc
   let high = check.count;
   let best: string | undefined;
   for (const lang of check.han ? ['ja'] : LATIN_LANGS) {
-    const hits = check.tokens.filter((word) => knows(hints, lang, word)).length;
+    const hits = check.tokens.filter((word) => {
+      if (knows(hints, lang, word)) return true;
+      if (lang === 'de') for (let i = 3; i <= word.length - 3; i++) {
+        if (knows(hints, lang, word.slice(i)) && knows(hints, lang, word.slice(0, i))) return true;
+      }
+      return false;
+    }).length;
     if (hits > high) { high = hits; best = lang; }
   }
   // A short Latin abbreviation may be a standard prefix. Don't infer from a
@@ -1291,6 +1300,7 @@ export const TABLE = 256;
 /** manifest.json of a split keyword index (registry/k/v1/). */
 export interface FindManifest {
   hints?: string;
+  slices?: Record<string, string>;
   /** Optional language -> content hash. Old v1 indexes have no dictionary files. */
   dict?: Record<string, string>;
   format: number;
@@ -1372,7 +1382,10 @@ export function splitIndex(index: FindIndex, o: { registry: string; themes: read
     groups[group].push(hash);
   };
   const byBucket: Record<string, number[]>[] = Array.from({ length: buckets }, () => ({}));
-  for (const key of [...index.postings.keys()].sort()) (byBucket[bucketOf(key, buckets)] as Record<string, number[]>)[key] = index.postings.get(key) as number[];
+  for (const key of [...index.postings.keys()].sort()) {
+    if (key[2] === ':' && index.dictionaries?.[key.slice(0, 2)] && Object.hasOwn(LOCAL_STOP, key.slice(0, 2))) continue;
+    byBucket[bucketOf(key, buckets)]![key] = index.postings.get(key)!;
+  }
   for (const b of byBucket) write('t', b);
   for (let i = 0; i < index.effects.length; i += page) write('e', index.effects.slice(i, i + page).map(effectRow));
   for (let i = 0; i < index.links.length; i += page) write('l', index.links.slice(i, i + page).map(linkRow));
@@ -1392,20 +1405,13 @@ export function splitIndex(index: FindIndex, o: { registry: string; themes: read
       tables[group].push(hash);
     }
   }
-  const dict: Record<string, string> = {};
-  for (const lang of Object.keys(index.dictionaries ?? {}).sort()) {
-    if (!Object.hasOwn(LOCAL_STOP, lang)) continue;
-    const text = JSON.stringify(index.dictionaries![lang]);
-    const hash = hex8(fnv1a(text));
-    dict[lang] = hash;
-    out.set(`dict/${lang}.${hash}.json`, text);
-  }
+  const slices = splitDictionaries(index, out);
   const hintText = index.hints && JSON.stringify(index.hints);
   const hints = hintText && hex8(fnv1a(hintText));
   if (hints && hintText) out.set(`dict/id.${hints}.json`, hintText);
   const body = {
     ...(hints ? { hints } : {}),
-    ...(Object.keys(dict).length ? { dict } : {}),
+    ...(Object.keys(slices).length ? { slices } : {}),
     effects: index.effects.length, links: index.links.length, buckets, page, themes: [...o.themes], elements: [...o.elements], cap: LINK_CAP,
     priors: index.priors, kinds: index.kinds.map((k): FindManifest['kinds'][number] =>
       k.modes ? [k.id, k.lead, k.words, k.modes] : [k.id, k.lead, k.words]), aliases: index.aliases, files, tables,
@@ -1438,6 +1444,155 @@ export async function pathIn(store: FindStore, group: FileGroup, n: number): Pro
   const hash = table[n % TABLE];
   if (!hash) throw new Error(`OpenVFX: the keyword index has no file ${group}/${n}.`);
   return filePath(group, n, hash);
+}
+
+// Translated searches use small, independently pinned tables. English word postings
+// are shared between languages, not duplicated in every dictionary. A table holds
+// the hashes of its slices so ordinary English clients need no extra manifest data.
+// Lists are ordered by weight, then ordinal. Store a run length and weight once,
+// then unsigned ordinal deltas as printable base-32 varints (bit 5 continues).
+function packList(list: number[]): string {
+  let text = '';
+  const put = (n: number) => {
+    while (n >= 32) { text += ALPHABET[(n & 31) + 32]; n >>>= 5; }
+    text += ALPHABET[n];
+  };
+  for (let i = 0; i < list.length;) {
+    const weight = list[i + 1]!;
+    let end = i + 2;
+    while (end < list.length && list[end + 1] === weight && list[end]! >= list[end - 2]!) end += 2;
+    put((end - i) / 2);
+    put(weight);
+    let prev = 0;
+    for (; i < end; i += 2) { put(list[i]! - prev); prev = list[i]!; }
+  }
+  return text;
+}
+function unpackList(text: string): number[] {
+  let at = 0;
+  const get = () => {
+    let n = 0;
+    for (let shift = 0; shift <= 30 && at < text.length; shift += 5) {
+      const digit = ALPHABET.indexOf(text[at++]!);
+      if (digit < 0) break;
+      n |= (digit & 31) << shift;
+      if (digit < 32) return n >>> 0;
+    }
+    throw new Error('Invalid posting number');
+  };
+  const list: number[] = [];
+  while (at < text.length) {
+    const count = get(), weight = get();
+    let ord = 0;
+    for (let j = 0; j < count; j++) list.push(ord += get(), weight);
+  }
+  return list;
+}
+type Slice = { words: Record<string, string[]>; keys: Record<string, string> };
+const slicePath = (lang: string, hash: string, n?: number) => `dict/${lang}${n === undefined ? '' : '/' + n}.${hash}.json`;
+function sliceOf(lang: string, key: string, count: number, map: Map<string, string[]>): number {
+  // A pair belongs with its first word. Accented spellings and inflections share a slice.
+  // Reserve the second half for incidental Japanese substrings. They are numerous,
+  // but not needed to look up most dictionary entries or short words.
+  if (lang === 'ja' && count > 1) {
+    count = Math.floor(count / 2);
+    if (/^[zZ]:/.test(key) && !map.get(key.slice(2))?.length) return count + fnv1a(key.slice(2)) % count;
+  }
+  if (lang === 'en' || key.startsWith('=')) return fnv1a(key) % count;
+  const word = key.replace(/^[zZ]:/, '').split(' ')[0]!;
+  const form = word.startsWith('~') ? word.slice(1) : formOf(word, lang);
+  if (lang === 'ja' || lang === 'ko') return fnv1a(form.charAt(0)) % count;
+  return fnv1a(lang === 'ar' ? form.slice(-2) : lang === 'de' ? form.slice(0, 3) : form) % count;
+}
+function splitDictionaries(index: FindIndex, out: Map<string, string>): Record<string, string> {
+  const tables: Record<string, string> = {};
+  const languages = Object.keys(index.dictionaries ?? {}).filter((l) => Object.hasOwn(LOCAL_STOP, l)).sort();
+  if (!languages.length) return tables;
+  const byLang = new Map<string, [string, number[]][]>();
+  for (const [key, list] of index.postings) {
+    const lang = /^[a-z0-9]+$/.test(key) ? 'en' : key[2] === ':' ? key.slice(0, 2) : '';
+    if (!lang || (lang !== 'en' && !languages.includes(lang))) continue;
+    if (!byLang.has(lang)) byLang.set(lang, []);
+    byLang.get(lang)!.push([lang === 'en' ? key : key.slice(3), list]);
+  }
+  for (const lang of ['en', ...languages]) {
+    const entries = byLang.get(lang) ?? [];
+    const map = lang === 'en' ? new Map<string, string[]>() : vocabulary(index.dictionaries![lang]!, lang);
+    const n = Math.min(lang === 'ja' ? 2048 : 1024, Math.max(1, Math.ceil((entries.length + map.size) / 48)));
+    const slices: Slice[] = Array.from({ length: n }, () => ({ words: Object.create(null), keys: Object.create(null) }));
+    for (const [key, words] of map) slices[sliceOf(lang, key, n, map)]!.words[key] = words;
+    for (const [key, list] of entries) slices[sliceOf(lang, key, n, map)]!.keys[key] = packList(list);
+    const hashes = slices.map((slice, i) => {
+      const text = JSON.stringify(slice);
+      const hash = hex8(fnv1a(text));
+      out.set(slicePath(lang, hash, i), text);
+      return hash;
+    });
+    const text = JSON.stringify(hashes);
+    const hash = hex8(fnv1a(text));
+    out.set(slicePath(lang, hash), text);
+    tables[lang] = hash;
+  }
+  return tables;
+}
+
+/** Fetch vocabulary first, then only the postings the translated plan actually reads. */
+async function translatedPlan(store: FindStore, raw: Plan, tables: Record<string, string>): Promise<{ p: Plan; lookup: Lookup }> {
+  const lang = raw.ns!.slice(0, -1);
+  const cache = new Map<string, Promise<string[]>>();
+  const loaded = new Set<string>();
+  const map = new Map<string, string[]>();
+  const postings = new Map<string, number[]>();
+  const lookup: Lookup = { get: (key) => postings.get(key) };
+  const load = async (code: string, keys: string[]) => {
+    if (!keys.length) return;
+    let table = cache.get(code);
+    if (!table) {
+      const hash = tables[code];
+      if (!hash || !/^[0-9a-f]{8}$/.test(hash)) throw new Error('Invalid dictionary table');
+      cache.set(code, table = store.get(slicePath(code, hash)) as Promise<string[]>);
+    }
+    const hashes = await table;
+    await Promise.all([...new Set(keys.map((k) => sliceOf(code, k, hashes.length, map)))].map(async (i) => {
+      const hash = hashes[i];
+      if (!hash || !/^[0-9a-f]{8}$/.test(hash)) throw new Error('Invalid dictionary slice');
+      const path = slicePath(code, hash, i);
+      if (loaded.has(path)) return;
+      loaded.add(path);
+      const slice = await store.get(path) as Slice;
+      for (const [k, v] of Object.entries(slice.words)) map.set(k, v);
+      for (const [k, v] of Object.entries(slice.keys)) postings.set(code === 'en' ? k : raw.ns! + k, unpackList(v));
+    }));
+  };
+  const parts = raw.phrase.split(' ');
+  const terms = lang === 'ja' ? parts.flatMap((w) => w.split('')) : [...parts];
+  if (lang === 'ar') for (const word of parts) {
+    if (word.length <= 4 && /^(?:ال|وال|فال|بال|كال|لل|و|ف|ب|ل|ك)/.test(formOf(word, lang))) terms.push(word.slice(-1));
+  }
+  await load(lang, ['=' + raw.phrase, ...terms]);
+  if (lang === 'de') {
+    // A linking suffix can shorten a three-letter prefix below the routing width.
+    const short: string[] = [];
+    for (const word of parts) if (!map.has(word) && word.length >= 6) {
+      if (/[ns]/.test(word[2]!)) short.push(word.slice(0, 2));
+      if (word.slice(1, 3) === 'en') short.push(word[0]!);
+      if (word.slice(2, 4) === 'en') short.push(word.slice(0, 2));
+    }
+    await load(lang, short);
+    const right: string[] = [];
+    for (const word of parts) if (!map.has(word)) {
+      for (let i = 3; i <= word.length - 3; i++) {
+        const left = word.slice(0, i);
+        if ([left, left.replace(/[ns]$/, ''), left.replace(/en$/, '')].some((base) => map.has(base))) right.push(word.slice(i));
+      }
+    }
+    await load(lang, right);
+  }
+  const p = translate(raw, map, store.manifest.themes);
+  const keys = keysOf(p);
+  await Promise.all([load(lang, keys.filter((k) => k.startsWith(raw.ns!)).map((k) => k.slice(3))),
+    load('en', keys.filter((k) => !k.startsWith(raw.ns!)))]);
+  return { p, lookup };
 }
 
 /** Old stores need not serve grades. Only failure of this optional read is neutral. */
@@ -1503,7 +1658,7 @@ export async function findIndexed(query: string, store: FindStore, o: FindOption
     };
     if (!top.length) await compose();
     for (let i = 0; i < top.length && !full(top[i]!);) {
-      const batch = top.slice(i, i + Math.max(1, limit - out.length) + 2);
+      const batch = top.slice(i, i + Math.max(1, limit - out.length) + (p.ns ? 0 : 2));
       const matches = await Promise.all(batch.map(matchAt));
       if (i === 0) await compose(matches[0]);
       i += batch.length;
@@ -1514,6 +1669,12 @@ export async function findIndexed(query: string, store: FindStore, o: FindOption
   for (let p of searchPlans(query, standard, lang)) {
     if (p.ns) {
       const code = p.ns.slice(0, -1);
+      if (m.slices?.[code]) {
+        const local = await translatedPlan(store, p, m.slices);
+        const top = local.p.tokens.length ? score(local.p, local.lookup, m.effects, m.priors) : [];
+        if (top.length) return results(local.p, top);
+        continue;
+      }
       const hash = m.dict?.[code];
       if (hash && /^[0-9a-f]{8}$/.test(hash)) {
         p = translate(p, vocabulary(await store.get(`dict/${code}.${hash}.json`) as Dictionary, code), m.themes);
