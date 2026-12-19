@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.valley-pulse",
+  "search": {
+    "variants": {
+      "frostSweep": {
+        "e": [
+          "frosty white band sweeping valley",
+          "valley floor frost wave"
+        ],
+        "c": [
+          "ice front crossing mountain pass"
+        ]
+      }
+    }
+  }
+}

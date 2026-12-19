@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.craft",
   "src": {
-    "effects/ambient/craft.ts": "e4c1c9451546e0d06bc32c4838301887cc397dffb890d7b1f415c2512464af7a"
+    "effects/ambient/craft.ts": "a4283ec86b12eded23453605893ef5bef0cabf7e7879f8db7752bed708630a3d"
   },
   "kind": "trace",
   "kind2": null,
@@ -19,13 +19,11 @@
       "text"
     ]
   },
-  "by": "text:gpt-6.3-astra",
+  "by": "migrate:astra-build-6325",
   "at": "2026-12-18T10:08:04.790Z",
   "passes": 2,
   "note": "A pressure-varying ink outline draws itself with sheen and splatter.",
-  "flags": [
-    "basic-shape:nib"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -158,6 +156,18 @@
         "c": [
           "hand drawn shaky outline",
           "sketchy pencil contour"
+        ]
+      },
+      "offsetCopy": {
+        "e": [
+          "faint offset duplicate pen stroke",
+          "ghosted ink line",
+          "double pen outline",
+          "misregistered ink stroke"
+        ],
+        "c": [
+          "pen stroke shadow",
+          "faint duplicate outline"
         ]
       }
     },

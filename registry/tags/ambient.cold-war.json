@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.cold-war",
   "src": {
-    "effects/ambient/cold-war.ts": "d3c1c0eb5a69c38ca609fc82d36fc6b983dec05479d1f21b9b093e4767595b00"
+    "effects/ambient/cold-war.ts": "8962522d5507a519c7fdf82451b1499cd40016f8e567dae6dfcb4a1554c46c45"
   },
   "kind": "lamprow",
   "kind2": null,
@@ -159,6 +159,18 @@
           "unrolling light cable",
           "sequential lamp line",
           "glowing line with bulbs"
+        ]
+      },
+      "workshop": {
+        "e": [
+          "workshop lights switching on sequentially",
+          "overhead lamps lighting in sequence",
+          "garage lights turning on"
+        ],
+        "c": [
+          "workshop ceiling lights",
+          "factory bay lighting",
+          "row of overhead lamps"
         ]
       }
     },

@@ -26,6 +26,11 @@ export default defineEffect({
       params: { span: 0.91, height: 1.94, cell: 0.21, surge: 0.47, curl: 1.47, count: 37 }, speed: 1.3 },
     simmer: { about: 'Low flames creep along a wide bank with only a short dribble.',
       params: { span: 1.44, height: 0.97, spill: 0.81, curl: 0.37, count: 10 }, speed: 0.81 },
+    edgePush: { about: 'Small clear bubbles tumble off a curved lip as a low bank of suds presses forward.',
+      colors: ['#63cce6', '#266483', '#a3f6ff', '#f4ffff'], scale: 0.8, speed: 1.24, density: 1.6,
+      parts: { flames: { off: true }, cinders: { off: true }, lather: { size: 0.83 },
+        overflow: { off: true }, beads: { size: 2.65, colors: ['#43add4', '#286685', '#69e6ff', '#edffff'] } },
+      params: { span: 1.34, cell: 0.2, spill: 1.7, surge: 0.5, count: 39 } },
   },
   build(fx) {
     const { span, cell, spill, surge, height, curl, count } = fx.p as Record<

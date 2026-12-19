@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.brick-dust-breeze",
   "src": {
-    "effects/ambient/brick-dust-breeze.ts": "a54d3a3717e2600e20ac35861daf44a3ec6224663c642123bb2c21c367102d81"
+    "effects/ambient/brick-dust-breeze.ts": "e326ecb5b78b19fd59ded3f40bfb8e3781565a5df3c71a427f5f530e61a57602"
   },
   "kind": "grains",
   "kind2": "trail",
@@ -184,6 +184,17 @@
         ],
         "c": [
           "brush dust off clothing"
+        ]
+      },
+      "clayUpdraft": {
+        "e": [
+          "warm air lifting clay dust",
+          "clay powder rising",
+          "red dust in an updraft"
+        ],
+        "c": [
+          "sunbaked clay",
+          "warm rising air"
         ]
       }
     },

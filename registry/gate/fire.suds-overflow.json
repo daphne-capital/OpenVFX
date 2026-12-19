@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/fire/suds-overflow.ts": "f26d066b07ee866204effea40be6134a88651d6ada6524a94d1b1376b360cb95",
+    "effects/fire/suds-overflow.ts": "15ea094ddead59fb421151150c2e4ece3258e18eedbc8ed15813306568230b6d",
     "shapes/suds-overflow.ts": "ce257401f6bc279f5d682478c604d6acfc2016d989555503c256cd72edda5a8f"
   },
   "core": "3d8004f42",
@@ -35,12 +35,14 @@
     "variants": [
       "witchBrew",
       "flashBoil",
-      "simmer"
+      "simmer",
+      "edgePush"
     ],
     "variantReach": {
       "witchBrew": 2.552,
       "flashBoil": 2.567,
-      "simmer": 2.233
+      "simmer": 2.233,
+      "edgePush": 1.565
     },
     "closest": {
       "id": "shadow.deep-blue-spread",

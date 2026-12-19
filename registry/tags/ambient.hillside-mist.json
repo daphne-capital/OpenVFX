@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "ambient.hillside-mist",
+  "search": {
+    "variants": {
+      "riseAndFall": {
+        "e": [
+          "hill mist rising and falling",
+          "fog settling over hills",
+          "mist rising falling over hill"
+        ],
+        "c": [
+          "rolling mountain fog"
+        ]
+      }
+    }
+  }
+}

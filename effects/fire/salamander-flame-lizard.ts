@@ -340,6 +340,8 @@ export default defineEffect({
   id: 'fire.salamander-flame-lizard',
   title: 'Salamander Flame Lizard',
   category: 'fire',
+  kind: 'flame',
+  objects: ['salamander'],
   source: 'salamander-flame-lizard/spinefire-lizard-coal-bask',
   use: 'A mythic fire salamander sprawls across a bed of banked glowing coals with flickering spine flames, rising ash flakes and slow heat shimmer; place on a hearth or ground spot and stop when it moves on.',
   find: {
@@ -412,6 +414,18 @@ export default defineEffect({
       about: 'An emerald alchemical fire-newt perched on glowing viridian slag with crisp tall dorsal flames.',
       colors: ['#29c76f', '#14593d', '#c7ff4a'],
       params: { spineFlames: 6, flameHeight: 1.5, ashFlakes: 26, heatShimmer: 1.4 },
+    },
+    baskingHaze: {
+      about: 'Gentle amber heat waves drift up around a basking golden lizard.',
+      colors: ['#d58b43', '#885538', '#ffda83'],
+      speed: 0.72,
+      glow: 0.72,
+      params: { bedRadius: 1.52, heatShimmer: 0.9, spineFlames: 3, flameHeight: 0.45, emberCount: 0, ashFlakes: 0, breathRate: 1 },
+      parts: {
+        coalBed: { off: true },
+        hearthRing: { off: true },
+        heatShimmer: { size: 1.6, colors: ['#e5ac67', '#bb793f', '#f6cf8e'] },
+      },
     },
     volcanicGiant: {
       about: 'A broad volcanic basking nest with wide coals, tall billowing shimmer waves and heavy ash and ember lift.',

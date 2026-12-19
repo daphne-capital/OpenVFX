@@ -1,15 +1,15 @@
 {
   "id": "ambient.cold-war",
-  "author": "build-d-938",
+  "author": "astra-build-6393",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/cold-war.ts": "d3c1c0eb5a69c38ca609fc82d36fc6b983dec05479d1f21b9b093e4767595b00",
+    "effects/ambient/cold-war.ts": "8962522d5507a519c7fdf82451b1499cd40016f8e567dae6dfcb4a1554c46c45",
     "shapes/ambient-cold-war.ts": "22c1fb1e68671b4491185ccc616ffd3f5be7d03ff8bae22d373ee0ae78daca07"
   },
-  "sheet": "a52d7ff6990fbab4e5b86ebdaff42fbbe0376462bfb3a2fef8b1e17a3cc8b7f4",
-  "at": "2026-12-17T12:35:51.758Z",
+  "sheet": "2d23ab7248bbfc5da645a271a24da4cc043464c8cd44517ed27ab0dd7f67b6a9",
+  "at": "2026-12-19T04:34:28.570Z",
   "history": []
 }
