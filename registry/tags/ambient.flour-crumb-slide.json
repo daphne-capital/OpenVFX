@@ -26,5 +26,85 @@
   "learned": [
     "brushing pale crumbs off wood",
     "crumbs falling from stamped edge"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "flour sliding off countertop",
+        "crumbs swept off worktop",
+        "flour clumps falling off edge",
+        "scraping flour off stone",
+        "flour cascading from slab",
+        "crumbs sliding off counter",
+        "flour spill from workbench"
+      ],
+      "c": [
+        "falling flour crumbs",
+        "powder sliding sideways",
+        "stone slab spill",
+        "countertop cleanup",
+        "crumbs pouring over edge",
+        "white powder trickle",
+        "loose flour particles",
+        "dusty work surface",
+        "scattered baking crumbs",
+        "particles falling off shelf",
+        "flour swept right"
+      ],
+      "l": [
+        "bakery scene",
+        "cooking minigame",
+        "kitchen mess",
+        "food preparation",
+        "table cleaning"
+      ]
+    },
+    "zh": {
+      "e": [
+        "面粉从石台滑落",
+        "扫落台面碎屑",
+        "面粉块滑出台面"
+      ],
+      "c": [
+        "粉末洒落",
+        "清扫案板",
+        "面包屑掉落"
+      ]
+    },
+    "variants": {
+      "dusting": {
+        "e": [
+          "fine flour drifting over stone",
+          "sifted flour veil"
+        ],
+        "c": [
+          "thin powder dusting",
+          "low flour drift"
+        ]
+      },
+      "dough": {
+        "e": [
+          "heavy dough bits tumbling",
+          "dough crumbs off kneading slab"
+        ],
+        "c": [
+          "chunky baking scraps",
+          "thick pastry board"
+        ]
+      },
+      "sweep": {
+        "e": [
+          "quick crumb sweep off shelf",
+          "wide flour spray from shelf"
+        ],
+        "c": [
+          "brisk sideways scatter",
+          "thin ledge spill"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-19T01:05:32.015Z",
+    "src": "2baf51ed0fdba881a92e26b85989f8c4ec7cfc50f52ec4ac4d2aee4b4990ecd3"
+  }
 }

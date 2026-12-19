@@ -1,0 +1,78 @@
+{
+  "v": 1,
+  "id": "weather.flutter-cords",
+  "search": {
+    "en": {
+      "e": [
+        "multicolored strings streaming sideways",
+        "fluttering bundle of cords",
+        "loose rope tails waving",
+        "wind whipping colored strands",
+        "tied strings rippling in wind",
+        "frayed cords fluttering together"
+      ],
+      "c": [
+        "waving kite tails",
+        "rope tassel streaming",
+        "wind direction strings",
+        "colored yarn blowing sideways",
+        "fluttering handle tassels",
+        "frayed ends dancing",
+        "streamers tied together",
+        "braided tails waving",
+        "wind ribbons on pole",
+        "rippling cord bundle"
+      ],
+      "l": [
+        "kite decoration",
+        "breezy weather",
+        "wind indicator",
+        "festival decorations",
+        "gust of wind",
+        "flowing strands"
+      ]
+    },
+    "zh": {
+      "e": [
+        "彩绳随风飘动",
+        "成束绳尾迎风摆动"
+      ],
+      "c": [
+        "风筝飘带",
+        "流苏飞扬"
+      ]
+    },
+    "variants": {
+      "festival": {
+        "e": [
+          "five long dyed yarn streamers"
+        ],
+        "c": [
+          "wide fanning festival strings",
+          "bright flowing yarn tails"
+        ]
+      },
+      "lanyard": {
+        "e": [
+          "three short thick cords"
+        ],
+        "c": [
+          "gently swaying lanyard",
+          "close bunched rope ends"
+        ]
+      },
+      "squall": {
+        "e": [
+          "frayed strings snapping in gusts"
+        ],
+        "c": [
+          "fast ripples along cord",
+          "fine strands in strong wind"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-19T01:05:31.476Z",
+    "src": "b089bc571983ba4a514ac0d5112ae644cbd3fa3c560e5c1de7e37b4664355ccb"
+  }
+}
