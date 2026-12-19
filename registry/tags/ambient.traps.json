@@ -141,5 +141,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:32.458Z",
     "src": "2adcd3a885cdf6089272e14ba7806f74a57cdfa018d690c48d032d507bb68076"
-  }
+  },
+  "learned": [
+    "stair step sinking with dust"
+  ]
 }
