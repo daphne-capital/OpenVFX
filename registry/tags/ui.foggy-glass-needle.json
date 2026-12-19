@@ -21,5 +21,8 @@
   "at": "2026-12-19T01:35:52.454Z",
   "passes": 1,
   "note": "Dial, pivot and spinning pointer form the misted navigation display.",
-  "flags": []
+  "flags": [],
+  "learned": [
+    "pressure dial fogs and clears"
+  ]
 }
