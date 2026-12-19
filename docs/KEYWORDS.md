@@ -140,12 +140,16 @@ node vfx.mjs find "lluvia de ceniza" --lang es --code
 
 - With no `lang`, Cyrillic tries `ru`, Arabic script `ar`, Hangul `ko`, and hiragana or katakana `ja`, in that
   order of precedence. A miss continues to standard search. Han-only text tries Chinese first.
-- Standard search includes the existing `keywords/i18n/<lang>.json` term tables. A known standard phrase or
-  fully covered unaccented query stays standard, regardless of the probability of the best answer.
-- For unknown words or accented Latin text, a compact vocabulary filter estimates token coverage, including
-  function words. A language must beat standard coverage. Ties prefer `es`, `pt`, `fr`, then `de`. Only `ja`
-  competes with Chinese for Han-only text. The filter is probabilistic: use an explicit language to resolve
-  shared spellings. The first phrase of each effect (its name) outranks later phrases of equal quality.
+- Standard phrases and the existing `keywords/i18n/<lang>.json` term tables take precedence. Fully covered
+  unaccented queries stay standard unless a translated phrase matches literally or a rare style word resolves
+  the ambiguity. Strong standard matches retain shared spellings such as `regen`.
+- A compact vocabulary filter estimates coverage, counting function words. Compare up to three candidates
+  within one token of the leader. Prefer an exact phrase, then the highest returned probability, then standard,
+  `es`, `pt`, `fr`, `de` in that order. Only `ja` competes with Chinese for Han-only text. A lower-coverage
+  reading of the same effect keeps the standard answer. Use explicit `lang` for ambiguous spellings.
+- In a multiword query, a word such as `rouge` can select a language when it occurs in fewer than two standard
+  effects, isn't an English style word, and its first dictionary meaning is a style in only one tied language.
+  The first phrase of each effect (its name) outranks later phrases of equal quality.
 - Explicit `lang` disables detection. A supported translation language tries only its own keys first
   (for example `de:gift`), then standard search. `en`, `zh`, unsupported languages and literal effect ids use
   standard search directly.
@@ -153,7 +157,7 @@ node vfx.mjs find "lluvia de ceniza" --lang es --code
 A translated hit sets `match.lang` (also in `vfx.mjs find --json`). Standard results have no `lang` field.
 Translated tokens use their dictionary meanings, not English lookalikes: Spanish `red` does not request red,
 but `explosión roja grande` requests red and `scale: 1.5`. For Latin words of three letters or fewer on their
-own, detection requires a whole localized phrase. Known standard words need no vocabulary download.
+own, detection requires a whole localized phrase. Unambiguous standard queries need no vocabulary download.
 
 Latin words lose accents and common articles and prepositions. Russian folds `ё` to `е`; Arabic ignores vowel
 marks and tatweel. Japanese and Korean match runs and substrings like Chinese, including kana and Hangul. Whole

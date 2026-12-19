@@ -322,7 +322,7 @@ describe('core/find', () => {
     const files = splitIndex(buildIndex(data), { registry: 'rescue', themes, elements });
     const paths: string[] = [];
     const store = { manifest: JSON.parse(files.get('manifest.json')!), get: async (path: string) => { paths.push(path); return JSON.parse(files.get(path)!); } };
-    for (const [q, lang] of Object.entries({ bruma: 'es', 'bruma com': 'pt', 'nube clara': 'pt', chispa: 'es', étincelles: 'fr', lichtblitz: 'de', 'luz brillante': 'fr' })) {
+    for (const [q, lang] of Object.entries({ bruma: 'pt', 'bruma com': 'pt', 'nube clara': 'pt', chispa: 'es', étincelles: 'fr', lichtblitz: 'de', 'luz brillante': 'fr' })) {
       const hits = rank(data, q);
       assert.equal(hits[0]?.lang, lang, q);
       assert.deepEqual(await findIndexed(q, store), hits, q);
@@ -335,8 +335,8 @@ describe('core/find', () => {
       assert.deepEqual(await findIndexed(q, store), expected);
       if (q === 'rain') assert.deepEqual(paths, standard, 'known tokens need no identification');
       else {
-        assert.deepEqual(paths.filter((p) => !p.startsWith('dict/')), standard);
-        assert.deepEqual(paths.filter((p) => p.startsWith('dict/')), [`dict/id.${store.manifest.hints}.json`]);
+        assert.ok(standard.every((path) => paths.includes(path)));
+        assert.deepEqual(paths.filter((p) => p.startsWith('dict/id.')), [`dict/id.${store.manifest.hints}.json`]);
       }
       assert.deepEqual(rank(data, q), expected);
     }
@@ -363,6 +363,22 @@ describe('core/find', () => {
       assert.deepEqual(rank(data, q), expected, q);
       assert.deepEqual(await findIndexed(q, store), expected, q);
     }
+  });
+
+  test('a unique rare style word can break a coverage tie but a shared or frequent one cannot', async () => {
+    const data = [{ id: 'sky.burst', title: 'Explosion' }, { id: 'sky.thing', title: 'Rouge Gift' },
+      { id: 'sky.present', title: 'Gift' }];
+    const input = { dictionaries: { fr: { explosion: ['explosion'], rouge: ['red'] }, de: { gift: ['poison'], explosion: ['explosion'] } } };
+    const opts = { input, themes, elements, prefix: false };
+    const files = splitIndex(buildIndex(data, input), { registry: 'style', themes, elements });
+    const store = { manifest: JSON.parse(files.get('manifest.json')!), get: async (path: string) => JSON.parse(files.get(path)!) };
+    const red = rank(data, 'explosion rouge', opts);
+    assert.equal(red[0]?.lang, 'fr');
+    assert.deepEqual(red[0]?.options.colors, ['#ff3030']);
+    assert.deepEqual(await findIndexed('explosion rouge', store), red);
+    assert.deepEqual(rank(data, 'gift explosion', opts), rank(data, 'gift explosion', { ...opts, lang: 'en' }));
+    const shared = { dictionaries: { ...input.dictionaries, es: { rouge: ['red'], explosion: ['explosion'] } } };
+    assert.equal(rank(data, 'explosion rouge', { ...opts, input: shared })[0]?.lang, undefined);
   });
 
   test('a translated primary name beats the same phrase in a later position', async () => {
