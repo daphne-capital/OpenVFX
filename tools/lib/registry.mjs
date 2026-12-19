@@ -866,7 +866,7 @@ export const OPTION_GROUPS = [
   ['Colour', ['colors', 'hue', 'saturation', 'brightness', 'backdrop']],
   ['Art style', ['theme', 'edge', 'outline', 'pixel', 'fps', 'chunk', 'solid', 'font', 'shapes', 'blend']],
   ['Size and place', ['scale', 'stretch', 'mirror', 'spin', 'order', 'clip']],
-  ['Strength and time', ['intensity', 'level', 'speed', 'delay', 'opacity', 'glow', 'density', 'particleSize']],
+  ['Strength and time', ['intensity', 'level', 'speed', 'delay', 'reverse', 'repeat', 'opacity', 'glow', 'density', 'particleSize']],
   ['Forces', ['gravity', 'wind', 'lift', 'jitter', 'floor']],
   ['Sound', ['volume', 'pitch', 'sounds']],
   ['Camera and light', ['shake', 'zoom', 'hitstop', 'flash', 'light', 'reduced']],
@@ -1403,12 +1403,15 @@ export function llmsText(data, index, runtime, { js = false, words = 'coin picku
   L.push('**What comes back.** Each match has `effect` (the id to play), `options`, `steps` (two effects for a pair, played together), `why` (how it was found: own keyword, judged link, compiled, nearest kind), `p` and `q`. `p` is the chance the effect fits your words: about 0.8 when your words are the effect\'s own name, the calibrated share of a judge\'s grades upheld for a judged link, lower for a candidate made by code, 0.2 or less for the nearest kind\'s lead. `q` is the chance a strict review approves the effect (1 approved, about 0.58 not yet reviewed). Matches are ranked by `p * q`. There is always an answer: when no word matches, the lead effect of the nearest kind, with a low `p`; when `p` is low, try other words or `node vfx.mjs search <word>`.', '');
   L.push(`**Pinning.** The keyword index improves as links are judged, so the same words can give a better effect tomorrow. \`node vfx.mjs find\` prints the index revision; pass \`{ revision: '<r>' }\` as the last argument of \`OpenVFX.find\`, \`load\` or \`play\` (or \`--revision <r>\` to \`find\`) to get that revision's answers for good, or paste the line \`--code\` prints, which needs no index at all.`, '');
 
+  L.push('Multi-step `--code`: one `fx.sequence([...])` line. Weak answers list unmatched words in `missed`.', '');
   L.push('## When nothing fits', '');
   L.push(`Every match carries \`p\`. When the best \`p\` is below ${threshold}, or nothing is found, the library has no effect for your words yet: do not force a poor match on the game. Build the effect with OpenVFX and use it in your game, following ${BUILD_URL} (the same steps are in ${REPO}/blob/main/docs/BUILD-AN-EFFECT.md). Then, if your owner's policy allows it, upload it to GitHub as a pull request to ${REPO}, so the next game gets it too: share only the effect file you wrote, never the game's own code, art or anything private, and ask your owner first when you are not sure. \`node vfx.mjs find\` prints a line saying so after weak matches, and \`--json\` gives \`weak: true\` and the address as \`build\`.`, '');
 
   L.push('## Change any effect', '');
   L.push(`Every effect takes the same options, as the second argument of \`play\` or \`cue\`: ${index.customise.options.map((o) => `\`${o}\``).join(', ')}. Colours go by role (\`colors: ['#ff3030', '#ffd700']\`), \`theme\` and \`element\` take the objects the library exports, \`variant\` a ready-made look, \`params\` the effect's own numbers and \`parts\` one named part (\`parts: { sparks: { off: true } }\`). \`objects: false\` leaves out the thing the effect happens to, to draw it over your own object. \`node vfx.mjs info <id>\` prints an effect's parameters, parts and variants with examples; the full reference gives every option with its range.`, '');
 
+  L.push("Game-wide style: spread `preset('<words>')` into player or host options (see the integrations guide).");
+  L.push('`reverse` plays backwards; `repeat` adds moved, delayed copies.', '');
   L.push(...chainSection(data));
 
   const cov = data.kinds && data.kinds.size > 0 ? kindsCoverage(data) : null;
