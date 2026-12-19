@@ -476,6 +476,31 @@ describe('search and info', () => {
     assert.match(add.stderr, /pickup\.coin/);
   });
 
+  test('info --brief keeps every parameter range, variant, part and snippet without examples', async () => {
+    for (const id of ['impact.hit-spark', 'explosion.blast', 'pickup.coin', 'projectile.homing-missiles', 'weather.rain']) {
+      const args = ['info', id, '--from', base];
+      const full = await runHere(args);
+      const brief = await runHere([...args, '--brief']);
+      assert.equal(full.code, 0, full.stderr);
+      assert.equal(brief.code, 0, brief.stderr);
+      const record = JSON.parse(readFileSync(join(registryDir, 'effects', `${id}.json`), 'utf8'));
+      const lines = brief.stdout.split('\n');
+      assert.ok(brief.stdout.length < full.stdout.length, id);
+      assert.match(full.stdout, /  Example: /);
+      assert.doesNotMatch(brief.stdout, /Example:|Variant example:|Restyle while it plays:|Stacked variants:/);
+      for (const [name, p] of Object.entries(record.params ?? {})) {
+        assert.ok(lines.includes(`${name} ${p.default} [${p.min} to ${p.max}]: ${p.about}`), `${id}: ${name}`);
+      }
+      for (const v of record.variants ?? []) assert.ok(lines.includes(`${v.name}: ${v.about}`), `${id}: ${v.name}`);
+      const parts = lines.filter((line) => line.startsWith('Parts:'));
+      assert.equal(parts.length, 1);
+      for (const p of record.parts ?? []) assert.ok(parts[0].includes(`${p.name} (`), `${id}: ${p.name}`);
+      assert.ok(brief.stdout.endsWith(`${parts[0]}\nSnippet:\n${record.snippet}`), id);
+    }
+    const json = ['info', 'impact.hit-spark', '--json', '--from', base];
+    assert.deepEqual(await runHere([...json, '--brief']), await runHere(json));
+  });
+
   test('info gives parameters, events and a snippet', async () => {
     const r = await run(['info', 'impact.hit-spark', '--from', base]);
     assert.equal(r.code, 0, r.stderr);

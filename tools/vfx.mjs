@@ -32,7 +32,7 @@ export const HELP = `OpenVFX: ready-made game effects, copied into your game as 
   node vfx.mjs find <words> --view top --look real      rank for the game; or give --profile '<json>'
                                                         --size, --backdrop, --ambient, --quality and --theme
                                                         can refine the profile; flags override JSON
-  node vfx.mjs info <id> [--json]                       parameters, events, timing and a snippet
+  node vfx.mjs info <id> [--brief] [--json]             parameters, events and snippet; --brief omits examples
   node vfx.mjs add <id>... [--to <dir>] [--host canvas] [--theme neon] [--events] [--elements] [--js] [--force] [--sheet <name|preset.json>] [--sixway] [--volume <name>] [--path <name>]
                                                         copy effects and the runtime they need into <dir>/vfx/
   node vfx.mjs list [--to <dir>] [--json]               what is installed
@@ -150,6 +150,7 @@ function parseArgs(argv, command) {
   if (command === 'find') for (const key of ['each-file', 'profile', 'revision', ...Object.keys(PROFILE_FIELDS)]) valued.add(key);
   const switches = new Set([...(command === 'find' ? ['each'] : []), 'json', 'events', 'elements', 'force', 'help', 'js', 'code']);
   if (command === 'add') switches.add('sixway');
+  if (command === 'info') switches.add('brief');
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (!arg.startsWith('--')) {
@@ -2727,6 +2728,38 @@ function feelText(feel) {
   }).join('; ');
 }
 
+function briefInfo(record, entry, index) {
+  const lines = [`${record.id}: ${record.title}`, record.use];
+  const cyclic = ['loop', 'sustained', 'reactive'].includes(record.timing);
+  const screen = record.layers?.length && record.layers.every((k) => k === 'post');
+  const center = record.center?.some((n) => n !== 0) ? ` at [${record.center.join(',')}]` : '';
+  const max = typeof record.extentMax === 'number' && record.extentMax !== record.extent ? ` (max ${num(record.extentMax)})` : '';
+  lines.push(`${record.timing} ${num(record.duration)}s${cyclic ? `/cycle until stop or hold; release ${record.release}s` : ''}; ${screen ? 'full screen' : `reach ${record.extent}${max} units${center}`}; elemental: ${record.elemental ? 'yes' : 'no'}; verified: ${entry.verified ? 'yes' : 'no'}`);
+  lines.push(`Needs: ${record.needs?.join(', ') || 'none'}${record.target ? '; target [x,y]' : ''}`);
+  if (record.inputs?.length) lines.push(`Inputs (handle.set): ${record.inputs.join(', ')}`);
+  if (record.bindings?.length) lines.push(`Events: ${record.bindings.map((b) => b.event).join(', ')}`);
+  if (record.signals?.length) lines.push(`Signals: ${record.signals.map((s) => `${s.name} at ${num(s.at)}s`).join(', ')}`);
+  const sounds = [...new Set((record.sounds ?? []).map((s) => s.name))];
+  lines.push(`Sounds: ${sounds.join(', ') || 'none'}; full-screen flash: ${record.flashes ? 'yes' : 'no'}; camera: ${feelText(record.feel)}`);
+  lines.push(`Files: ${record.files.map((f) => f.path).join(', ')}; runtime: ${record.requires?.join(', ') || 'none'}`);
+  lines.push(`Install: node vfx.mjs add ${record.id} --to .${index?.language === PLAIN ? ' --js' : ''}`);
+  const { options, groups, partOptions } = customiseOptions(index);
+  const names = groups?.flatMap((g) => g.options) ?? options;
+  if (names?.length) lines.push(`Options: ${names.join(',')}`);
+  if (partOptions) lines.push(`Part options: ${partOptions.join(',')}`);
+  const params = Object.entries(record.params ?? {});
+  if (params.length) lines.push('Params:');
+  for (const [name, p] of params) lines.push(`${name} ${p.default} [${p.min} to ${p.max}]: ${p.about}`);
+  if (Array.isArray(record.variants)) {
+    lines.push(record.variants.length ? 'Variants:' : 'Variants: none');
+    for (const v of record.variants) lines.push(`${v.name}: ${v.about}`);
+  }
+  const parts = record.parts?.map((p) => `${p.name} (${(p.kinds ?? []).join(',')}${p.reducedOnly ? ', reduced motion only' : ''})`);
+  lines.push(`Parts: ${parts ? parts.join(', ') || 'none named' : 'not listed'}${record.unnamedLayers > 0 ? `; unnamed: ${record.unnamedLayers}` : ''}`);
+  lines.push('Snippet:', String(record.snippet ?? ''));
+  return lines.join('\n');
+}
+
 function printInfo(record, entry, index) {
   const L = [`${record.id}: ${record.title}`, record.use, ''];
   const cyclic = ['loop', 'sustained', 'reactive'].includes(record.timing);
@@ -2836,6 +2869,10 @@ export async function main(argv, out = console.log) {
       const { src, index } = await openRegistry(flags.from, flags.js === true || lockJs);
       const entry = entryOf(index, args[0]);
       const record = await loadRecord(src, entry);
+      if (flags.brief && !flags.json) {
+        out(briefInfo(record, entry, index));
+        return 0;
+      }
       emit({ ...record, verified: entry.verified, customise: { ...customiseOptions(index), example: customiseExample(record), variantExample: variantExample(record), stackedExample: stackedExample(record), restyleExample: restyleExample(record), takeExample: takeExample(record), comboExample: comboExample(record), endlessExamples: endlessExamples(record, index?.themes ?? []) } }, printInfo(record, entry, index));
       return 0;
     }
