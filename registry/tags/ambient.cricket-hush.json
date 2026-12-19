@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.cricket-hush",
+  "src": {
+    "effects/ambient/cricket-hush.ts": "7372bd00f42c26162ad44e624fa2902be9fb0a619b2e40c91482a44ce5a950a3"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [
+    "grass",
+    "cricket"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T06:58:25.495Z",
+  "passes": 1,
+  "note": "Chirp arcs and their echoes cut short together.",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": []
+}

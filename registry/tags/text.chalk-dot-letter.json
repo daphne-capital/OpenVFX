@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "text.chalk-dot-letter",
+  "src": {
+    "effects/text/chalk-dot-letter.ts": "1000e2c6de920cddf2a202a9c8e784b99e28ba88cb4fcf74fe3c75415ee3c415"
+  },
+  "kind": "glyph",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "text"
+    ],
+    "c": [
+      "ui"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T06:58:25.363Z",
+  "passes": 1,
+  "note": "Chalk dots gather into a capital A amid loose powder.",
+  "flags": []
+}

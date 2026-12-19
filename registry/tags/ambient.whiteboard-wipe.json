@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.whiteboard-wipe",
+  "src": {
+    "effects/ambient/whiteboard-wipe.ts": "be86edd4bd25cb91959fc7593a87a6ef85043791dc1f0d14953402bf31a617ba"
+  },
+  "kind": "sweep",
+  "kind2": "creep",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "text"
+    ],
+    "c": [
+      "transition",
+      "ui"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T06:58:25.388Z",
+  "passes": 1,
+  "note": "Writing smears into faint grooves and fading ink streaks.",
+  "flags": []
+}
