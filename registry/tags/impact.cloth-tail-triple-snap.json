@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "impact.cloth-tail-triple-snap",
+  "src": {
+    "effects/impact/cloth-tail-triple-snap.ts": "d13454d85806e90fefdfa36dc74b9f84e359aa2da735471f938ba4d9be46dd71"
+  },
+  "kind": "strips",
+  "kind2": "trail",
+  "objects": [
+    "binding"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind",
+      "impact"
+    ],
+    "c": [
+      "trail"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T04:55:08.243Z",
+  "passes": 1,
+  "note": "The trimmed streamer whips three times with trailing air cuts.",
+  "flags": [
+    "moving-matter:binding"
+  ]
+}

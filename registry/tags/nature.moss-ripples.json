@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "nature.moss-ripples",
+  "src": {
+    "effects/nature/moss-ripples.ts": "ae8544bf3f0e23656790616ba6e67de018d1669dd73e126d1ee34aa89913e42a"
+  },
+  "kind": "rings",
+  "kind2": "growth",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "heal",
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T04:55:08.232Z",
+  "passes": 1,
+  "note": "Moss, leaf crests and spores form the expanding rings themselves.",
+  "flags": []
+}

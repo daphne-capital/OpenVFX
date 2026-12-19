@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "smoke.chimney-head-curl",
+  "src": {
+    "effects/smoke/chimney-head-curl.ts": "0dbc7accd3bdc576f54cc683b81611aaf97f53e0babf72733369324934094dc2"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [
+    "chimney",
+    "head"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": [
+      "aura"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T04:55:08.259Z",
+  "passes": 1,
+  "note": "Front and back smoke curls roll together into a crest.",
+  "flags": []
+}

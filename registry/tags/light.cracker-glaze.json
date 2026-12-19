@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "light.cracker-glaze",
+  "src": {
+    "effects/light/cracker-glaze.ts": "3b7c0b0ef1c7256be7f01c8d759dbbb9ab16879ff148055d3719f1b4b6c7502e"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [
+    "cracker"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T04:55:08.322Z",
+  "passes": 1,
+  "note": "Split: cracker is substrate; glaze remains and loses its reflection.",
+  "flags": []
+}

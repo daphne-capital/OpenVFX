@@ -1,0 +1,34 @@
+{
+  "v": 1,
+  "id": "cosmic.asteroid-collision",
+  "src": {
+    "effects/cosmic/asteroid-collision.ts": "23c02589f654354696771e436f3e544d6dc99e1a0c76fd2d791c38ef1497fec6"
+  },
+  "kind": "spray",
+  "kind2": "debris",
+  "objects": [
+    "largeRock",
+    "smallRock"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "cosmic",
+      "impact",
+      "destruction"
+    ],
+    "c": [
+      "explosion"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T04:55:08.073Z",
+  "passes": 1,
+  "note": "Split: incoming asteroids are bodies; ejected fragments, sparks and trails remain.",
+  "flags": [
+    "split-shape:largeRock:collision-stone#collisionStone",
+    "split-shape:smallRock:collision-stone#collisionStone",
+    "moving-matter:largeRock",
+    "moving-matter:smallRock"
+  ]
+}
