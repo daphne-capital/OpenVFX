@@ -258,7 +258,7 @@ function putZh(keys: Map<string, number>, phrase: string, ns = ''): void {
 const PRESET_ID = 101;
 
 /** Every search key of an effect with its weight. Latin keys are stems; '=' keys whole phrases; 'z:'/'Z:' Chinese. */
-export function effectKeys(row: FindRow): Map<string, number> {
+function standardKeys(row: FindRow): Map<string, number> {
   const keys = new Map<string, number>();
   const latin = (list: string[], weight: number): void => { for (const w of list) if (!STOP_WORDS.has(w)) put(keys, stem(w), weight); };
   latin([...words(row.id.replace(/[.-]/g, ' ')), ...words(row.title)], 10);
@@ -276,21 +276,29 @@ export function effectKeys(row: FindRow): Map<string, number> {
     if (first) put(keys, `=${phraseOf(first)}`, phraseOf(first) === short ? 22 : 21);
   }
   for (const p of row.find?.zh ?? []) putZh(keys, phraseOf(p));
-  for (const [lang, phrases] of Object.entries(row.find ?? {})) {
-    if (!Object.hasOwn(LOCAL_STOP, lang) || !phrases) continue;
-    const ns = `${lang}:`;
-    for (const phrase of phrases) {
-      const parts = localWords(phrase, lang);
-      if (!parts.length) continue;
-      put(keys, `${ns}=${parts.join(' ')}`, phrase === phrases[0] ? 22 : 20);
-      for (const word of parts) {
-        if (LOCAL_RUNS[lang]) putZh(keys, word, ns);
-        else {
-          put(keys, ns + word, 8);
-          if (word.length >= 3) put(keys, ns + '~' + formOf(word, lang), 8);
-        }
+  return keys;
+}
+
+function addLocalKeys(keys: Map<string, number>, lang: string, phrases: readonly string[]): void {
+  const ns = `${lang}:`;
+  for (const phrase of phrases) {
+    const parts = localWords(phrase, lang);
+    if (!parts.length) continue;
+    put(keys, `${ns}=${parts.join(' ')}`, phrase === phrases[0] ? 22 : 20);
+    for (const word of parts) {
+      if (LOCAL_RUNS[lang]) putZh(keys, word, ns);
+      else {
+        put(keys, ns + word, 8);
+        if (word.length >= 3) put(keys, ns + '~' + formOf(word, lang), 8);
       }
     }
+  }
+}
+
+export function effectKeys(row: FindRow): Map<string, number> {
+  const keys = standardKeys(row);
+  for (const [lang, phrases] of Object.entries(row.find ?? {})) {
+    if (Object.hasOwn(LOCAL_STOP, lang) && phrases) addLocalKeys(keys, lang, phrases);
   }
   return keys;
 }
@@ -419,7 +427,11 @@ const findEntryOf = (row: FindRow): EffectEntry => ({
 
 /** Effects with quality 0 (not passing the gate, or rejected) are never served: buildIndex leaves them out. */
 export function buildIndex(rows: readonly FindRow[], input: IndexInput = {}): FindIndex {
-  const sorted = rows.filter((r) => r.quality !== 0).sort(effectOrder);
+  return buildParts(rows.filter((r) => r.quality !== 0).sort(effectOrder), input, true);
+}
+
+// The writer needs all languages. Interactive lookup starts with standard keys only.
+function buildParts(sorted: FindRow[], input: IndexInput, complete: boolean): FindIndex {
   const number = new Map(sorted.map((r, i) => [r.id, i]));
   const aliases: Record<string, string> = {};
   const alias = (from: string, to: string): void => { if (!number.has(from) && number.has(to)) aliases[from] = to; };
@@ -437,9 +449,12 @@ export function buildIndex(rows: readonly FindRow[], input: IndexInput = {}): Fi
     // make the final list, including on ties. Prune in batches to bound memory while building it.
     if (cap > 0 && list.length >= cap * 2) list.sort(postingOrder).length = cap;
   };
-  const byKey = new Map<string, [number, number][]>();
-  sorted.forEach((row, ord) => { for (const [key, w] of effectKeys(row)) add(byKey, key, ord, encode(w, unit(row.quality, 1)), EFFECT_CAP); });
-  for (const [key, list] of byKey) postings.set(key, capped(list, EFFECT_CAP));
+  const addEffects = (keysOfRow: (row: FindRow) => Map<string, number>): void => {
+    const byKey = new Map<string, [number, number][]>();
+    sorted.forEach((row, ord) => { for (const [key, w] of keysOfRow(row)) add(byKey, key, ord, encode(w, unit(row.quality, 1)), EFFECT_CAP); });
+    for (const [key, list] of byKey) postings.set(key, capped(list, EFFECT_CAP));
+  };
+  addEffects(complete ? effectKeys : standardKeys);
   const entries = sorted.map(findEntryOf);
   const dropped: { id: string; e: string }[] = [];
   const kept: { row: LinkRow; ords: number[]; length: number }[] = [];
@@ -506,19 +521,52 @@ export function buildIndex(rows: readonly FindRow[], input: IndexInput = {}): Fi
   }
   const graded = sorted.filter((r) => r.fit);
   const fit = graded.length ? Object.fromEntries(graded.map((r) => [r.id, r.fit!])) : undefined;
-  const hints = languageHints(sorted, input.dictionaries);
-  // A stored Japanese run can be a segment in a longer query. Keep it distinct
-  // from [] (an explicit stop) and never modify the caller's dictionary.
-  let dictionaries = input.dictionaries;
-  if (dictionaries?.ja) {
-    const ja: Record<string, readonly string[]> = { ...dictionaries.ja };
-    for (const row of sorted) for (const phrase of row.find?.ja ?? []) {
-      for (const run of localWords(phrase, 'ja')) ja[run] ??= [''];
+  const index: FindIndex = { effects: entries, links, kinds, postings, aliases, priors: { ...PRIORS, ...input.priors }, dropped, ...(fit ? { fit } : {}) };
+  if (complete) {
+    const hints = languageHints(sorted, input.dictionaries);
+    if (Object.keys(hints).length) {
+      index.hints = hints;
+      index.clues = tieClues(sorted, input, postings, entries.length);
     }
-    dictionaries = { ...dictionaries, ja };
+    if (input.dictionaries) index.dictionaries = input.dictionaries.ja
+      ? { ...input.dictionaries, ja: japaneseDictionary(sorted, input.dictionaries.ja) } : input.dictionaries;
+  } else {
+    const loaded = new Set<string>();
+    const load = (lang: string) => {
+      if (loaded.has(lang)) return;
+      addEffects((row) => {
+        const keys = new Map<string, number>();
+        const phrases = row.find?.[lang];
+        if (phrases) addLocalKeys(keys, lang, phrases);
+        return keys;
+      });
+      loaded.add(lang);
+    };
+    if (input.dictionaries) {
+      const dictionaries = input.dictionaries;
+      let ja: Dictionary | undefined;
+      const lazy: Record<string, Dictionary> = {};
+      for (const lang of Object.keys(dictionaries)) Object.defineProperty(lazy, lang, {
+        enumerable: true, get: () => lang === 'ja' ? ja ??= japaneseDictionary(sorted, dictionaries.ja!) : dictionaries[lang],
+      });
+      index.dictionaries = lazy;
+    }
+    pending.set(index, { sorted, input, load });
   }
-  return { ...(Object.keys(hints).length ? { hints, clues: tieClues(sorted, input, postings, entries.length) } : {}), ...(dictionaries ? { dictionaries } : {}), effects: entries, links, kinds, postings, aliases, priors: { ...PRIORS, ...input.priors }, dropped, ...(fit ? { fit } : {}) };
+  return index;
 }
+
+// A stored Japanese run can be a segment in a longer query. Keep it distinct
+// from [] (an explicit stop) and never modify the caller's dictionary.
+function japaneseDictionary(rows: readonly FindRow[], dictionary: Dictionary): Dictionary {
+  const ja: Record<string, readonly string[]> = { ...dictionary };
+  for (const row of rows) for (const phrase of row.find?.ja ?? []) {
+    for (const run of localWords(phrase, 'ja')) ja[run] ??= [''];
+  }
+  return ja;
+}
+
+const pending = new WeakMap<FindIndex, { sorted: FindRow[]; input: IndexInput; load(lang: string): void }>();
 
 /**
  * Translated terms as keys. A term's stem (one latin word) or Chinese run holds the candidates of its English tokens'
@@ -884,9 +932,9 @@ function probes(word: string, length: number): number[] {
   const step = (fnv1a(word, 0x9e3779b9) | 1) >>> 0;
   return [0, 1, 2, 3].map((i) => (h + i * step) % length);
 }
-function languageHints(rows: readonly FindRow[], dictionaries?: Dictionaries): LanguageHints {
+function languageHints(rows: readonly FindRow[], dictionaries?: Dictionaries, languages = [...LATIN_LANGS, 'ja']): LanguageHints {
   const hints: LanguageHints = {};
-  for (const lang of [...LATIN_LANGS, 'ja']) {
+  for (const lang of languages) {
     const tokens = new Set<string>();
     const short = new Set<string>();
     const add = (phrase: string): void => {
@@ -918,33 +966,36 @@ function knows(hints: LanguageHints, lang: string, word: string): boolean {
     (ALPHABET.indexOf(bits[Math.floor(at / 6)]!) & (1 << (at % 6))) !== 0));
 }
 
+// Link ordinals are not effects and may be interleaved by a legacy table.
+function rareStem(list: readonly number[] | undefined, effects: number): boolean {
+  if (!list) return false;
+  let count = 0;
+  for (let i = 0; i < list.length && count < 2; i += 2) if (list[i]! < effects) count++;
+  return count < 2;
+}
+
 /** Small annotations travel in the standard bucket already fetched for a phrase or stem.
  * Keep the original words (including articles) for deciding whole-phrase ties. */
-function tieClues(rows: readonly FindRow[], input: IndexInput, postings: Map<string, number[]>, effects: number) {
+function tieClues(rows: readonly FindRow[], input: IndexInput, postings: Map<string, number[]>, effects: number,
+  languages = [...LATIN_LANGS, 'ja'], part?: 'phrase' | 'style') {
   const clues = new Map<string, string[]>();
   const add = (key: string, value: string) => {
     const list = clues.get(key) ?? [];
     if (!list.includes(value)) list.push(value);
     clues.set(key, list);
   };
-  for (const lang of [...LATIN_LANGS, 'ja']) {
-    for (const row of rows) for (const phrase of row.find?.[lang] ?? []) {
+  for (const lang of languages) {
+    if (part !== 'style') for (const row of rows) for (const phrase of row.find?.[lang] ?? []) {
       const literal = phraseOf(phrase);
       if (lang === 'ja' && !/^[\p{Script=Han}\s]+$/u.test(literal)) continue;
       if (localWords(phrase, lang).length) add('=' + literal, lang);
     }
-    if (lang === 'ja') continue;
+    if (lang === 'ja' || part === 'phrase') continue;
     for (const [foreign, english] of Object.entries(input.dictionaries?.[lang] ?? {})) {
       const word = localWords(foreign, lang).join(' ');
       if (!english[0] || !word || word.includes(' ') || foreign.includes(' ')) continue;
       const key = stem(word);
-      const list = postings.get(key);
-      // Only a stem present in fewer than two standard effects is rare. Link
-      // ordinals are not effects and may be interleaved by a legacy table.
-      if (!list) continue;
-      let count = 0;
-      for (let i = 0; i < list.length && count < 2; i += 2) if (list[i]! < effects) count++;
-      if (count >= 2) continue;
+      if (!rareStem(postings.get(key), effects)) continue;
       add(key, `${word}:${lang}:${english[0]}`);
     }
   }
@@ -966,8 +1017,9 @@ function languageCheck(query: string, standard: Plan, lookup: Lookup, themes: re
   const han = /^[\p{Script=Han}\s]+$/u.test(query);
   if (!han && !/\p{Script=Latin}/u.test(query)) return;
   const tokens = han ? standard.tokens.map((t) => t.token) : words(query.toLowerCase().replace(/ß/g, 'ss').replace(/œ/g, 'oe'));
+  if (!tokens.length || lookup.get(exactKey(standard))) return;
   const exact = lookup.clues?.(exactKey(standard)) ?? [];
-  if (!tokens.length || exact.includes('en') || lookup.get(exactKey(standard))) return;
+  if (exact.includes('en')) return;
   const content = new Set(standard.tokens.map((t) => t.token));
   const known = (word: string) => han ? !!lookup.get(`Z:${word}`) || !!lookup.get(`z:${word}`) :
     !content.has(word) || !!lookup.get(stem(word)) || STOP_WORDS.has(word);
@@ -1346,16 +1398,41 @@ export interface RankOptions extends FindOptions {
   input?: IndexInput;
 }
 
-const built = new WeakMap<readonly FindRow[], WeakMap<IndexInput, { index: FindIndex; lookup: Lookup }>>();
+interface MemoryIndex { index: FindIndex; lookup: Lookup; hintsFor(han: boolean): LanguageHints }
+const built = new WeakMap<readonly FindRow[], WeakMap<IndexInput, MemoryIndex>>();
 const NO_INPUT: IndexInput = {};
 
 /** An in-memory index of rows, built once per rows array and input object. */
-export function memoryIndex(rows: readonly FindRow[], input: IndexInput = NO_INPUT): { index: FindIndex; lookup: Lookup } {
+export function memoryIndex(rows: readonly FindRow[], input: IndexInput = NO_INPUT): MemoryIndex {
   let byInput = built.get(rows);
   if (!byInput) built.set(rows, (byInput = new WeakMap()));
   let made = byInput.get(input);
   if (!made) {
-    const index = buildIndex(rows, input);
+    const sorted = rows.filter((r) => r.quality !== 0).sort(effectOrder);
+    const index = buildParts(sorted, input, false);
+    const { load } = pending.get(index)!;
+    const clues = new Map<boolean, Map<string, string[]>>();
+    let styles: Map<string, string[]> | undefined;
+    const hints = new Map<boolean, LanguageHints>();
+    const languages = (han: boolean) => han ? ['ja'] : LATIN_LANGS;
+    const get = (key: string) => {
+      if (key[2] === ':' && Object.hasOwn(LOCAL_STOP, key.slice(0, 2))) load(key.slice(0, 2));
+      return index.postings.get(key);
+    };
+    const cluesFor = (key: string) => {
+      if (!key.startsWith('=')) {
+        if (!input.dictionaries || !rareStem(index.postings.get(key), index.effects.length)) return;
+        styles ??= tieClues(sorted, input, index.postings, index.effects.length, LATIN_LANGS, 'style');
+        return styles.get(key);
+      }
+      const han = /^=[\p{Script=Han}\s]+$/u.test(key);
+      if (!clues.has(han)) clues.set(han, tieClues(sorted, input, index.postings, index.effects.length, languages(han), 'phrase'));
+      return clues.get(han)!.get(key);
+    };
+    const hintsFor = (han: boolean) => {
+      if (!hints.has(han)) hints.set(han, languageHints(sorted, input.dictionaries, languages(han)));
+      return hints.get(han)!;
+    };
     const latin = [...index.postings.keys()].filter((k) => /^[a-z0-9]+$/.test(k)).sort();
     const prefixes = (s: string): string[] => {
       let lo = 0;
@@ -1369,7 +1446,7 @@ export function memoryIndex(rows: readonly FindRow[], input: IndexInput = NO_INP
       for (let i = lo; i < latin.length && (latin[i] as string).startsWith(s); i += 1) out.push(latin[i] as string);
       return out;
     };
-    made = { index, lookup: { get: (k) => index.postings.get(k), clues: (k) => index.clues?.get(k), prefixes } };
+    made = { index, lookup: { get, clues: cluesFor, prefixes }, hintsFor };
     byInput.set(input, made);
   }
   return made;
@@ -1512,13 +1589,13 @@ export function rank(rows: readonly FindRow[], query: string, o: RankOptions = {
 
 function rankSingle(rows: readonly FindRow[], query: string, o: RankOptions, orders?: Map<Match, Order>): Match[] {
   const standard = plan(query, o.themes);
-  const { index, lookup } = memoryIndex(rows, o.input ?? NO_INPUT);
+  const { index, lookup, hintsFor } = memoryIndex(rows, o.input ?? NO_INPUT);
   const use: Lookup = o.prefix === false ? { get: lookup.get, clues: lookup.clues } : lookup;
   const n = index.effects.length;
   const themes = o.themes ?? [];
   const elements = o.elements ?? [];
   const lang = o.lang ?? scriptLanguage(query);
-  const check = lang === undefined && index.hints ? languageCheck(query, standard, use, themes, elements) : undefined;
+  const check = lang === undefined ? languageCheck(query, standard, use, themes, elements) : undefined;
   const results = (p: Plan, { top, hits }: Ranking): Match[] => {
     const { out, full, add } = answers(o, index.fit, orders);
     const matchAt = (s: Scored): Match => {
@@ -1542,7 +1619,7 @@ function rankSingle(rows: readonly FindRow[], query: string, o: RankOptions, ord
     if (hit.best >= WEAK_P) return out;
     choices.push(hit);
   }
-  const decision = check ? identify(index.hints!, check) : undefined;
+  const decision = check ? identify(hintsFor(check.han), check) : undefined;
   for (const raw of searchPlans(query, standard, lang, decision)) {
     if (!raw.ns && choices[0]?.code === 'en') continue;
     const code = raw.ns?.slice(0, -1);
@@ -1648,6 +1725,10 @@ export function bucketsFor(index: FindIndex, target = 2048): number {
  * buckets are written as {} so a reader never meets a missing file.
  */
 export function splitIndex(index: FindIndex, o: { registry: string; themes: readonly string[]; elements: readonly string[]; buckets?: number; page?: number }): Map<string, string> {
+  // A caller may pass the partial index returned by memoryIndex. Serialize in
+  // original row/key order regardless of the order in which it was queried.
+  const partial = pending.get(index);
+  if (partial) index = buildParts(partial.sorted, partial.input, true);
   const buckets = o.buckets ?? bucketsFor(index);
   const page = o.page ?? 64;
   const out = new Map<string, string>();

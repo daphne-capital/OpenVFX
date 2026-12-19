@@ -359,6 +359,17 @@ export default defineEffect({
       },
       volume: 0.65,
     },
+    lampshadeTremble: {
+      about: 'Nine gold tassels tremble in short, quick ripples along a curved lampshade rim.',
+      colors: ['#efad35', '#a36215', '#ffe18a', '#fff7dc'],
+      speed: 1.8,
+      params: { stepRate: 4, strandCount: 9, bobHeight: 0.08, fringeWidth: 2.85, tasselLength: 0.78, swayAmp: 0.06, dustMotes: 0, sunGlints: 0 },
+      parts: {
+        girthStrap: { colors: ['#eabe70', '#96551e', '#ffe9a3'], stretch: [1, 0.68], offset: [0, 0.1] },
+        tasselStrands: { size: 1.32 },
+      },
+      volume: 0,
+    },
   },
   build(fx) {
     make(fx, false);

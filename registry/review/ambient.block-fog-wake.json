@@ -1,15 +1,22 @@
 {
   "id": "ambient.block-fog-wake",
   "author": "astra-build-5541",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "verdict": "approve",
+  "reviewer": "astra-critic-27",
+  "scores": {
+    "reads": 4,
+    "timing": 4,
+    "style": 3,
+    "distinct": 5,
+    "complete": 4,
+    "customisable": 4
+  },
+  "notes": "At 96 px the cube cuts a clear fork at 0.88–1.53 s and the bank seals by 1.96 s, unlike folding water or the sinking cloud. The flat orange bank suggests fire more than mist, but the channel remains clear and the whoosh tracks entry. Wind, doubled scale, part recolors and speed changes keep the edges attached; removing the block leaves a usable wake and the stacked variants still close cleanly.",
   "source": {
     "effects/ambient/block-fog-wake.ts": "0d001d6b3831bec943b16094811f0be23ea971d3d4acfa57b14161370bdce5b9",
     "shapes/block-fog-wake.ts": "6b7f53a1762e3b8f6bef33281551e553f745a4bc7771ccabcec5c1ecfeb2cd7c"
   },
   "sheet": "f034e9a4488d4ec85f90275b64715c252abeae9524396c653e7edee54ff7dba1",
-  "at": "2026-12-19T00:17:34.414Z",
+  "at": "2026-12-19T04:09:40.507Z",
   "history": []
 }

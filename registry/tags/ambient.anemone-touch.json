@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.anemone-touch",
   "src": {
-    "effects/ambient/anemone-touch.ts": "ba80cb6ae3214b69dd0dcaa813bc24e1d8bfc9630d4c4f6668c79343396a6f45"
+    "effects/ambient/anemone-touch.ts": "9a42c05bfd998d72f716d1e6c9cc5b56906da8ee0d0cfb1037613b61e603aed6"
   },
   "kind": "deform",
   "kind2": "strips",
@@ -97,6 +97,28 @@
         "c": [
           "chartreuse contact flash",
           "sharp reef recoil"
+        ]
+      },
+      "emberHeart": {
+        "e": [
+          "soft orange glow in anemone",
+          "glowing orange sea anemone",
+          "anemone lit from within"
+        ],
+        "c": [
+          "warm reef glow",
+          "glowing orange tentacles"
+        ]
+      },
+      "rippleSway": {
+        "e": [
+          "anemone tentacles swaying in sequence",
+          "staggered sea anemone sway",
+          "wave through anemone arms"
+        ],
+        "c": [
+          "tentacles bending one after another",
+          "rippling reef tentacles"
         ]
       }
     },

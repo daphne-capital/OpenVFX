@@ -41,6 +41,13 @@ export default defineEffect({
       colors: ['#e48249', '#803c38', '#ffc669'],
       params: { count: 4, angle: 0.73, thickness: 0.155, cascade: 0.3, peel: 1.12 },
     },
+    bladeWax: {
+      about: 'Line the pale wax crust up with a sawblade so flakes lift off successive teeth and tumble down.',
+      colors: ['#f6ce7b', '#96562f', '#ffe4a0', '#fff8dc'],
+      params: { count: 7, angle: 0.78, thickness: 0.15, peel: 1.26, speed: 1.08, cascade: 0.62 },
+      scale: 1.2,
+      parts: { slope: { off: true }, scales: { size: 0.85 }, flakes: { size: 0.74 } },
+    },
     slate: {
       about: 'A slow slide of fine silver splinters down a steep slate face.',
       colors: ['#7898b2', '#354057', '#d1e7eb'], speed: 0.83,

@@ -1,15 +1,22 @@
 {
   "id": "vehicle.snowmobile-race-ruts",
   "author": "neon",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "verdict": "reject",
+  "reviewer": "astra-critic-28",
+  "scores": {
+    "reads": 3,
+    "timing": 3,
+    "style": 3,
+    "distinct": 4,
+    "complete": 2,
+    "customisable": 4
+  },
+  "notes": "Gantry and ruts recolour independently and the snow fan hits the 0.52 s launch, but the countdown pops are fixed at 0.08, 0.24 and 0.39 s. In toon on light the second default lamp is lit by 0.15 s, and with lampCount=3 the 0.39 s pop has no corresponding change; derive one pop per pre-launch lamp from its actual lighting time for counts 3 through 6. Gate also warns no-kind.",
   "source": {
     "effects/vehicle/snowmobile-race-ruts.ts": "5b6b73914692f83c188de270e58af5fe734e2f9304f448b3f29be8a498e666c6",
     "shapes/vehicle-snowmobile-race-ruts.ts": "c991bc297022ef83c1bdb8d044a66545d73a918464543b67b210ff1681855848"
   },
   "sheet": "4bcfe6efee5737d908b7349391a3a5787dff7c7b2cf2ee19123c2ef3e71e2a36",
-  "at": "2026-12-15T06:57:08.135Z",
+  "at": "2026-12-19T04:58:26.233Z",
   "history": []
 }

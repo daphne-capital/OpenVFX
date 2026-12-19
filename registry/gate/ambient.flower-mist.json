@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/flower-mist.ts": "63f7fb87e660be78e2816a0fd96893b6eb75466dc2226fa8c11a8ef92abcef06",
+    "effects/ambient/flower-mist.ts": "90022ba2016468519f675259cfd9ffab6b5e334319e8209cc5ced4b0b96c9a22",
     "shapes/ambient-flower-mist.ts": "cc1eae72f357d2b0411df9469279c9b28b50c867a9a7a12c4f105051b259bfa8"
   },
-  "core": "6c72e12c8",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 15,
@@ -34,12 +34,14 @@
     "variants": [
       "bluebells",
       "cherry",
-      "marigolds"
+      "marigolds",
+      "hayMist"
     ],
     "variantReach": {
       "bluebells": 2.649,
       "cherry": 1.998,
-      "marigolds": 2.33
+      "marigolds": 2.33,
+      "hayMist": 1.998
     },
     "closest": {
       "id": "light.measuring-rod-notches",

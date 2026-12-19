@@ -2,13 +2,12 @@
   "v": 1,
   "id": "earth.slope-flakes",
   "src": {
-    "effects/earth/slope-flakes.ts": "b1db8e586bcd10f16949caf60007fc8cc6fc8fd5c468a1c4e6cb164053e7bdf0"
+    "effects/earth/slope-flakes.ts": "e88474001ee65885efe6ce043c18b422738681ce0bfd41af49c030e0048dd640"
   },
-  "kind": "debris",
+  "kind": "spray",
   "kind2": "peel",
   "objects": [
-    "slope",
-    "waterline"
+    "slope"
   ],
   "bare": "y",
   "cats": {
@@ -20,15 +19,11 @@
       "water"
     ]
   },
-  "by": "text:gpt-6.3-astra",
+  "by": "migrate:astra-build-6472",
   "at": "2026-12-18T10:08:06.987Z",
   "passes": 2,
   "note": "Split: slope is terrain; detached scales tumble with flakes and grit.",
-  "flags": [
-    "split-shape:slope:slope-flakes#shalePlate",
-    "moving-matter:slope",
-    "moving-matter:waterline"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -99,6 +94,17 @@
         "c": [
           "fine grey rock shards",
           "slow trickle of slate"
+        ]
+      },
+      "bladeWax": {
+        "e": [
+          "wax flakes falling from sawblade",
+          "wax peeling off saw teeth",
+          "saw blade wax chips"
+        ],
+        "c": [
+          "wax crust breaking loose",
+          "flaking blade coating"
         ]
       }
     },

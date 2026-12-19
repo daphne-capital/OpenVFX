@@ -190,6 +190,17 @@ export default defineEffect({
         glints: { delay: 0.07, size: 0.85 },
       },
     },
+    stemCracks: {
+      about: 'A thin ivory crack runs along a green stem and branches into short side splits.',
+      colors: ['#e6ecbc', '#a5b679', '#fff4d1', '#fffce3'], glow: 0, speed: 0.68, shake: 0,
+      params: { length: 1.56, width: 0.065, bend: 0.83, forks: 5, reach: 0.32, travel: 0.38 },
+      parts: {
+        bevel: { rotation: -1.48, stretch: [1, 0.62], size: 2.1, colors: ['#769f4b', '#355b32', '#a3bf65'] },
+        edge: { rotation: -1.48, stretch: [1, 0.62], size: 1.15 },
+        splits: { rotation: -1.48, stretch: [1, 0.62], size: 1.12, colors: ['#fff4bf', '#e4e9b1', '#f3ffcb', '#fffde3'] },
+        facets: { rotation: -1.48, stretch: [1, 0.62], size: 0.85 }, glints: { off: true },
+      },
+    },
   },
   build(fx) { fracture(fx, false); },
   reduced(fx) { fracture(fx, true); },

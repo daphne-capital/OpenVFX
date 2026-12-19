@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.ceiling-plaster-crack",
   "src": {
-    "effects/destruction/ceiling-plaster-crack.ts": "f2f999fd43b6fc19b8f561acb5b9a1b565dee50f8b43125cf9b7dde3c662e636"
+    "effects/destruction/ceiling-plaster-crack.ts": "81ed49cc1e20bd493e2a72afb4511abec1dbc4a95138006474640d9255b78e11"
   },
   "kind": "branch",
   "kind2": "debris",
@@ -100,6 +100,18 @@
         "c": [
           "imminent cave in cue",
           "compact overhead tremor"
+        ]
+      },
+      "rafterDust": {
+        "e": [
+          "thunder rattles dust from rafters",
+          "dust shaken from roof beams",
+          "fine dust falling overhead",
+          "rumble dislodges ceiling dust"
+        ],
+        "c": [
+          "attic dust shower",
+          "tremor shakes rafters"
         ]
       }
     },

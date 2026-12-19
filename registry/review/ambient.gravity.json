@@ -1,10 +1,17 @@
 {
   "id": "ambient.gravity",
   "author": "build-d-413",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "verdict": "reject",
+  "reviewer": "astra-critic-27",
+  "scores": {
+    "reads": 4,
+    "timing": 4,
+    "style": 4,
+    "distinct": 4,
+    "complete": 3,
+    "customisable": 2
+  },
+  "notes": "The drifting bubble and traveling ripples distinguish the sphere from the frost hex and cone. The stop pop clears by 6.61 s. Cyan, split palettes, part overrides and stacked tea variants work, but variant vapor in neon dark at 1.50–5.98 s remains a sharply bounded glossy liquid ball with a white highlight and a visible ripple at 1.50 and 4.49 s, not the promised vapor cloud. Suppress the sphere and ripple layers in that preset and use diffuse haze and drifting droplets, or describe it as a pale liquid bead instead.",
   "source": {
     "effects/ambient/gravity.ts": "592550f661ac09cc1a0b0f11ed75c3d96d0fc16c0e471bc50b89a4ad6ef3b367",
     "shapes/ambient-tea-sphere.ts": "09e2ca3aaba5d358565dc687ac03dfaa0409059346292faac4a11ad8e7348f72",
@@ -12,6 +19,6 @@
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "f4bc503d78827cf758a8df5ce5dd39637d45e3fa18f045130903f7acb4cfc44b",
-  "at": "2026-12-17T08:20:29.062Z",
+  "at": "2026-12-19T05:09:22.332Z",
   "history": []
 }

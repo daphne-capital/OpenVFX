@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/fire/hot-metal-curl.ts": "90230b109f20e52fcf960c8c2ef4384d28b6d5aab436e8be4e6b26be889084ca"
+    "effects/fire/hot-metal-curl.ts": "a102cf27ca9bd922d813e271f8a599288f6b478a6ae7aa887dab41ce5c92d09d"
   },
-  "core": "f2966018d",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 9,
@@ -32,12 +32,14 @@
     "variants": [
       "forge",
       "wire",
-      "titanium"
+      "titanium",
+      "waxShaving"
     ],
     "variantReach": {
       "forge": 1.324,
       "wire": 0.871,
-      "titanium": 1.433
+      "titanium": 1.433,
+      "waxShaving": 1.075
     },
     "closest": {
       "id": "screen.shutter-blink-lid-frames",

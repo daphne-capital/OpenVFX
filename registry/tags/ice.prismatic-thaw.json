@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.prismatic-thaw",
   "src": {
-    "effects/ice/prismatic-thaw.ts": "fa09ede441a98f416acf357886f3e4f127d071aa8db18cae6f0bd9356c6692d8"
+    "effects/ice/prismatic-thaw.ts": "ac814407a12f68b3440885591bfb6460d07952cb6084e72c55afb0ebf11df449"
   },
   "kind": "creep",
   "kind2": null,
@@ -94,6 +94,17 @@
           "twilight frost shimmer",
           "lingering blue ice glints",
           "cold dusk reflections"
+        ]
+      },
+      "diffractionDrift": {
+        "e": [
+          "rainbow diffraction lines drifting",
+          "drifting parallel rainbow bands",
+          "prismatic light streaks"
+        ],
+        "c": [
+          "spectrum lines",
+          "light dispersion"
         ]
       }
     },

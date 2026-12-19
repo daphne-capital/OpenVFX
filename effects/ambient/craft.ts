@@ -71,6 +71,17 @@ export default defineEffect({
         nib: { size: 0.65 },
       },
     },
+    offsetCopy: {
+      about: 'A blue pen draws a pear with one faint copy of the stroke just below and to the right.',
+      colors: ['#86beff', '#6099ed', '#577ba7'],
+      glow: 0.1,
+      params: { tipWidth: 0.14, pressure: 0.3, nibEdge: 0.1, drawTime: 1.3, wobble: 0.18, splatter: 0, grain: 0 },
+      parts: {
+        shade: { offset: [0.1, -0.06], glow: 0, size: 0.85 },
+        sheen: { off: true },
+        nib: { size: 0.7 },
+      },
+    },
     pencil: {
       about: 'A graphite pencil sketching a wobbling outline with dry paper grain and no ink splatter.',
       colors: ['#b8beca', '#5f6673', '#e2e6ed'],

@@ -1,15 +1,22 @@
 {
   "id": "earth.warm-stone-massage-glow",
   "author": "astra-build-2295",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "verdict": "reject",
+  "reviewer": "astra-critic-25",
+  "scores": {
+    "reads": 3,
+    "timing": 2,
+    "style": 3,
+    "distinct": 4,
+    "complete": 3,
+    "customisable": 4
+  },
+  "notes": "The clustered stones read best in neon and fire. With default settings, stop at 4 s, --theme pixel --bg light --from 4.17 --to 4.31: the large opaque cobbles and warmth ring at 4.23 s vanish together at 4.25 s leaving two dots; toon loses the still sizeable group from 4.25 to 4.27 s. Spread the shrink over the 0.55 s release so both flat themes show intermediate sizes down to zero as neon does. Pixel silhouettes crowd but the sheen reads. The asymmetric stones differ from the ocean ridge and wheel button. Reduced motion and the stop sparkle suit the subject. Cyan, parts off, maximum settings and stacked variants work; the spa and slab looks are distinct.",
   "source": {
     "effects/earth/warm-stone-massage-glow.ts": "00c18d6a940a12cf205c44b1a03d6aba27f607969c2315dd86e983d1fa3b37fb",
     "shapes/earth-warm-stone-massage-glow.ts": "58d93357f689be13796c1adf1f7700df6e03046a35520c19840710f61fa2ff29"
   },
   "sheet": "0b1437eafc1d3850b5722a267a8f3798777a16160b052442ccc831ed83057618",
-  "at": "2026-12-17T21:34:19.128Z",
+  "at": "2026-12-19T04:51:02.564Z",
   "history": []
 }

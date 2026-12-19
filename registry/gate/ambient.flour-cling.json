@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/flour-cling.ts": "7370f3b671ab6f7da635b0af5460380e4f8f46b5e037373fb8214dbcf4251fe9",
+    "effects/ambient/flour-cling.ts": "54bdfe4711aed413151ac0b6786839485b159a369e3cb1073d288619d6d43028",
     "shapes/flour-cling.ts": "2f7179380dbe5e1e058fcf88f821c2c26bdbb1f951566956e9b6ed093a3db536"
   },
   "core": "3d8004f42",
@@ -31,12 +31,14 @@
       "paleSpecks",
       "bakersApron",
       "cocoa",
+      "soilInWeave",
       "dustySteel"
     ],
     "variantReach": {
       "paleSpecks": 1.628,
       "bakersApron": 1.628,
       "cocoa": 1.628,
+      "soilInWeave": 1.628,
       "dustySteel": 1.628
     },
     "closest": {

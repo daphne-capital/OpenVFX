@@ -1,15 +1,15 @@
 {
   "id": "ice.prismatic-thaw",
-  "author": "astra-build-1250",
+  "author": "astra-build-6382",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ice/prismatic-thaw.ts": "fa09ede441a98f416acf357886f3e4f127d071aa8db18cae6f0bd9356c6692d8",
+    "effects/ice/prismatic-thaw.ts": "ac814407a12f68b3440885591bfb6460d07952cb6084e72c55afb0ebf11df449",
     "shapes/prismatic-thaw.ts": "2c205b78436c234ad77c93ab660def61236c0a0d88e5a3ea6f78191e9d8bb98a"
   },
-  "sheet": "80f72ad034c791882eccb2435c844bc9d30564f74fbf01e0c894969e1aaf4125",
-  "at": "2026-12-17T11:08:46.927Z",
+  "sheet": "3c4d1edec7ee5c5c773aa6c756887b2de80c2d3de4908bd7d73d131030f227fd",
+  "at": "2026-12-19T04:31:45.971Z",
   "history": []
 }

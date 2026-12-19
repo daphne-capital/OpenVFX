@@ -1,17 +1,17 @@
 {
   "id": "fire.afterburner-flame-ring",
-  "author": "neon",
+  "author": "astra-build-6318",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/fire/afterburner-flame-ring.ts": "1e0d5dcee17875311f0317b3c6cd32e512cb36bbff7d3b75ae70ac50a854a7ed",
+    "effects/fire/afterburner-flame-ring.ts": "e21d841c0749ceb6b9c277d318c645f9399677dea4aef276d9f46036a50d6657",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/fire-afterburner-flame-ring.ts": "e7915d751a539dc25001149b4905e8d23f03b687667f21e15ed03d78e38ebae1",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "sheet": "7f9932712c963eab3c44cb0cd87867661925d3c05e6d8efe5a4a65129c27003e",
-  "at": "2026-12-15T20:30:50.528Z",
+  "sheet": "f69aee2b3e09565cff697c697e5ae305f2a6c92e717bf430068f624d2146dcdb",
+  "at": "2026-12-19T04:06:00.164Z",
   "history": []
 }

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "heal.leather-mend",
   "src": {
-    "effects/heal/leather-mend.ts": "7cd3fc6141b63a9723320bb9169a775b05c1119f88b9f13fb3e991432ef10710"
+    "effects/heal/leather-mend.ts": "eedea1e520d840a7491588f982848f2a03e5a911eba9db3d92d6b71ac174d078"
   },
   "kind": "rim",
   "kind2": null,
@@ -97,6 +97,17 @@
         "c": [
           "frost leather patch",
           "quick icy seam"
+        ]
+      },
+      "emberCut": {
+        "e": [
+          "glowing curved cut in leather",
+          "luminous slit in hide",
+          "golden curved leather slash"
+        ],
+        "c": [
+          "stitched leather patch",
+          "glowing incision"
         ]
       }
     },

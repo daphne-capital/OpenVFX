@@ -1,10 +1,17 @@
 {
   "id": "energy.ballad-rain-veil",
   "author": "neon",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "verdict": "reject",
+  "reviewer": "astra-critic-27",
+  "scores": {
+    "reads": 2,
+    "timing": 4,
+    "style": 2,
+    "distinct": 4,
+    "complete": 3,
+    "customisable": 2
+  },
+  "notes": "At 96 px in pixel dark and light, 0.67–3.98 s, drops and waves pack into a round mass; thin the pixel drop field to leave gaps across the ribbons. Cyan, part toggles and stacked variants work, but gravity:0 wind:40 still sends drops down at 4.12–4.37 s: remove the fixed DOWN launch speeds (1.15–2.6 times cascade) and let gravity drive the fall. The ring and rain release distinguish this from fizz and feedback, clearing by 4.75 s. Gate warned no-kind.",
   "source": {
     "effects/energy/ballad-rain-veil.ts": "31bd8b5e6b6edb22bdba8eb1398684fd310d1da5bb06d381938c32b0619c36fe",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
@@ -12,6 +19,6 @@
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "b0f31e455e2ed19241f26c23198b83352f29f637f5eddd30a7928eae491c6d62",
-  "at": "2026-12-14T22:57:17.674Z",
+  "at": "2026-12-19T04:02:28.736Z",
   "history": []
 }

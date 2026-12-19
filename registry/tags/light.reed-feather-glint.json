@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "light.reed-feather-glint",
+  "search": {
+    "variants": {
+      "skinGlints": {
+        "e": [
+          "tiny white glints on skin",
+          "cheekbone highlights",
+          "shimmering skin"
+        ],
+        "c": [
+          "skin",
+          "white sparkle"
+        ]
+      }
+    }
+  }
+}

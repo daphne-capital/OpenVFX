@@ -139,5 +139,8 @@
     "by": "look:gemini-3.1-pro",
     "at": "2026-12-16T21:38:31.579Z",
     "src": "e161679ca94f76b20abd304c78c77cceedff9a7def1c7e8bf817ca09093344ed"
-  }
+  },
+  "learned": [
+    "flickering amber filament loops"
+  ]
 }

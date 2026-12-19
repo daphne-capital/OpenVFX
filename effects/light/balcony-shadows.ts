@@ -49,7 +49,7 @@ export default defineEffect({
   events: ['ambient.fireflies'],
   timing: 'loop', duration: 3, release: 0.6,
   extent: 3.2, extentMax: 4.4,
-  kind: 'glow', objects: ['balcony', 'crowd'],
+  kind: 'shadow', objects: ['balcony', 'crowd'],
   params: {
     radius: { default: 3.2, min: 2.2, max: 4.4, about: 'Half-size of the illuminated balcony in world units.' },
     lights: { default: 7, min: 3, max: 9, about: 'Number of lights held up by the audience.' },
@@ -71,6 +71,12 @@ export default defineEffect({
       about: 'A slow row of small amber votives lights a low balcony at a vigil.',
       colors: ['#e48037', '#502449', '#ffd680'], speed: 0.58,
       params: { sway: 0.017, lights: 9, reach: 0.58, bulb: 0.038, pulse: 0.38, bars: 12 },
+    },
+    screenGlints: {
+      about: 'Cool screen glints bloom and dim among the silhouettes of a concert crowd.',
+      colors: ['#579eff', '#171935', '#b4ffff'], glow: 2, speed: 0.7,
+      params: { lights: 9, bulb: 0.041, sway: 0.081, pulse: 0.95 },
+      parts: { beams: { off: true }, shadows: { off: true }, balcony: { off: true } },
     },
     encore: {
       about: 'Quick pink and turquoise lights swing in narrow fans for a final chorus.',

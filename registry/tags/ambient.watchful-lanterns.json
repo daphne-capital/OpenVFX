@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.watchful-lanterns",
   "src": {
-    "effects/ambient/watchful-lanterns.ts": "e14a85595951d7def43a49521fba92c90540fa585e6de8288788a17890cd1361"
+    "effects/ambient/watchful-lanterns.ts": "8a8e47600f241298dfad7bfc732707a4b3f125d04aebe22869761bc1ca136695"
   },
   "kind": "orbit",
   "kind2": null,
@@ -20,17 +20,14 @@
       "ambient"
     ]
   },
-  "by": "text:text-gemini-4-hydrogen-low",
+  "by": "migrate:astra-build-6461",
   "at": "2026-12-17T12:50:46.051Z",
   "passes": 2,
   "note": "drifting dust remains",
   "fixes": [
     "bare y -> c: little-left"
   ],
-  "flags": [
-    "moving-matter:lanterns",
-    "moving-matter:eyes"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -103,6 +100,17 @@
         "c": [
           "slow paired lantern orbit",
           "entrance guardian spirits"
+        ]
+      },
+      "parkingLotParade": {
+        "e": [
+          "lantern parade circling parked cars",
+          "orbiting red festival lanterns",
+          "paper lantern procession"
+        ],
+        "c": [
+          "parking lot lantern parade",
+          "slow ring of lanterns"
         ]
       }
     },

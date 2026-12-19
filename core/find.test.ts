@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, test } from 'node:test';
 import {
-  EFFECT_CAP, LINK_CAP, PRIORS, buildIndex, bucketOf, expandObjects, findIndexed, plan, playCode, playOptions, rank, splitIndex, stem, styleFromWords, unmappedWords, words,
+  EFFECT_CAP, LINK_CAP, PRIORS, buildIndex, bucketOf, expandObjects, findIndexed, memoryIndex, plan, playCode, playOptions, rank, splitIndex, stem, styleFromWords, unmappedWords, words,
 } from './find.ts';
 import type { FindManifest, FindRow, IndexInput, KindRow, LinkRow } from './find.ts';
 
@@ -246,6 +246,29 @@ describe('core/find', () => {
     assert.equal(ids('回復')[0], 'heal.aura');
     assert.equal(ids('lluvia de monedas')[0], 'storms/rain-of-coins', 'several English words: what all of them find');
     assert.equal(buildIndex(rows, { i18n, block: ['moneda'] }).postings.has('moneda'), false);
+  });
+
+  test('memory search loads selected namespaces once and serialization still includes the others', () => {
+    const data = [{ id: 'sky.light', title: 'Light', find: { ru: ['свет'], ja: ['光線'], fr: ['lumière'], es: ['luz'] } }];
+    const input = { dictionaries: { ja: { 光: ['light'] }, fr: { lumiere: ['light'] } } };
+    const { index, lookup } = memoryIndex(data, input);
+    const standard = rank(data, 'light', { input });
+    assert.equal(standard[0]?.effect, 'sky.light');
+    assert.ok(![...index.postings.keys()].some((key) => /^[a-z]{2}:/.test(key)));
+    assert.equal(rank(data, 'свет', { input })[0]?.lang, 'ru');
+    const first = index.postings.get('ru:свет');
+    assert.ok(first);
+    assert.strictEqual(memoryIndex(data, input).index, index);
+    assert.equal(rank(data, 'lumière', { input, lang: 'fr' })[0]?.lang, 'fr');
+    assert.strictEqual(lookup.get('ru:свет'), first);
+    assert.ok(index.postings.has('fr:lumiere'));
+    assert.ok(!index.postings.has('ja:Z:光線') && !index.postings.has('es:luz'));
+    assert.deepEqual(rank(data, 'light', { input }), standard);
+    const options = { registry: 'lazy', themes, elements };
+    assert.deepEqual(splitIndex(index, options), splitIndex(buildIndex(data, input), options));
+    assert.equal(rank(data, '光線', { input, lang: 'ja' })[0]?.lang, 'ja');
+    assert.ok(index.postings.has('ja:Z:光線'));
+    assert.strictEqual(index.dictionaries?.ja, index.dictionaries?.ja);
   });
 
   test('translated tokens use their own script and agree across both indexes', async () => {

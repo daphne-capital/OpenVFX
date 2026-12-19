@@ -1,10 +1,17 @@
 {
   "id": "water.hot-tub-jet-columns",
   "author": "build3-166",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "verdict": "reject",
+  "reviewer": "astra-critic-26",
+  "scores": {
+    "reads": 4,
+    "timing": 4,
+    "style": 3,
+    "distinct": 5,
+    "complete": 2,
+    "customisable": 4
+  },
+  "notes": "Four jets read clearly. The pump pulse precedes the staggered rise and the deck clears before 1.6 s. Pixel crowds the tips but toon separates the streams. Neither the washbasin nor the cloche has a nozzle bank. The use promises a green lamp, but neon on dark, seed 1, at 0.12, 0.30 and 0.75 s shows a pink rim with a pale centre under the seat: make the default indicator visibly green through its theme roles or describe a theme-coloured indicator instead. Switching pumpLamp off removes it; setting that part to #00ff66 gives a distinct green glow, and variants and spray controls work.",
   "source": {
     "effects/water/hot-tub-jet-columns.ts": "0cb230bab054d05ff9d16e1a5696e53d08409e8752f8681b0310437528540724",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
@@ -12,6 +19,6 @@
     "shapes/water-hot-tub-jet-columns.ts": "07306b9adf526bd88217001d923cb7fb120c772b1b8f32ecf76b191279877351"
   },
   "sheet": "5e97404d988862eec5b5d516414aff91352ddf2fca3d3a075f3da138154ba665",
-  "at": "2026-12-17T02:06:38.647Z",
+  "at": "2026-12-19T04:52:43.104Z",
   "history": []
 }

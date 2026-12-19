@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.rotating-dust-ring",
   "src": {
-    "effects/ambient/rotating-dust-ring.ts": "f7f1f88be7021e8521b440b766421fc734605b84f54dd4f7f6942dd6f4947baf"
+    "effects/ambient/rotating-dust-ring.ts": "b72f6faaaaa407cba33cfa43f5ff01609431184fe39dfb5cb32b1c8284ac13cb"
   },
   "kind": "orbit",
   "kind2": "glow",
@@ -94,6 +94,17 @@
           "small frost ring",
           "frozen target halo",
           "spaced icy shards"
+        ]
+      },
+      "planetaryBands": {
+        "e": [
+          "shifting planetary dust bands",
+          "concentric planetary dust rings",
+          "orbiting dust belts"
+        ],
+        "c": [
+          "planetary rings",
+          "fine orbital dust"
         ]
       }
     },

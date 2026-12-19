@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/barge-lantern-wake.ts": "7fb66edbe743c9aac365fc045a5506ce7948b14ea760de83eefe2506e8fef3cf",
+    "effects/light/barge-lantern-wake.ts": "5ab8c3787754d09cea274775a0fe21ad57b3a9b6445c227aa5283276782030a0",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/light-barge-lantern-wake.ts": "82c78801b90d7a662775b29c2c673da3a1408ec1bdc0512592df66e71ddaeca6",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "6c72e12c8",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 16,
@@ -45,6 +45,7 @@
       "underwaterPearl",
       "glowingInkRipples",
       "swingTrails",
+      "snowSwing",
       "whiteWake",
       "hangingLamp"
     ],
@@ -58,6 +59,7 @@
       "underwaterPearl": 2.923,
       "glowingInkRipples": 3.43,
       "swingTrails": 4.282,
+      "snowSwing": 2.267,
       "whiteWake": 3.294,
       "hangingLamp": 3.128
     },

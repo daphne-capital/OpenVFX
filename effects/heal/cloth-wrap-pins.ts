@@ -20,8 +20,8 @@ export default defineEffect({
   duration: 1.6,
   extent: 1.65,
   extentMax: 2.1,
-  kind: 'figure',
-  objects: ['cloth'],
+  kind: 'glints',
+  objects: ['cloth', 'pins'],
   params: {
     count: { default: 2, min: 1, max: 3, about: 'Number of safety pins closing along the folded edge.' },
     span: { default: 1.53, min: 1.26, max: 1.93, about: 'Half span of the cloth before the ends curl under.' },
@@ -36,6 +36,7 @@ export default defineEffect({
     firstAid: { about: 'One broad pin secures a short cream dressing with red trim.', colors: ['#fff4d6', '#ae745b', '#d53049', '#ffffff'], params: { count: 1, length: 0.62, height: 0.46 }, speed: 1.2 },
     fieldKit: { about: 'Three stout pins close a tall olive field dressing.', colors: ['#b4bb77', '#384635', '#eac577', '#f6ffe8'], params: { count: 3, wire: 0.068, height: 0.71, length: 0.43, slant: -0.26 } },
     silk: { about: 'A long violet sash closes slowly with little gold flashes.', colors: ['#b58bff', '#522685', '#ffc457', '#fffadd'], params: { span: 1.86, height: 0.47, glint: 0.34, closure: 0.37 }, speed: 0.84 },
+    bananaLeaf: { about: 'Two brass pins pull a deep green banana leaf snug around a parcel.', colors: ['#54a431', '#093a20', '#87bb43', '#fff4bc'], params: { span: 1.46, height: 0.72, slant: 0.44, length: 0.4, wire: 0.052, closure: 0.29, glint: 0.22 }, speed: 0.9 },
   },
   build(fx) {
     const { count, span, height, length, wire, slant, closure, glint } = fx.p as Record<

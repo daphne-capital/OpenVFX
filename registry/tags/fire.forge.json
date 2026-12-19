@@ -2,7 +2,7 @@
   "v": 1,
   "id": "fire.forge",
   "src": {
-    "effects/fire/forge.ts": "72f10744041ca464a9e212233ed28063812dcff110b8778a9ee6bed7d4bb282f"
+    "effects/fire/forge.ts": "62d7db5a2995357e7591510f4558177b1eea8ef348533c5724db62d1c840e7bb"
   },
   "kind": "spray",
   "kind2": "glow",
@@ -20,13 +20,11 @@
       "light"
     ]
   },
-  "by": "text:gpt-6.3-astra",
+  "by": "migrate:astra-build-6314",
   "at": "2026-12-18T16:33:20.245Z",
   "passes": 2,
   "note": "Repeated strike flashes throw sparks and embers above a heat glow.",
-  "flags": [
-    "moving-matter:hammer"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -134,6 +132,18 @@
         "c": [
           "heat discoloration",
           "laser cut residue"
+        ]
+      },
+      "hammerWeld": {
+        "e": [
+          "hammer welding bars glowing seam",
+          "forge weld steel bars",
+          "hammer striking hot joint",
+          "glowing weld line"
+        ],
+        "c": [
+          "blacksmith joining iron",
+          "welding sparks"
         ]
       }
     },

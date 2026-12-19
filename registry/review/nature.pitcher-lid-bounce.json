@@ -1,15 +1,22 @@
 {
   "id": "nature.pitcher-lid-bounce",
   "author": "astra-build-1739",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "verdict": "reject",
+  "reviewer": "astra-critic-71",
+  "scores": {
+    "reads": 4,
+    "timing": 5,
+    "style": 4,
+    "distinct": 5,
+    "complete": 4,
+    "customisable": 2
+  },
+  "notes": "The bead and hinged leaf read clearly, with compression, toss and a smaller second bounce. Toon outlines separate the lid even on light and the pixel bead stays crisp. Neither the token stack nor the tea urn has this spring action. Both hit cues align with contact and reduced mode softens the kick. Parts, recolours, extremes and drizzle/deluge stack work, but neon/dark with gravity 0 still shows a full fall from 0.010 to 0.421 s and another descent from 0.833 to 0.970 s. Make the main raindrop path respond to gravity, not just splash sprites, and suppress unearned lid hits and splash cues when the bead never lands.",
   "source": {
     "effects/nature/pitcher-lid-bounce.ts": "94de0a41dde2399f1937e9555c7526e7efc8cbca6d8669f50546d4b7805911f9",
     "shapes/pitcher-lid-bounce.ts": "6af666b8a19b06d1cfab13230b3101aeaaf1c6503eb20e8e19c7868769b12007"
   },
   "sheet": "f64499c5fb00247853693b90740b825e2075339ebb6f3fb3c1603d276fa65901",
-  "at": "2026-12-18T07:35:51.048Z",
+  "at": "2026-12-19T05:05:33.220Z",
   "history": []
 }

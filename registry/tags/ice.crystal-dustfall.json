@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ice.crystal-dustfall",
+  "search": {
+    "variants": {
+      "ribbons": {
+        "e": [
+          "falling shards trailing ribbons",
+          "falling crystals with streamers"
+        ],
+        "c": [
+          "ribbon tailed gems"
+        ]
+      }
+    }
+  }
+}

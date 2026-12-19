@@ -1,14 +1,21 @@
 {
   "id": "impact.weapon-impacts",
   "author": "sonnet-32",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "verdict": "reject",
+  "reviewer": "astra-critic-71",
+  "scores": {
+    "reads": 5,
+    "timing": 4,
+    "style": 4,
+    "distinct": 3,
+    "complete": 3,
+    "customisable": 2
+  },
+  "notes": "The default crescent reads at 96 px. Its tip recedes into a clean shimmer and the toon and pixel silhouettes stay sharp. It holds a broad fixed arc longer than slash.arc and differs from cliff-echo. The whoosh fits the onset; the gate warns no-kind. Recolour, part switches, endpoints and stacked heavy/flash work, but reaper promises a full circle and peaks as an open C at 0.26–0.34 s in neon/dark, even at extent 3.6. Its 4.6 radian cap leaves about 96 degrees missing. Either describe a three-quarter sweep or allow a full turn and make reaper close the gap.",
   "source": {
     "effects/impact/weapon-impacts.ts": "721af47f27ebcae9e88e7fada429803abf8a869c9933a1e3bff6709c2b87628b"
   },
   "sheet": "3114b80c95b7ab7556d47762aea80903c622d0cb8a5ebec4b2346ee76afaeda5",
-  "at": "2026-12-15T14:24:43.695Z",
+  "at": "2026-12-19T04:39:53.717Z",
   "history": []
 }

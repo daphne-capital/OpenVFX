@@ -1,17 +1,17 @@
 {
   "id": "fire.salamander-flame-lizard",
-  "author": "neon",
+  "author": "astra-build-6344",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/fire/salamander-flame-lizard.ts": "f94b561b49ba4ef24ae84f020db98dc6f7ede9f9c9f6193cb61057ccc3d3fad2",
+    "effects/fire/salamander-flame-lizard.ts": "61b03415ef9df5bab308d0765bc1eeb39e00604543abd1540ac8ff7667210b9a",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/fire-salamander-flame-lizard.ts": "e4c0af7d526dd31b9e438297a6d6e2c381c64b18e8e8be906d81afd18ea9787f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "sheet": "95c08d84f014a9260bb2bacf4612b32626825f4b907986d74b30e0420b97ef2e",
-  "at": "2026-12-14T23:25:23.955Z",
+  "sheet": "89ad199748379e58a735634b53df1c26ceb6405b02c51553fdf7b07ae2b18b90",
+  "at": "2026-12-19T04:26:22.890Z",
   "history": []
 }

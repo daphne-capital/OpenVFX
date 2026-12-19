@@ -2,7 +2,7 @@
   "v": 1,
   "id": "fire.afterburner-flame-ring",
   "src": {
-    "effects/fire/afterburner-flame-ring.ts": "1e0d5dcee17875311f0317b3c6cd32e512cb36bbff7d3b75ae70ac50a854a7ed"
+    "effects/fire/afterburner-flame-ring.ts": "e21d841c0749ceb6b9c277d318c645f9399677dea4aef276d9f46036a50d6657"
   },
   "kind": "other",
   "kind2": null,
@@ -128,6 +128,17 @@
           "sparkless rocket exhaust",
           "steady supersonic jet",
           "engine test stand fire"
+        ]
+      },
+      "nozzleRim": {
+        "e": [
+          "jet exhaust rim lighting up",
+          "jet nozzle rim glow",
+          "blue exhaust lip ignition"
+        ],
+        "c": [
+          "thruster mouth lights up",
+          "fixed nozzle ignition ring"
         ]
       }
     },

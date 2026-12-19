@@ -69,6 +69,12 @@ export default defineEffect({
     fineRule: { about: 'A thin, precise line for ruling a column or underlining an answer.', params: { width: 0.043, tooth: 0.25, slope: 0, bend: 0.003, stick: 0.75, drawTime: 1.06 } },
     yellowChalk: { about: 'A powdery yellow swipe for a quick emphasis mark.', colors: ['#ffe78a', '#28443c', '#d79959', '#fffacb'], params: { width: 0.124, drawTime: 0.52, bend: 0.03, tooth: 0.94 } },
     underline: { about: 'Draw just the chalk stroke on an existing surface without the board or stick.', objects: false, params: { slope: -0.06, reach: 0.59, width: 0.1 } },
+    scuffedBaseline: {
+      about: 'A scuffed white chalk line crosses the ground with flecks of loose dirt along its edges.',
+      objects: false, colors: ['#bb946f', '#593c29', '#c89054', '#ffffff'],
+      parts: { powder: { colors: ['#c5824a', '#59452d', '#b07641', '#e3ae78'], size: 1.18 } },
+      params: { reach: 0.7, slope: -0.035, bend: 0.009, width: 0.124, tooth: 1, drawTime: 0.48 },
+    },
   },
   build(fx) { draw(fx, false); },
   reduced(fx) { draw(fx, true); },

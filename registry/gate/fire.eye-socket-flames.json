@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/fire/eye-socket-flames.ts": "4d4dc36fd667759b02c0e6aecb3025f3f101884c4de24a08b15d15587cc50ee9",
+    "effects/fire/eye-socket-flames.ts": "423ece43b51d92390694f68a67ea39fc9508d34e48b98be460d5e743eb8b1e30",
     "shapes/eye-socket-flames.ts": "fc4e04aee02fbc077342eeeae2590c3a5e877159ce37dc6d3952cf47765a357e"
   },
-  "core": "f2966018d",
+  "core": "3d8004f42",
   "warned": [
     "events-fit"
   ],
@@ -33,12 +33,14 @@
     "variants": [
       "infernal",
       "witchfire",
-      "embers"
+      "embers",
+      "socketVapor"
     ],
     "variantReach": {
       "infernal": 1.56,
       "witchfire": 1.56,
-      "embers": 1.56
+      "embers": 1.56,
+      "socketVapor": 1.56
     },
     "closest": {
       "id": "debuff.cracked-mirror-echo-hex",

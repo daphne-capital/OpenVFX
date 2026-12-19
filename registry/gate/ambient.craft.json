@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/craft.ts": "e4c1c9451546e0d06bc32c4838301887cc397dffb890d7b1f415c2512464af7a",
+    "effects/ambient/craft.ts": "a4283ec86b12eded23453605893ef5bef0cabf7e7879f8db7752bed708630a3d",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "f2966018d",
+  "core": "3d8004f42",
   "warned": [
     "disc-hole-zero"
   ],
@@ -42,6 +42,7 @@
       "brush",
       "tiny",
       "echoes",
+      "offsetCopy",
       "pencil"
     ],
     "variantReach": {
@@ -51,6 +52,7 @@
       "brush": 2.736,
       "tiny": 1.554,
       "echoes": 1.733,
+      "offsetCopy": 1.755,
       "pencil": 1.875
     },
     "closest": {
