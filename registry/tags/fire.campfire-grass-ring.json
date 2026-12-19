@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "fire.campfire-grass-ring",
+  "src": {
+    "effects/fire/campfire-grass-ring.ts": "388dcb9795ae193114cdf798efcea941ede2946db19ca94e9cfe094fb05f68a6"
+  },
+  "kind": "flame",
+  "kind2": "creep",
+  "objects": [
+    "grass",
+    "logs"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": [
+      "nature",
+      "earth"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T07:38:05.095Z",
+  "passes": 1,
+  "note": "Flames and sparks flicker above hot coals and a scorched ring.",
+  "flags": []
+}

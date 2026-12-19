@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "light.backup-floor-lights",
+  "src": {
+    "effects/light/backup-floor-lights.ts": "d64511ee8dac89fa237061b930316573d4c65b09005bf568bed215458191aa62"
+  },
+  "kind": "lamprow",
+  "kind2": "lightcast",
+  "objects": [
+    "sockets",
+    "lamps"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "tech"
+    ],
+    "c": [
+      "status"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T07:38:05.358Z",
+  "passes": 1,
+  "note": "Paired patches of light switch on along the aisle.",
+  "flags": []
+}

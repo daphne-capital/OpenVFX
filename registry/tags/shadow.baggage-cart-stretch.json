@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "shadow.baggage-cart-stretch",
+  "src": {
+    "effects/shadow/baggage-cart-stretch.ts": "67c3cf31b6e4f7f63902b531d5347c6c494c93bad39f566855faeeb1db8bd6ab"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "apron",
+    "carts"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": [
+      "vehicle",
+      "light"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T07:38:05.207Z",
+  "passes": 1,
+  "note": "Split: carts are props; sheared projections remain as stretching shadows.",
+  "flags": [
+    "split-shape:carts:baggage-cart-stretch#luggageTrolley"
+  ]
+}

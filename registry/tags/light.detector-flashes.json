@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "light.detector-flashes",
+  "src": {
+    "effects/light/detector-flashes.ts": "4e5970e51fd6a48300e1229c020d75874af4627a8443ba2c45a73118f6e67b0b"
+  },
+  "kind": "lamprow",
+  "kind2": "glints",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "tech"
+    ],
+    "c": [
+      "cosmic",
+      "ui"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T07:38:05.335Z",
+  "passes": 1,
+  "note": "Charged readout rows and successive bright hits mark a diagonal track.",
+  "flags": []
+}

@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "light.amber-branch-trace",
+  "src": {
+    "effects/light/amber-branch-trace.ts": "4fb4480d9daee4b91aa039b9e5296f69627fe1857d1448204600765a61503fe2"
+  },
+  "kind": "branch",
+  "kind2": "pathpulse",
+  "objects": [
+    "tree"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "nature"
+    ],
+    "c": [
+      "arcane",
+      "energy"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T07:38:05.368Z",
+  "passes": 1,
+  "note": "Golden pulses climb branching veins and flare at their tips.",
+  "flags": []
+}

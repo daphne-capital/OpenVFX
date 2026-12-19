@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "nature.cell-light-recoil",
+  "src": {
+    "effects/nature/cell-light-recoil.ts": "8180be88b36bc441bf3191063ee2bdfc4952651f0e2726b46124d83c523bd53a"
+  },
+  "kind": "jolt",
+  "kind2": "deform",
+  "objects": [
+    "membrane",
+    "nucleus"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "light",
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T07:38:05.303Z",
+  "passes": 1,
+  "note": "Only the stationary flash and rays remain; nothing recoils.",
+  "flags": [
+    "basic-shape:nucleus"
+  ]
+}
