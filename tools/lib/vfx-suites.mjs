@@ -59,6 +59,9 @@ export function useRegistry(getRoot) {
     registryDir = join(temp('published'), 'registry');
     await publish(registryDir);
     server = createServer((req, res) => {
+      // One connection for each request. A test fetches thousands of files with long pauses between them, and a
+      // kept-alive socket that the server closes during such a pause fails the next request that reuses it.
+      res.setHeader('connection', 'close');
       const url = new URL(req.url, 'http://x');
       if (url.pathname.startsWith('/away/')) {
         // A redirect to another host name: the tool must refuse it.
