@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.mist-fissure",
   "src": {
-    "effects/ambient/mist-fissure.ts": "b66d804498a424b8270a35c4e97cd6bdff4aacdb064e06344cecb1d6968e0fb7"
+    "effects/ambient/mist-fissure.ts": "53259740293d1820110fd7270ea99a1b2e97f04c75d9246bfed5ee8f4f91ef94"
   },
   "kind": "vapour",
   "kind2": "pathpulse",
@@ -114,6 +114,17 @@
           "chilly frost vapor wisp",
           "icy pale mist drifting",
           "dawn dock vapor plume"
+        ]
+      },
+      "rollingMist": {
+        "e": [
+          "mist rolling across glowing fissures",
+          "fog drifting over lit cracks",
+          "low mist sweeping sideways"
+        ],
+        "c": [
+          "glowing ground fractures",
+          "rolling fog"
         ]
       }
     },

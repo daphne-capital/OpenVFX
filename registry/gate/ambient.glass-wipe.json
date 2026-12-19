@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/glass-wipe.ts": "07a29bb12be8e538dd58ba545d7d5bb3f09d24649201f2eb1f3b01699fc2fed8",
+    "effects/ambient/glass-wipe.ts": "3fcf31dca063f93d14a5effe3b5c00210678acf933c1c64b80190c2a467b1c4f",
     "shapes/glass-wipe.ts": "78d8a323c5b0ad922bdbfbb6746d0c716c72fbd044450008754cf554a5d0e457"
   },
-  "core": "6c72e12c8",
+  "core": "20e2d05da",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -30,11 +30,13 @@
     "variants": [
       "dustyWindow",
       "bathroomMirror",
+      "darkMirrorCloth",
       "windshield"
     ],
     "variantReach": {
       "dustyWindow": 2.362,
       "bathroomMirror": 1.575,
+      "darkMirrorCloth": 2.324,
       "windshield": 1.9
     },
     "closest": {

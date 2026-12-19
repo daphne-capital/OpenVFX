@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/mist-fissure.ts": "b66d804498a424b8270a35c4e97cd6bdff4aacdb064e06344cecb1d6968e0fb7",
+    "effects/ambient/mist-fissure.ts": "53259740293d1820110fd7270ea99a1b2e97f04c75d9246bfed5ee8f4f91ef94",
     "shapes/mist-fissure.ts": "1a8c19c7cf3c0e94a08c51ad7e6ecb563b8da125c1523f6f467008c6b49d006f"
   },
-  "core": "f2966018d",
+  "core": "20e2d05da",
   "warned": [],
   "numbers": {
     "particles": 18,
@@ -38,6 +38,7 @@
       "sulphur",
       "spirit",
       "faintPurpleMist",
+      "rollingMist",
       "coldVapor"
     ],
     "variantReach": {
@@ -46,6 +47,7 @@
       "sulphur": 1.847,
       "spirit": 1.914,
       "faintPurpleMist": 1.705,
+      "rollingMist": 2.24,
       "coldVapor": 1.965
     },
     "closest": {

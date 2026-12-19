@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.handwriting-split",
+  "search": {
+    "variants": {
+      "lineByLine": {
+        "e": [
+          "handwriting glowing line by line",
+          "sequential glowing cursive"
+        ],
+        "c": [
+          "luminous writing appears in rows"
+        ]
+      }
+    }
+  }
+}

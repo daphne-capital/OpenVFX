@@ -123,6 +123,22 @@ export default defineEffect({
       },
       params: { length: 1, gap: 0.12, height: 2.55, radius: 0.5, turns: 1.85, speed: 0.68, breadth: 0.22, count: 34 },
     },
+    rollingMist: {
+      about: 'Pale mist rolls sideways across a bed of glowing, branching fissures.',
+      colors: ['#83d5e4', '#2686ab', '#c3f6ff', '#dcfaff'],
+      speed: 0.72,
+      glow: 1.45,
+      wind: 2.3,
+      gravity: 0.07,
+      parts: {
+        crack: { hue: 200, brightness: 1.85 },
+        vein: { hue: 198, offset: [0.08, 0.43], rotation: -0.24, size: 1.5 },
+        wave: { hue: 195, offset: [-0.05, -0.32], rotation: 0.16, saturation: 0.55 },
+        mist: { rotation: -1.57, offset: [-1.65, 0.29], brightness: 0.88, saturation: 0.63 },
+        wisps: { size: 2.7, offset: [-0.92, 0.18], saturation: 0.55 },
+      },
+      params: { length: 1.86, gap: 0.24, height: 3.3, radius: 0.34, turns: 1.35, speed: 1.05, breadth: 0.29, count: 42 },
+    },
     coldVapor: {
       about: 'Cold pale sea vapor curls slowly in broad drifting wisps above a faint frosty seam, suited to icy quays and harbours.',
       colors: ['#bfd9ea', '#62839c', '#eaf6fc', '#ffffff'],
