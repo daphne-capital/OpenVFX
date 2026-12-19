@@ -25,7 +25,8 @@
     "following hand halo indicator",
     "turn indicator circling players",
     "highlight the next matching tile",
-    "hint glow on movable block"
+    "hint glow on movable block",
+    "start button glow"
   ],
   "search": {
     "en": {

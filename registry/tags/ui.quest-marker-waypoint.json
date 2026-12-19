@@ -138,6 +138,7 @@
     "src": "2f22fbb75fea96fb5819eacc97610b12db6d9083390e76c7bc81da9705b05840"
   },
   "learned": [
-    "dropping and rising marker"
+    "dropping and rising marker",
+    "objective circle adjustable edge blur"
   ]
 }

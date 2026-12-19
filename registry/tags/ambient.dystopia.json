@@ -140,5 +140,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:31.104Z",
     "src": "621e827b5aee7e0b90b7698ef8512118be4a2abd0327f13c9969266d78290341"
-  }
+  },
+  "learned": [
+    "camera scan sweep on floor"
+  ]
 }

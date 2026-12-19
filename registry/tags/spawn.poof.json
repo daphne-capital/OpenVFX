@@ -135,6 +135,7 @@
     "src": "c5bd9fc2c7c74446428bcd1e716217e8d72c987b56021827d79da99ed219df5c"
   },
   "learned": [
-    "toon spawn effect"
+    "toon spawn effect",
+    "summon smoke on empty slot"
   ]
 }
