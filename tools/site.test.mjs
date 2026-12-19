@@ -184,6 +184,9 @@ describe('multi-page SEO & matrix structure', () => {
     for (const f of ['icon.svg', 'og.svg', '404.html', 'artifact.html', 'site.css', 'gallery.js', 'registry/index.json']) {
       assert.ok(existsSync(join(outDir, f)), `${f} exists`);
     }
+    assert.match(readFileSync(join(outDir, 'index.html'), 'utf8'), /<script [^>]*gallery\.js[^>]*type="module"/);
+    assert.ok(walkFiles(outDir).some(f => /^chunks\/group-.*\.js$/.test(f)), 'web effect groups are emitted');
+    assert.ok(!readFileSync(join(outDir, 'artifact.html'), 'utf8').includes('./chunks/group-'), 'offline preview is self-contained');
     assert.ok(readFileSync(join(outDir, '404.html'), 'utf8').includes('noindex'));
 
     // No local machine paths or carriage returns in any HTML, MD, XML or TXT output

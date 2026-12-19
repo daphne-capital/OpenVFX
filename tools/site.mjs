@@ -22,6 +22,7 @@
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
+import { galleryModules } from './lib/site-gallery.mjs';
 import { bundle } from './lib/bundle.mjs';
 import { ROOT, effectFiles, fileOfEffect } from './lib/effects.mjs';
 import { ICON_SVG, esc, generateSitePages } from './lib/site-seo.mjs';
@@ -34,7 +35,7 @@ const LLMS_LINK = /\s*<a [^>]*href="llms\.txt" data-local>llms\.txt<\/a>/;
 const STYLE = /<style>\n?([\s\S]*?)<\/style>/;
 const SHELL = /\/\* shell:start \*\/([\s\S]*?)\/\* shell:end \*\//;
 const CHROME_FILES = ['head.html', 'header.html', 'footer.html', 'page.css', 'chrome.json'];
-const GENERATED_DIRS = ['effects', 'genres', 'matrix', 'categories', 'styles', 'elements', 'engines', 'events', 'customise', 'map', ...NON_DEFAULT_LANG_DIRS];
+const GENERATED_DIRS = ['chunks', 'effects', 'genres', 'matrix', 'categories', 'styles', 'elements', 'engines', 'events', 'customise', 'map', ...NON_DEFAULT_LANG_DIRS];
 // In a chrome, a host's element rules (button { font: inherit } or a { text-decoration: none }, say) would otherwise beat
 // every rule of the gallery's layer for its own controls and text links. Inside the gallery's own parts these take
 // their text styles back from the gallery's layer; a .btn stays the host's button.
@@ -91,7 +92,9 @@ export async function buildSite({ only, chrome: chromeDir, out: outDir } = {}) {
   const chrome = readChrome(chromeDir);
   const files = only ? only.map(fileOfEffect) : undefined;
   for (const file of files ?? []) if (!existsSync(join(ROOT, file))) throw new Error(`No effect file ${file}`);
-  const script = await bundle('site/app.ts', { minify: true, only: files });
+  const standalone = await bundle('site/app.ts', { minify: true, only: files });
+  const modules = await galleryModules(files);
+  const script = modules.get('gallery.js');
   const out = resolve(outDir ?? join(ROOT, 'dist', 'site'));
   mkdirSync(out, { recursive: true });
   for (const dir of GENERATED_DIRS) rmSync(join(out, dir), { recursive: true, force: true });
@@ -128,7 +131,7 @@ export async function buildSite({ only, chrome: chromeDir, out: outDir } = {}) {
   const cssFile = chrome ? 'gallery.css' : 'site.css';
   rmSync(join(out, chrome ? 'site.css' : 'gallery.css'), { force: true });
   writeOut(join(out, cssFile), siteCss);
-  writeOut(join(out, 'gallery.js'), script);
+  for (const [file, text] of modules) writeOut(join(out, file), text);
   writeOut(join(out, 'icon.svg'), ICON_SVG);
 
   // Each page is written as soon as it is made, so the whole site's text is never held at once.
@@ -189,7 +192,7 @@ ${chrome ? `${chrome.header ? `${chrome.header}\n` : ''}${addClasses(missing, ch
 <meta name="claude:search" content="${SEARCH}">
 ${source.replace(LLMS_LINK, '')}
 <script>
-${script.replaceAll('</script', '<\\/script')}
+${standalone.replaceAll('</script', '<\\/script')}
 </script>
 `;
   writeOut(join(out, 'artifact.html'), fragment);

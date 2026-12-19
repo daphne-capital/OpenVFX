@@ -563,7 +563,7 @@ function buildHtmlDocument({
     }
   }
   const chromeCss = chrome?.css ? `<style>\n${chrome.css}\n</style>\n` : '';
-  const scriptTag = jsHref ? `<script src="${rootRel}${jsHref}" defer></script>\n` : '';
+  const scriptTag = jsHref ? `<script src="${rootRel}${jsHref}" type="module"></script>\n` : '';
   return `<!doctype html>
 <html lang="${lang.bcp47}" dir="${lang.dir}">
 <head>
@@ -1416,8 +1416,10 @@ ${rec.bindings.length ? rec.bindings.map((b) => `- \`${b.event}\`: \`fx.cue('${b
       </tr>`).join('')}
     </tbody></table></div>`;
 
-    const capTable = `<div class="scroll-x"><table class="matrix-table"><thead><tr><th>Effect</th><th>Category</th><th>Timing</th><th>Duration</th><th>Elemental</th><th>Layers</th><th>Params</th><th>Parts</th><th>Variants</th><th>Sounds</th><th>Feel</th><th>Warp</th><th>Flash</th><th>Size</th></tr></thead><tbody>
-      ${allEffects.map((e) => `<tr data-filter-row data-filter-hay="${esc([e.id, e.title, e.category, e.timing, ...e.layers, ...e.find.en, ...e.find.zh].join(' '))}">
+    const capHead = `<table class="matrix-table"><thead><tr><th>Effect</th><th>Category</th><th>Timing</th><th>Duration</th><th>Elemental</th><th>Layers</th><th>Params</th><th>Parts</th><th>Variants</th><th>Sounds</th><th>Feel</th><th>Warp</th><th>Flash</th><th>Size</th></tr></thead><tbody>`;
+    const capTable = `<div class="scroll-x">${Array.from({ length: Math.ceil(allEffects.length / 64) }, (_, i) =>
+      `<div class="cap-batch">${capHead}
+      ${allEffects.slice(i * 64, (i + 1) * 64).map((e) => `<tr data-filter-row data-filter-hay="${esc([e.id, e.title, e.category, e.timing, ...e.layers, ...e.find.en, ...e.find.zh].join(' '))}">
         <td><a href="${rel}${effectUrlPath(e.id)}"><strong>${esc(e.title)}</strong></a><br><span class="mono" style="color:var(--faint)">${esc(e.id)}</span></td>
         <td><a href="${rel}categories/${e.category}/">${esc(e.category)}</a></td>
         <td>${esc(e.timing)}</td>
@@ -1433,7 +1435,7 @@ ${rec.bindings.length ? rec.bindings.map((b) => `- \`${b.event}\`: \`fx.cue('${b
         <td>${e.flashes ? '<span class="yes-dot">Capped</span>' : '<span class="no-dot">—</span>'}</td>
         <td class="num">${kb(e.files.reduce((s, f) => s + f.bytes, 0))}</td>
       </tr>`).join('')}
-    </tbody></table></div>`;
+    </tbody></table></div>`).join('')}</div>`;
 
     const bodyHtml = `${rHdr(
       path, 'matrix', hasRegistry,
