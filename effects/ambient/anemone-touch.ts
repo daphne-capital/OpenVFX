@@ -120,6 +120,12 @@ export default defineEffect({
         fringe: { colors: ['#ee7526', '#ffb534', '#d05327'], opacity: 0.83 },
       },
     },
+    rippleSway: {
+      about: 'A slow wave bends the sea anemone’s tentacles one after another.',
+      colors: ['#54d9c4', '#35478c', '#ffb294'], speed: 0.55,
+      params: { pairs: 4, spread: 0.76, curl: 0.17, girth: 0.095, swell: 0.1, fillTime: 0.4 },
+      parts: { touch: { off: true }, arm: { off: true } },
+    },
     sting: { about: 'A sharp chartreuse sting kicks the arms wide apart on contact.', colors: ['#69e2ac', '#135776', '#ceff4d'], params: { spread: 0.76, curl: 0.19, fillTime: 0.11, ripple: 0.56, girth: 0.085 } },
   },
   build(fx) { respond(fx, false); },

@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "impact.tossed-hoop",
+  "search": {
+    "variants": {
+      "flatStone": {
+        "e": [
+          "rocking flat stone shadow",
+          "wobbling pebble contact shadow"
+        ],
+        "c": [
+          "stone rocking in place",
+          "shifting contact shadow"
+        ]
+      }
+    }
+  }
+}

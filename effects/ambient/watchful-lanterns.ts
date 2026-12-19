@@ -73,7 +73,7 @@ export default defineEffect({
   extent: 2.65,
   extentMax: 3.62,
   kind: 'orbit',
-  objects: ['lanterns'],
+  objects: ['lanterns', 'eyes'],
   params: {
     count: { default: 4, min: 2, max: 6, about: 'Number of lanterns rounded to a whole number.' },
     radius: { default: 1.68, min: 1.23, max: 2.35, about: 'Horizontal radius of the procession.' },
@@ -95,6 +95,13 @@ export default defineEffect({
     fireDance: {
       about: 'Six small red festival lanterns race around a bonfire.',
       colors: ['#ff6a25', '#a41228', '#ffcc52'], params: { count: 6, turns: 2, size: 0.68, tilt: 0.9 },
+    },
+    parkingLotParade: {
+      about: 'Six red paper lanterns trace a wide, slow oval around parked cars in the scene.',
+      parts: { eyes: { off: true } },
+      colors: { primary: '#ed3920', secondary: '#841526', accent: '#ff4821', core: '#ffe680' },
+      params: { count: 6, radius: 2.28, size: 0.69, tilt: 0.64, tassel: 1.14 },
+      speed: 0.52,
     },
     sentries: {
       about: 'Two large violet sentries take a slow patrol around an entrance.',

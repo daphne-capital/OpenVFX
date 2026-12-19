@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.tangled-filaments",
   "src": {
-    "effects/ambient/tangled-filaments.ts": "841a1fba010a23971762eab0b0803e24a7587c6b81f6c2b59fc7c53be4108ad6"
+    "effects/ambient/tangled-filaments.ts": "4e6134312282c37633b6032c50b5b8b63b47e356ff242a4e46e24e32a1c3a121"
   },
   "kind": "cord",
   "kind2": null,
@@ -108,6 +108,17 @@
         "c": [
           "converging light filaments",
           "glowing fiber bundle"
+        ]
+      },
+      "pullRibbons": {
+        "e": [
+          "tangled ribbons pulling straight",
+          "crossed ribbons pulled taut",
+          "ribbons untangle into parallel bands"
+        ],
+        "c": [
+          "ribbons under tension",
+          "straightening tangled strips"
         ]
       }
     },

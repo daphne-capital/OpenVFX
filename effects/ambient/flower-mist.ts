@@ -77,7 +77,7 @@ export default defineEffect({
     en: ['rising mist revealing blue flowers', 'fog clears over wildflowers', 'forget-me-nots in mist', 'flower patch reveal'],
     zh: ['薄雾升起露出蓝花', '雾散花开', '晨雾中的勿忘我', '蓝色花丛显现'],
   },
-  events: ['spawn'], kind: 'fog', objects: ['flowers', 'foliage'],
+  events: ['spawn'], kind: 'fog', objects: ['foliage', 'flowers'],
   timing: 'once', duration: 2.8, extent: 2.28, extentMax: 2.95, center: [0, 1.05],
   params: {
     count: { default: 5, min: 3, max: 6, about: 'Number of flowering stems in the patch.' },
@@ -93,6 +93,16 @@ export default defineEffect({
     bluebells: { about: 'A tall blue patch opens under pale blue wisps for a moonlit clearing.', colors: ['#328aff', '#183bad', '#58ccdf', '#ffedaa'], params: { height: 1.39, count: 6, radius: 0.33, spread: 1.6 } },
     cherry: { about: 'Three large pink flowers appear in a quick blush of spring haze.', colors: ['#ff92b4', '#ae315a', '#ffbd90', '#fff6dd'], params: { count: 3, radius: 0.54, clearTime: 1.14, spread: 1.03 } },
     marigolds: { about: 'Low golden flowers with many petals emerge slowly through thick autumn mist.', colors: ['#ffb32b', '#b94921', '#80b757', '#fff4ba'], params: { petals: 8, height: 0.86, clearTime: 2.1, curl: 1.5 } },
+    hayMist: {
+      about: 'Golden mist rises from a low bed of dry hay and leaves specks of chaff in the air.',
+      colors: ['#ffc331', '#94601b', '#efac26', '#fff1aa'],
+      params: { count: 6, spread: 1.03, height: 0.84, rise: 1.72, curl: 1.08, clearTime: 2.16 },
+      parts: {
+        flowers: { off: true },
+        foliage: { size: 1.14, colors: ['#e7b249', '#85501e', '#c79032', '#ffe08c'] },
+        dew: { size: 1.55 },
+      },
+    },
   },
   build(fx) { reveal(fx, false); },
   reduced(fx) { reveal(fx, true); },
