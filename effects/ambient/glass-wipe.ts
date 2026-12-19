@@ -55,7 +55,7 @@ export default defineEffect({
   events: ['ui.confirm'],
   timing: 'once', duration: 2.6,
   extent: 2.12, extentMax: 2.86,
-  kind: 'sweep', objects: ['pane', 'cloth'],
+  kind: 'creep', objects: ['pane', 'cloth'],
   params: {
     radius: { default: 1.9, min: 1.25, max: 2.45, about: 'Half size of the pane and the path across it.' },
     height: { default: 0.73, min: 0.56, max: 0.91, about: 'Height of the glass relative to its width.' },
@@ -73,6 +73,12 @@ export default defineEffect({
     bathroomMirror: {
       about: 'A slow narrow pass leaves big beads of steam around a small cool mirror.',
       colors: ['#addef0', '#497099', '#d9fcff', '#ffffff'], params: { radius: 1.48, height: 0.9, grain: 5, band: 0.25, wipeTime: 1.65 },
+    },
+    darkMirrorCloth: {
+      about: 'A folded charcoal cloth slides across a silver mirror and back.',
+      colors: ['#b7cfde', '#526278', '#373647', '#eefaff'],
+      parts: { film: { opacity: 0.24 }, cloth: { brightness: 0.75, saturation: 0.12 } },
+      params: { height: 0.79, band: 0.36, bow: 0.012, wipeTime: 1.68, grain: 16 },
     },
     windshield: {
       about: 'Two brisk wide arcs clear a low windshield without showing the cloth or frame.',

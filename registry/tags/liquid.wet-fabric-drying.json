@@ -102,6 +102,8 @@
     "src": "2de022af14325d6471c8e388e48c01955d4f480068b971939b3a6506410255d8"
   },
   "learned": [
-    "velvet dye darkens while drying"
+    "velvet dye darkens while drying",
+    "raindrops darken hanging cloth",
+    "wet paper lightens from edges"
   ]
 }

@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/fence-snow-shake.ts": "8e665109a44a15d89f83c4fb86ee73edcfb88a49e799798bf0f16b4c2408e376",
+    "effects/ice/fence-snow-shake.ts": "3021bd3fed5b8bc15b34c6768be2126025853716e0f83d574b2e3983a0ef28f9",
     "shapes/fence-snow.ts": "aa52ca43959f705a70855c94288306259cdf97142178c2d0b7c5da2af5784a46"
   },
-  "core": "3d8004f42",
+  "core": "20e2d05da",
   "warned": [],
   "numbers": {
     "particles": 70,
@@ -33,12 +33,14 @@
     "variants": [
       "wire",
       "deepDrift",
-      "garden"
+      "garden",
+      "roofSlide"
     ],
     "variantReach": {
       "wire": 2.54,
       "deepDrift": 2.1,
-      "garden": 1.6
+      "garden": 1.6,
+      "roofSlide": 2.2
     },
     "closest": {
       "id": "vehicle.train-deck-shake",

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "arcane.bardic",
   "src": {
-    "effects/arcane/bardic.ts": "92e72f90a1849a3f4f947f44a3ed8e986e0d10f6478f7e26208ab93272e4ab80"
+    "effects/arcane/bardic.ts": "d47a9c0aab72c76edff0f1c5724c014073b467a582883a72c095cb3de59067b9"
   },
   "kind": "trail",
   "kind2": null,
@@ -142,6 +142,17 @@
           "paired glowing festival light arcs",
           "dual energy streams looping"
         ]
+      },
+      "pitchMist": {
+        "e": [
+          "voice pitch draws mist curls",
+          "singing leaves curling vapor",
+          "wisps follow sung notes"
+        ],
+        "c": [
+          "melody traced in fog",
+          "misty breath"
+        ]
       }
     },
     "by": "look:gemini-3-pro",
@@ -151,6 +162,7 @@
   "learned": [
     "glowing ribbons rising with vocals",
     "music ribbons bending with beat",
-    "voice pitch draws mist curls"
+    "voice pitch draws mist curls",
+    "birdsong weaving glowing strands"
   ]
 }

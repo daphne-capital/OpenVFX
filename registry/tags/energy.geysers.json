@@ -2,7 +2,7 @@
   "v": 1,
   "id": "energy.geysers",
   "src": {
-    "effects/energy/geysers.ts": "64ad234dd9dc483bfc12a7a5f400da98ba532f88e5c11be4238d1bdf6bffc0bc"
+    "effects/energy/geysers.ts": "68fb4980cb0cfabb40b056c800406c2f4f24005762bced34ecf915ee0684fd05"
   },
   "kind": "spray",
   "kind2": "vapour",
@@ -126,6 +126,17 @@
         "c": [
           "cold glacial vent",
           "chilly spray column"
+        ]
+      },
+      "groundVent": {
+        "e": [
+          "ground swells then vents steam",
+          "earth heaves before steam erupts",
+          "steam from swelling ground"
+        ],
+        "c": [
+          "geothermal steam vent",
+          "ground pressure buildup"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.bengal",
   "src": {
-    "effects/ambient/bengal.ts": "5af876404a9c6ad3a4ce25a3273dd5c7229f6f7f6ea428bffa0349cc271cfb0e"
+    "effects/ambient/bengal.ts": "c1436c28e7c89a4dd616a00a8457cac8e13c9e819b856868cf02ac1688ca5107"
   },
   "kind": "reflect",
   "kind2": "liquid",
@@ -177,6 +177,18 @@
         "c": [
           "wet dark sand beach",
           "volcanic beach low tide"
+        ]
+      },
+      "ebbShallows": {
+        "e": [
+          "shallows darken as tide recedes",
+          "darkening shallows",
+          "retreating turquoise waterline",
+          "shallow water turning dark"
+        ],
+        "c": [
+          "receding tide",
+          "tidal shallows"
         ]
       }
     },

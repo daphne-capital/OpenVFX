@@ -17,18 +17,15 @@
       "fire"
     ],
     "c": [
-      "explosion"
+      "light"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T08:15:16.874Z",
-  "passes": 1,
-  "note": "Falling light bursts into glass, sparks and cinders.",
+  "at": "2026-12-19T09:11:23.074Z",
+  "passes": 2,
+  "note": "Falling light bursts into glass shards, sparks and drifting cinders.",
   "flags": [
     "moving-matter:lantern"
-  ],
-  "learned": [
-    "falling lantern scatters light shards"
   ],
   "search": {
     "en": {
@@ -103,5 +100,8 @@
     "by": "look:gpt-6.3-astra",
     "at": "2026-12-19T08:34:14.579Z",
     "src": "fd896cb71051c8c239a392dc9f910fcea9a809bd27d3f5ffe59d17b925a4a357"
-  }
+  },
+  "learned": [
+    "falling lantern scatters light shards"
+  ]
 }

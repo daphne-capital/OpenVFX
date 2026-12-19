@@ -15,7 +15,7 @@ export default defineEffect({
   duration: 0.82,
   extent: 1.85,
   extentMax: 2.35,
-  kind: 'glow',
+  kind: 'glints',
   objects: ['latch'],
   params: {
     span: { default: 1.44, min: 1.05, max: 1.72, about: 'Half span of the hardware and its reflections.' },
@@ -42,6 +42,12 @@ export default defineEffect({
       about: 'A small blued catch gives a narrow glint without loose sparks.',
       colors: ['#7392b6', '#28324c', '#bdefff'], scale: 0.8,
       params: { grip: 0.32, radius: 0.28, barrel: 0.07, band: 0.13 }, parts: { sparks: { off: true } },
+    },
+    gateGlintTrail: {
+      about: 'A long silver glint sweeps along a sliding gate bolt and fades over the catch.',
+      colors: ['#6487a3', '#172637', '#edffff', '#f9ffff'], speed: 0.45,
+      params: { span: 1.62, plate: 0.29, barrel: 0.133, band: 0.36, decay: 0.49 },
+      parts: { flash: { off: true }, sparks: { off: true } },
     },
   },
   build(fx) {

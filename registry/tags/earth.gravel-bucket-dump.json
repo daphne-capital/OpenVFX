@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "earth.gravel-bucket-dump",
+  "src": {
+    "effects/earth/gravel-bucket-dump.ts": "87f2cf091f364ca4f819a2e87131a75bc132bc1c766f13de45b8c1ccbe662175"
+  },
+  "kind": "grains",
+  "kind2": "debris",
+  "objects": [
+    "bucket"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": [
+      "destruction"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T11:28:10.423Z",
+  "passes": 1,
+  "note": "Stones cascade, bounce and settle into a dusty heap.",
+  "flags": [
+    "moving-matter:bucket"
+  ]
+}

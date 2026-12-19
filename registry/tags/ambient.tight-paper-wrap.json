@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.tight-paper-wrap",
   "src": {
-    "effects/ambient/tight-paper-wrap.ts": "18ffc29968076cc3450429b84ec6234fad978ab6487e84405dc8b80a5c12e312"
+    "effects/ambient/tight-paper-wrap.ts": "64afad6cb7487fe493cef263afbbe945589b5aedbdcc180c458fca21ccf2820e"
   },
   "kind": "cord",
   "kind2": null,
@@ -103,10 +103,24 @@
           "soft ribbon winding",
           "pastel wrist wrap"
         ]
+      },
+      "reedBinding": {
+        "e": [
+          "reeds wrapping tightly around pot",
+          "reed coils around pottery",
+          "tight straw binding"
+        ],
+        "c": [
+          "wicker bands",
+          "basket weaving"
+        ]
       }
     },
     "by": "look:gpt-6.3-astra",
     "at": "2026-12-18T11:05:41.327Z",
     "src": "1a0f3774eb7a53b60fe6eeb4bda04d201cde0c6eee5a20d59bf51cfbb1cf3408"
-  }
+  },
+  "learned": [
+    "tape spiraling tightly around cables"
+  ]
 }

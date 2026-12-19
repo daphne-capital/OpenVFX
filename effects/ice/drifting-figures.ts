@@ -63,7 +63,7 @@ export default defineEffect({
   events: ['weather.snow'],
   timing: 'loop', duration: 6, release: 0.8,
   extent: 2.65, extentMax: 3.35, center: [0, 0.48],
-  kind: 'echo', objects: ['ice', 'figures'],
+  kind: 'fog', objects: ['ice', 'reflections', 'figures'],
   params: {
     count: { default: 3, min: 1, max: 5, about: 'Number of spirits crossing the shelf at normal intensity.' },
     radius: { default: 2.62, min: 2.15, max: 3.35, about: 'Half span of the ice and its mist bank.' },
@@ -74,6 +74,16 @@ export default defineEffect({
     loft: { default: 0.29, min: 0.18, max: 0.48, about: 'Height of the luminous bank of mist above the ice.' },
   },
   variants: {
+    frostShiver: {
+      about: 'A lone fog ghost trembles just above the ice, mirrored in the frozen surface.',
+      colors: ['#b5e2ee', '#416e91', '#81c5d6', '#f2ffff'],
+      params: { count: 1, radius: 2.15, height: 1.26, depth: 0.24, travel: 0.06, train: 0.14, loft: 0.44 },
+      speed: 3, parts: {
+        figures: { speed: 4, offset: [0, 0.59], brightness: 0.84 },
+        reflections: { speed: 4, brightness: 0.72 },
+        mist: { speed: 0.35, size: 1.22, offset: [0, 0.22] },
+      },
+    },
     paleCloud: {
       about: 'A soft cloud of pale light drifts alone through the air.',
       parts: { ice: { off: true }, figures: { off: true }, reflections: { off: true } },

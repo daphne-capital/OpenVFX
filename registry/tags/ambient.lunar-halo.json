@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.lunar-halo",
   "src": {
-    "effects/ambient/lunar-halo.ts": "81738ae7cd35bed1791a5d38c73093a1c81e05d8e67063216c3fc7f9986cc0b3"
+    "effects/ambient/lunar-halo.ts": "157324b8fed38b27961d7e94d6316d6a3f6dd16ac23a5081b5b0449e83111391"
   },
   "kind": "sky",
   "kind2": "fog",
@@ -97,6 +97,17 @@
           "frosty moon glow",
           "wispy winter moonlight"
         ]
+      },
+      "cloudShadow": {
+        "e": [
+          "soft ring shadow crossing clouds",
+          "dark ring through drifting clouds",
+          "circular shadow in mist"
+        ],
+        "c": [
+          "shadow halo",
+          "cloud ring"
+        ]
       }
     },
     "by": "look:gpt-6.3-astra",
@@ -105,6 +116,7 @@
   },
   "learned": [
     "twinkling mist ring around moon",
-    "faint ring around winter sun"
+    "faint ring around winter sun",
+    "dim sun behind orange smog"
   ]
 }

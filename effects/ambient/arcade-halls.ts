@@ -98,6 +98,8 @@ export default defineEffect({
   id: 'ambient.arcade-halls',
   title: 'Marquee breath',
   category: 'ambient',
+  kind: 'lamprow',
+  objects: ['plate'],
   use: 'The lit marquee along the top of an arcade cabinet, a shop sign or a stage front, waiting for a player. Place it where the bulbs sit and let it run until the player steps up.',
   find: {
     en: ['marquee lights', 'marquee bulbs', 'arcade cabinet marquee', 'chase lights', 'theatre bulbs', 'attract mode', 'neon sign', 'bulb sign', 'casino lights', 'insert coin'],
@@ -141,6 +143,12 @@ export default defineEffect({
     mini: {
       about: 'A small shop sign: one short row of a few bulbs, with no glints.',
       scale: 0.7, params: { rows: 1, bulbs: 6, span: 3.5, size: 1.2, glints: 0, width: 0.4 },
+    },
+    stringLights: {
+      about: 'Warm bulbs on a single strand flicker in quick waves from left to right.',
+      colors: ['#ffb950', '#c96829', '#ffdf96', '#fff6da'],
+      params: { rows: 1, bulbs: 13, span: 6.4, size: 0.9, waves: 4, sweep: 0.95, width: 0.2, depth: 0.73, swell: 0.45, glints: 4 },
+      parts: { plate: { stretch: [1, 0.055], offset: [0, 0.1], colors: ['#946840', '#604837', '#775840', '#a4784d'] } },
     },
     hush: {
       about: 'A sleeping cabinet: bulbs barely dimming, a broad slow wave and no bloom.',

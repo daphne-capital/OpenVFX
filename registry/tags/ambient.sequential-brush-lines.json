@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.sequential-brush-lines",
   "src": {
-    "effects/ambient/sequential-brush-lines.ts": "75e89a4ba3771ef84b3a214e517bee2168550abe03a518279ef764858c321bd0"
+    "effects/ambient/sequential-brush-lines.ts": "686a72cfc8977e8c3bc27dac678658fdc3a56bc32828ba37572777f74e2c5fa2"
   },
   "kind": "trace",
   "kind2": null,
@@ -91,6 +91,17 @@
         "c": [
           "vermilion ink flourish",
           "ceremonial crimson stripes"
+        ]
+      },
+      "grillMarks": {
+        "e": [
+          "grill marks appearing in sequence",
+          "parallel sear marks",
+          "steak grill stripes"
+        ],
+        "c": [
+          "charred lines",
+          "barbecue grill marks"
         ]
       }
     },

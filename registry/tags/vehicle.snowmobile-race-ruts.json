@@ -2,26 +2,29 @@
   "v": 1,
   "id": "vehicle.snowmobile-race-ruts",
   "src": {
-    "effects/vehicle/snowmobile-race-ruts.ts": "5b6b73914692f83c188de270e58af5fe734e2f9304f448b3f29be8a498e666c6"
+    "effects/vehicle/snowmobile-race-ruts.ts": "136697ee1dc34f156de1db5474bbbf23a13a89531e62c04a0789c8edd4009682"
   },
-  "kind": "lamprow",
-  "kind2": "spray",
+  "kind": "spray",
+  "kind2": "lamprow",
   "objects": [
     "gantry",
-    "ruts",
-    "tracks"
+    "ruts"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "vehicle"
+      "vehicle",
+      "ice",
+      "trail"
     ],
-    "c": []
+    "c": [
+      "weather"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T09:43:28.522Z",
   "passes": 1,
-  "note": "lamp countdown and snow fan remain without gantry and tracks",
+  "note": "Twin powder arcs, snow plumes and ice crystals fan outward.",
   "flags": [],
   "search": {
     "en": {

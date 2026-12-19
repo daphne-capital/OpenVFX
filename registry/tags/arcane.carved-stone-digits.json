@@ -2,7 +2,7 @@
   "v": 1,
   "id": "arcane.carved-stone-digits",
   "src": {
-    "effects/arcane/carved-stone-digits.ts": "bc04375a2d638d79502fa9a80e2504e6f053116ec5a4124bfa207376d41031f7"
+    "effects/arcane/carved-stone-digits.ts": "dacadafbc9dd15f47565184c9d9acbf533f4ef4e4c97015da7aea8b660f6f509"
   },
   "kind": "glyph",
   "kind2": "hud",
@@ -96,10 +96,25 @@
           "bold carved numerals",
           "small violet timer"
         ]
+      },
+      "chalkDust": {
+        "e": [
+          "morphing chalk numbers shedding dust",
+          "chalk countdown",
+          "chalk dust numerals",
+          "changing chalkboard digits"
+        ],
+        "c": [
+          "powdery number transition",
+          "dusty countdown"
+        ]
       }
     },
     "by": "look:gpt-6.3-astra",
     "at": "2026-12-19T06:43:50.092Z",
     "src": "bc04375a2d638d79502fa9a80e2504e6f053116ec5a4124bfa207376d41031f7"
-  }
+  },
+  "learned": [
+    "morphing chalk numbers shedding dust"
+  ]
 }

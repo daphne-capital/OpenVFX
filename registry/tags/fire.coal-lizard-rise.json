@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "fire.coal-lizard-rise",
+  "src": {
+    "effects/fire/coal-lizard-rise.ts": "becb7ee1370aac7f63789d23fee857564a7c98e5262eeefece8300ad8f96d33c"
+  },
+  "kind": "figure",
+  "kind2": "flame",
+  "objects": [
+    "lizard",
+    "coals"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire",
+      "summon"
+    ],
+    "c": [
+      "spawn"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T11:28:10.484Z",
+  "passes": 1,
+  "note": "A line of flames sheds sparks and tumbling cinders.",
+  "flags": []
+}

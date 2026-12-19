@@ -2,7 +2,7 @@
   "v": 1,
   "id": "fire.campfire-rewind",
   "src": {
-    "effects/fire/campfire-rewind.ts": "696c97729f99c59eda27d7094c62d40a82a6d8a9619ca2985946af5dfffb84a8"
+    "effects/fire/campfire-rewind.ts": "0ab9bb9946006c8598135acdddbe7a992e21dae62fdae5dae36683bf84430673"
   },
   "kind": "flame",
   "kind2": "trail",
@@ -98,6 +98,18 @@
         "c": [
           "low twig fire",
           "tiny campfire going out"
+        ]
+      },
+      "sawCutRewind": {
+        "e": [
+          "sparks rewind into saw cut",
+          "reverse saw sparks",
+          "sparks return to kerf",
+          "cutting spark fan rewinds"
+        ],
+        "c": [
+          "metal cutting in reverse",
+          "rewind grinding sparks"
         ]
       }
     },

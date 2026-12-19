@@ -1,15 +1,15 @@
 {
   "id": "light.amber-metal-pulse",
-  "author": "build2-11",
+  "author": "astra-build-7757",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/amber-metal-pulse.ts": "bbd6e6a9fa25ef75c44f1fece26618d180d73ce2f756b5d23331fb3556df66c8",
+    "effects/light/amber-metal-pulse.ts": "8baf03a95c0b0fcf2d8392f9820484dbbb634e21b4e3cb85a605ef20435ee461",
     "shapes/light-amber-metal-pulse.ts": "c959ad483b8338fe08dc09fd3d876576b6c75fa55c7d910c316cd210ead948d9"
   },
-  "sheet": "2e2a55cd8c616e9ef546c67de03acede67a8ca41f2db77b3a4ea1aa1cfa14126",
-  "at": "2026-12-16T22:32:54.571Z",
+  "sheet": "3b853764b6e54b71d30db2eee8409b18bd143b1f1200b795fac192a6c4bbf57b",
+  "at": "2026-12-19T11:25:10.709Z",
   "history": []
 }

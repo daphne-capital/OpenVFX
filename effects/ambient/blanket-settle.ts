@@ -52,7 +52,7 @@ export default defineEffect({
     en: ['dangling blanket slowly stops swinging', 'heavy quilt sways to rest', 'hanging throw settles', 'damped cloth swing', 'fringed blanket on a rail'],
     zh: ['悬挂的毛毯慢慢停止摆动', '厚毯子晃动后静止', '垂挂的被子', '流苏毛毯摇摆'],
   },
-  events: ['footstep'], kind: 'deform', objects: [], timing: 'once', duration,
+  events: ['footstep'], kind: 'strips', objects: ['weave', 'binding', 'tassels'], timing: 'once', duration,
   center: [0, -1.4], extent: 2.08, extentMax: 2.85,
   params: {
     span: { default: 1.08, min: 0.76, max: 1.42, about: 'Half the width of the blanket across its fixed top edge.' },
@@ -68,6 +68,12 @@ export default defineEffect({
     wool: { about: 'A wide wool blanket with a deep border and a slow, short swing.', colors: ['#bd5140', '#55263a', '#f6c77a'], params: { span: 1.38, cycles: 1.8, swing: 0.49, folds: 3, border: 0.19, damping: 2.3 }, speed: 0.86 },
     runner: { about: 'A long narrow throw with a swinging fringe and close folds.', colors: ['#328e9d', '#193751', '#e4a557'], params: { span: 0.78, drop: 3, fringe: 0.11, folds: 6.4, swing: 0.98, damping: 1.25 } },
     cot: { about: 'A short plain-edged cot blanket that settles quickly after a nudge.', params: { drop: 2.12, span: 0.94, border: 0.084, cycles: 3.3, damping: 2.7 }, parts: { tassels: { off: true } }, speed: 1.24 },
+    squareSail: {
+      about: 'A square canvas sail swings in smaller and smaller arcs until it hangs still.',
+      colors: ['#e5eff2', '#91afbe', '#f8faf5'],
+      params: { span: 1.36, drop: 2.28, folds: 2.5, swing: 0.86, cycles: 2.8, damping: 1.3, border: 0.08 },
+      parts: { binding: { off: true }, tassels: { off: true } }, speed: 0.84,
+    },
   },
   build: drape(1), reduced: drape(0.15),
 });

@@ -119,5 +119,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:31.672Z",
     "src": "a503df29a9bf339f96cde466e943ad60a59ea8dc95180e20880e704e7b92a27c"
-  }
+  },
+  "learned": [
+    "headshot score popup"
+  ]
 }

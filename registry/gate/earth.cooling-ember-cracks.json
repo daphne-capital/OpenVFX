@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/cooling-ember-cracks.ts": "617eaa402abc49411c62b0f592da09bb18f698441dd669b7a035a3fb49bdb517",
+    "effects/earth/cooling-ember-cracks.ts": "a12a2b115fd74de4dd41fa1d4504f522b04d419ddbbafc0d7dc98ea9eb9a0c06",
     "shapes/cooling-ember-cracks.ts": "ea2810a459ef3295c9369409256611d18185c73e6295eace741ccaabaa82ef19"
   },
-  "core": "3d8004f42",
+  "core": "20e2d05da",
   "warned": [],
   "numbers": {
     "particles": 15,
@@ -33,6 +33,7 @@
       "ripple",
       "magma",
       "ash",
+      "spreadingAshVeins",
       "oilySheen",
       "coolingWax",
       "sulphurVeins"
@@ -41,6 +42,7 @@
       "ripple": 2.2,
       "magma": 2.2,
       "ash": 2.2,
+      "spreadingAshVeins": 2.6,
       "oilySheen": 2.2,
       "coolingWax": 1.7,
       "sulphurVeins": 2.2

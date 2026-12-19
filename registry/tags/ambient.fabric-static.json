@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.fabric-static",
   "src": {
-    "effects/ambient/fabric-static.ts": "6343aacb5ee331e9438ab8d344fe966da91bbb4ada52b672523ebc06602cdcf6"
+    "effects/ambient/fabric-static.ts": "a356112a134c941d5123cd27af0d3474925e30184d1fd50b8de6d0a99b20f06d"
   },
   "kind": "branch",
   "kind2": "glints",
@@ -95,6 +95,17 @@
         "c": [
           "thick sparks on yarn",
           "coarse blanket zaps"
+        ]
+      },
+      "silkClimb": {
+        "e": [
+          "shimmering zigzags climb silk sleeve",
+          "sparks climbing a sleeve",
+          "zigzag shimmer up silk"
+        ],
+        "c": [
+          "electric silk",
+          "rising static arcs"
         ]
       }
     },

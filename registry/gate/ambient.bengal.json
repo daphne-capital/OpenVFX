@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/bengal.ts": "5af876404a9c6ad3a4ce25a3273dd5c7229f6f7f6ea428bffa0349cc271cfb0e",
+    "effects/ambient/bengal.ts": "c1436c28e7c89a4dd616a00a8457cac8e13c9e819b856868cf02ac1688ca5107",
     "shapes/ambient-creek.ts": "16fe70344e81aef26643f1c8819d5c0bd4001d112cc619c1b414f9c93baf42f3"
   },
-  "core": "6c72e12c8",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 4,
@@ -40,7 +40,8 @@
       "greenBank",
       "wetSandbar",
       "wetRockSheen",
-      "darkSandTide"
+      "darkSandTide",
+      "ebbShallows"
     ],
     "variantReach": {
       "monsoon": 2.6,
@@ -51,7 +52,8 @@
       "greenBank": 2.6,
       "wetSandbar": 2.6,
       "wetRockSheen": 2.99,
-      "darkSandTide": 3.068
+      "darkSandTide": 3.068,
+      "ebbShallows": 3.25
     },
     "closest": {
       "id": "tech.syn-ack-arc-exchange",

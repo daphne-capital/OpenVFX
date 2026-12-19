@@ -23,7 +23,7 @@ export default defineEffect({
   },
   events: ['weather.thunder', 'spawn'],
   timing: 'once', duration, extent: 3.2, extentMax: 4.35,
-  kind: 'wave', objects: ['canopies', 'handles'],
+  kind: 'wave', objects: ['handles', 'canopies'],
   params: {
     count: { default: 5, min: 1, max: 5, about: 'Number of umbrellas in the staggered crowd.' },
     radius: { default: 1, min: 0.76, max: 1.18, about: 'Size of the umbrellas and their cast shadows.' },
@@ -40,6 +40,15 @@ export default defineEffect({
       about: 'One large umbrella opens slowly and casts a broad spreading shadow.',
       scale: 1.8, params: { count: 1, radius: 1.18, unfurl: 0.68, shadow: 1.24, grip: 0.19 },
       colors: ['#e64b46', '#952541', '#ffc46b', '#ffe5b3'],
+    },
+    backlitShelf: {
+      about: 'A single dark parasol unfolds with a bright rim over a pool of cool shelf light.',
+      scale: 1.85, colors: ['#354971', '#161b39', '#b2f5ff', '#f7ffff'],
+      params: { count: 1, radius: 1.15, unfurl: 0.66, dome: 0.7, scallop: 0.09, grip: 0.19, shadow: 1.2 },
+      parts: {
+        handles: { colors: ['#597493', '#bcefff'] },
+        shadows: { colors: ['#d2faff', '#4ec4ee'], size: 1.16 },
+      },
     },
     boardwalk: {
       about: 'Three shallow striped beach parasols open in quick succession.',

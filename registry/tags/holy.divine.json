@@ -2,7 +2,7 @@
   "v": 1,
   "id": "holy.divine",
   "src": {
-    "effects/holy/divine.ts": "d33548cdd834ecf1dbb5cfee32f9e03bf3cc0d88ac798ad4ec8d9bcf093ddf5d"
+    "effects/holy/divine.ts": "cb3786920eb5a4e00945bae2c5592cad0d05a24a346b4740d2a94fc8c0165fcd"
   },
   "kind": "glow",
   "kind2": "rim",
@@ -174,6 +174,17 @@
         "c": [
           "pier landing spot",
           "harbor mooring guide"
+        ]
+      },
+      "roseGoldAura": {
+        "e": [
+          "rose gold aura around commuter",
+          "soft pink gold glow",
+          "rose gold shoulder halo"
+        ],
+        "c": [
+          "warm glow around person",
+          "pink aura around traveler"
         ]
       }
     },

@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "liquid.coffee-carafe",
+  "src": {
+    "effects/liquid/coffee-carafe.ts": "ab4a0d47b2bb636806f3370bb7e03fb5fef29262ec564bdaabb77e3d40dde9ab"
+  },
+  "kind": "drops",
+  "kind2": "liquid",
+  "objects": [
+    "filter",
+    "handle",
+    "glass"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid"
+    ],
+    "c": [
+      "water"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T11:28:10.600Z",
+  "passes": 1,
+  "note": "Falling drops raise the coffee level and send out ripples.",
+  "flags": []
+}

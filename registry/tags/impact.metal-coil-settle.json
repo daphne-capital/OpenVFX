@@ -2,7 +2,7 @@
   "v": 1,
   "id": "impact.metal-coil-settle",
   "src": {
-    "effects/impact/metal-coil-settle.ts": "e295616e54631513b173af07853ee1c8c096dafc8eb987d655d32bf0f7dbffdb"
+    "effects/impact/metal-coil-settle.ts": "c9b9cc5716da5c20af71067316f7ef571428d50aecfa6a184d62550ecfc12416"
   },
   "kind": "jolt",
   "kind2": "cord",
@@ -93,6 +93,17 @@
           "tall narrow wire coil",
           "trigger spring release",
           "rapid spring flutter"
+        ]
+      },
+      "hoveringMagnet": {
+        "e": [
+          "levitating magnet wobbles then settles",
+          "floating ring magnet",
+          "magnet steadies in midair"
+        ],
+        "c": [
+          "magnetic levitation",
+          "wobbling hover"
         ]
       }
     },

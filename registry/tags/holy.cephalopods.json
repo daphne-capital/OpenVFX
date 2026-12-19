@@ -2,7 +2,7 @@
   "v": 1,
   "id": "holy.cephalopods",
   "src": {
-    "effects/holy/cephalopods.ts": "606f6ebe06b26921a2037c2c505d797fa70ce1c33aa4184a393131770cba63d5"
+    "effects/holy/cephalopods.ts": "e0aa935d4a81204c69057b91d74287721b5deb841363e12794745801a5d051f7"
   },
   "kind": "wave",
   "kind2": null,
@@ -167,6 +167,17 @@
         ],
         "c": [
           "golden skin ripple"
+        ]
+      },
+      "blueRingFlash": {
+        "e": [
+          "octopus rings flare neon blue",
+          "blue ringed octopus",
+          "flashing blue warning rings"
+        ],
+        "c": [
+          "octopus skin warning display",
+          "cephalopod warning flash"
         ]
       }
     },

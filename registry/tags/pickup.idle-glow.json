@@ -133,6 +133,7 @@
     "src": "92fe14f0bcb511e4e7520e5a824c2b85ec3b238ef6bc349d4bfdf1ed41f9237f"
   },
   "learned": [
-    "warm glow around buried eggs"
+    "warm glow around buried eggs",
+    "crafting complete item glow"
   ]
 }

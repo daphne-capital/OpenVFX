@@ -133,5 +133,9 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:30.623Z",
     "src": "c930dd1b53becbb9037ea356a2ee643f59dc50c704be290cb8df5c1d70acf4e2"
-  }
+  },
+  "learned": [
+    "slow parallax twinkling stars",
+    "dim stars twinkling through dust"
+  ]
 }

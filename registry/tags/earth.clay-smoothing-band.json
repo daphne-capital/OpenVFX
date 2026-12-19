@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.clay-smoothing-band",
   "src": {
-    "effects/earth/clay-smoothing-band.ts": "261e870eea15e5116af7fe8d05af2f0b65d0f29e2e2b220fab1560a8b03f4738"
+    "effects/earth/clay-smoothing-band.ts": "e171a34fa32b903e3cf0bec67fb4835bec6596cdebb270fc1a6ba6a250e1d3bf"
   },
   "kind": "sweep",
   "kind2": "creep",
@@ -94,6 +94,17 @@
         "c": [
           "thin luminous polishing edge",
           "pale ceramic disk"
+        ]
+      },
+      "wornBand": {
+        "e": [
+          "worn pale band on pottery",
+          "faded stripe on terracotta",
+          "earthenware wear ring"
+        ],
+        "c": [
+          "clay dish worn pale",
+          "chalky stripe on fired clay"
         ]
       }
     },

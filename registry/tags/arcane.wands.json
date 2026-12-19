@@ -2,7 +2,7 @@
   "v": 1,
   "id": "arcane.wands",
   "src": {
-    "effects/arcane/wands.ts": "54649b93c40581c67befa7d4424e8cfbad11616db9c1c23cc53576e2c62e112d"
+    "effects/arcane/wands.ts": "4dd88a994fdc0139cade393373f7ef94ecf3fa014d04dc4ffeeb3ef50168a41c"
   },
   "kind": "motes",
   "kind2": "glow",
@@ -115,6 +115,18 @@
           "gradual ritual energy buildup",
           "steady glowing core hold",
           "patient heavy cast windup"
+        ]
+      },
+      "radioactiveRewind": {
+        "e": [
+          "radioactive particles merging in rewind",
+          "green sparks retrace their paths",
+          "particles fuse into nucleus",
+          "reverse radioactive decay"
+        ],
+        "c": [
+          "radioactive particle implosion",
+          "rewind green particle burst"
         ]
       }
     },

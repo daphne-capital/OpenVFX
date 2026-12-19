@@ -69,6 +69,11 @@ export default defineEffect({
     kraft: { about: 'Broad brown packing paper wraps a squat parcel in three turns.', colors: ['#d7a263', '#70432c', '#f5cc91'], params: { count: 3, height: 0.8, radius: 0.62, depth: 0.11 } },
     talisman: { about: 'Narrow red and ivory wards close quickly around a slender target.', colors: ['#f8e8c6', '#9c2540', '#e64b35'], params: { count: 6, radius: 0.4, height: 1.21, windingTime: 0.58 }, speed: 1.18 },
     tissue: { about: 'Loose pastel tissue curls slowly into a deeply overlapping wrap.', colors: ['#c5dcfc', '#866db8', '#f3bbd7'], params: { slack: 0.28, overlap: 0.74, depth: 0.19, windingTime: 0.74 }, speed: 0.78 },
+    reedBinding: {
+      about: 'Slender green and straw-colored reeds coil tightly around the belly of a pot.',
+      colors: ['#81a747', '#454421', '#c7ab5b'],
+      params: { count: 6, radius: 0.64, height: 0.72, overlap: 0.23, slack: 0.14, depth: 0.18, windingTime: 0.61 },
+    },
     wristRibbon: {
       about: 'Blush and soft mint ribbon curl in loose turns around the wrist.',
       colors: ['#ffafca', '#ddc5fa', '#8ce6ce'], speed: 0.82, scale: 0.8,

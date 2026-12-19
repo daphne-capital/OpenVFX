@@ -35,6 +35,10 @@ export default defineEffect({
     moonlit: { about: 'A narrow shaft of blue light picks out a few drifting grains on a quiet night walk.',
       colors: ['#91cdff', '#575ba7', '#92f3f7', '#edfaff'], scale: 0.8,
       params: { count: 18, width: 0.18, lift: 1.24, billow: 0.12 }, parts: { tread: { off: true } } },
+    slowSettle: { about: 'A heel strike kicks up a low cloud of dust that settles slowly around the print.',
+      colors: ['#dfb77f', '#bc956a', '#d6b587', '#ecd4ac'], speed: 0.34, gravity: -6.8, glow: 0.08,
+      params: { count: 62, spread: 0.94, lift: 0.65, billow: 0.23 },
+      parts: { sunbeams: { off: true }, grit: { off: true }, tread: { speed: 1.6 }, motes: { size: 0.72 } } },
   },
   build(fx) {
     const { count, spread, lift, billow, slant, width, height } = fx.p;

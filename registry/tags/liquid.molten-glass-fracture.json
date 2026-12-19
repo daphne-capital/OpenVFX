@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "liquid.molten-glass-fracture",
+  "search": {
+    "variants": {
+      "darkSplat": {
+        "e": [
+          "molten glass splat cools dark",
+          "hot glass splash darkens"
+        ],
+        "c": [
+          "glass bead flattens on impact"
+        ]
+      }
+    }
+  }
+}

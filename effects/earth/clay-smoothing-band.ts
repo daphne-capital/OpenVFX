@@ -31,7 +31,7 @@ export default defineEffect({
     en: ['rotating clay smoothing band', 'pottery wheel smoothing', 'wet clay ridges flatten', 'spinning slip ring'],
     zh: ['旋转抹平陶泥', '拉坯泥纹消失', '陶轮刮平泥浆', '湿黏土抹平'],
   },
-  kind: 'sweep', objects: ['clay'], events: ['level.complete'],
+  kind: 'sweep', objects: ['clay', 'grooves'], events: ['level.complete'],
   timing: 'once', duration: 2.8, extent: 1.65, extentMax: 2.15,
   params: {
     radius: { default: 1.6, min: 1.12, max: 2.1, about: 'Size of the clay round and its working surface.' },
@@ -44,6 +44,12 @@ export default defineEffect({
     pressure: { default: 0.82, min: 0.35, max: 1, about: 'Depth and prominence of the pressed ridges before smoothing.' },
   },
   variants: {
+    wornBand: {
+      about: 'A pale ring of wear spreads across the face of a fired terracotta dish.',
+      colors: ['#a85b3d', '#874833', '#f1ece6', '#ead3ae'], speed: 0.65,
+      params: { turns: 0.08, depth: 0.73, band: 0.085, pressure: 0.35, finish: 0.86 },
+      parts: { grooves: { off: true }, wetEdge: { off: true } },
+    },
     fingerprint: {
       about: 'A single thumb impression with nested return loops softens into nearly still terracotta.',
       colors: ['#d37d53', '#793c2c', '#ffbd88', '#ffe6bf'],

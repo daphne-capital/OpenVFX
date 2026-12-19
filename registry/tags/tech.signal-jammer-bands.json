@@ -134,5 +134,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:33.078Z",
     "src": "6244f9d651dc8e6ca3539af20eac56a33b864b0b5ea49675a0dd898bacd93e63"
-  }
+  },
+  "learned": [
+    "hanging screens flicker top down"
+  ]
 }

@@ -2,25 +2,25 @@
   "v": 1,
   "id": "ui.mood-weather-dial",
   "src": {
-    "effects/ui/mood-weather-dial.ts": "1a2e0fb688c4851573df1fc70296b8674ec9c78c8bde9cd3f4713363efa3dea0"
+    "effects/ui/mood-weather-dial.ts": "edc382ed823e7447ee29cf1b29f1bfc70179ae9391ff5ba03578c63eae7d9f18"
   },
   "kind": "hud",
   "kind2": null,
-  "objects": [
-    "card",
-    "dial"
-  ],
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "ui"
+      "ui",
+      "status"
     ],
-    "c": []
+    "c": [
+      "weather"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T09:43:28.546Z",
   "passes": 1,
-  "note": "pointer sweep, click ring and sparks remain",
+  "note": "The complete selector shows needle motion, drag arc and click flashes.",
   "flags": [],
   "search": {
     "en": {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "footstep.sunlit-dust",
   "src": {
-    "effects/footstep/sunlit-dust.ts": "99f0bd2690c18a20451c4e7f8859dab79224b77857074eae4c6e7ecff24da0b0"
+    "effects/footstep/sunlit-dust.ts": "9022839fa64d21618950e593b4d85f9185c31528f02307b561d49c6c16b9acb8"
   },
   "kind": "vapour",
   "kind2": "lightcast",
@@ -95,6 +95,17 @@
         "c": [
           "sparse nighttime motes",
           "quiet night footsteps"
+        ]
+      },
+      "slowSettle": {
+        "e": [
+          "footstep dust slowly settles",
+          "dust settling after a step",
+          "boot print with falling dust"
+        ],
+        "c": [
+          "heel strike",
+          "dusty footsteps"
         ]
       }
     },

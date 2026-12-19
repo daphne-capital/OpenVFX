@@ -2,7 +2,7 @@
   "v": 1,
   "id": "energy.ballad-rain-veil",
   "src": {
-    "effects/energy/ballad-rain-veil.ts": "31bd8b5e6b6edb22bdba8eb1398684fd310d1da5bb06d381938c32b0619c36fe"
+    "effects/energy/ballad-rain-veil.ts": "fb9f74695996bbeceadd2215cca83b07edd19ccae6cd88ee25b9f3c26f183a2b"
   },
   "kind": "drops",
   "kind2": "strips",
@@ -10,14 +10,19 @@
   "bare": "y",
   "cats": {
     "y": [
-      "energy"
+      "water",
+      "energy",
+      "arcane"
     ],
-    "c": []
+    "c": [
+      "shield",
+      "weather"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T09:43:29.301Z",
   "passes": 1,
-  "note": "no object parts; the whole veil remains",
+  "note": "Shimmering droplets hang among waving ribbons before cascading downward.",
   "flags": [],
   "search": {
     "en": {

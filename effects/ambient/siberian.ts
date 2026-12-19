@@ -104,6 +104,8 @@ export default defineEffect({
   id: 'ambient.siberian',
   title: 'Runner glide on crust',
   category: 'ambient',
+  kind: 'spray',
+  objects: ['runner'],
   use: 'A sledge, ski or skate runner slides over hard snow: play it at the runner\'s contact point, heading right, and stop it when the runner stops.',
   find: {
     en: ['runner glide', 'sledge', 'sled', 'ski', 'snow spray', 'powder spray', 'snow crust', 'sliding on snow', 'reindeer sledge', 'tundra', 'siberia'],
@@ -140,6 +142,12 @@ export default defineEffect({
     amber: {
       about: 'Dusk gold: a slow, warm drift of powder with every grain catching the setting sun.',
       colors: ['#ffd9a0', '#ff9a4a', '#fff2cf'], params: { speed: 0.6, glitter: 2, veil: 1.8, hardness: 0.3 }, glow: 1.4,
+    },
+    sledMist: {
+      about: 'A thin blue-white mist streams low behind a speeding sled runner.',
+      colors: ['#8baec1', '#658aa4', '#bdd8e6'], glow: 0.24, density: 1.6,
+      params: { speed: 1.6, fan: 0.1, hardness: 0.35, grain: 0.94, veil: 3, glitter: 0 },
+      parts: { spray: { off: true }, groove: { off: true }, sun: { off: true }, runner: { size: 0.7 } },
     },
     crawl: {
       about: 'A slow sledge on soft snow: a few big, low clumps and a short groove, with no haze.',

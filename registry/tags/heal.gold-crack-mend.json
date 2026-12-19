@@ -2,7 +2,7 @@
   "v": 1,
   "id": "heal.gold-crack-mend",
   "src": {
-    "effects/heal/gold-crack-mend.ts": "7973d6ff0f3d566de5252f6cff98e2c727496a8cf416927942e2f5b4246ed3eb"
+    "effects/heal/gold-crack-mend.ts": "6d7e9ebde65050993b4f10e53e7f5bf7b5ca15446f3dd7b567f81995ce3eae0b"
   },
   "kind": "branch",
   "kind2": null,
@@ -95,6 +95,17 @@
           "short split closing",
           "instant metal seam"
         ]
+      },
+      "jadeVeins": {
+        "e": [
+          "lights tracing jade veins",
+          "glowing jade mineral veins",
+          "light following green stone veins"
+        ],
+        "c": [
+          "branching emerald light",
+          "glowing mineral streaks"
+        ]
       }
     },
     "by": "look:gpt-6.3-astra",
@@ -104,6 +115,7 @@
   "learned": [
     "sliding glint along dark crack",
     "sparking energy shield crack reseals",
-    "glowing jump pad cracks seal"
+    "glowing jump pad cracks seal",
+    "lights tracing jade veins"
   ]
 }

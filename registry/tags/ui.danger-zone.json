@@ -21,7 +21,9 @@
   "flags": [],
   "learned": [
     "warning marker",
-    "warning attack"
+    "warning attack",
+    "turret firing cone preview",
+    "slippery floor amber hazard outline"
   ],
   "search": {
     "en": {

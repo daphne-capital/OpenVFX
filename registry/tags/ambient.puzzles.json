@@ -121,5 +121,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:31.930Z",
     "src": "22b82568264c03fd56b0c110323e98b606451d2a7dacb2ef4834a65682c88a1b"
-  }
+  },
+  "learned": [
+    "tile match flash"
+  ]
 }

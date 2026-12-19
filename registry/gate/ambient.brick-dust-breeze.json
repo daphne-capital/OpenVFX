@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/brick-dust-breeze.ts": "e326ecb5b78b19fd59ded3f40bfb8e3781565a5df3c71a427f5f530e61a57602",
+    "effects/ambient/brick-dust-breeze.ts": "89e4758be0544fe7f36eefbb96bdb262d31db8d58ef708945c895b247cc67daa",
     "shapes/brick-dust-breeze.ts": "d310ba909fb8fdd006b771f55b465d381fbe1775bfd9e8935b0497b70ac7043a"
   },
-  "core": "3d8004f42",
+  "core": "20e2d05da",
   "warned": [],
   "numbers": {
     "particles": 91,
@@ -40,7 +40,9 @@
       "whitePowderPuffs",
       "sleevePuff",
       "clayUpdraft",
-      "roofGrit"
+      "craterDrift",
+      "roofGrit",
+      "wallSlideGrit"
     ],
     "variantReach": {
       "whisper": 2.014,
@@ -52,7 +54,9 @@
       "whitePowderPuffs": 2.493,
       "sleevePuff": 1.02,
       "clayUpdraft": 2.001,
-      "roofGrit": 2.702
+      "craterDrift": 2.526,
+      "roofGrit": 2.702,
+      "wallSlideGrit": 1.966
     },
     "closest": {
       "id": "beam.gel-cure",

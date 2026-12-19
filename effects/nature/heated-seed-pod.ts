@@ -102,6 +102,12 @@ export default defineEffect({
     cinders: { default: 17, min: 0, max: 35, about: 'Number of hot flecks at the split; 0 for none.' },
   },
   variants: {
+    witheredHusk: {
+      about: 'A dry ochre pod curls open and shrivels away in place.',
+      colors: ['#ad7338', '#573522', '#e3bd77'], speed: 0.65, glow: 0,
+      params: { podSize: 1.32, heatTime: 0.18, opening: 0.83, tumble: 0, cinders: 0 },
+      parts: { pod: { size: 1.25 }, heat: { off: true }, seeds: { off: true }, embers: { off: true } },
+    },
     fallingPod: {
       about: 'An intact golden seed pod spins as it falls from a branch.',
       colors: ['#e3a13c', '#7e4128', '#ffed90'], params: { opening: 0, tumble: 1, podSize: 1.27 },

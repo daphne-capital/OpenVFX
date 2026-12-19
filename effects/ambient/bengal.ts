@@ -99,6 +99,13 @@ export default defineEffect({
         glints: { size: 1.5 },
       },
     },
+    ebbShallows: {
+      about: 'A dark blue-green band spreads across the shallows as the tide draws back.',
+      colors: ['#55d8ce', '#146079', '#2c909e', '#bef7ee'],
+      stretch: [1.08, 1.25],
+      params: { drain: 0.58, width: 0.8, sheen: 0.85, drips: 0, glints: 9 },
+      parts: { roots: { off: true }, reflections: { off: true }, glints: { size: 1.35 } },
+    },
   },
   source: 'bengal/tidal-creek-drain',
   build(fx) {

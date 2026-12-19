@@ -25,6 +25,8 @@ export default defineEffect({
   id: 'ambient.chemistry',
   title: 'Chemical reactions',
   category: 'ambient',
+  kind: 'vapour',
+  objects: ['glass'],
   use: 'A potion, a lab puzzle or a crafting table: a drop of indicator meets a clear flask and the liquid flashes deep colour, swirls once and settles pale. Play it on the flask or the crafting spot.',
   find: {
     en: ['chemistry', 'chemical reaction', 'indicator', 'blue bottle', 'flask', 'potion mixing', 'color change', 'laboratory', 'titration', 'dye drop'],
@@ -66,6 +68,12 @@ export default defineEffect({
       about: 'A violet potion: a full flask with four winding arms, many bubbles and a deep tint.',
       colors: ['#9b4dff', '#4a1fa8', '#ff6ad5', '#f6e6ff'], params: { fill: 0.85, arms: 4, swirlTurns: 2.5, tintDepth: 0.9, bubbles: 32 },
       parts: { splash: { off: true } },
+    },
+    oliveBath: {
+      about: 'A drop of dye swirls through a shallow bath and leaves the whole pool dull olive.',
+      colors: ['#81804c', '#444a2c', '#aaa984', '#cbc9ae'], glow: 0,
+      params: { flaskSize: 1.55, fill: 0.5, tintDepth: 1, mixTime: 1.65, swirlTurns: 0.8, bubbles: 4, splash: 2 },
+      parts: { glass: { off: true }, flash: { off: true }, ripple: { size: 0.65 } },
     },
   },
   build(fx) {

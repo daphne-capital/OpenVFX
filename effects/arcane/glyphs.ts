@@ -86,6 +86,20 @@ export default defineEffect({
       params: { thickness: 1.8, beads: 1, hang: 0.5, dripLen: 4.5, gloss: 1.2, flecks: 24, wobble: 1.7, lineLength: 1.5 },
       parts: { line: { off: true }, lamp: { off: true }, gloss: { off: true } },
     },
+    climbingPaint: {
+      about: 'Thick beads of glossy blue paint climb the wall from a brushstroke, leaving wet streaks above it.',
+      colors: ['#198dfa', '#104ccc', '#1261d6', '#bbf4ff'],
+      glow: 0,
+      blend: 'normal',
+      params: { lineLength: 3.6, thickness: 1.65, beads: 4, hang: 0.37, dripLen: 3.6, wobble: 1.1, gloss: 1.35, flecks: 0 },
+      parts: {
+        lamp: { off: true },
+        line: { rotation: Math.PI, offset: [0, -3] },
+        tail: { rotation: Math.PI, offset: [0, -3], size: 1.7 },
+        gloss: { rotation: Math.PI, offset: [0, -3] },
+        bead: { rotation: Math.PI, offset: [0, -3], size: 0.78 },
+      },
+    },
     milkyLime: {
       about: 'Slow milky lime drips streaming down and clouding into soft pale plumes.',
       colors: ['#dff4b4', '#9cd640', '#eef8da', '#f9fdee'],

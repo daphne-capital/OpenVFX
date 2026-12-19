@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/beat-bokeh.ts": "31a1e2783a8308a790ec1dcbb9b4e1e17d794fe46d59bb799d6d1d297c9b63ae",
+    "effects/ambient/beat-bokeh.ts": "fae92ec8d18f2d97f551fe543f01bd7fa99f104ae82c7460a6866f5f9bbc867a",
     "shapes/beat-aperture.ts": "1c666842ac881dd0145dbca5841612cdd10fc90b5fda0cdfda95da7c81da593d"
   },
-  "core": "3d8004f42",
+  "core": "20e2d05da",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -30,11 +30,13 @@
     "variants": [
       "danceFloor",
       "slowDance",
+      "seaMist",
       "footlights"
     ],
     "variantReach": {
       "danceFloor": 3.242,
       "slowDance": 3.424,
+      "seaMist": 3.562,
       "footlights": 4.203
     },
     "closest": {

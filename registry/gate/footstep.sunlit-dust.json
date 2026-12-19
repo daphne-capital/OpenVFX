@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/footstep/sunlit-dust.ts": "99f0bd2690c18a20451c4e7f8859dab79224b77857074eae4c6e7ecff24da0b0"
+    "effects/footstep/sunlit-dust.ts": "9022839fa64d21618950e593b4d85f9185c31528f02307b561d49c6c16b9acb8"
   },
-  "core": "f2966018d",
+  "core": "20e2d05da",
   "warned": [],
   "numbers": {
     "particles": 63,
@@ -32,12 +32,14 @@
     "variants": [
       "highNoon",
       "sunset",
-      "moonlit"
+      "moonlit",
+      "slowSettle"
     ],
     "variantReach": {
       "highNoon": 1.19,
       "sunset": 0.915,
-      "moonlit": 0.777
+      "moonlit": 0.777,
+      "slowSettle": 0.66
     },
     "closest": {
       "id": "water.first-rain-barren-ground",

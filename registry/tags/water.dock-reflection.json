@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.dock-reflection",
   "src": {
-    "effects/water/dock-reflection.ts": "0ddb19e23ecf98b0caa4fa79fd97612b61dbcc2c289fd743d75cf5330de049de"
+    "effects/water/dock-reflection.ts": "bd992e3226a0efd2bfd8a3de59f151be73bafdb787007aa59e7866350ed1e956"
   },
   "kind": "reflect",
   "kind2": null,
@@ -13,17 +13,16 @@
   "bare": "y",
   "cats": {
     "y": [
-      "water",
-      "light"
+      "water"
     ],
     "c": [
       "nature"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-18T09:34:06.799Z",
+  "at": "2026-12-19T09:43:28.015Z",
   "passes": 1,
-  "note": "Split: sun and pier are scenery; water, reflection and crests remain.",
+  "note": "Split: sun and pier are scenery; water, reflections and crests remain.",
   "flags": [],
   "search": {
     "en": {

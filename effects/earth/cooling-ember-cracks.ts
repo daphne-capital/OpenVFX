@@ -79,6 +79,15 @@ export default defineEffect({
       params: { width: 0.052, grain: 3.7, cooling: 0.32, embers: 7 },
       speed: 1.35,
     },
+    spreadingAshVeins: {
+      about: 'Fine red veins spread outward through a bed of grey ash.',
+      reverse: true,
+      colors: ['#f71823', '#850c18', '#ff4531', '#ff5a42'],
+      parts: { stone: { colors: ['#565356', '#454347', '#666265'] } },
+      params: { radius: 2.6, grain: 4.1, width: 0.071, heat: 1.55, ripple: 0, embers: 0, cooling: 0.41 },
+      speed: 0.76,
+      glow: 0.65,
+    },
     oilySheen: {
       about: 'An iridescent oily sheen shimmers and fades across dark stone.',
       colors: ['#3fd4b8', '#221c30', '#c850d8', '#d8f478'],

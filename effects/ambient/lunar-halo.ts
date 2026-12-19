@@ -44,7 +44,7 @@ export default defineEffect({
   release: 0.75,
   extent: 2.4,
   extentMax: 3.06,
-  kind: 'rings',
+  kind: 'sky',
   objects: ['moon'],
   params: {
     radius: { default: 1.6, min: 1.1, max: 2.05, about: 'Radius of the luminous circle in world units.' },
@@ -57,6 +57,17 @@ export default defineEffect({
     drift: { default: 0.4, min: 0.05, max: 0.95, about: 'How strongly the clouds accelerate and slow along their drift.' },
   },
   variants: {
+    cloudShadow: {
+      about: 'A soft ring of shadow crosses pale banks of drifting cloud.',
+      colors: ['#8499b2', '#52677f', '#abbcd4', '#eaf3fc'],
+      glow: 0,
+      params: { width: 0.085, haze: 0.78, depth: 0.28, tilt: -0.19, drift: 0.62 },
+      parts: {
+        moon: { off: true },
+        halo: { colors: ['#0c1426', '#26334a'], blend: 'multiply', size: 0.75, opacity: 0.64 },
+        haze: { opacity: 0.42 },
+      },
+    },
     lunarShadow: {
       about: 'A luminous silver rim traces a dark lunar shadow during an eclipse.',
       colors: ['#b1daff', '#435784', '#b2c5e5', '#fffaff'],

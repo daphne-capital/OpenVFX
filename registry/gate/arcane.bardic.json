@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/arcane/bardic.ts": "92e72f90a1849a3f4f947f44a3ed8e986e0d10f6478f7e26208ab93272e4ab80"
+    "effects/arcane/bardic.ts": "d47a9c0aab72c76edff0f1c5724c014073b467a582883a72c095cb3de59067b9"
   },
-  "core": "6c72e12c",
+  "core": "20e2d05da",
   "warned": [],
   "numbers": {
     "particles": 19,
@@ -36,6 +36,7 @@
       "dirge",
       "wind",
       "spineWave",
+      "pitchMist",
       "twinTrails"
     ],
     "variantReach": {
@@ -44,6 +45,7 @@
       "dirge": 2,
       "wind": 3.528,
       "spineWave": 2.758,
+      "pitchMist": 3.055,
       "twinTrails": 2.95
     },
     "closest": {

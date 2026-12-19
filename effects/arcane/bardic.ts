@@ -152,6 +152,16 @@ export default defineEffect({
         ribbon: { rotation: 1.5708 },
       },
     },
+    pitchMist: {
+      about: 'A pale curl of mist rises and dips with each sung note, leaving wisps drifting above it.',
+      colors: ['#b3cdd8', '#98bfcc', '#d1dce7', '#e0edf2'],
+      edge: 1, glow: 0.18, speed: 0.74,
+      params: { notes: 3, curl: 2.1, width: 0.38, length: 6, sweep: 1.1, linger: 0.45, sway: 0.8, glints: 8 },
+      parts: {
+        ribbon: { off: true }, glints: { off: true }, light: { off: true },
+        notes: { size: 6.5, colors: ['#253843', '#1c2a35', '#2a3c48', '#17222e'], glow: 0 },
+      },
+    },
     twinTrails: {
       about: 'Two bright glowing trails in amber gold and electric cyan that weave and loop together across the air.',
       colors: ['#ff9c3b', '#ff5e2b', '#ffe699', '#ffffff'],

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.ceiling-plaster-crack",
   "src": {
-    "effects/destruction/ceiling-plaster-crack.ts": "81ed49cc1e20bd493e2a72afb4511abec1dbc4a95138006474640d9255b78e11"
+    "effects/destruction/ceiling-plaster-crack.ts": "19c544cda9c422a1bda86c5e88be2a1b1bd6def6a3220800b30e5a715f940103"
   },
   "kind": "branch",
   "kind2": "debris",
@@ -113,6 +113,28 @@
           "attic dust shower",
           "tremor shakes rafters"
         ]
+      },
+      "roofUpkeep": {
+        "e": [
+          "upkeep particles falling from roof",
+          "roof maintenance motes",
+          "building upkeep particle shower"
+        ],
+        "c": [
+          "gold particles under eaves",
+          "roof repair sparkles"
+        ]
+      },
+      "wallDustTrickle": {
+        "e": [
+          "dust trickling from cracked wall",
+          "plaster dust leaking through fissure",
+          "wall crack shedding dust"
+        ],
+        "c": [
+          "fine falling dust",
+          "crumbling plaster wall"
+        ]
       }
     },
     "by": "look:gpt-6",
@@ -121,6 +143,7 @@
   },
   "learned": [
     "thunder rattles dust from rafters",
-    "upkeep particles falling from roof"
+    "upkeep particles falling from roof",
+    "dust trickling from cracked wall"
   ]
 }

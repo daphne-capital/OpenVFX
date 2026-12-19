@@ -30,6 +30,17 @@ export default defineEffect({
     match: { default: 0, min: 0, max: 1, about: 'Use 0 for a stack of logs or 1 for a single tipped match.' },
   },
   variants: {
+    sawCutRewind: {
+      about: 'A fan of orange sparks streaks back to white heat at the saw cut.',
+      speed: 1.75, intensity: 1.8, glow: 1.5, colors: ['#ff941e', '#cd3a0b', '#ffdf60', '#fffbe2'],
+      params: { count: 30, spread: 1.02, height: 1.32, rewind: 0.84, flicker: 0.3 },
+      parts: {
+        wood: { off: true },
+        flames: { stretch: [0.76, 0.14], speed: 0.9, offset: [0, -0.055], colors: ['#ee5711', '#752216', '#ffa127'] },
+        heart: { stretch: [0.86, 0.12], speed: 0.9, offset: [0, 0.02] },
+        cinders: { size: 1.1, offset: [0, -0.25] },
+      },
+    },
     match: { about: 'A single match draws a shrinking flame back into its head and regains its pale stem.', params: { match: 1, height: 1.15, spread: 0.5, count: 7, span: 1.1, thickness: 1.14 }, colors: ['#ff9825', '#a52d19', '#ffe28a', '#fff6d5'] },
     blueBonfire: { about: 'Tall blue tongues roll back slowly over thick logs for a magical time reversal.', speed: 0.73, params: { height: 1.92, thickness: 1.27, count: 26, rewind: 0.83 }, colors: ['#239cff', '#483596', '#63ffdf', '#e4ffff'] },
     kindling: { about: 'A low fire on short sticks snaps back quickly with only a few coals.', speed: 1.45, params: { height: 0.94, spread: 0.61, span: 0.79, thickness: 0.8, count: 8, rewind: 0.54 } },

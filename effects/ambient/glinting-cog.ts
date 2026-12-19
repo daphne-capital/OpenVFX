@@ -59,7 +59,7 @@ export default defineEffect({
   release: 0.5,
   extent: 1.52,
   extentMax: 2.02,
-  kind: 'glints',
+  kind: 'orbit',
   objects: ['edge', 'wheel', 'bearing'],
   params: {
     radius: { default: 1.15, min: 0.72, max: 1.55, about: 'Radius to the tooth tips.' },
@@ -80,6 +80,12 @@ export default defineEffect({
       about: 'A heavy iron drive wheel turns at half speed.',
       colors: ['#92a8b8', '#35415a', '#b1c2cd', '#f2ffff'], speed: 0.5,
       params: { teeth: 6, spoke: 0.111, root: 0.64, bore: 0.19 },
+    },
+    oilSlick: {
+      about: 'A turning gear catches a blue-green oil sheen across its violet teeth.',
+      colors: ['#77448e', '#0c2531', '#e78a62', '#83efd3'], speed: 1.25,
+      params: { teeth: 12, root: 0.69, spoke: 0.108, shine: 0.91, flare: 0.15, orbit: 1.08 },
+      parts: { fleck: { off: true } },
     },
     eyeGlint: {
       about: 'A small iris with a slowly turning glint for a mechanical eye.',

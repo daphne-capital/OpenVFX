@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.office",
   "src": {
-    "effects/ambient/office.ts": "d3feaf5446a7c0ad341a68143b8fbdbff52ebea9350f655809e62294e9a62bd3"
+    "effects/ambient/office.ts": "f39e8fdbd5e8fd191fd71cdf0808d02e5afd5aa4c87ba85ccaad133f72cd3ca4"
   },
   "kind": "debris",
   "kind2": null,
@@ -16,13 +16,14 @@
       "destruction"
     ],
     "c": [
-      "ambient"
+      "impact",
+      "wind"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T10:02:14.348Z",
   "passes": 1,
-  "note": "loose sheets and drifting dust remain without tray or stack",
+  "note": "Loose sheets fan out and settle with dust and a thud ring.",
   "flags": [],
   "search": {
     "en": {
@@ -140,6 +141,7 @@
   "learned": [
     "growing paper pile shadow",
     "white sheets fluttering down",
-    "overlapping notes sliding apart"
+    "overlapping notes sliding apart",
+    "paper tower breaks and scatters"
   ]
 }

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.metal-latch-flash",
   "src": {
-    "effects/ambient/metal-latch-flash.ts": "2e45fcebaef750af11d52ae1e3469c6428db465ea51894cc5ae94880f2a6c110"
+    "effects/ambient/metal-latch-flash.ts": "85278793983c92a68e77f03cb95fcb15f05d303f987ad3872b24b9b79f5eb5fa"
   },
   "kind": "glints",
   "kind2": null,
@@ -96,6 +96,17 @@
           "sparkless lock shine",
           "narrow bolt highlight"
         ]
+      },
+      "gateGlintTrail": {
+        "e": [
+          "moving gate latch glint trail",
+          "sliding bolt light streak",
+          "gleam along gate latch"
+        ],
+        "c": [
+          "locking a gate",
+          "sliding a door bolt"
+        ]
       }
     },
     "by": "look:gpt-6.3-astra",
@@ -104,6 +115,7 @@
   },
   "learned": [
     "light flash along retracting pin",
-    "glowing bolts snapping across door"
+    "glowing bolts snapping across door",
+    "moving gate latch glint trail"
   ]
 }

@@ -92,6 +92,16 @@ export default defineEffect({
         band: { colors: ['#ff6816', '#ff6816'] }, spots: { opacity: 0.66 },
       },
     },
+    blueRingFlash: {
+      about: 'Neon blue rings flare across the golden skin of an octopus.',
+      colors: ['#008cff', '#b27328', '#37241a', '#5edfff'],
+      scale: 1.35, glow: 1.6,
+      params: { length: 1.36, girth: 1.1, spots: 5, petals: 9, depth: 0.65, glint: 1.5, band: 0.5, ripple: 0.8, flecks: 0, eyeSize: 0.85 },
+      parts: {
+        eye: { offset: [0.15, 0] }, wave: { off: true }, band: { off: true },
+        spots: { colors: ['#007bff', '#070c20', '#040612', '#67faff'] },
+      },
+    },
     pigmentDabs: {
       about: 'Dark ink blooms in separate dabs across a patch of warm skin.',
       colors: ['#1b0e14', '#bd714e', '#ffc092', '#2c1017'],

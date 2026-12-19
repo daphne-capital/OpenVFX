@@ -20,9 +20,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T07:57:58.478Z",
-  "passes": 1,
-  "note": "Paired streams of small air bubbles rise and drift.",
+  "at": "2026-12-19T09:11:22.875Z",
+  "passes": 2,
+  "note": "Bubbles and smaller air beads rise from two leak points.",
   "flags": [
     "moving-matter:sockets"
   ],

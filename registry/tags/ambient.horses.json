@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.horses",
   "src": {
-    "effects/ambient/horses.ts": "9451d05bde80694aae618473378483b5f79b77115a3f6d503eaeb0070ae090ae"
+    "effects/ambient/horses.ts": "9f1d85a94cf59fb7fa2884e923db77bb8388d0a37ecc9c10439c61a12e40b5b2"
   },
   "kind": "spray",
   "kind2": null,
@@ -176,6 +176,17 @@
         "c": [
           "jump landing on grass",
           "turf debris"
+        ]
+      },
+      "beakPecks": {
+        "e": [
+          "bird pecks riverbank clods",
+          "beak knocks wet clods",
+          "small wet clumps knocked free"
+        ],
+        "c": [
+          "pecking dirt",
+          "wet riverbank mud"
         ]
       }
     },

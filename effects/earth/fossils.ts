@@ -234,6 +234,15 @@ export default defineEffect({
         brush: { colors: ['#ffc4b3', '#cb7290', '#f3ba88', '#fff0df'] },
       },
     },
+    plasterDusting: {
+      about: 'A brush lifts fine white plaster powder in short sweeps over the surface of your statue.',
+      colors: ['#e1e1e1', '#a5a5a5', '#b0b0b0', '#ffffff'], glow: 0, scale: 1.35, speed: 0.8,
+      params: { boneLength: 1.85, boneThickness: 0.1, strokes: 2, reach: 0.55, density: 2.4, drift: 0.5, lift: 1.85, grainSize: 0.8, settle: 0.77 },
+      parts: {
+        bone: { off: true }, matrix: { off: true }, drifts: { off: true },
+        brush: { colors: ['#e1c18c', '#cb8651', '#b1becb', '#fff5de'] },
+      },
+    },
     tiny: {
       about: 'A small find, like a tooth or a shell: a short bone, a small brush stroke and fine grains.',
       scale: 0.6, params: { boneLength: 1.8, grainSize: 0.7, boneThickness: 0.12, density: 0.8 },

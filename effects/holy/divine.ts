@@ -201,6 +201,12 @@ export default defineEffect({
       params: { radius: 1.75, crownHeight: 0.4, breaths: 3, tighten: 0.55, tilt: 0.5, thickness: 1.05, softness: 1.15, glow: 0.35, motes: 0, sparkles: 0 },
       parts: { halo: { opacity: 1.5 }, line: { opacity: 0.7 } },
     },
+    roseGoldAura: {
+      about: 'A soft rose-gold aura breathes around the shoulders, with a few flecks of champagne light drifting upward.',
+      colors: ['#fa7993', '#ffbb60', '#ff9e9b'], speed: 0.8, intensity: 1.25, volume: 0,
+      params: { radius: 1.4, crownHeight: 0.4, tighten: 0.55, tilt: 0.6, thickness: 1.45, softness: 2, glow: 2, motes: 10, sparkles: 0 },
+      parts: { line: { off: true }, halo: { opacity: 0.68 }, glow: { size: 1.7, opacity: 1.5 }, motes: { size: 1.6, colors: ['#ffae8d', '#ffcc8d', '#ffe1a8'] } },
+    },
     skyPulse: {
       about: 'A sky-blue circle of light expands and contracts in a slow, steady rhythm overhead.',
       colors: ['#71dcff', '#348cff', '#c6f5ff'], speed: 0.8, intensity: 1.6, volume: 0,

@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/holy/divine.ts": "d33548cdd834ecf1dbb5cfee32f9e03bf3cc0d88ac798ad4ec8d9bcf093ddf5d",
+    "effects/holy/divine.ts": "cb3786920eb5a4e00945bae2c5592cad0d05a24a346b4740d2a94fc8c0165fcd",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "6c72e12c8",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 19,
@@ -41,6 +41,7 @@
       "twinPulse",
       "blossomMist",
       "dockBeacon",
+      "roseGoldAura",
       "skyPulse"
     ],
     "variantReach": {
@@ -51,6 +52,7 @@
       "twinPulse": 3.511,
       "blossomMist": 3.967,
       "dockBeacon": 2.806,
+      "roseGoldAura": 3.889,
       "skyPulse": 3.1
     },
     "closest": {

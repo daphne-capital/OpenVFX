@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.brick-dust-breeze",
   "src": {
-    "effects/ambient/brick-dust-breeze.ts": "e326ecb5b78b19fd59ded3f40bfb8e3781565a5df3c71a427f5f530e61a57602"
+    "effects/ambient/brick-dust-breeze.ts": "89e4758be0544fe7f36eefbb96bdb262d31db8d58ef708945c895b247cc67daa"
   },
   "kind": "grains",
   "kind2": "trail",
@@ -195,6 +195,29 @@
         "c": [
           "sunbaked clay",
           "warm rising air"
+        ]
+      },
+      "craterDrift": {
+        "e": [
+          "rising crater dust bends sideways",
+          "windblown crater dust",
+          "dust plume turning downwind"
+        ],
+        "c": [
+          "impact dust column",
+          "dust caught in crosswind"
+        ]
+      },
+      "wallSlideGrit": {
+        "e": [
+          "wall slide grit particles",
+          "sliding down brick wall",
+          "wall scrape dust trail"
+        ],
+        "c": [
+          "wall slide",
+          "falling masonry grit",
+          "vertical scrape"
         ]
       }
     },

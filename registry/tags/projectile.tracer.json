@@ -127,6 +127,7 @@
     "src": "c923c7ecc22fda39e715c4b1d7e87c4268f5f5678b8c1999cfc891e7ed630e28"
   },
   "learned": [
-    "bullet trajectory tracing across grid"
+    "bullet trajectory tracing across grid",
+    "tracer rounds at night"
   ]
 }

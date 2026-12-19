@@ -2,7 +2,7 @@
   "v": 1,
   "id": "cosmic.star-wipe-transition",
   "src": {
-    "effects/cosmic/star-wipe-transition.ts": "9dd83314a631b8fe92b22d44147effcdeec6021e5e1a2188b65fe236be42a025"
+    "effects/cosmic/star-wipe-transition.ts": "5bcda471489251319a40bf2cea478eaab2debd1d3d648700aafe67e179b73669"
   },
   "kind": "transition",
   "kind2": null,
@@ -137,6 +137,17 @@
         ],
         "l": [
           "grand finale transition"
+        ]
+      },
+      "darkInnerRim": {
+        "e": [
+          "star transition dark inner border",
+          "navy rim star wipe",
+          "gold star dark outline"
+        ],
+        "c": [
+          "five point star reveal",
+          "dark inset star border"
         ]
       }
     },

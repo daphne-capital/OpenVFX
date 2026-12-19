@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/holy/cephalopods.ts": "606f6ebe06b26921a2037c2c505d797fa70ce1c33aa4184a393131770cba63d5",
+    "effects/holy/cephalopods.ts": "e0aa935d4a81204c69057b91d74287721b5deb841363e12794745801a5d051f7",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/holy-cephalopod.ts": "e5ae3ea4078501c9a507820f1bc8ed431cec2b60e4335379293b7535c5431149",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "6c72e12c8",
+  "core": "20e2d05da",
   "warned": [],
   "numbers": {
     "particles": 6,
@@ -41,6 +41,7 @@
       "fishGloss",
       "crimsonBelly",
       "warmBodyWave",
+      "blueRingFlash",
       "pigmentDabs"
     ],
     "variantReach": {
@@ -51,6 +52,7 @@
       "fishGloss": 2.05,
       "crimsonBelly": 2.07,
       "warmBodyWave": 2.21,
+      "blueRingFlash": 2.309,
       "pigmentDabs": 1.8
     },
     "closest": {

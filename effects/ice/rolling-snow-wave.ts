@@ -105,7 +105,7 @@ export default defineEffect({
   },
   events: ['hit.heavy'],
   timing: 'once', duration, extent: 2.65, extentMax: 3.55, center: [0, 0.83],
-  kind: 'sweep', objects: [], elemental: true,
+  kind: 'grains', objects: [], elemental: true,
   params: {
     travel: { default: 2.1, min: 1.1, max: 2.7, about: 'Distance the curl advances before it flattens.' },
     height: { default: 1.05, min: 0.75, max: 1.32, about: 'Height and thickness of the rolling crest.' },
@@ -119,6 +119,16 @@ export default defineEffect({
     avalanche: { about: 'A high tumbling wall of snow with a long run and heavy spray.', params: { height: 1.32, travel: 2.7, powder: 98, breakAt: 0.5 }, speed: 0.85 },
     slush: { about: 'A short wet wave falls early and spreads wide over the ground.', params: { height: 0.76, spread: 3.6, curl: 3.8, breakAt: 0.32, powder: 22 }, colors: ['#78afcd', '#385587', '#d1efff'] },
     flurry: { about: 'A quick tight curl scatters fine snow from a small landing.', scale: 0.72, speed: 1.36, params: { travel: 1.25, curl: 6.45, grain: 0.056, spread: 2.15 } },
+    sugarRipples: {
+      about: 'A shallow ripple moves slowly across a snowdrift, lifting fine grains like sugar.',
+      speed: 0.45, colors: ['#d8effa', '#91b8d7', '#effbff', '#fffef6'],
+      params: { spread: 3.6, travel: 1.9, height: 0.75, powder: 100, grain: 0.11, breakAt: 0.49 },
+      density: 1.75,
+      parts: {
+        curl: { off: true }, shoulder: { off: true }, clumps: { stretch: [1, 0.3] },
+        drift: { stretch: [1, 0.62] }, powder: { stretch: [1.08, 0.35] },
+      },
+    },
   },
   build: wave(false),
   reduced: wave(true),

@@ -13,17 +13,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "earth",
       "smoke"
     ],
     "c": [
+      "earth",
       "destruction"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T08:15:17.068Z",
-  "passes": 1,
-  "note": "A moving line of powder puffs sheds dust and falling grit.",
+  "at": "2026-12-19T09:11:23.219Z",
+  "passes": 2,
+  "note": "Powder clouds, loose dust and grit fall from a moving source.",
   "flags": [
     "moving-matter:track",
     "moving-matter:door"

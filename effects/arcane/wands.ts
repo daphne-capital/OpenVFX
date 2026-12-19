@@ -85,6 +85,8 @@ export default defineEffect({
   id: 'arcane.wands',
   title: 'Motes into the tip',
   category: 'arcane',
+  kind: 'motes',
+  objects: [],
   use: 'A wand or staff charges: loose motes drift in from the room and cling to its tip until a small white knot forms and settles into a steady glow. Place it on the wand tip.',
   find: {
     en: ['wand charge', 'gather motes', 'staff charging', 'magic items', 'cling to tip', 'spell charge up', 'wand tip glow', 'mana gather'],
@@ -110,6 +112,12 @@ export default defineEffect({
     mini: { about: 'A tiny wand charge: few motes drawn from close by into a small bright knot.', scale: 0.8, params: { motes: 12, gather: 1.2, sparks: 3, knot: 0.3 } },
     storm: { about: 'A staff gathering a storm: a wide, fast swirl of many motes and a big bright knot.', params: { gather: 2.7, motes: 38, swirl: 3, knot: 0.34, halo: 3, charge: 0.6 } },
     toxic: { about: 'A poisoned staff: green motes drawn straight in, no sparks.', colors: ['#8dff3a', '#2f9f2a', '#e6ff9a'], params: { swirl: 0, sparks: 0 }, parts: { flash: { off: true } } },
+    radioactiveRewind: {
+      about: 'Radioactive green sparks retrace their paths and fuse into a flashing nucleus.',
+      reverse: true, speed: 0.65, scale: 1.45, colors: ['#99ff23', '#24df62', '#eaff45', '#f4ffd6'],
+      params: { charge: 0.98, settle: 0.5, sparks: 24, knot: 0.26, halo: 2.7 },
+      parts: { draw: { off: true }, motes: { off: true }, sparks: { size: 1.22 }, flash: { size: 0.72 } },
+    },
     slow: { about: 'A slow, solemn charge: motes drift in over a long time and the knot holds its glow.', speed: 0.7, params: { charge: 1, motes: 28, settle: 0.5 } },
   },
   source: 'wands/motes-into-the-tip',

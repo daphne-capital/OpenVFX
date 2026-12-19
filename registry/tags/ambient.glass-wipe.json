@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.glass-wipe",
   "src": {
-    "effects/ambient/glass-wipe.ts": "07a29bb12be8e538dd58ba545d7d5bb3f09d24649201f2eb1f3b01699fc2fed8"
+    "effects/ambient/glass-wipe.ts": "3fcf31dca063f93d14a5effe3b5c00210678acf933c1c64b80190c2a467b1c4f"
   },
   "kind": "creep",
   "kind2": null,
@@ -97,6 +97,17 @@
           "frameless glass wipe",
           "driver view clearing"
         ]
+      },
+      "darkMirrorCloth": {
+        "e": [
+          "dark fabric sliding over mirror",
+          "charcoal cloth across mirror",
+          "black cloth wiping glass"
+        ],
+        "c": [
+          "dark folded fabric",
+          "mirror reflection"
+        ]
       }
     },
     "by": "look:gpt-6.3-astra",
@@ -110,6 +121,7 @@
     "wiped clear patch on glass",
     "condensation wiping off glass",
     "finger wipes fogged glass",
-    "dusty lens wipes clean"
+    "dusty lens wipes clean",
+    "dark fabric sliding over mirror"
   ]
 }

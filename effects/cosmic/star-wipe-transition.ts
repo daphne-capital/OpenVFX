@@ -203,6 +203,8 @@ export default defineEffect({
   id: 'cosmic.star-wipe-transition',
   title: 'Star Wipe Transition',
   category: 'cosmic',
+  kind: 'transition',
+  objects: [],
   source: 'star-wipe-transition/star-wipe-first-point',
   use: 'A single bright centre point stretches outward into an expanding N-pointed star wipe that hollows open to reveal a scene, spawn or stage; play at the focal point.',
   find: {
@@ -273,6 +275,18 @@ export default defineEffect({
       colors: ['#22c55e', '#14532d', '#d9f99d'],
       speed: 0.75,
       params: { pointCount: 6, sharpness: 0.62, bandWidth: 0.52, revealSpeed: 0.65, spinTurns: 0.15 },
+    },
+    darkInnerRim: {
+      about: 'A gold five-point star opens with a dark navy border around the reveal.',
+      colors: ['#ffc545', '#e77c18', '#fff4bf'],
+      glow: 0,
+      speed: 0.8,
+      params: { spinTurns: 0, bandWidth: 0.26, sharpness: 0.52, sparkCount: 5, dustCount: 0 },
+      parts: {
+        echoStar: { colors: ['#262443', '#36365c', '#191937'], size: 1.04 },
+        tipArcs: { off: true },
+        firstPoint: { off: true },
+      },
     },
     novaExpand: {
       about: 'A huge wide-reaching star reveal with intense burst sparks and thick trailing cosmic star dust.',

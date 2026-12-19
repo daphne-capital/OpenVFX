@@ -2,24 +2,26 @@
   "v": 1,
   "id": "impact.weapon-impacts",
   "src": {
-    "effects/impact/weapon-impacts.ts": "721af47f27ebcae9e88e7fada429803abf8a869c9933a1e3bff6709c2b87628b"
+    "effects/impact/weapon-impacts.ts": "c42e580000b939fd45b274ee7d7bc719718515a94778c08f11046f60af02e6d7"
   },
   "kind": "trail",
-  "kind2": null,
+  "kind2": "glints",
   "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "slash"
+      "slash",
+      "trail"
     ],
     "c": [
-      "impact"
+      "impact",
+      "wind"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T09:43:29.183Z",
   "passes": 1,
-  "note": "crescent sweep and shimmer; no object parts",
+  "note": "A wide crescent hangs, then thins into shimmering points.",
   "flags": [],
   "search": {
     "en": {

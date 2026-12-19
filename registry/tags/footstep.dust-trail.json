@@ -2,7 +2,7 @@
   "v": 1,
   "id": "footstep.dust-trail",
   "src": {
-    "effects/footstep/dust-trail.ts": "44ad0efb65aa374bdccae775a34d340ca469bdc0486172463cac2e1cb375d028"
+    "effects/footstep/dust-trail.ts": "e7385e3eed6b66d50ea4aa2c576a0bb10fe017518d7d22e4de5af4658042102c"
   },
   "kind": "vapour",
   "kind2": null,
@@ -94,6 +94,18 @@
         "c": [
           "low lingering dust",
           "wide trudging steps"
+        ]
+      },
+      "flourFootprints": {
+        "e": [
+          "fading trail of flour footprints",
+          "flour footprints",
+          "powdery white shoe prints",
+          "vanishing flour tracks"
+        ],
+        "c": [
+          "fading powder trail",
+          "dusty white footsteps"
         ]
       }
     },

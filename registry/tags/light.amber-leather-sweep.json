@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.amber-leather-sweep",
   "src": {
-    "effects/light/amber-leather-sweep.ts": "5f1aca9f7052bf9e70ce74283b6a07e236d58ffd4a539af5710a71b31da21768"
+    "effects/light/amber-leather-sweep.ts": "eb5c4fb7d02609779fac5da3d33bc1eb8555401f009fee91e5cc76ed8fed8551"
   },
   "kind": "sweep",
   "kind2": "glints",
@@ -97,6 +97,18 @@
           "moonlit book cover",
           "wide cool reflection",
           "fine stitching catching moonlight"
+        ]
+      },
+      "prismShield": {
+        "e": [
+          "iridescent glint sweeping across shield",
+          "rainbow shield highlight",
+          "prismatic shield face reflection",
+          "shimmer across shield face"
+        ],
+        "c": [
+          "iridescent sweep",
+          "rainbow glint"
         ]
       }
     },

@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/sinking-plankton.ts": "f77c8b313a187ca7a9c27690a0434680ff80b50031682a5967e1ec024a6249bd"
+    "effects/ambient/sinking-plankton.ts": "ad4e324658bdaca9ab88906cbd898b785f83735b28b4dbf1dbf97876f1e0e671"
   },
-  "core": "3d8004f42",
+  "core": "20e2d05da",
   "warned": [],
   "numbers": {
     "particles": 222,
@@ -33,6 +33,7 @@
       "deepSea",
       "amberWarning",
       "planktonBand",
+      "risingKrill",
       "redTide"
     ],
     "variantReach": {
@@ -40,6 +41,7 @@
       "deepSea": 2.969,
       "amberWarning": 1.812,
       "planktonBand": 2.581,
+      "risingKrill": 2.526,
       "redTide": 2.222
     },
     "closest": {

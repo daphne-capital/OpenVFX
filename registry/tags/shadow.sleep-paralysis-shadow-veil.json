@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.sleep-paralysis-shadow-veil",
   "src": {
-    "effects/shadow/sleep-paralysis-shadow-veil.ts": "e977cd4f7fcb1f91a91fadc9e90584f06ed91528b94bc72230d0a19aee1f505d"
+    "effects/shadow/sleep-paralysis-shadow-veil.ts": "3be21ca5f3c8d16015ff9fc50aa27e76d16f5b255b90678bbd65dfed20743942"
   },
   "kind": "shadow",
   "kind2": "fog",
@@ -10,14 +10,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "shadow"
+      "shadow",
+      "smoke"
     ],
-    "c": []
+    "c": [
+      "debuff"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T09:43:28.563Z",
   "passes": 1,
-  "note": "dark veil, skirting shadow and haze remain",
+  "note": "A breathing dark veil spreads low with wisps and suspended dust.",
   "flags": [],
   "search": {
     "en": {

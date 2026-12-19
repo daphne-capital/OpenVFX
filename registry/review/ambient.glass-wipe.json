@@ -1,15 +1,15 @@
 {
   "id": "ambient.glass-wipe",
-  "author": "astra-build-2351",
+  "author": "astra-build-7555",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/glass-wipe.ts": "07a29bb12be8e538dd58ba545d7d5bb3f09d24649201f2eb1f3b01699fc2fed8",
+    "effects/ambient/glass-wipe.ts": "3fcf31dca063f93d14a5effe3b5c00210678acf933c1c64b80190c2a467b1c4f",
     "shapes/glass-wipe.ts": "78d8a323c5b0ad922bdbfbb6746d0c716c72fbd044450008754cf554a5d0e457"
   },
-  "sheet": "6e76d5bbe8ee0d033467a47b0dd923c7c7ea6bb751d4104166d6598517ee08eb",
-  "at": "2026-12-17T21:53:20.457Z",
+  "sheet": "5ded05d834c13f042630ecbcbbd3e67ac5379ce5c1e11596d91cca3134591335",
+  "at": "2026-12-19T10:33:26.083Z",
   "history": []
 }

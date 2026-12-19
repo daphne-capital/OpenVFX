@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.drifting-figures",
   "src": {
-    "effects/ice/drifting-figures.ts": "b95f50610d0b50597a466c4aee13a90b5d11fc89e553bc477ec32c10f3386c6e"
+    "effects/ice/drifting-figures.ts": "71b1c937032028e168a75389606e6ee392662aa063296c76e683963752ccde6c"
   },
   "kind": "fog",
   "kind2": "flock",
@@ -100,6 +100,17 @@
         "c": [
           "emerald ghost parade",
           "spectral ice floe crossing"
+        ]
+      },
+      "frostShiver": {
+        "e": [
+          "fog ghost trembling above ice",
+          "shivering spirit over frozen lake",
+          "lone mist wraith hovering"
+        ],
+        "c": [
+          "trembling apparition",
+          "icy fog spirit"
         ]
       }
     },

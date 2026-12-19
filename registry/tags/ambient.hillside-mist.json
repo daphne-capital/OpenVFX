@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.hillside-mist",
   "src": {
-    "effects/ambient/hillside-mist.ts": "289d361951daeecbd844898212b878643f693a4fdcf20a68cc7f8ec7023b5156"
+    "effects/ambient/hillside-mist.ts": "d0cc6b6da2f8e7790fd68f34caa2dcd0b8567bdf81540a78b45c4c844a0a0b69"
   },
   "kind": "fog",
   "kind2": null,
@@ -97,6 +97,17 @@
           "sunlit ridge wisps",
           "evening mountain haze"
         ]
+      },
+      "cliffFog": {
+        "e": [
+          "fog sliding down rock cliff",
+          "mist descending a cliff face",
+          "fog spilling down steep ridges"
+        ],
+        "c": [
+          "downslope fog",
+          "cliff mist"
+        ]
       }
     },
     "by": "look:gpt-6.3-astra",
@@ -104,6 +115,7 @@
     "src": "289d361951daeecbd844898212b878643f693a4fdcf20a68cc7f8ec7023b5156"
   },
   "learned": [
-    "fog sliding down rock cliff"
+    "fog sliding down rock cliff",
+    "heavy mist rolling over edge"
   ]
 }

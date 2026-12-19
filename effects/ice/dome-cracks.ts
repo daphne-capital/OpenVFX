@@ -23,7 +23,7 @@ export default defineEffect({
   events: ['shield.hit', 'shield.break'],
   elemental: true,
   kind: 'branch',
-  objects: ['dome'],
+  objects: [],
   timing: 'once',
   duration: 1.38,
   extent: 2.32,
@@ -43,6 +43,12 @@ export default defineEffect({
     hairline: { about: 'A slow stress fracture opens just a few fine seams on a tall shield.', params: { count: 4, width: 0.014, height: 1.2, spreadTime: 0.54, chips: 4 } },
     crushed: { about: 'A hard blow crazes a shallow cap and sprays ice chips.', params: { count: 10, width: 0.032, height: 0.76, bend: 0.11, spreadTime: 0.18, chips: 20 }, speed: 1.18 },
     permafrost: { about: 'A broad bank of dark glacier ice carries a heavy white crust.', colors: ['#57bcec', '#163378', '#c0faff', '#ffffff'], params: { radius: 2.6, frost: 0.3, bend: 0.045 }, speed: 0.81 },
+    sparklingShield: {
+      about: 'A blue ice shield rises with a frosted rim and a spray of silver sparkles across its unbroken shell.',
+      colors: ['#68dfff', '#2256a9', '#cefbff', '#ffffff'], speed: 0.55, glow: 2, density: 1.7,
+      params: { frost: 0.23, chips: 20 },
+      parts: { cracks: { off: true }, forks: { off: true }, chips: { size: 1.4, speed: 0.58, stretch: [1.25, 1] } },
+    },
   },
   build(fx) {
     const { radius, height, count, width, bend, spreadTime, frost, chips } = fx.p as Record<
