@@ -225,25 +225,27 @@ float vfxClip() {
 
 // ---------------------------------------------------------------- marks (instanced sprites)
 
-import { FIELD_INPUT } from './glsl-field.ts';
+import { FIELD_INPUT, SPATIAL_INPUT } from './glsl-field.ts';
 
-export function fieldVertex(target: Target, depth = false): string {
-  return marksVertex(target, depth, true);
+export function fieldVertex(target: Target, depth = false, spatial = false): string {
+  return marksVertex(target, depth, true, spatial);
 }
 
 export const meshShader = { header, COMMON_FS, emit };
 
-export function marksVertex(target: Target, depth = false, field = false): string {
+export function marksVertex(target: Target, depth = false, field = false, spatial = false): string {
   return `${header(target, 'vs', depth)}
-${field ? FIELD_INPUT : 'in vec4 a0; in vec4 a1; in vec4 a2; in vec4 a3; in vec4 a4;'}
+${field ? (spatial ? SPATIAL_INPUT : FIELD_INPUT) : 'in vec4 a0; in vec4 a1; in vec4 a2; in vec4 a3; in vec4 a4;'}
 uniform vec4 uStyle; // x: art pixel size in device pixels (0 off), w: viewport height in device pixels
 out vec3 vSheetPos; flat out vec3 vSheetCenter;
+flat out vec4 vSheetU; flat out vec3 vSheetV;
 out vec2 vUV; flat out vec4 vColor; flat out vec4 vA; flat out vec4 vB; out vec3 vfxClipH;
 void main() {${CORNER}${field ? `
   vec4 a0, a1, a2, a3, a4;
   fieldMark(gl_InstanceID, a0, a1, a2, a3, a4);
   if (a3.w <= 0.003) { gl_Position = vec4(2.0,2.0,2.0,1.0); return; }` : ''}
-  vUV = corner;
+  ${field && spatial && target === 'gl2' ? `if (uField[22].w > 0.0 && uViewProj[2][2] == -1.0 && uViewProj[2][3] == 0.0) a0.z = uField[14].z;
+  ` : ''}vUV = corner;
   vColor = a3;
   vA = vec4(a0.w, a1.w, a2.w, a4.x);
   vB = a4;
@@ -263,19 +265,25 @@ void main() {${CORNER}${field ? `
   }
   vec3 world = a0.xyz + U * corner.x + V * corner.y;
   vSheetPos = world; vSheetCenter = a0.xyz;
+  vSheetU = vec4(U, 1.0); vSheetV = V;
+  if (a0.w == 12.0) {
+    // Orient the local normal towards the camera, even for a y-down projection.
+    vec4 dn = VFX_VIEWPROJ * vec4(cross(U, V), 0.0);
+    vSheetU.w = dn.z * c.w > dn.w * c.z ? -1.0 : 1.0;
+  }
   gl_Position = VFX_VIEWPROJ * vec4(world, 1.0);
   vfxClipH = vec3(world.xy, 1.0);
   VFX_PULL(world, min(length(U), length(V)))
 }`;
 }
 
-export function marksFragment(target: Target, depth = false): string {
+export function marksFragment(target: Target, depth = false, surface = ''): string {
   return `${header(target, 'fs', depth)}
 in vec2 vUV; flat in vec4 vColor; flat in vec4 vA; flat in vec4 vB;
 ${COMMON_FS}
 uniform sampler2D uTex; // picture marks: the item's picture, uploaded premultiplied
 uniform vec4 uTexUv;    // its region: uv of the top left corner, then width and height
-${SHEET_FS}
+${SHEET_FS}${surface}
 const float R = 0.86;
 float sdMark(int s, vec2 p, float k, float rnd) {
   vec2 q = abs(p);
@@ -312,7 +320,7 @@ float thick(int s, float k) {
 }
 void main() {
   VFX_DEPTH
-  vec2 uv = pixelUv(vUV);
+  vec2 uv = pixelUv(${surface ? 'vfxSurface(vUV)' : 'vUV'});
   int shape = int(vA.x + 0.5);
   float soft = vA.y, add = vA.w, outline = vB.y;
   vec3 rgb = vColor.rgb;
@@ -339,7 +347,7 @@ void main() {
     if (uStyle.x > 0.5) a = step(d, 0.0);
     if (outline > 0.0) rgb = mix(rgb, uInk.rgb, uStyle.x > 0.5 ? step(-outline, d) : smoothstep(-outline - aa, -outline + aa, d));
   }
-  a = pixelAlpha(a * vColor.a * vfxClip());
+  a = pixelAlpha(a * vColor.a * vfxClip());${surface ? '\n  vfxShade(rgb, a);' : ''}
   if (a < 0.002) discard;
   ${emit(target)}
 }`;
@@ -455,19 +463,19 @@ vec3 inked(vec3 rgb, float d) {
 }
 `;
 
-export function shapeFragment(target: Target, def: ShapeDef, depth = false): string {
+export function shapeFragment(target: Target, def: ShapeDef, depth = false, surface = ''): string {
   return `${header(target, 'fs', depth)}
-${COMMON_FS}${SHAPE_HEAD}
+${COMMON_FS}${SHAPE_HEAD}${surface}
 ${paramDefines(def)}
 ${def.glsl}
 void main() {
   VFX_DEPTH
-  vec4 c = shape(pixelUv(vUV));
+  vec4 c = shape(pixelUv(${surface ? 'vfxSurface(vUV)' : 'vUV'}));
   vec3 rgb = c.rgb;
   float add = uQ.x;
   float a = clamp(c.a, 0.0, 1.0) * uT.w * vfxClip();
   // Whole-screen layers stay smooth in pixel themes: a dithered screen tint is a grid of dots over the game.
-  if (uC1.w > 0.0) a = pixelAlpha(a);
+  if (uC1.w > 0.0) a = pixelAlpha(a);${surface ? '\n  vfxShade(rgb, a);' : ''}
   if (a < 0.002) discard;
   // Light path: a layer over the whole screen (no size of its own) is a grade, not a light in the scene.
   ${emit(target, 'uC1.w > 0.0 ? 1.0 : 0.0')}
@@ -543,6 +551,7 @@ export type ProgramBlend = 'multiply' | 'screen';
  * can need comes from programsOf in core/describe.ts; a renderer builds them before the first play with its warm().
  */
 export interface ProgramUse {
+  spatial?: boolean;
   kind: 'marks' | 'field' | 'ribbon' | 'text' | 'shape' | 'mesh';
   /** The shape, for kind 'shape'. With `warp` set it is drawn only by a renderer that is handed the game's picture. */
   shape?: ShapeDef;
@@ -578,7 +587,7 @@ export interface WarmReport {
  * one. Two uses with the same key are the same program in a renderer.
  */
 export function programKey(use: ProgramUse): string {
-  const base = use.kind === 'shape' && use.shape ? shapeKey(use.shape) : use.kind;
+  const base = use.kind === 'shape' && use.shape ? shapeKey(use.shape) : use.kind === 'field' && use.spatial ? 'field3' : use.kind;
   const define = use.kind === 'shape' && use.shape?.warp ? null : blendDefine(use.blend);
   return define === null ? base : `${base}|${define}`;
 }

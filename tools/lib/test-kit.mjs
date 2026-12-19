@@ -13,7 +13,7 @@ export const FIXTURES = join(REPO, 'tools', 'fixtures');
 const SCRATCH = join(REPO, '.preview', 'gate-test');
 
 /** What the gate needs to run: its own files and everything they import, but no effects and no tests. */
-const PARTS = ['core', 'shapes', 'blocks', 'themes', 'elements', 'events', 'hosts', 'render', 'registry', 'kinds', 'tools/check.mjs', 'tools/render.mjs', 'tools/lib', 'tools/stage'];
+const PARTS = ['core', 'shapes', 'blocks', 'paths', 'sheets', 'themes', 'elements', 'events', 'hosts', 'render', 'registry', 'kinds', 'tools/check.mjs', 'tools/render.mjs', 'tools/lib', 'tools/stage'];
 
 const isTest = (path) => /\.test\.(?:ts|mjs)$/.test(path) || /[\\/]fixtures(?:[\\/]|$)/.test(path);
 /**

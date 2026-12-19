@@ -52,32 +52,87 @@ host.vfx.play(def, { shapes });
 A game can also pass its own animated `Picture` in `shapes: { fireball: picture }`. Loading pictures is optional;
 no block fetches anything while it plays.
 
+## Six-way lighting
+
+To replace the approximate radial light on a matter sheet with baked directional scattering, install the
+companion for each requested sheet and opt in when loading it. Normal installs and loads still take only the
+PNG and JSON. No effect fetches an asset at draw time.
+
+```sh
+node tools/vfx.mjs add fire.crust-blister-burst --theme cinematic --sheet fireball --sixway --to ../game
+node tools/sixway.mjs
+```
+
+The second command draws the same smoke mark under five lighting setups on WebGL2 and three.js and writes
+`.preview/S/sixway.look.jpg`. Use `--software` to run without a hardware GPU.
+
+```ts
+// loadThemeSheets is exported by both hosts/canvas.ts and hosts/three.ts.
+const theme = { ...cinematic, sheets: { fireball: 'fireball' } };
+const shapes = await loadThemeSheets(theme, './vfx/sheets', console.warn, { sixWay: true });
+const lamp = { x: 220, y: 60, z: 40, r: 0.12, g: 0.55, b: 1, intensity: 2, radius: 320 };
+const host = mountCanvas(canvas, { theme, effects: EFFECTS, lights: true, sheetLights: [lamp] });
+host.vfx.play('fire.crust-blister-burst', { x: 120, y: 90, shapes });
+```
+
+With [host quality](INTEGRATIONS.md#rendering-quality) set to Balanced or High and lights enabled, or Best, the host requests each installed sheet’s companion on first use. The `sixWay` switch overrides that choice. Use `loadThemeSheets` without its explicit eager `sixWay` option for lazy companions. The loader remembers the base URL by image identity. Missing panels leave radial shading in place; custom pictures never cause guessed network requests.
+
+Authors use the ordinary `fx.shape` or `fx.sprites` option `sheet: 'fireball'` and `fx.light`. The
+existing `describeEffect(def, theme).sheetSlots` lists the assets to load. Each sheet is still a budgeted
+picture mark. Both renderers use the frame's effect lights first, then any `sheetLights` supplied by the game
+as `LightItem` records (host coordinates, RGB in 0..1). Update those records in place as scene points move;
+there is no scene traversal and no duplicate light emitted back into three.js. Use `budget: { sheetLights: 2 }`
+to cap the combined list at two per sheet (maximum 14, four on a plain player). Zero disables the companion, restoring the original
+radial response to effect lights. `lights: false` disables both sources. Canvas 2D ignores the companion.
+If a panel fails to load or has the wrong dimensions the loader reports `<name>.six` and retains the original
+sheet. Without a usable lamp the GPU does not upload or sample the panel.
+
+`<name>.six.png` is a straight linear RGBA8 data texture with **two stacked copies of the same grid**,
+64 × 64 pixels per cell. Upper RGB stores +X, +Y, +Z; lower RGB stores −X, −Y, −Z. X points right, Y up
+in the sprite, and +Z toward the viewer. Alpha is coverage for filtering, not a replacement for the original
+silhouette. For fluids the baker integrates extinction from both ends of each voxel line and weights incident
+light by camera visibility. Splash and wave parcels use their tilted ellipsoid normals. Both panels follow the
+base clock, including loop overlaps. The shader weights signed lobes by squared direction cosines, applies
+point falloff and preserves hot emission. A hand-made `Picture` can give `sixWay: { image: panel }` alongside
+`matter: true`. Use the same seed, grid and frame count for both textures.
+
+For portable playback the light response is recorded in each affected layer, not evaluated by the portable
+player. A JSON style supplies file paths for both pictures and the grid from the metadata, for example:
+
+```sh
+node tools/bake.mjs fire.crust-blister-burst --portable --style '{"shapes":{"fireball":{"file":"sheets/fireball.png","sixWay":"sheets/fireball.six.png","matter":true,"grid":{"columns":5,"rows":5},"frames":20}}}'
+```
+
+For a custom take use `node tools/simbake.mjs fireball --sixway` and add `--sixway` to the local
+`add --sheet` command below. Both batch modes always include the panels: `--ship` writes them and
+`--verify` compares every byte of all three files.
+
 ## Shipped matter sheets
 
-| Name | Motion | Frames | Playback | PNG + JSON (bytes) |
-| --- | --- | ---: | --- | ---: |
-| `puff` | Light smoke spreading sideways | 36 | burst | 233,464 |
-| `rolling-smoke` | Dense, rolling smoke cloud | 20 | burst | 214,393 |
-| `plume` | Billowing smoke column | 24 | loop | 344,944 |
-| `fireball` | Hot blast cooling to smoke | 20 | burst | 235,616 |
-| `flame` | Rising flame tongues | 24 | loop | 338,756 |
-| `ember` | Compact flickering flare | 32 | loop | 190,253 |
-| `dust` | Low, fast dust burst | 32 | burst | 181,656 |
-| `steam` | Drifting steam ribbon | 24 | loop | 258,755 |
-| `energy` | Twisting hot wisp | 24 | loop | 157,077 |
-| `wisp` | Thin smoke trail that disperses | 36 | burst | 221,628 |
-| `crown` | Splash curtain breaking into drops | 36 | burst | 234,840 |
-| `droplets` | Ballistic water spray | 36 | burst | 132,020 |
-| `dust-ring` | Ground-hugging dust front | 32 | burst | 247,152 |
-| `shock` | Expanding pressure wave | 32 | burst | 175,852 |
+| Name | Motion | Frames | Playback | PNG + JSON (bytes) | Optional .six.png (bytes) |
+| --- | --- | ---: | --- | ---: | ---: |
+| `puff` | Light smoke spreading sideways | 36 | burst | 233,464 | 177,906 |
+| `rolling-smoke` | Dense, rolling smoke cloud | 20 | burst | 214,393 | 160,325 |
+| `plume` | Billowing smoke column | 24 | loop | 344,944 | 275,272 |
+| `fireball` | Hot blast cooling to smoke | 20 | burst | 235,616 | 157,629 |
+| `flame` | Rising flame tongues | 24 | loop | 338,756 | 210,001 |
+| `ember` | Compact flickering flare | 32 | loop | 190,253 | 107,889 |
+| `dust` | Low, fast dust burst | 32 | burst | 181,656 | 134,784 |
+| `steam` | Drifting steam ribbon | 24 | loop | 258,755 | 207,791 |
+| `energy` | Twisting hot wisp | 24 | loop | 157,077 | 100,801 |
+| `wisp` | Thin smoke trail that disperses | 36 | burst | 221,628 | 173,082 |
+| `crown` | Splash curtain breaking into drops | 36 | burst | 234,840 | 162,545 |
+| `droplets` | Ballistic water spray | 36 | burst | 132,020 | 103,523 |
+| `dust-ring` | Ground-hugging dust front | 32 | burst | 247,152 | 183,203 |
+| `shock` | Expanding pressure wave | 32 | burst | 175,852 | 124,267 |
 
-The 14 pairs total 3,166,406 bytes. Each uses 128 × 128 cells, a compromise between minification at 64 px and interpolation at 256 px. Dense volumes use fewer frames to stay below 400,000 bytes per pair. The whole-set cap is 6,000,000 bytes. The PNG is straight RGBA8: coverage, temperature, overhead light and a second copy of coverage for alpha. Water uses the temperature ramp for highlights; supply a water palette. Bursts have transparent endpoints. The volume loops blend a simulated continuation into the start and exclude the repeated endpoint.
+The 14 pairs total 3,166,406 bytes. The companions add 2,279,018 bytes (5,445,424 bytes together). Each uses 128 × 128 cells, a compromise between minification at 64 px and interpolation at 256 px. Dense volumes use fewer frames to stay below 400,000 bytes per pair. The whole-set cap is 6,000,000 bytes. The PNG is straight RGBA8: coverage, temperature, overhead light and a second copy of coverage for alpha. Water uses the temperature ramp for highlights; supply a water palette. Bursts have transparent endpoints. The volume loops blend a simulated continuation into the start and exclude the repeated endpoint.
 
-The published registry lists the optional pairs and their hashes in `index.json` under `sheets`; both languages use `files/sheets/` at the registry root. They are not in the prebuilt scripts. To request just one mapping, install that name and pass e.g. `{ ...cinematic, sheets: { puff: 'rolling-smoke' } }` to `loadThemeSheets`. To keep a blast hot when its fire and smoke both use `puff`, install `fireball` and use the part override below: a cool puff sheet on every particle darkens the blast.
+The published registry lists the optional pairs, companions and their hashes in `index.json` under `sheets`; both languages use `files/sheets/` at the registry root. They are not in the prebuilt scripts. To request just one mapping, install that name and pass e.g. `{ ...cinematic, sheets: { puff: 'rolling-smoke' } }` to `loadThemeSheets`. To keep a blast hot when its fire and smoke both use `puff`, install `fireball` and use the part override below: a cool puff sheet on every particle darkens the blast.
 
 ## Bake and install
 
-`node tools/simbake.mjs --ship --preview` replaces the shipped pairs and writes a dark/light contact strip for each to `.preview/sheets/`. Use `--verify --preview` instead for pictures without replacing the originals. Both commands run one headless software bake at a time. For byte comparisons use the same Node, Chromium and SwiftShader versions; changing the floating-point renderer or PNG compressor can change bytes.
+`node tools/simbake.mjs --ship --preview` replaces the shipped pairs and companions and writes a dark/light contact strip for each to `.preview/sheets/`. Use `--verify --preview` instead for pictures without replacing the originals. Both commands run one headless software bake at a time. For byte comparisons use the same Node, Chromium and SwiftShader versions; changing the floating-point renderer or PNG compressor can change bytes.
 
 For a custom bake, choose any name in the table. The default `.work/simbake/` is ignored by Git.
 
@@ -99,4 +154,4 @@ const sprite = { image, grid, frames, loop, matter: true, fps: 'life' as const }
 vfx.play('explosion.blast', { parts: { fireball: { sprite } } });
 ```
 
-`matter` uses the bake's density (A copies R), temperature (G) and overhead transmittance (B). The shared GPU marks shader blends samples by coverage before applying the resolved secondary, primary, accent and core colours, cool to hot. Leave `tint` off unless you also want the particle colour multiplied in. Set `lights: true` on the player to enable point lighting. The first four positive-reach, positive-intensity, non-reduced lights in frame order illuminate each matter item; later lights do not affect that item. Lights are frame-wide, not isolated by play. This does not require a scene-light pool or an extra shader program. Canvas 2D draws the current cell without interpolation and uses the particle colour through the density mask, with no heat ramp or directional shading.
+`matter` uses the bake's density (A copies R), temperature (G) and overhead transmittance (B). The shared GPU marks shader blends samples by coverage before applying the resolved secondary, primary, accent and core colours, cool to hot. Leave `tint` off unless you also want the particle colour multiplied in. Set `lights: true` on the player to enable point lighting. The brightest eligible points by intensity win; ties keep frame order. Points with zero reach or intensity and reduced flashes are skipped. The shader loops only over the selected lights. Lights are frame-wide, not isolated by play. This does not require a scene-light pool or an extra shader program. Canvas 2D draws the current cell without interpolation and uses the particle colour through the density mask, with no heat ramp or directional shading.

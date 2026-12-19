@@ -2,8 +2,21 @@
 // item, not CPU marks, so each measure that walks a frame's marks must ask here or it does not see the field at all.
 // The first particles of the stream, which are the Canvas fallback's own reference (render/canvas2d/field.ts), stand
 // for all of them: each is weighted by how many particles it stands for.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { FIELD_PATH_NAMES, decodeFieldPath } from '../../core/field-paths.ts';
 import { Frame } from '../../core/frame.ts';
 import { CANVAS_FIELD_LIMIT, fieldMarks } from '../../render/canvas2d/field.ts';
+
+// Lazy getters: the gate reads a pair only when a live field actually requests it.
+export const fieldPaths = {};
+for (const name of FIELD_PATH_NAMES) {
+  let cached;
+  Object.defineProperty(fieldPaths, name, { get() {
+    const base = join(import.meta.dirname, '..', '..', 'paths', name);
+    return cached ??= decodeFieldPath(name, JSON.parse(readFileSync(`${base}.json`, 'utf8')), readFileSync(`${base}.bin`));
+  } });
+}
 
 const MARK = 20;
 const SCRATCH = new Frame();
@@ -22,7 +35,7 @@ export function fieldPoints(item) {
   for (let i = 0; i < SCRATCH.markCount; i += 1) {
     const o = i * MARK;
     const alpha = m[o + 15];
-    if (!Number.isFinite(alpha) || !Number.isFinite(m[o]) || !Number.isFinite(m[o + 1])) {
+    if (!Number.isFinite(alpha) || !Number.isFinite(m[o]) || !Number.isFinite(m[o + 1]) || !Number.isFinite(m[o + 2])) {
       bad += 1;
       continue;
     }

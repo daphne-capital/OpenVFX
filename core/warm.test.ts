@@ -54,6 +54,8 @@ const themeOf = (id: string): VfxOptions['theme'] => {
 
 /** The key of the program a renderer draws one item of a frame with. */
 function keyOf(item: DrawItem): string {
+  // A volume is warmed through the ordinary shape that stands in for it.
+  if (item.kind === 'volume') return keyOf(item.fallback);
   if (item.kind === 'shape') return programKey({ kind: 'shape', shape: item.def, blend: item.blend });
   return programKey({ kind: item.kind, blend: item.blend });
 }

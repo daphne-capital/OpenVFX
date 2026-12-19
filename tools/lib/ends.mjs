@@ -27,7 +27,7 @@ function drawnSince(f, marks, verts, items, lights) {
   return Number.isFinite(sum) ? sum : 0;
 }
 
-const LAYER_CALLS = new Set(['sprites', 'field', 'ribbon', 'trail', 'mesh', 'shape', 'post', 'text', 'light', 'sim']);
+const LAYER_CALLS = new Set(['sprites', 'field', 'ribbon', 'trail', 'mesh', 'volume', 'shape', 'post', 'text', 'light', 'sim']);
 
 /**
  * The effect with every drawn layer wrapped: what each draws is added to `seen` under its part's name. The builder

@@ -34,7 +34,7 @@ export const HELP = `OpenVFX: ready-made game effects, copied into your game as 
                                                         --size, --backdrop, --ambient, --quality and --theme
                                                         can refine the profile; flags override JSON
   node vfx.mjs info <id> [--json]                       parameters, events, timing and a snippet
-  node vfx.mjs add <id>... [--to <dir>] [--host canvas] [--theme neon] [--events] [--elements] [--js] [--force] [--sheet <name|preset.json>]
+  node vfx.mjs add <id>... [--to <dir>] [--host canvas] [--theme neon] [--events] [--elements] [--js] [--force] [--sheet <name|preset.json>] [--sixway] [--volume <name>] [--path <name>]
                                                         copy effects and the runtime they need into <dir>/vfx/
   node vfx.mjs list [--to <dir>] [--json]               what is installed
   node vfx.mjs verify [--to <dir>]                      re-check every file against vfx/vfx.lock.json
@@ -61,7 +61,8 @@ const SET = /^[a-z0-9]+(:[a-z0-9-]+)?$/;
 const HEX = /^[0-9a-f]{64}$/;
 const SAFE_PATH = /^[A-Za-z0-9_][A-Za-z0-9._-]*(\/[A-Za-z0-9_][A-Za-z0-9._-]*)*$/;
 const SAFE_EXT = /\.(ts|js|mjs|json|glsl|wgsl)$/;
-// Keep the standalone installer's binary exception limited to known simulation pairs.
+// Keep the standalone installer's binary exception limited to shipped sheet and path assets.
+const PATH_NAMES = new Set(['debris', 'sparks', 'vortex', 'fountain']);
 const SHEET_NAMES = new Set(['puff', 'rolling-smoke', 'plume', 'fireball', 'flame', 'ember', 'dust', 'steam', 'energy', 'wisp', 'crown', 'droplets', 'dust-ring', 'shock']);
 const DEVICE = /^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i;
 
@@ -70,8 +71,9 @@ const DEVICE = /^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i;
  * backslashes, no device names. The files this tool generates itself can never come from a registry.
  */
 export function checkPath(p, { generated = false } = {}) {
-  const sheet = generated && typeof p === 'string' && SHEET_NAMES.has(/^sheets\/([a-z][a-z0-9-]*)\.png$/.exec(p)?.[1]);
-  const ok = typeof p === 'string' && p.length > 0 && p.length <= 200 && SAFE_PATH.test(p) && (SAFE_EXT.test(p) || sheet)
+  const path = generated && typeof p === 'string' && PATH_NAMES.has(/^paths\/([a-z]+)\.bin$/.exec(p)?.[1]);
+  const sheet = generated && typeof p === 'string' && SHEET_NAMES.has(/^sheets\/([a-z][a-z0-9-]*)(?:\.six)?\.png$/.exec(p)?.[1]);
+  const ok = typeof p === 'string' && p.length > 0 && p.length <= 200 && SAFE_PATH.test(p) && (SAFE_EXT.test(p) || sheet || path)
     && !p.split('/').some((s) => s === '.' || s === '..' || DEVICE.test(s));
   if (!ok) throw new Fail(`Refused an unsafe path from the registry: ${JSON.stringify(p)}`);
   if (!generated && (p === LOCK || p === INDEX_TS || p === INDEX_JS)) throw new Fail(`Refused: the registry may not supply ${p}`);
@@ -142,11 +144,12 @@ function findProfile(flags) {
 
 function parseArgs(argv, command) {
   const words = [];
-  const flags = { host: [], theme: [], sheet: [] };
+  const flags = { host: [], theme: [], sheet: [], volume: [], path: [] };
   const valued = new Set(['to', 'from', 'host', 'theme', 'limit']);
-  if (command === 'add') valued.add('sheet');
+  if (command === 'add') { valued.add('sheet'); valued.add('volume'); valued.add('path'); }
   if (command === 'find') for (const key of ['each-file', 'profile', 'revision', ...Object.keys(PROFILE_FIELDS)]) valued.add(key);
   const switches = new Set([...(command === 'find' ? ['each'] : []), 'json', 'events', 'elements', 'force', 'help', 'js', 'code']);
+  if (command === 'add') switches.add('sixway');
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (!arg.startsWith('--')) {
@@ -162,7 +165,7 @@ function parseArgs(argv, command) {
     if (!valued.has(key)) throw new Fail(`Unknown option ${arg}. Run: node vfx.mjs help`, 2);
     const value = eq > 0 ? arg.slice(eq + 1) : argv[(i += 1)];
     if (value === undefined || value === '' || value.startsWith('--')) throw new Fail(`${arg} needs a value`, 2);
-    if (key === 'sheet') flags.sheet.push(value);
+    if (key === 'sheet' || key === 'volume' || key === 'path') flags[key].push(value);
     else if (key === 'host' || key === 'theme') flags[key].push(...value.split(',').map((s) => s.trim()).filter(Boolean));
     else flags[key] = value;
   }
@@ -1610,7 +1613,8 @@ function setsFor(sets, hosts, themes, extra) {
  * Install effects and runtime sets into <to>/vfx/. Plans every file first, fetches and checks every checksum,
  * and only then writes, so a bad download leaves the folder as it was.
  */
-async function install({ ids, to, from, hosts, themes, events, elements, force, js = false, sheets = [] }) {
+async function install({ ids, to, from, hosts, themes, events, elements, force, js = false, sheets = [], sixway = false, volumes = [], paths = [] }) {
+  if (sixway && !sheets.length) throw new Fail('--sixway needs --sheet', 2);
   const target = resolve(to ?? '.');
   const vfxDir = join(target, 'vfx');
   const lock = readLock(vfxDir);
@@ -1639,20 +1643,37 @@ async function install({ ids, to, from, hosts, themes, events, elements, force, 
     plan.set(f.path, { ...f, from: from_ });
   };
   for (const n of setNames) for (const f of sets[n].files) want(f, n);
+  const assetSource = () => src.mirrorOf ?? (!isJs ? src : src.url ? urlSource(new URL('../', src.url).href) : dirSource(dirname(src.metaRoot)));
+  for (const name of new Set(paths)) {
+    if (!PATH_NAMES.has(name)) throw new Fail(`No shipped field path ${name}`, 2);
+    for (const ext of ['json', 'bin']) {
+      const rel = checkPath(`paths/${name}.${ext}`, { generated: true });
+      const entry = index.fieldPaths?.find(f => f.path === rel);
+      if (!entry) throw new Fail(`No shipped field path ${name} in ${src.label}`, 2);
+      want({ path: rel, ...checkedBytes(entry), asset: assetSource() }, 'pathbake');
+    }
+  }
+  for (const name of volumes) {
+    if (!['rolling-smoke', 'plume', 'fireball', 'flame', 'puff', 'steam', 'wisp', 'dust', 'dust-ring', 'ember'].includes(name)) throw new Fail('--volume expects a shipped density preset', 2);
+    const path = checkPath(`sheets/volumes/${name}.json`);
+    const entry = index.volumes?.find(f => f.path === path);
+    if (!entry) throw new Fail(`No volume ${name} in ${src.label}`, 2);
+    want({ path, ...checkedBytes(entry), asset: assetSource() }, 'volume');
+  }
   for (const path of sheets) {
     const named = /^[a-z][a-z0-9-]*$/.test(path);
     const match = /(?:^|[\\/])([a-z][a-z0-9-]*)\.json$/.exec(path);
     if (!named && !SHEET_NAMES.has(match?.[1])) throw new Fail('--sheet needs a shipped name or a local simbake preset.json', 2);
     const name = named ? path : match[1];
     if (!SHEET_NAMES.has(name)) throw new Fail(`No shipped sheet ${name} in ${src.label}`, 2);
-    for (const ext of ['json', 'png']) {
+    for (const ext of sixway ? ['json', 'png', 'six.png'] : ['json', 'png']) {
       const file = name + '.' + ext;
       const rel = checkPath('sheets/' + file, { generated: true });
       if (named) {
         const entry = index.sheets?.find(f => f.path === rel);
         if (!entry) throw new Fail(`No shipped sheet ${name} in ${src.label}`, 2);
         // Optional data is published once beside the TypeScript sources, even for --js.
-        const asset = src.mirrorOf ?? (!isJs ? src : src.url ? urlSource(new URL('../', src.url).href) : dirSource(dirname(src.metaRoot)));
+        const asset = assetSource();
         want({ path: rel, ...checkedBytes(entry), asset }, 'simbake');
         continue;
       }
@@ -2052,14 +2073,14 @@ export async function main(argv, out = console.log) {
         if (!lock) throw new Fail(`Nothing installed in ${resolve(flags.to ?? '.')}`, 2);
         ids = Object.keys(lock.effects);
         source ??= isUrl(lock.registry?.source ?? '') ? lock.registry.source : undefined;
-      } else if (ids.length === 0 && flags.host.length === 0 && flags.theme.length === 0 && flags.sheet.length === 0 && !flags.events && !flags.elements) {
+      } else if (ids.length === 0 && flags.host.length === 0 && flags.theme.length === 0 && flags.sheet.length === 0 && flags.volume.length === 0 && flags.path.length === 0 && !flags.events && !flags.elements) {
         throw new Fail('Give at least one effect id: node vfx.mjs add impact.hit-spark --to .', 2);
       }
       for (const id of ids) if (!ID.test(id)) {
         const index = await loadIndex(openSource(source));
         entryOf(index, id);
       }
-      const r = await install({ ids, to: flags.to, from: source, hosts: flags.host, themes: flags.theme, sheets: flags.sheet, events: flags.events, elements: flags.elements, force: flags.force, js: flags.js === true });
+      const r = await install({ ids, to: flags.to, from: source, hosts: flags.host, themes: flags.theme, sheets: flags.sheet, sixway: flags.sixway, volumes: flags.volume, paths: flags.path, events: flags.events, elements: flags.elements, force: flags.force, js: flags.js === true });
       const lines = [
         `Installed into ${r.vfxDir} from ${r.source} (registry ${r.index.version}, revision ${r.index.revision}).`,
         `Effects: ${r.effects.join(', ') || 'none'}`,

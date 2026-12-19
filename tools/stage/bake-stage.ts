@@ -5,11 +5,13 @@
 // the play would be drawn over a game's picture. A job may name a combo (VfxOptions.combos) in place of an effect:
 // the stage then plays it with vfx.play(name), stepping the player 240 times a second so its chains move on as in a
 // game, and draws every effect of it into the one canvas.
+import { fieldPaths, loadPaths } from './field-paths.ts';
 import type { LightItem } from '../../core/frame.ts';
 import { resolveStyle } from '../../core/resolve.ts';
 import type { Combo, EffectDef, Handle, Theme } from '../../core/types.ts';
 import { EFFECTS } from '../../effects/index.ts';
 import { ELEMENTS } from '../../elements/index.ts';
+import { MAX_SHEET_LIGHTS } from '../../core/flipbook-glsl.ts';
 import { mountCanvas } from '../../hosts/canvas.ts';
 import type { CanvasHost } from '../../hosts/canvas.ts';
 import { ortho2d } from '../../render/gl2/renderer.ts';
@@ -75,6 +77,7 @@ interface Session {
   speed: number;
   stopped: boolean;
   record: LayerRecord[];
+  sheetLighting?: boolean;
   buffer: Uint8Array;
   /** Snapshot of the lights from the last draw, in cell pixels relative to the pivot. */
   lights?: LightItem[];
@@ -134,7 +137,8 @@ function openCombo(job: BakeJob & { combo: { name: string; combo: SheetCombo } }
   const units = job.gameUnit ? { game: job.gameUnit, host: job.unit } : null;
   const combo: Combo = stageCombo(job.combo.combo, image, units, !job.stepped);
   const host = mountCanvas(canvas, {
-    theme: look, element, effects: wrapped, combos: { [job.combo.name]: combo }, seed: 7, unit: job.unit, density: 1,
+    governor: 10,
+    budget: { sheetLights: MAX_SHEET_LIGHTS }, fieldPaths, theme: look, element, effects: wrapped, combos: { [job.combo.name]: combo }, seed: 7, unit: job.unit, density: 1,
     reducedMotion: false, pixelRatio: 1, flashSafe: false, backdrop: job.backdrop, lights: job.lights,
   });
   host.resize(job.size, job.size, 1);
@@ -166,7 +170,6 @@ export function open(job: BakeJob): number {
   if (!def) throw new Error(`Effect "${job.effect}" is not in this bundle`);
   const clock: SheetClock = { age: 0, stopAge: Infinity };
   const record: LayerRecord[] = [];
-  const wrapped = wrapForSheet(def, clock, record, job.layer === undefined ? undefined : { layer: job.layer });
   // The style goes to play() as a game gives it (bake-style.ts playOptions): a smooth session draws at fps 0 whatever
   // art style it picks, pictures named by file are made, and a floor is brought from the game's units into this
   // canvas's.
@@ -174,10 +177,14 @@ export function open(job: BakeJob): number {
   const options = playOptions(def, style, job, !job.stepped, job.gameUnit ? { game: job.gameUnit, host: job.unit } : null);
   // The speed, the drawing's own frame rate and the parts on their own clock, as the player merges them for this play.
   const st = resolveStyle(def, [options], () => undefined);
+  const sheetLighting = job.layer !== undefined && (Object.values(st.pictures ?? {}).some(pic => pic?.sixWay)
+    || Object.values(st.parts ?? {}).some(p => typeof p.sprite === 'object' && p.sprite?.sixWay));
+  const wrapped = wrapForSheet(def, clock, record, job.layer === undefined ? undefined : { layer: job.layer, sheetLighting });
   const parts = partClocks(st);
   if (parts) clock.parts = parts;
   const host = mountCanvas(canvas, {
-    theme: look, element, effects: [wrapped], seed: 7, unit: job.unit, density: 1, reducedMotion: false, pixelRatio: 1,
+    governor: 10,
+    budget: { sheetLights: MAX_SHEET_LIGHTS }, fieldPaths, theme: look, element, effects: [wrapped], seed: 7, unit: job.unit, density: 1, reducedMotion: false, pixelRatio: 1,
     flashSafe: false, backdrop: job.backdrop, lights: job.lights,
   });
   host.resize(job.size, job.size, 1);
@@ -185,7 +192,7 @@ export function open(job: BakeJob): number {
   if (!handle.alive) throw new Error(`Effect "${job.effect}" did not start`);
   const id = next;
   next += 1;
-  sessions.set(id, { job, host, handle, clock, fps: artOf(look, st).fps, speed: st.speed, stopped: false, record, buffer: new Uint8Array(job.size * job.size * 4), replay: null, steps: 0 });
+  sessions.set(id, { job, host, handle, clock, fps: artOf(look, st).fps, speed: st.speed, stopped: false, record, sheetLighting, buffer: new Uint8Array(job.size * job.size * 4), replay: null, steps: 0 });
   return id;
 }
 
@@ -242,6 +249,11 @@ export function draw(id: number, t: number): HTMLCanvasElement | OffscreenCanvas
   else gl.clearColor(0, 0, 0, 0);
   gl.clear(gl.COLOR_BUFFER_BIT);
   const frame = host.vfx.frame(undefined, job.seamless);
+  // In a layer export these points are shader inputs only. Never attach their
+  // tracks to the image, or illuminate a sibling that has no directional panel.
+  if (s.sheetLighting && s.record.filter(r => r.kind !== 'motion')[job.layer!]?.kind !== 'light') {
+    frame.sheetLights = frame.lights.splice(0);
+  }
   if (job.lights) {
     // The canvas view already scales positions and radii to pixels, with +y down. The core reuses its Frame.
     s.lights = frame.lights.map((l) => ({
@@ -299,7 +311,7 @@ function frameWithLights(id: number, t: number) {
   return { pixels, lights: session(id).lights };
 }
 
-const api = { open, frame, frameWithLights, close, gpu, effects: () => EFFECTS.map((e) => e.id) };
+const api = { loadPaths, open, frame, frameWithLights, close, gpu, effects: () => EFFECTS.map((e) => e.id) };
 
 declare global {
   interface Window { __bake: typeof api }

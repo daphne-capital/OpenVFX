@@ -67,9 +67,10 @@ export interface TextItem extends Standing, Styled {
   rgba: [number, number, number, number];
 }
 /** A draw-sized packet, independent of particle count. See field.ts for the uniform layout. */
-export interface FieldItem extends Standing, Styled { kind: 'field'; count: number; data: Float32Array }
+export interface FieldItem extends Standing, Styled { kind: 'field'; count: number; data: Float32Array; path?: import('./field-paths.ts').FieldPath }
 export type { MeshItem } from './mesh.ts';
-export type DrawItem = import('./mesh.ts').MeshItem | MarksItem | RibbonItem | ShapeItem | TextItem | FieldItem;
+export type { VolumeItem } from './volume.ts';
+export type DrawItem = import('./volume.ts').VolumeItem | import('./mesh.ts').MeshItem | MarksItem | RibbonItem | ShapeItem | TextItem | FieldItem;
 export interface LightItem { x: number; y: number; z: number; r: number; g: number; b: number; intensity: number; radius: number }
 
 /** Per-play motion preference for hosts that need it. Keep the shared and baked light records plain. */
@@ -132,6 +133,15 @@ export class Place {
 export class Frame {
   /** Optional scene light from the game's profile, '#rrggbb', for renderers that model ambient lighting. */
   declare ambient?: string;
+  /** Remaining ray-march slots, only present when requested by a volume renderer. */
+  declare volumeSlots?: number;
+  declare volumeStart?: number;
+  declare volumeQuality?: readonly [number, number];
+  declare flatParticles?: boolean;
+  declare skipPaths?: boolean;
+  declare lazyPaths?: boolean;
+  declare deferSpatial?: boolean;
+  declare needsSpatial?: boolean;
   marks = new Float32Array(MARK_FLOATS * 1024);
   markCount = 0;
   /** Final ceiling even if a callback replaces an emitter after the frame was budgeted. */
@@ -140,6 +150,9 @@ export class Frame {
   vertCount = 0;
   items: DrawItem[] = [];
   lights: LightItem[] = [];
+  /** Scene light references are not effect emissions; do not feed them back into the host's light pool. */
+  declare sheetLights?: readonly LightItem[];
+  declare sheetLightLimit?: number;
   /** Art pixel size, edge softness, outline width, and the ink colour, for the shaders' style uniforms. */
   style: [number, number, number, number] = [0, 1, 0, 0];
   ink: [number, number, number] = [0, 0, 0];
@@ -156,6 +169,13 @@ export class Frame {
   ground: [number, number, number] = [0, 0, 1];
 
   begin(): void {
+    if (this.volumeSlots !== undefined) delete this.volumeSlots;
+    if (this.volumeQuality) delete this.volumeQuality;
+    if (this.deferSpatial) delete this.deferSpatial;
+    if (this.needsSpatial) delete this.needsSpatial;
+    if (this.lazyPaths) delete this.lazyPaths;
+    if (this.skipPaths) delete this.skipPaths;
+    if (this.flatParticles) delete this.flatParticles;
     this.markCount = 0;
     this.vertCount = 0;
     this.items.length = 0;

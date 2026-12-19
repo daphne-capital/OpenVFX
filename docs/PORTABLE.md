@@ -27,6 +27,8 @@ here too. Lights are always sampled. Give individual ids, not a combo. The defau
 As with sheets, the name does not distinguish every input (notably `--seed` or `--fps`); use separate directories
 for takes you want to keep. Use the same source, fonts, browser and graphics backend for repeatable PNGs.
 
+A baked directional sheet uses up to 14 of the brightest eligible lights, independent of device speed. Separate light tracks retain every source; they are not a second set of lights for the baked pixels.
+
 ## Read a take
 
 The [standalone ES module](../examples/portable/player.js) imports nothing. Serve the example and the exported
@@ -118,13 +120,13 @@ repeated `[leftX,leftY,rightX,rightY,r,g,b]` cross-sections. Join adjacent pairs
 the exported path, not the future motion of a game object.
 
 **Baked layers.** `sheet` is a relative [sheet JSON](SPRITE-SHEETS.md) filename, `reason` says why, `shape` may
-name the shader. `shape`, `post`, `field`, `sim`, `mesh` and picture-textured sprites use this path. Look up a
+name the shader. `shape`, `post`, `field`, `sim`, `mesh`, `volume` and picture-textured sprites use this path. Look up a
 sheet frame by **time**, not manifest frame number: identical cells may be merged. Use that sheet's pivot and
 pixels per unit; the exporter retries clipped layers with the baker's measured margin. `screen: true` maps the
 whole square to the viewport, which can stretch a screen shader. For `screen: false` place it at the effect
 origin. Draw the sheet's split normal page then its additive page, or the recommended multiply/screen page.
 A warp cannot sample the destination scene in a sheet: it records its declared fallback, or a transparent layer
-explicitly labelled as such. A baked mesh is a flat view, not geometry. Baked layers cannot be independently
+explicitly labelled as such. A baked mesh is a flat view, not geometry. A [volume](VOLUMES.md) records its ordinary shape fallback, not the density grid. Baked layers cannot be independently
 resimulated or recoloured like data tracks.
 
 ## Mapping to an engine

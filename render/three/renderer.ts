@@ -6,19 +6,21 @@
 // the game's own WebGLRenderer build the programs the effects can need ahead of their first play, and update() then
 // gives each its first, empty draw inside the game's own render (docs/WARM-UP.md).
 import type * as T from 'three';
+import { volumePass, type VolumeLib } from './volume.ts';
 import { solidGeometry } from './mesh.ts';
 import { meshFragment, meshUniforms, meshVertex } from '../../core/glsl-mesh.ts';
 import type { MeshItem } from '../../core/frame.ts';
-import type { Art, DrawItem, FieldItem, Frame, LightItem, MarksItem, RibbonItem, ShapeItem, TextItem } from '../../core/frame.ts';
+import type { Art, VolumeItem, DrawItem, FieldItem, Frame, LightItem, MarksItem, RibbonItem, ShapeItem, TextItem } from '../../core/frame.ts';
 import {
   MARK_FLOATS, RIBBON_FLOATS, blendDefine, clipUniforms, fieldVertex, marksFragment, marksVertex, pictureSize, pictureUv, quadVertex,
   ribbonFragment, ribbonVertex, screenToPlane, shapeFragment, shapeKey, textFragment, warpFragment,
 } from '../../core/glsl.ts';
 import type { ProgramBlend, ProgramUse, WarmReport } from '../../core/glsl.ts';
+import type { FieldPath } from '../../core/field-paths.ts';
 import { FIELD_FLOATS } from '../../core/field.ts';
 import { createWarmup } from './warm.ts';
 import type { WarmOn } from './warm.ts';
-import { SHEET_FLOATS, sheetUniforms } from '../../core/sheet-uniforms.ts';
+import { NO_PANEL, SHEET_FLOATS, sheetUniforms } from '../../core/sheet-uniforms.ts';
 import type { Picture } from '../../core/types.ts';
 
 export type { WarmOn } from './warm.ts';
@@ -31,9 +33,13 @@ export type ThreeLib = Pick<typeof T,
   | 'ShaderMaterial' | 'Sphere' | 'Vector2' | 'Vector3' | 'Vector4'
   | 'GLSL3' | 'CustomBlending' | 'AddEquation' | 'OneFactor' | 'OneMinusSrcAlphaFactor' | 'DoubleSide'
   | 'LinearFilter' | 'DynamicDrawUsage' | 'SRGBColorSpace' | 'Texture' | 'Matrix4' | 'DstColorFactor' | 'ZeroFactor'
-  | 'OneMinusDstColorFactor'>;
+  | 'OneMinusDstColorFactor'> & Partial<VolumeLib & Pick<typeof T, 'DataTexture'>>;
 
 export interface ThreeRendererOptions {
+  /** Automatic ray marching unless disabled. Direct players also request frame(..., false, { volumes: true }). */
+  volumes?: boolean | 'auto' | import('./volume-cache.ts').VolumeOptions;
+  /** Host scheduler for progressive volume warm-up; direct renderers may supply their own. */
+  progressive?: { webgl?: T.WebGLRenderer; admit(): boolean };
   /** renderOrder of the first draw item; item i of a frame gets base + i, which keeps the painter's order. Default 0. */
   renderOrder?: number;
   /** Test effects against the scene's depth, so scene objects in front hide them. Default true. Screen overlays never test. */
@@ -223,6 +229,7 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
   const distance = options.softParticles?.distance ?? 0;
   const soft = Number.isFinite(distance) && distance > 0 ? options.softParticles : undefined;
   const gain = Number.isFinite(options.emissiveGain) ? Math.max(0, options.emissiveGain ?? 1) : 1;
+  let volumes: ReturnType<typeof volumePass> | undefined;
   const sceneColor = options.sceneColor;
   // Borrow the game's textures. three owns their GL handles and restores them with the game's render targets.
   const sceneDepth = { value: soft?.depth ?? null };
@@ -426,7 +433,18 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
     return { geometry, data, buffer };
   };
 
-  const markPool = (field: boolean) => new Pool<Slot<T.InstancedBufferGeometry>>(() => {
+  const paths = new Map<FieldPath, T.DataTexture>();
+  const pathTexture = (path: FieldPath): T.DataTexture => {
+    let texture = paths.get(path);
+    if (!texture) {
+      if (!THREE.DataTexture) throw new Error('OpenVFX: field paths need THREE.DataTexture');
+      texture = new THREE.DataTexture(path.bytes, path.samples, path.particles * path.takes);
+      texture.needsUpdate = true;
+      paths.set(path, texture);
+    }
+    return texture;
+  };
+  const markPool = (field: boolean, spatial = false) => new Pool<Slot<T.InstancedBufferGeometry>>(() => {
     // gl_InstanceID indexes fields; no instance attributes or dynamic vertex buffers.
     const g = field ? { geometry: new THREE.InstancedBufferGeometry(), data: new Float32Array(FIELD_FLOATS), buffer: null } : marksGeometry(64);
     if (field) g.geometry.setAttribute('position', placeholder());
@@ -436,13 +454,13 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
     const x = newExtras();
     const tex = { value: null };
     const texUv: V4 = { value: new THREE.Vector4() };
-    const uniforms = { uStyle: look.style, uInk: look.ink, uFloor: floor, uPull: pull, uTex: tex, uTexUv: texUv, uSheet: { value: new Float32Array(SHEET_FLOATS) }, ...clipSet(x) };
-    const mat = field ? material(fieldVertex('three', deep), src.marksFs, { ...uniforms, uField: { value: g.data } }, depthTest)
+    const uniforms = { uStyle: look.style, uInk: look.ink, uFloor: floor, uPull: pull, uTex: tex, uTexUv: texUv, uSixWay: { value: null }, uSheet: { value: new Float32Array(SHEET_FLOATS) }, ...clipSet(x) };
+    const mat = field ? material(fieldVertex('three', deep, spatial), src.marksFs, { ...uniforms, uField: { value: g.data }, ...(spatial ? { uPath: { value: null } } : {}) }, depthTest)
       : material(src.marksVs, src.marksFs, uniforms, depthTest);
     return { mesh: mesh(g.geometry, mat, look, null), cap: 64, data: g.data, buffer: g.buffer, floor, pull, look, x, tex, texUv };
   });
 
-  const marks = markPool(false), fields = markPool(true);
+  const marks = markPool(false), fields = markPool(true), spatialFields = markPool(true, true);
 
   /** Set an item's depth uniforms: see PULL in core/glsl.ts. */
   const stand = (floor: V4, pull: V2, item: MarksItem | FieldItem | ShapeItem | TextItem | null): void => {
@@ -458,18 +476,27 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
 
   const drawMarks = (frame: Frame, item: MarksItem | FieldItem, camera: T.Camera): T.Object3D => {
     const { count } = item;
-    const s = (item.kind === 'field' ? fields : marks).next();
+    const s = (item.kind === 'field' ? (item.data[90] ? spatialFields : fields) : marks).next();
     stand(s.floor, s.pull, item);
     paint(s.look, frame, item.art);
     dress(s.mesh.material, s.x, item, camera);
     const picture = item.tex ? pictureTexture(item.tex) : null;
     s.tex.value = picture ? picture.texture : null;
+    const uniforms = s.mesh.material.uniforms;
+    uniforms.uSixWay!.value = null;
     if (item.tex && picture) {
       pictureUv(item.tex, picture.size, uvValues);
       s.texUv.value.fromArray(uvValues);
-      sheetUniforms(s.mesh.material.uniforms.uSheet!.value, item.tex, frame.lights);
+      const sheet = uniforms.uSheet!.value as Float32Array;
+      const panel = sheetUniforms(sheet, item.tex, frame.lights, frame);
+      if (panel) {
+        const six = pictureTexture(panel);
+        if (six) { uniforms.uSixWay!.value = six.texture; sheet[3] = 2; }
+        else sheetUniforms(sheet, item.tex, frame.lights, NO_PANEL);
+      }
     }
     if (item.kind === 'field') {
+      if (item.data[90]) s.mesh.material.uniforms.uPath!.value = item.path ? pathTexture(item.path) : null;
       s.data.set(item.data);
       s.mesh.geometry.instanceCount = count;
       return s.mesh;
@@ -756,7 +783,7 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
 
   // ---------------------------------------------------------------- frame sync
 
-  const pools = (): Pool<QuadSlot | Slot<T.BufferGeometry>>[] => [marks, fields, ribbons, solids, textPool, ...shapes.values()];
+  const pools = (): Pool<QuadSlot | Slot<T.BufferGeometry>>[] => [marks, fields, spatialFields, ribbons, solids, textPool, ...shapes.values()];
   let drawn = 0;
 
   // ---------------------------------------------------------------- warm-up
@@ -786,7 +813,7 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
   /** The mesh a program is warmed with: one of its pool, in its blend. Null for a warp without a picture. */
   const warmSlot = (use: ProgramUse): { slot: Slot<T.BufferGeometry> | QuadSlot; pool: Pool<Slot<T.BufferGeometry> | QuadSlot>; index: number } | null => {
     if (use.kind === 'shape' && (!use.shape || (use.shape.warp && !sceneColor))) return null;
-    const pool: Pool<Slot<T.BufferGeometry> | QuadSlot> = use.kind === 'marks' ? marks : use.kind === 'field' ? fields : use.kind === 'ribbon' ? ribbons
+    const pool: Pool<Slot<T.BufferGeometry> | QuadSlot> = use.kind === 'marks' ? marks : use.kind === 'field' ? (use.spatial ? spatialFields : fields) : use.kind === 'ribbon' ? ribbons
       : use.kind === 'mesh' ? solids : use.kind === 'text' ? textPool : shapePool(use.shape as ShapeItem['def'], use.screen === true);
     // One mesh for each blend of a pool. A material keeps every program it has drawn with, so each of these keeps
     // its program alive for as long as the renderer lives, whatever blend a frame gives the mesh later.
@@ -873,8 +900,16 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
     s.mesh.visible = true;
   };
 
+  const drawVolume = (frame: Frame, item: VolumeItem, camera: T.Camera): T.Object3D | null => {
+    const flat = () => item.sheet ? drawMarks(frame, item.sheet, camera) : drawShape(frame, item.fallback, camera);
+    if (options.volumes === false) return flat();
+    const pass = volumes ??= volumePass(THREE, group, options, gain, pictureTexture);
+    return pass?.draw(frame, item, camera) ?? flat();
+  };
+
   const update = (frame: Frame, camera: T.Camera, size?: RenderSize): void => {
     if (programs.disposed) return;
+    volumes?.reset();
     fixedSize = size ?? null;
     groundN.set(frame.ground[0], frame.ground[1], frame.ground[2]);
     for (const p of pools()) p.used = 0;
@@ -885,6 +920,7 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
       const obj = item.kind === 'marks' || item.kind === 'field' ? drawMarks(frame, item, camera)
         : item.kind === 'ribbon' ? drawRibbon(frame, item, camera)
         : item.kind === 'mesh' ? drawSolid(frame, item, camera)
+        : item.kind === 'volume' ? drawVolume(frame, item, camera)
         : item.kind === 'shape' ? drawShape(frame, item, camera)
         : drawText(frame, item, camera);
       if (!obj) return;
@@ -926,12 +962,15 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
         p.list.length = 0;
         p.used = 0;
       }
+      volumes?.dispose();
       sceneDepth.value = null;
       sceneImage.value = null;
       programs.dispose(materials);
       shapes.clear();
       for (const t of texts.values()) t.texture.dispose();
       texts.clear();
+      for (const texture of paths.values()) texture.dispose();
+      paths.clear();
       for (const t of pictures.values()) t.texture.dispose();
       pictures.clear();
       for (const light of lights) {

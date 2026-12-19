@@ -45,7 +45,10 @@ import type * as T from 'three';
 import { warmList } from '../core/describe.ts';
 import type { WarmOptions } from '../core/describe.ts';
 import { createVfx } from '../core/player.ts';
+import { flatWarm, hostQuality, visibility, type Quality, type QualityLevel, type QualityOptions } from './lib/quality.ts';
+import { liveAssets } from './lib/live-assets.ts';
 import { warmAdded } from './lib/warm.ts';
+export { loadThemeSheets } from './lib/theme-sheets.ts';
 import type { Vec3, VfxOptions, View } from '../core/types.ts';
 import { createThreeRenderer } from '../render/three/renderer.ts';
 import type { RenderSize, ThreeLib, ThreeRenderer, ThreeRendererOptions, WarmReport } from '../render/three/renderer.ts';
@@ -54,7 +57,7 @@ import type { RenderSize, ThreeLib, ThreeRenderer, ThreeRendererOptions, WarmRep
  * VfxOptions plus the renderer's options (render/three/renderer.ts). World y is up; `sceneColor` selects
  * warps instead of their fallbacks for both the player and the shader warm-up.
  */
-export interface ThreeHostOptions extends Omit<VfxOptions, 'yDown' | 'sceneImage'>, Omit<ThreeRendererOptions, 'lights'> {
+export interface ThreeHostOptions extends QualityOptions, Omit<VfxOptions, 'yDown' | 'sceneImage'>, Omit<ThreeRendererOptions, 'lights'> {
   /** Where the effects group is added: usually the scene itself. */
   scene: T.Object3D;
   /** The camera the scene is drawn with. Effects face it. Change it later with `host.camera = other`. */
@@ -89,6 +92,9 @@ export interface ThreeHostOptions extends Omit<VfxOptions, 'yDown' | 'sceneImage
 }
 
 export interface ThreeHost {
+  quality: Quality;
+  readonly qualityLevel: QualityLevel;
+  paused: boolean;
   /** The player: play, cue, sequence, compose and the rest, in world units. */
   vfx: ReturnType<typeof createVfx>;
   renderer: ThreeRenderer;
@@ -152,26 +158,44 @@ export function viewFromCamera(camera: T.Camera, out?: ViewBuffer, ground: 'floo
 export function mountThree(THREE: ThreeLib, options: ThreeHostOptions): ThreeHost {
   const {
     scene, camera, size, ground, renderOrder, depthTest, depthBias, maxLights, lightScale, toneMapped,
-    softParticles, sceneColor, emissiveGain, webgl, warmTarget, warm, ...vfxOptions
+    volumes, softParticles, sceneColor, emissiveGain, webgl, warmTarget, warm, ...vfxOptions
   } = options;
+  const quality = hostQuality(options), visible = visibility(webgl?.domElement);
+  const capable = !!(THREE.WebGLRenderTarget && THREE.Data3DTexture && THREE.Scene && THREE.RedFormat && THREE.RepeatWrapping)
+    && webgl?.capabilities?.isWebGL2 !== false;
+  const forced = volumes === true || typeof volumes === 'object';
   const renderer = createThreeRenderer(THREE, {
     renderOrder, depthTest, depthBias, maxLights, lightScale, toneMapped, lights: options.lights === true,
-    softParticles, sceneColor, emissiveGain,
+    volumes, softParticles, sceneColor, emissiveGain, progressive: { webgl, admit: quality.upload },
   });
-  const game = { ...vfxOptions, sceneImage: !!sceneColor };
+  const assets = liveAssets(() => renderer.warm([{ kind: 'field', spatial: true }],
+    webgl ? { webgl, camera: host.camera, target: warmTarget } : undefined));
+  const game = { ...vfxOptions, sceneImage: !!sceneColor, lights: options.lights || options.sixWay === true || options.quality === 'best',
+    budget: { ...options.budget, volumes: Math.min(16, options.budget?.volumes ?? 16), frameMs: undefined } };
   // Effects added later (vfx.add) are warmed as they are added, with the renderer handed over at mount if any.
   const vfx = warmAdded(createVfx({ unit: 1, ...game, yDown: false }),
-    (added) => renderer.warm(warmList({ ...game, effects: added }, warm), webgl ? { webgl, camera, target: warmTarget } : undefined));
+    (added) => renderer.warm(flatWarm(warmList({ ...game, effects: added }, warm)), webgl ? { webgl, camera, target: warmTarget } : undefined));
   const squash = vfx.options.groundSquash ?? 1;
   scene.add(renderer.object);
   const view: ViewBuffer = { right: [1, 0, 0], up: [0, 1, 0], normal: [0, 0, 1], groundX: [1, 0, 0], groundY: [0, 0, -1], groundN: [0, 1, 0] };
   const programs = (how: boolean | WarmOptions | undefined): ReturnType<typeof warmList> => warmList(game, how);
-  const warmed = renderer.warm(programs(warm), webgl ? { webgl, camera, target: warmTarget } : undefined);
+  const warmed = renderer.warm(flatWarm(programs(warm)), webgl ? { webgl, camera, target: warmTarget } : undefined);
+  let paused = false;
   const host: ThreeHost = {
     vfx, renderer, camera, warmed,
+    get paused() { return paused; },
+    set paused(value) { paused = value; renderer.object.visible = !value && visible.visible; },
+    get quality() { return quality.preset; },
+    set quality(value) {
+      quality.preset = value;
+      vfx.options.lights = options.lights || options.sixWay === true || value === 'best';
+    },
+    get qualityLevel() { return quality.level; },
     // Asked for by name, so it is done even where the warm-up at mount was switched off.
     warm: (gl, target) => renderer.warm(programs(warm === false ? true : warm), { webgl: gl, camera: host.camera, target }),
     update(dt) {
+      renderer.object.visible = !host.paused && visible.visible;
+      if (!renderer.object.visible) return;
       vfx.update(dt);
       host.sync();
     },
@@ -180,10 +204,30 @@ export function mountThree(THREE: ThreeLib, options: ThreeHostOptions): ThreeHos
       host.sync();
     },
     sync() {
+      renderer.object.visible = !host.paused && visible.visible;
+      if (!renderer.object.visible) return;
+      const canvas = webgl?.domElement;
+      const short = canvas ? Math.min(canvas.clientWidth || canvas.width, canvas.clientHeight || canvas.height) : Infinity;
+      quality.sample(short);
+      const [steps, divisor, boxes, , fieldScale] = quality.limits;
+      const count = forced ? options.budget?.volumes ?? 3 : quality.preset === 'auto' && options.profile?.quality === 'mid' ? Math.min(2, boxes) : boxes;
+      const [remaining, lamps] = quality.grant(quality.adaptive ? 3 : count, quality.lights);
+      const volumeCap = Math.min(remaining, count);
+      const enabled = !quality.initial && capable && volumes !== false && (forced || options.profile?.quality !== 'low' || quality.preset !== 'auto');
+      // Local shadow rays use the effect's lights even if no scene PointLights were requested.
+      vfx.options.lights = options.lights || options.sixWay === true || quality.preset === 'best'
+        || (options.lights !== false && enabled && volumeCap > 0);
       viewFromCamera(host.camera, view, ground, squash);
-      renderer.update(vfx.frame(view), host.camera, size?.());
+      const paths = !!THREE.DataTexture && quality.paths;
+      const frame = vfx.frame(view, false, { volumes: enabled && remaining > 0 && (volumeCap > 0 || (quality.adaptive && short >= 200)),
+        volumeCeiling: remaining, volumeCap, volumeQuality: [steps, divisor], fieldScale, flatParticles: quality.initial || !quality.spatial,
+        deferSpatial: assets.pending && (quality.spatial || !!paths), lazyPaths: !!paths, skipPaths: !paths, sheetLightLimit: lamps });
+      const used = assets.prepare(frame, quality.sixWay, paths, quality.upload);
+      quality.spend(frame.items.filter(item => item.kind === 'volume').length, used);
+      renderer.update(frame, host.camera, size?.());
     },
     dispose() {
+      visible.dispose();
       vfx.clear();
       renderer.dispose();
     },

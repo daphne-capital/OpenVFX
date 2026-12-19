@@ -27,7 +27,7 @@ import { join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { compose, sequence } from '../core/compose.ts';
 import { createVfx, describeEffect, parseColor } from '../core/index.ts';
-import { MARK_SHAPES, SOUND_NAMES } from '../core/types.ts';
+import { MARK_SHAPES, MATTER_SLOTS, SOUND_NAMES } from '../core/types.ts';
 import { ELEMENTS } from '../elements/index.ts';
 import { THEMES } from '../themes/index.ts';
 import { planLoop, screenOnly, wrapForSheet } from './stage/bake-plan.ts';
@@ -35,6 +35,7 @@ import { resolveParams, resolveStyle, sharedChain, varyOf } from '../core/resolv
 import {
   UPDATE_STEP, artOf, comboPlay, isSheetPicture, partClocks, pictureFiles, playOptions, stageCombo, variantNamesOf, variantsOf, withPictures,
 } from './stage/bake-style.ts';
+import { previewPaths } from './lib/preview-paths.mjs';
 import { openPage } from './lib/browser.mjs';
 import { bundle } from './lib/bundle.mjs';
 import { ROOT, effectFiles, fileOfEffect } from './lib/effects.mjs';
@@ -183,7 +184,7 @@ const PICTURE_MAX = 1024;
 
 /** A picture given by file, checked: only its known keys, and a PNG the baker reads, no larger than PICTURE_MAX. */
 function checkPicture(p, where, from) {
-  const keys = ['file', 'region', 'aspect', 'tint', 'upright'];
+  const keys = ['file', 'region', 'aspect', 'tint', 'upright', 'matter', 'grid', 'frames', 'loop', 'randomStart', 'sixWay'];
   for (const key of Object.keys(p)) if (!keys.includes(key)) throw new Error(`${from}: ${where}.${key}: a picture by file takes ${keys.join(', ')}`);
   const file = resolve(p.file);
   if (!existsSync(file)) throw new Error(`${from}: ${where}.file: no file ${file}`);
@@ -194,6 +195,15 @@ function checkPicture(p, where, from) {
     throw new Error(`${from}: ${where}.file ${p.file}: ${error instanceof Error ? error.message : String(error)} (save it as an 8-bit RGB or RGBA PNG, not interlaced)`);
   }
   if (png.width > PICTURE_MAX || png.height > PICTURE_MAX) throw new Error(`${from}: ${where}.file ${p.file} is ${png.width}x${png.height}: a bake takes pictures up to ${PICTURE_MAX}x${PICTURE_MAX} px`);
+  if (p.sixWay !== undefined) {
+    if (!p.matter || !p.grid || typeof p.sixWay !== 'string') throw new Error(from + ': sixWay needs matter, grid and a panel PNG path');
+    const { columns, rows } = p.grid;
+    const panel = checkPicture({ file: p.sixWay }, where + '.sixWay', from);
+    if (panel.width !== columns * 64 || panel.height !== rows * 128 || png.width % columns || png.height % rows || p.frames > columns * rows) {
+      throw new Error(from + ': mismatched six-way grid for ' + where);
+    }
+  }
+  return png;
 }
 
 /**
@@ -295,6 +305,7 @@ export function checkStyle(value, from = 'style') {
     if (to !== false && !isObject(to) && !SOUND_NAMES.includes(to)) throw new Error(`${from}: sounds.${name}: "${to}" is not a sound. Use one of ${SOUND_NAMES.join(', ')}, false for none, or {"url": "..."} for your own.`);
   }
   for (const [kind, shape] of Object.entries(style.shapes ?? {})) {
+    if (MATTER_SLOTS.includes(kind) && isSheetPicture(shape)) continue;
     if (!sprites.includes(kind)) throw new Error(`${from}: shapes.${kind}: the themed particle kinds are ${sprites.join(', ')}.`);
     if (!isSheetPicture(shape) && !MARK_SHAPES.includes(shape)) throw new Error(`${from}: shapes.${kind}: "${shape}" is not a mark. Marks: ${MARK_SHAPES.join(', ')}, or a picture {"file": "coin.png"}.`);
   }
@@ -843,6 +854,9 @@ export async function bakeOne(page, given, o) {
     return { plan, sheet, files: [`${plan.name}.json`], ms: performance.now() - started };
   }
 
+  const records = plan.members ? plan.members.flatMap(m => m.record) : plan.record;
+  const paths = records.filter(r => r.kind !== 'motion').flatMap((r, i) => r.path && (o.layer === undefined || o.layer === i) ? [r.path] : []);
+  if (paths.length) await previewPaths(page, paths);
   // Draw every planned moment into a cell-sized canvas with the origin on the pivot.
   const job = {
     // The play as a game gives it: the style, and the command line's own intensity and params (bake-style.ts).

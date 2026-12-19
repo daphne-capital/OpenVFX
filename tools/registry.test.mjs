@@ -8,6 +8,8 @@ import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { after, before, describe, test } from 'node:test';
 import { build } from 'esbuild';
+import { VOLUME_SHEETS } from '../core/volume.ts';
+import { shipped } from './lib/simbake-presets.mjs';
 import { ROOT, effectFiles } from './lib/effects.mjs';
 import { OPTION_GROUPS, buildRegistry, contentHash, expandSets, fileInfo, importsOf, interfaceMembers, optionRanges, partsOf, runtimeSets, sha256, verifiedOf, walk } from './lib/registry.mjs';
 import { checkFit } from './lib/fit.mjs';
@@ -39,8 +41,35 @@ describe('generated files', () => {
   test('cinematic installs by name without changing the closed search and benchmark theme sets', () => {
     assert.ok(built.runtime['theme:cinematic'].files.some(f => f.path === 'themes/cinematic.ts'));
     assert.ok(built.runtime['host:canvas'].files.some(f => f.path === 'hosts/lib/theme-sheets.ts'));
+    assert.ok(built.runtime['host:three'].files.some(f => f.path === 'hosts/lib/theme-sheets.ts'));
     assert.deepEqual(built.index.themes, ['neon', 'pixel', 'toon']);
   });
+  test('one install locks the directional sheet, density sequence and field path from the same registry', async () => {
+    const { main } = await import('./vfx.mjs');
+    const { decodeVolume } = await import('../render/three/volume-cache.ts');
+    const index = JSON.parse(built.outputs.get('registry/index.json'));
+    assert.deepEqual(index.volumes, VOLUME_SHEETS.map(name => fileInfo(`sheets/volumes/${name}.json`)));
+    for (const { path } of index.volumes) {
+      const { frames, pixels } = await decodeVolume(JSON.parse(readFileSync(join(ROOT, path), 'utf8')));
+      const preset = path.split('/').pop().slice(0, -5);
+      assert.equal(frames, preset === 'rolling-smoke' ? 24 : shipped[preset]);
+      assert.ok(pixels.some(value => value > 0));
+    }
+    const root = temp();
+    const runtime = JSON.stringify({ sets: { core: { files: [] } } });
+    const { sheets, volumes, fieldPaths } = index;
+    const fixture = { name: 'openvfx', format: 1, runtime: { sha256: sha256(runtime) }, effects: [], sheets, volumes, fieldPaths };
+    const assets = ['sheets/rolling-smoke.json', 'sheets/rolling-smoke.png', 'sheets/rolling-smoke.six.png',
+      'sheets/volumes/plume.json', 'paths/fountain.json', 'paths/fountain.bin'];
+    writeTree(root, [['index.json', JSON.stringify(fixture)], ['runtime.json', runtime],
+      ...assets.map(path => [`files/${path}`, readFileSync(join(ROOT, path))])]);
+    assert.equal(await main(['add', '--from', root, '--to', root, '--sheet', 'rolling-smoke', '--sixway',
+      '--volume', 'plume', '--path', 'fountain'], () => {}), 0);
+    const lock = JSON.parse(readFileSync(join(root, 'vfx/vfx.lock.json'), 'utf8'));
+    for (const path of assets) assert.equal(lock.files[path].sha256, fileInfo(path).sha256);
+    assert.equal(await main(['verify', '--to', root], () => {}), 0);
+  });
+
   test('are byte-identical on a second build', async () => {
     const again = await buildRegistry();
     assert.deepEqual([...again.outputs.keys()], [...built.outputs.keys()]);

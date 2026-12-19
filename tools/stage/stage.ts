@@ -1,5 +1,7 @@
 // Runs inside headless Chrome for the factory tools: renders any effect at any time, composes contact sheets and
 // measures what was drawn (coverage, white share, brightness swings, a small signature, render time).
+import { fieldPaths, loadPaths } from './field-paths.ts';
+import { describeEffect } from '../../core/describe.ts';
 import { EFFECTS } from '../../effects/index.ts';
 import { ELEMENTS } from '../../elements/index.ts';
 import { loadThemeSheets, mountCanvas } from '../../hosts/canvas.ts';
@@ -185,7 +187,8 @@ export function session(v: Variant, cell: number, screen = false, room = 1.08, e
     : inBuffer ? `${blends.join('+')}: exact, as in an engine` : `${blends.join('+')}: overlay, approximate`;
   // Only the effect drawn is installed, so the host's warm-up builds its programs and not the whole library's.
   const host = mountCanvas(canvas, {
-    theme, element, effects: [def], seed: 7, unit, density: v.density ?? 1, groundSquash: v.squash ?? 1,
+    governor: 10,
+    fieldPaths, theme, element, effects: [def], seed: 7, unit, density: v.density ?? 1, groundSquash: v.squash ?? 1,
     // The run-time flash limiter is off: the gate and the pictures judge the effect as written. An effect that
     // flashes too often must fail here, not be rescued by a limiter that exists for many effects playing at once.
     reducedMotion: v.reduced === true, pixelRatio: 1, flashSafe: false, backdrop: v.bg === 'light' ? 'light' : 'dark',
@@ -383,6 +386,7 @@ function stacked(v: Variant, plays = 5, gap = 0.2, fps = 60): FlashResult {
   const unit = SCREEN.width / SCREEN.units;
   const bgName = v.bg ?? 'dark';
   const host = mountCanvas(canvas, {
+    governor: 10,
     theme, element: null, effects: [def], seed: 7, unit, density: 1, reducedMotion: v.reduced === true, pixelRatio: 1,
     flashSafe: true, backdrop: bgName === 'light' ? 'light' : 'dark',
   });
@@ -734,7 +738,7 @@ export function pixels(v: Variant, times: number[], cell = 192, only = -1): {
     let items: string[] = [];
     if (only >= 0) {
       const frame = s.host.vfx.frame();
-      items = frame.items.map((it) => (it.kind === 'shape' ? `shape ${it.def.name}${it.screen ? ' (screen)' : ''}` : it.kind === 'text' ? `text "${it.text}"` : `${it.kind} x${it.count}`));
+      items = frame.items.map((it) => (it.kind === 'shape' ? `shape ${it.def.name}${it.screen ? ' (screen)' : ''}` : it.kind === 'text' ? `text "${it.text}"` : it.kind === 'volume' ? `volume ${it.fallback.def.name}` : `${it.kind} x${it.count}`));
       const keep = frame.items[only];
       frame.items.length = 0;
       if (keep) frame.items.push(keep);
@@ -767,6 +771,8 @@ const api = {
   elements: () => ELEMENTS.map((e) => e.id),
   sheet,
   loadSheets,
+  loadPaths,
+  pathNames: () => [...new Set(EFFECTS.flatMap(def => describeEffect(def, THEMES[0]!).fieldPaths ?? []))],
   measure,
   timing,
   warps,

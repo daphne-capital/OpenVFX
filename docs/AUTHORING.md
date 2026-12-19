@@ -239,6 +239,7 @@ Call these inside `build(fx)`. Later layers draw on top.
 | `fx.ribbon({...})` | A band along `path(s, u)` whose `head` and `tail` sweep over time: slashes, arcs, beams. |
 | `fx.trail({...})` | A ribbon that follows the effect as it moves. |
 | `fx.shape(def, {...})` | A quad with a small fragment shader from `shapes/`: rings, discs, bursts, or your own. |
+| `fx.volume({...})` | [Procedural or baked matter](VOLUMES.md) with a required ordinary shape fallback. |
 | `fx.mesh({...})` | A batch of solid triangles with a moving material. See [Ground meshes](#ground-meshes). |
 | `fx.text({...})` | A number or word: damage, score, combo. Declare `needs: ['text']`. |
 | `fx.post(def, {...})` | A whole-screen shape: flashes, tints, transitions. A flash must set `flash: true`. |
@@ -346,6 +347,69 @@ particles is the look: dust storms, ember showers, swarms, spray, snow.
   lower density keeps a subset of the full picture.
 - A field keeps its mark when a game replaces the sprite with a sheet of frames.
 - The gate counts a field's particles apart from sprite marks; its reach, energy and endings are measured as for sprites.
+
+#### Fields in three dimensions
+
+For a stretched or animated sprite, `flight: { from3d: { shape: 'sphere', at: [0, 0, 0], r: .02 }, tilt: .2, dragZ: 1, flowZ: .1 }` gives a floor-view spray depth without losing its sprite cursor. Keep `from` for the planar projection. For an unstretched role-coloured spray, `flight.path` and `flight.pathScale` can select an instanced track. [Matter shapes](VOLUMES.md#automatic-matter) can use volumes automatically; `volumetric: false` keeps a shape flat.
+
+Use `from3d` instead of `from` to fill a volume. A point-sized sphere still launches in every direction.
+
+```ts
+fx.field({ name: 'spray', sprite: 'mote', count: 100000, life: 1.6, size: 0.008,
+  color: ['core', 'primary', 'accent'], from3d: { shape: 'sphere', r: 0.08 },
+  speed: [0.4, 1.9], gravity: 0.8, gravityZ: -0.2, drag: 0.6, dragZ: 0.9,
+  flow: { strength: 0.12, z: 0.25, scale: 0.7 } });
+```
+
+- `from3d.at` is `[x, y, z]`, default `[0, 0, 0]`. In the usual three.js floor view, positions use
+  right, height and depth in world space; the quads still face the viewer. In a screen view the host
+  projects the cloud onto its plane. With `space: 'ground'` the third axis is the ground normal instead.
+- `sphere` fills radius `r` uniformly. Omit `dir` and `tilt` for radial flight. `box` fills full dimensions
+  `w`, `h`, `d`. `cone` fills height `h`, base radius `r`, starting at its tip. Its rays point out from the
+  tip, along an axis set by `dir` (default up) and `tilt`. The radius-to-height ratio sets the cone angle.
+- `tilt` is the angle out of the xy plane in radians. `dir` and `spread` remain planar azimuth and width.
+  `gravityZ` is signed acceleration, `dragZ` defaults to `drag`, and `flow.z` is signed velocity amplitude
+  in units/s. `depth` remains a separate random offset. Leave the new options out for the original field.
+- Use `budget: { particles: 8000 }` on the player to share an upper limit across plays. Zero drops the
+  particles. Large counts are not free: overdraw grows with the area of the quads.
+
+#### Baked paths
+
+```ts
+fx.field({ name: 'chips', path: 'debris', pathScale: 0.8, sprite: 'shard', count: 2500,
+  life: 1.8, size: [0.01, 0.025], spin: [-8, 8], color: ['core', 'secondary', 'dark'],
+  dir: Math.PI / 2, spread: 2.3, speed: [1.8, 4], gravity: 7, drag: 0.7 });
+```
+
+`path` names `debris` (floor and rounded obstacles), `sparks` (shower and rebound), `vortex` (rising
+spiral) or `fountain` (upward spray). Install only the pairs you want, for example
+`node tools/vfx.mjs add --path debris --path sparks --to my-game`. Serve `my-game/vfx/paths/` as static files.
+Load before playing, outside the effect. No asset is fetched by the player itself.
+
+```ts
+import { createVfx, describeEffect, loadFieldPaths } from './vfx/core/index.ts';
+const names = describeEffect(effect, theme).fieldPaths ?? [];
+const fieldPaths = await loadFieldPaths(names, './vfx/paths');
+const game = createVfx({ effects: [effect], theme, fieldPaths });
+```
+
+The same `fieldPaths` option goes to a host. Loading rejects missing or malformed pairs. To use the
+fallback, omit the failed set. Without its data the layer follows its analytic launch; give it useful
+`speed`, `dir` and forces. With data, `life` retimes the whole track and `pathScale` scales displacement
+from the sampled origin. Launch velocity and acceleration are replaced by the recorded flight. Wind,
+gravity styling, lift, flow, orbit, pull, the optional slide floor, size, spin and colour still apply.
+The recorded collisions do not interact with game geometry. Canvas samples the same paths for its capped
+prefix. The portable exporter renders the field as an isolated sheet, not a list of 100,000 tracks.
+
+`node tools/pathbake.mjs --ship` rebuilds `paths/`; `--verify` compares the exact bytes without writing.
+Both accept `--out <directory>`. Each JSON describes a raw RGBA8 `.bin` texture in row order
+(`openvfx-path-rgb10-v1`): 96 columns from birth to death, 512 rows per take, three takes. `duration`
+is the original number of seconds. R, G and B hold the low eight bits of x, y and z. The low six bits of A
+hold their high two bits in that order. Decode each coordinate as `(value - 512) / 192` effect units.
+The shader interpolates adjacent columns. The seed selects a take, rotation, reflection and a small
+endpoint-preserving time shift. Above 512 instances the same tracks repeat at different angles and phases;
+these are not 100,000 independent simulations. `decodeFieldPath(name, metadata, bytes)` accepts a pair
+already in memory. Use `node tools/field-view.mjs` for a headless comparison and synchronized timings.
 
 ### Matter shapes
 
@@ -463,7 +527,7 @@ while it runs (`handle.style`) and chain plays (`fx.sequence`, `fx.compose`). `r
 under "Customise any effect". Your file must not defeat them, and must add what only it can give: named parts,
 parameters and variants.
 
-**Name every drawn layer.** Every `sprites`, `ribbon`, `trail`, `mesh`, `shape`, `post`, `text`, `light` and `sim` layer
+**Name every drawn layer.** Every `sprites`, `ribbon`, `trail`, `mesh`, `volume`, `shape`, `post`, `text`, `light` and `sim` layer
 has a `name`. By that name a game recolours, retones, resizes, fades, dims or thins out a part, starts it later,
 plays it faster, moves, turns or stretches it, lays it over the scene with another blend, draws its particles as
 another mark or its own picture, or switches it off (`Styling.parts`).

@@ -32,6 +32,7 @@
 // (<same name>.look.jpg, at most 1568 pixels on its longest side): open the copy, not the PNG.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { previewPaths } from './lib/preview-paths.mjs';
 import { ROOT, fileOfEffect } from './lib/effects.mjs';
 
 export function parseArgs(argv) {
@@ -312,6 +313,7 @@ export async function renderSheet(variants, { frames = 12, cell = 192, software 
   const script = await bundle('tools/stage/stage.ts', { only, blockSamples });
   const { page, problems, warnings, close } = await openPage({ script, software });
   try {
+    await previewPaths(page);
     if (sheets) {
       const { previewSheets } = await import('./lib/preview-sheets.mjs');
       await previewSheets(page, sheets.directory, sheets.theme);
@@ -353,6 +355,7 @@ export async function renderStrips(items, { frames = 4, cell = 192, software = f
   const { page, problems, warnings, close } = await openPage({ script, software });
   const done = [];
   try {
+    await previewPaths(page);
     for (const it of items) {
       // One set of moments for the strip: from its first row's play as styled.
       const def = defs.get(it.rows[0].effect);

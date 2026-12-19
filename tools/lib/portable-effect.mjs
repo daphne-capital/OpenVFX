@@ -17,6 +17,7 @@ export const portableSchema = JSON.parse(readFileSync(join(ROOT, 'schema', 'port
 const round = n => Math.round(n * 10000) / 10000;
 const reasons = {
   shape: 'GLSL shape', post: 'Screen shader', mesh: '3D geometry and material',
+  volume: 'Volume: fallback shape only',
   field: 'Instanced field shader', sim: 'Stateful simulation',
 };
 
@@ -92,7 +93,7 @@ function sample(plan, o) {
           const disabled = part?.off || use.empty || (st.reduced && (use.flash || use.warp));
           let reason = reasons[kind];
           const look = part?.sprite ? { ...b.look, mark: part.sprite } : b.look;
-          if (spec && pictureOf(spec.sprite, look)) reason = 'Picture texture';
+          if (spec && (pictureOf(spec.sprite, look) || (spec.sheet && look.mark === undefined && look.pictures?.[spec.sheet]))) reason = 'Picture texture';
           if (use.warp) reason = use.fallbackShape ? 'Scene warp: fallback shape only' : 'Scene warp: no scene or visible fallback (transparent)';
           if (disabled || reason) {
             if (disabled) layer.disabled = true;

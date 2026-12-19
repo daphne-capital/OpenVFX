@@ -43,7 +43,7 @@
     } },
     "light": { "type": "object", "required": ["x", "y", "z", "r", "g", "b", "radius", "intensity"], "additionalProperties": { "type": "number" } },
     "layer": { "type": "object", "required": ["kind", "name", "at", "when", "dur", "loop", "blend"], "properties": {
-      "kind": { "enum": ["sprites", "ribbon", "trail", "text", "light", "shape", "post", "field", "sim", "mesh"] },
+      "kind": { "enum": ["sprites", "ribbon", "trail", "text", "light", "shape", "post", "field", "sim", "mesh", "volume"] },
       "name": { "type": ["string", "null"] }, "at": { "type": "number" }, "when": { "enum": ["start", "stop"] }, "dur": { "type": "number" },
       "loop": { "type": "boolean" }, "blend": { "enum": ["mixed", "normal", "add", "multiply", "screen"] }, "disabled": { "const": true },
       "sheet": { "type": "string", "pattern": "^[^/\\\\]+\\.json$" }, "reason": { "type": "string", "minLength": 1 }, "screen": { "type": "boolean" },

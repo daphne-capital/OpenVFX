@@ -14,6 +14,8 @@ import type { EffectDef, Fx, Particle, ShapeDef, SpritesSpec } from '../../core/
 /** Only for isolated sheets and portable sampling. Indices include disabled layers but not motion. */
 export interface SheetCapture {
   layer?: number;
+  /** Let isolated six-way marks see their emitters, without exporting extra light tracks. */
+  sheetLighting?: boolean;
   built?: (builder: Builder) => void;
   sprite?: (spec: SpritesSpec) => void;
   particle?: (p: Particle) => void;
@@ -28,7 +30,7 @@ export interface SheetClock { age: number; stopAge: number; parts?: Readonly<Rec
 
 /** One declared layer or timed event, as the sheet planner sees it. */
 export interface LayerRecord {
-  kind: 'sprites' | 'ribbon' | 'trail' | 'mesh' | 'shape' | 'post' | 'text' | 'light' | 'sim' | 'motion';
+  kind: 'sprites' | 'ribbon' | 'trail' | 'mesh' | 'volume' | 'shape' | 'post' | 'text' | 'light' | 'sim' | 'motion';
   at: number;
   when: 'start' | 'stop';
   /** Seconds, resolved the way core/layers.ts resolves a layer clock. */
@@ -38,6 +40,7 @@ export interface LayerRecord {
   period?: number;
   /** Sprites: births are spread over this many seconds of each period. */
   emit?: number;
+  path?: import('../../core/field-paths.ts').FieldPathName;
   lifeMax?: number;
   byRate?: boolean;
   /** Posts: the shape name and whether it is a flash or a scene warp. Lights: the colour role and reach. */
@@ -121,7 +124,9 @@ function wrapFx(fx: Fx, def: EffectDef, clock: SheetClock, record: LayerRecord[]
     // The wrapped Fx is the core's own Builder for this play, so it answers for the style being baked.
     recoloured: (part) => fx.recoloured(part),
     field(spec) {
-      record.push(onPartClock(spritesRecord(def, spec), modsOf(spec.name)));
+      const r = spritesRecord(def, spec);
+      if (spec.path) r.path = spec.path;
+      record.push(onPartClock(r, modsOf(spec.name)));
       fx.field({ ...spec, prewarm: false });
     },
     sprites(spec) {
@@ -136,6 +141,10 @@ function wrapFx(fx: Fx, def: EffectDef, clock: SheetClock, record: LayerRecord[]
     trail(spec) {
       timed('trail', spec);
       fx.trail(spec);
+    },
+    volume(spec) {
+      timed('volume', spec, { shape: spec.fallback.name });
+      fx.volume(spec);
     },
     mesh(spec) {
       timed('mesh', spec);
@@ -183,7 +192,10 @@ export function wrapForSheet(def: EffectDef, clock: SheetClock, record: LayerRec
     // The player always passes its Builder. Replace entries, not draw methods: disabled layers share one object.
     const builder = fx as Builder;
     if (capture.layer !== undefined) {
+      // Light layers emit no marks. Keep them as illumination inputs when the
+      // isolated layer is baked from directional matter instead of live data.
       builder.layers.forEach((_, i) => {
+        if (capture.sheetLighting && builder.uses[i]?.kind === 'light') return;
         if (i !== capture.layer) builder.layers[i] = { draw() {} };
       });
     }

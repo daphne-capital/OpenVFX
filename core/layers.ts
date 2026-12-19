@@ -2,16 +2,17 @@
 // run's age and seed, which is what makes effects seekable, testable and bakeable.
 import { sheetOf, sheetTime } from './flipbook.ts';
 import { ParticleSlots, spriteSchedule } from './budget.ts';
-import { at, clamp01, fall, lerp, pick, TAU } from './curve.ts';
+import { at, clamp01, fall, lerp, maxOf, pick, TAU } from './curve.ts';
 import type { Place, ShapeItem, TextItem } from './frame.ts';
 import { Frame, reducedLights } from './frame.ts';
 import { addOf, bounced, dressed, FLAT, flatFade, flatLevel, flatShape, FLIGHT, markShape, modsOf, NO_MODS, pictureMark, pictureOf, placed, SPRITE_SHAPES, uprightRot } from './part.ts';
 import type { Mods } from './part.ts';
 import { hash, hash01, noise1, Rng } from './rng.ts';
-import { fieldPacket } from './field.ts';
+import { fieldPacket, spatialField } from './field.ts';
 import type { FieldSpec } from './types.ts';
 import { materialLook } from './materials.ts';
 import type { Material } from './materials.ts';
+import { matterVolume, volumeLayer, type VolumeSpec } from './volume.ts';
 import { meshBatch } from './mesh.ts';
 import type { MeshSpec } from './mesh.ts';
 import { simLayer } from './sim.ts';
@@ -29,6 +30,7 @@ export type { Mods } from './part.ts';
 
 /** The live state of one playing effect, as its layers see it. */
 export interface Run {
+  readonly fieldPaths?: import('./field-paths.ts').FieldPaths;
   def: EffectDef;
   look: Look;
   seed: number;
@@ -74,12 +76,15 @@ export interface Layer {
 }
 /** One declared layer, as the registry and the gate see it. */
 export interface LayerUse {
+  from3d?: FieldSpec['from3d'];
+  path?: FieldSpec['path'];
   sheet?: ShapeSpec['sheet'];
   /** Opt-in colour law and the actual painted roles, in axis order, for description and the gate. */
   material?: Material;
   materialRoles?: readonly Role[];
   materialColors?: readonly Rgb[];
-  kind: 'sprites' | 'field' | 'ribbon' | 'trail' | 'shape' | 'post' | 'text' | 'light' | 'sim' | 'mesh';
+  kind: 'sprites' | 'field' | 'ribbon' | 'trail' | 'shape' | 'post' | 'text' | 'light' | 'sim' | 'mesh' | 'volume';
+  sequence?: string;
   geometry?: MeshSpec['geometry'];
   /** The part this layer belongs to (LayerTiming.name), when it has one. */
   name?: string;
@@ -272,7 +277,13 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
   const solid = isGlow ? 0 : look.solid;
   const level = flatLevel(solid > 0 ? baseAlpha : 1, false);
   if (field) particles.instanced = true;
-  const packet = field && fieldPacket(field, { index, look, top, vertical, ax, ay, drag, paint, alphaOver,
+  const flight = spec.flight;
+  const spatial = !!flight || (field && spatialField(field));
+  // Recorded rebounds are instanced. Stretched streaks and animated pictures need the sprite cursor.
+  const track: FieldSpec | undefined = flight?.path && !sheet && !spec.each && !stretch && typeof spec.color !== 'function'
+    ? { ...spec, ...flight, color: spec.color } : undefined;
+  const source = field ?? track;
+  const packet = source && fieldPacket(source, { index, look, top, vertical, ax, ay, drag, paint, alphaOver,
     period, emit, turns, shape, soft, param, add, outline, solid, level, rotMode, picAspect: pic ? picAspect : 0,
     floor: clock.ground ? null : look.floor });
   const p = PARTICLE;
@@ -291,12 +302,26 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
       const endA = END.a;
       const endS = END.s;
       const endO = END.o;
-      const pl = placed(run, clock.ground, spec.flat === true, m);
+      // A floor-based 3D view keeps the cloud fixed as the camera orbits. In a screen
+      // view the normal is the depth axis, as for ordinary sprites.
+      const pending = run.frame.deferSpatial && spatial && (field || track) && particles.limit > 0
+        && lt < Math.min(stopLt, period === Infinity ? emit : Infinity) + maxOf(spec.life);
+      if (pending) run.frame.needsSpatial = true;
+      const world = spatial && !pending && !run.frame.flatParticles && !clock.ground && (run.view.groundN[0] !== run.view.normal[0]
+        || run.view.groundN[1] !== run.view.normal[1] || run.view.groundN[2] !== run.view.normal[2]
+        || run.view.groundY[2] === -1);
+      const pl = placed(run, world || clock.ground, spec.flat === true, m);
       const frame = run.frame;
       const upright = pic?.upright === true ? uprightRot(pl, run.view) : null;
-      if (packet) {
-        packet(run, pl, particles, lt, stopLt, endA * (clock.loop ? run.rise : 1), endS, endO, upright, pic);
+      if (packet && (!track || (!pending && !run.frame.skipPaths && (world || run.frame.lazyPaths || (track.path && run.fieldPaths?.[track.path]))))) {
+        packet(run, pl, particles, lt, stopLt, endA * (clock.loop ? run.rise : 1), endS, endO, upright, pic, world);
         return;
+      }
+      // The floor basis is X, -Z, Y. Put height on Y and depth on Z without turning the quad.
+      if (world && flight) {
+        const { byx, byy, byz } = pl;
+        pl.byx = pl.bnx; pl.byy = pl.bny; pl.byz = pl.bnz;
+        pl.bnx = -byx; pl.bny = -byy; pl.bnz = -byz;
       }
       const stretching = amount > 0 && cap > 1 && Number.isFinite(cap) && !run.reduced && !pic;
       const texBefore = frame.tex;
@@ -362,8 +387,22 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
           gy += Math.sin(bearing) * look.lift;
         }
         const speed = pick(spec.speed, RNG.next(), 0);
-        const vx = Math.cos(theta) * speed;
-        const vy = Math.sin(theta) * speed;
+        let z = 0, vz = 0, plane = speed;
+        if (world && flight) {
+          const height = 2 * ra - 1, rad = flight.from3d.r * Math.cbrt(rb);
+          const radius = rad * Math.sqrt(1 - height * height);
+          x0 = flight.from3d.at[0] + Math.cos(outward) * radius;
+          y0 = flight.from3d.at[1] + Math.sin(outward) * radius;
+          const tilt = (flight.tilt ?? 0) + Math.asin(2 * pr[3] - 1) * .74;
+          const dragZ = flight.dragZ ?? drag, launch = Math.sin(tilt) * speed;
+          const decayZ = Math.exp(-dragZ * age);
+          z = flight.from3d.at[2] + height * rad + launch * (dragZ > 1e-4 ? (1 - decayZ) / dragZ : age);
+          vz = launch * decayZ;
+          if (flight.flowZ) z += flight.flowZ * age * Math.sin(6 * pr[1] + age);
+          plane *= Math.cos(tilt);
+        }
+        const vx = Math.cos(theta) * plane;
+        const vy = Math.sin(theta) * plane;
         let d = age;
         let g = 0.5 * age * age;
         let decay = 1;
@@ -432,14 +471,14 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
           : pick(rotMode, RNG.next(), 0) + spin;
         paint(u, pr[2], RGB);
         p.i = i; p.n = n; p.u = u; p.age = age; p.life = life;
-        p.x = x; p.y = y; p.z = spec.depth ? (pr[3] - 0.5) * spec.depth : 0;
+        p.x = x; p.y = y; p.z = spec.depth ? (pr[3] - 0.5) * spec.depth : z;
         p.vx = vxNow; p.vy = vyNow; p.size = size; p.aspect = aspect; p.rot = rot;
         const lifeFade = at(alphaOver, u, 1);
         p.alpha = baseAlpha * lifeFade;
         p.rgb[0] = RGB[0]; p.rgb[1] = RGB[1]; p.rgb[2] = RGB[2];
         p.glow = add;
         if (spec.each) spec.each(p);
-        if (stretching) stretchMark(p, pl, run.view, m.rate, amount, cap);
+        if (stretching) stretchMark(p, pl, run.view, m.rate, amount, cap, vz);
         // An alpha `each` lowered (the soft edge of an area, a flicker) is a fade like the fade over life.
         const eachFade = spec.each && p.alpha < baseAlpha * lifeFade ? Math.max(0, p.alpha) / (baseAlpha * lifeFade) : 1;
         // What the game asked for stands whatever `each` wrote: its blend, and its floor under a particle that started above it.
@@ -626,7 +665,7 @@ function fillShape(item: ShapeItem, shape: ShapeDef, spec: { color?: Role; color
   item.c[3] = playSeed; item.c[7] = hw; item.c[11] = hh;
 }
 
-function shapeLayer(shape: ShapeDef, spec: ShapeSpec, def: EffectDef, look: Look, index: number, m: Mods): Layer {
+function shapeLayer(shape: ShapeDef, spec: ShapeSpec, def: EffectDef, look: Look, index: number, m: Mods, matter?: VolumeSpec): Layer {
   const clock = clockOf(spec, def);
   const turns = clock.loop ? turnsOf(def, clock.dur, m.rate) : 1;
   const item = shapeItem(shape);
@@ -649,7 +688,7 @@ function shapeLayer(shape: ShapeDef, spec: ShapeSpec, def: EffectDef, look: Look
   const standAdd = pic ? addOf(look, 0) : add;
   const particles = stand ? new ParticleSlots(1, clock.at + m.delay, clock.stop) : undefined;
   if (particles && !clock.loop) particles.until = particles.at + (clock.dur + TICK) / m.rate;
-  return {
+  const layer: Layer = {
     particles,
     draw(run) {
       const lt = phase(clock, run, m);
@@ -677,6 +716,11 @@ function shapeLayer(shape: ShapeDef, spec: ShapeSpec, def: EffectDef, look: Look
           pic?.upright === true ? uprightRot(pl, run.view) : at(spec.rot, u, 0), stand.shape, c0[0], c0[1], c0[2], a * END.o,
           sheet ? sheetTime(sheet, u * clock.dur, u, hash01(run.seed, index)) : soft ? 1 : look.edge, stand.param, standAdd, !pic && !soft && look.outline > 0 && standAdd < 0.5 ? look.outline : 0, 0.5, u);
         if (pic) frame.tex = texBefore;
+        if (matter && sheet && frame.volumeSlots !== undefined) {
+          fillShape(item, shape, spec, look, u, hash01(run.seed, 0x91a7), w, h);
+          item.t[0] = lt; item.t[1] = u; item.t[2] = hash01(run.seed, index, PHASE.k); item.t[3] = a * END.o;
+          item.add = add;
+        }
         return;
       }
       if (flat) flatFade(flat, solid, clamp01((own / flat.peak) * fade));
@@ -704,6 +748,7 @@ function shapeLayer(shape: ShapeDef, spec: ShapeSpec, def: EffectDef, look: Look
       run.frame.items.push(item);
     },
   };
+  return matter ? volumeLayer(matter, layer, item) : layer;
 }
 
 function postLayer(shape: ShapeDef, spec: PostSpec, def: EffectDef, look: Look, index: number, m: Mods): Layer {
@@ -908,6 +953,8 @@ export class Builder implements Fx {
 
   field(spec: FieldSpec): void {
     const use: LayerUse = { kind: 'field', name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start', ground: spec.space === 'ground' };
+    if (spec.from3d) use.from3d = spec.from3d;
+    if (spec.path) use.path = spec.path;
     if ((spec.rate ?? spec.count) === 0) use.empty = true;
     this.uses.push(use);
     const part = this.paintedPart(spec);
@@ -915,6 +962,8 @@ export class Builder implements Fx {
   }
   sprites(spec: SpritesSpec): void {
     const use: LayerUse = { kind: 'sprites', ...(spec.sheet ? { sheet: spec.sheet } : {}), name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start', ground: spec.space === 'ground' };
+    if (spec.flight) use.from3d = spec.flight.from3d;
+    if (spec.flight?.path) use.path = spec.flight.path;
     if ((spec.rate ?? spec.count) === 0) use.empty = true;
     this.uses.push(use);
     const part = this.paintedPart(spec);
@@ -939,7 +988,21 @@ export class Builder implements Fx {
     // A picture stands in for a part once, where its first shape is: the part's other shapes are left out.
     const again = part !== null && typeof part.look.mark === 'object' && spec.name !== undefined && this.pictured.has(spec.name);
     if (part && typeof part.look.mark === 'object' && spec.name !== undefined) this.pictured.add(spec.name);
-    this.layers.push(part && !again ? dressed(shapeLayer(def, spec, this.def, part.look, this.layers.length, part.mods), part.look) : OFF);
+    const matter = part && part.look.mark === undefined && (!spec.name || this.parts?.[spec.name]?.volumetric !== false)
+      ? matterVolume(spec, def, spec.sheet ? part.look.pictures?.[spec.sheet] : undefined) : undefined;
+    this.layers.push(part && !again ? dressed(shapeLayer(def, spec, this.def, part.look, this.layers.length, part.mods, matter), part.look) : OFF);
+  }
+  volume(spec: VolumeSpec): void {
+    const { fallback, sequence, material } = spec;
+    if (!fallback?.name || fallback.flash || fallback.warp) throw new Error('A volume needs an ordinary fallback shape');
+    this.uses.push({ kind: 'volume', name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start',
+      fallback: true, fallbackShape: true, shape: fallback.name, sequence, p: spec.p });
+    const flat: ShapeSpec = { ...spec, material, color: spec.color ?? 'core', color2: spec.color2 ?? 'primary',
+      color3: spec.color3 ?? 'secondary', glow: spec.glow ?? (material === 'fire' ? 0.65 : 0) };
+    const part = this.paintedPart(flat);
+    if (!part) { this.layers.push(OFF); return; }
+    const layer = shapeLayer(fallback, flat, this.def, part.look, this.layers.length, part.mods);
+    this.layers.push(dressed(spec.volumetric === false || this.parts?.[spec.name]?.volumetric === false ? layer : volumeLayer(spec, layer), part.look));
   }
   mesh(spec: MeshSpec): void {
     this.uses.push({ kind: 'mesh', name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start', ground: true,

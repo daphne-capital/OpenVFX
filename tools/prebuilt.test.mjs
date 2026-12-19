@@ -18,6 +18,8 @@ import vm from 'node:vm';
 import { gzipSync } from 'node:zlib';
 import { findBrowser, openPage } from './lib/browser.mjs';
 import { ROOT } from './lib/effects.mjs';
+import { shipped } from './lib/simbake-presets.mjs';
+import { FIELD_PATH_NAMES } from '../core/field-paths.ts';
 import { browserStatus } from './lib/test-kit.mjs';
 import { publish, windowsLineEndings } from './registry.mjs';
 import { PLAIN_DIR } from './lib/plain.mjs';
@@ -377,7 +379,7 @@ describe('in a copy of the tree', () => {
   before(async () => {
     rmSync(root, { recursive: true, force: true });
     const keep = (path) => !/\.test\.(?:ts|mjs)$/.test(path);
-    for (const part of ['core', 'shapes', 'blocks', 'themes', 'elements', 'events', 'hosts', 'render', 'effects', 'package.json', 'docs/OFFLINE.md', 'tools/lib/prebuilt.mjs', 'tools/lib/effects.mjs', 'tools/lib/role-record.mjs', 'tools/vfx.mjs', 'registry/roles']) {
+    for (const part of ['core', 'shapes', 'blocks', 'paths', 'themes', 'elements', 'events', 'hosts', 'render', 'effects', 'package.json', 'docs/OFFLINE.md', 'tools/lib/prebuilt.mjs', 'tools/lib/effects.mjs', 'tools/lib/role-record.mjs', 'tools/vfx.mjs', 'registry/roles']) {
       cpSync(join(ROOT, part), join(root, part), { recursive: true, filter: keep });
     }
     copy = await import(pathToFileURL(join(root, 'tools', 'lib', 'prebuilt.mjs')).href);
@@ -1539,8 +1541,12 @@ describe('a registry published with --js: node tools/registry.mjs --out <dir> --
   test('every path is one any static host and a checksum list take: plain folder names, a known ending', () => {
     // Folder names of letters, digits, _ and - only (no dots: v0, not 0.1.0), so a manifest that pins each file by
     // its sha256 needs one more file ending, js, and nothing else to carry a release with its JavaScript.
-    // The shipped simulation sheets are the only pictures: files/sheets/<name>.png, each beside its .json.
-    const odd = tree(out).filter((path) => !/^(?:[\w-]+\/)*[\w.-]+\.(?:json|mjs|ts|txt|js)$/.test(path) && !/^files\/sheets\/[\w-]+\.png$/.test(path));
+    // Only shipped sheet pictures, directional panels and field path textures can be binary.
+    const binary = new Set([
+      ...Object.keys(shipped).flatMap(name => [`files/sheets/${name}.png`, `files/sheets/${name}.six.png`]),
+      ...FIELD_PATH_NAMES.map(name => `files/paths/${name}.bin`),
+    ]);
+    const odd = tree(out).filter(path => !/^(?:[\w-]+\/)*[\w.-]+\.(?:json|mjs|ts|txt|js)$/.test(path) && !binary.has(path));
     assert.deepEqual(odd, []);
   });
 

@@ -7,16 +7,24 @@ export type JetPlan = {
   );
 };
 
-export function jets({ solver: s, preset, cell, frames }: JetPlan) {
+import { lobes, shrink, type Lobes } from './simbake-light.ts';
+
+export function jets({ solver: s, preset, cell, frames }: JetPlan, lighting?: Lobes[],
+  captureDust?: (frame: number, x: number, y: number, z: number, radius: number, tilt: number, opacity: number) => void) {
   let seed = s.noiseSeed;
   const rnd = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
   const streams = Array.from({ length: s.jets }, (_, i) => {
     const a = 2 * Math.PI * (i + .55 * rnd()) / s.jets;
     return { x: Math.cos(a), z: Math.sin(a), speed: rnd(), size: rnd(), lift: rnd(), phase: rnd() * 6.28 };
   });
-  return Array.from({ length: frames }, (_, index) => {
+  return Array.from({ length: frames }, (_, frame) => {
+    const index = frame;
     const pixels = new Uint8Array(cell * cell * 4);
-    if (!index || index === frames - 1) return pixels;
+    const panels = lighting && lobes(cell);
+    if (!index || index === frames - 1) {
+      if (panels) lighting!.push(shrink(panels, cell));
+      return pixels;
+    }
     const t = index / (frames - 1), fade = Math.min(1, t * 14, (1 - t) * 3);
     // Project each fluid parcel as an oriented ellipsoid; its upper rim catches the sky.
     function drop(x: number, y: number, r: number, stretch: number, tilt: number, density: number, heat: number, soft = false) {
@@ -35,6 +43,21 @@ export function jets({ solver: s, preset, cell, frames }: JetPlan) {
         const old = pixels[k]! / 255 * (1 - a);
         const sum = a + old;
         if (sum < .5 / 255) continue;
+        if (panels) {
+          // Normal of the tilted ellipsoid, with image y down. Composite over
+          // previous drops in the exact order (and coverage) of the colour bake.
+          const along = u*c + v*b, across = (v*c - u*b)/(stretch*stretch);
+          const nx = along*c - across*b, ny = -along*b - across*c, nz = Math.sqrt(d);
+          const gain = .5 / Math.hypot(nx, ny, nz);
+          for (let side = 0; side < 2; side++) {
+            const dst = panels[side]!;
+            dst[k+3] = Math.round(255*sum);
+            for (let axis = 0; axis < 3; axis++) {
+              const n = axis === 0 ? nx : axis === 1 ? ny : nz;
+              dst[k+axis] = Math.round((old*dst[k+axis]! + a*255*(.5 + (side ? -gain : gain)*n))/sum);
+            }
+          }
+        }
         pixels[k] = pixels[k+3] = Math.round(255 * sum);
         pixels[k+1] = Math.round((old*pixels[k+1]! + a*255*Math.min(1, heat + (soft ? 0 : .44*light))) / sum);
         pixels[k+2] = Math.round((old*pixels[k+2]! + a*255*light) / sum);
@@ -50,8 +73,10 @@ export function jets({ solver: s, preset, cell, frames }: JetPlan) {
           for (let h = 0; h < 4; h++) {
             const spin = p.phase + t*6 + h*1.6;
             const r = (.025 + .055*t) * (.66 + p.size*.67);
-            drop(x + Math.sin(spin)*r*.46, y - p.lift*t*.13 + Math.cos(spin)*r*.55,
-              r, .84, spin, (.54 - .37*t)*(.6 + p.lift), .17 + .08*p.size, true);
+            const dx = x + Math.sin(spin)*r*.46, dy = y - p.lift*t*.13 + Math.cos(spin)*r*.55;
+            const opacity = (.54 - .37*t)*(.6 + p.lift);
+            captureDust?.(frame, dx, dy, .5 + radius*p.z, r, spin, opacity*fade);
+            drop(dx, dy, r, .84, spin, opacity, .17 + .08*p.size, true);
           }
         } else {
           const angle = Math.atan2(p.z, p.x);
@@ -97,6 +122,7 @@ export function jets({ solver: s, preset, cell, frames }: JetPlan) {
         drop(x + .045*t*p.x, base-height*(1.11 + .13*p.speed), .008 + .003*p.lift, 1.35, p.x*.42, .86, .65);
       }
     }
+    if (panels) lighting!.push(shrink(panels, cell));
     return pixels;
   });
 }

@@ -1,5 +1,6 @@
 // Per-player limits. The player keeps its clocks, draw order and handles; only the number of marks an emitter
 // may draw changes. In particular, a quality change never rebuilds an effect or replays a running simulation.
+import { MAX_SHEET_LIGHTS } from './flipbook-glsl.ts';
 import { maxOf } from './curve.ts';
 import { FIELD_ADD, FIELD_ALPHA, FIELD_PEAK } from './field.ts';
 import type { Frame, MeshItem, ShapeItem } from './frame.ts';
@@ -103,25 +104,64 @@ interface Play {
 
 const limit = (n?: number): number => typeof n === 'number' && Number.isFinite(n) && n >= 0 ? n : Infinity;
 
-export class Budget {
-  readonly effects: number;
-  readonly particles: number;
-  private readonly brightness: number;
-  private readonly target: number;
+/** Shared hysteresis for update-driven particle budgets and host frame intervals. */
+export class FrameFeedback {
   private average = 0;
   private streak = 0;
   private trial = 0;
   private trialCost = 0;
   private recovery = 45;
+  private readonly target: number;
+  constructor(target: number) { this.target = target; }
+  /** update() receives seconds. Bound the effect of long pauses and never use wall time in a replay. */
+  step(dt: number, canDrop: boolean, canRaise: boolean): number {
+    if (this.target === Infinity || !(dt > 0) || !Number.isFinite(dt)) return 0;
+    const ratio = Math.min(2, dt * 1000 / this.target);
+    this.average += (ratio - this.average) * (this.average === 0 ? 1 : 0.125);
+    if (this.average > 1.05) this.streak = Math.max(0, this.streak) + 1;
+    else if (this.average < 0.9) this.streak = Math.min(0, this.streak) - 1;
+    else this.streak = 0;
+    // A raise is a trial: if it quickly forces a drop, the low cost at the old level was not spare
+    // capacity. Back off retries until the load really drops, or the higher level proves sustainable.
+    if (this.trial > 0 && --this.trial === 0) this.recovery = 45;
+    if (this.average < this.trialCost * 0.85) this.recovery = 45;
+    if (canDrop && this.streak >= 6) {
+      this.recovery = this.trial > 0 ? Math.min(2880, this.recovery * 4) : 45;
+      this.trial = 0;
+      this.streak = 0;
+      return -1;
+    } else if (canRaise && this.streak <= -this.recovery) {
+      this.trialCost = this.average;
+      this.trial = 45;
+      this.streak = 0;
+      return 1;
+    }
+    return 0;
+  }
+}
+
+export class Budget {
+  readonly effects: number;
+  readonly volumes?: number;
+  readonly particles: number;
+  private readonly brightness: number;
+  readonly sheetLights: number;
+  private readonly target: number;
+  private readonly feedback: FrameFeedback;
+  private fieldScale = 1;
   level = 1;
   private readonly hits: ParticleSlots[] = [];
   private readonly background: ParticleSlots[] = [];
 
   constructor(options: NonNullable<VfxOptions['budget']>) {
     this.effects = Math.floor(limit(options.effects));
+    const volumes = limit(options.volumes);
+    if (volumes !== Infinity) this.volumes = Math.floor(volumes);
     this.particles = Math.floor(limit(options.particles));
     this.brightness = limit(options.brightness);
+    this.sheetLights = Math.min(MAX_SHEET_LIGHTS, Math.floor(limit(options.sheetLights)));
     this.target = limit(options.frameMs) || Infinity;
+    this.feedback = new FrameFeedback(this.target);
   }
 
   private building = 0;
@@ -159,45 +199,25 @@ export class Budget {
     return live;
   }
 
-  /** update() receives seconds. Bound the effect of long pauses and never use wall time in a replay. */
   step(dt: number): void {
-    if (this.target === Infinity || !(dt > 0) || !Number.isFinite(dt)) return;
-    const ratio = Math.min(2, dt * 1000 / this.target);
-    this.average += (ratio - this.average) * (this.average === 0 ? 1 : 0.125);
-    if (this.average > 1.05) this.streak = Math.max(0, this.streak) + 1;
-    else if (this.average < 0.9) this.streak = Math.min(0, this.streak) - 1;
-    else this.streak = 0;
-    // A raise is a trial: if it quickly forces a drop, the low cost at the old level was not spare
-    // capacity. Back off retries until the load really drops, or the higher level proves sustainable.
-    if (this.trial > 0 && --this.trial === 0) this.recovery = 45;
-    if (this.average < this.trialCost * 0.85) this.recovery = 45;
-    if (this.level > 0.25 && this.streak >= 6) {
-      this.recovery = this.trial > 0 ? Math.min(2880, this.recovery * 4) : 45;
-      this.trial = 0;
-      this.level -= 0.25;
-      this.streak = 0;
-    } else if (this.level < 1 && this.streak <= -this.recovery) {
-      this.trialCost = this.average;
-      this.trial = 45;
-      this.level += 0.25;
-      this.streak = 0;
-    }
+    this.level += this.feedback.step(dt, this.level > .25, this.level < 1) * .25;
   }
 
   /** A draw callback may restyle a later play after prepare. Keep its reservations until the next split. */
   replace(previous: Play['layers'], layers: Play['layers']): void {
-    if (this.particles === Infinity && this.target === Infinity) return;
+    if (this.particles === Infinity && this.target === Infinity && this.fieldScale === 1) return;
     for (let i = 0; i < layers.length; i++) {
       const p = layers[i]?.particles;
       if (!p) continue;
-      p.reset(this.level);
+      p.reset(p.instanced ? this.level * this.fieldScale : this.level);
       if (this.particles !== Infinity) p.limit = Math.min(p.limit, previous[i]?.particles?.limit ?? 0);
     }
   }
 
   /** Split the available slots before drawing, independently of camera depth, art style and layer batching. */
-  prepare(plays: readonly Play[]): void {
-    if (this.particles === Infinity && this.target === Infinity) return;
+  prepare(plays: readonly Play[], fields = 1): void {
+    if (this.particles === Infinity && this.target === Infinity && fields === 1 && this.fieldScale === 1) return;
+    this.fieldScale = fields;
     const { hits, background, level } = this;
     // Scale the ceiling too. If demand is far above the hard limit, scaling demand alone would save no work.
     const capacity = this.particles === 0 ? 0 : Math.max(1, Math.floor(this.particles * level));
@@ -206,7 +226,7 @@ export class Budget {
       for (const layer of play.layers) {
         const p = layer.particles;
         if (!p || !p.count) continue;
-        p.reset(level);
+        p.reset(p.instanced ? level * fields : level);
         const age = play.age - (p.onStop ? play.stopAge : 0);
         if (age + 1e-9 < p.at || age > p.until) { p.limit = 0; continue; }
         if (p.count === Infinity) sims++;
@@ -279,6 +299,7 @@ export class Budget {
         const flat = item.fallback && item.fallback.add > 0 ? item.fallback.t[3] * item.fallback.add : 0;
         total += Math.max(solid, flat);
       }
+      if (item.kind === 'volume' && !item.sheet && item.fallback.add > 0) total += item.fallback.t[3] * item.fallback.add;
       if (item.kind === 'shape' && item.add > 0) total += item.t[3] * item.add;
     }
     for (let i = 0; i < frame.markCount * MARK_FLOATS; i += MARK_FLOATS) {
@@ -312,6 +333,7 @@ export class Budget {
       item.add = factor > 0 ? item.add * gain / factor : 0;
     };
     for (const item of items) {
+      if (item.kind === 'volume' && !item.sheet) dim(item.fallback);
       if (item.kind === 'shape') dim(item);
       else if (item.kind === 'mesh') {
         dim(item);

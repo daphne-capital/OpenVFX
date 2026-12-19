@@ -21,7 +21,7 @@ import { TOGETHER_LEVEL, togetherWays } from './wide.mjs';
 import { comboHolds, varyHolds } from './takes.mjs';
 import { variantChecks } from './variants.mjs';
 
-import { fieldPoints } from './field.mjs';
+import { fieldPaths, fieldPoints } from './field.mjs';
 import { meshBoxes } from './mesh.mjs';
 
 const MARK = 20;
@@ -94,7 +94,7 @@ export function stage(def, o = {}) {
   // `audio` keeps looping-sound starts and stops in the order they happened, so a start after the last stop is seen.
   const log = { warnings: [], feel: [], sounds: [], signals: [], soundStops: 0, audio: [] };
   const vfx = createVfx({
-    theme: o.theme ?? theme('neon'), element: o.element ?? null, effects: [def], seed: 7, unit: 1, yDown: false,
+    fieldPaths, theme: o.theme ?? theme('neon'), element: o.element ?? null, effects: [def], seed: 7, unit: 1, yDown: false,
     density: o.density ?? 1, reducedMotion: o.reduced === true, flashSafe: o.flashSafe !== false, backdrop: o.backdrop ?? 'dark',
     // With a scene image the frame holds the effect's warps; without one, their fallbacks. Both are checked.
     sceneImage: o.scene === true,
@@ -710,6 +710,10 @@ export function behave(def) {
     const summary = describeEffect(def, theme('neon'));
     numbers.kinds = summary.kinds;
     numbers.layers = summary.layers.length;
+    if (summary.kinds.includes('volume')) {
+      numbers.volumeLayers = summary.layers.filter(l => l.kind === 'volume').length;
+      add('volume-cost', false, 'The gate measures volume fallbacks. Profile ray marching with the game camera and depth buffer.', 'warn');
+    }
     numbers.flashLayers = summary.flashes;
     numbers.moves = summary.moves;
     add('has-sound', numbers.sounds.length > 0, numbers.sounds.length > 0 ? numbers.sounds.map((e) => `${e.name}@${e.t.toFixed(2)}s`).join(', ') : 'no sound is timed to this effect: every effect ships with at least one');

@@ -34,6 +34,12 @@ export interface SheetPicture {
   aspect?: number;
   tint?: boolean;
   upright?: boolean;
+  matter?: boolean;
+  grid?: { columns: number; rows: number };
+  frames?: number;
+  loop?: boolean;
+  randomStart?: boolean;
+  sixWay?: string;
 }
 
 export const isSheetPicture = (v: unknown): v is SheetPicture => typeof v === 'object' && v !== null && typeof (v as { file?: unknown }).file === 'string';
@@ -45,8 +51,8 @@ export const isSheetPicture = (v: unknown): v is SheetPicture => typeof v === 'o
 export function withPictures(style: SheetStyle | null | undefined, image: (file: string) => unknown): SheetStyle | null | undefined {
   if (!style) return style;
   const made = (p: SheetPicture): Picture => {
-    const { file, ...rest } = p;
-    return { ...rest, image: image(file) };
+    const { file, sixWay, ...rest } = p;
+    return { ...rest, image: image(file), ...(sixWay && { sixWay: { image: image(sixWay) } }) };
   };
   let out: SheetStyle = style;
   const shapes = style.shapes as Readonly<Record<string, unknown>> | undefined;
@@ -63,8 +69,9 @@ export function withPictures(style: SheetStyle | null | undefined, image: (file:
 /** The files of every picture a style gives by file, in `shapes` and as parts' sprites. */
 export function pictureFiles(style: SheetStyle | null | undefined): string[] {
   const out: string[] = [];
-  for (const v of Object.values((style?.shapes ?? {}) as Record<string, unknown>)) if (isSheetPicture(v)) out.push(v.file);
-  for (const p of Object.values((style?.parts ?? {}) as Record<string, { sprite?: unknown } | undefined>)) if (isSheetPicture(p?.sprite)) out.push(p.sprite.file);
+  const add = (v: SheetPicture) => { out.push(v.file); if (v.sixWay) out.push(v.sixWay); };
+  for (const v of Object.values((style?.shapes ?? {}) as Record<string, unknown>)) if (isSheetPicture(v)) add(v);
+  for (const p of Object.values((style?.parts ?? {}) as Record<string, { sprite?: unknown } | undefined>)) if (isSheetPicture(p?.sprite)) add(p.sprite);
   return out;
 }
 

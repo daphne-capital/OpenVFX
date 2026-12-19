@@ -104,3 +104,52 @@ test('themed field marks fall to the play floor and keep sliding under wind', ()
   };
   assert.ok(x(1) < x(1.25));
 });
+
+test('spatial centers stay fixed under camera turns, including a radial point burst', () => {
+  const def = effect({ count: 100000, speed: 2, from3d: { shape: 'sphere', r: 0 } });
+  const game = { effects: [def], theme: neon, unit: 1 };
+  assert.deepEqual([...programsOf(game)].map(programKey), ['field3']);
+  const p = createVfx(game), sub = new Frame();
+  p.play(def.id, { seed: 5 }); p.setTime(0.5);
+  const view = { up: [0, 1, 0], groundX: [1, 0, 0], groundY: [0, 0, -1], groundN: [0, 1, 0] } as const;
+  const item = field(p.frame({ ...view, right: [1, 0, 0], normal: [0, 0, 1] }));
+  assert.equal(item.data.length, FIELD_FLOATS);
+  assert.equal(item.count, 100000);
+  fieldMarks(item, sub);
+  assert.equal(sub.markCount, CANVAS_FIELD_LIMIT);
+  const front = sub.marks.slice();
+  fieldMarks(field(p.frame({ ...view, right: [0, 0, -1], normal: [1, 0, 0] })), sub);
+  let depth = 0;
+  for (let i = 0; i < sub.markCount * 20; i += 20) {
+    const center = sub.marks.slice(i, i + 3);
+    assert.deepEqual(center, front.slice(i, i + 3));
+    assert.ok(Math.abs(Math.hypot(...center) - 1) < 1e-5);
+    depth += center[2]! ** 2;
+  }
+  assert.ok(Math.abs(depth / sub.markCount - 1 / 3) < 0.05);
+});
+
+test('tilt, gravityZ, dragZ and depth flow reach the Canvas budget prefix', () => {
+  const def = effect({ tilt: Math.PI / 2, speed: 2, gravityZ: 1, dragZ: 2, flow: { strength: 0, z: 0.5, scroll: 0 } });
+  const p = createVfx({ effects: [def], theme: neon, unit: 1, budget: { particles: 7 } });
+  p.play(def.id); p.setTime(1);
+  const sub = new Frame(); fieldMarks(field(p.frame()), sub);
+  const d = (1 - Math.exp(-2)) / 2;
+  assert.equal(sub.markCount, 7);
+  assert.ok(Math.abs(sub.marks[2]! - (2 * d + (1 - d) / 2 + 0.5)) < 1e-5);
+});
+
+test('path interpolation preserves the 3D origin and falls back without a texture', () => {
+  const def = effect({ count: 1, path: 'debris', speed: 0, from3d: { shape: 'box', w: 0, h: 0, d: 0, at: [0, 1, 3] } });
+  assert.deepEqual(describeEffect(def, neon).fieldPaths, ['debris']);
+  const debris = { name: 'debris' as const, particles: 1, takes: 1, samples: 2,
+    bytes: new Uint8Array([0, 0, 0, 42, 0, 192, 0, 42]) };
+  for (const loaded of [false, true]) {
+    const p = createVfx({ theme: neon, effects: [def], unit: 1, fieldPaths: loaded ? { debris } : {} });
+    p.play(def.id, { seed: 9 }); p.setTime(1);
+    const sub = new Frame(); fieldMarks(field(p.frame()), sub);
+    assert.equal(sub.marks[2], 3);
+    if (loaded) assert.ok(Math.abs(sub.marks[1]! - 1.5) <= 0.021);
+    else assert.equal(sub.marks[1], 1);
+  }
+});

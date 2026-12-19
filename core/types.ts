@@ -214,17 +214,37 @@ export interface Particle {
   glow: number;
 }
 
+/** Volume in local units. A cone starts at its tip and widens along the launch axis. */
+export type FieldOrigin3 = (
+  | { shape: 'sphere'; r: number }
+  | { shape: 'cone'; r: number; h: number }
+  | { shape: 'box'; w: number; h: number; d: number }
+) & { at?: Vec3 };
+
 /** Instanced, seekable particles. As sprites, but no per-particle callbacks or motion history.
  * Life curves and colour ramps are sampled at 17 evenly spaced ages. Use rate for a continuous stream. */
-export interface FieldSpec extends Omit<SpritesSpec, 'each' | 'world' | 'wobble' | 'color' | 'velocityStretch' | 'sheet'> {
+export interface FieldSpec extends Omit<SpritesSpec, 'each' | 'world' | 'wobble' | 'color' | 'velocityStretch' | 'sheet' | 'flight'> {
   color: Role | readonly Role[];
   /** Curl velocity in effect units/s, eddy scale in effect units, scroll in radians/s. */
-  flow?: { strength: number; scale?: number; scroll?: number };
+  flow?: { strength: number; scale?: number; scroll?: number; z?: number };
+  /** Replaces from. A sphere without dir or tilt launches radially, even at r=0. */
+  from3d?: FieldOrigin3;
+  /** Radians out of the xy plane; dir is the azimuth. */
+  tilt?: number;
+  /** Acceleration along local z; dragZ defaults to drag. */
+  gravityZ?: number;
+  dragZ?: number;
+  /** Sample a loaded trajectory over life; the analytic launch is the fallback. */
+  path?: import('./field-paths.ts').FieldPathName;
+  pathScale?: number;
   /** In seamless mode, fill a stream from the previous period. Set false for a baked intro. */
   prewarm?: boolean;
 }
 
 export interface SpritesSpec extends LayerTiming {
+  /** Spatial counterpart of a planar spray. Keep the ordinary sprite for a flat projection or a sheet. */
+  flight?: { from3d: { shape: 'sphere'; at: Vec3; r: number }; tilt?: number; dragZ?: number; flowZ?: number;
+    path?: import('./field-paths.ts').FieldPathName; pathScale?: number };
   /** Draw this picture from Styling.shapes when available; the procedural layer is its fallback. */
   sheet?: SheetSlot;
   /** The colour order of this layer. Set automatically by materialPaint or materialShape. */
@@ -336,6 +356,8 @@ export interface ShapeDef {
 }
 
 export interface ShapeSpec extends LayerTiming {
+  /** Keep the ordinary shape or sheet even on a ray-marching host. */
+  volumetric?: false;
   /** Draw this picture from Styling.shapes when available; the procedural layer is its fallback. */
   sheet?: SheetSlot;
   /** The colour order of this layer. Set automatically by materialPaint or materialShape. */
@@ -474,6 +496,7 @@ export interface ParamSpec {
   about: string;
 }
 
+export type { VolumeSpec } from './volume.ts';
 export type { MeshSpec } from './mesh.ts';
 export type { MeshKind } from './mesh-geometry.ts';
 /** What an effect file's `build` receives. K is the effect's own parameter names. */
@@ -507,6 +530,8 @@ export interface Fx<K extends string = string> {
   trail(spec: TrailSpec): void;
   shape(def: ShapeDef, spec: ShapeSpec): void;
   mesh(spec: import('./mesh.ts').MeshSpec): void;
+  /** Upright matter with a required shape fallback. See docs/VOLUMES.md. */
+  volume(spec: import('./volume.ts').VolumeSpec): void;
   post(def: ShapeDef, spec: PostSpec): void;
   text(spec: TextSpec): void;
   feel(spec: FeelSpec): void;
@@ -610,6 +635,8 @@ export interface Variant extends Styling {
 
 /** Changes to one named part of an effect (a layer's `name`). */
 export interface PartStyle {
+  /** Disable ray marching for every shape in this part. */
+  volumetric?: false;
   /** Leave the part out. */
   off?: boolean;
   /** Recolour only this part, as `Styling.colors`. */
@@ -934,6 +961,8 @@ export interface Binding extends Styling, Pick<PlayOptions, 'surface' | 'surface
 export interface StandardEvent extends SignalEvent { time: number; age: number }
 
 export interface VfxOptions {
+  /** Preloaded particle trajectories keyed by name. Only plays naming a set use it. */
+  fieldPaths?: import('./field-paths.ts').FieldPaths;
   /** Opt in to start, peak, impact, end and normalized authored cues. Leaves on.signal and onSignal unchanged. */
   onStandard?(event: StandardEvent): void;
   /** Game-wide defaults for the camera, look, detail, backdrop and ambient light. Explicit settings win. */
@@ -989,13 +1018,19 @@ export interface VfxOptions {
   budget?: {
     /** Maximum particle marks submitted in one frame, including custom simulations. */
     particles?: number;
+    /** Maximum ray-marched boxes per frame. Overflow still draws the ordinary shape. */
+    volumes?: number;
     /** Maximum live plays, including those delayed or in release. */
     effects?: number;
     /** Target update interval in milliseconds. Slow frames turn particle density down automatically. */
     frameMs?: number;
     /** Sum of additive alpha and scene light intensity per frame, before projection. */
     brightness?: number;
+    /** Point lights sampled per lit sheet, 0..14. Zero uses ordinary sheet shading. */
+    sheetLights?: number;
   };
+  /** Optional scene points in host coordinates, after effect lights. Read only by six-way sheets with lights on. */
+  sheetLights?: readonly import('./frame.ts').LightItem[];
   /** Set true to let effects light the scene, on a host that can show lights (three.js, OpenGames 3D, Canvas 2D with bridge lights on). Default false: effects' lights are skipped. */
   lights?: boolean;
   /**
