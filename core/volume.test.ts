@@ -138,5 +138,5 @@ test('density decoding enforces the exact bounded voxel count', async () => {
   assert.equal(result.pixels[n - 1], 23);
   await assert.rejects(decodeVolume(data(n - 1)), /Truncated/);
   await assert.rejects(decodeVolume(data(n + 1)), /Oversized/);
-  await assert.rejects(decodeVolume({ ...data(n), frames: 33 }), /Invalid/);
+  await assert.rejects(decodeVolume({ ...data(n), frames: 37 }), /Invalid/);
 });

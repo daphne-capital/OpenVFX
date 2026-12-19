@@ -9,14 +9,16 @@ export type JetPlan = {
 
 import { lobes, shrink, type Lobes } from './simbake-light.ts';
 
-export function jets({ solver: s, preset, cell, frames }: JetPlan, lighting?: Lobes[]) {
+export function jets({ solver: s, preset, cell, frames }: JetPlan, lighting?: Lobes[],
+  captureDust?: (frame: number, x: number, y: number, z: number, radius: number, tilt: number, opacity: number) => void) {
   let seed = s.noiseSeed;
   const rnd = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
   const streams = Array.from({ length: s.jets }, (_, i) => {
     const a = 2 * Math.PI * (i + .55 * rnd()) / s.jets;
     return { x: Math.cos(a), z: Math.sin(a), speed: rnd(), size: rnd(), lift: rnd(), phase: rnd() * 6.28 };
   });
-  return Array.from({ length: frames }, (_, index) => {
+  return Array.from({ length: frames }, (_, frame) => {
+    const index = frame;
     const pixels = new Uint8Array(cell * cell * 4);
     const panels = lighting && lobes(cell);
     if (!index || index === frames - 1) {
@@ -71,8 +73,10 @@ export function jets({ solver: s, preset, cell, frames }: JetPlan, lighting?: Lo
           for (let h = 0; h < 4; h++) {
             const spin = p.phase + t*6 + h*1.6;
             const r = (.025 + .055*t) * (.66 + p.size*.67);
-            drop(x + Math.sin(spin)*r*.46, y - p.lift*t*.13 + Math.cos(spin)*r*.55,
-              r, .84, spin, (.54 - .37*t)*(.6 + p.lift), .17 + .08*p.size, true);
+            const dx = x + Math.sin(spin)*r*.46, dy = y - p.lift*t*.13 + Math.cos(spin)*r*.55;
+            const opacity = (.54 - .37*t)*(.6 + p.lift);
+            captureDust?.(frame, dx, dy, .5 + radius*p.z, r, spin, opacity*fade);
+            drop(dx, dy, r, .84, spin, opacity, .17 + .08*p.size, true);
           }
         } else {
           const angle = Math.atan2(p.z, p.x);

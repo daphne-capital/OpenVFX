@@ -5,6 +5,9 @@ import type { Layer, Run } from './layers.ts';
 import type { Material } from './materials.ts';
 import type { Curve, ShapeDef, ShapeSpec, Vec3 } from './types.ts';
 
+/** Shipped density companions. A picture must opt in by naming its actual bake. */
+export const VOLUME_SHEETS = ['rolling-smoke', 'plume', 'fireball', 'flame', 'puff', 'steam', 'wisp', 'dust', 'dust-ring', 'ember'] as const;
+
 /** The fallback owns the clock and the projected half extents. No independent second set of transforms. */
 export interface VolumeSpec extends Omit<ShapeSpec, 'space' | 'sheet' | 'color'> {
   name: string;

@@ -11,7 +11,7 @@ export interface VolumeOptions {
 export async function decodeVolume(json: unknown) {
   const v = json as { version: number; encoding: string; grid: number[]; frames: number; loop: boolean; data: string };
   if (v?.version !== 1 || v.encoding !== 'r8-gzip-base64' || !Array.isArray(v.grid) || v.grid.join() !== '32,32,24'
-    || !Number.isInteger(v.frames) || v.frames < 2 || v.frames > 32 || typeof v.loop !== 'boolean'
+    || !Number.isInteger(v.frames) || v.frames < 2 || v.frames > 36 || typeof v.loop !== 'boolean'
     || typeof v.data !== 'string' || v.data.length > 1200000) throw new Error('Invalid volume header');
   const bytes = Uint8Array.from(atob(v.data), c => c.charCodeAt(0));
   const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')).getReader();
@@ -49,7 +49,7 @@ export function volumeCache(three: ThreeLib & VolumeLib, options: VolumeOptions)
     try {
       const { pixels, frames, loop } = await sharedVolume(url);
       if (pending.signal.aborted) return;
-      // Four x four tiles, then a second slab: even the minimum 256-voxel WebGL2 limit is sufficient.
+      // Four x four tiles, then additional slabs: even the minimum 256-voxel WebGL2 limit is sufficient.
       const atlas = new Uint8Array(128 * 128 * 24 * Math.ceil(frames / 16));
       let offset = 0;
       for (let i = 0; i < frames; i++) for (let z = 0; z < 24; z++) for (let y = 0; y < 32; y++) {

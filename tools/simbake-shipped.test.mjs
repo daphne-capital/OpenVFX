@@ -13,7 +13,7 @@ const directory = join(root, 'sheets');
 const names = Object.keys(shipped);
 
 test('shipped pairs match their plans, dimensions, channels and budgets', () => {
-  assert.deepEqual(readdirSync(directory).sort(), names.flatMap(n => [n + '.png', n + '.json', n + '.six.png']).sort());
+  assert.deepEqual(readdirSync(directory).sort(), ['volumes', ...names.flatMap(n => [n + '.png', n + '.json', n + '.six.png'])].sort());
   let total = 0;
   for (const name of names) {
     const json = readFileSync(join(directory, name + '.json'));

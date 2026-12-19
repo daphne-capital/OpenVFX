@@ -8,6 +8,8 @@ import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { after, before, describe, test } from 'node:test';
 import { build } from 'esbuild';
+import { VOLUME_SHEETS } from '../core/volume.ts';
+import { shipped } from './lib/simbake-presets.mjs';
 import { ROOT, effectFiles } from './lib/effects.mjs';
 import { OPTION_GROUPS, buildRegistry, contentHash, expandSets, fileInfo, importsOf, interfaceMembers, optionRanges, partsOf, runtimeSets, sha256, verifiedOf, walk } from './lib/registry.mjs';
 import { checkFit } from './lib/fit.mjs';
@@ -46,10 +48,11 @@ describe('generated files', () => {
     const { main } = await import('./vfx.mjs');
     const { decodeVolume } = await import('../render/three/volume-cache.ts');
     const index = JSON.parse(built.outputs.get('registry/index.json'));
-    assert.deepEqual(index.volumes, ['rolling-smoke', 'plume'].map(name => fileInfo(`sheets/volumes/${name}.json`)));
+    assert.deepEqual(index.volumes, VOLUME_SHEETS.map(name => fileInfo(`sheets/volumes/${name}.json`)));
     for (const { path } of index.volumes) {
       const { frames, pixels } = await decodeVolume(JSON.parse(readFileSync(join(ROOT, path), 'utf8')));
-      assert.equal(frames, 24);
+      const preset = path.split('/').pop().slice(0, -5);
+      assert.equal(frames, preset === 'rolling-smoke' ? 24 : shipped[preset]);
       assert.ok(pixels.some(value => value > 0));
     }
     const root = temp();
