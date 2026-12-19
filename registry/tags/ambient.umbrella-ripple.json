@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.umbrella-ripple",
   "src": {
-    "effects/ambient/umbrella-ripple.ts": "4e09cfcdd3344456eb5c1e1aceea89380b183b61258dd841d92907612453096c"
+    "effects/ambient/umbrella-ripple.ts": "2f35f0e09bc075b1eedc40a7cef13a161eb82ffd6fa7e5f881f1462a6db54bf5"
   },
   "kind": "wave",
   "kind2": "shadow",
@@ -94,6 +94,17 @@
         "c": [
           "deep rain canopies",
           "sudden mass umbrella snap"
+        ]
+      },
+      "backlitShelf": {
+        "e": [
+          "umbrella unfolds on backlit shelf",
+          "single backlit parasol opening",
+          "umbrella opens in display light"
+        ],
+        "c": [
+          "cool shelf lighting",
+          "illuminated umbrella display"
         ]
       }
     },

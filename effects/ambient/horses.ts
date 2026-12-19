@@ -89,6 +89,12 @@ export default defineEffect({
       params: { strides: 2, reach: 0.8, clods: 12, weight: 1.35, fan: 1.35, kick: 1.05, grit: 30, dust: 6 },
       parts: { glints: { off: true }, light: { off: true }, scuff: { size: 0.85 }, clods: { size: 1.2 }, grit: { size: 1.15 }, dust: { size: 1.3 } },
     },
+    beakPecks: {
+      about: 'A bird pecking at a wet riverbank: each small strike knocks a few dark wet clods loose, with no dust.',
+      colors: ['#6b5238', '#4a3826', '#c9b08a'], speed: 0.6, scale: 0.9, glow: 0.35,
+      params: { strides: 4, reach: 1, clods: 9, weight: 0.9, fan: 0.9, kick: 0.8, grit: 16, dust: 0 },
+      parts: { dust: { off: true }, clods: { size: 1.4 }, scuff: { size: 0.6 }, glints: { size: 0.8 } },
+    },
   },
   build(fx) {
     const n = fx.intensity;

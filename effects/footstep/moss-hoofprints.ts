@@ -9,7 +9,7 @@ export default defineEffect({
     zh: ['苔藓上逐渐消失的马蹄印', '青苔上的蹄迹', '马蹄踏过苔藓', '渐隐的马蹄足迹'],
   },
   events: ['footstep'], timing: 'once', duration: 2.6, extent: 2.34, extentMax: 3.86,
-  kind: 'deform', objects: ['moss'], elemental: true,
+  kind: 'creep', objects: ['moss'], elemental: true,
   params: {
     count: { default: 4, min: 2, max: 6, about: 'Number of successive hoof impressions.' },
     stride: { default: 1.03, min: 0.8, max: 1.26, about: 'Forward distance between hoofbeats.' },
@@ -28,6 +28,9 @@ export default defineEffect({
       speed: 1.36, params: { count: 6, stride: 0.81, radius: 0.46, stance: 0.2, wall: 0.17, flecks: 4, hold: 0.22 } },
     autumn: { about: 'Golden fragments fly wide from a slow walk through rusty autumn moss.',
       colors: ['#db822f', '#622d29', '#ffe674'], params: { count: 3, walk: 1.24, stance: 0.47, grain: 9, flecks: 14 } },
+    trampledGrass: { about: 'A worn strip of yellow-green grass fades away from the oldest step to the newest.',
+      colors: ['#919448', '#787e3f', '#a5a857'], parts: { prints: { off: true }, moss: { size: 1.62 } },
+      params: { count: 6, stride: 0.81, stance: 0.17, grain: 10, walk: 0.62, hold: 0.46, flecks: 5 } },
   },
   build(fx) {
     const { count, stride, stance, radius, wall, grain, walk, hold, flecks } = fx.p as Record<

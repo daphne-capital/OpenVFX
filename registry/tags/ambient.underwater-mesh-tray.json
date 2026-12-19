@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.underwater-mesh-tray",
+  "search": {
+    "variants": {
+      "discSorter": {
+        "e": [
+          "mesh trays sorting small discs",
+          "sort discs by size"
+        ],
+        "c": [
+          "sieve separates round tokens"
+        ]
+      }
+    }
+  }
+}

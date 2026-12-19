@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/footstep/moss-hoofprints.ts": "8c1742fb95142dccc411dfab0fbbaef2116af39a305ca9db7f1760fa105b9126",
+    "effects/footstep/moss-hoofprints.ts": "2e2fd3b529ec711cef0da2997cfc695688520b7b4738764a08b43195f3e4d8eb",
     "shapes/moss-hoofprints.ts": "9becdf6ace80743895bc490b385c3cc93b7e8ccd2021440abad9d44dd00d20b1"
   },
-  "core": "3d8004f42",
+  "core": "20e2d05da",
   "warned": [],
   "numbers": {
     "particles": 12,
@@ -31,12 +31,14 @@
     "variants": [
       "deepForest",
       "quickTrot",
-      "autumn"
+      "autumn",
+      "trampledGrass"
     ],
     "variantReach": {
       "deepForest": 2.29,
       "quickTrot": 2.524,
-      "autumn": 2.371
+      "autumn": 2.371,
+      "trampledGrass": 3.214
     },
     "closest": {
       "id": "footstep.golden-stone-prints",

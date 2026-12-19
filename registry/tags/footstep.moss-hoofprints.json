@@ -2,7 +2,7 @@
   "v": 1,
   "id": "footstep.moss-hoofprints",
   "src": {
-    "effects/footstep/moss-hoofprints.ts": "8c1742fb95142dccc411dfab0fbbaef2116af39a305ca9db7f1760fa105b9126"
+    "effects/footstep/moss-hoofprints.ts": "2e2fd3b529ec711cef0da2997cfc695688520b7b4738764a08b43195f3e4d8eb"
   },
   "kind": "creep",
   "kind2": "deform",
@@ -91,6 +91,18 @@
         "c": [
           "rust colored hoof trail",
           "slow autumn ride"
+        ]
+      },
+      "trampledGrass": {
+        "e": [
+          "trampled grass paths fading away",
+          "flattened grass trail",
+          "worn path through grass",
+          "grass recovering after footsteps"
+        ],
+        "c": [
+          "trampled meadow",
+          "fading tracks in turf"
         ]
       }
     },

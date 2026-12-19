@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/clay-smoothing-band.ts": "261e870eea15e5116af7fe8d05af2f0b65d0f29e2e2b220fab1560a8b03f4738",
+    "effects/earth/clay-smoothing-band.ts": "e171a34fa32b903e3cf0bec67fb4835bec6596cdebb270fc1a6ba6a250e1d3bf",
     "shapes/clay-smoothing-band.ts": "e27d12b2cb829fa57da88eeedc6bcd9f6cf2e2d1dd11ee396293ab4bedbf026c"
   },
-  "core": "3d8004f42",
+  "core": "20e2d05da",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -29,11 +29,13 @@
       "wetEdge"
     ],
     "variants": [
+      "wornBand",
       "fingerprint",
       "broadPolish",
       "porcelain"
     ],
     "variantReach": {
+      "wornBand": 1.6,
       "fingerprint": 1.6,
       "broadPolish": 1.6,
       "porcelain": 1.6
