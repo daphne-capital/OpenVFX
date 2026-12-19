@@ -1,15 +1,22 @@
 {
   "id": "impact.weapon-impacts",
   "author": "sonnet-32",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "verdict": "approve",
+  "reviewer": "astra-critic2-26",
+  "scores": {
+    "reads": 5,
+    "timing": 4,
+    "style": 4,
+    "distinct": 4,
+    "complete": 4,
+    "customisable": 4
+  },
+  "notes": "At extent 3.6 reaper now closes a full violet circle in neon/dark throughout 0.26–0.34 s and in toon and pixel at 0.30 s. The 96 px crescent hangs longer than slash.arc and recedes from the tip rather than pulsing like cliff-echo. The opening whoosh matches the draw and the fine shimmer clears by 1.2 s. Part switches, cyan and trio palettes, speed changes and all maxima hold; light-background motes are faint.",
   "source": {
     "effects/impact/weapon-impacts.ts": "c42e580000b939fd45b274ee7d7bc719718515a94778c08f11046f60af02e6d7"
   },
   "sheet": "3114b80c95b7ab7556d47762aea80903c622d0cb8a5ebec4b2346ee76afaeda5",
-  "at": "2026-12-19T05:50:08.134Z",
+  "at": "2026-12-19T08:13:15.486Z",
   "history": [
     {
       "id": "impact.weapon-impacts",
