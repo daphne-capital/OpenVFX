@@ -1,6 +1,6 @@
 {
   "id": "buff.dining-out",
-  "author": "astra-build-6116",
+  "author": "astra-build-7208",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
@@ -12,6 +12,6 @@
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "8b0d000c98fa5e4b7ec1cb760df04465bf466627f46ca47639687e281a9ebaec",
-  "at": "2026-12-19T02:55:48.750Z",
+  "at": "2026-12-19T08:47:20.888Z",
   "history": []
 }

@@ -76,6 +76,13 @@ export default defineEffect({
       parts: { rings: { colors: ['#86b5ef', '#b8edff', '#e9ffff'], opacity: 0.5 } },
       speed: 0.5,
     },
+    icyWindow: {
+      about: 'A pale blue halo widens from the rim of a round frosted window.',
+      params: { radius: 0.95, reach: 1.8, count: 1, width: 0.13, peel: 0.025, grain: 0.58 },
+      colors: ['#72bce2', '#c8f4ff', '#a3efff', '#f3ffff'],
+      parts: { rays: { off: true }, sun: { colors: ['#6dbadc', '#264769', '#edffff'], size: 1.25, opacity: 0.32 } },
+      speed: 0.8,
+    },
     flare: {
       about: 'Two broad copper arcs peel away from a fierce, long-rayed sun during a solar storm.',
       params: { count: 2, width: 0.14, peel: 1, rays: 11, length: 0.4, grain: 1.3 },

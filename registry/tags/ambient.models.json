@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.models",
   "src": {
-    "effects/ambient/models.ts": "4a1c85514672da8217b2cedd2604b6e42e47a82ff60f09aa9befd6fc824eafef"
+    "effects/ambient/models.ts": "3c92873a9adbfe013468e9029628170bd013a22625e93cf7afa073d8460532c3"
   },
   "kind": "sweep",
   "kind2": null,
@@ -140,6 +140,18 @@
         "c": [
           "winter railway",
           "icy steel rails"
+        ]
+      },
+      "moonlitIron": {
+        "e": [
+          "moonlight fading on iron tracks",
+          "moonlit railway tracks",
+          "silver sheen on rails",
+          "fading moonlight on rails"
+        ],
+        "c": [
+          "railroad tracks at night",
+          "cold glint on steel"
         ]
       }
     },

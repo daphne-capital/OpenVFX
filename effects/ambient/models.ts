@@ -147,6 +147,13 @@ export default defineEffect({
       params: { radius: 2.9, bend: 1.24, gauge: 0.6, ties: 17, lamps: 3, spacing: 0.24, beam: 0.5, sheen: 2 },
       parts: { lamp: { off: true }, beam: { size: 0.3 }, light: { off: true } },
     },
+    moonlitIron: {
+      about: 'A pool of silver moonlight fades along two iron rails above dark sleepers.',
+      colors: ['#5c6d8a', '#373546', '#465676', '#c9ddff'],
+      speed: 0.575, scale: 1.25, glow: 1.1,
+      params: { radius: 2.25, bend: 1.1, gauge: 0.48, ties: 13, lamps: 1, beam: 2, sheen: 1.2 },
+      parts: { lamp: { off: true }, beam: { size: 0.35 }, light: { off: true } },
+    },
     ghostSweep: {
       about: 'A ghostly curved sweep of pale spectral light arcing through the dark with no rails.',
       colors: ['#5cf5e6', '#217882', '#82fff0', '#ebfffd'],
