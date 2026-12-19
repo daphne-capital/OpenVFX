@@ -13,7 +13,7 @@
         "path": "plugins/claude",
         "ref": "main"
       },
-      "description": "Find ready-made 2D game effects by description and add them to your game."
+      "description": "Find ready-made 2D and 3D game effects by description and add them to your game."
     }
   ]
 }

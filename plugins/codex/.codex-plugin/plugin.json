@@ -1,6 +1,6 @@
 {
   "name": "openvfx",
-  "description": "Find ready-made 2D game effects by description and add them to your game.",
+  "description": "Find ready-made 2D and 3D game effects by description and add them to your game.",
   "author": {
     "name": "open-era",
     "url": "https://github.com/open-era"
@@ -13,6 +13,7 @@
     "vfx",
     "gamedev",
     "2d",
+    "3d",
     "particles"
   ],
   "version": "1.0.0"
