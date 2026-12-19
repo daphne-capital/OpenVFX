@@ -46,9 +46,10 @@ export const WGSL_HEADER = 'diagnostic(off, derivative_uniformity);\n';
 
 /**
  * The varyings core/glsl.ts declares, in the order of their locations, so a vertex program and a fragment program
- * converted apart still meet. A varying not listed here gets the next location in the order it is declared.
+ * converted apart still meet. A varying not listed here gets the next location in the order it is declared, so one
+ * that the two programs declare in different orders (the sheet varyings of core/flipbook-glsl.ts) must be listed.
  */
-const VARYINGS = ['vUV', 'vColor', 'vA', 'vB', 'vR', 'vAdd', 'vfxClipH'];
+const VARYINGS = ['vUV', 'vColor', 'vA', 'vB', 'vR', 'vAdd', 'vfxClipH', 'vSheetPos', 'vSheetCenter', 'vSheetU', 'vSheetV'];
 
 /**
  * Rewrite a WebGL2 shader (GLSL ES 3.00, as core/glsl.ts writes it for the 'gl2' target) into the GLSL naga reads:
