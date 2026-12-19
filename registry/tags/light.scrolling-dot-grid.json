@@ -105,6 +105,7 @@
     "src": "fc431845e0c7b4afc67d7842d51cf2c20a2ec9b0025fff69f178b4ae8daeba83"
   },
   "learned": [
-    "pulsing light dots on grid"
+    "pulsing light dots on grid",
+    "rgb pixel grid glowing"
   ]
 }

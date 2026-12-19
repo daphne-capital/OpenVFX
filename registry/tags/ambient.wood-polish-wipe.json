@@ -104,6 +104,7 @@
     "src": "b94502592ee8da3e5481357aceb7d7fc41022bd1dacaa3be864919a42b8adbef"
   },
   "learned": [
-    "rough surface smoothing with glow"
+    "rough surface smoothing with glow",
+    "wiping wet board clean"
   ]
 }
