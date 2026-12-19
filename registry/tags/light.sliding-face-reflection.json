@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "light.sliding-face-reflection",
+  "src": {
+    "effects/light/sliding-face-reflection.ts": "a8247373872ed1994478e2d57275955116692be977455d9ba9eaf4807adba5fe"
+  },
+  "kind": "reflect",
+  "kind2": "echo",
+  "objects": [
+    "pane"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "shadow"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T11:01:09.251Z",
+  "passes": 1,
+  "note": "Sliding reflected profile, its faint double and glass sheen remain.",
+  "flags": []
+}

@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "ambient.settling-suds",
+  "src": {
+    "effects/ambient/settling-suds.ts": "e16d78d62992d19e135e6c953054512ecaef8b840292f87804b3b7c3a276cebd"
+  },
+  "kind": "bubbles",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "liquid"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T11:01:09.243Z",
+  "passes": 1,
+  "note": "All layers are collapsing foam and residual bubbles.",
+  "flags": []
+}

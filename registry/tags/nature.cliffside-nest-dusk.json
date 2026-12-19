@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "nature.cliffside-nest-dusk",
+  "src": {
+    "effects/nature/cliffside-nest-dusk.ts": "e279b3a95e399594f5076fc4b421a59cf741d3edd44244bda1ebf1b3c2ce2c75"
+  },
+  "kind": "sky",
+  "kind2": "motes",
+  "objects": [
+    "cliff",
+    "nest"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "light",
+      "ambient"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T11:01:09.207Z",
+  "passes": 1,
+  "note": "Dusk afterglow, high clouds and drifting valley dust remain.",
+  "flags": []
+}

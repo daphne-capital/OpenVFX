@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.cookie-stamp",
+  "src": {
+    "effects/light/cookie-stamp.ts": "e66fc64eff7f20dacbd1d06f68802ac6438014fa0996220d8b5f56948fbdd2c7"
+  },
+  "kind": "rim",
+  "kind2": "glints",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "reward"
+    ],
+    "c": [
+      "celebration"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T11:01:09.276Z",
+  "passes": 1,
+  "note": "The floating outline, beaded border and imprint are light, not dough.",
+  "flags": []
+}

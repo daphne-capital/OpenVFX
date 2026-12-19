@@ -1,0 +1,34 @@
+{
+  "v": 1,
+  "id": "wind.flag-goes-limp",
+  "src": {
+    "effects/wind/flag-goes-limp.ts": "ad7616edbf9b87a8f249047080208f017fe73a1f90b61536323317bd81f90564"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [
+    "pole",
+    "cloth",
+    "braid",
+    "ties"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": [
+      "weather"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T11:01:09.166Z",
+  "passes": 1,
+  "note": "Only the flag and its fittings show the dying gust.",
+  "flags": [
+    "moving-matter:pole",
+    "moving-matter:cloth",
+    "moving-matter:braid",
+    "moving-matter:ties"
+  ]
+}

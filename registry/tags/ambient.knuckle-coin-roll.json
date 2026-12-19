@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.knuckle-coin-roll",
+  "src": {
+    "effects/ambient/knuckle-coin-roll.ts": "6c0a452263eeafedfc995fdcd5446071c5f2581df795eb65a7d9d57064310e46"
+  },
+  "kind": "figure",
+  "kind2": "glints",
+  "objects": [
+    "hand",
+    "coin"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "signature"
+    ],
+    "c": [
+      "reward",
+      "pickup"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T11:01:09.222Z",
+  "passes": 1,
+  "note": "Only travelling glints remain; the finger trick disappears.",
+  "flags": []
+}
