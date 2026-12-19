@@ -1,0 +1,65 @@
+import { clamp01, defineEffect, ease, TAU } from '../../core/index.ts';
+import type { Fx } from '../../core/index.ts';
+import { clayPass } from '../../shapes/clay-smoothing-band.ts';
+
+function wheel(motion: number) {
+  return function build(fx: Fx) {
+    const { radius, depth, turns, band, ridges, print, finish, pressure } = fx.p as Record<
+      'radius' | 'depth' | 'turns' | 'band' | 'ridges' | 'print' | 'finish' | 'pressure', number>;
+    const phase = fx.rand.range(0, TAU);
+    const lean = fx.rand.range(-0.32, 0.32);
+    const reach = radius * Math.sqrt(fx.intensity);
+    const size = (u: number) => reach * ease.smooth(clamp01(u / 0.095)) * ease.smooth(clamp01((0.99 - u) / 0.18));
+    const progress = (u: number) => clamp01((u - 0.09) / (finish - 0.09));
+    const p = {
+      depth, band, ridges, print, pressure, lean, phase,
+      angle: (u: number) => phase + TAU * turns * motion * (1 - (1 - u) ** 1.35),
+      front: (u: number) => -band + (0.86 + 2 * band) * progress(u),
+    };
+    fx.shape(clayPass, { name: 'clay', size, color: 'primary', color2: 'secondary', color3: 'accent', glow: 0, p: { ...p, layer: 0 } });
+    fx.shape(clayPass, { name: 'grooves', size, color: 'secondary', color2: 'primary', color3: 'accent', glow: 0, p: { ...p, layer: 1 } });
+    fx.shape(clayPass, { name: 'slipBand', size, color: 'accent', color2: 'primary', color3: 'secondary', glow: 0, p: { ...p, layer: 2 } });
+    fx.shape(clayPass, { name: 'wetEdge', size, color: 'core', color2: 'accent', color3: 'primary', glow: 0, p: { ...p, layer: 3 } });
+    fx.sound('sweep', { at: 0.1 * fx.duration, pitch: 0.64, volume: 0.19 });
+  };
+}
+
+export default defineEffect({
+  id: 'earth.clay-smoothing-band', category: 'earth', title: 'Rotating clay smoothing band',
+  use: 'Centre on wet clay as a potter spins a band of slip outwards to smooth away the throwing marks.',
+  find: {
+    en: ['rotating clay smoothing band', 'pottery wheel smoothing', 'wet clay ridges flatten', 'spinning slip ring'],
+    zh: ['旋转抹平陶泥', '拉坯泥纹消失', '陶轮刮平泥浆', '湿黏土抹平'],
+  },
+  kind: 'sweep', objects: ['clay'], events: ['level.complete'],
+  timing: 'once', duration: 2.8, extent: 1.65, extentMax: 2.15,
+  params: {
+    radius: { default: 1.6, min: 1.12, max: 2.1, about: 'Size of the clay round and its working surface.' },
+    depth: { default: 0.74, min: 0.5, max: 0.96, about: 'Foreshortening of the circular face, from low to overhead.' },
+    turns: { default: 2.25, min: 0.06, max: 3.6, about: 'Revolutions of the wet crest before the wheel comes to rest.' },
+    band: { default: 0.115, min: 0.06, max: 0.19, about: 'Half-width of the moving strip of wet slip.' },
+    ridges: { default: 7, min: 4, max: 11, about: 'Density of the grooves left by the fingers.' },
+    print: { default: 0, min: 0, max: 1, about: 'Bend wheel grooves into one fingertip whorl, with 0 for circular throwing marks.' },
+    finish: { default: 0.78, min: 0.52, max: 0.86, about: 'Fraction of the play at which the last groove disappears.' },
+    pressure: { default: 0.82, min: 0.35, max: 1, about: 'Depth and prominence of the pressed ridges before smoothing.' },
+  },
+  variants: {
+    fingerprint: {
+      about: 'A single thumb impression with nested return loops softens into nearly still terracotta.',
+      colors: ['#d37d53', '#793c2c', '#ffbd88', '#ffe6bf'],
+      params: { print: 1, turns: 0.06, depth: 0.95, ridges: 8, pressure: 1, band: 0.06, finish: 0.84 },
+      parts: { slipBand: { off: true }, wetEdge: { off: true } },
+    },
+    broadPolish: {
+      about: 'A broad, fast wash of slip levels heavy coils of red earthenware seen from the side.',
+      colors: ['#ce7549', '#723622', '#ffa966', '#fff0cd'],
+      params: { ridges: 4, depth: 0.53, band: 0.19, turns: 3.2, finish: 0.62 },
+    },
+    porcelain: {
+      about: 'A thin bright edge turns slowly across fine grooves in a pale porcelain blank.',
+      colors: ['#ced9e4', '#637996', '#f5ebd7', '#ffffff'],
+      params: { ridges: 10, band: 0.065, depth: 0.88, pressure: 0.48, turns: 1.3 }, speed: 0.8,
+    },
+  },
+  build: wheel(1), reduced: wheel(0.075),
+});

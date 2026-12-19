@@ -366,6 +366,19 @@ export default defineEffect({
       colors: ['#ff9838', '#c84214', '#ffe082'],
       params: { flare: 0, embers: 1.75, dust: 1.9, sparks: 0.7, fallSpeed: 0.72, spread: 1.45, emberSize: 1.15, wind: 0.35 },
     },
+    goldCascade: {
+      about: 'Golden sparks cascade from a mountain peak down both slopes.',
+      colors: ['#ffb517', '#ed790e', '#ffca28', '#fff1a0'],
+      intensity: 1.85,
+      glow: 1.35,
+      params: { flare: 1, embers: 1.5, dust: 1.2, sparks: 2.2, fallSpeed: 1.4, wind: 0, spread: 0.55, emberSize: 1.55 },
+      parts: {
+        flare: { off: true }, light: { off: true },
+        dust: { stretch: [0.4, 1], rotation: 0.68, offset: [1.28, 0] },
+        sparks: { size: 0.84, stretch: [0.4, 1], rotation: 0.68, offset: [1.28, 0] },
+        embers: { stretch: [0.4, 1], rotation: -0.68, offset: [-1.28, 0] },
+      },
+    },
     wildfireFlare: {
       about: 'A fierce wind-driven blaze surging high and raining fast glowing sparks and dense embers.',
       colors: ['#ff5e14', '#a81408', '#ffd954'],

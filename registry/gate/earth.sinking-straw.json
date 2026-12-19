@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/sinking-straw.ts": "baf5a9926c3c45fd996c8847b2a01a91f8e4fd471053f5073441f8610cdf1be2",
+    "effects/earth/sinking-straw.ts": "3ced503d6863c4cfd98d4f3ec1f1f7f881d75536f11934db9912b727385729b2",
     "shapes/straw-sheaf.ts": "adc4853695eaaf39482c3c4b46eede28576f73255b0bf917e86ddff8e4b3fa96"
   },
-  "core": "f2966018d",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 27,
@@ -31,11 +31,13 @@
       "straw"
     ],
     "variants": [
+      "muddyTumble",
       "spinningTrail",
       "quicksand",
       "dryStubble"
     ],
     "variantReach": {
+      "muddyTumble": 1.85,
       "spinningTrail": 1.85,
       "quicksand": 1.85,
       "dryStubble": 1.85

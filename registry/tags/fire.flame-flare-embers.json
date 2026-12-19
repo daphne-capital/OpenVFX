@@ -2,7 +2,7 @@
   "v": 1,
   "id": "fire.flame-flare-embers",
   "src": {
-    "effects/fire/flame-flare-embers.ts": "8c90f8a7ba04e18cd29ccaea4936c4362786ad0f62a7ac001b242cffc2373475"
+    "effects/fire/flame-flare-embers.ts": "4341bfe0299388956cb685418e46b7069a69fbc073c7bcd5443b9df94aacc410"
   },
   "kind": "flame",
   "kind2": "motes",
@@ -116,6 +116,18 @@
           "toxic green fire dust",
           "chartreuse cinders",
           "cursed green blaze"
+        ]
+      },
+      "goldCascade": {
+        "e": [
+          "golden sparks cascading down mountain",
+          "gold sparks down slopes",
+          "mountain peak spark shower",
+          "golden embers flowing downhill"
+        ],
+        "c": [
+          "mountainside spark cascade",
+          "glowing slopes"
         ]
       }
     },

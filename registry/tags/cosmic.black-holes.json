@@ -2,7 +2,7 @@
   "v": 1,
   "id": "cosmic.black-holes",
   "src": {
-    "effects/cosmic/black-holes.ts": "e63329415217af77f989c3321a91f5d196ea40190edbb9577309e5be5f1ca979"
+    "effects/cosmic/black-holes.ts": "2ecdb51e5ae28182b1333a1f2faabb29eda226750d20dfdd0a43b34ae177253c"
   },
   "kind": "rings",
   "kind2": "shimmer",
@@ -139,6 +139,17 @@
         ],
         "c": [
           "light arcs dissolving into wisps"
+        ]
+      },
+      "lyreSoundhole": {
+        "e": [
+          "lyre soundhole light warp",
+          "light bends around soundhole",
+          "golden soundhole rim"
+        ],
+        "c": [
+          "light warps around lyre soundhole",
+          "golden arcs around sound hole"
         ]
       }
     },

@@ -1,0 +1,15 @@
+{
+  "id": "earth.clay-smoothing-band",
+  "author": "astra-build-6956",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/earth/clay-smoothing-band.ts": "261e870eea15e5116af7fe8d05af2f0b65d0f29e2e2b220fab1560a8b03f4738",
+    "shapes/clay-smoothing-band.ts": "e27d12b2cb829fa57da88eeedc6bcd9f6cf2e2d1dd11ee396293ab4bedbf026c"
+  },
+  "sheet": "2a6365c8eb2f1eb5ac98b0c8e1a3ef38e32d40b31475de8309eb54ade3f3e333",
+  "at": "2026-12-19T07:35:37.595Z",
+  "history": []
+}

@@ -77,6 +77,16 @@ export default defineEffect({
     sinkTime: { default: 1.06, min: 0.78, max: 1.23, about: 'Seconds until the last stalk slips below the soil.' },
   },
   variants: {
+    muddyTumble: {
+      about: 'Splayed straw tumbles end over end across mud, kicking up flecks of wet earth.',
+      colors: ['#daa747', '#ac762e', '#ffe399'],
+      params: { spin: 1, travel: 0.76, height: 0.85, fan: 1.34, count: 8, spread: 0.5, puffSize: 0.16, sinkTime: 1.23 },
+      parts: {
+        furrow: { colors: ['#38251e', '#996848', '#493025'], size: 2 },
+        dust: { colors: ['#573a28', '#895838', '#483127'] },
+        chaff: { colors: ['#f1c566', '#b37e30', '#805135'], size: 2 },
+      },
+    },
     spinningTrail: { about: 'A tumbling golden sheaf leaves a trail of dusty curls behind it.', colors: ['#efb54a', '#97512e', '#ffe69e'], params: { spin: 1, travel: 0.76, height: 0.86, spread: 0.65, sinkTime: 1.23 } },
     quicksand: { about: 'An upright bundle drops straight into a thick bank of ochre dust.', colors: ['#d38c42', '#914925', '#ffdc81'], params: { spin: 0, travel: 0, puffSize: 0.24, count: 9, sinkTime: 0.78 } },
     dryStubble: { about: 'A small fan of brittle stalks scatters chips in a thin haze.', params: { height: 0.74, fan: 1.3, count: 3, puffSize: 0.11, spread: 1.32 }, parts: { chaff: {} } },
