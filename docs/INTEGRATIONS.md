@@ -433,6 +433,77 @@ on a stage of that theme, in both renderers.
 | `onEnd` | Called once when the play has finished by itself, or after `stop()` once its release is over. | None |
 | `shared` | A style this play shares with others, laid under its own options and over the game's styles and the event's binding. `fx.sequence` and `fx.compose` set it for their steps. | None |
 
+## One preset for the whole game
+
+Give the game a palette, pace, sound level and camera feel once. Save `look.text` next to your game settings, or
+pass it to someone adding effects. Use the same theme and element lists in the same order (`--theme all --elements`
+for the lists below). With script tags, use `OpenVFX.preset` with `OpenVFX.THEMES` and `OpenVFX.ELEMENTS`.
+
+```ts
+import { createVfx, preset } from './vfx/core/index.ts';
+import { THEMES } from './vfx/themes/index.ts';
+import { ELEMENTS } from './vfx/elements/index.ts';
+import { EFFECTS } from './vfx/effects/index.ts';
+
+const look = preset('pixel gold #dc143c fast quiet shake=0.5', { themes: THEMES, elements: ELEMENTS });
+const fx = createVfx({ ...look.options, effects: EFFECTS }); // or mountCanvas(canvas, { ...look.options, effects: EFFECTS })
+```
+
+`options` supplies `theme`, an optional `element` for elemental effects, and `styles['*']`. The effect's style, the
+event binding, a shared style and the play come after `'*'`, in that order. A variant is laid just under the style
+that names it. So an answer's own colours or variant can recolour the effect again. **If the answer names its own
+`theme`, remove that option to keep the game's theme.** The preset's other settings still apply: multipliers such
+as `speed` multiply, `hue` adds, and settings such as `edge` stay until a nearer style replaces them.
+
+**Grammar.** Separate tokens with whitespace or commas, in any order and case. Keep `=`, `~` and `@` inside a
+token. Numbers are finite signed decimals (including `.5` and `1e-3`).
+
+- A theme and an element by id or [search alias](../core/find.ts). `cartoon` means `toon`, `pixelated` means
+  `pixel`; `electric`, `electrical` and `electricity` mean `lightning`, `fiery` and `flaming` mean `fire`, `icy`,
+  `frost` and `frozen` mean `ice`, `toxic` means `poison`, and `magical` means `arcane`. First theme and first
+  element win, including mixes and seeds. The default is the first theme and no element. Both
+  lists are optional: without them there are no names to match and the default theme is `themeFrom(0, [])`.
+  For custom ids use letters a–z or digits, with `-`, `_` or `.` allowed after the first character. `theme=id` and
+  `element=id` select just that id even if it is another word too.
+- `neon~toon@0.5` or `mix=neon~toon@0.5` mixes two themes, from the first at 0 to the second at 1.
+  `theme-seed=7` and `element-seed=7` use `themeFrom(7, themes)` and `elementFrom(7)`. The renderer forms
+  `--mix neon~toon@0.5`, `--theme-seed 7` and `--element-seed 7` also work, with a space or `=` after the flag.
+- Colour words (`red orange yellow gold golden green cyan blue violet purple pink white black silver teal magenta
+  brown grey gray lime amber turquoise aqua`) or `#rrggbb`, together in order. The first four distinct colours
+  become `colors`: main, second, highlight, hot core, skipping roles the effect does not paint with.
+- Search manner words: `tiny small big huge giant`, `slow fast quick lingering`, `faint soft intense violent`,
+  `sparse dense`, `wide narrow`, `clockwise counterclockwise`. `upward`, `downward`, `leftward` and `rightward`
+  set `look.play.rotation` **only**:
+  direction belongs to a play, not a game style. Use `fx.play(id, { ...look.play, ...options })` to take it too.
+- Named numbers as `key=value` and the following volume words. The last setting for each field wins, including
+  fields set by words. For example `faint intensity=1` keeps the lower opacity from `faint`.
+
+| Word | Equivalent |
+| --- | --- |
+| `silent` | `volume=0` |
+| `quiet` | `volume=0.5` |
+| `loud` | `volume=2` |
+
+| Numeric keys | Range |
+| --- | --- |
+| `level`, `opacity`, `edge`, `solid`, `jitter`, `flash` | 0..1 |
+| `glow`, `saturation`, `brightness`, `light`, `volume`, `shake`, `zoom`, `hitstop` | 0..4 |
+| `intensity`, `speed`, `density`, `particleSize` | 0.25..3, 0.1..10, 0..2, 0.1..8 respectively |
+| `chunk`, `pitch` | 0.25..4 |
+| `outline`, `pixel`, `fps`, `delay` | 0..0.5, 0..16, 0..120, 0..60 respectively |
+| `gravity`, `wind`, `spin` | −4..4, −200..200, −60..60 respectively |
+| `scale` | Positive; zero or less resets to 1 |
+| `hue`, `lift`, `order`, `vary` | Any finite number (`vary` is a seed) |
+
+`unknown` lists unrecognised or malformed tokens in input order, keeping their spelling. Non-string input returns
+the default look and `[input]` in `unknown`. `ignored` lists recognised tokens entirely displaced by other choices,
+including duplicate or excess colours. `clamped` lists each adjustment as `{ key, from, to }`, even if later replaced.
+
+`text` keeps the resolved theme, element, hex colours, width and direction words, then numeric settings in a fixed
+order. With the same lists, parsing it again gives the same `options`, `play` and `text`. Aliases and equivalent
+number spellings collapse; it does not compare pictures, equate different seeds or mixes, or drop explicit defaults
+such as `speed=1`. For example the preset above becomes `pixel #ffd700 #dc143c speed=1.6 volume=0.5 shake=0.5`.
+
 ## Impacts on different surfaces
 
 Give `play`, `cue` or an event binding a `surface` to add a material reaction at the point of contact.

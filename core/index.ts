@@ -18,6 +18,7 @@ export { isPicture, mergeStyles, parseColor, rampAt, rampOf, recolour, styledLoo
 export type { PartMods, Style } from './style.ts';
 export { elementFrom, makeElement, makeTheme, mixElements, mixThemes, permute, themeFrom } from './mix.ts';
 export type { ElementSpec, Library, Permutation, ThemeChanges } from './mix.ts';
+export { preset, type Preset, type PresetLibrary } from './preset.ts';
 export { describeEffect } from './describe.ts';
 export type { DescribeOptions, EffectSummary } from './describe.ts';
 export type { LayerUse } from './layers.ts';
