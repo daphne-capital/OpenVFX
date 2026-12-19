@@ -44,6 +44,19 @@ const pathDirectory = scriptUrl ? new URL('registry/files/paths', scriptUrl).hre
 let quality: Quality = 'auto';
 let bridge: Canvas2dBridge | null = null;
 let bridgeFailed = false;
+// Do not contend with initial layout and compositing for the GPU process. All visible players
+// share this one yield; a browser without paint timing still gets a full paint opportunity.
+let firstPaint: Promise<void> | undefined;
+function beforeBridge(): Promise<void> {
+  return firstPaint ??= new Promise<void>(resolve => {
+    const idle = () => {
+      if (typeof requestIdleCallback === 'function') requestIdleCallback(() => resolve(), { timeout: 120 });
+      else setTimeout(resolve, 0);
+    };
+    if (performance.getEntriesByName('first-contentful-paint').length) idle();
+    else requestAnimationFrame(() => requestAnimationFrame(idle));
+  });
+}
 const getBridge = (): Canvas2dBridge | null => {
   if (!bridge && !bridgeFailed) {
     try {
@@ -322,8 +335,11 @@ async function prepare(runner: Runner) {
     runner.def = await fullEffect(runner.def);
     if (!runner.visible || runner.vfx) return;
     const player = runner.rebuild();
-    if (player) await getBridge()?.warm(player);
-    if (runner.visible && player && runner.vfx === player) prepared.add(runner);
+    if (!player) return;
+    await beforeBridge();
+    if (!runner.visible || runner.vfx !== player) return;
+    await getBridge()?.warm(player);
+    if (runner.visible && runner.vfx === player) prepared.add(runner);
   } catch { /* A missing chunk leaves the card's permanent details link available. */ }
 }
 
@@ -898,6 +914,8 @@ async function prepareInspector(runner: Runner): Promise<void> {
   runner.ready = false;
   const player = runner.rebuild();
   if (!player) return;
+  await beforeBridge();
+  if (runner !== inspected || runner.vfx !== player) return;
   try { await getBridge()?.warm(player); } catch { /* draw can still use the CPU fallback */ }
   if (runner === inspected && runner.vfx === player) runner.ready = true;
 }
@@ -1249,7 +1267,7 @@ function start(): void {
   const pageEffect = main?.getAttribute('data-effect-page');
   if (pageEffect) {
     const entry = byId.get(pageEffect);
-    if (entry) void fullEffect(entry).then(def => {
+    if (entry) void Promise.all([fullEffect(entry), beforeBridge()]).then(([def]) => {
       const variant = def.aliasVariants && new URLSearchParams(location.search).get('variant');
       if (variant && def.variants && Object.hasOwn(def.variants, variant)) customFor(def).variant = variant;
       openInspector(def, true);
