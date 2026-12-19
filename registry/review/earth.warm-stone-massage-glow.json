@@ -1,16 +1,23 @@
 {
   "id": "earth.warm-stone-massage-glow",
   "author": "astra-build-2295",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "verdict": "approve",
+  "reviewer": "astra-critic2-20",
+  "scores": {
+    "reads": 3,
+    "timing": 4,
+    "style": 3,
+    "distinct": 4,
+    "complete": 4,
+    "customisable": 4
+  },
+  "notes": "The clustered cobbles read best in neon and fire. With stop at 4 s, pixel/light now steps down at 4.25 s and toon/light at 4.27 s instead of disappearing; both shrink to flecks by 4.44 s and clear by the end. Pixel still crowds the outlines but shows the moving sheen. The irregular stones differ from the ocean ridge and wheel button. Reduced motion preserves the pulse and the stop sparkle fits. Cyan, separate ring and cobble tints, spaHearth versus slabPulse, stacked duskCooling + chalkLateSun and all maxima at extent 4.2 hold.",
   "source": {
     "effects/earth/warm-stone-massage-glow.ts": "30731482eb80809e1b32fa8ee03e64fad041eb2f0b63cf9e1ec13a32a58e1b02",
     "shapes/earth-warm-stone-massage-glow.ts": "58d93357f689be13796c1adf1f7700df6e03046a35520c19840710f61fa2ff29"
   },
   "sheet": "b5e36f67b9776528a6850fac116915481a755c21beea2b70331a306ea879b961",
-  "at": "2026-12-19T05:40:36.525Z",
+  "at": "2026-12-19T08:06:40.843Z",
   "history": [
     {
       "id": "earth.warm-stone-massage-glow",

@@ -1,16 +1,23 @@
 {
   "id": "wind.autogyro-rotor-spin-up",
   "author": "neon",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "verdict": "approve",
+  "reviewer": "astra-critic2-20",
+  "scores": {
+    "reads": 4,
+    "timing": 4,
+    "style": 3,
+    "distinct": 5,
+    "complete": 4,
+    "customisable": 4
+  },
+  "notes": "Twin blades broaden into a clear tilted rotor. After stop at 4 s the mast contracts with the disc in toon/light at 4.214–4.309 s and pixel/light at 4.183–4.340 s; no tip arcs remain at the old radius. Pixel blades are less distinct at speed than the luminous neon rim. Neither wild mammals nor rain veil has this mechanical spin-up. Charge and stop whoosh fit the ramp; gate warned no-kind. Disc and smear tint separately, wind carries the downwash, and slowPreSpin + highOverhead produces a compact four-blade crawl; all maxima fit extent 3.45.",
   "source": {
     "effects/wind/autogyro-rotor-spin-up.ts": "ac141a4363538486ecc87a3d7f73f3c5b169aa8c73ffc5a235e2a750c603f02d",
     "shapes/wind-autogyro-rotor-spin-up.ts": "af309aaebf1bb5c0a5eef5434b44c7e150a987fe0b169395e0e2d0641cff094b"
   },
   "sheet": "66eee29528f39e97a604a49f1d84412c2a0cf7a27739150cee7622db811655e9",
-  "at": "2026-12-19T05:43:16.377Z",
+  "at": "2026-12-19T07:55:31.547Z",
   "history": [
     {
       "id": "wind.autogyro-rotor-spin-up",

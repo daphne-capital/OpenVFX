@@ -13,7 +13,6 @@ type Params =
   | 'hazeCount';
 
 const DURATION = 2.0;
-const DOWN = -Math.PI / 2;
 
 /** Shared builder for full motion and reduced motion (`calm`). */
 function make(fx: Fx<Params>, calm: boolean): void {
@@ -150,10 +149,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
   }
 
   // ---- 4. Falling sifted pewter powder grains (`siftedDust`)
-  // Real downward gravity + sideways driftAngle so `gravity: 0`, `wind`, and `floor` affect them naturally.
-  const fallDir = DOWN + driftAngle;
+  // Project the draught onto x only. Angular spread and wobble would also move dust vertically.
+  const drift = Math.sin(driftAngle);
   const grainScale = 1.28 - 0.42 * clamp01((fineness - 0.35) / 1.45);
-  const shiftX = -Math.sin(driftAngle) * R * 0.55;
+  const shiftX = -drift * R * 0.55;
 
   if (dustCount > 0) {
     const dustSizeOver = pix
@@ -169,12 +168,11 @@ function make(fx: Fx<Params>, calm: boolean): void {
       emit: Math.max(0.28, settleDur * 0.72),
       life: [0.42, 0.66],
       from: { shape: 'box', w: R * 1.45, h: 0.38, at: [shiftX, R * 0.84] },
-      dir: fallDir,
-      spread: 0.42,
-      speed: [0.35, 0.82],
-      gravity: 1.85,
+      dir: drift < 0 ? Math.PI : 0,
+      spread: 0,
+      speed: [0.35 * Math.abs(drift), 0.82 * Math.abs(drift)],
+      gravity: 3.9,
       drag: 1.35,
-      wobble: { amp: 0.06, freq: 1.5 },
       size: [0.054 * grainScale, 0.098 * grainScale],
       sizeOver: dustSizeOver,
       alphaOver: dustAlphaOver,
@@ -198,12 +196,11 @@ function make(fx: Fx<Params>, calm: boolean): void {
       emit: Math.max(0.26, settleDur * 0.65),
       life: [0.44, 0.68],
       from: { shape: 'box', w: R * 1.35, h: 0.4, at: [shiftX * 0.8, R * 0.56] },
-      dir: fallDir,
-      spread: 0.55,
-      speed: [0.22, 0.54],
-      gravity: 0.95,
+      dir: drift < 0 ? Math.PI : 0,
+      spread: 0,
+      speed: [0.22 * Math.abs(drift), 0.54 * Math.abs(drift)],
+      gravity: 2.2,
       drag: 1.8,
-      wobble: { amp: 0.08, freq: 1.2 },
       size: [0.16 * grainScale, 0.28 * grainScale],
       sizeOver: hazeSizeOver,
       alphaOver: hazeAlphaOver,
