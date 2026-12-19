@@ -105,6 +105,16 @@ export interface Step extends PlayOptions {
   after?: 'end' | number | (string & {});
 }
 
+/** A row or stagger of plays under one handle (Styling.repeat). */
+export interface Repeat {
+  /** Total plays, including the first. Rounded down and held to 1..32. */
+  count: number;
+  /** Displacement from one copy to the next, in the game's x and y coordinates. Default [0, 0]. */
+  offset?: [number, number];
+  /** Game seconds between starts, held to 0..60. Default 0 (together). */
+  delay?: number;
+}
+
 /** A different take on an effect by number (Styling.vary). */
 export interface Vary {
   /** Which take: the same number always gives the same one. */

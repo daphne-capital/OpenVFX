@@ -1,10 +1,10 @@
 // The OpenVFX effect contract. Every effect file, theme, renderer and host is written against these types.
 // Rule of the whole library: what is drawn is a pure function of (effect, options, seed, age).
-import type { Blend, Clip, ColorStop, Combo, Floor, Picture, SoundAsset, SoundSwap, Vary } from './options.ts';
+import type { Blend, Clip, ColorStop, Combo, Floor, Picture, Repeat, SoundAsset, SoundSwap, Vary } from './options.ts';
 import type { Material } from './materials.ts';
 import type { PartRole, Profile } from './context.ts';
 // The richer options (a game's own pictures and audio, colour stops, blend, floor, clip, chain steps) live in options.ts.
-export type { Blend, Clip, ColorStop, Combo, Floor, Picture, SoundAsset, SoundSwap, Step, Vary } from './options.ts';
+export type { Blend, Clip, ColorStop, Combo, Floor, Picture, Repeat, SoundAsset, SoundSwap, Step, Vary } from './options.ts';
 
 export type Timing = 'once' | 'loop' | 'sustained' | 'reactive' | 'transition';
 
@@ -740,6 +740,10 @@ export interface Styling {
   intensity?: number;
   /** Strength from 0 to 1. Multiplies intensity by 0.25 + 0.75 × level. Never sets reactive inputs. */
   level?: number;
+  /** Run a one-shot, transition or loop phase backwards. A stepped simulation or live sustained/reactive play stays forward. */
+  reverse?: boolean;
+  /** Play 1..32 copies under one handle, together or in a staggered row. A number gives the total count. */
+  repeat?: number | Repeat;
   /** Plays faster or slower: 2 is twice as fast, 0.5 slow motion. Held to 0.1..10. Default 1. */
   speed?: number;
   /** Opacity of the whole effect, 0 to 1. Default 1. */
@@ -902,7 +906,7 @@ export interface Handle {
    * opacity, wind, gravity, parts, params...). Each option given replaces the one this play was started with
    * (`parts` and `params` are merged by name); the rest stay. The effect goes on from the moment it is at, drawn
    * as if it had always had the new style, so ramp forces and sizes a little each frame instead of jumping.
-   * `delay`, `seed` and `onEnd` cannot be changed. A seek does not replay earlier changes. A simulated layer keeps
+   * `delay`, `repeat`, `seed` and `onEnd` cannot be changed. A seek does not replay earlier changes. A simulated layer keeps
    * what it has done so far unless the change alters how many particles it holds or when it runs; a volume of 0
    * ends its looping sounds.
    */

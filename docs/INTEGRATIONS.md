@@ -229,6 +229,49 @@ import { toon } from './vfx/themes/toon.ts';   // install it too: --theme neon,t
 fx.play('explosion.blast', { x, y, variant: 'toxic', theme: toon, onEnd: () => fx.play('pickup.coin', { x, y }) });
 ```
 
+### Backwards and repeated plays
+
+```ts
+fx.play('explosion.blast', { x, y, reverse: true, speed: 0.5 });
+fx.play('footstep.stomp-tremor', { x, y, seed: 7, repeat: { count: 2, offset: [48, 0], delay: 0.09 } });
+```
+
+**`reverse`** samples a `once` or `transition` at `duration - age`, before any frame-rate stepping. The exact
+start samples the empty end frame. A `loop` plays its first period backwards over and over. Layers keep their
+own starts, lengths, repetitions and part clocks inside that picture. Lights, spin and the effect's own travel
+(`fx.motion`) rewind too. `moveTo`, `follow`, aim and live inputs still follow the game. A `sustained` or
+`reactive` play has no known end to reverse from. Those plays, and plays with an active `fx.sim` layer (which
+would have to simulate from the start on every frame), stay forward and warn once per effect and reason.
+
+On a one-shot or transition, a sound, camera cue or signal at `t` moves to `duration - t`, including `covered`.
+That keeps the punch or scene swap with the picture; audio samples themselves play normally. A cue at zero
+therefore fires just before `onEnd`. Loop cues stay at their authored times: starting and stopping a hum still
+brackets the loop. The optional standard events keep their lifecycle and reference peak estimate; authored
+one-shot cues are mirrored. Flash safety still counts entrances in playback order and can suppress a flash.
+Seeking sends no new cues. `handle.style({ reverse: true })` switches to the opposite picture at the elapsed
+age, not a new start. Only future cue times on the new schedule fire, so a cue can be crossed again.
+
+`delay` still waits in game seconds, `speed` advances the clock and `offset` skips that many effect seconds
+from the chosen end. As with a forward play, the first update can deliver authored cues up to that age;
+use `setTime` to skip them silently. A loop's attack, `hold`, release, `when: 'stop'` layers and stop sounds run forward.
+Neither direction changes the lifetime or moves `onEnd` to the beginning.
+
+**`repeat`** takes the total number of copies, or `{ count, offset: [dx, dy], delay }`. The first starts as
+usual. Each next starts `delay` game seconds later (0..60, default 0), independent of `speed`, and is displaced
+by `[dx, dy]` from the previous one (default `[0, 0]`). These are host `x, y` distances, not effect units:
+`unit`, `scale`, rotation and `mirror` don't change the spacing. Copy zero keeps the play seed; later copies use
+`hash(seed, index)`. Each gets the same `variant`, `vary` take and styling, including `reverse` if requested.
+
+The nearest `reverse` and `repeat` win independently, including in `styles['*']`, `styles[id]`, an event binding,
+a shared style and a play. `false` and `1` cancel inherited settings. A combo or shared repeat applies to each
+step, not the whole sequence again; a step's own repeat replaces it rather than multiplying it. Copies are
+admitted separately at play time, even delayed ones, and share the usual effect, particle and lighting budgets.
+One handle moves the row (also when following), aims all copies at one target, sets inputs, restyles, stops or
+kills them as ordinary plays. Restyling cannot change the copy count or stagger. Each copy sends its own cues;
+`onEnd` and a chain waiting for completion wait for the last admitted copy, not a refused one. While the row
+is alive, seeking back can restore a finished copy without calling its completion twice. If another play has
+since filled its budget slot, seeking won't evict that play to make room.
+
 ### A take by number
 
 `vary: 7` plays take 7 of an effect: every parameter it declares is moved inside its own range, the same way for
@@ -402,6 +445,8 @@ on a stage of that theme, in both renderers.
 | `level` | Normalized strength; multiplies intensity by `0.25 + 0.75 * level`. | 0..1; 1 |
 | `speed` | How fast it plays: 2 twice as fast, 0.5 slow motion. | 0.1..10; 1 |
 | `delay` | Seconds between the call and the start. | 0..60; 0 |
+| `reverse` | Run a one-shot, transition or loop phase backwards. See [Backwards and repeated plays](#backwards-and-repeated-plays) for live modes and simulation. | `true` or `false`; `false` |
+| `repeat` | Total copies under one handle, as a number or `{ count, offset: [dx, dy], delay }`. Offset in host coordinates, delay in game seconds between copies. | Count rounded down to 1..32; 1 |
 | `opacity` | Opacity of the whole effect. | 0..1; 1 |
 | `glow` | Multiplies the theme's glow. The result tops out at full light, so on neon (glow 0.8) anything above 1.25 looks the same. | 0..4; 1 |
 | `density` | How many particles; 0 draws none. | 0..2; 1 |

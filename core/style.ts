@@ -4,7 +4,7 @@
 // effect files do nothing.
 import { MARK_SHAPES, SOUND_NAMES } from './types.ts';
 import type {
-  Blend, Clip, Colors, Look, MarkShape, PartStyle, Picture, Rgb, Role, SoundName, SoundSwap, Styling, Theme, SheetSlot, ThemedSprite,
+  Blend, Clip, Colors, Look, MarkShape, PartStyle, Picture, Repeat, Rgb, Role, SoundName, SoundSwap, Styling, Theme, SheetSlot, ThemedSprite,
 } from './types.ts';
 
 /** One part's changes, merged. */
@@ -34,6 +34,8 @@ export interface Style {
   scale: number;
   intensity: number;
   speed: number;
+  reverse?: boolean;
+  repeat?: Required<Repeat>;
   opacity: number;
   glow: number;
   density: number;
@@ -94,6 +96,22 @@ export const isPicture = (v: unknown): v is Picture => typeof v === 'object' && 
 const isMark = (v: unknown): v is MarkShape => typeof v === 'string' && (MARK_SHAPES as readonly string[]).includes(v);
 const pair = (v: unknown): v is readonly [number, number] => Array.isArray(v) && num(v[0]) && num(v[1]);
 
+/** A repeat is a placement instruction, not a multiplier. A nearer count of one cancels an outer repeat. */
+export function repeatOf(list: readonly (Styling | undefined)[]): Required<Repeat> | undefined {
+  for (let i = list.length - 1; i >= 0; i--) {
+    const r = list[i]?.repeat;
+    const count = typeof r === 'number' ? r : r?.count;
+    if (!num(count)) continue;
+    const { offset, delay } = typeof r === 'object' && r ? r : {} as Partial<Repeat>;
+    return {
+      count: hold(Math.floor(count), 1, 32),
+      offset: pair(offset) ? [offset[0], offset[1]] : [0, 0],
+      delay: num(delay) ? hold(delay, 0, 60) : 0,
+    };
+  }
+  return undefined;
+}
+
 /** The style of a play nothing was changed for. */
 export const PLAIN: Style = {
   scale: 1, intensity: 1, speed: 1, opacity: 1, glow: 1, density: 1, particleSize: 1, gravity: 1, wind: 0, spin: 0,
@@ -135,7 +153,7 @@ export function mergeStyles(list: readonly (Styling | undefined)[]): Style {
   let gravity = 1; let volume = 1; let pitch = 1; let shake = 1; let zoom = 1; let hitstop = 1; let light = 1; let flash = 1;
   let saturation = 1; let brightness = 1;
   let hue = 0; let wind = 0; let spin = 0; let order = 0; let delay = 0;
-  let mirror: boolean | 'x' = false; let reduced = false;
+  let mirror: boolean | 'x' = false; let reduced = false; let reverse = false;
   let lift: number | null = null; let jitter: number | null = null;
   let edge: number | null = null; let outline: number | null = null; let pixel: number | null = null;
   let fps: number | null = null; let chunk: number | null = null; let solid: number | null = null;
@@ -177,6 +195,7 @@ export function mergeStyles(list: readonly (Styling | undefined)[]): Style {
     if (num(s.spin)) spin = s.spin;
     if (num(s.order)) order = s.order;
     if (num(s.delay)) delay = hold(s.delay, 0, 60);
+    if (typeof s.reverse === 'boolean') reverse = s.reverse;
     if (typeof s.mirror === 'boolean' || s.mirror === 'x') mirror = s.mirror;
     if (typeof s.reduced === 'boolean') reduced = s.reduced;
     if (num(s.lift)) lift = s.lift;
@@ -261,7 +280,9 @@ export function mergeStyles(list: readonly (Styling | undefined)[]): Style {
     }
   }
   if (level !== undefined) intensity *= 0.25 + 0.75 * level;
+  const repeat = repeatOf(list);
   return {
+    ...(reverse && { reverse }), ...(repeat && { repeat }),
     // A scale of 0 or less would turn the effect inside out or to nothing: it counts as not given, as before.
     scale: scale > 0 ? scale : 1,
     intensity: hold(intensity, 0.25, 3), speed: hold(speed, 0.1, 10), opacity: hold(opacity, 0, 1),

@@ -80,7 +80,7 @@ export function resolveIntensity(own?: number, bound?: number): number {
  * ready-made restyles (several may be named: each is laid over the one before). They go just under the style that
  * names them, so whatever that style and the nearer ones say is laid over the variants.
  */
-export function resolveStyle(def: EffectDef, styles: readonly (Styling | undefined)[], warn: (message: string) => void, game?: VfxOptions): Style {
+export function withVariants(def: EffectDef, styles: readonly (Styling | undefined)[], warn?: (message: string) => void): (Styling | undefined)[] {
   const list = [...styles];
   const from = variantAt(list);
   if (from >= 0) {
@@ -88,13 +88,18 @@ export function resolveStyle(def: EffectDef, styles: readonly (Styling | undefin
     for (const named of variantNames(list[from])) {
       const preset = def.variants && Object.hasOwn(def.variants, named) ? def.variants[named] : undefined;
       if (preset) presets.push(preset);
-      else {
+      else if (warn) {
         const have = Object.keys(def.variants ?? {});
         warn(`OpenVFX: effect "${def.id}" has no variant "${named}"${have.length > 0 ? ` (it has: ${have.join(', ')})` : ''}. Played without it.`);
       }
     }
     list.splice(from, 0, ...presets);
   }
+  return list;
+}
+
+export function resolveStyle(def: EffectDef, styles: readonly (Styling | undefined)[], warn: (message: string) => void, game?: VfxOptions): Style {
+  const list = withVariants(def, styles, warn);
   // Styling.vary: a take on the effect by number, laid just under the nearest style that asks for one, so the
   // parameters that style names still win. It starts from what the styles under it give (a variant's included).
   let at = list.length - 1;
@@ -194,7 +199,7 @@ const PLAY_KEYS: Record<keyof PlayOptions, true> = {
   hold: true, onSignal: true, onEnd: true, follow: true, shared: true, surface: true, surfaceNormal: true,
   colors: true, hue: true, saturation: true, brightness: true, backdrop: true, variant: true, vary: true, theme: true, edge: true,
   outline: true, pixel: true, fps: true, chunk: true, solid: true, font: true, scale: true, stretch: true, delay: true,
-  intensity: true, level: true, speed: true, opacity: true, glow: true, density: true, particleSize: true, gravity: true, wind: true, spin: true,
+  intensity: true, level: true, speed: true, reverse: true, repeat: true, opacity: true, glow: true, density: true, particleSize: true, gravity: true, wind: true, spin: true,
   volume: true, pitch: true, sounds: true, shake: true, zoom: true, hitstop: true, flash: true, reduced: true, order: true,
   light: true, mirror: true, shapes: true, blend: true, floor: true, clip: true, lift: true, jitter: true, parts: true, objects: true, params: true,
 };
@@ -275,7 +280,7 @@ export function restyled<T extends Styling>(own: T, changes: Styling): T {
 
 /** Options that are read as the effect is drawn or as its events are sent: changing them needs no rebuild of its layers. */
 const LIVE: ReadonlySet<string> = new Set([
-  'level', 'opacity', 'light', 'scale', 'stretch', 'mirror', 'spin', 'order', 'shake', 'zoom', 'hitstop', 'volume', 'pitch', 'sounds', 'clip', 'speed', 'delay',
+  'level', 'opacity', 'light', 'scale', 'stretch', 'mirror', 'spin', 'order', 'shake', 'zoom', 'hitstop', 'volume', 'pitch', 'sounds', 'clip', 'speed', 'delay', 'reverse', 'repeat',
 ]);
 
 /** Whether handle.style(changes) must build the effect's layers again. `floor`: the play has a floor, whose height follows its scale. */
