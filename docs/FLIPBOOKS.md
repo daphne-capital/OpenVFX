@@ -75,12 +75,14 @@ const host = mountCanvas(canvas, { theme, effects: EFFECTS, lights: true, sheetL
 host.vfx.play('fire.crust-blister-burst', { x: 120, y: 90, shapes });
 ```
 
+With [host quality](INTEGRATIONS.md#rendering-quality) set to Balanced or High and lights enabled, or Best, the host requests each installed sheet’s companion on first use. The `sixWay` switch overrides that choice. Use `loadThemeSheets` without its explicit eager `sixWay` option for lazy companions. The loader remembers the base URL by image identity. Missing panels leave radial shading in place; custom pictures never cause guessed network requests.
+
 Authors use the ordinary `fx.shape` or `fx.sprites` option `sheet: 'fireball'` and `fx.light`. The
 existing `describeEffect(def, theme).sheetSlots` lists the assets to load. Each sheet is still a budgeted
 picture mark. Both renderers use the frame's effect lights first, then any `sheetLights` supplied by the game
 as `LightItem` records (host coordinates, RGB in 0..1). Update those records in place as scene points move;
 there is no scene traversal and no duplicate light emitted back into three.js. Use `budget: { sheetLights: 2 }`
-to cap the combined list at two per sheet (default four). Zero disables the companion, restoring the original
+to cap the combined list at two per sheet (maximum 14, four on a plain player). Zero disables the companion, restoring the original
 radial response to effect lights. `lights: false` disables both sources. Canvas 2D ignores the companion.
 If a panel fails to load or has the wrong dimensions the loader reports `<name>.six` and retains the original
 sheet. Without a usable lamp the GPU does not upload or sample the panel.
@@ -152,4 +154,4 @@ const sprite = { image, grid, frames, loop, matter: true, fps: 'life' as const }
 vfx.play('explosion.blast', { parts: { fireball: { sprite } } });
 ```
 
-`matter` uses the bake's density (A copies R), temperature (G) and overhead transmittance (B). The shared GPU marks shader blends samples by coverage before applying the resolved secondary, primary, accent and core colours, cool to hot. Leave `tint` off unless you also want the particle colour multiplied in. Set `lights: true` on the player to enable point lighting. The first four positive-reach, positive-intensity, non-reduced lights in frame order illuminate each matter item; later lights do not affect that item. Lights are frame-wide, not isolated by play. This does not require a scene-light pool or an extra shader program. Canvas 2D draws the current cell without interpolation and uses the particle colour through the density mask, with no heat ramp or directional shading.
+`matter` uses the bake's density (A copies R), temperature (G) and overhead transmittance (B). The shared GPU marks shader blends samples by coverage before applying the resolved secondary, primary, accent and core colours, cool to hot. Leave `tint` off unless you also want the particle colour multiplied in. Set `lights: true` on the player to enable point lighting. The brightest eligible points by intensity win; ties keep frame order. Points with zero reach or intensity and reduced flashes are skipped. The shader loops only over the selected lights. Lights are frame-wide, not isolated by play. This does not require a scene-light pool or an extra shader program. Canvas 2D draws the current cell without interpolation and uses the particle colour through the density mask, with no heat ramp or directional shading.

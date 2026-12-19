@@ -10,7 +10,9 @@ export type VolumeLib = Pick<typeof T, 'WebGLRenderTarget' | 'Data3DTexture' | '
 export function volumePass(lib: ThreeLib, group: T.Group, options: ThreeRendererOptions, gain: number) {
   if (!lib.WebGLRenderTarget || !lib.Data3DTexture || !lib.Scene || !lib.RedFormat || !lib.RepeatWrapping) return null;
   const three = lib as ThreeLib & VolumeLib;
-  const sequences = typeof options.volumes === 'object' ? volumeCache(three, options.volumes) : null;
+  const sequences = volumeCache(three, typeof options.volumes === 'object' ? options.volumes : {
+    sequences: { 'rolling-smoke': './vfx/sheets/volumes/rolling-smoke.json', plume: './vfx/sheets/volumes/plume.json' },
+  });
   const bytes = new Uint8Array(32 ** 3);
   let seed = 197;
   for (let i = 0; i < bytes.length; i++) bytes[i] = (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) >>> 24;
@@ -29,7 +31,7 @@ export function volumePass(lib: ThreeLib, group: T.Group, options: ThreeRenderer
   const box = new three.Matrix4(), inverse = new three.Matrix4(), clip = new three.Matrix4(), toBox = new three.Matrix4();
   const common = { bounds: { value: bounds }, boxToClip: { value: clip }, clipToBox: { value: toBox }, sceneZ: { value: depth || null } };
   const lights = new Float32Array(32), recipe = new three.Vector4();
-  const uniforms = { ...common, boxToWorld: { value: box }, worldToBox: { value: inverse },
+  const uniforms = { ...common, marchSteps: { value: 28 }, boxToWorld: { value: box }, worldToBox: { value: inverse },
     baked: { value: grain }, sampleFrames: { value: new three.Vector4() },
     grain: { value: grain }, paint: { value: new Float32Array(12) }, lights: { value: lights },
     recipe: { value: recipe }, clockSeed: { value: new three.Vector4() } };
@@ -46,7 +48,9 @@ export function volumePass(lib: ThreeLib, group: T.Group, options: ThreeRenderer
 
   function before(r: T.WebGLRenderer, camera: T.Camera, item: VolumeItem, frame: Frame) {
     r.getCurrentViewport(vp);
-    target.setSize(Math.max(1, Math.ceil(vp.z / 2)), Math.max(1, Math.ceil(vp.w / 2)));
+    const [steps, divisor] = frame.volumeQuality ?? [28, 2];
+    uniforms.marchSteps.value = steps;
+    target.setSize(Math.max(1, Math.ceil(vp.z / divisor)), Math.max(1, Math.ceil(vp.w / divisor)));
     box.fromArray(item.box);
     inverse.copy(box).invert();
     clip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).multiply(box);
@@ -111,13 +115,41 @@ export function volumePass(lib: ThreeLib, group: T.Group, options: ThreeRenderer
   }
   const slots: ReturnType<typeof slot>[] = [];
   let used = 0;
+  // Compile the march and composite separately. Until each is ready, keep drawing the ordinary layer.
+  let stage = 0, pending = false, retired = false;
+  function release() { pass.dispose(); display.dispose(); }
+  const uploaded = new WeakSet<object>();
+  function ready(camera: T.Camera) {
+    const schedule = options.progressive;
+    if (!schedule || stage === 2) return true;
+    if (pending || !schedule.admit()) return false;
+    const gl = schedule.webgl;
+    if (!gl?.compileAsync) { stage = 2; return false; }
+    const object = stage === 0 ? scene : new three.Mesh(geo, display);
+    pending = true;
+    const previous = gl.getRenderTarget(), face = gl.getActiveCubeFace(), mip = gl.getActiveMipmapLevel();
+    try {
+      if (stage === 0) gl.setRenderTarget(target);
+      void gl.compileAsync(object, camera).then(() => { stage++; }, () => { stage = -1; }).finally(() => {
+        pending = false;
+        if (retired) release();
+      });
+    } catch { pending = false; stage = -1; }
+    finally { if (gl.getRenderTarget() !== previous) gl.setRenderTarget(previous, face, mip); }
+    return false;
+  }
   return {
     reset() {
       for (const s of slots) { s.mesh.visible = false; s.item = null; s.frame = null; }
       used = 0;
     },
-    draw(frame: Frame, item: VolumeItem) {
-      if (item.sequence && !sequences?.get(item.sequence)) return null;
+    draw(frame: Frame, item: VolumeItem, camera: T.Camera) {
+      const data = item.sequence ? sequences.get(item.sequence) : undefined;
+      if (stage < 0 || !ready(camera) || (item.sequence && !data)) return null;
+      if (data && !uploaded.has(data)) {
+        if (options.progressive && !options.progressive.admit()) return null;
+        uploaded.add(data);
+      }
       const s = slots[used] ??= slot();
       used++;
       s.item = item; s.frame = frame;
@@ -126,7 +158,9 @@ export function volumePass(lib: ThreeLib, group: T.Group, options: ThreeRenderer
     dispose() {
       for (const s of slots) group.remove(s.mesh);
       sequences?.dispose();
-      target.dispose(); grain.dispose(); geo.dispose(); pass.dispose(); display.dispose();
+      target.dispose(); grain.dispose(); geo.dispose();
+      retired = true;
+      if (!pending) release();
     },
   };
 }

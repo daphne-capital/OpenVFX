@@ -6,6 +6,8 @@ import { viewFromCamera } from '../hosts/three.ts';
 import { createThreeRenderer } from '../render/three/renderer.ts';
 import { decodeVolume } from '../render/three/volume-cache.ts';
 import { billow } from '../shapes/matter.ts';
+import { pixel } from '../themes/pixel.ts';
+import { toon } from '../themes/toon.ts';
 import { neon } from '../themes/neon.ts';
 import { describeEffect, programsOf } from './describe.ts';
 import { createVfx } from './player.ts';
@@ -79,7 +81,7 @@ test('quality and explicit budgets keep overflow visible and count brightness on
   assert.deepEqual(v.frame(undefined, false, request).items.map(i => i.kind === 'volume' && i.fallback.t[3]), alpha);
 });
 
-test('three defaults to the shape and reclaims hidden volume slots', () => {
+test('three honors a volume override and reclaims hidden volume slots', () => {
   const v = player(), camera = new THREE.PerspectiveCamera();
   for (const volumes of [false, true]) {
     const renderer = createThreeRenderer(THREE, { volumes });
@@ -91,6 +93,24 @@ test('three defaults to the shape and reclaims hidden volume slots', () => {
     assert.equal(visible().length, 1);
     renderer.dispose();
     assert.equal(visible().length, 0);
+  }
+});
+
+test('automatic matter uses loaded sheets as fallback, honors opt-outs and leaves flat looks alone', () => {
+  const def: EffectDef = { ...cloud(), build(fx) {
+    for (const name of ['a', 'b', 'c', 'd', 'e', 'f']) fx.shape(billow, { name, size: 1, dur: 1, color: 'primary',
+      ...(name === 'a' ? { sheet: 'plume' as const } : { material: 'smoke' as const }), volume: name === 'b' ? false : undefined });
+  } };
+  const style = { parts: { c: { volume: false as const } }, shapes: { plume: { image: { width: 64, height: 64 }, matter: true } } };
+  for (const theme of [neon, toon, pixel]) {
+    const v = player(def, { theme, styles: { '*': style } });
+    assert.equal(v.frame().items[0]?.kind, 'marks');
+    const f = v.frame(undefined, false, request);
+    if (theme === neon) {
+      assert.deepEqual(f.items.map(i => i.kind), ['volume', 'shape', 'shape', 'volume', 'volume', 'shape']);
+      const first = f.items[0];
+      assert.ok(first?.kind === 'volume' && first.sequence === 'plume' && first.sheet?.kind === 'marks');
+    } else assert.ok(f.items.every(i => i.kind !== 'volume'));
   }
 });
 

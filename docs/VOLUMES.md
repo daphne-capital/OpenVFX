@@ -1,6 +1,6 @@
 # Volume layers
 
-`fx.volume` draws an upright box of matter in a three.js WebGL2 scene. It is opt-in. Everywhere else it draws an ordinary shape. No solver runs in a game, and procedural boxes need no downloads.
+`fx.volume` draws an upright box of matter in a three.js WebGL2 scene. It follows the [host quality setting](INTEGRATIONS.md#rendering-quality). Everywhere else it draws an ordinary shape. No solver runs in a game, and procedural boxes need no downloads.
 
 ```ts
 import { billow } from '../shapes/matter.ts';
@@ -22,6 +22,10 @@ The required `fallback` is a `ShapeDef`, not a callback, a flash, a warp or `'no
 - `turbulence` controls noise amplitude (default 1). `flow` animates noise vertically in local time (default 0.45, plus look lift). These four options take curves. Drive ordinary shape parameters through `p` too: the gate measures the fallback, so a control that changes only the ray march will not demonstrate its range there.
 - `sequence` optionally names a host-provided bake. No URL is constructed from an effect name. While loading, on failure, or without a matching key, the layer draws the shape. `describeEffect` lists the volume, its material, fallback name and optional sequence. Warming includes the shape. Portable export bakes that shape as a normal layer, not a 3D asset.
 
+## Automatic matter
+
+An upright `fx.shape` with material `smoke`, `steam` or `fire` is eligible. Without a material the layer can name `puff`, `rolling-smoke`, `plume`, `steam`, `wisp`, `flame` or `fireball`. The evaluated shape or installed matter sheet supplies the transform, clock and fallback. Rolling smoke and plume use their respective sequences under `./vfx/sheets/volumes/`; the others need no density download. Flat or pixel looks, ground layers, clip masks, multiply/screen blends and part picture overrides keep their ordinary drawing. Opt out with `volume: false` on the layer or `parts: { smoke: { volume: false } }`. This is separate from the numeric sound volume on a play. Sprites and fields are never converted. Use `fx.volume` for an explicit recipe.
+
 ## Host and performance
 
 ```ts
@@ -35,9 +39,9 @@ const host = mountThree(THREE, {
 
 For a direct `createThreeRenderer(THREE, { volumes: true })`, request packets too: `renderer.update(vfx.frame(view, false, { volumes: true }), camera)`. `mountThree` does this for you. A normal `frame()` gives the ordinary shapes, so Canvas, gl2, the gate and portable baking need no special set-up. Even if passed an enabled packet, Canvas, gl2 and a disabled three.js renderer draw its shape. Clipped layers, multiply/screen blends and explicit mark overrides use the ordinary path.
 
-The first admitted layers in frame order get boxes. `budget.volumes: 0` disables them, `profile.quality: 'low'` defaults to 0, `'mid'` to 2 and other profiles to uncapped. An explicit cap wins; adaptive `budget.frameMs` scales a finite cap down. Overflow still draws. The gate records the declared volume count and warns that fallback timings do not measure GPU cost.
+The first admitted layers in frame order get boxes. `budget.volumes: 0` disables them, `profile.quality: 'low'` defaults to 0, `'mid'` to 2 and other direct-player profiles to 3. An explicit cap wins; adaptive `budget.frameMs` scales a finite cap down. Overflow still draws. The gate records the declared volume count and warns that fallback timings do not measure GPU cost.
 
-Each box marches 28 intervals within its projected bounds at half viewport width and height. A shared, linearly filtered RGBA8 target is composited immediately in layer order. The shader estimates transmittance toward a sky light and up to the first four frame lights (`lights: true`) with four extra density samples per direction. Cost depends on projected area, overlapping layers and lights. Separate boxes are ordered transparent draws, not a single global scattering solution.
+At High, each box marches 28 intervals within its projected bounds at half viewport width and height. A shared, linearly filtered RGBA8 target is composited immediately in layer order. The shader estimates transmittance toward a sky light and up to the first four frame lights (`lights: true`) with four extra density samples per direction. Cost depends on projected area, overlapping layers and lights. Separate boxes are ordered transparent draws, not a single global scattering solution.
 
 Supply standard non-reversed, non-logarithmic depth from a separate opaque pass for correct intersections. Never sample a texture attached to the framebuffer being drawn. Without a texture the composite tests the front of the box, not its interior. `depthTest: false` disables both tests. `depthBias` is for billboards, not boxes. Depth textures are used for ray termination; the soft distance still controls fallback shapes.
 

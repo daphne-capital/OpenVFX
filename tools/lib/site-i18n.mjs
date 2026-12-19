@@ -20,6 +20,7 @@ export const NON_DEFAULT_LANG_DIRS = LANGUAGES.filter((l) => l.prefix).map((l) =
 
 const UI = {
   en: {
+    quality: ['Quality', 'Auto', 'Lite', 'Balanced', 'High', 'Best'],
     siteTagline: 'Ready-Made TypeScript Game Visual Effects',
     homeTitle: 'OpenVFX — Ready-Made TypeScript Game Visual Effects for WebGL2, Canvas 2D, Three.js, Phaser & PixiJS',
     homeDesc: 'Open-source library of {n} seekable TypeScript game VFX with sound synth, camera feel, reduced motion, WCAG flash safety, {styles} art styles and {elements} elements. Built for humans and AI coding agents.',
@@ -58,6 +59,7 @@ const UI = {
     keywords: ['game visual effects library', 'typescript particle effects', 'webgl2 vfx', 'canvas 2d particle effects', 'three.js vfx', 'phaser particle effects', 'pixijs visual effects', 'game juice kit'],
   },
   zh: {
+    quality: ['画质', '自动', '轻量', '均衡', '高', '最高'],
     siteTagline: '开箱即用的 TypeScript 游戏视觉特效库',
     homeTitle: 'OpenVFX — 开箱即用的 TypeScript 游戏视觉特效库（WebGL2 / Canvas 2D / Three.js / Phaser / PixiJS）',
     homeDesc: '开源 {n} 款可拖拽时间轴的 TypeScript 游戏视觉特效库，内置合成音效、震屏与顿帧手感、减弱动态模式、WCAG 闪光安全限制、{styles} 种美术风格与 {elements} 种元素属性。',
@@ -96,6 +98,7 @@ const UI = {
     keywords: ['游戏视觉特效库', '粒子特效 javascript', 'webgl2 游戏特效', 'canvas 2d 爆炸特效', 'three.js 粒子特效', 'phaser 特效库', 'pixijs 游戏特效', '像素风粒子特效'],
   },
   es: {
+    quality: ['Calidad', 'Automática', 'Ligera', 'Equilibrada', 'Alta', 'Máxima'],
     siteTagline: 'Efectos Visuales TypeScript Listos para Juegos',
     homeTitle: 'OpenVFX — Efectos Visuales para Juegos en TypeScript (WebGL2, Canvas 2D, Three.js, Phaser y PixiJS)',
     homeDesc: 'Biblioteca open-source de {n} efectos visuales deterministas en TypeScript con sonido sintetizado, cámara, movimiento reducido, límite WCAG, {styles} estilos y {elements} elementos.',
@@ -134,6 +137,7 @@ const UI = {
     keywords: ['efectos visuales para juegos', 'partículas javascript typescript', 'vfx webgl2 canvas 2d', 'efectos three.js phaser pixijs', 'pixel art particulas'],
   },
   ja: {
+    quality: ['画質', '自動', '軽量', 'バランス', '高', '最高'],
     siteTagline: 'すぐに使える TypeScript ゲーム用 VFX ライブラリ',
     homeTitle: 'OpenVFX — TypeScript ゲーム用ビジュアルエフェクト（WebGL2・Canvas 2D・Three.js・Phaser・PixiJS）',
     homeDesc: '{n} 種類のシーク可能な TypeScript ゲーム VFX ライブラリ。合成効果音、カメラシェイク、視覚効果軽減、WCAG 点滅制限、{styles} 種のスタイルと {elements} 属性を標準搭載。',
@@ -172,6 +176,7 @@ const UI = {
     keywords: ['ゲーム エフェクト ライブラリ', 'javascript パーティクル エフェクト', 'webgl2 シェーダー vfx', 'three.js phaser pixijs エフェクト', 'ドット絵 エフェクト'],
   },
   ko: {
+    quality: ['화질', '자동', '경량', '균형', '높음', '최고'],
     siteTagline: '바로 쓰는 TypeScript 게임 비주얼 이펙트',
     homeTitle: 'OpenVFX — TypeScript 게임 비주얼 이펙트 라이브러리 (WebGL2, Canvas 2D, Three.js, Phaser, PixiJS)',
     homeDesc: '오픈소스 {n}종 시크 가능 TypeScript 게임 VFX. 합성 효과음, 카메라 셰이크, 동작 줄이기, WCAG 섬광 제한, {styles}가지 아트 스타일, {elements}가지 속성 지원.',
@@ -210,6 +215,7 @@ const UI = {
     keywords: ['게임 이펙트 라이브러리', '자바스크립트 파티클 효과', 'webgl2 게임 vfx', 'three.js phaser pixijs 이펙트', '픽셀 아트 이펙트'],
   },
   pt: {
+    quality: ['Qualidade', 'Automática', 'Leve', 'Equilibrada', 'Alta', 'Máxima'],
     siteTagline: 'Efeitos Visuais TypeScript Prontos para Jogos',
     homeTitle: 'OpenVFX — Efeitos Visuais para Jogos em TypeScript (WebGL2, Canvas 2D, Three.js, Phaser e PixiJS)',
     homeDesc: 'Biblioteca open-source de {n} efeitos visuais TypeScript determinísticos com som sintetizado, câmera, movimento reduzido, limite WCAG, {styles} estilos e {elements} elementos.',
@@ -248,6 +254,7 @@ const UI = {
     keywords: ['efeitos visuais para jogos', 'partículas javascript typescript', 'vfx webgl2 canvas 2d', 'efeitos three.js phaser pixijs', 'pixel art partículas'],
   },
   fr: {
+    quality: ['Qualité', 'Auto', 'Légère', 'Équilibrée', 'Haute', 'Maximale'],
     siteTagline: 'Effets Visuels TypeScript Prêts à l’Emploi pour Jeux',
     homeTitle: 'OpenVFX — Effets Visuels de Jeu en TypeScript (WebGL2, Canvas 2D, Three.js, Phaser & PixiJS)',
     homeDesc: 'Bibliothèque open-source de {n} effets visuels TypeScript déterministes avec son synthétisé, caméra, mouvement réduit, sécurité WCAG, {styles} styles et {elements} éléments.',
@@ -286,6 +293,7 @@ const UI = {
     keywords: ['effets visuels jeu vidéo', 'particules javascript typescript', 'vfx webgl2 canvas 2d', 'effets three.js phaser pixijs', 'pixel art particules'],
   },
   de: {
+    quality: ['Qualität', 'Automatisch', 'Leicht', 'Ausgewogen', 'Hoch', 'Beste'],
     siteTagline: 'Fertige TypeScript Spiel-VFX & Partikeleffekte',
     homeTitle: 'OpenVFX — Fertige TypeScript Spiel-VFX für WebGL2, Canvas 2D, Three.js, Phaser & PixiJS',
     homeDesc: 'Open-Source-Bibliothek mit {n} deterministischen TypeScript-Spieleffekten inklusive Sound-Synth, Kamera-Shake, reduzierter Bewegung, WCAG-Blitzschutz, {styles} Stilen und {elements} Elementen.',
@@ -324,6 +332,7 @@ const UI = {
     keywords: ['spiel vfx bibliothek', 'javascript partikeleffekte', 'webgl2 shader effekte', 'three.js phaser pixijs effekte', 'pixel art partikel'],
   },
   ru: {
+    quality: ['Качество', 'Авто', 'Лёгкое', 'Баланс', 'Высокое', 'Максимум'],
     siteTagline: 'Готовые игровые визуальные эффекты на TypeScript',
     homeTitle: 'OpenVFX — Готовые игровые VFX на TypeScript для WebGL2, Canvas 2D, Three.js, Phaser и PixiJS',
     homeDesc: 'Open-source библиотека из {n} детерминированных игровых VFX на TypeScript со звуковым синтезатором, тряской камеры, защитой от вспышек WCAG, {styles} стилями и {elements} стихиями.',
@@ -362,6 +371,7 @@ const UI = {
     keywords: ['визуальные эффекты для игр', 'частицы javascript typescript', 'webgl2 vfx библиотека', 'эффекты three.js phaser pixijs', 'пиксель арт эффекты'],
   },
   ar: {
+    quality: ['الجودة', 'تلقائية', 'خفيفة', 'متوازنة', 'عالية', 'قصوى'],
     siteTagline: 'مؤثرات بصرية جاهزة للألعاب بلغة TypeScript',
     homeTitle: 'OpenVFX — مؤثرات بصرية جاهزة للألعاب بلغة TypeScript لمحركات WebGL2 وCanvas 2D وThree.js وPhaser وPixiJS',
     homeDesc: 'مكتبة مفتوحة المصدر تضم {n} مؤثراً بصرياً قابلاً للتحكم الزمني بلغة TypeScript مع صوت مُولَّد واهتزاز كاميرا وحماية WCAG و{styles} أنماط فنية و{elements} عنصراً.',

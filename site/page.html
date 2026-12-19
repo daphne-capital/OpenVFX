@@ -41,6 +41,9 @@ code, pre, .mono { font-family: var(--mono); font-size: 0.86em; font-weight: 400
 .top-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 24px; }
 .masthead { font: 700 30px/1 var(--display); letter-spacing: 0.02em; margin: 0; }
 .masthead i { font-style: normal; color: var(--accent); }
+.quality { display: inline-flex; gap: 5px; align-items: center; font: inherit; }
+.quality select { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 2px 4px; }
+.quality output { width: 2ch; font-variant-numeric: tabular-nums; }
 .top nav { margin-left: auto; display: flex; gap: 18px; font-size: 14px; color: var(--muted); }
 .lead { max-width: 62ch; margin: 14px 0 0; color: var(--muted); font-size: 16px; text-wrap: pretty; }
 .lead b { color: var(--fg); font-weight: 600; }
@@ -363,6 +366,7 @@ dialog::backdrop { background: rgba(4, 6, 10, 0.72); }
         <a class="top-link" href="https://github.com/open-era/OpenVFX">GitHub</a>
         <a class="top-link" href="llms.txt" data-local>llms.txt</a>
         <a class="top-link" href="#use">Use it</a>
+        <label class="quality">Quality <select id="quality"><option value="auto">Auto</option><option value="lite">Lite</option><option value="balanced">Balanced</option><option value="high">High</option><option value="best">Best</option></select><output id="quality-level"></output></label>
       </nav>
     </div>
     <p class="lead"><b>Ready-made game effects an AI coding agent can drop into a game.</b> One small file per effect. Every one comes with sound, camera feel, a reduced-motion version and a flash limit, and replays the same way from the same seed.</p>

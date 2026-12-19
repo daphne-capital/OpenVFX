@@ -41,6 +41,8 @@ interface Built {
 }
 
 class Inst implements Run, Handle {
+  /** The governor changes box admission only for plays not yet drawn. */
+  volumeCap?: number;
   get fieldPaths(): VfxOptions['fieldPaths'] { return this.sys.options.fieldPaths; }
   readonly id: number;
   readonly def: EffectDef;
@@ -96,7 +98,7 @@ class Inst implements Run, Handle {
   /** Distance toward the viewer, set each frame; farther effects are drawn first. */
   depth = 0;
   reduced = false;
-  lights: boolean;
+  get lights(): boolean { return this.sys.options.lights === true; }
   sceneImage: boolean;
   frame: Frame;
   view: View;
@@ -146,7 +148,6 @@ class Inst implements Run, Handle {
     const attack = def.attack ?? 0.2;
     this.attack = Number.isFinite(attack) ? Math.min(attack, MAX_FADE) : 0.2;
     this.onSignal = o.onSignal ?? null;
-    this.lights = sys.options.lights === true;
     this.sceneImage = sys.options.sceneImage === true;
     this.frame = sys.frameData;
     this.view = sys.view;
@@ -546,7 +547,6 @@ class System {
     if (options.budget) {
       this.budget = new Budget(options.budget);
       this.frameData.markLimit = this.budget.particles;
-      if (this.budget.sheetLights < 4) this.frameData.sheetLightLimit = this.budget.sheetLights;
     }
     if (options.lights && options.sheetLights) this.frameData.sheetLights = options.sheetLights;
     if (givenProfile !== undefined) warnProfile(givenProfile, options.profile, message => this.warn(message));
@@ -885,10 +885,21 @@ class System {
     if (view) this.view = view;
     const f = this.frameData;
     f.begin();
+    if (this.options.lights && this.options.sheetLights) f.sheetLights = this.options.sheetLights;
+    else if (f.sheetLights) delete f.sheetLights;
+    const lamps = Math.min(this.budget?.sheetLights ?? 14, options?.sheetLightLimit ?? (this.options.budget?.sheetLights === undefined ? 4 : 14));
+    if (lamps !== 4) f.sheetLightLimit = lamps;
+    else if (f.sheetLightLimit !== undefined) delete f.sheetLightLimit;
     if (options?.volumes) {
       const cap = volumeLimit(this.options.profile, this.budget?.volumes);
-      f.volumeSlots = Math.floor(cap * (this.budget?.level ?? 1));
+      f.volumeSlots = Math.min(options.volumeCeiling ?? Infinity, Math.floor(cap * (this.budget?.level ?? 1)));
+      if (options.volumeQuality) f.volumeQuality = options.volumeQuality;
     }
+    if (options?.deferSpatial) f.deferSpatial = true;
+    if (options?.lazyPaths) f.lazyPaths = true;
+    if (options?.skipPaths) f.skipPaths = true;
+    if (options?.flatParticles) f.flatParticles = true;
+    const maxVolumes = f.volumeSlots ?? 0;
     const gn = this.view.groundN;
     f.ground[0] = gn[0]; f.ground[1] = gn[1]; f.ground[2] = gn[2];
     const theme = this.options.theme;
@@ -908,7 +919,7 @@ class System {
       if (order.length > 0 && (inst.depth !== (order[0]?.depth ?? 0) || inst.order !== (order[0]?.order ?? 0))) flat = false;
       order.push(inst);
     }
-    this.budget?.prepare(order);
+    this.budget?.prepare(order, options?.fieldScale);
     // Before any update or setTime the flash limiter has not reached the clock yet.
     this.limiter.clock(this.time, this.insts);
     // Effects are drawn far to near along the view direction, so a nearer effect is never hidden behind a farther
@@ -926,7 +937,13 @@ class System {
       const last = f.items[items - 1];
       const lastCount = last && (last.kind === 'marks' || last.kind === 'ribbon') ? last.count : 0;
       try {
+        if (volumeSlots !== undefined && options?.volumeCap !== undefined) {
+          const cap = inst.volumeCap = Math.max(inst.volumeCap ?? 0, options.volumeCap);
+          f.volumeSlots = Math.max(0, Math.min(maxVolumes, cap) - (maxVolumes - volumeSlots));
+        }
+        const offered = f.volumeSlots ?? 0;
         for (const layer of inst.layers) layer.draw(inst);
+        if (volumeSlots !== undefined) f.volumeSlots = volumeSlots - (offered - (f.volumeSlots ?? 0));
         // Shapes and text of a play drawn in its own art style or clipped carry that; marks and ribbons took it as
         // they were added. A shape or text is one object for the life of its layer, so a clip taken away is taken off.
         for (let i = items; i < f.items.length; i += 1) {
@@ -976,6 +993,16 @@ class System {
 export interface FrameOptions {
   /** Request optional ray-march packets instead of plain shapes. */
   volumes?: boolean;
+  /** Host rendering limits. They do not affect clocks, seeds or effect builds. */
+  fieldScale?: number;
+  flatParticles?: boolean;
+  skipPaths?: boolean;
+  lazyPaths?: boolean;
+  deferSpatial?: boolean;
+  volumeCap?: number;
+  volumeCeiling?: number;
+  volumeQuality?: readonly [number, number];
+  sheetLightLimit?: number;
   /** Brightness of the scene behind an automatic play, in host coordinates. */
   probe?: BackdropProbe;
 }

@@ -33,6 +33,8 @@ export function embers(fx: Fx, prefix: string, o: BlockOptions & { count?: numbe
   for (const fast of [true, false]) {
     const speed = (fast ? 4.2 : 1.6) * r * motion / d;
     fx.sprites({ name: part(prefix, 'embers'), at: at + (fast ? 0 : 0.14 * d), sprite: fast ? 'spark' : 'mote', sheet: 'ember',
+      flight: { from3d: { shape: 'sphere', at: [x, y, 0], r: 0.49 * r }, tilt: fast ? 0.18 : -0.13,
+        dragZ: 1.8 / d, flowZ: 0.33 * r * motion / d },
       count: fast ? Math.round(n * 0.4) : n - Math.round(n * 0.4), emit: d * (fast ? 0.17 : 0.31),
       life: [0.29 * d, 0.55 * d], from: { shape: 'disc', at: [x, y], r: 0.49 * r }, dir, spread: o.spread ?? 3.6,
       speed: [0.42 * speed, speed], gravity: -(o.buoyancy ?? 3.7 * r / (d * d)) * motion, drag: 1.8 / d,

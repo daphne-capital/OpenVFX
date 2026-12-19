@@ -223,7 +223,7 @@ export type FieldOrigin3 = (
 
 /** Instanced, seekable particles. As sprites, but no per-particle callbacks or motion history.
  * Life curves and colour ramps are sampled at 17 evenly spaced ages. Use rate for a continuous stream. */
-export interface FieldSpec extends Omit<SpritesSpec, 'each' | 'world' | 'wobble' | 'color' | 'velocityStretch' | 'sheet'> {
+export interface FieldSpec extends Omit<SpritesSpec, 'each' | 'world' | 'wobble' | 'color' | 'velocityStretch' | 'sheet' | 'flight'> {
   color: Role | readonly Role[];
   /** Curl velocity in effect units/s, eddy scale in effect units, scroll in radians/s. */
   flow?: { strength: number; scale?: number; scroll?: number; z?: number };
@@ -242,6 +242,9 @@ export interface FieldSpec extends Omit<SpritesSpec, 'each' | 'world' | 'wobble'
 }
 
 export interface SpritesSpec extends LayerTiming {
+  /** Spatial counterpart of a planar spray. Keep the ordinary sprite for a flat projection or a sheet. */
+  flight?: { from3d: { shape: 'sphere'; at: Vec3; r: number }; tilt?: number; dragZ?: number; flowZ?: number;
+    path?: import('./field-paths.ts').FieldPathName; pathScale?: number };
   /** Draw this picture from Styling.shapes when available; the procedural layer is its fallback. */
   sheet?: SheetSlot;
   /** The colour order of this layer. Set automatically by materialPaint or materialShape. */
@@ -353,6 +356,8 @@ export interface ShapeDef {
 }
 
 export interface ShapeSpec extends LayerTiming {
+  /** Keep the ordinary shape or sheet even on a ray-marching host. */
+  volume?: false;
   /** Draw this picture from Styling.shapes when available; the procedural layer is its fallback. */
   sheet?: SheetSlot;
   /** The colour order of this layer. Set automatically by materialPaint or materialShape. */
@@ -630,6 +635,8 @@ export interface Variant extends Styling {
 
 /** Changes to one named part of an effect (a layer's `name`). */
 export interface PartStyle {
+  /** Disable ray marching for every shape in this part. */
+  volume?: false;
   /** Leave the part out. */
   off?: boolean;
   /** Recolour only this part, as `Styling.colors`. */
@@ -1019,7 +1026,7 @@ export interface VfxOptions {
     frameMs?: number;
     /** Sum of additive alpha and scene light intensity per frame, before projection. */
     brightness?: number;
-    /** Point lights sampled per six-way sheet, 0..4. Zero uses ordinary sheet shading. */
+    /** Point lights sampled per lit sheet, 0..14. Zero uses ordinary sheet shading. */
     sheetLights?: number;
   };
   /** Optional scene points in host coordinates, after effect lights. Read only by six-way sheets with lights on. */

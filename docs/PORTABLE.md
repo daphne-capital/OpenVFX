@@ -27,6 +27,8 @@ here too. Lights are always sampled. Give individual ids, not a combo. The defau
 As with sheets, the name does not distinguish every input (notably `--seed` or `--fps`); use separate directories
 for takes you want to keep. Use the same source, fonts, browser and graphics backend for repeatable PNGs.
 
+A baked directional sheet uses up to 14 of the brightest eligible lights, independent of device speed. Separate light tracks retain every source; they are not a second set of lights for the baked pixels.
+
 ## Read a take
 
 The [standalone ES module](../examples/portable/player.js) imports nothing. Serve the example and the exported

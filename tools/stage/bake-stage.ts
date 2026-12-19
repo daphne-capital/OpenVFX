@@ -11,6 +11,7 @@ import { resolveStyle } from '../../core/resolve.ts';
 import type { Combo, EffectDef, Handle, Theme } from '../../core/types.ts';
 import { EFFECTS } from '../../effects/index.ts';
 import { ELEMENTS } from '../../elements/index.ts';
+import { MAX_SHEET_LIGHTS } from '../../core/flipbook-glsl.ts';
 import { mountCanvas } from '../../hosts/canvas.ts';
 import type { CanvasHost } from '../../hosts/canvas.ts';
 import { ortho2d } from '../../render/gl2/renderer.ts';
@@ -136,7 +137,8 @@ function openCombo(job: BakeJob & { combo: { name: string; combo: SheetCombo } }
   const units = job.gameUnit ? { game: job.gameUnit, host: job.unit } : null;
   const combo: Combo = stageCombo(job.combo.combo, image, units, !job.stepped);
   const host = mountCanvas(canvas, {
-    fieldPaths, theme: look, element, effects: wrapped, combos: { [job.combo.name]: combo }, seed: 7, unit: job.unit, density: 1,
+    governor: 10,
+    budget: { sheetLights: MAX_SHEET_LIGHTS }, fieldPaths, theme: look, element, effects: wrapped, combos: { [job.combo.name]: combo }, seed: 7, unit: job.unit, density: 1,
     reducedMotion: false, pixelRatio: 1, flashSafe: false, backdrop: job.backdrop, lights: job.lights,
   });
   host.resize(job.size, job.size, 1);
@@ -181,7 +183,8 @@ export function open(job: BakeJob): number {
   const parts = partClocks(st);
   if (parts) clock.parts = parts;
   const host = mountCanvas(canvas, {
-    fieldPaths, theme: look, element, effects: [wrapped], seed: 7, unit: job.unit, density: 1, reducedMotion: false, pixelRatio: 1,
+    governor: 10,
+    budget: { sheetLights: MAX_SHEET_LIGHTS }, fieldPaths, theme: look, element, effects: [wrapped], seed: 7, unit: job.unit, density: 1, reducedMotion: false, pixelRatio: 1,
     flashSafe: false, backdrop: job.backdrop, lights: job.lights,
   });
   host.resize(job.size, job.size, 1);

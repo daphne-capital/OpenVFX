@@ -1021,7 +1021,8 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
 
   /** Every item of the frame, in order, into the target bound now, in the pass `lightPass` says. */
   const drawItems = (frame: Frame, o: DrawOptions): void => {
-    for (const item of frame.items) {
+    for (const packet of frame.items) {
+      const item = packet.kind === 'volume' && packet.sheet ? packet.sheet : packet;
       // A multiply or a screen blend works on the picture under it: it is no light, and it hides none.
       if (lightPass === 2 && blendOf(item) !== 0) continue;
       if (item.kind === 'marks' || item.kind === 'field') {

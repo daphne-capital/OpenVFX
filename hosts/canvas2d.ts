@@ -32,6 +32,8 @@
 //
 // On WebGL2 the shaders are built at the first `bridge.draw`, so a first play does not stutter. `await bridge.warm(fx)`
 // builds them earlier, on a loading screen (docs/WARM-UP.md).
+import { liveAssets } from './lib/live-assets.ts';
+import { hostQuality, type Quality, type QualityLevel } from './lib/quality.ts';
 import { warmList } from '../core/describe.ts';
 import type { WarmOptions } from '../core/describe.ts';
 import type { Vfx } from '../core/player.ts';
@@ -45,6 +47,10 @@ import { SceneProbe, inView, through } from './lib/backdrop-probe.ts';
 import { textureProbe } from './lib/backdrop-texture.ts';
 
 export interface Canvas2dBridgeOptions {
+  /** Accepted for shared configurations. The CPU fallback has no heavy rendering passes. */
+  quality?: Quality;
+  /** Directory containing the optional field path pairs. */
+  pathDirectory?: string;
   /**
    * Build the effects' shaders ahead of their first play (docs/WARM-UP.md). Default true: every shader the player's
    * installed effects need as its game is seen to play them. `{ blends: ['multiply', 'screen'] }` also builds them
@@ -57,6 +63,8 @@ export interface Canvas2dBridgeOptions {
 }
 
 export interface Canvas2dBridge {
+  quality?: Quality;
+  readonly qualityLevel?: QualityLevel;
   /**
    * Draw the player's current frame into a 2D context, in the coordinates the context is drawing in now (its current
    * transform), over the whole canvas. Nothing about the context is left changed.
@@ -96,6 +104,8 @@ export function createCanvas2dBridge(options: Canvas2dBridgeOptions = {}): Canva
   if (!gl) return fallbackBridge(canvas, field);
   if (gl.isContextLost()) return fallbackBridge(document.createElement('canvas'), field);
   const renderer = createGl2Renderer(gl);
+  const quality = hostQuality({ quality: options.quality ?? 'lite', lights: !!options.lights });
+  const assets = liveAssets(() => renderer.warm([{ kind: 'field', spatial: true }]));
   let disposed = false;
   const scene = createSceneTexture(gl);
   let pass: ReturnType<typeof createGlLightPass> | undefined;
@@ -133,6 +143,9 @@ export function createCanvas2dBridge(options: Canvas2dBridgeOptions = {}): Canva
     if (added.length > 0 && !disposed) void renderer.warm(warmList({ ...vfx.options, effects: added }, options.warm)).catch(() => undefined);
   };
   return {
+    get quality() { return quality.preset; },
+    set quality(value) { quality.preset = value ?? 'lite'; },
+    get qualityLevel() { return quality.level; },
     warm,
     draw(ctx, vfx, width, height, pixelRatio) {
       if (disposed) return;
@@ -166,9 +179,13 @@ export function createCanvas2dBridge(options: Canvas2dBridgeOptions = {}): Canva
       }
       if (canvas.width < w) canvas.width = w;
       if (canvas.height < h) canvas.height = h;
-      const frame = vfx.needsBackdrop
-        ? vfx.frame(undefined, false, { probe: inView(backdrop.sample(vfx, ctx.canvas), viewProj, false, w / ctx.canvas.width, h / ctx.canvas.height) })
-        : vfx.frame();
+      const probe = vfx.needsBackdrop ? inView(backdrop.sample(vfx, ctx.canvas), viewProj, false, w / ctx.canvas.width, h / ctx.canvas.height) : undefined;
+      quality.sample(Math.min(w, h) / ratio);
+      const [, lamps] = quality.grant(0, quality.lights);
+      const frame = options.quality === undefined ? vfx.frame(undefined, false, { probe }) : vfx.frame(undefined, false, {
+        probe, sheetLightLimit: lamps, deferSpatial: assets.pending && (quality.spatial || !!quality.paths), flatParticles: !quality.spatial, skipPaths: !quality.paths, lazyPaths: !!quality.paths, fieldScale: quality.limits[4],
+      });
+      if (options.quality !== undefined) quality.spend(0, assets.prepare(frame, quality.sixWay, quality.paths && (options.pathDirectory ?? true), quality.upload));
       // The game's own canvas is the scene. It is the size of the target, so screen positions line up one to one.
       const same = ctx.canvas.width === w && ctx.canvas.height === h;
       const map = field?.(frame.lights, vfx.options, camera ?? {
