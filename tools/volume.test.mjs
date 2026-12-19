@@ -6,6 +6,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { VOLUME_SHEETS } from '../core/volume.ts';
 import { decodeVolume } from '../render/three/volume-cache.ts';
+import { createVfx } from '../core/player.ts';
+import { cinematic } from '../themes/cinematic.ts';
 import { billow } from '../shapes/matter.ts';
 import { optionsFrom } from './bake.mjs';
 import { describePortable, portableSchema } from './lib/portable-effect.mjs';
@@ -30,6 +32,29 @@ test('shipped densities cover the matter inventory and match sheet playback', as
       assert.ok(!pixels.subarray(0, 24576).some(Boolean), name);
       assert.ok(!pixels.subarray(-24576).some(Boolean), name);
     }
+  }
+});
+
+test('only upright sheet layers in the block effects consume Best volume slots', async () => {
+  const shapes = Object.fromEntries(VOLUME_SHEETS.map(volumeSequence => [volumeSequence, {
+    image: { width: 256, height: 256 }, grid: { columns: 2, rows: 2 }, frames: 4, matter: true, volumeSequence,
+  }]));
+  const burst = ['fireball', 'puff', 'puff', 'puff', 'rolling-smoke'];
+  for (const [id, sequences] of Object.entries({
+    'explosion.energy-blast': [], 'explosion.shockwave': [], 'explosion.time-bomb': burst,
+    'fire.crust-blister-burst': burst, 'fire.ignite': [], 'lightning.chain': [], 'lightning.floor-flash': [],
+    'smoke.orange-backlit-cloud': ['puff', 'puff', 'puff', 'puff', 'rolling-smoke'],
+  })) {
+    const { default: def } = await import('../effects/' + id.replace('.', '/') + '.ts');
+    const fx = createVfx({ effects: [def], theme: cinematic, unit: 1, budget: { volumes: 16 } });
+    fx.play(def, { shapes, seed: 127 });
+    let peak = [];
+    for (let i = 1; i < 80; i++) {
+      fx.setTime(def.duration * i / 80);
+      const items = fx.frame(undefined, false, { volumes: true }).items.filter(item => item.kind === 'volume');
+      if (items.length > peak.length) peak = items.map(item => item.sequence).sort();
+    }
+    assert.deepEqual(peak, sequences, id);
   }
 });
 

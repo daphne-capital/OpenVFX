@@ -1,3 +1,5 @@
+import { SHEET_FS } from '../../core/flipbook-glsl.ts';
+
 // Both passes use the same conservative screen rectangle. Near/far unprojection also works for ortho.
 export const vertex = `
 uniform vec4 bounds;
@@ -15,7 +17,7 @@ vec3 pointAt(float depth) {
   vec4 p = clipToBox * vec4(uvScreen * 2. - 1., depth * 2. - 1., 1.);
   return p.xyz / p.w;
 }
-vec2 interval(out vec3 p, out vec3 d) {
+vec2 interval(out vec3 p, out vec3 d, out float exitBox) {
   p = pointAt(0.);
   float z = 1.;
 #ifdef WITH_DEPTH
@@ -26,27 +28,37 @@ vec2 interval(out vec3 p, out vec3 d) {
   d /= max(dist, .000001);
   vec3 inv = mix(vec3(-1.), vec3(1.), greaterThanEqual(d,vec3(0.))) / max(abs(d),vec3(.000001));
   vec3 mid = -p * inv, lo = mid - abs(inv), hi = mid + abs(inv);
-  return vec2(max(0., max(lo.x,max(lo.y,lo.z))), min(dist,min(hi.x,min(hi.y,hi.z))));
+  exitBox = min(hi.x,min(hi.y,hi.z));
+  return vec2(max(0., max(lo.x,max(lo.y,lo.z))), min(dist,exitBox));
 }`;
 
-export const march = `${rays}
-layout(location=0) out vec4 result;
-uniform mat4 boxToWorld, worldToBox;
-uniform vec4 paint[3], lights[8], clockSeed, recipe;
-uniform highp sampler3D grain, baked;
+const grid = `
+uniform bool automatic;
+uniform highp sampler3D baked;
 uniform vec4 sampleFrames;
-uniform int marchSteps;
-uniform bool relief;
 float voxel(vec3 p, float i) {
   vec3 tile = vec3(mod(i,4.),mod(floor(i/4.),4.),floor(i/16.));
   vec3 uv = clamp(p*.5+.5, .5/vec3(32,32,24), 1.-.5/vec3(32,32,24));
   return textureLod(baked, (tile+uv)/vec3(4.,4.,sampleFrames.w), 0.).r;
 }
+// The sheet baker projects from solver z=0; local positive Z faces the camera.
+float massAt(vec3 p) {
+  p.z = -p.z;
+  float m = mix(voxel(p,sampleFrames.x),voxel(p,sampleFrames.y),sampleFrames.z);
+  float edge = 1.-max(abs(p.x),max(abs(p.y),abs(p.z)));
+  return max(0.,m-.007)*smoothstep(0.,.09,edge);
+}`;
+
+export const march = `${rays}${grid}
+layout(location=0) out vec4 result;
+uniform mat4 boxToWorld, worldToBox;
+uniform vec4 paint[3], lights[8], clockSeed, recipe;
+uniform highp sampler3D grain;
+uniform int marchSteps;
 float noiseAt(vec3 p) { return textureLod(grain, p/32., 0.).r; }
 float densityAt(vec3 p) {
   vec3 q = p * 2.8 + vec3(clockSeed.z * 71., -clockSeed.x * recipe.z, clockSeed.z * 89.);
   float n = noiseAt(q) * .64 + noiseAt(q * 2.3) * .26 + noiseAt(q * 5.2) * .1;
-  if (relief) n += .16 * (noiseAt(q * 10.7) - .5);
   float edge = 1. - max(abs(p.x),max(abs(p.y),abs(p.z)));
   if(sampleFrames.w>0.) {
     float angle = clockSeed.z * 6.283185;
@@ -65,9 +77,27 @@ float transmittance(vec3 p, vec3 stepToLight) {
 }
 void main() {
   vec3 p, d;
-  vec2 span = interval(p,d);
+  float exitBox;
+  vec2 span = interval(p,d,exitBox);
   result = vec4(0.);
   if(span.y <= span.x) return;
+  if (automatic) {
+    // Integrate optical depth on both sides of the first opaque surface. Store
+    // the visible centroid along the ray and the visible share of the column.
+    float stepSize = (exitBox-span.x)/float(marchSteps);
+    float stop = (span.y-span.x)/stepSize;
+    float total = 0., visible = 0., moment = 0.;
+    p += (span.x + .5*stepSize)*d;
+    for (int i=0;i<marchSteps;i++,p+=stepSize*d) {
+      float tau = massAt(p)*stepSize*11.;
+      total += tau;
+      float a = (1.-visible)*(1.-exp(-tau*clamp(stop-float(i),0.,1.)));
+      visible += a;
+      moment += a*(float(i)+.5)/float(marchSteps);
+    }
+    result = vec4(moment/max(.0001,visible), visible/max(.0001,1.-exp(-total)), min(total,1.), visible);
+    return;
+  }
   float ds = (span.y-span.x)/float(marchSteps);
   p += (span.x + .5*ds)*d;
   for(int i=0;i<marchSteps;i++,p+=ds*d){
@@ -87,14 +117,6 @@ void main() {
       illumination += .52 * lights[k*2+1].rgb * through * falloff * falloff;
     }
     float weight = (1.-result.a)*(1.-exp(-den * ds * recipe.x * 3.));
-    if (relief) {
-      // Store transmitted key + local light, the opacity centroid along this ray, and mass.
-      // The authored full-resolution surface supplies albedo and gates every visible sample.
-      float lamp = dot(illumination - vec3(.63+.37*sky), vec3(.21,.72,.07));
-      result += weight * vec4(clamp(sky + lamp,0.,1.), (float(i)+.5)/float(marchSteps), min(den,1.), 1.);
-      if(result.a>.995) break;
-      continue;
-    }
     float t = clamp(mix(.12+.84*sky-.21*den,den,recipe.w),0.,1.);
     vec3 color = mix(mix(paint[2].rgb,paint[1].rgb,min(1.,2.*t)),paint[0].rgb,max(0.,2.*t-1.));
     result += weight*vec4(color * (illumination + .45*recipe.w),1.);
@@ -102,18 +124,64 @@ void main() {
   }
 }`;
 
-export const composite = `${rays}
+export const composite = `${rays}${grid}
+#define VOLUME_SHEET
+uniform mat4 boxToWorld, worldToBox;
+uniform sampler2D uTex;
+uniform vec4 uTexUv;
+uniform float cursor, sideView;
+uniform vec3 tint, markCenter, markU, markV;
+vec3 site;
+${SHEET_FS}
+// Short shadow rays from the visible scattering centre, in the same grid as the view ray.
+float volumeShadow(vec3 delta) {
+  vec3 path = mat3(worldToBox)*delta;
+  vec3 h = path*min(.25,.18/max(length(path),.001));
+  float tau = 0.;
+  for (int i=1; i<=4; i++) tau += massAt(site+float(i)*h);
+  return mix(.24,.9,smoothstep(.12,.82,sideView))*exp(-tau*length(h)*6.);
+}
 layout(location=0) out vec4 pc_fragColor;
 #define gl_FragColor pc_fragColor
 uniform sampler2D image;
 uniform vec3 opacityAddGain;
 void main(){
   vec3 p,d;
-  vec2 span=interval(p,d);
+  float exitBox;
+  vec2 span=interval(p,d,exitBox);
   if(span.y<=span.x) discard;
   vec4 clip = boxToClip*vec4(p+d*span.x,1.);
   gl_FragDepth = clamp(.5+.5*clip.z/clip.w,0.,1.);
   vec4 v = texture(image,uvScreen);
+  if (automatic) {
+    // Keep the front projection's fine coverage and heat. As the camera moves
+    // around the box, sample the actual visible fold and use integrated opacity.
+    float side = smoothstep(.12,.82,sideView);
+    float mid = mix(span.x,exitBox,v.r);
+    site = p+d*mid;
+    // The billboard can be pitched relative to world up, even at zero yaw.
+    // Reproject its original mark for the head-on view rather than stretching
+    // a slice of the world box. This also preserves in-plane rotation and tint.
+    vec3 o = (boxToWorld*vec4(p,1.)).xyz-markCenter, dir = mat3(boxToWorld)*d;
+    vec3 normal = cross(markU,markV);
+    float denom = dot(normal,dir);
+    float front = abs(denom)>1e-10 ? -dot(normal,o)/denom : mid;
+    vec3 hit = o+dir*front;
+    vec2 flatUV = vec2(dot(hit,markU)/dot(markU,markU),dot(hit,markV)/dot(markV,markV));
+    vec2 uv = mix(flatUV,site.xy,side);
+    vSheetPos = (boxToWorld*vec4(site,1.)).xyz;
+    vSheetCenter = boxToWorld[3].xyz;
+    vSheetU = vec4(boxToWorld[0].xyz,1.);
+    vSheetV = boxToWorld[1].xyz;
+    vec4 paint = sheetPixel(uv,cursor);
+    if (max(abs(uv.x),abs(uv.y))>1.) paint=vec4(0.);
+    float share = v.g;
+    if (span.y >= exitBox) share = 1.;
+    else share = mix(smoothstep(-.07,.07,span.y-front),share,smoothstep(0.,.035,v.b));
+    float a = mix(paint.a*share, v.a*(.66+.44*paint.a), side);
+    vec3 color = mix(uSheet[1].rgb*.48, paint.rgb/max(.001,paint.a), smoothstep(.001,.07,paint.a));
+    v = vec4(color*tint*a,a);
+  }
   if(v.a<.001) discard;
   float a=v.a*opacityAddGain.x;
   pc_fragColor=sRGBTransferEOTF(vec4(v.rgb/v.a,1.));
@@ -122,51 +190,3 @@ void main(){
   #include <colorspace_fragment>
   pc_fragColor=vec4(pc_fragColor.rgb*a,a*(1.-opacityAddGain.y));
 }`;
-
-/** A promoted layer is still drawn by the original shape/sheet program. Only the lighting field
- * is reduced; neither coverage nor the material colour ramp is filtered through the march target. */
-export const relief = `
-uniform sampler2D uRelief;
-uniform vec4 uReliefView, uReliefParams, uReliefBounds;
-vec4 vfxFold;
-vec2 vfxSurface(vec2 uv) {
-  vfxFold = vec4(0.);
-  if (uReliefParams.z == 0.) return uv;
-  vec2 st = (gl_FragCoord.xy - uReliefView.xy) / uReliefView.zw;
-  if (any(lessThan(st,uReliefBounds.xy)) || any(greaterThan(st,uReliefBounds.zw))) return uv;
-  vec2 size = vec2(textureSize(uRelief,0));
-  vec2 xy = st*size - .5;
-  vec4 ref = texelFetch(uRelief,ivec2(floor(xy+.5)),0);
-  if (ref.a < .01) return uv;
-  vec4 field = ref;
-  if (uReliefParams.w > 1.) {
-    vec2 f = fract(xy);
-    vec4 sum = vec4(0.);
-    float norm = 0.;
-    for (int i=0;i<4;i++) {
-      vec2 off = vec2(i&1,i>>1);
-      vec2 coord = floor(xy)+off;
-      vec2 tap = (coord+.5)/size;
-      if (any(lessThan(tap,uReliefBounds.xy)) || any(greaterThan(tap,uReliefBounds.zw))) continue;
-      vec4 s = texelFetch(uRelief,ivec2(coord),0);
-      vec2 w = 1.-abs(f-off);
-      float dz = abs(s.g/max(.01,s.a)-ref.g/ref.a);
-      float weight = w.x*w.y / (1.+64.*dz*dz+12.*abs(s.a-ref.a));
-      sum += weight*s; norm += weight;
-    }
-    field = sum/max(.0001,norm);
-  }
-  vfxFold = vec4(field.rgb/max(.01,field.a),field.a);
-  float fade = 1.-smoothstep(.78,1.,max(abs(uv.x),abs(uv.y)));
-  // Oblique views separate the near face from the rear, without stretching the outer rim.
-  float grazing = smoothstep(.2,.8,length(uReliefParams.xy));
-  return uv + uReliefParams.xy * (.5-vfxFold.g) * (.55+.75*grazing) * field.a * fade;
-}
-void vfxShade(inout vec3 rgb, inout float a) {
-  if (vfxFold.a <= 0.) return;
-  float strength = uReliefParams.z * vfxFold.a;
-  float fold = clamp(1.24*(vfxFold.r-.45)+.33*(vfxFold.b-.5),-.38,.48);
-  rgb *= 1.+strength*fold;
-  a *= 1.-strength*.13*(1.-smoothstep(.0,.55,a))*(1.-vfxFold.b);
-}
-`;

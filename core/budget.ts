@@ -299,7 +299,7 @@ export class Budget {
         const flat = item.fallback && item.fallback.add > 0 ? item.fallback.t[3] * item.fallback.add : 0;
         total += Math.max(solid, flat);
       }
-      if (item.kind === 'volume' && item.fallback.add > 0) total += item.fallback.t[3] * item.fallback.add;
+      if (item.kind === 'volume' && !item.sheet && item.fallback.add > 0) total += item.fallback.t[3] * item.fallback.add;
       if (item.kind === 'shape' && item.add > 0) total += item.t[3] * item.add;
     }
     for (let i = 0; i < frame.markCount * MARK_FLOATS; i += MARK_FLOATS) {
@@ -333,7 +333,7 @@ export class Budget {
       item.add = factor > 0 ? item.add * gain / factor : 0;
     };
     for (const item of items) {
-      if (item.kind === 'volume') dim(item.fallback);
+      if (item.kind === 'volume' && !item.sheet) dim(item.fallback);
       if (item.kind === 'shape') dim(item);
       else if (item.kind === 'mesh') {
         dim(item);

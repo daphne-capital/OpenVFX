@@ -1,17 +1,22 @@
 import type * as T from 'three';
 import type { Frame, VolumeItem } from '../../core/frame.ts';
 import type { ThreeLib, ThreeRendererOptions } from './renderer.ts';
+import { MARK_FLOATS, pictureUv } from '../../core/glsl.ts';
+import { NO_PANEL, SHEET_FLOATS, sheetUniforms } from '../../core/sheet-uniforms.ts';
+import { VOLUME_SHEETS } from '../../core/volume.ts';
+import type { Picture } from '../../core/types.ts';
 import { volumeCache } from './volume-cache.ts';
 import { vertex, march, composite } from './volume-shader.ts';
 
 export type VolumeLib = Pick<typeof T, 'WebGLRenderTarget' | 'Data3DTexture' | 'RedFormat' | 'RepeatWrapping' | 'Scene'>;
 
 /** No GPU objects until the first admitted layer. A partial three namespace can always draw its fallback. */
-export function volumePass(lib: ThreeLib, group: T.Group, options: ThreeRendererOptions, gain: number) {
+export function volumePass(lib: ThreeLib, group: T.Group, options: ThreeRendererOptions, gain: number,
+  pictureTexture: (pic: Picture) => { texture: T.Texture; size: readonly [number, number] } | null) {
   if (!lib.WebGLRenderTarget || !lib.Data3DTexture || !lib.Scene || !lib.RedFormat || !lib.RepeatWrapping) return null;
   const three = lib as ThreeLib & VolumeLib;
   const sequences = volumeCache(three, typeof options.volumes === 'object' ? options.volumes : {
-    sequences: { 'rolling-smoke': './vfx/sheets/volumes/rolling-smoke.json', plume: './vfx/sheets/volumes/plume.json' },
+    sequences: Object.fromEntries(VOLUME_SHEETS.map(name => [name, `./vfx/sheets/volumes/${name}.json`])),
   });
   const bytes = new Uint8Array(32 ** 3);
   let seed = 197;
@@ -31,8 +36,12 @@ export function volumePass(lib: ThreeLib, group: T.Group, options: ThreeRenderer
   const box = new three.Matrix4(), inverse = new three.Matrix4(), clip = new three.Matrix4(), toBox = new three.Matrix4();
   const common = { bounds: { value: bounds }, boxToClip: { value: clip }, clipToBox: { value: toBox }, sceneZ: { value: depth || null } };
   const lights = new Float32Array(32), recipe = new three.Vector4();
-  const uniforms = { ...common, relief: { value: false }, marchSteps: { value: 28 }, boxToWorld: { value: box }, worldToBox: { value: inverse },
-    baked: { value: grain }, sampleFrames: { value: new three.Vector4() },
+  const density = { automatic: { value: false }, baked: { value: grain }, sampleFrames: { value: new three.Vector4() } };
+  const sheet = { uTex: { value: null as T.Texture | null }, uSixWay: { value: null as T.Texture | null },
+    uSheet: { value: new Float32Array(SHEET_FLOATS) }, uTexUv: { value: new Float32Array(4) },
+    markCenter: { value: new three.Vector3() }, markU: { value: new three.Vector3() }, markV: { value: new three.Vector3() },
+    sideView: { value: 0 }, cursor: { value: 0 }, tint: { value: new three.Vector3() } };
+  const uniforms = { ...common, ...density, marchSteps: { value: 28 }, boxToWorld: { value: box }, worldToBox: { value: inverse },
     grain: { value: grain }, paint: { value: new Float32Array(12) }, lights: { value: lights },
     recipe: { value: recipe }, clockSeed: { value: new three.Vector4() } };
   const pass = new three.ShaderMaterial({ glslVersion: three.GLSL3, uniforms, defines, vertexShader: vertex,
@@ -42,14 +51,14 @@ export function volumePass(lib: ThreeLib, group: T.Group, options: ThreeRenderer
   scene.add(quad);
   const opacity = new three.Vector3();
   const display = new three.ShaderMaterial({ name: 'OpenVFX volume', glslVersion: three.GLSL3, defines,
-    uniforms: { ...common, image: { value: target.texture }, opacityAddGain: { value: opacity } },
+    uniforms: { ...common, ...density, ...sheet, boxToWorld: uniforms.boxToWorld, worldToBox: uniforms.worldToBox, image: { value: target.texture }, opacityAddGain: { value: opacity } },
     vertexShader: vertex, fragmentShader: composite, depthTest: options.depthTest !== false, depthWrite: false,
     transparent: true, premultipliedAlpha: true, toneMapped: options.toneMapped === true });
 
   function before(r: T.WebGLRenderer, camera: T.Camera, item: VolumeItem, frame: Frame) {
     r.getCurrentViewport(vp);
     const [steps, divisor] = frame.volumeQuality ?? [28, 2];
-    uniforms.relief.value = !!item.promoted;
+    density.automatic.value = !!item.sheet;
     uniforms.marchSteps.value = steps;
     target.setSize(Math.max(1, Math.ceil(vp.z / divisor)), Math.max(1, Math.ceil(vp.w / divisor)));
     box.fromArray(item.box);
@@ -69,8 +78,33 @@ export function volumePass(lib: ThreeLib, group: T.Group, options: ThreeRenderer
     const s = item.fallback;
     const sequence = item.sequence && sequences?.get(item.sequence);
     const sample = uniforms.sampleFrames.value;
+    let phase = s.t[1];
+    if (item.sheet?.tex) {
+      const eye = camera.matrixWorld.elements;
+      if (camera.projectionMatrix.elements[15] === 0) corner.set(eye[12], eye[13], eye[14], 1);
+      else corner.set(eye[8], eye[9], eye[10], 0);
+      corner.applyMatrix4(inverse);
+      sheet.sideView.value = Math.hypot(corner.x, corner.y) / Math.max(.001, Math.hypot(corner.x, corner.y, corner.z));
+      const pic = item.sheet.tex, texture = pictureTexture(pic)!;
+      const m = frame.marks, offset = item.sheet.first * MARK_FLOATS;
+      sheet.markCenter.value.fromArray(s.pos);
+      sheet.markU.value.fromArray(s.u);
+      sheet.markV.value.fromArray(s.v);
+      sheet.uTex.value = texture.texture;
+      pictureUv(pic, texture.size, sheet.uTexUv.value);
+      const u = sheet.uSheet.value;
+      const panel = sheetUniforms(u, pic, frame.lights, frame);
+      sheet.uSixWay.value = panel ? pictureTexture(panel)?.texture ?? null : null;
+      if (sheet.uSixWay.value) u[3] = 2;
+      else if (panel) sheetUniforms(u, pic, frame.lights, NO_PANEL);
+      sheet.cursor.value = m[offset + 7]!;
+      phase = sheet.cursor.value / Math.max(1, u[2]! > 0 ? u[2]! : -u[2]! - 1);
+      if (m[offset + 11]! > .5) sheet.tint.value.fromArray(m, offset + 12);
+      else sheet.tint.value.set(1, 1, 1);
+      opacity.set(m[offset + 15]!, m[offset + 16]!, gain);
+    } else opacity.set(s.t[3], s.add, gain);
     if (sequence) {
-      const cursor = s.t[1] * (sequence.loop ? sequence.frames : sequence.frames - 1);
+      const cursor = phase * (sequence.loop ? sequence.frames : sequence.frames - 1);
       const i = Math.floor(cursor);
       sample.set(i, (i + 1) % sequence.frames, cursor - i, Math.ceil(sequence.frames / 16));
       uniforms.baked.value = sequence.texture;
@@ -81,7 +115,6 @@ export function volumePass(lib: ThreeLib, group: T.Group, options: ThreeRenderer
     uniforms.paint.value.set(s.c);
     uniforms.clockSeed.value.fromArray(s.t);
     recipe.set(item.density, item.turbulence, item.flow, s.add);
-    opacity.set(s.t[3], s.add, gain);
     lights.fill(0);
     for (let i = 0; i < Math.min(4, frame.lights.length); i++) {
       const l = frame.lights[i]!;
@@ -144,31 +177,14 @@ export function volumePass(lib: ThreeLib, group: T.Group, options: ThreeRenderer
       for (const s of slots) { s.mesh.visible = false; s.item = null; s.frame = null; }
       used = 0;
     },
-    surface(r: T.WebGLRenderer, camera: T.Camera, item: VolumeItem, frame: Frame, mat: T.ShaderMaterial) {
-      before(r, camera, item, frame);
-      // The camera ray in box space gives the signed shift of the foreground folds on orbit.
-      // Perspective rays converge at the eye; an orthographic camera has parallel rays.
-      const eye = camera.matrixWorld.elements;
-      if (camera.projectionMatrix.elements[15] === 0) corner.set(eye[12], eye[13], eye[14], 1);
-      else corner.set(eye[8], eye[9], eye[10], 0);
-      corner.applyMatrix4(inverse);
-      const length = Math.hypot(corner.x, corner.y, corner.z) || 1;
-      const u = mat.uniforms;
-      u.uRelief!.value = target.texture;
-      u.uReliefView!.value.copy(vp);
-      u.uReliefBounds!.value.copy(bounds);
-      u.uReliefParams!.value.set(.96 * corner.x / length, .96 * corner.y / length,
-        item.promoted === 'fire' ? .26 : 1, frame.volumeQuality?.[1] ?? 2);
-      mat.uniformsNeedUpdate = true;
-    },
-    draw(frame: Frame, item: VolumeItem, camera: T.Camera, surface?: T.Object3D | null) {
+    draw(frame: Frame, item: VolumeItem, camera: T.Camera) {
       const data = item.sequence ? sequences.get(item.sequence) : undefined;
       if (stage < 0 || !ready(camera) || (item.sequence && !data)) return null;
       if (data && !uploaded.has(data)) {
         if (options.progressive && !options.progressive.admit()) return null;
         uploaded.add(data);
       }
-      if (surface) return surface;
+      if (item.sheet?.tex && !pictureTexture(item.sheet.tex)) return null;
       const s = slots[used] ??= slot();
       used++;
       s.item = item; s.frame = frame;

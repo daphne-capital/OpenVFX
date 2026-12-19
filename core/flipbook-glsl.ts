@@ -3,9 +3,14 @@ export const MAX_SHEET_LIGHTS = 14;
 export const SHEET_FS = `
 uniform vec4 uSheet[${5 + 2 * MAX_SHEET_LIGHTS}];
 uniform sampler2D uSixWay;
+#ifdef VOLUME_SHEET
+vec4 vSheetU; vec3 vSheetV, vSheetPos, vSheetCenter;
+float volumeShadow(vec3 delta);
+#else
 flat in vec4 vSheetU; flat in vec3 vSheetV;
 in vec3 vSheetPos;
 flat in vec3 vSheetCenter;
+#endif
 vec4 sheetSample(vec2 uv, float cell) {
   vec2 grid = uSheet[0].xy;
   vec2 tile = vec2(mod(cell, grid.x), floor(cell / grid.x));
@@ -56,6 +61,9 @@ vec4 sheetPixel(vec2 uv, float cursor) {
       float norm = dot(d, d);
       float response = norm > 1e-12 ? dot(d*d / norm, mix(lo, hi, step(vec3(0.0), d))) : (hi.z + lo.z) * 0.5;
       vec4 power = uSheet[i+1];
+      #ifdef VOLUME_SHEET
+      response *= volumeShadow(delta);
+      #endif
       scatter += power.rgb * power.w * falloff * falloff * response;
     }
     light += scatter;
