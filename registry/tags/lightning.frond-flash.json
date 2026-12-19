@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "lightning.frond-flash",
+  "search": {
+    "variants": {
+      "twinSpikes": {
+        "e": [
+          "two spikes flashing white",
+          "twin electric spikes"
+        ],
+        "c": [
+          "both spikes light up"
+        ]
+      }
+    }
+  }
+}

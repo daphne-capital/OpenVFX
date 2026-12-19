@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.afrobeats",
   "src": {
-    "effects/ambient/afrobeats.ts": "9a547bff9765ad92d8b2e1b81c67d6ee9a4ee88c92ffaa7c268f77c62b674394"
+    "effects/ambient/afrobeats.ts": "04c7495dc3d88ffb969845f09cca1ce472d3b0b5db82572e4f309f7fb1b29f8b"
   },
   "kind": "other",
   "kind2": null,
@@ -136,6 +136,17 @@
           "mellow unhurried jazz waves",
           "calm lounge horn glow",
           "velvet brass melody lines"
+        ]
+      },
+      "courtFlashes": {
+        "e": [
+          "two colored flashes on court",
+          "blue and orange court flashes",
+          "paired floor flashes"
+        ],
+        "c": [
+          "sports court lights",
+          "twin spark bursts"
         ]
       }
     },

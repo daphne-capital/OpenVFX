@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.shrinking-laser-dot-flash",
   "src": {
-    "effects/light/shrinking-laser-dot-flash.ts": "362694825539ece054ada0db72e9e65c98066b1c66a807e3065cf71c0ac4a8b3"
+    "effects/light/shrinking-laser-dot-flash.ts": "5b06b2385c2cf5a7222bb8e40e1978cc3e7dfcee05fe5646dc543bf6a3614a3e"
   },
   "kind": "glow",
   "kind2": "glints",
@@ -90,6 +90,17 @@
         "c": [
           "compact sight sparkle",
           "minimal laser point"
+        ]
+      },
+      "thermostatNight": {
+        "e": [
+          "thermostat light shrinking at night",
+          "thermostat night mode indicator",
+          "amber indicator shrinks away"
+        ],
+        "c": [
+          "thermostat sleep mode",
+          "dimming panel led"
         ]
       }
     },

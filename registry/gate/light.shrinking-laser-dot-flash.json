@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/shrinking-laser-dot-flash.ts": "362694825539ece054ada0db72e9e65c98066b1c66a807e3065cf71c0ac4a8b3",
+    "effects/light/shrinking-laser-dot-flash.ts": "5b06b2385c2cf5a7222bb8e40e1978cc3e7dfcee05fe5646dc543bf6a3614a3e",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "f8ffcfc44",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -33,12 +33,14 @@
     "variants": [
       "redSight",
       "scanner",
-      "pinprick"
+      "pinprick",
+      "thermostatNight"
     ],
     "variantReach": {
       "redSight": 0.599,
       "scanner": 1.076,
-      "pinprick": 0.499
+      "pinprick": 0.499,
+      "thermostatNight": 0.518
     },
     "closest": {
       "id": "explosion.blast",

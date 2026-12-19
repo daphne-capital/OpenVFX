@@ -30,6 +30,12 @@ export default defineEffect({
     redSight: { about: 'A fast red blink with a narrow glint for a precision sight.', colors: ['#ff241c', '#b01027', '#ff7552', '#fff4e5'], speed: 1.24, params: { radius: 0.26, width: 0.18, focus: 2.1 } },
     scanner: { about: 'A wide green reflection and a slow closing rim mark a completed scan.', colors: ['#40ff96', '#038779', '#c2fd56', '#eefff1'], speed: 0.8, params: { reach: 3.3, spread: 2.4, glintTime: 0.25, focus: 1.1 } },
     pinprick: { about: 'A compact dot with no surrounding ring for a crowded aiming display.', parts: { rim: { off: true } }, params: { radius: 0.22, center: 0.67, reach: 1.8, glintTime: 0.13 } },
+    thermostatNight: {
+      about: 'A warm amber thermostat light shrinks to a tiny point and goes dark as night mode begins.',
+      colors: ['#ce7428', '#71311a', '#ef973e', '#ffcc80'], speed: 0.42, glow: 0.22,
+      parts: { glint: { off: true }, rim: { off: true } },
+      params: { radius: 0.24, focus: 1.45, center: 0.6, spread: 1.46 },
+    },
   },
   reduced(fx) {
     const { radius, center } = fx.p as Record<'radius' | 'center', number>;

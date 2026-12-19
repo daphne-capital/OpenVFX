@@ -84,6 +84,7 @@ export default defineEffect({
   id: 'ambient.afrobeats',
   title: 'Call and answer brass',
   category: 'ambient',
+  objects: ['callers', 'answerers'],
   use: 'A dark room where two brass sections trade a short phrase. Play it in the middle of the room, under the music; set handle.set("energy", n) live to follow how hard the band is playing.',
   find: {
     en: ['afrobeats', 'afrobeat', 'amapiano', 'horn section', 'brass stabs', 'call and answer', 'call and response', 'trumpets', 'band', 'music ambience', 'party', 'club', 'nightclub'],
@@ -111,6 +112,12 @@ export default defineEffect({
     flare: { default: 1.3, min: 0.6, max: 1.8, about: 'How far the cone of light from a lit bell reaches, in units.' },
   },
   variants: {
+    courtFlashes: {
+      about: 'A blue flash lights one side of the court and an orange flash answers on the other.',
+      colors: ['#0086ff', '#ffc157', '#ff4800', '#423952'],
+      params: { distance: 2.65, stabGap: 0.14, answerDelay: 0.12, bellAngle: 0, hornSpacing: 0.5, hornCount: 2, sparks: 22, reach: 0.3, curl: 0, ribbonWidth: 0.8 }, speed: 1.8,
+      parts: { callers: { off: true }, answerers: { off: true }, sparks: { size: 2 } },
+    },
     golden: {
       about: 'Warm old-school brass: honey gold and amber light with a pale lemon heart.',
       colors: ['#ffb21f', '#e8600a', '#ffd966', '#fff2b8'],
