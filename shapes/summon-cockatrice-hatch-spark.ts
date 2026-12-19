@@ -51,6 +51,19 @@ export const broodBed = defineShape({
 }`,
 });
 
+// Both layers lose the crown along the same broken lip as the chips fly out.
+const shellProfile = `
+  float rx = max(p_rx, 0.05);
+  float ry = max(p_ry, 0.05);
+  float ny = uv.y / sqrt(uv.y * uv.y + ry * ry * 0.82);
+  float taper = 1.0 - 0.22 * ny;
+  vec2 e = vec2(uv.x / max(rx * taper, 0.02), uv.y / ry);
+  float lenE = length(e);
+  float teeth = abs(fract(e.x * 1.85 + PLAY) - 0.5) - 0.25;
+  float lip = (e.y - (1.55 * p_crown - 0.13 + 0.84 * teeth + 0.17 * e.x * e.x)) * ry;
+  float dEgg = max((lenE - 1.0) * min(rx, ry), lip * 0.55);
+`;
+
 /**
  * The nestled cockatrice egg: a proud ovoid silhouette (plump rounded base, tapered crown) with speckled
  * shell mottling and crisp shading so the egg stands out clearly from the brooding bed beneath it.
@@ -64,18 +77,12 @@ export const hatchEgg = defineShape({
     ry: 0.78,
     glow: 1,
     breath: 0,
+    crown: 1,
   },
   glsl: `vec4 shape(vec2 uv) {
-  float rx = max(p_rx, 0.05);
-  float ry = max(p_ry, 0.05);
-  // C-infinity smooth egg taper: fuller base, gracefully narrowed crown.
-  float ny = uv.y / sqrt(uv.y * uv.y + ry * ry * 0.82);
-  float taper = 1.0 - 0.22 * ny;
-  vec2 e = vec2(uv.x / max(rx * taper, 0.02), uv.y / ry);
-  float lenE = length(e);
-  float d = (lenE - 1.0) * min(rx, ry);
-
-  float body = fill(d);
+  ${shellProfile}
+  float d = dEgg;
+  float body = fillw(d, 0.22);
   float warmRim = EDGE * clamp(p_glow, 0.0, 2.0) * 0.24 * halo(max(d, 0.0), 0.14) * (1.0 - smoothstep(0.86, 1.0, length(uv)));
   float a = max(body, warmRim);
 
@@ -93,6 +100,9 @@ export const hatchEgg = defineShape({
   float underBounce = smoothstep(0.15, -0.95, e.y) * clamp(0.2 + 0.22 * p_glow + 0.15 * p_breath, 0.0, 0.65);
   shell = mix(shell, c2, rimSpec * mix(0.28, 0.5, EDGE) + underBounce * 0.28);
 
+  shell *= 1.0 - EDGE * (0.24 + 0.46 * smoothstep(0.76, 0.97, lenE));
+  float fracture = (1.0 - p_crown) * smoothstep(-0.17, -0.07, lip);
+  shell = mix(shell, c2, fracture);
   vec3 col = mix(c2, inked(shell, d), clamp(body / max(a, 1e-4), 0.0, 1.0));
   return vec4(col, a);
 }`,
@@ -113,14 +123,10 @@ export const eggCracks = defineShape({
     width: 0.072,
     reach: 0.9,
     pulse: 1,
+    crown: 1,
   },
   glsl: `vec4 shape(vec2 uv) {
-  float rx = max(p_rx, 0.05);
-  float ry = max(p_ry, 0.05);
-  float ny = uv.y / sqrt(uv.y * uv.y + ry * ry * 0.82);
-  float taper = 1.0 - 0.22 * ny;
-  vec2 e = vec2(uv.x / max(rx * taper, 0.02), uv.y / ry);
-  float dEgg = (length(e) - 1.0) * min(rx, ry);
+  ${shellProfile}
 
   // Fracture focal point slightly above the middle of the shell.
   vec2 origin = vec2(0.04 * rx, 0.1 * ry);

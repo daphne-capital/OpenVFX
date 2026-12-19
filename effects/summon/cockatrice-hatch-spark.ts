@@ -23,7 +23,7 @@ const PERIOD = 2;
 const OPEN = 0.34;
 const RELEASE = 0.65;
 
-/** Standing egg & cracks close curve: swells with internal pressure, then pops cleanly shut well before release ends. */
+/** The shell swells at rupture, then the broken cup collapses into the bed. */
 function closePop(e: number): number {
   if (e < 0.15) return 1 + 0.16 * ease.out(e / 0.15);
   const t = Math.min(1, (e - 0.15) / 0.38);
@@ -71,9 +71,17 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const openGrow = (u: number): number => 0.2 + 0.8 * ease.outBack(u);
   const openAlpha = flat ? 1 : fade(0.14, 0);
   const shrinkOut = { size: keys([0, 1], [0.32, 0]) };
-  const closeEgg = flat
-    ? { size: (e: number) => (closePop(e) < 0.22 ? 0 : closePop(e)) }
-    : { size: closePop };
+  const closeEgg = {
+    size: (e: number) => {
+      const size = closePop(e);
+      return flat && size < 0.22 ? 0 : size;
+    },
+    p: { crown: keys([0, 1], [0.07, 1], [0.19, 0]) },
+  };
+  const closeCracks = {
+    size: closeEgg.size,
+    p: { ...closeEgg.p, width: keys([0, 1], [0.15, 2.2], [0.5, 0.2]), pulse: keys([0, 1], [0.15, 2.2], [0.5, 0]) },
+  };
   const closeBedRaw = (e: number): number =>
     e < 0.18 ? 1 + 0.07 * ease.out(e / 0.18) : 1.07 * (1 - ease.in(Math.min(1, (e - 0.18) / 0.45)));
   const closeBed = flat
@@ -209,34 +217,32 @@ function make(fx: Fx<Params>, calm: boolean): void {
   }
 
   // ---- 4. Nestled cockatrice egg shell ----
-  const eggParams = { rx: 0.58, ry: 0.78, glow: glowAmt };
+  const eggParams = { rx: 0.58, ry: 0.78, crown: 1, glow: glowAmt };
   fx.shape(hatchEgg, {
     name: 'egg', loop: false, dur: OPEN, pos: [0, eggBaseY],
     size: (u) => eggQuad * openGrow(u), color: 'primary', color2: 'secondary', color3: 'accent',
-    glow: 0.16, alpha: openAlpha, p: { ...eggParams, breath: ramp(0, 0.1) },
+    glow: 0, alpha: openAlpha, p: { ...eggParams, breath: ramp(0, 0.1) }, close: closeEgg,
   });
   fx.shape(hatchEgg, {
     name: 'egg', at: OPEN, pos: eggPos, size: eggQuad, rot: eggRock,
-    color: 'primary', color2: 'secondary', color3: 'accent', glow: 0.16,
+    color: 'primary', color2: 'secondary', color3: 'accent', glow: 0,
     p: { ...eggParams, breath },
     close: closeEgg,
   });
 
   // ---- 5. Branching glowing egg cracks ----
-  const crackParams = { rx: 0.58, ry: 0.78, count: cracks, width: crackWidth, reach: 0.96 };
+  const crackParams = { rx: 0.58, ry: 0.78, crown: 1, count: cracks, width: crackWidth, reach: 0.96 };
   fx.shape(eggCracks, {
     name: 'cracks', loop: false, dur: OPEN, pos: [0, eggBaseY],
     size: (u) => eggQuad * openGrow(u), color: 'accent', color2: 'core', color3: 'primary',
     glow: 0.95, alpha: openAlpha, p: { ...crackParams, reach: ramp(0.3, 0.96, ease.outCubic), pulse: ramp(0.5, glowAmt) },
+    close: closeCracks,
   });
   fx.shape(eggCracks, {
     name: 'cracks', at: OPEN, pos: eggPos, size: eggQuad, rot: eggRock,
     color: 'accent', color2: 'core', color3: 'primary', glow: 0.95,
     p: { ...crackParams, pulse: (u) => (0.76 + 0.58 * breath(u)) * glowAmt },
-    close: {
-      size: closeEgg.size,
-      p: { width: keys([0, 1], [0.15, 2.2], [0.5, 0.2]), pulse: keys([0, 1], [0.15, 2.2], [0.5, 0]) },
-    },
+    close: closeCracks,
   });
 
   // ---- 6. Bright hatching sparks (opening sputter, sustained crack fountain, stop hatch eruption) ----
