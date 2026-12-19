@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "screen.broadcast-freeze",
+  "src": {
+    "effects/screen/broadcast-freeze.ts": "8249350dbee7351f58c7a8571c7134ceda9fb02172805c51b0813564a4eba2f0"
+  },
+  "kind": "hud",
+  "kind2": "echo",
+  "objects": [
+    "scenery"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen",
+      "text",
+      "tech"
+    ],
+    "c": [
+      "ui"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T08:15:16.670Z",
+  "passes": 1,
+  "note": "Torn caption strips, ghost text, viewfinder and signal dropouts remain.",
+  "flags": []
+}

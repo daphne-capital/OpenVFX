@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "shadow.bamboo-pan",
+  "src": {
+    "effects/shadow/bamboo-pan.ts": "37db72d6e6c598329dd01a2e2e40cbc1b186f839fe887325abac0a0b93410eb7"
+  },
+  "kind": "shadow",
+  "kind2": "lightcast",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "nature",
+      "light"
+    ],
+    "c": [
+      "wind"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T08:15:17.100Z",
+  "passes": 1,
+  "note": "Cane and leaf shadows bend across projected sunlight, not physical bamboo.",
+  "flags": []
+}

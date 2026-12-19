@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "portal.carved-shell-passage",
+  "src": {
+    "effects/portal/carved-shell-passage.ts": "650bd1880346ef4aa2575551284b2851a699b04b5cf57e37f360f86da164e6c3"
+  },
+  "kind": "lightcast",
+  "kind2": "motes",
+  "objects": [
+    "vault",
+    "shell"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "portal",
+      "light"
+    ],
+    "c": [
+      "earth"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T08:15:16.899Z",
+  "passes": 1,
+  "note": "Threshold light extends through drifting grit without the door or stairs.",
+  "flags": []
+}

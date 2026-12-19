@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.diver-nose-pinch",
+  "src": {
+    "effects/ambient/diver-nose-pinch.ts": "3af53ec77d5496db35caa6f77f63165ade93ed3d637d45c236f53b445ba2043a"
+  },
+  "kind": "figure",
+  "kind2": "bubbles",
+  "objects": [
+    "diver",
+    "goggles",
+    "hand"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "jump"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T08:15:17.196Z",
+  "passes": 1,
+  "note": "Rippling water and bubbles remain, but the pinching gesture disappears.",
+  "flags": []
+}

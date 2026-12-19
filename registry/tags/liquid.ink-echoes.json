@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "liquid.ink-echoes",
+  "src": {
+    "effects/liquid/ink-echoes.ts": "e2eea6500bcabdfdc99175f4d4ac3c5b83bffddc3b3d9b74b14f736272cc6a73"
+  },
+  "kind": "echo",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid",
+      "signature"
+    ],
+    "c": [
+      "trail"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T08:15:17.212Z",
+  "passes": 1,
+  "note": "Wet ink prints and spatters repeat with progressively less pigment.",
+  "flags": []
+}

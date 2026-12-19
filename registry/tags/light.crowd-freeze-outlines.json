@@ -5,7 +5,7 @@
     "effects/light/crowd-freeze-outlines.ts": "1f632ef971d31dac2a540918cd937c6fa4eac39b059925cc7557cd93192f7a63"
   },
   "kind": "rim",
-  "kind2": "trace",
+  "kind2": null,
   "objects": [
     "spectators"
   ],
@@ -15,14 +15,13 @@
       "light"
     ],
     "c": [
-      "status",
-      "debuff"
+      "status"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T06:58:25.509Z",
-  "passes": 1,
-  "note": "Split: spectators are figures; near and far rims trace their contours.",
+  "at": "2026-12-19T08:15:16.834Z",
+  "passes": 2,
+  "note": "Split: spectators are figures; both rim passes trace their outlines.",
   "flags": [
     "split-shape:spectators:light-crowd-freeze-outlines#crowdContour"
   ],

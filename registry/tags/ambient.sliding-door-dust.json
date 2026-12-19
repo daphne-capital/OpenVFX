@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "ambient.sliding-door-dust",
+  "src": {
+    "effects/ambient/sliding-door-dust.ts": "44503a96ad18e10e7f46428ce42470147bb9ac1e0a2f1b294e357886875251d9"
+  },
+  "kind": "motes",
+  "kind2": "vapour",
+  "objects": [
+    "track",
+    "door"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth",
+      "smoke"
+    ],
+    "c": [
+      "destruction"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T08:15:17.068Z",
+  "passes": 1,
+  "note": "A moving line of powder puffs sheds dust and falling grit.",
+  "flags": [
+    "moving-matter:track",
+    "moving-matter:door"
+  ]
+}

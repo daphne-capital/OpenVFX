@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ui.square-paint-wash",
+  "src": {
+    "effects/ui/square-paint-wash.ts": "59231168c8a5d84668a217f8de942a795a89aa23f14656ee868dee1ecfbc038e"
+  },
+  "kind": "creep",
+  "kind2": "wash",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid",
+      "ui"
+    ],
+    "c": [
+      "signature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T08:15:17.402Z",
+  "passes": 1,
+  "note": "All three layers depict wet pigment pooling around a painted square.",
+  "flags": []
+}

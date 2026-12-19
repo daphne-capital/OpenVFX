@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "cosmic.drum-hit-star",
+  "src": {
+    "effects/cosmic/drum-hit-star.ts": "6061024ad88e18f776eecec389364296505e468a6341f00f75af4d6484c6a126"
+  },
+  "kind": "trail",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "cosmic",
+      "trail",
+      "impact"
+    ],
+    "c": [
+      "celebration",
+      "ui"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T08:15:17.228Z",
+  "passes": 1,
+  "note": "A streaking star lands with sparks and bouncing meter bars.",
+  "flags": []
+}

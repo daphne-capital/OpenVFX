@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "water.bottle-shaped-fall",
+  "src": {
+    "effects/water/bottle-shaped-fall.ts": "4550bd0976143c57c04cab786152c7f3710390cce4a57c8a1841229a03be8bbe"
+  },
+  "kind": "liquid",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "liquid",
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T08:15:17.379Z",
+  "passes": 1,
+  "note": "Water alone forms the bottle silhouette, collapsing into sheets and spray.",
+  "flags": []
+}

@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "wind.bridge-cable-flutter",
+  "src": {
+    "effects/wind/bridge-cable-flutter.ts": "b7b0a582bcc63a16da6d4cf5e408fb45fa334ab2d94e9427bf63b682ae67b30a"
+  },
+  "kind": "cord",
+  "kind2": null,
+  "objects": [
+    "sockets",
+    "tower",
+    "deck"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": [
+      "weather"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T08:15:17.351Z",
+  "passes": 1,
+  "note": "Cable stays vibrate as wisps of wind cross the span.",
+  "flags": [
+    "moving-matter:tower",
+    "moving-matter:deck"
+  ]
+}
