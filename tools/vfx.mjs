@@ -835,6 +835,32 @@ const bucketOf = (key, buckets) => {
   const start = /^(?:ja:|ko:)?[zZ]:/.exec(key)?.[0];
   return fnv1a(start ? start.toLowerCase() + key.charAt(start.length) : key) % buckets;
 };
+const STAGE = /(?:-+>|=>|→|;)|\b(?:(?:and\s+)?then|after\s+that|followed\s+by|on\s+(?:impact|hit)|when\s+it\s+(?:hits|lands)|leaving\s+behind|(?:that|which)\s+(?:splits|bursts|explodes)\s+into|(?:and|that|which)\s+leaves(?:\s+behind)?(?=\s+(?:a|an|the)\b))\b/gi;
+function splitQuery(query) {
+  const text = query.trim();
+  const whole = [text];
+  if (/[^\x00-\x7f\s→’“”–—]/u.test(text)) return whole;
+  const clauses = [];
+  let start = 0;
+  for (const match of text.matchAll(STAGE)) {
+    const before = text.slice(start, match.index).trim();
+    const end = match.index + match[0].length;
+    if (/^then$/i.test(match[0]) && !before.endsWith(",")) {
+      const right = text.slice(end, end + 100).trim().split(/[,;]|\bthen\b/i, 1)[0].trim();
+      if (/^(?:resume\b|fades?$|dim$|darkness$|flicker$|flatten$)/i.test(right)) continue;
+      if (/\s\w+s$/i.test(before) && /^\w+s(?:\s+\w+)?$/i.test(right)) continue;
+      if (/^(?:\w+ing|dark|bright|dim|light)\s/i.test(before) && /^(?:bright|dark|dim|light|flash)\b/i.test(right)) continue;
+      if (/\s\w+ing\b/i.test(before) && /^(?!lightning\b)\w+ing\b/i.test(right)) continue;
+    }
+    if (/^(?:on|when)\b/i.test(match[0]) && /^\s+(?:with|against|from|of|by|in|at|to|the|for)\b/i.test(text.slice(end))) continue;
+    if (before) clauses.push(before);
+    start = end;
+  }
+  if (!start) return whole;
+  clauses.push(text.slice(start));
+  const parts = clauses.map((part) => part.trim().replace(/^[,:\s]+|[,:\s]+$/g, "").replace(/^(?:and\s+)?(?:it\s+)?(?:(?:splits|bursts|explodes)\s+into|leaves(?:\s+behind)?)\s+/i, "")).filter((part) => words(part).some((w) => !STOP_WORDS.has(w)));
+  return parts.length > 1 ? parts : whole;
+}
 function plan(query, themes = []) {
   const phrase = phraseOf(query);
   const all = words(phrase);
@@ -1006,19 +1032,26 @@ function translate(p, dict, themes) {
     return { token: english[0] ?? word, alts };
   });
   const core = search.map((g) => g.word).join(" ");
-  return { ...p, translated: true, all, tokens, ...core !== p.phrase ? { core } : {} };
+  const sources = search.map(({ word }, index) => ({ word, index }));
+  return { ...p, translated: true, all, tokens, sources, ...core !== p.phrase ? { core } : {} };
 }
 function glossPlan(raw, map, themes, lookup) {
   const code = raw.ns.slice(0, -1);
   if ((code === "es" || code === "pt") && !lookup.get(exactKey(raw))) {
-    const groups = dictionaryGroups(raw.phrase, code, map).filter((g) => g.english.length);
+    const source = dictionaryGroups(raw.phrase, code, map);
+    const groups = source.filter((g) => g.english.length);
     const english = plan(groups.map((g) => g.english[0]).join(" "), themes);
     if (english.tokens.length) {
       for (const token of english.tokens) for (const g of groups) {
         if (g.english[0] !== token.token) continue;
         for (const w of g.english.slice(1)) token.alts.push(...altsOf(w));
       }
-      return { ...english, ns: raw.ns, translated: true, gloss: true };
+      const positions = new Map(english.tokens.map(({ token }, i) => [token, i]));
+      const sources = source.flatMap(({ word, english: [term] }) => {
+        const index = term ? positions.get(term) : -1;
+        return index === void 0 ? [] : [{ word, index }];
+      });
+      return { ...english, ns: raw.ns, translated: true, gloss: true, sources };
     }
   }
 }
@@ -1184,6 +1217,10 @@ const NEAR_LINK = 0.5;
 const ownFit = (score2, tokens) => Math.min(1, score2 / (10 * Math.max(1, tokens)));
 const specificity = (weight) => weight >= 22 ? 4 : weight === 21 ? 2.5 : weight ? 1.5 : 1;
 function score(p, lookup, effects = Infinity, priors = PRIORS) {
+  return scoring(p, lookup, effects, priors).top;
+}
+function scoring(p, lookup, effects, priors) {
+  const hits = [];
   const matched = /* @__PURE__ */ new Map();
   const total = /* @__PURE__ */ new Map();
   const prior = /* @__PURE__ */ new Map();
@@ -1217,6 +1254,7 @@ function score(p, lookup, effects = Infinity, priors = PRIORS) {
     }
     for (const [ord, v] of b) if (!a.has(ord)) a.set(ord, v);
     for (const [ord, v] of s) into(a, ord, v);
+    hits.push(a);
     for (const [ord, v] of a) {
       if (v <= 0) continue;
       matched.set(ord, (matched.get(ord) ?? 0) + 1);
@@ -1231,7 +1269,7 @@ function score(p, lookup, effects = Infinity, priors = PRIORS) {
     const w = note(ord, exact[i + 1]);
     if (ord < effects && w === PRESET_ID && p.phrase.includes(".")) {
       const pq = priors.own * (prior.get(ord) ?? 1);
-      return [{ ord, matched: p.tokens.length, score: w, pq, order: pq * specificity(w), share: 1, exact: true, preserved: true }];
+      return { hits, top: [{ ord, matched: p.tokens.length, score: w, pq, order: pq * specificity(w), share: 1, exact: true, preserved: true }] };
     }
     whole.set(ord, Math.max(w, whole.get(ord) ?? 0));
     matched.set(ord, p.tokens.length);
@@ -1246,8 +1284,9 @@ function score(p, lookup, effects = Infinity, priors = PRIORS) {
     const order = pq * specificity(whole.get(ord) ?? 0);
     out.push({ ord, matched: m, score: sc, pq, order, share, exact: whole.has(ord) });
   }
-  return out.sort((x, y) => y.order - x.order || y.matched - x.matched || Number(y.exact) - Number(x.exact) || y.score - x.score || x.ord - y.ord);
+  return { hits, top: out.sort(byScore) };
 }
+const byScore = (x, y) => y.order - x.order || y.matched - x.matched || Number(y.exact) - Number(x.exact) || y.score - x.score || x.ord - y.ord;
 const KIND_WORDS = {
   tornado: "vortex",
   twister: "vortex",
@@ -1296,7 +1335,22 @@ function styleFromWords(all, effect, themes = [], elements = []) {
   if (variant) style.variant = variant;
   return style;
 }
-function matchOf(s, p, priors, effects, link, themes, elements) {
+function missing(p, themes, elements, covered) {
+  const missed = /* @__PURE__ */ new Set();
+  const check = (word, i) => {
+    const token = p.tokens[i]?.token;
+    if (token && covered(i, token)) return;
+    if (token && (!p.ns || p.translated)) {
+      if (STOP_WORDS.has(token) || manner(token) || Object.hasOwn(COLOR_WORDS, token)) return;
+      if (themes.includes(THEME_ALIASES[token] ?? token) || elements.includes(ELEMENT_ALIASES[token] ?? token)) return;
+    }
+    for (const part of word.split(" ")) missed.add(part);
+  };
+  if (p.sources) for (const { word, index } of p.sources) check(word, index);
+  else p.tokens.forEach(({ token }, i) => check(token, i));
+  return missed.size ? { missed: [...missed] } : {};
+}
+function matchOf(s, p, priors, effects, link, themes, elements, hits) {
   const steps = effects.map((e, i) => {
     const variant = !link && e.aliasVariants && Object.hasOwn(e.aliasVariants, p.phrase) ? e.aliasVariants[p.phrase] : void 0;
     return { effect: e.id, options: variant ? { variant } : { ...link?.o[i] ?? {}, ...styleFromWords(p.all, e, themes, elements) } };
@@ -1317,6 +1371,7 @@ function matchOf(s, p, priors, effects, link, themes, elements) {
     why: link ? `${link.level === "judged" ? "judged link" : "compiled"} ${link.id}` : "own keyword",
     options: steps[0].options,
     steps,
+    ...missing(p, themes, elements, (i) => s.exact || !!hits[i]?.has(s.ord)),
     timing: first.timing,
     duration: Math.max(...effects.map((e) => e.duration)),
     needs: [...new Set(effects.flatMap((e) => e.needs))],
@@ -1363,6 +1418,10 @@ function kindMatch(p, near, lead, priors, themes, elements) {
     why,
     options,
     steps: [{ effect: lead.id, options }],
+    ...missing(p, themes, elements, (_, word) => {
+      const w = stem(word);
+      return near.kind.words.includes(w) || namesKind(w, near.kind) || !!near.mode?.split(" ").includes(w) || !!near.overlap && !!material && materialId(word) === material;
+    }),
     timing: lead.timing,
     duration: lead.duration,
     needs: lead.needs,
@@ -1400,7 +1459,7 @@ const canonical = (v) => {
   if (v && typeof v === "object") return `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${canonical(v[k])}`).join(",")}}`;
   return JSON.stringify(v) ?? "null";
 };
-const answerOf = (m) => canonical(m.steps.map((s) => [s.effect, s.options]));
+const answerOf = (m) => canonical(m.steps.map((s) => m.chain ? [s.effect, s.options, s.after ?? "end"] : [s.effect, s.options]));
 function withProfile(m, o) {
   if (!o.profile) return m;
   m.profile = o.profile;
@@ -1428,22 +1487,24 @@ function fitFactor(m, fit, profile) {
   }
   return factor;
 }
-function answers(o, fit) {
+function answers(o, fit, orders) {
   const limit = Math.ceil(o.limit ?? 10);
   const out = [];
   const seen = /* @__PURE__ */ new Set();
   const values = [];
-  const add = (match, order) => {
+  const add = (match, scored) => {
+    const order = scored?.order ?? 0;
     const m = withProfile(match, o);
     if (m.kind === "kind" && m.matched) m.why += ` ${JSON.stringify(m.options)}`;
     const key = answerOf(m);
     if (seen.has(key)) return;
     seen.add(key);
+    const value = o.profile && fit ? order * fitFactor(m, fit, o.profile) : order;
+    orders?.set(m, { order: value, matched: m.matched, score: m.score, exact: scored?.exact ?? false, ord: scored?.ord ?? -1 });
     if (!o.profile || !fit) {
       if (out.length < limit) out.push(m);
       return;
     }
-    const value = order * fitFactor(m, fit, o.profile);
     let i = out.length;
     while (i > 0 && value > values[i - 1]) i--;
     if (i >= limit) return;
@@ -1457,7 +1518,72 @@ function answers(o, fit) {
   const full = (next) => !(out.length < limit) && next.order <= (values.at(-1) ?? Infinity);
   return { out, add, full };
 }
+function stages(query, o) {
+  const clauses = !o.lang || /^en(?:-|$)/i.test(o.lang) ? splitQuery(query) : [query];
+  if (clauses.length > 1) return { clauses, orders: /* @__PURE__ */ new Map() };
+}
+function sequenceAnswer(request, whole, parts, themes, o, fit) {
+  const { clauses, orders } = request;
+  const subjects = new Set(words(clauses.join(" ")));
+  for (const m of whole) if (m.missed) {
+    m.missed = m.missed.filter((word) => subjects.has(word));
+    if (!m.missed.length) delete m.missed;
+  }
+  const selected = [];
+  for (const matches of parts) {
+    const one = matches.find((m) => m.steps.length === 1);
+    if (!one) return whole;
+    selected.push(one);
+  }
+  const first = selected[0];
+  const theme = (o.profile && ((typeof o.theme === "string" ? o.theme : o.theme?.id) ?? o.profile.theme)) ?? words(clauses.join(" ")).map((w) => THEME_ALIASES[w] ?? w).find((w) => themes.includes(w));
+  const steps = selected.map((m, i) => {
+    const prev = selected[i - 1];
+    const loop = prev && ["loop", "sustained", "reactive"].includes(prev.timing) && prev.options.hold === void 0;
+    return {
+      q: clauses[i],
+      effect: m.effect,
+      options: theme ? { ...m.options, theme } : m.options,
+      p: m.p,
+      after: loop ? prev.duration : "end"
+    };
+  });
+  const missed = [...new Set(selected.flatMap((m) => m.missed ?? []))];
+  const chain = {
+    kind: first.kind,
+    id: first.id,
+    effect: first.effect,
+    options: steps[0].options,
+    steps,
+    chain: true,
+    title: selected.map((m) => m.title).join(" → "),
+    level: first.level,
+    why: `sequence of ${steps.length} effects`,
+    matched: selected.reduce((n, m) => n + m.matched, 0),
+    score: selected.reduce((n, m) => n + m.score, 0),
+    p: Math.min(...selected.map((m) => m.p)),
+    q: selected.reduce((q, m) => q * m.q, 1),
+    timing: selected.at(-1).timing,
+    duration: selected.reduce((n, m) => n + m.duration, 0),
+    needs: [...new Set(selected.flatMap((m) => m.needs))],
+    target: selected.some((m) => m.target),
+    ...missed.length ? { missed } : {},
+    ...o.profile ? { profile: o.profile } : {}
+  };
+  const order = chain.p * chain.q * (o.profile && fit ? fitFactor(chain, fit, o.profile) : 1);
+  const key = { order, matched: chain.matched, exact: false, score: chain.score, ord: Infinity };
+  const at = whole.findIndex((m) => byScore(key, orders.get(m)) < 0);
+  whole.splice(at < 0 ? whole.length : at, 0, chain);
+  return whole.slice(0, Math.ceil(o.limit ?? 10));
+}
 function rank(rows, query, o = {}) {
+  const request = stages(query, o);
+  const whole = rankSingle(rows, query, o, request?.orders);
+  if (!request || !whole.length || whole[0]?.lang) return whole;
+  const parts = request.clauses.map((q) => rankSingle(rows, q, { ...o, limit: void 0 }));
+  return sequenceAnswer(request, whole, parts, o.themes ?? [], o, memoryIndex(rows, o.input).index.fit);
+}
+function rankSingle(rows, query, o, orders) {
   const standard = plan(query, o.themes);
   const { index, lookup } = memoryIndex(rows, o.input ?? NO_INPUT);
   const use = o.prefix === false ? { get: lookup.get, clues: lookup.clues } : lookup;
@@ -1466,25 +1592,25 @@ function rank(rows, query, o = {}) {
   const elements = o.elements ?? [];
   const lang = o.lang ?? scriptLanguage(query);
   const check = lang === void 0 && index.hints ? languageCheck(query, standard, use, themes, elements) : void 0;
-  const results = (p, top) => {
-    const { out, full, add } = answers(o, index.fit);
+  const results = (p, { top, hits }) => {
+    const { out, full, add } = answers(o, index.fit, orders);
     const matchAt = (s) => {
       const link = s.ord >= n ? index.links[s.ord - n] : void 0;
-      return matchOf(s, p, index.priors, (link ? link.e : [s.ord]).map((ord) => index.effects[ord]), link, themes, elements);
+      return matchOf(s, p, index.priors, (link ? link.e : [s.ord]).map((ord) => index.effects[ord]), link, themes, elements, hits);
     };
     const first = top[0] && matchAt(top[0]);
     const near = top[0]?.preserved ? null : fallback(p, index.kinds, first);
-    if (near) add(kindMatch(p, near, index.effects[near.kind.lead], index.priors, themes, elements), top[0]?.order ?? 0);
+    if (near) add(kindMatch(p, near, index.effects[near.kind.lead], index.priors, themes, elements), top[0]);
     for (const s of top) {
       if (full(s)) break;
-      add(s === top[0] ? first : matchAt(s), s.order);
+      add(s === top[0] ? first : matchAt(s), s);
     }
     return out;
   };
   const choices = [];
   const glosses = /* @__PURE__ */ new Map();
   if (check?.covered && !check.styles.size) {
-    const out = results(standard, score(standard, use, n, index.priors));
+    const out = results(standard, scoring(standard, use, n, index.priors));
     const hit = candidate("en", out, false);
     if (hit.best >= WEAK_P) return out;
     choices.push(hit);
@@ -1498,19 +1624,19 @@ function rank(rows, query, o = {}) {
     const gloss = map && glossPlan(raw, map, themes, use);
     if (gloss && code) glosses.set(code, gloss);
     const p = gloss && (!decision || decision.codes.length === 1) ? gloss : map ? translate(raw, map, themes) : raw;
-    const top = p.tokens.length ? score(p, p.gloss ? { get: use.get } : use, n, index.priors) : [];
-    if (!top.length && p.ns && !p.gloss) continue;
-    const out = results(p, top);
+    const ranking = p.tokens.length ? scoring(p, p.gloss ? { get: use.get } : use, n, index.priors) : { top: [], hits: [] };
+    if (!ranking.top.length && p.ns && !p.gloss) continue;
+    const out = results(p, ranking);
     if (!decision) return out;
     choices.push(candidate(code ?? "en", out, !p.gloss && !!use.get(exactKey(p))));
   }
   if (decision && choices.length) {
     const chosen = choose(decision, choices);
     const gloss = decision.codes.length > 1 && glosses.get(chosen[0]?.lang ?? "");
-    if (gloss) return results(gloss, score(gloss, { get: use.get }, n, index.priors));
+    if (gloss) return results(gloss, scoring(gloss, { get: use.get }, n, index.priors));
     return chosen;
   }
-  return results(standard, score(standard, use, n, index.priors));
+  return results(standard, scoring(standard, use, n, index.priors));
 }
 const INLINE_HASHES = 512;
 const TABLE = 256;
@@ -1783,6 +1909,19 @@ async function readFit(store) {
   return void 0;
 }
 async function findIndexed(query, store, o = {}) {
+  const request = stages(query, o);
+  if (!request) return indexedSingle(query, store, o);
+  const cache = /* @__PURE__ */ new Map();
+  const shared = { manifest: store.manifest, get(path) {
+    if (!cache.has(path)) cache.set(path, store.get(path));
+    return cache.get(path);
+  } };
+  const whole = await indexedSingle(query, shared, o, request.orders);
+  if (!whole.length || whole[0]?.lang) return whole;
+  const parts = await Promise.all(request.clauses.map((q) => indexedSingle(q, shared, { ...o, limit: void 0 })));
+  return sequenceAnswer(request, whole, parts, store.manifest.themes, o, o.profile ? await readFit(shared) : void 0);
+}
+async function indexedSingle(query, store, o, orders) {
   const m = store.manifest;
   if (m.format !== FIND_FORMAT) throw new Error(`OpenVFX: this keyword index is format ${m.format}; this runtime reads format ${FIND_FORMAT}.`);
   const standard = plan(query, m.themes);
@@ -1812,19 +1951,19 @@ async function findIndexed(query, store, o = {}) {
   let decision;
   const choices = [];
   const fit = o.profile ? await readFit(store) : void 0;
-  const results = async (p, top) => {
+  const results = async (p, { top, hits }) => {
     const matchAt = async (s) => {
-      if (s.ord < m.effects) return matchOf(s, p, m.priors, [await effectAt(s.ord)], void 0, m.themes, m.elements);
+      if (s.ord < m.effects) return matchOf(s, p, m.priors, [await effectAt(s.ord)], void 0, m.themes, m.elements, hits);
       const n = s.ord - m.effects;
       const link = fromLinkRow((await page("l", pageOf(n, m.page)))[n % m.page]);
-      return matchOf(s, p, m.priors, await Promise.all(link.e.map(effectAt)), link, m.themes, m.elements);
+      return matchOf(s, p, m.priors, await Promise.all(link.e.map(effectAt)), link, m.themes, m.elements, hits);
     };
     const limit = o.limit ?? 10;
-    const { out, add, full } = answers(o, fit);
+    const { out, add, full } = answers(o, fit, orders);
     const compose = async (first) => {
       const kinds = (m.kinds ?? []).map(([id, lead, w, modes]) => ({ id, lead, words: w, modes }));
       const near = top[0]?.preserved ? null : fallback(p, kinds, first);
-      if (near) add(kindMatch(p, near, await effectAt(near.kind.lead), m.priors, m.themes, m.elements), top[0]?.order ?? 0);
+      if (near) add(kindMatch(p, near, await effectAt(near.kind.lead), m.priors, m.themes, m.elements), top[0]);
     };
     if (!top.length) await compose();
     for (let i = 0; i < top.length && !full(top[i]); ) {
@@ -1832,7 +1971,7 @@ async function findIndexed(query, store, o = {}) {
       const matches = await Promise.all(batch.map(matchAt));
       if (i === 0) await compose(matches[0]);
       i += batch.length;
-      matches.forEach((match, j) => add(match, batch[j].order));
+      matches.forEach((match, j) => add(match, batch[j]));
     }
     return out;
   };
@@ -1840,7 +1979,7 @@ async function findIndexed(query, store, o = {}) {
     if (standard.tokens.length) await fetchKeys(keysOf(standard));
     const check = languageCheck(query, standard, lookup, m.themes, m.elements);
     if (check?.covered && !check.styles.size) {
-      const out = await results(standard, score(standard, lookup, m.effects, m.priors));
+      const out = await results(standard, scoring(standard, lookup, m.effects, m.priors));
       const hit = candidate("en", out, false);
       if (hit.best >= WEAK_P) return out;
       choices.push(hit);
@@ -1851,7 +1990,7 @@ async function findIndexed(query, store, o = {}) {
   const glossResults = async (p, local) => {
     await fetchKeys(keysOf(p).filter((k) => k.startsWith("=")));
     const use = { get: (k) => k.startsWith("=") ? lookup.get(k) : local.get(k) };
-    return results(p, score(p, use, m.effects, m.priors));
+    return results(p, scoring(p, use, m.effects, m.priors));
   };
   for (let p of searchPlans(query, standard, lang, decision)) {
     if (!p.ns && choices[0]?.code === "en") continue;
@@ -1874,9 +2013,9 @@ async function findIndexed(query, store, o = {}) {
       }
     }
     if (p.tokens.length && use === lookup) await fetchKeys(keysOf(p));
-    const top = p.tokens.length ? score(p, use, m.effects, m.priors) : [];
-    if (!top.length && p.ns && !p.gloss) continue;
-    const out = await results(p, top);
+    const ranking = p.tokens.length ? scoring(p, use, m.effects, m.priors) : { top: [], hits: [] };
+    if (!ranking.top.length && p.ns && !p.gloss) continue;
+    const out = await results(p, ranking);
     if (!decision) return out;
     choices.push(candidate(p.ns?.slice(0, -1) ?? "en", out, !p.gloss && !!use.get(exactKey(p))));
   }
@@ -1885,7 +2024,7 @@ async function findIndexed(query, store, o = {}) {
     const gloss = glosses.get(chosen[0]?.lang ?? "");
     return gloss ? glossResults(gloss.p, gloss.lookup) : chosen;
   }
-  return results(standard, score(standard, lookup, m.effects, m.priors));
+  return results(standard, scoring(standard, lookup, m.effects, m.priors));
 }
 const liveId = (id, aliases) => aliases && Object.hasOwn(aliases, id) ? aliases[id] : id;
 function targetOffset(rotation) {
@@ -1927,8 +2066,11 @@ const ${fx} = host.vfx;
   }
   if (match.needs.includes("text")) place.push("text: '+10'");
   if (match.steps && match.steps.length > 1) {
-    const steps = match.steps.map((s) => `{ ${[`effect: '${s.effect}'`, ...optionCode(s.options)].join(", ")} }`);
-    return `${setup}${fx}.compose([${steps.join(", ")}], { ${place.join(", ")} });`;
+    const steps = match.steps.map((s) => {
+      const after = match.chain && s.after !== void 0 && s.after !== "end" ? [`after: ${JSON.stringify(s.after)}`] : [];
+      return `{ ${[`effect: '${s.effect}'`, ...optionCode(s.options), ...after].join(", ")} }`;
+    });
+    return `${setup}${fx}.${match.chain ? "sequence" : "compose"}([${steps.join(", ")}], { ${place.join(", ")} });`;
   }
   return `${setup}${fx}.play('${match.effect}', { ${[...place, ...optionCode(match.options)].join(", ")} });`;
 }
@@ -1977,6 +2119,7 @@ const ${fx} = host.vfx;
   rank,
   score,
   splitIndex,
+  splitQuery,
   stem,
   styleFromWords,
   titleSize,
@@ -1995,7 +2138,7 @@ export function search(index, query, limit = 10, lang = undefined) {
   return rank(index.effects, query, { limit, lang, themes: index.themes ?? [] }).filter((m) => m.kind === 'effect').map((m) => byId.get(m.id)).filter(Boolean);
 }
 
-export { rank, findIndexed, buildIndex, splitIndex, playCode, EFFECT_CAP };
+export { rank, findIndexed, buildIndex, splitIndex, splitQuery, playCode, EFFECT_CAP };
 
 /**
  * The registry's split keyword index (k/v1/), or null when it has none. Its numbers are checked before use. With a
@@ -2092,7 +2235,10 @@ export function pageCode(match, index, query, revision = undefined, hint = undef
 }
 
 function matchLine(m, i) {
-  return `${String(i + 1).padStart(2)}. ${m.steps.map((s) => s.effect).join(' + ')}  ${m.title}  p ${m.p.toFixed(2)} q ${m.q.toFixed(2)}  (${m.why})${m.steps.some((s) => Object.keys(s.options).length) ? `  ${JSON.stringify(m.steps.length > 1 ? m.steps.map((s) => s.options) : m.options)}` : ''}`;
+  const label = m.chain ? m.steps.map((s) => `${JSON.stringify(s.q)}: ${s.effect} p ${s.p.toFixed(2)}`).join(' → ')
+    : m.steps.map((s) => s.effect).join(' + ');
+  const missing = m.missed?.length ? `  missing: ${m.missed.join(', ')}` : '';
+  return `${String(i + 1).padStart(2)}. ${label}  ${m.title}  p ${m.p.toFixed(2)} q ${m.q.toFixed(2)}  (${m.why})${m.steps.some((s) => Object.keys(s.options).length) ? `  ${JSON.stringify(m.steps.length > 1 ? m.steps.map((s) => s.options) : m.options)}` : ''}${missing}`;
 }
 
 function bulkQueries(args, file) {

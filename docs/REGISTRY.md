@@ -119,6 +119,8 @@ category led by its best effect) at `priors.kind` (0.2), or `priors.none` (0.05)
 colour, style and element words as options: a query never comes back empty. `calibration.json` may set
 `own.p`, `kind.p` and `none.p`.
 
+A match may also include `missed`, the uncovered subject words in request order. For a [compound request](KEYWORDS.md#compound-requests-and-missed-words), `chain: true` means play `steps` in order with `fx.sequence`, not together with `fx.compose`. Each chain step adds `q` (the clause text), `p` (its fit) and `after` (when to start relative to the previous step) to `effect` and `options`. The match itself keeps the first step's `effect` and `options`; its numeric `q` is the product of all step qualities. These are answer fields, not new files or postings in the v1 index.
+
 `node tools/resolve-check.mjs --n 300` resolves random keywords through the index exactly as the page runtime does,
 plays each answer through the core player, and reports the mean `p * q` of the top answers and the share answered at
 each level; `--browser 20 --site <dir>` also runs the real script-tag page headless against a registry published with
