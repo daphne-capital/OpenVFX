@@ -22,5 +22,8 @@
   "at": "2026-12-19T07:57:58.248Z",
   "passes": 1,
   "note": "Faceted lights extinguish diagonally across the lattice.",
-  "flags": []
+  "flags": [],
+  "learned": [
+    "combo marks disappearing in sequence"
+  ]
 }
