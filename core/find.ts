@@ -1361,6 +1361,27 @@ export function memoryIndex(rows: readonly FindRow[], input: IndexInput = NO_INP
   return made;
 }
 
+// A translated reading must not hide effects named by standard keys. Keep the
+// winning reading first. For a possible API name, surface the strongest standard
+// effect next; for prose only fill spare places. Never add prefix expansions.
+function standardReading(standard: Plan, hits: Match[], o: FindOptions): Plan | undefined {
+  if (!hits[0]?.lang || !standard.tokens.length || (o.limit ?? 10) <= 1) return;
+  const name = /^[a-z][a-z0-9_-]*$/i.test(standard.phrase);
+  if (!name && (o.lang !== undefined || hits.length >= (o.limit ?? 10))) return;
+  return { ...standard, tokens: standard.tokens.map(({ token, alts }) => ({ token,
+    alts: alts.filter((a) => !a.prefix && a.group === 'a' && a.value === undefined),
+  })) };
+}
+
+function includeStandard(hits: Match[], other: Match[], p: Plan, o: FindOptions): Match[] {
+  const seen = new Set(hits.map(answerOf));
+  const effects = new Set(hits.filter((m) => m.kind === 'effect').map((m) => m.id));
+  const extra = other.filter((m) => m.kind === 'effect' && !effects.has(m.id) && !seen.has(answerOf(m)));
+  if (!extra.length) return hits;
+  if (/^[a-z][a-z0-9_-]*$/i.test(p.phrase) && extra[0]!.score >= 4) hits.splice(1, 0, extra.shift()!);
+  return hits.concat(extra).slice(0, Math.ceil(o.limit ?? 10));
+}
+
 /** JSON with object keys in order, so equal options give equal text. */
 const canonical = (v: unknown): string => {
   if (Array.isArray(v)) return `[${v.map(canonical).join(',')}]`;
@@ -1459,6 +1480,10 @@ export function rank(rows: readonly FindRow[], query: string, o: RankOptions = {
     }
     return out;
   };
+  const finish = (hits: Match[]) => {
+    const p = standardReading(standard, hits, o);
+    return p ? includeStandard(hits, results(p, score(p, use, n, index.priors)), p, o) : hits;
+  };
   const choices: Candidate[] = [];
   const glosses = new Map<string, Plan>();
   if (check?.covered && !check.styles.size) {
@@ -1479,14 +1504,13 @@ export function rank(rows: readonly FindRow[], query: string, o: RankOptions = {
     const top = p.tokens.length ? score(p, p.gloss ? { get: use.get } : use, n, index.priors) : [];
     if (!top.length && p.ns && !p.gloss) continue;
     const out = results(p, top);
-    if (!decision) return out;
+    if (!decision) return finish(out);
     choices.push(candidate(code ?? 'en', out, !p.gloss && !!use.get(exactKey(p))));
   }
   if (decision && choices.length) {
     const chosen = choose(decision, choices);
     const gloss = decision.codes.length > 1 && glosses.get(chosen[0]?.lang ?? '');
-    if (gloss) return results(gloss, score(gloss, { get: use.get }, n, index.priors));
-    return chosen;
+    return finish(gloss ? results(gloss, score(gloss, { get: use.get }, n, index.priors)) : chosen);
   }
   return results(standard, score(standard, use, n, index.priors));
 }
@@ -1902,11 +1926,17 @@ export async function findIndexed(query: string, store: FindStore, o: FindOption
     }
     if (check) decision = identify(await store.get(`dict/id.${m.hints}.json`) as LanguageHints, check);
   }
+  const finish = async (hits: Match[]) => {
+    const p = standardReading(standard, hits, o);
+    if (!p) return hits;
+    await fetchKeys(keysOf(p));
+    return includeStandard(hits, await results(p, score(p, lookup, m.effects, m.priors)), p, o);
+  };
   const glosses = new Map<string, { p: Plan; lookup: Lookup }>();
   const glossResults = async (p: Plan, local: Lookup) => {
     await fetchKeys(keysOf(p).filter((k) => k.startsWith('=')));
     const use: Lookup = { get: (k) => k.startsWith('=') ? lookup.get(k) : local.get(k) };
-    return results(p, score(p, use, m.effects, m.priors));
+    return finish(await results(p, score(p, use, m.effects, m.priors)));
   };
   for (let p of searchPlans(query, standard, lang, decision)) {
     if (!p.ns && choices[0]?.code === 'en') continue;
@@ -1932,13 +1962,13 @@ export async function findIndexed(query: string, store: FindStore, o: FindOption
     const top = p.tokens.length ? score(p, use, m.effects, m.priors) : [];
     if (!top.length && p.ns && !p.gloss) continue;
     const out = await results(p, top);
-    if (!decision) return out;
+    if (!decision) return finish(out);
     choices.push(candidate(p.ns?.slice(0, -1) ?? 'en', out, !p.gloss && !!use.get(exactKey(p))));
   }
   if (decision && choices.length) {
     const chosen = choose(decision, choices);
     const gloss = glosses.get(chosen[0]?.lang ?? '');
-    return gloss ? glossResults(gloss.p, gloss.lookup) : chosen;
+    return gloss ? glossResults(gloss.p, gloss.lookup) : finish(chosen);
   }
   return results(standard, score(standard, lookup, m.effects, m.priors));
 }
