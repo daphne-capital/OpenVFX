@@ -45,6 +45,13 @@ options on a link. A named variant must actually exist on the selected effect.
 Direction assumes screen coordinates with positive y down. A target you supply takes precedence. The effect
 still determines what the options can change: for example, `density` affects particles, not solid geometry.
 
+Search only sets [playback options](INTEGRATIONS.md#backwards-and-repeated-plays) for words the answer would
+otherwise miss. `reverse`, `reversed`, `reversing`, `backward`, `backwards`, `rewind`, `rewinding` and `rewound`
+play a one-shot, transition or loop backwards. `twice`, `thrice`, `x2` to `x5` and `2x` to `5x` repeat a one-shot
+in place. Starts are 40% of its duration apart, at most 0.4 seconds. Unsupported words stay in `missed`.
+A link's `reverse` or `repeat` wins, and each chain step reads only its own clause. `double`, `triple`, `twin`,
+`echo` and `repeating` usually describe the subject (such as twin rainbows), so they never set playback options.
+
 When the first literal answer has `p` below 0.20, search can offer the nearest kind's lead ahead of it if at least
 half the subject words point to that kind. For a named material plus an explicit kind, alias or complete mode,
 it does so below 0.70: a partial match on the material alone may miss the requested shape. For example,

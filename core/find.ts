@@ -1327,7 +1327,40 @@ function missing(p: Plan, themes: readonly string[], elements: readonly string[]
   return missed.size ? { missed: [...missed] } : {};
 }
 
-function matchOf(s: Scored, p: Plan, priors: Priors, effects: EffectEntry[], link: LinkEntry | undefined, themes: readonly string[], elements: readonly string[], hits: Ranking['hits']): Match {
+// Keep per-step timing until the answer has been deduplicated. Replay words are still searchable
+// subjects, not style words: a match for the word already supplies that look.
+type BuiltMatch = { match: Match; effects: EffectEntry[] };
+const REPLAY = new Map<string, 'reverse' | number>([
+  ['reverse', 'reverse'], ['reversed', 'reverse'], ['reversing', 'reverse'], ['backward', 'reverse'],
+  ['backwards', 'reverse'], ['rewind', 'reverse'], ['rewinding', 'reverse'], ['rewound', 'reverse'],
+  ['twice', 2], ['thrice', 3], ['x2', 2], ['x3', 3], ['x4', 4], ['x5', 5], ['2x', 2], ['3x', 3], ['4x', 4], ['5x', 5],
+]);
+
+function applyReplay(m: Match, effects: EffectEntry[], all: readonly string[]): void {
+  if (!m.missed?.some((word) => REPLAY.has(word))) return;
+  m.missed = m.missed.filter((word) => {
+    const replay = REPLAY.get(word);
+    // A locale may normalise a spelling that words() did not read as a replay request.
+    if (replay === undefined || !all.includes(word)) return true;
+    let applied = false;
+    for (const [i, { timing, duration }] of effects.entries()) {
+      const { options } = m.steps[i]!;
+      if (replay === 'reverse') {
+        if (timing !== 'once' && timing !== 'transition' && timing !== 'loop') continue;
+        options.reverse ??= true;
+      } else {
+        if (timing !== 'once') continue;
+        // Space out the beats, but never wait more than 0.4 game seconds between starts.
+        options.repeat ??= { count: replay, delay: Math.round(Math.min(0.4, duration * 0.4) * 100) / 100 };
+      }
+      applied = true;
+    }
+    return !applied;
+  });
+  if (!m.missed.length) delete m.missed;
+}
+
+function matchOf(s: Scored, p: Plan, priors: Priors, effects: EffectEntry[], link: LinkEntry | undefined, themes: readonly string[], elements: readonly string[], hits: Ranking['hits']): BuiltMatch {
   const steps = effects.map((e, i) => {
     // An exact former id selects its preserved look, not style words embedded in the id.
     const variant = !link && e.aliasVariants && Object.hasOwn(e.aliasVariants, p.phrase) ? e.aliasVariants[p.phrase] : undefined;
@@ -1335,7 +1368,7 @@ function matchOf(s: Scored, p: Plan, priors: Priors, effects: EffectEntry[], lin
   });
   const first = effects[0] as EffectEntry;
   const q = effects.reduce((x, e) => x * e.q, 1);
-  return {
+  const match: Match = {
     ...(p.ns ? { lang: p.ns.slice(0, -1) } : {}),
     kind: link ? 'link' : 'effect', id: link ? link.id : first.id, effect: first.id, title: link ? link.title : first.title,
     matched: s.matched, score: s.score, p: link ? link.p * s.share : priors.own * ownFit(s.score, p.tokens.length) ** 2, q,
@@ -1344,6 +1377,7 @@ function matchOf(s: Scored, p: Plan, priors: Priors, effects: EffectEntry[], lin
     ...missing(p, themes, elements, (i) => s.exact || !!hits[i]?.has(s.ord)),
     timing: first.timing, duration: Math.max(...effects.map((e) => e.duration)), needs: [...new Set(effects.flatMap((e) => e.needs))], target: effects.some((e) => e.target),
   };
+  return { match, effects };
 }
 
 // With no close literal answer, compose a recognised shape. Require a real subject match: a colour,
@@ -1363,7 +1397,7 @@ function fallback(p: Plan, kinds: readonly KindEntry[], best?: Match): Near | nu
   return materialOf(p.all) && (named || mode === subject.join(' ')) ? near : null;
 }
 
-function kindMatch(p: Plan, near: Near, lead: EffectEntry, priors: Priors, themes: readonly string[], elements: readonly string[]): Match {
+function kindMatch(p: Plan, near: Near, lead: EffectEntry, priors: Priors, themes: readonly string[], elements: readonly string[]): BuiltMatch {
   const options = styleFromWords(p.all, lead, themes, elements);
   const material = materialOf(p.all);
   if (near.overlap && material) {
@@ -1374,7 +1408,7 @@ function kindMatch(p: Plan, near: Near, lead: EffectEntry, priors: Priors, theme
   const pk = near.overlap > 0 ? priors.kind : priors.none;
   const why = near.overlap ? [`composed kind ${near.kind.id}`, near.mode && `mode ${near.mode}`,
     material && `material ${material}`].filter(Boolean).join(' ') : `nearest kind ${near.kind.id} (no word matched)`;
-  return {
+  const match: Match = {
     ...(p.ns ? { lang: p.ns.slice(0, -1) } : {}),
     kind: 'kind', id: near.kind.id, effect: lead.id, title: lead.title, matched: near.overlap, score: 0, p: pk, q: lead.q, level: 'kind',
     why, options, steps: [{ effect: lead.id, options }],
@@ -1385,6 +1419,7 @@ function kindMatch(p: Plan, near: Near, lead: EffectEntry, priors: Priors, theme
     }),
     timing: lead.timing, duration: lead.duration, needs: lead.needs, target: lead.target,
   };
+  return { match, effects: [lead] };
 }
 
 export interface RankOptions extends FindOptions {
@@ -1495,12 +1530,12 @@ function fitFactor(m: Match, fit: FitTable, profile: SearchProfile): number {
 
 /** The input is already best first. A duplicate plays identically, so it also has the same fit. Stable insertion
  * keeps the old tie order. Since penalties only decrease order, the next unadjusted order bounds all remaining answers. */
-function answers(o: FindOptions, fit?: FitTable, orders?: Map<Match, Order>) {
+function answers(all: readonly string[], o: FindOptions, fit?: FitTable, orders?: Map<Match, Order>) {
   const limit = Math.ceil(o.limit ?? 10);
   const out: Match[] = [];
   const seen = new Set<string>();
   const values: number[] = [];
-  const add = (match: Match, scored?: Scored): void => {
+  const add = ({ match, effects }: BuiltMatch, scored?: Scored): void => {
     const order = scored?.order ?? 0;
     const m = withProfile(match, o);
     if (m.kind === 'kind' && m.matched) m.why += ` ${JSON.stringify(m.options)}`;
@@ -1508,6 +1543,7 @@ function answers(o: FindOptions, fit?: FitTable, orders?: Map<Match, Order>) {
     if (seen.has(key)) return;
     seen.add(key);
     const value = o.profile && fit ? order * fitFactor(m, fit, o.profile) : order;
+    applyReplay(m, effects, all);
     orders?.set(m, { order: value, matched: m.matched, score: m.score, exact: scored?.exact ?? false, ord: scored?.ord ?? -1 });
     if (!o.profile || !fit) {
       if (out.length < limit) out.push(m);
@@ -1597,13 +1633,13 @@ function rankSingle(rows: readonly FindRow[], query: string, o: RankOptions, ord
   const lang = o.lang ?? scriptLanguage(query);
   const check = lang === undefined ? languageCheck(query, standard, use, themes, elements) : undefined;
   const results = (p: Plan, { top, hits }: Ranking): Match[] => {
-    const { out, full, add } = answers(o, index.fit, orders);
-    const matchAt = (s: Scored): Match => {
+    const { out, full, add } = answers(standard.all, o, index.fit, orders);
+    const matchAt = (s: Scored): BuiltMatch => {
       const link = s.ord >= n ? index.links[s.ord - n] : undefined;
       return matchOf(s, p, index.priors, (link ? link.e : [s.ord]).map((ord) => index.effects[ord] as EffectEntry), link, themes, elements, hits);
     };
     const first = top[0] && matchAt(top[0]);
-    const near = top[0]?.preserved ? null : fallback(p, index.kinds, first);
+    const near = top[0]?.preserved ? null : fallback(p, index.kinds, first?.match);
     if (near) add(kindMatch(p, near, index.effects[near.kind.lead]!, index.priors, themes, elements), top[0]);
     for (const s of top) {
       if (full(s)) break;
@@ -2034,7 +2070,7 @@ async function indexedSingle(query: string, store: FindStore, o: FindOptions, or
   const choices: Candidate[] = [];
   const fit = o.profile ? await readFit(store) : undefined;
   const results = async (p: Plan, { top, hits }: Ranking): Promise<Match[]> => {
-    const matchAt = async (s: Scored): Promise<Match> => {
+    const matchAt = async (s: Scored): Promise<BuiltMatch> => {
       if (s.ord < m.effects) return matchOf(s, p, m.priors, [await effectAt(s.ord)], undefined, m.themes, m.elements, hits);
       const n = s.ord - m.effects;
       const link = fromLinkRow((await page('l', pageOf(n, m.page)))[n % m.page] as LinkPageRow);
@@ -2042,7 +2078,7 @@ async function indexedSingle(query: string, store: FindStore, o: FindOptions, or
     };
     // As rank(): each answer once. Fetch the pages of a few more candidates at a time until the list is full.
     const limit = o.limit ?? 10;
-    const { out, add, full } = answers(o, fit, orders);
+    const { out, add, full } = answers(standard.all, o, fit, orders);
     const compose = async (first?: Match) => {
       const kinds = (m.kinds ?? []).map(([id, lead, w, modes]) => ({ id, lead, words: w, modes }));
       const near = top[0]?.preserved ? null : fallback(p, kinds, first);
@@ -2052,7 +2088,7 @@ async function indexedSingle(query: string, store: FindStore, o: FindOptions, or
     for (let i = 0; i < top.length && !full(top[i]!);) {
       const batch = top.slice(i, i + Math.max(1, limit - out.length) + (p.ns ? 0 : 2));
       const matches = await Promise.all(batch.map(matchAt));
-      if (i === 0) await compose(matches[0]);
+      if (i === 0) await compose(matches[0]?.match);
       i += batch.length;
       matches.forEach((match, j) => add(match, batch[j]!));
     }

@@ -1396,6 +1396,47 @@ function missing(p, themes, elements, covered) {
   else p.tokens.forEach(({ token }, i) => check(token, i));
   return missed.size ? { missed: [...missed] } : {};
 }
+const REPLAY = /* @__PURE__ */ new Map([
+  ["reverse", "reverse"],
+  ["reversed", "reverse"],
+  ["reversing", "reverse"],
+  ["backward", "reverse"],
+  ["backwards", "reverse"],
+  ["rewind", "reverse"],
+  ["rewinding", "reverse"],
+  ["rewound", "reverse"],
+  ["twice", 2],
+  ["thrice", 3],
+  ["x2", 2],
+  ["x3", 3],
+  ["x4", 4],
+  ["x5", 5],
+  ["2x", 2],
+  ["3x", 3],
+  ["4x", 4],
+  ["5x", 5]
+]);
+function applyReplay(m, effects, all) {
+  if (!m.missed?.some((word) => REPLAY.has(word))) return;
+  m.missed = m.missed.filter((word) => {
+    const replay = REPLAY.get(word);
+    if (replay === void 0 || !all.includes(word)) return true;
+    let applied = false;
+    for (const [i, { timing, duration }] of effects.entries()) {
+      const { options } = m.steps[i];
+      if (replay === "reverse") {
+        if (timing !== "once" && timing !== "transition" && timing !== "loop") continue;
+        options.reverse ??= true;
+      } else {
+        if (timing !== "once") continue;
+        options.repeat ??= { count: replay, delay: Math.round(Math.min(0.4, duration * 0.4) * 100) / 100 };
+      }
+      applied = true;
+    }
+    return !applied;
+  });
+  if (!m.missed.length) delete m.missed;
+}
 function matchOf(s, p, priors, effects, link, themes, elements, hits) {
   const steps = effects.map((e, i) => {
     const variant = !link && e.aliasVariants && Object.hasOwn(e.aliasVariants, p.phrase) ? e.aliasVariants[p.phrase] : void 0;
@@ -1403,7 +1444,7 @@ function matchOf(s, p, priors, effects, link, themes, elements, hits) {
   });
   const first = effects[0];
   const q = effects.reduce((x, e) => x * e.q, 1);
-  return {
+  const match = {
     ...p.ns ? { lang: p.ns.slice(0, -1) } : {},
     kind: link ? "link" : "effect",
     id: link ? link.id : first.id,
@@ -1423,6 +1464,7 @@ function matchOf(s, p, priors, effects, link, themes, elements, hits) {
     needs: [...new Set(effects.flatMap((e) => e.needs))],
     target: effects.some((e) => e.target)
   };
+  return { match, effects };
 }
 function fallback(p, kinds, best) {
   if (p.ns && !p.translated || best && best.p >= 0.7) return null;
@@ -1450,7 +1492,7 @@ function kindMatch(p, near, lead, priors, themes, elements) {
     near.mode && `mode ${near.mode}`,
     material && `material ${material}`
   ].filter(Boolean).join(" ") : `nearest kind ${near.kind.id} (no word matched)`;
-  return {
+  const match = {
     ...p.ns ? { lang: p.ns.slice(0, -1) } : {},
     kind: "kind",
     id: near.kind.id,
@@ -1473,6 +1515,7 @@ function kindMatch(p, near, lead, priors, themes, elements) {
     needs: lead.needs,
     target: lead.target
   };
+  return { match, effects: [lead] };
 }
 const built = /* @__PURE__ */ new WeakMap();
 const NO_INPUT = {};
@@ -1557,12 +1600,12 @@ function fitFactor(m, fit, profile) {
   }
   return factor;
 }
-function answers(o, fit, orders) {
+function answers(all, o, fit, orders) {
   const limit = Math.ceil(o.limit ?? 10);
   const out = [];
   const seen = /* @__PURE__ */ new Set();
   const values = [];
-  const add = (match, scored) => {
+  const add = ({ match, effects }, scored) => {
     const order = scored?.order ?? 0;
     const m = withProfile(match, o);
     if (m.kind === "kind" && m.matched) m.why += ` ${JSON.stringify(m.options)}`;
@@ -1570,6 +1613,7 @@ function answers(o, fit, orders) {
     if (seen.has(key)) return;
     seen.add(key);
     const value = o.profile && fit ? order * fitFactor(m, fit, o.profile) : order;
+    applyReplay(m, effects, all);
     orders?.set(m, { order: value, matched: m.matched, score: m.score, exact: scored?.exact ?? false, ord: scored?.ord ?? -1 });
     if (!o.profile || !fit) {
       if (out.length < limit) out.push(m);
@@ -1663,13 +1707,13 @@ function rankSingle(rows, query, o, orders) {
   const lang = o.lang ?? scriptLanguage(query);
   const check = lang === void 0 ? languageCheck(query, standard, use, themes, elements) : void 0;
   const results = (p, { top, hits }) => {
-    const { out, full, add } = answers(o, index.fit, orders);
+    const { out, full, add } = answers(standard.all, o, index.fit, orders);
     const matchAt = (s) => {
       const link = s.ord >= n ? index.links[s.ord - n] : void 0;
       return matchOf(s, p, index.priors, (link ? link.e : [s.ord]).map((ord) => index.effects[ord]), link, themes, elements, hits);
     };
     const first = top[0] && matchAt(top[0]);
-    const near = top[0]?.preserved ? null : fallback(p, index.kinds, first);
+    const near = top[0]?.preserved ? null : fallback(p, index.kinds, first?.match);
     if (near) add(kindMatch(p, near, index.effects[near.kind.lead], index.priors, themes, elements), top[0]);
     for (const s of top) {
       if (full(s)) break;
@@ -2031,7 +2075,7 @@ async function indexedSingle(query, store, o, orders) {
       return matchOf(s, p, m.priors, await Promise.all(link.e.map(effectAt)), link, m.themes, m.elements, hits);
     };
     const limit = o.limit ?? 10;
-    const { out, add, full } = answers(o, fit, orders);
+    const { out, add, full } = answers(standard.all, o, fit, orders);
     const compose = async (first) => {
       const kinds = (m.kinds ?? []).map(([id, lead, w, modes]) => ({ id, lead, words: w, modes }));
       const near = top[0]?.preserved ? null : fallback(p, kinds, first);
@@ -2041,7 +2085,7 @@ async function indexedSingle(query, store, o, orders) {
     for (let i = 0; i < top.length && !full(top[i]); ) {
       const batch = top.slice(i, i + Math.max(1, limit - out.length) + (p.ns ? 0 : 2));
       const matches = await Promise.all(batch.map(matchAt));
-      if (i === 0) await compose(matches[0]);
+      if (i === 0) await compose(matches[0]?.match);
       i += batch.length;
       matches.forEach((match, j) => add(match, batch[j]));
     }
