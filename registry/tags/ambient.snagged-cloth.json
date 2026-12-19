@@ -27,6 +27,48 @@
     "moving-matter:cloth"
   ],
   "search": {
+    "en": {
+      "e": [
+        "fabric snag pulling threads out",
+        "cloth tearing into strands",
+        "thread loop stretching from fabric",
+        "frayed cloth pulling apart",
+        "torn hem trailing threads",
+        "fabric unraveling to the right"
+      ],
+      "c": [
+        "loose yarn ends",
+        "ragged ribbon tear",
+        "ripped sleeve edge",
+        "cloth fibers coming loose",
+        "threadbare flag fluttering",
+        "stitches pulling free",
+        "split fabric edge",
+        "dangling thread loop",
+        "tattered pennant",
+        "shredding woven fabric"
+      ],
+      "l": [
+        "costume damage",
+        "textile wear",
+        "sewing mishap",
+        "battle worn banner",
+        "torn clothing clue",
+        "windblown rag"
+      ]
+    },
+    "zh": {
+      "e": [
+        "布料勾丝",
+        "布边被扯出线头",
+        "破布抽丝散开"
+      ],
+      "c": [
+        "衣袖撕破",
+        "脱线的布边",
+        "飘动的碎布条"
+      ]
+    },
     "variants": {
       "trailing": {
         "e": [
@@ -36,7 +78,28 @@
         "c": [
           "tattered cape in motion"
         ]
+      },
+      "burlap": {
+        "e": [
+          "deep notch in frayed burlap"
+        ],
+        "c": [
+          "coarse sackcloth tear",
+          "short bristly threads"
+        ]
+      },
+      "silk": {
+        "e": [
+          "snagged silk slowly uncurling"
+        ],
+        "c": [
+          "delicate silk filaments",
+          "fine curling thread ends"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-19T02:38:25.276Z",
+    "src": "3f3b7003dbffa07a808cd89acfed42ab0e7d840ee9482862efcd92a2e91718cd"
   }
 }
