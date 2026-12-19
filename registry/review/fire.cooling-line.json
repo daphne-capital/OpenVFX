@@ -1,15 +1,15 @@
 {
   "id": "fire.cooling-line",
-  "author": "build-d-913",
+  "author": "astra-build-7161",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/fire/cooling-line.ts": "afb718f197e3fbd1e2c76876523cc380fc3d6ee0c5949e6598076220e37032c5",
+    "effects/fire/cooling-line.ts": "e2262897f4191ff43983473e3c91f9c020aefa23564c3648b4989725584df5f1",
     "shapes/cooling-line.ts": "d3e91586936004bc658dcbee40fe1648a69320a127a082773314d78cf3668420"
   },
   "sheet": "1ec2864ad140e7cf8a1276cc8aad19bc64f7ce0f0038045b9783f1a9172ed98c",
-  "at": "2026-12-17T12:25:30.992Z",
+  "at": "2026-12-19T08:33:03.369Z",
   "history": []
 }

@@ -396,6 +396,20 @@ export default defineEffect({
         cableGlints: { offset: [0, -0.94], size: 1.75 },
       },
     },
+    ropeShadowOnSnow: {
+      about: 'A bowed rope shadow sways gently across a strip of sunlit snow.',
+      colors: ['#8099ba', '#b4d3ee', '#f4fbff', '#ffffff'],
+      speed: 0.85,
+      glow: 0,
+      params: { cableSlope: 0.28, haulSpeed: 0, swingRate: 1, snowFlurries: 14, cableGlints: 0 },
+      parts: {
+        chairs: { off: true },
+        chairShadows: { off: true },
+        snowSlope: { offset: [0, 0.9], colors: ['#f2f8ff', '#c3d5e8'], size: 1.35 },
+        haulCable: { offset: [0, -0.84], colors: ['#506e96', '#36567d'], size: 1.35 },
+        snowFlurries: { colors: ['#ffffff', '#dbefff'], size: 1.05 },
+      },
+    },
     slackPierLine: {
       about: 'Slack hemp mooring line hanging in a gentle catenary and swaying softly between pier pilings.',
       colors: ['#b88c52', '#5a3d20', '#d9b578', '#f5e6c8'],

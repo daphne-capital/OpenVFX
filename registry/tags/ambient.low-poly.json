@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.low-poly",
   "src": {
-    "effects/ambient/low-poly.ts": "6836bc0f5612eed3676d54713663dcb7c9a8efe320260c434536b4617598d581"
+    "effects/ambient/low-poly.ts": "1832b29a918553af1c91676421dc41cb7c293ca01eb83b0dfdeddb46923c938f"
   },
   "kind": "sweep",
   "kind2": null,
@@ -150,6 +150,17 @@
           "sharp terrain shadows",
           "darkening earth ridges",
           "earthen ridge shadow sweep"
+        ]
+      },
+      "lunarTerminator": {
+        "e": [
+          "shadow sweeps across lunar ridges",
+          "moon terrain shadow sweep",
+          "lunar terminator crossing mountains"
+        ],
+        "c": [
+          "silver ridges falling into darkness",
+          "moon surface moving shadows"
         ]
       }
     },

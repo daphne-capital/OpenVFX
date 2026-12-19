@@ -2,7 +2,7 @@
   "v": 1,
   "id": "death.cloak-ribbons-dissolve",
   "src": {
-    "effects/death/cloak-ribbons-dissolve.ts": "6a5c9f3b09b28b42b6adbde567290ce290ec64f275391478475e9a06cd738c61"
+    "effects/death/cloak-ribbons-dissolve.ts": "42b1e7a473b8e29ea796d5716c1bc14c7b140abfb5d915a0d05b237c0df3ba82"
   },
   "kind": "strips",
   "kind2": "motes",
@@ -98,6 +98,17 @@
         "c": [
           "regal draped ribbons",
           "broad royal mantle fade"
+        ]
+      },
+      "smokeCurtain": {
+        "e": [
+          "ribbon dissolves into smoky curtain",
+          "ribbon turns into smoke",
+          "smoky ribbon dissolve"
+        ],
+        "c": [
+          "rising veil of smoke",
+          "smoke curtain"
         ]
       }
     },

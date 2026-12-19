@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.chain-climb",
   "src": {
-    "effects/shadow/chain-climb.ts": "070166a599c463c116ee7248a6671c81811e074d40670570aa534dc9bdf4f0df"
+    "effects/shadow/chain-climb.ts": "c00f9e6e7f0a0e61ac890a26833862074a952fb18e8c9459127b319bf794741e"
   },
   "kind": "creep",
   "kind2": "vapour",
@@ -100,6 +100,28 @@
         "c": [
           "fiery chain snare",
           "fast ember wave"
+        ]
+      },
+      "rustGleam": {
+        "e": [
+          "gleam traveling down rusty links",
+          "reflection descending rusted chain",
+          "golden glint on corroded iron"
+        ],
+        "c": [
+          "weathered chain glint",
+          "rusty links shine"
+        ]
+      },
+      "lightCoil": {
+        "e": [
+          "light coils around chain links",
+          "turquoise spiral around steel chain",
+          "glowing ribbon winding up links"
+        ],
+        "c": [
+          "chain wrapped in light",
+          "luminous chain coil"
         ]
       }
     },

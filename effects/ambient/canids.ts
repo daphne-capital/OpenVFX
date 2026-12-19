@@ -78,6 +78,12 @@ export default defineEffect({
       params: { wolfSize: 1.2, moonSize: 1.3, snow: 10, flurry: 0 },
       parts: { howl: { off: true } },
     },
+    moonlitSteel: {
+      about: 'Cold moonlight catches the silver edges of a gunmetal wolf as it lifts its muzzle.',
+      colors: ['#87a8c7', '#3b4b60', '#101e38', '#e3f7ff'],
+      params: { wolfSize: 1.28, moonSize: 1.26, snow: 3, flurry: 0 },
+      parts: { howl: { off: true } },
+    },
   },
   build(fx) {
     const s = fx.p.wolfSize * SCALE;

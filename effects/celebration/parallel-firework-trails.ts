@@ -110,6 +110,13 @@ export default defineEffect({
     goldenCurtain: { about: 'Seven close golden trails climb together for a festival opening.', colors: ['#ffbe30', '#f16619', '#fff09c'], params: { count: 7, spacing: 0.64, stagger: 0, sparks: 15, flight: 0.86 } },
     twinComets: { about: 'Two chunky ice blue comets race up from opposite sides of a podium.', colors: ['#29cdff', '#554cfc', '#9bfaff'], params: { count: 2, spacing: 1.12, width: 0.23, flight: 0.56, scatter: 2 } },
     roseVolley: { about: 'Four broad pink salutes rise in a quick ripple for a smaller win.', colors: ['#ff316d', '#b52398', '#ff9050'], params: { count: 4, height: 3.9, width: 0.22, stagger: 0.17, persistence: 0.39, sparks: 12 }, speed: 1.25 },
+    saluteLadder: {
+      about: 'Paired gold flashes climb in short steps and finish in a crown of sparks.',
+      colors: ['#ffb02e', '#ff682c', '#ff9d31'],
+      params: { count: 2, spacing: 0.64, height: 4.8, flight: 0.88, sparks: 5, scatter: 2.2 },
+      parts: { trails: { off: true }, flares: { off: true }, cinders: { size: 1.9 } },
+      intensity: 2,
+    },
   },
   build: launch(false),
   reduced: launch(true),

@@ -366,6 +366,18 @@ export default defineEffect({
       params: { ribbons: 4, spread: 0.78, ribbonWidth: 0.14, curl: 0.45, height: 1.95, shreds: 10, motes: 16 },
       parts: { hemWave: { off: true } },
     },
+    smokeCurtain: {
+      about: 'A silver ribbon dissolves from the bottom up into a broad curtain of slate smoke.',
+      colors: ['#858399', '#555367', '#c5c1d2', '#e1e3ea'],
+      speed: 0.72,
+      glow: 0,
+      density: 1.7,
+      params: { ribbons: 1, spread: 1.48, ribbonWidth: 0.34, curl: 0.64, height: 2.12, lift: 0.65, shreds: 0, motes: 54 },
+      parts: {
+        cloakVeil: { off: true }, hemWave: { off: true }, light: { off: true }, frayThreads: { off: true },
+        motes: { size: 15, colors: ['#504f61', '#343343', '#666579', '#89879a'] },
+      },
+    },
     royalBanner: {
       about: 'A grand wide-draped ceremonial cloak dissolving tall in broad regal plum-and-gold ribbons.',
       colors: ['#d946ef', '#4a148c', '#f59e0b'],

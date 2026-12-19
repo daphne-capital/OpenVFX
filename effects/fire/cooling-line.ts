@@ -312,6 +312,17 @@ export default defineEffect({
       speed: 1.25,
       params: { length: 3.6, width: 0.14, curve: 0, tipSize: 0.16, coolSpeed: 1.48, roughness: 0.25, sparks: 28, smoke: 8 },
     },
+    razorHairline: {
+      about: 'A razor leaves a straight, glowing silver-blue hairline that fades without smoke or sparks.',
+      colors: ['#3989ec', '#2543ae', '#c1efff'],
+      glow: 0.7,
+      params: { length: 3.8, width: 0.12, curve: 0, coolSpeed: 0.55, roughness: 0.1, sparks: 0, smoke: 0 },
+      parts: {
+        crust: { colors: ['#3854b5', '#1f3994', '#5089ed'] },
+        tip: { off: true },
+        bloom: { off: true },
+      },
+    },
     weldBead: {
       about: 'A thick, arched glowing orange-red weld bead with heavy sparks and rising smoke that hardens into rough grey slag.',
       colors: ['#ff621a', '#8c1d0c', '#ffe47a'],

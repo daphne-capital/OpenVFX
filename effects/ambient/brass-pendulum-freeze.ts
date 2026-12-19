@@ -1,0 +1,104 @@
+import { clamp01, defineEffect, ease } from '../../core/index.ts';
+import type { Vec2 } from '../../core/index.ts';
+import { disc, ring } from '../../shapes/basic.ts';
+import { regulatorWeight } from '../../shapes/ambient-brass-pendulum-freeze.ts';
+
+const duration = 2.4;
+
+export default defineEffect({
+  id: 'ambient.brass-pendulum-freeze',
+  title: 'Brass pendulum freezes mid swing',
+  category: 'ambient',
+  use: 'Place the pivot at a clock suspension point to show time stopping with the brass bob caught off vertical.',
+  find: {
+    en: ['brass pendulum freezes mid swing', 'clock pendulum stops at an angle', 'time freeze', 'pendulum arrested in midair', 'clockwork pause'],
+    zh: ['黄铜钟摆在摆动中定格', '钟摆突然停在半空', '时间静止', '摆钟暂停'],
+  },
+  events: ['checkpoint', 'ui.confirm'],
+  timing: 'once', duration, center: [0, -1.5], extent: 2.85, extentMax: 3.9,
+  kind: 'sweep', objects: ['pivot', 'shaft', 'weight', 'scaleMarks'],
+  params: {
+    length: { default: 2.55, min: 1.95, max: 3.05, about: 'Distance from the bearing to the centre of the bob.' },
+    radius: { default: 0.57, min: 0.39, max: 0.72, about: 'Radius of the turned brass weight.' },
+    gauge: { default: 0.17, min: 0.11, max: 0.23, about: 'Width of the suspension rod and its polished edge.' },
+    swing: { default: 0.84, min: 0.54, max: 1.02, about: 'Maximum arc to either side of vertical in radians.' },
+    catchPoint: { default: 0.68, min: 0.38, max: 0.85, about: 'Fraction of the arc reached when time stops.' },
+    freezeAt: { default: 1.18, min: 0.82, max: 1.52, about: 'Seconds of free swing before the mechanism locks.' },
+    divisions: { default: 7, min: 4, max: 10, about: 'Number of engraved intervals on each side of the centre line.' },
+  },
+  variants: {
+    pocket: { about: 'A short, quick movement for a miniature clock.', params: { length: 1.98, radius: 0.41, freezeAt: 0.84, divisions: 4 }, speed: 1.2 },
+    regulator: { about: 'A heavy long-case weight swings slowly and catches high on the return.', params: { length: 3, radius: 0.7, gauge: 0.18, swing: 1, catchPoint: 0.84, freezeAt: 1.5 } },
+    moonSilver: { about: 'A silver weight hangs in a narrow arc without the engraved scale.', colors: ['#b9d8f0', '#244068', '#68cfea', '#f6fdff'], parts: { scaleMarks: { off: true } }, params: { swing: 0.57, gauge: 0.11 } },
+  },
+  build(fx) {
+    const { length, radius, gauge, swing, catchPoint, freezeAt, divisions } = fx.p as Record<
+      'length' | 'radius' | 'gauge' | 'swing' | 'catchPoint' | 'freezeAt' | 'divisions', number>;
+    const calm = fx.reduced;
+    const side = fx.rand.sign();
+    const phase = fx.rand.range(0.18, 0.59);
+    const brush = fx.rand.range(-0.4, 0.4);
+    const stop = side * swing * catchPoint;
+    const travel = Math.PI + Math.acos(-catchPoint) - phase;
+    const angle = (t: number) => {
+      if (t >= freezeAt) return stop;
+      const v = clamp01(t / freezeAt);
+      return calm ? stop * (0.56 + v * 0.44) : side * swing * Math.cos(phase + travel * v);
+    };
+    const visible = (u: number) => {
+      const exit = clamp01((0.95 - u) / 0.16);
+      return ease.outCubic(clamp01(u / 0.08)) * exit * exit * (3 - 2 * exit);
+    };
+    const ribbonEnd = (u: number) => clamp01((0.95 - u) / 0.05);
+    const point = (a: number, d: number, offset = 0): Vec2 => [
+      d * Math.sin(a) + offset * Math.cos(a), -d * Math.cos(a) + offset * Math.sin(a),
+    ];
+    const bob = (u: number) => point(angle(u * duration), length);
+    const metal = fx.recoloured('weight') ? 'primary' : 'gold';
+    const ticks = Math.round(divisions);
+    const outer = length + 1.16 * radius;
+    const arc = swing + 0.06;
+    const weight = Math.sqrt(fx.intensity);
+
+    // A fixed graduated arc gives a reference for both the passage and the sudden stop.
+    fx.ribbon({ name: 'scaleMarks', dur: duration, alpha: ribbonEnd, segments: 40,
+      path: s => point((2 * s - 1) * arc, outer), width: u => 0.07 * visible(u),
+      color: ['secondary', 'gold', 'secondary'], glow: 0 });
+    for (let i = -ticks; i <= ticks; i++) {
+      const major = i === 0 || Math.abs(i) === ticks;
+      const a = arc * i / ticks;
+      fx.ribbon({ name: 'scaleMarks', dur: duration, alpha: ribbonEnd, segments: 2,
+        path: s => point(a, outer + s * radius * (major ? 0.48 : 0.28)),
+        width: u => (major ? 0.115 : 0.075) * visible(u), color: major ? 'gold' : 'accent', glow: 0 });
+    }
+
+    // Both edges of the wake trace the actual recent arc, not a straight chord.
+    for (const edge of [-1, 1]) {
+      fx.ribbon({ name: 'sweep', dur: duration, alpha: ribbonEnd, segments: 25,
+        path: (s, u) => point(angle(u * duration - (1 - s) * freezeAt * 0.16), length + radius * edge * 0.63),
+        width: u => radius * (calm ? 0.09 : 0.18) * visible(u) * weight * clamp01((freezeAt + 0.15 - u * duration) / 0.15),
+        taper: s => s, color: ['secondary', 'accent', 'core'], glow: 0.36 });
+    }
+    for (const [offset, width, color] of [[0, 1, 'secondary'], [0, 0.72, 'gold'], [-0.2, 0.18, 'core']] as const) {
+      fx.ribbon({ name: 'shaft', dur: duration, alpha: ribbonEnd, segments: 3,
+        path: (s, u) => point(angle(u * duration), s * length, gauge * offset),
+        width: u => gauge * width * visible(u), color, glow: 0 });
+    }
+    fx.shape(disc, { name: 'pivot', dur: duration, size: u => (0.18 + gauge) * visible(u),
+      color: 'gold', color2: 'secondary', p: { radius: 0.92, hole: -0.1, bloom: 0 }, glow: 0 });
+    fx.shape(disc, { name: 'pivot', dur: duration, size: u => (0.09 + gauge * 0.35) * visible(u),
+      color: 'secondary', color2: 'core', p: { radius: 0.88, hole: -0.1, bloom: 0 }, glow: 0 });
+    fx.shape(regulatorWeight, { name: 'weight', dur: duration, pos: bob, size: u => radius * visible(u),
+      color: metal, color2: 'accent', color3: 'secondary', glow: 0,
+      p: { tilt: u => brush + angle(u * duration), facets: ticks * 3,
+        lock: u => clamp01((u * duration - freezeAt) / 0.04) } });
+
+    const catchPos = point(stop, length);
+    fx.shape(ring, { name: 'catchRing', at: freezeAt, dur: 0.36, pos: catchPos,
+      size: radius * (calm ? 1.34 : 1.92), color: 'accent', color2: 'core', glow: 0.32,
+      p: { radius: u => (calm ? 0.74 : 0.5) + (calm ? 0.17 : 0.42) * ease.outCubic(u),
+        width: u => 0.12 * (1 - u) * weight, bloom: 0.45 }, alpha: u => 1 - u * u });
+    fx.sound('coin', { at: freezeAt, volume: 0.52, pitch: 0.76 });
+    fx.signal('freeze', freezeAt);
+  },
+});

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.canids",
   "src": {
-    "effects/ambient/canids.ts": "6284b555dedd77a47f05ed5179d90006f8c05f3348a70332b779c7b0db2ecb29"
+    "effects/ambient/canids.ts": "c93fc7732499e0a1fb5d4fc84a854e536de024320e9780eb973cad7f7d94169a"
   },
   "kind": "rings",
   "kind2": "motes",
@@ -140,6 +140,18 @@
         "c": [
           "moonlit snow ridge silhouette",
           "black wolf on snow"
+        ]
+      },
+      "moonlitSteel": {
+        "e": [
+          "moonlit metal wolf silhouette",
+          "moonlight reveals steel wolf",
+          "silver rimmed wolf",
+          "gunmetal wolf under moon"
+        ],
+        "c": [
+          "reflective metal contours",
+          "silver moonlight on steel"
         ]
       }
     },

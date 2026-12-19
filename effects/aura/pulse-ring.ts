@@ -407,6 +407,14 @@ export default defineEffect({
       params: { radius: 1.65, period: 2, width: 2, waves: 3, disc: 2, ticks: 8, flash: 0, sparks: 0 },
       parts: { light: { off: true } },
     },
+    tokenBase: {
+      about: 'A fixed blue ring under a token dims and brightens in place.',
+      colors: ['#e0ffff', '#246cc3', '#f3ffff'],
+      blend: 'normal',
+      params: { radius: 0.95, disc: 2, ticks: 0, flash: 0, sparks: 0 },
+      parts: { ring: { off: true }, light: { off: true } },
+      volume: 0,
+    },
     pinkSpill: {
       about: 'Spilled pink drink ripples: concentric strawberry-pink rings expanding across the floor with splashing droplets and no aura rim.',
       colors: ['#ff4fa8', '#d41778', '#ff85c4', '#ff70ba'],

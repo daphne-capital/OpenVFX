@@ -113,6 +113,17 @@ export default defineEffect({
       params: { count: 3, span: 0.94, radius: 0.2, hang: 0.44, reach: 1.32 }, speed: 0.78,
       parts: { canopy: { colors: ['#75ce64', '#206450', '#e3ee8a'] }, spray: { off: true } },
     },
+    risingDew: {
+      about: 'Dew beads gather beneath the leaf tips and float upward past the sprig.',
+      gravity: -1, speed: 0.84,
+      params: { count: 7, depth: 1.18, span: 1.34, radius: 0.15, hang: 0.24, reach: 1.93 },
+      parts: {
+        canopy: { colors: ['#36ae86', '#115276', '#b0ed99'] },
+        beads: { colors: ['#55cbff', '#1262ba', '#ecffff'] },
+        drops: { colors: ['#55cbff', '#1262ba', '#ecffff'] },
+        spray: { off: true },
+      },
+    },
     downpour: {
       about: 'Quick fine rain runs off long low leaves in a squall.',
       params: { count: 10, depth: 1.16, reach: 2, radius: 0.1, hang: 0.16 }, speed: 1.25,

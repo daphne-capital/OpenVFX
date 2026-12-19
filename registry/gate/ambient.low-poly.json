@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/low-poly.ts": "6836bc0f5612eed3676d54713663dcb7c9a8efe320260c434536b4617598d581",
+    "effects/ambient/low-poly.ts": "1832b29a918553af1c91676421dc41cb7c293ca01eb83b0dfdeddb46923c938f",
     "shapes/ambient-low-poly.ts": "e1a961e32e25430a42e573f016cc7efc74e9ae9ed473f6932a34028ee0dafd77",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "6c72e12c8",
+  "core": "3d8004f42",
   "warned": [
     "disc-hole-zero"
   ],
@@ -38,7 +38,8 @@
       "alpine",
       "mesa",
       "boneRidges",
-      "dirtRidgeShadows"
+      "dirtRidgeShadows",
+      "lunarTerminator"
     ],
     "variantReach": {
       "dusk": 4.288,
@@ -46,7 +47,8 @@
       "alpine": 4.2,
       "mesa": 4.2,
       "boneRidges": 4.2,
-      "dirtRidgeShadows": 4.2
+      "dirtRidgeShadows": 4.2,
+      "lunarTerminator": 4.2
     },
     "closest": {
       "id": "light.led-chase-pattern-strip",

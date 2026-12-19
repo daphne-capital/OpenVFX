@@ -47,7 +47,7 @@ export default defineEffect({
   },
   events: ['hit.heavy'],
   timing: 'once', duration: 2.1, extent: 2.45, extentMax: 3.2,
-  kind: 'cord', objects: ['links'],
+  kind: 'creep', objects: ['links'],
   params: {
     links: { default: 7, min: 5, max: 9, about: 'Number of alternating broad and edge-on links.' },
     length: { default: 2.4, min: 1.65, max: 3.15, about: 'Half-length of the hanging chain in world units.' },
@@ -59,6 +59,26 @@ export default defineEffect({
     shell: { default: 0, min: 0, max: 1, about: 'Size of the beetle armour on broad links, 0 for none.' },
   },
   variants: {
+    lightCoil: {
+      about: 'A coil of turquoise light winds around the steel links as it climbs.',
+      colors: ['#86eaff', '#0ac7ef', '#72fff5', '#ffffff'],
+      params: { links: 7, gauge: 0.15, curl: 0.085, climbTime: 0.76, sway: 0.025, plume: 0.15 },
+      parts: {
+        links: { colors: ['#647088', '#222c47', '#c3d8ed'] },
+        shadow: { blend: 'add', brightness: 1.55 },
+        wisps: { blend: 'add' },
+      },
+    },
+    rustGleam: {
+      about: 'A golden reflection slips down a chain of rusted iron links.',
+      colors: ['#ffc561', '#ffa742', '#fff1aa', '#fffff5'],
+      params: { links: 9, gauge: 0.18, curl: 0.06, climbTime: 0.8, sway: 0.018, plume: 0.115 },
+      parts: {
+        links: { colors: ['#ac5324', '#542718', '#e18945'], rotation: 3.14159 },
+        shadow: { blend: 'add', brightness: 2, rotation: 3.14159 },
+        wisps: { off: true },
+      },
+    },
     beetles: {
       about: 'Use interlocking bronze beetles with emerald wing cases for a scarab binding.',
       colors: ['#31d9a9', '#bc7627', '#fee073', '#fff3b6'],

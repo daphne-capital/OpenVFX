@@ -28,6 +28,12 @@ export default defineEffect({
   },
   variants: {
     litmus: { about: 'A narrow test strip turns from red to blue without any ruled lines.', colors: ['#ff5475', '#295ada', '#cac2ff'], params: { span: 0.48, fold: 0.2, tilt: 0.04, bleed: 0.12 }, parts: { ruling: { off: true } }, speed: 1.35 },
+    redWick: {
+      about: 'Red dye climbs from the bottom of an unlined paper strip.',
+      colors: ['#fff8e6', '#c30e25', '#ff6753'], stretch: [0.29, 1],
+      params: { radius: 1.7, span: 0.48, fold: 0.19, tilt: 0, bleed: 0.16, soak: 0.65 },
+      parts: { ruling: { off: true }, corner: { off: true } },
+    },
     sepia: { about: 'A warm amber wash ages a wide cream notebook leaf.', colors: ['#fff1ce', '#bc6224', '#ffbf63'], params: { span: 0.76, rows: 10, tilt: 0.23, bleed: 0.42 }, speed: 0.8 },
     mint: { about: 'A small lilac memo with a deep fold absorbs a quick mint stain.', colors: ['#c983ed', '#23c99c', '#c1ffe8'], params: { radius: 1.18, rows: 4, fold: 0.46, soak: 0.38 } },
   },
