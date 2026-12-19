@@ -150,6 +150,7 @@
     "src": "4c8dde24fcdde92b63eea369af5b22ca57342837edb937e4c22261a419f1b2dc"
   },
   "learned": [
-    "chalk tiles flipping row"
+    "chalk tiles flipping row",
+    "snapping folding metal flaps"
   ]
 }

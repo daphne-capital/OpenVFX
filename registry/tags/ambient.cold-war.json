@@ -165,5 +165,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:32.899Z",
     "src": "5b464a97f34e518c6f638672777789abda25c67ea5d13622f778668ae6e2f0c1"
-  }
+  },
+  "learned": [
+    "workshop lights switching on sequentially"
+  ]
 }

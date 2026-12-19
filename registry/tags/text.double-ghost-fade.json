@@ -97,6 +97,7 @@
     "src": "13e7f3e94397dce7dda1757647e8392b769cb8914f0844dc435baa61695db664"
   },
   "learned": [
-    "text splitting into double image"
+    "text splitting into double image",
+    "soft lit letters fade dark"
   ]
 }

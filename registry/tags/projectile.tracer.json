@@ -125,5 +125,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:30.998Z",
     "src": "c923c7ecc22fda39e715c4b1d7e87c4268f5f5678b8c1999cfc891e7ed630e28"
-  }
+  },
+  "learned": [
+    "bullet trajectory tracing across grid"
+  ]
 }

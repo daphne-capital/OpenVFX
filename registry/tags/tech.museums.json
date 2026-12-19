@@ -182,6 +182,7 @@
   "learned": [
     "moving highlight along pane edge",
     "window corner light spots",
-    "tiny sparkles along card rim"
+    "tiny sparkles along card rim",
+    "faint light trail circling walls"
   ]
 }
