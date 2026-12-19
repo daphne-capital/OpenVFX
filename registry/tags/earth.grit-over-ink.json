@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "earth.grit-over-ink",
+  "src": {
+    "effects/earth/grit-over-ink.ts": "7b3c645c61029b485e793941f1c20533eb654c919627d462a51a6f853ec09151"
+  },
+  "kind": "grains",
+  "kind2": "rings",
+  "objects": [
+    "ink"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T08:51:42.703Z",
+  "passes": 1,
+  "note": "Falling pinches leave a sediment line and small spreading ripples.",
+  "flags": []
+}

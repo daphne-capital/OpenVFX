@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "nature.parting-feathers",
+  "src": {
+    "effects/nature/parting-feathers.ts": "fdd798ae0fdbdaab99381d8fdbb5bf0ec829fcf303c165ae12f2ad7452733815"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "reward"
+    ],
+    "c": [
+      "transition"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T08:51:42.847Z",
+  "passes": 1,
+  "note": "Overlapping plume fans form the opening and closing curtain itself.",
+  "flags": []
+}

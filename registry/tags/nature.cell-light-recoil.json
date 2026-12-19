@@ -5,7 +5,7 @@
     "effects/nature/cell-light-recoil.ts": "8180be88b36bc441bf3191063ee2bdfc4952651f0e2726b46124d83c523bd53a"
   },
   "kind": "jolt",
-  "kind2": "deform",
+  "kind2": "lightcast",
   "objects": [
     "membrane",
     "nucleus"
@@ -13,17 +13,17 @@
   "bare": "n",
   "cats": {
     "y": [
-      "nature"
+      "nature",
+      "light"
     ],
     "c": [
-      "light",
-      "impact"
+      "status"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T07:38:05.303Z",
-  "passes": 1,
-  "note": "Only the stationary flash and rays remain; nothing recoils.",
+  "at": "2026-12-19T08:51:42.973Z",
+  "passes": 2,
+  "note": "Light and rays remain, but no cell recoils.",
   "flags": [
     "basic-shape:nucleus"
   ],

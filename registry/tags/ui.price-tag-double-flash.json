@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "ui.price-tag-double-flash",
+  "src": {
+    "effects/ui/price-tag-double-flash.ts": "70ff0bfb25c8a83ca9bb62d6a5421d42bd1e0741c35b0eb429538b8a544185bf"
+  },
+  "kind": "hud",
+  "kind2": "glow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "status"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T08:51:43.040Z",
+  "passes": 1,
+  "note": "The stamped badge is the warning icon; its halo flashes twice.",
+  "flags": [],
   "search": {
     "variants": {
       "bellHalo": {

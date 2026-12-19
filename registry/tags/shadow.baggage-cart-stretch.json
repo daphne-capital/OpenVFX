@@ -21,9 +21,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T07:38:05.207Z",
-  "passes": 1,
-  "note": "Split: carts are props; sheared projections remain as stretching shadows.",
+  "at": "2026-12-19T08:51:42.944Z",
+  "passes": 2,
+  "note": "Split: parked carts are props; their sheared projections still lengthen together.",
   "flags": [
     "split-shape:carts:baggage-cart-stretch#luggageTrolley"
   ],

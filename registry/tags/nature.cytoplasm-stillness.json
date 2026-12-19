@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "nature.cytoplasm-stillness",
+  "src": {
+    "effects/nature/cytoplasm-stillness.ts": "a35a41e8e3bd9de1d4c929d35abe0555942658f2981c601a5ab051b0a0612352"
+  },
+  "kind": "motes",
+  "kind2": null,
+  "objects": [
+    "membrane",
+    "nucleus"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "status"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T08:51:42.835Z",
+  "passes": 1,
+  "note": "Streaming granules and vesicles gradually slow to a halt.",
+  "flags": [
+    "moving-matter:nucleus"
+  ]
+}
