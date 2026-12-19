@@ -1,0 +1,12458 @@
+{
+  "v": 1,
+  "lang": "ar",
+  "words": {
+    "آثار": [
+      "archaeology",
+      "marks",
+      "prints",
+      "traces",
+      "tracks",
+      "trails",
+      "wakes"
+    ],
+    "آثار أقدام": [
+      "footprints"
+    ],
+    "آثار بصرية": [
+      "afterimages"
+    ],
+    "آفة": [
+      "blight"
+    ],
+    "آلة": [
+      "instrument",
+      "machine"
+    ],
+    "آلة كاتبة": [
+      "typewriter"
+    ],
+    "آلي": [
+      "mechanical",
+      "robot"
+    ],
+    "آلية ساعة": [
+      "clockwork"
+    ],
+    "آمن": [
+      "safe"
+    ],
+    "أبراج": [
+      "towers"
+    ],
+    "أبعاد": [
+      "dimension"
+    ],
+    "أبواب": [
+      "doors"
+    ],
+    "أبواغ": [
+      "spore",
+      "spores"
+    ],
+    "أبيض": [
+      "white"
+    ],
+    "أتون": [
+      "kiln"
+    ],
+    "أثاث": [
+      "furniture"
+    ],
+    "أثر": [
+      "footprint",
+      "mark",
+      "relic",
+      "trace",
+      "track",
+      "trail",
+      "wake"
+    ],
+    "أثر بصري": [
+      "afterimage"
+    ],
+    "أثر طائرة": [
+      "contrail"
+    ],
+    "أثر قديم": [
+      "relic"
+    ],
+    "أثر هوائي": [
+      "slipstream"
+    ],
+    "أجرام": [
+      "orbs",
+      "spheres"
+    ],
+    "أجزاء": [
+      "fragments",
+      "parts",
+      "pieces"
+    ],
+    "أجمة": [
+      "bush"
+    ],
+    "أجنحة": [
+      "wings"
+    ],
+    "أجواء": [
+      "ambience",
+      "atmosphere"
+    ],
+    "أجوف": [
+      "hollow"
+    ],
+    "أحجار": [
+      "stones"
+    ],
+    "أحجية": [
+      "puzzle"
+    ],
+    "أحراج": [
+      "woodland"
+    ],
+    "أحمر": [
+      "red"
+    ],
+    "أحواض": [
+      "pools"
+    ],
+    "أحياء أموات": [
+      "undead"
+    ],
+    "أخاديد": [
+      "grooves"
+    ],
+    "أختام": [
+      "sigils"
+    ],
+    "أخدود": [
+      "groove",
+      "trench"
+    ],
+    "أخذ": [
+      "taking"
+    ],
+    "أخشاب": [
+      "timber"
+    ],
+    "أخضر": [
+      "green"
+    ],
+    "أخضر ليموني": [
+      "lime"
+    ],
+    "أخطاء": [
+      "bugs"
+    ],
+    "أخير": [
+      "last"
+    ],
+    "أخيرة": [
+      "last"
+    ],
+    "أداة": [
+      "instrument",
+      "tool"
+    ],
+    "أدخنة": [
+      "smoke"
+    ],
+    "أدغال": [
+      "jungle"
+    ],
+    "أدوات مائدة": [
+      "cutlery"
+    ],
+    "أذرع": [
+      "arms"
+    ],
+    "أربع": [
+      "four"
+    ],
+    "أربعة": [
+      "four"
+    ],
+    "أرجحة": [
+      "swing"
+    ],
+    "أرجل": [
+      "legs"
+    ],
+    "أرجواني": [
+      "magenta",
+      "purple"
+    ],
+    "أرجوحة دوارة": [
+      "carousel"
+    ],
+    "أردواز": [
+      "slate"
+    ],
+    "أرز": [
+      "rice"
+    ],
+    "أرض": [
+      "earth",
+      "ground",
+      "land",
+      "terrain"
+    ],
+    "أرض قاحلة": [
+      "wasteland"
+    ],
+    "أرضية": [
+      "floor",
+      "ground"
+    ],
+    "أرفف": [
+      "shelves"
+    ],
+    "أرقام": [
+      "digits",
+      "numbers"
+    ],
+    "أركان": [
+      "corners"
+    ],
+    "أركيد": [
+      "arcade"
+    ],
+    "أزرق": [
+      "blue"
+    ],
+    "أزرق مائي": [
+      "aqua"
+    ],
+    "أزرق مخضر": [
+      "teal"
+    ],
+    "أزهار": [
+      "blossoms",
+      "flowers"
+    ],
+    "أزهار متفتحة": [
+      "blossoms"
+    ],
+    "أزيز": [
+      "buzzing",
+      "fizz",
+      "fizzing",
+      "sizzling"
+    ],
+    "أساس": [
+      "base"
+    ],
+    "أستوديو": [
+      "studio"
+    ],
+    "أسر": [
+      "capture"
+    ],
+    "أسطح": [
+      "roofs",
+      "rooftops"
+    ],
+    "أسطوانات": [
+      "drums",
+      "rollers"
+    ],
+    "أسطوانة": [
+      "cylinder",
+      "drum",
+      "record",
+      "roller",
+      "vinyl"
+    ],
+    "أسفل": [
+      "beneath",
+      "bottom",
+      "down",
+      "under"
+    ],
+    "أسفلت": [
+      "asphalt",
+      "tarmac"
+    ],
+    "أسلاك": [
+      "cords",
+      "wires"
+    ],
+    "أسلاك عجلة": [
+      "spokes"
+    ],
+    "أسلحة": [
+      "arms"
+    ],
+    "أسلوب": [
+      "style"
+    ],
+    "أسهم": [
+      "arrows"
+    ],
+    "أسهم متعرجة": [
+      "chevrons"
+    ],
+    "أسود": [
+      "black"
+    ],
+    "أشباح": [
+      "ghosts"
+    ],
+    "أشجار": [
+      "trees"
+    ],
+    "أشجار صنوبر": [
+      "pines"
+    ],
+    "أشرطة": [
+      "bands",
+      "bars",
+      "ribbons",
+      "streamers"
+    ],
+    "أشعة": [
+      "beams",
+      "rays",
+      "spokes"
+    ],
+    "أشعة شمس": [
+      "sunbeams",
+      "sunlight"
+    ],
+    "أشكال": [
+      "figures",
+      "shapes"
+    ],
+    "أشواك": [
+      "spikes",
+      "thorns"
+    ],
+    "أصابع": [
+      "fingers"
+    ],
+    "أصبع": [
+      "finger"
+    ],
+    "أصداء": [
+      "echoes"
+    ],
+    "أصفر": [
+      "yellow"
+    ],
+    "أصفر ترابي": [
+      "ochre"
+    ],
+    "أصيص": [
+      "pot"
+    ],
+    "أضرار": [
+      "damage"
+    ],
+    "أضلاع": [
+      "ribs"
+    ],
+    "أضواء": [
+      "lights"
+    ],
+    "أضواء كاشفة": [
+      "floodlights"
+    ],
+    "أطباق": [
+      "plates"
+    ],
+    "أطراف": [
+      "edges",
+      "tips"
+    ],
+    "أطراف أصابع": [
+      "fingertips"
+    ],
+    "أطلال": [
+      "ruin",
+      "ruins"
+    ],
+    "أطلس": [
+      "satin"
+    ],
+    "أطياف": [
+      "ghosts",
+      "silhouettes"
+    ],
+    "أعداد": [
+      "numbers"
+    ],
+    "أعشاب": [
+      "grass"
+    ],
+    "أعلام": [
+      "flags",
+      "pennants"
+    ],
+    "أعلى": [
+      "above",
+      "top"
+    ],
+    "أعمدة": [
+      "columns",
+      "pillars",
+      "plumes",
+      "poles",
+      "posts",
+      "shafts"
+    ],
+    "أعمدة جليدية": [
+      "icicles"
+    ],
+    "أعمى": [
+      "blind"
+    ],
+    "أعين": [
+      "eyes"
+    ],
+    "أغصان": [
+      "branches",
+      "foliage"
+    ],
+    "أغطية": [
+      "covers"
+    ],
+    "أغنية": [
+      "song"
+    ],
+    "أفاتار": [
+      "avatar"
+    ],
+    "أفريقي": [
+      "african"
+    ],
+    "أفعى": [
+      "serpent",
+      "snake"
+    ],
+    "أفق": [
+      "horizon",
+      "skyline"
+    ],
+    "أفق مدينة": [
+      "skyline"
+    ],
+    "أفقي": [
+      "horizontal"
+    ],
+    "أقدام": [
+      "feet"
+    ],
+    "أقراص": [
+      "discs"
+    ],
+    "أقطاب": [
+      "poles"
+    ],
+    "أقمار": [
+      "moons"
+    ],
+    "أقواس": [
+      "arches",
+      "arcs",
+      "brackets"
+    ],
+    "أكسجين": [
+      "oxygen"
+    ],
+    "أكسيد": [
+      "oxide"
+    ],
+    "أكف": [
+      "palms"
+    ],
+    "أكواب": [
+      "glasses"
+    ],
+    "أكورديون": [
+      "accordion"
+    ],
+    "ألسنة لهب": [
+      "flames"
+    ],
+    "ألعاب صالة": [
+      "arcade"
+    ],
+    "ألعاب نارية": [
+      "fireworks",
+      "pyro"
+    ],
+    "ألماس": [
+      "diamond",
+      "diamonds"
+    ],
+    "ألواح": [
+      "boards",
+      "panels",
+      "panes",
+      "planks",
+      "plates",
+      "slats"
+    ],
+    "ألواح أرضية": [
+      "floorboards"
+    ],
+    "ألواح خشبية": [
+      "planks"
+    ],
+    "ألواح زجاج": [
+      "panes"
+    ],
+    "ألوان": [
+      "colors"
+    ],
+    "ألياف": [
+      "fiber",
+      "fibers",
+      "fibres"
+    ],
+    "أمام": [
+      "front"
+    ],
+    "أمامي": [
+      "forward"
+    ],
+    "أمان": [
+      "safety"
+    ],
+    "أمتعة": [
+      "baggage",
+      "luggage"
+    ],
+    "أمر": [
+      "command",
+      "order"
+    ],
+    "أمطار": [
+      "rain",
+      "rainwater"
+    ],
+    "أملس": [
+      "smooth"
+    ],
+    "أمن": [
+      "security"
+    ],
+    "أمواج": [
+      "surf",
+      "waves"
+    ],
+    "أمواج خلفية": [
+      "wake",
+      "wakes"
+    ],
+    "أموال": [
+      "money"
+    ],
+    "أنابيب": [
+      "tubes",
+      "tubing"
+    ],
+    "أنامل": [
+      "fingertips"
+    ],
+    "أنبوب": [
+      "conduit",
+      "pipe",
+      "tube",
+      "tubing"
+    ],
+    "أنبوب عادم": [
+      "tailpipe"
+    ],
+    "أنشودة": [
+      "song"
+    ],
+    "أنف": [
+      "nose"
+    ],
+    "أنفاس": [
+      "breath"
+    ],
+    "أنقاض": [
+      "rubble",
+      "ruins"
+    ],
+    "أنمي": [
+      "anime"
+    ],
+    "أنوار": [
+      "lamps",
+      "lights"
+    ],
+    "أنيمي": [
+      "anime"
+    ],
+    "أهوار": [
+      "marsh"
+    ],
+    "أوبرا": [
+      "opera"
+    ],
+    "أوتاد": [
+      "pegs"
+    ],
+    "أوتار": [
+      "strings"
+    ],
+    "أوراق": [
+      "cards",
+      "foliage",
+      "fronds",
+      "leaves",
+      "paperwork",
+      "sheets"
+    ],
+    "أوراق شجر": [
+      "leaves"
+    ],
+    "أوردة": [
+      "veins"
+    ],
+    "أوريغامي": [
+      "origami"
+    ],
+    "أوكسجين": [
+      "oxygen"
+    ],
+    "أول": [
+      "first"
+    ],
+    "أولى": [
+      "first"
+    ],
+    "أيد": [
+      "hands"
+    ],
+    "أيدي": [
+      "hands"
+    ],
+    "أيسر": [
+      "left"
+    ],
+    "أيقونة": [
+      "icon"
+    ],
+    "أيمن": [
+      "right"
+    ],
+    "أيون": [
+      "ion"
+    ],
+    "إبحار": [
+      "sail"
+    ],
+    "إبر": [
+      "needles"
+    ],
+    "إبراز": [
+      "highlight"
+    ],
+    "إبرة": [
+      "needle"
+    ],
+    "إبريق": [
+      "jug",
+      "kettle"
+    ],
+    "إبزيم": [
+      "buckle",
+      "clasp"
+    ],
+    "إبطاء": [
+      "slowing"
+    ],
+    "إبطال": [
+      "dispel"
+    ],
+    "إبهام": [
+      "thumb"
+    ],
+    "إجابة": [
+      "answer"
+    ],
+    "إحكام": [
+      "tightening"
+    ],
+    "إحماء": [
+      "warmup"
+    ],
+    "إحياء": [
+      "revive"
+    ],
+    "إخراج نفس": [
+      "exhale"
+    ],
+    "إخطاء": [
+      "miss"
+    ],
+    "إخفاء": [
+      "hide",
+      "hiding"
+    ],
+    "إخفاق": [
+      "miss"
+    ],
+    "إدخال": [
+      "entry",
+      "input"
+    ],
+    "إذاعة": [
+      "broadcast"
+    ],
+    "إذهال": [
+      "stun"
+    ],
+    "إرادة": [
+      "will"
+    ],
+    "إرجاع": [
+      "rewind"
+    ],
+    "إزاحة": [
+      "shift",
+      "wipe"
+    ],
+    "إزالة": [
+      "clear",
+      "clearing",
+      "remove"
+    ],
+    "إزالة تشبع": [
+      "desaturate"
+    ],
+    "إزميل": [
+      "chisel"
+    ],
+    "إزهار": [
+      "bloom",
+      "blooming"
+    ],
+    "إسفلت": [
+      "asphalt"
+    ],
+    "إسفين": [
+      "wedge"
+    ],
+    "إسقاط": [
+      "drop",
+      "dropping",
+      "projection"
+    ],
+    "إسقاط ضوء": [
+      "lightcast"
+    ],
+    "إسمنت": [
+      "concrete"
+    ],
+    "إشارة": [
+      "beacon",
+      "cue",
+      "gesture",
+      "ping",
+      "sign",
+      "signal"
+    ],
+    "إشعار": [
+      "notification",
+      "toast"
+    ],
+    "إشعال": [
+      "ignite",
+      "ignition",
+      "kindle"
+    ],
+    "إصابات": [
+      "hits"
+    ],
+    "إصابة": [
+      "hit"
+    ],
+    "إصبع": [
+      "finger"
+    ],
+    "إصلاح": [
+      "mend",
+      "mending",
+      "repair"
+    ],
+    "إضاءة": [
+      "light",
+      "lighting"
+    ],
+    "إضاءة خلفية": [
+      "backlight",
+      "backlit"
+    ],
+    "إضرام": [
+      "kindle"
+    ],
+    "إضعاف": [
+      "debuff"
+    ],
+    "إطار": [
+      "bezel",
+      "border",
+      "frame",
+      "rim",
+      "tire",
+      "tyre"
+    ],
+    "إطار باب": [
+      "doorframe"
+    ],
+    "إطار سلكي": [
+      "wireframe"
+    ],
+    "إطار سيارة": [
+      "tire"
+    ],
+    "إطار عجلة": [
+      "tyre"
+    ],
+    "إطارات": [
+      "frames"
+    ],
+    "إطلاق": [
+      "cast",
+      "casting",
+      "launch",
+      "release",
+      "shoot",
+      "shooting"
+    ],
+    "إظلام": [
+      "blackout",
+      "darken",
+      "darkening"
+    ],
+    "إظهار": [
+      "revealing",
+      "show",
+      "uncover",
+      "unveil"
+    ],
+    "إعادة تعبئة": [
+      "refill"
+    ],
+    "إعادة شحن": [
+      "recharge"
+    ],
+    "إعادة ظهور": [
+      "respawn"
+    ],
+    "إعادة لف": [
+      "rewind"
+    ],
+    "إعجاب": [
+      "like"
+    ],
+    "إعصار": [
+      "cyclone",
+      "tornado",
+      "twister"
+    ],
+    "إعصار قمعي": [
+      "tornado"
+    ],
+    "إغراء": [
+      "lure"
+    ],
+    "إغلاق": [
+      "close",
+      "closing",
+      "seal",
+      "sealing",
+      "shut",
+      "shutdown"
+    ],
+    "إفريقي": [
+      "african"
+    ],
+    "إفساد": [
+      "corrupt"
+    ],
+    "إقرار": [
+      "confirmation"
+    ],
+    "إقفال": [
+      "lock",
+      "locking"
+    ],
+    "إقلاع": [
+      "boot",
+      "takeoff"
+    ],
+    "إكسير": [
+      "potion"
+    ],
+    "إكليل": [
+      "wreath"
+    ],
+    "إكمال": [
+      "complete"
+    ],
+    "إلغاء": [
+      "undo"
+    ],
+    "إلقاء": [
+      "cast",
+      "casting"
+    ],
+    "إلقاء تعويذة": [
+      "cast"
+    ],
+    "إلكترون": [
+      "electron"
+    ],
+    "إلكتروني": [
+      "cyber"
+    ],
+    "إلكترونيات": [
+      "electronics"
+    ],
+    "إله": [
+      "god"
+    ],
+    "إلهي": [
+      "divine"
+    ],
+    "إمالة": [
+      "tilt",
+      "tilting",
+      "tipping"
+    ],
+    "إمداد": [
+      "supply"
+    ],
+    "إمساك": [
+      "catch",
+      "catching",
+      "grab",
+      "grip",
+      "hold"
+    ],
+    "إنارة": [
+      "lighting"
+    ],
+    "إنبات": [
+      "sprout",
+      "sprouting"
+    ],
+    "إنجاز": [
+      "achievement",
+      "milestone",
+      "progress"
+    ],
+    "إنذار": [
+      "alarm",
+      "alert"
+    ],
+    "إنذار مبكر": [
+      "telegraph"
+    ],
+    "إنشاء": [
+      "construct",
+      "construction"
+    ],
+    "إنشاد": [
+      "singing"
+    ],
+    "إنعاش": [
+      "revive"
+    ],
+    "إنقاذ": [
+      "save"
+    ],
+    "إنهاء": [
+      "finish"
+    ],
+    "إيقاع": [
+      "beat",
+      "cadence",
+      "percussion",
+      "rhythm"
+    ],
+    "إيقاعي": [
+      "rhythmic"
+    ],
+    "إيقاف": [
+      "shutdown",
+      "stop"
+    ],
+    "إيقاف مؤقت": [
+      "pause"
+    ],
+    "إيماءة": [
+      "emote",
+      "gesture"
+    ],
+    "إيموت": [
+      "emote"
+    ],
+    "ابتعاد": [
+      "away"
+    ],
+    "ابتلاع": [
+      "swallow"
+    ],
+    "اتجاه": [
+      "bearing",
+      "direction"
+    ],
+    "اتجاهي": [
+      "directional"
+    ],
+    "اتزان": [
+      "balance"
+    ],
+    "اتساع": [
+      "widening"
+    ],
+    "اتصال": [
+      "contact"
+    ],
+    "اثنان": [
+      "two"
+    ],
+    "اثنتان": [
+      "two"
+    ],
+    "احترار": [
+      "warming"
+    ],
+    "احتراق": [
+      "burn",
+      "burning",
+      "burnout"
+    ],
+    "احتضار": [
+      "dying"
+    ],
+    "احتفال": [
+      "celebration",
+      "ceremony",
+      "festival"
+    ],
+    "احتفالية": [
+      "celebration"
+    ],
+    "احتكاك": [
+      "friction",
+      "grind",
+      "grinding",
+      "scuff"
+    ],
+    "احمرار": [
+      "blush",
+      "flush"
+    ],
+    "اختباء": [
+      "hide",
+      "hiding"
+    ],
+    "اختبار": [
+      "test"
+    ],
+    "اختراق": [
+      "breach"
+    ],
+    "اختصار": [
+      "shortening"
+    ],
+    "اختفاء": [
+      "disappearing",
+      "vanish",
+      "vanishing"
+    ],
+    "اختلاف منظر": [
+      "parallax"
+    ],
+    "اختيار": [
+      "selection"
+    ],
+    "اذهب": [
+      "go"
+    ],
+    "ارتجاف": [
+      "shaking",
+      "trembling"
+    ],
+    "ارتداء": [
+      "equip"
+    ],
+    "ارتداد": [
+      "bounce",
+      "bouncing",
+      "knockback",
+      "rebound",
+      "recoil",
+      "ricochet"
+    ],
+    "ارتداد رصاصة": [
+      "ricochet"
+    ],
+    "ارتداد سلاح": [
+      "recoil"
+    ],
+    "ارتطام": [
+      "impact",
+      "slam"
+    ],
+    "ارتعاش": [
+      "trembling"
+    ],
+    "ارتفاع": [
+      "altitude",
+      "height",
+      "lift",
+      "lifting",
+      "rise",
+      "soaring",
+      "spike"
+    ],
+    "ارتقاء": [
+      "ascend"
+    ],
+    "ارتكاز": [
+      "pivot"
+    ],
+    "ارتياح": [
+      "relief"
+    ],
+    "ازدحام": [
+      "jam"
+    ],
+    "استاد": [
+      "stadium"
+    ],
+    "استجابة": [
+      "feedback",
+      "reaction"
+    ],
+    "استحالة": [
+      "metamorphosis"
+    ],
+    "استحضار": [
+      "summon"
+    ],
+    "استدعاء": [
+      "call",
+      "recall",
+      "summon"
+    ],
+    "استطالة": [
+      "lengthening",
+      "stretching"
+    ],
+    "استعادة": [
+      "recovery",
+      "regeneration",
+      "restoration",
+      "restore"
+    ],
+    "استعداد": [
+      "ready"
+    ],
+    "استعراض": [
+      "flourish",
+      "parade"
+    ],
+    "استقرار": [
+      "settle",
+      "settling"
+    ],
+    "استنزاف": [
+      "drain",
+      "draining"
+    ],
+    "استنسل": [
+      "stencil"
+    ],
+    "استهداف": [
+      "aiming",
+      "target"
+    ],
+    "استوديو": [
+      "studio"
+    ],
+    "استيعاب": [
+      "absorb"
+    ],
+    "استيقاظ": [
+      "awakening",
+      "waking"
+    ],
+    "استيلاء": [
+      "capture"
+    ],
+    "اسم": [
+      "name"
+    ],
+    "اشتباك": [
+      "clash",
+      "melee"
+    ],
+    "اشتعال": [
+      "flaring",
+      "ignite",
+      "ignition"
+    ],
+    "اصطدام": [
+      "collision",
+      "crash",
+      "hitting",
+      "impact"
+    ],
+    "اصطدامات": [
+      "impacts"
+    ],
+    "اصطفاف": [
+      "alignment"
+    ],
+    "افتتاح": [
+      "opening"
+    ],
+    "افتراق": [
+      "parting"
+    ],
+    "اقتراب": [
+      "approach"
+    ],
+    "اقتران": [
+      "coupling"
+    ],
+    "اكتساح": [
+      "sweep",
+      "sweeping"
+    ],
+    "التحام": [
+      "docking"
+    ],
+    "التفاف": [
+      "curl",
+      "curling",
+      "swirl",
+      "twisting"
+    ],
+    "التقاط": [
+      "capture",
+      "catch",
+      "catching",
+      "collect",
+      "collecting",
+      "pickup",
+      "taking"
+    ],
+    "التواء": [
+      "buckling",
+      "twisting",
+      "warp",
+      "winding"
+    ],
+    "امتصاص": [
+      "absorb",
+      "soak",
+      "suction"
+    ],
+    "انبثاق": [
+      "pop"
+    ],
+    "انبساط": [
+      "unfold",
+      "unfolding",
+      "unfurl",
+      "unfurling",
+      "unrolling",
+      "unwind"
+    ],
+    "انبعاج": [
+      "buckle",
+      "buckling",
+      "dent"
+    ],
+    "انتشار": [
+      "diffusion",
+      "spread",
+      "spreading"
+    ],
+    "انتصار": [
+      "victory"
+    ],
+    "انتظار": [
+      "waiting"
+    ],
+    "انتفاخ": [
+      "billow",
+      "billowing",
+      "bulge",
+      "heave",
+      "swell",
+      "swelling"
+    ],
+    "انتقال": [
+      "blink",
+      "transition",
+      "travel",
+      "traveling",
+      "travelling",
+      "warp"
+    ],
+    "انتقال آني": [
+      "teleport"
+    ],
+    "انتقال فوري": [
+      "teleport"
+    ],
+    "انثناء": [
+      "flex"
+    ],
+    "انجراف": [
+      "drift"
+    ],
+    "انحدار": [
+      "downhill"
+    ],
+    "انحراف": [
+      "drift"
+    ],
+    "انحسار": [
+      "receding",
+      "thawing"
+    ],
+    "انحناء": [
+      "arcing",
+      "bend",
+      "bending",
+      "bow",
+      "bowing",
+      "crouch",
+      "curve",
+      "curving"
+    ],
+    "انخفاض": [
+      "dip"
+    ],
+    "اندفاع": [
+      "burst",
+      "charge",
+      "charging",
+      "dart",
+      "dash",
+      "plunge",
+      "rush",
+      "streaking",
+      "surge",
+      "zip"
+    ],
+    "اندفاعة": [
+      "dash"
+    ],
+    "اندماج": [
+      "merge",
+      "merging"
+    ],
+    "انزلاق": [
+      "glide",
+      "gliding",
+      "skid",
+      "skidding",
+      "skimming",
+      "slide",
+      "sliding",
+      "slipping"
+    ],
+    "انسكاب": [
+      "spill",
+      "spilling"
+    ],
+    "انسياب": [
+      "flow",
+      "trickling"
+    ],
+    "انشطار": [
+      "splitting"
+    ],
+    "انشقاق": [
+      "parting"
+    ],
+    "انصهار": [
+      "melting"
+    ],
+    "انضغاط": [
+      "compression",
+      "squash"
+    ],
+    "انضمام": [
+      "join",
+      "joining"
+    ],
+    "انطلاق": [
+      "go",
+      "going",
+      "launch",
+      "takeoff"
+    ],
+    "انطواء": [
+      "folding"
+    ],
+    "انعدام وزن": [
+      "weightless"
+    ],
+    "انعطاف": [
+      "banking",
+      "turn",
+      "turning"
+    ],
+    "انعكاس": [
+      "reflect",
+      "reflecting",
+      "reflection"
+    ],
+    "انعكاس مرآوي": [
+      "specular"
+    ],
+    "انعكاسات": [
+      "reflections"
+    ],
+    "انعكاسات مائية": [
+      "caustics"
+    ],
+    "انغلاق": [
+      "closing"
+    ],
+    "انفتاح": [
+      "unfurling"
+    ],
+    "انفجار": [
+      "blast",
+      "boom",
+      "burst",
+      "bursting",
+      "eruption",
+      "explosion",
+      "popping",
+      "rupture"
+    ],
+    "انفجار داخلي": [
+      "implosion"
+    ],
+    "انفجار نجمي": [
+      "nova",
+      "starburst"
+    ],
+    "انفجارات": [
+      "bursts"
+    ],
+    "انفراج": [
+      "unwinding"
+    ],
+    "انفلات": [
+      "slipping"
+    ],
+    "انقسام": [
+      "split",
+      "splitting"
+    ],
+    "انقسامات": [
+      "splits"
+    ],
+    "انقشاع": [
+      "clearing"
+    ],
+    "انقضاض": [
+      "dive",
+      "diving",
+      "swoop"
+    ],
+    "انقطاع كهرباء": [
+      "blackout"
+    ],
+    "انقلاب": [
+      "tipping"
+    ],
+    "انكسار": [
+      "refraction",
+      "snap",
+      "snapping"
+    ],
+    "انكسار ضوء": [
+      "refraction"
+    ],
+    "انكماش": [
+      "shrinking"
+    ],
+    "انهمار": [
+      "pouring"
+    ],
+    "انهيار": [
+      "collapse",
+      "collapsing",
+      "crumble",
+      "implosion"
+    ],
+    "انهيار ثلجي": [
+      "avalanche"
+    ],
+    "اهتزاز": [
+      "shake",
+      "shaking",
+      "vibration"
+    ],
+    "بؤرة": [
+      "focus"
+    ],
+    "بئر": [
+      "well"
+    ],
+    "بئر درج": [
+      "stairwell"
+    ],
+    "باب": [
+      "door",
+      "gate"
+    ],
+    "باتجاه": [
+      "toward"
+    ],
+    "باتجاه عقارب": [
+      "clockwise"
+    ],
+    "باحة": [
+      "courtyard"
+    ],
+    "بادرة": [
+      "seedling"
+    ],
+    "بارد": [
+      "cold",
+      "cool"
+    ],
+    "بارز": [
+      "raised"
+    ],
+    "بازار": [
+      "bazaar"
+    ],
+    "باس": [
+      "bass"
+    ],
+    "باستيل": [
+      "pastel"
+    ],
+    "باطل": [
+      "invalid"
+    ],
+    "باعث": [
+      "emitter"
+    ],
+    "باق": [
+      "lingering"
+    ],
+    "بالوعة": [
+      "sinkhole"
+    ],
+    "بالون": [
+      "balloon"
+    ],
+    "باليه": [
+      "ballet"
+    ],
+    "بامبو": [
+      "bamboo"
+    ],
+    "باهت": [
+      "faint",
+      "pale",
+      "pastel"
+    ],
+    "ببطء": [
+      "slowly"
+    ],
+    "بت": [
+      "bit"
+    ],
+    "بترولي": [
+      "teal"
+    ],
+    "بتلات": [
+      "petals"
+    ],
+    "بتلة": [
+      "petal"
+    ],
+    "بتمهل": [
+      "slowly"
+    ],
+    "بث": [
+      "broadcast",
+      "feed"
+    ],
+    "بجوار": [
+      "near"
+    ],
+    "بحث": [
+      "search"
+    ],
+    "بحر": [
+      "ocean",
+      "sea"
+    ],
+    "بحري": [
+      "undersea"
+    ],
+    "بحيرة": [
+      "lake"
+    ],
+    "بخار": [
+      "steam",
+      "vapor",
+      "vapour"
+    ],
+    "بدء": [
+      "start"
+    ],
+    "بداية": [
+      "start"
+    ],
+    "بدن": [
+      "hull"
+    ],
+    "بدون": [
+      "no"
+    ],
+    "بذرة": [
+      "seed"
+    ],
+    "بذور": [
+      "seed"
+    ],
+    "برادة": [
+      "filings",
+      "shaving",
+      "shavings"
+    ],
+    "برادة معدن": [
+      "filings"
+    ],
+    "براعم": [
+      "shoots",
+      "sprouts"
+    ],
+    "براق": [
+      "glittering",
+      "shiny"
+    ],
+    "برتقالي": [
+      "orange"
+    ],
+    "برتقالية": [
+      "orange"
+    ],
+    "برج": [
+      "pylon",
+      "tower"
+    ],
+    "برج مدبب": [
+      "spire"
+    ],
+    "برد": [
+      "chill",
+      "cold",
+      "hail",
+      "hailstones"
+    ],
+    "برعم": [
+      "sprout"
+    ],
+    "برفق": [
+      "gently"
+    ],
+    "برق": [
+      "lightning"
+    ],
+    "برك": [
+      "pools",
+      "puddles"
+    ],
+    "بركاني": [
+      "volcanic"
+    ],
+    "بركانية": [
+      "volcanic"
+    ],
+    "بركة": [
+      "blessing",
+      "pond",
+      "pool",
+      "puddle"
+    ],
+    "برميل": [
+      "barrel"
+    ],
+    "برودة": [
+      "cold",
+      "cooling"
+    ],
+    "بروز": [
+      "bulge",
+      "emerging"
+    ],
+    "برونز": [
+      "bronze"
+    ],
+    "برونزي": [
+      "bronze"
+    ],
+    "بريق": [
+      "gleam",
+      "glint",
+      "glitter",
+      "gloss",
+      "sheen",
+      "shimmer",
+      "sparkle",
+      "sparkles"
+    ],
+    "بساط": [
+      "carpet",
+      "mat",
+      "rug"
+    ],
+    "بستان": [
+      "garden",
+      "orchard"
+    ],
+    "بسط": [
+      "unfurl",
+      "unroll"
+    ],
+    "بسيط": [
+      "plain"
+    ],
+    "بشرة": [
+      "skin"
+    ],
+    "بصر": [
+      "sight",
+      "vision"
+    ],
+    "بصري": [
+      "optical"
+    ],
+    "بصمات": [
+      "prints"
+    ],
+    "بصمة": [
+      "imprint",
+      "print"
+    ],
+    "بصمة قدم": [
+      "footprint"
+    ],
+    "بصمة يد": [
+      "handprint"
+    ],
+    "بضائع": [
+      "cargo"
+    ],
+    "بطاقات": [
+      "cards"
+    ],
+    "بطاقة": [
+      "card"
+    ],
+    "بطانية": [
+      "blanket"
+    ],
+    "بطل": [
+      "hero"
+    ],
+    "بطلة": [
+      "hero"
+    ],
+    "بطول": [
+      "along"
+    ],
+    "بطيء": [
+      "slow"
+    ],
+    "بطيئة": [
+      "slow"
+    ],
+    "بعث": [
+      "respawn"
+    ],
+    "بعجة": [
+      "dent"
+    ],
+    "بعد": [
+      "dimension",
+      "distance"
+    ],
+    "بعدها": [
+      "then"
+    ],
+    "بعيد": [
+      "distant"
+    ],
+    "بعيدا": [
+      "apart",
+      "away"
+    ],
+    "بف": [
+      "buff"
+    ],
+    "بقايا": [
+      "residue",
+      "scraps"
+    ],
+    "بقع": [
+      "flecks",
+      "patches",
+      "spots"
+    ],
+    "بقعة": [
+      "blot",
+      "patch",
+      "spot",
+      "stain"
+    ],
+    "بقعة زيت": [
+      "slick"
+    ],
+    "بكرات": [
+      "rollers"
+    ],
+    "بكرة": [
+      "pulley",
+      "reel",
+      "roller",
+      "spool"
+    ],
+    "بكسل": [
+      "pixel"
+    ],
+    "بلازما": [
+      "plasma"
+    ],
+    "بلاستيك": [
+      "plastic"
+    ],
+    "بلاستيكي": [
+      "plastic"
+    ],
+    "بلاط": [
+      "pavement",
+      "tiles"
+    ],
+    "بلاط حجري": [
+      "flagstones"
+    ],
+    "بلاطات": [
+      "tiles"
+    ],
+    "بلاطة": [
+      "slab",
+      "tile"
+    ],
+    "بلاطة حجرية": [
+      "flagstone"
+    ],
+    "بلدة": [
+      "town"
+    ],
+    "بلطف": [
+      "gently"
+    ],
+    "بلور": [
+      "glass"
+    ],
+    "بلورات": [
+      "crystals"
+    ],
+    "بلورة": [
+      "crystal"
+    ],
+    "بلوط": [
+      "oak"
+    ],
+    "بلية": [
+      "marble"
+    ],
+    "بمحاذاة": [
+      "along"
+    ],
+    "بمفصلة": [
+      "hinged"
+    ],
+    "بناء": [
+      "build",
+      "building",
+      "construct",
+      "construction"
+    ],
+    "بناء حجري": [
+      "masonry"
+    ],
+    "بندقية": [
+      "gun"
+    ],
+    "بندول": [
+      "pendulum"
+    ],
+    "بنفسجي": [
+      "purple",
+      "violet"
+    ],
+    "بنفسجية": [
+      "violet"
+    ],
+    "بني": [
+      "brown"
+    ],
+    "بنية": [
+      "brown"
+    ],
+    "بهار": [
+      "spice"
+    ],
+    "بهتان": [
+      "tarnish"
+    ],
+    "بهر": [
+      "glare"
+    ],
+    "بهيمة": [
+      "beast"
+    ],
+    "بوابة": [
+      "door",
+      "gate",
+      "portal"
+    ],
+    "بوابة مائية": [
+      "sluice"
+    ],
+    "بودرة": [
+      "powder"
+    ],
+    "بورتريه": [
+      "portrait"
+    ],
+    "بورسلان": [
+      "porcelain"
+    ],
+    "بوص": [
+      "reed"
+    ],
+    "بوصلة": [
+      "compass"
+    ],
+    "بوغ": [
+      "spore"
+    ],
+    "بوق": [
+      "horn"
+    ],
+    "بوكيه": [
+      "bokeh"
+    ],
+    "بيانات": [
+      "data"
+    ],
+    "بيت": [
+      "home",
+      "house"
+    ],
+    "بيض": [
+      "egg"
+    ],
+    "بيضاء": [
+      "white"
+    ],
+    "بيضاوي": [
+      "oval"
+    ],
+    "بيضة": [
+      "egg"
+    ],
+    "بيضوي": [
+      "oval"
+    ],
+    "بيكسل": [
+      "pixel"
+    ],
+    "بين": [
+      "between"
+    ],
+    "تآكل": [
+      "corrosion"
+    ],
+    "تآلف": [
+      "chord"
+    ],
+    "تأثير": [
+      "impact"
+    ],
+    "تأثير سلبي": [
+      "debuff"
+    ],
+    "تأثير مساحي": [
+      "aoe"
+    ],
+    "تأخر": [
+      "lag"
+    ],
+    "تأخير": [
+      "lag"
+    ],
+    "تأرجح": [
+      "bob",
+      "rocking",
+      "sway",
+      "swing",
+      "swinging"
+    ],
+    "تأكيد": [
+      "confirm",
+      "confirmation"
+    ],
+    "تألق": [
+      "shine"
+    ],
+    "تأمل": [
+      "meditation",
+      "zen"
+    ],
+    "تأمل ذهني": [
+      "meditation"
+    ],
+    "تاج": [
+      "crown"
+    ],
+    "تبادل": [
+      "swap",
+      "trade"
+    ],
+    "تباطؤ": [
+      "slowing"
+    ],
+    "تباعا": [
+      "sequentially"
+    ],
+    "تبخر": [
+      "evaporating"
+    ],
+    "تبخير": [
+      "steaming"
+    ],
+    "تبدل": [
+      "change",
+      "transformation"
+    ],
+    "تبدل هيئة": [
+      "shapeshift"
+    ],
+    "تبديد": [
+      "dispel"
+    ],
+    "تبديل": [
+      "swap",
+      "switch"
+    ],
+    "تبرعم": [
+      "sprouting"
+    ],
+    "تبريد": [
+      "cool",
+      "cooldown",
+      "cooling"
+    ],
+    "تبعثر": [
+      "scattering"
+    ],
+    "تبليط": [
+      "paving"
+    ],
+    "تبن": [
+      "hay"
+    ],
+    "تتابع": [
+      "cascade",
+      "relay",
+      "sequence"
+    ],
+    "تتابعيا": [
+      "sequentially"
+    ],
+    "تتبع": [
+      "follow",
+      "tracing",
+      "track",
+      "tracking"
+    ],
+    "تتبع تلقائي": [
+      "homing"
+    ],
+    "تثبيت": [
+      "confirm",
+      "hold",
+      "locking",
+      "pin"
+    ],
+    "تجارة": [
+      "trade"
+    ],
+    "تجاويف": [
+      "sockets"
+    ],
+    "تجدد": [
+      "regeneration"
+    ],
+    "تجديد": [
+      "refresh",
+      "regeneration"
+    ],
+    "تجديف": [
+      "paddle"
+    ],
+    "تجربة": [
+      "test"
+    ],
+    "تجعد": [
+      "curl",
+      "curling"
+    ],
+    "تجعيدات": [
+      "curls"
+    ],
+    "تجفيف": [
+      "drying"
+    ],
+    "تجمد": [
+      "freeze",
+      "freezing"
+    ],
+    "تجمع": [
+      "cluster",
+      "gather",
+      "gathering",
+      "pooling",
+      "rally"
+    ],
+    "تجميد": [
+      "cryo",
+      "freeze",
+      "freezing"
+    ],
+    "تجميع": [
+      "assembly",
+      "gathering"
+    ],
+    "تجهيز": [
+      "equip"
+    ],
+    "تجويف": [
+      "bore",
+      "socket"
+    ],
+    "تحبب": [
+      "grain"
+    ],
+    "تحت": [
+      "beneath",
+      "under"
+    ],
+    "تحجر": [
+      "petrify"
+    ],
+    "تحجير": [
+      "petrify"
+    ],
+    "تحديث": [
+      "refresh"
+    ],
+    "تحديد": [
+      "selection"
+    ],
+    "تحديد صدى": [
+      "echolocation"
+    ],
+    "تحديق": [
+      "gaze",
+      "stare"
+    ],
+    "تحذير": [
+      "warning"
+    ],
+    "تحرير": [
+      "release",
+      "unlock"
+    ],
+    "تحريك": [
+      "animation",
+      "move"
+    ],
+    "تحريك أفقي": [
+      "pan"
+    ],
+    "تحريك ذهني": [
+      "telekinesis"
+    ],
+    "تحريك عقلي": [
+      "telekinesis"
+    ],
+    "تحطم": [
+      "breaking",
+      "crash",
+      "shatter",
+      "shattering",
+      "wreck"
+    ],
+    "تحطيم": [
+      "break",
+      "smash"
+    ],
+    "تحقق": [
+      "check"
+    ],
+    "تحقيق": [
+      "achievement"
+    ],
+    "تحكم": [
+      "control"
+    ],
+    "تحلية": [
+      "dessert"
+    ],
+    "تحليق": [
+      "circling",
+      "glide",
+      "gliding",
+      "hover",
+      "levitate",
+      "levitating",
+      "levitation",
+      "soaring"
+    ],
+    "تحميل": [
+      "load",
+      "loading"
+    ],
+    "تحول": [
+      "metamorphosis",
+      "morph",
+      "shapeshift",
+      "shift",
+      "shifting",
+      "transform",
+      "transformation",
+      "transition"
+    ],
+    "تحوير": [
+      "morph"
+    ],
+    "تحويل": [
+      "transfer",
+      "transform"
+    ],
+    "تحويم": [
+      "hover",
+      "hovering"
+    ],
+    "تخاطر": [
+      "psychic"
+    ],
+    "تخط": [
+      "skipping"
+    ],
+    "تخف": [
+      "camouflage",
+      "stealth"
+    ],
+    "تخفيف": [
+      "thinning"
+    ],
+    "تداخل": [
+      "interference"
+    ],
+    "تدحرج": [
+      "roll",
+      "rolling",
+      "tumble",
+      "tumbling"
+    ],
+    "تدخين": [
+      "smoking"
+    ],
+    "تدرج": [
+      "gradient"
+    ],
+    "تدرج لوني": [
+      "gradient"
+    ],
+    "تدرج نقطي": [
+      "halftone"
+    ],
+    "تدريب": [
+      "drill",
+      "practice",
+      "training"
+    ],
+    "تدفئة": [
+      "heating",
+      "warming"
+    ],
+    "تدفق": [
+      "flow",
+      "flush",
+      "spilling",
+      "stream"
+    ],
+    "تدل": [
+      "sag",
+      "sagging"
+    ],
+    "تدوير": [
+      "cycling"
+    ],
+    "تذبذب": [
+      "bobbing",
+      "wobble",
+      "wobbling"
+    ],
+    "تراب": [
+      "dirt",
+      "dust",
+      "earth",
+      "soil"
+    ],
+    "ترابي": [
+      "dusty"
+    ],
+    "تراثي": [
+      "folk"
+    ],
+    "تراجع": [
+      "receding",
+      "undo"
+    ],
+    "تراكب": [
+      "overlay"
+    ],
+    "تراكم": [
+      "pooling",
+      "stacking"
+    ],
+    "تربة": [
+      "soil"
+    ],
+    "ترتيب": [
+      "order",
+      "sorting"
+    ],
+    "ترددات": [
+      "echoes"
+    ],
+    "ترديد": [
+      "chant"
+    ],
+    "ترس": [
+      "gear",
+      "shield",
+      "sprocket"
+    ],
+    "ترسب": [
+      "settle",
+      "settling"
+    ],
+    "ترقب": [
+      "waiting"
+    ],
+    "ترقق": [
+      "thinning"
+    ],
+    "ترقية": [
+      "upgrade"
+    ],
+    "ترك": [
+      "leaving"
+    ],
+    "تركوازي": [
+      "turquoise"
+    ],
+    "تركيب": [
+      "assembly",
+      "mount"
+    ],
+    "تركيز": [
+      "focus"
+    ],
+    "ترميم": [
+      "repair",
+      "restoration",
+      "restore"
+    ],
+    "ترنيم": [
+      "chant"
+    ],
+    "ترهل": [
+      "sag",
+      "sagging"
+    ],
+    "تروس": [
+      "clockwork",
+      "gears"
+    ],
+    "تزجيج": [
+      "glaze"
+    ],
+    "تزلج": [
+      "skate",
+      "ski"
+    ],
+    "تزيح": [
+      "parallax"
+    ],
+    "تسابق": [
+      "racing"
+    ],
+    "تسارع زمني": [
+      "lapse"
+    ],
+    "تساقط": [
+      "shedding"
+    ],
+    "تساقط ثلوج": [
+      "snowfall"
+    ],
+    "تسجيل": [
+      "record"
+    ],
+    "تسخين": [
+      "heating",
+      "warmup"
+    ],
+    "تسديدة": [
+      "shot"
+    ],
+    "تسرب": [
+      "leak",
+      "leaking",
+      "spill"
+    ],
+    "تسريب": [
+      "leak"
+    ],
+    "تسريع": [
+      "boost",
+      "haste"
+    ],
+    "تسلسل": [
+      "sequence"
+    ],
+    "تسلق": [
+      "climb",
+      "climbing"
+    ],
+    "تسلل": [
+      "creep",
+      "stalk",
+      "stealth"
+    ],
+    "تسمية": [
+      "label",
+      "name"
+    ],
+    "تشتت": [
+      "scatter"
+    ],
+    "تشتيت": [
+      "diffusion"
+    ],
+    "تشذيب": [
+      "trim"
+    ],
+    "تشرب": [
+      "soaking"
+    ],
+    "تشظ": [
+      "splintering"
+    ],
+    "تشغيل": [
+      "playing"
+    ],
+    "تشقق": [
+      "cracking"
+    ],
+    "تشققات": [
+      "cracks"
+    ],
+    "تشكل": [
+      "forming"
+    ],
+    "تشكيل": [
+      "form",
+      "formation"
+    ],
+    "تشكيل تضاريس": [
+      "terraforming"
+    ],
+    "تشوه": [
+      "deform",
+      "distortion"
+    ],
+    "تشويش": [
+      "fuzz",
+      "glitch",
+      "interference",
+      "noise",
+      "static"
+    ],
+    "تشويه": [
+      "deform",
+      "distortion",
+      "warp"
+    ],
+    "تشييد": [
+      "build"
+    ],
+    "تصادم": [
+      "clash",
+      "collision"
+    ],
+    "تصاعد": [
+      "billow",
+      "billowing",
+      "plume"
+    ],
+    "تصاعد بخار": [
+      "steaming"
+    ],
+    "تصاعد دخان": [
+      "smoking"
+    ],
+    "تصاعدي": [
+      "ascending"
+    ],
+    "تصافح": [
+      "handshake"
+    ],
+    "تصدع": [
+      "crack",
+      "cracking",
+      "fracture"
+    ],
+    "تصدي": [
+      "parry"
+    ],
+    "تصريف": [
+      "discharge",
+      "drain",
+      "draining",
+      "runoff"
+    ],
+    "تصغير": [
+      "shrink"
+    ],
+    "تصفيق": [
+      "clap"
+    ],
+    "تصلب": [
+      "hardening"
+    ],
+    "تصنيع": [
+      "crafting"
+    ],
+    "تصنيف": [
+      "rank",
+      "rating"
+    ],
+    "تصويب": [
+      "aim",
+      "aiming"
+    ],
+    "تصوير": [
+      "shoot",
+      "shooting"
+    ],
+    "تضاريس": [
+      "landscape",
+      "terrain"
+    ],
+    "تضخم": [
+      "swelling"
+    ],
+    "تضيق": [
+      "narrowing"
+    ],
+    "تضييق": [
+      "narrowing"
+    ],
+    "تطابق": [
+      "match"
+    ],
+    "تطاير شرر": [
+      "sparking"
+    ],
+    "تطريز": [
+      "stitching"
+    ],
+    "تطهير": [
+      "cleaning",
+      "cleanse"
+    ],
+    "تطوير": [
+      "upgrade"
+    ],
+    "تعادل": [
+      "tie"
+    ],
+    "تعاف": [
+      "recovery"
+    ],
+    "تعبئة": [
+      "fill",
+      "filling",
+      "packing",
+      "refill"
+    ],
+    "تعبير": [
+      "emote"
+    ],
+    "تعتيم": [
+      "darken",
+      "darkening",
+      "dimming"
+    ],
+    "تعتيم حواف": [
+      "vignette"
+    ],
+    "تعداد": [
+      "counting"
+    ],
+    "تعدين": [
+      "mining"
+    ],
+    "تعرج": [
+      "zigzag"
+    ],
+    "تعرض": [
+      "exposure"
+    ],
+    "تعريض": [
+      "exposure"
+    ],
+    "تعزيز": [
+      "boost",
+      "buff"
+    ],
+    "تعطل": [
+      "failing",
+      "jam"
+    ],
+    "تعقب": [
+      "chasing",
+      "tracking"
+    ],
+    "تعليق توضيحي": [
+      "callout"
+    ],
+    "تعليقة": [
+      "pendant"
+    ],
+    "تعليم": [
+      "marking"
+    ],
+    "تعمية": [
+      "blind"
+    ],
+    "تعويذة": [
+      "curse",
+      "spell"
+    ],
+    "تعويذة حماية": [
+      "ward"
+    ],
+    "تغذية": [
+      "feed"
+    ],
+    "تغليف": [
+      "packing",
+      "wrap"
+    ],
+    "تغيير": [
+      "change",
+      "changing"
+    ],
+    "تفاد": [
+      "dodge",
+      "evade"
+    ],
+    "تفاعل": [
+      "reaction"
+    ],
+    "تفاعلي": [
+      "reactive"
+    ],
+    "تفتت": [
+      "crumble",
+      "crumbling",
+      "flaking",
+      "splintering"
+    ],
+    "تفتح": [
+      "bloom",
+      "blooming",
+      "blossom",
+      "unfolding"
+    ],
+    "تفتيح": [
+      "brightening"
+    ],
+    "تفتيش": [
+      "inspection",
+      "search"
+    ],
+    "تفجير": [
+      "explode",
+      "explosion"
+    ],
+    "تفحم": [
+      "char",
+      "scorch"
+    ],
+    "تفحيط": [
+      "burnout"
+    ],
+    "تفرع": [
+      "branching",
+      "fork"
+    ],
+    "تفرقع": [
+      "bursting"
+    ],
+    "تفريغ": [
+      "discharge"
+    ],
+    "تفريغ كهربائي": [
+      "tesla"
+    ],
+    "تفعيل": [
+      "activation"
+    ],
+    "تفكك": [
+      "unravel"
+    ],
+    "تفكير": [
+      "thought"
+    ],
+    "تقارب": [
+      "converging"
+    ],
+    "تقاطر": [
+      "dripping",
+      "trickle",
+      "trickling"
+    ],
+    "تقاطع": [
+      "cross",
+      "crossing"
+    ],
+    "تقدم": [
+      "approach",
+      "progress"
+    ],
+    "تقدير": [
+      "measuring"
+    ],
+    "تقريب": [
+      "zoom"
+    ],
+    "تقسية": [
+      "hardening"
+    ],
+    "تقشر": [
+      "flaking",
+      "peeling"
+    ],
+    "تقشير": [
+      "peel",
+      "peeling"
+    ],
+    "تقصير": [
+      "shortening"
+    ],
+    "تقطع": [
+      "stutter"
+    ],
+    "تقطير": [
+      "drip",
+      "dripping",
+      "drips"
+    ],
+    "تقطيع": [
+      "cutting"
+    ],
+    "تقلب": [
+      "tumbling"
+    ],
+    "تقلص": [
+      "shrink",
+      "shrinking"
+    ],
+    "تقليب": [
+      "flipping"
+    ],
+    "تقليل تشبع": [
+      "desaturate"
+    ],
+    "تقنية": [
+      "tech"
+    ],
+    "تقوس": [
+      "arcing",
+      "curving"
+    ],
+    "تقوية": [
+      "buff"
+    ],
+    "تقييد": [
+      "binding"
+    ],
+    "تقييم": [
+      "rating"
+    ],
+    "تكاثف": [
+      "condensation"
+    ],
+    "تكبير": [
+      "zoom"
+    ],
+    "تكة": [
+      "tick"
+    ],
+    "تكتكة": [
+      "ticking"
+    ],
+    "تكديس": [
+      "stack",
+      "stacking"
+    ],
+    "تكرار": [
+      "loop",
+      "looping",
+      "repeating"
+    ],
+    "تكرارات": [
+      "loops"
+    ],
+    "تكسر": [
+      "breaking"
+    ],
+    "تكنولوجيا": [
+      "tech"
+    ],
+    "تكون": [
+      "formation"
+    ],
+    "تكوين": [
+      "forming"
+    ],
+    "تل": [
+      "hill",
+      "mound"
+    ],
+    "تلألؤ": [
+      "shimmer",
+      "sparkle",
+      "sparkles",
+      "twinkle"
+    ],
+    "تلألؤ حيوي": [
+      "bioluminescent"
+    ],
+    "تلاش": [
+      "disappearing",
+      "dissolving",
+      "fade",
+      "vanish",
+      "vanishing"
+    ],
+    "تلاشي": [
+      "dissolve",
+      "fade"
+    ],
+    "تلال": [
+      "hills"
+    ],
+    "تلامس": [
+      "contact"
+    ],
+    "تلة": [
+      "hill"
+    ],
+    "تلحيم": [
+      "soldering",
+      "weld",
+      "welding"
+    ],
+    "تلسكوبي": [
+      "telescoping"
+    ],
+    "تلطيخ": [
+      "smear"
+    ],
+    "تلعثم": [
+      "stutter"
+    ],
+    "تلغراف": [
+      "telegraph"
+    ],
+    "تلفاز": [
+      "tv"
+    ],
+    "تلفزيون": [
+      "tv"
+    ],
+    "تلميع": [
+      "polish",
+      "polishing"
+    ],
+    "تلويح": [
+      "waving"
+    ],
+    "تلوين": [
+      "color",
+      "colour",
+      "tint"
+    ],
+    "تماثلي": [
+      "analog"
+    ],
+    "تمايل": [
+      "bob",
+      "bobbing",
+      "rocking",
+      "sway",
+      "swaying",
+      "wobble",
+      "wobbling"
+    ],
+    "تمثال": [
+      "statue"
+    ],
+    "تمدد": [
+      "lengthening",
+      "stretch",
+      "stretching",
+      "telescoping"
+    ],
+    "تمرير": [
+      "hover",
+      "pass",
+      "scroll",
+      "swipe"
+    ],
+    "تمرين": [
+      "training"
+    ],
+    "تمزق": [
+      "rupture",
+      "tear",
+      "tearing"
+    ],
+    "تمزيق": [
+      "rip",
+      "tearing"
+    ],
+    "تمشيط": [
+      "brushing",
+      "comb"
+    ],
+    "تمهيد": [
+      "intro",
+      "telegraph"
+    ],
+    "تموج": [
+      "ripple",
+      "rippling",
+      "waving"
+    ],
+    "تموجات": [
+      "ripples"
+    ],
+    "تموجات ضوئية": [
+      "caustics"
+    ],
+    "تموضع": [
+      "placement"
+    ],
+    "تمويه": [
+      "blur",
+      "camouflage"
+    ],
+    "تميمة": [
+      "charm"
+    ],
+    "تمييز": [
+      "highlight"
+    ],
+    "تناثر": [
+      "scatter",
+      "scattering",
+      "splash",
+      "splashing",
+      "splatter"
+    ],
+    "تناظري": [
+      "analog"
+    ],
+    "تنبيه": [
+      "alert",
+      "notification",
+      "ping",
+      "warning"
+    ],
+    "تنشيط": [
+      "activation"
+    ],
+    "تنظيف": [
+      "brushing",
+      "clean",
+      "cleaning",
+      "scrub"
+    ],
+    "تنفس": [
+      "breathing"
+    ],
+    "تنقل": [
+      "navigation"
+    ],
+    "تنقيب": [
+      "dig",
+      "excavation",
+      "mining"
+    ],
+    "تنقية": [
+      "cleanse"
+    ],
+    "تنقيط": [
+      "halftone"
+    ],
+    "تنورة": [
+      "skirt"
+    ],
+    "تنين": [
+      "dragon"
+    ],
+    "تهريج": [
+      "slapstick"
+    ],
+    "تهشم": [
+      "shatter",
+      "shattering"
+    ],
+    "تهيئة كوكب": [
+      "terraforming"
+    ],
+    "توأم": [
+      "twin"
+    ],
+    "توابل": [
+      "spice"
+    ],
+    "توازن": [
+      "balance"
+    ],
+    "توافقي": [
+      "harmonic"
+    ],
+    "توتر": [
+      "tension"
+    ],
+    "توجيه": [
+      "guide"
+    ],
+    "توربين": [
+      "turbine"
+    ],
+    "توسع": [
+      "widening"
+    ],
+    "توضيح": [
+      "sharpening"
+    ],
+    "توقف": [
+      "pause",
+      "stall",
+      "stop"
+    ],
+    "توقيت": [
+      "timing"
+    ],
+    "توليد": [
+      "spawn"
+    ],
+    "توهج": [
+      "bloom",
+      "blooming",
+      "flare",
+      "flaring",
+      "glow"
+    ],
+    "توهج حيوي": [
+      "bioluminescent"
+    ],
+    "توهج نجمي": [
+      "starburst"
+    ],
+    "تيار": [
+      "current",
+      "stream"
+    ],
+    "تيار خلفي": [
+      "slipstream"
+    ],
+    "تيار دوامي": [
+      "eddy"
+    ],
+    "تيار صاعد": [
+      "updraft"
+    ],
+    "تيار هابط": [
+      "downdraft"
+    ],
+    "تيار هوائي": [
+      "draft"
+    ],
+    "تيارات": [
+      "currents",
+      "streams"
+    ],
+    "ثابت": [
+      "static",
+      "still"
+    ],
+    "ثان": [
+      "second"
+    ],
+    "ثاني": [
+      "second"
+    ],
+    "ثانية": [
+      "second"
+    ],
+    "ثعبان": [
+      "serpent",
+      "snake"
+    ],
+    "ثغرة": [
+      "breach"
+    ],
+    "ثقب": [
+      "bore",
+      "hole"
+    ],
+    "ثقب إبرة": [
+      "pinhole"
+    ],
+    "ثقب دقيق": [
+      "pinhole"
+    ],
+    "ثقل": [
+      "weight"
+    ],
+    "ثقيل": [
+      "heavy"
+    ],
+    "ثلاث": [
+      "three"
+    ],
+    "ثلاثة": [
+      "three"
+    ],
+    "ثلج": [
+      "ice",
+      "snow"
+    ],
+    "ثلج متطاير": [
+      "spindrift"
+    ],
+    "ثلجي": [
+      "snowy"
+    ],
+    "ثلمة": [
+      "notch"
+    ],
+    "ثلوج": [
+      "snow",
+      "snowfall"
+    ],
+    "ثم": [
+      "then"
+    ],
+    "ثمار": [
+      "fruit"
+    ],
+    "ثمان": [
+      "eight"
+    ],
+    "ثمانية": [
+      "eight"
+    ],
+    "ثني": [
+      "bend",
+      "bending",
+      "flex"
+    ],
+    "ثنيات": [
+      "drapery",
+      "folds"
+    ],
+    "ثنية": [
+      "drape"
+    ],
+    "ثوران": [
+      "eruption"
+    ],
+    "جائزة": [
+      "award",
+      "prize",
+      "reward",
+      "trophy"
+    ],
+    "جائزة كبرى": [
+      "jackpot"
+    ],
+    "جاذبية": [
+      "gravity"
+    ],
+    "جار": [
+      "flowing",
+      "running"
+    ],
+    "جارور": [
+      "drawer"
+    ],
+    "جاف": [
+      "dry"
+    ],
+    "جاكبوت": [
+      "jackpot"
+    ],
+    "جانب": [
+      "side"
+    ],
+    "جانبا": [
+      "aside"
+    ],
+    "جانبي": [
+      "aside"
+    ],
+    "جانبيا": [
+      "sideways"
+    ],
+    "جاهز": [
+      "ready"
+    ],
+    "جبال": [
+      "alpine",
+      "mountains"
+    ],
+    "جبس": [
+      "gypsum",
+      "plaster"
+    ],
+    "جبل": [
+      "mountain"
+    ],
+    "جبلي": [
+      "alpine"
+    ],
+    "جحيم": [
+      "hell"
+    ],
+    "جدار": [
+      "wall"
+    ],
+    "جداول": [
+      "rivulets",
+      "streams"
+    ],
+    "جدران": [
+      "walls"
+    ],
+    "جدول": [
+      "stream"
+    ],
+    "جديد": [
+      "new"
+    ],
+    "جديدة": [
+      "new"
+    ],
+    "جديلة": [
+      "braid"
+    ],
+    "جذب": [
+      "pull"
+    ],
+    "جذر": [
+      "root"
+    ],
+    "جذع": [
+      "log",
+      "stem",
+      "trunk"
+    ],
+    "جذور": [
+      "roots"
+    ],
+    "جر": [
+      "drag",
+      "dragging",
+      "tow"
+    ],
+    "جراب": [
+      "sack"
+    ],
+    "جرار": [
+      "jars"
+    ],
+    "جرة": [
+      "jar",
+      "jug"
+    ],
+    "جرح": [
+      "cut"
+    ],
+    "جرس": [
+      "bell",
+      "chime"
+    ],
+    "جرعة": [
+      "potion"
+    ],
+    "جرف": [
+      "cliff"
+    ],
+    "جرم": [
+      "orb"
+    ],
+    "جرم صخري": [
+      "asteroid"
+    ],
+    "جرن": [
+      "basin"
+    ],
+    "جروح": [
+      "cuts"
+    ],
+    "جري": [
+      "run",
+      "running"
+    ],
+    "جريان": [
+      "runoff"
+    ],
+    "جزء": [
+      "piece",
+      "segment"
+    ],
+    "جزر": [
+      "tide"
+    ],
+    "جزيئات": [
+      "particles"
+    ],
+    "جزيرة": [
+      "island"
+    ],
+    "جسد": [
+      "body"
+    ],
+    "جسر": [
+      "bridge"
+    ],
+    "جسم": [
+      "body",
+      "object"
+    ],
+    "جسيمات": [
+      "motes",
+      "particles"
+    ],
+    "جص": [
+      "gypsum",
+      "plaster"
+    ],
+    "جفاف": [
+      "drying"
+    ],
+    "جل": [
+      "gel"
+    ],
+    "جلاميد": [
+      "boulders"
+    ],
+    "جلجلة": [
+      "rattle"
+    ],
+    "جلد": [
+      "hide",
+      "leather",
+      "skin",
+      "whip",
+      "whipping"
+    ],
+    "جلمود": [
+      "boulder"
+    ],
+    "جليد": [
+      "frost",
+      "ice",
+      "rime"
+    ],
+    "جليدي": [
+      "cryo",
+      "frosty",
+      "glacial",
+      "icy"
+    ],
+    "جليدية": [
+      "glacial"
+    ],
+    "جماعة": [
+      "group"
+    ],
+    "جمجمة": [
+      "skull"
+    ],
+    "جمر": [
+      "cinders",
+      "coals",
+      "ember",
+      "embers"
+    ],
+    "جمرات": [
+      "embers"
+    ],
+    "جمرة": [
+      "cinder",
+      "ember"
+    ],
+    "جمع": [
+      "collect",
+      "collecting",
+      "gather",
+      "pickup"
+    ],
+    "جمهور": [
+      "audience",
+      "crowd"
+    ],
+    "جناح": [
+      "wing"
+    ],
+    "جنيات": [
+      "fairy"
+    ],
+    "جنية": [
+      "fairy"
+    ],
+    "جهاز عرض": [
+      "projector"
+    ],
+    "جهد": [
+      "voltage"
+    ],
+    "جهد كهربائي": [
+      "voltage"
+    ],
+    "جهير": [
+      "bass"
+    ],
+    "جو": [
+      "atmosphere",
+      "mood",
+      "weather"
+    ],
+    "جواب": [
+      "answer"
+    ],
+    "جوال": [
+      "phone"
+    ],
+    "جواهر": [
+      "gem"
+    ],
+    "جوزة": [
+      "nut"
+    ],
+    "جوقة": [
+      "choir"
+    ],
+    "جولة": [
+      "round"
+    ],
+    "جوهرة": [
+      "gem",
+      "gemstone",
+      "jewel"
+    ],
+    "جوي": [
+      "aerial"
+    ],
+    "جيب": [
+      "pocket"
+    ],
+    "جيلي": [
+      "jelly"
+    ],
+    "حائر": [
+      "confused"
+    ],
+    "حائط": [
+      "wall"
+    ],
+    "حائك": [
+      "weaver"
+    ],
+    "حاجب": [
+      "visor"
+    ],
+    "حاجز": [
+      "barrier",
+      "ward"
+    ],
+    "حاد": [
+      "sharp"
+    ],
+    "حار": [
+      "hot"
+    ],
+    "حارات": [
+      "lanes"
+    ],
+    "حارة": [
+      "lane"
+    ],
+    "حارس": [
+      "guard",
+      "guardian",
+      "sentinel"
+    ],
+    "حارق": [
+      "burner"
+    ],
+    "حارق لاحق": [
+      "afterburner"
+    ],
+    "حاشية": [
+      "hem"
+    ],
+    "حاضنة": [
+      "cradle"
+    ],
+    "حاف": [
+      "barefoot"
+    ],
+    "حافة": [
+      "bezel",
+      "edge",
+      "ledge",
+      "lip",
+      "ridge",
+      "rim",
+      "trim"
+    ],
+    "حافة سقف": [
+      "eaves"
+    ],
+    "حافة مائلة": [
+      "bevel"
+    ],
+    "حافظة": [
+      "case"
+    ],
+    "حافي": [
+      "barefoot"
+    ],
+    "حالة": [
+      "case",
+      "status"
+    ],
+    "حالة طارئة": [
+      "emergency"
+    ],
+    "حالي": [
+      "current"
+    ],
+    "حام": [
+      "protective"
+    ],
+    "حامض": [
+      "acid"
+    ],
+    "حامل": [
+      "carrier",
+      "mount",
+      "rack",
+      "stand"
+    ],
+    "حامل ثلاثي": [
+      "tripod"
+    ],
+    "حب": [
+      "love"
+    ],
+    "حبات": [
+      "beads"
+    ],
+    "حبات برد": [
+      "hailstones"
+    ],
+    "حبال": [
+      "cords",
+      "ropes"
+    ],
+    "حبة": [
+      "bead",
+      "grain"
+    ],
+    "حبر": [
+      "ink",
+      "pen"
+    ],
+    "حبر ياباني": [
+      "sumi"
+    ],
+    "حبل": [
+      "cord",
+      "rope",
+      "tether"
+    ],
+    "حبل غسيل": [
+      "clothesline"
+    ],
+    "حبوب": [
+      "grains"
+    ],
+    "حبوب لقاح": [
+      "pollen"
+    ],
+    "حبيبات": [
+      "grain",
+      "grains",
+      "grit",
+      "pellets"
+    ],
+    "حبيبي": [
+      "granular"
+    ],
+    "حجاب": [
+      "veil"
+    ],
+    "حجارة": [
+      "flagstones",
+      "masonry",
+      "rocks",
+      "stone",
+      "stones"
+    ],
+    "حجارة رصف": [
+      "cobbles"
+    ],
+    "حجب": [
+      "mask"
+    ],
+    "حجر": [
+      "stone"
+    ],
+    "حجر رصف": [
+      "cobble"
+    ],
+    "حجر صغير": [
+      "pebble"
+    ],
+    "حجر كريم": [
+      "gemstone",
+      "jewel"
+    ],
+    "حجرة": [
+      "bay",
+      "capsule",
+      "chamber",
+      "room"
+    ],
+    "حجرة ضغط": [
+      "airlock"
+    ],
+    "حجز": [
+      "book"
+    ],
+    "حجم": [
+      "scale"
+    ],
+    "حد": [
+      "threshold"
+    ],
+    "حداد": [
+      "blacksmith"
+    ],
+    "حدادة": [
+      "forge"
+    ],
+    "حدة": [
+      "pitch"
+    ],
+    "حدث": [
+      "action"
+    ],
+    "حدود": [
+      "border",
+      "outline"
+    ],
+    "حديث": [
+      "speech"
+    ],
+    "حديد": [
+      "iron"
+    ],
+    "حديقة": [
+      "garden",
+      "park"
+    ],
+    "حذاء": [
+      "boot",
+      "shoe"
+    ],
+    "حذاء تزلج": [
+      "skate"
+    ],
+    "حذف": [
+      "remove"
+    ],
+    "حر": [
+      "free",
+      "heat"
+    ],
+    "حرارة": [
+      "heat",
+      "temperature",
+      "warmth"
+    ],
+    "حراري": [
+      "thermal"
+    ],
+    "حرارية": [
+      "thermal"
+    ],
+    "حراسة": [
+      "guard"
+    ],
+    "حراشف": [
+      "scales"
+    ],
+    "حرب": [
+      "war"
+    ],
+    "حربة": [
+      "spear"
+    ],
+    "حربي": [
+      "martial"
+    ],
+    "حرج": [
+      "critical"
+    ],
+    "حرجة": [
+      "crit"
+    ],
+    "حرف": [
+      "character",
+      "deflect",
+      "letter"
+    ],
+    "حرق": [
+      "burn",
+      "char",
+      "scorch"
+    ],
+    "حركة": [
+      "action",
+      "motion",
+      "move"
+    ],
+    "حركة مرور": [
+      "traffic"
+    ],
+    "حركي": [
+      "kinetic"
+    ],
+    "حركية": [
+      "kinetic"
+    ],
+    "حروف": [
+      "lettering",
+      "letters"
+    ],
+    "حروق": [
+      "burns"
+    ],
+    "حرير": [
+      "silk"
+    ],
+    "حريق": [
+      "fire"
+    ],
+    "حز": [
+      "groove"
+    ],
+    "حزام": [
+      "band",
+      "belt",
+      "harness",
+      "sash",
+      "strap"
+    ],
+    "حزم": [
+      "beams",
+      "shafts"
+    ],
+    "حزمة": [
+      "beam",
+      "bundle",
+      "pack",
+      "packet",
+      "parcel"
+    ],
+    "حزوز": [
+      "grooves"
+    ],
+    "حساس": [
+      "sensor"
+    ],
+    "حشد": [
+      "crowd",
+      "swarm"
+    ],
+    "حشرات": [
+      "bugs",
+      "insects"
+    ],
+    "حشرة": [
+      "bug",
+      "insect"
+    ],
+    "حشرة مضيئة": [
+      "firefly"
+    ],
+    "حشوة": [
+      "cushion"
+    ],
+    "حصاة": [
+      "cobble",
+      "pebble"
+    ],
+    "حصاد": [
+      "harvest"
+    ],
+    "حصباء": [
+      "gravel"
+    ],
+    "حصن": [
+      "castle"
+    ],
+    "حصوات": [
+      "pebbles"
+    ],
+    "حصى": [
+      "cobbles",
+      "gravel",
+      "grit",
+      "pebbles"
+    ],
+    "حصيرة": [
+      "mat"
+    ],
+    "حصيلة": [
+      "tally"
+    ],
+    "حصين": [
+      "invincible"
+    ],
+    "حضانة": [
+      "nursery"
+    ],
+    "حضن": [
+      "lap"
+    ],
+    "حطام": [
+      "debris",
+      "wreck"
+    ],
+    "حطب": [
+      "kindling"
+    ],
+    "حظيرة": [
+      "hangar"
+    ],
+    "حظيرة طائرات": [
+      "hangar"
+    ],
+    "حفر": [
+      "bore",
+      "carve",
+      "carving",
+      "dig",
+      "drill",
+      "engraving",
+      "excavation"
+    ],
+    "حفرة": [
+      "crater",
+      "hole",
+      "pit"
+    ],
+    "حفرة انهيارية": [
+      "sinkhole"
+    ],
+    "حفظ": [
+      "save"
+    ],
+    "حفل موسيقي": [
+      "concert"
+    ],
+    "حفلة": [
+      "concert",
+      "party"
+    ],
+    "حقائب": [
+      "baggage",
+      "luggage"
+    ],
+    "حقل": [
+      "field"
+    ],
+    "حقل نجوم": [
+      "starfield"
+    ],
+    "حقول": [
+      "fields"
+    ],
+    "حقيبة": [
+      "bag",
+      "inventory",
+      "suitcase"
+    ],
+    "حقيبة سفر": [
+      "suitcase"
+    ],
+    "حلاقة": [
+      "shaving"
+    ],
+    "حلبة": [
+      "arena"
+    ],
+    "حلبة تزلج": [
+      "rink"
+    ],
+    "حلزون": [
+      "helix",
+      "spiral"
+    ],
+    "حلزوني": [
+      "spiral",
+      "spiralling"
+    ],
+    "حلق باب": [
+      "doorframe"
+    ],
+    "حلقات": [
+      "circles",
+      "links",
+      "loops",
+      "rings"
+    ],
+    "حلقة": [
+      "circle",
+      "cycle",
+      "donut",
+      "hoop",
+      "loop",
+      "ring"
+    ],
+    "حلم": [
+      "dream"
+    ],
+    "حلو": [
+      "sweet"
+    ],
+    "حلول ليل": [
+      "nightfall"
+    ],
+    "حلوى": [
+      "candy",
+      "dessert",
+      "sweet"
+    ],
+    "حليب": [
+      "milk"
+    ],
+    "حليبي": [
+      "milky"
+    ],
+    "حمام": [
+      "bath"
+    ],
+    "حماية": [
+      "defense",
+      "protect",
+      "security",
+      "ward"
+    ],
+    "حمراء": [
+      "red"
+    ],
+    "حمض": [
+      "acid"
+    ],
+    "حمم": [
+      "lava",
+      "magma"
+    ],
+    "حمولة": [
+      "cargo",
+      "load"
+    ],
+    "حنطة": [
+      "wheat"
+    ],
+    "حوائط": [
+      "walls"
+    ],
+    "حوار": [
+      "dialogue"
+    ],
+    "حواف": [
+      "edges",
+      "ledges",
+      "ridges"
+    ],
+    "حوض": [
+      "basin",
+      "bath",
+      "pool"
+    ],
+    "حوض أسماك": [
+      "aquarium"
+    ],
+    "حول": [
+      "around"
+    ],
+    "حولها": [
+      "around"
+    ],
+    "حي": [
+      "living"
+    ],
+    "حياة": [
+      "health",
+      "life"
+    ],
+    "حياكة": [
+      "sewing",
+      "weaving"
+    ],
+    "حية": [
+      "living"
+    ],
+    "حيد": [
+      "reef",
+      "ridge"
+    ],
+    "حيلة": [
+      "trick"
+    ],
+    "حين": [
+      "when"
+    ],
+    "حيوان": [
+      "animal"
+    ],
+    "حيوان أليف": [
+      "pet"
+    ],
+    "حيوانات": [
+      "animals"
+    ],
+    "خاتم": [
+      "ring"
+    ],
+    "خاطف": [
+      "brief",
+      "glancing",
+      "quick"
+    ],
+    "خافت": [
+      "dim",
+      "faint",
+      "low",
+      "subtle"
+    ],
+    "خافق": [
+      "pulsating"
+    ],
+    "خامة": [
+      "texture"
+    ],
+    "خان": [
+      "caravanserai"
+    ],
+    "خانات": [
+      "digits"
+    ],
+    "خانة": [
+      "digit",
+      "slot"
+    ],
+    "خبز": [
+      "bread"
+    ],
+    "خبز محمص": [
+      "toast"
+    ],
+    "ختام": [
+      "end"
+    ],
+    "ختم": [
+      "seal",
+      "sealing",
+      "sigil",
+      "stamp"
+    ],
+    "خجل": [
+      "blush"
+    ],
+    "خجول": [
+      "flustered"
+    ],
+    "خد": [
+      "cheek"
+    ],
+    "خدش": [
+      "scrape",
+      "scratch",
+      "scuff"
+    ],
+    "خدعة": [
+      "trick"
+    ],
+    "خدود": [
+      "cheeks"
+    ],
+    "خراب": [
+      "ruin"
+    ],
+    "خردة": [
+      "scrap"
+    ],
+    "خرز": [
+      "beads"
+    ],
+    "خرزة": [
+      "bead"
+    ],
+    "خرسانة": [
+      "concrete"
+    ],
+    "خرطوشة": [
+      "cartridge"
+    ],
+    "خرطوم": [
+      "hose",
+      "trunk"
+    ],
+    "خريطة": [
+      "map"
+    ],
+    "خريف": [
+      "autumn",
+      "fall"
+    ],
+    "خزان": [
+      "cistern",
+      "tank"
+    ],
+    "خزانة": [
+      "cabinet"
+    ],
+    "خزانة ملابس": [
+      "wardrobe"
+    ],
+    "خزف": [
+      "ceramic",
+      "porcelain",
+      "pottery"
+    ],
+    "خزنة": [
+      "safe",
+      "vault"
+    ],
+    "خسارة": [
+      "defeat",
+      "losing",
+      "loss"
+    ],
+    "خسوف": [
+      "eclipse"
+    ],
+    "خشب": [
+      "timber",
+      "wood"
+    ],
+    "خشب صلب": [
+      "hardwood"
+    ],
+    "خشبي": [
+      "wooden"
+    ],
+    "خشبية": [
+      "wooden"
+    ],
+    "خشخشة": [
+      "clatter",
+      "rattle",
+      "rattling"
+    ],
+    "خصل": [
+      "clumps",
+      "tufts"
+    ],
+    "خصلات": [
+      "strands",
+      "tufts",
+      "wisps"
+    ],
+    "خصلة": [
+      "strand",
+      "wisp"
+    ],
+    "خصم": [
+      "enemy"
+    ],
+    "خضاب": [
+      "pigment"
+    ],
+    "خضراء": [
+      "green"
+    ],
+    "خط": [
+      "calligraphy",
+      "line",
+      "streak",
+      "stripe",
+      "stroke",
+      "writing"
+    ],
+    "خط تكاثف": [
+      "contrail"
+    ],
+    "خط عربي": [
+      "calligraphy"
+    ],
+    "خط مسح": [
+      "scanline"
+    ],
+    "خطأ": [
+      "error",
+      "fault",
+      "miss"
+    ],
+    "خطاب": [
+      "speech"
+    ],
+    "خطاف": [
+      "hook"
+    ],
+    "خطر": [
+      "danger",
+      "hazard"
+    ],
+    "خطر وشيك": [
+      "danger"
+    ],
+    "خطف": [
+      "grab"
+    ],
+    "خطوات": [
+      "footprints",
+      "footsteps",
+      "steps"
+    ],
+    "خطوة": [
+      "footfall",
+      "footstep",
+      "step",
+      "stride"
+    ],
+    "خطوة واسعة": [
+      "stride"
+    ],
+    "خطوط": [
+      "lines",
+      "streaking",
+      "streaks",
+      "stripes",
+      "strokes",
+      "traces"
+    ],
+    "خطوط مسح": [
+      "scanlines"
+    ],
+    "خفاش": [
+      "bat"
+    ],
+    "خفتان": [
+      "dimming"
+    ],
+    "خفض": [
+      "lower"
+    ],
+    "خفق": [
+      "flapping",
+      "whipping"
+    ],
+    "خفقان": [
+      "flicker",
+      "flickering",
+      "flutter",
+      "fluttering"
+    ],
+    "خفي": [
+      "hidden"
+    ],
+    "خفيف": [
+      "gentle",
+      "light",
+      "subtle"
+    ],
+    "خلال": [
+      "through"
+    ],
+    "خلايا": [
+      "cells"
+    ],
+    "خلط": [
+      "mixing"
+    ],
+    "خلف": [
+      "back",
+      "behind"
+    ],
+    "خلفا": [
+      "backward"
+    ],
+    "خلفية": [
+      "backdrop",
+      "background"
+    ],
+    "خلل": [
+      "bug",
+      "glitch"
+    ],
+    "خلية": [
+      "cell"
+    ],
+    "خلية نحل": [
+      "honeycomb"
+    ],
+    "خليج": [
+      "bay"
+    ],
+    "خمس": [
+      "five"
+    ],
+    "خمسة": [
+      "five"
+    ],
+    "خمود": [
+      "dying"
+    ],
+    "خمول": [
+      "idle"
+    ],
+    "خنافس مضيئة": [
+      "fireflies"
+    ],
+    "خندق": [
+      "trench"
+    ],
+    "خنفساء": [
+      "beetle"
+    ],
+    "خوص": [
+      "wicker"
+    ],
+    "خوض": [
+      "wading"
+    ],
+    "خوض ماء": [
+      "wading"
+    ],
+    "خياطة": [
+      "sewing",
+      "stitch",
+      "stitching"
+    ],
+    "خيال": [
+      "silhouette"
+    ],
+    "خيزران": [
+      "bamboo",
+      "wicker"
+    ],
+    "خيش": [
+      "burlap"
+    ],
+    "خيط": [
+      "filament",
+      "strand",
+      "string",
+      "tendril",
+      "thread",
+      "wisp",
+      "yarn"
+    ],
+    "خيط ماء": [
+      "trickle"
+    ],
+    "خيمة": [
+      "tent"
+    ],
+    "خيمياء": [
+      "alchemy"
+    ],
+    "خيوط": [
+      "filaments",
+      "strands",
+      "strings",
+      "tendrils",
+      "threads",
+      "wisps"
+    ],
+    "خيوط عنكبوت": [
+      "cobweb"
+    ],
+    "دائرة": [
+      "circle",
+      "circuit"
+    ],
+    "دائري": [
+      "circular"
+    ],
+    "دائرية": [
+      "circular"
+    ],
+    "داخل": [
+      "inside"
+    ],
+    "داخليا": [
+      "inward"
+    ],
+    "دارة": [
+      "circuit"
+    ],
+    "دافئ": [
+      "cozy",
+      "warm"
+    ],
+    "دافئة": [
+      "warm"
+    ],
+    "دافع": [
+      "propeller",
+      "thruster"
+    ],
+    "داكن": [
+      "dark"
+    ],
+    "دانتيل": [
+      "lace"
+    ],
+    "دبابة": [
+      "tank"
+    ],
+    "دبابيس": [
+      "pins"
+    ],
+    "دبوس": [
+      "peg",
+      "pin"
+    ],
+    "دخان": [
+      "smoke"
+    ],
+    "دخان عادم": [
+      "exhaust"
+    ],
+    "دخاني": [
+      "smoky"
+    ],
+    "دخول": [
+      "access",
+      "entrance",
+      "entry"
+    ],
+    "درابزين": [
+      "railing"
+    ],
+    "دراجة": [
+      "bike"
+    ],
+    "دراجة نارية": [
+      "bike"
+    ],
+    "درامي": [
+      "dramatic"
+    ],
+    "درج": [
+      "drawer",
+      "staircase",
+      "stairs",
+      "stairwell",
+      "tray"
+    ],
+    "درجات": [
+      "rungs",
+      "steps"
+    ],
+    "درجة": [
+      "shade",
+      "stair",
+      "step",
+      "tone"
+    ],
+    "درجة حرارة": [
+      "temperature"
+    ],
+    "درجة لون": [
+      "hue"
+    ],
+    "دردشة": [
+      "chat"
+    ],
+    "درزات": [
+      "seams"
+    ],
+    "درزة": [
+      "seam"
+    ],
+    "درع": [
+      "armor",
+      "armour",
+      "carapace",
+      "shield"
+    ],
+    "دروع": [
+      "armor",
+      "armour"
+    ],
+    "درويد": [
+      "druid"
+    ],
+    "دش": [
+      "shower"
+    ],
+    "دعاء": [
+      "prayer"
+    ],
+    "دعائم": [
+      "pillars"
+    ],
+    "دعامات": [
+      "brackets"
+    ],
+    "دعامة": [
+      "prop"
+    ],
+    "دعم": [
+      "support"
+    ],
+    "دفء": [
+      "warmth"
+    ],
+    "دفاع": [
+      "defense"
+    ],
+    "دفتر": [
+      "notebook"
+    ],
+    "دفع": [
+      "force",
+      "knockback",
+      "payout",
+      "push"
+    ],
+    "دفع إضافي": [
+      "afterburner"
+    ],
+    "دفعات": [
+      "bursts"
+    ],
+    "دفعة": [
+      "blast",
+      "boost",
+      "push"
+    ],
+    "دفقة": [
+      "burst"
+    ],
+    "دقات": [
+      "ticking",
+      "ticks"
+    ],
+    "دقيق": [
+      "fine",
+      "flour",
+      "hairline",
+      "micro",
+      "subtle",
+      "tiny"
+    ],
+    "دلو": [
+      "bucket"
+    ],
+    "دليل": [
+      "guide"
+    ],
+    "دم": [
+      "blood"
+    ],
+    "دماء": [
+      "blood"
+    ],
+    "دمار": [
+      "ruin"
+    ],
+    "دمج": [
+      "fuse",
+      "merge",
+      "merging"
+    ],
+    "دمدمة": [
+      "rumble"
+    ],
+    "دمعة": [
+      "tear"
+    ],
+    "دمية": [
+      "puppet",
+      "toy"
+    ],
+    "دمية خيوط": [
+      "puppet"
+    ],
+    "دنيا": [
+      "world"
+    ],
+    "دهان": [
+      "paint"
+    ],
+    "دهليز": [
+      "dungeon"
+    ],
+    "دهن": [
+      "grease",
+      "tallow"
+    ],
+    "دوائر": [
+      "circles",
+      "rings"
+    ],
+    "دوار": [
+      "dizzy",
+      "rotary",
+      "rotating",
+      "rotor",
+      "spinner",
+      "spinning",
+      "swirling",
+      "vertigo",
+      "whirling"
+    ],
+    "دواليب": [
+      "wheels"
+    ],
+    "دوامة": [
+      "carousel",
+      "eddy",
+      "funnel",
+      "swirl",
+      "vortex",
+      "whirl",
+      "whirlpool",
+      "whirlwind"
+    ],
+    "دوامة مائية": [
+      "whirlpool"
+    ],
+    "دوامي": [
+      "swirling"
+    ],
+    "دوجو": [
+      "dojo"
+    ],
+    "دوخة": [
+      "dizzy",
+      "vertigo"
+    ],
+    "دور": [
+      "turn"
+    ],
+    "دورات": [
+      "turns"
+    ],
+    "دوران": [
+      "circling",
+      "looping",
+      "orbit",
+      "spin",
+      "spinning",
+      "swirl",
+      "turn",
+      "turning",
+      "twirl",
+      "whirl",
+      "whirling"
+    ],
+    "دوران يساري": [
+      "counterclockwise"
+    ],
+    "دوران يميني": [
+      "clockwise"
+    ],
+    "دوراني": [
+      "rotary",
+      "rotating"
+    ],
+    "دورة": [
+      "cycle",
+      "lap"
+    ],
+    "دورق": [
+      "flask"
+    ],
+    "دوس": [
+      "stomp"
+    ],
+    "دوسة": [
+      "stomp"
+    ],
+    "دولاب": [
+      "cabinet",
+      "wheel"
+    ],
+    "دونات": [
+      "donut"
+    ],
+    "دوي": [
+      "blast",
+      "boom"
+    ],
+    "ديك": [
+      "rooster"
+    ],
+    "ذائب": [
+      "molten"
+    ],
+    "ذات": [
+      "self"
+    ],
+    "ذاتي": [
+      "self"
+    ],
+    "ذاكرة": [
+      "memory"
+    ],
+    "ذبابة": [
+      "fly"
+    ],
+    "ذبذبة": [
+      "vibration"
+    ],
+    "ذرات": [
+      "flecks",
+      "motes",
+      "specks"
+    ],
+    "ذراع": [
+      "arm",
+      "lever"
+    ],
+    "ذراع تدوير": [
+      "crank"
+    ],
+    "ذروة": [
+      "peak"
+    ],
+    "ذكرى": [
+      "memory"
+    ],
+    "ذنب": [
+      "tail"
+    ],
+    "ذهاب": [
+      "going"
+    ],
+    "ذهب": [
+      "gold"
+    ],
+    "ذهبي": [
+      "gold",
+      "golden"
+    ],
+    "ذهبية": [
+      "golden"
+    ],
+    "ذهن": [
+      "mind"
+    ],
+    "ذهني": [
+      "psychic"
+    ],
+    "ذهول": [
+      "stun"
+    ],
+    "ذو أوجه": [
+      "faceted"
+    ],
+    "ذوبان": [
+      "dissolve",
+      "dissolving",
+      "melt",
+      "melting",
+      "thaw",
+      "thawing"
+    ],
+    "ذوبان جليد": [
+      "thaw"
+    ],
+    "ذيل": [
+      "tail",
+      "trail"
+    ],
+    "رأس": [
+      "head",
+      "tip"
+    ],
+    "رأسي": [
+      "vertical"
+    ],
+    "رؤية": [
+      "view",
+      "vision"
+    ],
+    "رائع": [
+      "cool"
+    ],
+    "رابط": [
+      "link"
+    ],
+    "راتنج": [
+      "resin"
+    ],
+    "رادار": [
+      "radar"
+    ],
+    "راديو": [
+      "radio"
+    ],
+    "راسب": [
+      "sediment"
+    ],
+    "راسم ذبذبات": [
+      "oscilloscope"
+    ],
+    "رافعة": [
+      "crane",
+      "hoist",
+      "lever",
+      "winch"
+    ],
+    "رافعة جسرية": [
+      "gantry"
+    ],
+    "راقص": [
+      "dancer",
+      "dancing"
+    ],
+    "راقصات": [
+      "dancers"
+    ],
+    "راقصة": [
+      "dancer"
+    ],
+    "راقصون": [
+      "dancers"
+    ],
+    "راكض": [
+      "runner"
+    ],
+    "رالي": [
+      "rally"
+    ],
+    "رايات": [
+      "flags",
+      "pennants"
+    ],
+    "راية": [
+      "banner",
+      "flag",
+      "pennant",
+      "streamer"
+    ],
+    "رب": [
+      "god"
+    ],
+    "رباط": [
+      "lace",
+      "strap",
+      "tether"
+    ],
+    "رباني": [
+      "divine"
+    ],
+    "ربط": [
+      "binding",
+      "link",
+      "tie"
+    ],
+    "ربطة": [
+      "tie"
+    ],
+    "ربيع": [
+      "spring"
+    ],
+    "رتبة": [
+      "rank"
+    ],
+    "رتق": [
+      "mend",
+      "mending"
+    ],
+    "رجة": [
+      "jolt"
+    ],
+    "رجل": [
+      "leg"
+    ],
+    "رجوع": [
+      "return"
+    ],
+    "رحلة": [
+      "flight"
+    ],
+    "رخام": [
+      "marble"
+    ],
+    "رداء": [
+      "cape",
+      "cloak"
+    ],
+    "ردهة": [
+      "hallway",
+      "lobby"
+    ],
+    "رذاذ": [
+      "drizzle",
+      "mist",
+      "spray"
+    ],
+    "رذاذ بحري": [
+      "spindrift"
+    ],
+    "رزمة": [
+      "bundle",
+      "deck",
+      "packet"
+    ],
+    "رسائل": [
+      "letters"
+    ],
+    "رسالة": [
+      "letter",
+      "message"
+    ],
+    "رسغ": [
+      "wrist"
+    ],
+    "رسم": [
+      "drafting",
+      "draw",
+      "drawing",
+      "paint",
+      "painting",
+      "sketch",
+      "tracing"
+    ],
+    "رسم بياني": [
+      "chart"
+    ],
+    "رسم تخطيطي": [
+      "sketch"
+    ],
+    "رسو": [
+      "docking"
+    ],
+    "رسوم متحركة": [
+      "animation"
+    ],
+    "رش": [
+      "spray"
+    ],
+    "رشة": [
+      "splash"
+    ],
+    "رشقة": [
+      "volley"
+    ],
+    "رصاص": [
+      "bullet"
+    ],
+    "رصاصة": [
+      "bullet"
+    ],
+    "رصاصي": [
+      "gray",
+      "grey"
+    ],
+    "رصد": [
+      "radar"
+    ],
+    "رصد صوتي": [
+      "echolocation"
+    ],
+    "رصف": [
+      "paving"
+    ],
+    "رصيف": [
+      "dock",
+      "pavement",
+      "pier"
+    ],
+    "رطب": [
+      "damp",
+      "wet"
+    ],
+    "رعب": [
+      "horror"
+    ],
+    "رعد": [
+      "thunder"
+    ],
+    "رعشة": [
+      "tremor"
+    ],
+    "رغوة": [
+      "foam",
+      "froth",
+      "suds"
+    ],
+    "رغوة صابون": [
+      "suds"
+    ],
+    "رغيف": [
+      "bread"
+    ],
+    "رف": [
+      "rack",
+      "shelf"
+    ],
+    "رفرف": [
+      "flap"
+    ],
+    "رفرفة": [
+      "flap",
+      "flapping",
+      "flutter",
+      "fluttering"
+    ],
+    "رفس": [
+      "kicking"
+    ],
+    "رفع": [
+      "heave",
+      "hoist",
+      "lift",
+      "lifting",
+      "raise"
+    ],
+    "رفوف": [
+      "shelves"
+    ],
+    "رفيع": [
+      "fine",
+      "narrow",
+      "thin"
+    ],
+    "رفيق": [
+      "companion",
+      "pet"
+    ],
+    "رق": [
+      "parchment"
+    ],
+    "رقائق": [
+      "chips",
+      "flakes",
+      "foil"
+    ],
+    "رقائق تشويش": [
+      "chaff"
+    ],
+    "رقاص": [
+      "pendulum"
+    ],
+    "رقاقات ثلج": [
+      "snowflakes"
+    ],
+    "رقاقة": [
+      "chip"
+    ],
+    "رقبة": [
+      "neck"
+    ],
+    "رقص": [
+      "dance",
+      "dancing"
+    ],
+    "رقصة": [
+      "dance"
+    ],
+    "رقع": [
+      "patches"
+    ],
+    "رقعة": [
+      "patch"
+    ],
+    "رقعة شطرنج": [
+      "checkerboard"
+    ],
+    "رقم": [
+      "digit",
+      "number"
+    ],
+    "رقمي": [
+      "digital"
+    ],
+    "رقمية": [
+      "digital"
+    ],
+    "رقيق": [
+      "thin"
+    ],
+    "ركام": [
+      "cumulus",
+      "debris",
+      "heap",
+      "pile",
+      "rubble"
+    ],
+    "ركض": [
+      "run",
+      "running"
+    ],
+    "ركض سريع": [
+      "sprint"
+    ],
+    "ركل": [
+      "kick",
+      "kicking"
+    ],
+    "ركلة": [
+      "kick"
+    ],
+    "ركمجة": [
+      "surf"
+    ],
+    "ركن": [
+      "corner"
+    ],
+    "ركوب": [
+      "boarding"
+    ],
+    "ركوب دراجة": [
+      "cycling"
+    ],
+    "ركيزة": [
+      "pillar",
+      "plinth"
+    ],
+    "رماد": [
+      "ash",
+      "cinder",
+      "cinders"
+    ],
+    "رمادي": [
+      "gray",
+      "grey"
+    ],
+    "رمال": [
+      "sand"
+    ],
+    "رماية": [
+      "archery",
+      "shooting"
+    ],
+    "رمح": [
+      "spear"
+    ],
+    "رمز": [
+      "code",
+      "emblem",
+      "glyph",
+      "icon",
+      "token"
+    ],
+    "رمز روني": [
+      "rune"
+    ],
+    "رمز سحري": [
+      "sigil"
+    ],
+    "رمش": [
+      "blinking"
+    ],
+    "رمشة": [
+      "blink"
+    ],
+    "رمل": [
+      "sand"
+    ],
+    "رموز": [
+      "glyphs",
+      "tokens"
+    ],
+    "رموز رونية": [
+      "runes"
+    ],
+    "رموز سحرية": [
+      "sigils"
+    ],
+    "رمي": [
+      "shoot",
+      "throw",
+      "toss"
+    ],
+    "رمي سهام": [
+      "archery"
+    ],
+    "رمية": [
+      "toss"
+    ],
+    "رمية مقوسة": [
+      "lob"
+    ],
+    "رنة": [
+      "ping",
+      "twang"
+    ],
+    "رنين": [
+      "chime",
+      "clink",
+      "resonance",
+      "ringing"
+    ],
+    "رنين وتر": [
+      "twang"
+    ],
+    "روابط": [
+      "links"
+    ],
+    "رواسب": [
+      "residue",
+      "sediment"
+    ],
+    "رواق": [
+      "corridor",
+      "porch"
+    ],
+    "روبوت": [
+      "robot"
+    ],
+    "روح": [
+      "soul",
+      "spirit"
+    ],
+    "رونية": [
+      "rune"
+    ],
+    "رياح": [
+      "wind"
+    ],
+    "رياضة": [
+      "sports"
+    ],
+    "رياضة محركات": [
+      "motorsport"
+    ],
+    "رياضي": [
+      "sports"
+    ],
+    "ريترو": [
+      "retro"
+    ],
+    "ريح": [
+      "wind"
+    ],
+    "ريح شديدة": [
+      "gale"
+    ],
+    "ريش": [
+      "feather",
+      "feathers",
+      "plumage",
+      "plumes"
+    ],
+    "ريشات": [
+      "feathers"
+    ],
+    "ريشة": [
+      "feather",
+      "plume"
+    ],
+    "ريشي": [
+      "feathered"
+    ],
+    "زئبق": [
+      "mercury"
+    ],
+    "زاحف": [
+      "crawling",
+      "creeping"
+    ],
+    "زاه": [
+      "colorful"
+    ],
+    "زاوية": [
+      "corner"
+    ],
+    "زاوية رؤية": [
+      "perspective"
+    ],
+    "زبد": [
+      "foam",
+      "froth"
+    ],
+    "زجاج": [
+      "glass"
+    ],
+    "زجاج أمامي": [
+      "windshield"
+    ],
+    "زجاجة": [
+      "bottle"
+    ],
+    "زجاجي": [
+      "glassy"
+    ],
+    "زحف": [
+      "crawling",
+      "creep",
+      "creeping",
+      "marching"
+    ],
+    "زخة": [
+      "shower"
+    ],
+    "زخرفة": [
+      "flourish",
+      "ornament",
+      "trim"
+    ],
+    "زخرفة وردية": [
+      "rosette"
+    ],
+    "زر": [
+      "button",
+      "knob"
+    ],
+    "زرقاء": [
+      "blue"
+    ],
+    "زعيم": [
+      "boss"
+    ],
+    "زعيم مرحلة": [
+      "boss"
+    ],
+    "زغب": [
+      "fluff",
+      "fuzz",
+      "lint"
+    ],
+    "زفير": [
+      "exhale"
+    ],
+    "زلاجة": [
+      "ski",
+      "sled"
+    ],
+    "زلزال": [
+      "earthquake",
+      "quake"
+    ],
+    "زلزالي": [
+      "seismic"
+    ],
+    "زلق": [
+      "slick"
+    ],
+    "زمن": [
+      "time"
+    ],
+    "زن": [
+      "zen"
+    ],
+    "زنزانة": [
+      "cell",
+      "dungeon"
+    ],
+    "زهر": [
+      "blossom",
+      "dice"
+    ],
+    "زهرة": [
+      "flower"
+    ],
+    "زهري": [
+      "pink"
+    ],
+    "زهور": [
+      "flowers"
+    ],
+    "زوايا": [
+      "corners"
+    ],
+    "زوبعة": [
+      "twister",
+      "whirlwind"
+    ],
+    "زورق": [
+      "boat",
+      "canoe"
+    ],
+    "زوم": [
+      "zoom"
+    ],
+    "زي": [
+      "costume"
+    ],
+    "زيادة": [
+      "raise"
+    ],
+    "زيت": [
+      "oil"
+    ],
+    "زينة": [
+      "ornament"
+    ],
+    "سائل": [
+      "fluid",
+      "liquid"
+    ],
+    "سائل لزج": [
+      "ooze"
+    ],
+    "سابق": [
+      "past"
+    ],
+    "سابقا": [
+      "before"
+    ],
+    "ساتان": [
+      "satin"
+    ],
+    "ساتر": [
+      "barrier"
+    ],
+    "ساحة": [
+      "apron",
+      "arena",
+      "plaza",
+      "square",
+      "yard"
+    ],
+    "ساحرة": [
+      "witch"
+    ],
+    "ساحل": [
+      "beach",
+      "coast",
+      "shoreline"
+    ],
+    "ساحلي": [
+      "coastal"
+    ],
+    "ساحلية": [
+      "coastal"
+    ],
+    "ساخن": [
+      "heated",
+      "hot"
+    ],
+    "سادة": [
+      "plain"
+    ],
+    "سارية": [
+      "mast"
+    ],
+    "ساطع": [
+      "bright"
+    ],
+    "ساعة": [
+      "clock",
+      "hour",
+      "watch"
+    ],
+    "ساعة رملية": [
+      "hourglass"
+    ],
+    "ساعة شمسية": [
+      "sundial"
+    ],
+    "ساعد": [
+      "forearm"
+    ],
+    "سافانا": [
+      "savanna"
+    ],
+    "ساق": [
+      "leg",
+      "stalk",
+      "stem"
+    ],
+    "ساقط": [
+      "falling"
+    ],
+    "ساكن": [
+      "quiet",
+      "static",
+      "still"
+    ],
+    "سام": [
+      "toxic"
+    ],
+    "سامة": [
+      "toxic"
+    ],
+    "سبات": [
+      "sleep"
+    ],
+    "سباحة": [
+      "swimming"
+    ],
+    "سباق": [
+      "race",
+      "racing"
+    ],
+    "سباقات": [
+      "motorsport"
+    ],
+    "سبخة": [
+      "swamp"
+    ],
+    "سبطانة": [
+      "barrel"
+    ],
+    "سبع": [
+      "seven"
+    ],
+    "سبعة": [
+      "seven"
+    ],
+    "سبورة": [
+      "blackboard"
+    ],
+    "سبيكة قصدير": [
+      "pewter"
+    ],
+    "سبيل": [
+      "way"
+    ],
+    "ستائر": [
+      "blinds",
+      "drapery"
+    ],
+    "ستار": [
+      "backdrop",
+      "curtain",
+      "veil"
+    ],
+    "ستارة": [
+      "blind",
+      "curtain",
+      "drape"
+    ],
+    "سترة": [
+      "jacket"
+    ],
+    "ستيمبانك": [
+      "steampunk"
+    ],
+    "سجادة": [
+      "carpet",
+      "rug"
+    ],
+    "سجل": [
+      "log",
+      "record"
+    ],
+    "سحاب": [
+      "zip"
+    ],
+    "سحابة": [
+      "cloud"
+    ],
+    "سحب": [
+      "clouds",
+      "drafting",
+      "drag",
+      "dragging",
+      "draw",
+      "drawing",
+      "haul",
+      "pull",
+      "swipe",
+      "tow"
+    ],
+    "سحب ركامية": [
+      "cumulus"
+    ],
+    "سحر": [
+      "charm",
+      "magic",
+      "spell"
+    ],
+    "سحري": [
+      "arcane",
+      "enchanted",
+      "magical"
+    ],
+    "سحرية": [
+      "magical"
+    ],
+    "سحق": [
+      "smash",
+      "squash"
+    ],
+    "سحيق": [
+      "abyssal"
+    ],
+    "سخام": [
+      "soot"
+    ],
+    "سخان": [
+      "heater"
+    ],
+    "سد": [
+      "dam"
+    ],
+    "سداسي": [
+      "hex",
+      "hexagon"
+    ],
+    "سديم": [
+      "nebula"
+    ],
+    "سر": [
+      "secret"
+    ],
+    "سراب": [
+      "mirage"
+    ],
+    "سراخس": [
+      "ferns"
+    ],
+    "سرب": [
+      "flock",
+      "school",
+      "swarm"
+    ],
+    "سرب أسماك": [
+      "shoal"
+    ],
+    "سرج": [
+      "saddle"
+    ],
+    "سرخس": [
+      "fern"
+    ],
+    "سرعة": [
+      "haste",
+      "speed"
+    ],
+    "سري": [
+      "secret"
+    ],
+    "سرير": [
+      "bed"
+    ],
+    "سريع": [
+      "fast",
+      "quick"
+    ],
+    "سريعة": [
+      "fast"
+    ],
+    "سطح": [
+      "deck",
+      "roof",
+      "rooftop",
+      "surface"
+    ],
+    "سطح طاولة": [
+      "tabletop"
+    ],
+    "سطح مبنى": [
+      "rooftop"
+    ],
+    "سطح هلالي": [
+      "meniscus"
+    ],
+    "سطحي": [
+      "shallow"
+    ],
+    "سطر": [
+      "row"
+    ],
+    "سطل": [
+      "bucket"
+    ],
+    "سطوح": [
+      "rooftops"
+    ],
+    "سطوع": [
+      "brightening",
+      "shine"
+    ],
+    "سعف": [
+      "fronds"
+    ],
+    "سفح": [
+      "hillside"
+    ],
+    "سفر": [
+      "travel",
+      "traveling",
+      "travelling"
+    ],
+    "سفلي": [
+      "lower"
+    ],
+    "سفينة": [
+      "ship"
+    ],
+    "سقاطة": [
+      "ratchet"
+    ],
+    "سقف": [
+      "ceiling",
+      "roof"
+    ],
+    "سقوط": [
+      "collapse",
+      "drop",
+      "dropping",
+      "fall",
+      "tumble"
+    ],
+    "سقوف": [
+      "roofs"
+    ],
+    "سقيفة": [
+      "awning"
+    ],
+    "سكاكر": [
+      "candy"
+    ],
+    "سكب": [
+      "pour",
+      "pouring"
+    ],
+    "سكة": [
+      "rail"
+    ],
+    "سكر": [
+      "sugar"
+    ],
+    "سكك": [
+      "rails"
+    ],
+    "سكن": [
+      "housing"
+    ],
+    "سكون": [
+      "hush",
+      "idle",
+      "silence"
+    ],
+    "سكين": [
+      "knife"
+    ],
+    "سلاح": [
+      "gun",
+      "weapon"
+    ],
+    "سلالم": [
+      "stairs"
+    ],
+    "سلامة": [
+      "safety"
+    ],
+    "سلايم": [
+      "slime"
+    ],
+    "سلة": [
+      "basket"
+    ],
+    "سلس": [
+      "smooth"
+    ],
+    "سلسال": [
+      "chain"
+    ],
+    "سلسلة": [
+      "chain",
+      "streak"
+    ],
+    "سلسلة ضربات": [
+      "combo"
+    ],
+    "سلطانية": [
+      "bowl"
+    ],
+    "سلك": [
+      "cable",
+      "cord",
+      "wire"
+    ],
+    "سلك عجلة": [
+      "spoke"
+    ],
+    "سلم": [
+      "ladder",
+      "stair",
+      "staircase"
+    ],
+    "سم": [
+      "poison",
+      "venom"
+    ],
+    "سماء": [
+      "sky"
+    ],
+    "سماء نجمية": [
+      "starfield"
+    ],
+    "سماعة": [
+      "handset"
+    ],
+    "سماوي": [
+      "celestial",
+      "cyan"
+    ],
+    "سمعي": [
+      "acoustic"
+    ],
+    "سمك": [
+      "fish"
+    ],
+    "سمكة": [
+      "fish"
+    ],
+    "سموم": [
+      "poison",
+      "venom"
+    ],
+    "سميك": [
+      "thick"
+    ],
+    "سندان": [
+      "anvil"
+    ],
+    "سنديان": [
+      "oak"
+    ],
+    "سنونو": [
+      "swallow"
+    ],
+    "سهام": [
+      "arrows"
+    ],
+    "سهل": [
+      "plain"
+    ],
+    "سهم": [
+      "arrow",
+      "bolt",
+      "dart",
+      "pointer"
+    ],
+    "سهول عشبية": [
+      "savanna"
+    ],
+    "سوار": [
+      "cuff"
+    ],
+    "سوداء": [
+      "black"
+    ],
+    "سور": [
+      "fence"
+    ],
+    "سوط": [
+      "whip"
+    ],
+    "سوق": [
+      "bazaar",
+      "market",
+      "stems"
+    ],
+    "سونار": [
+      "sonar"
+    ],
+    "سياج": [
+      "fence",
+      "hedge",
+      "railing"
+    ],
+    "سياج نباتي": [
+      "hedge"
+    ],
+    "سيارات": [
+      "cars"
+    ],
+    "سيارة": [
+      "car"
+    ],
+    "سياقة": [
+      "driving"
+    ],
+    "سيان": [
+      "cyan"
+    ],
+    "سيبراني": [
+      "cyber"
+    ],
+    "سير": [
+      "walk",
+      "walking"
+    ],
+    "سير ناقل": [
+      "conveyor"
+    ],
+    "سيراميك": [
+      "ceramic"
+    ],
+    "سيطرة": [
+      "control"
+    ],
+    "سيف": [
+      "sword"
+    ],
+    "سيف ياباني": [
+      "katana"
+    ],
+    "سيقان": [
+      "legs",
+      "stalks",
+      "stems"
+    ],
+    "سيل": [
+      "flood"
+    ],
+    "سينما": [
+      "cinema"
+    ],
+    "سينمائي": [
+      "cinematic"
+    ],
+    "سينمائية": [
+      "cinematic"
+    ],
+    "سيوف": [
+      "sword"
+    ],
+    "سيول صغيرة": [
+      "rivulets"
+    ],
+    "شاحب": [
+      "pale"
+    ],
+    "شاحنة": [
+      "truck"
+    ],
+    "شارات": [
+      "chevrons"
+    ],
+    "شارة": [
+      "badge"
+    ],
+    "شارع": [
+      "road",
+      "street"
+    ],
+    "شاسيه": [
+      "chassis"
+    ],
+    "شاشة": [
+      "display",
+      "monitor",
+      "screen"
+    ],
+    "شاشة أنبوبية": [
+      "crt"
+    ],
+    "شاطئ": [
+      "beach",
+      "coast",
+      "shore",
+      "shoreline"
+    ],
+    "شاعر": [
+      "bard"
+    ],
+    "شال": [
+      "scarf"
+    ],
+    "شاي": [
+      "tea"
+    ],
+    "شبابيك": [
+      "windows"
+    ],
+    "شباك": [
+      "window"
+    ],
+    "شبح": [
+      "ghost"
+    ],
+    "شبحي": [
+      "ghostly",
+      "spectral"
+    ],
+    "شبك": [
+      "grille"
+    ],
+    "شبكة": [
+      "grid",
+      "grille",
+      "lattice",
+      "mesh",
+      "net",
+      "network",
+      "web"
+    ],
+    "شبكة تصويب": [
+      "reticle"
+    ],
+    "شبكة سلكية": [
+      "wireframe"
+    ],
+    "شبكة عنكبوت": [
+      "spiderweb"
+    ],
+    "شبكية": [
+      "grid"
+    ],
+    "شبه شفاف": [
+      "translucent"
+    ],
+    "شتاء": [
+      "winter"
+    ],
+    "شتلات": [
+      "sprouts"
+    ],
+    "شتلة": [
+      "seedling"
+    ],
+    "شجار": [
+      "fight"
+    ],
+    "شجر": [
+      "tree"
+    ],
+    "شجرة": [
+      "tree"
+    ],
+    "شجيرة": [
+      "bush"
+    ],
+    "شحذ": [
+      "sharpening"
+    ],
+    "شحم": [
+      "grease",
+      "tallow"
+    ],
+    "شحن": [
+      "charge",
+      "charging",
+      "loading",
+      "recharge"
+    ],
+    "شحنة": [
+      "charge"
+    ],
+    "شخصيات": [
+      "figures"
+    ],
+    "شخصية": [
+      "character",
+      "figure"
+    ],
+    "شد": [
+      "tension",
+      "tightening"
+    ],
+    "شدة": [
+      "strength"
+    ],
+    "شديد": [
+      "heavy",
+      "intense"
+    ],
+    "شرائح": [
+      "slats",
+      "slides",
+      "strips"
+    ],
+    "شرائط": [
+      "ribbons",
+      "streaks",
+      "streamers",
+      "stripes",
+      "strips"
+    ],
+    "شراب": [
+      "drink",
+      "syrup"
+    ],
+    "شرارات": [
+      "sparks"
+    ],
+    "شرارة": [
+      "spark"
+    ],
+    "شراع": [
+      "sail"
+    ],
+    "شراعية": [
+      "glider"
+    ],
+    "شرب": [
+      "drink"
+    ],
+    "شرر": [
+      "spark",
+      "sparking",
+      "sparks"
+    ],
+    "شرطة": [
+      "dash"
+    ],
+    "شرفات": [
+      "terraces"
+    ],
+    "شرفة": [
+      "porch"
+    ],
+    "شرك": [
+      "snare"
+    ],
+    "شروق": [
+      "sunrise"
+    ],
+    "شروق شمس": [
+      "sunrise"
+    ],
+    "شريحة": [
+      "slice",
+      "slide",
+      "strip"
+    ],
+    "شريط": [
+      "band",
+      "bar",
+      "reel",
+      "ribbon",
+      "streak",
+      "streamer",
+      "strip",
+      "stripe",
+      "tape"
+    ],
+    "شريط تمرير": [
+      "scrubber"
+    ],
+    "شريط فيديو": [
+      "vhs"
+    ],
+    "شطر": [
+      "cleave"
+    ],
+    "شطف": [
+      "bevel"
+    ],
+    "شظايا": [
+      "chips",
+      "debris",
+      "fragments",
+      "shards",
+      "splinters"
+    ],
+    "شظايا خشب": [
+      "splinters"
+    ],
+    "شظية": [
+      "chip",
+      "shard"
+    ],
+    "شعاب": [
+      "reef"
+    ],
+    "شعار": [
+      "crest",
+      "emblem"
+    ],
+    "شعاع": [
+      "beam",
+      "ray",
+      "shaft",
+      "spoke"
+    ],
+    "شعاع شمس": [
+      "sunbeam"
+    ],
+    "شعاعي": [
+      "radial"
+    ],
+    "شعاعية": [
+      "radial"
+    ],
+    "شعبي": [
+      "folk"
+    ],
+    "شعر": [
+      "hair",
+      "hairs"
+    ],
+    "شعرة": [
+      "hair"
+    ],
+    "شعري": [
+      "capillary",
+      "hairline"
+    ],
+    "شعلة": [
+      "bonfire",
+      "flame",
+      "flare",
+      "torch"
+    ],
+    "شعير": [
+      "barley"
+    ],
+    "شعيرات": [
+      "hairs"
+    ],
+    "شعيرة": [
+      "capillary",
+      "crosshair",
+      "ritual"
+    ],
+    "شغل": [
+      "work"
+    ],
+    "شفاء": [
+      "cure",
+      "heal",
+      "healing"
+    ],
+    "شفاف": [
+      "clear",
+      "glassy",
+      "transparent"
+    ],
+    "شفاف جزئيا": [
+      "translucent"
+    ],
+    "شفافة": [
+      "transparent"
+    ],
+    "شفة": [
+      "lip"
+    ],
+    "شفرات": [
+      "blades"
+    ],
+    "شفرة": [
+      "blade",
+      "code"
+    ],
+    "شفط": [
+      "suction",
+      "vacuum"
+    ],
+    "شفق": [
+      "afterglow",
+      "dusk",
+      "twilight"
+    ],
+    "شق": [
+      "cleave",
+      "crack",
+      "fissure",
+      "notch",
+      "rift",
+      "rip",
+      "slash",
+      "slit",
+      "split"
+    ],
+    "شقلبة": [
+      "flip",
+      "flipping"
+    ],
+    "شقوق": [
+      "cracks",
+      "fissures"
+    ],
+    "شكل": [
+      "figure",
+      "form"
+    ],
+    "شكل سداسي": [
+      "hexagon"
+    ],
+    "شكل موجي": [
+      "waveform"
+    ],
+    "شلال": [
+      "cascade",
+      "waterfall"
+    ],
+    "شلالات": [
+      "falls"
+    ],
+    "شمس": [
+      "sun"
+    ],
+    "شمسي": [
+      "solar"
+    ],
+    "شمسية": [
+      "solar"
+    ],
+    "شمع": [
+      "wax"
+    ],
+    "شمعة": [
+      "candle"
+    ],
+    "شموع": [
+      "candles"
+    ],
+    "شهاب": [
+      "meteor"
+    ],
+    "شهيق": [
+      "breathing"
+    ],
+    "شوكة": [
+      "fork",
+      "spike",
+      "spine"
+    ],
+    "شيخوخة": [
+      "age"
+    ],
+    "صابون": [
+      "soap"
+    ],
+    "صاروخ": [
+      "missile",
+      "rocket"
+    ],
+    "صاروخ ناري": [
+      "firework"
+    ],
+    "صارية": [
+      "mast"
+    ],
+    "صاعد": [
+      "ascending",
+      "rising",
+      "uphill"
+    ],
+    "صاعقة": [
+      "bolt",
+      "lightning"
+    ],
+    "صاف": [
+      "clear"
+    ],
+    "صالة": [
+      "hall",
+      "lobby"
+    ],
+    "صامولة": [
+      "nut"
+    ],
+    "صب": [
+      "casting",
+      "pour",
+      "pouring"
+    ],
+    "صباح": [
+      "morning"
+    ],
+    "صباغ": [
+      "dye",
+      "pigment"
+    ],
+    "صبغة": [
+      "dye",
+      "hue",
+      "tint"
+    ],
+    "صحة": [
+      "health",
+      "hp"
+    ],
+    "صحراء": [
+      "desert"
+    ],
+    "صحن": [
+      "dish"
+    ],
+    "صحوة": [
+      "awakening",
+      "waking"
+    ],
+    "صخر": [
+      "rock"
+    ],
+    "صخرة": [
+      "boulder",
+      "rock"
+    ],
+    "صخور": [
+      "boulders",
+      "rocks"
+    ],
+    "صد": [
+      "block",
+      "counter",
+      "deflect",
+      "guard",
+      "parry"
+    ],
+    "صدأ": [
+      "corrosion",
+      "rust"
+    ],
+    "صدر": [
+      "chest"
+    ],
+    "صدع": [
+      "crack",
+      "fault",
+      "fissure",
+      "rift"
+    ],
+    "صدغ": [
+      "temple"
+    ],
+    "صدفة": [
+      "carapace",
+      "clamshell",
+      "shell"
+    ],
+    "صدمة": [
+      "shock"
+    ],
+    "صدوع": [
+      "fissures"
+    ],
+    "صدى": [
+      "echo",
+      "resonance"
+    ],
+    "صرخة": [
+      "shout"
+    ],
+    "صعب": [
+      "hard"
+    ],
+    "صعق": [
+      "stun",
+      "zap"
+    ],
+    "صعقة": [
+      "shock",
+      "strike",
+      "zap"
+    ],
+    "صعود": [
+      "ascend",
+      "boarding",
+      "climb",
+      "climbing",
+      "rise",
+      "uphill"
+    ],
+    "صعودا": [
+      "upward"
+    ],
+    "صغير": [
+      "little",
+      "small"
+    ],
+    "صغيرة": [
+      "small"
+    ],
+    "صف": [
+      "queue",
+      "row"
+    ],
+    "صف مصابيح": [
+      "lamprow"
+    ],
+    "صفائح": [
+      "plates",
+      "sheets"
+    ],
+    "صفحات": [
+      "pages"
+    ],
+    "صفحة": [
+      "page"
+    ],
+    "صفراء": [
+      "yellow"
+    ],
+    "صفع": [
+      "slap"
+    ],
+    "صفعة": [
+      "slap"
+    ],
+    "صفقة": [
+      "clap"
+    ],
+    "صفوف": [
+      "rows"
+    ],
+    "صفيح": [
+      "tin"
+    ],
+    "صفيحة": [
+      "plate",
+      "sheet"
+    ],
+    "صقل": [
+      "polish",
+      "polishing"
+    ],
+    "صقيع": [
+      "frost",
+      "hoarfrost",
+      "rime"
+    ],
+    "صقيع أبيض": [
+      "hoarfrost"
+    ],
+    "صقيعي": [
+      "frosty"
+    ],
+    "صلاة": [
+      "prayer"
+    ],
+    "صلب": [
+      "hard",
+      "solid",
+      "steel"
+    ],
+    "صلصال": [
+      "clay"
+    ],
+    "صلصلة": [
+      "clink"
+    ],
+    "صليب": [
+      "cross"
+    ],
+    "صمام": [
+      "fuse",
+      "valve"
+    ],
+    "صمام ضوئي": [
+      "led"
+    ],
+    "صمت": [
+      "hush",
+      "silence"
+    ],
+    "صمغ": [
+      "glue",
+      "resin"
+    ],
+    "صناديق": [
+      "boxes",
+      "crates"
+    ],
+    "صناديق خشبية": [
+      "crates"
+    ],
+    "صنارة": [
+      "hook"
+    ],
+    "صناعة": [
+      "craft",
+      "crafting"
+    ],
+    "صناعي": [
+      "industrial"
+    ],
+    "صناعية": [
+      "industrial"
+    ],
+    "صنبور": [
+      "spout",
+      "tap"
+    ],
+    "صندوق": [
+      "box",
+      "chest",
+      "crate",
+      "trunk"
+    ],
+    "صندوق خشبي": [
+      "crate"
+    ],
+    "صنع": [
+      "craft"
+    ],
+    "صنوبر": [
+      "pine",
+      "pines"
+    ],
+    "صهارة": [
+      "magma"
+    ],
+    "صهر": [
+      "forge",
+      "melt"
+    ],
+    "صهريج": [
+      "cistern"
+    ],
+    "صوت": [
+      "audio",
+      "sound",
+      "voice"
+    ],
+    "صوت طرق": [
+      "clack"
+    ],
+    "صوتي": [
+      "acoustic",
+      "audio",
+      "sonic"
+    ],
+    "صوتية": [
+      "sonic"
+    ],
+    "صور لاحقة": [
+      "afterimages"
+    ],
+    "صورة": [
+      "image",
+      "photo",
+      "picture"
+    ],
+    "صورة رمزية": [
+      "avatar"
+    ],
+    "صورة شخصية": [
+      "portrait"
+    ],
+    "صورة ظلية": [
+      "silhouette"
+    ],
+    "صورة فوتوغرافية": [
+      "photo"
+    ],
+    "صورة لاحقة": [
+      "afterimage"
+    ],
+    "صورة مجسمة": [
+      "hologram"
+    ],
+    "صوف": [
+      "wool"
+    ],
+    "صياح": [
+      "shout"
+    ],
+    "صيد سمك": [
+      "fishing"
+    ],
+    "صيني": [
+      "chinese"
+    ],
+    "صينية": [
+      "chinese",
+      "platter",
+      "tray"
+    ],
+    "ضئيل": [
+      "tiny"
+    ],
+    "ضائع": [
+      "lost"
+    ],
+    "ضباب": [
+      "fog",
+      "haze",
+      "mist"
+    ],
+    "ضبابي": [
+      "blurred",
+      "foggy",
+      "hazy",
+      "misty"
+    ],
+    "ضبابية": [
+      "blur"
+    ],
+    "ضبابية خلفية": [
+      "bokeh"
+    ],
+    "ضبط": [
+      "set",
+      "tuning"
+    ],
+    "ضجيج": [
+      "noise"
+    ],
+    "ضحالة": [
+      "shallows"
+    ],
+    "ضحضاح": [
+      "shoal"
+    ],
+    "ضحل": [
+      "shallow"
+    ],
+    "ضخ": [
+      "pump"
+    ],
+    "ضخم": [
+      "huge"
+    ],
+    "ضد": [
+      "against"
+    ],
+    "ضرب": [
+      "hitting"
+    ],
+    "ضربات": [
+      "hits",
+      "impacts",
+      "strokes"
+    ],
+    "ضربة": [
+      "beat",
+      "blow",
+      "hit",
+      "knock",
+      "strike",
+      "stroke",
+      "swing"
+    ],
+    "ضربة حرجة": [
+      "crit",
+      "critical"
+    ],
+    "ضربة سيف": [
+      "slash"
+    ],
+    "ضربة قوية": [
+      "slam"
+    ],
+    "ضرر": [
+      "damage"
+    ],
+    "ضرر جماعي": [
+      "aoe"
+    ],
+    "ضريح": [
+      "shrine"
+    ],
+    "ضغط": [
+      "compression",
+      "press",
+      "pressure",
+      "squeezing"
+    ],
+    "ضفاف": [
+      "banks"
+    ],
+    "ضفة": [
+      "bank",
+      "shore"
+    ],
+    "ضفيرة": [
+      "braid"
+    ],
+    "ضلوع": [
+      "ribs"
+    ],
+    "ضم": [
+      "pinch"
+    ],
+    "ضوء": [
+      "light"
+    ],
+    "ضوء بحث": [
+      "searchlight"
+    ],
+    "ضوء شمس": [
+      "sunlight"
+    ],
+    "ضوء شمعة": [
+      "candlelight"
+    ],
+    "ضوء قمر": [
+      "moonlight",
+      "moonlit"
+    ],
+    "ضوء مشعل": [
+      "torchlight"
+    ],
+    "ضوء مصباح": [
+      "lamplight"
+    ],
+    "ضوء موجه": [
+      "spotlight"
+    ],
+    "ضوء نار": [
+      "firelight"
+    ],
+    "ضوء نجوم": [
+      "starlight"
+    ],
+    "ضوء نهار": [
+      "daylight"
+    ],
+    "ضوء وماض": [
+      "strobe"
+    ],
+    "ضوئي": [
+      "optical"
+    ],
+    "ضوضاء": [
+      "noise"
+    ],
+    "ضيق": [
+      "narrow",
+      "tight"
+    ],
+    "طائر": [
+      "bird",
+      "flying"
+    ],
+    "طائر ناري": [
+      "phoenix"
+    ],
+    "طائرات": [
+      "aircraft",
+      "planes"
+    ],
+    "طائرة": [
+      "aircraft",
+      "airplane",
+      "jet",
+      "plane"
+    ],
+    "طائرة شراعية": [
+      "glider"
+    ],
+    "طائرة مسيرة": [
+      "drone"
+    ],
+    "طائرة ورقية": [
+      "kite"
+    ],
+    "طابع": [
+      "stamp"
+    ],
+    "طابع بخاري": [
+      "steampunk"
+    ],
+    "طابعة": [
+      "printer"
+    ],
+    "طابق": [
+      "floor"
+    ],
+    "طابور": [
+      "queue"
+    ],
+    "طاف": [
+      "floating"
+    ],
+    "طاقة": [
+      "energy",
+      "power"
+    ],
+    "طاقة سحرية": [
+      "mana"
+    ],
+    "طاقم": [
+      "crew",
+      "staff"
+    ],
+    "طاقية": [
+      "hat"
+    ],
+    "طاولة": [
+      "desk",
+      "table"
+    ],
+    "طاولة عمل": [
+      "workbench"
+    ],
+    "طباشير": [
+      "chalk"
+    ],
+    "طباعة": [
+      "print",
+      "printing",
+      "typing"
+    ],
+    "طبخ": [
+      "cooking"
+    ],
+    "طبع": [
+      "printing"
+    ],
+    "طبعة": [
+      "imprint"
+    ],
+    "طبعة كف": [
+      "handprint"
+    ],
+    "طبق": [
+      "dish",
+      "plate",
+      "platter"
+    ],
+    "طبقات": [
+      "layers"
+    ],
+    "طبقة": [
+      "crust",
+      "overlay"
+    ],
+    "طبقي": [
+      "layered"
+    ],
+    "طبل": [
+      "drum",
+      "snare"
+    ],
+    "طبول": [
+      "drums"
+    ],
+    "طبي": [
+      "medical"
+    ],
+    "طبية": [
+      "medical"
+    ],
+    "طبيعة": [
+      "nature"
+    ],
+    "طبيعي": [
+      "organic"
+    ],
+    "طحالب": [
+      "algae",
+      "kelp",
+      "moss"
+    ],
+    "طحلب": [
+      "moss"
+    ],
+    "طحن": [
+      "grind",
+      "grinding"
+    ],
+    "طحين": [
+      "flour"
+    ],
+    "طرح": [
+      "shedding"
+    ],
+    "طرد": [
+      "parcel"
+    ],
+    "طرطشة": [
+      "splash",
+      "splashing",
+      "splat",
+      "splatter"
+    ],
+    "طرف": [
+      "edge",
+      "hem",
+      "limb",
+      "point",
+      "side",
+      "tip"
+    ],
+    "طرف جناح": [
+      "wingtip"
+    ],
+    "طرفية": [
+      "terminal"
+    ],
+    "طرق": [
+      "knock",
+      "paths"
+    ],
+    "طريق": [
+      "path",
+      "road",
+      "route",
+      "way"
+    ],
+    "طريق سريع": [
+      "highway"
+    ],
+    "طعام": [
+      "food"
+    ],
+    "طعم": [
+      "lure"
+    ],
+    "طفح": [
+      "overflow"
+    ],
+    "طفرة": [
+      "surge"
+    ],
+    "طفو": [
+      "float",
+      "levitate",
+      "levitating",
+      "levitation"
+    ],
+    "طقس": [
+      "ritual",
+      "weather"
+    ],
+    "طقطقات": [
+      "clicks"
+    ],
+    "طقطقة": [
+      "clack",
+      "crackle"
+    ],
+    "طلاء": [
+      "glaze",
+      "lacquer",
+      "paint",
+      "painting"
+    ],
+    "طلاء كرومي": [
+      "chrome"
+    ],
+    "طلب": [
+      "order"
+    ],
+    "طلقة": [
+      "cartridge",
+      "shot"
+    ],
+    "طمي": [
+      "silt"
+    ],
+    "طنف": [
+      "eaves"
+    ],
+    "طنين": [
+      "buzzing",
+      "drone",
+      "hum",
+      "humming",
+      "ringing"
+    ],
+    "طهي": [
+      "cooking"
+    ],
+    "طوارئ": [
+      "emergency"
+    ],
+    "طوب": [
+      "brick",
+      "bricks"
+    ],
+    "طوف": [
+      "raft"
+    ],
+    "طوق": [
+      "collar",
+      "halo",
+      "hoop",
+      "ring",
+      "wreath"
+    ],
+    "طول": [
+      "height"
+    ],
+    "طويل": [
+      "long",
+      "tall"
+    ],
+    "طويلة": [
+      "long"
+    ],
+    "طي": [
+      "fold",
+      "folding"
+    ],
+    "طي ورق": [
+      "origami"
+    ],
+    "طيات": [
+      "folds"
+    ],
+    "طيار": [
+      "pilot"
+    ],
+    "طية": [
+      "fold"
+    ],
+    "طيران": [
+      "aviation",
+      "flight",
+      "fly",
+      "flying"
+    ],
+    "طيف": [
+      "ghost",
+      "spectrum",
+      "spirit"
+    ],
+    "طيفي": [
+      "ghostly",
+      "prismatic",
+      "spectral"
+    ],
+    "طين": [
+      "clay",
+      "mud"
+    ],
+    "طين محروق": [
+      "terracotta"
+    ],
+    "طيني": [
+      "muddy"
+    ],
+    "طيور": [
+      "birds"
+    ],
+    "ظرف": [
+      "envelope"
+    ],
+    "ظريف": [
+      "cute"
+    ],
+    "ظل": [
+      "shade",
+      "shadow",
+      "silhouette"
+    ],
+    "ظلال": [
+      "shadow",
+      "shadows",
+      "silhouettes"
+    ],
+    "ظلام": [
+      "darkness"
+    ],
+    "ظهر": [
+      "back"
+    ],
+    "ظهور": [
+      "appear",
+      "emerging",
+      "loom",
+      "reveal",
+      "spawn"
+    ],
+    "عائد": [
+      "returning"
+    ],
+    "عائم": [
+      "floating"
+    ],
+    "عابر": [
+      "passing"
+    ],
+    "عادم": [
+      "exhaust",
+      "tailpipe"
+    ],
+    "عار": [
+      "bare"
+    ],
+    "عارض": [
+      "projector"
+    ],
+    "عارضة": [
+      "crossbar"
+    ],
+    "عاصفة": [
+      "cyclone",
+      "gale",
+      "squall",
+      "storm"
+    ],
+    "عاصفة ثلجية": [
+      "blizzard"
+    ],
+    "عاصفة رعدية": [
+      "thunderstorm"
+    ],
+    "عاصفة رملية": [
+      "sandstorm"
+    ],
+    "عاكس": [
+      "reflecting"
+    ],
+    "عال": [
+      "high"
+    ],
+    "عالق": [
+      "caught",
+      "jammed",
+      "stuck",
+      "suspended"
+    ],
+    "عالم": [
+      "world"
+    ],
+    "عباءة": [
+      "cape",
+      "cloak",
+      "mantle"
+    ],
+    "عبارة": [
+      "ferry",
+      "raft"
+    ],
+    "عبر": [
+      "across",
+      "through"
+    ],
+    "عبور": [
+      "cross",
+      "crossing",
+      "passage"
+    ],
+    "عتاد": [
+      "gear"
+    ],
+    "عتبة": [
+      "doorway",
+      "threshold"
+    ],
+    "عتمة": [
+      "darkness"
+    ],
+    "عتيق": [
+      "ancient",
+      "old"
+    ],
+    "عث": [
+      "moths"
+    ],
+    "عثة": [
+      "moth"
+    ],
+    "عجلات": [
+      "wheels"
+    ],
+    "عجلة": [
+      "wheel"
+    ],
+    "عجلة مسننة": [
+      "sprocket"
+    ],
+    "عجين": [
+      "dough"
+    ],
+    "عجينة": [
+      "dough"
+    ],
+    "عد": [
+      "count",
+      "counting",
+      "tally"
+    ],
+    "عد تنازلي": [
+      "countdown"
+    ],
+    "عداء": [
+      "runner"
+    ],
+    "عداد": [
+      "counter",
+      "gauge",
+      "meter",
+      "timer"
+    ],
+    "عداد مسافة": [
+      "odometer"
+    ],
+    "عدة": [
+      "harness",
+      "tool"
+    ],
+    "عدد": [
+      "count",
+      "number"
+    ],
+    "عدسة": [
+      "camera",
+      "lens"
+    ],
+    "عدم": [
+      "void"
+    ],
+    "عدو": [
+      "enemy",
+      "sprint"
+    ],
+    "عديم وزن": [
+      "weightless"
+    ],
+    "عربة": [
+      "caravan",
+      "carriage",
+      "cart",
+      "vehicle",
+      "wagon"
+    ],
+    "عربة تسوق": [
+      "cart"
+    ],
+    "عرض": [
+      "display",
+      "projection",
+      "show",
+      "view"
+    ],
+    "عرض بيانات": [
+      "readout"
+    ],
+    "عرض جوي": [
+      "airshow"
+    ],
+    "عرض مسبق": [
+      "preview"
+    ],
+    "عرضي": [
+      "horizontal"
+    ],
+    "عرضيا": [
+      "across",
+      "sideways"
+    ],
+    "عرف": [
+      "crest"
+    ],
+    "عرق": [
+      "vein"
+    ],
+    "عروق": [
+      "veins"
+    ],
+    "عريض": [
+      "wide"
+    ],
+    "عزف": [
+      "bowing",
+      "playing"
+    ],
+    "عزيمة": [
+      "will"
+    ],
+    "عسل": [
+      "honey"
+    ],
+    "عشب": [
+      "grass",
+      "herb",
+      "lawn",
+      "turf"
+    ],
+    "عشب بحري": [
+      "kelp"
+    ],
+    "عشبة": [
+      "herb"
+    ],
+    "عشق": [
+      "love"
+    ],
+    "عشوائي": [
+      "random"
+    ],
+    "عشوائية": [
+      "random"
+    ],
+    "عشية": [
+      "evening"
+    ],
+    "عصا": [
+      "baton",
+      "cane",
+      "cue",
+      "rod",
+      "staff",
+      "stick",
+      "wand"
+    ],
+    "عصا سحرية": [
+      "wand"
+    ],
+    "عصارة": [
+      "sap"
+    ],
+    "عصافير": [
+      "birds"
+    ],
+    "عصر": [
+      "squeezing"
+    ],
+    "عصفة": [
+      "gust"
+    ],
+    "عصفور": [
+      "bird"
+    ],
+    "عصير": [
+      "juice"
+    ],
+    "عض": [
+      "bite"
+    ],
+    "عضة": [
+      "bite"
+    ],
+    "عضوي": [
+      "organic"
+    ],
+    "عطارد": [
+      "mercury"
+    ],
+    "عطل": [
+      "error",
+      "fault"
+    ],
+    "عظم": [
+      "bone"
+    ],
+    "عظمة": [
+      "bone"
+    ],
+    "عقد": [
+      "arch"
+    ],
+    "عقدة": [
+      "knot",
+      "node"
+    ],
+    "عقل": [
+      "mind"
+    ],
+    "عقود": [
+      "arches"
+    ],
+    "عكس": [
+      "reverse"
+    ],
+    "عكس عقارب": [
+      "counterclockwise"
+    ],
+    "عكسي": [
+      "reverse"
+    ],
+    "عكسيا": [
+      "backward"
+    ],
+    "علاج": [
+      "cure",
+      "heal",
+      "healing"
+    ],
+    "علامات": [
+      "markers",
+      "markings",
+      "marks",
+      "ticks"
+    ],
+    "علامة": [
+      "indicator",
+      "mark",
+      "marker",
+      "sign",
+      "tick"
+    ],
+    "علامة تصويب": [
+      "crosshair"
+    ],
+    "علامة صح": [
+      "check"
+    ],
+    "علامة طريق": [
+      "waypoint"
+    ],
+    "علاوة": [
+      "bonus"
+    ],
+    "علب": [
+      "boxes"
+    ],
+    "علبة": [
+      "box",
+      "case"
+    ],
+    "علم": [
+      "flag",
+      "pennant",
+      "science"
+    ],
+    "علم آثار": [
+      "archaeology"
+    ],
+    "علوم": [
+      "science"
+    ],
+    "علوي": [
+      "overhead"
+    ],
+    "على": [
+      "onto"
+    ],
+    "عمارة": [
+      "architecture"
+    ],
+    "عمر": [
+      "age",
+      "life"
+    ],
+    "عمق": [
+      "depth"
+    ],
+    "عمل": [
+      "task",
+      "work"
+    ],
+    "عملات": [
+      "coins",
+      "tokens"
+    ],
+    "عملاق": [
+      "giant"
+    ],
+    "عملاق حجري": [
+      "golem"
+    ],
+    "عملاقة": [
+      "giant"
+    ],
+    "عملة": [
+      "coin",
+      "token"
+    ],
+    "عمود": [
+      "column",
+      "pillar",
+      "plume",
+      "pole",
+      "post",
+      "shaft"
+    ],
+    "عمود فقري": [
+      "spine"
+    ],
+    "عمود كهرباء": [
+      "pylon"
+    ],
+    "عمودي": [
+      "vertical"
+    ],
+    "عميق": [
+      "abyssal",
+      "deep"
+    ],
+    "عندما": [
+      "when"
+    ],
+    "عنصر": [
+      "item",
+      "object"
+    ],
+    "عنصر تجميعي": [
+      "collectible"
+    ],
+    "عنفة": [
+      "turbine"
+    ],
+    "عنق": [
+      "neck"
+    ],
+    "عنقاء": [
+      "phoenix"
+    ],
+    "عنقود": [
+      "cluster"
+    ],
+    "عنكبوت": [
+      "spider"
+    ],
+    "عنوان": [
+      "title"
+    ],
+    "عنيف": [
+      "violent"
+    ],
+    "عنيفة": [
+      "violent"
+    ],
+    "عوارض": [
+      "rungs"
+    ],
+    "عود": [
+      "lute",
+      "stick"
+    ],
+    "عود ثقاب": [
+      "match"
+    ],
+    "عودة": [
+      "back",
+      "recall",
+      "return",
+      "returning"
+    ],
+    "عوم": [
+      "float",
+      "swimming"
+    ],
+    "عيدان": [
+      "stalks"
+    ],
+    "عين": [
+      "eye"
+    ],
+    "عيون": [
+      "eyes"
+    ],
+    "غائم": [
+      "foggy",
+      "hazy",
+      "misty"
+    ],
+    "غاب": [
+      "reeds"
+    ],
+    "غابة": [
+      "forest",
+      "jungle",
+      "woodland"
+    ],
+    "غارق": [
+      "flooded",
+      "submerged",
+      "sunken"
+    ],
+    "غاز": [
+      "gas"
+    ],
+    "غاطس": [
+      "underwater"
+    ],
+    "غالق": [
+      "shutter"
+    ],
+    "غامض": [
+      "arcane"
+    ],
+    "غامق": [
+      "deep"
+    ],
+    "غاية": [
+      "objective"
+    ],
+    "غبار": [
+      "dust"
+    ],
+    "غدران": [
+      "puddles"
+    ],
+    "غدير": [
+      "pond",
+      "puddle"
+    ],
+    "غذاء": [
+      "food"
+    ],
+    "غراء": [
+      "glue"
+    ],
+    "غراب": [
+      "raven"
+    ],
+    "غربلة": [
+      "sifting"
+    ],
+    "غرز": [
+      "stitches"
+    ],
+    "غرزة": [
+      "stitch"
+    ],
+    "غرض": [
+      "item"
+    ],
+    "غرف": [
+      "scoop"
+    ],
+    "غرفة": [
+      "chamber",
+      "room"
+    ],
+    "غرفة مظلمة": [
+      "darkroom"
+    ],
+    "غرفة معادلة": [
+      "airlock"
+    ],
+    "غرق": [
+      "sinking"
+    ],
+    "غروب": [
+      "sunset"
+    ],
+    "غرين": [
+      "silt"
+    ],
+    "غزل": [
+      "yarn"
+    ],
+    "غسق": [
+      "dusk",
+      "nightfall",
+      "twilight"
+    ],
+    "غسل": [
+      "wash",
+      "washing"
+    ],
+    "غسيل": [
+      "laundry",
+      "washing"
+    ],
+    "غشاء": [
+      "film",
+      "membrane"
+    ],
+    "غشاوة": [
+      "haze"
+    ],
+    "غصن": [
+      "branch",
+      "limb"
+    ],
+    "غصين": [
+      "sprig"
+    ],
+    "غطاء": [
+      "blanket",
+      "canopy",
+      "cap",
+      "cover",
+      "lid",
+      "shroud"
+    ],
+    "غطاء رأس": [
+      "hood"
+    ],
+    "غطاء مشمع": [
+      "tarp"
+    ],
+    "غطاء واق": [
+      "cover"
+    ],
+    "غطس": [
+      "plunge"
+    ],
+    "غلاف": [
+      "envelope",
+      "housing",
+      "sleeve"
+    ],
+    "غلاف جوي": [
+      "atmosphere"
+    ],
+    "غلاية": [
+      "boiler",
+      "kettle"
+    ],
+    "غليان": [
+      "boiling"
+    ],
+    "غليتش": [
+      "glitch"
+    ],
+    "غمر": [
+      "wash"
+    ],
+    "غمس": [
+      "dip"
+    ],
+    "غناء": [
+      "singing"
+    ],
+    "غنائم": [
+      "loot"
+    ],
+    "غنيمة": [
+      "loot"
+    ],
+    "غواص": [
+      "diver"
+    ],
+    "غوالق": [
+      "shutters"
+    ],
+    "غوص": [
+      "dive",
+      "diving",
+      "sinking"
+    ],
+    "غولم": [
+      "golem"
+    ],
+    "غير صالح": [
+      "invalid"
+    ],
+    "غيمة": [
+      "cloud"
+    ],
+    "غيوم": [
+      "clouds"
+    ],
+    "فائز": [
+      "winner"
+    ],
+    "فاسد": [
+      "corrupt"
+    ],
+    "فاكهة": [
+      "fruit"
+    ],
+    "فانوس": [
+      "lantern"
+    ],
+    "فتائل": [
+      "filaments"
+    ],
+    "فتات": [
+      "crumbs"
+    ],
+    "فتات خبز": [
+      "crumbs"
+    ],
+    "فتح": [
+      "open",
+      "opening",
+      "unfold",
+      "unlock"
+    ],
+    "فتحة": [
+      "aperture",
+      "hatch",
+      "mouth",
+      "opening",
+      "slit",
+      "slot",
+      "vent"
+    ],
+    "فتحة عدسة": [
+      "aperture",
+      "iris"
+    ],
+    "فتيل": [
+      "fuse",
+      "wick"
+    ],
+    "فتيلة": [
+      "filament",
+      "wick"
+    ],
+    "فجر": [
+      "dawn"
+    ],
+    "فجوة": [
+      "gap"
+    ],
+    "فحص": [
+      "check",
+      "inspection",
+      "scan",
+      "scanning"
+    ],
+    "فحم": [
+      "charcoal",
+      "coal",
+      "coals"
+    ],
+    "فحم حجري": [
+      "coal"
+    ],
+    "فحم نباتي": [
+      "charcoal"
+    ],
+    "فحيح": [
+      "hiss",
+      "sizzling"
+    ],
+    "فخ": [
+      "snare",
+      "trap"
+    ],
+    "فخار": [
+      "pottery",
+      "terracotta"
+    ],
+    "فراء": [
+      "fur"
+    ],
+    "فراشات ليلية": [
+      "moths"
+    ],
+    "فراشة": [
+      "butterfly"
+    ],
+    "فراشة ليلية": [
+      "moth"
+    ],
+    "فراغ": [
+      "gap",
+      "vacuum",
+      "void"
+    ],
+    "فرامل": [
+      "brake"
+    ],
+    "فرد": [
+      "unroll",
+      "unrolling",
+      "unspool"
+    ],
+    "فرز": [
+      "sorting"
+    ],
+    "فرشاة": [
+      "brush"
+    ],
+    "فرشاة رسم": [
+      "brush"
+    ],
+    "فرع": [
+      "branch",
+      "sprig"
+    ],
+    "فرقعات": [
+      "snaps"
+    ],
+    "فرقعة": [
+      "crackle",
+      "pop",
+      "popping",
+      "snap",
+      "snapping"
+    ],
+    "فرك": [
+      "scrub"
+    ],
+    "فرملة": [
+      "braking"
+    ],
+    "فرن": [
+      "kiln"
+    ],
+    "فرو": [
+      "fur"
+    ],
+    "فروع": [
+      "branches"
+    ],
+    "فريق": [
+      "crew",
+      "party"
+    ],
+    "فزع": [
+      "horror"
+    ],
+    "فستان": [
+      "dress"
+    ],
+    "فسحة": [
+      "clearing"
+    ],
+    "فسفوري": [
+      "fluorescent"
+    ],
+    "فسيفساء": [
+      "mosaic"
+    ],
+    "فشل": [
+      "failing"
+    ],
+    "فضاء": [
+      "space"
+    ],
+    "فضائي": [
+      "cosmic"
+    ],
+    "فضة": [
+      "silver"
+    ],
+    "فضفاض": [
+      "loose"
+    ],
+    "فضي": [
+      "silver"
+    ],
+    "فطر": [
+      "fungus",
+      "mushroom",
+      "mushrooms",
+      "toadstool"
+    ],
+    "فطر سام": [
+      "toadstool"
+    ],
+    "فطريات": [
+      "fungus",
+      "mushrooms"
+    ],
+    "فعل": [
+      "action"
+    ],
+    "فقاعات": [
+      "bubbles",
+      "bubbling"
+    ],
+    "فقاعة": [
+      "bubble"
+    ],
+    "فقدان": [
+      "losing",
+      "loss"
+    ],
+    "فقدان بريق": [
+      "tarnish"
+    ],
+    "فقس": [
+      "hatch"
+    ],
+    "فك": [
+      "unravel",
+      "unspool",
+      "unwind",
+      "unwinding"
+    ],
+    "فكان": [
+      "jaws"
+    ],
+    "فكرة": [
+      "thought"
+    ],
+    "فكوك": [
+      "jaws"
+    ],
+    "فلاش": [
+      "flash"
+    ],
+    "فلتر": [
+      "filter"
+    ],
+    "فلز": [
+      "metal"
+    ],
+    "فلزي": [
+      "metallic"
+    ],
+    "فلق": [
+      "dawn"
+    ],
+    "فلكي": [
+      "celestial"
+    ],
+    "فلوري": [
+      "fluorescent"
+    ],
+    "فم": [
+      "mouth"
+    ],
+    "فن": [
+      "art"
+    ],
+    "فناء": [
+      "courtyard",
+      "yard"
+    ],
+    "فنان": [
+      "performer"
+    ],
+    "فنجان": [
+      "teacup"
+    ],
+    "فنجان شاي": [
+      "teacup"
+    ],
+    "فندق": [
+      "hotel"
+    ],
+    "فنون": [
+      "arts"
+    ],
+    "فوانيس": [
+      "lanterns"
+    ],
+    "فوران": [
+      "bubbling",
+      "fizz",
+      "fizzing"
+    ],
+    "فوري": [
+      "instant"
+    ],
+    "فوز": [
+      "success",
+      "victory"
+    ],
+    "فوسفور": [
+      "phosphor"
+    ],
+    "فوطة": [
+      "towel"
+    ],
+    "فوق": [
+      "above",
+      "overhead"
+    ],
+    "فولاذ": [
+      "steel"
+    ],
+    "فوهة": [
+      "crater",
+      "muzzle",
+      "nozzle",
+      "spout"
+    ],
+    "فوهة سلاح": [
+      "muzzle"
+    ],
+    "فيديو": [
+      "video"
+    ],
+    "فيروزي": [
+      "turquoise"
+    ],
+    "فيضان": [
+      "flood",
+      "overflow"
+    ],
+    "فيلم": [
+      "film",
+      "movie"
+    ],
+    "فيلم سينمائي": [
+      "movie"
+    ],
+    "فينيل": [
+      "vinyl"
+    ],
+    "قائد": [
+      "pilot"
+    ],
+    "قائمة": [
+      "list",
+      "menu"
+    ],
+    "قائمة خيارات": [
+      "menu"
+    ],
+    "قادم": [
+      "coming"
+    ],
+    "قارب": [
+      "boat",
+      "canoe"
+    ],
+    "قارورة": [
+      "bottle",
+      "flask"
+    ],
+    "قاس": [
+      "hard"
+    ],
+    "قاع": [
+      "bed",
+      "bottom"
+    ],
+    "قاع بحر": [
+      "seabed",
+      "seafloor"
+    ],
+    "قاع نهر": [
+      "riverbed"
+    ],
+    "قاعة": [
+      "hall"
+    ],
+    "قاعة تدريب": [
+      "dojo"
+    ],
+    "قاعدة": [
+      "base",
+      "plinth"
+    ],
+    "قافلة": [
+      "caravan",
+      "convoy"
+    ],
+    "قالب": [
+      "stencil"
+    ],
+    "قبة": [
+      "dome"
+    ],
+    "قبضة": [
+      "grip"
+    ],
+    "قبعة": [
+      "cap",
+      "hat"
+    ],
+    "قبل": [
+      "before"
+    ],
+    "قبو": [
+      "vault"
+    ],
+    "قتال": [
+      "battle",
+      "combat",
+      "fight",
+      "fighting",
+      "war"
+    ],
+    "قتال قريب": [
+      "melee"
+    ],
+    "قتال متلاحم": [
+      "fighting"
+    ],
+    "قتالي": [
+      "martial"
+    ],
+    "قدح": [
+      "mug"
+    ],
+    "قدر": [
+      "pot"
+    ],
+    "قدرة": [
+      "ability",
+      "power",
+      "skill"
+    ],
+    "قدم": [
+      "foot"
+    ],
+    "قدما": [
+      "forward"
+    ],
+    "قدوم": [
+      "coming"
+    ],
+    "قديم": [
+      "ancient",
+      "old",
+      "retro",
+      "vintage"
+    ],
+    "قذف": [
+      "lob",
+      "throw"
+    ],
+    "قذيفة": [
+      "projectile",
+      "shell"
+    ],
+    "قراءة": [
+      "reading",
+      "readout"
+    ],
+    "قرص": [
+      "dial",
+      "disc",
+      "disk",
+      "pinch"
+    ],
+    "قرص دوار": [
+      "turntable"
+    ],
+    "قرص عسل": [
+      "honeycomb"
+    ],
+    "قرع": [
+      "percussion"
+    ],
+    "قرفصاء": [
+      "crouch"
+    ],
+    "قرميد": [
+      "brick"
+    ],
+    "قرميدة": [
+      "tile"
+    ],
+    "قرن": [
+      "horn",
+      "pod"
+    ],
+    "قرن استشعار": [
+      "antenna"
+    ],
+    "قرون": [
+      "pods"
+    ],
+    "قريب": [
+      "close",
+      "near"
+    ],
+    "قرية": [
+      "village"
+    ],
+    "قزحي": [
+      "iridescent"
+    ],
+    "قزحية": [
+      "iris"
+    ],
+    "قسم": [
+      "section"
+    ],
+    "قش": [
+      "chaff",
+      "hay",
+      "straw"
+    ],
+    "قشة": [
+      "straw"
+    ],
+    "قشدة": [
+      "cream"
+    ],
+    "قشرة": [
+      "crust",
+      "peel",
+      "scale",
+      "shell"
+    ],
+    "قشعريرة": [
+      "chill"
+    ],
+    "قص": [
+      "crop"
+    ],
+    "قصاصات": [
+      "scraps"
+    ],
+    "قصاصات ورقية": [
+      "confetti"
+    ],
+    "قصاصة": [
+      "scrap"
+    ],
+    "قصب": [
+      "cane",
+      "reeds"
+    ],
+    "قصبة": [
+      "reed"
+    ],
+    "قصدير": [
+      "pewter",
+      "tin"
+    ],
+    "قصدير لحام": [
+      "solder"
+    ],
+    "قصص مصورة": [
+      "comic"
+    ],
+    "قصف": [
+      "barrage"
+    ],
+    "قصير": [
+      "brief",
+      "short"
+    ],
+    "قصيرة": [
+      "short"
+    ],
+    "قضبان": [
+      "bars",
+      "rails"
+    ],
+    "قضيب": [
+      "bar",
+      "rail",
+      "rod"
+    ],
+    "قضيب عرضي": [
+      "crossbar"
+    ],
+    "قط": [
+      "cat"
+    ],
+    "قطار": [
+      "train"
+    ],
+    "قطب": [
+      "pole",
+      "stitches"
+    ],
+    "قطبي": [
+      "polar"
+    ],
+    "قطبية": [
+      "polar"
+    ],
+    "قطة": [
+      "cat"
+    ],
+    "قطر": [
+      "drops",
+      "syrup"
+    ],
+    "قطرات": [
+      "drips",
+      "droplets",
+      "drops"
+    ],
+    "قطرات مطر": [
+      "raindrops"
+    ],
+    "قطرات ندى": [
+      "dewdrops"
+    ],
+    "قطرة": [
+      "drip",
+      "drop",
+      "droplet"
+    ],
+    "قطرة مطر": [
+      "raindrop"
+    ],
+    "قطري": [
+      "diagonal"
+    ],
+    "قطع": [
+      "cut",
+      "cuts",
+      "cutting",
+      "parts",
+      "pieces",
+      "slice"
+    ],
+    "قطعة": [
+      "bit",
+      "piece",
+      "token"
+    ],
+    "قطن": [
+      "cotton"
+    ],
+    "قطوع": [
+      "cuts"
+    ],
+    "قطيرات": [
+      "droplets"
+    ],
+    "قطيرة": [
+      "droplet"
+    ],
+    "قطيع": [
+      "flock"
+    ],
+    "قطيفة": [
+      "velvet"
+    ],
+    "قعقعة": [
+      "clatter",
+      "rattling"
+    ],
+    "قفار": [
+      "wasteland"
+    ],
+    "قفاز": [
+      "glove"
+    ],
+    "قفز": [
+      "hopping",
+      "jump",
+      "jumping",
+      "vault"
+    ],
+    "قفزة": [
+      "hop",
+      "jump",
+      "leap"
+    ],
+    "قفل": [
+      "latch",
+      "lock"
+    ],
+    "قلادة": [
+      "pendant"
+    ],
+    "قلب": [
+      "flip",
+      "heart"
+    ],
+    "قلعة": [
+      "castle"
+    ],
+    "قلم": [
+      "pen"
+    ],
+    "قلم رصاص": [
+      "pencil"
+    ],
+    "قلنسوة": [
+      "hood"
+    ],
+    "قلوب": [
+      "hearts"
+    ],
+    "قليل": [
+      "little"
+    ],
+    "قماش": [
+      "canvas",
+      "cloth",
+      "fabric",
+      "textile"
+    ],
+    "قمة": [
+      "crest",
+      "peak",
+      "spire",
+      "top"
+    ],
+    "قمح": [
+      "wheat"
+    ],
+    "قمر": [
+      "moon"
+    ],
+    "قمر صناعي": [
+      "satellite"
+    ],
+    "قمرة قيادة": [
+      "cockpit"
+    ],
+    "قمري": [
+      "lunar"
+    ],
+    "قمرية": [
+      "lunar"
+    ],
+    "قمع": [
+      "funnel"
+    ],
+    "قمم": [
+      "peaks"
+    ],
+    "قناة": [
+      "channel",
+      "conduit"
+    ],
+    "قناة تصريف": [
+      "sluice"
+    ],
+    "قناديل": [
+      "lanterns"
+    ],
+    "قناص": [
+      "sniper"
+    ],
+    "قناع": [
+      "mask"
+    ],
+    "قنبلة": [
+      "bomb"
+    ],
+    "قنبلة يدوية": [
+      "grenade"
+    ],
+    "قنديل": [
+      "lantern"
+    ],
+    "قنطرة": [
+      "archway",
+      "gantry"
+    ],
+    "قنوات": [
+      "channels"
+    ],
+    "قهوة": [
+      "coffee"
+    ],
+    "قوالب": [
+      "bricks"
+    ],
+    "قوة": [
+      "force",
+      "power",
+      "strength"
+    ],
+    "قوس": [
+      "arc",
+      "arch",
+      "bow"
+    ],
+    "قوس قزح": [
+      "rainbow"
+    ],
+    "قوي": [
+      "intense"
+    ],
+    "قيادة": [
+      "command",
+      "driving"
+    ],
+    "قياس": [
+      "measure",
+      "measuring"
+    ],
+    "قيثارة": [
+      "harp"
+    ],
+    "كأس": [
+      "cup",
+      "trophy"
+    ],
+    "كائن": [
+      "creature",
+      "object"
+    ],
+    "كابل": [
+      "cable"
+    ],
+    "كاتانا": [
+      "katana"
+    ],
+    "كازينو": [
+      "casino"
+    ],
+    "كاسح": [
+      "raking"
+    ],
+    "كامل": [
+      "full"
+    ],
+    "كاميرا": [
+      "camera"
+    ],
+    "كاهن طبيعة": [
+      "druid"
+    ],
+    "كبح": [
+      "braking"
+    ],
+    "كبس": [
+      "press"
+    ],
+    "كبسولات": [
+      "pods"
+    ],
+    "كبسولة": [
+      "capsule",
+      "pod"
+    ],
+    "كبير": [
+      "big"
+    ],
+    "كبيرة": [
+      "big"
+    ],
+    "كتاب": [
+      "book"
+    ],
+    "كتاب قصص": [
+      "storybook"
+    ],
+    "كتابة": [
+      "inscription",
+      "lettering",
+      "text",
+      "typing",
+      "writing"
+    ],
+    "كتان": [
+      "linen"
+    ],
+    "كتف": [
+      "shoulder"
+    ],
+    "كتل": [
+      "blocks",
+      "clumps"
+    ],
+    "كتلة": [
+      "block"
+    ],
+    "كتلة جليدية": [
+      "icicle"
+    ],
+    "كثبان": [
+      "dune"
+    ],
+    "كثيب": [
+      "dune"
+    ],
+    "كثيف": [
+      "dense",
+      "thick",
+      "viscous"
+    ],
+    "كثيفة": [
+      "dense"
+    ],
+    "كرات": [
+      "balls",
+      "orbs",
+      "spheres"
+    ],
+    "كراج": [
+      "garage"
+    ],
+    "كرة": [
+      "ball",
+      "globe",
+      "orb",
+      "sphere"
+    ],
+    "كرة أرضية": [
+      "globe"
+    ],
+    "كرة نار": [
+      "fireball"
+    ],
+    "كرة نارية": [
+      "fireball"
+    ],
+    "كرتون": [
+      "cardboard",
+      "cartoon",
+      "toon"
+    ],
+    "كرتوني": [
+      "cartoon",
+      "toon"
+    ],
+    "كرز": [
+      "cherry"
+    ],
+    "كرزي": [
+      "cherry"
+    ],
+    "كرسي": [
+      "chair",
+      "seat"
+    ],
+    "كركي": [
+      "crane"
+    ],
+    "كرمة": [
+      "vine"
+    ],
+    "كرنفال": [
+      "carnival"
+    ],
+    "كروم": [
+      "chrome",
+      "vines"
+    ],
+    "كريات": [
+      "pellets"
+    ],
+    "كريستال": [
+      "crystal"
+    ],
+    "كريمة": [
+      "cream"
+    ],
+    "كريمي": [
+      "cream"
+    ],
+    "كسر": [
+      "break",
+      "fracture",
+      "shards"
+    ],
+    "كسرة": [
+      "shard"
+    ],
+    "كسوة ريش": [
+      "plumage"
+    ],
+    "كسور": [
+      "breaks"
+    ],
+    "كسوف": [
+      "eclipse"
+    ],
+    "كشاف": [
+      "searchlight",
+      "spotlight"
+    ],
+    "كشافات": [
+      "floodlights"
+    ],
+    "كشط": [
+      "scrape",
+      "scratch"
+    ],
+    "كشف": [
+      "reveal",
+      "revealing",
+      "uncover",
+      "unveil"
+    ],
+    "كشك": [
+      "stall"
+    ],
+    "كعب": [
+      "heel"
+    ],
+    "كعكة": [
+      "cake"
+    ],
+    "كف": [
+      "hand",
+      "palm"
+    ],
+    "كفة": [
+      "cuff"
+    ],
+    "كفن": [
+      "shroud"
+    ],
+    "كلاسيكي": [
+      "retro",
+      "vintage"
+    ],
+    "كلام": [
+      "speech"
+    ],
+    "كلب": [
+      "dog"
+    ],
+    "كلمة": [
+      "word"
+    ],
+    "كم": [
+      "sleeve"
+    ],
+    "كمامة": [
+      "gag"
+    ],
+    "كنز": [
+      "treasure"
+    ],
+    "كهرباء": [
+      "electricity"
+    ],
+    "كهربائي": [
+      "electric",
+      "electrical"
+    ],
+    "كهربائية": [
+      "electric",
+      "electrical"
+    ],
+    "كهرمان": [
+      "amber"
+    ],
+    "كهرماني": [
+      "amber"
+    ],
+    "كهف": [
+      "cave"
+    ],
+    "كوارتز": [
+      "quartz"
+    ],
+    "كوب": [
+      "cup",
+      "mug"
+    ],
+    "كوة": [
+      "porthole"
+    ],
+    "كوخ": [
+      "cabin"
+    ],
+    "كود": [
+      "code"
+    ],
+    "كورال": [
+      "choir"
+    ],
+    "كوكب": [
+      "planet"
+    ],
+    "كوكبي": [
+      "planetary"
+    ],
+    "كوكبية": [
+      "planetary"
+    ],
+    "كومبو": [
+      "combo"
+    ],
+    "كومة": [
+      "heap",
+      "mound",
+      "pile",
+      "stack"
+    ],
+    "كوميديا حركية": [
+      "slapstick"
+    ],
+    "كونفيتي": [
+      "confetti"
+    ],
+    "كوني": [
+      "cosmic"
+    ],
+    "كويكب": [
+      "asteroid"
+    ],
+    "كيس": [
+      "bag",
+      "sack"
+    ],
+    "كيك": [
+      "cake"
+    ],
+    "كيمياء قديمة": [
+      "alchemy"
+    ],
+    "كيميائي": [
+      "chemical"
+    ],
+    "كيميائية": [
+      "chemical"
+    ],
+    "لأسفل": [
+      "downward"
+    ],
+    "لأعلى": [
+      "upward"
+    ],
+    "لؤلؤ": [
+      "pearl"
+    ],
+    "لؤلؤة": [
+      "pearl"
+    ],
+    "لا": [
+      "no"
+    ],
+    "لا نهائي": [
+      "endless"
+    ],
+    "لاصق": [
+      "sticky",
+      "tape"
+    ],
+    "لاعب": [
+      "player"
+    ],
+    "لاعبة": [
+      "player"
+    ],
+    "لافا": [
+      "lava"
+    ],
+    "لافتة": [
+      "banner",
+      "sign"
+    ],
+    "لافتة مضيئة": [
+      "marquee"
+    ],
+    "لامسة": [
+      "tentacle"
+    ],
+    "لامع": [
+      "glazed",
+      "glinting",
+      "glistening",
+      "glossy",
+      "polished",
+      "shiny",
+      "sparkling"
+    ],
+    "لب": [
+      "core"
+    ],
+    "لباد": [
+      "felt"
+    ],
+    "لباس": [
+      "costume",
+      "dress"
+    ],
+    "لبلاب": [
+      "ivy"
+    ],
+    "لبن": [
+      "milk"
+    ],
+    "لبني": [
+      "milky"
+    ],
+    "لحاء": [
+      "bark"
+    ],
+    "لحام": [
+      "solder",
+      "soldering",
+      "weld",
+      "welding"
+    ],
+    "لحظة": [
+      "instant"
+    ],
+    "لزج": [
+      "sticky",
+      "viscous"
+    ],
+    "لصق": [
+      "paste"
+    ],
+    "لطخة": [
+      "blot",
+      "smear",
+      "splat",
+      "stain"
+    ],
+    "لطيف": [
+      "cute",
+      "gentle",
+      "soft"
+    ],
+    "لعب": [
+      "game",
+      "playing"
+    ],
+    "لعبة": [
+      "game",
+      "toy"
+    ],
+    "لعبة منصات": [
+      "platformer"
+    ],
+    "لعبة نارية": [
+      "firework"
+    ],
+    "لعبة نرد": [
+      "craps"
+    ],
+    "لعنة": [
+      "curse",
+      "hex"
+    ],
+    "لغز": [
+      "puzzle"
+    ],
+    "لف": [
+      "spin",
+      "twirl",
+      "wrap"
+    ],
+    "لفائف": [
+      "curls"
+    ],
+    "لفات": [
+      "rolls"
+    ],
+    "لفافة": [
+      "scroll"
+    ],
+    "لفة": [
+      "lap",
+      "roll"
+    ],
+    "لفحة": [
+      "blight"
+    ],
+    "لقاح": [
+      "pollen"
+    ],
+    "لقب": [
+      "title"
+    ],
+    "لقطة": [
+      "scene",
+      "shot"
+    ],
+    "لقمة": [
+      "bit"
+    ],
+    "لكم": [
+      "punch"
+    ],
+    "لكمة": [
+      "punch"
+    ],
+    "لمبة": [
+      "bulb",
+      "lamp"
+    ],
+    "لمس": [
+      "tap",
+      "touch"
+    ],
+    "لمسة": [
+      "touch"
+    ],
+    "لمعات": [
+      "glints",
+      "sparkles"
+    ],
+    "لمعان": [
+      "glitter",
+      "gloss",
+      "sheen",
+      "shine"
+    ],
+    "لمعة": [
+      "gleam",
+      "glint",
+      "highlight"
+    ],
+    "لهاث": [
+      "puffing"
+    ],
+    "لهب": [
+      "flame"
+    ],
+    "لوت": [
+      "loot"
+    ],
+    "لوح": [
+      "blackboard",
+      "board",
+      "pane",
+      "plank",
+      "plate",
+      "slab",
+      "slate"
+    ],
+    "لوح تزلج": [
+      "snowboard"
+    ],
+    "لوح زجاج": [
+      "pane"
+    ],
+    "لوحات": [
+      "boards",
+      "panels"
+    ],
+    "لوحة": [
+      "board",
+      "canvas",
+      "pad",
+      "painting",
+      "panel",
+      "picture"
+    ],
+    "لوحة دوائر": [
+      "pcb"
+    ],
+    "لوحة عدادات": [
+      "dashboard"
+    ],
+    "لوحة قيادة": [
+      "dashboard"
+    ],
+    "لولب": [
+      "coil",
+      "helix",
+      "spiral"
+    ],
+    "لولبي": [
+      "spiralling"
+    ],
+    "لون": [
+      "color",
+      "colour"
+    ],
+    "لوني": [
+      "chromatic"
+    ],
+    "ليد": [
+      "led"
+    ],
+    "ليزر": [
+      "laser"
+    ],
+    "ليف": [
+      "fiber"
+    ],
+    "ليل": [
+      "night"
+    ],
+    "ليلة": [
+      "night"
+    ],
+    "ليموني": [
+      "lime"
+    ],
+    "مأوى": [
+      "shelter"
+    ],
+    "مؤجل": [
+      "delayed"
+    ],
+    "مؤد": [
+      "performer"
+    ],
+    "مؤشر": [
+      "cursor",
+      "indicator",
+      "marker",
+      "pointer"
+    ],
+    "مؤشر تحميل": [
+      "spinner"
+    ],
+    "مؤشر تصويب": [
+      "reticle"
+    ],
+    "مؤشر فأرة": [
+      "cursor"
+    ],
+    "مؤشر كتابة": [
+      "caret"
+    ],
+    "مؤشرات": [
+      "markers"
+    ],
+    "مؤقت": [
+      "timer"
+    ],
+    "مؤن": [
+      "supply"
+    ],
+    "مئزر": [
+      "apron"
+    ],
+    "ماء": [
+      "water"
+    ],
+    "ماء مالح": [
+      "brine"
+    ],
+    "ماء مطر": [
+      "rainwater"
+    ],
+    "مائدة": [
+      "table"
+    ],
+    "مائع": [
+      "fluid",
+      "liquid"
+    ],
+    "مائل": [
+      "diagonal",
+      "raking",
+      "slanted",
+      "tilted"
+    ],
+    "مائي": [
+      "aqua",
+      "hydraulic"
+    ],
+    "ماجنتا": [
+      "magenta"
+    ],
+    "مادة فسفورية": [
+      "phosphor"
+    ],
+    "مادة لزجة": [
+      "slime"
+    ],
+    "ماسات": [
+      "diamonds"
+    ],
+    "ماسة": [
+      "diamond"
+    ],
+    "ماسح": [
+      "scanner"
+    ],
+    "ماسح ضوئي": [
+      "scanner"
+    ],
+    "ماسورة": [
+      "pipe"
+    ],
+    "ماض": [
+      "past"
+    ],
+    "ماكينة": [
+      "machine"
+    ],
+    "مال": [
+      "money"
+    ],
+    "مانا": [
+      "mana"
+    ],
+    "مباراة": [
+      "match"
+    ],
+    "مباركة": [
+      "blessing"
+    ],
+    "مبطن": [
+      "padded"
+    ],
+    "مبعثر": [
+      "scattered"
+    ],
+    "مبقع": [
+      "dappled"
+    ],
+    "مبكسل": [
+      "pixelated"
+    ],
+    "مبلل": [
+      "damp",
+      "soaked",
+      "wet"
+    ],
+    "مبنى": [
+      "building"
+    ],
+    "متأخر": [
+      "delayed"
+    ],
+    "متأرجح": [
+      "swinging"
+    ],
+    "متألق": [
+      "glistening",
+      "radiant"
+    ],
+    "متابعة": [
+      "follow"
+    ],
+    "متباعد": [
+      "apart"
+    ],
+    "متبخر": [
+      "evaporating"
+    ],
+    "متتابع": [
+      "sequential"
+    ],
+    "متجر": [
+      "shop"
+    ],
+    "متجعد": [
+      "rippled"
+    ],
+    "متجمد": [
+      "frozen"
+    ],
+    "متحدث": [
+      "speaker"
+    ],
+    "متحرك": [
+      "moving"
+    ],
+    "متحركة": [
+      "moving"
+    ],
+    "متحف": [
+      "museum"
+    ],
+    "متخلف": [
+      "trailing"
+    ],
+    "متداخل": [
+      "nested",
+      "overlapping"
+    ],
+    "متداع": [
+      "collapsing",
+      "crumbling"
+    ],
+    "متدحرج": [
+      "rolling"
+    ],
+    "متدرج": [
+      "stepped",
+      "terraced"
+    ],
+    "متدفق": [
+      "flowing"
+    ],
+    "متدل": [
+      "hanging"
+    ],
+    "متذبذب": [
+      "pulsing",
+      "wavering",
+      "wobbly"
+    ],
+    "متر": [
+      "meter"
+    ],
+    "متراص": [
+      "stacked"
+    ],
+    "متراكب": [
+      "layered",
+      "overlapping"
+    ],
+    "متراكز": [
+      "concentric"
+    ],
+    "متراكزة": [
+      "concentric"
+    ],
+    "متزايد": [
+      "growing"
+    ],
+    "متساقط": [
+      "falling"
+    ],
+    "متسرب": [
+      "leaking"
+    ],
+    "متسع": [
+      "expanding"
+    ],
+    "متسلسل": [
+      "sequential"
+    ],
+    "متشعب": [
+      "branching",
+      "forked"
+    ],
+    "متشعع": [
+      "radiating"
+    ],
+    "متشقق": [
+      "cracked"
+    ],
+    "متصاعد": [
+      "rising"
+    ],
+    "متصدع": [
+      "cracked",
+      "fractured"
+    ],
+    "متصل": [
+      "linked"
+    ],
+    "متضائل": [
+      "fading"
+    ],
+    "متضخم": [
+      "overgrown"
+    ],
+    "متطاير": [
+      "airborne",
+      "blown",
+      "windblown"
+    ],
+    "متعاقب": [
+      "staggered"
+    ],
+    "متعرج": [
+      "winding",
+      "zigzag"
+    ],
+    "متعشق": [
+      "nested"
+    ],
+    "متعقب": [
+      "tracker"
+    ],
+    "متعقب حركة": [
+      "tracker"
+    ],
+    "متغير": [
+      "changing",
+      "shifting"
+    ],
+    "متفاجئ": [
+      "startled"
+    ],
+    "متفاعل": [
+      "reactive"
+    ],
+    "متفحم": [
+      "scorched"
+    ],
+    "متفرع": [
+      "forked"
+    ],
+    "متفرق": [
+      "sparse"
+    ],
+    "متقارب": [
+      "converging"
+    ],
+    "متقد": [
+      "fiery",
+      "smouldering"
+    ],
+    "متقزح": [
+      "iridescent"
+    ],
+    "متقطع": [
+      "dashed"
+    ],
+    "متكرر": [
+      "repeating"
+    ],
+    "متلألئ": [
+      "glinting",
+      "glittering",
+      "shimmering",
+      "sparkling",
+      "twinkling"
+    ],
+    "متلألئة": [
+      "shimmering"
+    ],
+    "متلاش": [
+      "fading"
+    ],
+    "متلاشي": [
+      "fading"
+    ],
+    "متمايل": [
+      "staggered",
+      "swaying",
+      "wobbly"
+    ],
+    "متمدد": [
+      "expanding"
+    ],
+    "متموج": [
+      "rippled",
+      "rippling",
+      "wavy"
+    ],
+    "متناثر": [
+      "scattered",
+      "sparse"
+    ],
+    "متناغم": [
+      "harmonic"
+    ],
+    "متنسل": [
+      "frayed"
+    ],
+    "متواز": [
+      "parallel"
+    ],
+    "متوازي": [
+      "parallel"
+    ],
+    "متوتر": [
+      "taut"
+    ],
+    "متوهج": [
+      "glowing"
+    ],
+    "مثقاب": [
+      "drill"
+    ],
+    "مثل": [
+      "like"
+    ],
+    "مثلث": [
+      "triangular"
+    ],
+    "مثلثي": [
+      "triangular"
+    ],
+    "مثلج": [
+      "frosted",
+      "icy",
+      "snowy"
+    ],
+    "مثنى": [
+      "pleated"
+    ],
+    "مثني": [
+      "bent",
+      "folded"
+    ],
+    "مثير": [
+      "dramatic"
+    ],
+    "مجاري": [
+      "channels"
+    ],
+    "مجال": [
+      "field"
+    ],
+    "مجالات": [
+      "fields"
+    ],
+    "مجاني": [
+      "free"
+    ],
+    "مجتاح": [
+      "swept"
+    ],
+    "مجتمع": [
+      "together"
+    ],
+    "مجداف": [
+      "paddle"
+    ],
+    "مجدول": [
+      "braided"
+    ],
+    "مجرة": [
+      "galaxy"
+    ],
+    "مجرى": [
+      "channel",
+      "riverbed"
+    ],
+    "مجرى تصريف": [
+      "spillway"
+    ],
+    "مجزأ": [
+      "segmented"
+    ],
+    "مجس": [
+      "probe",
+      "tentacle"
+    ],
+    "مجسم": [
+      "construct",
+      "holographic",
+      "model",
+      "prop"
+    ],
+    "مجسم كروي": [
+      "sphere"
+    ],
+    "مجعد": [
+      "curled"
+    ],
+    "مجمد": [
+      "frozen"
+    ],
+    "مجمرة": [
+      "brazier"
+    ],
+    "مجموعة": [
+      "group",
+      "pack",
+      "set"
+    ],
+    "مجنح": [
+      "winged"
+    ],
+    "مجنحة": [
+      "winged"
+    ],
+    "مجهر": [
+      "microscope"
+    ],
+    "مجهري": [
+      "micro"
+    ],
+    "مجوف": [
+      "hollow"
+    ],
+    "محادثة": [
+      "chat",
+      "dialogue"
+    ],
+    "محاذاة": [
+      "alignment"
+    ],
+    "محارة": [
+      "clamshell"
+    ],
+    "محاكاة": [
+      "sim"
+    ],
+    "محاليق": [
+      "tendrils"
+    ],
+    "محبب": [
+      "granular"
+    ],
+    "محبس": [
+      "valve"
+    ],
+    "محبوك": [
+      "woven"
+    ],
+    "محترق": [
+      "scorched"
+    ],
+    "محجوب": [
+      "blocked"
+    ],
+    "محدد": [
+      "selector"
+    ],
+    "محدد منظر": [
+      "viewfinder"
+    ],
+    "محراب": [
+      "sanctuary"
+    ],
+    "محرك": [
+      "engine"
+    ],
+    "محرك دفع": [
+      "thruster"
+    ],
+    "محشو": [
+      "padded"
+    ],
+    "محشور": [
+      "jammed"
+    ],
+    "محصول": [
+      "crop",
+      "harvest"
+    ],
+    "محطة": [
+      "milestone",
+      "station",
+      "terminal"
+    ],
+    "محطم": [
+      "broken",
+      "shattered"
+    ],
+    "محظوظ": [
+      "lucky"
+    ],
+    "محفور": [
+      "carved"
+    ],
+    "محكمة": [
+      "court"
+    ],
+    "محل": [
+      "shop"
+    ],
+    "محلاق": [
+      "tendril"
+    ],
+    "محلول": [
+      "solved"
+    ],
+    "محلول ملحي": [
+      "brine"
+    ],
+    "محمل": [
+      "bearing"
+    ],
+    "محمول": [
+      "handheld",
+      "held"
+    ],
+    "محمول جوا": [
+      "airborne"
+    ],
+    "محور": [
+      "axle",
+      "hub",
+      "pivot",
+      "shaft"
+    ],
+    "محور عجلة": [
+      "axle"
+    ],
+    "محيط": [
+      "ambience",
+      "ocean",
+      "outline"
+    ],
+    "محيطة": [
+      "ambient"
+    ],
+    "محيطي": [
+      "ambient"
+    ],
+    "مخاريط": [
+      "cones"
+    ],
+    "مخاطرة": [
+      "hazard"
+    ],
+    "مخالب": [
+      "claws"
+    ],
+    "مختبر": [
+      "lab"
+    ],
+    "مخروط": [
+      "cone"
+    ],
+    "مخزن": [
+      "clip",
+      "warehouse"
+    ],
+    "مخزون": [
+      "inventory"
+    ],
+    "مخطط": [
+      "chart",
+      "outline",
+      "striped"
+    ],
+    "مخطوط": [
+      "parchment"
+    ],
+    "مخطوطة": [
+      "scroll"
+    ],
+    "مخفي": [
+      "hidden"
+    ],
+    "مخلب": [
+      "claw"
+    ],
+    "مخلوق": [
+      "creature"
+    ],
+    "مخمل": [
+      "velvet"
+    ],
+    "مخيم": [
+      "camp"
+    ],
+    "مد": [
+      "tide"
+    ],
+    "مد وجزر": [
+      "tidal"
+    ],
+    "مدار": [
+      "orbit"
+    ],
+    "مداري": [
+      "orbital",
+      "orbiting"
+    ],
+    "مدارية": [
+      "orbital"
+    ],
+    "مداس": [
+      "tread"
+    ],
+    "مدخل": [
+      "doorway",
+      "entrance",
+      "input"
+    ],
+    "مدخل مقوس": [
+      "archway"
+    ],
+    "مدخن": [
+      "smoky"
+    ],
+    "مدخنة": [
+      "chimney"
+    ],
+    "مدرج": [
+      "runway",
+      "stepped",
+      "tarmac",
+      "terraced"
+    ],
+    "مدرج طيران": [
+      "runway"
+    ],
+    "مدرجات": [
+      "terraces"
+    ],
+    "مدرسة": [
+      "school"
+    ],
+    "مدفأة": [
+      "hearth",
+      "heater"
+    ],
+    "مدفع": [
+      "cannon"
+    ],
+    "مدفون": [
+      "buried"
+    ],
+    "مدي": [
+      "tidal"
+    ],
+    "مدينة": [
+      "city",
+      "town"
+    ],
+    "مذعور": [
+      "startled"
+    ],
+    "مذنب": [
+      "comet"
+    ],
+    "مذهب": [
+      "gilded"
+    ],
+    "مذياع": [
+      "radio"
+    ],
+    "مرآب": [
+      "garage"
+    ],
+    "مرآة": [
+      "mirror"
+    ],
+    "مرآتي": [
+      "mirrored"
+    ],
+    "مرآوي": [
+      "specular"
+    ],
+    "مراسم": [
+      "ceremony"
+    ],
+    "مرافق": [
+      "companion"
+    ],
+    "مراقب": [
+      "sentinel"
+    ],
+    "مراقبة": [
+      "monitor",
+      "watch"
+    ],
+    "مراوح": [
+      "fans"
+    ],
+    "مراوغة": [
+      "dodge",
+      "evade"
+    ],
+    "مربع": [
+      "square"
+    ],
+    "مربعات": [
+      "checkerboard"
+    ],
+    "مربى": [
+      "jam"
+    ],
+    "مرتبط": [
+      "linked"
+    ],
+    "مرتبك": [
+      "confused",
+      "flustered"
+    ],
+    "مرتج": [
+      "shaken"
+    ],
+    "مرتجف": [
+      "shaky",
+      "wavering"
+    ],
+    "مرتد": [
+      "bouncing"
+    ],
+    "مرتفع": [
+      "high",
+      "tall"
+    ],
+    "مرتفعات": [
+      "hills"
+    ],
+    "مرج": [
+      "lawn",
+      "meadow"
+    ],
+    "مرجان": [
+      "coral"
+    ],
+    "مرجاني": [
+      "coral"
+    ],
+    "مرجل": [
+      "boiler"
+    ],
+    "مرحل": [
+      "relay"
+    ],
+    "مرحلة": [
+      "level",
+      "stage"
+    ],
+    "مرسوم": [
+      "drawn",
+      "painted"
+    ],
+    "مرسى": [
+      "dock",
+      "pier"
+    ],
+    "مرشح": [
+      "filter"
+    ],
+    "مرشد": [
+      "guide"
+    ],
+    "مرصع": [
+      "studded"
+    ],
+    "مرصع بمسامير": [
+      "studded"
+    ],
+    "مرصع بنجوم": [
+      "starry"
+    ],
+    "مرطبان": [
+      "jar"
+    ],
+    "مرطبانات": [
+      "jars"
+    ],
+    "مرعى": [
+      "meadow"
+    ],
+    "مرفأ": [
+      "harbor"
+    ],
+    "مرفق": [
+      "crank"
+    ],
+    "مرفوع": [
+      "raised"
+    ],
+    "مرقط": [
+      "dappled",
+      "dotted"
+    ],
+    "مركبة": [
+      "craft",
+      "ship",
+      "vehicle"
+    ],
+    "مركبة فضائية": [
+      "spacecraft"
+    ],
+    "مركز": [
+      "core",
+      "hub"
+    ],
+    "مركزي": [
+      "central"
+    ],
+    "مركول": [
+      "kicked"
+    ],
+    "مرمى": [
+      "goal"
+    ],
+    "مرن": [
+      "elastic",
+      "springy"
+    ],
+    "مرو": [
+      "quartz"
+    ],
+    "مروحة": [
+      "fan",
+      "propeller",
+      "rotor"
+    ],
+    "مرور": [
+      "lapse",
+      "pass",
+      "passing",
+      "traffic"
+    ],
+    "مريح": [
+      "cozy"
+    ],
+    "مزاج": [
+      "mood"
+    ],
+    "مزار": [
+      "shrine"
+    ],
+    "مزج": [
+      "mixing"
+    ],
+    "مزجج": [
+      "glazed"
+    ],
+    "مزحة": [
+      "gag"
+    ],
+    "مزدوج": [
+      "double",
+      "paired",
+      "twin"
+    ],
+    "مزرعة": [
+      "farm"
+    ],
+    "مزلاج": [
+      "latch"
+    ],
+    "مزلقة": [
+      "chute",
+      "ramp"
+    ],
+    "مزولة": [
+      "sundial"
+    ],
+    "مساء": [
+      "evening"
+    ],
+    "مساحة": [
+      "area",
+      "space"
+    ],
+    "مسار": [
+      "course",
+      "lane",
+      "path",
+      "route",
+      "trace",
+      "track"
+    ],
+    "مسار تزلج": [
+      "piste"
+    ],
+    "مسارات": [
+      "lanes",
+      "paths",
+      "tracks",
+      "trails"
+    ],
+    "مسافة": [
+      "distance"
+    ],
+    "مسامير": [
+      "pins"
+    ],
+    "مساندة": [
+      "support"
+    ],
+    "مسبار": [
+      "probe"
+    ],
+    "مسبار صوتي": [
+      "sonar"
+    ],
+    "مسبك": [
+      "forge"
+    ],
+    "مستحلب": [
+      "emulsion"
+    ],
+    "مستحيل": [
+      "impossible"
+    ],
+    "مستحيلة": [
+      "impossible"
+    ],
+    "مستدير": [
+      "round"
+    ],
+    "مستشعر": [
+      "sensor"
+    ],
+    "مستعر": [
+      "nova"
+    ],
+    "مستعمرة": [
+      "colony"
+    ],
+    "مستمر": [
+      "endless",
+      "lingering"
+    ],
+    "مستندات": [
+      "documents"
+    ],
+    "مستنقع": [
+      "bog",
+      "marsh",
+      "swamp"
+    ],
+    "مستو": [
+      "flat"
+    ],
+    "مستودع": [
+      "warehouse"
+    ],
+    "مستوى": [
+      "level",
+      "plane"
+    ],
+    "مستويات": [
+      "planes"
+    ],
+    "مسح": [
+      "scan",
+      "scanning",
+      "sweep",
+      "sweeping",
+      "wipe"
+    ],
+    "مسحة": [
+      "stroke"
+    ],
+    "مسحوب": [
+      "pulled"
+    ],
+    "مسحور": [
+      "enchanted"
+    ],
+    "مسحوق": [
+      "powder"
+    ],
+    "مسخ": [
+      "monster"
+    ],
+    "مسخن": [
+      "heated"
+    ],
+    "مسدس": [
+      "gun"
+    ],
+    "مسدود": [
+      "blocked"
+    ],
+    "مسرح": [
+      "stage",
+      "theatre"
+    ],
+    "مسطح": [
+      "flat"
+    ],
+    "مسقط": [
+      "projected"
+    ],
+    "مسكون": [
+      "haunted"
+    ],
+    "مسمار": [
+      "bolt"
+    ],
+    "مسنن": [
+      "ratchet"
+    ],
+    "مسننات": [
+      "gears"
+    ],
+    "مسودة": [
+      "draft"
+    ],
+    "مسير": [
+      "marching"
+    ],
+    "مسيرة": [
+      "drone",
+      "procession"
+    ],
+    "مشابك": [
+      "pegs"
+    ],
+    "مشاهدون": [
+      "audience"
+    ],
+    "مشبع": [
+      "soaked"
+    ],
+    "مشبك": [
+      "clamp",
+      "clasp",
+      "clip",
+      "lattice"
+    ],
+    "مشتعل": [
+      "burning",
+      "flaming",
+      "lit",
+      "smouldering"
+    ],
+    "مشتل": [
+      "nursery"
+    ],
+    "مشجعون": [
+      "fans"
+    ],
+    "مشحون": [
+      "charged"
+    ],
+    "مشدود": [
+      "drawn",
+      "pulled",
+      "stretched",
+      "taut",
+      "tight"
+    ],
+    "مشرق": [
+      "bright"
+    ],
+    "مشط": [
+      "comb"
+    ],
+    "مشع": [
+      "radiant",
+      "radiating"
+    ],
+    "مشعل": [
+      "torch"
+    ],
+    "مشغل": [
+      "workshop"
+    ],
+    "مشقوق": [
+      "torn"
+    ],
+    "مشمس": [
+      "sunlit"
+    ],
+    "مشمع": [
+      "tarp"
+    ],
+    "مشهد": [
+      "image",
+      "scene",
+      "sight"
+    ],
+    "مشوش": [
+      "blurred"
+    ],
+    "مشوه": [
+      "warped"
+    ],
+    "مشي": [
+      "walk",
+      "walking"
+    ],
+    "مصابيح": [
+      "bulbs",
+      "lamps"
+    ],
+    "مصابيح أمامية": [
+      "headlights"
+    ],
+    "مصارف": [
+      "banks"
+    ],
+    "مصاريع": [
+      "blinds",
+      "shutters"
+    ],
+    "مصاعد": [
+      "lifts"
+    ],
+    "مصافحة": [
+      "handshake"
+    ],
+    "مصباح": [
+      "bulb",
+      "lamp"
+    ],
+    "مصباح أمامي": [
+      "headlight"
+    ],
+    "مصباح شارع": [
+      "streetlamp"
+    ],
+    "مصدر": [
+      "emitter"
+    ],
+    "مصراع": [
+      "shutter"
+    ],
+    "مصرف": [
+      "bank"
+    ],
+    "مصغر": [
+      "miniature"
+    ],
+    "مصقول": [
+      "brushed",
+      "glossy",
+      "polished"
+    ],
+    "مصمت": [
+      "solid"
+    ],
+    "مصنع": [
+      "factory"
+    ],
+    "مصنفر": [
+      "frosted"
+    ],
+    "مصيدة": [
+      "trap"
+    ],
+    "مضاء": [
+      "illuminated",
+      "lit",
+      "sunlit"
+    ],
+    "مضاد": [
+      "anti"
+    ],
+    "مضاعف": [
+      "double"
+    ],
+    "مضخة": [
+      "pump"
+    ],
+    "مضرب": [
+      "bat"
+    ],
+    "مضغوط": [
+      "pressed"
+    ],
+    "مضفر": [
+      "braided"
+    ],
+    "مضلع": [
+      "corrugated",
+      "faceted"
+    ],
+    "مضمار": [
+      "course"
+    ],
+    "مضيء": [
+      "glowing",
+      "luminous"
+    ],
+    "مط": [
+      "stretch"
+    ],
+    "مطار": [
+      "airfield",
+      "airport"
+    ],
+    "مطاردة": [
+      "chase",
+      "chasing"
+    ],
+    "مطاط": [
+      "rubber"
+    ],
+    "مطاطي": [
+      "elastic"
+    ],
+    "مطالعة": [
+      "reading"
+    ],
+    "مطبخ": [
+      "kitchen"
+    ],
+    "مطر": [
+      "rain",
+      "raindrops"
+    ],
+    "مطر خفيف": [
+      "drizzle"
+    ],
+    "مطر غزير": [
+      "downpour"
+    ],
+    "مطرقة": [
+      "hammer",
+      "mallet"
+    ],
+    "مطرقة خشبية": [
+      "mallet"
+    ],
+    "مطرود": [
+      "kicked"
+    ],
+    "مطلي": [
+      "painted"
+    ],
+    "مطلي بذهب": [
+      "gilded"
+    ],
+    "مطمور": [
+      "buried"
+    ],
+    "مطوي": [
+      "folded",
+      "pleated"
+    ],
+    "مطية": [
+      "mount"
+    ],
+    "مظلة": [
+      "awning",
+      "canopy",
+      "chute"
+    ],
+    "مظلم": [
+      "dark"
+    ],
+    "مظهر": [
+      "skin"
+    ],
+    "معا": [
+      "together"
+    ],
+    "معادل": [
+      "equalizer"
+    ],
+    "معادل صوت": [
+      "equalizer"
+    ],
+    "معاملات": [
+      "paperwork"
+    ],
+    "معاينة": [
+      "preview"
+    ],
+    "معبأ": [
+      "bottled"
+    ],
+    "معبأ بزجاجة": [
+      "bottled"
+    ],
+    "معبد": [
+      "temple"
+    ],
+    "معتم": [
+      "dim"
+    ],
+    "معجون": [
+      "paste"
+    ],
+    "معدات": [
+      "rig"
+    ],
+    "معدن": [
+      "metal",
+      "mineral"
+    ],
+    "معدني": [
+      "metallic",
+      "mineral"
+    ],
+    "معدية": [
+      "ferry"
+    ],
+    "معركة": [
+      "battle",
+      "combat"
+    ],
+    "معروض": [
+      "projected"
+    ],
+    "معسكر": [
+      "camp"
+    ],
+    "معصم": [
+      "wrist"
+    ],
+    "معطف": [
+      "jacket"
+    ],
+    "معقود": [
+      "arched"
+    ],
+    "معكوس": [
+      "mirrored"
+    ],
+    "معلق": [
+      "floating",
+      "hanging",
+      "hovering",
+      "suspended"
+    ],
+    "معمل": [
+      "factory",
+      "lab"
+    ],
+    "معيشة": [
+      "living"
+    ],
+    "معين": [
+      "diamond"
+    ],
+    "معينات": [
+      "diamonds"
+    ],
+    "مغادرة": [
+      "leaving"
+    ],
+    "مغارة": [
+      "cave"
+    ],
+    "مغامرة": [
+      "quest"
+    ],
+    "مغبر": [
+      "dusty"
+    ],
+    "مغرة": [
+      "ochre"
+    ],
+    "مغرفة": [
+      "scoop"
+    ],
+    "مغلق": [
+      "shut"
+    ],
+    "مغلي": [
+      "boiling"
+    ],
+    "مغمور": [
+      "flooded",
+      "submerged",
+      "sunken",
+      "undersea",
+      "underwater"
+    ],
+    "مغناطيس": [
+      "magnet"
+    ],
+    "مغناطيسي": [
+      "magnetic"
+    ],
+    "مغناطيسية": [
+      "magnetic"
+    ],
+    "مغيب": [
+      "sunset"
+    ],
+    "مفتاح": [
+      "button",
+      "key",
+      "switch"
+    ],
+    "مفتوح": [
+      "open"
+    ],
+    "مفرد": [
+      "single"
+    ],
+    "مفرقعات": [
+      "fireworks"
+    ],
+    "مفصل": [
+      "joint"
+    ],
+    "مفصلة": [
+      "hinge"
+    ],
+    "مفصلي": [
+      "hinged"
+    ],
+    "مفقود": [
+      "lost"
+    ],
+    "مفكرة": [
+      "notebook"
+    ],
+    "مفكوك": [
+      "loose"
+    ],
+    "مفيض": [
+      "spillway"
+    ],
+    "مقابس": [
+      "sockets"
+    ],
+    "مقابل": [
+      "against"
+    ],
+    "مقاوم": [
+      "anti"
+    ],
+    "مقبس": [
+      "socket"
+    ],
+    "مقبض": [
+      "handle",
+      "knob"
+    ],
+    "مقترن": [
+      "paired"
+    ],
+    "مقتنى": [
+      "collectible"
+    ],
+    "مقدس": [
+      "holy"
+    ],
+    "مقدسة": [
+      "holy"
+    ],
+    "مقدمة": [
+      "front",
+      "intro",
+      "nose"
+    ],
+    "مقذوف": [
+      "projectile"
+    ],
+    "مقسم": [
+      "segmented"
+    ],
+    "مقصد": [
+      "destination"
+    ],
+    "مقصورة": [
+      "cabin",
+      "carriage"
+    ],
+    "مقطع": [
+      "clip",
+      "section",
+      "segment",
+      "video"
+    ],
+    "مقطورة": [
+      "wagon"
+    ],
+    "مقعد": [
+      "bench",
+      "chair",
+      "saddle",
+      "seat"
+    ],
+    "مقلاة": [
+      "pan"
+    ],
+    "مقلم": [
+      "striped"
+    ],
+    "مقوس": [
+      "arched",
+      "curved"
+    ],
+    "مقياس": [
+      "gauge",
+      "measure",
+      "meter",
+      "scale"
+    ],
+    "مقياس صوت": [
+      "vu"
+    ],
+    "مكابح": [
+      "brake"
+    ],
+    "مكافأة": [
+      "award",
+      "bonus",
+      "payout",
+      "prize",
+      "reward"
+    ],
+    "مكان": [
+      "place",
+      "site"
+    ],
+    "مكبر صوت": [
+      "speaker"
+    ],
+    "مكبوس": [
+      "pressed"
+    ],
+    "مكتب": [
+      "desk",
+      "office"
+    ],
+    "مكتبة": [
+      "library"
+    ],
+    "مكتسح": [
+      "swept"
+    ],
+    "مكتمل": [
+      "complete",
+      "solved"
+    ],
+    "مكثف": [
+      "capacitor"
+    ],
+    "مكدس": [
+      "stacked"
+    ],
+    "مكسو بريش": [
+      "feathered"
+    ],
+    "مكسو بنباتات": [
+      "overgrown"
+    ],
+    "مكسور": [
+      "broken",
+      "fractured"
+    ],
+    "مكشوف": [
+      "bare"
+    ],
+    "مكعب": [
+      "block",
+      "cube"
+    ],
+    "مكعبات": [
+      "blocks",
+      "cubes"
+    ],
+    "مكنسة": [
+      "broom"
+    ],
+    "مكهرب": [
+      "charged"
+    ],
+    "مكوك": [
+      "shuttle"
+    ],
+    "مكوك فضائي": [
+      "shuttle"
+    ],
+    "ملء": [
+      "fill",
+      "filling"
+    ],
+    "ملاءات": [
+      "sheets"
+    ],
+    "ملاءة": [
+      "sheet"
+    ],
+    "ملائكي": [
+      "angelic"
+    ],
+    "ملائكية": [
+      "angelic"
+    ],
+    "ملابس": [
+      "laundry",
+      "wardrobe"
+    ],
+    "ملاحة": [
+      "navigation"
+    ],
+    "ملاحظات": [
+      "feedback"
+    ],
+    "ملاحظة": [
+      "note"
+    ],
+    "ملاحقة": [
+      "chase"
+    ],
+    "ملاذ": [
+      "sanctuary"
+    ],
+    "ملاط": [
+      "mortar"
+    ],
+    "ملاك": [
+      "angel"
+    ],
+    "ملاكمة": [
+      "boxing"
+    ],
+    "ملامسة أرض": [
+      "touchdown"
+    ],
+    "ملامسة سطح": [
+      "skimming"
+    ],
+    "ملتصق": [
+      "stuck"
+    ],
+    "ملتف": [
+      "curled",
+      "swirling"
+    ],
+    "ملتهب": [
+      "flaming"
+    ],
+    "ملتوي": [
+      "coiled",
+      "warped"
+    ],
+    "ملجأ": [
+      "shelter"
+    ],
+    "ملح": [
+      "salt"
+    ],
+    "ملزمة": [
+      "clamp"
+    ],
+    "ملصق": [
+      "decal",
+      "label",
+      "sticker"
+    ],
+    "ملعب": [
+      "court",
+      "pitch",
+      "stadium"
+    ],
+    "ملعقة": [
+      "spoon"
+    ],
+    "ملعون": [
+      "cursed",
+      "haunted"
+    ],
+    "ملعونة": [
+      "cursed"
+    ],
+    "ملف": [
+      "coil"
+    ],
+    "ملف كهربائي": [
+      "tesla"
+    ],
+    "ملفوف": [
+      "coiled"
+    ],
+    "ملكي": [
+      "royal"
+    ],
+    "ملكية": [
+      "royal"
+    ],
+    "ملمس": [
+      "texture"
+    ],
+    "ملون": [
+      "chromatic",
+      "colored",
+      "colorful"
+    ],
+    "ملونة": [
+      "colored"
+    ],
+    "ممارسة": [
+      "practice"
+    ],
+    "مماس": [
+      "glancing"
+    ],
+    "ممتد": [
+      "trailing"
+    ],
+    "ممتلئ": [
+      "full"
+    ],
+    "ممحى": [
+      "wiped"
+    ],
+    "ممدود": [
+      "stretched"
+    ],
+    "ممر": [
+      "corridor",
+      "hallway",
+      "passage"
+    ],
+    "ممزق": [
+      "torn"
+    ],
+    "ممسوح": [
+      "wiped"
+    ],
+    "ممسوك": [
+      "caught",
+      "held"
+    ],
+    "ممشط": [
+      "brushed"
+    ],
+    "ممطر": [
+      "raining"
+    ],
+    "مموج": [
+      "corrugated"
+    ],
+    "منارة": [
+      "beacon"
+    ],
+    "منام": [
+      "dream"
+    ],
+    "منبثق": [
+      "popup"
+    ],
+    "منبه": [
+      "alarm"
+    ],
+    "منتزه": [
+      "park"
+    ],
+    "منتشر": [
+      "spreading"
+    ],
+    "منتصر": [
+      "winner"
+    ],
+    "منتصف": [
+      "mid"
+    ],
+    "منتظم": [
+      "rhythmic"
+    ],
+    "منتق": [
+      "selector"
+    ],
+    "منتوف": [
+      "plucked"
+    ],
+    "منجرف": [
+      "drifting"
+    ],
+    "منحدر": [
+      "hillside",
+      "ramp",
+      "slope"
+    ],
+    "منحدر تزلج": [
+      "piste"
+    ],
+    "منحرف": [
+      "slanted",
+      "tilted"
+    ],
+    "منحنى": [
+      "curve"
+    ],
+    "منحني": [
+      "bent",
+      "curved"
+    ],
+    "منحوت": [
+      "carved"
+    ],
+    "منخفض": [
+      "low"
+    ],
+    "منزل": [
+      "home",
+      "house"
+    ],
+    "منزلق": [
+      "sliding"
+    ],
+    "منساب": [
+      "drifting",
+      "flowing"
+    ],
+    "منسوج": [
+      "woven"
+    ],
+    "منشار": [
+      "saw"
+    ],
+    "منشد": [
+      "bard"
+    ],
+    "منشفة": [
+      "towel"
+    ],
+    "منشور": [
+      "post",
+      "prism"
+    ],
+    "منشورات": [
+      "posts"
+    ],
+    "منشوري": [
+      "prismatic"
+    ],
+    "منصات": [
+      "platformer"
+    ],
+    "منصة": [
+      "console",
+      "pad",
+      "platform",
+      "rig"
+    ],
+    "منصة دوارة": [
+      "turntable"
+    ],
+    "منصهر": [
+      "molten"
+    ],
+    "منضدة": [
+      "bench"
+    ],
+    "منطاد": [
+      "balloon"
+    ],
+    "منطقة": [
+      "area",
+      "zone"
+    ],
+    "منظار": [
+      "scope",
+      "sight",
+      "viewfinder"
+    ],
+    "منظر": [
+      "view"
+    ],
+    "منظر طبيعي": [
+      "landscape"
+    ],
+    "منظف": [
+      "scrubber"
+    ],
+    "منظور": [
+      "perspective"
+    ],
+    "منعطفات": [
+      "turns"
+    ],
+    "منعكس": [
+      "reflected"
+    ],
+    "منعكسة": [
+      "reflected"
+    ],
+    "منفاخ": [
+      "bellows"
+    ],
+    "منفذ": [
+      "portal",
+      "vent"
+    ],
+    "منفوخ": [
+      "blown"
+    ],
+    "منقط": [
+      "dotted",
+      "pixelated"
+    ],
+    "منقور": [
+      "plucked"
+    ],
+    "منكسر": [
+      "refracted"
+    ],
+    "منكسر ضوئيا": [
+      "refracted"
+    ],
+    "منمنمة": [
+      "miniature"
+    ],
+    "منير": [
+      "illuminated",
+      "luminous"
+    ],
+    "منيع": [
+      "invincible"
+    ],
+    "مهارة": [
+      "ability",
+      "skill"
+    ],
+    "مهبط": [
+      "airfield"
+    ],
+    "مهترئ": [
+      "frayed"
+    ],
+    "مهتز": [
+      "shaken",
+      "shaky"
+    ],
+    "مهد": [
+      "cradle"
+    ],
+    "مهرجان": [
+      "carnival",
+      "festival"
+    ],
+    "مهشم": [
+      "shattered"
+    ],
+    "مهمة": [
+      "quest",
+      "task"
+    ],
+    "موارب": [
+      "ajar"
+    ],
+    "موازين": [
+      "scales"
+    ],
+    "موالفة": [
+      "tuning"
+    ],
+    "موت": [
+      "death",
+      "die",
+      "dying"
+    ],
+    "موتى أحياء": [
+      "undead"
+    ],
+    "موج": [
+      "swell",
+      "wave"
+    ],
+    "موجات": [
+      "waves"
+    ],
+    "موجة": [
+      "ripple",
+      "surge",
+      "wave",
+      "waveform"
+    ],
+    "موجة انفجار": [
+      "shockwave"
+    ],
+    "موجة صدمة": [
+      "shockwave"
+    ],
+    "موجه": [
+      "directional",
+      "homing"
+    ],
+    "موجي": [
+      "wavy"
+    ],
+    "موحل": [
+      "muddy"
+    ],
+    "موسيقى": [
+      "music"
+    ],
+    "موسيقي": [
+      "musical"
+    ],
+    "موسيقية": [
+      "musical"
+    ],
+    "موشور": [
+      "prism"
+    ],
+    "موفق": [
+      "lucky"
+    ],
+    "موقد": [
+      "brazier",
+      "burner",
+      "campfire",
+      "hearth"
+    ],
+    "موقع": [
+      "site"
+    ],
+    "موكب": [
+      "convoy",
+      "parade",
+      "procession"
+    ],
+    "مياه": [
+      "water"
+    ],
+    "مياه ذوبان": [
+      "meltwater"
+    ],
+    "مياه ضحلة": [
+      "shallows"
+    ],
+    "ميت": [
+      "dead"
+    ],
+    "ميدالية": [
+      "medal"
+    ],
+    "ميدان": [
+      "plaza"
+    ],
+    "ميكانيكي": [
+      "mechanical"
+    ],
+    "ميكروسكوب": [
+      "microscope"
+    ],
+    "ميل": [
+      "pitch",
+      "slope",
+      "tilt",
+      "tilting"
+    ],
+    "ميلان": [
+      "banking"
+    ],
+    "مينا": [
+      "dial"
+    ],
+    "ميناء": [
+      "harbor"
+    ],
+    "ناء": [
+      "distant"
+    ],
+    "نائم": [
+      "sleeping"
+    ],
+    "نابض": [
+      "pulsating",
+      "pulsing",
+      "spring",
+      "springy"
+    ],
+    "ناد": [
+      "club"
+    ],
+    "نار": [
+      "fire",
+      "hell"
+    ],
+    "نار كبيرة": [
+      "bonfire"
+    ],
+    "نار مخيم": [
+      "campfire"
+    ],
+    "ناري": [
+      "fiery",
+      "pyro"
+    ],
+    "ناعم": [
+      "fine",
+      "smooth",
+      "soft"
+    ],
+    "نافذة": [
+      "window"
+    ],
+    "نافذة دائرية": [
+      "porthole"
+    ],
+    "نافذة منبثقة": [
+      "popup"
+    ],
+    "نافورة": [
+      "fountain"
+    ],
+    "نافورة حارة": [
+      "geyser"
+    ],
+    "ناقل": [
+      "conveyor"
+    ],
+    "ناقلة": [
+      "carrier"
+    ],
+    "ناقوس": [
+      "bell"
+    ],
+    "نام": [
+      "growing"
+    ],
+    "نبات": [
+      "plant"
+    ],
+    "نباتات كثيفة": [
+      "overgrowth"
+    ],
+    "نباتات متسلقة": [
+      "vines"
+    ],
+    "نباح": [
+      "bark"
+    ],
+    "نبتة": [
+      "plant"
+    ],
+    "نبتة متسلقة": [
+      "vine"
+    ],
+    "نبض": [
+      "heartbeat",
+      "pulse"
+    ],
+    "نبض مسار": [
+      "pathpulse"
+    ],
+    "نبضات": [
+      "pulses"
+    ],
+    "نبضة": [
+      "beat",
+      "pulse",
+      "tick"
+    ],
+    "نبضة قلب": [
+      "heartbeat"
+    ],
+    "نبع": [
+      "well"
+    ],
+    "نبلة": [
+      "dart"
+    ],
+    "نتائج": [
+      "results"
+    ],
+    "نتف": [
+      "pluck"
+    ],
+    "نتوء": [
+      "ledge",
+      "spike"
+    ],
+    "نتوءات": [
+      "ledges",
+      "ridges",
+      "spikes"
+    ],
+    "نتيجة": [
+      "score"
+    ],
+    "نثر": [
+      "spread"
+    ],
+    "نجاح": [
+      "success"
+    ],
+    "نجارة": [
+      "woodworking"
+    ],
+    "نجم": [
+      "star"
+    ],
+    "نجمة": [
+      "star"
+    ],
+    "نجمي": [
+      "starry",
+      "stellar"
+    ],
+    "نجوم": [
+      "stars",
+      "stellar"
+    ],
+    "نجيل": [
+      "turf"
+    ],
+    "نحات": [
+      "sculptor"
+    ],
+    "نحاس": [
+      "copper"
+    ],
+    "نحاس أصفر": [
+      "brass"
+    ],
+    "نحت": [
+      "carve",
+      "carving"
+    ],
+    "نحت خشب": [
+      "woodworking"
+    ],
+    "نحو": [
+      "toward"
+    ],
+    "نحو داخل": [
+      "inward"
+    ],
+    "نحو يسار": [
+      "leftward"
+    ],
+    "نحو يمين": [
+      "rightward"
+    ],
+    "نحيف": [
+      "thin"
+    ],
+    "نخب": [
+      "toast"
+    ],
+    "نخل": [
+      "sifting"
+    ],
+    "نخلة": [
+      "palm"
+    ],
+    "نخيل": [
+      "palms"
+    ],
+    "نداء": [
+      "call",
+      "callout"
+    ],
+    "ندف": [
+      "flakes"
+    ],
+    "ندف ثلج": [
+      "snowflakes"
+    ],
+    "ندى": [
+      "dew",
+      "dewdrops"
+    ],
+    "نرد": [
+      "dice",
+      "die"
+    ],
+    "نزف": [
+      "bleed"
+    ],
+    "نزل قوافل": [
+      "caravanserai"
+    ],
+    "نزول": [
+      "descending",
+      "descent",
+      "downhill",
+      "landing"
+    ],
+    "نزولا": [
+      "down"
+    ],
+    "نزيف": [
+      "bleed"
+    ],
+    "نساج": [
+      "weaver"
+    ],
+    "نسج": [
+      "weave",
+      "weaving"
+    ],
+    "نسخ": [
+      "copy"
+    ],
+    "نسخة": [
+      "copy"
+    ],
+    "نسغ": [
+      "sap"
+    ],
+    "نسمات": [
+      "breeze"
+    ],
+    "نسيج": [
+      "cloth",
+      "fabric",
+      "textile",
+      "texture",
+      "weave"
+    ],
+    "نسيج شبكي": [
+      "mesh"
+    ],
+    "نسيج عنكبوت": [
+      "cobweb",
+      "spiderweb",
+      "web"
+    ],
+    "نسيم": [
+      "breeze"
+    ],
+    "نشارة": [
+      "sawdust",
+      "shavings"
+    ],
+    "نشارة خشب": [
+      "sawdust"
+    ],
+    "نشر": [
+      "saw"
+    ],
+    "نص": [
+      "text"
+    ],
+    "نص متحرك": [
+      "marquee"
+    ],
+    "نصائح": [
+      "tips"
+    ],
+    "نصال": [
+      "blades"
+    ],
+    "نصر": [
+      "victory"
+    ],
+    "نصف مفتوح": [
+      "ajar"
+    ],
+    "نصل": [
+      "blade"
+    ],
+    "نضح": [
+      "ooze"
+    ],
+    "نطاق": [
+      "scope",
+      "zone"
+    ],
+    "نطاقات": [
+      "bands"
+    ],
+    "نظارات": [
+      "glasses"
+    ],
+    "نظام": [
+      "system"
+    ],
+    "نظر": [
+      "looking"
+    ],
+    "نظرة": [
+      "gaze",
+      "looking",
+      "stare"
+    ],
+    "نظيف": [
+      "clean"
+    ],
+    "نعناع": [
+      "mint"
+    ],
+    "نعناعي": [
+      "mint"
+    ],
+    "نغمة": [
+      "note",
+      "tone"
+    ],
+    "نفاثات": [
+      "jets"
+    ],
+    "نفاثة": [
+      "jet"
+    ],
+    "نفث": [
+      "jet",
+      "puffing"
+    ],
+    "نفثات": [
+      "jets",
+      "puffs"
+    ],
+    "نفثة": [
+      "puff"
+    ],
+    "نفخ": [
+      "blow",
+      "blowing"
+    ],
+    "نفخات": [
+      "puffs"
+    ],
+    "نفخة": [
+      "puff"
+    ],
+    "نفس": [
+      "breath",
+      "soul"
+    ],
+    "نفسي": [
+      "psychic"
+    ],
+    "نفضة": [
+      "flick"
+    ],
+    "نفط": [
+      "oil"
+    ],
+    "نفق": [
+      "tunnel"
+    ],
+    "نقاط": [
+      "dots",
+      "points",
+      "score",
+      "specks",
+      "spots"
+    ],
+    "نقاط حياة": [
+      "hp"
+    ],
+    "نقر": [
+      "click",
+      "pluck",
+      "tap"
+    ],
+    "نقرات": [
+      "clicks"
+    ],
+    "نقرة": [
+      "click",
+      "flick"
+    ],
+    "نقش": [
+      "decal",
+      "engraving",
+      "glyph",
+      "inscription"
+    ],
+    "نقش بارز": [
+      "relief"
+    ],
+    "نقشة": [
+      "pattern"
+    ],
+    "نقط": [
+      "dots"
+    ],
+    "نقطة": [
+      "dot",
+      "point",
+      "spot"
+    ],
+    "نقطة تفتيش": [
+      "checkpoint"
+    ],
+    "نقطة حفظ": [
+      "checkpoint"
+    ],
+    "نقطة مسار": [
+      "waypoint"
+    ],
+    "نقع": [
+      "soak",
+      "soaking"
+    ],
+    "نقل": [
+      "haul",
+      "transfer"
+    ],
+    "نقود": [
+      "coin",
+      "coins",
+      "money"
+    ],
+    "نقوش": [
+      "glyphs",
+      "markings",
+      "runes"
+    ],
+    "نمط": [
+      "mode",
+      "pattern",
+      "style"
+    ],
+    "نمل": [
+      "ants"
+    ],
+    "نمو": [
+      "growth"
+    ],
+    "نمو مفرط": [
+      "overgrowth"
+    ],
+    "نموذج": [
+      "model"
+    ],
+    "نهار": [
+      "day",
+      "daylight"
+    ],
+    "نهاية": [
+      "end",
+      "finish"
+    ],
+    "نهر": [
+      "river"
+    ],
+    "نهر جليدي": [
+      "glacier"
+    ],
+    "نواة": [
+      "core"
+    ],
+    "نوافذ": [
+      "windows"
+    ],
+    "نور": [
+      "light"
+    ],
+    "نور قمر": [
+      "moonlight"
+    ],
+    "نول": [
+      "loom"
+    ],
+    "نوم": [
+      "sleep",
+      "sleeping"
+    ],
+    "نيران": [
+      "fire",
+      "flames"
+    ],
+    "نيزك": [
+      "meteor"
+    ],
+    "نيون": [
+      "neon"
+    ],
+    "هائل": [
+      "huge"
+    ],
+    "هابط": [
+      "descending"
+    ],
+    "هابطة جليدية": [
+      "icicle"
+    ],
+    "هاتف": [
+      "handset",
+      "phone"
+    ],
+    "هادئ": [
+      "calm",
+      "gentle",
+      "quiet",
+      "soft"
+    ],
+    "هارب": [
+      "harp"
+    ],
+    "هالة": [
+      "aura",
+      "halo"
+    ],
+    "هامد": [
+      "dead"
+    ],
+    "هامش": [
+      "fringe"
+    ],
+    "هاون": [
+      "mortar"
+    ],
+    "هاوية": [
+      "chasm",
+      "cliff"
+    ],
+    "هباب": [
+      "soot"
+    ],
+    "هبة": [
+      "gust"
+    ],
+    "هبة مفاجئة": [
+      "squall"
+    ],
+    "هبوب": [
+      "blowing"
+    ],
+    "هبوط": [
+      "descent",
+      "land",
+      "landing",
+      "touchdown"
+    ],
+    "هبوط خاطف": [
+      "swoop"
+    ],
+    "هبوطا": [
+      "downward"
+    ],
+    "هتاف": [
+      "chant"
+    ],
+    "هجمة": [
+      "attack"
+    ],
+    "هجوم": [
+      "attack",
+      "rush"
+    ],
+    "هدب": [
+      "fringe"
+    ],
+    "هدف": [
+      "aim",
+      "goal",
+      "objective",
+      "target"
+    ],
+    "هدوء": [
+      "calm"
+    ],
+    "هدير": [
+      "rumble"
+    ],
+    "هراوة": [
+      "baton",
+      "club"
+    ],
+    "هرم": [
+      "pyramid"
+    ],
+    "هز": [
+      "shake"
+    ],
+    "هزة": [
+      "jolt",
+      "quake",
+      "tremor"
+    ],
+    "هزة أرضية": [
+      "earthquake"
+    ],
+    "هزلي": [
+      "comic"
+    ],
+    "هزيمة": [
+      "defeat"
+    ],
+    "هسيس": [
+      "hiss"
+    ],
+    "هطول": [
+      "raining"
+    ],
+    "هلال": [
+      "crescent",
+      "meniscus"
+    ],
+    "هلالي": [
+      "crescent"
+    ],
+    "هلام": [
+      "gel",
+      "jelly"
+    ],
+    "همهمة": [
+      "hum",
+      "humming"
+    ],
+    "هندسة معمارية": [
+      "architecture"
+    ],
+    "هندسي": [
+      "geometric"
+    ],
+    "هندسية": [
+      "geometric"
+    ],
+    "هواء": [
+      "air"
+    ],
+    "هوائي": [
+      "aerial",
+      "antenna"
+    ],
+    "هوابط جليدية": [
+      "icicles"
+    ],
+    "هوة": [
+      "chasm",
+      "pit"
+    ],
+    "هولوغرافي": [
+      "holographic"
+    ],
+    "هولوغرام": [
+      "hologram"
+    ],
+    "هيئة": [
+      "figure",
+      "form"
+    ],
+    "هيدروليكي": [
+      "hydraulic"
+    ],
+    "هيكل": [
+      "chassis",
+      "housing",
+      "hull",
+      "rig"
+    ],
+    "وابل": [
+      "barrage",
+      "downpour",
+      "hail",
+      "shower",
+      "volley"
+    ],
+    "واجهة": [
+      "facade",
+      "hud",
+      "ui"
+    ],
+    "واجهة عرض": [
+      "hud"
+    ],
+    "واجهة مبنى": [
+      "facade"
+    ],
+    "واجهة مستخدم": [
+      "ui"
+    ],
+    "واحد": [
+      "one",
+      "single"
+    ],
+    "واحدة": [
+      "one"
+    ],
+    "واد": [
+      "valley"
+    ],
+    "وادي": [
+      "valley"
+    ],
+    "واسع": [
+      "wide"
+    ],
+    "واضح": [
+      "sharp"
+    ],
+    "واق": [
+      "protective"
+    ],
+    "واقف": [
+      "standing"
+    ],
+    "واقي وجه": [
+      "visor"
+    ],
+    "وامض": [
+      "flashing",
+      "twinkling"
+    ],
+    "وبر": [
+      "fluff",
+      "lint"
+    ],
+    "وتد": [
+      "peg"
+    ],
+    "وتر": [
+      "chord",
+      "string"
+    ],
+    "وتيرة": [
+      "cadence"
+    ],
+    "وثائق": [
+      "documents"
+    ],
+    "وثب": [
+      "bounce",
+      "hopping",
+      "jumping",
+      "skipping"
+    ],
+    "وثبة": [
+      "hop",
+      "leap",
+      "rebound"
+    ],
+    "وجنة": [
+      "cheek"
+    ],
+    "وجنتان": [
+      "cheeks"
+    ],
+    "وجه": [
+      "face"
+    ],
+    "وجهة": [
+      "destination",
+      "direction"
+    ],
+    "وحدة تحكم": [
+      "console"
+    ],
+    "وحش": [
+      "beast",
+      "monster"
+    ],
+    "وحل": [
+      "mud"
+    ],
+    "وراء": [
+      "behind"
+    ],
+    "وردة": [
+      "flower",
+      "rose",
+      "rosette"
+    ],
+    "وردي": [
+      "pink",
+      "rose"
+    ],
+    "ورشة": [
+      "workshop"
+    ],
+    "ورق": [
+      "leaf",
+      "paper"
+    ],
+    "ورق معدني": [
+      "foil"
+    ],
+    "ورق مقوى": [
+      "cardboard"
+    ],
+    "ورقة": [
+      "card",
+      "leaf",
+      "paper",
+      "sheet"
+    ],
+    "ورنيش": [
+      "lacquer"
+    ],
+    "وريد": [
+      "vein"
+    ],
+    "وزن": [
+      "weight"
+    ],
+    "وسادة": [
+      "cushion",
+      "pad"
+    ],
+    "وسام": [
+      "badge",
+      "medal"
+    ],
+    "وسخ": [
+      "dirt"
+    ],
+    "وسط": [
+      "mid"
+    ],
+    "وسطي": [
+      "central"
+    ],
+    "وسم": [
+      "marking"
+    ],
+    "وشاح": [
+      "mantle",
+      "ribbon",
+      "sash",
+      "scarf"
+    ],
+    "وصل": [
+      "join",
+      "joining"
+    ],
+    "وصلات": [
+      "seams"
+    ],
+    "وصلة": [
+      "coupling",
+      "joint",
+      "link",
+      "seam"
+    ],
+    "وصول": [
+      "access",
+      "arrival"
+    ],
+    "وصي": [
+      "guardian"
+    ],
+    "وضع": [
+      "mode",
+      "place",
+      "placement",
+      "status"
+    ],
+    "وضعية": [
+      "stance"
+    ],
+    "وطء": [
+      "tread"
+    ],
+    "وعاء": [
+      "bowl",
+      "pot"
+    ],
+    "وفاة": [
+      "death"
+    ],
+    "وقائي": [
+      "protective"
+    ],
+    "وقت": [
+      "time",
+      "timing"
+    ],
+    "وقت انتظار": [
+      "cooldown"
+    ],
+    "وقع أقدام": [
+      "footsteps"
+    ],
+    "وقع قدم": [
+      "footfall",
+      "footstep"
+    ],
+    "وقفة": [
+      "stance"
+    ],
+    "وقود إشعال": [
+      "kindling"
+    ],
+    "وقوف": [
+      "stand",
+      "standing"
+    ],
+    "ومضات": [
+      "flashes",
+      "glints"
+    ],
+    "ومضة": [
+      "blink"
+    ],
+    "وميض": [
+      "blinking",
+      "flash",
+      "flashing",
+      "flicker",
+      "flickering",
+      "twinkle"
+    ],
+    "وميض متقطع": [
+      "strobe"
+    ],
+    "ونش": [
+      "winch"
+    ],
+    "وهج": [
+      "flare",
+      "glare",
+      "glow"
+    ],
+    "وهج متبق": [
+      "afterglow"
+    ],
+    "وهج نار": [
+      "firelight"
+    ],
+    "يابس": [
+      "dry"
+    ],
+    "يابسة": [
+      "land"
+    ],
+    "ياقة": [
+      "collar"
+    ],
+    "ياقوت": [
+      "ruby"
+    ],
+    "ياقوتي": [
+      "ruby"
+    ],
+    "يبدو": [
+      "appears"
+    ],
+    "يتدحرج": [
+      "rolls"
+    ],
+    "يترسب": [
+      "settles"
+    ],
+    "يتلاشى": [
+      "dissolves",
+      "fades"
+    ],
+    "يحترق": [
+      "burns"
+    ],
+    "يحمي": [
+      "protect"
+    ],
+    "يخفت": [
+      "fades"
+    ],
+    "يد": [
+      "hand",
+      "handle"
+    ],
+    "يدور": [
+      "orbiting"
+    ],
+    "يدوي": [
+      "handheld"
+    ],
+    "يذوب": [
+      "dissolves"
+    ],
+    "يراعات": [
+      "fireflies"
+    ],
+    "يراعة": [
+      "firefly"
+    ],
+    "يرفع": [
+      "lifts"
+    ],
+    "يزيل": [
+      "clears"
+    ],
+    "يسار": [
+      "left"
+    ],
+    "يسارا": [
+      "leftward"
+    ],
+    "يستقر": [
+      "settles"
+    ],
+    "يسقط": [
+      "falls"
+    ],
+    "يشفي": [
+      "heal"
+    ],
+    "يطلق": [
+      "shoots"
+    ],
+    "يظهر": [
+      "appear",
+      "appears"
+    ],
+    "يعكس": [
+      "reflect"
+    ],
+    "يغطي": [
+      "covers"
+    ],
+    "يفتح": [
+      "opens"
+    ],
+    "يلتقط": [
+      "catches"
+    ],
+    "يمسك": [
+      "catches"
+    ],
+    "يمين": [
+      "right"
+    ],
+    "يمينا": [
+      "rightward"
+    ],
+    "ينبوع": [
+      "fountain",
+      "spring"
+    ],
+    "ينبوع حار": [
+      "geyser"
+    ],
+    "ينزلق": [
+      "slides"
+    ],
+    "ينفتح": [
+      "opens"
+    ],
+    "ينفجر": [
+      "explode"
+    ],
+    "ينقسم": [
+      "splits"
+    ],
+    "ينقشع": [
+      "clears"
+    ],
+    "ينكسر": [
+      "breaks",
+      "snaps"
+    ],
+    "يوم": [
+      "day"
+    ]
+  }
+}
