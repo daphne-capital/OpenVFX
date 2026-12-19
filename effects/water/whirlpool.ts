@@ -253,6 +253,19 @@ export default defineEffect({
       density: 2,
       params: { spin: 1, arms: 7, foam: 0, chop: 1.25, debris: 36, spray: 0 },
     },
+    rustyRing: {
+      about: 'A swirling ring of rusty water draws flecks of iron sediment inward from its rippling edge.',
+      colors: ['#78321e', '#47251c', '#b35a30'],
+      parts: {
+        basin: { off: true }, light: { off: true },
+        debris: { colors: ['#c86b33', '#85371e', '#e8a569'], size: 1.15 },
+        foam: { colors: ['#6e4130', '#ad5931', '#a7c9c7'] },
+      },
+      speed: 0.78,
+      glow: 0.08,
+      density: 3,
+      params: { arms: 3, twist: 10, eye: 0.42, foam: 0.85, chop: 0.85, debris: 36, spray: 0 },
+    },
     sandyCurrent: {
       about: 'A shallow turquoise current sweeps golden sand grains into a tight spiral.',
       colors: ['#238b97', '#134963', '#8ad6dc'],

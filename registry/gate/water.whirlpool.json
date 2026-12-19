@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/whirlpool.ts": "02fb4ecc18767a7740104d66fa9ee4fa47583414f8fc3a64ffbad131f4ee4461",
+    "effects/water/whirlpool.ts": "b3339952f2676e54ca558cec6f3ba3d0da1a6c92c971769430e0c0845e7f4300",
     "shapes/whirlpool.ts": "9adf42fce5444d3f4b410af169564c715e4961a41550b56d678e7869b6b2b917"
   },
-  "core": "e7e13f670",
+  "core": "3d8004f42",
   "warned": [
     "has-event"
   ],
@@ -42,6 +42,7 @@
       "acid",
       "lava",
       "foamRing",
+      "rustyRing",
       "sandyCurrent",
       "calm"
     ],
@@ -51,6 +52,7 @@
       "acid": 1.779,
       "lava": 2.174,
       "foamRing": 1.779,
+      "rustyRing": 1.779,
       "sandyCurrent": 1.647,
       "calm": 1.745
     },

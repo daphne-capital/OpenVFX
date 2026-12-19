@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.sunlit-weave",
+  "search": {
+    "variants": {
+      "backlit": {
+        "e": [
+          "sunlight through woven fabric",
+          "backlit linen curtain"
+        ],
+        "c": [
+          "sun filtering through cloth"
+        ]
+      }
+    }
+  }
+}

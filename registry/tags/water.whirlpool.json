@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.whirlpool",
   "src": {
-    "effects/water/whirlpool.ts": "02fb4ecc18767a7740104d66fa9ee4fa47583414f8fc3a64ffbad131f4ee4461"
+    "effects/water/whirlpool.ts": "b3339952f2676e54ca558cec6f3ba3d0da1a6c92c971769430e0c0845e7f4300"
   },
   "kind": "vortex",
   "kind2": null,
@@ -151,6 +151,18 @@
         "c": [
           "sand in water",
           "sandy current"
+        ]
+      },
+      "rustyRing": {
+        "e": [
+          "swirling rusty water ring",
+          "rust brown whirlpool",
+          "iron sediment eddy",
+          "rusty water vortex"
+        ],
+        "c": [
+          "rusty water",
+          "swirling sediment"
         ]
       }
     },
