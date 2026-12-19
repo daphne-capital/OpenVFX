@@ -289,6 +289,25 @@ describe('core/find', () => {
     }
   });
 
+  test('a translated name keeps standard API and description matches without prefix noise', async () => {
+    const data = [
+      { id: 'wind.fan', title: 'Fan', find: { es: ['abanico'] }, variants: ['abanico'] },
+      { id: 'scene.dancer', title: 'Dancer', params: ['abanico'] },
+      { id: 'scene.stage', title: 'Stage', use: 'An abanico appears' },
+      { id: 'scene.prefix', title: 'Abanicoscope' },
+      { id: 'scene.rejected', title: 'Rejected', parts: ['abanico'], quality: 0 },
+    ];
+    const files = splitIndex(buildIndex(data), { registry: 'names', themes, elements });
+    const store = { manifest: JSON.parse(files.get('manifest.json')!), get: async (path: string) => JSON.parse(files.get(path)!) };
+    for (const lang of [undefined, 'es']) {
+      const found = rank(data, 'abanico', { lang });
+      assert.deepEqual(found.map((m) => m.effect), ['wind.fan', 'scene.dancer', 'scene.stage']);
+      assert.deepEqual(found.map((m) => m.lang), ['es', undefined, undefined]);
+      assert.deepEqual(await findIndexed('abanico', store, { lang }), found);
+      assert.deepEqual(rank(data, 'abanico', { lang, limit: 1 }), found.slice(0, 1));
+    }
+  });
+
   test('standard hits protect false friends and the word table unless a language is explicit', async () => {
     const translated = { de: ['gift', 'brand', 'bad'], es: ['red', 'sin', 'once', 'moneda'], fr: ['pain'], ja: ['金币'] };
     const english = { id: 'scene.words', title: 'Words', find: { en: ['gift', 'brand', 'bad', 'red', 'sin', 'once', 'pain'] } };
