@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.drone-morse",
   "src": {
-    "effects/light/drone-morse.ts": "4b83b08484f0eb265b39a1d7020551223807acd642f61c2e3e36710de59b2158"
+    "effects/light/drone-morse.ts": "a3f2feb2eb75e622cf2dfcfbebe57c860a64e47e20d6f56704e6fc4f2c289281"
   },
   "kind": "lamprow",
   "kind2": null,
@@ -95,6 +95,17 @@
         "c": [
           "soft waypoint flashes",
           "distant hovering beacon"
+        ]
+      },
+      "codedEyes": {
+        "e": [
+          "eyes flash in coded bursts",
+          "robot eyes blinking sos",
+          "eyes signalling morse code"
+        ],
+        "c": [
+          "flashing robot eyes",
+          "red eyes pulsing"
         ]
       }
     },

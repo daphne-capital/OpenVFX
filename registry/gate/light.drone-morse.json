@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/drone-morse.ts": "4b83b08484f0eb265b39a1d7020551223807acd642f61c2e3e36710de59b2158",
+    "effects/light/drone-morse.ts": "a3f2feb2eb75e622cf2dfcfbebe57c860a64e47e20d6f56704e6fc4f2c289281",
     "shapes/drone-morse.ts": "b511faaad6a4b79a5f9390d4e519a959c0754dab068cf320ad915422e737a119"
   },
-  "core": "3d8004f42",
+  "core": "20e2d05da",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -30,12 +30,14 @@
     "variants": [
       "rescue",
       "scout",
-      "fixed"
+      "fixed",
+      "codedEyes"
     ],
     "variantReach": {
       "rescue": 2.316,
       "scout": 1.42,
-      "fixed": 1.8
+      "fixed": 1.8,
+      "codedEyes": 3.504
     },
     "closest": {
       "id": "water.starlight-ripples",

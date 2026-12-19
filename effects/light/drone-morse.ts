@@ -40,6 +40,16 @@ export default defineEffect({
     rescue: { about: 'Large amber rescue lamps on a wide airframe.', colors: ['#ff9632', '#8b3f2f', '#ffe460'], params: { span: 1.32, lens: 0.96 } },
     scout: { about: 'A compact blue scout with small rotors and narrow glints.', colors: ['#39c6ff', '#32529b', '#8cfff8'], params: { span: 0.84, depth: 0.55, rotor: 0.38, rays: 0.4, lens: 0.55 } },
     fixed: { about: 'Slow, soft-edged pulses from a stationary drone for a distant waypoint.', speed: 0.7, params: { hover: 0, edge: 0.47, depth: 0.92, rotor: 0.61 } },
+    codedEyes: {
+      about: 'Two red robot eyes flash SOS in short and long bursts.',
+      colors: ['#ffbb52', '#651124', '#f22a37'],
+      params: { hover: 0, span: 0.82, depth: 0.53, lens: 0.96, rays: 0.58, edge: 0.13 },
+      parts: {
+        airframe: { off: true },
+        frontLights: { stretch: [1, 1.8], offset: [0, 0.954] },
+        rearLights: { offset: [0, -0.53] },
+      },
+    },
   },
   build(fx) {
     const { span, depth, rotor, lens, rays, edge, hover } = fx.p as Record<'span' | 'depth' | 'rotor' | 'lens' | 'rays' | 'edge' | 'hover', number>;

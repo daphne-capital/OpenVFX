@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.cloud-web",
   "src": {
-    "effects/ambient/cloud-web.ts": "263b847477d8f630d39c27cebdc24726905dc8e4dda10bd58753ad5b9e88f683"
+    "effects/ambient/cloud-web.ts": "d5d040f9aa85bfebd7e070df87a39fbbdccbb260780f71cde069eccdebf964f6"
   },
   "kind": "branch",
   "kind2": "fog",
@@ -110,6 +110,17 @@
         "c": [
           "luminous mesh",
           "glowing green lattice"
+        ]
+      },
+      "glassNet": {
+        "e": [
+          "glass threads weaving a net",
+          "reflective glass mesh",
+          "glinting crystal filaments"
+        ],
+        "c": [
+          "clear strands knitting together",
+          "shimmering web forming"
         ]
       }
     },

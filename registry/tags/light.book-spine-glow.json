@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.book-spine-glow",
   "src": {
-    "effects/light/book-spine-glow.ts": "464916e3b0c8aa66fe49fb2e40d91641debab0ceb96456dce7734b25b5b1c9fe"
+    "effects/light/book-spine-glow.ts": "2bbf56b7e5393070d7d353304af0fc9c83945e298d23db6efb3e45ff68796f1b"
   },
   "kind": "rim",
   "kind2": "glints",
@@ -95,6 +95,19 @@
           "widening green slit",
           "hidden door sparkles",
           "emerald bookcase clue"
+        ]
+      },
+      "doorSeam": {
+        "e": [
+          "door seams pulsing dull orange",
+          "glowing double door joint",
+          "orange light through door crack",
+          "pulsing door panel gap"
+        ],
+        "c": [
+          "closed door",
+          "vertical seam",
+          "dim orange pulse"
         ]
       }
     },
