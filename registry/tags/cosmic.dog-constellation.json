@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "cosmic.dog-constellation",
+  "src": {
+    "effects/cosmic/dog-constellation.ts": "c31f91da027ccf63a0f05215d8599cf4650e67077af02b11cfa856544e624079"
+  },
+  "kind": "trace",
+  "kind2": "glints",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "cosmic",
+      "light"
+    ],
+    "c": [
+      "reward",
+      "summon"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T02:20:50.564Z",
+  "passes": 1,
+  "note": "Star points and drawn links form the entire canine outline.",
+  "flags": []
+}

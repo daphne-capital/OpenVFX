@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.frozen-crowd-crossing",
+  "src": {
+    "effects/ambient/frozen-crowd-crossing.ts": "287a720f753b810eec47848247c7b44eb6855592b67093417cf7909d959e98aa"
+  },
+  "kind": "figure",
+  "kind2": "flock",
+  "objects": [
+    "clock",
+    "rearCrowd",
+    "nearCrowd",
+    "walker"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "arcane"
+    ],
+    "c": [
+      "status",
+      "debuff"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T02:20:50.989Z",
+  "passes": 1,
+  "note": "Removing the dial and all pedestrians leaves nothing drawn.",
+  "flags": []
+}

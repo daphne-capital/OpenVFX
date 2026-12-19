@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.thread-cinch",
+  "src": {
+    "effects/light/thread-cinch.ts": "3d55e9822e43eb4f60c3a0446503bfdbd67cf86d46e47c6b591f990182c8c428"
+  },
+  "kind": "cord",
+  "kind2": "glints",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "arcane"
+    ],
+    "c": [
+      "debuff"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T02:20:50.705Z",
+  "passes": 1,
+  "note": "The luminous thread loops, tightens and catches small glints.",
+  "flags": []
+}

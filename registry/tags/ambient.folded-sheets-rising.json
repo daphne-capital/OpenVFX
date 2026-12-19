@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "ambient.folded-sheets-rising",
+  "src": {
+    "effects/ambient/folded-sheets-rising.ts": "864471b40c92fff1aa2961b700ef273ff7e334d4f821b28304209b8677c5f589"
+  },
+  "kind": "wave",
+  "kind2": null,
+  "objects": [
+    "bottomSheet",
+    "innerSheets",
+    "topSheet"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "arcane"
+    ],
+    "c": [
+      "wind",
+      "summon"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T02:20:50.549Z",
+  "passes": 1,
+  "note": "Only drifting lint remains; the sequential lift disappears with the linen.",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

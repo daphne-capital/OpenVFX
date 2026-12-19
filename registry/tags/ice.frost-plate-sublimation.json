@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ice.frost-plate-sublimation",
+  "src": {
+    "effects/ice/frost-plate-sublimation.ts": "09d13426b14a668481c57fc9563c8826c42930b265dc787e4c0a253f93d18c92"
+  },
+  "kind": "vapour",
+  "kind2": "creep",
+  "objects": [
+    "plate"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "smoke"
+    ],
+    "c": [
+      "destruction"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T02:20:50.971Z",
+  "passes": 1,
+  "note": "Mist rises from receding edges with crystals and a final curl.",
+  "flags": []
+}

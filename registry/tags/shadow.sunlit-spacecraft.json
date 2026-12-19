@@ -7,23 +7,24 @@
   "kind": "shadow",
   "kind2": "lightcast",
   "objects": [
-    "spacecraft"
+    "spacecraft",
+    "sun"
   ],
   "bare": "y",
   "cats": {
     "y": [
       "shadow",
-      "vehicle",
       "light"
     ],
     "c": [
-      "cosmic"
+      "cosmic",
+      "vehicle"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T01:35:52.968Z",
-  "passes": 1,
-  "note": "Split: the shuttle leaves its winged projection crossing sunlit ground.",
+  "at": "2026-12-19T02:20:49.967Z",
+  "passes": 2,
+  "note": "Split: spacecraft is the vehicle; its ground shadow crosses the light.",
   "flags": [
     "split-shape:spacecraft:sunlit-spacecraft#shuttleCast"
   ],

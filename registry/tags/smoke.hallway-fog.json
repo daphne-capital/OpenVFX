@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "smoke.hallway-fog",
+  "src": {
+    "effects/smoke/hallway-fog.ts": "73a59db6afd6eb9d6665ac736c14517003ccf18602340db412952764476639c1"
+  },
+  "kind": "fog",
+  "kind2": null,
+  "objects": [
+    "skirting",
+    "arches"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": [
+      "wind",
+      "weather"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T02:20:49.997Z",
+  "passes": 1,
+  "note": "Low fog banks and wisps retreat around a bend.",
+  "flags": []
+}

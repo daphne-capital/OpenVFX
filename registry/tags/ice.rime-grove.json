@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ice.rime-grove",
+  "src": {
+    "effects/ice/rime-grove.ts": "7fec8f606d36502d86f363a2da5f82272d0105d1b6d45e2db9ac189b28f29f91"
+  },
+  "kind": "creep",
+  "kind2": "sweep",
+  "objects": [
+    "pines"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "wind",
+      "weather"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T02:20:50.861Z",
+  "passes": 1,
+  "note": "Split: pines are scenery; moving glaze, gusts and crystals remain.",
+  "flags": []
+}

@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "shadow.rotating-umbrella",
+  "src": {
+    "effects/shadow/rotating-umbrella.ts": "b3cb6bc8aa9b9a18398cb0e1d4e615cfac38f2cd0e54a33bfcf1022aee463d14"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "grass"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T02:20:49.736Z",
+  "passes": 1,
+  "note": "Split: grass is ground scenery; canopy and ribs are rotating shade.",
+  "flags": [],
   "search": {
     "variants": {
       "spinning": {

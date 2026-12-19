@@ -21,9 +21,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T01:35:53.080Z",
-  "passes": 1,
-  "note": "Twin curling tracks and scattered ice grains taper to a stop.",
+  "at": "2026-12-19T02:20:50.935Z",
+  "passes": 2,
+  "note": "Twin curving tracks, a contact mark and scattered ice grains remain.",
   "flags": [
     "moving-matter:granite",
     "moving-matter:handle"

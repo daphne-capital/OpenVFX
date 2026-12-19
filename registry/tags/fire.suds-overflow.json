@@ -21,15 +21,11 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T00:40:22.345Z",
-  "passes": 1,
-  "note": "Burning foam surges over the edge, shedding bubbles and cinders.",
+  "at": "2026-12-19T02:20:50.491Z",
+  "passes": 2,
+  "note": "Flames flare behind spilling lather, scattered bubbles and cinders.",
   "flags": [
     "moving-matter:rim"
-  ],
-  "learned": [
-    "metallic froth spilling over bowl",
-    "glowing teal foam bubbling over"
   ],
   "search": {
     "en": {
@@ -110,5 +106,9 @@
     "by": "look:gpt-6.3-astra",
     "at": "2026-12-19T01:05:32.015Z",
     "src": "f26d066b07ee866204effea40be6134a88651d6ada6524a94d1b1376b360cb95"
-  }
+  },
+  "learned": [
+    "metallic froth spilling over bowl",
+    "glowing teal foam bubbling over"
+  ]
 }

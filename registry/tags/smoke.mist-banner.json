@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "smoke.mist-banner",
+  "src": {
+    "effects/smoke/mist-banner.ts": "1d3853d80280e2637ddac52ce31e38132c8889d4026d10009c8aa3d9df49af39"
+  },
+  "kind": "fog",
+  "kind2": null,
+  "objects": [
+    "banner"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": [
+      "celebration",
+      "weather"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T02:20:50.150Z",
+  "passes": 1,
+  "note": "Two drifting mist layers part amid small dew particles.",
+  "flags": []
+}
