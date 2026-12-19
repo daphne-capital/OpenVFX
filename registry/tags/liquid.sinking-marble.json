@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "liquid.sinking-marble",
+  "src": {
+    "effects/liquid/sinking-marble.ts": "9b838548e7bf3cc0894942c7a01b36ad0d9fc212a14edda919b10b5ea9f429bf"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [
+    "marble"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid",
+      "trail",
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T05:13:51.741Z",
+  "passes": 1,
+  "note": "Twisting dye ribbons and beads descend beneath a surface ripple.",
+  "flags": [
+    "moving-matter:marble"
+  ]
+}

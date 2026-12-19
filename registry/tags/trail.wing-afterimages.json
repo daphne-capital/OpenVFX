@@ -21,9 +21,9 @@
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T03:46:21.645Z",
-  "passes": 1,
-  "note": "Split: leading wings beat; traces and fading wing copies remain.",
+  "at": "2026-12-19T05:13:52.099Z",
+  "passes": 2,
+  "note": "Only wings beat and move; stationary feathered echoes and traces remain.",
   "flags": [
     "split-shape:wings:wing-print#wingPrint"
   ],

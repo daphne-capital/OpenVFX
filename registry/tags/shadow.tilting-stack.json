@@ -17,9 +17,9 @@
     "c": []
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T04:36:21.538Z",
-  "passes": 1,
-  "note": "Split: books are props; rocking cast shadow and contact shading remain.",
+  "at": "2026-12-19T05:13:52.009Z",
+  "passes": 2,
+  "note": "Books are solid; their rocking silhouette and contact shadow remain.",
   "flags": [
     "split-shape:books:tilting-stack#bookPile"
   ],

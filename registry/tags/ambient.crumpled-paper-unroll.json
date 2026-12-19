@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.crumpled-paper-unroll",
+  "src": {
+    "effects/ambient/crumpled-paper-unroll.ts": "d1327c4db614f05acec4e65c3c4928c35716ff398335ad757d574f838c534ce3"
+  },
+  "kind": "peel",
+  "kind2": "deform",
+  "objects": [
+    "paper",
+    "writing",
+    "curl"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "pickup",
+      "text"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T05:13:52.086Z",
+  "passes": 1,
+  "note": "The note, its writing and its curling edge comprise every layer.",
+  "flags": []
+}

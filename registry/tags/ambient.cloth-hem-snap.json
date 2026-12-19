@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.cloth-hem-snap",
+  "src": {
+    "effects/ambient/cloth-hem-snap.ts": "dca462eb544866c59d88e14d0351439944db5d0ff43f72465436cdee187d57a8"
+  },
+  "kind": "peel",
+  "kind2": "strips",
+  "objects": [
+    "cloth",
+    "turnback",
+    "stitching"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T05:13:51.867Z",
+  "passes": 1,
+  "note": "All three layers belong to the cloth and its stitched hem.",
+  "flags": []
+}

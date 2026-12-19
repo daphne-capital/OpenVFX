@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "impact.red-paint-scrape",
+  "src": {
+    "effects/impact/red-paint-scrape.ts": "b149f818c685221ea3de3409c2225a90fbc2b7c0f48b868929b22056e6a9b690"
+  },
+  "kind": "creep",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact",
+      "destruction"
+    ],
+    "c": [
+      "slash"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T05:13:52.076Z",
+  "passes": 1,
+  "note": "An advancing scrape reveals dark primer and ejects enamel flakes.",
+  "flags": []
+}
