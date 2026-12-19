@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "light.floor-band-flicker",
+  "src": {
+    "effects/light/floor-band-flicker.ts": "637bced32e87eeec01687374f38420edfdb74d654e3b7c0fcd92f07a493f52bc"
+  },
+  "kind": "lightcast",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T09:43:29.098Z",
+  "passes": 1,
+  "note": "A narrow projected band flickers, dimming its spill and glints together.",
+  "flags": []
+}

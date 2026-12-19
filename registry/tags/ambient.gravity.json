@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.gravity",
   "src": {
-    "effects/ambient/gravity.ts": "592550f661ac09cc1a0b0f11ed75c3d96d0fc16c0e471bc50b89a4ad6ef3b367"
+    "effects/ambient/gravity.ts": "e3ebe2a22cd502563f34a887007f0c561799e7d816e3679bf377face77f757e6"
   },
   "kind": "deform",
   "kind2": "rings",
@@ -10,16 +10,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "liquid"
+      "liquid",
+      "water"
     ],
     "c": [
-      "ambient"
+      "cosmic"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T09:43:29.114Z",
   "passes": 1,
-  "note": "the trembling drop and its ripples are the whole effect",
+  "note": "A trembling liquid sphere ripples, gathers bubbles and bursts into droplets.",
   "flags": [],
   "search": {
     "en": {

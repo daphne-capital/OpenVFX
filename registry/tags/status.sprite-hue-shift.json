@@ -10,21 +10,20 @@
     "wings",
     "sprite"
   ],
-  "bare": "c",
+  "bare": "y",
   "cats": {
     "y": [
       "status",
       "aura"
     ],
     "c": [
-      "buff",
-      "summon"
+      "buff"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T08:34:13.849Z",
-  "passes": 1,
-  "note": "Split: wings and body form character; only tinting aura remains.",
+  "at": "2026-12-19T09:43:28.194Z",
+  "passes": 2,
+  "note": "Split: wings and body form the creature; its aura changes hue.",
   "flags": [
     "split-shape:wings:hue-sprite#hueSprite",
     "split-shape:sprite:hue-sprite#hueSprite"

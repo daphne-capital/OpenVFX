@@ -1,6 +1,25 @@
 {
   "v": 1,
   "id": "water.damp-wipe",
+  "src": {
+    "effects/water/damp-wipe.ts": "18b5c7e7f46a871aceb2e3597f6838c0f1b00ba514e60fdd70e9a8411a76da2a"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "liquid"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T09:43:28.311Z",
+  "passes": 1,
+  "note": "Wet film, sheen and beads retreat inward from both margins.",
+  "flags": [],
   "learned": [
     "wet paper lightens from edges"
   ]

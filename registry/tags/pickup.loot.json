@@ -2,25 +2,28 @@
   "v": 1,
   "id": "pickup.loot",
   "src": {
-    "effects/pickup/loot.ts": "632863df3ee71ddef9be2f9ffd3b18e0acf69d4e41cf67c7569f09ec81d64fce"
+    "effects/pickup/loot.ts": "f7310bb2721a11012342ae4a0eda919b447e6b8c04a5ecb6990040a4b96697ee"
   },
-  "kind": "other",
-  "kind2": "glow",
+  "kind": "lightcast",
+  "kind2": "glints",
   "objects": [
     "chest"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "pickup"
+      "pickup",
+      "reward",
+      "light"
     ],
-    "c": []
+    "c": [
+      "celebration"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T09:43:28.360Z",
   "passes": 1,
-  "note": "spill of light and glints remain without chest",
-  "kindWords": "lid hinge reveal",
+  "note": "A widening light wedge catches rising glints, sparks and dust.",
   "flags": [],
   "search": {
     "en": {

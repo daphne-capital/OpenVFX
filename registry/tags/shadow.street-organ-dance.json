@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "shadow.street-organ-dance",
+  "src": {
+    "effects/shadow/street-organ-dance.ts": "3fe35c76b48d3dd120f0e55fcf1fee6bfa4c26b7b91d89ba684b4c927c898530"
+  },
+  "kind": "shadow",
+  "kind2": "orbit",
+  "objects": [
+    "cobbles",
+    "organ"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "celebration"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T09:43:28.287Z",
+  "passes": 1,
+  "note": "Split: cobbles are paving; lamplight and circling dancer shadows remain.",
+  "flags": []
+}

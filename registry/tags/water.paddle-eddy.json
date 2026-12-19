@@ -1,6 +1,32 @@
 {
   "v": 1,
   "id": "water.paddle-eddy",
+  "src": {
+    "effects/water/paddle-eddy.ts": "d5df9d5adf9e9716e613d81d95f255d723fb4ec4c430164069d1189cf0f37d2b"
+  },
+  "kind": "vortex",
+  "kind2": "motes",
+  "objects": [
+    "paddle"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "nature",
+      "light"
+    ],
+    "c": [
+      "trail"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T09:43:28.464Z",
+  "passes": 1,
+  "note": "Luminous plankton swirl along curling current filaments.",
+  "flags": [
+    "moving-matter:paddle"
+  ],
   "search": {
     "variants": {
       "dye": {

@@ -2,24 +2,28 @@
   "v": 1,
   "id": "wind.autogyro-rotor-spin-up",
   "src": {
-    "effects/wind/autogyro-rotor-spin-up.ts": "4bff38dab68f32d429befd176d80f377c30ed5aeba3b954eb603d671d5ddd396"
+    "effects/wind/autogyro-rotor-spin-up.ts": "ac141a4363538486ecc87a3d7f73f3c5b169aa8c73ffc5a235e2a750c603f02d"
   },
   "kind": "orbit",
-  "kind2": null,
+  "kind2": "trail",
   "objects": [
     "rotorMast"
   ],
   "bare": "y",
   "cats": {
     "y": [
+      "vehicle",
       "wind"
     ],
-    "c": []
+    "c": [
+      "tech",
+      "trail"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T09:43:29.353Z",
   "passes": 1,
-  "note": "blade smear, tip arcs and downwash dust remain",
+  "note": "Spinning blur disc, blade tip streaks, glints and downwash dust remain.",
   "flags": [],
   "search": {
     "en": {

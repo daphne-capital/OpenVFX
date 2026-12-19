@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ui.minute-numeral-pulse",
+  "src": {
+    "effects/ui/minute-numeral-pulse.ts": "414a3a55e2786bb8e986613c80ce059a2f3f29156d0f649c759dc67d96d18c1f"
+  },
+  "kind": "hud",
+  "kind2": "glyph",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "text"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T09:43:28.213Z",
+  "passes": 1,
+  "note": "Clock track, ticking hands and pulsing numerals form the display.",
+  "flags": []
+}

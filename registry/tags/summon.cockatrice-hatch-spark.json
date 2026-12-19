@@ -2,9 +2,9 @@
   "v": 1,
   "id": "summon.cockatrice-hatch-spark",
   "src": {
-    "effects/summon/cockatrice-hatch-spark.ts": "b2e6b727e81602416fac37f49129541e4c78fa16c0de8d0babc349b12d74da60"
+    "effects/summon/cockatrice-hatch-spark.ts": "b094f892d66fb46e034d0d44bcc6b3733e332176d89189ce1b63d75ecd407032"
   },
-  "kind": "shimmer",
+  "kind": "spray",
   "kind2": "vapour",
   "objects": [
     "heap",
@@ -14,18 +14,20 @@
   "cats": {
     "y": [
       "summon",
-      "fire"
+      "spawn"
     ],
     "c": [
-      "smoke",
-      "spawn"
+      "fire",
+      "smoke"
     ]
   },
-  "by": "text:gemini-3-flash",
-  "at": "2026-12-16T21:36:42.952Z",
-  "passes": 2,
-  "note": "heat shimmer, curling steam, cracks and sparks remain",
-  "flags": [],
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T09:43:28.744Z",
+  "passes": 1,
+  "note": "Glowing cracks, heat shimmer and curling steam precede a spark burst.",
+  "flags": [
+    "moving-matter:egg"
+  ],
   "search": {
     "en": {
       "e": [

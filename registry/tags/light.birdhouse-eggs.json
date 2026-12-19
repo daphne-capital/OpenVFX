@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "light.birdhouse-eggs",
+  "src": {
+    "effects/light/birdhouse-eggs.ts": "d3095c52142b36f4b22648fc006798d60020c2f9ad595d8a8dbac74505978881"
+  },
+  "kind": "lamprow",
+  "kind2": "lightcast",
+  "objects": [
+    "houses",
+    "eggs"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "nature"
+    ],
+    "c": [
+      "reward"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T09:43:29.048Z",
+  "passes": 1,
+  "note": "Entrance lights brighten in sequence with radiating beams.",
+  "flags": [],
   "search": {
     "variants": {
       "morningLight": {

@@ -2,10 +2,10 @@
   "v": 1,
   "id": "water.hot-tub-jet-columns",
   "src": {
-    "effects/water/hot-tub-jet-columns.ts": "0cb230bab054d05ff9d16e1a5696e53d08409e8752f8681b0310437528540724"
+    "effects/water/hot-tub-jet-columns.ts": "d3a1b7343f2fa9fb3e5a9e6df347298ef81ac00bdcee54b53a9f4ab0582c5c9b"
   },
   "kind": "liquid",
-  "kind2": "bubbles",
+  "kind2": "spray",
   "objects": [
     "tubDeck",
     "pumpLamp"
@@ -13,14 +13,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "water"
+      "water",
+      "liquid"
     ],
-    "c": []
+    "c": [
+      "tech"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T09:43:28.258Z",
   "passes": 1,
-  "note": "jet columns, spray and bubbles remain; deck and lamp off",
+  "note": "Shivering ripples precede rising jets with falling spray and bubbles.",
   "flags": [],
   "search": {
     "en": {
