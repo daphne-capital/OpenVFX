@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ice.snowflake-thaw",
+  "search": {
+    "variants": {
+      "glowingCircle": {
+        "e": [
+          "snowflakes melting on glowing circle",
+          "snow melts on luminous disk"
+        ],
+        "c": [
+          "snowflakes landing on magic circle"
+        ]
+      }
+    }
+  }
+}

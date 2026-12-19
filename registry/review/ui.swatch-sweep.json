@@ -1,15 +1,15 @@
 {
   "id": "ui.swatch-sweep",
-  "author": "astra-build-5329",
+  "author": "astra-build-6134",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ui/swatch-sweep.ts": "3e9e624cc4221b8d359bbc9b65e54f1863b72e9c3f643a85b841c9d14813527f",
+    "effects/ui/swatch-sweep.ts": "7c45b0f8fbe141ed07ca88415bd2d2f96dd4a389f355ba2f8c27e70055982bc0",
     "shapes/swatch-sweep.ts": "94431ac2a7cd4d874625e4552f17cd1c7b4c6432f55f319eeac187248bcd38f9"
   },
   "sheet": "37a20020bcd749b95bafea4c6be441a3a486722cf75f187aae85fd75e9a6d8a7",
-  "at": "2026-12-18T22:51:28.449Z",
+  "at": "2026-12-19T03:00:43.569Z",
   "history": []
 }

@@ -49,6 +49,7 @@ export default defineEffect({
   variants: {
     sunset: { about: 'A slow wash of peach and raspberry crosses three broad paint chips.', speed: 0.81, colors: ['#fe7246', '#aa2472', '#ffe67a'], params: { count: 3, breadth: 0.35, height: 0.39, tilt: 0.68 } },
     proofStrip: { about: 'A fine near-vertical scan checks a compact strip of eight print samples.', speed: 1.2, params: { count: 8, height: 0.22, tilt: 0.12, gap: 0.065, breadth: 0.12, lift: 0.025 }, parts: { glints: { off: true } } },
+    sliderTicks: { about: 'A bright glint picks out eight color slider ticks in turn from left to right.', scale: 0.54, colors: ['#2664b3', '#6733af', '#30beae', '#fff8cc'], params: { count: 8, height: 0.29, gap: 0.26, tilt: 0.1, breadth: 0.145, travel: 0.8, lift: 0.06, glint: 0.055 } },
     seaGlass: { about: 'Tall turquoise and violet cards lift in turn for a new palette unlock.', colors: ['#32cfc2', '#553cb1', '#beff9c'], params: { count: 4, lift: 0.14, gap: 0.23, height: 0.44, glint: 0.15 } },
   },
   build: palette(false),

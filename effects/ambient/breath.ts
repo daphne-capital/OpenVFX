@@ -10,6 +10,8 @@ export default defineEffect({
   id: 'ambient.breath',
   title: 'Breath plume',
   category: 'ambient',
+  kind: 'vapour',
+  objects: [],
   use: 'A character exhales in cold air, a dragon snorts or a runner pants. Place it at the mouth and point it the way they face; the breath leaves along +x and drifts up.',
   find: {
     en: ['breath', 'exhale', 'cold breath', 'frosty breath', 'steam breath', 'vapor', 'vapour', 'breathing', 'snort', 'winter air', 'plume'],
@@ -49,6 +51,17 @@ export default defineEffect({
     steam: {
       about: 'A soft pipe of steam: a narrow grey-white jet with no lamp glow and no ice glints.',
       colors: ['#e8eef2', '#aab6bf', '#ffffff'], params: { flare: 0.25, rise: 1.4, lamp: 0.3 }, parts: { crystals: { off: true }, lamp: { off: true } },
+    },
+    lampVeil: {
+      about: 'A dense blue-grey exhale rolls across a warm streetlamp, dimming its glow under a veil of frost.',
+      colors: ['#94cce5', '#c6eaff', '#f6fcff'],
+      params: { length: 3.4, puffs: 30, flare: 0.54, puffSize: 1.65, rise: 0.65, chill: 1.6, lamp: 2, tube: 0.32 },
+      parts: {
+        lamp: { colors: ['#ff9f21', '#ff8b16', '#ffd562'], offset: [-0.87, -0.38], size: 0.85, speed: 1.16 },
+        tube: { stretch: [0.62, 1.3], brightness: 0.7 },
+        cloud: { colors: ['#51799b', '#86adc2', '#c4e5f9'], blend: 'normal', delay: 0.18 },
+        rim: { off: true },
+      },
     },
     ghost: {
       about: 'A ghost\'s cold exhale: a thin violet wisp with no tube and a few slow motes.',

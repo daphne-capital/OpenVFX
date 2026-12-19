@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.valley-searchlight",
+  "search": {
+    "variants": {
+      "whiteSheets": {
+        "e": [
+          "rotating bright white light sheets",
+          "spinning white light fans"
+        ],
+        "c": [
+          "revolving stage light curtains"
+        ]
+      }
+    }
+  }
+}

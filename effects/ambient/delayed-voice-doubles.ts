@@ -311,6 +311,21 @@ export default defineEffect({
       params: { figureScale: 0.78, doubleCount: 1, trailLength: 0.75, ashRate: 10 },
       parts: { chantMist: { off: true }, chantRing: { off: true } },
     },
+    paleVoiceOutline: {
+      about: 'Two pale rippling voice trails stream from a widening ring that fades into silence.',
+      colors: ['#c6dcea', '#89a6c0', '#e0efff', '#fffefa'],
+      speed: 0.84,
+      glow: 0.6,
+      params: { figureScale: 0.65, doubleCount: 1, delayBeat: 1, trailLength: 1.85, chantPulse: 2, ashRate: 0, mistRate: 7 },
+      parts: {
+        leadChanter: { off: true },
+        voiceDoubles: { off: true },
+        chantMist: { size: 0.85, offset: [0.36, 0.15] },
+        voiceTrails: { size: 1.25, offset: [0.36, 0] },
+        chantRing: { size: 1.5, offset: [0.22, -0.21] },
+        light: { off: true },
+      },
+    },
     steamFigure: {
       about: 'Rising pale steam plume curling upward as a tiny hooded figure condenses within the vapour.',
       colors: ['#cfd9e0', '#636e7a', '#edf4f8', '#ffffff'],

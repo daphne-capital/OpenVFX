@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "liquid.soup-cup-ripples",
+  "search": {
+    "variants": {
+      "lightRing": {
+        "e": [
+          "light ring spreading on cup",
+          "luminous ripple in mug"
+        ],
+        "c": [
+          "glowing ring on tea"
+        ]
+      }
+    }
+  }
+}

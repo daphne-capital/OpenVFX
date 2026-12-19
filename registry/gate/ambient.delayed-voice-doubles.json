@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/delayed-voice-doubles.ts": "11fb94d0332cd49c7c3c62e6008436dc8893833104a9b2d8ffd4fb33b11973e6",
+    "effects/ambient/delayed-voice-doubles.ts": "69b03c5f1b7ce38ca5bdc5f4a387ac06f423472057114591488329819baa81db",
     "shapes/ambient-delayed-voice-doubles.ts": "dca23188479cb9fb841602d838612cef047cb35b8d08481f80f29dae76aa6f31",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "6c72e12c",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 26,
@@ -42,6 +42,7 @@
       "chapelHymn",
       "wraithChoir",
       "silentStride",
+      "paleVoiceOutline",
       "steamFigure"
     ],
     "variantReach": {
@@ -49,6 +50,7 @@
       "chapelHymn": 2.358,
       "wraithChoir": 3.941,
       "silentStride": 1.469,
+      "paleVoiceOutline": 2.154,
       "steamFigure": 0.99
     },
     "closest": {

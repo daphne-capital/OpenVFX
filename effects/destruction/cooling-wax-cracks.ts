@@ -1,0 +1,86 @@
+import { defineEffect, ease } from '../../core/index.ts';
+import { waxFracture } from '../../shapes/wax-fracture.ts';
+
+function phase(u: number, start: number, end: number) {
+  return ease.smooth(Math.min(1, Math.max(0, (u - start) / (end - start))));
+}
+
+export default defineEffect({
+  id: 'destruction.cooling-wax-cracks',
+  title: 'Red wax cracking as it cools',
+  category: 'destruction',
+  use: 'Place over a fresh seal as its shine dies down and branching cracks open in the cooling wax.',
+  find: {
+    en: ['red wax cracking as cooling', 'cooling wax cracks', 'sealing wax splitting', 'brittle wax seal', 'cracked wax imprint'],
+    zh: ['红蜡冷却开裂', '火漆封印裂开', '封蜡凝固裂纹', '蜡印龟裂'],
+  },
+  events: ['hit.heavy'],
+  timing: 'once', duration: 2.4,
+  extent: 1.55, extentMax: 2.45,
+  kind: 'branch', objects: ['wax'],
+  params: {
+    radius: { default: 1.46, min: 0.95, max: 1.86, about: 'Half size of the poured seal in game units.' },
+    forks: { default: 4, min: 2, max: 6, about: 'Number of faults branching from the main split.' },
+    gap: { default: 0.026, min: 0.014, max: 0.049, about: 'Opening of the split relative to the seal.' },
+    ripple: { default: 0.052, min: 0.015, max: 0.085, about: 'Depth of the lobes at the poured edge.' },
+    cooling: { default: 0.54, min: 0.35, max: 0.72, about: 'Fraction of the play before the hot sheen has gone.' },
+    onset: { default: 0.23, min: 0.1, max: 0.38, about: 'Fraction of the play before the first crack starts.' },
+    cork: { default: 0, min: 0, max: 1, about: 'Seal support: 0 for a flat seal without chips, 1 for a flaking cap on a cork.' },
+  },
+  variants: {
+    offCork: { about: 'A red cap cracks and sheds flakes to expose the end of a cork stopper.',
+      params: { cork: 1, gap: 0.041, forks: 5, onset: 0.15, cooling: 0.43 },
+      colors: ['#ed2733', '#790e22', '#ff9b55'], parts: { stopper: { colors: ['#d29555', '#63391e', '#ffdda0'] } } },
+    hairline: { about: 'A smooth, small seal cools slowly before two fine splits creep across it.',
+      speed: 0.78, params: { radius: 1.12, ripple: 0.021, forks: 2, gap: 0.015, onset: 0.36, cooling: 0.69 } },
+    blackCherry: { about: 'Dark cherry wax sets abruptly into a web of deep fissures.',
+      speed: 1.3, colors: ['#b01c49', '#460927', '#ff9066'], params: { ripple: 0.08, forks: 6, gap: 0.043, onset: 0.12, cooling: 0.36 } },
+  },
+  build(fx) {
+    const { radius, forks, gap, ripple, cooling, onset, cork: support } = fx.p as Record<
+      'radius' | 'forks' | 'gap' | 'ripple' | 'cooling' | 'onset' | 'cork', number>;
+    const cork = Math.round(support);
+    const seed = fx.rand.range(1, 30);
+    const scale = radius * Math.sqrt(fx.intensity);
+    const heat = (u: number) => 1 - phase(u, 0.025, cooling);
+    const spread = (u: number) => phase(u, onset, onset + 0.36);
+    const peel = (u: number) => cork * phase(u, onset + 0.24, onset + 0.48);
+    const size = (u: number) => scale * (0.95 + 0.05 * heat(u)) * (1 - phase(u, 0.79, 0.975));
+    const p = { seed, heat, spread, gap, forks: Math.round(forks), ripple, cork, peel };
+    const toned = fx.recoloured('wax');
+    if (cork > 0) {
+      const dyed = fx.recoloured('stopper');
+      fx.shape(waxFracture, {
+        name: 'stopper', dur: fx.duration, size: [size, u => size(u) * cork],
+        color: dyed ? 'primary' : 'gold', color2: dyed ? 'secondary' : 'bad', color3: 'core', p: { ...p, layer: 0 },
+      });
+    }
+    fx.shape(waxFracture, {
+      name: 'wax', dur: fx.duration, size, color: toned ? 'primary' : 'bad',
+      color2: toned ? 'secondary' : 'bad', color3: toned ? 'accent' : 'gold', p: { ...p, layer: 1, dyed: toned ? 1 : 0 },
+    });
+    fx.shape(waxFracture, {
+      name: 'sheen', dur: fx.duration, size, color: fx.recoloured('sheen') ? 'primary' : 'bad',
+      color2: fx.recoloured('sheen') ? 'accent' : 'gold', color3: 'core', glow: 0.32, p: { ...p, layer: 2 },
+    });
+    fx.shape(waxFracture, {
+      name: 'cracks', dur: fx.duration, size, color: fx.recoloured('cracks') ? 'primary' : 'bad',
+      color2: 'secondary', color3: fx.recoloured('cracks') ? 'accent' : 'gold', p: { ...p, layer: 3 },
+    });
+    if (cork > 0) {
+      for (let i = 0; i < 5; i++) {
+        const x = (i - 2) * 0.21;
+        fx.sprites({
+          name: 'flakes', at: (onset + 0.285 + i * 0.024) * fx.duration, sprite: 'shard',
+          from: { shape: 'point', at: [x * scale, 0.18 * scale] }, count: 3 * cork * fx.intensity,
+          dir: x < 0 ? 2.94 : 0.2, spread: 1.05, speed: [0.78 * scale, 1.35 * scale],
+          gravity: 9.8 * scale, drag: 0.7, life: [0.32, 0.43], size: [0.045 * scale, 0.082 * scale],
+          sizeOver: u => 1 - phase(u, 0.53, 1), aspect: [1.15, 1.57],
+          color: fx.recoloured('flakes') ? ['primary', 'secondary'] : 'bad',
+        });
+      }
+    }
+    fx.sound('hit', { at: (onset + 0.07) * fx.duration, volume: 0.28, pitch: 1.58 });
+    fx.sound('hit', { at: (onset + 0.21) * fx.duration, volume: 0.16, pitch: 1.86 });
+  },
+});

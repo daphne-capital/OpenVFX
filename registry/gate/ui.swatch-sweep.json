@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ui/swatch-sweep.ts": "3e9e624cc4221b8d359bbc9b65e54f1863b72e9c3f643a85b841c9d14813527f",
+    "effects/ui/swatch-sweep.ts": "7c45b0f8fbe141ed07ca88415bd2d2f96dd4a389f355ba2f8c27e70055982bc0",
     "shapes/swatch-sweep.ts": "94431ac2a7cd4d874625e4552f17cd1c7b4c6432f55f319eeac187248bcd38f9"
   },
   "core": "3d8004f42",
@@ -30,11 +30,13 @@
     "variants": [
       "sunset",
       "proofStrip",
+      "sliderTicks",
       "seaGlass"
     ],
     "variantReach": {
       "sunset": 2.5,
       "proofStrip": 2.5,
+      "sliderTicks": 1.35,
       "seaGlass": 2.5
     },
     "closest": {

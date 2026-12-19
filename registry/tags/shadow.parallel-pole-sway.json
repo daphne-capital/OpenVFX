@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "shadow.parallel-pole-sway",
+  "search": {
+    "variants": {
+      "underwater": {
+        "e": [
+          "dark underwater shadow swaying",
+          "swaying submerged piling shadows"
+        ],
+        "c": [
+          "moving shadows on seabed"
+        ]
+      }
+    }
+  }
+}

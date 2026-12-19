@@ -1,0 +1,15 @@
+{
+  "id": "arcane.chest-moth-pulse",
+  "author": "astra-build-6186",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/arcane/chest-moth-pulse.ts": "73dc8b42a0fdb09fad5e48f826d40135ce429ed379cd1adcab50053fd152d1b2",
+    "shapes/silk-moth.ts": "5b948a6de85c2c47cf69380af4db28d4882f0afdc52b59ae4f9db6abeee00b8e"
+  },
+  "sheet": "b2ab790d7e78a23c78cb2b388ef058082a32785facc0a46d723f67eaa189ba68",
+  "at": "2026-12-19T03:22:12.891Z",
+  "history": []
+}

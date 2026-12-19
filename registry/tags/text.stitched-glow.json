@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "text.stitched-glow",
+  "search": {
+    "variants": {
+      "fading": {
+        "e": [
+          "glowing stitched letters fading",
+          "embroidered text fading out"
+        ],
+        "c": [
+          "fading cross stitch lettering"
+        ]
+      }
+    }
+  }
+}

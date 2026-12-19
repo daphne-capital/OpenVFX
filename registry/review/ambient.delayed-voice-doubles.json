@@ -1,17 +1,17 @@
 {
   "id": "ambient.delayed-voice-doubles",
-  "author": "build-d-364",
+  "author": "astra-build-6144",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/delayed-voice-doubles.ts": "11fb94d0332cd49c7c3c62e6008436dc8893833104a9b2d8ffd4fb33b11973e6",
+    "effects/ambient/delayed-voice-doubles.ts": "69b03c5f1b7ce38ca5bdc5f4a387ac06f423472057114591488329819baa81db",
     "shapes/ambient-delayed-voice-doubles.ts": "dca23188479cb9fb841602d838612cef047cb35b8d08481f80f29dae76aa6f31",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "sheet": "da912d7be6b45bdd975d0070c3cad19fa098a42f4486e401d7def0b466a34626",
-  "at": "2026-12-17T08:07:29.247Z",
+  "sheet": "a5f03cc8300c23547adfda7c5b39e72cdba262e1f062549159e43ad9241e0a2d",
+  "at": "2026-12-19T03:14:15.626Z",
   "history": []
 }

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.lattice-lamp",
+  "search": {
+    "variants": {
+      "sweepingBeam": {
+        "e": [
+          "sweeping beam casting lattice shadows",
+          "moving spotlight through grille"
+        ],
+        "c": [
+          "swinging lamp diamond shadows"
+        ]
+      }
+    }
+  }
+}

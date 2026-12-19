@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "shadow.crop-circle-pass",
+  "search": {
+    "variants": {
+      "lanternFlowers": {
+        "e": [
+          "warm lantern circle moving flowers",
+          "lantern light crossing flowers",
+          "moving lamplight over blossoms"
+        ],
+        "c": [
+          "garden lantern glow",
+          "warm pool of light"
+        ]
+      }
+    }
+  }
+}

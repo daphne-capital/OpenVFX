@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.breath",
   "src": {
-    "effects/ambient/breath.ts": "9d6307ad8bf513c44495243a2f3080d6ca81d1b2a66dbe955fae33a3ff15767d"
+    "effects/ambient/breath.ts": "4ba4cbb705b5fae06e11cfe1a4db76b99fe9a3a0b07d31a4d5f2f42c5b083f3b"
   },
   "kind": "vapour",
   "kind2": null,
@@ -129,6 +129,17 @@
           "thin violet vapor",
           "phantom sigh mist",
           "eerie spirit puff"
+        ]
+      },
+      "lampVeil": {
+        "e": [
+          "frosty breath choking lamp glow",
+          "cold breath dimming streetlight",
+          "exhale across amber lamplight"
+        ],
+        "c": [
+          "backlit winter breath",
+          "mist veiling a streetlamp"
         ]
       }
     },

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "weather.sun-dogs",
+  "search": {
+    "variants": {
+      "rainbowSpots": {
+        "e": [
+          "twin rainbow spots beside sun",
+          "paired prismatic sun dogs"
+        ],
+        "c": [
+          "ice crystal sky"
+        ]
+      }
+    }
+  }
+}

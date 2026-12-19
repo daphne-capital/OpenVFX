@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "trail.rolling-fruit",
+  "search": {
+    "variants": {
+      "rollingStick": {
+        "e": [
+          "rolling stick leaving fading streak",
+          "wooden stick trail"
+        ],
+        "c": [
+          "fading brown skid mark"
+        ]
+      }
+    }
+  }
+}

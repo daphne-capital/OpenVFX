@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ice.snowline-pulse",
+  "search": {
+    "variants": {
+      "soundWaves": {
+        "e": [
+          "wavy sound lines over snow",
+          "snow sound waves"
+        ],
+        "c": [
+          "waveform above snowbank",
+          "icy audio ripples"
+        ]
+      },
+      "meltLine": {
+        "e": [
+          "snow melting along narrow line",
+          "thin snow melt channel"
+        ],
+        "c": [
+          "thaw trail",
+          "melting snow groove"
+        ]
+      }
+    }
+  }
+}

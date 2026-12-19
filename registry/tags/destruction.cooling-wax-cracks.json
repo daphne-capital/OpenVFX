@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "destruction.cooling-wax-cracks",
+  "search": {
+    "variants": {
+      "offCork": {
+        "e": [
+          "red wax cracking off cork",
+          "wax cap flakes away"
+        ],
+        "c": [
+          "bottle seal breaking"
+        ]
+      }
+    }
+  }
+}
