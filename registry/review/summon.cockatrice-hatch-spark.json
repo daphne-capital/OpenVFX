@@ -1,10 +1,17 @@
 {
   "id": "summon.cockatrice-hatch-spark",
   "author": "astra-build-3952",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "verdict": "reject",
+  "reviewer": "astra-critic-19",
+  "scores": {
+    "reads": 2,
+    "timing": 3,
+    "style": 3,
+    "distinct": 4,
+    "complete": 2,
+    "customisable": 4
+  },
+  "notes": "Toon/light with stop at 4.00 s throws chips at 4.10–4.22 s but shows a closed, smaller egg again at 4.28–4.33 s. Split the shell silhouette or leave an open jagged rim through the collapse rather than shrinking the intact oval. On neon/light at 0.58–3.98 s the egg merges into the glowing heap; separate their values as in the green egg part recolour. Disabling shimmer clears the haze and the quiet and colossus variants change the motion visibly.",
   "source": {
     "effects/summon/cockatrice-hatch-spark.ts": "b2e6b727e81602416fac37f49129541e4c78fa16c0de8d0babc349b12d74da60",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
@@ -13,6 +20,6 @@
     "shapes/warp.ts": "29c4f3f77c4616ffae88424b7ff749a219c82ab83e55f9e6a7f503d02ba58458"
   },
   "sheet": "a7304744f88397a93144039bdca216bc0644802a8d4b9a2d2af9e622f8b67d18",
-  "at": "2026-12-18T09:08:02.550Z",
+  "at": "2026-12-19T05:11:52.343Z",
   "history": []
 }
