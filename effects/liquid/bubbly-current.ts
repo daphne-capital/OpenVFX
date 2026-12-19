@@ -25,7 +25,7 @@ export default defineEffect({
   events: ['absorb'],
   timing: 'loop', duration: 3, attack: 0, release: 0.55,
   elemental: true, extent: 2.45, extentMax: 3.1,
-  kind: 'bubbles', objects: [],
+  kind: 'liquid', objects: [],
   params: {
     length: { default: 2.3, min: 1.65, max: 2.95, about: 'Half the length of the run of liquid.' },
     depth: { default: 0.51, min: 0.34, max: 0.66, about: 'Half the thickness of the stream between swells.' },
@@ -40,6 +40,12 @@ export default defineEffect({
     soda: { about: 'A quick golden pour full of fine carbonation.', colors: ['#ed9831','#9b411d','#ffdb64'], speed: 1.5, params: { depth: 0.39, count: 13, radius: 0.14, bend: 0.21 } },
     slime: { about: 'A broad sluggish ooze with a few large trapped bubbles.', colors: ['#72ce38','#156e46','#cbff4c'], speed: 0.55, params: { depth: 0.66, count: 7, radius: 0.24, ripple: 0.04, length: 1.8 } },
     rapids: { about: 'A winding blue torrent with strong surges and flashing wave crests.', colors: ['#238ce7','#2139a5','#49e7e9'], speed: 1.25, params: { ripple: 0.175, bend: 0.8, gloss: 0.2, surge: 0.8, length: 2.8 } },
+    darkFroth: {
+      about: 'Pale froth breaks up as a dark, choppy current drains away.',
+      colors: ['#103548', '#030c1c', '#5a919e'],
+      params: { length: 1.7, depth: 0.46, bend: 0.19, ripple: 0.09, count: 13, radius: 0.21, surge: 0.62, gloss: 0.17 },
+      parts: { bubbles: { colors: ['#effffb', '#b3dbdf', '#ffffff'], size: 1.9, stretch: [1, 0.63], offset: [0, 0.23] } },
+    },
   },
   build(fx) {
     const { length, depth, bend, ripple, count, radius, surge, gloss } = fx.p;

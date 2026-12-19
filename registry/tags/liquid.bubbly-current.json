@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.bubbly-current",
   "src": {
-    "effects/liquid/bubbly-current.ts": "c90d7888f1ddbc8c8e0f4ec5b276b52b6739147d042b7ebef0744c8a9f3d4984"
+    "effects/liquid/bubbly-current.ts": "7c78dcd9ee3a64f48f9f604b7f6044fde361657e0f5db5abb081d31c11c76599"
   },
   "kind": "liquid",
   "kind2": "bubbles",
@@ -88,6 +88,17 @@
         "c": [
           "flashing wave crests",
           "rushing winding torrent"
+        ]
+      },
+      "darkFroth": {
+        "e": [
+          "foamy dark water current thinning",
+          "froth breaking up on water",
+          "dark stream draining away"
+        ],
+        "c": [
+          "foam on dark water",
+          "bubbles dispersing in a current"
         ]
       }
     },

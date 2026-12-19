@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/liquid/bubbly-current.ts": "c90d7888f1ddbc8c8e0f4ec5b276b52b6739147d042b7ebef0744c8a9f3d4984",
+    "effects/liquid/bubbly-current.ts": "7c78dcd9ee3a64f48f9f604b7f6044fde361657e0f5db5abb081d31c11c76599",
     "shapes/bubbly-current.ts": "91f28dec5f8dd749b3ebc488696a97c55c4e0948e1e70c0919bf7ab25eb951be"
   },
-  "core": "6c72e12c8",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -31,12 +31,14 @@
     "variants": [
       "soda",
       "slime",
-      "rapids"
+      "rapids",
+      "darkFroth"
     ],
     "variantReach": {
       "soda": 2.3,
       "slime": 1.8,
-      "rapids": 2.8
+      "rapids": 2.8,
+      "darkFroth": 1.84
     },
     "closest": {
       "id": "water.river-dye-curls",

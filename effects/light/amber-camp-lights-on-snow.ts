@@ -421,6 +421,20 @@ export default defineEffect({
         lampGlows: { size: 1.12 },
       },
     },
+    twilightDrifts: {
+      about: 'The last rose light of dusk glows across blue snowdrifts as a few flakes fall.',
+      colors: ['#6785d2', '#283968', '#ffc4ce'],
+      speed: 0.62,
+      glow: 0.56,
+      params: { sources: 3, campSpan: 1.78, poolRadius: 1.35, postHeight: 0.95, flicker: 0.12, snowDrift: 1.8, snowRate: 14, glintRate: 4 },
+      parts: {
+        campStakes: { off: true },
+        lampCord: { off: true },
+        lampGlows: { off: true },
+        snowPools: { stretch: [1.09, 1.24], offset: [-0.09, 0] },
+        snowfall: { colors: ['#e4f1ff', '#98ade2', '#c7caff'], size: 1.35 },
+      },
+    },
     glowingSnowSteam: {
       about: 'Pale blue steam glows in soft wisps above a bank of snow.',
       colors: ['#88b2d4', '#42648f', '#dcf9ff'],

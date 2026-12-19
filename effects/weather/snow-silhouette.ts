@@ -1,0 +1,128 @@
+import { defineEffect, fade, keys, TAU } from '../../core/index.ts';
+import type { Vec2 } from '../../core/index.ts';
+
+// Walk from the crown down the outside of one sleeve, back up its seam,
+// then around the boot to the inside of the leg. The other half mirrors it.
+const profile: Vec2[] = [
+  [0, 1.72], [0.17, 1.68], [0.28, 1.54], [0.29, 1.35], [0.25, 1.2],
+  [0.17, 1.08], [0.19, 0.98], [0.34, 0.91], [0.54, 0.84], [0.62, 0.68],
+  [0.68, 0.39], [0.74, 0.14], [0.81, -0.11], [0.8, -0.26], [0.72, -0.32],
+  [0.65, -0.23], [0.61, -0.06], [0.53, 0.13], [0.44, 0.4], [0.4, 0.18],
+  [0.4, -0.09], [0.43, -0.38], [0.45, -0.75], [0.46, -1.04], [0.47, -1.43],
+  [0.56, -1.56], [0.58, -1.65], [0.43, -1.68], [0.24, -1.66], [0.21, -1.48],
+  [0.16, -1.11], [0.12, -0.86], [0.07, -0.58], [0, -0.42],
+];
+
+function contour(s: number, breadth: number, height: number): Vec2 {
+  const t = s * (profile.length - 1);
+  const i = Math.min(profile.length - 2, Math.floor(t));
+  const f = t - i;
+  const a = profile[Math.max(0, i - 1)]!;
+  const b = profile[i]!;
+  const c = profile[i + 1]!;
+  const d = profile[Math.min(profile.length - 1, i + 2)]!;
+  const axis = (k: 0 | 1) => b[k] + 0.5 * f * (c[k] - a[k] + f *
+    (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k] + f * (3 * (b[k] - c[k]) + d[k] - a[k])));
+  return [axis(0) * breadth, axis(1) * height];
+}
+
+export default defineEffect({
+  id: 'weather.snow-silhouette', title: 'Snow outlining a silhouette', category: 'weather',
+  use: 'Place at waist height to reveal an invisible figure as snow collects on its head and shoulders.',
+  find: {
+    en: ['falling snow outlining a silhouette', 'invisible person revealed by snow', 'snowfall around a human outline', 'snow collecting on shoulders'],
+    zh: ['落雪勾勒人形', '雪中隐身显形', '飘雪描边', '肩头积雪'],
+  },
+  events: ['weather.snow'], timing: 'loop', duration: 3, release: 0.75,
+  kind: 'rim', objects: [], elemental: true, extent: 2.55, extentMax: 3.1,
+  params: {
+    count: { default: 52, min: 24, max: 85, about: 'Number of flakes arriving each second.' },
+    size: { default: 0.064, min: 0.045, max: 0.092, about: 'Radius of the larger snowflakes.' },
+    spread: { default: 2.04, min: 1.45, max: 2.55, about: 'Half-width of the curtain of snow.' },
+    drift: { default: 0.14, min: 0.035, max: 0.29, about: 'Sideways flutter of falling crystals.' },
+    fall: { default: 1.16, min: 0.93, max: 1.55, about: 'Downward acceleration of the snow.' },
+    breadth: { default: 1, min: 0.82, max: 1.28, about: 'Width of the hidden figure relative to its height.' },
+    height: { default: 1, min: 0.76, max: 1.14, about: 'Height of the figure relative to the snow curtain.' },
+    depth: { default: 0.09, min: 0.056, max: 0.135, about: 'Thickness of the snow caught along the outline.' },
+  },
+  variants: {
+    whiteout: { about: 'Heavy tumbling flakes build a thick crust on a broad figure.', params: { count: 84, depth: 0.13, size: 0.082, breadth: 1.2, fall: 1.5 } },
+    dusting: { about: 'A fine, sparse dusting leaves a narrow trace of frost.', params: { count: 27, depth: 0.058, size: 0.05, drift: 0.05 }, speed: 0.8 },
+    wisp: { about: 'A small violet apparition stands in a narrow swirling flurry.', colors: ['#b296ff', '#615fae', '#d5faff'], params: { height: 0.78, breadth: 0.83, spread: 1.48, drift: 0.27 } },
+  },
+  build(fx) {
+    const { count, size, spread, drift, fall, breadth, height, depth } = fx.p as Record<
+      'count' | 'size' | 'spread' | 'drift' | 'fall' | 'breadth' | 'height' | 'depth', number>;
+    const phase = fx.rand.next() * TAU;
+    const flat = fx.look.solid > 0;
+    const calm = fx.reduced;
+    const close = { size: keys([0, 1], [0.18, 0.62], [0.36, 0]) };
+    const grain = size * (flat ? 0.82 : 1.48);
+    const thickness = depth * Math.sqrt(fx.intensity) * (flat ? 1.53 : 1.28);
+    // Cache the intersections of horizontal scan lines with the snowy contour.
+    // A flake can show through between sleeve and coat, or between the legs.
+    const rows: number[][] = Array.from({ length: 401 }, () => []);
+    let prev = contour(0, breadth, height);
+    for (let i = 1; i <= 165; i++) {
+      const next = contour(i / 165, breadth, height);
+      const lo = Math.ceil(Math.min(prev[1], next[1]) * 100);
+      const hi = Math.ceil(Math.max(prev[1], next[1]) * 100);
+      for (let j = lo; j < hi; j++) {
+        const f = (j / 100 - prev[1]) / (next[1] - prev[1]);
+        rows[j + 200]!.push(prev[0] + (next[0] - prev[0]) * f);
+      }
+      prev = next;
+    }
+    for (const near of [false, true]) {
+      fx.sprites({
+        name: near ? 'crystals' : 'snowfall', sprite: near ? 'star' : 'mote',
+        rate: count * (near ? 0.24 : 0.76) * fx.intensity, life: 3,
+        from: { shape: 'line', from: [-spread, 2.29], to: [spread, 2.29] },
+        gravity: fall * (near ? 3.7 : 3.2) * (calm ? 0.76 : 1), drag: 1.9,
+        wobble: { amp: drift * (calm ? 0.22 : 1), freq: near ? 1.35 : 0.83 },
+        size: near ? [grain * 0.98, grain * 1.48] : [grain * 0.48, grain],
+        rot: [0, TAU], spin: calm ? 0 : [-1.5, 1.5], alphaOver: fade(0.17, 0.09),
+        color: near ? ['core', 'accent', 'core'] : ['primary', 'core', 'accent', 'core'],
+        glow: 0.28, close,
+        each(p) {
+          const xs = rows[Math.round(p.y * 100) + 200];
+          let hidden = false;
+          if (xs) for (const x of xs) if (Math.abs(p.x) < x) hidden = !hidden;
+          const edge = 2.32 - 0.33 * p.r[2];
+          if (hidden || p.y < -edge) p.alpha = 0;
+          else p.alpha *= Math.min(1, (p.y + edge) * 2.4);
+        },
+      });
+    }
+    for (const side of [-1, 1]) {
+      const seed = phase + side * 2.1;
+      const path = (s: number): Vec2 => {
+        const [x, y] = contour(s, breadth, height);
+        return [side * x, y];
+      };
+      const ridge = (s: number) => 0.55 + 0.24 * Math.sin(117 * s + seed) + 0.2 * Math.sin(231 * s - seed);
+      const crust = { path, segments: 90, head: 1, tail: 0, close: {
+        size: keys([0, 1], [0.32, 0.76], [0.64, 0]),
+        alpha: keys([0, 1], [0.54, 1], [0.68, 0]),
+      } };
+      fx.ribbon({ ...crust, name: 'frost',
+        width: u => thickness * (calm ? 1.42 : 1.42 + 0.22 * Math.sin(TAU * u - seed)),
+        taper: s => 0.24 + 0.63 * ridge(s),
+        color: ['primary', 'secondary', 'primary', 'secondary'], glow: 0.12 });
+      for (const [start, end] of [[0, 0.053], [0.184, 0.259]] as const) {
+        fx.ribbon({ name: 'snowCaps', segments: 20, head: 1, tail: 0, close: crust.close,
+          path: s => {
+            const [x, y] = path(start + (end - start) * s);
+            return [x, y + thickness * 0.38];
+          },
+          width: u => thickness * (calm ? 0.88 : 0.94 + 0.23 * Math.sin(TAU * u + seed + start * 12)),
+          taper: s => (1 - s ** 3) * (1 + 0.16 * Math.sin(18 * s + seed)) * (start ? Math.min(1, 5 * s) : 1),
+          color: ['core', 'core', 'primary'], glow: 0.28 });
+      }
+      fx.ribbon({ ...crust, name: 'powder', width: u => thickness * (calm ? 1 : 1 + 0.11 * Math.sin(TAU * u + seed)),
+        taper: s => ridge(s) * (s < 0.065 || (s > 0.175 && s < 0.255) ? 1.76 : 0.78),
+        color: ['core', 'accent', 'core', 'primary'], glow: 0.47 });
+    }
+    fx.sound('sparkle', { volume: 0.13, pitch: 1.18 });
+  },
+});

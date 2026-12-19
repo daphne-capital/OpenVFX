@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.amber-camp-lights-on-snow",
   "src": {
-    "effects/light/amber-camp-lights-on-snow.ts": "65d0d60a5520709eaf8527eb2e3d3b8a74caf1aacdb1486a1804beb4ddf52f92"
+    "effects/light/amber-camp-lights-on-snow.ts": "1c7162e8fd8fb113063ac74ee4fc26d88240183c3856a5c2b0a78a723e554459"
   },
   "kind": "lamprow",
   "kind2": "motes",
@@ -183,6 +183,18 @@
         "c": [
           "icy ground fog",
           "steaming snowbank"
+        ]
+      },
+      "twilightDrifts": {
+        "e": [
+          "twilight glow on drifts",
+          "snowdrifts at dusk",
+          "pink light on snowbanks",
+          "blue hour snow glow"
+        ],
+        "c": [
+          "winter twilight",
+          "snowy dusk"
         ]
       }
     },
