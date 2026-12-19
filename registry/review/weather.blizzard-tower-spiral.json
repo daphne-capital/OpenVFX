@@ -1,15 +1,22 @@
 {
   "id": "weather.blizzard-tower-spiral",
   "author": "build3-4",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "verdict": "reject",
+  "reviewer": "astra-critic-19",
+  "scores": {
+    "reads": 4,
+    "timing": 2,
+    "style": 3,
+    "distinct": 5,
+    "complete": 3,
+    "customisable": 4
+  },
+  "notes": "The tower floats above baseDrift as it scales about its midpoint: see toon/dark at 0.05 s and toon/light or pixel/light at 4.23–4.39 s after stop at 4.00 s. Anchor the shaft foot to the drift throughout entry and exit, scaling its centre height with its visible height. The spiral crosses the loop seam cleanly, survives objects:false and recolours separately from the tower; whiteout and watchtowerSquall visibly change density and proportions.",
   "source": {
     "effects/weather/blizzard-tower-spiral.ts": "7cd77351bb1f5e73cf4316cc2a9ed47f5cbcfca58120dbae3500e663553b4129",
     "shapes/blizzard-tower.ts": "e37a21e1f0a337e9ff17e162c1831f73a3b40d2d2cfddab814da54d15cb24be9"
   },
   "sheet": "bb0ee4199934096d45487e4f75c10c732e68d8b245c52a6e05c3a8d4e184bde6",
-  "at": "2026-12-16T23:45:23.476Z",
+  "at": "2026-12-19T04:58:14.488Z",
   "history": []
 }
