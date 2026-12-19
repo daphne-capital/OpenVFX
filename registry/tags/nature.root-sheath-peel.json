@@ -25,6 +25,48 @@
   "note": "Spiral sheath and seam unwind without the underlying taproot.",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "taproot shedding spiral skin",
+        "root peel unwinding downward",
+        "ribbon peeling off root",
+        "root husk spirals away",
+        "corkscrew bark peeling",
+        "plant root unwrapping itself"
+      ],
+      "c": [
+        "root skin splitting",
+        "peeling a root vegetable",
+        "curling strip of bark",
+        "spiral plant husk",
+        "exposed branching rootlets",
+        "skin curling off taproot",
+        "herb root stripping",
+        "tapering spiral ribbon",
+        "bare root reveal",
+        "plant sheath opening"
+      ],
+      "l": [
+        "herbal ingredient preparation",
+        "harvest animation",
+        "botanical magic",
+        "foraging reward",
+        "vegetable peeling",
+        "potion crafting"
+      ]
+    },
+    "zh": {
+      "e": [
+        "根皮螺旋剥落",
+        "主根外皮向下卷开",
+        "树根脱皮"
+      ],
+      "c": [
+        "卷曲的树皮",
+        "根须露出",
+        "药材去皮"
+      ]
+    },
     "variants": {
       "windingRoots": {
         "e": [
@@ -34,7 +76,28 @@
         "c": [
           "roots coiling around a stem"
         ]
+      },
+      "birch": {
+        "e": [
+          "pale birch bark curling off"
+        ],
+        "c": [
+          "two loose bark coils",
+          "broad papery peel"
+        ]
+      },
+      "sprout": {
+        "e": [
+          "green sprout shedding fine skin"
+        ],
+        "c": [
+          "quick seedling peel",
+          "tiny shoot unwrapping"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-19T04:11:42.978Z",
+    "src": "8fe9b9b96964ce8c86d5516a38698450c3babad11040cef2f3b91b9683e47059"
   }
 }
