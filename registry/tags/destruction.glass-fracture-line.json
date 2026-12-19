@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.glass-fracture-line",
   "src": {
-    "effects/destruction/glass-fracture-line.ts": "93f3a55563a09f62fbb39612942b4840fe49457c81c0b0490696ccf1d3ea50ef"
+    "effects/destruction/glass-fracture-line.ts": "aadc69dd75e9fe517b14b32d2d0ba572e84d5613c99b6809b370b7a2c2d8677a"
   },
   "kind": "branch",
   "kind2": "trace",
@@ -196,6 +196,17 @@
         "c": [
           "amber hairline",
           "receding golden rim"
+        ]
+      },
+      "stemCracks": {
+        "e": [
+          "thin pale cracks on stem",
+          "hairline split along green stalk",
+          "branching cracks in plant stem"
+        ],
+        "c": [
+          "pale stem fissures",
+          "cracked stalk"
         ]
       }
     },

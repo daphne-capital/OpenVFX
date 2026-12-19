@@ -474,6 +474,21 @@ export default defineEffect({
         wakeRipples: { offset: [0, 1.62], stretch: [1.1, 1.68], colors: ['#ffc450', '#ff712e', '#fff8c4'] },
       },
     },
+    snowSwing: {
+      about: 'A warm lantern swings through two curling trails of icy white snow and sparkling flakes.',
+      colors: ['#ffb649', '#482942', '#fff2b6'],
+      speed: 0.8,
+      density: 1.5,
+      glow: 0.48,
+      params: { hornGlow: 1.3, swayRate: 1, swayArc: 0.52, wakeSpread: 0.83, haloReach: 0.55, emberRate: 25 },
+      parts: {
+        wakeGlow: { off: true },
+        lanternAura: { off: true },
+        lantern: { offset: [0, -0.28], stretch: [1.5, 1.2], size: 0.64 },
+        wakeRipples: { offset: [0, 0.79], stretch: [1.18, 1.02], size: 1.45, colors: ['#edfcff', '#88cfff', '#ffffff'] },
+        embers: { offset: [0, -0.94], stretch: [1.48, 0.55], size: 1.15, colors: ['#dbf7ff', '#71b5f2', '#f1fcff'] },
+      },
+    },
     whiteWake: {
       about: 'Two white crests spread into a V behind a boat as ripples roll across the water.',
       colors: ['#f2fcff', '#6ba6bf', '#ffffff'],

@@ -43,7 +43,7 @@ export default defineEffect({
   },
   events: ['hit.heavy'],
   timing: 'once', duration, extent: 2.2, extentMax: 3.2,
-  kind: 'rings', objects: ['wall'],
+  kind: 'deform', objects: ['wall'],
   params: {
     radius: { default: 2.2, min: 1.5, max: 3.2, about: 'Half size of the patch of wall in units.' },
     courses: { default: 5, min: 3, max: 8, about: 'Number of staggered rows of blocks.' },
@@ -62,6 +62,11 @@ export default defineEffect({
     fortress: {
       about: 'A heavy impact heaves three courses of massive slate blocks out of line.',
       colors: ['#97b5c9', '#475377', '#66cfcc'], params: { courses: 3, depth: 1.3, waves: 2, radius: 2.8 },
+    },
+    steelPanel: {
+      about: 'A smooth steel wall bows at the point of impact and sends bright ripples outward.',
+      colors: { primary: '#8496a8', secondary: '#293a4c', accent: '#c7e3f5', core: '#ffffff' },
+      params: { joints: 0, roundness: 0.02, depth: 1.18, waves: 2.85, settle: 0.76, radius: 2.2 },
     },
     tremor: {
       about: 'A quick shiver travels through a close weave of small red bricks.',

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "impact.wall-ripple",
   "src": {
-    "effects/impact/wall-ripple.ts": "e9a5af7c7789772ba6b77c62ef74d39d5a72ae570e2271ddc521b7e2e7db5899"
+    "effects/impact/wall-ripple.ts": "b26cf5e13e758e3c557cae38845b1a4030c220a5371868c1d6855b2d6d03be0d"
   },
   "kind": "deform",
   "kind2": "rings",
@@ -92,6 +92,17 @@
         "c": [
           "quick brickwork tremor",
           "tight red masonry wave"
+        ]
+      },
+      "steelPanel": {
+        "e": [
+          "metal wall bowing with ripples",
+          "steel panel rippling outward",
+          "sheet metal flexing on impact"
+        ],
+        "c": [
+          "buckling metal surface",
+          "steel wall distortion"
         ]
       }
     },
