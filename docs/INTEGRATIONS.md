@@ -694,13 +694,13 @@ part of the screen are dimmed together. The player's limit on full-screen flashe
 
 | Quality | Six-way panels | Spatial particles / paths | Volume ceiling | Sheet lights | Extra bytes¹ | Steady ms¹ |
 | --- | --- | --- | --- | --- | --- | --- |
-| `lite` | off | flat / off | 0 | 4 radial | 0 | 1.9 / 2.1 / 2.0 |
-| `balanced` | with lights | on / on | 0 | 4 | 0 / 0 / 589,954 | 1.7 / 2.0 / 2.0 |
-| `high` | with lights | on / on | 3, half resolution | 8 | 106,305 / 106,305 / 696,259 | 2.7 / 2.4 / 2.7 |
-| `best` | on | on / on | 16 safety limit, full resolution | 14 | as High | 3.5 / 4.5 / 5.5 |
-| `auto` (default) | adapts | adapts | 0–3 | up to 8 | 0 up to High | 2.9 / 2.9 / 3.0 |
+| `lite` | off | flat / off | 0 | 4 radial | 0 | 1.5 / 1.4 / 1.2 |
+| `balanced` | with lights | on / on | 0 | 4 | 0 / 0 / 589,954 | 1.6 / 1.3 / 1.5 |
+| `high` | with lights | on / on | 3, half resolution | 8 | 106,305 / 106,305 / 589,954 | 3.7 / 2.4 / 2.3 |
+| `best` | on | on / on | 16 safety limit, full resolution | 14 | 106,305 / 106,305 / 696,259 | 4.9 / 2.8 / 2.9 |
+| `auto` (default) | adapts | adapts | 0–3 | up to 8 | 0 up to High | 2.2 / 2.0 / 2.0 |
 
-¹ Example, not a guarantee: orange backlit cloud / time bomb / crust blister burst, in that order, 1280×720 three.js on Radeon 8060S via ANGLE D3D11. Median draw with a GPU readback after ordinary shaders were primed. No base pictures installed in these runs. Initial shader work can cost much more than the median: a twelve-effect Lite → Best switch peaked at 23.4 ms. For picture sheets, add the [companion sizes](FLIPBOOKS.md); paths require the named JSON and binary pair, and volumes may request `rolling-smoke.json` (106,305 bytes) or `plume.json` (171,768). No effect media is requested at mount. Missing files keep the ordinary drawing or analytic flight. Use the existing `warm` option and `host.warmed` for ordinary programs, or explicitly load pictures or paths before play.
+¹ Example, not a guarantee: orange backlit cloud / time bomb / crust blister burst, in that order, 1280×720 three.js on Radeon 8060S via ANGLE D3D11. Median draw with a GPU readback after ordinary shaders were primed. No base pictures installed in these runs. Initial shader work can cost much more than the median. Asset counts depend on the active layers and the available volume slots. For picture sheets, add the [companion sizes](FLIPBOOKS.md); paths require the named JSON and binary pair, and volumes may request `rolling-smoke.json` (106,305 bytes) or `plume.json` (171,768). No effect media is requested at mount. Missing files keep the ordinary drawing or analytic flight. Use the existing `warm` option and `host.warmed` for ordinary programs, or explicitly load pictures or paths before play.
 
 - Individual options win: `sixWay`, `particles3d` and `paths` are booleans; a string for `paths` replaces the default `./vfx/paths` directory. `volumes` accepts `'auto'`, a boolean or [sequence options](VOLUMES.md). `budget.sheetLights` (0–14) and `budget.volumes` limit the work. The separate `sheetLights` array supplies scene lights. No preset automatically loads base pictures.
 - `governor: false` uses the selected profile without sampling; a number 0–10 pins a level. Explicit presets do not adapt unless given `governor: true`. Direct players, gate captures and bakes do not depend on wall time. The default shared meter samples once per page paint; the first participating host supplies `budget.frameMs` (default 20). Use `sharedGovernor: false` for an independent loop. Set `host.paused = true` to suspend drawing. Supply the game's `webgl` renderer to three.js for canvas visibility, size and asynchronous compilation.

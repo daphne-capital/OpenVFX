@@ -277,13 +277,13 @@ void main() {${CORNER}${field ? `
 }`;
 }
 
-export function marksFragment(target: Target, depth = false): string {
+export function marksFragment(target: Target, depth = false, surface = ''): string {
   return `${header(target, 'fs', depth)}
 in vec2 vUV; flat in vec4 vColor; flat in vec4 vA; flat in vec4 vB;
 ${COMMON_FS}
 uniform sampler2D uTex; // picture marks: the item's picture, uploaded premultiplied
 uniform vec4 uTexUv;    // its region: uv of the top left corner, then width and height
-${SHEET_FS}
+${SHEET_FS}${surface}
 const float R = 0.86;
 float sdMark(int s, vec2 p, float k, float rnd) {
   vec2 q = abs(p);
@@ -320,7 +320,7 @@ float thick(int s, float k) {
 }
 void main() {
   VFX_DEPTH
-  vec2 uv = pixelUv(vUV);
+  vec2 uv = pixelUv(${surface ? 'vfxSurface(vUV)' : 'vUV'});
   int shape = int(vA.x + 0.5);
   float soft = vA.y, add = vA.w, outline = vB.y;
   vec3 rgb = vColor.rgb;
@@ -347,7 +347,7 @@ void main() {
     if (uStyle.x > 0.5) a = step(d, 0.0);
     if (outline > 0.0) rgb = mix(rgb, uInk.rgb, uStyle.x > 0.5 ? step(-outline, d) : smoothstep(-outline - aa, -outline + aa, d));
   }
-  a = pixelAlpha(a * vColor.a * vfxClip());
+  a = pixelAlpha(a * vColor.a * vfxClip());${surface ? '\n  vfxShade(rgb, a);' : ''}
   if (a < 0.002) discard;
   ${emit(target)}
 }`;
@@ -463,19 +463,19 @@ vec3 inked(vec3 rgb, float d) {
 }
 `;
 
-export function shapeFragment(target: Target, def: ShapeDef, depth = false): string {
+export function shapeFragment(target: Target, def: ShapeDef, depth = false, surface = ''): string {
   return `${header(target, 'fs', depth)}
-${COMMON_FS}${SHAPE_HEAD}
+${COMMON_FS}${SHAPE_HEAD}${surface}
 ${paramDefines(def)}
 ${def.glsl}
 void main() {
   VFX_DEPTH
-  vec4 c = shape(pixelUv(vUV));
+  vec4 c = shape(pixelUv(${surface ? 'vfxSurface(vUV)' : 'vUV'}));
   vec3 rgb = c.rgb;
   float add = uQ.x;
   float a = clamp(c.a, 0.0, 1.0) * uT.w * vfxClip();
   // Whole-screen layers stay smooth in pixel themes: a dithered screen tint is a grid of dots over the game.
-  if (uC1.w > 0.0) a = pixelAlpha(a);
+  if (uC1.w > 0.0) a = pixelAlpha(a);${surface ? '\n  vfxShade(rgb, a);' : ''}
   if (a < 0.002) discard;
   // Light path: a layer over the whole screen (no size of its own) is a grade, not a light in the scene.
   ${emit(target, 'uC1.w > 0.0 ? 1.0 : 0.0')}

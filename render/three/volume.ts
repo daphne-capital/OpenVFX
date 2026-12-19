@@ -31,7 +31,7 @@ export function volumePass(lib: ThreeLib, group: T.Group, options: ThreeRenderer
   const box = new three.Matrix4(), inverse = new three.Matrix4(), clip = new three.Matrix4(), toBox = new three.Matrix4();
   const common = { bounds: { value: bounds }, boxToClip: { value: clip }, clipToBox: { value: toBox }, sceneZ: { value: depth || null } };
   const lights = new Float32Array(32), recipe = new three.Vector4();
-  const uniforms = { ...common, marchSteps: { value: 28 }, boxToWorld: { value: box }, worldToBox: { value: inverse },
+  const uniforms = { ...common, relief: { value: false }, marchSteps: { value: 28 }, boxToWorld: { value: box }, worldToBox: { value: inverse },
     baked: { value: grain }, sampleFrames: { value: new three.Vector4() },
     grain: { value: grain }, paint: { value: new Float32Array(12) }, lights: { value: lights },
     recipe: { value: recipe }, clockSeed: { value: new three.Vector4() } };
@@ -49,6 +49,7 @@ export function volumePass(lib: ThreeLib, group: T.Group, options: ThreeRenderer
   function before(r: T.WebGLRenderer, camera: T.Camera, item: VolumeItem, frame: Frame) {
     r.getCurrentViewport(vp);
     const [steps, divisor] = frame.volumeQuality ?? [28, 2];
+    uniforms.relief.value = !!item.promoted;
     uniforms.marchSteps.value = steps;
     target.setSize(Math.max(1, Math.ceil(vp.z / divisor)), Math.max(1, Math.ceil(vp.w / divisor)));
     box.fromArray(item.box);
@@ -143,13 +144,31 @@ export function volumePass(lib: ThreeLib, group: T.Group, options: ThreeRenderer
       for (const s of slots) { s.mesh.visible = false; s.item = null; s.frame = null; }
       used = 0;
     },
-    draw(frame: Frame, item: VolumeItem, camera: T.Camera) {
+    surface(r: T.WebGLRenderer, camera: T.Camera, item: VolumeItem, frame: Frame, mat: T.ShaderMaterial) {
+      before(r, camera, item, frame);
+      // The camera ray in box space gives the signed shift of the foreground folds on orbit.
+      // Perspective rays converge at the eye; an orthographic camera has parallel rays.
+      const eye = camera.matrixWorld.elements;
+      if (camera.projectionMatrix.elements[15] === 0) corner.set(eye[12], eye[13], eye[14], 1);
+      else corner.set(eye[8], eye[9], eye[10], 0);
+      corner.applyMatrix4(inverse);
+      const length = Math.hypot(corner.x, corner.y, corner.z) || 1;
+      const u = mat.uniforms;
+      u.uRelief!.value = target.texture;
+      u.uReliefView!.value.copy(vp);
+      u.uReliefBounds!.value.copy(bounds);
+      u.uReliefParams!.value.set(.96 * corner.x / length, .96 * corner.y / length,
+        item.promoted === 'fire' ? .26 : 1, frame.volumeQuality?.[1] ?? 2);
+      mat.uniformsNeedUpdate = true;
+    },
+    draw(frame: Frame, item: VolumeItem, camera: T.Camera, surface?: T.Object3D | null) {
       const data = item.sequence ? sequences.get(item.sequence) : undefined;
       if (stage < 0 || !ready(camera) || (item.sequence && !data)) return null;
       if (data && !uploaded.has(data)) {
         if (options.progressive && !options.progressive.admit()) return null;
         uploaded.add(data);
       }
+      if (surface) return surface;
       const s = slots[used] ??= slot();
       used++;
       s.item = item; s.frame = frame;
