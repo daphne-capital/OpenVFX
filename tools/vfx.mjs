@@ -772,7 +772,7 @@ function buildIndex(rows, input = {}) {
     }
     dictionaries = { ...dictionaries, ja };
   }
-  return { ...Object.keys(hints).length ? { hints } : {}, ...dictionaries ? { dictionaries } : {}, effects: entries, links, kinds, postings, aliases, priors: { ...PRIORS, ...input.priors }, dropped, ...fit ? { fit } : {} };
+  return { ...Object.keys(hints).length ? { hints, clues: tieClues(sorted, input, postings, entries.length) } : {}, ...dictionaries ? { dictionaries } : {}, effects: entries, links, kinds, postings, aliases, priors: { ...PRIORS, ...input.priors }, dropped, ...fit ? { fit } : {} };
 }
 function addTranslations(postings, tables, blocked, cap) {
   const put2 = (key, found) => {
@@ -1050,39 +1050,109 @@ function knows(hints, lang, word) {
   const bits = hints[lang];
   return !!bits && (LOCAL_STOP[lang].includes(word) || probes(word, bits.length * 6).every((at) => (ALPHABET.indexOf(bits[Math.floor(at / 6)]) & 1 << at % 6) !== 0));
 }
-function uncertain(query, standard, lookup) {
+function tieClues(rows, input, postings, effects) {
+  const clues = /* @__PURE__ */ new Map();
+  const add = (key, value) => {
+    const list = clues.get(key) ?? [];
+    if (!list.includes(value)) list.push(value);
+    clues.set(key, list);
+  };
+  for (const lang of [...LATIN_LANGS, "ja"]) {
+    for (const row of rows) for (const phrase of row.find?.[lang] ?? []) {
+      const literal = phraseOf(phrase);
+      if (lang === "ja" && !/^[\p{Script=Han}\s]+$/u.test(literal)) continue;
+      if (localWords(phrase, lang).length) add("=" + literal, lang);
+    }
+    if (lang === "ja") continue;
+    for (const [foreign, english] of Object.entries(input.dictionaries?.[lang] ?? {})) {
+      const word = localWords(foreign, lang).join(" ");
+      if (!english[0] || !word || word.includes(" ") || foreign.includes(" ")) continue;
+      const key = stem(word);
+      const list = postings.get(key);
+      if (!list) continue;
+      let count = 0;
+      for (let i = 0; i < list.length && count < 2; i += 2) if (list[i] < effects) count++;
+      if (count >= 2) continue;
+      add(key, `${word}:${lang}:${english[0]}`);
+    }
+  }
+  for (const table of Object.values(input.i18n ?? {})) for (const term of Object.keys(table ?? {})) {
+    clues.set("=" + phraseOf(term), ["en"]);
+  }
+  return clues;
+}
+function styleWord(w, themes, elements) {
+  return manner(w) || Object.hasOwn(COLOR_WORDS, w) || !!materialId(w) || themes.includes(THEME_ALIASES[w] ?? w) || elements.includes(ELEMENT_ALIASES[w] ?? w);
+}
+function languageCheck(query, standard, lookup, themes, elements) {
   if (/^[a-z0-9-]+\.[a-z0-9-]+$/i.test(query.trim())) return;
   const han = /^[\p{Script=Han}\s]+$/u.test(query);
   if (!han && !/\p{Script=Latin}/u.test(query)) return;
-  const tokens = han ? standard.tokens.map((t) => t.token) : words(query.replace(/ß/g, "ss").replace(/œ/g, "oe"));
-  if (lookup.get(exactKey(standard))) return;
+  const tokens = han ? standard.tokens.map((t) => t.token) : words(query.toLowerCase().replace(/ß/g, "ss").replace(/œ/g, "oe"));
+  const exact = lookup.clues?.(exactKey(standard)) ?? [];
+  if (!tokens.length || exact.includes("en") || lookup.get(exactKey(standard))) return;
   const content = new Set(standard.tokens.map((t) => t.token));
   const known = (word) => han ? !!lookup.get(`Z:${word}`) || !!lookup.get(`z:${word}`) : !content.has(word) || !!lookup.get(stem(word)) || STOP_WORDS.has(word);
   const accented = !han && /[^\x00-\x7f]/.test(query.replace(/[^\p{Script=Latin}]/gu, ""));
   const count = tokens.filter(known).length;
-  if (!tokens.length || count === tokens.length && !accented) return;
-  return { tokens, han, count: accented && tokens.length > 1 ? Math.min(count, tokens.length - 1) : count };
+  const covered = count === tokens.length && !accented;
+  const styles = /* @__PURE__ */ new Map();
+  if (!han && tokens.length > 1) for (const word of content) {
+    if (styleWord(word, themes, elements)) continue;
+    for (const entry of lookup.clues?.(stem(word)) ?? []) {
+      const [source, code, primary] = entry.split(":");
+      if (source !== word || !code || !primary || !styleWord(primary, themes, elements)) continue;
+      if (!styles.has(word)) styles.set(word, /* @__PURE__ */ new Set());
+      styles.get(word).add(code);
+    }
+  }
+  if (covered && !exact.length && !styles.size) return;
+  return { tokens, han, covered, exact, styles, count: accented && tokens.length > 1 ? Math.min(count, tokens.length - 1) : count };
 }
 function identify(hints, check) {
-  let high = check.count;
-  let best;
-  for (const lang of check.han ? ["ja"] : LATIN_LANGS) {
-    const hits = check.tokens.filter((word) => {
-      if (knows(hints, lang, word)) return true;
-      if (lang === "de") for (let i = 3; i <= word.length - 3; i++) {
-        if (knows(hints, lang, word.slice(i)) && knows(hints, lang, word.slice(0, i))) return true;
+  const { tokens, exact, covered, styles } = check;
+  const candidates = [{ code: "en", hits: check.count }];
+  for (const code of check.han ? ["ja"] : LATIN_LANGS) {
+    if (!hints[code]) continue;
+    if (!check.han && tokens.length === 1 && tokens[0].length <= 3 && !hints[code + "Short"]?.split(" ").includes(tokens[0])) continue;
+    const hits = tokens.filter((word) => {
+      if (knows(hints, code, word)) return true;
+      if (code === "de") for (let i = 3; i <= word.length - 3; i++) {
+        if (knows(hints, code, word.slice(i)) && knows(hints, code, word.slice(0, i))) return true;
       }
       return false;
     }).length;
-    if (hits > high) {
-      high = hits;
-      best = lang;
-    }
+    if (hits) candidates.push({ code, hits });
   }
-  if (best && !check.han && check.tokens.length === 1 && check.tokens[0].length <= 3 && !hints[best + "Short"]?.split(" ").includes(check.tokens[0])) return;
-  return best;
+  const high = Math.max(...candidates.map((c) => c.hits));
+  const tied = candidates.filter(({ hits }) => hits >= high - 1);
+  const unique = /* @__PURE__ */ new Set();
+  for (const codes2 of styles.values()) {
+    const matching = tied.filter(({ code }) => codes2.has(code));
+    if (matching.length === 1) unique.add(matching[0].code);
+  }
+  const style = unique.size === 1 ? [...unique][0] : void 0;
+  const codes = tied.sort((a, b) => Number(exact.includes(b.code)) - Number(exact.includes(a.code)) || b.hits - a.hits).slice(0, 3).map((c) => c.code);
+  if (tied.some((c) => c.code === "en") && !codes.includes("en")) codes[2] = "en";
+  if (style && !codes.includes(style)) codes[codes[2] === "en" ? 1 : 2] = style;
+  const standardLeads = candidates.slice(1).every((c) => c.hits < check.count);
+  return { codes, covered, standardLeads, ...style ? { style } : {} };
 }
-function searchPlans(query, standard, lang) {
+function candidate(code, out, exact) {
+  return { code, out, exact, best: out.reduce((p, m) => Math.max(p, m.p), 0) };
+}
+function choose(decision, answers2) {
+  const standard = answers2.find((a) => a.code === "en");
+  const order = ["en", ...LATIN_LANGS, "ja"];
+  const best = answers2.sort((a, b) => Number(b.exact) - Number(a.exact) || b.best - a.best || order.indexOf(a.code) - order.indexOf(b.code))[0];
+  const same = decision.standardLeads && !best?.exact && best?.out[0]?.effect === standard?.out[0]?.effect;
+  if (standard && (same || best === standard || decision.covered && (!best?.exact || standard.best >= WEAK_P))) {
+    return answers2.find((a) => a.code === decision.style)?.out ?? standard.out;
+  }
+  return best?.out ?? [];
+}
+function searchPlans(query, standard, lang, decision) {
+  if (decision) return decision.codes.map((code) => code === "en" ? standard : localPlan(query, code)).filter((p) => !!p);
   const preferred = localPlan(query, lang);
   return preferred ? [preferred, standard] : [standard];
 }
@@ -1302,7 +1372,7 @@ function memoryIndex(rows, input = NO_INPUT) {
       for (let i = lo; i < latin.length && latin[i].startsWith(s); i += 1) out.push(latin[i]);
       return out;
     };
-    made = { index, lookup: { get: (k) => index.postings.get(k), prefixes } };
+    made = { index, lookup: { get: (k) => index.postings.get(k), clues: (k) => index.clues?.get(k), prefixes } };
     byInput.set(input, made);
   }
   return made;
@@ -1372,15 +1442,12 @@ function answers(o, fit) {
 function rank(rows, query, o = {}) {
   const standard = plan(query, o.themes);
   const { index, lookup } = memoryIndex(rows, o.input ?? NO_INPUT);
-  const use = o.prefix === false ? { get: lookup.get } : lookup;
+  const use = o.prefix === false ? { get: lookup.get, clues: lookup.clues } : lookup;
   const n = index.effects.length;
   const themes = o.themes ?? [];
   const elements = o.elements ?? [];
-  let lang = o.lang ?? scriptLanguage(query);
-  if (lang === void 0 && index.hints) {
-    const check = uncertain(query, standard, use);
-    if (check) lang = identify(index.hints, check);
-  }
+  const lang = o.lang ?? scriptLanguage(query);
+  const check = lang === void 0 && index.hints ? languageCheck(query, standard, use, themes, elements) : void 0;
   const results = (p, top) => {
     const { out, full, add } = answers(o, index.fit);
     const matchAt = (s) => {
@@ -1396,14 +1463,27 @@ function rank(rows, query, o = {}) {
     }
     return out;
   };
-  for (const raw of searchPlans(query, standard, lang)) {
+  const choices = [];
+  if (check?.covered && !check.styles.size) {
+    const out = results(standard, score(standard, use, n, index.priors));
+    const hit = candidate("en", out, false);
+    if (hit.best >= WEAK_P) return out;
+    choices.push(hit);
+  }
+  const decision = check ? identify(index.hints, check) : void 0;
+  for (const raw of searchPlans(query, standard, lang, decision)) {
+    if (!raw.ns && choices[0]?.code === "en") continue;
     const code = raw.ns?.slice(0, -1);
     const dict = code && index.dictionaries?.[code];
     const p = code && dict ? translate(raw, vocabulary(dict, code), themes) : raw;
     const top = p.tokens.length ? score(p, use, n, index.priors) : [];
-    if (top.length || !p.ns) return results(p, top);
+    if (!top.length && p.ns) continue;
+    const out = results(p, top);
+    if (!decision) return out;
+    choices.push(candidate(code ?? "en", out, !!use.get(exactKey(p))));
   }
-  return [];
+  if (decision && choices.length) return choose(decision, choices);
+  return results(standard, score(standard, use, n, index.priors));
 }
 const INLINE_HASHES = 512;
 const TABLE = 256;
@@ -1440,6 +1520,7 @@ function splitIndex(index, o) {
     if (key[2] === ":" && index.dictionaries?.[key.slice(0, 2)] && Object.hasOwn(LOCAL_STOP, key.slice(0, 2))) continue;
     byBucket[bucketOf(key, buckets)][key] = index.postings.get(key);
   }
+  for (const [key, clues] of index.clues ?? []) byBucket[bucketOf(key, buckets)]["?" + key] = clues;
   for (const b of byBucket) write("t", b);
   for (let i = 0; i < index.effects.length; i += page) write("e", index.effects.slice(i, i + page).map(effectRow));
   for (let i = 0; i < index.links.length; i += page) write("l", index.links.slice(i, i + page).map(linkRow));
@@ -1671,7 +1752,9 @@ async function findIndexed(query, store, o = {}) {
   };
   const effectAt = async (ord) => fromEffectRow((await page("e", pageOf(ord, m.page)))[ord % m.page]);
   const buckets = /* @__PURE__ */ new Map();
-  const lookup = { get(key) {
+  const lookup = { clues(key) {
+    return buckets.get(bucketOf(key, m.buckets))?.[`?${key}`];
+  }, get(key) {
     const bucket = buckets.get(bucketOf(key, m.buckets));
     return bucket && Object.hasOwn(bucket, key) ? bucket[key] : void 0;
   } };
@@ -1682,12 +1765,9 @@ async function findIndexed(query, store, o = {}) {
       buckets.set(n, await store.get(path));
     }));
   };
-  let lang = o.lang ?? scriptLanguage(query);
-  if (lang === void 0 && m.hints && /^[0-9a-f]{8}$/.test(m.hints)) {
-    if (standard.tokens.length) await fetchKeys(keysOf(standard));
-    const check = uncertain(query, standard, lookup);
-    if (check) lang = identify(await store.get(`dict/id.${m.hints}.json`), check);
-  }
+  const lang = o.lang ?? scriptLanguage(query);
+  let decision;
+  const choices = [];
   const fit = o.profile ? await readFit(store) : void 0;
   const results = async (p, top) => {
     const matchAt = async (s) => {
@@ -1713,25 +1793,42 @@ async function findIndexed(query, store, o = {}) {
     }
     return out;
   };
-  for (let p of searchPlans(query, standard, lang)) {
+  if (lang === void 0 && m.hints && /^[0-9a-f]{8}$/.test(m.hints)) {
+    if (standard.tokens.length) await fetchKeys(keysOf(standard));
+    const check = languageCheck(query, standard, lookup, m.themes, m.elements);
+    if (check?.covered && !check.styles.size) {
+      const out = await results(standard, score(standard, lookup, m.effects, m.priors));
+      const hit = candidate("en", out, false);
+      if (hit.best >= WEAK_P) return out;
+      choices.push(hit);
+    }
+    if (check) decision = identify(await store.get(`dict/id.${m.hints}.json`), check);
+  }
+  for (let p of searchPlans(query, standard, lang, decision)) {
+    if (!p.ns && choices[0]?.code === "en") continue;
+    let use = lookup;
     if (p.ns) {
       const code = p.ns.slice(0, -1);
       if (m.slices?.[code]) {
         const local = await translatedPlan(store, p, m.slices);
-        const top2 = local.p.tokens.length ? score(local.p, local.lookup, m.effects, m.priors) : [];
-        if (top2.length) return results(local.p, top2);
-        continue;
-      }
-      const hash = m.dict?.[code];
-      if (hash && /^[0-9a-f]{8}$/.test(hash)) {
-        p = translate(p, vocabulary(await store.get(`dict/${code}.${hash}.json`), code), m.themes);
+        p = local.p;
+        use = local.lookup;
+      } else {
+        const hash = m.dict?.[code];
+        if (hash && /^[0-9a-f]{8}$/.test(hash)) {
+          p = translate(p, vocabulary(await store.get(`dict/${code}.${hash}.json`), code), m.themes);
+        }
       }
     }
-    if (p.tokens.length) await fetchKeys(keysOf(p));
-    const top = p.tokens.length ? score(p, lookup, m.effects, m.priors) : [];
-    if (top.length || !p.ns) return results(p, top);
+    if (p.tokens.length && use === lookup) await fetchKeys(keysOf(p));
+    const top = p.tokens.length ? score(p, use, m.effects, m.priors) : [];
+    if (!top.length && p.ns) continue;
+    const out = await results(p, top);
+    if (!decision) return out;
+    choices.push(candidate(p.ns?.slice(0, -1) ?? "en", out, !!use.get(exactKey(p))));
   }
-  return [];
+  if (decision && choices.length) return choose(decision, choices);
+  return results(standard, score(standard, lookup, m.effects, m.priors));
 }
 const liveId = (id, aliases) => aliases && Object.hasOwn(aliases, id) ? aliases[id] : id;
 function targetOffset(rotation) {
