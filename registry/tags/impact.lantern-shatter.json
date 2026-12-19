@@ -26,5 +26,8 @@
   "note": "Falling light bursts into glass, sparks and cinders.",
   "flags": [
     "moving-matter:lantern"
+  ],
+  "learned": [
+    "falling lantern scatters light shards"
   ]
 }

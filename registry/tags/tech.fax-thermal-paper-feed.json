@@ -136,5 +136,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:31.052Z",
     "src": "19ec65b8b1349ead4c8ffd733d53fa22b12c1e058245fa6493da78fbb7a9c723"
-  }
+  },
+  "learned": [
+    "receipt printing row by row"
+  ]
 }

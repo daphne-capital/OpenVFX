@@ -114,6 +114,7 @@
   },
   "learned": [
     "blinking corner stars on blueprint",
-    "card corner pins glow sequentially"
+    "card corner pins glow sequentially",
+    "mime footsteps illuminate square corners"
   ]
 }

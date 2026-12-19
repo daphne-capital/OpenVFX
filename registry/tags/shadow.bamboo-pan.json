@@ -22,5 +22,8 @@
   "at": "2026-12-19T08:15:17.100Z",
   "passes": 1,
   "note": "Cane and leaf shadows bend across projected sunlight, not physical bamboo.",
-  "flags": []
+  "flags": [],
+  "learned": [
+    "swinging lantern sweeps leaf shadows"
+  ]
 }

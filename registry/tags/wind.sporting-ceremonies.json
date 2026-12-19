@@ -126,5 +126,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:32.479Z",
     "src": "6d042f58f6ec99e29aa1bd0f5c47a3750b1afdbf6605eb3d5b31becd25a86757"
-  }
+  },
+  "learned": [
+    "torch procession leaves orange trails"
+  ]
 }
