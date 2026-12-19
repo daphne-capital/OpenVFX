@@ -132,5 +132,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:31.930Z",
     "src": "91f613aa03486d378c95294c7513b77a3f6f631dec54b5743b6d456addb290d9"
-  }
+  },
+  "learned": [
+    "diagonal particle detector flashes"
+  ]
 }
