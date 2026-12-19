@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.fish-wakes",
+  "src": {
+    "effects/ambient/fish-wakes.ts": "d6fd79bf98e812bf7b9f0aa83d3ca51993a5ac3a1aa0c7fe3f8efce425ab144a"
+  },
+  "kind": "trail",
+  "kind2": "orbit",
+  "objects": [
+    "fish"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail",
+      "water",
+      "nature"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T11:28:10.261Z",
+  "passes": 1,
+  "note": "Curved luminous wakes circle the centre with broken reflections.",
+  "flags": [
+    "moving-matter:fish"
+  ]
+}

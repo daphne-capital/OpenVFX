@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "earth.dorsal-dust",
+  "src": {
+    "effects/earth/dorsal-dust.ts": "16f4fbbdeb910412c8363a77c28e15a54b7ee3b24ccc304adfeadc3b1b92a410"
+  },
+  "kind": "grains",
+  "kind2": "vapour",
+  "objects": [
+    "ridge",
+    "spines"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth",
+      "trail",
+      "wind"
+    ],
+    "c": [
+      "smoke"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T11:28:10.642Z",
+  "passes": 1,
+  "note": "Separate wakes of powder and grit drift downwind.",
+  "flags": []
+}
