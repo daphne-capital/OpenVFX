@@ -304,3 +304,78 @@ describe('verified', () => {
     assert.equal(verifiedOf('impact.none', root), false);
   });
 });
+
+describe('short guide', () => {
+  test('stays under 13.5 KB and warns at both full-reference links', () => {
+    const guide = built.outputs.get('registry/llms.txt');
+    const full = built.outputs.get('registry/llms-full.txt');
+    assert.ok(Buffer.byteLength(guide) < 13_500, `${Buffer.byteLength(guide)} bytes`);
+    const links = guide.split('\n').filter((line) => line.includes(`${built.index.registry}llms-full.txt`));
+    assert.equal(links.length, 2);
+    for (const line of links) {
+      assert.ok(line.includes(`${Buffer.byteLength(full)} bytes, about ${Math.round(full.length / 4)} tokens`));
+      assert.match(line, /do not load it whole/i);
+      assert.ok(line.includes('/registry/effects/<id>.json') && line.includes('/registry/llms/<category>.txt'));
+    }
+  });
+
+  test('each category page lists just its full-reference entries, in order', () => {
+    const full = built.outputs.get('registry/llms-full.txt');
+    const rows = full.slice(full.indexOf('\n## Effects (')).trimEnd().split('\n');
+    const [, , , key, ...entries] = rows;
+    assert.equal(entries.length, built.index.effects.length);
+    const groups = Map.groupBy(entries, (line, i) => {
+      const { id, category } = built.index.effects[i];
+      assert.ok(line.startsWith(`- \`${id}\`:`), id);
+      return category;
+    });
+    const listing = built.outputs.get('registry/llms.txt').split('\n').find((line) => line.startsWith('An effect id is '));
+    const average = Math.round(entries.join('').length / entries.length / 4);
+    assert.ok(listing.includes(`Fetch ${built.index.registry}llms/<category>.txt only if its count times about ${average} tokens fits your budget; otherwise search by words or get one effect's JSON.`));
+    assert.equal([...built.outputs.keys()].filter((path) => path.startsWith('registry/llms/')).length, groups.size);
+    for (const [category, lines] of groups) {
+      assert.ok(listing.includes(`\`${category}\` ${lines.length}`));
+      const page = built.outputs.get(`registry/llms/${category}.txt`);
+      const header = `# OpenVFX: ${category} (${lines.length} effects, ${Buffer.byteLength(page)} bytes, about ${Math.round(page.length / 4)} tokens)`;
+      assert.equal(page, [header, key, ...lines, ''].join('\n'), category);
+    }
+  });
+
+  test('--verify detects missing, changed and obsolete category pages', () => {
+    const root = temp();
+    const path = `registry/llms/${built.index.effects[0].category}.txt`;
+    const outputs = new Map([[path, built.outputs.get(path)]]);
+    assert.deepEqual(staleFiles(outputs, root), [path]);
+    writeTree(root, outputs);
+    assert.deepEqual(staleFiles(outputs, root), []);
+    writeTree(root, [[path, 'changed'], ['registry/llms/gone.txt', 'obsolete']]);
+    assert.deepEqual(staleFiles(outputs, root), [path, 'registry/llms/gone.txt (no longer generated)']);
+  });
+
+  test('the chain block runs in the Node example with the effects it installs', async () => {
+    const { main } = await import('./vfx.mjs');
+    const guide = built.outputs.get('registry/llms.txt');
+    const section = guide.split('## Change any effect\n')[1].split('\n## ')[1];
+    assert.ok(section.startsWith('Chain effects\n'));
+    assert.ok(section.trimEnd().split('\n').length <= 15);
+    const game = temp();
+    for (const text of [guide, section]) {
+      const args = /node vfx\.mjs (add [^`\n]+)/.exec(text)[1].split(' ');
+      args[args.indexOf('--to') + 1] = game;
+      assert.equal(await main([...args, '--from', ROOT], () => {}), 0);
+    }
+    const js = (text) => /```js\n([\s\S]*?)\n```/.exec(text)[1];
+    const example = js(guide).replace(/^fx\.play\(.*$/m, js(section));
+    const file = join(game, 'game.mjs');
+    writeFileSync(file, `${example}\nexport { fx, steps, frame };\n`);
+    const { fx, steps, frame } = await import(pathToFileURL(file));
+    assert.ok(frame.markCount + frame.vertCount + frame.items.length > 0);
+    for (const step of steps) assert.ok(fx.has(step.effect), step.effect);
+    let peak = fx.active;
+    for (let i = 0; i < 300 && fx.active; i += 1) {
+      fx.update(1 / 60);
+      peak = Math.max(peak, fx.active);
+    }
+    assert.ok(peak >= 2, 'the later steps overlap');
+  });
+});

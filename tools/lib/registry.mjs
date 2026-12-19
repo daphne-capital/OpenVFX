@@ -583,8 +583,13 @@ export async function buildRegistry({ js = false } = {}) {
   // The short page's example words and the effect they find among the effects (the keyword index may add links).
   const words = 'coin pickup';
   const answer = (await load('core/find.ts')).rank(index.effects, words, { themes: index.themes, prefix: false })[0]?.effect ?? data.effects[0].record.id;
-  outputs.set('registry/llms.txt', llmsText(data, index, runtime, { js, words, answer, threshold: matchThreshold() }));
-  outputs.set('registry/llms-full.txt', llmsFullText(data, index, runtime, { js }));
+  const entries = data.effects.map(effectEntry);
+  const full = llmsFullText(data, index, runtime, { js, entries });
+  outputs.set('registry/llms.txt', llmsText(data, index, runtime, { js, words, answer, threshold: matchThreshold(), entries, full }));
+  outputs.set('registry/llms-full.txt', full);
+  for (const [category, rows] of Map.groupBy(entries, (e) => e.category)) {
+    outputs.set(`registry/llms/${category}.txt`, categoryText(category, rows));
+  }
   return { outputs, sources: [...sources].sort(), index, runtime, warnings: warningsOf(data) };
 }
 
@@ -860,7 +865,7 @@ export const OPTION_GROUPS = [
   ['Colour', ['colors', 'hue', 'saturation', 'brightness', 'backdrop']],
   ['Art style', ['theme', 'edge', 'outline', 'pixel', 'fps', 'chunk', 'solid', 'font', 'shapes', 'blend']],
   ['Size and place', ['scale', 'stretch', 'mirror', 'spin', 'order', 'clip']],
-  ['Strength and time', ['intensity', 'level', 'speed', 'delay', 'opacity', 'glow', 'density', 'particleSize']],
+  ['Strength and time', ['intensity', 'level', 'speed', 'delay', 'reverse', 'repeat', 'opacity', 'glow', 'density', 'particleSize']],
   ['Forces', ['gravity', 'wind', 'lift', 'jitter', 'floor']],
   ['Sound', ['volume', 'pitch', 'sounds']],
   ['Camera and light', ['shake', 'zoom', 'hitstop', 'flash', 'light', 'reduced']],
@@ -1304,18 +1309,48 @@ function kindsSection(data) {
   return L;
 }
 
+/** Prefer a shot that signals impact. The example still runs if an installed replacement only signals its end. */
+function chainSection(data) {
+  const records = data.effects.map((e) => e.record).filter((r) => !CYCLIC.has(r.timing));
+  if (!records.length) return [];
+  const pick = (id) => records.find((r) => r.id === id) ?? records.find((r) => id.startsWith(`${r.category}.`)) ?? records[0];
+  const shot = pick('projectile.bolt');
+  const blast = pick('explosion.blast');
+  const smoke = pick('smoke.dust-cloud');
+  const after = shot.signals.some((s) => s.name === 'hit') ? 'hit' : 'end';
+  return [
+    '## Chain effects', '',
+    '`fx.sequence([...])`: in order. `fx.compose([...])`: together. The second argument styles all steps.',
+    "In a chain, `after` means the previous step's `'end'` (default), seconds from its start or a signal it sends.",
+    `Run \`node vfx.mjs add ${shot.id} ${blast.id} ${smoke.id} --to .\`; replace \`fx.play\` in the Node example:`,
+    '```js',
+    'const steps = [',
+    `  { effect: '${shot.id}', x: 40, target: [320, 180] },`,
+    `  { effect: '${blast.id}', after: '${after}' },`,
+    `  { effect: '${smoke.id}', after: 0.2 }`,
+    '];',
+    'fx.sequence(steps, { x: 320, y: 180, hue: 40 });',
+    '```',
+    "Name a combo in `createVfx` with `combos: { shot: { steps, chain: true } }`, then call `fx.play('shot')`.", '',
+  ];
+}
+
 /**
  * llms.txt: the short page an agent reads first. Its first screen is "keywords in, a playing effect out", with the
  * few working lines for each way to get there; everything else is one line each, and the full reference
  * (every effect, host, option and event) is llms-full.txt. Every code block in it is run by a test.
  */
-export function llmsText(data, index, runtime, { js = false, words = 'coin pickup', answer = 'pickup.coin', threshold = 0.5 } = {}) {
+export function llmsText(data, index, runtime, {
+  js = false, words = 'coin pickup', answer = 'pickup.coin', threshold = 0.5,
+  entries = data.effects.map(effectEntry), full = llmsFullText(data, index, runtime, { js, entries }),
+} = {}) {
   const dist = prebuiltBase(index.registry, index.version);
+  const reference = `${BASE}llms-full.txt (${Buffer.byteLength(full)} bytes, about ${Math.round(full.length / 4)} tokens). Do not load it whole; use /registry/effects/<id>.json or /registry/llms/<category>.txt.`;
   const L = [];
   L.push('# OpenVFX', '');
   L.push(`> OpenVFX is a library of ready-made game visual effects for AI coding agents: ${data.effects.length} effects, ${data.THEMES.length} art styles (themes) and ${data.ELEMENTS.length} elements, each effect one small TypeScript file over a shared core, with sound, camera feel, a reduced-motion version and a flash limit. Give it a few words and it gives you a playing effect.`, '');
   L.push(`Registry ${index.version} (revision ${index.revision}). Gallery: ${SITE}`);
-  L.push(`Full reference (every effect with its parameters, parts and variants; every host, option and game event): ${BASE}llms-full.txt`);
+  L.push(`Full reference (every effect with its parameters, parts and variants; every host, option and game event): ${reference}`);
   L.push(`Machine-readable: ${BASE}index.json (every effect), ${BASE}k/v1/manifest.json (the keyword index).`, '');
 
   L.push('## Get an effect by keywords', '');
@@ -1370,11 +1405,16 @@ export function llmsText(data, index, runtime, { js = false, words = 'coin picku
   L.push('**What comes back.** Each match has `effect` (the id to play), `options`, `steps` (two effects for a pair, played together), `why` (how it was found: own keyword, judged link, compiled, nearest kind), `p` and `q`. `p` is the chance the effect fits your words: about 0.8 when your words are the effect\'s own name, the calibrated share of a judge\'s grades upheld for a judged link, lower for a candidate made by code, 0.2 or less for the nearest kind\'s lead. `q` is the chance a strict review approves the effect (1 approved, about 0.58 not yet reviewed). Matches are ranked by `p * q`. There is always an answer: when no word matches, the lead effect of the nearest kind, with a low `p`; when `p` is low, try other words or `node vfx.mjs search <word>`.', '');
   L.push(`**Pinning.** The keyword index improves as links are judged, so the same words can give a better effect tomorrow. \`node vfx.mjs find\` prints the index revision; pass \`{ revision: '<r>' }\` as the last argument of \`OpenVFX.find\`, \`load\` or \`play\` (or \`--revision <r>\` to \`find\`) to get that revision's answers for good, or paste the line \`--code\` prints, which needs no index at all.`, '');
 
+  L.push('Multi-step `--code`: one `fx.sequence([...])` line. Weak answers list unmatched words in `missed`.', '');
   L.push('## When nothing fits', '');
   L.push(`Every match carries \`p\`. When the best \`p\` is below ${threshold}, or nothing is found, the library has no effect for your words yet: do not force a poor match on the game. Build the effect with OpenVFX and use it in your game, following ${BUILD_URL} (the same steps are in ${REPO}/blob/main/docs/BUILD-AN-EFFECT.md). Then, if your owner's policy allows it, upload it to GitHub as a pull request to ${REPO}, so the next game gets it too: share only the effect file you wrote, never the game's own code, art or anything private, and ask your owner first when you are not sure. \`node vfx.mjs find\` prints a line saying so after weak matches, and \`--json\` gives \`weak: true\` and the address as \`build\`.`, '');
 
   L.push('## Change any effect', '');
   L.push(`Every effect takes the same options, as the second argument of \`play\` or \`cue\`: ${index.customise.options.map((o) => `\`${o}\``).join(', ')}. Colours go by role (\`colors: ['#ff3030', '#ffd700']\`), \`theme\` and \`element\` take the objects the library exports, \`variant\` a ready-made look, \`params\` the effect's own numbers and \`parts\` one named part (\`parts: { sparks: { off: true } }\`). \`objects: false\` leaves out the thing the effect happens to, to draw it over your own object. \`node vfx.mjs info <id>\` prints an effect's parameters, parts and variants with examples; the full reference gives every option with its range.`, '');
+
+  L.push("Game-wide style: spread `preset('<words>')` into player or host options (see the integrations guide).");
+  L.push('`reverse` plays backwards; `repeat` adds moved, delayed copies.', '');
+  L.push(...chainSection(data));
 
   const cov = data.kinds && data.kinds.size > 0 ? kindsCoverage(data) : null;
   if (cov) {
@@ -1384,9 +1424,15 @@ export function llmsText(data, index, runtime, { js = false, words = 'coin picku
     L.push('');
   }
   const byCategory = new Map();
-  for (const { record } of data.effects) byCategory.set(record.category, (byCategory.get(record.category) ?? 0) + 1);
+  let characters = 0;
+  for (const { category, line } of entries) {
+    byCategory.set(category, (byCategory.get(category) ?? 0) + 1);
+    characters += line.length;
+  }
+  const average = Math.round(characters / (4 * entries.length));
+  const counts = [...byCategory].sort((a, b) => b[1] - a[1]).map(([c, n]) => `\`${c}\` ${n}`).join(', ');
   L.push('## Categories', '');
-  L.push(`An effect id is \`<category>.<name>\`. ${[...byCategory].sort((a, b) => b[1] - a[1]).map(([c, n]) => `\`${c}\` ${n}`).join(', ')}.`, '');
+  L.push(`An effect id is \`<category>.<name>\`. Fetch ${BASE}llms/<category>.txt only if its count times about ${average} tokens fits your budget; otherwise search by words or get one effect's JSON. ${counts}.`, '');
 
   L.push('## Hosts', '');
   L.push('Pick the one that matches how your game draws (`--host`, comma-separated for more than one); the full reference has each one\'s set-up.');
@@ -1397,15 +1443,43 @@ export function llmsText(data, index, runtime, { js = false, words = 'coin picku
   }
   L.push('');
   L.push('## More', '');
-  L.push(`- Full reference: ${BASE}llms-full.txt`);
+  L.push(`- Full reference: ${reference}`);
   L.push(`- Keyword index (how it works, its files): ${REPO}/blob/main/docs/REGISTRY.md#the-keyword-index`);
   L.push(`- Every effect as data: ${BASE}index.json; one effect: ${BASE}effects/<id>.json`);
   L.push(`- Source: ${REPO}`);
   return `${L.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd()}\n`;
 }
 
+const EFFECT_KEY = '`id`: title (timing, seconds): when to use it. Parameters as name=default (min..max), set with `params`; parts by name, changed with `parts`; ready-made `variant` names. `node vfx.mjs info <id>` explains each.';
+
+/** Include the header itself: recalculate until the digit widths in its size stop changing. */
+function categoryText(category, rows) {
+  const body = `${EFFECT_KEY}\n${rows.map((e) => e.line).join('\n')}\n`;
+  const bodyBytes = Buffer.byteLength(body);
+  let header = '';
+  for (;;) {
+    const bytes = bodyBytes + Buffer.byteLength(header);
+    const tokens = Math.round((body.length + header.length) / 4);
+    const next = `# OpenVFX: ${category} (${rows.length} effects, ${bytes} bytes, about ${tokens} tokens)\n`;
+    if (next === header) return header + body;
+    header = next;
+  }
+}
+
+/** The full reference and the category pages share the same effect lines, in registry order. */
+function effectEntry({ record: r }) {
+  const params = Object.entries(r.params).map(([n, p]) => `${n}=${fmt(p.default)} (${fmt(p.min)}..${fmt(p.max)})`).join(', ');
+  const parts = r.parts.map((p) => p.name).join(', ');
+  const gap = r.unnamedLayers > 0 ? ` (${r.unnamedLayers} layer${r.unnamedLayers > 1 ? 's' : ''} unnamed)` : '';
+  const variants = r.variants.length > 0 ? ` Variants: ${r.variants.map((v) => v.name).join(', ')}.` : '';
+  const kind = r.kind ? ` Kind: ${r.kind}.` : '';
+  const objects = r.objects.length > 0 ? ` Objects: ${r.objects.join(', ')}.` : '';
+  const line = `- \`${r.id}\`: ${r.title} (${r.timing}, ${fmt(r.duration)}): ${r.use} Params: ${params || 'none'}. Parts: ${parts || 'none named'}${gap}.${variants}${kind}${objects}`;
+  return { category: r.category, line };
+}
+
 /** llms-full.txt: the full reference, every effect, host, option and game event. llms.txt points to it. */
-export function llmsFullText(data, index, runtime, { js = false } = {}) {
+export function llmsFullText(data, index, runtime, { js = false, entries = data.effects.map(effectEntry) } = {}) {
   const typesSrc = readFileSync(join(ROOT, 'core/types.ts'), 'utf8');
   const playerSrc = readFileSync(join(ROOT, 'core/player.ts'), 'utf8');
   const vocabSrc = readFileSync(join(ROOT, 'events/vocabulary.ts'), 'utf8');
@@ -1502,16 +1576,8 @@ export function llmsFullText(data, index, runtime, { js = false } = {}) {
   L.push(...kindsSection(data));
 
   L.push(`## Effects (${data.effects.length})`, '');
-  L.push('`id`: title (timing, seconds): when to use it. Parameters as name=default (min..max), set with `params`; parts by name, changed with `parts`; ready-made `variant` names. `node vfx.mjs info <id>` explains each.');
-  for (const { record: r } of data.effects) {
-    const params = Object.entries(r.params).map(([n, p]) => `${n}=${fmt(p.default)} (${fmt(p.min)}..${fmt(p.max)})`).join(', ');
-    const parts = r.parts.map((p) => p.name).join(', ');
-    const gap = r.unnamedLayers > 0 ? ` (${r.unnamedLayers} layer${r.unnamedLayers > 1 ? 's' : ''} unnamed)` : '';
-    const variants = r.variants.length > 0 ? ` Variants: ${r.variants.map((v) => v.name).join(', ')}.` : '';
-    const kind = r.kind ? ` Kind: ${r.kind}.` : '';
-    const objects = r.objects.length > 0 ? ` Objects: ${r.objects.join(', ')}.` : '';
-    L.push(`- \`${r.id}\`: ${r.title} (${r.timing}, ${fmt(r.duration)}): ${r.use} Params: ${params || 'none'}. Parts: ${parts || 'none named'}${gap}.${variants}${kind}${objects}`);
-  }
+  L.push(EFFECT_KEY);
+  for (const { line } of entries) L.push(line);
   L.push('');
   return `${L.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd()}\n`;
 }

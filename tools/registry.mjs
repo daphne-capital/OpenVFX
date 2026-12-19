@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Generate the registry from the code: effects/index.ts, registry/index.json, runtime.json, effects/<id>.json,
-// coverage.json and llms.txt. Same tree in, byte-identical files out.
+// coverage.json, llms.txt, llms-full.txt and llms/<category>.txt. Same tree in, byte-identical files out.
 //   node tools/registry.mjs               write the generated files
 //   node tools/registry.mjs --verify      write nothing; exit 1 and list every generated file that is stale (for CI)
 //   node tools/registry.mjs --out <dir>   write a complete static registry for publishing, with a copy of every
@@ -19,7 +19,7 @@ import { PREBUILT_DIR, writePrebuilt } from './lib/prebuilt.mjs';
 import { buildRegistry } from './lib/registry.mjs';
 
 /** Files only this generator writes into registry/. Anything else there (signatures.json, gate/) belongs to the gate. */
-const OWNED_DIR = 'registry/effects';
+const OWNED_DIRS = { effects: '.json', llms: '.txt' };
 
 function read(path) {
   try {
@@ -36,11 +36,18 @@ function writeAtomic(path, text) {
   renameSync(tmp, path);
 }
 
-/** Effect records under `root` that the current code no longer produces. */
+/** Effect records and category guides under `root` that the current code no longer produces. */
 function strayRecords(outputs, root = ROOT) {
-  const dir = join(root, OWNED_DIR);
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => `${OWNED_DIR}/${f}`).filter((p) => !outputs.has(p)).sort();
+  const stray = [];
+  for (const [name, extension] of Object.entries(OWNED_DIRS)) {
+    const dir = join(root, 'registry', name);
+    if (!existsSync(dir)) continue;
+    for (const file of readdirSync(dir)) {
+      const path = `registry/${name}/${file}`;
+      if (file.endsWith(extension) && !outputs.has(path)) stray.push(path);
+    }
+  }
+  return stray.sort();
 }
 
 /**
@@ -114,7 +121,7 @@ export async function publish(out, { js = false } = {}) {
       ours = false;
     }
     if (!ours) throw new Error(`${out} is not empty and is not an OpenVFX registry; choose an empty folder`);
-    for (const part of ['files', 'effects', 'gate', ...(js ? [] : [PLAIN_DIR, PREBUILT_DIR])]) rmSync(join(target, part), { recursive: true, force: true });
+    for (const part of ['files', ...Object.keys(OWNED_DIRS), 'gate', ...(js ? [] : [PLAIN_DIR, PREBUILT_DIR])]) rmSync(join(target, part), { recursive: true, force: true });
   }
   let count = 0;
   for (const [path, text] of built.outputs) {

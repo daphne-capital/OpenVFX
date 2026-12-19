@@ -28,6 +28,8 @@ node tools/registry.mjs --out <dir>   # write a complete static registry for the
 
 | `registry/k/v1/` | The split keyword index: see [The keyword index](#the-keyword-index). |
 
+Start with `registry/llms.txt` for a runnable chain and the category list. Do not load `registry/llms-full.txt` whole: fetch `registry/effects/<id>.json` for one effect or `registry/llms/<category>.txt` for a category (for example, `registry/llms/projectile.txt`). Estimate the cost from the category count and the guide's average tokens per entry. Each file starts with its size in bytes and approximate tokens, then a key and the same entries in the same order as the full reference. `--verify` also reports category files that are no longer generated.
+
 Each compact effect entry contains `id`, `title`, `category`, `use`, `find {en, zh}`, `events`, `timing`, `duration`, `release`, `extent`, `center`, `elemental`, `needs` and `params`, with `default`, `min`, `max` and `about` for each parameter. It also has `layers` (kinds), `parts` (the names of its parts), `variants` (`name` and `about` of each), `sounds` (names), `feel`, `flash`, `warp`, `verified`, `files` (the paths it needs beyond the shared runtime) and `hash`.
 
 An optional `roles` map in both the compact and full records gives each part's purpose: `physical`, `light`,
