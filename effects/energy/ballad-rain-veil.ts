@@ -23,7 +23,6 @@ const OPEN = 0.35;
 const RELEASE = 0.75;
 // Extra quad room on soft rings so their outer halo never clips against the quad edge.
 const ROOM = 1.2;
-const DOWN = -Math.PI / 2;
 const UP = Math.PI / 2;
 
 /** Both full and reduced-motion versions share one builder; `calm` steadies the sway and waves while keeping the veil legible. */
@@ -59,6 +58,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     breath,
     coreGlow: coreScale,
     beads: 0.62 + 0.48 * density,
+    drift: Math.sign(fx.look.gravity),
     phase,
     solid: flat ? 1 : 0,
   };
@@ -284,7 +284,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const holdDropSize = pix ? keys([0, 0.35], [0.16, 1], [0.76, 0.85], [1, 0]) : keys([0, 0.25], [0.16, 1], [0.78, 0.85], [1, 0.15]);
   const holdDropAlpha = pix ? undefined : fade(0.14, 0.3);
   const quickShrink = { size: keys([0, 1], [0.22, 0]) };
-  const pixThin = pix ? 0.74 : 1;
+  const pixThin = pix ? 0.32 : 1;
 
   // Suspended teardrops drifting gently in slow motion under real gravity + high drag so they respond to gravity & wind.
   fx.sprites({
@@ -293,10 +293,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
     rate: 16 * density * fx.intensity * pixThin,
     life: [0.65, 1.0],
     from: { shape: 'box', w: W * 0.86, h: H * 0.74, at: [0, H * 0.05] },
-    dir: DOWN,
-    spread: 0.12,
-    speed: [0.06 * cascade, 0.18 * cascade],
-    gravity: 1.3 * cascade,
+    speed: 0,
+    gravity: 1.6 * cascade,
     drag: 3.5,
     size: [0.065, 0.105],
     aspect: [1.05, 1.38],
@@ -316,10 +314,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
     rate: 11 * density * fx.intensity * pixThin,
     life: [0.5, 1.0],
     from: { shape: 'box', w: W * 0.84, h: H * 0.76, at: [0, H * 0.03] },
-    dir: DOWN,
-    spread: 0.18,
-    speed: [0.05 * cascade, 0.15 * cascade],
-    gravity: 0.9 * cascade,
+    speed: 0,
+    gravity: 1.15 * cascade,
     drag: 3.6,
     size: [0.055, 0.09],
     sizeOver: holdDropSize,
@@ -336,14 +332,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
     name: 'drops',
     when: 'stop',
     sprite: 'drop',
-    count: 34 * density * k,
+    count: 34 * density * k * pixThin,
     emit: 0.14,
     life: [0.3, 0.44],
     from: { shape: 'box', w: W * 0.92, h: H * 0.64, at: [0, H * 0.14] },
-    dir: DOWN,
-    spread: 0.14,
-    speed: [1.15 * cascade, 2.25 * cascade],
-    gravity: 7.6 * cascade,
+    speed: 0,
+    gravity: 15 * cascade,
     drag: 2.3,
     size: [0.072, 0.115],
     aspect: [1.15, 1.6],
@@ -359,14 +353,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
     name: 'drops',
     when: 'stop',
     sprite: 'spark',
-    count: 22 * density * k,
+    count: 22 * density * k * pixThin,
     emit: 0.13,
     life: [0.26, 0.39],
     from: { shape: 'box', w: W * 0.9, h: H * 0.6, at: [0, H * 0.16] },
-    dir: DOWN,
-    spread: 0.12,
-    speed: [1.5 * cascade, 2.6 * cascade],
-    gravity: 8.8 * cascade,
+    speed: 0,
+    gravity: 19 * cascade,
     drag: 2.3,
     size: [0.048, 0.075],
     aspect: [2.2, 3.6],
@@ -383,7 +375,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     when: 'stop',
     at: 0.2,
     sprite: 'mote',
-    count: 18 * density * k,
+    count: 18 * density * k * pixThin * Math.min(1, Math.max(0, fx.look.gravity)),
     emit: 0.18,
     life: [0.14, 0.2],
     from: { shape: 'box', w: W * 0.88, h: 0.22, at: [0, -halfH * 0.96] },
@@ -457,6 +449,8 @@ export default defineEffect({
   id: 'energy.ballad-rain-veil',
   title: 'Ballad Rain Veil',
   category: 'energy',
+  kind: 'drops',
+  objects: [],
   use: 'A sung musical note suspends a shimmering curtain of glowing water drops and harmonic ribbons in mid-air; stop it to release the note and let the drops cascade downward.',
   find: {
     en: ['ballad rain veil', 'sound magic', 'singing rain', 'harmonic curtain', 'water veil', 'suspended rain', 'bard barrier', 'musical rain'],

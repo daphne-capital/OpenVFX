@@ -25,6 +25,8 @@ export const balladVeil = defineShape({
     unfurl: 1,
     /** Strength of the luminous water beads suspended along the strands (0..2). */
     beads: 1,
+    /** Whole bead cells per loop, signed so the hanging threads follow gravity without a seam. */
+    drift: 1,
     /** Constant per-play phase offset 0..1 from fx.rand, so repeated plays vary. */
     phase: 0,
     /** 1 for flat themes (fx.look.solid > 0), 0 for soft-light themes. */
@@ -69,14 +71,16 @@ export const balladVeil = defineShape({
 
   // Staggered vertical rain-thread dashes & delicate suspended teardrop beads (scroll 1 whole cell per loop -> seamless).
   float beadFreq = 2.6;
-  float gy = uv.y * beadFreq + rnd * 5.0 + U * 1.0;
+  float gy = uv.y * beadFreq + rnd * 5.0 + U * p_drift;
   float fy = fract(gy) - 0.5;
   float beadY = fy / beadFreq;
 
   // Sleek filament & delicate water-pearl proportions (crisp in flat themes, fine and silky in soft themes).
   float baseW = mix(0.011, 0.024, step(0.5, p_solid)) * (0.8 + 0.4 * rnd) * (0.78 + 0.22 * (9.0 / max(nStr, 3.0)));
-  float strandW = max(baseW, 0.58 * PIXEL);
+  // On coarse grids leave space between pleats rather than filling every cell with a bead.
+  float strandW = PIXEL > 0.0 ? min(max(baseW, 0.35 * PIXEL), 0.34 * span / nStr) : baseW;
   float beadR = mix(0.024, max(strandW * 1.75, 0.038), step(0.5, p_solid)) * clamp(0.68 + 0.28 * p_beads, 0.55, 1.25);
+  if (PIXEL > 0.0) beadR = min(beadR, 0.31 * span / nStr);
   float neck = 1.0 + 0.45 * clamp(beadY / max(beadR * 1.6, 0.01), -0.25, 1.0);
   vec2 bq = vec2(cellX * neck, beadY * 0.62);
   float dBead = length(bq) - beadR;
