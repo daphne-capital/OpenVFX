@@ -72,6 +72,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .group h2 small { font: 500 12px var(--mono); letter-spacing: 0; text-transform: none; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); gap: 14px; }
 .card { content-visibility: auto; contain-intrinsic-size: auto 340px; display: flex; flex-direction: column; min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; text-align: left; padding: 0; transition: border-color 0.15s; }
+.card[hidden] { display: none; }
 .card[data-inspect] { cursor: pointer; }
 .card:hover, .card:focus-within { border-color: var(--accent); }
 .card canvas { display: block; width: 100%; aspect-ratio: 4 / 3; background: #0f1118; }

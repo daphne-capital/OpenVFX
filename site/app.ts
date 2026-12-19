@@ -304,7 +304,6 @@ class Runner {
 
 // ---------------------------------------------------------------- the wall
 
-const runners: Runner[] = [];
 const byId = new Map(EFFECTS.map(def => [def.id, def]));
 const visible = new Set<Runner>();
 const waiting = new Set<Runner>();
@@ -390,15 +389,8 @@ function hydrateCard(card: HTMLElement, def: EffectDef): void {
   card.addEventListener('pointerleave', () => { runner.hovered = false; });
   card.addEventListener('focusin', () => { runner.hovered = true; });
   card.addEventListener('focusout', () => { runner.hovered = false; });
-  if (maybe('insp') && card.hasAttribute('data-inspect')) {
-    card.addEventListener('click', (e) => {
-      if ((e.target as HTMLElement | null)?.closest('a')) return;
-      void fullEffect(def).then(openCardModal).catch(() => { location.href = effectHref(def); });
-    });
-  }
-  runners.push(runner);
+  runner.hovered = card.matches(':hover, :focus-within');
   byCanvas.set(canvas, runner);
-  cards.set(def.id, card);
   if (watcher) watcher.observe(canvas);
   else { runner.visible = true; visible.add(runner); waiting.add(runner); }
 }
@@ -406,12 +398,34 @@ function hydrateCard(card: HTMLElement, def: EffectDef): void {
 function buildWall(): void {
   const wall = maybe<HTMLDivElement>('wall');
   if (!wall) return;
+  // Observe the card, not its contents: offscreen cards can skip layout until approached.
+  // Once mounted, the canvas watcher still gates playback on actual visibility.
+  const nearby = watcher ? new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const card = entry.target as HTMLElement;
+      observer.unobserve(card);
+      const def = byId.get(card.dataset.effect ?? '');
+      if (def) hydrateCard(card, def);
+    }
+  }, { rootMargin: '400px 0px' }) : null;
+  const register = (card: HTMLElement, def: EffectDef): void => {
+    cards.set(def.id, card);
+    if (nearby) nearby.observe(card);
+    else hydrateCard(card, def);
+  };
+  if (maybe('insp')) wall.addEventListener('click', e => {
+    if (!(e.target instanceof globalThis.Element) || e.target.closest('a')) return;
+    const card = e.target.closest<HTMLElement>('[data-inspect]');
+    const def = card && byId.get(card.dataset.effect ?? '');
+    if (def) void fullEffect(def).then(openCardModal).catch(() => { location.href = effectHref(def); });
+  });
   const existing = wall.querySelectorAll<HTMLElement>('[data-effect]');
   if (existing.length > 0) {
     for (const card of existing) {
       const id = card.getAttribute('data-effect');
       const def = id && byId.get(id);
-      if (def) hydrateCard(card, def);
+      if (def) register(card, def);
     }
     filter();
     return;
@@ -432,7 +446,8 @@ function buildWall(): void {
     if (def.elemental) meta.append(make('span', 'tag', 'elemental'));
     body.append(meta);
     card.append(canvas, body);
-    hydrateCard(card, def);
+    card.dataset.effect = def.id;
+    register(card, def);
     grid.append(card);
   }
   wall.append(grid, make('p', 'empty', 'No effect matches those filters. Clear a filter or try a plainer word such as "hit", "pickup" or "rain".'));
@@ -1283,7 +1298,7 @@ function start(): void {
     resizeTimer = window.setTimeout(applyState, 150);
   });
 
-  if (runners.length === 0 && !pageEffect && !dialog) return;
+  if (cards.size === 0 && !pageEffect && !dialog) return;
 
   let last = performance.now();
   const tick = (now: number): void => {
