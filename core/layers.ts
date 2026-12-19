@@ -988,7 +988,7 @@ export class Builder implements Fx {
     // A picture stands in for a part once, where its first shape is: the part's other shapes are left out.
     const again = part !== null && typeof part.look.mark === 'object' && spec.name !== undefined && this.pictured.has(spec.name);
     if (part && typeof part.look.mark === 'object' && spec.name !== undefined) this.pictured.add(spec.name);
-    const matter = part && part.look.mark === undefined && (!spec.name || this.parts?.[spec.name]?.volume !== false)
+    const matter = part && part.look.mark === undefined && (!spec.name || this.parts?.[spec.name]?.volumetric !== false)
       ? matterVolume(spec, def, this.reduced) : undefined;
     this.layers.push(part && !again ? dressed(shapeLayer(def, spec, this.def, part.look, this.layers.length, part.mods, matter), part.look) : OFF);
   }
@@ -1002,7 +1002,7 @@ export class Builder implements Fx {
     const part = this.paintedPart(flat);
     if (!part) { this.layers.push(OFF); return; }
     const layer = shapeLayer(fallback, flat, this.def, part.look, this.layers.length, part.mods);
-    this.layers.push(dressed(spec.volume === false || this.parts?.[spec.name]?.volume === false ? layer : volumeLayer(spec, layer), part.look));
+    this.layers.push(dressed(spec.volumetric === false || this.parts?.[spec.name]?.volumetric === false ? layer : volumeLayer(spec, layer), part.look));
   }
   mesh(spec: MeshSpec): void {
     this.uses.push({ kind: 'mesh', name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start', ground: true,

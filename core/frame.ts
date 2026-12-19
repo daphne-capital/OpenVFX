@@ -135,6 +135,7 @@ export class Frame {
   declare ambient?: string;
   /** Remaining ray-march slots, only present when requested by a volume renderer. */
   declare volumeSlots?: number;
+  declare volumeStart?: number;
   declare volumeQuality?: readonly [number, number];
   declare flatParticles?: boolean;
   declare skipPaths?: boolean;

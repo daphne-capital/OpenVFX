@@ -5,7 +5,8 @@ import * as THREE from 'three';
 import { viewFromCamera } from '../hosts/three.ts';
 import { createThreeRenderer } from '../render/three/renderer.ts';
 import { decodeVolume } from '../render/three/volume-cache.ts';
-import { billow } from '../shapes/matter.ts';
+import { billow, core } from '../shapes/matter.ts';
+import { smokeBank } from '../shapes/smoke-bank.ts';
 import { pixel } from '../themes/pixel.ts';
 import { toon } from '../themes/toon.ts';
 import { neon } from '../themes/neon.ts';
@@ -96,12 +97,26 @@ test('three honors a volume override and reclaims hidden volume slots', () => {
   }
 });
 
+test('automatic matter keeps graphic cores flat and gives large smoke folds priority within a play', () => {
+  const def: EffectDef = { ...cloud(), build(fx) {
+    fx.shape(core, { color: 'primary', size: 6, material: 'fire', dur: 1 });
+    fx.volume({ name: 'authored', fallback: billow, size: .5, material: 'smoke', dur: 1 });
+    fx.shape(billow, { color: 'primary', size: 1, material: 'smoke', dur: 1 });
+    fx.shape(smokeBank, { color: 'primary', size: 3, name: 'front', dur: 1 });
+  } };
+  const v = player(def, { budget: { volumes: 2 } });
+  const items = v.frame(undefined, false, request).items;
+  assert.deepEqual(items.map(i => i.kind), ['shape', 'volume', 'shape', 'volume']);
+  assert.ok(items[1]?.kind === 'volume' && !items[1].promoted);
+  assert.ok(items[3]?.kind === 'volume' && items[3].promoted === 'smoke' && items[3].fallback.def === smokeBank);
+});
+
 test('automatic matter uses loaded sheets as fallback, honors opt-outs and leaves flat looks alone', () => {
   const def: EffectDef = { ...cloud(), build(fx) {
     for (const name of ['a', 'b', 'c', 'd', 'e', 'f']) fx.shape(billow, { name, size: 1, dur: 1, color: 'primary',
-      ...(name === 'a' ? { sheet: 'plume' as const } : { material: 'smoke' as const }), volume: name === 'b' ? false : undefined });
+      ...(name === 'a' ? { sheet: 'plume' as const } : { material: 'smoke' as const }), volumetric: name === 'b' ? false : undefined });
   } };
-  const style = { parts: { c: { volume: false as const } }, shapes: { plume: { image: { width: 64, height: 64 }, matter: true } } };
+  const style = { parts: { c: { volumetric: false as const } }, shapes: { plume: { image: { width: 64, height: 64 }, matter: true } } };
   for (const theme of [neon, toon, pixel]) {
     const v = player(def, { theme, styles: { '*': style } });
     assert.equal(v.frame().items[0]?.kind, 'marks');

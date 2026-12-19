@@ -350,7 +350,7 @@ particles is the look: dust storms, ember showers, swarms, spray, snow.
 
 #### Fields in three dimensions
 
-For a stretched or animated sprite, `flight: { from3d: { shape: 'sphere', at: [0, 0, 0], r: .02 }, tilt: .2, dragZ: 1, flowZ: .1 }` gives a floor-view spray depth without losing its sprite cursor. Keep `from` for the planar projection. For an unstretched role-coloured spray, `flight.path` and `flight.pathScale` can select an instanced track. [Matter shapes](VOLUMES.md#automatic-matter) can use volumes automatically; `volume: false` keeps a shape flat.
+For a stretched or animated sprite, `flight: { from3d: { shape: 'sphere', at: [0, 0, 0], r: .02 }, tilt: .2, dragZ: 1, flowZ: .1 }` gives a floor-view spray depth without losing its sprite cursor. Keep `from` for the planar projection. For an unstretched role-coloured spray, `flight.path` and `flight.pathScale` can select an instanced track. [Matter shapes](VOLUMES.md#automatic-matter) can use volumes automatically; `volumetric: false` keeps a shape flat.
 
 Use `from3d` instead of `from` to fill a volume. A point-sized sphere still launches in every direction.
 
