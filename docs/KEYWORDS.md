@@ -279,6 +279,34 @@ applicable specificity weight: 1 for a partial match, 1.5 for a whole phrase (in
 the effect's first English or Chinese find phrase, 4 for that first phrase matching its short id too, or for an
 exact id or alias. Thus `snow` favours `weather.snow` over a scene mentioning snow, without raising its probability.
 
+## Compound requests and missed words
+
+Ask for stages in one query: `node vfx.mjs find "pixel red explosion then blue coin pickup" --code`.
+`splitQuery` returns the clauses in order, or just the trimmed request. English cues include `then`,
+`followed by`, `on impact`, `when it lands`, `that splits into`, `leaving behind`, `->`, `→` and `;`.
+A comma alone often lists colours or parts (`red, gold sparks`), so it never starts a stage. `White puffs
+falling into cocoa`, `sparks on hit` and `fabric twisting then unwinding` describe one effect. For ambiguous
+motions, use an arrow to make the stages explicit. Search keeps a non-English reading together.
+
+The chain competes with matches for the whole phrase. Each clause uses ordinary search, including its kind
+fallback. A sequence step names one effect: if the best match is a simultaneous pair, search uses the first
+single-effect alternative in the clause results. Without one, only whole-query answers are returned. The first
+art style in the request (`pixel`, `cartoon`, etc.) applies throughout, unless a profile overrides it. Colours,
+elements and motion words stay in their own clause. A chain's `p` is the lowest step `p`, its `q` the product
+of the qualities. It gets no whole-phrase bonus, so a good single match can still win.
+
+`chain: true` means use `fx.sequence` rather than `fx.compose`. Each step has its clause `q`, fit `p`,
+`effect`, `options` and `after`. Normally the next step waits for the previous one to end. After an unbounded
+loop it starts one declared period later; the loop can keep playing. `playCode` and `--code` omit the default
+`after: 'end'`. `--each` shares scripts across all steps and requests. `OpenVFX.play` uses the player's
+`sequence` method for a chain and `compose` for a pair. If the required method is absent, it plays only the
+first effect with `play`; it never turns a sequence into a simultaneous group.
+
+`missed` lists subject words that scored nothing for that answer, once each in request order. For example,
+`homing daggers` can find homing missiles but report `missing: daggers`. A synonym, prefix or exact phrase can
+cover a word. Stop words and words read as styling do not count. Chains combine the gaps from each clause.
+Fully covered answers omit `missed`; coverage explains a result without changing its score.
+
 ## Open search and the benchmark
 
 There is no fixed list of keywords to cover. Any words can be sent, and the index returns the closest effects it has,

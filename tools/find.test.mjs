@@ -33,6 +33,30 @@ describe('vfx.mjs search is core/find.ts', () => {
     assert.equal(vfx.search(index, 'coin', 1)[0], rows.find((r) => r.id === 'pickup.coin'));
   });
 
+  test('sequences and missed words agree in memory, split files and the CLI copy', async () => {
+    const files = core.splitIndex(core.buildIndex(rows, input), { registry: 't', themes, elements, buckets: 32, page: 4 });
+    const reads = new Set();
+    const store = { manifest: JSON.parse(files.get('manifest.json')), get: async (p) => {
+      assert.ok(!reads.has(p), `duplicate read of ${p}`);
+      reads.add(p);
+      return JSON.parse(files.get(p));
+    } };
+    for (const q of ['pixel red explosion then blue coin pickup', 'coin -> coin -> heal',
+      'blood-ice orbital laser that splits into homing daggers on impact and leaves a healing smoke ring',
+      'storm of coins then explosion', 'explosion qzxv', 'cartoon boom followed by blizzard']) {
+      for (const o of [{ limit: 1 }, { limit: 6, profile: { theme: 'pixel' } }]) {
+        const opts = { ...o, themes, elements, input, prefix: false };
+        const expected = core.rank(rows, q, opts);
+        if (q === 'storm of coins then explosion') assert.equal(expected[0]?.chain, true, 'a pair must not consume the only clause slot');
+        assert.deepEqual(vfx.rank(rows, q, opts), expected, q);
+        for (const api of [core, vfx]) {
+          reads.clear();
+          assert.deepEqual(await api.findIndexed(q, store, o), expected, q);
+        }
+      }
+    }
+  });
+
   test('both read a split index identically', async () => {
     const files = core.splitIndex(core.buildIndex(rows, input), { registry: 't', themes, elements, buckets: 32, page: 4 });
     assert.deepEqual(vfx.splitIndex(vfx.buildIndex(rows, input), { registry: 't', themes, elements, buckets: 32, page: 4 }), files);

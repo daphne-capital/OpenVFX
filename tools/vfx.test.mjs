@@ -402,6 +402,37 @@ describe('find', () => {
     assert.equal((code.match(/\/\/ "red explosion"/g) ?? []).length, 2);
   });
 
+  test('find prints clause fits, missing words and sequence code without changing the weak hint', async () => {
+    const query = 'pixel red explosion then blue coin pickup';
+    const result = await runHere(['find', query, '--code', '--from', base]);
+    assert.equal(result.code, 0, result.stderr);
+    assert.match(result.stdout, /"pixel red explosion": [\w.-]+ p \d\.\d\d → "blue coin pickup": [\w.-]+ p \d\.\d\d/);
+    assert.match(result.stdout, /fx\.sequence\(\[/);
+    const weak = await runHere(['find', 'qzxvxyz', '--from', base]);
+    assert.equal(weak.code, 0, weak.stderr);
+    assert.match(weak.stdout, /missing: qzxvxyz/);
+    assert.match(weak.stdout, /^No strong match \(best p [\d.]+ is below 0\.5\): build it with OpenVFX,/m);
+    assert.deepEqual((await find('qzxvxyz')).matches[0].missed, ['qzxvxyz']);
+  });
+
+  test('bulk JSON includes sequence steps and the page loads each script once', async () => {
+    const queries = ['red explosion then coin pickup', 'coin pickup then red explosion'];
+    const { results, code } = await find('--each', ...queries, '--code');
+    const effects = new Set();
+    for (const { query, matches: [match] } of results) {
+      assert.equal(match.chain, true);
+      assert.deepEqual(match.steps.map((s) => s.q), query.split(' then '));
+      assert.equal(match.p, Math.min(...match.steps.map((s) => s.p)));
+      for (const step of match.steps) {
+        assert.equal(step.after, 'end');
+        effects.add(step.effect);
+      }
+    }
+    assert.equal((code.match(/fx\.sequence\(/g) ?? []).length, 2);
+    assert.equal((code.match(/<script src=/g) ?? []).length, 1 + effects.size);
+    for (const effect of effects) assert.ok(code.includes(`/effects/${effect.replace('.', '/')}.js`));
+  });
+
   test('unquoted find joins words into one query', async () => {
     assert.deepEqual(await find('red', 'explosion'), await find('red explosion'));
   });
@@ -443,6 +474,31 @@ describe('search and info', () => {
     const add = await run(['add', 'pickup.coins', '--to', temp('typo'), '--from', base]);
     assert.equal(add.code, 2);
     assert.match(add.stderr, /pickup\.coin/);
+  });
+
+  test('info --brief keeps every parameter range, variant, part and snippet without examples', async () => {
+    for (const id of ['impact.hit-spark', 'explosion.blast', 'pickup.coin', 'projectile.homing-missiles', 'weather.rain']) {
+      const args = ['info', id, '--from', base];
+      const full = await runHere(args);
+      const brief = await runHere([...args, '--brief']);
+      assert.equal(full.code, 0, full.stderr);
+      assert.equal(brief.code, 0, brief.stderr);
+      const record = JSON.parse(readFileSync(join(registryDir, 'effects', `${id}.json`), 'utf8'));
+      const lines = brief.stdout.split('\n');
+      assert.ok(brief.stdout.length < full.stdout.length, id);
+      assert.match(full.stdout, /  Example: /);
+      assert.doesNotMatch(brief.stdout, /Example:|Variant example:|Restyle while it plays:|Stacked variants:/);
+      for (const [name, p] of Object.entries(record.params ?? {})) {
+        assert.ok(lines.includes(`${name} ${p.default} [${p.min} to ${p.max}]: ${p.about}`), `${id}: ${name}`);
+      }
+      for (const v of record.variants ?? []) assert.ok(lines.includes(`${v.name}: ${v.about}`), `${id}: ${v.name}`);
+      const parts = lines.filter((line) => line.startsWith('Parts:'));
+      assert.equal(parts.length, 1);
+      for (const p of record.parts ?? []) assert.ok(parts[0].includes(`${p.name} (`), `${id}: ${p.name}`);
+      assert.ok(brief.stdout.endsWith(`${parts[0]}\nSnippet:\n${record.snippet}`), id);
+    }
+    const json = ['info', 'impact.hit-spark', '--json', '--from', base];
+    assert.deepEqual(await runHere([...json, '--brief']), await runHere(json));
   });
 
   test('info gives parameters, events and a snippet', async () => {

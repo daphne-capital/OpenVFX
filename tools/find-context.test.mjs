@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
+import { buildIndex, splitIndex } from '../core/find.ts';
 import { createKeywords } from '../hosts/lib/keywords.ts';
 import { effectFile, fileHash } from './lib/evidence.mjs';
 import { buildKeywords, KEYWORD_DIR } from './lib/keywords.mjs';
@@ -90,6 +91,36 @@ test('the browser forwards the profile, fetches grades only on demand and reuses
   const fx = { play: (effect) => effect.id };
   assert.equal(await api.play(fx, 'glow', { theme: { id: 'pixel' } }, { profile: {} }), 'glow.b');
   assert.equal(fetched.filter((p) => p.startsWith('fit/')).length, 1);
+});
+
+test('play by words sequences clauses, composes pairs and falls back to the first effect', async () => {
+  const effects = [{ id: 'light.ray', title: 'Ray', timing: 'loop', duration: 2, elemental: true, target: true },
+    { id: 'light.ring', title: 'Ring', needs: ['text'] }];
+  const links = [{ id: 'head:duet', k: ['duet'], e: effects.map((e) => e.id), o: [{ scale: 1.5 }, { speed: 2 }], p: 1, level: 'judged' }];
+  const files = splitIndex(buildIndex(effects, { links }), { registry: 'local', themes: ['pixel'], elements: ['ice'], buckets: 16, page: 2 });
+  const theme = { id: 'pixel' }, element = { id: 'ice' };
+  const api = createKeywords({ from: 'https://registry.test/dist/v0/openvfx.js', effects, themes: [theme], elements: [element],
+    fetch: async (url) => ({ ok: true, json: async () => JSON.parse(files.get(url.split('/k/v1/')[1])) }) });
+  const place = { x: 5, y: 10, z: 1, text: '+5', target: [20, 10] };
+  const options = { ...place, scale: 3 };
+  const query = 'pixel icy ray then ring';
+  for (const add of [true, false]) {
+    const [ray, ring] = add ? effects.map((e) => e.id) : effects;
+    const fx = {
+      ...(add ? { add: (defs) => assert.deepEqual(defs, effects) } : {}),
+      play: (effect, style) => ({ method: 'play', effect, style }),
+      compose(steps, shared) { assert.equal(this, fx); assert.equal(shared, options); return { method: 'compose', steps }; },
+      sequence(steps, shared) { assert.equal(this, fx); assert.equal(shared, options); return { method: 'sequence', steps }; },
+    };
+    assert.deepEqual(await api.play(fx, query, options), { method: 'sequence', steps: [
+      { ...place, effect: ray, theme, element, after: 'end' }, { ...place, effect: ring, theme, after: 2 },
+    ] });
+    assert.deepEqual(await api.play(fx, 'duet', options), { method: 'compose', steps: [
+      { ...place, effect: ray, scale: 1.5 }, { ...place, effect: ring, speed: 2 },
+    ] });
+    delete fx.sequence;
+    assert.deepEqual(await api.play(fx, query, options), { method: 'play', effect: ray, style: { theme, element, ...options } });
+  }
 });
 
 test('a new registered theme is graded, but unknown themes and invalid grades are not indexed', async (t) => {

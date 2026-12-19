@@ -46,7 +46,7 @@ so switching off `@cue` can hide the entire display. `node tools/roles.mjs check
 builds and the source hash. `node tools/tags.mjs check` checks roles too. Effects without records still work;
 stale records are left out of the build.
 
-`customise` in the index names what a game can change on any effect: `options` (the members of `Styling` in `core/types.ts`), `partOptions` (the members of `PartStyle`) and `groups` (the options in the groups of the owner's rule, plus the play options `follow`, `onEnd` and `shared`). `vfx.mjs info` prints them; `info --json` adds its `example`, `variantExample`, `stackedExample`, `restyleExample` and `takeExample` lines (a take is null for an effect with no parameters) and a `comboExample`: two takes of the effect a moment apart under the name `<id>.twice`, as the `options` entry for `createVfx` and the `play` line. `endlessExamples` holds `mix` (in a style between the first two themes), `element` (in an element made from one colour; null unless the effect is elemental) and `generated` (in generated style number 7, and element 7 for an elemental effect).
+`customise` in the index names what a game can change on any effect: `options` (the members of `Styling` in `core/types.ts`), `partOptions` (the members of `PartStyle`) and `groups` (the options in the groups of the owner's rule, plus the play options `follow`, `onEnd` and `shared`). `vfx.mjs info` prints them; `node vfx.mjs info <id> --brief` keeps the effect facts, parameter defaults and ranges, variants, parts and snippet without the extra examples. `info --json` adds its `example`, `variantExample`, `stackedExample`, `restyleExample` and `takeExample` lines (a take is null for an effect with no parameters) and a `comboExample`: two takes of the effect a moment apart under the name `<id>.twice`, as the `options` entry for `createVfx` and the `play` line. `endlessExamples` holds `mix` (in a style between the first two themes), `element` (in an element made from one colour; null unless the effect is elemental) and `generated` (in generated style number 7, and element 7 for an elemental effect).
 
 `hash` is the sha256 of the lines `<path> <sha256> <bytes>\n` for the effect's files, sorted by path. The fetch tool recomputes it from the full record, so a record cannot drift from the index.
 
@@ -118,6 +118,8 @@ matches nothing gets the lead effect of the kind sharing most words with it (`ki
 category led by its best effect) at `priors.kind` (0.2), or `priors.none` (0.05) when no word is shared, with its
 colour, style and element words as options: a query never comes back empty. `calibration.json` may set
 `own.p`, `kind.p` and `none.p`.
+
+A match may also include `missed`, the uncovered subject words in request order. For a [compound request](KEYWORDS.md#compound-requests-and-missed-words), `chain: true` means play `steps` in order with `fx.sequence`, not together with `fx.compose`. Each chain step adds `q` (the clause text), `p` (its fit) and `after` (when to start relative to the previous step) to `effect` and `options`. The match itself keeps the first step's `effect` and `options`; its numeric `q` is the product of all step qualities. These are answer fields, not new files or postings in the v1 index.
 
 `node tools/resolve-check.mjs --n 300` resolves random keywords through the index exactly as the page runtime does,
 plays each answer through the core player, and reports the mean `p * q` of the top answers and the share answered at
