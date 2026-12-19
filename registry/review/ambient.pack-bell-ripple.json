@@ -1,15 +1,15 @@
 {
   "id": "ambient.pack-bell-ripple",
-  "author": "build-d-523",
+  "author": "astra-build-7667",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/pack-bell-ripple.ts": "a83a43977fdfa98ce9d01d9def0301d515076bd26904eb3042724f029fca08f8",
+    "effects/ambient/pack-bell-ripple.ts": "d4e684c00f4a0d89f1ddb9a7b20831363bfead16781adec187a297402c315e7c",
     "shapes/ambient-pack-bell-ripple.ts": "da855961322dc421835724ae61565a17e4c459cdd5979221b7878a99a69048ec"
   },
-  "sheet": "09c99e52ee35fa6efb4fa4ed3e98f6373891603cfc5e0b094d9a03694060e13a",
-  "at": "2026-12-17T09:30:17.836Z",
+  "sheet": "f1698c06f47e32fc2db9fc6e4f340293d2296f90bd2899d55c703604f91c28b5",
+  "at": "2026-12-19T11:05:58.884Z",
   "history": []
 }

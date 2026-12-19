@@ -91,7 +91,7 @@ export default defineEffect({
   },
   events: ['hit.heavy'],
   timing: 'once', duration, center: [0, 1.22], extent: 1.68, extentMax: 2.55,
-  kind: 'cord', objects: ['wire', 'bevel', 'glints'],
+  kind: 'jolt', objects: [],
   params: {
     radius: { default: 0.83, min: 0.54, max: 1.12, about: 'Radius of the winding in units.' },
     wire: { default: 0.15, min: 0.1, max: 0.2, about: 'Thickness of the metal stock.' },
@@ -108,6 +108,12 @@ export default defineEffect({
       about: 'A loose steel ring hops on its rim and rocks flat after the last bounce.',
       params: { turns: 1, radius: 1.04, wire: 0.19, depth: 0.36, recoil: 0.8, height: 2.1, damping: 3.3, lean: 0.5 },
       colors: ['#96bbd5', '#374665', '#d5ecf4', '#ffffff'],
+    },
+    hoveringMagnet: {
+      about: 'A red and blue ring magnet wobbles in midair and steadies into a level hover.',
+      params: { turns: 1, radius: 0.62, wire: 0.2, depth: 0.39, recoil: 0.26, height: 1.25, cycles: 3.6, damping: 4.8, lean: 0.55 },
+      colors: ['#ff273a', '#1258eb', '#ff4948', '#e5fbff'],
+      parts: { ticks: { off: true }, wire: { size: 1.45 }, bevel: { off: true } }, speed: 0.84, scale: 1.3,
     },
     heavyGauge: {
       about: 'A squat copper suspension spring gives a slow, heavy kick and quickly steadies.',

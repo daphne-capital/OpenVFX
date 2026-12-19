@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/impact/metal-coil-settle.ts": "e295616e54631513b173af07853ee1c8c096dafc8eb987d655d32bf0f7dbffdb"
+    "effects/impact/metal-coil-settle.ts": "c9b9cc5716da5c20af71067316f7ef571428d50aecfa6a184d62550ecfc12416"
   },
-  "core": "f2966018d",
+  "core": "20e2d05da",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -29,11 +29,13 @@
     ],
     "variants": [
       "bouncingRing",
+      "hoveringMagnet",
       "heavyGauge",
       "fineWire"
     ],
     "variantReach": {
       "bouncingRing": 1.847,
+      "hoveringMagnet": 1.774,
       "heavyGauge": 1.843,
       "fineWire": 1.875
     },

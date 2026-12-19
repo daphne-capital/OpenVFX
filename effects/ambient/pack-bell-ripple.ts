@@ -368,6 +368,22 @@ export default defineEffect({
         caravanDust: { colors: ['#ecd09b', '#bd9459', '#fff3d6'], size: 3.1, stretch: [1.45, 1.45], offset: [0, 0.52], speed: 0.52, brightness: 0.72 },
       },
     },
+    warmBellMist: {
+      about: 'Soft peach mist drifts around three swinging brass bells as golden chime rings spread beneath them.',
+      colors: ['#f8b04f', '#843716', '#fff0b0', '#fff8dc'],
+      speed: 0.82,
+      glow: 0.85,
+      scale: 1.22,
+      density: 1.12,
+      params: { bellCount: 3, shiverRate: 2, shiverSwing: 1.35, strapGlow: 0.55, strapSpan: 0.85, rippleReach: 0.76, fleckRate: 0, dustRate: 17 },
+      parts: {
+        rippleWaves: { off: true },
+        girthStrap: { colors: ['#975636', '#4c211c', '#ed9952'], brightness: 0.8 },
+        packBells: { colors: ['#f9b84e', '#9f431d', '#fff1aa'], brightness: 1.18, saturation: 1.15 },
+        chimeArcs: { colors: ['#ffda88', '#f29f4c', '#bf5427'], brightness: 0.88 },
+        caravanDust: { colors: ['#ffebd6', '#ffccae', '#fff5e2'], size: 4, stretch: [1.74, 1.5], offset: [0, 0.62], speed: 0.78, saturation: 0.36, brightness: 0.3 },
+      },
+    },
   },
   build(fx) {
     chime(fx, false);

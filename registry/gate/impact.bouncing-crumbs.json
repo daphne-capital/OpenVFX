@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/impact/bouncing-crumbs.ts": "7432c94e0844df4d15eb5088f2c46a46bc17de1c8f04c9ff6203cc05726c32bd"
+    "effects/impact/bouncing-crumbs.ts": "65b8543830f84b781ff0bfcff211e9c927af5cc18fd907cc2b7917f51847c17a"
   },
-  "core": "6c72e12c8",
+  "core": "20e2d05da",
   "warned": [],
   "numbers": {
     "particles": 59,
@@ -32,6 +32,7 @@
       "cocoa",
       "wafer",
       "stampedEdge",
+      "eraserDrift",
       "greyCrumbs"
     ],
     "variantReach": {
@@ -39,6 +40,7 @@
       "cocoa": 1.524,
       "wafer": 1.447,
       "stampedEdge": 2.665,
+      "eraserDrift": 1.879,
       "greyCrumbs": 1.137
     },
     "closest": {

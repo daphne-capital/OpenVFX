@@ -129,6 +129,16 @@ export default defineEffect({
         grains: { rotation: Math.PI, offset: [-0.63, 0], stretch: [0.48, 0.27], size: 3.9 },
       },
     },
+    eraserDrift: {
+      about: 'Pink eraser crumbs streaked with graphite drift slowly down in a loose scatter.',
+      colors: ['#d86982', '#806977', '#ff9fa9'], speed: 0.38, gravity: 0.02, glow: 0,
+      params: { count: 23, size: 0.165, speed: 6, spread: 3.9, spin: 4 },
+      parts: {
+        chunks: { rotation: Math.PI, offset: [-0.46, 1.95], stretch: [0.68, 0.52], size: 2.05 },
+        flakes: { rotation: Math.PI, offset: [0.46, 1.58], stretch: [0.72, 0.47], size: 2.65 },
+        grains: { off: true },
+      },
+    },
     greyCrumbs: {
       about: 'Fine grey crumbs and charcoal shavings drop cleanly off a blade and settle with a low hop.',
       colors: ['#9ea0a3', '#57595c', '#d7d9dc'], gravity: 1.15,

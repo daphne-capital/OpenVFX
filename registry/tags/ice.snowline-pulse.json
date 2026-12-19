@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.snowline-pulse",
   "src": {
-    "effects/ice/snowline-pulse.ts": "ae3654f1928ada4115ab5830653b1e9584f1bf1bcca9c7013c7e6cb4a22b553b"
+    "effects/ice/snowline-pulse.ts": "fbf3f194c78d7c912504e35ee727aaea43cae2b484141e7c2f39927ab7da141f"
   },
   "kind": "pathpulse",
   "kind2": "rim",
@@ -107,6 +107,17 @@
         "c": [
           "frozen sawdust",
           "frosted wood shavings"
+        ]
+      },
+      "moonlitSnow": {
+        "e": [
+          "silver moonlight sweeping wet snow",
+          "moonlit snow reflection",
+          "silver glint across slush"
+        ],
+        "c": [
+          "wet snow shimmer",
+          "moonlight on melting snow"
         ]
       }
     },

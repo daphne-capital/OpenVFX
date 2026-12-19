@@ -2,7 +2,7 @@
   "v": 1,
   "id": "impact.bouncing-cushions",
   "src": {
-    "effects/impact/bouncing-cushions.ts": "4d3cedffebeef8f5571aae6b229f119b28a941a8fb1584195d19ed33fc3d430d"
+    "effects/impact/bouncing-cushions.ts": "ee6867b7f7c6d3cd1ff6d2b3cb9f748615de2e057774bfa5f01ea0a3fb6eb527"
   },
   "kind": "jolt",
   "kind2": null,
@@ -79,6 +79,17 @@
         "c": [
           "light airy cushion bounce",
           "soft pillows with little dust"
+        ]
+      },
+      "slowRecovery": {
+        "e": [
+          "seat cushion slowly springs back",
+          "pressed cushion regains shape",
+          "sofa cushion slowly rebounds"
+        ],
+        "c": [
+          "slow cushion recovery",
+          "seat padding spring back"
         ]
       }
     },

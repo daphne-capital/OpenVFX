@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/snowline-pulse.ts": "ae3654f1928ada4115ab5830653b1e9584f1bf1bcca9c7013c7e6cb4a22b553b",
+    "effects/ice/snowline-pulse.ts": "fbf3f194c78d7c912504e35ee727aaea43cae2b484141e7c2f39927ab7da141f",
     "shapes/snowline-pulse.ts": "20ad3b4b77a915b8190e7c83d44db7b5aa753ec277a4c0f2227dde7e973a26a5"
   },
-  "core": "3d8004f42",
+  "core": "20e2d05da",
   "warned": [],
   "numbers": {
     "particles": 16,
@@ -36,12 +36,14 @@
       "soundWaves",
       "meltLine",
       "frozenSawdust",
+      "moonlitSnow",
       "frostSignal"
     ],
     "variantReach": {
       "soundWaves": 2.856,
       "meltLine": 2.856,
       "frozenSawdust": 2.632,
+      "moonlitSnow": 3.192,
       "frostSignal": 1.68
     },
     "closest": {

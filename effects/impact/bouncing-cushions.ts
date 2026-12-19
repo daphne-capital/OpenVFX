@@ -78,8 +78,8 @@ export default defineEffect({
   center: [0, 0.87],
   extent: 2.38,
   extentMax: 3.04,
-  kind: 'deform',
-  objects: ['cushions', 'shadow'],
+  kind: 'jolt',
+  objects: ['cushions'],
   params: {
     pair: { default: 1, min: 0, max: 1, about: 'Use a pair at 0.5 and above or a single larger cushion below that.' },
     width: { default: 1, min: 0.76, max: 1.19, about: 'Half width of each cushion before compression.' },
@@ -94,6 +94,12 @@ export default defineEffect({
     springBack: {
       about: 'One flattened seat cushion springs back into shape with a small wobble.',
       params: { pair: 0, squash: 0.75, bounce: 0.2, loft: 0.74 }, parts: { dust: { off: true } },
+    },
+    slowRecovery: {
+      about: 'A broad, pressed seat cushion slowly fills back out and settles with a soft wobble.',
+      speed: 0.25, params: { pair: 0, width: 1.14, loft: 0.56, squash: 0.38, bounce: 0.19 },
+      colors: ['#cc8256', '#6b3841', '#f5bc7b'],
+      parts: { dust: { off: true }, cushions: { size: 1.25 } },
     },
     attic: {
       about: 'Old flat pillows bounce low and scatter a heavy cloud of dust.',
