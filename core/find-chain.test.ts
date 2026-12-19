@@ -108,10 +108,12 @@ describe('compound search', () => {
     assert.equal(chain.p, Math.min(...parts.map((m) => m.p)));
     assert.equal(chain.duration, 1);
     assert.ok(!('missed' in chain));
+    // Read before deepEqual: its assertion signature narrows chain.steps to the literal it is compared with.
+    const { steps } = chain;
     assert.deepEqual(chain.steps, parts.map((m, i) => ({ effect: m.effect, options: { ...m.options, theme: 'toon' },
       q: splitQuery(query)[i], p: m.p, after: 'end' })));
-    assert.deepEqual(chain.steps.map((s) => s.options.element), ['ice', 'fire']);
-    assert.deepEqual(chain.steps.map((s) => s.options.colors), [['#ff3030'], ['#0080ff']]);
+    assert.deepEqual(steps.map((s) => s.options.element), ['ice', 'fire']);
+    assert.deepEqual(steps.map((s) => s.options.colors), [['#ff3030'], ['#0080ff']]);
   });
 
   test('an exact whole phrase stays ahead and limit counts the chain once', () => {
