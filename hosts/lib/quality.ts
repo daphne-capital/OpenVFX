@@ -1,3 +1,4 @@
+import { paintTime } from './clock.ts';
 import { FrameFeedback } from '../../core/budget.ts';
 import type { VfxOptions } from '../../core/types.ts';
 import type { ProgramUse } from '../../core/glsl.ts';
@@ -36,13 +37,12 @@ function meter(target: number) {
   const feedback = new FrameFeedback(target);
   let last: number | undefined;
   let level: QualityLevel = 3;
-  let pending = false, boxes = 0, lights = 0, busy = false;
-  const reset = () => { pending = false; boxes = lights = 0; busy = false; };
+  let boxes = 0, lights = 0, busy = false;
   return {
     get level() { return level; },
     tick(now: number, shared: boolean, ceiling: number) {
-      if (pending) return;
-      if (shared) { pending = true; requestAnimationFrame(reset); } else reset();
+      if (shared && last === now) return;
+      boxes = lights = 0; busy = false;
       const dt = last === undefined ? 0 : now - last;
       last = now;
       if (dt > 0 && dt < 250) level = (level + feedback.step(dt / 1000, level > 0, level < ceiling)) as QualityLevel;
@@ -83,7 +83,7 @@ export function hostQuality(options: Pick<VfxOptions, 'profile' | 'budget' | 'li
     sample(shortSide = Infinity) {
       small = shortSide < 200;
       first = cold; cold = false; busy = first;
-      if (adaptive()) control.tick(clock(), shared, preset === 'best' ? 10 : 9);
+      if (adaptive()) control.tick(shared ? paintTime() ?? clock() : clock(), shared, preset === 'best' ? 10 : 9);
     },
     grant(count: number, lamps: number) {
       return shared && adaptive() ? control.grant(count, lamps) : [count, lamps] as const;
