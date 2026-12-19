@@ -166,14 +166,19 @@ phrases as `find.<lang>`. The split index stores their weighted keys, not a seco
 
 ### Dictionaries and word forms
 
-When a language is selected, its dictionary adds English alternatives to the subject words at reduced weight.
+When a language is selected, its dictionary adds English alternatives to the subject words.
+Spanish and Portuguese keep exact translated phrases first. Otherwise the resolver reads the first listed
+meanings as an English query, including style words, and offers later meanings as alternatives of the same
+subject. It picks the language before applying this English reading, so an unrelated meaning cannot win a
+language tie. Other languages combine their own words with English alternatives at reduced weight.
 They reach the same effects, links, kinds and variant names as English tokens. Exact translated names and
 phrases have priority. Colours, size, speed, materials, elements and themes use the ordinary play-option rules.
 For in-memory search pass `input.dictionaries` to `rank` or `buildIndex` as `{ es: { roja: ['red'] }, ... }`.
 The optional `manifest.hints` hash names `dict/id.<hash>.json` for scripts that need disambiguation.
 The `manifest.slices` hashes pin tables at `dict/<lang>.<hash>.json`. Each table lists hashes for
 `dict/<lang>/<number>.<hash>.json` slices of normalized words and their postings. English alternatives
-share the same English slices across languages. Older indexes with `manifest.dict` or no dictionary still work.
+normally share English slices across languages. Spanish and Portuguese bundle the English postings in their
+word slices to avoid a request for each sense. Older indexes with `manifest.dict` or no dictionary still work.
 
 Literal words remain searchable alongside alternate forms. Spanish, Portuguese and French recognize common
 plural and gender endings. German folds umlauts and matches inflections and compounds whose two parts are

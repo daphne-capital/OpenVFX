@@ -416,6 +416,27 @@ describe('core/find', () => {
     assert.equal(rank(data, 'estallido helada', { input, lang: 'es', elements: ['ice'] })[0]?.options.element, 'ice');
   });
 
+  test('Spanish and Portuguese use English glosses only after language selection and keep literal names', async () => {
+    const data = [
+      { id: 'sky.light', title: 'Light', find: { es: ['onda solar'], pt: ['onda solar'] } },
+      { id: 'sky.ring', title: 'Ring', find: { en: ['solar ring'] } },
+    ];
+    const words = { onda: ['ring', 'circle'], solar: ['solar'], anillo: ['ring', 'circle'], grande: ['big'] };
+    const input = { dictionaries: { es: words, pt: words } };
+    const files = splitIndex(buildIndex(data, input), { registry: 'gloss', themes, elements });
+    const store = { manifest: JSON.parse(files.get('manifest.json')!), get: async (path: string) => JSON.parse(files.get(path)!) };
+    for (const lang of ['es', 'pt']) {
+      const opts = { input, themes, elements, lang, prefix: false };
+      assert.equal(rank(data, 'onda solar', opts)[0]?.effect, 'sky.light');
+      const hits = rank(data, 'solar anillo grande', opts);
+      assert.equal(hits[0]?.effect, 'sky.ring');
+      assert.equal(hits[0]?.matched, 2);
+      assert.equal(hits[0]?.options.scale, 1.5);
+      assert.equal(hits[0]?.lang, lang);
+      assert.deepEqual(await findIndexed('solar anillo grande', store, { lang }), hits);
+    }
+  });
+
   test('dictionary stops, two-word units and Japanese unknown spans are distinct', async () => {
     const data = [{ id: 'sky.ring', title: 'Ring' }, { id: 'sky.light', title: 'Light', find: { ja: ['光線'] } }];
     const input = { dictionaries: { es: { 'luz intensa': ['ring'], luz: ['light'], tambien: [] }, ja: { 光: ['light'], の: [], 輪: ['ring'] } } };
