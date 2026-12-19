@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.sinking-plankton",
   "src": {
-    "effects/ambient/sinking-plankton.ts": "f77c8b313a187ca7a9c27690a0434680ff80b50031682a5967e1ec024a6249bd"
+    "effects/ambient/sinking-plankton.ts": "ad4e324658bdaca9ab88906cbd898b785f83735b28b4dbf1dbf97876f1e0e671"
   },
   "kind": "motes",
   "kind2": null,
@@ -119,6 +119,17 @@
         "c": [
           "glowing algae ribbon",
           "thin marine snow layer"
+        ]
+      },
+      "risingKrill": {
+        "e": [
+          "shimmering red krill swarm rising",
+          "ascending krill shoal",
+          "red plankton floating upward"
+        ],
+        "c": [
+          "underwater red shimmer",
+          "rising marine swarm"
         ]
       }
     },

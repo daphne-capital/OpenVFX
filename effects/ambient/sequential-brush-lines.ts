@@ -65,6 +65,12 @@ export default defineEffect({
     tempo: { default: 1.48, min: 0.94, max: 1.78, about: 'Seconds spent painting the full set of lines.' },
   },
   variants: {
+    grillMarks: {
+      about: 'Five parallel grill marks sear into place one at a time.',
+      colors: ['#231007', '#562609', '#934917'],
+      params: { count: 5, length: 4.1, width: 0.25, spacing: 0.65, bend: 0, grain: 0.3, tempo: 1.28 },
+      parts: { firstLine: { size: 0.85 }, lastLine: { size: 0.72 } },
+    },
     jetBlack: { about: 'A heavy black ink load for bold strokes on pale paper.', colors: ['#050507', '#24252b', '#858b91'], params: { width: 0.48, grain: 0.54 } },
     fineHatch: { about: 'Five quick thin strokes for hatching a sketch.', params: { count: 5, width: 0.23, spacing: 0.65, tempo: 1.2 }, speed: 1.25 },
     vermilion: { about: 'Two shades of red and a gold edge for a ceremonial flourish.', colors: ['#a51619', '#e54021', '#ffbb50'], params: { length: 2.65, bend: -0.22, grain: 1.48 }, speed: 0.84 },

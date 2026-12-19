@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.heated-seed-pod",
   "src": {
-    "effects/nature/heated-seed-pod.ts": "5278e18123bc9006c1cbb540b8edb104316348d6dc81d5d21124d038bab61213"
+    "effects/nature/heated-seed-pod.ts": "c9176e25691812dac1e281d462865e408940d96e4315dcef6e8f3bdce1891c55"
   },
   "kind": "spray",
   "kind2": null,
@@ -96,6 +96,17 @@
         "c": [
           "slow bean release",
           "sparkless pod burst"
+        ]
+      },
+      "witheredHusk": {
+        "e": [
+          "curled seed pod withering away",
+          "dry husk shrivels in place",
+          "seed capsule curls open"
+        ],
+        "c": [
+          "plant decay",
+          "dried seed shell"
         ]
       }
     },

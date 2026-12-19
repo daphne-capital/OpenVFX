@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/nature/heated-seed-pod.ts": "5278e18123bc9006c1cbb540b8edb104316348d6dc81d5d21124d038bab61213",
+    "effects/nature/heated-seed-pod.ts": "c9176e25691812dac1e281d462865e408940d96e4315dcef6e8f3bdce1891c55",
     "shapes/heated-seed-pod.ts": "1b619c3d25aa7f4ad496d0f7bd3d9e6d4a01e4555a722ed59c8549eec93845c7"
   },
-  "core": "f2966018d",
+  "core": "20e2d05da",
   "warned": [],
   "numbers": {
     "particles": 41,
@@ -32,11 +32,13 @@
       "seeds"
     ],
     "variants": [
+      "witheredHusk",
       "fallingPod",
       "firecracker",
       "broadBeans"
     ],
     "variantReach": {
+      "witheredHusk": 3.765,
       "fallingPod": 4.089,
       "firecracker": 2.682,
       "broadBeans": 3.021

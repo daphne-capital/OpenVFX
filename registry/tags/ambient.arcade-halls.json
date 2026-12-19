@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.arcade-halls",
   "src": {
-    "effects/ambient/arcade-halls.ts": "835c23c44175dfc908b8143d881185dc667eba465823ebb04a2f318d19a70bcc"
+    "effects/ambient/arcade-halls.ts": "d975199aa2ba5b231d54554828299f6621b3f3c8fa22cf5507dba26ba661090c"
   },
   "kind": "lamprow",
   "kind2": null,
@@ -132,6 +132,17 @@
           "quiet standby bulb bar",
           "subtle low glow marquee",
           "soft resting sign lights"
+        ]
+      },
+      "stringLights": {
+        "e": [
+          "string lights flicker in waves",
+          "chasing fairy lights",
+          "warm festoon lights"
+        ],
+        "c": [
+          "patio string lights",
+          "twinkling party lights"
         ]
       }
     },

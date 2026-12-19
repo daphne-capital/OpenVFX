@@ -115,6 +115,16 @@ export default defineEffect({
         cells: { colors: ['#0bd5c5', '#128dc9', '#39f5ec'] }, glints: { size: 1.15 },
       },
     },
+    risingKrill: {
+      about: 'A swarm of tiny red krill shimmers as it rises through the water.',
+      reverse: true, colors: ['#ff2838', '#b50d2a', '#ff795b'],
+      params: { count: 114, radius: 1.55, size: 0.094, sink: 2.85, drift: 0.21, delay: 0.21 },
+      parts: {
+        flash: { off: true }, haze: { colors: ['#ff4332', '#dc1533', '#ff6738'], size: 0.85 },
+        cells: { colors: ['#ff2326', '#ce1539', '#ff5034'] },
+        glints: { colors: ['#ff4939', '#ff3325', '#ffdfbd'], size: 1.56 },
+      },
+    },
     redTide: {
       about: 'A tight patch of amber algae flares up in a turbulent current.',
       colors: ['#ff773d', '#ca2b58', '#ffe487'], params: { radius: 1.35, drift: 0.34, flash: 1.32, delay: 0.07 },
