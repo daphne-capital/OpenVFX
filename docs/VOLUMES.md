@@ -24,7 +24,24 @@ The required `fallback` is a `ShapeDef`, not a callback, a flash, a warp or `'no
 
 ## Automatic matter
 
-An upright `fx.shape` with material `smoke`, `steam` or `fire` is eligible. Without a material the layer can name `puff`, `rolling-smoke`, `plume`, `steam`, `wisp`, `flame` or `fireball`. The `smoke-bank` shape also identifies smoke without a sheet. Graphic `core`, `glow`, `burst`, `disc`, `ring` and `shockfront` shapes stay flat even if they borrow a fire palette. The evaluated shape or installed matter sheet supplies the transform, clock and fallback. Rolling smoke and plume use their respective sequences under `./vfx/sheets/volumes/`; the others need no density download. Flat or pixel looks, ground layers, clip masks, multiply/screen blends and part picture overrides keep their ordinary drawing. Opt out with `volumetric: false` on the layer or `parts: { smoke: { volumetric: false } }`. This is separate from the numeric sound volume on a play. Sprites and fields are never converted. Use `fx.volume` for an explicit recipe.
+An upright `fx.shape` with a loaded matter sheet and matching density sequence is eligible. The installed picture determines the simulation, not the slot name: a `plume` picture assigned to `puff` uses plume density. `loadThemeSheets` sets `Picture.volumeSequence` from the sheet metadata. Set it yourself only on a matching matter picture. The shipped keys are `rolling-smoke`, `plume`, `fireball`, `flame`, `puff`, `steam`, `wisp`, `dust`, `dust-ring` and `ember`. No preset installs base pictures for you. For example:
+
+```ts
+import { loadThemeSheets, mountThree } from '../hosts/three.ts';
+import { cinematic } from '../themes/cinematic.ts';
+
+const shapes = await loadThemeSheets({ ...cinematic, sheets: {
+  'rolling-smoke': 'rolling-smoke', puff: 'puff', fireball: 'fireball',
+} });
+const host = mountThree(THREE, { scene, camera, webgl, theme: cinematic, effects,
+  quality: 'high', lights: true, sheetLights,
+  softParticles: { depth: opaqueDepth, distance: .08 } });
+host.vfx.play('explosion.time-bomb', { shapes });
+```
+
+Use `--sheet <key> --sixway --volume <key>` when installing each pair. Density JSON loads on first admission; pending, missing or failed sequences draw the ordinary sheet. The original picture mark supplies the fractional frame (including random loop starts and fps), tint, palette, opacity, blend and transform. At the front, the full-resolution sheet supplies fine coverage and heat. As the view turns, coverage comes from the integrated density and the visible scattering centre selects a position on the sheet. This is simulated 3D density, not a 3D temperature bake: colours on the far side are inferred from the front and a fold can show a seam.
+
+Procedural shapes without an installed simulation remain flat, including the flame artwork in `fire.ignite` and the foreground smoke bank in `smoke.orange-backlit-cloud`. The latter can still promote its five sheet-backed lobes. `explosion.time-bomb` and `fire.crust-blister-burst` can promote four smoke lobes and one fireball each. Graphic cores, glows, bursts, discs, rings and shockfronts, ground layers, sprites, fields, flat or pixel looks, clip masks, multiply/screen blends and part picture overrides remain ordinary draws. Opt out with `volumetric: false` on the layer or `parts: { smoke: { volumetric: false } }`. Use `fx.volume` for an explicit recipe.
 
 ## Host and performance
 
@@ -39,11 +56,19 @@ const host = mountThree(THREE, {
 
 For a direct `createThreeRenderer(THREE, { volumes: true })`, request packets too: `renderer.update(vfx.frame(view, false, { volumes: true }), camera)`. `mountThree` does this for you. A normal `frame()` gives the ordinary shapes, so Canvas, gl2, the gate and portable baking need no special set-up. Even if passed an enabled packet, Canvas, gl2 and a disabled three.js renderer draw its shape. Clipped layers, multiply/screen blends and explicit mark overrides use the ordinary path.
 
-Plays receive boxes in frame order. Within a play a larger procedural matter layer can replace a smaller automatic one when slots run out, without displacing an explicit volume or changing draw order. `budget.volumes: 0` disables them, `profile.quality: 'low'` defaults to 0, `'mid'` to 2 and other direct-player profiles to 3. An explicit cap wins; adaptive `budget.frameMs` scales a finite cap down. Overflow still draws. The gate records the declared volume count and warns that fallback timings do not measure GPU cost.
+| Preset | Three.js boxes | Sheet lighting | Other differences |
+| --- | --- | --- | --- |
+| Lite | None | No directional panels or scene sheet lights | Flat particles, no paths |
+| Balanced | None | With lights, up to 4 | Spatial particles and paths |
+| High | Up to 3, 28 steps at half width and height | With lights, up to 8 | World-space parallax and intersections |
+| Best | Up to 16, 28 steps at full resolution | Panels enabled, up to 14 | More overlapping volumes, finer depth edges |
+| Auto | Starts flat, adapts up to High | Up to 8 | Device, size and frame-time dependent |
 
-At High, each box marches 28 intervals within its projected bounds at half viewport width and height. A shared RGBA8 target is consumed immediately in layer order. Explicit volumes composite their own colour and opacity. Automatic layers instead march a lighting and depth field and use the original full-resolution shape or sheet shader for colour, coverage and glow. The opacity centroid shifts foreground folds on oblique views. At reduced resolution, four neighbouring samples are weighted by depth and coverage before shading. The outer silhouette remains camera-facing; this is relief, not a reconstruction of the back of the artwork. The shader estimates transmittance toward a sky light and up to the first four frame lights (the three.js host can collect these without adding scene lights) with four extra density samples per direction. Cost depends on projected area, overlapping layers and lights. Separate boxes are ordered transparent draws, not a single global scattering solution.
+These are ceilings without overrides. High and Best can look almost identical for one cloud and two lights; use Best for dense scenes, many lights or close intersections, not as a general sharpness filter. Plays receive boxes in frame order. A larger sheet can displace a smaller automatic one within a play, never an explicit volume. Overflow still draws. Direct players default to 0 boxes on low, 2 on mid and 3 otherwise. The gate measures fallback drawings, not GPU cost.
 
-Supply standard non-reversed, non-logarithmic depth from a separate opaque pass for correct intersections. Never sample a texture attached to the framebuffer being drawn. Without a texture the explicit composite tests the front of the box, not its interior. Automatic layers keep the depth test of the underlying shape or sheet. `depthTest: false` disables both tests. `depthBias` is for billboards, not boxes. Depth textures are used for ray termination; the soft distance still controls fallback shapes.
+Supply the game's moving points as `sheetLights` with `lights: true`; the renderer does not traverse the three.js scene for lights. With six-way panels, the same brightest-point selection and colour ramp as the ordinary sheet are used. Short density rays from the visible centre attenuate the incident light. Without panels the sheet uses its ordinary radial response. Explicit boxes retain their own ramp, sky and up to four effect lights. Each box uses one shared RGBA8 target in transparent draw order; boxes do not shadow one another.
+
+Supply standard non-reversed, non-logarithmic depth from a separate opaque pass using the same camera and viewport. Never sample the current framebuffer's own depth attachment. The renderer integrates the visible portion of each column up to that depth. Without it the depth test checks only the front of the box. `depthTest: false` disables both tests. `depthBias` and soft distance apply to fallback billboards, not boxes.
 
 ## Bake and load
 
@@ -52,9 +77,9 @@ node tools/volume-bake.mjs rolling-smoke --seed 1 --frames 24 --software --out p
 node tools/volume-bake.mjs plume --software --out public/clouds
 ```
 
-Use a fluid preset from [the sheet baker](FLIPBOOKS.md), not a jet preset. `--frames` accepts 2 to 32 (default 24), `--seed` is an unsigned 32-bit integer, `--software` makes the offline solver use software WebGL2 and `--out` defaults to `.work/volume-bake`. The two 24-frame sequences `sheets/volumes/rolling-smoke.json` and `sheets/volumes/plume.json` ship with the source. `node tools/registry.mjs` hashes both under `index.volumes` without running the solver. The publisher copies both to `files/sheets/volumes/`.
+Use a fluid preset from [the sheet baker](FLIPBOOKS.md) or `dust-ring`, whose ellipsoids are captured from the jet solver before projection. `--frames` accepts 2 to 36 (default 24), `--seed` is an unsigned 32-bit integer, `--software` selects software WebGL2 and `--out` defaults to `.work/volume-bake`. The shipped sequences match the sheet frame counts except the original 24-frame rolling smoke, which spans the same simulation as its 20-frame sheet. The ten JSON files total 915,538 bytes. The registry hashes them under `index.volumes` and publishes them under `files/sheets/volumes/`.
 
-Use `node tools/volume-bake.mjs --verify` to rebake both with software WebGL2 and compare the JSON byte for byte without writing. A missing or different file fails verification. To intentionally regenerate the committed files, run `node tools/volume-bake.mjs --ship` and review the changes. Install from a registry that includes them with `node tools/vfx.mjs add --host three --volume plume --volume rolling-smoke --to game` and serve `game/vfx/sheets/volumes/` unchanged.
+`node tools/volume-bake.mjs --verify` rebakes in software and compares every file byte for byte without writing. Use `--ship` to regenerate. For example, install `node tools/vfx.mjs add --host three --volume plume --volume rolling-smoke --to game` and serve `game/vfx/sheets/volumes/` unchanged.
 
 ```ts
 // Instead of volumes: true, and with sequence: 'plume' on the layer:
@@ -64,7 +89,11 @@ const volumes = {
 };
 ```
 
-The renderer fetches the key on first admitted use, caches it until disposal and aborts outstanding requests on disposal. Serve trusted assets. Decoding needs `DecompressionStream('gzip')`. Version 1 JSON carries `preset`, `seed`, `grid: [32,32,24]`, `frames`, `loop`, `encoding: 'r8-gzip-base64'` and `data`. Decode base64 then gzip to linear unsigned-byte density in x-fastest, then y, z, frame order. Each frame is 24,576 bytes. The solver's 64×64×48 dye grid is box-filtered before the existing overlap and temporal resampling. Playback interpolates adjacent frames at normalized layer age, wrapping looping data and including the last frame for bursts. The shader samples a tiled 3D texture with trilinear filtering and a seed-dependent rotation.
+The renderer fetches the key on first admitted use, shares decoded data by URL and releases its own GPU textures on disposal. Serve trusted assets. Decoding needs `DecompressionStream('gzip')`. Version 1 JSON carries `preset`, `seed`, `grid: [32,32,24]`, `frames`, `loop`, `encoding: 'r8-gzip-base64'` and `data`. Decode base64 then gzip to linear unsigned-byte density in x-fastest, then y, z, frame order. Each frame is 24,576 bytes. The solver's 64×64×48 dye grid is box-filtered before the existing overlap and temporal resampling. Playback interpolates adjacent frames, wrapping loops and including the last frame for bursts. Explicit volumes use normalized layer age and seed-dependent rotation; sheet volumes use the actual sheet cursor and orientation.
+
+## Compare quality levels
+
+`node tools/depth.mjs` writes six JPEG comparisons in `.preview/depth/` and prints measurements. Pass one or more of `cloud bomb ignite rolling lights presets` for pictures, or `lite balanced high best auto` for timing. The orbit compares −60°, 0° and +60°. RGB is mean absolute channel difference (0–255); OKLab distance is multiplied by 100. Gradients use centred luminance differences after subtracting the empty scene. The mask includes pixels changing by at least five levels in either render. Mirrored opposing views also differ for asymmetric flat pictures: compare with the Lite control. The light strip changes only scattering inputs; the preset strip compares 2 and 14 lights. Timing includes an opaque prepass, scene draw and one-pixel readback at 1280×720, after base pictures load, with three overlapping plays. The first frame is included in the first two seconds' maximum; steady cost is the next 61 frames' median. Bytes count fetched asset bodies, not application code or HTTP headers.
 
 ## Orbit example
 
