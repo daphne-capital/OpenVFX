@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "light.forearm-lamplight",
+  "src": {
+    "effects/light/forearm-lamplight.ts": "8600955cccabbcdc00ade812a045b1f975afa3650157588c1af82e55f7a6dced"
+  },
+  "kind": "lightcast",
+  "kind2": "sweep",
+  "objects": [
+    "arm"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "aura"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T02:38:24.118Z",
+  "passes": 1,
+  "note": "Split: layer zero draws skin; moving lamplight and reflection remain.",
+  "flags": [],
   "search": {
     "variants": {
       "upBothArms": {

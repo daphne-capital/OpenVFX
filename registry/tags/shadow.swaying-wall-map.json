@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "shadow.swaying-wall-map",
+  "src": {
+    "effects/shadow/swaying-wall-map.ts": "b8ed5fbc75f7d6a2173f25c79f44df69c3191cc9598a6649cc4a89ac6b0fe92e"
+  },
+  "kind": "shadow",
+  "kind2": "jolt",
+  "objects": [
+    "wall",
+    "caster"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": [
+      "wind",
+      "light"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T02:38:24.259Z",
+  "passes": 1,
+  "note": "Split: wall and map are props; shadow and penumbra remain.",
+  "flags": [],
   "search": {
     "variants": {
       "chair": {

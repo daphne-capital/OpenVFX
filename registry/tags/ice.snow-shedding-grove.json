@@ -1,6 +1,33 @@
 {
   "v": 1,
   "id": "ice.snow-shedding-grove",
+  "src": {
+    "effects/ice/snow-shedding-grove.ts": "a722b98e2d6cfa0fa6738e7286ffbf732f627fa9d94bcde694ef119f3a9d3968"
+  },
+  "kind": "grains",
+  "kind2": "jolt",
+  "objects": [
+    "firs"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "wind",
+      "nature"
+    ],
+    "c": [
+      "weather"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T02:38:24.134Z",
+  "passes": 1,
+  "note": "Split: firs are scenery; shedding snowcaps, powder and clumps remain.",
+  "flags": [
+    "split-shape:firs:snow-shedding-grove#gustFir",
+    "moving-matter:firs"
+  ],
   "learned": [
     "snow lifting off swaying branches"
   ]

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "destruction.bowl-rewind",
+  "src": {
+    "effects/destruction/bowl-rewind.ts": "3f9e9087ea1ff353f484adf057517f93d90ffb641d68f482b7cf8e92a43d89db"
+  },
+  "kind": "debris",
+  "kind2": "glints",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "destruction"
+    ],
+    "c": [
+      "arcane"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T02:38:24.244Z",
+  "passes": 1,
+  "note": "The bowl consists entirely of reassembling shards and joining glints.",
+  "flags": []
+}

@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "light.rocking-twin-halos",
+  "src": {
+    "effects/light/rocking-twin-halos.ts": "1ffff80c5ba6aaf8407a919447dcb5c70402a47bbfd5f868b56b8ca09adf8e87"
+  },
+  "kind": "jolt",
+  "kind2": "rim",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "aura",
+      "ui"
+    ],
+    "c": [
+      "status"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T02:38:24.384Z",
+  "passes": 1,
+  "note": "Two luminous outlines rock against each other around a light disc.",
+  "flags": [],
   "search": {
     "variants": {
       "vibratingBase": {
