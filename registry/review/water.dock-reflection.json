@@ -1,15 +1,22 @@
 {
   "id": "water.dock-reflection",
   "author": "astra-build-2281",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "verdict": "reject",
+  "reviewer": "astra-critic-27",
+  "scores": {
+    "reads": 4,
+    "timing": 4,
+    "style": 4,
+    "distinct": 5,
+    "complete": 4,
+    "customisable": 2
+  },
+  "notes": "The timber silhouette and bending mirror read distinctly from the cart shadow and terraces, and shrink away cleanly after 8 s. Whole palettes and wave extremes work, but at 2–7.98 s neon dark, setting parts.sun.colors to #00ff66 or sun.off to true leaves the same bright pink sun stripe on the water. Put the stripe under sun control so it follows both changes; give stormPier posts a contrasting edge, as they almost vanish without backlighting.",
   "source": {
     "effects/water/dock-reflection.ts": "0ddb19e23ecf98b0caa4fa79fd97612b61dbcc2c289fd743d75cf5330de049de",
     "shapes/dock-reflection.ts": "3fc842db03ec39365134bf43f5ff95dc180889971dfb782c6089eb056b236384"
   },
   "sheet": "2152e51ec12b739883bb5902137fd7f92b809b96f780a5528848073880656ad1",
-  "at": "2026-12-18T07:59:36.626Z",
+  "at": "2026-12-19T04:18:57.394Z",
   "history": []
 }
