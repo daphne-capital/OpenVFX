@@ -103,6 +103,7 @@
     "src": "e20f6362a60d3decf6fc205c98341c9127fd098f8353a0c08c0df416b03fccde"
   },
   "learned": [
-    "offset hatch lines with seam"
+    "offset hatch lines with seam",
+    "fine shadows between granite blocks"
   ]
 }

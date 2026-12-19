@@ -102,6 +102,7 @@
     "src": "e664b7860318c5fc02ab231128ecf8f451c7c33fe300229191b299f5c8aa623a"
   },
   "learned": [
-    "outline on hiding spot"
+    "outline on hiding spot",
+    "objective circle adjustable edge blur"
   ]
 }
