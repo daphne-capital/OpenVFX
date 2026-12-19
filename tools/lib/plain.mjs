@@ -176,7 +176,8 @@ export function mirrorOf({ index, runtime, records, read }) {
     // The one field the TypeScript index does not have: how the fetch tool knows this registry holds JavaScript.
     if (key === 'revision') plain.language = PLAIN_LANGUAGE;
   }
-  out.set('index.json', Buffer.from(json(plain)));
+  // Keep the same translated phrases as the source without expanding the index past the CLI's 16 MiB limit.
+  out.set('index.json', Buffer.from(`${JSON.stringify(plain)}\n`));
   out.set('runtime.json', Buffer.from(runtimeText));
   out.set(SOURCES, Buffer.from(json({
     format: FORMAT,

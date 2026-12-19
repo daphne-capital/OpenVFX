@@ -79,6 +79,9 @@ describe('the mirror as a registry', () => {
   });
 
   test('index.json has the shape of the TypeScript one, and says it holds JavaScript', () => {
+    const bytes = readFileSync(join(jsDir, 'index.json'));
+    assert.ok(bytes.length <= 16 * 1024 * 1024, 'the mirror index fits the fetch tool metadata limit');
+    assert.equal(bytes.toString('utf8'), `${JSON.stringify(plain.index)}\n`);
     const keys = Object.keys(source.index);
     keys.splice(keys.indexOf('revision') + 1, 0, 'language');
     assert.deepEqual(Object.keys(plain.index), keys);
