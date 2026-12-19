@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "fire.creeping-ash-over-coals",
+  "src": {
+    "effects/fire/creeping-ash-over-coals.ts": "5a6e7af9b2409f41f211398436e1998cbeb29b0d7d023d2790c9321658f88179"
+  },
+  "kind": "creep",
+  "kind2": "motes",
+  "objects": [
+    "coals"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": [
+      "smoke"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T05:32:34.846Z",
+  "passes": 1,
+  "note": "Split: coals are the substrate; advancing ash and airborne flakes remain.",
+  "flags": []
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ui.diagonal-ink-border",
+  "src": {
+    "effects/ui/diagonal-ink-border.ts": "3b4c63e10f2a5c7a30f6ecc6367d52e73bdb345eaf7e3bb90d12f780aa76217c"
+  },
+  "kind": "trace",
+  "kind2": "hud",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "reward"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T05:32:33.427Z",
+  "passes": 1,
+  "note": "Brush strokes, bristle lines and flecks form the diamond selection frame.",
+  "flags": []
+}

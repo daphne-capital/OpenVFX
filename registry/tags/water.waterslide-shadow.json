@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "water.waterslide-shadow",
+  "src": {
+    "effects/water/waterslide-shadow.ts": "cb2e08aa03222304fa1212da2fc6a87eb56fafba54636b4f071a4115b49a2310"
+  },
+  "kind": "shadow",
+  "kind2": "trail",
+  "objects": [
+    "chute",
+    "rails"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "shadow"
+    ],
+    "c": [
+      "trail"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T05:32:34.259Z",
+  "passes": 1,
+  "note": "A racing shadow cuts through water with foam and bow spray.",
+  "flags": []
+}

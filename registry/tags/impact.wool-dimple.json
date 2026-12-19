@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "impact.wool-dimple",
+  "src": {
+    "effects/impact/wool-dimple.ts": "c28e24bb84d929f91bb3bab7dea54771f114296b48fce2c129e19b6747f6e317"
+  },
+  "kind": "deform",
+  "kind2": null,
+  "objects": [
+    "stylus"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T05:32:33.178Z",
+  "passes": 1,
+  "note": "Split: stylus is the tool; fleece and curls dent and rebound.",
+  "flags": []
+}

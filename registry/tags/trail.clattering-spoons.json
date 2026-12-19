@@ -5,7 +5,7 @@
     "effects/trail/clattering-spoons.ts": "56b44641f0f71b10ba41d530c7d9f3c3ba6ca6bb857df8c9c66e1f96f68634cf"
   },
   "kind": "trail",
-  "kind2": "trace",
+  "kind2": "jolt",
   "objects": [
     "lowerSpoon",
     "upperSpoon"
@@ -16,12 +16,14 @@
       "trail",
       "impact"
     ],
-    "c": []
+    "c": [
+      "destruction"
+    ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T04:55:08.172Z",
-  "passes": 1,
-  "note": "Paired tarnish tracks, scratches and contact ticks remain.",
+  "at": "2026-12-19T05:32:34.626Z",
+  "passes": 2,
+  "note": "Twin tarnish tracks, scratches and contact ticks remain.",
   "flags": [
     "moving-matter:lowerSpoon",
     "moving-matter:upperSpoon"

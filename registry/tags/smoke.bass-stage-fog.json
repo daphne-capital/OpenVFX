@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "smoke.bass-stage-fog",
+  "src": {
+    "effects/smoke/bass-stage-fog.ts": "9072bc4ad62de2e945aa1d99a84a118d72cd6f04ad0b11563433c71b7d595f0d"
+  },
+  "kind": "fog",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": [
+      "ambient",
+      "celebration"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T05:32:33.482Z",
+  "passes": 1,
+  "note": "Pulsed fog rolls and wakes travel over a low mist bed.",
+  "flags": []
+}

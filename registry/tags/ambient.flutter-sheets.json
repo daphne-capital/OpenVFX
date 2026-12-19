@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.flutter-sheets",
+  "src": {
+    "effects/ambient/flutter-sheets.ts": "8513cbc80456af9f543ffff287ae66be2c09c5127619b66599c23e3c712ec6a9"
+  },
+  "kind": "motes",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T05:32:34.685Z",
+  "passes": 1,
+  "note": "The pages themselves form the drifting shower at three depths.",
+  "flags": []
+}

@@ -17,13 +17,13 @@
       "nature"
     ],
     "c": [
-      "weather"
+      "impact"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T04:55:08.110Z",
-  "passes": 1,
-  "note": "Dew beads break into flung drops and fine mist.",
+  "at": "2026-12-19T05:32:34.936Z",
+  "passes": 2,
+  "note": "Gleaming dew beads scatter into droplets and fine spray.",
   "flags": [
     "moving-matter:silk"
   ],

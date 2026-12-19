@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "arcane.pulsing-wall-cracks",
+  "src": {
+    "effects/arcane/pulsing-wall-cracks.ts": "45c4976d6ec1dee602e41986c272136edc01ce65ea26c5cae1ab09d2594ca4fa"
+  },
+  "kind": "branch",
+  "kind2": "pathpulse",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane",
+      "shadow"
+    ],
+    "c": [
+      "destruction"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T05:32:34.723Z",
+  "passes": 1,
+  "note": "Pulsing fissures, branches and splinters remain; no masonry drawn.",
+  "flags": []
+}

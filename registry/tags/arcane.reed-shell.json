@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "arcane.reed-shell",
+  "src": {
+    "effects/arcane/reed-shell.ts": "e14322b2ccbbcd0490d59e618b787336fd1c85f8fb037bf665f0e54001483388"
+  },
+  "kind": "creep",
+  "kind2": "drops",
+  "objects": [
+    "reed"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane",
+      "liquid"
+    ],
+    "c": [
+      "nature",
+      "ice"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T05:32:33.524Z",
+  "passes": 1,
+  "note": "The coating sets into ridges above ripples and falling droplets.",
+  "flags": []
+}

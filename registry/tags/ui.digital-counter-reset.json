@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ui.digital-counter-reset",
+  "src": {
+    "effects/ui/digital-counter-reset.ts": "61f133fd8b2dd5c6caf7d634e106c4c296e65c1a167a51b925a14565893f3a08"
+  },
+  "kind": "hud",
+  "kind2": "lamprow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "tech",
+      "text"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T05:32:33.615Z",
+  "passes": 1,
+  "note": "Framed digits count up with level lights and reset arrows.",
+  "flags": []
+}

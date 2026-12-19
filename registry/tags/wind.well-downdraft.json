@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "wind.well-downdraft",
+  "src": {
+    "effects/wind/well-downdraft.ts": "25d0de83129af8e62d7f2e9659dc80da2fa6e03322701e30f95c3d07840cef91"
+  },
+  "kind": "fog",
+  "kind2": "trail",
+  "objects": [
+    "well"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind",
+      "smoke"
+    ],
+    "c": [
+      "ice"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T05:32:34.175Z",
+  "passes": 1,
+  "note": "Cold draft ribbons descend into a rising pool of dark mist.",
+  "flags": []
+}

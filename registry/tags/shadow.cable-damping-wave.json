@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "shadow.cable-damping-wave",
+  "src": {
+    "effects/shadow/cable-damping-wave.ts": "d3f9d560ec31ab7385d68b1db35e8c70136ed0dcf9492b713be70634de456a0b"
+  },
+  "kind": "cord",
+  "kind2": "sweep",
+  "objects": [
+    "sockets"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "tech"
+    ],
+    "c": [
+      "energy"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T05:32:34.652Z",
+  "passes": 1,
+  "note": "Dark front progressively stills the vibrating cable without its mounts.",
+  "flags": [
+    "moving-matter:sockets"
+  ]
+}

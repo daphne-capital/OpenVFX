@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "ice.crystal-dustfall",
+  "src": {
+    "effects/ice/crystal-dustfall.ts": "633dd0bda7f111487b711e6297f75f6cac8fe5f889c75be7ad9b9c997c3d19a9"
+  },
+  "kind": "debris",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "trail"
+    ],
+    "c": [
+      "earth",
+      "weather"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T05:32:33.367Z",
+  "passes": 1,
+  "note": "Falling faceted shards keep their powder wakes and glints.",
+  "flags": [],
   "search": {
     "variants": {
       "ribbons": {

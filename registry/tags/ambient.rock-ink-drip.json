@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.rock-ink-drip",
+  "src": {
+    "effects/ambient/rock-ink-drip.ts": "ec56f0de55aeec0b3675b786d834b3075095c9a8cd11d32951fbd7c8cd0aab04"
+  },
+  "kind": "drops",
+  "kind2": "liquid",
+  "objects": [
+    "rock"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid"
+    ],
+    "c": [
+      "earth",
+      "shadow"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T05:32:34.924Z",
+  "passes": 1,
+  "note": "Pooling ink spills into descending rivulets.",
+  "flags": []
+}

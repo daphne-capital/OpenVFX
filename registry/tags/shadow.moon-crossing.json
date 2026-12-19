@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "shadow.moon-crossing",
+  "src": {
+    "effects/shadow/moon-crossing.ts": "02426a7f8e7031df6f944e2f3f292069ca44f8999d90f7e3d1be04fcdf5efa89"
+  },
+  "kind": "sky",
+  "kind2": "figure",
+  "objects": [
+    "silhouette"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "cosmic"
+    ],
+    "c": [
+      "nature",
+      "light"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T05:32:34.705Z",
+  "passes": 1,
+  "note": "Full lunar disc and halo remain without the flying raven.",
+  "flags": []
+}

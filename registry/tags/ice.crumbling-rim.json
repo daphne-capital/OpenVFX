@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ice.crumbling-rim",
+  "src": {
+    "effects/ice/crumbling-rim.ts": "78ea1ef699d78c9d9711d7b0b865be2d9ea44dbc1b8b14ec20a51a3c023f162a"
+  },
+  "kind": "debris",
+  "kind2": "rings",
+  "objects": [
+    "pool"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "water",
+      "destruction"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T05:32:34.741Z",
+  "passes": 1,
+  "note": "Ice wedges tumble into spray and ripples without the pool backdrop.",
+  "flags": []
+}

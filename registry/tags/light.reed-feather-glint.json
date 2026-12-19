@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "light.reed-feather-glint",
+  "src": {
+    "effects/light/reed-feather-glint.ts": "fc16c88de9e585105f367ec9c49c03c1b6867b557f49cdf5139318e26e878c18"
+  },
+  "kind": "glints",
+  "kind2": null,
+  "objects": [
+    "reeds",
+    "feather"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "nature"
+    ],
+    "c": [
+      "trail"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T05:32:34.541Z",
+  "passes": 1,
+  "note": "A moving gleam leaves scattered points of light.",
+  "flags": [],
   "search": {
     "variants": {
       "skinGlints": {

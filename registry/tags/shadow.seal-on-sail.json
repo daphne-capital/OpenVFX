@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "shadow.seal-on-sail",
+  "src": {
+    "effects/shadow/seal-on-sail.ts": "6d35d4f2fd5ea3db2a0774436b925d754dc90c8dacce865fc81e3c97b8f3d95e"
+  },
+  "kind": "shadow",
+  "kind2": "figure",
+  "objects": [
+    "sail",
+    "rigging"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": [
+      "nature",
+      "water"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T05:32:34.611Z",
+  "passes": 1,
+  "note": "Split: canvas and rigging are props; the swimming shadow remains.",
+  "flags": [],
   "learned": [
     "dark seal silhouette on sail"
   ]

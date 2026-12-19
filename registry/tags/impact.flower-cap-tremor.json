@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "impact.flower-cap-tremor",
+  "src": {
+    "effects/impact/flower-cap-tremor.ts": "8db4016d00c36e4ca78f294772a1dfa9db525af74cc1a4179adc6c776b992a03"
+  },
+  "kind": "jolt",
+  "kind2": "spray",
+  "objects": [
+    "stems",
+    "leaves",
+    "caps"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact",
+      "nature",
+      "earth"
+    ],
+    "c": [
+      "footstep"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T05:32:34.069Z",
+  "passes": 1,
+  "note": "Ground shock ripples and airborne pollen still mark the tremor.",
+  "flags": []
+}

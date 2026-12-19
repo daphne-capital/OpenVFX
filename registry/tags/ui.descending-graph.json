@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ui.descending-graph",
+  "src": {
+    "effects/ui/descending-graph.ts": "14855eb04ea7e914719f291e89f1bc08b86ccf6edd4fdc615a4835132e2be8b7"
+  },
+  "kind": "hud",
+  "kind2": "trace",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T05:32:33.550Z",
+  "passes": 1,
+  "note": "The falling graph retains axes, fading history, readings and cursor.",
+  "flags": []
+}
