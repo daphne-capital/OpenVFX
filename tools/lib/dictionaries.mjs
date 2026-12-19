@@ -26,27 +26,47 @@ function save(dir, data) {
   return changed;
 }
 
-export function importDictionaries(root, dir) {
+export function importDictionaries(root, ...dirs) {
   const data = {};
-  for (const lang of readdirSync(dir).sort()) {
-    if (!phraseLanguages.includes(lang)) throw new Error(`Unknown dictionary language ${lang}`);
-    const inverted = new Map();
-    for (const name of readdirSync(join(dir, lang)).sort()) {
-      const where = `${lang}/${name}`;
-      const part = read(join(dir, where));
-      if (part?.v !== 1 || part.lang !== lang || !object(part.words) || !/^part-[0-5]\.json$/.test(name) || name !== `part-${part.part}.json`) {
-        throw new Error(`${where}: invalid dictionary part`);
+  const byLang = new Map();
+  for (const dir of dirs) {
+    const fills = readdirSync(dir).filter((name) => /^gapfill-[a-z]{2}\.json$/.test(name)).sort();
+    const languages = fills.length ? fills.map((name) => name.slice(8, 10)) : readdirSync(dir).sort();
+    for (const lang of languages) {
+      if (!phraseLanguages.includes(lang)) throw new Error(`Unknown dictionary language ${lang}`);
+      if (!byLang.has(lang)) byLang.set(lang, new Map());
+      const inverted = byLang.get(lang);
+      if (fills.length) {
+        const where = `gapfill-${lang}.json`;
+        const part = read(join(dir, where));
+        if (part.lang !== lang || !object(part.words)) throw new Error(`${where}: invalid gap fill`);
+        for (const [word, english] of Object.entries(part.words)) {
+          requireWord(word, lang, where);
+          if (!Array.isArray(english)) throw new Error(`${where}: expected English words`);
+          for (const w of english) requireWord(w, 'en', where);
+          inverted.set(word, new Set([...(inverted.get(word) ?? []), ...english]));
+        }
+        continue;
       }
-      for (const [english, foreign] of Object.entries(part.words)) {
-        requireWord(english, 'en', where);
-        if (!Array.isArray(foreign) || foreign.length > 4) throw new Error(`${where}: expected at most 4 translations of ${english}`);
-        for (const word of foreign) {
-          requireWord(word, lang, `${where}: ${english}`);
-          if (!inverted.has(word)) inverted.set(word, new Set());
-          inverted.get(word).add(english);
+      for (const name of readdirSync(join(dir, lang)).sort()) {
+        const where = `${lang}/${name}`;
+        const part = read(join(dir, where));
+        if (part?.v !== 1 || part.lang !== lang || !object(part.words) || !/^part-(?:[0-9]|1[0-3])\.json$/.test(name) || name !== `part-${part.part}.json`) {
+          throw new Error(`${where}: invalid dictionary part`);
+        }
+        for (const [english, foreign] of Object.entries(part.words)) {
+          requireWord(english, 'en', where);
+          if (!Array.isArray(foreign) || foreign.length > 4) throw new Error(`${where}: expected at most 4 translations of ${english}`);
+          for (const word of foreign) {
+            requireWord(word, lang, `${where}: ${english}`);
+            if (!inverted.has(word)) inverted.set(word, new Set());
+            inverted.get(word).add(english);
+          }
         }
       }
     }
+  }
+  for (const [lang, inverted] of byLang) {
     if (inverted.size) data[lang] = { v: 1, lang, words: Object.fromEntries([...inverted.keys()].sort().map((w) => [w, [...inverted.get(w)].sort()])) };
   }
   if (!Object.keys(data).length) throw new Error('No dictionary parts found');
@@ -59,14 +79,11 @@ export function readDictionaries(root) {
   if (existsSync(dir)) for (const name of readdirSync(dir).sort()) {
     const { v, lang, words } = read(join(dir, name));
     if (v !== 1 || !phraseLanguages.includes(lang) || name !== `${lang}.json` || !object(words)) throw new Error(`${name}: invalid dictionary`);
-    const counts = new Map();
     for (const [word, english] of Object.entries(words)) {
       requireWord(word, lang, name);
-      if (!Array.isArray(english) || !english.length || new Set(english).size !== english.length) throw new Error(`${name}: invalid translations of ${word}`);
+      if (!Array.isArray(english) || new Set(english).size !== english.length) throw new Error(`${name}: invalid translations of ${word}`);
       for (const w of english) {
         requireWord(w, 'en', name);
-        counts.set(w, (counts.get(w) ?? 0) + 1);
-        if (counts.get(w) > 4) throw new Error(`${name}: more than four translations of ${w}`);
       }
     }
     result[lang] = words;
@@ -75,7 +92,12 @@ export function readDictionaries(root) {
 }
 
 /** Keep translated benchmark fixtures outside the English query and grade directories. */
-export function importBenchmark(root, dir) {
+function setDir(root, set) {
+  if (!/^[a-z][a-z0-9-]*$/.test(set)) throw new Error('Invalid benchmark set');
+  return join(root, benchDir, set === 'a' ? '' : set);
+}
+
+export function importBenchmark(root, dir, set = 'a') {
   const { queries } = read(join(dir, 'sample.json'));
   if (!Array.isArray(queries) || !queries.length || queries.some(({ q, y }) => !q || !Array.isArray(y) || !y.length)) throw new Error('Expected graded English queries');
   const data = { en: { v: 1, lang: 'en', queries: queries.map(({ n, q, y }) => ({ n, q, y })) } };
@@ -92,11 +114,11 @@ export function importBenchmark(root, dir) {
     }
     data[lang] = { v: 1, lang, queries: translated };
   }
-  return save(join(root, benchDir), data);
+  return save(setDir(root, set), data);
 }
 
-export function benchmarkRows(root) {
-  const dir = join(root, benchDir);
+export function benchmarkRows(root, set = 'a') {
+  const dir = setDir(root, set);
   const { queries } = read(join(dir, 'en.json'));
   const result = { en: queries };
   for (const lang of phraseLanguages) {

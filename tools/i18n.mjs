@@ -6,18 +6,22 @@ import { ROOT } from './lib/effects.mjs';
 import { importPhrases, phraseLanguages, readPhrases } from './lib/i18n.mjs';
 import { benchmarkRows, importBenchmark, importDictionaries, measureBench, readDictionaries } from './lib/dictionaries.mjs';
 
-const usage = 'Usage: node tools/i18n.mjs import <dir> | import-dict <dir> | import-bench <dir> | check | report | bench [--misses]';
+const usage = 'Usage: node tools/i18n.mjs import <dir> | import-dict <dir>... | import-bench <dir> [--set b] | check | report | bench [--set b] [--misses]';
 async function run() {
-  const [command, dir, extra] = process.argv.slice(2);
+  const [command, ...args] = process.argv.slice(2);
+  const at = args.indexOf('--set');
+  if (at >= 0 && (!['bench', 'import-bench'].includes(command) || !args[at + 1])) throw new Error(usage);
+  const set = at >= 0 ? args.splice(at, 2)[1] : 'a';
+  const [dir, extra] = args;
   const imports = { import: importPhrases, 'import-dict': importDictionaries, 'import-bench': importBenchmark };
-  if (extra || (command === 'bench' ? dir && dir !== '--misses' : Object.hasOwn(imports, command) ? !dir : dir || !['check', 'report'].includes(command))) throw new Error(usage);
+  if ((extra && command !== 'import-dict') || (command === 'bench' ? dir && dir !== '--misses' : Object.hasOwn(imports, command) ? !dir : dir || !['check', 'report'].includes(command))) throw new Error(usage);
   if (command === 'bench') {
     const { readInputs } = await import('./lib/keywords.mjs');
     const { rank, unmappedWords } = await import('../core/find.ts');
     const { ELEMENTS } = await import('../elements/index.ts');
     const { rows, themes, input } = await readInputs();
     const opts = { input, themes, elements: ELEMENTS.map((e) => e.id), prefix: false, limit: 3 };
-    const results = await measureBench(benchmarkRows(ROOT), (q, lang) => rank(rows, q, { ...opts, lang }),
+    const results = await measureBench(benchmarkRows(ROOT, set), (q, lang) => rank(rows, q, { ...opts, lang }),
       (q, lang) => unmappedWords(q, lang, input.dictionaries[lang]));
     console.log('Language  Queries  explicit @1/@3  automatic @1/@3');
     for (const [lang, { count, scores }] of Object.entries(results)) {
@@ -34,7 +38,8 @@ async function run() {
     return;
   }
   if (dir) {
-    console.log(`${imports[command](ROOT, resolve(dir))} files updated`);
+    const sources = command === 'import-dict' ? args.map((d) => resolve(d)) : [resolve(dir), set];
+    console.log(`${imports[command](ROOT, ...sources)} files updated`);
     if (command === 'import-bench') return;
   }
   const { effects, aliases } = JSON.parse(readFileSync(join(ROOT, 'registry/index.json'), 'utf8'));
