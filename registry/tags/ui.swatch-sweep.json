@@ -1,9 +1,29 @@
 {
   "v": 1,
   "id": "ui.swatch-sweep",
-  "learned": [
-    "color swatches lighting up"
+  "src": {
+    "effects/ui/swatch-sweep.ts": "3e9e624cc4221b8d359bbc9b65e54f1863b72e9c3f643a85b841c9d14813527f"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [
+    "swatches"
   ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "light"
+    ],
+    "c": [
+      "transition"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:05:25.231Z",
+  "passes": 1,
+  "note": "Split: swatches are palette samples; stripe and glint passes remain.",
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -77,5 +97,8 @@
     "by": "look:gpt-6.3-astra",
     "at": "2026-12-19T00:00:12.589Z",
     "src": "3e9e624cc4221b8d359bbc9b65e54f1863b72e9c3f643a85b841c9d14813527f"
-  }
+  },
+  "learned": [
+    "color swatches lighting up"
+  ]
 }

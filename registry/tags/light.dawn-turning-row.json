@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "light.dawn-turning-row",
+  "src": {
+    "effects/light/dawn-turning-row.ts": "566ab114afdabe7f49c5dc0f33ec19ea5301c5d19bc9ae732068a2d5fb722337"
+  },
+  "kind": "wave",
+  "kind2": "sweep",
+  "objects": [
+    "panels"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "tech"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:05:24.711Z",
+  "passes": 1,
+  "note": "Split: only panels are hardware; sunrise rays, sweeping reflections and glints remain.",
+  "flags": []
+}

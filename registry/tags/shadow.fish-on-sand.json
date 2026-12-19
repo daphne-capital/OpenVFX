@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "shadow.fish-on-sand",
+  "src": {
+    "effects/shadow/fish-on-sand.ts": "1ef564d2eee35ab40dd3ddc42107f08cf253290723c5d734c06ac62718e280ac"
+  },
+  "kind": "shadow",
+  "kind2": "flock",
+  "objects": [
+    "sand"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "water",
+      "nature"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:05:26.240Z",
+  "passes": 1,
+  "note": "Split: sand is scenery; reflections and swimming silhouettes remain.",
+  "flags": [],
   "learned": [
     "spinning fish shadow on seabed"
   ]

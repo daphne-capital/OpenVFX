@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "light.firelit-fabric",
+  "src": {
+    "effects/light/firelit-fabric.ts": "1998eb9f88d0dfc80a8ebbb79d40a5d8fb585f5ce2c45c84e9fae10274593906"
+  },
+  "kind": "lightcast",
+  "kind2": "strips",
+  "objects": [
+    "cloth"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "fire"
+    ],
+    "c": [
+      "wind"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:05:24.277Z",
+  "passes": 1,
+  "note": "Split: pass zero draws fabric; flickering light patches and flecks remain.",
+  "flags": [],
   "learned": [
     "warm firelight rim on cloth"
   ]

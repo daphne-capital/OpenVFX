@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "pickup.climbing-gear-flash",
+  "src": {
+    "effects/pickup/climbing-gear-flash.ts": "320fbcc7480ee2a7a8983fe427615f692ca88930cd0baf32ebe86e059bfee0b5"
+  },
+  "kind": "glow",
+  "kind2": "glints",
+  "objects": [
+    "carabiner",
+    "rope"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "pickup",
+      "light",
+      "reward"
+    ],
+    "c": [
+      "buff"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:05:26.059Z",
+  "passes": 1,
+  "note": "Rising flash, tapered light shafts and sparks mark the pickup.",
+  "flags": []
+}

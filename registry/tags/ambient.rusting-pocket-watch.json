@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.rusting-pocket-watch",
+  "src": {
+    "effects/ambient/rusting-pocket-watch.ts": "0ceef89bd06e6c59bfe7113edb6d177005a3b96228d8c37c9d2932df90b32c65"
+  },
+  "kind": "creep",
+  "kind2": "deform",
+  "objects": [
+    "dial",
+    "hands"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane",
+      "debuff"
+    ],
+    "c": [
+      "destruction"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:05:24.332Z",
+  "passes": 1,
+  "note": "Split: only pass one draws corrosion spreading over the warped surface.",
+  "flags": []
+}

@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "ambient.dusty-mountain-road",
+  "src": {
+    "effects/ambient/dusty-mountain-road.ts": "658614be816d9081b2a88d80bf18c81c8e5e540565a840ab5e24f4b3e46e23f3"
+  },
+  "kind": "trace",
+  "kind2": "vapour",
+  "objects": [
+    "peaks"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth",
+      "trail"
+    ],
+    "c": [
+      "ui",
+      "nature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:05:25.774Z",
+  "passes": 1,
+  "note": "The route draws into the distance with dust along its bends.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

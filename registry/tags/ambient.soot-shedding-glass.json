@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "ambient.soot-shedding-glass",
+  "src": {
+    "effects/ambient/soot-shedding-glass.ts": "3fcecff046fbff7f6d62d7a041cf08f077bb50fbd86fbc27cc371a5648d418f2"
+  },
+  "kind": "creep",
+  "kind2": "debris",
+  "objects": [
+    "pane"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke",
+      "destruction"
+    ],
+    "c": [
+      "fire",
+      "screen"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:05:26.278Z",
+  "passes": 1,
+  "note": "Soot crust recedes in waves while loose flakes and dust fall.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

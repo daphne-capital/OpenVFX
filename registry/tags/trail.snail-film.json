@@ -1,10 +1,28 @@
 {
   "v": 1,
   "id": "trail.snail-film",
-  "learned": [
-    "glistening silver snail track",
-    "shiny slime path on leaf"
-  ],
+  "src": {
+    "effects/trail/snail-film.ts": "32ccc76ff3317114f69979dfeb78e0e588795f38a7738df85885af02ee0cd8a8"
+  },
+  "kind": "trail",
+  "kind2": "creep",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail",
+      "liquid",
+      "nature"
+    ],
+    "c": [
+      "water"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:05:24.755Z",
+  "passes": 1,
+  "note": "Winding wet tracks lose their reflections and dry from one end.",
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -77,5 +95,9 @@
     "by": "look:gpt-6.3-astra",
     "at": "2026-12-19T00:40:22.826Z",
     "src": "32ccc76ff3317114f69979dfeb78e0e588795f38a7738df85885af02ee0cd8a8"
-  }
+  },
+  "learned": [
+    "glistening silver snail track",
+    "shiny slime path on leaf"
+  ]
 }

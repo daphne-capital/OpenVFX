@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "text.string-crossfade",
+  "src": {
+    "effects/text/string-crossfade.ts": "4da0856d2f30e0f80ec256af44cc07799aed9866f580c158211eeaff5b58d83c"
+  },
+  "kind": "glyph",
+  "kind2": "hud",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "text",
+      "ui",
+      "transition"
+    ],
+    "c": [
+      "status"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:05:25.762Z",
+  "passes": 1,
+  "note": "Labels crossfade while a cursor travels across the changing underline.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

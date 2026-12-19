@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "impact.chalk-line-snap",
+  "src": {
+    "effects/impact/chalk-line-snap.ts": "8b2cb83c487c0bddb4f02aae3bb1f7ce0221f5562645b37fd81f8335475bbea3"
+  },
+  "kind": "cord",
+  "kind2": "trace",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact",
+      "trail"
+    ],
+    "c": [
+      "signature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:05:25.913Z",
+  "passes": 1,
+  "note": "Snapping cord leaves a straight chalk mark and scattered powder.",
+  "flags": [],
   "learned": [
     "faint guide line beside bricks"
   ]

@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "water.draining-glass",
+  "src": {
+    "effects/water/draining-glass.ts": "9eb6cf93387aacbbfe068f7836cd7568662f2c3ed1ef940fa47af28ca427c005"
+  },
+  "kind": "bubbles",
+  "kind2": "liquid",
+  "objects": [
+    "glass"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "liquid"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:05:24.541Z",
+  "passes": 1,
+  "note": "Split: only pass three draws the vessel; bubbling liquid drains away.",
+  "flags": [],
   "search": {
     "variants": {
       "rainbowFilm": {

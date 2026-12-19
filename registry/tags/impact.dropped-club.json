@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "impact.dropped-club",
+  "src": {
+    "effects/impact/dropped-club.ts": "84b2318e05fcb605c3e582de132d38b571487253fe08c7ced9cab3a69622eb85"
+  },
+  "kind": "vapour",
+  "kind2": "spray",
+  "objects": [
+    "club"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact",
+      "earth"
+    ],
+    "c": [
+      "footstep"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:05:26.313Z",
+  "passes": 1,
+  "note": "Staggered ground impacts kick up dust clouds and solid grit.",
+  "flags": [
+    "moving-matter:club"
+  ]
+}

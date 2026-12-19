@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "ambient.applique-folds",
+  "src": {
+    "effects/ambient/applique-folds.ts": "f8d2c8120e0327097bd783777621a330ae0b2698c3746b2369911884fd39dab9"
+  },
+  "kind": "deform",
+  "kind2": null,
+  "objects": [
+    "cloth",
+    "flower",
+    "thread"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:05:25.834Z",
+  "passes": 1,
+  "note": "The ripple exists only in the cloth and its sewn decoration.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "arcane.crumbling-wand",
+  "src": {
+    "effects/arcane/crumbling-wand.ts": "4e634cf32f65c96aab39eb8006f00603320b0f61e9cd4532253f03b69821d0d7"
+  },
+  "kind": "vapour",
+  "kind2": "spray",
+  "objects": [
+    "charm"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane",
+      "destruction",
+      "smoke"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:05:23.744Z",
+  "passes": 1,
+  "note": "Curling smoke strands, puffs of ash and scattered chips remain.",
+  "flags": [],
   "search": {
     "variants": {
       "coolingRing": {

@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "nature.feeder-landings",
+  "src": {
+    "effects/nature/feeder-landings.ts": "8afe0b49c7cbbb17f20c67e632828c1aa151f781197709fba19da96ffd10960b"
+  },
+  "kind": "figure",
+  "kind2": "flock",
+  "objects": [
+    "feeder",
+    "perches",
+    "birds"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:05:25.507Z",
+  "passes": 1,
+  "note": "Only the finches, feeder and pegs are drawn; nothing remains.",
+  "flags": [],
   "learned": [
     "bird wings settling still"
   ]

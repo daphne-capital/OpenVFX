@@ -1,9 +1,27 @@
 {
   "v": 1,
   "id": "ambient.falling-grass-clippings",
-  "learned": [
-    "cut grass flung into air"
-  ],
+  "src": {
+    "effects/ambient/falling-grass-clippings.ts": "211e36e194347bd765cf98a0138fdf741cbe228f7051fd9cf74760144bf40dd0"
+  },
+  "kind": "motes",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "wind"
+    ],
+    "c": [
+      "slash"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:05:25.495Z",
+  "passes": 1,
+  "note": "Stem pieces fall first while lighter grass tips tumble behind.",
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -78,5 +96,8 @@
     "by": "look:gpt-6.3-astra",
     "at": "2026-12-19T00:27:21.045Z",
     "src": "211e36e194347bd765cf98a0138fdf741cbe228f7051fd9cf74760144bf40dd0"
-  }
+  },
+  "learned": [
+    "cut grass flung into air"
+  ]
 }

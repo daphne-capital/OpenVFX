@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "earth.asphalt-slide",
+  "src": {
+    "effects/earth/asphalt-slide.ts": "58516ac0efd7d7024ba590849c178cfc282b254c362c1a73e3b0223c0b3c09ea"
+  },
+  "kind": "debris",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth",
+      "destruction"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:05:24.663Z",
+  "passes": 1,
+  "note": "Asphalt slabs are the sliding debris, shedding gravel and chips.",
+  "flags": []
+}

@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "earth.sand-over-iron",
+  "src": {
+    "effects/earth/sand-over-iron.ts": "70f9ae6de15c1510106d7a7142992adb6de2cea310d92d3cf994e1160af3e8b5"
+  },
+  "kind": "grains",
+  "kind2": null,
+  "objects": [
+    "iron"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth",
+      "wind"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:05:26.223Z",
+  "passes": 1,
+  "note": "A thin sand sheet advances and loose grains spill overboard.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

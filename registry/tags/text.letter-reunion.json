@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "text.letter-reunion",
+  "src": {
+    "effects/text/letter-reunion.ts": "3832daa274a7ce11f6796c8be53f8471d94fdf373642848082bcaa86809235e4"
+  },
+  "kind": "glyph",
+  "kind2": "trace",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "text",
+      "ui"
+    ],
+    "c": [
+      "signature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:05:25.679Z",
+  "passes": 1,
+  "note": "Scattered letters gather with ink threads and a final underline flourish.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

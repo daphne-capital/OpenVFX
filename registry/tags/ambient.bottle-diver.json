@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "ambient.bottle-diver",
+  "src": {
+    "effects/ambient/bottle-diver.ts": "c37c0fbf54dd95d5246e26817a65da2d9067aed74cd28064598439c1aab06349"
+  },
+  "kind": "figure",
+  "kind2": "bubbles",
+  "objects": [
+    "diver",
+    "bottle"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:05:26.105Z",
+  "passes": 1,
+  "note": "Swaying water and bubbles rising from changing depths remain.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

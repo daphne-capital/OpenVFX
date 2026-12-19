@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "trail.tile-pull",
+  "src": {
+    "effects/trail/tile-pull.ts": "81b338d371f7b1ff29c8dccc7e6e15bffe21cdc2d1634607196e14a865df9549"
+  },
+  "kind": "trail",
+  "kind2": "cord",
+  "objects": [
+    "tile"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail",
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:05:25.008Z",
+  "passes": 1,
+  "note": "A bright guide pulls a winding thread and faint trailing ribbons.",
+  "flags": [
+    "moving-matter:tile"
+  ],
   "search": {
     "en": {
       "e": [

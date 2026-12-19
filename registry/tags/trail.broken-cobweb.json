@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "trail.broken-cobweb",
+  "src": {
+    "effects/trail/broken-cobweb.ts": "ee32f14b65c23a4397d1751acd33e310a2860a8f0a3b26f5e5a2f9319a815012"
+  },
+  "kind": "cord",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail",
+      "destruction"
+    ],
+    "c": [
+      "dash",
+      "nature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:05:24.840Z",
+  "passes": 1,
+  "note": "Silk strands snap back around a glowing wake and loose flecks.",
+  "flags": [],
   "search": {
     "en": {
       "e": [

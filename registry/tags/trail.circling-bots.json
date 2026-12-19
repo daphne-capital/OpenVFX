@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "trail.circling-bots",
+  "src": {
+    "effects/trail/circling-bots.ts": "d0606276aa79d58db175e4c745d7fa5839d8a85c643bfaaaf1e5fd5177265b27"
+  },
+  "kind": "trail",
+  "kind2": "orbit",
+  "objects": [
+    "bots"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail",
+      "tech"
+    ],
+    "c": [
+      "vehicle"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:05:24.155Z",
+  "passes": 1,
+  "note": "Segmented green wakes and bright filaments continue orbiting the center.",
+  "flags": [
+    "moving-matter:bots"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ice.bubble-vent",
+  "src": {
+    "effects/ice/bubble-vent.ts": "c1cad14c434d1acdfbf8f04f6acb8f4411f1064c63aad7cef96fb3c10b7e7c75"
+  },
+  "kind": "bubbles",
+  "kind2": null,
+  "objects": [
+    "iceSheet"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "water"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T01:05:24.680Z",
+  "passes": 1,
+  "note": "Beads and larger bubbles rise through the vent path.",
+  "flags": []
+}
