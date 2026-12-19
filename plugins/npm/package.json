@@ -1,0 +1,14 @@
+{
+  "name": "openvfx",
+  "version": "0.0.0",
+  "description": "Describe a 2D game effect in plain words, get working code. 2,100+ open-source game effects for AI coding agents and game developers.",
+  "type": "module",
+  "bin": { "openvfx": "bin/openvfx.mjs" },
+  "files": ["bin/openvfx.mjs", "bin/vfx.mjs", "LICENSE", "README.md"],
+  "license": "Zlib",
+  "homepage": "https://openvfx.ai/",
+  "repository": { "type": "git", "url": "git+https://github.com/open-era/OpenVFX.git" },
+  "bugs": { "url": "https://github.com/open-era/OpenVFX/issues" },
+  "keywords": ["game", "vfx", "visual-effects", "particles", "gamedev", "canvas", "webgl", "typescript", "phaser", "pixi", "ai-agents", "effects", "2d", "html5-game"],
+  "engines": { "node": ">=22.18.0" }
+}
