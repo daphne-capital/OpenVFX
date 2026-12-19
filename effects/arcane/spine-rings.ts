@@ -45,7 +45,7 @@ export default defineEffect({
   events: ['buff.attack'],
   timing: 'sustained', duration: 3, release: 0.52, elemental: true,
   extent: 2, extentMax: 2.65,
-  kind: 'rings', objects: ['blade'],
+  kind: 'pathpulse', objects: ['blade'],
   params: {
     length: { default: 2, min: 1.4, max: 2.65, about: 'Half-length of the field around the blade in units.' },
     count: { default: 5, min: 3, max: 7, about: 'Number of rings stacked along the spine, rounded to a whole ring.' },
@@ -57,6 +57,12 @@ export default defineEffect({
     beats: { default: 3, min: 1, max: 5, about: 'Whole waves of light passing up the spine every three seconds.' },
   },
   variants: {
+    toyRingStack: {
+      about: 'Four brightly colored toy hoops light up in turn from the bottom of the stack to the top.',
+      colors: ['#00baff', '#ff3043', '#ffae00', '#fffc56'], glow: 0.58,
+      params: { count: 4, radius: 0.53, depth: 0.35, width: 0.047, beats: 2, channel: 0.024 },
+      parts: { blade: { off: true } }, objects: false,
+    },
     paleBlade: {
       about: 'A pale blue-white pulse travels inside a steel blade without external rings.',
       colors: ['#649ac9', '#23335d', '#bdeaff', '#fffdfa'],

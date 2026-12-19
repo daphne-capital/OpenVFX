@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.freeze-trail",
   "src": {
-    "effects/ice/freeze-trail.ts": "76923549d42e302bcc996079b41562246cefd3311c0e8e3ac352a6a761a260ae"
+    "effects/ice/freeze-trail.ts": "99f6f82bcea62f082813876dd02eedaf8484e59a6c6994e6f959e04698969028"
   },
   "kind": "trail",
   "kind2": null,
@@ -95,6 +95,17 @@
         "c": [
           "skate blade track",
           "speed skating wake"
+        ]
+      },
+      "thawCrumbs": {
+        "e": [
+          "ice trail melting into crumbs",
+          "crumbling ice path",
+          "thawing trail of ice chips"
+        ],
+        "c": [
+          "melting frost",
+          "ice crumbs"
         ]
       }
     },

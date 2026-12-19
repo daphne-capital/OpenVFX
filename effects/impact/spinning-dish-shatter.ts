@@ -32,6 +32,12 @@ export default defineEffect({
     scatter: { default: 4.3, min: 2.7, max: 5.6, about: 'Launch speed of the broken china in units per second.' },
   },
   variants: {
+    silverDust: {
+      about: 'A spinning silver plate shatters into a cloud of fine metallic dust.',
+      colors: ['#c3ccd8', '#586575', '#e2ebf4', '#ffffff'], density: 5, intensity: 1.5, scale: 0.82, glow: 0.45,
+      params: { radius: 0.91, tilt: 0.65, reach: 1.25, arc: 0.28, count: 28, scatter: 3.1 },
+      parts: { rim: { off: true }, trail: { off: true }, chips: { size: 0.28 }, flecks: { size: 0.52, speed: 0.62 } },
+    },
     porcelain: { about: 'A broad blue and white dinner plate glides in slowly and breaks into fine chips.', colors: ['#539de9', '#193c87', '#b0eaff', '#fffcf1'], speed: 0.82, params: { radius: 0.93, tilt: 0.69, turns: 0.73, count: 26 } },
     skippingStone: { about: 'A small saucer skips low and fast with a long narrow wake.', speed: 1.34, params: { radius: 0.53, arc: 0.19, tilt: 0.36, reach: 2.25, trail: 0.9, turns: 2.02 } },
     terracotta: { about: 'A heavy clay dish arcs high and breaks into a few close ochre pieces.', colors: ['#df6432', '#872f24', '#ffc051', '#ffe2ad'], params: { arc: 0.85, count: 8, scatter: 2.85, trail: 0.34 }, parts: { flecks: { off: true } } },

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.cask-pulse",
+  "search": {
+    "variants": {
+      "warmSpread": {
+        "e": [
+          "warm light spreading",
+          "expanding amber glow"
+        ],
+        "c": [
+          "soft golden radiance"
+        ]
+      }
+    }
+  }
+}

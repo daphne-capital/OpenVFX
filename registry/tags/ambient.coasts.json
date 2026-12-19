@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.coasts",
   "src": {
-    "effects/ambient/coasts.ts": "82d090f55ae534665fb20ae9c02732db7fbc77781c09916d739211e265f89287"
+    "effects/ambient/coasts.ts": "b16dd67602a9d04251b628d21ff621bdf4f916c53993d89a232856d4f6344245"
   },
   "kind": "liquid",
   "kind2": null,
@@ -132,6 +132,17 @@
           "compact inlet water edge",
           "short climb mini bubbles",
           "tight coastal nook"
+        ]
+      },
+      "sinkingFoam": {
+        "e": [
+          "sea foam bubbles sinking sand",
+          "shrinking bubbles on wet sand",
+          "foam left by receding waves"
+        ],
+        "c": [
+          "retreating surf",
+          "beach foam"
         ]
       }
     },

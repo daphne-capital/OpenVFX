@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.twilight-sky",
   "src": {
-    "effects/ambient/twilight-sky.ts": "d5e4768e777304aa10012bc3334447e2c6d39b579d04e354e6d4d3ae74b1cd08"
+    "effects/ambient/twilight-sky.ts": "065d322830c008c48d5f0c5d195a5ca8ac38170a29c6a778ada6d223863764f4"
   },
   "kind": "wash",
   "kind2": "sky",
@@ -127,6 +127,17 @@
           "cloudy sky brightening gold",
           "morning sky warming gold",
           "golden sunrise wash"
+        ]
+      },
+      "tanToBurnt": {
+        "e": [
+          "sky shifting tan to burnt",
+          "burnt orange sky transition",
+          "tan sky turning rust"
+        ],
+        "c": [
+          "sandy desert sunset",
+          "burnt sienna dusk"
         ]
       }
     },

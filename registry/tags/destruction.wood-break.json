@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.wood-break",
   "src": {
-    "effects/destruction/wood-break.ts": "d2ca0852d8ee26f08c465c5dcc49cad1673ddf3fb64ae328d1ea56a37785cec0"
+    "effects/destruction/wood-break.ts": "2e2a5c6642857cddf2c9bd2527f5e6c5dd67182de676309857be62a048df1071"
   },
   "kind": "debris",
   "kind2": "spray",
@@ -130,6 +130,17 @@
           "glowing ember splinters",
           "thick ash dust cloud",
           "burned wood collapse"
+        ]
+      },
+      "dustySticks": {
+        "e": [
+          "tumbling sticks landing dust",
+          "sticks bouncing in dust",
+          "loose kindling hitting ground"
+        ],
+        "c": [
+          "falling twigs",
+          "dusty landing"
         ]
       }
     },

@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/tumbling-blocks.ts": "4438ccdf45a3689605b0c54a53336f6a13e283dab25d2ce8f8d14d04cde8540a",
+    "effects/ice/tumbling-blocks.ts": "aeaeeecf5c3a25ab6ca4bbab521ac29927b6b524041f6892462a224c23c11134",
     "shapes/tumbling-ice-block.ts": "f4b356adbf5700a4805bee7d945e70fd9ba19b6b8dedbd6b13678cf25c79040b"
   },
-  "core": "f2966018d",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 86,
@@ -33,12 +33,14 @@
     "variants": [
       "avalanche",
       "sleet",
-      "blackIce"
+      "blackIce",
+      "dicedPear"
     ],
     "variantReach": {
       "avalanche": 2.619,
       "sleet": 2.451,
-      "blackIce": 2.194
+      "blackIce": 2.194,
+      "dicedPear": 2.427
     },
     "closest": {
       "id": "ambient.sinking-plankton",

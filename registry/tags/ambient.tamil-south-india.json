@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.tamil-south-india",
   "src": {
-    "effects/ambient/tamil-south-india.ts": "5efd2fcf4e0740aee198e3929734c220141dafbdee9d4b9a5f6dd52af917bfdc"
+    "effects/ambient/tamil-south-india.ts": "552eb4c45d4f307840de65f04ecf6657557ded10838f06862c3e9a740b944577"
   },
   "kind": "lamprow",
   "kind2": null,
@@ -131,6 +131,17 @@
           "no stone ground dots",
           "flour dust overlay",
           "floorless dot matrix"
+        ]
+      },
+      "sandRows": {
+        "e": [
+          "fading sand grain dot rows",
+          "disappearing sand dots",
+          "shrinking sand grain grid"
+        ],
+        "c": [
+          "sand pattern",
+          "rows of dots"
         ]
       }
     },

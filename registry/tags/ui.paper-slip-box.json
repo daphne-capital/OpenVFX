@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ui.paper-slip-box",
+  "search": {
+    "variants": {
+      "warmGlow": {
+        "e": [
+          "warm glow through paper box",
+          "backlit folded carton"
+        ],
+        "c": [
+          "box lit from inside"
+        ]
+      }
+    }
+  }
+}

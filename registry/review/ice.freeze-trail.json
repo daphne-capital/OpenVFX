@@ -1,16 +1,16 @@
 {
   "id": "ice.freeze-trail",
-  "author": "astra-build-1140",
+  "author": "astra-build-6036",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ice/freeze-trail.ts": "76923549d42e302bcc996079b41562246cefd3311c0e8e3ac352a6a761a260ae",
+    "effects/ice/freeze-trail.ts": "99f6f82bcea62f082813876dd02eedaf8484e59a6c6994e6f959e04698969028",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/ice-freeze-trail.ts": "a9c05942f6afd21a9b6f61f107078aef8122aeb7d42b86740fc63b525cf6b52a"
   },
-  "sheet": "a7b80251d272fb82ae698266b54973cddc684a4bb1a745e98b8879574898d975",
-  "at": "2026-12-17T07:13:33.158Z",
+  "sheet": "336813ae3f52cd10bbae9231b4e578ea0b5c7a8327d75f9b1e7918fe4c997cb2",
+  "at": "2026-12-19T02:33:26.175Z",
   "history": []
 }

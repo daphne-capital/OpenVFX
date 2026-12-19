@@ -108,6 +108,12 @@ export default defineEffect({
     avalanche: { about: 'Large, tightly spaced blocks break together in a dense shower.', params: { radius: 0.87, delay: 0.025, count: 17, speed: 5.8 } },
     sleet: { about: 'Small, fast-spinning pieces rain down in widely spaced beats.', speed: 1.25, params: { radius: 0.5, spacing: 1.44, delay: 0.13, turns: 4.2, count: 6 } },
     blackIce: { about: 'Dark blue ice splits slowly into long glassy blades without powder.', colors: ['#479cca', '#182d67', '#78eeff', '#ebffff'], speed: 0.8, params: { length: 3, turns: 0.88 }, parts: { frost: { off: true } } },
+    dicedPear: {
+      about: 'Three pale chunks of diced pear tumble down one after another.',
+      colors: ['#fff1be', '#d1d982', '#fff9d6', '#fff7ce'], glow: 0, speed: 0.8,
+      params: { radius: 0.79, spacing: 1.28, drop: 1.5, turns: 3.5, delay: 0.092 },
+      parts: { plates: { off: true }, shards: { off: true }, frost: { off: true }, splinters: { off: true } },
+    },
   },
   build: tumble(1),
   reduced: tumble(0.26),

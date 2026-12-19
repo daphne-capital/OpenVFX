@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.stone-glare-peel",
+  "search": {
+    "variants": {
+      "thinning": {
+        "e": [
+          "water glare thinning showing stones",
+          "reflection fades revealing pebbles"
+        ],
+        "c": [
+          "clear shallows"
+        ]
+      }
+    }
+  }
+}

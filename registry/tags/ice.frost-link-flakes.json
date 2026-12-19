@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.frost-link-flakes",
   "src": {
-    "effects/ice/frost-link-flakes.ts": "02d0dd0812dfb1887f9905fcd523dac48a72019928e9c1ca2c2928b74aecff79"
+    "effects/ice/frost-link-flakes.ts": "ac0104ec70f73da72fa0605069bad6c671ee18631dfeb19aebff1ab6cb641722"
   },
   "kind": "motes",
   "kind2": null,
@@ -128,6 +128,17 @@
         ],
         "c": [
           "rime mist spilling downward"
+        ]
+      },
+      "orangeDrips": {
+        "e": [
+          "orange water dropping from links",
+          "orange drips from chain",
+          "wet chain dripping orange liquid"
+        ],
+        "c": [
+          "dripping metal links",
+          "orange water beads"
         ]
       }
     },

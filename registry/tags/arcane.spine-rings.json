@@ -2,7 +2,7 @@
   "v": 1,
   "id": "arcane.spine-rings",
   "src": {
-    "effects/arcane/spine-rings.ts": "fcdc0a9d16550ce675c9dd262456c43e465de0bce1ba847c88ead1bb9c7a03c5"
+    "effects/arcane/spine-rings.ts": "d1ec447cc08923895da8722c48c43be6eb9c08f02143b2ae23fa84aa38ab31a6"
   },
   "kind": "pathpulse",
   "kind2": "rings",
@@ -95,6 +95,17 @@
         "c": [
           "ghostly energy ladder",
           "narrow ring column"
+        ]
+      },
+      "toyRingStack": {
+        "e": [
+          "colored toy rings lighting up",
+          "light up stacking rings",
+          "toy hoops flashing in sequence"
+        ],
+        "c": [
+          "multicolored hoops",
+          "stacking toy"
         ]
       }
     },

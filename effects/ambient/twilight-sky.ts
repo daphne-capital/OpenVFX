@@ -271,6 +271,12 @@ export default defineEffect({
         clouds: { colors: ['#e5dec9', '#99a2ad', '#ffe170'] },
       },
     },
+    tanToBurnt: {
+      about: 'A sandy tan sky deepens to burnt orange from overhead down to the horizon.',
+      colors: ['#ddbd90', '#9d390f', '#c88c54', '#ffe0ad'],
+      intensity: 1.5,
+      params: { horizon: -1, deepen: 1, alpenglow: 0.24, afterglow: 0.18, clouds: 0.58, cloudDrift: 0.3, stars: 0, softness: 0.74 },
+    },
   },
   build(fx) {
     buildSky(fx, false);

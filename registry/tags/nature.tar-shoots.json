@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "nature.tar-shoots",
+  "search": {
+    "variants": {
+      "gravel": {
+        "e": [
+          "green shoots grow through gravel",
+          "seedlings breaking through stones"
+        ],
+        "c": [
+          "sprouts in loose gravel"
+        ]
+      }
+    }
+  }
+}

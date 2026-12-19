@@ -93,7 +93,7 @@ export default defineEffect({
   extent: 3,
   extentMax: 3.35,
   elemental: true,
-  kind: 'sweep',
+  kind: 'trail',
   objects: [],
   params: {
     count: { default: 8, min: 5, max: 10, about: 'Number of ice slabs along the path.' },
@@ -112,6 +112,16 @@ export default defineEffect({
     glacier: {
       about: 'Raise thick overlapping shelves for a heavy glacial advance.',
       params: { count: 7, depth: 0.64, width: 1.05, spacing: 2.1, spray: 8 }, speed: 0.72,
+    },
+    thawCrumbs: {
+      about: 'A thin ice trail melts from one end into a row of tiny ice crumbs.',
+      colors: { primary: '#a9ecff', secondary: '#3386bc', accent: '#ecfcff' },
+      params: { count: 10, width: 0.56, spacing: 1.82, bend: 0.25, depth: 0.53, travel: 0.34, spray: 5 },
+      speed: 0.72,
+      parts: {
+        water: { off: true }, ripples: { off: true }, glints: { off: true },
+        spray: { delay: 0.76, speed: 1.5, size: 1.55 },
+      },
     },
     skate: {
       about: 'Leave a narrow winding edge behind a fast skater.',

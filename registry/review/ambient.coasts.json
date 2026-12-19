@@ -1,14 +1,14 @@
 {
   "id": "ambient.coasts",
-  "author": "sonnet-11",
+  "author": "astra-build-6018",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/coasts.ts": "82d090f55ae534665fb20ae9c02732db7fbc77781c09916d739211e265f89287"
+    "effects/ambient/coasts.ts": "b16dd67602a9d04251b628d21ff621bdf4f916c53993d89a232856d4f6344245"
   },
   "sheet": "f24d41477c1b3bf44218927c779c0c2f4d62832b3dcf97f8bc8770ac446a43cd",
-  "at": "2026-12-15T15:25:14.699Z",
+  "at": "2026-12-19T02:23:23.963Z",
   "history": []
 }

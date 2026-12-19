@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/destruction/wood-break.ts": "d2ca0852d8ee26f08c465c5dcc49cad1673ddf3fb64ae328d1ea56a37785cec0",
+    "effects/destruction/wood-break.ts": "2e2a5c6642857cddf2c9bd2527f5e6c5dd67182de676309857be62a048df1071",
     "shapes/wood-crack.ts": "3334b9f9e2dcc809deb26ce86a40e382784f3120c6c3a38dcf12047499a4b4f4"
   },
-  "core": "f8ffcfc44",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 43,
@@ -39,14 +39,16 @@
       "barrel",
       "door",
       "bamboo",
-      "charred"
+      "charred",
+      "dustySticks"
     ],
     "variantReach": {
       "crate": 2.197,
       "barrel": 2.967,
       "door": 2.324,
       "bamboo": 2.309,
-      "charred": 1.509
+      "charred": 1.509,
+      "dustySticks": 1.455
     },
     "closest": {
       "id": "shield.armor-break",

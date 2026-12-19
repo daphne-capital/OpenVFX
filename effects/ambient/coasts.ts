@@ -17,6 +17,8 @@ export default defineEffect({
   id: 'ambient.coasts',
   title: 'Lace line',
   category: 'ambient',
+  kind: 'liquid',
+  objects: [],
   use: 'A shoreline: each wave pushes a thin white lace up a beach to a ragged line, then drains away leaving dashes that vanish before the next wave. Place it at the middle of the beach, with the sea below.',
   find: {
     en: ['beach', 'shore', 'waves', 'surf', 'sea foam', 'swash', 'coast', 'tide', 'lapping water', 'shoreline'],
@@ -56,6 +58,12 @@ export default defineEffect({
     foamy: {
       about: 'A frothy surf: thick lace and heaps of bubbles, with no dashes left behind.',
       params: { laceDensity: 140, foamSize: 1.7, ragged: 1.4 }, parts: { dashes: { off: true } },
+    },
+    sinkingFoam: {
+      about: 'A quick ebb leaves scattered foam bubbles shrinking into the wet sand.',
+      colors: ['#4f9eac', '#275970', '#efd6a4'], speed: 0.75, glow: 0.18,
+      params: { swashHeight: 1.7, retreatSpeed: 1.6, beachWidth: 2.1, laceDensity: 52, foamSize: 1.9, glints: 0 },
+      parts: { edge: { off: true }, dashes: { off: true }, lace: { size: 1.7 } },
     },
     narrow: {
       about: 'A little cove: a narrow strip of beach with a short climb and tiny bubbles.',

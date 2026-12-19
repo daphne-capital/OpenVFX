@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/frost-link-flakes.ts": "02d0dd0812dfb1887f9905fcd523dac48a72019928e9c1ca2c2928b74aecff79",
+    "effects/ice/frost-link-flakes.ts": "ac0104ec70f73da72fa0605069bad6c671ee18631dfeb19aebff1ab6cb641722",
     "shapes/frost-links.ts": "6c81313ba19169eb96798408dceeb107c7dda75a7f0febb56f2b18282463f2f2"
   },
-  "core": "6c72e12c8",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 78,
@@ -38,6 +38,7 @@
       "cinderLinks",
       "arcaneShackle",
       "buckleGlitter",
+      "orangeDrips",
       "rimeCloudFall"
     ],
     "variantReach": {
@@ -46,6 +47,7 @@
       "cinderLinks": 2.422,
       "arcaneShackle": 2.387,
       "buckleGlitter": 1.962,
+      "orangeDrips": 2.061,
       "rimeCloudFall": 3.021
     },
     "closest": {

@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "nature.tree-growth-timeline",
+  "search": {
+    "variants": {
+      "growthRings": {
+        "e": [
+          "glowing tree growth rings",
+          "illuminated wood grain",
+          "tree trunk cross section"
+        ],
+        "c": [
+          "annual rings",
+          "wood slice"
+        ]
+      }
+    }
+  }
+}

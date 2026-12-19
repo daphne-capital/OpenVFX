@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.screen-lit-face",
+  "search": {
+    "variants": {
+      "frozenStatic": {
+        "e": [
+          "static screen frozen face outline",
+          "face in television snow"
+        ],
+        "c": [
+          "frozen video call"
+        ]
+      }
+    }
+  }
+}

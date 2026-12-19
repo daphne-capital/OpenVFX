@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/impact/spinning-dish-shatter.ts": "13efdc85dac43db24614fe9d939843b3c52ab187acf01762d841cd3cba15ff74",
+    "effects/impact/spinning-dish-shatter.ts": "6f8867bdeb20154c265b9a90315d0b3b32efdb4da8bd57c32ef23bea7caee30f",
     "shapes/spinning-dish.ts": "5ccfab7c1d0098bd7a9dea95fa14929a89be36e5948637c8eb645a82ebd36a50"
   },
-  "core": "f8ffcfc44",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 38,
@@ -32,11 +32,13 @@
       "trail"
     ],
     "variants": [
+      "silverDust",
       "porcelain",
       "skippingStone",
       "terracotta"
     ],
     "variantReach": {
+      "silverDust": 2.062,
       "porcelain": 2.555,
       "skippingStone": 2.364,
       "terracotta": 2.272

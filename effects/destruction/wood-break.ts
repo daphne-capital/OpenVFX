@@ -355,6 +355,16 @@ export default defineEffect({
       params: { pieces: 6, force: 0.72, bounce: 0.16, dust: 16, splinters: 10 },
       parts: { crack: { off: true } },
     },
+    dustySticks: {
+      about: 'Loose sticks tumble end over end, bounce in pale dust and settle on the ground.',
+      colors: ['#bb743b', '#754122', '#e2a75e'],
+      glow: 0.08, shake: 0, speed: 0.85, scale: 1.5, density: 1.4,
+      params: { pieces: 5, size: 0.78, spread: 3.1, force: 0.55, spin: 1.55, bounce: 0.32, dust: 18 },
+      parts: {
+        crack: { off: true }, light: { off: true }, chips: { off: true }, splinters: { off: true },
+        dust: { colors: ['#e2c698', '#906d4e', '#f7e4c0'], size: 4 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

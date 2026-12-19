@@ -11,6 +11,8 @@ export default defineEffect({
   id: 'ambient.tamil-south-india',
   title: 'Flour dot grid',
   category: 'ambient',
+  kind: 'lamprow',
+  objects: ['stone', 'fingers'],
   source: 'tamil-south-india/flour-dot-grid',
   use: 'A grid of white flour dots is laid on swept stone, one pinch at a time, then brushed away. Place it on the ground where the pattern should be drawn: a doorway, a shrine step, a festival floor.',
   find: {
@@ -50,6 +52,13 @@ export default defineEffect({
     grand: {
       about: 'A wide seven by seven field laid quickly with fine dots, for a courtyard or a great hall.',
       params: { cols: 7, rows: 7, spacing: 0.7, pinchRate: 30, dotSize: 0.7, dust: 20 },
+    },
+    sandRows: {
+      about: 'Four rows of sand grains settle on the ground and dwindle to nothing.',
+      colors: ['#d6a15e', '#854419', '#f1b454'],
+      parts: { stone: { off: true }, fingers: { off: true } },
+      params: { cols: 7, rows: 4, spacing: 0.45, dotSize: 0.8, pinchRate: 30, dust: 10, glints: 0 },
+      glow: 0, volume: 0,
     },
     bare: {
       about: 'Only the dots and their dust, with no stone and no fingers, to lay over a floor the game already draws.',
