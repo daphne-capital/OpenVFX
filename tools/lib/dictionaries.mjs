@@ -9,7 +9,7 @@ const read = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const object = (v) => v && typeof v === 'object' && !Array.isArray(v);
 function requireWord(word, lang, where) {
   if (typeof word !== 'string' || !word || word !== word.toLowerCase().trim() || word.split(/\s+/).length > 2 ||
-      (lang === 'en' ? !/^[a-z]+$/.test(word) : validate([word], lang, new Set()))) {
+      (lang === 'en' ? !/^[a-z0-9]+$/.test(word) : validate([word], lang, new Set()))) {
     throw new Error(`${where}: invalid ${lang} word ${JSON.stringify(word)}`);
   }
 }
@@ -29,6 +29,7 @@ function save(dir, data) {
 export function importDictionaries(root, ...dirs) {
   const data = {};
   const byLang = new Map();
+  const ignored = [];
   for (const dir of dirs) {
     const fills = readdirSync(dir).filter((name) => /^gapfill-[a-z]{2}\.json$/.test(name)).sort();
     const languages = fills.length ? fills.map((name) => name.slice(8, 10)) : readdirSync(dir).sort();
@@ -44,6 +45,7 @@ export function importDictionaries(root, ...dirs) {
           requireWord(word, lang, where);
           if (!Array.isArray(english)) throw new Error(`${where}: expected English words`);
           for (const w of english) requireWord(w, 'en', where);
+          if (!english.length) ignored.push([lang, word]);
           inverted.set(word, new Set([...(inverted.get(word) ?? []), ...english]));
         }
         continue;
@@ -66,6 +68,8 @@ export function importDictionaries(root, ...dirs) {
       }
     }
   }
+  // A direct function-word annotation takes precedence over every inverted source.
+  for (const [lang, word] of ignored) byLang.get(lang).set(word, new Set());
   for (const [lang, inverted] of byLang) {
     if (inverted.size) data[lang] = { v: 1, lang, words: Object.fromEntries([...inverted.keys()].sort().map((w) => [w, [...inverted.get(w)].sort()])) };
   }
