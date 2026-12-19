@@ -124,5 +124,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:29.830Z",
     "src": "a63adc7d4425e750d61297feb2ed0af532c27bce3916d8d5cea315c30271dcd4"
-  }
+  },
+  "learned": [
+    "timing bar flashing white"
+  ]
 }

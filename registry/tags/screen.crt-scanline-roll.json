@@ -95,5 +95,8 @@
     "by": "look:gpt-6.3-astra",
     "at": "2026-12-18T12:53:33.573Z",
     "src": "2a8745327ae0c546610d92a802e631eb4a3c3086fa2c2a5501fa93ff2f35fd36"
-  }
+  },
+  "learned": [
+    "stepping monochrome scan bands"
+  ]
 }

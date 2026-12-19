@@ -140,5 +140,8 @@
     "by": "look:gemini-4-neon-high",
     "at": "2026-12-16T21:38:30.278Z",
     "src": "e5e65c768c693fb11fe7ff31b3c01b201c30694a42263770f414a858439a370a"
-  }
+  },
+  "learned": [
+    "glowing particles caught by ring"
+  ]
 }

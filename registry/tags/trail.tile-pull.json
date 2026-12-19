@@ -100,6 +100,7 @@
     "src": "81b338d371f7b1ff29c8dccc7e6e15bffe21cdc2d1634607196e14a865df9549"
   },
   "learned": [
-    "faint colored trail pulling tile"
+    "faint colored trail pulling tile",
+    "sliding geometric floor tiles"
   ]
 }
