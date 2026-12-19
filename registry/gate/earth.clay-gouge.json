@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/clay-gouge.ts": "361abdc31ef59fa7dae0ae6a70308d0eb83c0b60f42c0599c81b49708ca142bb",
+    "effects/earth/clay-gouge.ts": "3dce7c970580105a2dc1bc00eadd6367646171412075843a9b173cbf626410cb",
     "shapes/clay-gouge.ts": "658e03567057ac74fb762c7314d65d986d626643cc0f5c4bbb303420dd00a552"
   },
   "core": "3d8004f42",
@@ -34,12 +34,14 @@
       "terracotta",
       "engraving",
       "deepScoop",
+      "soilSlice",
       "dirtFurrow"
     ],
     "variantReach": {
       "terracotta": 1.65,
       "engraving": 1.65,
       "deepScoop": 1.402,
+      "soilSlice": 1.65,
       "dirtFurrow": 1.65
     },
     "closest": {

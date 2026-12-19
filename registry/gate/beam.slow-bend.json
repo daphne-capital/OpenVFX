@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/beam/slow-bend.ts": "80ef712f632c5a6a58129e9255f81c99bab1b64efd14834975a04553bbb8f57a",
+    "effects/beam/slow-bend.ts": "16d1e916635063831aa98eebc2b6f0ec1634ca811e706176fe6ab2d63c56fc38",
     "shapes/flex-span.ts": "64d885fb3c502df2c1ff5ad23fe3823f7a94f15319b4b6d5b7d953f95732d2b3"
   },
-  "core": "f2966018d",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -31,11 +31,13 @@
     ],
     "variants": [
       "lightShadow",
+      "submergedTube",
       "ironBridge",
       "buckle"
     ],
     "variantReach": {
       "lightShadow": 3,
+      "submergedTube": 3.05,
       "ironBridge": 3.65,
       "buckle": 2.38
     },

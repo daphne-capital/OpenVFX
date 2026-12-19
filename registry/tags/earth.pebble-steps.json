@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.pebble-steps",
   "src": {
-    "effects/earth/pebble-steps.ts": "3a7cfe0bbd77a55fe2e4bb8b9252eaa1218523de57dd922aaac6f0d4370780fe"
+    "effects/earth/pebble-steps.ts": "fba7ce5be84d86e098ae6e04b78ae08e5114b9be0638f285209af7e4b6663ce5"
   },
   "kind": "debris",
   "kind2": null,
@@ -93,6 +93,17 @@
           "slow river stone tumble",
           "heavy rocks on shallow stairs",
           "broad steps with boulders"
+        ]
+      },
+      "glintingOre": {
+        "e": [
+          "glinting metal ore bouncing down",
+          "gold nuggets bouncing downstairs",
+          "tumbling ore chunks"
+        ],
+        "c": [
+          "gold mine loot",
+          "ore on stone steps"
         ]
       }
     },

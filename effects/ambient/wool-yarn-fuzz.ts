@@ -17,7 +17,7 @@ export default defineEffect({
   extent: 2.4,
   extentMax: 3,
   kind: 'cord',
-  objects: ['yarn'],
+  objects: [],
   params: {
     span: { default: 2.4, min: 1.6, max: 3, about: 'Half-size of the strand close-up in scene units.' },
     radius: { default: 0.135, min: 0.095, max: 0.17, about: 'Thickness of the spun yarn relative to the close-up.' },
@@ -28,6 +28,12 @@ export default defineEffect({
     sway: { default: 0.045, min: 0.01, max: 0.08, about: 'Amplitude of the traveling flex through the yarn.' },
   },
   variants: {
+    hairOutline: {
+      about: 'Fine hairs trace both edges of a hollow curve in close-up.',
+      colors: ['#bc875a', '#573731', '#eac08b'], speed: 0.55,
+      params: { span: 2.85, radius: 0.15, bend: 0.2, count: 56, length: 0.11, sway: 0.015 },
+      parts: { yarn: { off: true } },
+    },
     mohair: { about: 'A cloud of long fine hairs surrounds a thin, loosely spun yarn.', colors: ['#f4c9bc', '#af687b', '#fff0d6'], params: { radius: 0.1, length: 0.16, turns: 5, count: 64 } },
     worsted: { about: 'Short combed fibers hug a taut, tightly twisted thread.', colors: ['#55aba0', '#1f4c66', '#cceac1'], params: { bend: 0.05, turns: 12, length: 0.075, count: 28, sway: 0.012 } },
     roving: { about: 'Thick, loosely spun wool hangs in a deep slow bend.', colors: ['#d07645', '#753951', '#ffcb73'], speed: 0.65, params: { radius: 0.17, bend: 0.22, turns: 4, count: 56 } },

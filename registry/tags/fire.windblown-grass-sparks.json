@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "fire.windblown-grass-sparks",
+  "search": {
+    "variants": {
+      "fireplace": {
+        "e": [
+          "windblown fireplace sparks",
+          "draught lifting hearth embers"
+        ],
+        "c": [
+          "sparks blowing up a chimney"
+        ]
+      }
+    }
+  }
+}

@@ -21,6 +21,8 @@ export default defineEffect({
   id: 'buff.dining-out',
   title: 'Tweezer garnish',
   category: 'buff',
+  kind: 'jolt',
+  objects: ['leaf', 'tweezers'],
   use: 'A dish is finished by hand: a tool lifts one small herb leaf and sets it down on the plate. Play it with the origin at the spot where the leaf lands.',
   find: {
     en: ['garnish', 'tweezers', 'plating', 'fine dining', 'cress', 'herb leaf', 'cooking finish', 'restaurant', 'place item'],
@@ -56,6 +58,16 @@ export default defineEffect({
     truffle: {
       about: 'A dark, glossy garnish for a rich dish: a violet leaf under a strong oil shine, with a wide, low carry.',
       colors: ['#6b3fa0', '#2a1445', '#e8c8ff', '#fff4ff'], params: { shine: 1, liftHeight: 0.5, leafAngle: -45, herbs: 6 },
+    },
+    herbShower: {
+      about: 'A shower of chopped green herbs falls onto the plate to finish a dish.',
+      colors: ['#58b72a', '#23732b', '#a3d83a', '#fff6d9'], density: 2.5, glow: 0.15,
+      params: { placementDelay: 0, herbs: 12, leafSize: 1.65, reach: 0.6, shine: 0 },
+      parts: {
+        leaf: { off: true }, tweezers: { off: true }, oil: { off: true }, light: { off: true },
+        herbs: { size: 3.5, speed: 0.55, delay: -0.7 },
+        plate: { delay: -0.3, speed: 0.45, size: 1, colors: ['#eedbb3', '#fff3cd', '#fff8e9', '#ffffff'] },
+      },
     },
     gold: {
       about: 'A gold-leaf finish: a bright golden leaf with a hot shine and fine flecks.',

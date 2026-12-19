@@ -72,6 +72,15 @@ export default defineEffect({
       params: { spin: 2, specks: 90, speckSize: 1.35 },
       parts: { ball: { off: true }, beam: { off: true }, halo: { off: true }, glints: { off: true }, specks: { sprite: 'glow' } },
     },
+    ceilingPools: {
+      about: 'Broad pools of cool light circle across the ceiling above a dance floor.',
+      colors: ['#84ceff', '#8584ed', '#b2ffed', '#fff6d6'],
+      speed: 0.75, density: 0.48, params: { spin: 2, specks: 15, speckSize: 2, spread: 0.85, glints: 0 },
+      parts: {
+        ball: { off: true }, beam: { off: true }, halo: { off: true }, light: { off: true },
+        specks: { sprite: 'glow', size: 6, stretch: [1, 0.45], offset: [0, 1.65] },
+      },
+    },
   },
   build(fx) {
     const soft = fx.look.edge > 0.2;

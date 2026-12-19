@@ -109,6 +109,12 @@ export default defineEffect({
     subway: { about: 'A low tunnel carries a fast volley of tightly spaced shocks.', params: { count: 5, height: 0.56, passage: 0.76, roundness: 6.5 } },
     pipe: { about: 'Round blue ripples echo through an unlit pipe without visible wall seams.', colors: ['#3faaff', '#2958cd', '#62ffec'], params: { roundness: 2, height: 1, streaks: 6 }, parts: { hall: { off: true } } },
     concussion: { about: 'Two thick amber blast fronts lumber down a broad passage.', colors: ['#ff903b', '#c4382a', '#ffdc54'], params: { count: 2, width: 0.27, passage: 1.16, streaks: 16 }, speed: 0.8 },
+    airBands: {
+      about: 'Five pale bands of compressed air travel down a round tube.',
+      colors: ['#b8e5ed', '#698fbc', '#79bfd6'], speed: 0.78, glow: 0.45,
+      params: { count: 5, roundness: 2, height: 1, width: 0.24, passage: 1.16, streaks: 14 },
+      parts: { hall: { off: true }, streaks: { size: 0.32 }, front: { size: 1.55 }, backwash: { off: true } },
+    },
   },
   build: train(false),
   reduced: train(true),

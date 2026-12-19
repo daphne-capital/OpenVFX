@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.vessel-afterglow",
+  "search": {
+    "variants": {
+      "sequins": {
+        "e": [
+          "fading warm glow on sequins",
+          "gold sequin reflections dimming"
+        ],
+        "c": [
+          "sequins losing their sparkle"
+        ]
+      }
+    }
+  }
+}

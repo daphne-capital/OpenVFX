@@ -68,6 +68,15 @@ export default defineEffect({
       params: { foragers: 1, scent: 0.4, lane: 1.3, length: 2.5, meander: 1.5, pace: 1, wake: 0.55, motes: 16 },
       parts: { nest: { off: true } },
     },
+    sandTrail: {
+      about: 'A single file of dark brown ants winds across sand without a glowing trail.',
+      colors: ['#cda568', '#cba161', '#362013', '#130d08'],
+      glow: 0,
+      speed: 0.85,
+      scale: 1.1,
+      params: { foragers: 8, lane: 0.5, length: 2.35, meander: 1.15, motes: 0 },
+      parts: { road: { off: true }, nest: { off: true }, light: { off: true } },
+    },
   },
   build(fx) {
     const n = Math.max(1, Math.min(MAX_FORAGERS, Math.round(fx.p.foragers)));

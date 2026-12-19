@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.salt-bar-stack",
   "src": {
-    "effects/earth/salt-bar-stack.ts": "559d71811a76ace5680b034897e811e2e7dbb787892a85517ad96a9ec3af89a3"
+    "effects/earth/salt-bar-stack.ts": "e1bdf759819852c6addc5ccbdc63b4cbde6b601d586ed730b607119a8a98e096"
   },
   "kind": "debris",
   "kind2": "vapour",
@@ -161,6 +161,17 @@
         "c": [
           "loading dock",
           "warehouse deliveries"
+        ]
+      },
+      "glassyRockSlide": {
+        "e": [
+          "glassy rock blocks sliding down",
+          "sliding crystal blocks",
+          "glassy stone ramp slide"
+        ],
+        "c": [
+          "polished mineral bricks",
+          "blue green stone blocks"
         ]
       }
     },

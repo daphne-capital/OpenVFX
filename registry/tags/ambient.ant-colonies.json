@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.ant-colonies",
   "src": {
-    "effects/ambient/ant-colonies.ts": "240c5671785b6336bd1ae72f13f8dc98d2c9fa61121987093ea12addfc5f5210"
+    "effects/ambient/ant-colonies.ts": "4e859dc5206eed5a8233b5005743e798da54e707967d7c406761dc85fa446e4f"
   },
   "kind": "pathpulse",
   "kind2": null,
@@ -134,6 +134,18 @@
           "fading light trail",
           "curving bioluminescent path",
           "luminous cave worm"
+        ]
+      },
+      "sandTrail": {
+        "e": [
+          "dark insect trail on sand",
+          "ants crossing sand",
+          "black ants marching single file",
+          "winding ant trail"
+        ],
+        "c": [
+          "desert ant colony",
+          "insects on sandy ground"
         ]
       }
     },

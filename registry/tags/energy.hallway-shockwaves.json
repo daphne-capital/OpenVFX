@@ -2,7 +2,7 @@
   "v": 1,
   "id": "energy.hallway-shockwaves",
   "src": {
-    "effects/energy/hallway-shockwaves.ts": "c3a50855a6a98fb5ce29689a81fd2e29a8859f84216a6645dd3bf17f1a0b1bd3"
+    "effects/energy/hallway-shockwaves.ts": "e2f7e8ad4bae527f137d580a02c9c0593fe7a6bb080f2026d082ff3b1ac99c31"
   },
   "kind": "rings",
   "kind2": null,
@@ -90,6 +90,17 @@
         "c": [
           "slow double concussion wave",
           "wide passage blast"
+        ]
+      },
+      "airBands": {
+        "e": [
+          "moving air bands down tube",
+          "airflow rings inside pipe",
+          "compressed air pulses"
+        ],
+        "c": [
+          "pneumatic tube",
+          "wind tunnel"
         ]
       }
     },

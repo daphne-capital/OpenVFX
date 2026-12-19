@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.clay-gouge",
   "src": {
-    "effects/earth/clay-gouge.ts": "361abdc31ef59fa7dae0ae6a70308d0eb83c0b60f42c0599c81b49708ca142bb"
+    "effects/earth/clay-gouge.ts": "3dce7c970580105a2dc1bc00eadd6367646171412075843a9b173cbf626410cb"
   },
   "kind": "trace",
   "kind2": "peel",
@@ -105,6 +105,17 @@
         "c": [
           "fading ground scratch",
           "earth trench"
+        ]
+      },
+      "soilSlice": {
+        "e": [
+          "soil slice curling off blade",
+          "blade peeling up dirt",
+          "rolled strip of soil"
+        ],
+        "c": [
+          "cutting topsoil",
+          "scraping dirt"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.disco",
   "src": {
-    "effects/ambient/disco.ts": "0d5952928e92069f2697bc156400a6a51a2074fbd94a2fab3b75386b6b9a2efb"
+    "effects/ambient/disco.ts": "c108942dc92037e6f30042a9613449e735b6076503c5ddd011e9a1d32d77f48e"
   },
   "kind": "glints",
   "kind2": null,
@@ -143,6 +143,17 @@
           "floating warm golden specks",
           "spinning honey dot lights",
           "ambient warm orbital dots"
+        ]
+      },
+      "ceilingPools": {
+        "e": [
+          "orbiting ceiling light pools",
+          "circling overhead spotlights",
+          "rotating ceiling light spots"
+        ],
+        "c": [
+          "dance floor lighting",
+          "club ceiling reflections"
         ]
       }
     },

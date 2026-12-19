@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.wool-yarn-fuzz",
   "src": {
-    "effects/ambient/wool-yarn-fuzz.ts": "a1d82b959ea54a67fa133aa7ce0e7093ab299e1b04e40e357ea848148cecd8eb"
+    "effects/ambient/wool-yarn-fuzz.ts": "52abb252fb060f2fc10233ce1cf1fbdfcfb52ccf6e2a0d887037da80511325df"
   },
   "kind": "cord",
   "kind2": "strips",
@@ -87,6 +87,17 @@
         "c": [
           "slow heavy yarn bend",
           "bulky unspun looking wool"
+        ]
+      },
+      "hairOutline": {
+        "e": [
+          "magnified fine hairs outline",
+          "fine hair fringe",
+          "fuzzy contour close up"
+        ],
+        "c": [
+          "hairs along a curved edge",
+          "soft bristly silhouette"
         ]
       }
     },

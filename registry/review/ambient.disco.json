@@ -1,16 +1,16 @@
 {
   "id": "ambient.disco",
-  "author": "build-d-365",
+  "author": "astra-build-6083",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/disco.ts": "0d5952928e92069f2697bc156400a6a51a2074fbd94a2fab3b75386b6b9a2efb",
+    "effects/ambient/disco.ts": "c108942dc92037e6f30042a9613449e735b6076503c5ddd011e9a1d32d77f48e",
     "shapes/ambient-mirrorball.ts": "5477989e317eadd33b0efbcea5d7245e27abea0b3cad6e1872694f566ea3f014",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "sheet": "9307c417d52e8e1dad0545b3802a00e83f9cb2ebb69ad3d5fafa1512c44857ac",
-  "at": "2026-12-17T08:06:14.328Z",
+  "sheet": "9f4ee39052f41735fa19f2a141d40efe3249adf930f00362635dde18a0c70bf8",
+  "at": "2026-12-19T02:46:44.228Z",
   "history": []
 }

@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/pebble-steps.ts": "3a7cfe0bbd77a55fe2e4bb8b9252eaa1218523de57dd922aaac6f0d4370780fe",
+    "effects/earth/pebble-steps.ts": "fba7ce5be84d86e098ae6e04b78ae08e5114b9be0638f285209af7e4b6663ce5",
     "shapes/pebble-steps.ts": "a98d3345b84cd1bff8ffdddcdd84d008f68bd91dde082c54c172a2f8a5294575"
   },
-  "core": "f2966018d",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -31,12 +31,14 @@
     "variants": [
       "glowingBall",
       "scree",
-      "cobbles"
+      "cobbles",
+      "glintingOre"
     ],
     "variantReach": {
       "glowingBall": 2.61,
       "scree": 2.6,
-      "cobbles": 2.96
+      "cobbles": 2.96,
+      "glintingOre": 2.61
     },
     "closest": {
       "id": "debuff.tilting-floor-slope-hex",

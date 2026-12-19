@@ -75,6 +75,12 @@ export default defineEffect({
       params: { count: 2, radius: 0.21, run: 1, rise: 0.35, depth: 0.42, stagger: 0.34 },
       colors: ['#439685', '#215464', '#cde88e'], speed: 0.72,
     },
+    glintingOre: {
+      about: 'Chunks of gold ore catch the light as they bounce down slate steps.',
+      params: { count: 3, radius: 0.225, jump: 0.76, rise: 0.54, stagger: 0.49, roundness: 0.04 },
+      colors: ['#445066', '#6a3410', '#ffbc18', '#fff9bf'], speed: 0.86, glow: 1.6,
+      parts: { steps: { colors: ['#526079', '#232639', '#8592a4'] }, chips: { size: 1.6 } },
+    },
   },
   build(fx) { cascade(fx, false); },
   reduced(fx) { cascade(fx, true); },

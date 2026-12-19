@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "shadow.submerged-rock",
+  "search": {
+    "variants": {
+      "sunset": {
+        "e": [
+          "rock shadows lengthen at sunset",
+          "evening boulder shadow grows"
+        ],
+        "c": [
+          "long dusk shadows"
+        ]
+      }
+    }
+  }
+}

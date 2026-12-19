@@ -32,6 +32,15 @@ export default defineEffect({
     terracotta: { about: 'A broad slow scoop in warm red potting clay.', colors: ['#c66540', '#612f27', '#ffbc83', '#fff1cd'], params: { width: 0.2, strokeTime: 0.92, curl: 0.18 } },
     engraving: { about: 'A fine shallow incision for decorating porcelain.', colors: ['#b3d9dc', '#45667b', '#e2f5eb'], params: { bend: 0.6, width: 0.09, depth: 0.64, count: 4 }, speed: 1.2 },
     deepScoop: { about: 'A short deep thumb-sized hollow with a tight curl and crumbling edges.', params: { span: 0.35, bend: 1.18, width: 0.19, thickness: 0.18, count: 22, curl: 0.1 }, scale: 0.85 },
+    soilSlice: {
+      about: 'A broad slice of brown soil curls up off the blade as it cuts a shallow furrow.',
+      colors: ['#86512b', '#321c10', '#cb9558', '#eef6fc'],
+      params: { span: 0.54, bend: 0.58, width: 0.2, depth: 0.78, strokeTime: 0.94, curl: 0.19, count: 21 },
+      parts: {
+        clay: { off: true }, hollow: { opacity: 0.7 }, shaving: { size: 1.8 }, ridges: { size: 1.45 },
+        gouge: { colors: ['#ac7541', '#53331d', '#9aafc2', '#e4f6ff'] },
+      },
+    },
     dirtFurrow: {
       about: 'A thin furrow cuts across brown soil, then its loose edges fade as the groove closes.',
       colors: ['#935c32', '#2f1c10', '#dda361'],

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.glass-tube-refraction",
+  "search": {
+    "variants": {
+      "rainbowGills": {
+        "e": [
+          "rainbow light through gills",
+          "light bending through gills"
+        ],
+        "c": [
+          "prismatic gill refraction"
+        ]
+      }
+    }
+  }
+}

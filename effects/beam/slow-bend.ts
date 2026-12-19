@@ -57,7 +57,7 @@ export default defineEffect({
   },
   events: ['hit.heavy'],
   timing: 'once', duration, extent: 3, extentMax: 3.8,
-  kind: 'deform', objects: ['braces'],
+  kind: 'deform', objects: ['web', 'flanges', 'braces'],
   params: {
     span: { default: 3, min: 2.1, max: 3.8, about: 'Half-length of the beam including its end fittings.' },
     depth: { default: 0.135, min: 0.055, max: 0.18, about: 'Thickness of the beam relative to its length.' },
@@ -72,6 +72,12 @@ export default defineEffect({
       colors: ['#83efff', '#23194d', '#fff5a6', '#ffffff'],
       params: { depth: 0.058, shadowGap: 0.19, sag: 0.73, loadTime: 1.82 },
       parts: { braces: { off: true }, web: { blend: 'add' }, shadow: { colors: '#241743' } },
+    },
+    submergedTube: {
+      about: 'A blue steel tube bows slowly under water pressure, catching a thin turquoise highlight.',
+      colors: ['#6b9cae', '#08283f', '#76e9e8', '#ecffff'],
+      speed: 0.62, params: { span: 3.05, depth: 0.095, sag: 0.37, loadTime: 2.58, shadowGap: 0.055 },
+      parts: { braces: { off: true }, stress: { off: true } },
     },
     ironBridge: {
       about: 'A long, shallow steel bridge bows just a little between widely spaced braces.',

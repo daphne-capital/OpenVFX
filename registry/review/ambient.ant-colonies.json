@@ -1,16 +1,16 @@
 {
   "id": "ambient.ant-colonies",
-  "author": "build-d-248",
+  "author": "astra-build-6082",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/ant-colonies.ts": "240c5671785b6336bd1ae72f13f8dc98d2c9fa61121987093ea12addfc5f5210",
+    "effects/ambient/ant-colonies.ts": "4e859dc5206eed5a8233b5005743e798da54e707967d7c406761dc85fa446e4f",
     "shapes/ambient-scent-road.ts": "d88f3b81a8b4e779e10693fec11b4092667dd05949cf7d28c0837b4e2cc768ed",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "2a9a6348c4b849c13d24685981d385765a469965136907dced08ef2b9a22d905",
-  "at": "2026-12-17T07:09:58.339Z",
+  "at": "2026-12-19T02:43:37.747Z",
   "history": []
 }

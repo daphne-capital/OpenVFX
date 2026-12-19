@@ -2,7 +2,7 @@
   "v": 1,
   "id": "beam.slow-bend",
   "src": {
-    "effects/beam/slow-bend.ts": "80ef712f632c5a6a58129e9255f81c99bab1b64efd14834975a04553bbb8f57a"
+    "effects/beam/slow-bend.ts": "16d1e916635063831aa98eebc2b6f0ec1634ca811e706176fe6ab2d63c56fc38"
   },
   "kind": "deform",
   "kind2": null,
@@ -95,6 +95,17 @@
         "c": [
           "red metal bending sharply",
           "deep sudden sag"
+        ]
+      },
+      "submergedTube": {
+        "e": [
+          "underwater steel tube bending slowly",
+          "submerged pipe flexing",
+          "steel tubing under water pressure"
+        ],
+        "c": [
+          "slow metal pipe bend",
+          "undersea pipeline sagging"
         ]
       }
     },

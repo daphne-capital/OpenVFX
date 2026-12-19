@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.bulb-silvering",
+  "search": {
+    "variants": {
+      "glassImprint": {
+        "e": [
+          "flashing imprint on glass",
+          "fingerprint flashes on pane"
+        ],
+        "c": [
+          "glowing fingerprint scan"
+        ]
+      }
+    }
+  }
+}

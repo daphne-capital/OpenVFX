@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.shell-runoff",
+  "search": {
+    "variants": {
+      "droplets": {
+        "e": [
+          "water droplets sliding down shell",
+          "raindrops running down seashell"
+        ],
+        "c": [
+          "beads dripping off scallop shell"
+        ]
+      }
+    }
+  }
+}

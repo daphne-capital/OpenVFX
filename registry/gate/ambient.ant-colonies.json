@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/ant-colonies.ts": "240c5671785b6336bd1ae72f13f8dc98d2c9fa61121987093ea12addfc5f5210",
+    "effects/ambient/ant-colonies.ts": "4e859dc5206eed5a8233b5005743e798da54e707967d7c406761dc85fa446e4f",
     "shapes/ambient-scent-road.ts": "d88f3b81a8b4e779e10693fec11b4092667dd05949cf7d28c0837b4e2cc768ed",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "6c72e12c",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 14,
@@ -38,14 +38,16 @@
       "trickle",
       "ember",
       "winding",
-      "glowworm"
+      "glowworm",
+      "sandTrail"
     ],
     "variantReach": {
       "highway": 3.05,
       "trickle": 3.05,
       "ember": 3.05,
       "winding": 3.24,
-      "glowworm": 3.05
+      "glowworm": 3.05,
+      "sandTrail": 3.19
     },
     "closest": {
       "id": "arcane.telepathy-thread-link",

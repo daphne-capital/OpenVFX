@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/energy/hallway-shockwaves.ts": "c3a50855a6a98fb5ce29689a81fd2e29a8859f84216a6645dd3bf17f1a0b1bd3"
+    "effects/energy/hallway-shockwaves.ts": "e2f7e8ad4bae527f137d580a02c9c0593fe7a6bb080f2026d082ff3b1ac99c31"
   },
-  "core": "f2966018d",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -31,12 +31,14 @@
     "variants": [
       "subway",
       "pipe",
-      "concussion"
+      "concussion",
+      "airBands"
     ],
     "variantReach": {
       "subway": 2.93,
       "pipe": 2.923,
-      "concussion": 2.908
+      "concussion": 2.908,
+      "airBands": 2.843
     },
     "closest": {
       "id": "ambient.inward-echo-suction",

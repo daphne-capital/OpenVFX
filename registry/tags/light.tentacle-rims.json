@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.tentacle-rims",
+  "search": {
+    "variants": {
+      "rotatingCupRimLights": {
+        "e": [
+          "rotating cup rim lights",
+          "revolving suction cup highlights"
+        ],
+        "c": [
+          "spinning lights around suckers"
+        ]
+      }
+    }
+  }
+}
