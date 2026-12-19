@@ -52,7 +52,7 @@ export default defineEffect({
   duration,
   extent: 2.5,
   extentMax: 3.4,
-  kind: 'vapour',
+  kind: 'branch',
   objects: [],
   params: {
     radius: { default: 2.5, min: 1.6, max: 3.4, about: 'Half-span of the spreading cloud in world units.' },
@@ -65,6 +65,12 @@ export default defineEffect({
     drift: { default: 0.78, min: 0.22, max: 1.55, about: 'Distance the eddies travel through the forming cloud.' },
   },
   variants: {
+    fireflyMesh: {
+      about: 'Golden firefly lights weave a glowing green mesh that spreads and fades.',
+      colors: ['#ffc929', '#235641', '#a7f346', '#ffffae'], glow: 2.2, speed: 0.82,
+      parts: { mist: { off: true }, threads: { colors: ['#53cc83', '#266949', '#6cb244', '#76ce45'] } },
+      params: { cells: 4.4, width: 0.016, billow: 0.66, curl: 0.48, growth: 0.56, drift: 1.55 },
+    },
     silverWall: {
       about: 'A broad silver web rises through blue water to form an underwater barrier.',
       colors: ['#daeafa', '#256487', '#81bad4', '#f7ffff'], stretch: [1.35, 1],

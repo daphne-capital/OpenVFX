@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.block-fog-wake",
   "src": {
-    "effects/ambient/block-fog-wake.ts": "0d001d6b3831bec943b16094811f0be23ea971d3d4acfa57b14161370bdce5b9"
+    "effects/ambient/block-fog-wake.ts": "8587fbb58d65399840ded0be1352efafb15c56cc8bc977e0301ac28caebcc4c2"
   },
   "kind": "fog",
   "kind2": null,
@@ -92,6 +92,18 @@
         "c": [
           "hot haze eddies",
           "furnace vapor wake"
+        ]
+      },
+      "airshipWake": {
+        "e": [
+          "clouds part around airship hull",
+          "airship parts clouds",
+          "airship cloud wake",
+          "clouds close behind airship"
+        ],
+        "c": [
+          "skyship flying through clouds",
+          "zeppelin wake in mist"
         ]
       }
     },

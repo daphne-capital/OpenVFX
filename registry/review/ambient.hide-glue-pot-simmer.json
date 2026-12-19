@@ -1,16 +1,16 @@
 {
   "id": "ambient.hide-glue-pot-simmer",
-  "author": "neon",
+  "author": "astra-build-7011",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/hide-glue-pot-simmer.ts": "d0766e7d3c2b04a74965a1ec288a486ffdca62fcac3962bde8fcbf6c4b89029c",
+    "effects/ambient/hide-glue-pot-simmer.ts": "f89f15f572f463b6bba55c93be112782017e340f1b6e58c501cf660eef3d6aee",
     "shapes/ambient-hide-glue-pot-simmer.ts": "2f59ec9b7adb316bce295cd9b6541245a18cf41f0d5a41d93c2ed9f7f7291971",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "sheet": "1787314d472af0c6ebbb0e12bda7c416b8acf79b7213ccb64c2dfd66b21b77fe",
-  "at": "2026-12-15T18:08:35.298Z",
+  "sheet": "145a0ba401d5e7b2c41f5e912a717fd62ae9ce0f1c9d1533901413ea1bdad8c4",
+  "at": "2026-12-19T07:50:44.936Z",
   "history": []
 }

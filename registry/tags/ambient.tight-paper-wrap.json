@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.tight-paper-wrap",
   "src": {
-    "effects/ambient/tight-paper-wrap.ts": "1a0f3774eb7a53b60fe6eeb4bda04d201cde0c6eee5a20d59bf51cfbb1cf3408"
+    "effects/ambient/tight-paper-wrap.ts": "18ffc29968076cc3450429b84ec6234fad978ab6487e84405dc8b80a5c12e312"
   },
   "kind": "cord",
   "kind2": null,
@@ -91,6 +91,17 @@
         "c": [
           "loose gift tissue",
           "soft overlapping layers"
+        ]
+      },
+      "wristRibbon": {
+        "e": [
+          "pastel ribbon coils around wrist",
+          "ribbon wraps around wrist",
+          "pink and mint ribbon bracelet"
+        ],
+        "c": [
+          "soft ribbon winding",
+          "pastel wrist wrap"
         ]
       }
     },

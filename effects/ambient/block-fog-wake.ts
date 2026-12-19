@@ -61,6 +61,12 @@ export default defineEffect({
     seaMist: { about: 'A slow crossing of a deep blue bank that closes quickly.', colors: ['#93bed1', '#35527e', '#c7f0ec', '#ffffff'], params: { depth: 0.8, reach: 0.7, crossingTime: 0.72, drift: 0.6 } },
     slipstream: { about: 'A small fast slider leaves a long fork in a narrow strip of fog.', speed: 1.3, params: { block: 0.105, depth: 0.48, reach: 1.6, flare: 0.19, crossingTime: 0.5 } },
     furnace: { about: 'A heavy block drives tight eddies into a hot copper haze.', colors: ['#ec9063', '#703344', '#ffcb74', '#fff2ba'], params: { block: 0.2, rolls: 5.2, drift: 2.7, flare: 0.08 } },
+    airshipWake: {
+      about: 'Sunlit clouds part around your airship hull and roll slowly back into its wake.',
+      colors: ['#d5eaff', '#597ba7', '#fff4dc', '#ffffff'], speed: 0.76,
+      parts: { block: { off: true } },
+      params: { radius: 2.85, block: 0.16, depth: 0.76, flare: 0.1, reach: 1.55, rolls: 2.1, crossingTime: 0.71, drift: 0.95 },
+    },
   },
   build: crossing(false), reduced: crossing(true),
 });

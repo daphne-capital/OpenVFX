@@ -330,6 +330,8 @@ export default defineEffect({
   id: 'ambient.hide-glue-pot-simmer',
   title: 'Hide Glue Pot Simmer',
   category: 'ambient',
+  kind: 'vapour',
+  objects: ['burner', 'jacket', 'innerPot'],
   source: 'hide-glue-pot-simmer/water-jacket-glow-rise',
   use: 'A double-walled workshop glue pot warms steadily over a low burner while its water jacket glows upward and the glue deepens to honey amber.',
   find: {
@@ -413,6 +415,14 @@ export default defineEffect({
       colors: ['#36d97e', '#1a6b54', '#c94aff', '#e0ff9c'],
       params: { jacketDepth: 1.32, heatRise: 1.4, simmerRate: 22, steamRate: 16 },
       pitch: 1.15,
+    },
+    cloudyKettle: {
+      about: 'A milky cloud rises from the bottom of an open kettle as the blue water heats up.',
+      colors: ['#91d7ef', '#165373', '#c3d6db', '#f7fcff'],
+      params: { potScale: 1.25, jacketDepth: 1.25, heatRise: 1.55, burnerGlow: 0.85, simmerRate: 16, steamRate: 6, emberCount: 0 },
+      parts: { burner: { colors: ['#ffb848', '#573d34', '#fc7628', '#ffdf91'] }, innerPot: { off: true } },
+      glow: 0.16,
+      speed: 0.55,
     },
     benchMini: {
       about: 'A compact benchtop glue pot without rising steam or burner sparks, for a quiet background prop.',

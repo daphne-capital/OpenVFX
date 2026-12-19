@@ -1,0 +1,15 @@
+{
+  "id": "ambient.beat-bokeh",
+  "author": "astra-build-7020",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/beat-bokeh.ts": "31a1e2783a8308a790ec1dcbb9b4e1e17d794fe46d59bb799d6d1d297c9b63ae",
+    "shapes/beat-aperture.ts": "1c666842ac881dd0145dbca5841612cdd10fc90b5fda0cdfda95da7c81da593d"
+  },
+  "sheet": "991399fae268b90771f27ab76758522d648ea37c79f25725a422e73a8e7f24c7",
+  "at": "2026-12-19T07:56:51.844Z",
+  "history": []
+}

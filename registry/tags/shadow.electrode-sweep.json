@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "shadow.electrode-sweep",
+  "search": {
+    "variants": {
+      "orbitingSphere": {
+        "e": [
+          "orbiting sphere casts moving shadow",
+          "circling orb with tracking shadow"
+        ],
+        "c": [
+          "projected shadow beneath floating ball"
+        ]
+      }
+    }
+  }
+}
