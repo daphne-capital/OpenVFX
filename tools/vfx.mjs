@@ -8,8 +8,7 @@ import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const DEFAULT_SOURCE = 'https://openvfx.ai/registry/';
-/** A match whose p is below this does not fit the words (the threshold in keywords/required.json). */
-export const WEAK_P = 0.5;
+export { WEAK_P };
 /** What to do when no effect fits: build it with OpenVFX and contribute it (docs/BUILD-AN-EFFECT.md). */
 export const BUILD_URL = 'https://openvfx.ai/prompts/build-an-effect.md';
 const FORMAT = 1;
@@ -24,9 +23,9 @@ const LOOPBACK = new Set(['127.0.0.1', 'localhost', '[::1]', '::1']);
 
 export const HELP = `OpenVFX: ready-made game effects, copied into your game as checksummed source.
 
-  node vfx.mjs search <words> [--limit 10] [--json]     find effects (English or Chinese)
+  node vfx.mjs search <words> [--lang es] [--limit 10] [--json]     find effects
   node vfx.mjs find --each "red explosion" "coin pickup" --code  or --each-file <path|->
-  node vfx.mjs find <words> [--code] [--limit 5] [--json]  the best effects and links for words, with the options
+  node vfx.mjs find <words> [--lang es] [--code] [--limit 5] [--json]  the best effects and links for words, with the options
                                                         their colour, style and element words ask for; --code
                                                         prints a whole page that plays the first, inline;
                                                         --revision <r> pins the answers to one index revision
@@ -147,6 +146,7 @@ function parseArgs(argv, command) {
   const flags = { host: [], theme: [], sheet: [], volume: [], path: [] };
   const valued = new Set(['to', 'from', 'host', 'theme', 'limit']);
   if (command === 'add') { valued.add('sheet'); valued.add('volume'); valued.add('path'); }
+  if (command === 'find' || command === 'search') valued.add('lang');
   if (command === 'find') for (const key of ['each-file', 'profile', 'revision', ...Object.keys(PROFILE_FIELDS)]) valued.add(key);
   const switches = new Set([...(command === 'find' ? ['each'] : []), 'json', 'events', 'elements', 'force', 'help', 'js', 'code']);
   if (command === 'add') switches.add('sixway');
@@ -370,6 +370,7 @@ async function openRegistry(from, js = false) {
 
 // ---- core/find.ts, copied as JavaScript by node tools/find-sync.mjs: do not edit here ----
 const FIND_FORMAT = 1;
+const WEAK_P = 0.5;
 const SYNONYMS = {
   boom: ["explosion"],
   explode: ["explosion"],
@@ -538,6 +539,35 @@ function stem(w) {
 }
 const nameWords = (name) => [.../* @__PURE__ */ new Set([...words(name), ...words(String(name).replace(/([a-z0-9])([A-Z])/g, "$1 $2"))])];
 const phraseOf = (text) => String(text ?? "").toLowerCase().trim().replace(/\s+/g, " ");
+const LOCAL_STOP = {
+  es: ["que", "se", "efecto", "a", "al", "con", "de", "del", "el", "en", "la", "las", "los", "para", "por", "un", "una", "y"],
+  pt: ["se", "ao", "aos", "efeito", "por", "ate", "nas", "que", "numa", "a", "as", "com", "da", "das", "de", "do", "dos", "e", "em", "na", "no", "o", "os", "para", "um", "uma"],
+  fr: ["qui", "se", "dans", "s", "effet", "a", "au", "aux", "avec", "d", "de", "des", "du", "en", "et", "l", "la", "le", "les", "pour", "un", "une"],
+  de: ["sich", "einem", "einer", "beim", "wird", "eines", "vom", "werden", "effekt", "am", "an", "auf", "aus", "das", "dem", "den", "der", "des", "die", "ein", "eine", "im", "in", "mit", "und", "von", "zu", "zum"],
+  ru: ["в", "от", "по", "и", "с", "из", "при", "со", "эффект"],
+  ar: ["من", "في", "مع", "عند", "عن"],
+  ja: [],
+  ko: ["이펙트", "효과"]
+};
+const LOCAL_RUNS = {
+  ja: new RegExp(`[${CJK.slice(1, -1)}\\u3040-\\u30ff\\u31f0-\\u31ff]+`, "g"),
+  ko: new RegExp(`[${CJK.slice(1, -1)}\\u1100-\\u11ff\\u3130-\\u318f\\uac00-\\ud7af]+`, "g")
+};
+const phraseLanguage = (locale) => {
+  const lang = locale?.toLowerCase().split("-")[0];
+  return lang && Object.hasOwn(LOCAL_STOP, lang) ? lang : void 0;
+};
+function localWords(text, locale) {
+  const lang = phraseLanguage(locale);
+  if (!lang) return [];
+  const p = text.normalize("NFKC").toLowerCase();
+  const keep = (w) => !LOCAL_STOP[lang].includes(w);
+  if (lang === "ru") return (p.replace(/\u0451/g, "е").match(/[\p{Script=Cyrillic}0-9]+/gu) ?? []).filter(keep);
+  if (lang === "ar") return (p.replace(/[\p{M}\u0640]/gu, "").match(/[\p{Script=Arabic}0-9]+/gu) ?? []).filter(keep);
+  const runs = LOCAL_RUNS[lang];
+  if (runs) return (p.match(runs) ?? []).filter(keep);
+  return words(p.replace(/\u00df/g, "ss").replace(/\u0153/g, "oe")).filter(keep);
+}
 const PRIORS = { own: 0.8, kind: 0.2, none: 0.05 };
 const variantsOf = (row) => (Array.isArray(row.variants) ? row.variants : []).map((v) => typeof v === "string" ? { name: v, about: "" } : { name: String(v?.name ?? ""), about: String(v?.about ?? "") });
 const paramNames = (row) => Array.isArray(row.params) ? [...row.params] : Object.keys(row.params ?? {});
@@ -545,10 +575,10 @@ const unit = (x, fallback2) => typeof x === "number" && Number.isFinite(x) ? Mat
 function put(keys, key, weight) {
   if (key && (keys.get(key) ?? 0) < weight) keys.set(key, weight);
 }
-function putZh(keys, phrase) {
-  put(keys, `Z:${phrase}`, 10);
+function putZh(keys, phrase, ns = "") {
+  put(keys, `${ns}Z:${phrase}`, 10);
   if (phrase.length > ZH_SUB_MAX) return;
-  for (let i = 0; i < phrase.length; i += 1) for (let j = i + 1; j <= phrase.length; j += 1) put(keys, `z:${phrase.slice(i, j)}`, 8);
+  for (let i = 0; i < phrase.length; i += 1) for (let j = i + 1; j <= phrase.length; j += 1) put(keys, `${ns}z:${phrase.slice(i, j)}`, 8);
 }
 const PRESET_ID = 101;
 function effectKeys(row) {
@@ -569,6 +599,22 @@ function effectKeys(row) {
     if (first) put(keys, `=${phraseOf(first)}`, phraseOf(first) === short ? 22 : 21);
   }
   for (const p of row.find?.zh ?? []) putZh(keys, phraseOf(p));
+  for (const [lang, phrases] of Object.entries(row.find ?? {})) {
+    if (!Object.hasOwn(LOCAL_STOP, lang) || !phrases) continue;
+    const ns = `${lang}:`;
+    for (const phrase of phrases) {
+      const parts = localWords(phrase, lang);
+      if (!parts.length) continue;
+      put(keys, `${ns}=${parts.join(" ")}`, phrase === phrases[0] ? 22 : 20);
+      for (const word of parts) {
+        if (LOCAL_RUNS[lang]) putZh(keys, word, ns);
+        else {
+          put(keys, ns + word, 8);
+          if (word.length >= 3) put(keys, ns + "~" + formOf(word, lang), 8);
+        }
+      }
+    }
+  }
   return keys;
 }
 function linkKeys(l) {
@@ -700,11 +746,11 @@ function buildIndex(rows, input = {}) {
     const lead = ordOf(k.lead);
     if (lead === void 0) dropped.push({ id: `kind:${k.id}`, e: k.lead });
     else {
-      const vocabulary = [...words(k.id), ...k.words.flatMap(words)];
+      const vocabulary2 = [...words(k.id), ...k.words.flatMap(words)];
       const modes = k.modes?.map((mode) => words(mode).map(stem).join(" ")).filter(Boolean).sort((a, b) => b.length - a.length);
       kinds.push({
         id: k.id,
-        words: [...new Set(vocabulary.filter((w) => !STOP_WORDS.has(w)).map(stem))],
+        words: [...new Set(vocabulary2.filter((w) => !STOP_WORDS.has(w)).map(stem))],
         lead,
         ...modes?.length ? { modes } : {}
       });
@@ -721,7 +767,16 @@ function buildIndex(rows, input = {}) {
   }
   const graded = sorted.filter((r) => r.fit);
   const fit = graded.length ? Object.fromEntries(graded.map((r) => [r.id, r.fit])) : void 0;
-  return { effects: entries, links, kinds, postings, aliases, priors: { ...PRIORS, ...input.priors }, dropped, ...fit ? { fit } : {} };
+  const hints = languageHints(sorted, input.dictionaries);
+  let dictionaries = input.dictionaries;
+  if (dictionaries?.ja) {
+    const ja = { ...dictionaries.ja };
+    for (const row of sorted) for (const phrase of row.find?.ja ?? []) {
+      for (const run of localWords(phrase, "ja")) ja[run] ??= [""];
+    }
+    dictionaries = { ...dictionaries, ja };
+  }
+  return { ...Object.keys(hints).length ? { hints, clues: tieClues(sorted, input, postings, entries.length) } : {}, ...dictionaries ? { dictionaries } : {}, effects: entries, links, kinds, postings, aliases, priors: { ...PRIORS, ...input.priors }, dropped, ...fit ? { fit } : {} };
 }
 function addTranslations(postings, tables, blocked, cap) {
   const put2 = (key, found) => {
@@ -776,7 +831,10 @@ function fnv1a(text, seed = 2166136261) {
   return h >>> 0;
 }
 const hex8 = (n) => n.toString(16).padStart(8, "0");
-const bucketOf = (key, buckets) => fnv1a(key.startsWith("z:") || key.startsWith("Z:") ? `z:${key.slice(2, 3)}` : key) % buckets;
+const bucketOf = (key, buckets) => {
+  const start = /^(?:ja:|ko:)?[zZ]:/.exec(key)?.[0];
+  return fnv1a(start ? start.toLowerCase() + key.charAt(start.length) : key) % buckets;
+};
 function plan(query, themes = []) {
   const phrase = phraseOf(query);
   const all = words(phrase);
@@ -802,21 +860,323 @@ function altsOf(token) {
     const syns = SYNONYMS[token] ?? SYNONYMS[stem(token)] ?? [];
     return [...latinAlts(token, 1, "a"), ...syns.flatMap((syn) => latinAlts(syn, 0.7, "s"))];
   }
-  const alts = [{ key: `Z:${token}`, factor: 1, group: "a" }, { key: `z:${token}`, factor: 1, group: "a" }];
-  if (token.length <= ZH_SUB_MAX + 8) {
-    for (let i = 0; i < token.length; i += 1) for (let j = i + 1; j <= token.length; j += 1) {
-      if (j - i < token.length) alts.push({ key: `Z:${token.slice(i, j)}`, factor: 0, value: 8, group: "a" });
-    }
-  }
-  for (let i = 0; i + 2 <= token.length; i += 1) alts.push({ key: `z:${token.slice(i, i + 2)}`, factor: 0, value: 3, group: "b" });
+  const alts = runAlts(token, "");
   for (const [key, syns] of Object.entries(SYNONYMS)) {
     if (/^[a-z]/.test(key) || !token.includes(key)) continue;
     for (const syn of syns) alts.push(...latinAlts(syn, 0.7, "s"));
   }
   return alts;
 }
+function runAlts(token, ns) {
+  const alts = [{ key: `${ns}Z:${token}`, factor: 1, group: "a" }, { key: `${ns}z:${token}`, factor: 1, group: "a" }];
+  if (token.length <= ZH_SUB_MAX + 8) {
+    for (let i = 0; i < token.length; i += 1) for (let j = i + 1; j <= token.length; j += 1) {
+      if (j - i < token.length) alts.push({ key: `${ns}Z:${token.slice(i, j)}`, factor: 0, value: 8, group: "a" });
+    }
+  }
+  for (let i = 0; i + 2 <= token.length; i += 1) alts.push({ key: `${ns}z:${token.slice(i, i + 2)}`, factor: 0, value: 3, group: "b" });
+  return alts;
+}
+function localPlan(query, locale) {
+  const lang = phraseLanguage(locale);
+  if (!lang || /^[a-z0-9-]+\.[a-z0-9-]+$/i.test(query.trim())) return;
+  const parts = localWords(query, lang);
+  if (!parts.length) return;
+  const ns = `${lang}:`;
+  const tokens = [...new Set(parts)].map((token) => ({ token, alts: localAlts(token, lang) }));
+  return { ns, phrase: parts.join(" "), all: [], tokens };
+}
+function formOf(w, lang) {
+  if (lang === "ar") return w.replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
+  if (w.length < 4) return w;
+  if (lang === "ru") return w.replace(/(?<=.{3})(?:иями|ами|ями|ого|его|ому|ему|ая|яя|ое|ее|ие|ые|ий|ый|ой|ую|юю|ах|ях|ов|ев|ей|ом|ем|ам|ям|ым|им|ых|их|а|я|ы|и|е|у|ю|о|ь)$/u, "");
+  if (lang === "de") return w.replace(/(?<=.{3})(?:en|er|e|n|s)$/, "");
+  if (lang === "fr") return w.replace(/(?<!e)aux$/, "al").replace(/[sx]$/, "").replace(/(?<=.{3})e$/, "");
+  if (lang === "pt") w = w.replace(/(?:oes|aes)$/, "ao");
+  if (lang === "es" || lang === "pt") return w.replace(/(?<=[lnrsz])es$|s$/, "").replace(/(?<=.{3})[ao]$/, "");
+  return w;
+}
+function localAlts(word, lang) {
+  const ns = `${lang}:`;
+  if (LOCAL_RUNS[lang]) return runAlts(word, ns);
+  const alts = [{ key: ns + word, factor: 1, group: "a" }];
+  if (word.length >= 3) alts.push({ key: `${ns}~${formOf(word, lang)}`, factor: 0.94, group: "a" });
+  return alts;
+}
+function wordParts(word, lang, map) {
+  if (map.has(word)) return [word];
+  if (lang === "ja") return segments(word, map);
+  if (lang === "ko") {
+    const base = word.replace(/(?:으로|은|는|이|가|을|를|의|에|로|와|과|도)$/, "");
+    if (map.has(base)) return [base];
+    if (map.get(base + "색")?.some((w) => Object.hasOwn(COLOR_WORDS, w))) return [base + "색"];
+  }
+  if (lang === "ar") {
+    const normalized = formOf(word, lang);
+    for (const prefix of ["ال", "وال", "فال", "بال", "كال", "لل", "و", "ف", "ب", "ل", "ك"]) {
+      if (!normalized.startsWith(prefix)) continue;
+      const base = normalized.slice(prefix.length);
+      if (map.has(base) || map.has("~" + base)) return [base];
+    }
+  }
+  if (lang === "de") {
+    for (let i = word.length - 3; i >= 3; i--) {
+      const right = word.slice(i);
+      if (!map.has(right)) continue;
+      const left = word.slice(0, i);
+      for (const base of [left, left.replace(/[ns]$/, ""), left.replace(/en$/, "")]) {
+        if (map.has(base)) return [base, right];
+      }
+    }
+  }
+  return [word];
+}
+const prepared = /* @__PURE__ */ new WeakMap();
+function vocabulary(dict, lang) {
+  let map = prepared.get(dict);
+  if (map) return map;
+  map = /* @__PURE__ */ new Map();
+  for (const [foreign, english] of Object.entries(dict)) {
+    const key = localWords(foreign, lang).join(" ");
+    if (!key) continue;
+    const keys = [key];
+    if (!LOCAL_RUNS[lang] && !key.includes(" ") && english.length) keys.push("~" + formOf(key, lang));
+    for (const k of keys) {
+      if (!english.length || !map.has(k)) map.set(k, [...english]);
+      else if (map.get(k).length) map.set(k, [.../* @__PURE__ */ new Set([...map.get(k), ...english])]);
+    }
+  }
+  prepared.set(dict, map);
+  return map;
+}
+function segments(word, map) {
+  const out = [];
+  let unknown = 0;
+  for (let at = 0; at < word.length; ) {
+    let end = Math.min(at + 32, word.length);
+    while (end > at && !map.has(word.slice(at, end))) end--;
+    if (end === at) {
+      at++;
+      continue;
+    }
+    if (unknown < at) out.push(word.slice(unknown, at));
+    out.push(word.slice(at, end));
+    unknown = at = end;
+  }
+  if (unknown < word.length) out.push(word.slice(unknown));
+  return out;
+}
+function dictionaryGroups(phrase, lang, map) {
+  const parts = phrase.split(" ");
+  const groups = [];
+  for (let i = 0; i < parts.length; i++) {
+    const pair = parts[i] + " " + (parts[i + 1] ?? "");
+    const words2 = map.has(pair) ? [pair] : wordParts(parts[i], lang, map);
+    if (words2[0] === pair) i++;
+    for (const word of words2) {
+      const english = map.get(word) ?? map.get("~" + formOf(word, lang));
+      if (english?.length === 0) continue;
+      groups.push({ word, english: english?.filter(Boolean) ?? [] });
+    }
+  }
+  return groups;
+}
+function unmappedWords(query, lang, dict) {
+  const parts = localWords(query, lang);
+  if (!dict || !parts.length) return parts;
+  return dictionaryGroups(parts.join(" "), lang, vocabulary(dict, lang)).filter((g) => !g.english.length).map((g) => g.word);
+}
+function translate(p, dict, themes) {
+  if (!p.ns || !dict) return p;
+  const lang = p.ns.slice(0, -1);
+  const groups = dictionaryGroups(p.phrase, lang, dict);
+  if (!groups.length) return { ...p, tokens: [] };
+  const modifier = (w) => manner(w) || Object.hasOwn(COLOR_WORDS, w) || themes.includes(THEME_ALIASES[w] ?? w);
+  const subjects = groups.filter((g) => !g.english.some(modifier));
+  const search = subjects.length ? subjects : groups;
+  const all = groups.flatMap(({ english }) => {
+    const style = english.find(modifier) ?? english.find((w) => materialId(w) || Object.hasOwn(ELEMENT_ALIASES, w));
+    return style ? [style] : english;
+  });
+  const tokens = search.map(({ word, english }) => {
+    const alts = word.split(" ").flatMap((w) => LOCAL_RUNS[lang] && english.length ? localAlts(w, lang).slice(0, 2) : localAlts(w, lang));
+    for (const w of english) for (const alt of altsOf(w)) {
+      if (!alt.prefix) alts.push({ ...alt, factor: alt.factor * 0.98, group: "s" });
+    }
+    return { token: english[0] ?? word, alts };
+  });
+  const core = search.map((g) => g.word).join(" ");
+  return { ...p, translated: true, all, tokens, ...core !== p.phrase ? { core } : {} };
+}
+function glossPlan(raw, map, themes, lookup) {
+  const code = raw.ns.slice(0, -1);
+  if ((code === "es" || code === "pt") && !lookup.get(exactKey(raw))) {
+    const groups = dictionaryGroups(raw.phrase, code, map).filter((g) => g.english.length);
+    const english = plan(groups.map((g) => g.english[0]).join(" "), themes);
+    if (english.tokens.length) {
+      for (const token of english.tokens) for (const g of groups) {
+        if (g.english[0] !== token.token) continue;
+        for (const w of g.english.slice(1)) token.alts.push(...altsOf(w));
+      }
+      return { ...english, ns: raw.ns, translated: true, gloss: true };
+    }
+  }
+}
+function scriptLanguage(query) {
+  if (/\p{Script=Cyrillic}/u.test(query)) return "ru";
+  if (/\p{Script=Arabic}/u.test(query)) return "ar";
+  if (/\p{Script=Hangul}/u.test(query)) return "ko";
+  if (/[\p{Script=Hiragana}\p{Script=Katakana}]/u.test(query)) return "ja";
+  return void 0;
+}
+const LATIN_LANGS = ["es", "pt", "fr", "de"];
+const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+function probes(word, length) {
+  const h = fnv1a(word);
+  const step = (fnv1a(word, 2654435769) | 1) >>> 0;
+  return [0, 1, 2, 3].map((i) => (h + i * step) % length);
+}
+function languageHints(rows, dictionaries) {
+  const hints = {};
+  for (const lang of [...LATIN_LANGS, "ja"]) {
+    const tokens = /* @__PURE__ */ new Set();
+    const short = /* @__PURE__ */ new Set();
+    const add = (phrase) => {
+      for (const word of localWords(phrase, lang)) {
+        if (lang === "ja" && !/^\p{Script=Han}+$/u.test(word)) continue;
+        tokens.add(word);
+      }
+    };
+    for (const row of rows) for (const phrase of row.find?.[lang] ?? []) {
+      add(phrase);
+      if (lang !== "ja") {
+        const literal = localWords(phrase, lang).join(" ");
+        if (literal && literal.length <= 3) short.add(literal);
+      }
+    }
+    if (short.size) hints[lang + "Short"] = [...short].sort().join(" ");
+    for (const key of Object.keys(dictionaries?.[lang] ?? {})) add(key);
+    if (!tokens.size) continue;
+    for (const word of LOCAL_STOP[lang]) tokens.add(formOf(word, lang));
+    const bits = new Uint8Array(Math.max(64, Math.ceil(tokens.size * 7 / 6)));
+    for (const word of tokens) for (const at of probes(word, bits.length * 6)) bits[Math.floor(at / 6)] |= 1 << at % 6;
+    hints[lang] = Array.from(bits, (b) => ALPHABET[b]).join("");
+  }
+  return hints;
+}
+function knows(hints, lang, word) {
+  const bits = hints[lang];
+  return !!bits && (LOCAL_STOP[lang].includes(word) || probes(word, bits.length * 6).every((at) => (ALPHABET.indexOf(bits[Math.floor(at / 6)]) & 1 << at % 6) !== 0));
+}
+function tieClues(rows, input, postings, effects) {
+  const clues = /* @__PURE__ */ new Map();
+  const add = (key, value) => {
+    const list = clues.get(key) ?? [];
+    if (!list.includes(value)) list.push(value);
+    clues.set(key, list);
+  };
+  for (const lang of [...LATIN_LANGS, "ja"]) {
+    for (const row of rows) for (const phrase of row.find?.[lang] ?? []) {
+      const literal = phraseOf(phrase);
+      if (lang === "ja" && !/^[\p{Script=Han}\s]+$/u.test(literal)) continue;
+      if (localWords(phrase, lang).length) add("=" + literal, lang);
+    }
+    if (lang === "ja") continue;
+    for (const [foreign, english] of Object.entries(input.dictionaries?.[lang] ?? {})) {
+      const word = localWords(foreign, lang).join(" ");
+      if (!english[0] || !word || word.includes(" ") || foreign.includes(" ")) continue;
+      const key = stem(word);
+      const list = postings.get(key);
+      if (!list) continue;
+      let count = 0;
+      for (let i = 0; i < list.length && count < 2; i += 2) if (list[i] < effects) count++;
+      if (count >= 2) continue;
+      add(key, `${word}:${lang}:${english[0]}`);
+    }
+  }
+  for (const table of Object.values(input.i18n ?? {})) for (const term of Object.keys(table ?? {})) {
+    clues.set("=" + phraseOf(term), ["en"]);
+  }
+  return clues;
+}
+function styleWord(w, themes, elements) {
+  return manner(w) || Object.hasOwn(COLOR_WORDS, w) || !!materialId(w) || themes.includes(THEME_ALIASES[w] ?? w) || elements.includes(ELEMENT_ALIASES[w] ?? w);
+}
+function languageCheck(query, standard, lookup, themes, elements) {
+  if (/^[a-z0-9-]+\.[a-z0-9-]+$/i.test(query.trim())) return;
+  const han = /^[\p{Script=Han}\s]+$/u.test(query);
+  if (!han && !/\p{Script=Latin}/u.test(query)) return;
+  const tokens = han ? standard.tokens.map((t) => t.token) : words(query.toLowerCase().replace(/ß/g, "ss").replace(/œ/g, "oe"));
+  const exact = lookup.clues?.(exactKey(standard)) ?? [];
+  if (!tokens.length || exact.includes("en") || lookup.get(exactKey(standard))) return;
+  const content = new Set(standard.tokens.map((t) => t.token));
+  const known = (word) => han ? !!lookup.get(`Z:${word}`) || !!lookup.get(`z:${word}`) : !content.has(word) || !!lookup.get(stem(word)) || STOP_WORDS.has(word);
+  const accented = !han && /[^\x00-\x7f]/.test(query.replace(/[^\p{Script=Latin}]/gu, ""));
+  const count = tokens.filter(known).length;
+  const covered = count === tokens.length && !accented;
+  const styles = /* @__PURE__ */ new Map();
+  if (!han && tokens.length > 1) for (const word of content) {
+    if (styleWord(word, themes, elements)) continue;
+    for (const entry of lookup.clues?.(stem(word)) ?? []) {
+      const [source, code, primary] = entry.split(":");
+      if (source !== word || !code || !primary || !styleWord(primary, themes, elements)) continue;
+      if (!styles.has(word)) styles.set(word, /* @__PURE__ */ new Set());
+      styles.get(word).add(code);
+    }
+  }
+  if (covered && !exact.length && !styles.size) return;
+  return { tokens, han, covered, exact, styles, count: accented && tokens.length > 1 ? Math.min(count, tokens.length - 1) : count };
+}
+function identify(hints, check) {
+  const { tokens, exact, covered, styles } = check;
+  const candidates = [{ code: "en", hits: check.count }];
+  for (const code of check.han ? ["ja"] : LATIN_LANGS) {
+    if (!hints[code]) continue;
+    if (!check.han && tokens.length === 1 && tokens[0].length <= 3 && !hints[code + "Short"]?.split(" ").includes(tokens[0])) continue;
+    const hits = tokens.filter((word) => {
+      if (knows(hints, code, word)) return true;
+      if (code === "de") for (let i = 3; i <= word.length - 3; i++) {
+        if (knows(hints, code, word.slice(i)) && knows(hints, code, word.slice(0, i))) return true;
+      }
+      return false;
+    }).length;
+    if (hits) candidates.push({ code, hits });
+  }
+  const high = Math.max(...candidates.map((c) => c.hits));
+  const tied = candidates.filter(({ hits }) => hits >= high - 1);
+  const unique = /* @__PURE__ */ new Set();
+  for (const codes2 of styles.values()) {
+    const matching = tied.filter(({ code }) => codes2.has(code));
+    if (matching.length === 1) unique.add(matching[0].code);
+  }
+  const style = unique.size === 1 ? [...unique][0] : void 0;
+  const codes = tied.sort((a, b) => Number(exact.includes(b.code)) - Number(exact.includes(a.code)) || b.hits - a.hits).slice(0, 3).map((c) => c.code);
+  if (tied.some((c) => c.code === "en") && !codes.includes("en")) codes[2] = "en";
+  if (style && !codes.includes(style)) codes[codes[2] === "en" ? 1 : 2] = style;
+  const standardLeads = candidates.slice(1).every((c) => c.hits < check.count);
+  return { codes, covered, standardLeads, ...style ? { style } : {} };
+}
+function candidate(code, out, exact) {
+  return { code, out, exact, best: out.reduce((p, m) => Math.max(p, m.p), 0) };
+}
+function choose(decision, answers2) {
+  const standard = answers2.find((a) => a.code === "en");
+  const order = ["en", ...LATIN_LANGS, "ja"];
+  const best = answers2.sort((a, b) => Number(b.exact) - Number(a.exact) || b.best - a.best || order.indexOf(a.code) - order.indexOf(b.code))[0];
+  const same = decision.standardLeads && !best?.exact && best?.out[0]?.effect === standard?.out[0]?.effect;
+  if (standard && (same || best === standard || decision.covered && (!best?.exact || standard.best >= WEAK_P))) {
+    return answers2.find((a) => a.code === decision.style)?.out ?? standard.out;
+  }
+  return best?.out ?? [];
+}
+function searchPlans(query, standard, lang, decision) {
+  if (decision) return decision.codes.map((code) => code === "en" ? standard : localPlan(query, code)).filter((p) => !!p);
+  const preferred = localPlan(query, lang);
+  return preferred ? [preferred, standard] : [standard];
+}
+const exactKey = (p, phrase = p.phrase) => `${p.gloss ? "" : p.ns ?? ""}=${phrase}`;
 function keysOf(p) {
-  const keys = /* @__PURE__ */ new Set([`=${p.phrase}`, ...p.core ? [`=${p.core}`] : []]);
+  const keys = /* @__PURE__ */ new Set([exactKey(p), ...p.core ? [exactKey(p, p.core)] : []]);
   for (const t of p.tokens) for (const a of t.alts) if (!a.prefix) keys.add(a.key);
   return [...keys];
 }
@@ -863,7 +1223,8 @@ function score(p, lookup, effects = Infinity, priors = PRIORS) {
       total.set(ord, (total.get(ord) ?? 0) + v);
     }
   }
-  const exact = [...lookup.get(`=${p.phrase}`) ?? [], ...p.core ? lookup.get(`=${p.core}`) ?? [] : []];
+  const literal = lookup.get(exactKey(p)) ?? [];
+  const exact = [...literal, ...p.core && !(p.ns && !p.gloss && literal.length) ? lookup.get(exactKey(p, p.core)) ?? [] : []];
   const whole = /* @__PURE__ */ new Map();
   for (let i = 0; i + 1 < exact.length; i += 2) {
     const ord = exact[i];
@@ -943,6 +1304,7 @@ function matchOf(s, p, priors, effects, link, themes, elements) {
   const first = effects[0];
   const q = effects.reduce((x, e) => x * e.q, 1);
   return {
+    ...p.ns ? { lang: p.ns.slice(0, -1) } : {},
     kind: link ? "link" : "effect",
     id: link ? link.id : first.id,
     effect: first.id,
@@ -962,7 +1324,7 @@ function matchOf(s, p, priors, effects, link, themes, elements) {
   };
 }
 function fallback(p, kinds, best) {
-  if (best && best.p >= 0.7) return null;
+  if (p.ns && !p.translated || best && best.p >= 0.7) return null;
   const near = nearestKind(p, kinds);
   if (!best) return near;
   if (!near?.overlap) return null;
@@ -988,6 +1350,7 @@ function kindMatch(p, near, lead, priors, themes, elements) {
     material && `material ${material}`
   ].filter(Boolean).join(" ") : `nearest kind ${near.kind.id} (no word matched)`;
   return {
+    ...p.ns ? { lang: p.ns.slice(0, -1) } : {},
     kind: "kind",
     id: near.kind.id,
     effect: lead.id,
@@ -1027,7 +1390,7 @@ function memoryIndex(rows, input = NO_INPUT) {
       for (let i = lo; i < latin.length && latin[i].startsWith(s); i += 1) out.push(latin[i]);
       return out;
     };
-    made = { index, lookup: { get: (k) => index.postings.get(k), prefixes } };
+    made = { index, lookup: { get: (k) => index.postings.get(k), clues: (k) => index.clues?.get(k), prefixes } };
     byInput.set(input, made);
   }
   return made;
@@ -1095,26 +1458,59 @@ function answers(o, fit) {
   return { out, add, full };
 }
 function rank(rows, query, o = {}) {
-  const p = plan(query, o.themes);
+  const standard = plan(query, o.themes);
   const { index, lookup } = memoryIndex(rows, o.input ?? NO_INPUT);
-  const use = o.prefix === false ? { get: lookup.get } : lookup;
+  const use = o.prefix === false ? { get: lookup.get, clues: lookup.clues } : lookup;
   const n = index.effects.length;
   const themes = o.themes ?? [];
   const elements = o.elements ?? [];
-  const top = p.tokens.length > 0 ? score(p, use, n, index.priors) : [];
-  const { out, full, add } = answers(o, index.fit);
-  const matchAt = (s) => {
-    const link = s.ord >= n ? index.links[s.ord - n] : void 0;
-    return matchOf(s, p, index.priors, (link ? link.e : [s.ord]).map((ord) => index.effects[ord]), link, themes, elements);
+  const lang = o.lang ?? scriptLanguage(query);
+  const check = lang === void 0 && index.hints ? languageCheck(query, standard, use, themes, elements) : void 0;
+  const results = (p, top) => {
+    const { out, full, add } = answers(o, index.fit);
+    const matchAt = (s) => {
+      const link = s.ord >= n ? index.links[s.ord - n] : void 0;
+      return matchOf(s, p, index.priors, (link ? link.e : [s.ord]).map((ord) => index.effects[ord]), link, themes, elements);
+    };
+    const first = top[0] && matchAt(top[0]);
+    const near = top[0]?.preserved ? null : fallback(p, index.kinds, first);
+    if (near) add(kindMatch(p, near, index.effects[near.kind.lead], index.priors, themes, elements), top[0]?.order ?? 0);
+    for (const s of top) {
+      if (full(s)) break;
+      add(s === top[0] ? first : matchAt(s), s.order);
+    }
+    return out;
   };
-  const first = top[0] && matchAt(top[0]);
-  const near = top[0]?.preserved ? null : fallback(p, index.kinds, first);
-  if (near) add(kindMatch(p, near, index.effects[near.kind.lead], index.priors, themes, elements), top[0]?.order ?? 0);
-  for (const s of top) {
-    if (full(s)) break;
-    add(s === top[0] ? first : matchAt(s), s.order);
+  const choices = [];
+  const glosses = /* @__PURE__ */ new Map();
+  if (check?.covered && !check.styles.size) {
+    const out = results(standard, score(standard, use, n, index.priors));
+    const hit = candidate("en", out, false);
+    if (hit.best >= WEAK_P) return out;
+    choices.push(hit);
   }
-  return out;
+  const decision = check ? identify(index.hints, check) : void 0;
+  for (const raw of searchPlans(query, standard, lang, decision)) {
+    if (!raw.ns && choices[0]?.code === "en") continue;
+    const code = raw.ns?.slice(0, -1);
+    const dict = code && index.dictionaries?.[code];
+    const map = code && dict ? vocabulary(dict, code) : void 0;
+    const gloss = map && glossPlan(raw, map, themes, use);
+    if (gloss && code) glosses.set(code, gloss);
+    const p = gloss && (!decision || decision.codes.length === 1) ? gloss : map ? translate(raw, map, themes) : raw;
+    const top = p.tokens.length ? score(p, p.gloss ? { get: use.get } : use, n, index.priors) : [];
+    if (!top.length && p.ns && !p.gloss) continue;
+    const out = results(p, top);
+    if (!decision) return out;
+    choices.push(candidate(code ?? "en", out, !p.gloss && !!use.get(exactKey(p))));
+  }
+  if (decision && choices.length) {
+    const chosen = choose(decision, choices);
+    const gloss = decision.codes.length > 1 && glosses.get(chosen[0]?.lang ?? "");
+    if (gloss) return results(gloss, score(gloss, { get: use.get }, n, index.priors));
+    return chosen;
+  }
+  return results(standard, score(standard, use, n, index.priors));
 }
 const INLINE_HASHES = 512;
 const TABLE = 256;
@@ -1147,7 +1543,11 @@ function splitIndex(index, o) {
     groups[group].push(hash);
   };
   const byBucket = Array.from({ length: buckets }, () => ({}));
-  for (const key of [...index.postings.keys()].sort()) byBucket[bucketOf(key, buckets)][key] = index.postings.get(key);
+  for (const key of [...index.postings.keys()].sort()) {
+    if (key[2] === ":" && index.dictionaries?.[key.slice(0, 2)] && Object.hasOwn(LOCAL_STOP, key.slice(0, 2))) continue;
+    byBucket[bucketOf(key, buckets)][key] = index.postings.get(key);
+  }
+  for (const [key, clues] of index.clues ?? []) byBucket[bucketOf(key, buckets)]["?" + key] = clues;
   for (const b of byBucket) write("t", b);
   for (let i = 0; i < index.effects.length; i += page) write("e", index.effects.slice(i, i + page).map(effectRow));
   for (let i = 0; i < index.links.length; i += page) write("l", index.links.slice(i, i + page).map(linkRow));
@@ -1167,7 +1567,13 @@ function splitIndex(index, o) {
       tables[group].push(hash);
     }
   }
+  const slices = splitDictionaries(index, out);
+  const hintText = index.hints && JSON.stringify(index.hints);
+  const hints = hintText && hex8(fnv1a(hintText));
+  if (hints && hintText) out.set(`dict/id.${hints}.json`, hintText);
   const body = {
+    ...hints ? { hints } : {},
+    ...Object.keys(slices).length ? { slices } : {},
     effects: index.effects.length,
     links: index.links.length,
     buckets,
@@ -1206,6 +1612,166 @@ async function pathIn(store, group, n) {
   if (!hash) throw new Error(`OpenVFX: the keyword index has no file ${group}/${n}.`);
   return filePath(group, n, hash);
 }
+function packList(list) {
+  let text = "";
+  const put2 = (n) => {
+    while (n >= 32) {
+      text += ALPHABET[(n & 31) + 32];
+      n >>>= 5;
+    }
+    text += ALPHABET[n];
+  };
+  for (let i = 0; i < list.length; ) {
+    const weight = list[i + 1];
+    let end = i + 2;
+    while (end < list.length && list[end + 1] === weight && list[end] >= list[end - 2]) end += 2;
+    put2((end - i) / 2);
+    put2(weight);
+    let prev = 0;
+    for (; i < end; i += 2) {
+      put2(list[i] - prev);
+      prev = list[i];
+    }
+  }
+  return text;
+}
+function unpackList(text) {
+  let at = 0;
+  const get = () => {
+    let n = 0;
+    for (let shift = 0; shift <= 30 && at < text.length; shift += 5) {
+      const digit = ALPHABET.indexOf(text[at++]);
+      if (digit < 0) break;
+      n |= (digit & 31) << shift;
+      if (digit < 32) return n >>> 0;
+    }
+    throw new Error("Invalid posting number");
+  };
+  const list = [];
+  while (at < text.length) {
+    const count = get(), weight = get();
+    let ord = 0;
+    for (let j = 0; j < count; j++) list.push(ord += get(), weight);
+  }
+  return list;
+}
+const slicePath = (lang, hash, n) => `dict/${lang}${n === void 0 ? "" : "/" + n}.${hash}.json`;
+function sliceOf(lang, key, count, map) {
+  if (lang === "ja" && count > 1) {
+    count = Math.floor(count / 2);
+    if (/^[zZ]:/.test(key) && !map.get(key.slice(2))?.length) return count + fnv1a(key.slice(2)) % count;
+  }
+  if (lang === "en" || key.startsWith("=")) return fnv1a(key) % count;
+  const word = key.replace(/^[zZ]:/, "").split(" ")[0];
+  const form = word.startsWith("~") ? word.slice(1) : formOf(word, lang);
+  if (lang === "ja" || lang === "ko") return fnv1a(form.charAt(0)) % count;
+  return fnv1a(lang === "ar" ? form.slice(-2) : lang === "de" ? form.slice(0, 3) : form) % count;
+}
+function splitDictionaries(index, out) {
+  const tables = {};
+  const languages = Object.keys(index.dictionaries ?? {}).filter((l) => Object.hasOwn(LOCAL_STOP, l)).sort();
+  if (!languages.length) return tables;
+  const byLang = /* @__PURE__ */ new Map();
+  for (const [key, list] of index.postings) {
+    const lang = /^[a-z0-9]+$/.test(key) ? "en" : key[2] === ":" ? key.slice(0, 2) : "";
+    if (!lang || lang !== "en" && !languages.includes(lang)) continue;
+    if (!byLang.has(lang)) byLang.set(lang, []);
+    byLang.get(lang).push([lang === "en" ? key : key.slice(3), list]);
+  }
+  for (const lang of ["en", ...languages]) {
+    const entries = byLang.get(lang) ?? [];
+    const map = lang === "en" ? /* @__PURE__ */ new Map() : vocabulary(index.dictionaries[lang], lang);
+    const bundle = lang === "es" || lang === "pt";
+    const n = Math.min(lang === "ja" || bundle ? 2048 : 1024, Math.max(1, Math.ceil((entries.length + map.size) / (bundle ? 24 : 48))));
+    const slices = Array.from({ length: n }, () => ({ words: /* @__PURE__ */ Object.create(null), keys: /* @__PURE__ */ Object.create(null) }));
+    if (bundle) for (const slice of slices) slice.senses = /* @__PURE__ */ Object.create(null);
+    for (const [key, words2] of map) {
+      const slice = slices[sliceOf(lang, key, n, map)];
+      slice.words[key] = words2;
+      if (slice.senses) for (const word of words2) for (const alt of altsOf(word)) {
+        if (alt.prefix || Object.hasOwn(slice.senses, alt.key)) continue;
+        const list = index.postings.get(alt.key);
+        if (list) slice.senses[alt.key] = packList(list);
+      }
+    }
+    for (const [key, list] of entries) slices[sliceOf(lang, key, n, map)].keys[key] = packList(list);
+    const hashes = slices.map((slice, i) => {
+      const text2 = JSON.stringify(slice);
+      const hash2 = hex8(fnv1a(text2));
+      out.set(slicePath(lang, hash2, i), text2);
+      return hash2;
+    });
+    const text = JSON.stringify(hashes);
+    const hash = hex8(fnv1a(text));
+    out.set(slicePath(lang, hash), text);
+    tables[lang] = hash;
+  }
+  return tables;
+}
+async function translatedPlan(store, raw, tables) {
+  const lang = raw.ns.slice(0, -1);
+  const cache = /* @__PURE__ */ new Map();
+  const loaded = /* @__PURE__ */ new Set();
+  let bundled = false;
+  const map = /* @__PURE__ */ new Map();
+  const postings = /* @__PURE__ */ new Map();
+  const lookup = { get: (key) => postings.get(key) };
+  const load = async (code, keys2) => {
+    if (!keys2.length) return;
+    let table = cache.get(code);
+    if (!table) {
+      const hash = tables[code];
+      if (!hash || !/^[0-9a-f]{8}$/.test(hash)) throw new Error("Invalid dictionary table");
+      cache.set(code, table = store.get(slicePath(code, hash)));
+    }
+    const hashes = await table;
+    await Promise.all([...new Set(keys2.map((k) => sliceOf(code, k, hashes.length, map)))].map(async (i) => {
+      const hash = hashes[i];
+      if (!hash || !/^[0-9a-f]{8}$/.test(hash)) throw new Error("Invalid dictionary slice");
+      const path = slicePath(code, hash, i);
+      if (loaded.has(path)) return;
+      loaded.add(path);
+      const slice = await store.get(path);
+      if (slice.senses) {
+        bundled = true;
+        for (const [k, v] of Object.entries(slice.senses)) postings.set(k, unpackList(v));
+      }
+      for (const [k, v] of Object.entries(slice.words)) map.set(k, v);
+      for (const [k, v] of Object.entries(slice.keys)) postings.set(code === "en" ? k : raw.ns + k, unpackList(v));
+    }));
+  };
+  const parts = raw.phrase.split(" ");
+  const terms = lang === "ja" ? parts.flatMap((w) => w.split("")) : [...parts];
+  if (lang === "ar") for (const word of parts) {
+    if (word.length <= 4 && /^(?:ال|وال|فال|بال|كال|لل|و|ف|ب|ل|ك)/.test(formOf(word, lang))) terms.push(word.slice(-1));
+  }
+  await load(lang, ["=" + raw.phrase, ...terms]);
+  if (lang === "de") {
+    const short = [];
+    for (const word of parts) if (!map.has(word) && word.length >= 6) {
+      if (/[ns]/.test(word[2])) short.push(word.slice(0, 2));
+      if (word.slice(1, 3) === "en") short.push(word[0]);
+      if (word.slice(2, 4) === "en") short.push(word.slice(0, 2));
+    }
+    await load(lang, short);
+    const right = [];
+    for (const word of parts) if (!map.has(word)) {
+      for (let i = 3; i <= word.length - 3; i++) {
+        const left = word.slice(0, i);
+        if ([left, left.replace(/[ns]$/, ""), left.replace(/en$/, "")].some((base) => map.has(base))) right.push(word.slice(i));
+      }
+    }
+    await load(lang, right);
+  }
+  const p = translate(raw, map, store.manifest.themes);
+  const gloss = bundled && glossPlan(raw, map, store.manifest.themes, lookup);
+  const keys = keysOf(p);
+  await Promise.all([
+    load(lang, keys.filter((k) => k.startsWith(raw.ns)).map((k) => k.slice(3))),
+    bundled ? void 0 : load("en", keys.filter((k) => !k.startsWith(raw.ns)))
+  ]);
+  return { p, lookup, ...gloss ? { gloss } : {} };
+}
 async function readFit(store) {
   const { revision } = store.manifest;
   if (!/^[0-9a-f]{16}$/.test(revision)) return void 0;
@@ -1219,7 +1785,7 @@ async function readFit(store) {
 async function findIndexed(query, store, o = {}) {
   const m = store.manifest;
   if (m.format !== FIND_FORMAT) throw new Error(`OpenVFX: this keyword index is format ${m.format}; this runtime reads format ${FIND_FORMAT}.`);
-  const p = plan(query, m.themes);
+  const standard = plan(query, m.themes);
   const pages = /* @__PURE__ */ new Map();
   const page = (group, n) => {
     const at = `${group}${n}`;
@@ -1228,37 +1794,98 @@ async function findIndexed(query, store, o = {}) {
     return got;
   };
   const effectAt = async (ord) => fromEffectRow((await page("e", pageOf(ord, m.page)))[ord % m.page]);
-  let top = [];
-  if (p.tokens.length > 0) {
-    const keys = keysOf(p);
-    const wanted = [...new Set(keys.map((k) => bucketOf(k, m.buckets)))];
-    const buckets = await Promise.all(wanted.map((b) => pathIn(store, "t", b).then((path) => store.get(path))));
-    const merged = /* @__PURE__ */ new Map();
-    for (const bucket of buckets) for (const key of keys) if (bucket && Object.hasOwn(bucket, key)) merged.set(key, bucket[key]);
-    top = score(p, { get: (k) => merged.get(k) }, m.effects, m.priors);
-  }
-  const matchAt = async (s) => {
-    if (s.ord < m.effects) return matchOf(s, p, m.priors, [await effectAt(s.ord)], void 0, m.themes, m.elements);
-    const n = s.ord - m.effects;
-    const link = fromLinkRow((await page("l", pageOf(n, m.page)))[n % m.page]);
-    return matchOf(s, p, m.priors, await Promise.all(link.e.map(effectAt)), link, m.themes, m.elements);
+  const buckets = /* @__PURE__ */ new Map();
+  const lookup = { clues(key) {
+    return buckets.get(bucketOf(key, m.buckets))?.[`?${key}`];
+  }, get(key) {
+    const bucket = buckets.get(bucketOf(key, m.buckets));
+    return bucket && Object.hasOwn(bucket, key) ? bucket[key] : void 0;
+  } };
+  const fetchKeys = async (keys) => {
+    const wanted = new Set(keys.map((k) => bucketOf(k, m.buckets)));
+    await Promise.all([...wanted].filter((n) => !buckets.has(n)).map(async (n) => {
+      const path = await pathIn(store, "t", n);
+      buckets.set(n, await store.get(path));
+    }));
   };
-  const limit = o.limit ?? 10;
-  const { out, add, full } = answers(o, o.profile ? await readFit(store) : void 0);
-  const compose = async (first) => {
-    const kinds = (m.kinds ?? []).map(([id, lead, w, modes]) => ({ id, lead, words: w, modes }));
-    const near = top[0]?.preserved ? null : fallback(p, kinds, first);
-    if (near) add(kindMatch(p, near, await effectAt(near.kind.lead), m.priors, m.themes, m.elements), top[0]?.order ?? 0);
+  const lang = o.lang ?? scriptLanguage(query);
+  let decision;
+  const choices = [];
+  const fit = o.profile ? await readFit(store) : void 0;
+  const results = async (p, top) => {
+    const matchAt = async (s) => {
+      if (s.ord < m.effects) return matchOf(s, p, m.priors, [await effectAt(s.ord)], void 0, m.themes, m.elements);
+      const n = s.ord - m.effects;
+      const link = fromLinkRow((await page("l", pageOf(n, m.page)))[n % m.page]);
+      return matchOf(s, p, m.priors, await Promise.all(link.e.map(effectAt)), link, m.themes, m.elements);
+    };
+    const limit = o.limit ?? 10;
+    const { out, add, full } = answers(o, fit);
+    const compose = async (first) => {
+      const kinds = (m.kinds ?? []).map(([id, lead, w, modes]) => ({ id, lead, words: w, modes }));
+      const near = top[0]?.preserved ? null : fallback(p, kinds, first);
+      if (near) add(kindMatch(p, near, await effectAt(near.kind.lead), m.priors, m.themes, m.elements), top[0]?.order ?? 0);
+    };
+    if (!top.length) await compose();
+    for (let i = 0; i < top.length && !full(top[i]); ) {
+      const batch = top.slice(i, i + Math.max(1, limit - out.length) + (p.ns ? 0 : 2));
+      const matches = await Promise.all(batch.map(matchAt));
+      if (i === 0) await compose(matches[0]);
+      i += batch.length;
+      matches.forEach((match, j) => add(match, batch[j].order));
+    }
+    return out;
   };
-  if (!top.length) await compose();
-  for (let i = 0; i < top.length && !full(top[i]); ) {
-    const batch = top.slice(i, i + Math.max(1, limit - out.length) + 2);
-    const matches = await Promise.all(batch.map(matchAt));
-    if (i === 0) await compose(matches[0]);
-    i += batch.length;
-    matches.forEach((match, j) => add(match, batch[j].order));
+  if (lang === void 0 && m.hints && /^[0-9a-f]{8}$/.test(m.hints)) {
+    if (standard.tokens.length) await fetchKeys(keysOf(standard));
+    const check = languageCheck(query, standard, lookup, m.themes, m.elements);
+    if (check?.covered && !check.styles.size) {
+      const out = await results(standard, score(standard, lookup, m.effects, m.priors));
+      const hit = candidate("en", out, false);
+      if (hit.best >= WEAK_P) return out;
+      choices.push(hit);
+    }
+    if (check) decision = identify(await store.get(`dict/id.${m.hints}.json`), check);
   }
-  return out;
+  const glosses = /* @__PURE__ */ new Map();
+  const glossResults = async (p, local) => {
+    await fetchKeys(keysOf(p).filter((k) => k.startsWith("=")));
+    const use = { get: (k) => k.startsWith("=") ? lookup.get(k) : local.get(k) };
+    return results(p, score(p, use, m.effects, m.priors));
+  };
+  for (let p of searchPlans(query, standard, lang, decision)) {
+    if (!p.ns && choices[0]?.code === "en") continue;
+    let use = lookup;
+    if (p.ns) {
+      const code = p.ns.slice(0, -1);
+      if (m.slices?.[code]) {
+        const local = await translatedPlan(store, p, m.slices);
+        p = local.p;
+        use = local.lookup;
+        if (local.gloss) {
+          if (!decision || decision.codes.length === 1) return glossResults(local.gloss, use);
+          glosses.set(code, { p: local.gloss, lookup: use });
+        }
+      } else {
+        const hash = m.dict?.[code];
+        if (hash && /^[0-9a-f]{8}$/.test(hash)) {
+          p = translate(p, vocabulary(await store.get(`dict/${code}.${hash}.json`), code), m.themes);
+        }
+      }
+    }
+    if (p.tokens.length && use === lookup) await fetchKeys(keysOf(p));
+    const top = p.tokens.length ? score(p, use, m.effects, m.priors) : [];
+    if (!top.length && p.ns && !p.gloss) continue;
+    const out = await results(p, top);
+    if (!decision) return out;
+    choices.push(candidate(p.ns?.slice(0, -1) ?? "en", out, !p.gloss && !!use.get(exactKey(p))));
+  }
+  if (decision && choices.length) {
+    const chosen = choose(decision, choices);
+    const gloss = glosses.get(chosen[0]?.lang ?? "");
+    return gloss ? glossResults(gloss.p, gloss.lookup) : chosen;
+  }
+  return results(standard, score(standard, lookup, m.effects, m.priors));
 }
 const liveId = (id, aliases) => aliases && Object.hasOwn(aliases, id) ? aliases[id] : id;
 function targetOffset(rotation) {
@@ -1319,6 +1946,7 @@ const ${fx} = host.vfx;
   SYNONYMS,
   TABLE,
   THEME_ALIASES,
+  WEAK_P,
   answerOf,
   blockedKeys,
   bucketOf,
@@ -1336,6 +1964,7 @@ const ${fx} = host.vfx;
   linkOrder,
   linkRow,
   liveId,
+  localWords,
   memoryIndex,
   nameWords,
   nearestKind,
@@ -1351,6 +1980,7 @@ const ${fx} = host.vfx;
   stem,
   styleFromWords,
   titleSize,
+  unmappedWords,
   words
 };
 // ---- end of the copy of core/find.ts ----
@@ -1360,9 +1990,9 @@ const ${fx} = host.vfx;
  * effect whose id says the least else, so "coin" gives pickup.coin before death.coin-burst however many effects there
  * are. Here a word also scores against longer words it begins ("expl" finds explosions).
  */
-export function search(index, query, limit = 10) {
+export function search(index, query, limit = 10, lang = undefined) {
   const byId = new Map(index.effects.map((e) => [e.id, e]));
-  return rank(index.effects, query, { limit, themes: index.themes ?? [] }).filter((m) => m.kind === 'effect').map((m) => byId.get(m.id)).filter(Boolean);
+  return rank(index.effects, query, { limit, lang, themes: index.themes ?? [] }).filter((m) => m.kind === 'effect').map((m) => byId.get(m.id)).filter(Boolean);
 }
 
 export { rank, findIndexed, buildIndex, splitIndex, playCode, EFFECT_CAP };
@@ -1392,7 +2022,7 @@ async function keywordStore(src, revision) {
   return {
     manifest,
     get: async (path) => {
-      if (!FILE.test(path) && !/^fit\/[0-9a-f]{16}\.json$/.test(path)) throw new Fail(`Refused a malformed keyword index file name: ${JSON.stringify(path)}`);
+      if (!FILE.test(path) && !/^dict\/[a-z]{2}(?:\/\d{1,5})?\.[0-9a-f]{8}\.json$/.test(path) && !/^fit\/[0-9a-f]{16}\.json$/.test(path)) throw new Fail(`Refused a malformed keyword index file name: ${JSON.stringify(path)}`);
       if (!cache.has(path)) cache.set(path, metaJson(src, `k/v1/${path}`));
       return (await cache.get(path)).value;
     },
@@ -1403,12 +2033,12 @@ async function keywordStore(src, revision) {
  * Matches for words: through the registry's keyword index (links too) when it has one, else over index.json. With a
  * revision, through that pinned revision of the index. `revision` in the answer names the index revision used.
  */
-export async function findMatches(src, index, query, limit = 5, revision = undefined, profile = undefined) {
-  return searchStore(await keywordStore(src, revision), index, query, limit, profile);
+export async function findMatches(src, index, query, limit = 5, revision = undefined, profile = undefined, lang = undefined) {
+  return searchStore(await keywordStore(src, revision), index, query, limit, profile, lang);
 }
 
-async function searchStore(store, index, query, limit, profile) {
-  const matches = store ? await findIndexed(query, store, { limit, profile }) : rank(index.effects, query, { limit, profile, themes: index.themes ?? [] });
+async function searchStore(store, index, query, limit, profile, lang = undefined) {
+  const matches = store ? await findIndexed(query, store, { limit, profile, lang }) : rank(index.effects, query, { limit, profile, lang, themes: index.themes ?? [] });
   for (const m of matches) for (const step of m.steps) if (!ID.test(step.effect)) throw new Fail(`Refused a malformed effect id from the keyword index: ${JSON.stringify(step.effect)}`);
   return { matches, indexed: store !== null, revision: store?.manifest.revision };
 }
@@ -1449,8 +2079,8 @@ function pageStart(index, steps, profile) {
 }
 
 /** A whole page that plays a match: the runtime, that effect's script, a canvas and the play call. */
-export function pageCode(match, index, query, revision = undefined, hint = undefined) {
-  const where = [revision && `revision: '${revision}'`, match.profile && `profile: ${JSON.stringify(match.profile)}`].filter(Boolean);
+export function pageCode(match, index, query, revision = undefined, hint = undefined, lang = undefined) {
+  const where = [lang && `lang: ${JSON.stringify(lang).replaceAll('<', '\\u003c')}`, revision && `revision: '${revision}'`, match.profile && `profile: ${JSON.stringify(match.profile)}`].filter(Boolean);
   return [
     ...pageStart(index, match.steps, match.profile),
     `// The answer to ${JSON.stringify(String(query))}${revision ? ` (keyword index revision ${revision})` : ''}, inline: this line needs no index at run time.`,
@@ -1485,7 +2115,7 @@ async function bulkFind(src, index, queries, flags, profile, emit) {
   const results = [], blocks = [], steps = [], plays = [];
   let first;
   for (const query of queries) {
-    const { matches } = await searchStore(store, index, query, Number(flags.limit ?? 1), profile);
+    const { matches } = await searchStore(store, index, query, Number(flags.limit ?? 1), profile, flags.lang);
     const { weak, best } = weakness(matches);
     const hint = weak ? buildHint(best) : undefined;
     results.push({ query, matches, weak, ...(weak ? { build: BUILD_URL } : {}) });
@@ -2019,7 +2649,7 @@ export async function main(argv, out = console.log) {
     case 'search': {
       if (args.length === 0) throw new Fail('Give some words to search for: node vfx.mjs search explosion', 2);
       const index = await loadIndex(openSource(flags.from));
-      const hits = search(index, args.join(' '), Number(flags.limit ?? 10));
+      const hits = search(index, args.join(' '), Number(flags.limit ?? 10), flags.lang);
       emit(hits, hits.length > 0 ? hits.map(printEntry).join('\n') : `No effect matches "${args.join(' ')}". Try a plainer word, such as hit, pickup, rain or explosion.`);
       return 0;
     }
@@ -2031,7 +2661,7 @@ export async function main(argv, out = console.log) {
       const index = await loadIndex(src);
       if (queries) return bulkFind(src, index, queries, flags, profile, emit);
       const query = args.join(' ');
-      const { matches, indexed, revision } = await findMatches(src, index, query, Number(flags.limit ?? 5), flags.revision, profile);
+      const { matches, indexed, revision } = await findMatches(src, index, query, Number(flags.limit ?? 5), flags.revision, profile, flags.lang);
       // A weak answer says so: below WEAK_P the effect does not fit, so build one and contribute it (BUILD_URL).
       const { weak, best } = weakness(matches);
       const hint = weak ? buildHint(best) : undefined;
@@ -2043,7 +2673,7 @@ export async function main(argv, out = console.log) {
       if (!indexed) lines.push('(searched index.json: this registry has no keyword index, so no links)');
       else lines.push(`(keyword index revision ${revision}; pin it with --revision ${revision})`);
       if (hint) lines.push(hint);
-      const code = flags.code ? pageCode(matches[0], index, query, revision, hint) : undefined;
+      const code = flags.code ? pageCode(matches[0], index, query, revision, hint, flags.lang) : undefined;
       if (code) lines.push('', code);
       emit({ query, revision, matches, weak, ...(weak ? { build: BUILD_URL } : {}), ...(code ? { code } : {}) }, lines.join('\n'));
       return 0;

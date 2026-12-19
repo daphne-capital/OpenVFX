@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, test } from 'node:test';
 import {
-  EFFECT_CAP, LINK_CAP, PRIORS, buildIndex, bucketOf, expandObjects, findIndexed, plan, playCode, playOptions, rank, splitIndex, stem, styleFromWords, words,
+  EFFECT_CAP, LINK_CAP, PRIORS, buildIndex, bucketOf, expandObjects, findIndexed, plan, playCode, playOptions, rank, splitIndex, stem, styleFromWords, unmappedWords, words,
 } from './find.ts';
 import type { FindManifest, FindRow, IndexInput, KindRow, LinkRow } from './find.ts';
 
@@ -246,6 +246,232 @@ describe('core/find', () => {
     assert.equal(ids('回復')[0], 'heal.aura');
     assert.equal(ids('lluvia de monedas')[0], 'storms/rain-of-coins', 'several English words: what all of them find');
     assert.equal(buildIndex(rows, { i18n, block: ['moneda'] }).postings.has('moneda'), false);
+  });
+
+  test('translated tokens use their own script and agree across both indexes', async () => {
+    const translated = {
+      es: ['explosión de la torre'], pt: ['fumaça do chão'], fr: ['l’éclat du soleil'], de: ['der weiße Blitz'],
+      ru: ['зелёный огонёк'], ar: ['نَـار ساطعة'], ja: ['青いカミナリ'], ko: ['번쩍이는하늘'],
+    };
+    const data = [{ id: 'other.lead', title: 'Lead' }, { id: 'spark.light', title: 'Light', find: translated }];
+    const index = buildIndex(data);
+    for (const k of ['es:de', 'es:la', 'pt:do', 'fr:du', 'de:der']) assert.equal(index.postings.has(k), false, k);
+    const files = splitIndex(index, { registry: 'locales', themes, elements });
+    const store = { manifest: JSON.parse(files.get('manifest.json')!), get: async (path: string) => JSON.parse(files.get(path)!) };
+    for (const [lang, q] of Object.entries({ es: 'explosion', 'pt-BR': 'fumaca', fr: 'éclat', de: 'weisse', ru: 'ОГОНЕК', ar: 'نار', ja: 'いカミ', ko: '이는하' })) {
+      const matches = rank(data, q, { lang });
+      assert.equal(matches[0]?.effect, 'spark.light', q);
+      assert.equal(matches[0]?.level, 'own', q);
+      assert.deepEqual(await findIndexed(q, store, { lang }), matches, q);
+    }
+  });
+
+  test('standard hits protect false friends and the word table unless a language is explicit', async () => {
+    const translated = { de: ['gift', 'brand', 'bad'], es: ['red', 'sin', 'once', 'moneda'], fr: ['pain'], ja: ['金币'] };
+    const english = { id: 'scene.words', title: 'Words', find: { en: ['gift', 'brand', 'bad', 'red', 'sin', 'once', 'pain'] } };
+    const base = [...rows, english, { id: 'scene.other', title: 'Other' }];
+    const data = [...rows, english, { id: 'scene.other', title: 'Other', find: translated }];
+    const files = splitIndex(buildIndex(data, input), { registry: 'friends', themes, elements });
+    const store = { manifest: JSON.parse(files.get('manifest.json')!), get: async (path: string) => JSON.parse(files.get(path)!) };
+    for (const [lang, terms] of Object.entries(translated)) for (const q of terms) {
+      const expected = rank(base, q, opts);
+      for (const locale of [undefined, 'en', 'zh']) assert.deepEqual(rank(data, q, { ...opts, lang: locale }), expected, q);
+      assert.deepEqual(await findIndexed(q, store), rank(base, q, { ...opts, prefix: false }), q);
+      const local = rank(data, q, { ...opts, lang });
+      assert.equal(local[0]?.effect, 'scene.other', q);
+      assert.deepEqual(local[0]?.options, {}, q);
+      assert.deepEqual(await findIndexed(q, store, { lang }), local, q);
+    }
+    for (const q of QUERIES) assert.deepEqual(rank(data, q, opts), rank(base, q, opts), q);
+    for (const q of ['bola de fuego', 'pickup.coin']) {
+      assert.deepEqual(rank(data, q, { ...opts, lang: 'es' }), rank(base, q, opts));
+      assert.deepEqual(await findIndexed(q, store, { lang: 'es' }), rank(base, q, { ...opts, prefix: false }));
+    }
+  });
+
+  test('detects distinctive scripts, keeps Han standard and falls back on a script miss', async () => {
+    const data = [
+      { id: 'storm.rain', title: 'Rain', find: { zh: ['大雨'] } },
+      { id: 'air.dust', title: 'Dust', find: { ru: ['пыль'], ar: ['غبار'], ko: ['먼지'], ja: ['砂ぼこり', 'ホコリ', '大雨'] } },
+    ];
+    const files = splitIndex(buildIndex(data), { registry: 'scripts', themes, elements });
+    const store = { manifest: JSON.parse(files.get('manifest.json')!), get: async (path: string) => JSON.parse(files.get(path)!) };
+    for (const [q, lang] of Object.entries({ ПЫЛЬ: 'ru', 'غُـبار': 'ar', 먼지: 'ko', 砂ぼこり: 'ja', ホコリ: 'ja' })) {
+      const hits = rank(data, q);
+      assert.equal(hits[0]?.lang, lang);
+      assert.equal(hits[0]?.effect, 'air.dust');
+      assert.deepEqual(await findIndexed(q, store), hits);
+      assert.equal(rank(data, q, { lang: 'en' })[0]?.lang, undefined);
+    }
+    for (const q of ['大雨', 'rain снег']) {
+      const hits = rank(data, q);
+      assert.equal(hits[0]?.effect, 'storm.rain');
+      assert.ok(!Object.hasOwn(hits[0]!, 'lang'));
+      assert.deepEqual(await findIndexed(q, store), hits);
+    }
+  });
+
+  test('Latin detection compares coverage including function words, with stable ties', async () => {
+    const data = [
+      { id: 'sky.rain', title: 'Rain' },
+      { id: 'sky.first', title: 'First', find: { es: ['bruma espesa', 'chispa', 'nube tenue', 'luz'] } },
+      { id: 'sky.second', title: 'Second', find: { pt: ['bruma', 'chispa', 'nube clara azul', 'luz brilhante'] } },
+      { id: 'sky.third', title: 'Third', find: { fr: ['étincelles', 'chispa', 'luz brillante'] } },
+      { id: 'sky.fourth', title: 'Fourth', find: { de: ['lichtblitz', 'chispa'] } },
+    ];
+    const files = splitIndex(buildIndex(data), { registry: 'rescue', themes, elements });
+    const paths: string[] = [];
+    const store = { manifest: JSON.parse(files.get('manifest.json')!), get: async (path: string) => { paths.push(path); return JSON.parse(files.get(path)!); } };
+    for (const [q, lang] of Object.entries({ bruma: 'pt', 'bruma com': 'pt', 'nube clara': 'pt', chispa: 'es', étincelles: 'fr', lichtblitz: 'de', 'luz brillante': 'fr' })) {
+      const hits = rank(data, q);
+      assert.equal(hits[0]?.lang, lang, q);
+      assert.deepEqual(await findIndexed(q, store), hits, q);
+      assert.equal(rank(data, q, { lang: 'en' })[0]?.lang, undefined);
+    }
+    for (const q of ['rain', 'rain chispa']) {
+      paths.length = 0;
+      const expected = await findIndexed(q, store, { lang: 'en' });
+      const standard = paths.splice(0);
+      assert.deepEqual(await findIndexed(q, store), expected);
+      if (q === 'rain') assert.deepEqual(paths, standard, 'known tokens need no identification');
+      else {
+        assert.ok(standard.every((path) => paths.includes(path)));
+        assert.deepEqual(paths.filter((p) => p.startsWith('dict/id.')), [`dict/id.${store.manifest.hints}.json`]);
+      }
+      assert.deepEqual(rank(data, q), expected);
+    }
+    assert.deepEqual(rank(data, 'qzxv'), rank(data, 'qzxv', { lang: 'en' }));
+  });
+
+  test('unknown Latin and Han words can select a translation while covered standard queries stay', async () => {
+    const data = [
+      { id: 'sky.rain', title: 'Rain', use: 'natural', find: { zh: ['大雨'] } },
+      { id: 'glow.aura', title: 'Aura de luz' },
+      { id: 'blast.wave', title: 'Wave', find: { ja: ['衝撃波', '大雨'], fr: ['onde de choc'], es: ['aura de curación', 'natural brillante', 'bruma intensa al amanecer'] } },
+    ];
+    const files = splitIndex(buildIndex(data), { registry: 'weak', themes, elements });
+    const store = { manifest: JSON.parse(files.get('manifest.json')!), get: async (path: string) => JSON.parse(files.get(path)!) };
+    for (const [q, lang] of Object.entries({ 衝撃波: 'ja', 'onde de choc': 'fr', 'aura de curación': 'es', 'bruma intensa': 'es' })) {
+      const hits = rank(data, q);
+      assert.equal(hits[0]?.lang, lang, q);
+      assert.equal(hits[0]?.effect, 'blast.wave', q);
+      assert.deepEqual(await findIndexed(q, store), hits, q);
+      assert.deepEqual(await findIndexed(q, store, { lang: 'zh' }), rank(data, q, { lang: 'zh' }), q);
+    }
+    for (const q of ['大雨', 'natural', 'rain bruma']) {
+      const expected = rank(data, q, { lang: 'en' });
+      assert.deepEqual(rank(data, q), expected, q);
+      assert.deepEqual(await findIndexed(q, store), expected, q);
+    }
+  });
+
+  test('a unique rare style word can break a coverage tie but a shared or frequent one cannot', async () => {
+    const data = [{ id: 'sky.burst', title: 'Explosion' }, { id: 'sky.thing', title: 'Rouge Gift' },
+      { id: 'sky.present', title: 'Gift' }];
+    const input = { dictionaries: { fr: { explosion: ['explosion'], rouge: ['red'] }, de: { gift: ['poison'], explosion: ['explosion'] } } };
+    const opts = { input, themes, elements, prefix: false };
+    const files = splitIndex(buildIndex(data, input), { registry: 'style', themes, elements });
+    const store = { manifest: JSON.parse(files.get('manifest.json')!), get: async (path: string) => JSON.parse(files.get(path)!) };
+    const red = rank(data, 'explosion rouge', opts);
+    assert.equal(red[0]?.lang, 'fr');
+    assert.deepEqual(red[0]?.options.colors, ['#ff3030']);
+    assert.deepEqual(await findIndexed('explosion rouge', store), red);
+    assert.deepEqual(rank(data, 'gift explosion', opts), rank(data, 'gift explosion', { ...opts, lang: 'en' }));
+    const shared = { dictionaries: { ...input.dictionaries, es: { rouge: ['red'], explosion: ['explosion'] } } };
+    assert.equal(rank(data, 'explosion rouge', { ...opts, input: shared })[0]?.lang, undefined);
+  });
+
+  test('a translated primary name beats the same phrase in a later position', async () => {
+    const data = [
+      { id: 'air.wave', title: 'Air', quality: 0.58, find: { ru: ['волна воздуха', 'ударная волна'] } },
+      { id: 'blast.wave', title: 'Wave', quality: 0.52, find: { ru: ['ударная волна', 'взрыв'] } },
+    ];
+    const files = splitIndex(buildIndex(data), { registry: 'names', themes, elements });
+    const store = { manifest: JSON.parse(files.get('manifest.json')!), get: async (path: string) => JSON.parse(files.get(path)!) };
+    const hits = rank(data, 'ударная волна');
+    assert.deepEqual(hits.map((m) => m.effect), ['blast.wave', 'air.wave']);
+    assert.equal(hits[0]?.p, hits[1]?.p);
+    assert.deepEqual(await findIndexed('ударная волна', store), hits);
+  });
+
+  test('dictionary alternatives carry style options and load only the selected dictionary', async () => {
+    const data = [{ id: 'sky.star', title: 'Star' }, { id: 'blast.wave', title: 'Explosion', elemental: true }];
+    const input = { dictionaries: {
+      es: { estallido: ['explosion'], roja: ['red'], grande: ['big'], helada: ['icy'] },
+      fr: { détonation: ['explosion'], rouge: ['red'] },
+    } };
+    const files = splitIndex(buildIndex(data, input), { registry: 'dict', themes, elements: ['ice'] });
+    const calls: string[] = [];
+    const store = { manifest: JSON.parse(files.get('manifest.json')!), get: async (path: string) => { calls.push(path); return JSON.parse(files.get(path)!); } };
+    await findIndexed('explosion', store);
+    assert.equal(calls.some((p) => p.startsWith('dict/')), false);
+    const q = 'estallido roja grande';
+    const hits = rank(data, q, { input, lang: 'es', elements: ['ice'] });
+    assert.equal(hits[0]?.effect, 'blast.wave');
+    assert.deepEqual(hits[0]?.options, { colors: ['#ff3030'], scale: 1.5 });
+    assert.deepEqual(await findIndexed(q, store, { lang: 'es' }), hits);
+    assert.ok(calls.includes(`dict/es.${store.manifest.slices.es}.json`));
+    assert.ok(calls.some((p) => p.startsWith('dict/es/')));
+    assert.ok(!calls.some((p) => p.startsWith('dict/fr') || p.startsWith('dict/id')));
+    assert.equal(rank(data, 'estallido helada', { input, lang: 'es', elements: ['ice'] })[0]?.options.element, 'ice');
+  });
+
+  test('Spanish and Portuguese use English glosses only after language selection and keep literal names', async () => {
+    const data = [
+      { id: 'sky.light', title: 'Light', find: { es: ['onda solar'], pt: ['onda solar'] } },
+      { id: 'sky.ring', title: 'Ring', find: { en: ['solar ring'] } },
+    ];
+    const words = { onda: ['ring', 'circle'], solar: ['solar'], anillo: ['ring', 'circle'], grande: ['big'] };
+    const input = { dictionaries: { es: words, pt: words } };
+    const files = splitIndex(buildIndex(data, input), { registry: 'gloss', themes, elements });
+    const store = { manifest: JSON.parse(files.get('manifest.json')!), get: async (path: string) => JSON.parse(files.get(path)!) };
+    for (const lang of ['es', 'pt']) {
+      const opts = { input, themes, elements, lang, prefix: false };
+      assert.equal(rank(data, 'onda solar', opts)[0]?.effect, 'sky.light');
+      const hits = rank(data, 'solar anillo grande', opts);
+      assert.equal(hits[0]?.effect, 'sky.ring');
+      assert.equal(hits[0]?.matched, 2);
+      assert.equal(hits[0]?.options.scale, 1.5);
+      assert.equal(hits[0]?.lang, lang);
+      assert.deepEqual(await findIndexed('solar anillo grande', store, { lang }), hits);
+    }
+  });
+
+  test('dictionary stops, two-word units and Japanese unknown spans are distinct', async () => {
+    const data = [{ id: 'sky.ring', title: 'Ring' }, { id: 'sky.light', title: 'Light', find: { ja: ['光線'] } }];
+    const input = { dictionaries: { es: { 'luz intensa': ['ring'], luz: ['light'], tambien: [] }, ja: { 光: ['light'], の: [], 輪: ['ring'] } } };
+    assert.deepEqual(unmappedWords('光の未知輪', 'ja', input.dictionaries.ja), ['未知']);
+    assert.deepEqual(unmappedWords('también luz intensa', 'es', input.dictionaries.es), []);
+    const files = splitIndex(buildIndex(data, input), { registry: 'units', themes, elements });
+    const store = { manifest: JSON.parse(files.get('manifest.json')!), get: async (path: string) => JSON.parse(files.get(path)!) };
+    for (const [lang, q] of [['es', 'también luz intensa'], ['ja', '光線の輪']] as const) {
+      const hits = rank(data, q, { input, lang, prefix: false });
+      if (lang === 'es') assert.equal(hits[0]?.effect, 'sky.ring');
+      assert.deepEqual(await findIndexed(q, store, { lang }), hits);
+    }
+  });
+
+  test('dictionary word forms, compounds, particles and Japanese segments reach English tokens', () => {
+    const data = [{ id: 'sky.ring', title: 'Ring' }, { id: 'sky.light', title: 'Light' }];
+    const cases: [string, string, string, string][] = [
+      ['es', 'anillo', 'anillos', 'ring'], ['es', 'luminoso', 'luminosas', 'light'],
+      ['pt', 'clarão', 'clarões', 'light'], ['pt', 'luz', 'luzes', 'light'],
+      ['fr', 'signal', 'signaux', 'light'], ['fr', 'anneau', 'anneaux', 'ring'],
+      ['de', 'licht', 'lichter', 'light'], ['de', 'leuchte', 'leuchten', 'light'],
+      ['ru', 'кольцо', 'кольцами', 'ring'], ['ru', 'свет', 'светом', 'light'],
+      ['ar', 'إضاءة', 'والاضاءه', 'light'], ['ar', 'حلقة', 'بالحلقة', 'ring'],
+      ['ko', '빛', '빛으로', 'light'], ['ko', '고리', '고리는', 'ring'],
+      ['ja', '光', '光の', 'light'], ['ja', 'リング', 'リングが', 'ring'],
+    ];
+    for (const [lang, key, q, english] of cases) {
+      const input = { dictionaries: { [lang]: { [key]: [english] } } };
+      const hit = rank(data, q, { lang, input })[0];
+      assert.equal(hit?.effect, `sky.${english}`, q);
+      assert.equal(hit?.lang, lang, q);
+    }
+    const input = { dictionaries: { de: { schockwelle: ['shockwave'], ring: ['ring'] }, ko: { 빨간색: ['red'], 빛: ['light'] } } };
+    assert.equal(rank(data, 'schockwellenring', { lang: 'de', input })[0]?.effect, 'sky.ring');
+    assert.deepEqual(rank(data, '빨간 빛', { lang: 'ko', input })[0]?.options.colors, ['#ff3030']);
   });
 
   test('blocked terms are never indexed', () => {

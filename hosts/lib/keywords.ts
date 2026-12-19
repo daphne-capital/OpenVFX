@@ -108,7 +108,7 @@ export function createKeywords(setup: KeywordSetup): KeywordRuntime {
     return store;
   };
 
-  const find = async (words: string, o?: KeywordOptions): Promise<Match[]> => findIndexed(String(words ?? ''), await storeOf(indexOf(o), o?.revision), { profile: o?.profile, theme: o?.theme, limit: o?.limit ?? 5 });
+  const find = async (words: string, o?: KeywordOptions): Promise<Match[]> => findIndexed(String(words ?? ''), await storeOf(indexOf(o), o?.revision), { lang: o?.lang, profile: o?.profile, theme: o?.theme, limit: o?.limit ?? 5 });
 
   const loading = new Map<string, Promise<EffectDef>>();
   const installed = (id: string): EffectDef | undefined => setup.effects.find((e) => e.id === id);

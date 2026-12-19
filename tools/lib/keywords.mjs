@@ -33,6 +33,8 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, join } from 'node:path';
 import { ROOT } from './effects.mjs';
+import { dictDir, readDictionaries } from './dictionaries.mjs';
+import { phraseDir, phraseFiles, phraseLanguages, readPhrases } from './i18n.mjs';
 import { searchFit } from './search-fit.mjs';
 import { compiledDir, forgetHashes, isCurrent, linkKey } from './links.mjs';
 import { bestJudged, pOfGrade, pOfRule, UNMEASURED_JUDGE, UNMEASURED_RULE } from './calibrate.mjs';
@@ -102,6 +104,8 @@ function inputFiles(root, registry) {
   one('keywords/head.json');
   one('keywords/block.json');
   all('keywords/i18n');
+  all(dictDir);
+  for (const file of phraseFiles(join(root, phraseDir))) one(`${phraseDir}/${file}`);
   return files;
 }
 
@@ -305,10 +309,20 @@ export async function readInputs(root = ROOT, registry = join(root, 'registry'))
     if (own.en.length !== (row.find?.en ?? []).length || own.zh.length !== (row.find?.zh ?? []).length) row.find = { ...(row.find ?? {}), en: own.en, zh: own.zh };
   }
   const aliases = isObject(index.aliases) ? Object.fromEntries(Object.entries(index.aliases).filter(([, v]) => typeof v === 'string')) : {};
+  // Source files supersede a stale registry, including removals. Standalone registries carry their own phrases.
+  if (existsSync(join(root, phraseDir))) {
+    const phrases = readPhrases(root, rows, aliases, warnings);
+    for (const row of rows) {
+      if (!phrases.has(row.id) && !phraseLanguages.some((lang) => row.find?.[lang])) continue;
+      row.find = { ...row.find };
+      for (const lang of phraseLanguages) delete row.find[lang];
+      Object.assign(row.find, phrases.get(row.id));
+    }
+  }
   if (skipped.length > 0) warnings.push(`${skipped.length} link(s) left out as malformed, for example: ${skipped.slice(0, 5).join('; ')}`);
   return {
     rows, themes, registry: String(index.revision ?? ''),
-    input: { links, kinds, aliases, block, priors, i18n },
+    input: { links, kinds, aliases, block, priors, i18n, dictionaries: readDictionaries(root) },
     counts: { languages: Object.keys(i18n).length, terms: Object.values(i18n).reduce((n, t) => n + Object.keys(t).length, 0), judged, compiled, replaced, stale, rejected, tagged, tagLinks, tagOwn, links: links.length, kinds: kinds.length, blocked: block.length },
     warnings,
   };
@@ -333,6 +347,13 @@ export function inputsHash(root = ROOT, findSource = '', registry = join(root, '
 /** The files a manifest names (paths inside the index folder), reading its hash tables from `dir`. */
 function namedBy(dir, manifest, find) {
   const out = new Set();
+  for (const [lang, hash] of Object.entries(manifest.slices ?? {})) {
+    const table = `dict/${lang}.${hash}.json`;
+    out.add(table);
+    if (existsSync(join(dir, table))) readJson(join(dir, table)).forEach((h, n) => out.add(`dict/${lang}/${n}.${h}.json`));
+  }
+  if (manifest.hints) out.add(`dict/id.${manifest.hints}.json`);
+  for (const [lang, hash] of Object.entries(manifest.dict ?? {})) out.add(`dict/${lang}.${hash}.json`);
   for (const [group, hashes] of Object.entries(manifest.files ?? {})) hashes.forEach((h, n) => out.add(find.filePath(group, n, h)));
   for (const [group, tables] of Object.entries(manifest.tables ?? {})) {
     tables.forEach((th, t) => {
@@ -411,7 +432,7 @@ export function writeIndex(dir, files, find, { keep = Infinity, verify = false }
       }
     }
   };
-  for (const group of ['t', 'e', 'l', 'x', 'fit']) visit(group);
+  for (const group of ['t', 'e', 'l', 'x', 'fit', 'dict']) visit(group);
   return { written, removed, revisions: kept.length };
 }
 
@@ -421,7 +442,7 @@ export function writeIndex(dir, files, find, { keep = Infinity, verify = false }
  */
 export async function buildKeywords({ root = ROOT, registry = join(root, 'registry'), force = false, keep = Infinity, find } = {}) {
   const started = Date.now();
-  const findSource = [join(ROOT, 'core', 'find.ts'), import.meta.filename, join(import.meta.dirname, 'search-fit.mjs'), join(import.meta.dirname, 'calibrate.mjs'), join(import.meta.dirname, 'links.mjs'), join(ROOT, 'elements', 'index.ts')]
+  const findSource = [join(ROOT, 'core', 'find.ts'), import.meta.filename, join(import.meta.dirname, 'i18n.mjs'), join(import.meta.dirname, 'dictionaries.mjs'), join(import.meta.dirname, 'search-fit.mjs'), join(import.meta.dirname, 'calibrate.mjs'), join(import.meta.dirname, 'links.mjs'), join(ROOT, 'elements', 'index.ts')]
     .map((file) => readFileSync(file, 'utf8')).join('\0');
   const hash = inputsHash(root, findSource, registry);
   const dir = join(registry, KEYWORD_DIR);

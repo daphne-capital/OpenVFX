@@ -102,10 +102,16 @@ OpenVFX.play(host.vfx, 'red explosion', { x: 320, y: 180 });
   to the player (`fx.add`) and plays it with the options the words and its link ask for under yours; a link to a pair
   loads both and plays them as one combination (`fx.compose`). It always plays something: with no word matched, the
   nearest kind's lead effect, at a low `p`. It resolves with the handle.
-- `OpenVFX.find(words, { limit })` resolves with the matches, best first: `{ kind, id, effect, title, p, q, level,
+- `OpenVFX.find(words, { limit, lang })` resolves with the matches, best first: `{ kind, id, effect, title, p, q, level,
   why, options, steps, ... }`, `kind` being `'effect'`, `'link'` or `'kind'`, `steps` every effect to play with its
   options (two for a pair), ranked by `p * q`. Colour words (`red`, `gold`), art styles (`pixel`, `cartoon`), element
   words for effects that take one (`icy`, `toxic`) and an effect's variant named in full become `options`.
+  Without `lang`, search detects Cyrillic, Arabic, Hangul and Japanese kana. Otherwise vocabulary coverage
+  decides whether to use Japanese for Han-only text or Spanish, Portuguese, French or German for Latin text. A translated hit reports its language in `match.lang`. Pass `{ lang: document.documentElement.lang }` to `find` or as the fourth
+  argument of `play` to prefer the page language; `en` and `zh` force standard search. See
+  [Other languages](KEYWORDS.md#other-languages) for the exact matching order. Dictionaries load on demand;
+  `await OpenVFX.find('explosión roja grande', { lang: 'es' })` can use English keyword matches with the same
+  red and size options as `big red explosion`. Passing the language skips the identification step.
 - `OpenVFX.load(id)` adds one effect's script and resolves with its definition (an earlier id loads the live one). It adds each script once however
   often it is asked for, and answers from `OpenVFX.EFFECTS` for an effect already there (with `openvfx.all.js`).
 - The index is fetched from `k/v1/` beside the runtime's registry, the scripts from the runtime's own folder. Pass

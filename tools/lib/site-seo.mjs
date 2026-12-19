@@ -360,13 +360,19 @@ function renderFilterStrip({ genres, categories, effects, lang = LANGUAGES[0] })
 </div>`;
 }
 
+/** Keep the gallery's local search data limited to the language of this page. */
+const phraseAttribute = (rec, lang) => {
+  const phrases = lang.code === 'en' || lang.code === 'zh' ? [] : rec.find[lang.code] ?? [];
+  return phrases.length ? ` data-phrases="${esc(phrases.join(' '))}"` : '';
+};
+
 /** Pre-rendered effect card: fully crawlable HTML with `<a href>` to the effect's page, upgraded live by gallery.js. */
 function renderEffectCard(rec, rel, { inspect = true, lang = LANGUAGES[0] } = {}) {
   const b = uiOf(lang.code).board;
   const href = `${rel}${effectUrlPath(rec.id)}`;
   const kw = [...rec.find.en, ...rec.find.zh].slice(0, 6).join(', ');
   const label = tEffect(rec.id, lang.code, rec.title);
-  return `<article class="card" data-effect="${esc(rec.id)}"${inspect ? ' data-inspect="1"' : ''}>
+  return `<article class="card" data-effect="${esc(rec.id)}"${inspect ? ' data-inspect="1"' : ''}${phraseAttribute(rec, lang)}>
   <canvas aria-label="${esc(label)} (${esc(rec.id)}) live preview"></canvas>
   <div class="card-body">
     <h3><a class="card-link" href="${href}">${esc(label)}</a></h3>
@@ -1419,7 +1425,7 @@ ${rec.bindings.length ? rec.bindings.map((b) => `- \`${b.event}\`: \`fx.cue('${b
     const capHead = `<table class="matrix-table"><thead><tr><th>Effect</th><th>Category</th><th>Timing</th><th>Duration</th><th>Elemental</th><th>Layers</th><th>Params</th><th>Parts</th><th>Variants</th><th>Sounds</th><th>Feel</th><th>Warp</th><th>Flash</th><th>Size</th></tr></thead><tbody>`;
     const capTable = `<div class="scroll-x">${Array.from({ length: Math.ceil(allEffects.length / 64) }, (_, i) =>
       `<div class="cap-batch">${capHead}
-      ${allEffects.slice(i * 64, (i + 1) * 64).map((e) => `<tr data-filter-row data-filter-hay="${esc([e.id, e.title, e.category, e.timing, ...e.layers, ...e.find.en, ...e.find.zh].join(' '))}">
+      ${allEffects.slice(i * 64, (i + 1) * 64).map((e) => `<tr data-filter-row${phraseAttribute(e, lang)} data-filter-hay="${esc([e.id, e.title, e.category, e.timing, ...e.layers, ...e.find.en, ...e.find.zh].join(' '))}">
         <td><a href="${rel}${effectUrlPath(e.id)}"><strong>${esc(e.title)}</strong></a><br><span class="mono" style="color:var(--faint)">${esc(e.id)}</span></td>
         <td><a href="${rel}categories/${e.category}/">${esc(e.category)}</a></td>
         <td>${esc(e.timing)}</td>

@@ -118,12 +118,125 @@ The words the library answers come from five places:
   the game genres, and a few hundred **head keywords**, the terms asked most (`keywords/head.json`).
 - **The catalogue**: hundreds of thousands of effect ideas grouped in domains and families (`catalog/domains/`).
   Each idea is a keyword with a title and a short description.
-- **Other languages**: `keywords/i18n/<language>.json` maps words in each language of the site to English index
-  words, so a search in that language reaches the same effects.
+- **Other languages**: per-effect phrases and term tables, described below.
 
 Names of brands, games, studios, franchises and their characters are never keywords: `keywords/block.json` lists
 them, and `node tools/hygiene.mjs check` fails when one appears in anything served. Near-duplicate ideas are folded
 to one by `node tools/hygiene.mjs fold`.
+
+## Other languages
+
+Search works without a language hint. If you know the page language, pass it to avoid ambiguous spellings.
+`OpenVFX.find`, the last argument of `OpenVFX.play`, `rank` and `findIndexed`
+accept `lang`; `vfx.mjs find` and `search` take `--lang`. Use `es`, `pt`, `fr`, `de`, `ru`, `ar`, `ja` or `ko`.
+A regional tag such as `pt-BR` selects `pt`.
+
+```js
+const [match] = await OpenVFX.find(words, { lang: document.documentElement.lang });
+await OpenVFX.play(fx, 'lluvia de ceniza', { x, y }, { lang: 'es' });
+```
+
+```sh
+node vfx.mjs find "lluvia de ceniza" --lang es --code
+```
+
+- With no `lang`, Cyrillic tries `ru`, Arabic script `ar`, Hangul `ko`, and hiragana or katakana `ja`, in that
+  order of precedence. A miss continues to standard search. Han-only text tries Chinese first.
+- Standard phrases and the existing `keywords/i18n/<lang>.json` term tables take precedence. Fully covered
+  unaccented queries stay standard unless a translated phrase matches literally or a rare style word resolves
+  the ambiguity. Strong standard matches retain shared spellings such as `regen`.
+- A compact vocabulary filter estimates coverage, counting function words. Compare up to three candidates
+  within one token of the leader. Prefer an exact phrase, then the highest returned probability, then standard,
+  `es`, `pt`, `fr`, `de` in that order. Only `ja` competes with Chinese for Han-only text. A lower-coverage
+  reading of the same effect keeps the standard answer. Use explicit `lang` for ambiguous spellings.
+- In a multiword query, a word such as `rouge` can select a language when it occurs in fewer than two standard
+  effects, isn't an English style word, and its first dictionary meaning is a style in only one tied language.
+  The first phrase of each effect (its name) outranks later phrases of equal quality.
+- Explicit `lang` disables detection. A supported translation language tries only its own keys first
+  (for example `de:gift`), then standard search. `en`, `zh`, unsupported languages and literal effect ids use
+  standard search directly.
+
+A translated hit sets `match.lang` (also in `vfx.mjs find --json`). Standard results have no `lang` field.
+Translated tokens use their dictionary meanings, not English lookalikes: Spanish `red` does not request red,
+but `explosión roja grande` requests red and `scale: 1.5`. For Latin words of three letters or fewer on their
+own, detection requires a whole localized phrase. Unambiguous standard queries need no vocabulary download.
+
+Latin words lose accents and common articles and prepositions. Russian folds `ё` to `е`; Arabic ignores vowel
+marks and tatweel. Japanese and Korean match runs and substrings like Chinese, including kana and Hangul. Whole
+runs are indexed at any length; all substrings are indexed up to a run length of 12. Registry rows expose the
+phrases as `find.<lang>`. The split index stores their weighted keys, not a second copy of the text on effect pages.
+
+### Dictionaries and word forms
+
+When a language is selected, its dictionary adds English alternatives to the subject words.
+Spanish and Portuguese keep exact translated phrases first. Otherwise the resolver reads the first listed
+meanings as an English query, including style words, and offers later meanings as alternatives of the same
+subject. It picks the language before applying this English reading, so an unrelated meaning cannot win a
+language tie. Other languages combine their own words with English alternatives at reduced weight.
+They reach the same effects, links, kinds and variant names as English tokens. Exact translated names and
+phrases have priority. Colours, size, speed, materials, elements and themes use the ordinary play-option rules.
+For in-memory search pass `input.dictionaries` to `rank` or `buildIndex` as `{ es: { roja: ['red'] }, ... }`.
+The optional `manifest.hints` hash names `dict/id.<hash>.json` for scripts that need disambiguation.
+The `manifest.slices` hashes pin tables at `dict/<lang>.<hash>.json`. Each table lists hashes for
+`dict/<lang>/<number>.<hash>.json` slices of normalized words and their postings. English alternatives
+normally share English slices across languages. Spanish and Portuguese bundle the English postings in their
+word slices to avoid a request for each sense. Older indexes with `manifest.dict` or no dictionary still work.
+
+Literal words remain searchable alongside alternate forms. Spanish, Portuguese and French recognize common
+plural and gender endings. German folds umlauts and matches inflections and compounds whose two parts are
+known. Russian recognizes common case endings. Arabic folds letter variants and tries prefixes and the article
+only with a known base. Korean similarly checks particles. Japanese matches runs longest-first against
+stored phrases and the dictionary, retaining unrecognized spans for diagnostics. Two-word dictionary entries
+are matched before splitting compounds. A token contributes only its best match to each candidate.
+These are small spelling rules, not a general translator.
+
+```sh
+node tools/i18n.mjs import-dict <dir> [<more-dirs>...]
+node tools/i18n.mjs check
+node tools/i18n.mjs report
+node tools/keywords.mjs
+```
+
+Supply `<dir>/<lang>/part-0.json` through `part-13.json` as available, each shaped like
+`{ "v": 1, "lang": "es", "part": 0, "words": { "red": ["rojo", "roja"] } }`.
+Use up to four lowercase translations per English word, each one or two words in the target script. An empty
+list supplies no mapping. Import the complete set of parts together: import replaces each supplied language
+with the sorted inverse map `keywords/i18n/dict/<lang>.json`. Multiple English alternatives are allowed.
+A separate directory may contain direct `gapfill-<lang>.json` files such as
+`{ "lang": "es", "words": { "roja": ["red"], "tambien": [] } }`. Here an empty list marks a word to
+ignore, even if it occurred in an inverted source. This does not change `keywords/i18n/es.json` or the default word tables.
+
+### Measuring translated queries
+
+`node tools/i18n.mjs bench` reports acceptable effects at rank one and in the first three, both with and without
+`lang`, using the same graded effect ids for every language. Add `--misses` for up to 15 automatic misses per
+language where English hit, including unmapped tokens and the selected language. These diagnostics identify
+possible causes, not new grades. The fixtures are isolated from the English benchmark under `keywords/bench/i18n/`.
+Use `--set b` on both import and measurement for a separate held-out set in `keywords/bench/i18n/b/`.
+To replace them, `node tools/i18n.mjs import-bench <dir>` reads `sample.json` with
+`{ "queries": [{ "n": 1, "q": "rain", "y": ["weather.rain"] }] }` and `out-<lang>.json` files with
+`{ "lang": "es", "queries": { "1": "lluvia" } }`.
+
+### Importing phrases
+
+Use a current `registry/index.json` for coverage and id checks. A chunk in `<dir>/<lang>/` looks like this:
+
+```json
+{ "v": 1, "lang": "es", "chunk": "00", "effects": { "weather.rain": ["lluvia", "gotas de lluvia"] } }
+```
+
+```sh
+node tools/i18n.mjs import <dir>
+node tools/i18n.mjs check
+node tools/i18n.mjs report
+node tools/registry.mjs --keywords
+```
+
+Import replaces the listed ids only, keeping other entries and sorting ids in
+`keywords/i18n/phrases/<lang>/<category>.json`. Each file has the chunk format without `chunk`; the category is
+before the dot in each id. Use 1–8 distinct, nonempty phrases per id in the language's script. Invalid files,
+repeated entries and blocked names fail validation. Former ids resolve through aliases. Unknown or retired ids
+produce warnings and do not count towards coverage. `report` counts served effects, excluding quality zero.
 
 ## Links
 
