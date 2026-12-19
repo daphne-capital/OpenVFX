@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.cord-drop",
+  "src": {
+    "effects/ambient/cord-drop.ts": "8307425b3f8558f47244704cae65a01744cc71f19e5a128d545fcf835eac5bcb"
+  },
+  "kind": "cord",
+  "kind2": null,
+  "objects": [
+    "boards"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "earth"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T00:40:22.254Z",
+  "passes": 1,
+  "note": "Braided cord falls into overlapping coils with a contact shadow.",
+  "flags": [
+    "moving-matter:boards"
+  ]
+}

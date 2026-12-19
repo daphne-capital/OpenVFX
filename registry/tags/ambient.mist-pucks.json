@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.mist-pucks",
+  "src": {
+    "effects/ambient/mist-pucks.ts": "8e8c2d714e7e4aa6cc57be3d06b616cc714404305242d973402106cc6c765698"
+  },
+  "kind": "fog",
+  "kind2": null,
+  "objects": [
+    "pucks"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": [
+      "trail",
+      "ice"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T00:40:22.150Z",
+  "passes": 1,
+  "note": "Low banks of mist glide and curl over moving reflections.",
+  "flags": []
+}

@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "nature.flock-shadow-split",
+  "src": {
+    "effects/nature/flock-shadow-split.ts": "7b13a3bfe0d985271ffe9d80f50da75c98f46f4c4ecfdf3dc0f4ca44a9a004cd"
+  },
+  "kind": "flock",
+  "kind2": "shadow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "shadow"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T00:40:22.219Z",
+  "passes": 1,
+  "note": "Flock members bank apart and regroup around a passing shadow.",
+  "flags": []
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.flour-crumb-slide",
+  "src": {
+    "effects/ambient/flour-crumb-slide.ts": "2baf51ed0fdba881a92e26b85989f8c4ec7cfc50f52ec4ac4d2aee4b4990ecd3"
+  },
+  "kind": "grains",
+  "kind2": "debris",
+  "objects": [
+    "stone"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": [
+      "destruction"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T00:40:22.279Z",
+  "passes": 1,
+  "note": "Fine powder and larger clumps skid and spill over an edge.",
+  "flags": []
+}

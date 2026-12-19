@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "fire.roof-to-roof",
+  "src": {
+    "effects/fire/roof-to-roof.ts": "f5759fdc7fe9d78b93c8bc90b124b3824128b88a5491f104ec3a2e6022903f77"
+  },
+  "kind": "flame",
+  "kind2": "trail",
+  "objects": [
+    "houses"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire",
+      "destruction"
+    ],
+    "c": [
+      "projectile"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T00:40:22.069Z",
+  "passes": 1,
+  "note": "Arcing firebrands ignite successive rows of flames and sparks.",
+  "flags": []
+}

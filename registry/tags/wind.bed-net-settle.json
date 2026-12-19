@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "wind.bed-net-settle",
+  "src": {
+    "effects/wind/bed-net-settle.ts": "3ee235b63cc51be3faf08ac5dbc27909a31c8541c4128dac19bf2d34cb3bed1c"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [
+    "bed",
+    "hoop"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T00:40:22.106Z",
+  "passes": 1,
+  "note": "Suspended mesh threads, seams and hem flutter to rest.",
+  "flags": [
+    "moving-matter:bed",
+    "moving-matter:hoop"
+  ]
+}
