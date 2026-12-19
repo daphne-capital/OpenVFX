@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "liquid.molten-glass-pour",
+  "search": {
+    "variants": {
+      "waterSheet": {
+        "e": [
+          "pouring water sheet into beads",
+          "water curtain separating into droplets"
+        ],
+        "c": [
+          "falling strings of water beads"
+        ]
+      }
+    }
+  }
+}

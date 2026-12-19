@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "arcane.crumbling-wand",
+  "search": {
+    "variants": {
+      "coolingRing": {
+        "e": [
+          "cooling grey ring crumbling",
+          "silver hoop disintegrating into ash"
+        ],
+        "c": [
+          "gray circle breaking apart"
+        ]
+      }
+    }
+  }
+}
