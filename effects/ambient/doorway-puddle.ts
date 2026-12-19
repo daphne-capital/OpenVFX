@@ -59,6 +59,11 @@ export default defineEffect({
       params: { clouds: 1, opening: 0.43, depth: 0.73, breeze: 0.045, waves: 5 },
       colors: ['#439fce', '#214379', '#bce5ff', '#fffde8'],
     },
+    wetSandSky: {
+      about: 'Pale clouds drift across a thin blue sheen on wet golden sand.',
+      params: { radius: 2.92, depth: 0.45, clouds: 1, opening: 0.43, drift: -0.025, breeze: 0.026, waves: 5, shine: 0.21 },
+      colors: ['#dbbc8b', '#987357', '#83b7da', '#aaeaff'], speed: 0.72,
+    },
     porchLight: {
       about: 'A narrow golden doorway shines in a quiet pool at dusk.',
       params: { waves: 3, breeze: 0.024, opening: 0.24, drift: 0.17, depth: 0.8 },

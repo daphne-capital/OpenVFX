@@ -1,16 +1,16 @@
 {
   "id": "ambient.trill-colour-flicker",
-  "author": "build-d-708",
+  "author": "astra-build-6656",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/trill-colour-flicker.ts": "2c2a5de42473074a2f9060827d86de870a23f6fd604b218a242d3d52481f4e2f",
+    "effects/ambient/trill-colour-flicker.ts": "6c851532ece08fee8e1800f26f87aa6ab2080eaab06ad3e4b4b48dd2eff62e3d",
     "shapes/ambient-trill-colour-flicker.ts": "32893fb5f3a188a5818b743e066971c8ee3fb7872a3c5a9a23dae2b0df2a9633",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "sheet": "2bce17153151c8f20d49135526db4c8d52a39983fe0a8b11169d1ab8be7e6ee1",
-  "at": "2026-12-17T10:51:48.924Z",
+  "sheet": "2887030b4022617695f90a88df711e20d087e85dc2e7d0ea0eed94c7ad649a4a",
+  "at": "2026-12-19T06:03:35.559Z",
   "history": []
 }

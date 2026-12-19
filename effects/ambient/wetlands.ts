@@ -231,6 +231,16 @@ export default defineEffect({
       },
       volume: 0.7, pitch: 1.25,
     },
+    milkSimmer: {
+      about: 'Small bubbles break the surface of simmering milk, each leaving one thin ring that spreads and fades.',
+      colors: ['#fff2cc', '#cda478', '#fffdf4'], glow: 0.12, volume: 0.45,
+      params: { bubbles: 3, size: 1.2, depth: 1.6, rise: 0.8, wobble: 0.12, spread: 0.88, ripples: 1.25, rings: 1, spray: 0, silt: 0, seep: 0, width: 4.2, shimmer: 0.4 },
+      parts: {
+        surface: { colors: ['#fff6de', '#fff0d1', '#fffdf4'], size: 5, offset: [0, -0.035] },
+        bubbles: { brightness: 1.4 },
+        ripples: { colors: ['#fff9e7', '#d9ac71', '#fff8df'], brightness: 1.8 },
+      },
+    },
     muddySilt: {
       about: 'A cloud of brown silt billows from the pond bed and thins into drifting grains beneath the water surface.',
       colors: ['#588c91', '#9f693e', '#a2c5bf'], speed: 0.7, glow: 0, volume: 0,

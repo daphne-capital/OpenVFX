@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "nature.firefly-ring-exchange",
+  "search": {
+    "variants": {
+      "repellent": {
+        "e": [
+          "pulsing light ring repelling insects",
+          "light pulses scatter bugs"
+        ],
+        "c": [
+          "insect repellent wave"
+        ]
+      }
+    }
+  }
+}

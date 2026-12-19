@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "destruction.sagging-bookshelf",
+  "search": {
+    "variants": {
+      "slidingBooks": {
+        "e": [
+          "books sliding off tilted shelf",
+          "books tumbling from bookshelf"
+        ],
+        "c": [
+          "sloping shelf spills books"
+        ]
+      }
+    }
+  }
+}

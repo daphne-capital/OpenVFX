@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.doorway-puddle",
   "src": {
-    "effects/ambient/doorway-puddle.ts": "5922d07fd2378324ca63ec35819c1fde1c611b2ea8fbea6157fc797e5af66978"
+    "effects/ambient/doorway-puddle.ts": "86bf0d0308bbe71c3cba9705f63ca46c89b0e7c948fab8d65f05fdb84012a255"
   },
   "kind": "reflect",
   "kind2": null,
@@ -79,6 +79,17 @@
         "c": [
           "wind streaks on water",
           "strong draught ripples"
+        ]
+      },
+      "wetSandSky": {
+        "e": [
+          "moving sky reflection wet sand",
+          "clouds reflected on wet sand",
+          "sky mirrored on beach"
+        ],
+        "c": [
+          "wet beach at low tide",
+          "shimmering shoreline"
         ]
       }
     },

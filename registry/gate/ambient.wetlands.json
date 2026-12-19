@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/wetlands.ts": "75303eed25e686642abe92aada4e6bdbb2e5d468b344177bf0345903571f3216",
+    "effects/ambient/wetlands.ts": "97c93ad50814c33abf5af2ad3379e783780a5eb5ad63cb2012da4b053512ce8c",
     "shapes/ambient-wetlands.ts": "4c3f2fc25781f7ebd2845afec9f7cd6526076e68d9e6f3589306f3c720eea79b"
   },
-  "core": "6c72e12c8",
+  "core": "3d8004f42",
   "warned": [
     "has-event"
   ],
@@ -41,6 +41,7 @@
       "mini",
       "abyss",
       "bubbleCloud",
+      "milkSimmer",
       "muddySilt"
     ],
     "variantReach": {
@@ -50,6 +51,7 @@
       "mini": 2.039,
       "abyss": 3.609,
       "bubbleCloud": 3.377,
+      "milkSimmer": 2.1,
       "muddySilt": 2.391
     },
     "closest": {

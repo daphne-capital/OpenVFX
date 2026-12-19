@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.trill-colour-flicker",
   "src": {
-    "effects/ambient/trill-colour-flicker.ts": "2c2a5de42473074a2f9060827d86de870a23f6fd604b218a242d3d52481f4e2f"
+    "effects/ambient/trill-colour-flicker.ts": "6c851532ece08fee8e1800f26f87aa6ab2080eaab06ad3e4b4b48dd2eff62e3d"
   },
   "kind": "other",
   "kind2": null,
@@ -137,6 +137,18 @@
           "glowing beam crossover",
           "twin beam pulse",
           "energy wave braid"
+        ]
+      },
+      "lingeringBlueFlicker": {
+        "e": [
+          "sound triggers lingering blue flicker",
+          "blue light after sound",
+          "flickering blue echo",
+          "blue pulse fading after note"
+        ],
+        "c": [
+          "audio cue afterglow",
+          "sound wave shimmer"
         ]
       }
     },
