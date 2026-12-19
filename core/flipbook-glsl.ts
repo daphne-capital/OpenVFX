@@ -3,9 +3,21 @@ export const MAX_SHEET_LIGHTS = 14;
 export const SHEET_FS = `
 uniform vec4 uSheet[${5 + 2 * MAX_SHEET_LIGHTS}];
 uniform sampler2D uSixWay;
+#ifdef VOLUME_SHEET
+vec4 vSheetU; vec3 vSheetV, vSheetPos, vSheetCenter;
+float volumeShadow(vec3 delta);
+vec3 foldColor;
+float foldAngle, foldSky;
+// Limit total in-scatter, not each channel, preserving hue and sky contrast.
+vec3 volumeScatter(vec3 scatter, float sky) {
+  float peak = max(scatter.r,max(scatter.g,scatter.b));
+  return scatter*((.27+.5*sky)*mix(.55,1.,foldAngle)/(1.+1.4*peak));
+}
+#else
 flat in vec4 vSheetU; flat in vec3 vSheetV;
 in vec3 vSheetPos;
 flat in vec3 vSheetCenter;
+#endif
 vec4 sheetSample(vec2 uv, float cell) {
   vec2 grid = uSheet[0].xy;
   vec2 tile = vec2(mod(cell, grid.x), floor(cell / grid.x));
@@ -30,9 +42,14 @@ vec4 sheetPixel(vec2 uv, float cursor) {
   // Both hosts premultiply on upload. The bake's A is a copy of density: interpolating
   // premultiplied samples weights heat and transmittance by the contributing coverage.
   vec4 t = mix(sheetSample(uv, cell), sheetSample(uv, nextCell), fract(cursor));
+  #ifdef VOLUME_SHEET
+  float heat = t.g / max(.001,t.a);
+  float sky = mix(t.b / max(.001,t.a), foldSky, foldAngle);
+  #else
   if (uSheet[0].w < 0.5 || t.a <= 0.0) return t;
   float heat = t.g / t.a;
   float sky = t.b / t.a;
+  #endif
   vec3 cool = uSheet[1].rgb;
   vec3 soot = mix(vec3(dot(cool, vec3(0.30, 0.59, 0.11))), cool, 0.40);
   vec3 light = vec3(0.12 + sky * 0.72);
@@ -56,8 +73,14 @@ vec4 sheetPixel(vec2 uv, float cursor) {
       float norm = dot(d, d);
       float response = norm > 1e-12 ? dot(d*d / norm, mix(lo, hi, step(vec3(0.0), d))) : (hi.z + lo.z) * 0.5;
       vec4 power = uSheet[i+1];
+      #ifdef VOLUME_SHEET
+      response = mix(response, .85, foldAngle)*volumeShadow(delta);
+      #endif
       scatter += power.rgb * power.w * falloff * falloff * response;
     }
+    #ifdef VOLUME_SHEET
+    scatter = volumeScatter(scatter, sky);
+    #endif
     light += scatter;
   } else {
     // Radial lobe on a camera-facing puff. Position and reach are in the same host space,
@@ -71,13 +94,23 @@ vec4 sheetPixel(vec2 uv, float cursor) {
       vec3 toLamp = lamp.xyz - vSheetCenter;
       float facing = dot(radial, toLamp) / max(1e-12, length(radial) * length(toLamp));
       vec4 power = uSheet[i+1];
+      #ifdef VOLUME_SHEET
+      scatter += power.rgb * power.w * falloff * falloff * (0.65 + 0.55 * facing) * volumeShadow(delta);
+      #else
       light += power.rgb * power.w * falloff * falloff * (0.65 + 0.55 * facing) * (0.45 + sky);
+      #endif
     }
+    #ifdef VOLUME_SHEET
+    light += volumeScatter(scatter, sky);
+    #endif
   }
   vec3 flame = mix(uSheet[2].rgb, uSheet[3].rgb, smoothstep(0.38, 0.76, heat));
   flame = mix(flame, uSheet[4].rgb, smoothstep(0.73, 1.0, heat));
   vec3 matter = mix(soot * light, flame * (0.83 + sky * 0.32), smoothstep(0.23, 0.55, heat));
   // Self-emission survives. Hot gas still scatters some of the coloured incident light.
   if (uSheet[0].w > 1.5) matter += scatter * 0.20 * smoothstep(0.23, 0.55, heat);
+  #ifdef VOLUME_SHEET
+  foldColor = matter;
+  #endif
   return vec4(matter * t.a, t.a);
 }`;

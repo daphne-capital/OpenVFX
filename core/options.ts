@@ -30,6 +30,8 @@ export interface Picture {
   randomStart?: boolean;
   /** Decode a simbake sheet (density, heat, overhead light, density) instead of ordinary colour. */
   matter?: boolean;
+  /** Matching density bake for a matter picture. Set automatically by loadThemeSheets. */
+  volumeSequence?: string;
   /** Optional six-way light panels for matter, in the same grid. Ignored without lights and on Canvas 2D. */
   sixWay?: { image: unknown };
 }

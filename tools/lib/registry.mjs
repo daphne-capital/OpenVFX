@@ -8,6 +8,7 @@ import { pathToFileURL } from 'node:url';
 import { ROOT, effectFiles, effectIndexSource } from './effects.mjs';
 import { readKinds } from './kinds.mjs';
 import { FIELD_PATH_NAMES } from '../../core/field-paths.ts';
+import { VOLUME_SHEETS } from '../../core/volume.ts';
 import { shipped } from './simbake-presets.mjs';
 import { readRoles } from './role-record.mjs';
 import { prebuiltBase } from './prebuilt.mjs';
@@ -559,7 +560,7 @@ export async function buildRegistry({ js = false } = {}) {
     hosts, themes,
     // Optional data, not a source/runtime set. Both languages share the parent registry's files/.
     sheets: Object.keys(shipped).flatMap(name => ['json', 'png', 'six.png'].map(ext => fileInfo(`sheets/${name}.${ext}`))),
-    volumes: ['rolling-smoke', 'plume'].map(name => fileInfo(`sheets/volumes/${name}.json`)),
+    volumes: VOLUME_SHEETS.map(name => fileInfo(`sheets/volumes/${name}.json`)),
     fieldPaths: FIELD_PATH_NAMES.flatMap(name => ['json', 'bin'].map(ext => fileInfo(`paths/${name}.${ext}`))),
     // What every effect takes (Styling) and every named part takes (PartStyle), so `vfx info` lists them as they are.
     customise: customiseOptions(),

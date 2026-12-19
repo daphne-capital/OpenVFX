@@ -19,7 +19,7 @@ const levels = [
   // steps, resolution divisor, boxes, directional lights, field fraction
   [14, 4, 0, 0, .25], [14, 4, 0, 0, .5], [14, 4, 0, 0, .75], [14, 4, 0, 0, 1],
   [14, 4, 0, 2, 1], [14, 4, 0, 4, 1], [14, 4, 0, 8, 1], [14, 4, 1, 8, 1],
-  [20, 3, 3, 8, 1], [28, 2, 3, 8, 1], [28, 1, 16, 14, 1],
+  [20, 3, 3, 8, 1], [28, 2, 3, 8, 1], [40, 1, 16, 14, 1],
 ] as const;
 
 function start(profile: VfxOptions['profile']): QualityLevel {

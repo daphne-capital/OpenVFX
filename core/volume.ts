@@ -3,7 +3,10 @@ import { MARK_FLOATS } from './glsl.ts';
 import type { MarksItem, ShapeItem, Standing, Styled } from './frame.ts';
 import type { Layer, Run } from './layers.ts';
 import type { Material } from './materials.ts';
-import type { Curve, ShapeDef, ShapeSpec, Vec3 } from './types.ts';
+import type { Curve, Picture, ShapeDef, ShapeSpec, Vec3 } from './types.ts';
+
+/** Shipped density companions. A picture must opt in by naming its actual bake. */
+export const VOLUME_SHEETS = ['rolling-smoke', 'plume', 'fireball', 'flame', 'puff', 'steam', 'wisp', 'dust', 'dust-ring', 'ember'] as const;
 
 /** The fallback owns the clock and the projected half extents. No independent second set of transforms. */
 export interface VolumeSpec extends Omit<ShapeSpec, 'space' | 'sheet' | 'color'> {
@@ -24,7 +27,7 @@ export interface VolumeSpec extends Omit<ShapeSpec, 'space' | 'sheet' | 'color'>
 export interface VolumeItem extends Styled, Standing {
   kind: 'volume';
   fallback: ShapeItem;
-  /** Automatic layers retain their authored shader. Explicit volumes use the independent density ramp. */
+  /** Automatic layers retain their sheet palette and sampled clock. Explicit volumes use the independent density ramp. */
   promoted?: Material;
   name?: string;
   /** A loaded matter sheet is the visible fallback instead of the procedural shape. */
@@ -46,21 +49,16 @@ function upright(run: Run, v: Vec3, offset: boolean): Vec3 {
   return [a * groundX[0] + b * groundN[0], a * groundX[1] + b * groundN[1], a * groundX[2] + b * groundN[2]];
 }
 
-/** Only upright matter shapes participate. A sheet declares a recipe even without a picture. */
-export function matterVolume(spec: ShapeSpec, fallback: ShapeDef, reduced: boolean): VolumeSpec | undefined {
-  if (spec.volumetric === false || spec.space === 'ground') return;
-  // A flash can borrow the fire palette without becoming burning matter.
-  if (['core', 'glow', 'burst', 'disc', 'ring', 'shockfront'].includes(fallback.name)) return;
-  const sheet = spec.sheet;
-  const material = spec.material ?? (sheet === 'plume' || sheet === 'rolling-smoke' || sheet === 'puff' || (!sheet && fallback.name === 'smoke-bank') ? 'smoke'
-    : sheet === 'fireball' || sheet === 'flame' ? 'fire' : sheet === 'steam' || sheet === 'wisp' ? 'steam' : undefined);
-  if (material !== 'fire' && material !== 'smoke' && material !== 'steam') return;
-  const base: VolumeSpec = { name: spec.name ?? fallback.name, fallback, material, size: spec.size };
-  const flow = spec.p?.speed ?? .7 * (reduced ? .48 : 1);
-  if (material === 'fire') return { ...base, thickness: .85, density: 1.4, turbulence: spec.p?.turbulence ?? .92, flow: .8 };
-  if (material === 'steam') return { ...base, thickness: .3, density: .7, turbulence: spec.p?.curl ?? .32, flow };
-  if (sheet === 'plume') return { ...base, sequence: sheet, thickness: .65, density: 1.25, flow };
-  return { ...base, sequence: sheet === 'rolling-smoke' ? sheet : undefined, thickness: .8, density: 1.4, turbulence: 1.1 };
+/** Match the installed simulation, not the slot it was assigned to or the fallback's palette. */
+export function matterVolume(spec: ShapeSpec, fallback: ShapeDef, picture?: Picture): VolumeSpec | undefined {
+  if (spec.volumetric === false || spec.space === 'ground' || !picture?.matter) return;
+  const sequence = VOLUME_SHEETS.find(name => name === picture.volumeSequence);
+  if (!sequence || ['core', 'glow', 'burst', 'disc', 'ring', 'shockfront'].includes(fallback.name)) return;
+  const material = spec.material ?? (sequence === 'fireball' || sequence === 'flame' || sequence === 'ember' ? 'fire'
+    : sequence === 'steam' || sequence === 'wisp' ? 'steam' : sequence.startsWith('dust') ? 'earth' : 'smoke');
+  // The simulation has 48 slices across a 64-cell face. Its projection looks along increasing solver z.
+  return { name: spec.name ?? fallback.name, fallback, material, size: spec.size, sequence,
+    thickness: sequence === 'dust-ring' ? 1 : .75, density: 1 };
 }
 
 export function volumeLayer(spec: VolumeSpec, flat: Layer, generic?: ShapeItem): Layer {
@@ -69,21 +67,8 @@ export function volumeLayer(spec: VolumeSpec, flat: Layer, generic?: ShapeItem):
     const f = run.frame, index = f.items.length;
     flat.draw(run);
     const drawn = f.items[index];
-    // Keep the largest visible cross sections of this play. Never displace explicit volumes,
-    // earlier plays or equally sized layers, and never reorder the fallback draws.
-    let replace = -1;
-    if (generic && !f.volumeSlots && f.volumeStart !== undefined && drawn?.kind === 'shape') {
-      let area = Math.hypot(...drawn.u) * Math.hypot(...drawn.v);
-      for (let i = index - 1; i >= f.volumeStart; i--) {
-        const other = f.items[i];
-        if (other?.kind !== 'volume' || !other.promoted) continue;
-        const size = Math.hypot(...other.fallback.u) * Math.hypot(...other.fallback.v);
-        if (size < area) { area = size; replace = i; }
-      }
-    }
-    const eligible = (f.volumeSlots || replace >= 0) && !f.clip && !f.blend && !run.look.theme.pixel && !run.look.solid;
-    if (generic && !eligible) return;
     const sheet = generic && drawn?.kind === 'marks' && drawn.tex?.matter ? drawn : undefined;
+    if (generic && (!sheet || f.volumeSlots === undefined)) return;
     const shape = sheet ? generic : drawn;
     if (shape?.kind !== 'shape') return;
     if (sheet) {
@@ -94,6 +79,20 @@ export function volumeLayer(spec: VolumeSpec, flat: Layer, generic?: ShapeItem):
         shape.v[i] = f.marks[offset + 8 + i]!;
       }
     }
+    // Keep the largest visible cross sections of this play. Never displace explicit volumes,
+    // earlier plays or equally sized layers, and never reorder the fallback draws.
+    let replace = -1;
+    if (generic && !f.volumeSlots && f.volumeStart !== undefined) {
+      let area = Math.hypot(...shape.u) * Math.hypot(...shape.v);
+      for (let i = index - 1; i >= f.volumeStart; i--) {
+        const other = f.items[i];
+        if (other?.kind !== 'volume' || !other.promoted) continue;
+        const size = Math.hypot(...other.fallback.u) * Math.hypot(...other.fallback.v);
+        if (size < area) { area = size; replace = i; }
+      }
+    }
+    const eligible = (f.volumeSlots || replace >= 0) && !f.clip && !f.blend && !run.look.theme.pixel && !run.look.solid;
+    if (generic && !eligible) return;
     const u = shape.t[1];
     const density = Math.max(0, at(spec.density, u, 1));
     if (!density) { f.items.pop(); return; }

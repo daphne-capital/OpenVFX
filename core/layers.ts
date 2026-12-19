@@ -716,7 +716,7 @@ function shapeLayer(shape: ShapeDef, spec: ShapeSpec, def: EffectDef, look: Look
           pic?.upright === true ? uprightRot(pl, run.view) : at(spec.rot, u, 0), stand.shape, c0[0], c0[1], c0[2], a * END.o,
           sheet ? sheetTime(sheet, u * clock.dur, u, hash01(run.seed, index)) : soft ? 1 : look.edge, stand.param, standAdd, !pic && !soft && look.outline > 0 && standAdd < 0.5 ? look.outline : 0, 0.5, u);
         if (pic) frame.tex = texBefore;
-        if (matter && sheet && frame.volumeSlots) {
+        if (matter && sheet && frame.volumeSlots !== undefined) {
           fillShape(item, shape, spec, look, u, hash01(run.seed, 0x91a7), w, h);
           item.t[0] = lt; item.t[1] = u; item.t[2] = hash01(run.seed, index, PHASE.k); item.t[3] = a * END.o;
           item.add = add;
@@ -989,7 +989,7 @@ export class Builder implements Fx {
     const again = part !== null && typeof part.look.mark === 'object' && spec.name !== undefined && this.pictured.has(spec.name);
     if (part && typeof part.look.mark === 'object' && spec.name !== undefined) this.pictured.add(spec.name);
     const matter = part && part.look.mark === undefined && (!spec.name || this.parts?.[spec.name]?.volumetric !== false)
-      ? matterVolume(spec, def, this.reduced) : undefined;
+      ? matterVolume(spec, def, spec.sheet ? part.look.pictures?.[spec.sheet] : undefined) : undefined;
     this.layers.push(part && !again ? dressed(shapeLayer(def, spec, this.def, part.look, this.layers.length, part.mods, matter), part.look) : OFF);
   }
   volume(spec: VolumeSpec): void {

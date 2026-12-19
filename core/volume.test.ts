@@ -6,6 +6,8 @@ import { viewFromCamera } from '../hosts/three.ts';
 import { createThreeRenderer } from '../render/three/renderer.ts';
 import { decodeVolume } from '../render/three/volume-cache.ts';
 import { billow, core } from '../shapes/matter.ts';
+import { MARK_FLOATS } from './glsl.ts';
+import { VOLUME_SHEETS } from './volume.ts';
 import { smokeBank } from '../shapes/smoke-bank.ts';
 import { pixel } from '../themes/pixel.ts';
 import { toon } from '../themes/toon.ts';
@@ -97,34 +99,41 @@ test('three honors a volume override and reclaims hidden volume slots', () => {
   }
 });
 
-test('automatic matter keeps graphic cores flat and gives large smoke folds priority within a play', () => {
+const picture = (volumeSequence?: string) => ({ image: { width: 128, height: 128 }, grid: { columns: 2, rows: 2 },
+  frames: 4, matter: true, volumeSequence });
+
+test('automatic matter keeps graphic cores and procedural shapes flat and prioritizes large sheets', () => {
   const def: EffectDef = { ...cloud(), build(fx) {
     fx.shape(core, { color: 'primary', size: 6, material: 'fire', dur: 1 });
     fx.volume({ name: 'authored', fallback: billow, size: .5, material: 'smoke', dur: 1 });
-    fx.shape(billow, { color: 'primary', size: 1, material: 'smoke', dur: 1 });
+    fx.shape(billow, { name: 'small', sheet: 'puff', color: 'primary', size: 1, material: 'smoke', dur: 1 });
     fx.shape(smokeBank, { color: 'primary', size: 3, name: 'front', dur: 1 });
+    fx.shape(billow, { name: 'large', sheet: 'puff', color: 'primary', size: 2, dur: 1 });
   } };
-  const v = player(def, { budget: { volumes: 2 } });
+  const v = player(def, { budget: { volumes: 2 }, styles: { '*': { shapes: { puff: picture('puff') } } } });
   const items = v.frame(undefined, false, request).items;
-  assert.deepEqual(items.map(i => i.kind), ['shape', 'volume', 'shape', 'volume']);
+  assert.deepEqual(items.map(i => i.kind), ['shape', 'volume', 'marks', 'shape', 'volume']);
   assert.ok(items[1]?.kind === 'volume' && !items[1].promoted);
-  assert.ok(items[3]?.kind === 'volume' && items[3].promoted === 'smoke' && items[3].fallback.def === smokeBank);
+  assert.ok(items[4]?.kind === 'volume' && items[4].name === 'large' && items[4].sheet?.first === 1);
 });
 
-test('automatic matter uses loaded sheets as fallback, honors opt-outs and leaves flat looks alone', () => {
+test('automatic matter uses the installed simulation, respects opt-outs and preserves the mark budget', () => {
   const def: EffectDef = { ...cloud(), build(fx) {
-    for (const name of ['a', 'b', 'c', 'd', 'e', 'f']) fx.shape(billow, { name, size: 1, dur: 1, color: 'primary',
-      ...(name === 'a' ? { sheet: 'plume' as const } : { material: 'smoke' as const }), volumetric: name === 'b' ? false : undefined });
+    for (const name of ['a', 'b', 'c', 'd']) fx.shape(billow, { name, size: 1, dur: 1, color: 'primary',
+      sheet: 'plume', volumetric: name === 'b' ? false : undefined, space: name === 'd' ? 'ground' : 'view' });
   } };
-  const style = { parts: { c: { volumetric: false as const } }, shapes: { plume: { image: { width: 64, height: 64 }, matter: true } } };
-  for (const theme of [neon, toon, pixel]) {
-    const v = player(def, { theme, styles: { '*': style } });
-    assert.equal(v.frame().items[0]?.kind, 'marks');
+  for (const theme of [neon, toon, pixel]) for (const sequence of [...VOLUME_SHEETS, 'energy', undefined]) {
+    const style = { parts: { c: { volumetric: false as const } }, shapes: { plume: picture(sequence) }, blend: 'add' as const };
+    const v = player(def, { theme, styles: { '*': style }, budget: { brightness: .2 } });
+    const flat = v.frame();
+    const marks = flat.marks.slice(0, flat.markCount * MARK_FLOATS);
+    assert.ok(flat.items.every(i => i.kind === 'marks'));
     const f = v.frame(undefined, false, request);
-    if (theme === neon) {
-      assert.deepEqual(f.items.map(i => i.kind), ['volume', 'shape', 'shape', 'volume', 'volume', 'shape']);
+    assert.deepEqual(f.marks.slice(0, f.markCount * MARK_FLOATS), marks);
+    if (theme === neon && sequence && sequence !== 'energy') {
+      assert.deepEqual(f.items.map(i => i.kind), ['volume', 'marks', 'marks', 'marks']);
       const first = f.items[0];
-      assert.ok(first?.kind === 'volume' && first.sequence === 'plume' && first.sheet?.kind === 'marks');
+      assert.ok(first?.kind === 'volume' && first.sequence === sequence && first.sheet?.kind === 'marks');
     } else assert.ok(f.items.every(i => i.kind !== 'volume'));
   }
 });
@@ -138,5 +147,5 @@ test('density decoding enforces the exact bounded voxel count', async () => {
   assert.equal(result.pixels[n - 1], 23);
   await assert.rejects(decodeVolume(data(n - 1)), /Truncated/);
   await assert.rejects(decodeVolume(data(n + 1)), /Oversized/);
-  await assert.rejects(decodeVolume({ ...data(n), frames: 33 }), /Invalid/);
+  await assert.rejects(decodeVolume({ ...data(n), frames: 37 }), /Invalid/);
 });

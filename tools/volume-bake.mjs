@@ -6,14 +6,17 @@ import { metadata, optionsFrom } from './simbake.mjs';
 import { openPage } from './lib/browser.mjs';
 import { bundle } from './lib/bundle.mjs';
 
+import { VOLUME_SHEETS } from '../core/volume.ts';
+import { shipped } from './lib/simbake-presets.mjs';
+
 const args = process.argv.slice(2);
 if (args.includes('--help')) {
-  console.log('node tools/volume-bake.mjs --ship | --verify | <fluid preset> [--seed N] [--frames 2..32] [--out dir] [--software]');
+  console.log('node tools/volume-bake.mjs --ship | --verify | <fluid preset|dust-ring> [--seed N] [--frames 2..36] [--out dir] [--software]');
 } else if (args.length === 1 && ['--ship', '--verify'].includes(args[0])) {
   const verify = args[0] === '--verify';
-  const names = ['rolling-smoke', 'plume'];
+  const names = VOLUME_SHEETS;
   let total = 0;
-  for (const name of names) total += await bake([name, '--software', '--out', 'sheets/volumes'], verify);
+  for (const name of names) total += await bake([name, '--frames', String(name === 'rolling-smoke' ? 24 : shipped[name]), '--software', '--out', 'sheets/volumes'], verify);
   console.log(`${verify ? 'Verified' : 'Wrote'} ${names.length} volumes, ${total} bytes`);
 } else await bake(args);
 
@@ -21,7 +24,7 @@ async function bake(args, verify = false) {
   const options = optionsFrom([args[0], '--frames', '24', '--out', '.work/volume-bake', ...args.slice(1)]);
   const plan = metadata(options);
   const { preset, seed, frames, loop } = plan;
-  if (!plan.solver.grid || frames > 32) throw new Error('Use a fluid preset with at most 32 frames');
+  if ((!plan.solver.grid && preset !== 'dust-ring') || frames > 36) throw new Error('Use a fluid preset or dust-ring with at most 36 frames');
   const script = await bundle('tools/stage/volume-bake.ts', { only: [], globalName: 'volume' });
   const { page, problems, close } = await openPage({ script, software: options.software });
   try {

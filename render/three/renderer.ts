@@ -6,7 +6,6 @@
 // the game's own WebGLRenderer build the programs the effects can need ahead of their first play, and update() then
 // gives each its first, empty draw inside the game's own render (docs/WARM-UP.md).
 import type * as T from 'three';
-import { relief } from './volume-shader.ts';
 import { volumePass, type VolumeLib } from './volume.ts';
 import { solidGeometry } from './mesh.ts';
 import { meshFragment, meshUniforms, meshVertex } from '../../core/glsl-mesh.ts';
@@ -231,12 +230,6 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
   const soft = Number.isFinite(distance) && distance > 0 ? options.softParticles : undefined;
   const gain = Number.isFinite(options.emissiveGain) ? Math.max(0, options.emissiveGain ?? 1) : 1;
   let volumes: ReturnType<typeof volumePass> | undefined;
-  const surfaces = new Map<T.Object3D, { frame: Frame; item: VolumeItem }>();
-  const surface = options.volumes !== false && THREE.Data3DTexture && THREE.WebGLRenderTarget ? relief : '';
-  const surfaceUniforms = (): Uniforms => surface ? {
-    uRelief: { value: null }, uReliefView: { value: new THREE.Vector4() },
-    uReliefParams: { value: new THREE.Vector4(0, 0, 0, 0) }, uReliefBounds: { value: new THREE.Vector4() },
-  } : {};
   const sceneColor = options.sceneColor;
   // Borrow the game's textures. three owns their GL handles and restores them with the game's render targets.
   const sceneDepth = { value: soft?.depth ?? null };
@@ -410,14 +403,6 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
     // Effects never block a game's picking.
     m.raycast = () => {};
     m.onBeforeRender = (r, _scene, camera, _geometry, drawnWith) => {
-      if (drawnWith === mat && mat.uniforms.uReliefParams) {
-        const layer = surfaces.get(m);
-        if (layer) volumes?.surface(r, camera, layer.item, layer.frame, mat);
-        else {
-          mat.uniforms.uReliefParams.value.z = 0;
-          mat.uniforms.uRelief!.value = null;
-        }
-      }
       live(r, look, q);
       if (soft && mat.uniforms.uSoft) {
         const lens = camera as T.PerspectiveCamera | T.OrthographicCamera;
@@ -471,7 +456,7 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
     const texUv: V4 = { value: new THREE.Vector4() };
     const uniforms = { uStyle: look.style, uInk: look.ink, uFloor: floor, uPull: pull, uTex: tex, uTexUv: texUv, uSixWay: { value: null }, uSheet: { value: new Float32Array(SHEET_FLOATS) }, ...clipSet(x) };
     const mat = field ? material(fieldVertex('three', deep, spatial), src.marksFs, { ...uniforms, uField: { value: g.data }, ...(spatial ? { uPath: { value: null } } : {}) }, depthTest)
-      : material(src.marksVs, marksFragment('three', deep, surface), { ...uniforms, ...surfaceUniforms() }, depthTest);
+      : material(src.marksVs, src.marksFs, uniforms, depthTest);
     return { mesh: mesh(g.geometry, mat, look, null), cap: 64, data: g.data, buffer: g.buffer, floor, pull, look, x, tex, texUv };
   });
 
@@ -646,7 +631,6 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
           uC0: slot.c[0] as V4, uC1: slot.c[1] as V4, uC2: slot.c[2] as V4,
         };
     Object.assign(uniforms, clipSet(slot.x));
-    if (!warp && !text && !screen) Object.assign(uniforms, surfaceUniforms());
     if (warp) uniforms.uScene = sceneImage;
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute('position', placeholder());
@@ -660,7 +644,7 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
     const key = `${shapeKey(def)}|${screen ? 'screen' : 'world'}`;
     let pool = shapes.get(key);
     if (!pool) {
-      const fs = def.warp ? warpFragment(def, 'three') : shapeFragment('three', def, deep, screen ? '' : surface);
+      const fs = def.warp ? warpFragment(def, 'three') : shapeFragment('three', def, deep);
       pool = new Pool(() => quadSlot(fs, screen, false, def.warp));
       shapes.set(key, pool);
     }
@@ -919,16 +903,12 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
   const drawVolume = (frame: Frame, item: VolumeItem, camera: T.Camera): T.Object3D | null => {
     const flat = () => item.sheet ? drawMarks(frame, item.sheet, camera) : drawShape(frame, item.fallback, camera);
     if (options.volumes === false) return flat();
-    const pass = volumes ??= volumePass(THREE, group, options, gain);
-    if (!item.promoted) return pass?.draw(frame, item, camera) ?? flat();
-    const mesh = flat();
-    if (mesh && pass?.draw(frame, item, camera, mesh)) surfaces.set(mesh, { item, frame });
-    return mesh;
+    const pass = volumes ??= volumePass(THREE, group, options, gain, pictureTexture);
+    return pass?.draw(frame, item, camera) ?? flat();
   };
 
   const update = (frame: Frame, camera: T.Camera, size?: RenderSize): void => {
     if (programs.disposed) return;
-    surfaces.clear();
     volumes?.reset();
     fixedSize = size ?? null;
     groundN.set(frame.ground[0], frame.ground[1], frame.ground[2]);

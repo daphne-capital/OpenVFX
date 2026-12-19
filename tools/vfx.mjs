@@ -1595,7 +1595,7 @@ async function install({ ids, to, from, hosts, themes, events, elements, force, 
     }
   }
   for (const name of volumes) {
-    if (!['rolling-smoke', 'plume'].includes(name)) throw new Fail('--volume expects rolling-smoke or plume', 2);
+    if (!['rolling-smoke', 'plume', 'fireball', 'flame', 'puff', 'steam', 'wisp', 'dust', 'dust-ring', 'ember'].includes(name)) throw new Fail('--volume expects a shipped density preset', 2);
     const path = checkPath(`sheets/volumes/${name}.json`);
     const entry = index.volumes?.find(f => f.path === path);
     if (!entry) throw new Fail(`No volume ${name} in ${src.label}`, 2);

@@ -18,6 +18,15 @@ test('presets, pins and individual switches select the intended work', () => {
   assert.equal(hostQuality({ governor: 10 }).level, 10);
 });
 
+test('Best marches at full resolution while Auto tops out at the High volume pass', () => {
+  const high = hostQuality({ quality: 'high' });
+  const best = hostQuality({ quality: 'best' });
+  const auto = hostQuality({ quality: 'auto', profile: { quality: 'high' }, governor: false });
+  assert.deepEqual(high.limits.slice(0, 3), [28, 2, 3]);
+  assert.deepEqual(best.limits.slice(0, 3), [40, 1, 16]);
+  assert.deepEqual(auto.limits, high.limits);
+});
+
 test('fake clock: flat start, headroom, hysteresis, overload and recovery', () => {
   let now = 0;
   const q = hostQuality({ profile: { quality: 'high' }, budget: { frameMs: 20 }, sharedGovernor: false }, () => now);
