@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "weather.sun-dogs",
+  "src": {
+    "effects/weather/sun-dogs.ts": "4348225a9580d910f4bdc16c5aa0db57567840af9d4c8c9183525939985b2c8e"
+  },
+  "kind": "sky",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather",
+      "light"
+    ],
+    "c": [
+      "ice"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T04:11:42.025Z",
+  "passes": 1,
+  "note": "Solar disc, rays and paired rainbow arcs form the sky effect.",
+  "flags": [],
   "search": {
     "variants": {
       "rainbowSpots": {
