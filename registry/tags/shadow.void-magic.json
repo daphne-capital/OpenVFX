@@ -146,5 +146,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:31.911Z",
     "src": "05747ebba3a7b75c3bddd465459be25d8032321b6a309c0ff9920c2df469d8e8"
-  }
+  },
+  "learned": [
+    "moving hand silhouettes on tent"
+  ]
 }
