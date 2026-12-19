@@ -646,8 +646,10 @@ sentence, which a game picks with `variant: '<name>'`. Every effect declares at 
 - is built only from the options every effect takes, the effect's own parameters (inside their ranges), its named
   parts and the sounds it makes; colours in a variant are written as colours (`'#7cff6b'`), as a game writes them.
   The newer options are open to it: colour stops, `blend`, and a part's hue, saturation, brightness, delay, speed,
-  offset, rotation, stretch and blend (a `heavy` whose sparks start a beat late, a `void` that multiplies). Leave
-  `floor`, `clip`, pictures and audio files to the game: they are in its coordinates and its files;
+  offset, rotation, stretch and blend (a `heavy` whose sparks start a beat late, a `void` that multiplies).
+  `reverse: true` is open to it too, on an effect that plays once, as a transition or as a loop: a `rewind` or
+  `gather` that runs the effect backwards. Leave `floor`, `clip`, `repeat`, pictures and audio files to the game:
+  they are in its coordinates and its files, and a repeated play outlasts the effect's stated duration;
 - has an `about` of one plain sentence: what it looks like and when to pick it.
 
 `defineEffect` refuses more than 12 variants, a name that is not lowerCamelCase, an `about` under 8 characters and
