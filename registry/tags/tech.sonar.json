@@ -137,6 +137,7 @@
     "src": "fd23402612cac9076d617ae652e6cd387b8ba728adc4292b5aa2294af9274bec"
   },
   "learned": [
-    "scanning indicator leaves marks"
+    "scanning indicator leaves marks",
+    "fading ship trails on radar"
   ]
 }
