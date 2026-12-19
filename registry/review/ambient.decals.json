@@ -1,16 +1,16 @@
 {
   "id": "ambient.decals",
-  "author": "build-d-359",
+  "author": "astra-build-6647",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/decals.ts": "af5c7b692f71b8812c1ff048b134f6dc39b4f7fdeb1d53ac73fca80e7470f03b",
+    "effects/ambient/decals.ts": "594c50f779ef7730f49b047fdda083e4906c2f4f9c6d2a454a79c7c60cd9c4e2",
     "shapes/ambient-brand.ts": "1c6891b1208c915aa2d9b1fc7692b80cb8f4c4cc183922c5d792222c290d63b7",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "sheet": "69fe1d5c73cd4228f4772cd52db844c5b88e4be52574ba0bc9615fd904732154",
-  "at": "2026-12-17T08:03:48.423Z",
+  "sheet": "7616637a5189cb8f4532241515aba420f2436c5270c776c8d88276446265e060",
+  "at": "2026-12-19T05:56:24.736Z",
   "history": []
 }

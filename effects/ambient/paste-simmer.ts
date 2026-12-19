@@ -44,6 +44,11 @@ export default defineEffect({
       colors: ['#ff5427', '#9d1421', '#ffc562'], speed: 1.22,
       params: { vents: 7, radius: 0.33, tension: 0.7, rise: 1.68, spatter: 6 },
     },
+    boilingMilk: {
+      about: 'Creamy bubbles crowd the surface of boiling milk and break into wisps of steam.',
+      colors: ['#fffaea', '#8691a0', '#f1faff'], speed: 1.85, intensity: 1.7,
+      params: { width: 1.15, depth: 0.32, vents: 7, radius: 0.44, tension: 1.55, rise: 1.54, puffSize: 0.19, spatter: 4 },
+    },
     mudPot: {
       about: 'A broad grey clay pool exhales low puffs without throwing droplets.',
       colors: ['#938681', '#423437', '#ddd4bc'], parts: { flecks: { off: true } },

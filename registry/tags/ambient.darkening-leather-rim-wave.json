@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.darkening-leather-rim-wave",
   "src": {
-    "effects/ambient/darkening-leather-rim-wave.ts": "a6425602cd5af5f25e9643fd63da1777fb87001153a301b2f58541770c660a3c"
+    "effects/ambient/darkening-leather-rim-wave.ts": "63e449e8c09c2971331c7d29a943dbceb68d5c3cd9347c3abcccef9f5d0a0502"
   },
   "kind": "creep",
   "kind2": null,
@@ -98,6 +98,17 @@
           "rough hide soaking slightly",
           "shallow stain on rawhide",
           "uneven leather rim without stitching"
+        ]
+      },
+      "burnishedPunch": {
+        "e": [
+          "polished ring around punched leather",
+          "burnished leather hole rim",
+          "smooth leather punch edge"
+        ],
+        "c": [
+          "polished belt hole",
+          "leather hole highlight"
         ]
       }
     },

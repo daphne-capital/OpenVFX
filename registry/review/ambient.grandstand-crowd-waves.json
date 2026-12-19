@@ -1,15 +1,15 @@
 {
   "id": "ambient.grandstand-crowd-waves",
-  "author": "build-d-857",
+  "author": "astra-build-6828",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/grandstand-crowd-waves.ts": "f880764d0ce6503cdfd0ba338d135abb27ab0a26c860b89fa0b1aceb5b758ec8",
+    "effects/ambient/grandstand-crowd-waves.ts": "fdc4242971d9fcaabeb1ab3b7634e1dd7ccc59c8f19e7220efcc11c0c06ed80d",
     "shapes/ambient-grandstand-crowd-waves.ts": "621d729fb87f5725a0e1c27d56fa54d293a5931c097e2c3b3629be3ce8b59482"
   },
-  "sheet": "4668bae5e07cae6bb572be717f5074b6f1709590372bbaf3150088a672ab2c19",
-  "at": "2026-12-17T12:05:58.954Z",
+  "sheet": "41b88b03308c6f72609de25b528a82c5b1b73201fc6ace50953f8eb0fb690cb6",
+  "at": "2026-12-19T06:48:34.651Z",
   "history": []
 }

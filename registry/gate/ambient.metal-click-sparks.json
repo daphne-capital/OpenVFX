@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/metal-click-sparks.ts": "feda777a08e58308e938858c44e1ac8a97c9be52bd3a934ebc857b91ed56cd53",
+    "effects/ambient/metal-click-sparks.ts": "1dd6eb5f0765ee5399a6a0cdf609764f89f8be11bc76475eda9fcb069dd54e66",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "6c72e12c8",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 16,
@@ -31,12 +31,14 @@
     "variants": [
       "clampSnap",
       "clasp",
-      "lighter"
+      "lighter",
+      "bellRim"
     ],
     "variantReach": {
       "clampSnap": 1.292,
       "clasp": 0.864,
-      "lighter": 0.853
+      "lighter": 0.853,
+      "bellRim": 1.094
     },
     "closest": {
       "id": "pickup.coin",

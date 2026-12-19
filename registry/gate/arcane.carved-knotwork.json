@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/arcane/carved-knotwork.ts": "dd26f1f8ce675fcb175c2febced54c838314db21afb0472f8ccdce09c4cecffd",
+    "effects/arcane/carved-knotwork.ts": "5ece005523df47d4d68868822ecdfe39be6b2c37685c898f31bdc7c1ad1e7cd9",
     "shapes/carved-knotwork.ts": "2ef04d40461221655ba6d57210cee617d69604d9f32585a7cb43857aab73f923"
   },
-  "core": "6c72e12c",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 11,
@@ -40,6 +40,7 @@
       "moonlit",
       "cursedVoid",
       "wovenCrown",
+      "bronzeLoops",
       "colorfulStone"
     ],
     "variantReach": {
@@ -48,6 +49,7 @@
       "moonlit": 2.21,
       "cursedVoid": 2.638,
       "wovenCrown": 2.21,
+      "bronzeLoops": 2.127,
       "colorfulStone": 2.21
     },
     "closest": {

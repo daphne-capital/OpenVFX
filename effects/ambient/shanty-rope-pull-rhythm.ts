@@ -289,6 +289,8 @@ export default defineEffect({
   id: 'ambient.shanty-rope-pull-rhythm',
   title: 'Shanty Rope Pull Rhythm',
   category: 'ambient',
+  kind: 'rings',
+  objects: ['capstan'],
   use: 'A wooden ship capstan turns in walking-pace rhythm: brass pawls click around its iron band sending notched light rings across the deck while a taut hemp haul line pulses in time until stopped.',
   find: {
     en: ['shanty', 'capstan', 'pawl clack', 'rope pull', 'sailor rhythm', 'deck ring', 'nautical winch', 'hemp rope'],
@@ -373,6 +375,20 @@ export default defineEffect({
       about: 'A gale-force rigging haul: deep indigo and electric teal tones with a long whipping rope, wide bars and heavy salt spray with no sparks.',
       colors: ['#4f46e5', '#1e1b4b', '#06b6d4'],
       params: { ropeLength: 2.35, barSweep: 1.38, clackPitch: 1.25, sparkRate: 0, dustRate: 30 },
+    },
+    phantomRigging: {
+      about: 'Twin strands of ghostly sea-green rope unfurl from a ship’s capstan through drifting wisps of mist.',
+      colors: ['#46f5bd', '#759aff', '#aaffdf'],
+      speed: 0.46,
+      glow: 1.3,
+      params: { capstanSize: 0.8, ropeLength: 2.45, turnBeats: 1, barSweep: 0.74, clackPitch: 0.68, sparkRate: 0, dustRate: 22 },
+      parts: {
+        deckRing: { off: true },
+        pawlRing: { off: true },
+        capstan: { colors: ['#397e98', '#182454', '#67ead6'] },
+        hempRope: { size: 0.74, delay: 0.12 },
+        saltDust: { size: 1.25, colors: ['#309f99', '#385091', '#8ddecc'] },
+      },
     },
     lanternDrum: {
       about: 'A crimson-and-copper capstan head beating alone on the iron band: compact bars and bright deck rings with rope and dust hidden.',

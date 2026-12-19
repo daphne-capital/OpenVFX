@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.metal-click-sparks",
   "src": {
-    "effects/ambient/metal-click-sparks.ts": "feda777a08e58308e938858c44e1ac8a97c9be52bd3a934ebc857b91ed56cd53"
+    "effects/ambient/metal-click-sparks.ts": "1dd6eb5f0765ee5399a6a0cdf609764f89f8be11bc76475eda9fcb069dd54e66"
   },
   "kind": "spray",
   "kind2": "glints",
@@ -99,6 +99,17 @@
         "c": [
           "slow falling orange sparks"
         ]
+      },
+      "bellRim": {
+        "e": [
+          "sparks falling from bell rim",
+          "bell lip shedding sparks",
+          "falling golden metal sparks"
+        ],
+        "c": [
+          "bell rim",
+          "falling sparks"
+        ]
       }
     },
     "by": "look:gpt-6.3-astra",
@@ -111,6 +122,7 @@
     "tiny light sparks under feet",
     "sparks from striking brass reed",
     "sparks falling from bell rim",
-    "radio knob clicks spark stars"
+    "radio knob clicks spark stars",
+    "white sparks from marker tip"
   ]
 }

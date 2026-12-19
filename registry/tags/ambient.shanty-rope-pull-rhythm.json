@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.shanty-rope-pull-rhythm",
   "src": {
-    "effects/ambient/shanty-rope-pull-rhythm.ts": "75b1547aa590c496e40e9c78dfc1b93367ca406172a6bbcab218478528371a42"
+    "effects/ambient/shanty-rope-pull-rhythm.ts": "ad66eb0ae40146590d3fc72fedefe858df9133c40b59f5a1569359a7c5f95199"
   },
   "kind": "rings",
   "kind2": "cord",
@@ -123,6 +123,18 @@
           "red lantern beat ring",
           "compact spokeless deck pulse",
           "fiery copper ratchet ring"
+        ]
+      },
+      "phantomRigging": {
+        "e": [
+          "phantom ship ropes appearing",
+          "ghost ship rigging",
+          "spectral rope unfurling",
+          "haunted capstan"
+        ],
+        "c": [
+          "glowing braided rope",
+          "ghostly mooring line"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.decals",
   "src": {
-    "effects/ambient/decals.ts": "af5c7b692f71b8812c1ff048b134f6dc39b4f7fdeb1d53ac73fca80e7470f03b"
+    "effects/ambient/decals.ts": "594c50f779ef7730f49b047fdda083e4906c2f4f9c6d2a454a79c7c60cd9c4e2"
   },
   "kind": "other",
   "kind2": null,
@@ -133,6 +133,18 @@
           "creeping burnt surface scar",
           "frayed smoking char mark",
           "ember scorched surface crack"
+        ]
+      },
+      "campfireRing": {
+        "e": [
+          "burnt grass around campfire",
+          "charred grass circle",
+          "fire pit scorch ring",
+          "singed grass ring"
+        ],
+        "c": [
+          "campfire aftermath",
+          "scorched ground"
         ]
       }
     },

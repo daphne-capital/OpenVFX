@@ -151,6 +151,7 @@
   },
   "learned": [
     "chalk tiles flipping row",
-    "snapping folding metal flaps"
+    "snapping folding metal flaps",
+    "red warning panels flip sequentially"
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "reward.pressed-flower-box",
+  "search": {
+    "variants": {
+      "buried": {
+        "e": [
+          "sand parts revealing box opening",
+          "buried box opens"
+        ],
+        "c": [
+          "sand uncovering a keepsake box"
+        ]
+      }
+    }
+  }
+}

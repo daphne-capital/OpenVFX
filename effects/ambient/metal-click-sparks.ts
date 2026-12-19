@@ -15,7 +15,7 @@ export default defineEffect({
   duration: 0.6,
   extent: 1.1,
   extentMax: 1.6,
-  kind: 'glints',
+  kind: 'spray',
   objects: [],
   params: {
     amount: { default: 9, min: 3, max: 18, about: 'How many tiny sparks jump off the contact.' },
@@ -42,6 +42,12 @@ export default defineEffect({
       about: 'A flint lighter: slow orange sparks that drop and fall.',
       colors: ['#ff9a2e', '#8a2a10', '#ffd56a', '#fff6c8'], speed: 0.85,
       params: { amount: 12, reach: 4, fan: 1.2, linger: 0.5, embers: 9, glint: 0.2 },
+    },
+    bellRim: {
+      about: 'A small glint on the bell rim sheds a shower of falling gold sparks.',
+      colors: ['#ffcf62', '#f47a20', '#ffe58a', '#fffde8'], speed: 0.72, scale: 1.3, intensity: 1.4,
+      params: { reach: 5.1, glint: 0.13, linger: 0.45, embers: 10 },
+      parts: { sparks: { off: true }, embers: { size: 0.96 } },
     },
   },
   build(fx) {

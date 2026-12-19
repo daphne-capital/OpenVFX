@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.fog",
   "src": {
-    "effects/weather/fog.ts": "93b2fc057a7fe08bda5a9e7bb3ce2c8b0051b24294c6354c0f797f9c4eb3bf97"
+    "effects/weather/fog.ts": "60cabc65655ca99534c3d1fba2b4960799234459989f5ded35b67bae7688ea70"
   },
   "kind": "fog",
   "kind2": null,
@@ -48,7 +48,9 @@
     "haze drifting across salt flats",
     "sunlight clears fog in patches",
     "morning fog clearing over sheepfold",
-    "low mist hiding skier legs"
+    "low mist hiding skier legs",
+    "sea mist envelops cliff ledge",
+    "morning mist clearing stone bridge"
   ],
   "search": {
     "en": {
@@ -169,6 +171,17 @@
         "c": [
           "dark overcast haze",
           "low cloud cover"
+        ]
+      },
+      "sunBreaks": {
+        "e": [
+          "sunlight clears fog in patches",
+          "sunlit gaps in fog",
+          "sun breaking through mist"
+        ],
+        "c": [
+          "patchy morning fog",
+          "golden light in mist"
         ]
       }
     },

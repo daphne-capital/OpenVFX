@@ -14,17 +14,17 @@
   "bare": "c",
   "cats": {
     "y": [
+      "smoke",
       "pickup"
     ],
     "c": [
-      "smoke",
       "reward"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T04:36:21.701Z",
-  "passes": 1,
-  "note": "Steam ribbons and scattering crumbs remain without oven, paddle or loaf.",
+  "at": "2026-12-19T05:32:33.332Z",
+  "passes": 2,
+  "note": "Curling steam threads rise while crumbs scatter.",
   "fixes": [
     "bare y -> c: little-left"
   ],

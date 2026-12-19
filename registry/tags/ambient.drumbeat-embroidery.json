@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "ambient.drumbeat-embroidery",
+  "src": {
+    "effects/ambient/drumbeat-embroidery.ts": "b369063780c833939f2453300de6c18869d2fce5fb6f340cc3a3c2f294c57f99"
+  },
+  "kind": "glyph",
+  "kind2": "rim",
+  "objects": [
+    "rod",
+    "cloth"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "celebration",
+      "light"
+    ],
+    "c": [
+      "signature"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T06:58:25.269Z",
+  "passes": 1,
+  "note": "The flower emblem and stitched edging still pulse to the beat.",
+  "flags": [],
+  "learned": [
+    "banner embroidery pulsing to drums"
+  ]
+}

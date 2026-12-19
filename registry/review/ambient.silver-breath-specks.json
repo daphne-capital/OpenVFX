@@ -1,14 +1,14 @@
 {
   "id": "ambient.silver-breath-specks",
-  "author": "astra-build-1793",
+  "author": "astra-build-6847",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/silver-breath-specks.ts": "3d6df8690efa9fc9e09b115249de0e5d1cb23c115c984780721890e0fdfcfc29"
+    "effects/ambient/silver-breath-specks.ts": "9ed3894be8c61beb8c1ea80088905edba9cdffb0ce4ba1a29df4d92fc8de2d33"
   },
   "sheet": "304ea329025ea72d668d9bcdc97cb04b54ac0fa3301bd5190c0eb7a2e4150e2e",
-  "at": "2026-12-18T07:24:38.921Z",
+  "at": "2026-12-19T06:54:07.652Z",
   "history": []
 }

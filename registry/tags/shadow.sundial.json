@@ -112,6 +112,7 @@
     "long pointer shadow on screen",
     "stone sundial shrinking shadows",
     "crawling shadow lighting stone ticks",
-    "shrinking deck shadow at midday"
+    "shrinking deck shadow at midday",
+    "stake shadow stretching at sunset"
   ]
 }

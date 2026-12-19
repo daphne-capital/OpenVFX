@@ -302,6 +302,20 @@ export default defineEffect({
       parts: { floodlights: { off: true } },
       volume: 0.5,
     },
+    cameraFlashHalos: {
+      about: 'White camera flashes pop with pale blue halos across the dark rows of spectators.',
+      colors: ['#22344a', '#070c1a', '#384964'],
+      speed: 1.65,
+      scale: 1.35,
+      glow: 2.8,
+      params: { stripeCount: 7, duskTint: 0.3, waveHeight: 0.3, cheers: 16, duskDust: 0 },
+      parts: {
+        floodlights: { off: true },
+        crowdWave: { off: true },
+        light: { off: true },
+        cheerSparks: { colors: ['#62bcff', '#b6e4ff', '#f8fdff'], size: 2.85 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

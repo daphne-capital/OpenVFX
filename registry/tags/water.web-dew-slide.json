@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.web-dew-slide",
+  "search": {
+    "variants": {
+      "tiles": {
+        "e": [
+          "dew sliding down tiles",
+          "droplets running down ceramic tiles"
+        ],
+        "c": [
+          "wet tiled wall"
+        ]
+      }
+    }
+  }
+}

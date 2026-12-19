@@ -152,6 +152,7 @@
     "src": "541d6e8d2b21e37a553d24ff27fc6df6e695e47ec99c7ffb639f364779b11a28"
   },
   "learned": [
-    "fading numbers counting down nine"
+    "fading numbers counting down nine",
+    "flashing digits on timeout"
   ]
 }

@@ -54,7 +54,7 @@ export default defineEffect({
   duration: 1.4,
   extent: 2.04,
   extentMax: 2.96,
-  kind: 'rings',
+  kind: 'creep',
   objects: ['leather', 'thread'],
   params,
   variants: {
@@ -65,6 +65,12 @@ export default defineEffect({
     oxblood: {
       about: 'A deep red lacquer quickly floods a finely stitched narrow welt.',
       colors: ['#bf4242', '#57172a', '#f39c74', '#ffc987'], params: { depth: 0.66, travel: 0.41, width: 0.23, stitches: 36 },
+    },
+    burnishedPunch: {
+      about: 'A smooth chestnut ring catches a pale glint around a punched leather hole.',
+      colors: ['#a4572e', '#582919', '#ffdfad'],
+      parts: { thread: { off: true }, dye: { off: true } },
+      params: { radius: 0.93, width: 0.39, grain: 0.88, swell: 0.012 },
     },
     rawhide: {
       about: 'A coarse unsewn edge buckles as it absorbs a shallow stain.',

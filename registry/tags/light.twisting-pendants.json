@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "light.twisting-pendants",
+  "search": {
+    "variants": {
+      "edgePod": {
+        "e": [
+          "hanging pod twisting edge highlight",
+          "turning pod rim glint",
+          "suspended pod rolling reflection"
+        ],
+        "c": [
+          "light sliding around a pod"
+        ]
+      }
+    }
+  }
+}

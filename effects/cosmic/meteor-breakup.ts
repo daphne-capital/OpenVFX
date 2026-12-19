@@ -100,7 +100,7 @@ export default defineEffect({
     zh: ['流星分裂成发光碎片', '陨石空中解体', '火流星爆裂', '小行星碎裂', '陨石碎片拖尾'],
   },
   events: ['explode.large'], timing: 'once', duration: 1.32, extent: 3.35, extentMax: 4.25,
-  elemental: true, kind: 'debris', objects: ['meteor'],
+  elemental: true, kind: 'debris', objects: [],
   params: {
     radius: { default: 0.55, min: 0.39, max: 0.72, about: 'Size of the incoming meteor and its glowing fragments.' },
     count: { default: 5, min: 3, max: 6, about: 'Number of distinct rocks after the fracture.' },
@@ -111,6 +111,11 @@ export default defineEffect({
     sparks: { default: 29, min: 10, max: 55, about: 'Number of small embers shed at the split.' },
   },
   variants: {
+    splitContrail: { about: 'A single pale contrail splits into four diagonal strips of vapour.',
+      colors: ['#c2dfed', '#91b6d0', '#e4f5fa'], glow: 0, speed: 0.72,
+      params: { radius: 0.39, count: 4, spread: 0.46, reach: 3.72, wake: 1, split: 0.5 },
+      parts: { meteor: { off: true }, fragments: { off: true }, cinders: { off: true },
+        plume: { size: 1.65, opacity: 0.64, rotation: -0.23 }, streaks: { size: 1.38, opacity: 0.82, rotation: -0.23 } } },
     iron: { about: 'A heavy iron meteor tears into three smouldering boulders.', colors: ['#fb5823', '#69243a', '#ffbb32'],
       params: { count: 3, radius: 0.72, spread: 0.56, split: 0.56 }, speed: 0.82 },
     frost: { about: 'An icy blue body sprays a wide fan of frozen shards.', colors: ['#0587da', '#21318f', '#36d2ef'],

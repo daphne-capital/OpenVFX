@@ -1,14 +1,14 @@
 {
   "id": "ambient.school",
-  "author": "build-d-614",
+  "author": "astra-build-6832",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/school.ts": "dcb31359cab78856be0bbcd6619282fc137ada4bf8199fc131b48c204c1e25be"
+    "effects/ambient/school.ts": "526642d8b1db7b3102125568b8636fc527cdf1231bb65bd27333bc42942d362f"
   },
   "sheet": "60798dd01b08937f83c5f58fe13419f489bdc044182d30aed009abe6497fd2a4",
-  "at": "2026-12-18T07:24:22.856Z",
+  "at": "2026-12-19T06:54:05.901Z",
   "history": []
 }

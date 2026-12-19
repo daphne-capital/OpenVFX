@@ -1,15 +1,15 @@
 {
   "id": "ambient.shanty-rope-pull-rhythm",
-  "author": "neon",
+  "author": "astra-build-6834",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/shanty-rope-pull-rhythm.ts": "75b1547aa590c496e40e9c78dfc1b93367ca406172a6bbcab218478528371a42",
+    "effects/ambient/shanty-rope-pull-rhythm.ts": "ad66eb0ae40146590d3fc72fedefe858df9133c40b59f5a1569359a7c5f95199",
     "shapes/ambient-shanty-rope-pull-rhythm.ts": "d091dba17f06bcf359af9da00e7dc599e01a6df0768b3a9750a79d2fbe777a40"
   },
-  "sheet": "819a5572e4ac8c7bfec9b88fce1e5408ab8d2740c07de7093ef2a67e206fdcce",
-  "at": "2026-12-15T12:14:37.765Z",
+  "sheet": "cb450db0c7693a481ca30140804a0427dee31d0e28c2bd6d53525ca3b552cf86",
+  "at": "2026-12-19T06:54:40.500Z",
   "history": []
 }

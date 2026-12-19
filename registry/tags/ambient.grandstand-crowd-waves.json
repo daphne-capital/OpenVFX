@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.grandstand-crowd-waves",
   "src": {
-    "effects/ambient/grandstand-crowd-waves.ts": "f880764d0ce6503cdfd0ba338d135abb27ab0a26c860b89fa0b1aceb5b758ec8"
+    "effects/ambient/grandstand-crowd-waves.ts": "fdc4242971d9fcaabeb1ab3b7634e1dd7ccc59c8f19e7220efcc11c0c06ed80d"
   },
   "kind": "wave",
   "kind2": "shadow",
@@ -157,6 +157,17 @@
         "c": [
           "sweeping wave over tray",
           "row ripple"
+        ]
+      },
+      "cameraFlashHalos": {
+        "e": [
+          "crowd camera flashes with halos",
+          "stadium crowd flash photography",
+          "spectator camera flashes"
+        ],
+        "c": [
+          "glowing flashes in bleachers",
+          "stadium camera flash halos"
         ]
       }
     },

@@ -155,6 +155,7 @@
   },
   "learned": [
     "room fade to dark glow",
-    "dark screen slowly brightening"
+    "dark screen slowly brightening",
+    "instant blackout between shots"
   ]
 }

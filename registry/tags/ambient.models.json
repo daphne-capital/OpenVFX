@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.models",
   "src": {
-    "effects/ambient/models.ts": "e9d098100a00936f22efec9fae0eb41e1aa2210977bb3651a84ebe4bc1f726c4"
+    "effects/ambient/models.ts": "4a1c85514672da8217b2cedd2604b6e42e47a82ff60f09aa9befd6fc824eafef"
   },
   "kind": "sweep",
   "kind2": null,
@@ -129,6 +129,17 @@
           "haunted sweeping glow",
           "eerie cyan light beam",
           "curving ghostly flashlight"
+        ]
+      },
+      "icyRails": {
+        "e": [
+          "icy train tracks glinting",
+          "frozen railway glints",
+          "frosty rails shimmering"
+        ],
+        "c": [
+          "winter railway",
+          "icy steel rails"
         ]
       }
     },

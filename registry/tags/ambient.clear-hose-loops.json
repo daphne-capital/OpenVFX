@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.clear-hose-loops",
   "src": {
-    "effects/ambient/clear-hose-loops.ts": "8c8a4279f56817540ef8013a7358ad9be53172ef2f22bef7251be75560ceb79b"
+    "effects/ambient/clear-hose-loops.ts": "30b604eca2b1fb064b31cc61f4ad7ef622a8de39e0bbe8d3bcb99655fa2e953e"
   },
   "kind": "pathpulse",
   "kind2": null,
@@ -99,6 +99,17 @@
         "c": [
           "thick orange supply line",
           "high pressure surge"
+        ]
+      },
+      "airPocket": {
+        "e": [
+          "bubble traveling down bulging pipe",
+          "air pocket in clear hose",
+          "tube swells around bubble"
+        ],
+        "c": [
+          "pressure bulge",
+          "air bubble"
         ]
       }
     },

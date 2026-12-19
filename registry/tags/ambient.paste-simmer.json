@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.paste-simmer",
   "src": {
-    "effects/ambient/paste-simmer.ts": "b07b570d04cd5863df824bc3392c679bb4b025cc2e9ed0a44ece08b143f8fe30"
+    "effects/ambient/paste-simmer.ts": "abf71f8c6db6c92d5e29ae31c04adbca61a411f2f86fc5d8c14f4b652ed4fa05"
   },
   "kind": "bubbles",
   "kind2": "vapour",
@@ -93,6 +93,17 @@
           "low mud steam",
           "wide bubbling clay bed",
           "splashless simmer"
+        ]
+      },
+      "boilingMilk": {
+        "e": [
+          "boiling milk bubbles releasing steam",
+          "frothy milk rolling boil",
+          "hot milk bubbling"
+        ],
+        "c": [
+          "steaming cream",
+          "milk froth"
         ]
       }
     },

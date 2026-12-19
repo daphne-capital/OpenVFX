@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.falling-shavings",
   "src": {
-    "effects/ambient/falling-shavings.ts": "71ce7a9656a84a258d346c2e2f30f86a5fb42264f50b455eced0791ea9a57ed6"
+    "effects/ambient/falling-shavings.ts": "15281cbf1b5f957ebb3bef638ffd10feaabad20c27e50489f3a1e4faeff6984b"
   },
   "kind": "debris",
   "kind2": null,
@@ -89,6 +89,17 @@
         "c": [
           "pale saw cut debris",
           "tiny wood specks"
+        ]
+      },
+      "clayCurls": {
+        "e": [
+          "clay curls fluttering down",
+          "falling pottery shavings",
+          "terracotta trimmings"
+        ],
+        "c": [
+          "trimming a clay pot",
+          "pottery wheel"
         ]
       }
     },

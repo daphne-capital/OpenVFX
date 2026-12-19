@@ -357,6 +357,14 @@ export default defineEffect({
       params: { trillRate: 4.0, luteScale: 1.38, stringSparks: 24, waveAmp: 0.48 },
       speed: 1.15,
     },
+    lingeringBlueFlicker: {
+      about: 'A blue light flickers from deep cobalt to ice blue and fades slowly after the note ends.',
+      colors: ['#071b81', '#53caff', '#297bff', '#568aff'],
+      speed: 0.54,
+      glow: 1.85,
+      params: { trillRate: 4.5, tintGap: 0.85, throatScale: 1.42, hallMotes: 7, stringSparks: 0 },
+      parts: { luteStrings: { off: true }, shimmerBridge: { off: true }, trillArcs: { off: true } },
+    },
     braidedBeamGlow: {
       about: 'Intertwined cyan-and-gold energy beams weaving across a bright intersection glow with soft rising sparks.',
       colors: ['#38d9ff', '#ffb338', '#fff5c8', '#ffffff'],

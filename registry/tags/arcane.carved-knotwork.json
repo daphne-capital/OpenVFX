@@ -2,7 +2,7 @@
   "v": 1,
   "id": "arcane.carved-knotwork",
   "src": {
-    "effects/arcane/carved-knotwork.ts": "dd26f1f8ce675fcb175c2febced54c838314db21afb0472f8ccdce09c4cecffd"
+    "effects/arcane/carved-knotwork.ts": "5ece005523df47d4d68868822ecdfe39be6b2c37685c898f31bdc7c1ad1e7cd9"
   },
   "kind": "glyph",
   "kind2": "pathpulse",
@@ -148,6 +148,17 @@
           "vibrant lit stone mandala",
           "festive glowing floor ring",
           "neon prism carved stone"
+        ]
+      },
+      "bronzeLoops": {
+        "e": [
+          "bronze loops shimmering with light",
+          "interlocking bronze rings",
+          "bronze knotwork with traveling glints"
+        ],
+        "c": [
+          "shimmering metal loops",
+          "polished copper braid"
         ]
       }
     },

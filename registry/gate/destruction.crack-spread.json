@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/destruction/crack-spread.ts": "072e90280bebe121bc33d9ee3f867853a1f1c7ea38a1713b0e3644c6b477a42b",
+    "effects/destruction/crack-spread.ts": "63af235d14adeb9739bed5c1090eb3cd7910ac9f3b1c99464e2f5ae2ddfd866b",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/crack-web.ts": "c59a3e06a127124c2098bc792cbbf29d109b3b60f93824c493a21291f7a60fba"
   },
-  "core": "6c72e12c8",
+  "core": "3d8004f42",
   "warned": [
     "has-event",
     "forces-kept"
@@ -44,6 +44,7 @@
       "hairline",
       "scoredSeams",
       "threadPulse",
+      "chimneySoot",
       "skyRift"
     ],
     "variantReach": {
@@ -54,6 +55,7 @@
       "hairline": 2.202,
       "scoredSeams": 2.619,
       "threadPulse": 2.321,
+      "chimneySoot": 4.929,
       "skyRift": 3.81
     },
     "closest": {

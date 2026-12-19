@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.sand-grain-burst",
   "src": {
-    "effects/earth/sand-grain-burst.ts": "d90a5042ba09db83b28fd2ab50724451a50d77e55e47a2be2e4e8bffa0e54108"
+    "effects/earth/sand-grain-burst.ts": "bbeb24fc656e9c2b10ea175d7e6f1858f3febc7f26b6529b9fd3a3e3ae2317e4"
   },
   "kind": "spray",
   "kind2": "grains",
@@ -92,6 +92,18 @@
         "c": [
           "heavy pebble scatter",
           "gray stone grit"
+        ]
+      },
+      "moonDust": {
+        "e": [
+          "moon dust falling in arcs",
+          "lunar dust spray",
+          "low gravity dust",
+          "moon regolith kick"
+        ],
+        "c": [
+          "lunar landing",
+          "astronaut footstep"
         ]
       }
     },

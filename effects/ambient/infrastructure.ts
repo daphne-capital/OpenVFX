@@ -74,6 +74,15 @@ export default defineEffect({
       params: { gates: 6, stagger: 0, drop: 3.2, flow: 1, gateWidth: 0.9, spray: 14, sprayHeight: 0.6, foam: 4, streaks: 18 },
       parts: { piers: { off: true }, gates: { off: true } },
     },
+    orangeReflections: {
+      about: 'Orange reflections slide down the blue water falling from the spillway gates.',
+      colors: ['#287599', '#173750', '#67899d', '#d1f5ff'],
+      params: { gates: 4, stagger: 0.35, drop: 2.65, flow: 1, gateWidth: 1.25, streaks: 24, spray: 14, sprayHeight: 0.65, foam: 7 },
+      parts: {
+        streaks: { colors: ['#ff9626', '#e57928', '#ff8217', '#ffc05a'], size: 1.2 },
+        foam: { colors: ['#85c8da', '#77b6cc', '#abdcea', '#e2faff'] },
+      },
+    },
   },
   source: 'infrastructure/gate-opens-wide',
   build(fx) {

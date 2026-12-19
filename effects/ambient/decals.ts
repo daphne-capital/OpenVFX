@@ -56,6 +56,12 @@ export default defineEffect({
       about: 'Acid etching: a sickly green ring with a heavily frayed edge and slow green smoke.',
       colors: ['#7cff3a', '#2e9a0c', '#d8ff7a', '#b6ff4a'], params: { grain: 1.5, charDepth: 0.9, smoke: 2, embers: 0.3 },
     },
+    campfireRing: {
+      about: 'A ragged circle of burnt grass surrounds an open fire pit, with a few lingering sparks.',
+      colors: ['#be9e50', '#413021', '#e57a25', '#ffbf56'], glow: 0.22,
+      params: { radius: 1.12, grain: 1, charDepth: 0.94, ringWidth: 0.98, press: 0.2, smoke: 0, embers: 0.45 },
+      parts: { coin: { off: true }, face: { off: true }, heat: { off: true }, embers: { size: 0.55 } },
+    },
     scorch: {
       about: 'A jagged burn mark spreading outward with rising smoke, crackling embers and a hot core, without the coin stamp.',
       colors: ['#9e350c', '#3a1205', '#ff6b14', '#ffd670'], glow: 1.1,

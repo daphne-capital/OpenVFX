@@ -64,6 +64,7 @@ export default defineEffect({
     coolant: { about: 'Four slender blue coils for a slowly circulating cooling system.', colors: ['#54caff', '#2056a4', '#57ffe8'], params: { turns: 4, width: 0.13, beats: 1 } },
     infusion: { about: 'Two tall loops carry short pink doses into a healing pod.', colors: ['#fa99af', '#8c416d', '#ff4260'], params: { turns: 2, bend: 1.18, pulseLength: 0.13 } },
     overdrive: { about: 'A thick amber line swells rapidly when a pump works overtime.', colors: ['#f7aa38', '#9a4020', '#ffe577'], params: { beats: 3, width: 0.21, bulge: 0.48, breath: 0.2 } },
+    airPocket: { about: 'A pale bubble pushes the walls of a blue pipe outward as it travels through the bends.', colors: ['#3da5d8', '#112c63', '#75e5ef'], scale: 1.32, glow: 0.1, params: { turns: 2, spacing: 2.5, bend: 0.7, width: 0.22, bulge: 0.53, pulseLength: 0.12, beats: 1, breath: 0.03 } },
   },
   build(fx) { coil(fx, false); },
   reduced(fx) { coil(fx, true); },

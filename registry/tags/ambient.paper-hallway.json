@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.paper-hallway",
   "src": {
-    "effects/ambient/paper-hallway.ts": "68bdea90885e0001deece518dc13ac1b818f9aca37ae7f78cb7bf8885df95dd9"
+    "effects/ambient/paper-hallway.ts": "1c217d49ebe550e88261f22fc60a89166a27ca1ca1b9ae18eedb1e6355ada93e"
   },
   "kind": "deform",
   "kind2": "peel",
@@ -95,6 +95,18 @@
         "c": [
           "four accordion pleats",
           "shifting labyrinth walls"
+        ]
+      },
+      "accordionStack": {
+        "e": [
+          "paper piling into accordion folds",
+          "concertina paper strip",
+          "stack of paper pleats",
+          "zigzag folding paper"
+        ],
+        "c": [
+          "accordion folds",
+          "folding strip"
         ]
       }
     },

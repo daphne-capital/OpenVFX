@@ -69,6 +69,12 @@ export default defineEffect({
     hem: { default: 0.09, min: 0.05, max: 0.18, about: 'Depth of the woven border at the lower edge.' },
   },
   variants: {
+    greenStreetlight: {
+      about: 'A green streetlight flashes across the folds of a coat without covering the fabric underneath.',
+      colors: ['#20d66d', '#085438', '#61ff80', '#83ff9a'], speed: 1.65,
+      parts: { cloth: { off: true }, selvedge: { off: true }, glint: { opacity: 0.45 } },
+      params: { span: 0.65, length: 0.69, folds: 2.85, gather: 0.3, billow: 0.48, beam: 0.46, crossing: 0.56 },
+    },
     drawstring: {
       about: 'A gold cord cinches the neck of a wine-red cloth bag into tight folds.',
       colors: ['#bc3454', '#471334', '#ffbd50', '#ffeac4'],

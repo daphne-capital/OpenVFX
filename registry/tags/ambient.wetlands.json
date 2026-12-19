@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.wetlands",
   "src": {
-    "effects/ambient/wetlands.ts": "75303eed25e686642abe92aada4e6bdbb2e5d468b344177bf0345903571f3216"
+    "effects/ambient/wetlands.ts": "97c93ad50814c33abf5af2ad3379e783780a5eb5ad63cb2012da4b053512ce8c"
   },
   "kind": "bubbles",
   "kind2": "rings",
@@ -151,6 +151,18 @@
         "c": [
           "suspended sediment",
           "murky pond bottom"
+        ]
+      },
+      "milkSimmer": {
+        "e": [
+          "simmering milk bubble leaves ring",
+          "milk bubble pops",
+          "thin ring on milk",
+          "gentle milk simmer"
+        ],
+        "c": [
+          "milk heating in a pan",
+          "bubbles on warm milk"
         ]
       }
     },

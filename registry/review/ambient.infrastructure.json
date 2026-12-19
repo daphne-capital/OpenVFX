@@ -1,14 +1,14 @@
 {
   "id": "ambient.infrastructure",
-  "author": "build-d-949",
+  "author": "astra-build-6527",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/infrastructure.ts": "dc0bed4058a40a8a70b2e4e9ff806ed72dc14199619e7c96398fc7797343c862"
+    "effects/ambient/infrastructure.ts": "13e668905aecc86cf9ce615ca0d7de9997d0dc110b4f00bffc91d0e2be63cffd"
   },
-  "sheet": "19738073b7d9bf59a653ecafc0446524cbb47b0b9f83e3ef7df498c2a9058009",
-  "at": "2026-12-17T12:37:53.456Z",
+  "sheet": "b32295a0e84815ba27665620d8291933190858564c3705cffd55411466108764",
+  "at": "2026-12-19T05:18:51.058Z",
   "history": []
 }

@@ -16,19 +16,17 @@
       "nature"
     ],
     "c": [
+      "ambient",
       "vehicle"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T04:36:21.728Z",
-  "passes": 1,
-  "note": "Gulls still circle, brake and fold their wings in sequence.",
+  "at": "2026-12-19T05:32:33.140Z",
+  "passes": 2,
+  "note": "The flock still circles, folds wings and settles in sequence.",
   "flags": [
     "moving-matter:masts",
     "moving-matter:pennants"
-  ],
-  "learned": [
-    "circling seagulls land on masts"
   ],
   "search": {
     "en": {
@@ -103,5 +101,8 @@
     "by": "look:gpt-6.3-astra",
     "at": "2026-12-19T04:55:08.937Z",
     "src": "a7387432e8a9a92ff3b43b22e37d36878f4062d05e521098ce30a4e88fd4050c"
-  }
+  },
+  "learned": [
+    "circling seagulls land on masts"
+  ]
 }

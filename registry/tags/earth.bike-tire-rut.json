@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "earth.bike-tire-rut",
+  "src": {
+    "effects/earth/bike-tire-rut.ts": "ee4dbdf42099d51686198186fdc89fedd77a8f1ecd06875427d1e7f63789ff9b"
+  },
+  "kind": "trace",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth",
+      "trail",
+      "vehicle"
+    ],
+    "c": [
+      "footstep"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T06:58:25.460Z",
+  "passes": 1,
+  "note": "The track forms raised banks, tread marks and scattered clods.",
+  "flags": []
+}

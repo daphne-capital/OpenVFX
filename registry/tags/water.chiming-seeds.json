@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "water.chiming-seeds",
+  "src": {
+    "effects/water/chiming-seeds.ts": "9e3b35acc48f4b5f76a1866bd52c9eb4a0fe667848d374369ee466eb562ef4c5"
+  },
+  "kind": "rings",
+  "kind2": "glyph",
+  "objects": [
+    "pool"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "nature"
+    ],
+    "c": [
+      "arcane"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T06:58:25.523Z",
+  "passes": 1,
+  "note": "Falling seeds trigger paired ripples, spray and rising musical notes.",
+  "flags": []
+}

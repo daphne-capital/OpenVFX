@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/clear-hose-loops.ts": "8c8a4279f56817540ef8013a7358ad9be53172ef2f22bef7251be75560ceb79b",
+    "effects/ambient/clear-hose-loops.ts": "30b604eca2b1fb064b31cc61f4ad7ef622a8de39e0bbe8d3bcb99655fa2e953e",
     "shapes/hose-turn.ts": "e8068487750e9dad8c0d8ca5107096e60d0306579da54ba9b2037ae808a00362"
   },
-  "core": "6c72e12c8",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -30,12 +30,14 @@
     "variants": [
       "coolant",
       "infusion",
-      "overdrive"
+      "overdrive",
+      "airPocket"
     ],
     "variantReach": {
       "coolant": 3.391,
       "infusion": 1.96,
-      "overdrive": 2.676
+      "overdrive": 2.676,
+      "airPocket": 2.481
     },
     "closest": {
       "id": "water.gravel-runoff",

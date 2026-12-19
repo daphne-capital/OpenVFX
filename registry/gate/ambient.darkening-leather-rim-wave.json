@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/darkening-leather-rim-wave.ts": "a6425602cd5af5f25e9643fd63da1777fb87001153a301b2f58541770c660a3c",
+    "effects/ambient/darkening-leather-rim-wave.ts": "63e449e8c09c2971331c7d29a943dbceb68d5c3cd9347c3abcccef9f5d0a0502",
     "shapes/leather-welt.ts": "d338657b4ed618d37f54067c30e96c405e41bf8254bed7c2a640611f816a5931"
   },
-  "core": "6c72e12c8",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -30,11 +30,13 @@
     "variants": [
       "saddle",
       "oxblood",
+      "burnishedPunch",
       "rawhide"
     ],
     "variantReach": {
       "saddle": 2.344,
       "oxblood": 2.344,
+      "burnishedPunch": 1.503,
       "rawhide": 2.344
     },
     "closest": {

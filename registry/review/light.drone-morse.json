@@ -1,0 +1,15 @@
+{
+  "id": "light.drone-morse",
+  "author": "astra-build-6556",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/drone-morse.ts": "4b83b08484f0eb265b39a1d7020551223807acd642f61c2e3e36710de59b2158",
+    "shapes/drone-morse.ts": "b511faaad6a4b79a5f9390d4e519a959c0754dab068cf320ad915422e737a119"
+  },
+  "sheet": "d85d66a961f255eafa1dd8961c8ac9d5c9cf2ff6e1b29041f588e60552e5f1dc",
+  "at": "2026-12-19T05:35:02.618Z",
+  "history": []
+}

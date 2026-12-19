@@ -340,6 +340,18 @@ export default defineEffect({
       },
       params: { lobes: 6, grooveWidth: 0.82, weaveDepth: 1.35, pitSize: 0.5, pulseStrength: 1.05, glowBloom: 1.05, motes: 16 },
     },
+    bronzeLoops: {
+      about: 'Warm glints travel over and under interlocking bronze loops.',
+      colors: ['#98532a', '#361b11', '#ffcb80', '#db9149'],
+      glow: 0.2,
+      parts: {
+        stone: { off: true },
+        pits: { colors: ['#945629', '#51280e', '#b16b32', '#ffcd82'] },
+        halo: { off: true },
+        pulse: { colors: ['#eda153', '#783b1e', '#ffdd9d', '#fff8df'] },
+      },
+      params: { radius: 1.85, lobes: 3, grooveWidth: 1.4, weaveDepth: 1.3, pitSize: 0.5, pulseStrength: 1.5, glowBloom: 0.55, motes: 0 },
+    },
     colorfulStone: {
       about: 'Vibrant multi-colored circle of magenta, cyan, violet and gold light glowing brightly on a carved stone slab.',
       colors: ['#ff1e8a', '#555c6b', '#00e5ff', '#ffe066'],
