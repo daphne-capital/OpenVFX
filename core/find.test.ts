@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, test } from 'node:test';
 import {
-  EFFECT_CAP, LINK_CAP, PRIORS, buildIndex, bucketOf, expandObjects, findIndexed, plan, playCode, playOptions, rank, splitIndex, stem, styleFromWords, words,
+  EFFECT_CAP, LINK_CAP, PRIORS, buildIndex, bucketOf, expandObjects, findIndexed, plan, playCode, playOptions, rank, splitIndex, stem, styleFromWords, unmappedWords, words,
 } from './find.ts';
 import type { FindManifest, FindRow, IndexInput, KindRow, LinkRow } from './find.ts';
 
@@ -311,7 +311,7 @@ describe('core/find', () => {
     }
   });
 
-  test('Latin rescue chooses exact, matched, score and stable language order after a weak result', async () => {
+  test('Latin detection compares coverage including function words, with stable ties', async () => {
     const data = [
       { id: 'sky.rain', title: 'Rain' },
       { id: 'sky.first', title: 'First', find: { es: ['bruma espesa', 'chispa', 'nube tenue', 'luz'] } },
@@ -322,7 +322,7 @@ describe('core/find', () => {
     const files = splitIndex(buildIndex(data), { registry: 'rescue', themes, elements });
     const paths: string[] = [];
     const store = { manifest: JSON.parse(files.get('manifest.json')!), get: async (path: string) => { paths.push(path); return JSON.parse(files.get(path)!); } };
-    for (const [q, lang] of Object.entries({ bruma: 'pt', 'nube clara': 'pt', chispa: 'es', étincelles: 'fr', lichtblitz: 'de', 'luz brillante': 'fr' })) {
+    for (const [q, lang] of Object.entries({ bruma: 'es', 'bruma com': 'pt', 'nube clara': 'pt', chispa: 'es', étincelles: 'fr', lichtblitz: 'de', 'luz brillante': 'fr' })) {
       const hits = rank(data, q);
       assert.equal(hits[0]?.lang, lang, q);
       assert.deepEqual(await findIndexed(q, store), hits, q);
@@ -333,14 +333,17 @@ describe('core/find', () => {
       const expected = await findIndexed(q, store, { lang: 'en' });
       const standard = paths.splice(0);
       assert.deepEqual(await findIndexed(q, store), expected);
-      if (q === 'rain') assert.deepEqual(paths, standard, 'strong hit needs no rescue requests');
-      else assert.ok(paths.length > standard.length, 'weak hit tries rescue but rejects partial coverage');
+      if (q === 'rain') assert.deepEqual(paths, standard, 'known tokens need no identification');
+      else {
+        assert.deepEqual(paths.filter((p) => !p.startsWith('dict/')), standard);
+        assert.deepEqual(paths.filter((p) => p.startsWith('dict/')), [`dict/id.${store.manifest.hints}.json`]);
+      }
       assert.deepEqual(rank(data, q), expected);
     }
     assert.deepEqual(rank(data, 'qzxv'), rank(data, 'qzxv', { lang: 'en' }));
   });
 
-  test('weak Latin and Han answers yield to translations, but strong or fully covered standard hits stay', async () => {
+  test('unknown Latin and Han words can select a translation while covered standard queries stay', async () => {
     const data = [
       { id: 'sky.rain', title: 'Rain', use: 'natural', find: { zh: ['大雨'] } },
       { id: 'glow.aura', title: 'Aura de luz' },
@@ -391,8 +394,24 @@ describe('core/find', () => {
     assert.equal(hits[0]?.effect, 'blast.wave');
     assert.deepEqual(hits[0]?.options, { colors: ['#ff3030'], scale: 1.5 });
     assert.deepEqual(await findIndexed(q, store, { lang: 'es' }), hits);
-    assert.deepEqual(calls.filter((p) => p.startsWith('dict/')), [`dict/es.${store.manifest.dict.es}.json`]);
+    assert.ok(calls.includes(`dict/es.${store.manifest.slices.es}.json`));
+    assert.ok(calls.some((p) => p.startsWith('dict/es/')));
+    assert.ok(!calls.some((p) => p.startsWith('dict/fr') || p.startsWith('dict/id')));
     assert.equal(rank(data, 'estallido helada', { input, lang: 'es', elements: ['ice'] })[0]?.options.element, 'ice');
+  });
+
+  test('dictionary stops, two-word units and Japanese unknown spans are distinct', async () => {
+    const data = [{ id: 'sky.ring', title: 'Ring' }, { id: 'sky.light', title: 'Light', find: { ja: ['光線'] } }];
+    const input = { dictionaries: { es: { 'luz intensa': ['ring'], luz: ['light'], tambien: [] }, ja: { 光: ['light'], の: [], 輪: ['ring'] } } };
+    assert.deepEqual(unmappedWords('光の未知輪', 'ja', input.dictionaries.ja), ['未知']);
+    assert.deepEqual(unmappedWords('también luz intensa', 'es', input.dictionaries.es), []);
+    const files = splitIndex(buildIndex(data, input), { registry: 'units', themes, elements });
+    const store = { manifest: JSON.parse(files.get('manifest.json')!), get: async (path: string) => JSON.parse(files.get(path)!) };
+    for (const [lang, q] of [['es', 'también luz intensa'], ['ja', '光線の輪']] as const) {
+      const hits = rank(data, q, { input, lang, prefix: false });
+      if (lang === 'es') assert.equal(hits[0]?.effect, 'sky.ring');
+      assert.deepEqual(await findIndexed(q, store, { lang }), hits);
+    }
   });
 
   test('dictionary word forms, compounds, particles and Japanese segments reach English tokens', () => {

@@ -140,24 +140,20 @@ node vfx.mjs find "lluvia de ceniza" --lang es --code
 
 - With no `lang`, Cyrillic tries `ru`, Arabic script `ar`, Hangul `ko`, and hiragana or katakana `ja`, in that
   order of precedence. A miss continues to standard search. Han-only text tries Chinese first.
-- Standard search includes the existing `keywords/i18n/<lang>.json` term tables, which map terms to English
-  tokens. If any returned match has `p` at least 0.5 (the CLI's strong-match threshold), the results stand.
-- With no `lang` and only weak standard results, Latin queries try `es`, `pt`, `fr`, `de`; Han-only queries try
-  `ja`. A translation must match an exact phrase or cover all its non-stop words with a higher `p` than the best
-  standard result. If a standard word match already covers every query token, only an exact translation can
-  replace it. This protects weak English matches from incidental words in longer translated phrases.
-- Compare eligible languages by exact phrase, then most tokens matched, then highest score. Ties keep the order
-  above. Within each language an exact match on the first phrase (the effect's name) gets more weight than a
-  later phrase. If nothing qualifies, keep the standard results, including any nearest-kind fallback.
-- Explicit `lang` disables detection and rescue. A supported translation language tries only its own keys first
+- Standard search includes the existing `keywords/i18n/<lang>.json` term tables. A known standard phrase or
+  fully covered unaccented query stays standard, regardless of the probability of the best answer.
+- For unknown words or accented Latin text, a compact vocabulary filter estimates token coverage, including
+  function words. A language must beat standard coverage. Ties prefer `es`, `pt`, `fr`, then `de`. Only `ja`
+  competes with Chinese for Han-only text. The filter is probabilistic: use an explicit language to resolve
+  shared spellings. The first phrase of each effect (its name) outranks later phrases of equal quality.
+- Explicit `lang` disables detection. A supported translation language tries only its own keys first
   (for example `de:gift`), then standard search. `en`, `zh`, unsupported languages and literal effect ids use
   standard search directly.
 
 A translated hit sets `match.lang` (also in `vfx.mjs find --json`). Standard results have no `lang` field.
 Translated tokens use their dictionary meanings, not English lookalikes: Spanish `red` does not request red,
 but `explosión roja grande` requests red and `scale: 1.5`. For Latin words of three letters or fewer on their
-own, automatic rescue requires an exact phrase. Split search reads only the buckets needed at each stage;
-strong standard matches require no dictionary requests.
+own, detection requires a whole localized phrase. Known standard words need no vocabulary download.
 
 Latin words lose accents and common articles and prepositions. Russian folds `ё` to `е`; Arabic ignores vowel
 marks and tatweel. Japanese and Korean match runs and substrings like Chinese, including kana and Hangul. Whole
@@ -170,29 +166,34 @@ When a language is selected, its dictionary adds English alternatives to the sub
 They reach the same effects, links, kinds and variant names as English tokens. Exact translated names and
 phrases have priority. Colours, size, speed, materials, elements and themes use the ordinary play-option rules.
 For in-memory search pass `input.dictionaries` to `rank` or `buildIndex` as `{ es: { roja: ['red'] }, ... }`.
-The split index pins each dictionary by hash in `manifest.dict` and loads `dict/<lang>.<hash>.json` only for
-languages being considered. Old indexes without dictionaries still work. Pass a language to avoid fetching
-several dictionaries on a weak Latin query.
+The optional `manifest.hints` hash names `dict/id.<hash>.json` for scripts that need disambiguation.
+The `manifest.slices` hashes pin tables at `dict/<lang>.<hash>.json`. Each table lists hashes for
+`dict/<lang>/<number>.<hash>.json` slices of normalized words and their postings. English alternatives
+share the same English slices across languages. Older indexes with `manifest.dict` or no dictionary still work.
 
 Literal words remain searchable alongside alternate forms. Spanish, Portuguese and French recognize common
 plural and gender endings. German folds umlauts and matches inflections and compounds whose two parts are
 known. Russian recognizes common case endings. Arabic folds letter variants and tries prefixes and the article
-only with a known base. Korean similarly checks particles. Japanese tries longest dictionary segments in runs.
+only with a known base. Korean similarly checks particles. Japanese matches runs longest-first against
+stored phrases and the dictionary, retaining unrecognized spans for diagnostics. Two-word dictionary entries
+are matched before splitting compounds. A token contributes only its best match to each candidate.
 These are small spelling rules, not a general translator.
 
 ```sh
-node tools/i18n.mjs import-dict <dir>
+node tools/i18n.mjs import-dict <dir> [<more-dirs>...]
 node tools/i18n.mjs check
 node tools/i18n.mjs report
 node tools/keywords.mjs
 ```
 
-Supply `<dir>/<lang>/part-0.json` through `part-5.json`, each shaped like
+Supply `<dir>/<lang>/part-0.json` through `part-13.json` as available, each shaped like
 `{ "v": 1, "lang": "es", "part": 0, "words": { "red": ["rojo", "roja"] } }`.
 Use up to four lowercase translations per English word, each one or two words in the target script. An empty
 list supplies no mapping. Import the complete set of parts together: import replaces each supplied language
 with the sorted inverse map `keywords/i18n/dict/<lang>.json`. Multiple English alternatives are allowed.
-This does not change `keywords/i18n/es.json` or the default word tables.
+A separate directory may contain direct `gapfill-<lang>.json` files such as
+`{ "lang": "es", "words": { "roja": ["red"], "tambien": [] } }`. Here an empty list marks a word to
+ignore, even if it occurred in an inverted source. This does not change `keywords/i18n/es.json` or the default word tables.
 
 ### Measuring translated queries
 
@@ -200,6 +201,7 @@ This does not change `keywords/i18n/es.json` or the default word tables.
 `lang`, using the same graded effect ids for every language. Add `--misses` for up to 15 automatic misses per
 language where English hit, including unmapped tokens and the selected language. These diagnostics identify
 possible causes, not new grades. The fixtures are isolated from the English benchmark under `keywords/bench/i18n/`.
+Use `--set b` on both import and measurement for a separate held-out set in `keywords/bench/i18n/b/`.
 To replace them, `node tools/i18n.mjs import-bench <dir>` reads `sample.json` with
 `{ "queries": [{ "n": 1, "q": "rain", "y": ["weather.rain"] }] }` and `out-<lang>.json` files with
 `{ "lang": "es", "queries": { "1": "lluvia" } }`.
