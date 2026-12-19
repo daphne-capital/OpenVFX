@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.candle-drift",
+  "search": {
+    "variants": {
+      "splitFlame": {
+        "e": [
+          "candle flame splits in two",
+          "twin tongues on one wick"
+        ],
+        "c": [
+          "forked candle flame"
+        ]
+      }
+    }
+  }
+}

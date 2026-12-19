@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "shadow.cactus-sway",
+  "search": {
+    "variants": {
+      "solo": {
+        "e": [
+          "swaying figure with shifting shadow",
+          "rocking figure casts moving shadow"
+        ],
+        "c": [
+          "lone dancer silhouette"
+        ]
+      }
+    }
+  }
+}

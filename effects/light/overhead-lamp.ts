@@ -84,7 +84,7 @@ export default defineEffect({
   events: ['weather.thunder'],
   timing: 'once', duration: 1.8,
   extent: 1.88, extentMax: 2.38, center: [0, -0.38],
-  kind: 'lightcast', objects: ['shade', 'bulb'],
+  kind: 'lightcast', objects: ['shade'],
   params: {
     shade: { default: 0.79, min: 0.54, max: 1.02, about: 'Size of the hanging reflector and its suspension wire.' },
     reach: { default: 1.93, min: 1.28, max: 2.34, about: 'Distance from the bulb to the lit floor.' },
@@ -112,6 +112,26 @@ export default defineEffect({
       colors: ['#ff8a36', '#872353', '#ffd148', '#ffefc2'],
       params: { reach: 1.3, shade: 0.56, spread: 0.92, pool: 0.31, depth: 0.7 },
       speed: 1.16,
+    },
+    bareBulb: {
+      about: 'A bare warm bulb sputters twice in its small hanging socket before glowing steadily.',
+      colors: ['#ffb44a', '#584037', '#874728', '#fff4cb'],
+      params: { shade: 0.54, bulb: 0.34, bloom: 0.94, gap: 0.25, depth: 1 },
+      parts: {
+        beam: { off: true }, pool: { off: true },
+        shade: { stretch: [0.32, 1.18], offset: [0, 0.22] }, bulb: { stretch: [1, 1.13] },
+      },
+      speed: 1.65,
+    },
+    beaconBulb: {
+      about: 'A replacement beacon bulb flickers on with two sharp bursts of red glare and then holds its light.',
+      colors: ['#ff3020', '#391322', '#a4070a', '#ffdd97'],
+      params: { bulb: 0.3, bloom: 1.52, gap: 0.24, depth: 1 },
+      parts: {
+        beam: { off: true }, pool: { off: true }, shade: { off: true },
+        bulb: { stretch: [1, 1.35] }, bloom: { brightness: 1.1 },
+      },
+      speed: 1.9,
     },
   },
   build(fx) { lamp(fx, false); },

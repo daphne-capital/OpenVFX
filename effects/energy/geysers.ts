@@ -219,6 +219,8 @@ export default defineEffect({
   id: 'energy.geysers',
   title: 'Geysers and hot springs',
   category: 'energy',
+  kind: 'spray',
+  objects: [],
   use: 'A geyser or hot spring erupts from the ground: pressure swells a dome of water, then a column bursts up and stands until the game stops it. Play it on the vent.',
   find: {
     en: ['geyser', 'hot spring', 'water jet', 'steam vent', 'eruption', 'water column', 'fountain', 'old faithful', 'pressure vent'],
@@ -262,6 +264,16 @@ export default defineEffect({
     mini: {
       about: 'A small spurt that pops up and settles, for a puddle, a fountain toy or a tiny vent.',
       scale: 0.7, params: { buildup: 0.4, spray: 24, mist: 4, splash: 12 }, volume: 0.6, shake: 0.4,
+    },
+    groundVent: {
+      about: 'A low mound of earth swells under pressure and gives way to a billowing vent of steam.',
+      colors: ['#bec7cd', '#939da8', '#edeae1'], glow: 0, volume: 0.45, density: 1.45,
+      params: { width: 0.88, height: 2, swell: 1.6, buildup: 1.15, mist: 20, surge: 0.4 },
+      parts: {
+        dome: { colors: ['#ba865d', '#805239', '#b4895c', '#d2a677'] },
+        mist: { size: 2.1 }, column: { opacity: 0.42 },
+        pool: { off: true }, burst: { off: true }, spray: { off: true }, splash: { off: true },
+      },
     },
     frost: {
       about: 'A pale ice-water geyser that fans out in fine droplets over a calm, quiet vent.',

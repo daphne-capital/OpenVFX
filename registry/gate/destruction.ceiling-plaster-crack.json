@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/destruction/ceiling-plaster-crack.ts": "d4d7b972dce44086003a182c68ff6b13f7c8a0eeb4caaed6a17a309ec991d555",
+    "effects/destruction/ceiling-plaster-crack.ts": "19c544cda9c422a1bda86c5e88be2a1b1bd6def6a3220800b30e5a715f940103",
     "shapes/ceiling-plaster.ts": "6700622b7a0f66299b0251b4abec334701fe0e5f55ce9f9888f36a3be6351518"
   },
   "core": "20e2d05da",
@@ -40,6 +40,7 @@
       "rafterDust",
       "roofUpkeep",
       "bareCrack",
+      "wallDustTrickle",
       "tremorWarn"
     ],
     "variantReach": {
@@ -49,6 +50,7 @@
       "rafterDust": 1.7,
       "roofUpkeep": 1.52,
       "bareCrack": 1.56,
+      "wallDustTrickle": 1.685,
       "tremorWarn": 1.522
     },
     "closest": {

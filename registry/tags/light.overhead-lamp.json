@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.overhead-lamp",
   "src": {
-    "effects/light/overhead-lamp.ts": "4a7921930e38a5102da84abfbc7641fe36ec90dae1f11c7f4c7008861bac333a"
+    "effects/light/overhead-lamp.ts": "e9b28936fc137e404f604d89d6d9e1e17c552b38c436e942126b588fac2f5767"
   },
   "kind": "lightcast",
   "kind2": "glow",
@@ -98,6 +98,28 @@
         "c": [
           "cramped corridor lighting",
           "tiny hanging fixture"
+        ]
+      },
+      "bareBulb": {
+        "e": [
+          "bare bulb flickers to life",
+          "exposed lightbulb flickers on",
+          "hanging bulb sputters on"
+        ],
+        "c": [
+          "bare bulb",
+          "unshaded light bulb"
+        ]
+      },
+      "beaconBulb": {
+        "e": [
+          "replacement beacon bulb flickers on",
+          "red beacon sputters on",
+          "warning bulb flickers to life"
+        ],
+        "c": [
+          "beacon bulb",
+          "red warning lamp"
         ]
       }
     },

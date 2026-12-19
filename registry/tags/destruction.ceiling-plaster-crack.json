@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.ceiling-plaster-crack",
   "src": {
-    "effects/destruction/ceiling-plaster-crack.ts": "d4d7b972dce44086003a182c68ff6b13f7c8a0eeb4caaed6a17a309ec991d555"
+    "effects/destruction/ceiling-plaster-crack.ts": "19c544cda9c422a1bda86c5e88be2a1b1bd6def6a3220800b30e5a715f940103"
   },
   "kind": "branch",
   "kind2": "debris",
@@ -123,6 +123,17 @@
         "c": [
           "gold particles under eaves",
           "roof repair sparkles"
+        ]
+      },
+      "wallDustTrickle": {
+        "e": [
+          "dust trickling from cracked wall",
+          "plaster dust leaking through fissure",
+          "wall crack shedding dust"
+        ],
+        "c": [
+          "fine falling dust",
+          "crumbling plaster wall"
         ]
       }
     },

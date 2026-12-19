@@ -28,6 +28,16 @@ export default defineEffect({
     skim: { about: 'A quick thin crust forms around a narrow canoe.', speed: 1.3, params: { beam: 0.17, rim: 0.078, count: 3, reach: 0.2 } },
     icebound: { about: 'A slow, thick field of ice closes over a broad tender.', speed: 0.8, params: { beam: 0.29, rim: 0.21, reach: 0.39, count: 6, fork: 0.74 } },
     moonlit: { about: 'Violet ice catches large silver glints in a night crossing.', colors: ['#88cffa', '#323469', '#bf99fe', '#f1fbff'], params: { shine: 0.15, fork: 0.4, count: 6 } },
+    turquoiseCanoe: {
+      about: 'Water turns turquoise around a narrow canoe from bow to stern.',
+      colors: ['#13dacc', '#05aca8', '#39e5d3', '#45ebda'], glow: 0,
+      params: { beam: 0.17, rim: 0.19, freezeTime: 1.12 },
+      parts: {
+        ice: { opacity: 0.7 },
+        hull: { colors: ['#dc9351', '#582e24', '#ffd595', '#fff1cb'] },
+        ferns: { off: true }, glints: { off: true },
+      },
+    },
   },
   build(fx) {
     const { radius, beam, rim, count, reach, fork, freezeTime, shine } = fx.p as Record<Control, number>;

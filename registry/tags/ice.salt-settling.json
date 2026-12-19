@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ice.salt-settling",
+  "search": {
+    "variants": {
+      "fallingBlock": {
+        "e": [
+          "falling block",
+          "single block drops intact"
+        ],
+        "c": [
+          "ice cube landing"
+        ]
+      }
+    }
+  }
+}

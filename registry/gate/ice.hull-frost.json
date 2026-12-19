@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/hull-frost.ts": "0695150fa9ac708f60d9eb277fbdcbaea41f32b3985b67dc398dfbd94d086edf",
+    "effects/ice/hull-frost.ts": "8f7eb12daad3a2aa7916a08cd670fb6f7fa12dabb1e020ec7f0494f4b7ae816d",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/hull-frost.ts": "f57f5cb3c4a775fc17f04772327a362fe6e80c4e162111cdd8758b3b765d2810"
   },
-  "core": "3d8004f42",
+  "core": "20e2d05da",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -33,12 +33,14 @@
     "variants": [
       "skim",
       "icebound",
-      "moonlit"
+      "moonlit",
+      "turquoiseCanoe"
     ],
     "variantReach": {
       "skim": 2.8,
       "icebound": 3.264,
-      "moonlit": 2.894
+      "moonlit": 2.894,
+      "turquoiseCanoe": 2.8
     },
     "closest": {
       "id": "ambient.amber-wood-grain",

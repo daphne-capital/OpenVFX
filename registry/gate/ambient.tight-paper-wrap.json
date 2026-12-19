@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/tight-paper-wrap.ts": "18ffc29968076cc3450429b84ec6234fad978ab6487e84405dc8b80a5c12e312",
+    "effects/ambient/tight-paper-wrap.ts": "64afad6cb7487fe493cef263afbbe945589b5aedbdcc180c458fca21ccf2820e",
     "shapes/tight-paper-wrap.ts": "306d41dd240e2e16495bd670c651b1a58e184328afd214417356b84a9ee386e1"
   },
-  "core": "3d8004f42",
+  "core": "20e2d05da",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -31,12 +31,14 @@
       "kraft",
       "talisman",
       "tissue",
+      "reedBinding",
       "wristRibbon"
     ],
     "variantReach": {
       "kraft": 1.555,
       "talisman": 1.555,
       "tissue": 1.555,
+      "reedBinding": 1.555,
       "wristRibbon": 1.244
     },
     "closest": {

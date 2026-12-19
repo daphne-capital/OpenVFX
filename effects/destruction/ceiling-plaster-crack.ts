@@ -392,6 +392,28 @@ export default defineEffect({
         chunkCount: 1.2,
       },
     },
+    wallDustTrickle: {
+      about: 'Fine plaster dust trickles from a jagged fissure in a wall.',
+      colors: ['#9e8971', '#75675b', '#bfa58b', '#c5b299'],
+      speed: 0.74,
+      glow: 0.06,
+      parts: {
+        ceiling: { off: true },
+        cracks: { size: 1.42, colors: ['#766152', '#a58b70', '#c7b396'] },
+        dustCloud: { size: 0.56 },
+        dustStream: { size: 0.72 },
+      },
+      params: {
+        span: 0.9,
+        crackWidth: 1.32,
+        branches: 7,
+        jagged: 1.46,
+        dustCount: 0.62,
+        dustSize: 0.7,
+        chunkCount: 0,
+        fallSpeed: 0.68,
+      },
+    },
     tremorWarn: {
       about: 'Compact, rapid overhead ceiling fracture telegraphing an imminent cave-in.',
       colors: ['#e88a38', '#994018', '#ffd28a'],
