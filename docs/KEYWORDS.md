@@ -341,3 +341,30 @@ complete, passing run on the same commit with a clean tree at both ends. A run w
 Add `--since <ref>` to list effects that draw differently since that commit (`node tools/digest.mjs diff <ref>`).
 `node tools/accept.mjs` measures, per host,
 how often code written from the public instructions alone gets a playing effect from a keyword.
+
+## Game requests, staged answers and reading cost
+
+`keywords/bench/queries/agent.json` adds requests from game events, such as “player takes damage flash”. A request
+like “sword slash then hit sparks on the enemy” belongs in `keywords/bench/compound/` instead. Its `parts` are the
+single requests in play order. Each part is graded in the ordinary benchmark, either under an existing query or
+in `queries/parts.json`. The staged request itself never becomes a request to build one effect. A one-part example
+such as “stripes breaking into square tiles” checks that a single effect is not split by mistake.
+
+Run `node tools/bench.mjs compound` against the local keyword index. The split score checks the clause count and
+looks for each part's subject words in the corresponding clause, ignoring common joining words and plurals. The
+single controls need just one clause. “No splitter yet” means the split score is unavailable, not zero.
+
+The answer score checks the top result independently. A chain must play one step per part in order for full credit;
+a simultaneous pair is not a chain. Each step uses the ordinary grade for that part, effect and play options.
+The two rows count `y` alone and `y` or `c`. Partial means at least one credited step without a complete answer.
+A request with an ungraded part or an ungraded step takes no credit or penalty until graded. `--json` includes
+the clauses, steps and per-part grades. Only an explicit `--work <dir>` saves a copy, in
+`<dir>/bench/compound/latest.json`, separate from ordinary runs.
+
+`node tools/tokens.mjs` samples 15 evenly spaced head terms and 15 game requests in file order. It measures the
+text printed by `find --each ... --code` both individually and in one batch, `info` for the first effect of each
+top answer, and the guide `registry/llms.txt`. The table shows mean costs per request or answer and the whole
+guide. Tokens are an estimate: characters divided by four, rounded up. Fresh `add` bytes count unique source files
+copied for one effect and the default TypeScript runtime, including dependencies but not generated files. Nothing
+is installed. Use `--json` for individual measurements or `--max-guide <tokens>` to exit with status 1 when the
+guide exceeds the budget.
