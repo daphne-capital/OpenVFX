@@ -93,6 +93,16 @@ export default defineEffect({
       colors: ['#ffce66', '#dd7324', '#fff493'], speed: 0.72,
       params: { count: 20, size: 0.092, speed: 0.82, flutter: 0.14 },
     },
+    turquoiseDrift: {
+      about: 'Silver sparkles drift upward and turn turquoise as they float away.',
+      speed: 0.76,
+      colors: [
+        { at: 0, color: '#edf2ff' }, { at: 0.24, color: '#c3cfdf' },
+        { at: 0.47, color: '#00d9b9' }, { at: 1, color: '#00ffe2' },
+      ],
+      params: { count: 32, speed: 1.78, spread: 0.92, flutter: 0.14, buoyancy: 2.12, exhale: 0.22, size: 0.079 },
+      parts: { haze: { off: true }, dust: { off: true }, glints: { size: 1.35 } },
+    },
     polarGust: {
       about: 'A quick, wide breath of blue ice dust for a sudden chill.',
       colors: ['#7ce2ff', '#568acf', '#c0fff8'], speed: 1.35,

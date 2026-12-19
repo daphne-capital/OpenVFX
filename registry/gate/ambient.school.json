@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/school.ts": "dcb31359cab78856be0bbcd6619282fc137ada4bf8199fc131b48c204c1e25be"
+    "effects/ambient/school.ts": "526642d8b1db7b3102125568b8636fc527cdf1231bb65bd27333bc42942d362f"
   },
-  "core": "f2966018d",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 49,
@@ -38,6 +38,7 @@
       "cleanup",
       "shadedDust",
       "sunlitGravelDust",
+      "fanDraft",
       "windblownSparkle"
     ],
     "variantReach": {
@@ -47,6 +48,7 @@
       "cleanup": 3.009,
       "shadedDust": 2.598,
       "sunlitGravelDust": 2.932,
+      "fanDraft": 4.228,
       "windblownSparkle": 6.084
     },
     "closest": {

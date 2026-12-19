@@ -44,7 +44,7 @@ export default defineEffect({
   },
   events: ['teleport.out'],
   timing: 'once', duration, extent: 2.5, extentMax: 3.2,
-  kind: 'deform', objects: ['paper', 'hallway'],
+  kind: 'deform', objects: ['hallway'],
   params: {
     radius: { default: 2.5, min: 1.6, max: 3.2, about: 'Half-size of the unfolded sheet including its outer clearance.' },
     height: { default: 0.62, min: 0.43, max: 0.69, about: 'Height of the paper relative to its open width.' },
@@ -64,6 +64,12 @@ export default defineEffect({
       about: 'An unprinted sheet folds in half and slowly opens out again.',
       params: { pleats: 1, bend: 1, peak: 0.38, line: 0.012 }, speed: 0.82,
       colors: { core: '#fff0cb', primary: '#f9ca91', secondary: '#a85840', accent: '#ffdfae' }, parts: { hallway: { off: true } },
+    },
+    accordionStack: {
+      about: 'A blank strip of warm paper bunches into four tight accordion pleats before springing open.',
+      params: { radius: 2.72, height: 0.43, pleats: 4, bend: 1, peak: 0.65 },
+      colors: { core: '#fffbea', primary: '#e4bc86', secondary: '#815639', accent: '#fce6bb' },
+      parts: { hallway: { off: true }, crease: { off: true } },
     },
     maze: {
       about: 'Four quick pleats compress a long blue passage for a maze that shifts its walls.',

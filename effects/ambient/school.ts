@@ -23,7 +23,7 @@ export default defineEffect({
   id: 'ambient.school',
   title: 'Chalk dust in a sunbeam',
   category: 'ambient',
-  kind: 'lightcast',
+  kind: 'motes',
   objects: ['eraser'],
   use: 'A classroom or study scene comes alive: an eraser wipes a board and the chalk dust drifts into a window\'s sunbeam, glitters there and sinks. Place it at the middle of the foot of the board; the beam falls to the right.',
   find: {
@@ -84,6 +84,19 @@ export default defineEffect({
         dust: { size: 2.0, stretch: [1.25, 0.75], offset: [0.4, 0.4] },
         motes: { size: 1.35, rotation: 0.72, stretch: [0.75, 0.75], offset: [0.25, -0.6] },
         glitter: { size: 0.9, rotation: 0.72, stretch: [0.75, 0.75], offset: [0.25, -0.6] },
+      },
+      sounds: { sweep: {}, sparkle: {} },
+    },
+    fanDraft: {
+      about: 'A fan blows a tight stream of dust motes sideways through a shaft of light.',
+      colors: ['#ffedbf', '#e8b96e', '#fffaf0', '#fff4d6'], speed: 1.45, wind: 2.6, gravity: 0.1, glow: 0.7,
+      params: { board: 1.8, lightAngle: 0.18, beamWidth: 0.85, motes: 20, glitter: 18, sink: 0.1, draftSpeed: 2, dust: 28, sweep: 0.8 },
+      parts: {
+        eraser: { off: true },
+        beam: { offset: [-0.55, 0], brightness: 0.8 },
+        dust: { size: 0.55, stretch: [0.8, 0.42], offset: [-0.95, 0.72] },
+        motes: { size: 1.85, stretch: [1, 0.32], offset: [-2.12, 0.75] },
+        glitter: { size: 1.4, stretch: [0.8, 0.35], offset: [-0.47, 0.72] },
       },
       sounds: { sweep: {}, sparkle: {} },
     },

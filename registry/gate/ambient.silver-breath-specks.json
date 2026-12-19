@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/silver-breath-specks.ts": "3d6df8690efa9fc9e09b115249de0e5d1cb23c115c984780721890e0fdfcfc29"
+    "effects/ambient/silver-breath-specks.ts": "9ed3894be8c61beb8c1ea80088905edba9cdffb0ce4ba1a29df4d92fc8de2d33"
   },
-  "core": "f2966018d",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 76,
@@ -31,11 +31,13 @@
     "variants": [
       "fallingTrail",
       "firefly",
+      "turquoiseDrift",
       "polarGust"
     ],
     "variantReach": {
       "fallingTrail": 1.995,
       "firefly": 0.854,
+      "turquoiseDrift": 0.953,
       "polarGust": 1.234
     },
     "closest": {

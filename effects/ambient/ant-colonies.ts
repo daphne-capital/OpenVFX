@@ -86,6 +86,15 @@ export default defineEffect({
       params: { foragers: 8, lane: 0.5, length: 2.35, meander: 1.15, motes: 0 },
       parts: { road: { off: true }, nest: { off: true }, light: { off: true } },
     },
+    snowChase: {
+      about: 'Tiny blue-black bugs chase each other across snow in a winding file.',
+      colors: ['#effaff', '#c4e7fa', '#254666', '#081223'],
+      glow: 0,
+      speed: 1.15,
+      scale: 1.12,
+      params: { foragers: 8, lane: 0.7, length: 2.55, meander: 1.6, pace: 2, motes: 0 },
+      parts: { road: { off: true }, nest: { off: true }, light: { off: true } },
+    },
   },
   build(fx) {
     const n = Math.max(1, Math.min(MAX_FORAGERS, Math.round(fx.p.foragers)));

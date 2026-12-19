@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/circling-deck-birds.ts": "b0cfe93a760fc11210515e14d9abe2e48b620263a4d8beac64ac555f59a5f602",
+    "effects/ambient/circling-deck-birds.ts": "b35d9ac5b8c50b13651b3e24013e9da0b66919909a0efaf68e7f88e71c5909a4",
     "shapes/ambient-circling-deck-birds.ts": "a6ce1adda68a3c3940a76e347a579871ecb671071a2820deabb2ad20560f64b5"
   },
   "core": "3d8004f42",
@@ -39,6 +39,7 @@
       "crows",
       "paperPond",
       "rooftopMagpies",
+      "paperWingbeats",
       "calmCove"
     ],
     "variantReach": {
@@ -48,6 +49,7 @@
       "crows": 3.671,
       "paperPond": 3.478,
       "rooftopMagpies": 3.709,
+      "paperWingbeats": 3.774,
       "calmCove": 2.125
     },
     "closest": {

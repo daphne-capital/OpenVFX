@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.circling-deck-birds",
   "src": {
-    "effects/ambient/circling-deck-birds.ts": "b0cfe93a760fc11210515e14d9abe2e48b620263a4d8beac64ac555f59a5f602"
+    "effects/ambient/circling-deck-birds.ts": "b35d9ac5b8c50b13651b3e24013e9da0b66919909a0efaf68e7f88e71c5909a4"
   },
   "kind": "flock",
   "kind2": null,
@@ -152,6 +152,17 @@
         "c": [
           "rooftop bird flock",
           "birds banking above houses"
+        ]
+      },
+      "paperWingbeats": {
+        "e": [
+          "looping origami bird flapping",
+          "paper birds beating wings",
+          "circling red origami birds"
+        ],
+        "c": [
+          "folded paper flock",
+          "flapping paper cranes"
         ]
       }
     },
