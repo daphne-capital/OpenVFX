@@ -26,5 +26,82 @@
   "note": "Split: stones are scenery; falling rain and spreading glaze remain.",
   "flags": [
     "split-shape:rocks:cairn-glaze#cairnGlaze"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "freezing drizzle on cairn",
+        "stacked stones icing over",
+        "rain glazes rock tower",
+        "icicles forming on cairn",
+        "ice coats balanced rocks",
+        "frozen stone stack"
+      ],
+      "c": [
+        "rock ledges growing icicles",
+        "ice crust on rocks",
+        "glassy frozen boulders",
+        "frozen trail marker",
+        "rain on stacked pebbles",
+        "ice dripping from ledges",
+        "frost capped stone pile",
+        "wet stones freezing",
+        "layered ice shelves",
+        "ice buildup on stone",
+        "rock pile in sleet"
+      ],
+      "l": [
+        "winter hiking trail",
+        "alpine ice storm",
+        "mountain shrine",
+        "cold weather transition",
+        "frozen landscape prop",
+        "winter survival scenery"
+      ]
+    },
+    "zh": {
+      "e": [
+        "冻雨覆盖石堆",
+        "叠石逐层结冰",
+        "石堆挂满冰凌"
+      ],
+      "c": [
+        "岩石冰挂",
+        "冰冻路标",
+        "山间冻雨"
+      ]
+    },
+    "variants": {
+      "rime": {
+        "e": [
+          "thin silver frost on stones"
+        ],
+        "c": [
+          "light drizzle over rocks",
+          "low frost edged cairn"
+        ]
+      },
+      "iceStorm": {
+        "e": [
+          "tall cairn encased in ice"
+        ],
+        "c": [
+          "thick blue ice shell",
+          "driving rain flash freeze"
+        ]
+      },
+      "blackIce": {
+        "e": [
+          "long icicles on black slate"
+        ],
+        "c": [
+          "glassy ice teeth",
+          "dark stones freezing slowly"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-19T10:49:36.541Z",
+    "src": "f20fac4272843e7406fb18600bc685da54618b85ed10d5a0caa9c37e381ce073"
+  }
 }
