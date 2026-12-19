@@ -133,5 +133,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:40.000Z",
     "src": "d075134bdfd0c8cb516ae57882ffd1dd578aec5cff3b9cc6e35e37a6f1a5e642"
-  }
+  },
+  "learned": [
+    "checkpoint arrow above track"
+  ]
 }

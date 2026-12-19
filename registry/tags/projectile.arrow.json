@@ -141,5 +141,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:40.090Z",
     "src": "bbeaeea07cf1f0741cf6d68dae864ae73aea30b7f551f5a71c0f04c5f16bebe7"
-  }
+  },
+  "learned": [
+    "poison dart"
+  ]
 }

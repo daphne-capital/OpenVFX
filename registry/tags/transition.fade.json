@@ -156,6 +156,8 @@
   "learned": [
     "room fade to dark glow",
     "dark screen slowly brightening",
-    "instant blackout between shots"
+    "instant blackout between shots",
+    "prestige reset white fade",
+    "menu fade when pausing"
   ]
 }

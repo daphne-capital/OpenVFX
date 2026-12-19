@@ -136,5 +136,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:33.166Z",
     "src": "774513d7a090d7255b8c6805ca575e5d3aadc056979a354fea7ad776dd95630e"
-  }
+  },
+  "learned": [
+    "green screen edges"
+  ]
 }

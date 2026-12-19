@@ -133,6 +133,7 @@
     "src": "610feaacadd7deb94f437e419461e05ac46f49f48ccb486bdd54170bd8e4bf64"
   },
   "learned": [
-    "button border pulses faster"
+    "button border pulses faster",
+    "glow on affordable upgrade button"
   ]
 }
