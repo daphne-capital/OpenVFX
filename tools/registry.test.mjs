@@ -306,10 +306,10 @@ describe('verified', () => {
 });
 
 describe('short guide', () => {
-  test('stays under 13 KB and warns at both full-reference links', () => {
+  test('stays under 13.5 KB and warns at both full-reference links', () => {
     const guide = built.outputs.get('registry/llms.txt');
     const full = built.outputs.get('registry/llms-full.txt');
-    assert.ok(Buffer.byteLength(guide) < 13_000, `${Buffer.byteLength(guide)} bytes`);
+    assert.ok(Buffer.byteLength(guide) < 13_500, `${Buffer.byteLength(guide)} bytes`);
     const links = guide.split('\n').filter((line) => line.includes(`${built.index.registry}llms-full.txt`));
     assert.equal(links.length, 2);
     for (const line of links) {
@@ -330,12 +330,14 @@ describe('short guide', () => {
       return category;
     });
     const listing = built.outputs.get('registry/llms.txt').split('\n').find((line) => line.startsWith('An effect id is '));
-    assert.ok(listing.includes(`${built.index.registry}llms/<category>.txt`));
+    const average = Math.round(entries.join('').length / entries.length / 4);
+    assert.ok(listing.includes(`Fetch ${built.index.registry}llms/<category>.txt only if its count times about ${average} tokens fits your budget; otherwise search by words or get one effect's JSON.`));
     assert.equal([...built.outputs.keys()].filter((path) => path.startsWith('registry/llms/')).length, groups.size);
     for (const [category, lines] of groups) {
       assert.ok(listing.includes(`\`${category}\` ${lines.length}`));
       const page = built.outputs.get(`registry/llms/${category}.txt`);
-      assert.equal(page, [`# OpenVFX: ${category} (${lines.length})`, key, ...lines, ''].join('\n'), category);
+      const header = `# OpenVFX: ${category} (${lines.length} effects, ${Buffer.byteLength(page)} bytes, about ${Math.round(page.length / 4)} tokens)`;
+      assert.equal(page, [header, key, ...lines, ''].join('\n'), category);
     }
   });
 

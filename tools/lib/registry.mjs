@@ -585,11 +585,10 @@ export async function buildRegistry({ js = false } = {}) {
   const answer = (await load('core/find.ts')).rank(index.effects, words, { themes: index.themes, prefix: false })[0]?.effect ?? data.effects[0].record.id;
   const entries = data.effects.map(effectEntry);
   const full = llmsFullText(data, index, runtime, { js, entries });
-  outputs.set('registry/llms.txt', llmsText(data, index, runtime, { js, words, answer, threshold: matchThreshold(), full }));
+  outputs.set('registry/llms.txt', llmsText(data, index, runtime, { js, words, answer, threshold: matchThreshold(), entries, full }));
   outputs.set('registry/llms-full.txt', full);
   for (const [category, rows] of Map.groupBy(entries, (e) => e.category)) {
-    const lines = [`# OpenVFX: ${category} (${rows.length})`, EFFECT_KEY, ...rows.map((e) => e.line)];
-    outputs.set(`registry/llms/${category}.txt`, `${lines.join('\n')}\n`);
+    outputs.set(`registry/llms/${category}.txt`, categoryText(category, rows));
   }
   return { outputs, sources: [...sources].sort(), index, runtime, warnings: warningsOf(data) };
 }
@@ -1341,7 +1340,10 @@ function chainSection(data) {
  * few working lines for each way to get there; everything else is one line each, and the full reference
  * (every effect, host, option and event) is llms-full.txt. Every code block in it is run by a test.
  */
-export function llmsText(data, index, runtime, { js = false, words = 'coin pickup', answer = 'pickup.coin', threshold = 0.5, full = llmsFullText(data, index, runtime, { js }) } = {}) {
+export function llmsText(data, index, runtime, {
+  js = false, words = 'coin pickup', answer = 'pickup.coin', threshold = 0.5,
+  entries = data.effects.map(effectEntry), full = llmsFullText(data, index, runtime, { js, entries }),
+} = {}) {
   const dist = prebuiltBase(index.registry, index.version);
   const reference = `${BASE}llms-full.txt (${Buffer.byteLength(full)} bytes, about ${Math.round(full.length / 4)} tokens). Do not load it whole; use /registry/effects/<id>.json or /registry/llms/<category>.txt.`;
   const L = [];
@@ -1422,9 +1424,15 @@ export function llmsText(data, index, runtime, { js = false, words = 'coin picku
     L.push('');
   }
   const byCategory = new Map();
-  for (const { record } of data.effects) byCategory.set(record.category, (byCategory.get(record.category) ?? 0) + 1);
+  let characters = 0;
+  for (const { category, line } of entries) {
+    byCategory.set(category, (byCategory.get(category) ?? 0) + 1);
+    characters += line.length;
+  }
+  const average = Math.round(characters / (4 * entries.length));
+  const counts = [...byCategory].sort((a, b) => b[1] - a[1]).map(([c, n]) => `\`${c}\` ${n}`).join(', ');
   L.push('## Categories', '');
-  L.push(`An effect id is \`<category>.<name>\`. ${BASE}llms/<category>.txt: ${[...byCategory].sort((a, b) => b[1] - a[1]).map(([c, n]) => `\`${c}\` ${n}`).join(', ')}.`, '');
+  L.push(`An effect id is \`<category>.<name>\`. Fetch ${BASE}llms/<category>.txt only if its count times about ${average} tokens fits your budget; otherwise search by words or get one effect's JSON. ${counts}.`, '');
 
   L.push('## Hosts', '');
   L.push('Pick the one that matches how your game draws (`--host`, comma-separated for more than one); the full reference has each one\'s set-up.');
@@ -1443,6 +1451,20 @@ export function llmsText(data, index, runtime, { js = false, words = 'coin picku
 }
 
 const EFFECT_KEY = '`id`: title (timing, seconds): when to use it. Parameters as name=default (min..max), set with `params`; parts by name, changed with `parts`; ready-made `variant` names. `node vfx.mjs info <id>` explains each.';
+
+/** Include the header itself: recalculate until the digit widths in its size stop changing. */
+function categoryText(category, rows) {
+  const body = `${EFFECT_KEY}\n${rows.map((e) => e.line).join('\n')}\n`;
+  const bodyBytes = Buffer.byteLength(body);
+  let header = '';
+  for (;;) {
+    const bytes = bodyBytes + Buffer.byteLength(header);
+    const tokens = Math.round((body.length + header.length) / 4);
+    const next = `# OpenVFX: ${category} (${rows.length} effects, ${bytes} bytes, about ${tokens} tokens)\n`;
+    if (next === header) return header + body;
+    header = next;
+  }
+}
 
 /** The full reference and the category pages share the same effect lines, in registry order. */
 function effectEntry({ record: r }) {
