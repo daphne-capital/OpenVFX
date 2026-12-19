@@ -35,7 +35,7 @@ export default defineEffect({
   extent: 2.1,
   extentMax: 2.55,
   kind: 'drops',
-  objects: ['frame', 'reflection'],
+  objects: ['frame'],
   params: {
     span: { default: 2, min: 1.45, max: 2.5, about: 'Half-size of the window and its sheet of rain.' },
     trim: { default: 0.052, min: 0.035, max: 0.075, about: 'Thickness of the casing, sill and moving sash.' },
@@ -48,6 +48,13 @@ export default defineEffect({
     glint: { default: 0.096, min: 0.047, max: 0.135, about: 'Width of the diagonal sky reflections on the glass.' },
   },
   variants: {
+    wobblingPane: {
+      about: 'A thin, frameless glass panel wobbles after a knock, catching the light in diagonal streaks.',
+      colors: ['#a6eeff', '#40839c', '#c6f5ff'],
+      speed: 0.8,
+      params: { tremors: 5, shake: 0.068, glint: 0.069, span: 2.16 },
+      parts: { frame: { off: true }, beads: { off: true }, streaks: { off: true } },
+    },
     drizzle: { about: 'A faint rattle disturbs a few fine tracks of slow evening drizzle.', colors: ['#87c5de', '#335d87', '#c1edff'], params: { count: 7, radius: 0.017, speed: 0.7, length: 0.41, shake: 0.016, trim: 0.04 } },
     squall: { about: 'An abrupt gust drives dense lines of rain down a violently shaking sash.', colors: ['#47e2cb', '#14546e', '#abf9e5'], params: { count: 16, radius: 0.028, length: 0.96, speed: 1.96, tremors: 12, shake: 0.067 } },
     lamplight: { about: 'Wide amber reflections cross heavy beads on a thick old casement.', colors: ['#ffaa52', '#7f4047', '#ffe798'], params: { glint: 0.132, trim: 0.073, tremors: 6, count: 8, radius: 0.032, length: 0.54 } },

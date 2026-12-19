@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.rattling-rain-window",
   "src": {
-    "effects/water/rattling-rain-window.ts": "90c04ccb2c04dd87a0f41a09aa5f26b38c09cec33443e54b2e0fa820b2927dd2"
+    "effects/water/rattling-rain-window.ts": "6f3fbbcc85b4a493f19badeaa2ffb9ea4e29cd6d3a395680d1b0781af70c86e1"
   },
   "kind": "drops",
   "kind2": "jolt",
@@ -92,6 +92,17 @@
         "c": [
           "lamplit window droplets",
           "thick frame warm glare"
+        ]
+      },
+      "wobblingPane": {
+        "e": [
+          "thin glass panel wobbling",
+          "frameless pane shaking",
+          "trembling sheet of glass"
+        ],
+        "c": [
+          "glass vibration",
+          "loose glass pane"
         ]
       }
     },

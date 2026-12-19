@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "footstep.fading-circle",
+  "search": {
+    "variants": {
+      "dustyArc": {
+        "e": [
+          "dusty footprint arcs fading fast",
+          "quick fading sandy tracks"
+        ],
+        "c": [
+          "curved trail of dusty footprints"
+        ]
+      }
+    }
+  }
+}

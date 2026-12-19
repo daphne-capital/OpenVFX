@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.snagged-cloth",
+  "search": {
+    "variants": {
+      "trailing": {
+        "e": [
+          "trailing cloth shedding loose threads",
+          "fraying scarf trailing yarn"
+        ],
+        "c": [
+          "tattered cape in motion"
+        ]
+      }
+    }
+  }
+}

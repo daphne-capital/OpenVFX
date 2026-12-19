@@ -1,0 +1,16 @@
+{
+  "id": "ambient.ash-on-lanterns",
+  "author": "astra-build-5767",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/ash-on-lanterns.ts": "98621d82841b699ddd738c25d1390ba6e6f1ad5a1d90882b1acb0b8bc85c89ee",
+    "shapes/ash-on-lanterns.ts": "e58450b00070bf2da8574701d1df3164ab7b5e69edfd88f7ddc5c0ed914e50fc",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "ace0a05bbe0f556bfc56bde0dbf10b038989413cafe56ff6b61e211c938fb4b5",
+  "at": "2026-12-19T01:32:27.521Z",
+  "history": []
+}

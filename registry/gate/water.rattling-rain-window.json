@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/rattling-rain-window.ts": "90c04ccb2c04dd87a0f41a09aa5f26b38c09cec33443e54b2e0fa820b2927dd2",
+    "effects/water/rattling-rain-window.ts": "6f3fbbcc85b4a493f19badeaa2ffb9ea4e29cd6d3a395680d1b0781af70c86e1",
     "shapes/rattling-rain-window.ts": "ea77f0ec83fd817eea78379f420b27e44ad5afa6b49fd2326df12c2c19792bdb"
   },
-  "core": "f8ffcfc44",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -29,11 +29,13 @@
       "streaks"
     ],
     "variants": [
+      "wobblingPane",
       "drizzle",
       "squall",
       "lamplight"
     ],
     "variantReach": {
+      "wobblingPane": 2.16,
       "drizzle": 2,
       "squall": 2,
       "lamplight": 2

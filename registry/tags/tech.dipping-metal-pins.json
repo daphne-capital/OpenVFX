@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "tech.dipping-metal-pins",
+  "search": {
+    "variants": {
+      "polished": {
+        "e": [
+          "cleaned metal pins shine spark",
+          "polished steel pin sparkle"
+        ],
+        "c": [
+          "shiny contact pins"
+        ]
+      }
+    }
+  }
+}

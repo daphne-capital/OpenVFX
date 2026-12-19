@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "shadow.rotating-umbrella",
+  "search": {
+    "variants": {
+      "spinning": {
+        "e": [
+          "spinning umbrella shadow on grass",
+          "spinning parasol shade"
+        ],
+        "c": [
+          "turning shade on lawn"
+        ]
+      }
+    }
+  }
+}

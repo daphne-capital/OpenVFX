@@ -1,0 +1,15 @@
+{
+  "id": "ambient.umbrella-ripple",
+  "author": "astra-build-5762",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/umbrella-ripple.ts": "4e09cfcdd3344456eb5c1e1aceea89380b183b61258dd841d92907612453096c",
+    "shapes/umbrella-ripple.ts": "1e951e67112a98e84577aac86398e20d5cdf312760c389c2f9dbda500c73946a"
+  },
+  "sheet": "b6f2719c6258fd86e6b7701e10a382a8a5faee05a6d4c676ad96e5ce05da4d1b",
+  "at": "2026-12-19T01:30:47.780Z",
+  "history": []
+}
