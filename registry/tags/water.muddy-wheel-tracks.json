@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.muddy-wheel-tracks",
   "src": {
-    "effects/water/muddy-wheel-tracks.ts": "e9fab82e7ee6c7097c1214de542e5a72fabe331cb245f575038c7edc54693991"
+    "effects/water/muddy-wheel-tracks.ts": "696f057762d19beac74149d11717741e562b7813f11d798302e1ad2f37b9ad28"
   },
   "kind": "trace",
   "kind2": "rings",
@@ -98,6 +98,18 @@
         "c": [
           "sharp turn in shallow water",
           "blue runoff trails"
+        ]
+      },
+      "lunarDust": {
+        "e": [
+          "twin tire tracks lunar dust",
+          "moon rover tread marks",
+          "parallel tracks in regolith",
+          "dry lunar tire prints"
+        ],
+        "c": [
+          "dusty rover tracks",
+          "twin chevron imprints"
         ]
       }
     },

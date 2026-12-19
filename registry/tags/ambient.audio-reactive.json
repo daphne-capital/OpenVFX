@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.audio-reactive",
   "src": {
-    "effects/ambient/audio-reactive.ts": "8fc161047ed95aac09795e6a0160bed9c3327c1e58dd403ad2178ee9c88eb086"
+    "effects/ambient/audio-reactive.ts": "d09687f9f1e7755c6e32955e6abe6055b0ff853d6d519efcbda6ff3616e6f2ea"
   },
   "kind": "rings",
   "kind2": null,
@@ -133,6 +133,17 @@
           "dusty chalk archery target pulse",
           "chalkboard concentric target ripple",
           "expanding white chalk landing zone"
+        ]
+      },
+      "rainbowBass": {
+        "e": [
+          "rainbow bands pulsing with bass",
+          "rainbow kick drum rings",
+          "bass reactive spectrum ripples"
+        ],
+        "c": [
+          "multicolor sound waves",
+          "colorful beat visualizer"
         ]
       }
     },

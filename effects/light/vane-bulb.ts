@@ -1,0 +1,56 @@
+import { defineEffect, keys, type Fx } from '../../core/index.ts';
+import { millGlass, millStand, millWheel, millWindow } from '../../shapes/vane-bulb.ts';
+
+const cycle = 8;
+const tau = 2 * Math.PI;
+
+function build(fx: Fx) {
+  const { radius, count, reach, height, tilt, rim, tint, foot, reflection } = fx.p as
+    Record<'radius' | 'count' | 'reach' | 'height' | 'tilt' | 'rim' | 'tint' | 'foot' | 'reflection', number>;
+  const start = fx.rand.range(0, tau);
+  const drift = fx.rand.range(-0.028, 0.028);
+  const size = radius * Math.sqrt(fx.intensity);
+  const close = { size: keys([0, 1], [0.18, 0.94], [0.62, 0.24], [0.84, 0], [1, 0]) };
+  const body = { size, close, dur: cycle, glow: 0 };
+  const angle = (u: number) => start + (fx.reduced ? 0.065 * Math.sin(tau*u) : tau*u + 0.095*Math.sin(tau*u));
+
+  fx.shape(millGlass, { ...body, name: 'glass', color: 'primary', color2: 'secondary', color3: 'accent',
+    p: { rim, tint: u => tint * (1 + (fx.reduced ? 0 : 0.08) * Math.cos(2 * angle(u))) } });
+  fx.shape(millStand, { ...body, name: 'stand', color: 'accent', color2: 'secondary', color3: 'core', p: { foot } });
+  fx.shape(millWheel, { ...body, name: 'vanes', color: 'primary', color2: 'secondary', color3: 'accent',
+    p: { phase: angle, count: Math.round(count), reach, height, tilt } });
+  fx.shape(millWindow, { ...body, name: 'reflection', color: 'core', color2: 'primary',
+    p: { width: reflection, offset: drift } });
+  fx.sound('hit', { when: 'stop', pitch: 1.6, volume: 0.045 });
+}
+
+export default defineEffect({
+  id: 'light.vane-bulb', title: 'Slow vanes in a dim glass bulb', category: 'light',
+  use: 'Center the spindle of a tabletop light mill at the play point to show faint light turning its foil vanes.',
+  find: {
+    en: ['dim glass bulb slow vanes', 'light mill', 'radiometer', 'slowly turning foil paddles', 'glass globe rotor'],
+    zh: ['暗淡玻璃球内缓慢转动的叶片', '光辐射计', '光力风车', '玻璃泡内的转子'],
+  },
+  kind: 'orbit', objects: ['glass', 'stand', 'reflection'], events: ['ambient.fireflies'],
+  timing: 'loop', duration: cycle, release: 0.65, extent: 1.65, extentMax: 2.15,
+  params: {
+    radius: { default: 1.6, min: 1.05, max: 2.1, about: 'Overall half-size of the bulb and its base.' },
+    count: { default: 4, min: 3, max: 6, about: 'Number of foil vanes on the spindle.' },
+    reach: { default: 0.53, min: 0.4, max: 0.58, about: 'Distance from the needle to each outer edge as a fraction of the half-size.' },
+    height: { default: 0.135, min: 0.085, max: 0.19, about: 'Half-height of the upright foil faces.' },
+    tilt: { default: 0.42, min: 0.27, max: 0.6, about: 'Depth of the projected orbit seen from above.' },
+    rim: { default: 0.028, min: 0.017, max: 0.054, about: 'Thickness of the glass edge.' },
+    tint: { default: 0.26, min: 0.12, max: 0.52, about: 'Amount of coloured light caught inside the glass.' },
+    foot: { default: 0.24, min: 0.18, max: 0.33, about: 'Half-width of the fluted foot.' },
+    reflection: { default: 0.05, min: 0.029, max: 0.09, about: 'Width of the reflected window on the glass.' },
+  },
+  variants: {
+    dusk: { about: 'Three tall copper blades coast in the last light of day.', speed: 0.55,
+      colors: ['#d88a49', '#553850', '#ffce86'], params: { count: 3, height: 0.18, tint: 0.16 } },
+    sunlit: { about: 'Six narrow sails spin briskly in a bright, broad globe.', speed: 1.85,
+      colors: ['#63cecf', '#2d5097', '#ffdd76'], params: { count: 6, tilt: 0.58, height: 0.09, reach: 0.57, tint: 0.43 } },
+    pocket: { about: 'A small instrument with a wide base and a heavy glass wall sits on a crowded shelf.',
+      params: { radius: 1.1, foot: 0.32, rim: 0.052, tilt: 0.3, reflection: 0.075 } },
+  },
+  build, reduced: build,
+});

@@ -63,6 +63,17 @@ export default defineEffect({
       colors: ['#8fd8ff', '#2d7fd1', '#eaf8ff'],
       params: { width: 0.07, punch: 0.3, echo: 1, fade: 0.9, snap: 1.5, sparks: 0 }, parts: { core: { off: true } },
     },
+    rainbowBass: {
+      about: 'Broad rainbow bands pulse out from the centre on each bass kick.',
+      colors: [
+        { at: 0, color: '#ff1548' }, { at: 0.16, color: '#ff8700' }, { at: 0.32, color: '#ffed00' },
+        { at: 0.48, color: '#00ff65' }, { at: 0.64, color: '#00ceff' }, { at: 0.8, color: '#3945ff' },
+        { at: 1, color: '#e415ff' },
+      ],
+      speed: 1.05, glow: 1.1,
+      params: { ringCount: 7, reach: 3.6, snap: 1.04, width: 0.155, punch: 1.6, echo: 0, fade: 0.06, sparks: 4, coreSize: 0.47 },
+      parts: { echo: { off: true }, rings: { brightness: 1.35, saturation: 1.4 } },
+    },
     chalkTarget: {
       about: 'Pulsing matte off-white chalk target rings: crisp evenly spaced bullseye bands with dusty chalk specks and low glow.',
       colors: ['#faf9f5', '#dedcd5', '#ffffff'],

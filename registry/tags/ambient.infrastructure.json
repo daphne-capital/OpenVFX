@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.infrastructure",
   "src": {
-    "effects/ambient/infrastructure.ts": "dc0bed4058a40a8a70b2e4e9ff806ed72dc14199619e7c96398fc7797343c862"
+    "effects/ambient/infrastructure.ts": "13e668905aecc86cf9ce615ca0d7de9997d0dc110b4f00bffc91d0e2be63cffd"
   },
   "kind": "liquid",
   "kind2": null,
@@ -144,6 +144,17 @@
         "c": [
           "waterfall from eaves",
           "water sheet pouring down"
+        ]
+      },
+      "orangeReflections": {
+        "e": [
+          "orange reflections on spillway waterfall",
+          "orange glints on falling water",
+          "amber reflections below floodgates"
+        ],
+        "c": [
+          "sunset spillway",
+          "golden waterfall highlights"
         ]
       }
     },
