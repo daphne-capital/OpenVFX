@@ -33,6 +33,7 @@ interface Plays {
   play(effect: string | EffectDef, options?: PlayOptions): Handle;
   add?(effects: EffectDef | readonly EffectDef[]): EffectDef[];
   compose?(steps: readonly (PlayOptions & { effect: string | EffectDef })[], shared?: PlayOptions): Handle;
+  sequence?(steps: readonly (PlayOptions & { effect: string | EffectDef; after?: number | string })[], shared?: PlayOptions): Handle;
 }
 
 /** A script element as far as load() uses one: a fake document in a test gives the same. */
@@ -166,12 +167,16 @@ export function createKeywords(setup: KeywordSetup): KeywordRuntime {
     const defs = await Promise.all(best.steps.map((s) => loadId(s.effect, where)));
     if (typeof fx.add === 'function') fx.add(defs);
     const effectOf = (def: EffectDef): string | EffectDef => (typeof fx.add === 'function' ? def.id : def);
-    if (defs.length > 1 && typeof fx.compose === 'function') {
+    const group = best.chain ? fx.sequence : fx.compose;
+    if (defs.length > 1 && typeof group === 'function') {
       const given = options as Record<string, unknown>;
       const place = Object.fromEntries(['x', 'y', 'z', 'target', 'text'].filter((k) => given[k] !== undefined).map((k) => [k, given[k]]));
-      // A pair plays as one combination: each effect with its own options, the place and the game's options shared.
-      const steps = best.steps.map((s, i) => ({ ...(playOptions({ ...best, options: s.options }, place, setup.themes, setup.elements) as PlayOptions), effect: effectOf(defs[i] as EffectDef) }));
-      return fx.compose(steps, options);
+      const steps = best.steps.map((s, i) => ({
+        ...(playOptions({ ...best, options: s.options }, place, setup.themes, setup.elements) as PlayOptions),
+        effect: effectOf(defs[i] as EffectDef),
+        ...(best.chain && s.after !== undefined ? { after: s.after } : {}),
+      }));
+      return group.call(fx, steps, options);
     }
     const o = playOptions(best, options as Record<string, unknown>, setup.themes, setup.elements) as PlayOptions;
     return fx.play(effectOf(defs[0] as EffectDef), o);

@@ -298,7 +298,9 @@ of the qualities. It gets no whole-phrase bonus, so a good single match can stil
 `chain: true` means use `fx.sequence` rather than `fx.compose`. Each step has its clause `q`, fit `p`,
 `effect`, `options` and `after`. Normally the next step waits for the previous one to end. After an unbounded
 loop it starts one declared period later; the loop can keep playing. `playCode` and `--code` omit the default
-`after: 'end'`. `--each` shares scripts across all steps and requests.
+`after: 'end'`. `--each` shares scripts across all steps and requests. `OpenVFX.play` uses the player's
+`sequence` method for a chain and `compose` for a pair. If the required method is absent, it plays only the
+first effect with `play`; it never turns a sequence into a simultaneous group.
 
 `missed` lists subject words that scored nothing for that answer, once each in request order. For example,
 `homing daggers` can find homing missiles but report `missing: daggers`. A synonym, prefix or exact phrase can
