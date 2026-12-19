@@ -6,6 +6,8 @@ uniform sampler2D uSixWay;
 #ifdef VOLUME_SHEET
 vec4 vSheetU; vec3 vSheetV, vSheetPos, vSheetCenter;
 float volumeShadow(vec3 delta);
+vec3 foldColor;
+float foldAngle, foldMass;
 #else
 flat in vec4 vSheetU; flat in vec3 vSheetV;
 in vec3 vSheetPos;
@@ -35,9 +37,17 @@ vec4 sheetPixel(vec2 uv, float cursor) {
   // Both hosts premultiply on upload. The bake's A is a copy of density: interpolating
   // premultiplied samples weights heat and transmittance by the contributing coverage.
   vec4 t = mix(sheetSample(uv, cell), sheetSample(uv, nextCell), fract(cursor));
+  #ifdef VOLUME_SHEET
+  // At a grazing angle a visible column can project into a gap in the front
+  // sheet. Continue shading that gas, without dividing by a vanishing alpha.
+  float missing = foldAngle*(1.-smoothstep(.02,.45,t.a));
+  float heat = t.g / max(.001,t.a);
+  float sky = mix(t.b / max(.001,t.a), 1.-.78*foldMass, missing);
+  #else
   if (uSheet[0].w < 0.5 || t.a <= 0.0) return t;
   float heat = t.g / t.a;
   float sky = t.b / t.a;
+  #endif
   vec3 cool = uSheet[1].rgb;
   vec3 soot = mix(vec3(dot(cool, vec3(0.30, 0.59, 0.11))), cool, 0.40);
   vec3 light = vec3(0.12 + sky * 0.72);
@@ -62,7 +72,7 @@ vec4 sheetPixel(vec2 uv, float cursor) {
       float response = norm > 1e-12 ? dot(d*d / norm, mix(lo, hi, step(vec3(0.0), d))) : (hi.z + lo.z) * 0.5;
       vec4 power = uSheet[i+1];
       #ifdef VOLUME_SHEET
-      response *= volumeShadow(delta);
+      response = mix(response, .7, missing)*volumeShadow(delta);
       #endif
       scatter += power.rgb * power.w * falloff * falloff * response;
     }
@@ -87,5 +97,8 @@ vec4 sheetPixel(vec2 uv, float cursor) {
   vec3 matter = mix(soot * light, flame * (0.83 + sky * 0.32), smoothstep(0.23, 0.55, heat));
   // Self-emission survives. Hot gas still scatters some of the coloured incident light.
   if (uSheet[0].w > 1.5) matter += scatter * 0.20 * smoothstep(0.23, 0.55, heat);
+  #ifdef VOLUME_SHEET
+  foldColor = matter;
+  #endif
   return vec4(matter * t.a, t.a);
 }`;

@@ -156,7 +156,7 @@ void main(){
   if (automatic) {
     // Keep the front projection's fine coverage and heat. As the camera moves
     // around the box, sample the actual visible fold and use integrated opacity.
-    float side = smoothstep(.12,.82,sideView);
+    float side = smoothstep(.12,.75,sideView);
     float mid = mix(span.x,exitBox,v.r);
     site = p+d*mid;
     // The billboard can be pitched relative to world up, even at zero yaw.
@@ -168,19 +168,22 @@ void main(){
     float front = abs(denom)>1e-10 ? -dot(normal,o)/denom : mid;
     vec3 hit = o+dir*front;
     vec2 flatUV = vec2(dot(hit,markU)/dot(markU,markU),dot(hit,markV)/dot(markV,markV));
-    vec2 uv = mix(flatUV,site.xy,side);
+    vec2 uv = side >= 1. ? site.xy : mix(flatUV,site.xy,side);
     vSheetPos = (boxToWorld*vec4(site,1.)).xyz;
     vSheetCenter = boxToWorld[3].xyz;
     vSheetU = vec4(boxToWorld[0].xyz,1.);
     vSheetV = boxToWorld[1].xyz;
+    foldAngle = side;
+    foldMass = v.a;
     vec4 paint = sheetPixel(uv,cursor);
     if (max(abs(uv.x),abs(uv.y))>1.) paint=vec4(0.);
     float share = v.g;
     if (span.y >= exitBox) share = 1.;
     else share = mix(smoothstep(-.07,.07,span.y-front),share,smoothstep(0.,.035,v.b));
-    float a = mix(paint.a*share, v.a*(.66+.44*paint.a), side);
-    vec3 color = mix(uSheet[1].rgb*.48, paint.rgb/max(.001,paint.a), smoothstep(.001,.07,paint.a));
-    v = vec4(color*tint*a,a);
+    // No disconnected slivers from the front image outside a grazing ray's column.
+    float support = mix(1.,smoothstep(0.,.08,v.b),smoothstep(.1,.6,side));
+    float a = mix(paint.a*share*support, v.a*(.66+.44*paint.a), side);
+    v = vec4(foldColor*tint*a,a);
   }
   if(v.a<.001) discard;
   float a=v.a*opacityAddGain.x;
