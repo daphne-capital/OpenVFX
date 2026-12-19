@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "tech.display-ember-fade",
+  "src": {
+    "effects/tech/display-ember-fade.ts": "4f2d067193343fdbf8fe38f022eff47977523cdb9a9354a256dd44728e7fcc0d"
+  },
+  "kind": "glow",
+  "kind2": "wash",
+  "objects": [
+    "bezel"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech",
+      "light"
+    ],
+    "c": [
+      "screen"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T06:10:08.926Z",
+  "passes": 1,
+  "note": "The raster cools and leaves a shrinking ember glow.",
+  "flags": []
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "shadow.birds-to-moths",
+  "src": {
+    "effects/shadow/birds-to-moths.ts": "521b40481d4a3f30db1fcdc5af741639414b1b6549e23faa9df28ab8b66b0515"
+  },
+  "kind": "flock",
+  "kind2": "shadow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "arcane",
+      "nature"
+    ],
+    "c": [
+      "summon"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T06:10:09.289Z",
+  "passes": 1,
+  "note": "The shifting silhouettes are the flock itself; scales drift behind.",
+  "flags": []
+}

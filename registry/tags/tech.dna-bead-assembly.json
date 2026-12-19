@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "tech.dna-bead-assembly",
+  "src": {
+    "effects/tech/dna-bead-assembly.ts": "71724004d27f3700efa2530861c6c1740cba61eb5f284c82b650ef22529e4b3f"
+  },
+  "kind": "motes",
+  "kind2": "growth",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": [
+      "buff",
+      "reward"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T06:10:08.634Z",
+  "passes": 1,
+  "note": "Paired beads converge, then bridges and strands form the helix.",
+  "flags": []
+}

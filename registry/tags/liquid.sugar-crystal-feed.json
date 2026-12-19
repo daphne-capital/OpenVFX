@@ -16,13 +16,13 @@
     ],
     "c": [
       "nature",
-      "earth"
+      "ice"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T05:32:34.827Z",
-  "passes": 1,
-  "note": "Syrup carries grains to growing crystal facets and glints.",
+  "at": "2026-12-19T06:10:09.076Z",
+  "passes": 2,
+  "note": "Cloudy syrup carries grains into successive glinting crystal facets.",
   "flags": [
     "moving-matter:thread"
   ],

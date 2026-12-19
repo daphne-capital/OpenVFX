@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "smoke.horn-mist",
+  "src": {
+    "effects/smoke/horn-mist.ts": "a31185f08623810de52a19945c490af4ef7ad5834e8b4b3c5cae4a7ff9bf3a3e"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [
+    "horn"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": [
+      "wind",
+      "celebration"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T06:10:09.087Z",
+  "passes": 1,
+  "note": "A short jet feeds rolling colored clouds and flecks.",
+  "flags": [
+    "moving-matter:horn"
+  ]
+}
