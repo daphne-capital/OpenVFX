@@ -232,6 +232,82 @@ export function report(runData, { grades, misses, settled = new Set() }) {
   };
 }
 
+/** Staged requests and deliberately unsplit controls never enter loadQueries or the work queue. */
+export function loadCompound(root) {
+  const dir = join(root, BENCH_DIR, 'compound');
+  return jsonFiles(dir).flatMap((f) => readJson(join(dir, f)).requests);
+}
+
+const glue = new Set('a an the and of on to at in for from with by into as then when it its that'.split(' '));
+
+/** Score ordered clauses separately from the effects played. Only an actual chain can answer a staged request. */
+export async function scoreCompound(requests, { splitQuery, find, grades }) {
+  const { words, stem } = await import('../../core/find.ts');
+  const covers = (clause, part) => {
+    const said = new Set(words(clause).map(stem));
+    return words(part).filter((w) => !glue.has(w)).every((w) => said.has(stem(w)));
+  };
+  const known = new Set([...grades.values()].map((g) => phraseOf(g.q)));
+  const split = typeof splitQuery === 'function' ? { staged: 0, singles: 0 } : null;
+  const counts = () => ({ full: 0, partial: 0, none: 0, ungraded: 0 });
+  const strict = counts(), close = counts();
+  const controls = { y: 0, c: 0, n: 0, ungraded: 0 };
+  let staged = 0, chains = 0, singleChains = 0;
+  const results = [];
+  for (const { q, parts } of requests) {
+    const single = parts.length === 1;
+    const clauses = split ? splitQuery(q) : null;
+    const correct = split && clauses.length === parts.length && (single || parts.every((p, i) => covers(clauses[i], p)));
+    if (correct) split[single ? 'singles' : 'staged']++;
+    const top = await find(q);
+    const chain = top?.chain === true;
+    const steps = top?.steps ?? [];
+    const row = { q, clauses, correct, chain, steps, missed: top?.missed ?? [] };
+    results.push(row);
+    if (single) {
+      if (chain) singleChains++;
+      const result = top && !chain ? resultOf(top) : null;
+      const grade = result ? grades.get(resultKey(parts[0], result.e, result.o))?.g : null;
+      controls[grade ?? 'ungraded']++;
+      row.parts = [{ q: parts[0], grade: grade ?? null }];
+      continue;
+    }
+    staged++;
+    if (chain) chains++;
+    // A missing middle stage need not shift every later grade. Use clause labels if available, otherwise order.
+    let next = 0;
+    row.parts = parts.map((part, i) => {
+      const candidate = chain && steps[next];
+      const later = candidate?.q && steps.length < parts.length && !covers(candidate.q, part)
+        && parts.slice(i + 1).some((p) => covers(candidate.q, p));
+      const step = candidate && !later ? steps[next++] : null;
+      const grade = step ? grades.get(resultKey(part, step.effect, step.options))?.g : null;
+      return { q: part, step: step ? next - 1 : null, grade: grade ?? null };
+    });
+    const pending = row.parts.some((p) => !known.has(phraseOf(p.q)) || (p.step !== null && !p.grade));
+    for (const tally of [strict, close]) {
+      const hits = row.parts.filter((p) => p.grade === 'y' || (tally === close && p.grade === 'c')).length;
+      if (pending) tally.ungraded++;
+      else if (hits === parts.length && steps.length === parts.length) tally.full++;
+      else if (hits) tally.partial++;
+      else tally.none++;
+    }
+  }
+  return { staged, singles: requests.length - staged, split, ...(split ? {} : { note: 'no splitter yet' }),
+    chains, singleChains, strict, close, controls, results };
+}
+
+/** Use the ordinary benchmark's local keyword index and grade keys, not a previous run's top answers. */
+export async function compound(root) {
+  const store = localStore(root);
+  if (!store) throw new Error('no keyword index: run node tools/keywords.mjs first');
+  const { splitQuery } = await import('../../core/find.ts');
+  const { findIndexed } = await import('../vfx.mjs');
+  const { grades } = loadGrades(root);
+  const find = async (q) => (await findIndexed(q, store, { limit: TOP }))[0];
+  return { revision: store.manifest.revision, ...await scoreCompound(loadCompound(root), { splitQuery, find, grades }) };
+}
+
 /** Build gaps still open in the latest run: [{ q, from, note }]. */
 export function openGaps(root, work) {
   const r = latestRun(work);

@@ -7,10 +7,11 @@
 //   node tools/bench.mjs report [--json]    the latest run against the grades: hits at rank 1 and in the top 3,
 //                                           search-word misses and build gaps, and how much of the whole list
 //                                           (sets, catalogue domains, families, ideas) has been asked
+//   node tools/bench.mjs compound [--json]  measure staged requests; only --work dir saves a copy
 // Grades come from `bench` jobs in the work queue (tools/work/types/bench.mjs), which also write new queries.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { BENCH_DIR, headQueries, latestRun, loadGrades, loadQueries, progress, report, run, setQueries } from './lib/bench.mjs';
+import { BENCH_DIR, compound, headQueries, latestRun, loadGrades, loadQueries, progress, report, run, setQueries } from './lib/bench.mjs';
 import { ROOT } from './lib/effects.mjs';
 import { workRoot } from './lib/workroot.mjs';
 
@@ -69,7 +70,26 @@ async function main() {
     else { print(r); await printProgress(); }
     return 0;
   }
-  console.error('usage: node tools/bench.mjs seed | run [--work dir] | report [--json] [--work dir]');
+  if (cmd === 'compound') {
+    const dir = flag('--work');
+    if (argv.includes('--work') && (!dir || dir.startsWith('--'))) throw new Error('--work needs a directory');
+    const r = await compound(ROOT);
+    if (dir) {
+      mkdirSync(join(dir, 'bench', 'compound'), { recursive: true });
+      writeFileSync(join(dir, 'bench', 'compound', 'latest.json'), `${JSON.stringify(r)}\n`);
+    }
+    if (argv.includes('--json')) console.log(JSON.stringify(r, null, 1));
+    else {
+      console.log(`compound ${r.revision}: ${r.staged} staged requests, ${r.singles} single controls`);
+      console.log(`  split: ${r.split ? `${r.split.staged}/${r.staged} correct, ${r.split.singles}/${r.singles} singles kept intact` : r.note}`);
+      console.log(`  top answer is a chain: ${r.chains}/${r.staged} staged, ${r.singleChains}/${r.singles} singles`);
+      const answers = (t) => `${t.full} full, ${t.partial} partial, ${t.none} none, ${t.ungraded} not yet gradeable`;
+      console.log(`  staged (y): ${answers(r.strict)}`);
+      console.log(`  staged (y or c): ${answers(r.close)}`);
+    }
+    return 0;
+  }
+  console.error('usage: node tools/bench.mjs seed | run [--work dir] | report [--json] [--work dir] | compound [--json] [--work dir]');
   return 2;
 }
 
