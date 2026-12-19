@@ -290,9 +290,11 @@ exact id or alias. Thus `snow` favours `weather.snow` over a scene mentioning sn
 
 Ask for stages in one query: `node vfx.mjs find "pixel red explosion then blue coin pickup" --code`.
 `splitQuery` returns the clauses in order, or just the trimmed request. English cues include `then`,
-`followed by`, `on impact`, `when it lands`, `that splits into`, `leaving behind`, `->`, `→` and `;`.
-A comma alone often lists colours or parts (`red, gold sparks`), so it never starts a stage. `White puffs
-falling into cocoa`, `sparks on hit` and `fabric twisting then unwinding` describe one effect. For ambiguous
+`followed by`, `ending in`, `and finally`, `on impact`, `when it lands`, `that splits into`, `->`, `→`
+and `;`. Each stage needs a subject, as in `glow before a blast` or `gust that kicks up dust`. A comma
+or `and` alone does not start a stage. `Snail leaving a trail` stays together, but `leaving a trail behind`
+marks a result, and `leap then spin leaving a trail` names three stages. `Sparks on impact`, `rain on
+impact resistant glass` and `fabric twisting then unwinding` each describe one effect. For ambiguous
 motions, use an arrow to make the stages explicit. Search keeps a non-English reading together.
 
 The chain competes with matches for the whole phrase. Each clause uses ordinary search, including its kind

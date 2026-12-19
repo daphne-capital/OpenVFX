@@ -663,13 +663,38 @@ export interface Plan {
 
 // A comma alone often lists colours or parts. Only cut at an explicit hand-off, never at bare
 // "into" or "and". Adjacent hand-offs ("on impact, then ...") describe the same boundary.
-const STAGE = /(?:-+>|=>|→|;)|\b(?:(?:and\s+)?then|after\s+that|followed\s+by|on\s+(?:impact|hit)|when\s+it\s+(?:hits|lands)|leaving\s+behind|(?:that|which)\s+(?:splits|bursts|explodes)\s+into|(?:and|that|which)\s+leaves(?:\s+behind)?(?=\s+(?:a|an|the)\b))\b/gi;
+const STAGE = new RegExp([
+  /-+>|=>|→|;/,
+  /\b(?:(?:and\s+)?then|and\s+(?:finally|lastly)|after\s+that|followed\s+by|(?:ending|finishing)\s+(?:in|with))\b/,
+  /\bon\s+(?:impact|hit)\b|\bwhen\s+it\s+(?:hits|lands)\b/,
+  /\bleaving\s+behind\b|\b(?:and\s+leaves?|(?:that|which)\s+leaves)(?:\s+behind)?(?=\s+(?:an?|the)\b)/,
+  /\b(?:that|which)\s+(?:(?:splits|bursts|explodes|shatters)\s+into|makes|creates|spawns|triggers|releases|kicks\s+up)\b/,
+  /\bbefore(?:\s+(?:releasing|firing|launching|casting|triggering))?(?=\s+an?\s+(?!(?:second|moment|minute|hour|beat|pause|delay|while)\b))/,
+  /\bto\s+reveal(?=\s+an?\s)/,
+  /\band\s+(?:on|upon)\s+hitting(?:\s+[\w'-]+){1,3}?(?=[,:]|\s+an?\b)/,
+  /\bon\s+(?:death|landing|contact|expiry|destruction),?\s+leaving(?=\s+(?:an?|the)\b)/,
+].map((cue) => cue.source).join('|'), 'gi');
+
+// These can describe a single motion. Only use them *inside* an established sequence.
+const EXTRA_STAGE = /,?\s+(?:leaving(?=\s+(?:an?|the)\b)|and(?=\s+(?:landing|takeoff|arrival|departure)\s+\w))\s+/i;
+const hasStageSubject = (part: string): boolean => words(part).some((w) => !STOP_WORDS.has(w));
+const stageModifier = (w: string): boolean => Object.hasOwn(COLOR_WORDS, w) || manner(w) || /^(?:bright|dark|dim|pale)$/.test(w);
+
+// Two modifiers can share a subject: "a red then blue glow", "pulses red then blue again".
+function sharedStageSubject(before: string, right: string): boolean {
+  const left = words(before).filter((w) => !STOP_WORDS.has(w));
+  const next = words(right.replace(/\s+again$/i, '')).filter((w) => !STOP_WORDS.has(w));
+  return (left.length > 0 && left.every(stageModifier)) || (next.length > 0 && next.every(stageModifier));
+}
 
 /** Explicit English stages, in order. Search additionally checks the selected query language. */
 export function splitQuery(query: string): string[] {
-  const text = query.trim();
+  let text = query.trim();
   const whole = [text];
   if (/[^\x00-\x7f\s→’“”–—]/u.test(text)) return whole;
+  // Move a final cue next to its verb without changing the subject's spelling or case.
+  text = text.replace(/\bleaving\s+((?:an?|the)(?:\s+[\w'-]+){1,6})\s+behind$/i, 'leaving behind $1')
+    .replace(/\band\s+((?:an?|the)(?:\s+[\w'-]+){1,6})\s+afterwards?$/i, 'and finally $1');
   const clauses: string[] = [];
   let start = 0;
   for (const match of text.matchAll(STAGE)) {
@@ -680,12 +705,27 @@ export function splitQuery(query: string): string[] {
     if (/^then$/i.test(match[0]) && !before.endsWith(',')) {
       const right = text.slice(end, end + 100).trim().split(/[,;]|\bthen\b/i, 1)[0]!.trim();
       // Verb inflection or paired changes of light/motion are weak evidence for another effect.
-      if (/^(?:resume\b|fades?$|dim$|darkness$|flicker$|flatten$)/i.test(right)) continue;
+      if (/^(?:resume\b|darkness$|(?:fade|dim|flicker|flatten|stop|return|scatter|recede|reappear|darken|brighten|disappear)s?$)/i.test(right)) continue;
+      if (sharedStageSubject(before, right)) continue;
       if (/\s\w+s$/i.test(before) && /^\w+s(?:\s+\w+)?$/i.test(right)) continue;
       if (/^(?:\w+ing|dark|bright|dim|light)\s/i.test(before) && /^(?:bright|dark|dim|light|flash)\b/i.test(right)) continue;
       if (/\s\w+ing\b/i.test(before) && /^(?!lightning\b)\w+ing\b/i.test(right)) continue;
     }
-    if (/^(?:on|when)\b/i.test(match[0]) && /^\s+(?:with|against|from|of|by|in|at|to|the|for)\b/i.test(text.slice(end))) continue;
+    if (/^(?:on\s+(?:impact|hit)|when)\b/i.test(match[0])) {
+      const after = text.slice(end);
+      // "On impact resistant glass" uses a modifier, not a trigger.
+      if (/^(?:-\w|\s+(?:with|against|from|of|by|in|at|to|the|for|resistant|proof|absorbing|sensitive|activated|testing)\b)/i.test(after)) continue;
+      // A postposed trigger can time a second subject ("and a ring when it lands").
+      // Require a timing cue on the left or another stage after it, not just "with a tail on impact".
+      if (/\b(?:at|on)\s+\w+\s+and\b/i.test(before) || /^,?\s+and\s+(?:finally|lastly|then)\b/i.test(after)) {
+        const timed = before.split(/\s+(?:and|with)\s+(?=(?:an?|the)(?:\s+[\w'-]+){1,6}$)/i);
+        if (timed.length === 2 && timed.every(hasStageSubject)) {
+          clauses.push(...timed);
+          start = end;
+          continue;
+        }
+      }
+    }
     if (before) clauses.push(before);
     start = end;
   }
@@ -693,8 +733,12 @@ export function splitQuery(query: string): string[] {
   clauses.push(text.slice(start));
   const parts = clauses.map((part) => part.trim().replace(/^[,:\s]+|[,:\s]+$/g, '')
     .replace(/^(?:and\s+)?(?:it\s+)?(?:(?:splits|bursts|explodes)\s+into|leaves(?:\s+behind)?)\s+/i, ''))
-    .filter((part) => words(part).some((w) => !STOP_WORDS.has(w)));
-  return parts.length > 1 ? parts : whole;
+    .filter(hasStageSubject);
+  if (parts.length < 2) return whole;
+  return parts.flatMap((part) => {
+    const extra = part.split(EXTRA_STAGE);
+    return extra.every(hasStageSubject) ? extra : [part];
+  });
 }
 
 /** Read a query. `themes` are the art-style ids: words naming them style the play and are not searched for. */
