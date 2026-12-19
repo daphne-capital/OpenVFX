@@ -402,6 +402,37 @@ describe('find', () => {
     assert.equal((code.match(/\/\/ "red explosion"/g) ?? []).length, 2);
   });
 
+  test('find prints clause fits, missing words and sequence code without changing the weak hint', async () => {
+    const query = 'pixel red explosion then blue coin pickup';
+    const result = await runHere(['find', query, '--code', '--from', base]);
+    assert.equal(result.code, 0, result.stderr);
+    assert.match(result.stdout, /"pixel red explosion": [\w.-]+ p \d\.\d\d → "blue coin pickup": [\w.-]+ p \d\.\d\d/);
+    assert.match(result.stdout, /fx\.sequence\(\[/);
+    const weak = await runHere(['find', 'qzxvxyz', '--from', base]);
+    assert.equal(weak.code, 0, weak.stderr);
+    assert.match(weak.stdout, /missing: qzxvxyz/);
+    assert.match(weak.stdout, /^No strong match \(best p [\d.]+ is below 0\.5\): build it with OpenVFX,/m);
+    assert.deepEqual((await find('qzxvxyz')).matches[0].missed, ['qzxvxyz']);
+  });
+
+  test('bulk JSON includes sequence steps and the page loads each script once', async () => {
+    const queries = ['red explosion then coin pickup', 'coin pickup then red explosion'];
+    const { results, code } = await find('--each', ...queries, '--code');
+    const effects = new Set();
+    for (const { query, matches: [match] } of results) {
+      assert.equal(match.chain, true);
+      assert.deepEqual(match.steps.map((s) => s.q), query.split(' then '));
+      assert.equal(match.p, Math.min(...match.steps.map((s) => s.p)));
+      for (const step of match.steps) {
+        assert.equal(step.after, 'end');
+        effects.add(step.effect);
+      }
+    }
+    assert.equal((code.match(/fx\.sequence\(/g) ?? []).length, 2);
+    assert.equal((code.match(/<script src=/g) ?? []).length, 1 + effects.size);
+    for (const effect of effects) assert.ok(code.includes(`/effects/${effect.replace('.', '/')}.js`));
+  });
+
   test('unquoted find joins words into one query', async () => {
     assert.deepEqual(await find('red', 'explosion'), await find('red explosion'));
   });
