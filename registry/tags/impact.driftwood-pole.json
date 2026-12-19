@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "impact.driftwood-pole",
+  "src": {
+    "effects/impact/driftwood-pole.ts": "1b5f54a949c335cae6be5f2e0504e7cc46e4f9377b91ba1fb1834dc5cc92f201"
+  },
+  "kind": "jolt",
+  "kind2": "spray",
+  "objects": [
+    "pole",
+    "log"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact",
+      "water"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T06:26:17.385Z",
+  "passes": 1,
+  "note": "Current, wake, splash crown, airborne droplets and broken ripples remain.",
+  "flags": []
+}

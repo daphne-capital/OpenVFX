@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "tech.clone-vats",
+  "src": {
+    "effects/tech/clone-vats.ts": "1ad3c15ab07839a3cdd3ccdc724b6d235222cb093e0bc98654a7deb54e2744bb"
+  },
+  "kind": "lamprow",
+  "kind2": "bubbles",
+  "objects": [
+    "vats",
+    "clones"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech",
+      "light"
+    ],
+    "c": [
+      "spawn",
+      "summon"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T06:26:17.594Z",
+  "passes": 1,
+  "note": "Cascading backlights and rising bubbles remain without tanks or figures.",
+  "flags": [],
   "learned": [
     "clones lighting up in vats"
   ]

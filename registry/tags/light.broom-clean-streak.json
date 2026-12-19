@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "light.broom-clean-streak",
+  "src": {
+    "effects/light/broom-clean-streak.ts": "4a347f2701dfc22cf980484565e9df989db5118b31d08cd7f48c0366e88ff3e1"
+  },
+  "kind": "trail",
+  "kind2": "glints",
+  "objects": [
+    "broom"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "trail"
+    ],
+    "c": [
+      "arcane"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T06:26:17.244Z",
+  "passes": 1,
+  "note": "A polished ribbon, fine parallel streaks and sparkles remain.",
+  "flags": [
+    "moving-matter:broom"
+  ]
+}
