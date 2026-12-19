@@ -1,10 +1,17 @@
 {
   "id": "ambient.office",
   "author": "sonnet-71",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "verdict": "reject",
+  "reviewer": "astra-critic-29",
+  "scores": {
+    "reads": 3,
+    "timing": 4,
+    "style": 2,
+    "distinct": 5,
+    "complete": 2,
+    "customisable": 2
+  },
+  "notes": "The lean, fan and timed thud read clearly in toon, unlike the brick dust or straw ignition. In neon on dark, seed 1, sheetSize=1.8 at 0.50–1.60 s, sheets and drift become fuzzy four-point stars rather than flat paper; by 1.13 s they merge into a luminous cloud above the tray. Keep rectangular faces with a restrained edge glow through the size range. Cyan, three colours, part toggles and the tray-free blueprint variant worked.",
   "source": {
     "effects/ambient/office.ts": "d3feaf5446a7c0ad341a68143b8fbdbff52ebea9350f655809e62294e9a62bd3",
     "shapes/ambient-office.ts": "eda7c487caf9a2ef37a2b071f560b1dd862a9a752f4c675730860c86bfc3d52d",
@@ -12,6 +19,6 @@
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "ad7806e360bb1f07c0f73a9d7e5daf5e6bc20ac1533aedc6877668f26b04889c",
-  "at": "2026-12-15T22:16:31.850Z",
+  "at": "2026-12-19T03:58:42.226Z",
   "history": []
 }
