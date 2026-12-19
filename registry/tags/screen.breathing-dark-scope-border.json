@@ -103,6 +103,7 @@
     "src": "929f80a165647d37380f87ffc0665b74857cbf0bdc1765457f4cedaec198fc5d"
   },
   "learned": [
-    "widening light circle darkening edges"
+    "widening light circle darkening edges",
+    "screen vignette breathes slowly"
   ]
 }
