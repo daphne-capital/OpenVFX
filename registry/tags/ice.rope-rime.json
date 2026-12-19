@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "ice.rope-rime",
+  "search": {
+    "variants": {
+      "edgeShadow": {
+        "e": [
+          "growing ice edge shadow",
+          "advancing frost casts shadow"
+        ],
+        "c": [
+          "shadow beneath spreading ice",
+          "jagged frozen ledge silhouette"
+        ]
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.ant-colonies",
   "src": {
-    "effects/ambient/ant-colonies.ts": "4e859dc5206eed5a8233b5005743e798da54e707967d7c406761dc85fa446e4f"
+    "effects/ambient/ant-colonies.ts": "9100c510ed40c08ae4611d5913a3dc74e5e13ca0b36bce26d4b7ef2953019caf"
   },
   "kind": "pathpulse",
   "kind2": null,
@@ -146,6 +146,17 @@
         "c": [
           "desert ant colony",
           "insects on sandy ground"
+        ]
+      },
+      "driftingFile": {
+        "e": [
+          "insects drifting in bending row",
+          "loose curving file of insects",
+          "fireflies drifting in line"
+        ],
+        "c": [
+          "winding insect procession",
+          "floating bugs in a row"
         ]
       }
     },

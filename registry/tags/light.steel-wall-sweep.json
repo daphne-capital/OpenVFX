@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.steel-wall-sweep",
+  "search": {
+    "variants": {
+      "swingingShadow": {
+        "e": [
+          "swinging shadow band on wall",
+          "swaying stripe of shade"
+        ],
+        "c": [
+          "pendulum shadow across wall"
+        ]
+      }
+    }
+  }
+}

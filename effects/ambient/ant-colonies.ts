@@ -68,6 +68,15 @@ export default defineEffect({
       params: { foragers: 1, scent: 0.4, lane: 1.3, length: 2.5, meander: 1.5, pace: 1, wake: 0.55, motes: 16 },
       parts: { nest: { off: true } },
     },
+    driftingFile: {
+      about: 'Small luminous insects drift in a loose row that bends from side to side.',
+      colors: ['#9fdf94', '#143346', '#076361', '#ffc143'],
+      speed: 0.7,
+      glow: 0.22,
+      scale: 1.1,
+      params: { foragers: 7, lane: 1.15, length: 2.45, meander: 1.6, motes: 0 },
+      parts: { road: { off: true }, nest: { off: true }, light: { off: true } },
+    },
     sandTrail: {
       about: 'A single file of dark brown ants winds across sand without a glowing trail.',
       colors: ['#cda568', '#cba161', '#362013', '#130d08'],

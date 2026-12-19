@@ -75,6 +75,7 @@ export default defineEffect({
     tension: { default: 0.18, min: 0, max: 1, about: 'How far the threads pull straight, with 0 keeping every curl.' },
   },
   variants: {
+    gatherLight: { about: 'Loose glowing fibers draw together into a narrow bundle of light.', colors: ['#34edcc', '#3ca7ff', '#ffda7c'], glow: 1.85, gravity: 0, speed: 0.85, params: { count: 9, spread: 0.6, curl: 0.78, length: 1.85, width: 0.073, tension: 0.94 } },
     straighten: { about: 'Glowing knots pull taut into parallel threads of light.', colors: ['#58efff', '#9670ff', '#ff92ee'], glow: 1.8, gravity: 0, params: { tension: 1, spread: 1.85, curl: 0.68 } },
     copper: { about: 'A short, heavy snarl of copper wire drops quickly.', colors: ['#fa9147', '#bd4e36', '#ffd681'], speed: 1.25, params: { length: 1.3, width: 0.09, count: 4, drop: 2.5 } },
     gossamer: { about: 'Fine blue silk drifts down in a wide airy veil.', colors: ['#479ddd', '#455bbe', '#36bdbf'], speed: 0.82, params: { width: 0.074, spread: 2.1, drop: 1.1, count: 8, curl: 0.33 } },

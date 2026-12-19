@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.drumhead-tension",
+  "search": {
+    "variants": {
+      "smoothingGlow": {
+        "e": [
+          "rough surface smoothing with glow",
+          "glowing surface polish"
+        ],
+        "c": [
+          "wrinkles flatten under light"
+        ]
+      }
+    }
+  }
+}

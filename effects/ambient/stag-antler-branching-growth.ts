@@ -370,6 +370,22 @@ export default defineEffect({
         browTines: { size: 1.55 },
       },
     },
+    hatchlingSpikes: {
+      about: 'Two pairs of short golden spikes with ivory tips sprout over a hatchling sprite’s brow in a flicker of sparks.',
+      colors: ['#ffad24', '#f47e26', '#8f3019', '#fffad1'],
+      scale: 1.55,
+      density: 0.55,
+      glow: 1.18,
+      params: { tineReach: 0.95, crownSpread: 0.59, headSize: 0.64, growthSpeed: 1.12, tineThickness: 0.24, trailGlow: 0.98, frostMotes: 0 },
+      parts: {
+        stagHead: { off: true },
+        mainBeams: { off: true },
+        crownForks: { off: true },
+        velvetFlakes: { off: true },
+        browTines: { size: 1.25 },
+        tipTrails: { size: 0.66 },
+      },
+    },
     coralTips: {
       about: 'Branching reef coral stalks growing upward as their upper forks and tips glow progressively brighter.',
       colors: ['#d95448', '#ff7a66', '#ff9c7a', '#ffd9c4'],

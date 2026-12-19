@@ -1,14 +1,14 @@
 {
   "id": "ambient.tangled-filaments",
-  "author": "astra-build-2100",
+  "author": "astra-build-6224",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/tangled-filaments.ts": "eff58c44632b53eeeebd1f1402ecae1b3d22a0144c458f0b2eb64acadc1aaf32"
+    "effects/ambient/tangled-filaments.ts": "841a1fba010a23971762eab0b0803e24a7587c6b81f6c2b59fc7c53be4108ad6"
   },
   "sheet": "ac55b09f7a25172603a1002f229673a2e86693b64253a5bc2021e161754e1530",
-  "at": "2026-12-18T07:25:04.402Z",
+  "at": "2026-12-19T03:34:33.564Z",
   "history": []
 }

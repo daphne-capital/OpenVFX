@@ -4,13 +4,15 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/toys.ts": "4cfa42052f2db7d57c17a9401a20daa3d42de0e7bc3b2f54f6f0da1840c018e1",
+    "effects/ambient/toys.ts": "03386e9fcd070e743c16bde6c1ae0fe2e268ec80299c63c8fe59173b64210ca8",
     "shapes/ambient-toy-top.ts": "c00be73e93ab55c687739ae3998d062adf6358f54840edf94dc17064d7c1abe5",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "dd695054",
-  "warned": [],
+  "core": "3d8004f42",
+  "warned": [
+    "no-kind"
+  ],
   "numbers": {
     "particles": 7,
     "particlesAtMax": 12,
@@ -41,6 +43,7 @@
       "slow",
       "brass",
       "candy",
+      "yellowRose",
       "mini",
       "rusty"
     ],
@@ -48,6 +51,7 @@
       "slow": 1.323,
       "brass": 1.323,
       "candy": 1.323,
+      "yellowRose": 1.45,
       "mini": 0.943,
       "rusty": 1.323
     },

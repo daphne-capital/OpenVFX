@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.toys",
   "src": {
-    "effects/ambient/toys.ts": "4cfa42052f2db7d57c17a9401a20daa3d42de0e7bc3b2f54f6f0da1840c018e1"
+    "effects/ambient/toys.ts": "03386e9fcd070e743c16bde6c1ae0fe2e268ec80299c63c8fe59173b64210ca8"
   },
   "kind": "other",
   "kind2": null,
@@ -132,6 +132,17 @@
           "tarnished attic spinner",
           "dull corroded toy top",
           "dust kicking old top"
+        ]
+      },
+      "yellowRose": {
+        "e": [
+          "yellow rose bands blend turning",
+          "yellow and pink spinning top",
+          "blurring rose and yellow stripes"
+        ],
+        "c": [
+          "two tone toy",
+          "striped tin top"
         ]
       }
     },

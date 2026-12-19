@@ -110,6 +110,16 @@ export default defineEffect({
   variants: {
     brush: { about: 'A light passing brush produces a quick, narrow swell on a small polyp.', scale: 0.76, speed: 1.35, params: { pairs: 2, swell: 0.1, spread: 0.53, fillTime: 0.14 } },
     bubbleTip: { about: 'A large rose tip slowly fills above a thicket of violet tentacles.', colors: ['#ff907e', '#682c80', '#ff478b'], speed: 0.78, params: { pairs: 5, swell: 0.26, fillTime: 0.36, curl: 0.07 } },
+    emberHeart: {
+      about: 'A soft orange glow wells up inside a sea anemone as its tentacles gently part.',
+      colors: ['#ffb347', '#ff8724', '#ffeab4'], speed: 0.55,
+      params: { pairs: 5, spread: 0.58, girth: 0.13, curl: 0.065, swell: 0.1, fillTime: 0.4 },
+      parts: {
+        touch: { off: true },
+        arm: { size: 0.87, opacity: 0.9 },
+        fringe: { colors: ['#ee7526', '#ffb534', '#d05327'], opacity: 0.83 },
+      },
+    },
     sting: { about: 'A sharp chartreuse sting kicks the arms wide apart on contact.', colors: ['#69e2ac', '#135776', '#ceff4d'], params: { spread: 0.76, curl: 0.19, fillTime: 0.11, ripple: 0.56, girth: 0.085 } },
   },
   build(fx) { respond(fx, false); },

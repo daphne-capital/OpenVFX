@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "shadow.swaying-clay-lamp",
+  "search": {
+    "variants": {
+      "cellar": {
+        "e": [
+          "swaying lamp curved cellar shadows",
+          "swinging lamp arch shadows"
+        ],
+        "c": [
+          "vault shadows sweeping in arcs"
+        ]
+      }
+    }
+  }
+}

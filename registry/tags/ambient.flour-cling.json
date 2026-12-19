@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.flour-cling",
   "src": {
-    "effects/ambient/flour-cling.ts": "7370f3b671ab6f7da635b0af5460380e4f8f46b5e037373fb8214dbcf4251fe9"
+    "effects/ambient/flour-cling.ts": "54bdfe4711aed413151ac0b6786839485b159a369e3cb1073d288619d6d43028"
   },
   "kind": "motes",
   "kind2": "creep",
@@ -106,6 +106,17 @@
         "c": [
           "dust clinging to steel",
           "dust coating metal ridges"
+        ]
+      },
+      "soilInWeave": {
+        "e": [
+          "dirt particles on woven fabric",
+          "soil caught in cloth",
+          "dirt flecks on canvas"
+        ],
+        "c": [
+          "dusty woven cloth",
+          "earthy grit on linen"
         ]
       }
     },
