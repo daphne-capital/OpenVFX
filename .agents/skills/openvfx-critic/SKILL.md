@@ -131,15 +131,18 @@ their ranges, then render each one at both ends, and all of them at their larges
 ```
 node tools/vfx.mjs info <id>                                  # each parameter: default, min..max
 node tools/render.mjs <id> --param <name>=min
-node tools/render.mjs <id> --param <name>=max
-node tools/render.mjs <id> --param <name>=max --param <other>=max
+node tools/render.mjs <id> --param <name>=max --extent <extentMax>
+node tools/render.mjs <id> --param <name>=max --param <other>=max --extent <extentMax>
 node tools/render.mjs <id> --takes 12                         # 12 takes by number: every parameter moved at once
 ```
 
-`min` and `max` are read from the effect's header; a number outside the range is refused, because the player
-would clamp it. Score `complete` 2 or lower when, at either end, the effect runs off the edges of its cells (it
-outgrows its frame), breaks into pieces that no longer read as the effect, or looks the same as at the default,
-and when a take on the `--takes` sheet does any of those first two: a game gets those takes from `vary`.
+`min` and `max` are read from the effect's header; a number outside the range is refused, because the player would
+clamp it. `extentMax` is the effect's declared largest reach (`info` prints it as the largest reach when it differs
+from the extent): a sheet without `--extent` is framed on the smaller default extent, so an effect that is allowed to
+grow looks cut off there. Judge the ends on the `--extent <extentMax>` sheet. Score `complete` 2 or lower when, at
+either end, the effect runs off the edges of its cells on that sheet (it outgrows its declared largest reach), breaks
+into pieces that no longer read as the effect, or looks the same as at the default, and when a take on the `--takes`
+sheet does any of those first two: a game gets those takes from `vary`.
 
 **Ghost layers.** Render the end of the effect, and a little past it, in the flat themes on a light background.
 For a `once` or `transition` effect of `duration` D, use `--from` 0.6 × D and `--to` D + 0.2. For a looping or

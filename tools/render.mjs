@@ -626,6 +626,7 @@ if (import.meta.filename === process.argv[1]) {
   });
   const file = await renderSheet(variants, { frames, cell, software: args.software === true, out, times, sheets });
   if (times) console.log(`Frame times (s): ${times.map((t) => t.toFixed(3)).join(' ')}`);
+  if (Object.keys(params).length > 0 && extent === undefined && def.extentMax > def.extent) console.log(`Framed on the extent ${def.extent}; with parameters moved this effect may reach ${def.extentMax}: add --extent ${def.extentMax} before judging whether it is cut off.`);
   console.log(file);
   console.log(lookOf(file));
 }
