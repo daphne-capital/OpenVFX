@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/paste-simmer.ts": "b07b570d04cd5863df824bc3392c679bb4b025cc2e9ed0a44ece08b143f8fe30",
+    "effects/ambient/paste-simmer.ts": "abf71f8c6db6c92d5e29ae31c04adbca61a411f2f86fc5d8c14f4b652ed4fa05",
     "shapes/paste-simmer.ts": "7a0ace18b42846b9a1fd6e7db12dc09094a28e0d421c5421c6fe3b115ab210a8"
   },
-  "core": "36b9d10d9",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 14,
@@ -32,11 +32,13 @@
     "variants": [
       "porridge",
       "hotSauce",
+      "boilingMilk",
       "mudPot"
     ],
     "variantReach": {
       "porridge": 1.48,
       "hotSauce": 1.48,
+      "boilingMilk": 1.246,
       "mudPot": 1.89
     },
     "closest": {

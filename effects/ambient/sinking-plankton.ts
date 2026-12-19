@@ -106,6 +106,15 @@ export default defineEffect({
       params: { count: 48, radius: 1.36, size: 0.14, sink: 1.85, drift: 0.14, flash: 1.4, delay: 0.065 },
       parts: { flash: { size: 1.52 }, cells: { size: 0.39 }, glints: { off: true } },
     },
+    planktonBand: {
+      about: 'A thin band of turquoise plankton glimmers underwater as it slowly sinks.',
+      stretch: [1, 0.25], glow: 1.4,
+      params: { count: 104, radius: 2.18, size: 0.125, sink: 1.35, drift: 0.055, delay: 0.065 },
+      parts: {
+        flash: { off: true }, haze: { colors: ['#126194', '#074c82', '#137fba'], size: 1.5 },
+        cells: { colors: ['#0bd5c5', '#128dc9', '#39f5ec'] }, glints: { size: 1.15 },
+      },
+    },
     redTide: {
       about: 'A tight patch of amber algae flares up in a turbulent current.',
       colors: ['#ff773d', '#ca2b58', '#ffe487'], params: { radius: 1.35, drift: 0.34, flash: 1.32, delay: 0.07 },
