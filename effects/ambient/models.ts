@@ -140,6 +140,13 @@ export default defineEffect({
       about: 'Polished brass rails that flare with sheen as the beam crosses them, with two lamps.',
       colors: ['#ffd36b', '#b9852e', '#8a5a1c', '#fff4cf'], params: { sheen: 2, lamps: 2, spacing: 0.45, gauge: 0.7 },
     },
+    icyRails: {
+      about: 'White glints travel along a pair of icy blue train rails over dark sleepers.',
+      colors: ['#9aeaff', '#405d7a', '#b2f5ff', '#f6ffff'],
+      speed: 0.75, glow: 1.25, intensity: 1.2,
+      params: { radius: 2.9, bend: 1.24, gauge: 0.6, ties: 17, lamps: 3, spacing: 0.24, beam: 0.5, sheen: 2 },
+      parts: { lamp: { off: true }, beam: { size: 0.3 }, light: { off: true } },
+    },
     ghostSweep: {
       about: 'A ghostly curved sweep of pale spectral light arcing through the dark with no rails.',
       colors: ['#5cf5e6', '#217882', '#82fff0', '#ebfffd'],

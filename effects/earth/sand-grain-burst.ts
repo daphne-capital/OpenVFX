@@ -15,7 +15,7 @@ export default defineEffect({
   extent: 1.65,
   extentMax: 2.35,
   center: [0, 0.32],
-  kind: 'grains',
+  kind: 'spray',
   objects: [],
   elemental: true,
   params: {
@@ -45,6 +45,13 @@ export default defineEffect({
       colors: ['#a8b2c4', '#566379', '#eadabc'],
       params: { grainSize: 0.078, count: 31, spread: 1.22, speed: 8.6, scatter: 0.68 },
       parts: { fines: { off: true } },
+    },
+    moonDust: {
+      about: 'Pale lunar dust kicks up in a wide fan and falls back in slow arcs.',
+      colors: ['#c8cfdb', '#8791a4', '#e1e5ec', '#f7f8fb'],
+      speed: 0.21, gravity: 1.55, stretch: [1.48, 1.38], glow: 0,
+      params: { count: 82, grainSize: 0.047, speed: 5.7, spread: 2.48, drag: 2.75 },
+      parts: { ridges: { off: true }, skippers: { off: true }, fines: { density: 0.42 } },
     },
   },
   build(fx) {

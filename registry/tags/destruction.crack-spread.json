@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.crack-spread",
   "src": {
-    "effects/destruction/crack-spread.ts": "072e90280bebe121bc33d9ee3f867853a1f1c7ea38a1713b0e3644c6b477a42b"
+    "effects/destruction/crack-spread.ts": "63af235d14adeb9739bed5c1090eb3cd7910ac9f3b1c99464e2f5ae2ddfd866b"
   },
   "kind": "branch",
   "kind2": null,
@@ -151,6 +151,17 @@
         "c": [
           "fine branching fissures",
           "violet crack pulse"
+        ]
+      },
+      "chimneySoot": {
+        "e": [
+          "branching soot spreading from chimney",
+          "forked chimney soot stain",
+          "spreading black ash marks"
+        ],
+        "c": [
+          "smoky streaks around flue",
+          "charcoal branches on masonry"
         ]
       }
     },

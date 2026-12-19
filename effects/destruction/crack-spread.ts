@@ -440,6 +440,16 @@ export default defineEffect({
       params: { damage: 1, size: 1.95, branches: 10, width: 0.45, jagged: 0.9, forks: 0.52, rings: 0, chips: 0 },
       parts: { impact: { off: true } },
     },
+    chimneySoot: {
+      about: 'A charcoal soot stain spreads in thick forks from the mouth of a chimney.',
+      colors: ['#494443', '#79736e', '#262320', '#181717'],
+      blend: 'normal',
+      glow: 0,
+      speed: 0.32,
+      volume: 0,
+      params: { damage: 0.85, size: 2.3, branches: 6, width: 2.2, jagged: 1.95, forks: 1.3, rings: 0, chips: 1.9 },
+      parts: { glow: { size: 1.4 }, impact: { size: 1.8 }, chips: { size: 0.72 } },
+    },
     skyRift: {
       about: 'Dark fissures fork slowly across a bright sky without a flash or falling debris.',
       colors: ['#30294e', '#262041', '#211d37', '#0b0916'],

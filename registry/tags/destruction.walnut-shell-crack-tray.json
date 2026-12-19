@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.walnut-shell-crack-tray",
   "src": {
-    "effects/destruction/walnut-shell-crack-tray.ts": "bd3d15a5235647a839af5e3539c5b90cfa056a198aadc6c4bffe7fd9fb9aa398"
+    "effects/destruction/walnut-shell-crack-tray.ts": "f60fa5eefcd4eb973c9b5aac6097f131d70ed40aa1ee5e90407d112e38e5b01a"
   },
   "kind": "grains",
   "kind2": "debris",
@@ -20,13 +20,11 @@
       "destruction"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:look:gpt-6.3-astra",
   "at": "2026-12-16T21:36:08.813Z",
   "passes": 2,
   "note": "walnut heap, falling/rolling nuts and husk dust remain",
-  "flags": [
-    "moving-matter:sackMouth"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -135,6 +133,17 @@
           "no husk dust pile",
           "crisp sack pour",
           "neat rolling nuts"
+        ]
+      },
+      "boardStoneSpill": {
+        "e": [
+          "stones spilling onto board",
+          "pebbles rolling across wood",
+          "pour stones from pouch"
+        ],
+        "c": [
+          "loose stones scattering",
+          "pebble spill"
         ]
       }
     },

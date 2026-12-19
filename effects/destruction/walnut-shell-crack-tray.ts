@@ -159,6 +159,8 @@ export default defineEffect({
   id: 'destruction.walnut-shell-crack-tray',
   title: 'Walnut tray pour heap',
   category: 'destruction',
+  kind: 'grains',
+  objects: ['stoneTray', 'sackMouth'],
   source: 'walnut-shell-crack-tray/walnut-tray-pour-heap',
   use: 'An open burlap sack pours a rattling stream of walnuts onto a flat grey market stone: a bumpy mound builds up while loose nuts roll outward and slow to rest across the tray. Place on a stall table or ground.',
   find: {
@@ -203,6 +205,19 @@ export default defineEffect({
       about: 'A broad market-stall stone catching a vigorous pour whose walnuts roll far across the slab.',
       params: { trayWidth: 2.45, rollSpread: 1.5, rollCount: 30, heapHeight: 1.3 },
       volume: 1.15,
+    },
+    boardStoneSpill: {
+      about: 'Loose slate pebbles spill from a pouch and scatter both ways across a broad wooden board.',
+      colors: ['#8399b0', '#445162', '#c7d5df'],
+      glow: 0,
+      params: { pourRate: 0.8, trayWidth: 1.85, rollCount: 18, rollSpread: 1.15, nutSize: 1.5, sackHeight: 1.16, huskDust: 0 },
+      parts: {
+        walnutHeap: { off: true },
+        fallingNuts: { size: 1.1 },
+        rollingNuts: { size: 1.15 },
+        stoneTray: { colors: ['#875137', '#c38f59', '#f3c88e'] },
+        sackMouth: { colors: ['#503624', '#936442', '#b7895a'] },
+      },
     },
     cleanTray: {
       about: 'A tidy walnut pour with no loose husk dust, showing only the burlap sack, tumbling stream and rolling nuts.',

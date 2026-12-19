@@ -2,7 +2,7 @@
   "v": 1,
   "id": "cosmic.meteor-breakup",
   "src": {
-    "effects/cosmic/meteor-breakup.ts": "1cf96a598d48729eea54c239ee816067e7ac0ff907d999b6c0bb8c5abfa8e1ca"
+    "effects/cosmic/meteor-breakup.ts": "a1a76577a6ab6bcd2285954b5cfb449b976fd40cb54eafa9df2da0e9748f87ab"
   },
   "kind": "debris",
   "kind2": "trail",
@@ -97,6 +97,17 @@
         "c": [
           "fast low meteor",
           "emerald streak cluster"
+        ]
+      },
+      "splitContrail": {
+        "e": [
+          "contrail splitting into diagonal strips",
+          "vapour trail splitting apart",
+          "forking jet contrail"
+        ],
+        "c": [
+          "diagonal vapor streaks",
+          "diverging white trails"
         ]
       }
     },

@@ -93,6 +93,13 @@ export default defineEffect({
       glow: 0.25,
       speed: 0.65,
     },
+    sulphurVeins: {
+      about: 'Hairline cracks glow lemon yellow through a crust of sulphur.',
+      colors: ['#ffea39', '#947611', '#ffdb34', '#ffffed'],
+      params: { grain: 3.85, width: 0.046, heat: 1.62, ripple: 0, embers: 0, cooling: 0.72 },
+      glow: 1.1,
+      speed: 0.8,
+    },
   },
   build(fx) { paint(fx, false); },
   reduced(fx) { paint(fx, true); },

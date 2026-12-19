@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.cooling-ember-cracks",
   "src": {
-    "effects/earth/cooling-ember-cracks.ts": "ea909872176e4ae723a391ef7e09cfc53e88b95f875b66de8c1bf5a89c064e8e"
+    "effects/earth/cooling-ember-cracks.ts": "617eaa402abc49411c62b0f592da09bb18f698441dd669b7a035a3fb49bdb517"
   },
   "kind": "branch",
   "kind2": null,
@@ -101,6 +101,17 @@
         "c": [
           "honey colored cracks",
           "wax setting on ground"
+        ]
+      },
+      "sulphurVeins": {
+        "e": [
+          "glowing hairline cracks in sulphur",
+          "fine luminous sulfur veins",
+          "glowing yellow mineral fissures"
+        ],
+        "c": [
+          "cracked sulphur crust",
+          "yellow hairline fractures"
         ]
       }
     },
