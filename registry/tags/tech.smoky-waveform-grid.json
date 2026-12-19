@@ -22,5 +22,8 @@
   "at": "2026-12-18T23:12:50.877Z",
   "passes": 1,
   "note": "Scope grid and smoky reactive trace form the audio display.",
-  "flags": []
+  "flags": [],
+  "learned": [
+    "glowing wavy brightness graph loop"
+  ]
 }

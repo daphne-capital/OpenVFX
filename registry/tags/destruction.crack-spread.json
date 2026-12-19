@@ -157,5 +157,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:29.698Z",
     "src": "3bf8880adeefb319f611f750d28d47a89161c8d3c20490b955ff1c9a6147199c"
-  }
+  },
+  "learned": [
+    "scored surface lines closing"
+  ]
 }
