@@ -137,5 +137,8 @@
     "by": "look:gemini-2.5-pro",
     "at": "2026-12-16T21:38:31.390Z",
     "src": "1f221e57e3b8ebc6a041f32adae197e0697e9e5610a8bb5ac1648a0c406a3f10"
-  }
+  },
+  "learned": [
+    "bowling score numbers pop in"
+  ]
 }
