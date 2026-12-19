@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.music-note-bubbles",
+  "src": {
+    "effects/ambient/music-note-bubbles.ts": "a1fab945991b8e2ace89b2fd473e1d7bef5a901e0c9e9918826c29df165c047d"
+  },
+  "kind": "bubbles",
+  "kind2": "glyph",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "celebration",
+      "water"
+    ],
+    "c": [
+      "buff",
+      "ui"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T10:02:14.619Z",
+  "passes": 1,
+  "note": "Floating musical symbols ride bubbles that pop into droplets in sequence.",
+  "flags": []
+}

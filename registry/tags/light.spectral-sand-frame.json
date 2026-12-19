@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "light.spectral-sand-frame",
+  "src": {
+    "effects/light/spectral-sand-frame.ts": "6fa19bb36bd7a870e0b5c6641de2cd9c6a9515d6477b82abba84803ddb7a703b"
+  },
+  "kind": "rim",
+  "kind2": "echo",
+  "objects": [
+    "sand"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "portal"
+    ],
+    "c": [
+      "arcane",
+      "earth"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T10:02:14.391Z",
+  "passes": 1,
+  "note": "A flickering rectangular outline sheds duplicate edges above loose grains.",
+  "flags": []
+}

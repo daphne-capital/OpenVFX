@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "earth.grass-bridge",
+  "src": {
+    "effects/earth/grass-bridge.ts": "b94abf717fae7bee9ece6630b863ccc9b2af6cbcb4ac6a271deac36470bad713"
+  },
+  "kind": "jolt",
+  "kind2": "strips",
+  "objects": [
+    "islands",
+    "vines",
+    "turf"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "earth",
+      "nature"
+    ],
+    "c": [
+      "wind"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T10:02:14.460Z",
+  "passes": 1,
+  "note": "Only pollen remains; nothing hovers or sways as a platform.",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

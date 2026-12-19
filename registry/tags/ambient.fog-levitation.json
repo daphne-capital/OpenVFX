@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "ambient.fog-levitation",
+  "src": {
+    "effects/ambient/fog-levitation.ts": "8691cd4102f6e961f93885976ca96ea3fdae277d60bea651001455fc76da9208"
+  },
+  "kind": "fog",
+  "kind2": "figure",
+  "objects": [
+    "body"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane",
+      "smoke"
+    ],
+    "c": [
+      "heal",
+      "summon"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T10:02:14.546Z",
+  "passes": 1,
+  "note": "Near and distant layers of rolling mist remain.",
+  "flags": [],
   "learned": [
     "floating body over rolling fog"
   ]

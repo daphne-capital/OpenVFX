@@ -16,13 +16,14 @@
       "light"
     ],
     "c": [
-      "ui"
+      "ui",
+      "celebration"
     ]
   },
   "by": "text:gpt-6.3-astra",
-  "at": "2026-12-19T09:43:29.028Z",
-  "passes": 1,
-  "note": "Split: keyboard is the instrument; timed key flashes and sparks remain.",
+  "at": "2026-12-19T10:02:14.595Z",
+  "passes": 2,
+  "note": "Split: keyboard is physical; keyLights, contact flashes and sparks remain.",
   "flags": [
     "split-shape:keyboard:piano-key-flash#pianoKeys"
   ],
