@@ -21,5 +21,81 @@
   "at": "2026-12-19T08:34:13.941Z",
   "passes": 1,
   "note": "Three depths of drifting blurred light discs pulse with music.",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "beat synced bokeh",
+        "pulsating blurry light circles",
+        "music driven glow dots",
+        "bokeh rhythm backdrop",
+        "lights swell with bass",
+        "sound reactive light orbs"
+      ],
+      "c": [
+        "breathing neon circles",
+        "floating bokeh lights",
+        "soft focus stage lights",
+        "overlapping translucent discs",
+        "pulsing bubble cluster",
+        "rhythm game background",
+        "audio level lights",
+        "dancing spots of light",
+        "blurred disco lights",
+        "colorful light blobs"
+      ],
+      "l": [
+        "concert backdrop",
+        "song selection screen",
+        "dance party",
+        "dreamy haze",
+        "nightlife ambience"
+      ]
+    },
+    "zh": {
+      "e": [
+        "跟着节拍跳动的光斑",
+        "音乐律动散景"
+      ],
+      "c": [
+        "舞台虚焦光点",
+        "呼吸彩色光圈",
+        "音游背景"
+      ]
+    },
+    "variants": {
+      "danceFloor": {
+        "e": [
+          "fast nightclub bokeh",
+          "dense magenta beat lights"
+        ],
+        "c": [
+          "violet disco pulse",
+          "amber club lights"
+        ]
+      },
+      "slowDance": {
+        "e": [
+          "slow breathing pastel bokeh",
+          "peach and blue light pools"
+        ],
+        "c": [
+          "romantic duet backdrop",
+          "soft ballad lights"
+        ]
+      },
+      "footlights": {
+        "e": [
+          "low strip of pulsing footlights"
+        ],
+        "c": [
+          "stage edge glow dots",
+          "small lights along floor"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-19T08:51:44.188Z",
+    "src": "31a1e2783a8308a790ec1dcbb9b4e1e17d794fe46d59bb799d6d1d297c9b63ae"
+  }
 }
