@@ -424,6 +424,20 @@ export default defineEffect({
         droplets: { off: true },
       },
     },
+    redDyeThread: {
+      about: 'A single thread draws red dye from a shrinking drop along its length.',
+      colors: ['#db102e', '#a00820', '#ff5160', '#ffe2db'],
+      glow: 0,
+      scale: 1.12,
+      params: { soakRadius: 1.42, soakSpeed: 0.85, weave: 0.9, wickThreads: 1, beadSize: 0.64, droplets: 0 },
+      parts: {
+        cloth: { off: true },
+        amberStain: { size: 0.21, speed: 1.56, colors: ['#cc0a22', '#970922', '#ee2940', '#ffb6a9'] },
+        soakRim: { off: true },
+        amberBead: { size: 0.96, speed: 0.76 },
+        wickThreads: { colors: ['#bf0618', '#ec1835', '#ff9e91', '#fff2e4'], size: 1.32 },
+      },
+    },
     fadedWhitePatch: {
       about: 'A faded white patch spreads across the weave of a blue cloth swatch.',
       colors: ['#f7f7f5', '#d8d8d6', '#e8e8e6', '#ffffff'],

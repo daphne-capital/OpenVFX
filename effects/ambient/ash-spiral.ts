@@ -65,7 +65,7 @@ export default defineEffect({
   events: ['ambient.dust'],
   timing: 'loop', duration: 3, release: 0.9,
   center: [0, 1.45], extent: 1.98, extentMax: 3.1,
-  kind: 'motes', objects: [],
+  kind: 'vortex', objects: [],
   params: {
     rate: { default: 12, min: 7, max: 21, about: 'Large pale flakes lifted each second, with char and powder in proportion.' },
     size: { default: 1, min: 0.72, max: 1.35, about: 'Size of the pieces carried on the draft.' },
@@ -79,6 +79,7 @@ export default defineEffect({
     lastCoals: { about: 'A few broad flakes turn lazily above a dying fire.', speed: 0.72, params: { rate: 7, size: 1.32, turns: 0.8, lift: 0.76, dust: 0.45 } },
     chimney: { about: 'A fast, tight corkscrew of powder rushes out of a narrow flue.', speed: 1.28, params: { radius: 0.24, rate: 19, size: 0.8, lift: 1.18, turns: 1.95, dust: 2 } },
     redEmbers: { about: 'Warm sparks turn among the cinders when a gust stirs the fire.', colors: ['#be5b38', '#f29650', '#ffe2ac'], params: { radius: 0.76, flutter: 5.1, turns: 1.1 }, parts: { powder: { off: true } } },
+    sootVortex: { about: 'Dark flakes of char spiral upward around a dense stream of coal dust.', colors: ['#353537', '#68696f', '#494a50'], params: { rate: 18, radius: 0.46, turns: 1.7, lift: 1.08, dust: 1.8, flutter: 2.3 } },
   },
   build: plume(false),
   reduced: plume(true),

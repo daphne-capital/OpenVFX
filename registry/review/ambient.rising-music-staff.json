@@ -1,0 +1,15 @@
+{
+  "id": "ambient.rising-music-staff",
+  "author": "astra-build-5499",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/rising-music-staff.ts": "9fa19e5e59e68e60ec64b270bba12e09908b979a4a6ae4109f73fc708ad2bce5",
+    "shapes/song-note.ts": "22147560fc9028c68da1f7bb2ce4ec9b5be9e12ec94d194f60ba2b98a1ad57a3"
+  },
+  "sheet": "92351f601fbf3447733f44518ab605a9b444a2b29f76369f4140753a09144810",
+  "at": "2026-12-19T00:00:12.217Z",
+  "history": []
+}

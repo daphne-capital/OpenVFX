@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.sand-slide",
+  "search": {
+    "variants": {
+      "steelRunoff": {
+        "e": [
+          "water sliding off steel",
+          "droplets on sloping metal"
+        ],
+        "c": [
+          "wet steel plate runoff"
+        ]
+      }
+    }
+  }
+}

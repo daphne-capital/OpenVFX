@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.ash-spiral",
   "src": {
-    "effects/ambient/ash-spiral.ts": "22bf24680c6297a326bd2fd1f942bc631cf86f73f5fa66a175b1a129c9f3e04c"
+    "effects/ambient/ash-spiral.ts": "e00db317a450792ae433a2e754a5eeaf54a16e99c49485bd86889c44684105f1"
   },
   "kind": "vortex",
   "kind2": "motes",
@@ -89,6 +89,17 @@
         "c": [
           "windblown red embers",
           "stirred fire sparks"
+        ]
+      },
+      "sootVortex": {
+        "e": [
+          "rising dark ash vortex",
+          "black soot spiraling upward",
+          "swirling chimney soot",
+          "coal dust updraft"
+        ],
+        "c": [
+          "dark cinders rising"
         ]
       }
     },

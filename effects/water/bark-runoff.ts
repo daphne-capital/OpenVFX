@@ -1,0 +1,64 @@
+import { defineEffect, keys, type Fx } from '../../core/index.ts';
+import { barkRunoff } from '../../shapes/bark-runoff.ts';
+
+type Controls = 'height' | 'girth' | 'coverage' | 'speed' | 'channels' | 'bend' | 'gloss';
+
+function build(fx: Fx<Controls>) {
+  const { height, girth, coverage, speed, channels, bend, gloss } = fx.p as Record<Controls, number>;
+  const radius = height * Math.sqrt(fx.intensity);
+  const phase = fx.rand.next();
+  const turns = fx.reduced ? 1 : Math.round(speed);
+  const surface = {
+    phase, coverage, bend, gloss, channels: Math.round(channels),
+    travel: (u: number) => u * turns,
+    ripple: fx.reduced ? 0.24 : 1,
+  };
+  const shared = {
+    dur: 4, size: [radius * girth, radius] as const, glow: 0,
+    close: { size: keys([0, 1], [0.18, 0.94], [0.6, 0.3], [0.89, 0], [1, 0]) },
+  };
+  const tinted = fx.recoloured('tree');
+  fx.shape(barkRunoff, {
+    ...shared, name: 'tree', color: tinted ? 'secondary' : 'gold', color2: tinted ? 'primary' : 'bad', color3: 'accent',
+    p: { phase, pass: 0, natural: tinted ? 0 : 1 },
+  });
+  fx.shape(barkRunoff, {
+    ...shared, name: 'film', color: 'primary', color2: 'secondary', color3: 'accent',
+    p: { ...surface, pass: 1 },
+  });
+  fx.shape(barkRunoff, {
+    ...shared, name: 'glints', color: 'core', color2: 'primary', color3: 'accent',
+    p: { ...surface, pass: 2 },
+  });
+  fx.sound('rain', { loop: true, volume: 0.22 });
+}
+
+export default defineEffect({
+  id: 'water.bark-runoff', category: 'water', title: 'Flowing water film on tree bark',
+  use: 'Centre on a rain-soaked tree trunk to show a thin sheet of water parting at a knot and running down to the roots.',
+  find: {
+    en: ['flowing water film on tree', 'rainwater running down bark', 'wet tree trunk', 'stemflow', 'rivulets on wood'],
+    zh: ['树干上的流动水膜', '雨水沿树皮流下', '树干径流', '湿树皮', '树根流水'],
+  },
+  events: ['weather.rain', 'weather.storm'], timing: 'loop', duration: 4, release: 0.6,
+  extent: 2.6, extentMax: 3.4, kind: 'liquid', objects: ['tree'], elemental: true,
+  params: {
+    height: { default: 2.6, min: 1.8, max: 3.4, about: 'Half height of the fork and exposed roots in units.' },
+    girth: { default: 0.83, min: 0.6, max: 1, about: 'Width of the tree and its wet face relative to height.' },
+    coverage: { default: 0.64, min: 0.32, max: 0.88, about: 'Share of the trunk covered by the moving sheet.' },
+    speed: { default: 3, min: 1, max: 5, about: 'Number of ripple cycles passing each knot per loop.' },
+    channels: { default: 5, min: 3, max: 8, about: 'Number of bright rivulets cut into the film.' },
+    bend: { default: 0.12, min: 0.03, max: 0.24, about: 'Sideways meander of the film across the grain.' },
+    gloss: { default: 1, min: 0.5, max: 1.6, about: 'Breadth of the reflected streaks and waterline.' },
+  },
+  variants: {
+    drizzle: { about: 'A slim slow trickle winds across a wide trunk after a shower.',
+      params: { girth: 0.98, coverage: 0.33, speed: 1, channels: 3, bend: 0.21, gloss: 0.75 } },
+    downpour: { about: 'Fast silver ripples cover almost the whole trunk during a storm.',
+      params: { coverage: 0.87, channels: 8, speed: 5, bend: 0.05, gloss: 1.45 }, speed: 1.2 },
+    sap: { about: 'Thick honey-coloured sap slides slowly down a slender tree.',
+      params: { girth: 0.65, coverage: 0.48, speed: 1, channels: 3, gloss: 1.35 }, speed: 0.6,
+      parts: { film: { colors: ['#e99027', '#954613', '#ffcb48'] }, glints: { colors: '#ffe994' } } },
+  },
+  build, reduced: build,
+});

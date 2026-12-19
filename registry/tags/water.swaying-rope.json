@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "water.swaying-rope",
+  "search": {
+    "variants": {
+      "collision": {
+        "e": [
+          "two colliding water ripples",
+          "two pond rings intersect",
+          "paired ripples crossing"
+        ],
+        "c": [
+          "wave interference"
+        ]
+      }
+    }
+  }
+}

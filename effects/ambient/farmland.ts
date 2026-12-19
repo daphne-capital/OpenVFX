@@ -257,6 +257,17 @@ export default defineEffect({
         glints: { colors: ['#adcfff', '#738ac9', '#d2eeff', '#ffffff'] },
       },
     },
+    wheatBeat: {
+      about: 'Pale light pulses across the wheat heads in three even beats per loop.',
+      colors: ['#ceb278', '#837037', '#e2cd9a'],
+      speed: 1.5,
+      glow: 1.15,
+      params: { width: 4, depth: 2, height: 2, earSize: 1.55, density: 1.4, gusts: 3, waveLength: 5, stiffness: 2, slant: 0, glint: 2, sheen: 0 },
+      parts: {
+        glints: { size: 1.15, colors: ['#fff4ce', '#ffe6a0', '#fff9df', '#ffffff'] },
+        sun: { off: true },
+      },
+    },
     sunset: {
       about: 'A red evening field: tall rich stalks and strong flashes in low orange light.',
       colors: ['#ff9a3c', '#a8321e', '#ffe08a'], params: { height: 1.5, glint: 1.7, slant: 0.6 },

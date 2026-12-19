@@ -1,0 +1,15 @@
+{
+  "id": "nature.pollen-snap",
+  "author": "astra-build-5505",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/pollen-snap.ts": "79918abf2c3c158164329c37b80f17749cc2c574c25a8321802db23007eea967",
+    "shapes/pollen-snap.ts": "366d9489efc23234933e89535d7ec30ef2c66631d64b14b2cb03913f65281066"
+  },
+  "sheet": "4a9b7459f4fa10de8ec4aaca06447367f3e7abae07906a37b16fcf4c24a6e03f",
+  "at": "2026-12-19T00:02:07.132Z",
+  "history": []
+}

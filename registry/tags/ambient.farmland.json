@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.farmland",
   "src": {
-    "effects/ambient/farmland.ts": "7cb8c3b9f1613d63e678b2bf3a7cc700e366b2289e3b76b7341e40cddc92b2b1"
+    "effects/ambient/farmland.ts": "d69838d3a73ca5954d2eef4ff1b50fcbb876938477e2fdb87764d15ef9abf289"
   },
   "kind": "strips",
   "kind2": "wave",
@@ -164,6 +164,18 @@
         "c": [
           "night meadow",
           "wind through leaves"
+        ]
+      },
+      "wheatBeat": {
+        "e": [
+          "pale glowing wheat rhythmic beat",
+          "pulsing wheat heads",
+          "wheat glinting in rhythm",
+          "ivory flashes across grain"
+        ],
+        "c": [
+          "glowing wheat field",
+          "rhythmic shimmer"
         ]
       }
     },
