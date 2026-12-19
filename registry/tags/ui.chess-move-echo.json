@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ui.chess-move-echo",
+  "src": {
+    "effects/ui/chess-move-echo.ts": "7c221e4a741d9f7fdb47722c69604e5d0f1e3cc5b4e444628e1f8a25b02a2294"
+  },
+  "kind": "echo",
+  "kind2": "hud",
+  "objects": [
+    "board",
+    "pawn"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "trail"
+    ],
+    "c": []
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T07:57:58.527Z",
+  "passes": 1,
+  "note": "Split: pawn is solid; delayed outline, route and landing rings remain.",
+  "flags": [
+    "split-shape:pawn:chess-move-echo#echoPawn"
+  ]
+}

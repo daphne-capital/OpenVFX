@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "water.socket-bubbles",
+  "src": {
+    "effects/water/socket-bubbles.ts": "edab3955bb04263ec7947c5d535bf7f5a93b9b3d250822d9d9993b99d0f2bbbc"
+  },
+  "kind": "bubbles",
+  "kind2": "jolt",
+  "objects": [
+    "sockets"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "tech"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T07:57:58.478Z",
+  "passes": 1,
+  "note": "Paired streams of small air bubbles rise and drift.",
+  "flags": [
+    "moving-matter:sockets"
+  ]
+}

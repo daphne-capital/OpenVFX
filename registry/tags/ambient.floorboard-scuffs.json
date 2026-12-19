@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.floorboard-scuffs",
+  "src": {
+    "effects/ambient/floorboard-scuffs.ts": "a4061c6b6980d81a30e1073d1433a1d688c24ad4e2249c16b25953d7aa56c17c"
+  },
+  "kind": "creep",
+  "kind2": "trace",
+  "objects": [
+    "boards"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "footstep",
+      "trail"
+    ],
+    "c": [
+      "dash"
+    ]
+  },
+  "by": "text:gpt-6.3-astra",
+  "at": "2026-12-19T07:57:58.494Z",
+  "passes": 1,
+  "note": "Toe and heel streaks draw across the ground and wear away.",
+  "flags": []
+}
