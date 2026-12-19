@@ -25,5 +25,80 @@
   "flags": [],
   "learned": [
     "glowing wavy brightness graph loop"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "misty waveform on graph paper",
+        "audio driven smoky trace",
+        "hazy oscilloscope on grid",
+        "soundwave with vapor wake",
+        "smoky music signal display",
+        "foggy waveform reacts to sound"
+      ],
+      "c": [
+        "audio scope display",
+        "glowing waveform line",
+        "pulsing signal graph",
+        "sound reactive trace",
+        "neon frequency monitor",
+        "rippling audio line",
+        "treble responsive waveform",
+        "voice signal readout",
+        "wave peaks and troughs",
+        "oscilloscope screen"
+      ],
+      "l": [
+        "radio transmission",
+        "rhythm game hud",
+        "synth display",
+        "voice chat indicator",
+        "electronic music",
+        "signal analysis"
+      ]
+    },
+    "zh": {
+      "e": [
+        "烟雾音频波形",
+        "网格示波器烟雾拖尾",
+        "随声音跳动的波形"
+      ],
+      "c": [
+        "音乐可视化",
+        "音频信号显示"
+      ]
+    },
+    "variants": {
+      "bass": {
+        "e": [
+          "smoky purple bass waveform"
+        ],
+        "c": [
+          "slow wide sound peaks",
+          "dense violet trace"
+        ]
+      },
+      "radio": {
+        "e": [
+          "rapid green radio waveform"
+        ],
+        "c": [
+          "fine scope grid",
+          "thin rippling signal"
+        ]
+      },
+      "embers": {
+        "e": [
+          "gridless amber smoke waveform"
+        ],
+        "c": [
+          "floating orange soundwave",
+          "fiery signal trail"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-19T00:00:12.589Z",
+    "src": "65e32912b20eb83727fea334b67961b7613d33379847eae887dcc7e44bc95708"
+  }
 }

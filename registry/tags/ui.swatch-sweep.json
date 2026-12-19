@@ -3,5 +3,79 @@
   "id": "ui.swatch-sweep",
   "learned": [
     "color swatches lighting up"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "shine moves across paint samples",
+        "color cards light in sequence",
+        "swatches lift under diagonal gleam",
+        "palette swap across five cards",
+        "color picker highlight sweep",
+        "glint crosses swatch row"
+      ],
+      "c": [
+        "paint samples changing colors",
+        "palette selection animation",
+        "glossy color tiles",
+        "color scheme preview",
+        "shimmering sample strip",
+        "cards lifting in sequence",
+        "left to right recolor",
+        "theme picker shine",
+        "diagonal gloss wipe"
+      ],
+      "l": [
+        "skin customization",
+        "paint selection",
+        "outfit dye menu",
+        "theme unlock",
+        "cosmetic preview",
+        "design editor"
+      ]
+    },
+    "zh": {
+      "e": [
+        "斜光扫过色卡",
+        "色板依次抬起变色",
+        "调色盘扫光预览"
+      ],
+      "c": [
+        "配色切换",
+        "选色器高光"
+      ]
+    },
+    "variants": {
+      "sunset": {
+        "e": [
+          "three peach raspberry swatches"
+        ],
+        "c": [
+          "slow warm palette wash",
+          "broad sunset samples"
+        ]
+      },
+      "proofStrip": {
+        "e": [
+          "eight print swatches scanned"
+        ],
+        "c": [
+          "fine vertical highlight",
+          "compact color proof strip"
+        ]
+      },
+      "seaGlass": {
+        "e": [
+          "turquoise violet swatches rise"
+        ],
+        "c": [
+          "tall sea glass samples",
+          "ocean palette unlock"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-19T00:00:12.589Z",
+    "src": "3e9e624cc4221b8d359bbc9b65e54f1863b72e9c3f643a85b841c9d14813527f"
+  }
 }
