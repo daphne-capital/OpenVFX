@@ -91,7 +91,7 @@ export default defineEffect({
     };
     // Where the light reaches: it follows the lid, then keeps creeping out after the last step.
     const reachAt = (t: number): number => 0.4 * lidAt(t) + 0.6 * ease.outCubic(clamp01((t - T0) / (N * st + 0.3)));
-    const hinge: [number, number] = [0.42 * S, 0.03 * S];
+    const hinge: [number, number] = [0.42 * S, -0.1 * S];
     const latch: [number, number] = [-0.52 * S, -0.1 * S];
     const mouth: [number, number] = [0, -0.1 * S];
 

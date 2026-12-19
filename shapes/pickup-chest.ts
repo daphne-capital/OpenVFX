@@ -16,7 +16,8 @@ float seg2(vec2 p, vec2 a, vec2 b) { vec2 pa = p - a; vec2 ba = b - a; float h =
 vec4 shape(vec2 uv) {
   uv *= 1.18;
   float dBody = box2(uv - vec2(-0.04, -0.4), vec2(0.58, 0.3), 0.05);
-  vec2 hinge = vec2(0.42, 0.03);
+  // Pivot on the rim so the rounded end overlaps the box at every angle.
+  vec2 hinge = vec2(0.42, -0.1);
   float a = 3.14159265 - p_open;
   vec2 dir = vec2(cos(a), sin(a));
   vec2 tip = hinge + dir * p_lid;
@@ -28,8 +29,10 @@ vec4 shape(vec2 uv) {
   vec3 col = c0;
   col = mix(col, c2, 0.8 * step(dBand, 0.0) * step(dBody, 0.0));
   col = mix(col, c1, step(dLid, dBody));
-  col = mix(col, c2, step(min(dLatch, dClasp), min(dBody, dLid) - 0.001));
-  return vec4(inked(col, d), fill(d));
+  // The clasp sits on the lid and meets the latch when shut.
+  col = mix(col, c2, fillw(min(dLatch, dClasp), 0.15));
+  // Soften the silhouette at the scale of the lid, not the whole quad.
+  return vec4(inked(col, d), fillw(d, 0.26));
 }`,
 });
 
