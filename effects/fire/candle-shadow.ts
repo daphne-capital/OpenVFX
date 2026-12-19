@@ -60,7 +60,8 @@ export default defineEffect({
       close: { size: keys([0, 1], [0.16, 0.87], [0.48, 0], [1, 0]) },
     });
     fx.shape(penumbra, {
-      name: 'shadow', size: [reach*0.6, width*0.78], color: 'dark', glow: 0,
+      name: 'shadow', size: [reach*0.6, width*0.78], glow: 0,
+      color: fx.recoloured('shadow', true) ? 'primary' : 'dark',
       pos: u => [reach*0.46, -0.075 + sway*0.1*pulse(u)], rot: u => -0.12+sway*0.16*pulse(u),
       alpha: soft ? 0.88 : 1, close: snuff,
     });
