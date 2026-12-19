@@ -27,6 +27,12 @@ export default defineEffect({
     infernal: { about: 'High orange flames throw long shadows when a foe enrages.', colors: ['#ff6321', '#94172e', '#ffbd39', '#fff7c2'], params: { height: 1.22, shadow: 1.24, curl: 1.45, count: 7 }, speed: 1.2 },
     witchfire: { about: 'Thin green wisps twist out of the eyes of a restless spirit.', colors: ['#40ffc2', '#145268', '#acff42', '#ecfff8'], params: { width: 0.7, curl: 1.5, heat: 0.48 }, speed: 0.72 },
     embers: { about: 'Low crimson coals smoulder in the sockets of a dormant guardian.', colors: ['#e73926', '#651544', '#ffa04e', '#ffdac3'], params: { height: 0.66, width: 1.18, shadow: 0.6, heat: 0.28, count: 2 }, speed: 0.55 },
+    socketVapor: {
+      about: 'Pale vapor curls slowly out of a skull’s empty eye sockets.',
+      colors: ['#9ba7ac', '#798085', '#b6c2c6', '#879399'], speed: 0.4,
+      params: { height: 1.25, width: 0.68, curl: 1.5, heat: 0.24, shadow: 0.56 },
+      parts: { cinders: { off: true } },
+    },
   },
   build(fx) {
     const { radius, height, width, curl, shadow, heat, count } = fx.p;

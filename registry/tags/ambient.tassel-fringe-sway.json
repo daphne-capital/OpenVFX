@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.tassel-fringe-sway",
   "src": {
-    "effects/ambient/tassel-fringe-sway.ts": "d9f693e302a349b9fb7ec8896b50584cbeefaf3e3a1ac6ba17ed46c1e53774de"
+    "effects/ambient/tassel-fringe-sway.ts": "88f9af73a83b09df1212b61e137add4b696c43af58f025d5cdc6f08bc9af2059"
   },
   "kind": "strips",
   "kind2": null,
@@ -168,6 +168,17 @@
           "announcer banner bob",
           "fringed tournament banner",
           "arena swag banner"
+        ]
+      },
+      "lampshadeTremble": {
+        "e": [
+          "gold lampshade tassels trembling",
+          "quivering lamp shade fringe",
+          "gold tassels on lamp rim"
+        ],
+        "c": [
+          "trembling gold fringe",
+          "tasselled lampshade"
         ]
       }
     },

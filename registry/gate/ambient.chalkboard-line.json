@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/chalkboard-line.ts": "16f4178d0cee2041e2b235e9a6a9e09591228ca283f269273af63a81e05ce476",
+    "effects/ambient/chalkboard-line.ts": "51f415090d251a0656c33b5ca3c09fd964e010c57eee76c5cc427b8411808038",
     "shapes/chalkboard-line.ts": "0739e6eeb5d3ecd879d355a4f1764a10e793bb9556e8e656a3577e873ec096b0"
   },
-  "core": "f2966018d",
+  "core": "3d8004f42",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -31,12 +31,14 @@
     "variants": [
       "fineRule",
       "yellowChalk",
-      "underline"
+      "underline",
+      "scuffedBaseline"
     ],
     "variantReach": {
       "fineRule": 2.35,
       "yellowChalk": 2.35,
-      "underline": 2.35
+      "underline": 2.35,
+      "scuffedBaseline": 2.773
     },
     "closest": {
       "id": "nature.woodworm-trails",

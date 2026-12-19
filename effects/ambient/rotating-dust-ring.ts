@@ -46,7 +46,7 @@ export default defineEffect({
   events: [],
   timing: 'loop', duration: period, release: 0.5,
   extent: 1.91, extentMax: 2.72,
-  kind: 'rings', objects: [], elemental: true,
+  kind: 'orbit', objects: [], elemental: true,
   params: {
     radius: { default: 1.36, min: 0.95, max: 1.9, about: 'Distance from the centre to the dust belt in units.' },
     spread: { default: 0.26, min: 0.13, max: 0.4, about: 'How far the individual grains stray from the orbit.' },
@@ -66,6 +66,12 @@ export default defineEffect({
       about: 'A broad belt of fine ochre dust spins quickly around a desert shrine.',
       colors: ['#ffc478', '#b45224', '#ffe8ab'],
       params: { turns: 2, count: 60, grain: 0.038, spread: 0.4, bloom: 0.48 },
+    },
+    planetaryBands: {
+      about: 'A narrow inner band of pale dust drifts against a wider copper belt around a planet.',
+      colors: ['#e3ab78', '#96604b', '#c8bcac', '#efe0c5'], speed: 0.32, glow: 0.26,
+      params: { radius: 1.76, spread: 0.14, grain: 0.032, count: 62, order: 0.12, bloom: 0.66 },
+      parts: { lights: { size: 0.82 }, haze: { size: 0.83, colors: ['#9f8b7e', '#e1d0b6'] } },
     },
     iceHalo: {
       about: 'A small slow orbit of separated ice crystals marks a frozen target.',

@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "shadow.flexing-plank",
+  "search": {
+    "variants": {
+      "underPressure": {
+        "e": [
+          "wooden board bending under pressure",
+          "plank flexing under load"
+        ],
+        "c": [
+          "oak board bowing under weight",
+          "sagging wooden plank"
+        ]
+      }
+    }
+  }
+}

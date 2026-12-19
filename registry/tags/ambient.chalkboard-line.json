@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.chalkboard-line",
   "src": {
-    "effects/ambient/chalkboard-line.ts": "16f4178d0cee2041e2b235e9a6a9e09591228ca283f269273af63a81e05ce476"
+    "effects/ambient/chalkboard-line.ts": "51f415090d251a0656c33b5ca3c09fd964e010c57eee76c5cc427b8411808038"
   },
   "kind": "trace",
   "kind2": null,
@@ -99,6 +99,17 @@
           "isolated chalk stroke",
           "chalk line overlay",
           "stickless underline animation"
+        ]
+      },
+      "scuffedBaseline": {
+        "e": [
+          "scuffed white line on dirt",
+          "worn chalk baseline",
+          "scuffed foul line"
+        ],
+        "c": [
+          "dusty field marking",
+          "weathered pitch boundary"
         ]
       }
     },

@@ -16,7 +16,7 @@ export default defineEffect({
   extent: 1.36,
   extentMax: 1.96,
   center: [0.42, 0.84],
-  kind: 'sweep',
+  kind: 'peel',
   objects: [],
   elemental: true,
   params: {
@@ -41,6 +41,12 @@ export default defineEffect({
       about: 'A low blue-white curl for a fast pass through hard alloy.',
       colors: ['#63ccff', '#4042ab', '#b3faff', '#f9fbff'],
       params: { radius: 1.21, tilt: 0.65, feed: 0.34, turns: 1.32 },
+    },
+    waxShaving: {
+      about: 'A soft shaving of candle wax peels away and rolls into a loose coil.',
+      colors: ['#f3e5c9', '#b99975', '#fff1d8', '#fff5dc'], glow: 0,
+      params: { radius: 0.92, width: 0.42, turns: 1.51, tilt: 0.82, feed: 0.72 },
+      parts: { sparks: { off: true }, glint: { off: true }, hotLip: { off: true } },
     },
   },
   build(fx) {

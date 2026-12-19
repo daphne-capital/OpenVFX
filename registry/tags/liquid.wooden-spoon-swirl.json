@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "liquid.wooden-spoon-swirl",
+  "search": {
+    "variants": {
+      "darkChocolate": {
+        "e": [
+          "glossy dark chocolate swirl",
+          "swirling melted chocolate",
+          "silky ganache folds"
+        ],
+        "c": [
+          "chocolate sauce",
+          "ganache swirl"
+        ]
+      }
+    }
+  }
+}

@@ -145,6 +145,16 @@ export default defineEffect({
       about: 'Iron at welding heat: a thick, blinding bar and a big shower of fast sparks.',
       colors: ['#ffd36b', '#ff8a1f', '#fff6d0'], params: { heat: 1.5, sparks: 40, force: 1.4 },
     },
+    hammerWeld: {
+      about: 'A hammer strikes two steel bars end to end, lighting a thin weld seam with each blow.',
+      colors: ['#ff9e30', '#475a71', '#bacada', '#fffbd9'],
+      params: { bar: 2.15, heat: 1.4, rate: 2, sparks: 15, spread: 3, force: 0.85, embers: 2 },
+      parts: {
+        bar: { colors: ['#526781', '#263446', '#a6aeb3', '#24100a'] },
+        heat: { stretch: [0.095, 0.75], offset: [0, -0.1], colors: ['#ffba38', '#ff4200', '#ffc348', '#fff4ad'] },
+        flash: { stretch: [0.065, 0.34], offset: [0, -0.05], colors: ['#ffcb50', '#ff6015', '#ff9220', '#ffffff'] },
+      },
+    },
     cooling: {
       about: 'Cooling steel: a dull red bar and a few small, slow sparks.',
       colors: ['#c8321e', '#6a1410', '#ff9a5a'], params: { heat: 0.55, sparks: 9, force: 0.7, embers: 3 },
