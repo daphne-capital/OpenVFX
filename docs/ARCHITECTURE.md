@@ -233,6 +233,13 @@ the one place an effect's code sees a particle after the style: the core runs it
 added light when the game asked for a blend, and holds at the floor a particle that started above it. Anything else
 `each` writes stands.
 
+`reverse` keeps elapsed time for lifetime, attack, stop and release, but samples a one-shot or transition at
+`duration - age`, or rewinds one loop period at a time. The player passes that clock to layers, motion and the
+particle budget, mirrors finite plays' timed cues and counts flash entrances in playback order. Live sustained
+and reactive plays and active simulations stay forward with a warning: a backwards simulation would step from
+zero every frame. `repeat` expands the nearest setting once per effect step into a `Group` of ordinary plays,
+each admitted by the same budget, with staggered starts, host-space offsets and seeds derived by copy index.
+
 A play can be restyled while it runs (`Handle.style`; `style` in `core/player.ts`). The change is laid over the
 play's own options by `restyled` and the style is resolved again. Options read as the play is drawn or its events
 sent (opacity, light, scale, stretch, mirror, spin, order, shake, zoom, hitstop, volume, pitch, sounds, clip, speed)
